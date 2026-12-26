@@ -1,10 +1,12 @@
 // One publisher owns each pinned release: the evening pin step that advances
-// its pin row. The scheduler's catalog pass leaves those releases alone, so it
-// never puts an earlier generation back over a release a step published, and
-// the release a pin row names stays the active one.
+// its pin row. The publisher's registry pass, which the scheduler's catalog
+// pass runs, leaves those releases alone, so it never puts an earlier
+// generation back over a release a step published, and the release a pin row
+// names stays the active one.
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
@@ -41,49 +43,104 @@ test("the evening publisher starts every owner", () => {
   }
 });
 
-test("the catalog pass names no pin-owned release and leaves them out by rule", () => {
-  const owned = new Set(pinOwnedReleases().keys());
-  assert.ok(commands.after.includes("--skip-pin-owned-datasets"));
-  assert.deepEqual(commands.after.filter((arg) => owned.has(arg)), []);
-  assert.ok(!commands.before.includes("--skip-pin-owned-datasets"));
-  // What it left out by name before: six of the releases the steps own.
-  assert.equal(commands.before.filter((arg) => owned.has(arg)).length, 6);
-  assert.equal(receipt.summary.pin_owned_releases, owned.size);
+// A store on disk, a tree with one file for a release a pin step owns and one
+// for a release no step owns, and the publisher run as a process.
+function registryFixture(t) {
+  const work = mkdtempSync(join(tmpdir(), "pin-owned-registry-pass-"));
+  t.after(() => rmSync(work, { recursive: true, force: true }));
+  const [owned, owner] = [...pinOwnedReleases()][0];
+  const rows = [owned, "no-pin-step-owns-this"].map((id) => ({ dataset_id: id, tier: "wave4", git_commit: false, paths: [`site/data/${id}.json`] }));
+  const write = (generation) => {
+    for (const row of rows) {
+      const file = join(work, "tree", row.paths[0]);
+      mkdirSync(dirname(file), { recursive: true });
+      writeFileSync(file, `${JSON.stringify({ dataset_id: row.dataset_id, generation })}\n`);
+    }
+  };
+  write(1);
+  writeFileSync(join(work, "registry.json"), JSON.stringify({ datasets: rows }));
+  const publisher = (...args) => {
+    const receipt = join(work, "receipt.json");
+    const run = spawnSync(process.execPath, [
+      join(ROOT, "tools/publish_data_release.mjs"),
+      "--store-dir", join(work, "store"), "--channel", "production", "--root-dir", join(work, "tree"),
+      "--lock-dir", join(work, "lock"), "--observed-at", "2026-12-01T00:00:00.000Z", "--receipt-out", receipt, ...args,
+    ], { cwd: ROOT, encoding: "utf8" });
+    assert.equal(run.status, 0, run.stderr);
+    return { receipt: readJson(receipt), stderr: run.stderr };
+  };
+  const active = () => Object.keys(readJson(join(work, "store/channels/production.json")).datasets).sort();
+  return { owned, owner, other: rows[1].dataset_id, registry: join(work, "registry.json"), publisher, active, write };
+}
+
+test("the registry pass publishes no pin-owned release and says which it left out", (t) => {
+  const { owned, owner, other, registry, publisher, active } = registryFixture(t);
+  const { receipt, stderr } = publisher("--registry", registry);
+  const rows = new Map(receipt.datasets.map((row) => [row.dataset_id, row]));
+  assert.deepEqual(rows.get(owned), { dataset_id: owned, changed: false, skipped: "pin_owned", owner });
+  // A release no pin step owns is published as before.
+  assert.equal(rows.get(other).changed, true);
+  assert.match(rows.get(other).release_id, /^\d{8}T\d{6}Z-[a-f0-9]{12}$/);
+  assert.deepEqual(active(), [other]);
+  assert.match(stderr, new RegExp(`registry pass left 1 pin-owned release\\(s\\) to their pin steps: ${owned}`));
 });
 
-test("a pin row names the active release wherever it has the active bytes", () => {
-  for (const row of receipt.state) {
-    if (row.group === "in_step") {
-      assert.equal(row.pin_before, row.active_release, row.dataset_id);
-      assert.equal(row.pin_after, row.pin_before, row.dataset_id);
-    } else if (row.group === "same_bytes_pin_takes_the_active_id") {
-      // The catalog pass published the pinned bytes again under its own id.
-      assert.equal(row.same_bytes_as_the_pin, true, row.dataset_id);
-      assert.equal(row.pin_after, row.active_release, row.dataset_id);
-    } else {
-      // Another build is active, or the channel was not read for this release.
-      // The row stays as it is until its step next publishes: that upload
-      // expects the channel's release, and the row takes the id it returns.
-      assert.equal(row.pin_after, row.pin_before, row.dataset_id);
-    }
+test("a pin step still publishes its release by name", (t) => {
+  const { owned, registry, publisher, active } = registryFixture(t);
+  publisher("--registry", registry);
+  const { receipt, stderr } = publisher("--dataset", owned, "--path", `site/data/${owned}.json`);
+  assert.equal(receipt.dataset_id, owned);
+  assert.equal(receipt.changed, true);
+  assert.ok(active().includes(owned));
+  assert.doesNotMatch(stderr, /pin-owned/);
+});
+
+test("a registry pass told to include pin-owned releases publishes them, as it used to", (t) => {
+  const { owned, registry, publisher, active, other } = registryFixture(t);
+  const { receipt, stderr } = publisher("--registry", registry, "--include-pin-owned-datasets");
+  assert.equal(receipt.datasets.find((row) => row.dataset_id === owned).changed, true);
+  assert.deepEqual(active(), [owned, other].sort());
+  assert.doesNotMatch(stderr, /pin-owned/);
+});
+
+test("the catalog pass leaves pin-owned releases out by rule, not by the names it carries", () => {
+  const owned = new Set(pinOwnedReleases().keys());
+  // The job's own command still names six of them. The other seventeen were
+  // published by every catalog pass until the registry pass left them out.
+  assert.equal(commands.command.filter((arg) => owned.has(arg)).length, 6);
+  assert.ok(!commands.command.includes("--include-pin-owned-datasets"));
+  assert.deepEqual(commands.as_it_was_adds, ["--include-pin-owned-datasets"]);
+  assert.equal(receipt.summary.pin_owned_releases, owned.size);
+  // Nothing installed asks for the old behaviour.
+  for (const file of ["ops/dagster/cityscroll_dagster/assets.py", "ops/dagster/warehouse-data-pr.sh", "ops/first-class-refresh/run-warehouse-refresh.sh"]) {
+    assert.doesNotMatch(readFileSync(join(ROOT, file), "utf8"), /--include-pin-owned-datasets/, file);
   }
-  assert.deepEqual(receipt.summary.same_bytes_pin_takes_the_active_id, [
+});
+
+test("the recorded pins and the recorded channel agree except where the catalog pass published", () => {
+  for (const row of receipt.state) {
+    if (row.group === "in_step") assert.equal(row.pinned_release, row.active_release, row.dataset_id);
+    // The catalog pass published the pinned bytes again under its own id.
+    if (row.group === "same_bytes_active_under_another_id") assert.equal(row.same_bytes_as_the_pin, true, row.dataset_id);
+    if (row.group === "other_bytes_active") assert.equal(row.same_bytes_as_the_pin, false, row.dataset_id);
+  }
+  assert.deepEqual(receipt.summary.same_bytes_active_under_another_id, [
     "community-board-geography-lookup",
     "people-organizations-read-model",
     "shared-meeting-read-model",
   ]);
-  assert.deepEqual(receipt.summary.other_bytes_needs_a_publication, [
+  assert.deepEqual(receipt.summary.other_bytes_active, [
     "entity-intelligence-lookup",
     "entity-intelligence-shards-passport-graph",
   ]);
-  assert.equal(receipt.summary.in_step_before.length, 15);
+  assert.equal(receipt.summary.in_step.length, 15);
   // The three land releases: the recorded reading of the channel left them out.
   assert.deepEqual(receipt.summary.active_release_not_recorded, LAND_LINKED_DATASETS.map((row) => row.dataset_id));
 });
 
-test("the catalog pass as it was put the earlier generation back and left the pins behind", () => {
+test("the registry pass as it was put the earlier generation back and left the pins behind", () => {
   const { before } = receipt.evening_after_the_catalog_pass;
-  const leftOutByName = new Set(commands.before);
+  const leftOutByName = new Set(commands.command);
   for (const row of before.datasets.filter((entry) => entry.first_evening)) {
     assert.equal(row.first_evening.outcome, "accepted", row.dataset_id);
     const pinned = row.second_evening_expecting_the_pinned_release;
@@ -116,7 +173,7 @@ test("the catalog pass as it was put the earlier generation back and left the pi
   assert.deepEqual(before.second_evening_refused.expecting_the_active_release, []);
 });
 
-test("the catalog pass as it is leaves every owned release to its step", () => {
+test("the registry pass as it is leaves every owned release to its step", () => {
   const { after } = receipt.evening_after_the_catalog_pass;
   for (const row of after.datasets) {
     assert.equal(row.catalog_pass_before_the_branch_merges, "skipped: pin_owned", row.dataset_id);

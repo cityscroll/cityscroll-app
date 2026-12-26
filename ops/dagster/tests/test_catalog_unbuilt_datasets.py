@@ -71,7 +71,7 @@ class CatalogUnbuiltDatasetGuard(unittest.TestCase):
     def setUp(self) -> None:
         self.registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
         self.contracts = json.loads(CONTRACTS.read_text(encoding="utf-8"))
-        self.skip_ids = set(assets.CIVIC_UNBUILT_DATASET_IDS) | {assets.PARCEL_DATASET}
+        self.skip_ids = set(assets.CIVIC_UNBUILT_DATASET_IDS) | set(assets.WORKTREE_RETAINED_DATASET_IDS) | set(assets.LAND_LINKED_DATASET_IDS) | {assets.PARCEL_DATASET}
 
     def test_current_registry_names_every_dataset_the_job_does_not_build(self) -> None:
         self.assertEqual(

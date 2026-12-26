@@ -716,7 +716,7 @@ function parseCli(argv) {
     verifyBytes: false,
     skipGroupMembers: false,
     skipPublishedSourceAcquisitions: false,
-    skipPinOwnedDatasets: false,
+    includePinOwnedDatasets: false,
     advanceOwnedGroup: false,
     expectedPreviousRelease: null,
     receiptOut: null,
@@ -758,7 +758,7 @@ function parseCli(argv) {
       parsed.skipDatasets.push(datasetId);
     }
     else if (arg === "--skip-published-source-acquisitions") parsed.skipPublishedSourceAcquisitions = true;
-    else if (arg === "--skip-pin-owned-datasets") parsed.skipPinOwnedDatasets = true;
+    else if (arg === "--include-pin-owned-datasets") parsed.includePinOwnedDatasets = true;
     else if (arg === "--advance-owned-group") parsed.advanceOwnedGroup = true;
     else if (arg === "--expected-previous-release") {
       parsed.expectedPreviousRelease = argv[++i];
@@ -882,20 +882,25 @@ async function main() {
     const grouped = new Set(Object.values(registry.release_groups || {}).flatMap((g) => g.members.map((m) => m.dataset_id)));
     const separatelyRefreshed = new Set(Object.values(PUBLISHED_ACQUISITION_SOURCES).map(({ datasetId }) => datasetId));
     const datasets = (registry.datasets || []).filter((entry) => !opts.tier || opts.tier === "all" || entry.tier === opts.tier);
-    // A release an installed pin step publishes is that step's alone. Publishing
-    // it from this tree too puts the generation this tree holds over the one the
-    // step published, and leaves a release active that no pin names.
-    const pinOwners = opts.skipPinOwnedDatasets ? pinOwnedReleases() : new Map();
+    // A release an installed pin step publishes is that step's alone: the step
+    // publishes it with --dataset and advances its pin row in the same pull
+    // request. A registry pass writes no pin and runs from a tree holding the
+    // generation main pins, so publishing the release here too puts that
+    // generation back over the one the step published and leaves a release
+    // active that no pin names. The registry pass therefore leaves each one
+    // out and says so in its receipt. --include-pin-owned-datasets is for
+    // filling a store that has never held them.
+    const pinOwners = opts.includePinOwnedDatasets ? new Map() : pinOwnedReleases();
     const receipts = await underLock(async () => {
       const channelDoc = await store.getJson(channelKeyFor(opts.channel));
       const out = [];
       for (const entry of datasets) {
-        if (opts.skipDatasets.includes(entry.dataset_id)) {
-          out.push({ dataset_id: entry.dataset_id, changed: false, skipped: "linked_generation" });
-          continue;
-        }
         if (pinOwners.has(entry.dataset_id)) {
           out.push({ dataset_id: entry.dataset_id, changed: false, skipped: "pin_owned", owner: pinOwners.get(entry.dataset_id) });
+          continue;
+        }
+        if (opts.skipDatasets.includes(entry.dataset_id)) {
+          out.push({ dataset_id: entry.dataset_id, changed: false, skipped: "linked_generation" });
           continue;
         }
         if (opts.skipPublishedSourceAcquisitions && separatelyRefreshed.has(entry.dataset_id)) {
@@ -929,6 +934,10 @@ async function main() {
       }
       return out;
     });
+    const leftToPinSteps = receipts.filter((row) => row.skipped === "pin_owned").map((row) => row.dataset_id);
+    if (leftToPinSteps.length) {
+      console.error(`registry pass left ${leftToPinSteps.length} pin-owned release(s) to their pin steps: ${leftToPinSteps.join(", ")}`);
+    }
     emit({ channel: opts.channel, tier: opts.tier || "all", datasets: receipts }, opts.receiptOut);
     return;
   }

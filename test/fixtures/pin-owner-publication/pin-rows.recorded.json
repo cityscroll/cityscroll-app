@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.pin_rows_before.v1",
-  "note": "The pin row of every release an evening pin step owns, as committed before the catalog pass left these releases to their owners.",
+  "note": "The pin row of every release an evening pin step owns, as committed on 2026-12-26. The replay reads these and not the pin files, which move with every evening delivery.",
   "rows": [
     {
       "dataset_id": "meeting-geography-backfill",
@@ -723,5 +723,6 @@
         }
       ]
     }
-  ]
+  ],
+  "recorded_on": "2026-12-26"
 }

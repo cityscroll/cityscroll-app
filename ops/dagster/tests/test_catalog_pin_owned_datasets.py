@@ -5,6 +5,9 @@ request. The catalog pass writes no pin and its tree holds the generation main
 pins, so a release it also published would go back to the earlier generation
 until that pull request merged, and then be active under an id no pin names.
 
+The publisher's registry pass leaves those releases out itself, so the job
+needs no list of them and its command asks for nothing.
+
 Two checks, neither of which contacts a bucket:
 
 * the catalog command is the asset's own, recorded in process;
@@ -31,6 +34,7 @@ REGISTRY = REPO / assets.R2_CATALOG
 REPLAY_COMMANDS = REPO / "test/fixtures/pin-owner-publication/catalog-pass-commands.json"
 CONTROL = "catalog-pass-control"
 OBSERVED_AT = "2026-12-26T00:00:00.000Z"
+INCLUDE_PIN_OWNED = "--include-pin-owned-datasets"
 PIN_OWNERS = (
     'import { pinOwnedReleases } from "./tools/lib/held_input_release.mjs";'
     "process.stdout.write(JSON.stringify([...pinOwnedReleases()]));"
@@ -149,33 +153,38 @@ class CatalogPassLeavesPinOwnedReleases(unittest.TestCase):
                 self.assertIn(dataset_id, entries)
                 self.assertIsNot(entries[dataset_id].get("publish"), False)
                 self.assertNotIn(dataset_id, grouped)
-                # Nothing else in the command leaves it out: the flag is the only guard.
                 self.assertNotIn(dataset_id, hand_skipped)
-                self.assertNotIn(dataset_id, self.command)
+        # The job names a few of them itself. The rest are left out only by the
+        # publisher's rule, so that rule is what this file holds in place.
+        named = [dataset_id for dataset_id in self.owners if dataset_id in self.command]
+        self.assertLess(len(named), len(self.owners))
 
     def test_the_catalog_command_skips_every_owned_release(self) -> None:
-        self.assertIn(assets.SKIP_PIN_OWNED_DATASETS, self.command)
+        self.assertNotIn(INCLUDE_PIN_OWNED, self.command)
         self.assertEqual(_flag(self.command, "--registry"), assets.R2_CATALOG)
-        receipts = self._publish(self.command, "with-flag")
+        receipts = self._publish(self.command, "as-it-is")
         for dataset_id, owner in self.owners.items():
             with self.subTest(dataset_id=dataset_id):
                 self.assertEqual(receipts[dataset_id].get("skipped"), "pin_owned")
                 self.assertEqual(receipts[dataset_id].get("owner"), owner)
                 self.assertNotIn("release_id", receipts[dataset_id])
         self.assertTrue(receipts[CONTROL]["changed"])
-        channel = json.loads((self.root / "with-flag/store/channels/production.json").read_text(encoding="utf-8"))
+        channel = json.loads((self.root / "as-it-is/store/channels/production.json").read_text(encoding="utf-8"))
         self.assertEqual(set(channel["datasets"]), {CONTROL})
 
     def test_the_offline_replay_runs_this_jobs_command(self) -> None:
         # The committed replay receipt is only evidence for the arguments it ran.
         recorded = json.loads(REPLAY_COMMANDS.read_text(encoding="utf-8"))
-        self.assertEqual(recorded["after"], self.command[self.command.index("--skip-group-members"):])
+        self.assertEqual(recorded["command"], self.command[self.command.index("--skip-group-members"):])
+        self.assertEqual(recorded["as_it_was_adds"], [INCLUDE_PIN_OWNED])
 
-    def test_a_command_without_the_flag_publishes_them(self) -> None:
-        # What the catalog pass did to these releases before it carried the flag.
-        bare = [arg for arg in self.command if arg != assets.SKIP_PIN_OWNED_DATASETS]
-        receipts = self._publish(bare, "without-flag")
-        for dataset_id in self.owners:
+    def test_the_registry_pass_as_it_was_published_them(self) -> None:
+        # What the catalog pass did to these releases before the publisher's
+        # registry pass left them out: all but the few the job names itself.
+        receipts = self._publish([*self.command, INCLUDE_PIN_OWNED], "as-it-was")
+        published = [dataset_id for dataset_id in self.owners if dataset_id not in self.command]
+        self.assertGreater(len(published), 0)
+        for dataset_id in published:
             with self.subTest(dataset_id=dataset_id):
                 self.assertTrue(receipts[dataset_id]["changed"])
                 self.assertRegex(receipts[dataset_id]["release_id"], r"^\d{8}T\d{6}Z-[a-f0-9]{12}$")

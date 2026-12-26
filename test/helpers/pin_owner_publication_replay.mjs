@@ -2,12 +2,13 @@
 // Pinned replay: one publisher owns each pinned release.
 //
 // An evening pin step publishes a release and advances its pin row in one pull
-// request. The scheduler's catalog pass published the same releases from its
-// own tree and writes no pin. This replay runs the real pin step, the real
-// channel reader and the real publisher against a local object store, with the
-// catalog pass as it was and as it is, and records what the catalog pass did
-// to each release between two evenings and how the second evening's upload
-// went, expecting the pinned release and expecting the channel's.
+// request. The scheduler's catalog pass ran the publisher's registry pass from
+// its own tree, which published the same releases and writes no pin. This
+// replay runs the real pin step, the real channel reader and the real
+// publisher against a local object store, with the registry pass as it was
+// and as it is, and records what the catalog pass did to each release between
+// two evenings and how the second evening's upload went, expecting the pinned
+// release and expecting the channel's.
 //
 //   node test/helpers/pin_owner_publication_replay.mjs           check the receipt
 //   node test/helpers/pin_owner_publication_replay.mjs --write   rewrite the receipt
@@ -17,22 +18,22 @@
 //       the release each dataset had active, read from the production channel document
 //   test/fixtures/pin-owner-publication/production-releases.observed.json
 //       what the production data path answered for each dataset, one request each
-//   test/fixtures/pin-owner-publication/pins-before.json
-//       the owned pin rows before this rule
+//   test/fixtures/pin-owner-publication/pin-rows.recorded.json
+//       the owned pin rows as committed when the channel was read
 //   test/fixtures/pin-owner-publication/catalog-pass-commands.json
-//       the catalog pass's publisher arguments before and after
-// The committed pin files are the fifth input. Every published file is a
-// stand-in written here: the replay is about release ids, which the publisher
-// derives from the bytes it is given, so it needs different bytes for each
-// generation and nothing else from them. No network, no bucket, no clock in
-// the receipt.
+//       the catalog pass's publisher arguments, and the option that restores
+//       the registry pass as it was
+// The pin files themselves are not read: an evening delivery moves them every
+// night. Every published file is a stand-in written here: the replay is about
+// release ids, which the publisher derives from the bytes it is given, so it
+// needs different bytes for each generation and nothing else from them. No
+// network, no bucket, no clock in the receipt.
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { isDeepStrictEqual } from "node:util";
 
 import { readBaseline, replacingTheActiveRelease } from "../../tools/lib/active_release_baseline.mjs";
 import { PIN_PUBLISHING_STEPS, pinOwnedReleases } from "../../tools/lib/held_input_release.mjs";
@@ -45,7 +46,7 @@ const FIXTURES = "test/fixtures/pin-owner-publication";
 const RECEIPT = `${FIXTURES}/replay-receipt.json`;
 const ACTIVE = "test/fixtures/held-input-release/active_releases.recorded.json";
 const OBSERVED = `${FIXTURES}/production-releases.observed.json`;
-const PINS_BEFORE = `${FIXTURES}/pins-before.json`;
+const PIN_ROWS = `${FIXTURES}/pin-rows.recorded.json`;
 const COMMANDS = `${FIXTURES}/catalog-pass-commands.json`;
 const PUBLISHER = join(ROOT, "tools/publish_data_release.mjs");
 const READER = join(ROOT, "tools/read_active_releases.mjs");
@@ -354,24 +355,24 @@ const digestOf = (releaseId) => String(releaseId || "").slice(-12);
 export async function replay() {
   const recorded = readJson(ACTIVE);
   const observedDoc = readJson(OBSERVED);
-  const before = readJson(PINS_BEFORE);
+  const pinRows = readJson(PIN_ROWS);
   const commands = readJson(COMMANDS);
   const owners = pinOwnedReleases();
   const observations = new Map(observedDoc.observations.map((row) => [row.dataset_id, row]));
-  const beforeRows = new Map(before.rows.map((row) => [row.dataset_id, row]));
-  const pinDocuments = new Map();
+  const recordedRows = new Map(pinRows.rows.map((row) => [row.dataset_id, row]));
   const allDatasets = [];
   const state = [];
   for (const step of PIN_PUBLISHING_STEPS) {
     for (const row of step.datasets) {
       if (owners.get(row.dataset_id) !== step.owner || allDatasets.some((entry) => entry.dataset_id === row.dataset_id)) continue;
-      if (!pinDocuments.has(row.pin)) pinDocuments.set(row.pin, readJson(row.pin));
-      const pinned = pinDocuments.get(row.pin).datasets.find((entry) => entry.dataset_id === row.dataset_id);
-      const was = beforeRows.get(row.dataset_id);
+      const pinned = recordedRows.get(row.dataset_id);
       const seen = observations.get(row.dataset_id);
-      if (!pinned || !was || !seen) throw new Error(`no pin row, earlier pin row or observation for ${row.dataset_id}`);
-      if (!isDeepStrictEqual(pinned.files, was.files)) {
-        throw new Error(`the pinned files of ${row.dataset_id} moved since the earlier rows were frozen: freeze them again`);
+      if (!pinned || !seen) {
+        // A release a step came to own after the channel was read. The two
+        // evenings below still replay it, on a stand-in path.
+        allDatasets.push({ ...row, owner: step.owner, paths: [`site/data/pin-owner-replay/${row.dataset_id}.json`] });
+        state.push({ dataset_id: row.dataset_id, owner: step.owner, pin_file: row.pin, group: "pin_row_not_recorded" });
+        continue;
       }
       const active = Object.hasOwn(recorded.datasets, row.dataset_id) ? recorded.datasets[row.dataset_id] : null;
       // Where the channel answers the data path itself, its header names the
@@ -383,23 +384,22 @@ export async function replay() {
       }
       const servedBytesEqualPin = channelAnswered ? pinned.files.find((file) => file.path === seen.path)?.sha256 === seen.sha256 : null;
       // A publisher id ends in the digest of what it published.
-      const sameBytes = active === null ? null : (servedBytesEqualPin ?? digestOf(active) === digestOf(was.release_id));
+      const sameBytes = active === null ? null : (servedBytesEqualPin ?? digestOf(active) === digestOf(pinned.release_id));
       let group = "active_release_not_recorded";
       if (active !== null) {
-        if (was.release_id === active) group = "in_step";
-        else group = sameBytes ? "same_bytes_pin_takes_the_active_id" : "other_bytes_needs_a_publication";
+        if (pinned.release_id === active) group = "in_step";
+        else group = sameBytes ? "same_bytes_active_under_another_id" : "other_bytes_active";
       }
       allDatasets.push({ ...row, owner: step.owner, paths: pinned.files.map((file) => file.path) });
       state.push({
         dataset_id: row.dataset_id,
         owner: step.owner,
         pin_file: row.pin,
-        pin_before: was.release_id,
+        pinned_release: pinned.release_id,
         active_release: active,
         data_path_answered_by: seen.plane,
         same_bytes_as_the_pin: sameBytes,
         group,
-        pin_after: pinned.release_id,
       });
     }
   }
@@ -413,27 +413,27 @@ export async function replay() {
       mkdirSync(dir, { recursive: true });
       return dir;
     };
-    const cycleBefore = await cycle({ work: part("cycle-before"), stepDatasets, allDatasets, catalogArgs: commands.before });
-    const cycleAfter = await cycle({ work: part("cycle-after"), stepDatasets, allDatasets, catalogArgs: commands.after });
+    const cycleBefore = await cycle({ work: part("cycle-before"), stepDatasets, allDatasets, catalogArgs: [...commands.command, ...commands.as_it_was_adds] });
+    const cycleAfter = await cycle({ work: part("cycle-after"), stepDatasets, allDatasets, catalogArgs: commands.command });
     const both = (pick) => ({ before: pick(cycleBefore), after: pick(cycleAfter) });
     return {
-      schema: "cityscroll.pin_owner_publication_replay.v2",
+      schema: "cityscroll.pin_owner_publication_replay.v3",
       command: "node test/helpers/pin_owner_publication_replay.mjs",
       inputs: {
         recorded_active_releases: { path: ACTIVE, sha256: fileDigest(ACTIVE), recorded_on: recorded.recorded_on },
         observed_data_path: { path: OBSERVED, sha256: fileDigest(OBSERVED), measured_at: observedDoc.measured_at },
-        pin_rows_before: { path: PINS_BEFORE, sha256: fileDigest(PINS_BEFORE) },
+        recorded_pin_rows: { path: PIN_ROWS, sha256: fileDigest(PIN_ROWS), recorded_on: pinRows.recorded_on },
         catalog_pass_commands: { path: COMMANDS, sha256: fileDigest(COMMANDS) },
-        release_pins: Object.fromEntries([...pinDocuments.keys()].sort().map((rel) => [rel, fileDigest(rel)])),
         published_bytes: "Stand-ins written by the replay. Release ids are the publisher's own, minted from those bytes.",
       },
       summary: {
         pin_owned_releases: state.length,
-        active_release_recorded: state.filter((row) => row.active_release !== null).length,
-        in_step_before: inGroup("in_step"),
-        same_bytes_pin_takes_the_active_id: inGroup("same_bytes_pin_takes_the_active_id"),
-        other_bytes_needs_a_publication: inGroup("other_bytes_needs_a_publication"),
+        active_release_recorded: state.filter((row) => row.active_release != null).length,
+        in_step: inGroup("in_step"),
+        same_bytes_active_under_another_id: inGroup("same_bytes_active_under_another_id"),
+        other_bytes_active: inGroup("other_bytes_active"),
         active_release_not_recorded: inGroup("active_release_not_recorded"),
+        pin_row_not_recorded: inGroup("pin_row_not_recorded"),
         evening_after_the_catalog_pass: {
           uploads_replayed: stepDatasets.length,
           earlier_generation_put_back: both((run) => run.earlier_generation_put_back),
@@ -464,7 +464,7 @@ async function main() {
   }
   const { evening_after_the_catalog_pass: evening } = receipt.summary;
   const count = (pair) => `before ${pair.before.length}, after ${pair.after.length}`;
-  console.log(`of ${evening.uploads_replayed} releases, with the catalog pass as it was and as it is:`);
+  console.log(`of ${evening.uploads_replayed} releases, with the registry pass as it was and as it is:`);
   console.log(`  earlier generation put back: ${count(evening.earlier_generation_put_back)}`);
   console.log(`  pin does not name the active release: ${count(evening.pin_does_not_name_the_active_release)}`);
   console.log(`  next upload refused, expecting the pinned release: ${count(evening.refused_expecting_the_pinned_release)}`);

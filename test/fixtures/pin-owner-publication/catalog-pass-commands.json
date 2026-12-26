@@ -1,7 +1,7 @@
 {
-  "schema": "cityscroll.catalog_pass_command.v1",
-  "note": "What the scheduler's catalog pass adds to the publisher's registry command on the production channel, recorded from the job in process. `before` is the job as it was; `after` is checked against the job by the scheduler package's tests.",
-  "before": [
+  "schema": "cityscroll.catalog_pass_command.v2",
+  "note": "What the scheduler's catalog pass adds to the publisher's registry command on the production channel, recorded from the job in process and checked against the job by the scheduler tests. `as_it_was_adds` is the publisher option that restores the registry pass as it was, when it published pin-owned releases too.",
+  "command": [
     "--skip-group-members",
     "--skip-dataset",
     "parcel-open-data-spines",
@@ -29,21 +29,7 @@
     "bid-openings",
     "--skip-published-source-acquisitions"
   ],
-  "after": [
-    "--skip-group-members",
-    "--skip-pin-owned-datasets",
-    "--skip-dataset",
-    "parcel-open-data-spines",
-    "--skip-dataset",
-    "agency-mwbe-contract-share",
-    "--skip-dataset",
-    "agency-lobbying-funding",
-    "--skip-dataset",
-    "agency-year-in-review",
-    "--skip-dataset",
-    "vendor-paths",
-    "--skip-dataset",
-    "bid-openings",
-    "--skip-published-source-acquisitions"
+  "as_it_was_adds": [
+    "--include-pin-owned-datasets"
   ]
 }

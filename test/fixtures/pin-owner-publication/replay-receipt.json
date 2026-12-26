@@ -1,5 +1,5 @@
 {
-  "schema": "cityscroll.pin_owner_publication_replay.v2",
+  "schema": "cityscroll.pin_owner_publication_replay.v3",
   "command": "node test/helpers/pin_owner_publication_replay.mjs",
   "inputs": {
     "recorded_active_releases": {
@@ -12,25 +12,21 @@
       "sha256": "d83a5a134ae99b4e1cd54ccce1e621324f69bfcc0c2f4575dc13ca5a699912f1",
       "measured_at": "2026-12-26T17:34:30.174Z"
     },
-    "pin_rows_before": {
-      "path": "test/fixtures/pin-owner-publication/pins-before.json",
-      "sha256": "cbc64db95959528b1212cdf83e974892475754ef1628a3500bd58b738f4de13d"
+    "recorded_pin_rows": {
+      "path": "test/fixtures/pin-owner-publication/pin-rows.recorded.json",
+      "sha256": "c8ce65b162abe5e271e61e0d524210b3d68c765d3d2429420b0f0a14f67f6323",
+      "recorded_on": "2026-12-26"
     },
     "catalog_pass_commands": {
       "path": "test/fixtures/pin-owner-publication/catalog-pass-commands.json",
-      "sha256": "bd09b2308a44d3ca06be99219f582ed27e0e78fb4fe82fcad39b1014829e8e6c"
-    },
-    "release_pins": {
-      "ops/first-class-refresh/lookup-tail-release-pin.json": "0b5a20040d1cf08e8a8e38c10a27d63b0ab7d52dc54cdbdecaca48aea03e3810",
-      "ops/first-class-refresh/meetings-release-pin.json": "a527b36090dd4709df875a45780749769b0c33002029f1f60d9b1d251ed45321",
-      "ops/first-class-refresh/org-entity-geo-release-pin.json": "54af5d72b0cea5eb5d6614479370a27931f606514e2ff4696abc7b40eb7cbcac"
+      "sha256": "710c684a318d1a921dc46cb2e780f50c969f594285be0345bd6875f1d78c1b8c"
     },
     "published_bytes": "Stand-ins written by the replay. Release ids are the publisher's own, minted from those bytes."
   },
   "summary": {
     "pin_owned_releases": 23,
     "active_release_recorded": 20,
-    "in_step_before": [
+    "in_step": [
       "meeting-geography-backfill",
       "agency-constellation-lookup",
       "community-board-budget-register",
@@ -47,12 +43,12 @@
       "notice-context-lookup",
       "process-conformance-lookup"
     ],
-    "same_bytes_pin_takes_the_active_id": [
+    "same_bytes_active_under_another_id": [
       "community-board-geography-lookup",
       "people-organizations-read-model",
       "shared-meeting-read-model"
     ],
-    "other_bytes_needs_a_publication": [
+    "other_bytes_active": [
       "entity-intelligence-lookup",
       "entity-intelligence-shards-passport-graph"
     ],
@@ -61,6 +57,7 @@
       "zap-projects-warehouse-lookup",
       "land-project-catalog"
     ],
+    "pin_row_not_recorded": [],
     "evening_after_the_catalog_pass": {
       "uploads_replayed": 20,
       "earlier_generation_put_back": {
@@ -140,254 +137,231 @@
       "dataset_id": "meeting-geography-backfill",
       "owner": "tools/refresh_retained_pin_generations.mjs",
       "pin_file": "ops/first-class-refresh/meetings-release-pin.json",
-      "pin_before": "20261211T153339Z-7bf4eeccaf9b",
+      "pinned_release": "20261211T153339Z-7bf4eeccaf9b",
       "active_release": "20261211T153339Z-7bf4eeccaf9b",
       "data_path_answered_by": "r2-group-head",
       "same_bytes_as_the_pin": true,
-      "group": "in_step",
-      "pin_after": "20261211T153339Z-7bf4eeccaf9b"
+      "group": "in_step"
     },
     {
       "dataset_id": "agency-constellation-lookup",
       "owner": "tools/refresh_retained_pin_generations.mjs",
       "pin_file": "ops/first-class-refresh/lookup-tail-release-pin.json",
-      "pin_before": "20261225T125312Z-1b4ec7e6b029",
+      "pinned_release": "20261225T125312Z-1b4ec7e6b029",
       "active_release": "20261225T125312Z-1b4ec7e6b029",
       "data_path_answered_by": "r2-group-head",
       "same_bytes_as_the_pin": true,
-      "group": "in_step",
-      "pin_after": "20261225T125312Z-1b4ec7e6b029"
+      "group": "in_step"
     },
     {
       "dataset_id": "community-board-budget-register",
       "owner": "tools/refresh_retained_pin_generations.mjs",
       "pin_file": "ops/first-class-refresh/meetings-release-pin.json",
-      "pin_before": "20261130T061952Z-ec7c59105890",
+      "pinned_release": "20261130T061952Z-ec7c59105890",
       "active_release": "20261130T061952Z-ec7c59105890",
       "data_path_answered_by": "r2-group-head",
       "same_bytes_as_the_pin": true,
-      "group": "in_step",
-      "pin_after": "20261130T061952Z-ec7c59105890"
+      "group": "in_step"
     },
     {
       "dataset_id": "community-board-geography-lookup",
       "owner": "tools/refresh_retained_pin_generations.mjs",
       "pin_file": "ops/first-class-refresh/lookup-tail-release-pin.json",
-      "pin_before": "20261225T103052Z-210e0fa965c6",
+      "pinned_release": "20261225T103052Z-210e0fa965c6",
       "active_release": "20261226T001428Z-210e0fa965c6",
       "data_path_answered_by": "r2-group-head",
       "same_bytes_as_the_pin": true,
-      "group": "same_bytes_pin_takes_the_active_id",
-      "pin_after": "20261226T001428Z-210e0fa965c6"
+      "group": "same_bytes_active_under_another_id"
     },
     {
       "dataset_id": "official-cfb-influence-lookup",
       "owner": "tools/refresh_retained_pin_generations.mjs",
       "pin_file": "ops/first-class-refresh/lookup-tail-release-pin.json",
-      "pin_before": "20261213T152042Z-16d6b6d12cb4",
+      "pinned_release": "20261213T152042Z-16d6b6d12cb4",
       "active_release": "20261213T152042Z-16d6b6d12cb4",
       "data_path_answered_by": "r2-group-head",
       "same_bytes_as_the_pin": true,
-      "group": "in_step",
-      "pin_after": "20261213T152042Z-16d6b6d12cb4"
+      "group": "in_step"
     },
     {
       "dataset_id": "people-organizations-read-model",
       "owner": "tools/refresh_retained_pin_generations.mjs",
       "pin_file": "ops/first-class-refresh/lookup-tail-release-pin.json",
-      "pin_before": "20261225T103057Z-20c9cd81d3bc",
+      "pinned_release": "20261225T103057Z-20c9cd81d3bc",
       "active_release": "20261226T001442Z-20c9cd81d3bc",
       "data_path_answered_by": "r2-group-head",
       "same_bytes_as_the_pin": true,
-      "group": "same_bytes_pin_takes_the_active_id",
-      "pin_after": "20261226T001442Z-20c9cd81d3bc"
+      "group": "same_bytes_active_under_another_id"
     },
     {
       "dataset_id": "person-hub-lookup",
       "owner": "tools/refresh_retained_pin_generations.mjs",
       "pin_file": "ops/first-class-refresh/lookup-tail-release-pin.json",
-      "pin_before": "20261213T152106Z-691b824f6201",
+      "pinned_release": "20261213T152106Z-691b824f6201",
       "active_release": "20261213T152106Z-691b824f6201",
       "data_path_answered_by": "r2-group-head",
       "same_bytes_as_the_pin": true,
-      "group": "in_step",
-      "pin_after": "20261213T152106Z-691b824f6201"
+      "group": "in_step"
     },
     {
       "dataset_id": "person-votes-lookup",
       "owner": "tools/refresh_retained_pin_generations.mjs",
       "pin_file": "ops/first-class-refresh/lookup-tail-release-pin.json",
-      "pin_before": "20261225T103104Z-7a3d612c69b1",
+      "pinned_release": "20261225T103104Z-7a3d612c69b1",
       "active_release": "20261225T103104Z-7a3d612c69b1",
       "data_path_answered_by": "r2-group-head",
       "same_bytes_as_the_pin": true,
-      "group": "in_step",
-      "pin_after": "20261225T103104Z-7a3d612c69b1"
+      "group": "in_step"
     },
     {
       "dataset_id": "property-resident-snapshot",
       "owner": "tools/refresh_retained_pin_generations.mjs",
       "pin_file": "ops/first-class-refresh/lookup-tail-release-pin.json",
-      "pin_before": "20261213T152130Z-73fb884ecde1",
+      "pinned_release": "20261213T152130Z-73fb884ecde1",
       "active_release": "20261213T152130Z-73fb884ecde1",
       "data_path_answered_by": "r2-group-head",
       "same_bytes_as_the_pin": true,
-      "group": "in_step",
-      "pin_after": "20261213T152130Z-73fb884ecde1"
+      "group": "in_step"
     },
     {
       "dataset_id": "shared-meeting-read-model",
       "owner": "tools/refresh_retained_pin_generations.mjs",
       "pin_file": "ops/first-class-refresh/meetings-release-pin.json",
-      "pin_before": "20261211T153346Z-3fa3b2cb177e",
+      "pinned_release": "20261211T153346Z-3fa3b2cb177e",
       "active_release": "20261225T122521Z-3fa3b2cb177e",
       "data_path_answered_by": "r2-group-head",
       "same_bytes_as_the_pin": true,
-      "group": "same_bytes_pin_takes_the_active_id",
-      "pin_after": "20261225T122521Z-3fa3b2cb177e"
+      "group": "same_bytes_active_under_another_id"
     },
     {
       "dataset_id": "staffing-exams",
       "owner": "tools/refresh_retained_pin_generations.mjs",
       "pin_file": "ops/first-class-refresh/lookup-tail-release-pin.json",
-      "pin_before": "20261225T103116Z-21a0cf0d8e5d",
+      "pinned_release": "20261225T103116Z-21a0cf0d8e5d",
       "active_release": "20261225T103116Z-21a0cf0d8e5d",
       "data_path_answered_by": "r2-group-head",
       "same_bytes_as_the_pin": true,
-      "group": "in_step",
-      "pin_after": "20261225T103116Z-21a0cf0d8e5d"
+      "group": "in_step"
     },
     {
       "dataset_id": "exam-sources",
       "owner": "tools/refresh_retained_pin_generations.mjs",
       "pin_file": "ops/first-class-refresh/lookup-tail-release-pin.json",
-      "pin_before": "20261225T103121Z-2ce56f94a111",
+      "pinned_release": "20261225T103121Z-2ce56f94a111",
       "active_release": "20261225T103121Z-2ce56f94a111",
       "data_path_answered_by": "r2",
       "same_bytes_as_the_pin": true,
-      "group": "in_step",
-      "pin_after": "20261225T103121Z-2ce56f94a111"
+      "group": "in_step"
     },
     {
       "dataset_id": "agency-entity-publication",
       "owner": "tools/release_held_inputs.mjs",
       "pin_file": "ops/first-class-refresh/lookup-tail-release-pin.json",
-      "pin_before": "20261225T131950Z-d684033e3133",
+      "pinned_release": "20261225T131950Z-d684033e3133",
       "active_release": "20261225T131950Z-d684033e3133",
       "data_path_answered_by": "r2",
       "same_bytes_as_the_pin": true,
-      "group": "in_step",
-      "pin_after": "20261225T131950Z-d684033e3133"
+      "group": "in_step"
     },
     {
       "dataset_id": "community-board-activity-lookup",
       "owner": "tools/release_held_inputs.mjs",
       "pin_file": "ops/first-class-refresh/lookup-tail-release-pin.json",
-      "pin_before": "20261217T005303Z-8f6471e2a49e",
+      "pinned_release": "20261217T005303Z-8f6471e2a49e",
       "active_release": "20261217T005303Z-8f6471e2a49e",
       "data_path_answered_by": "r2",
       "same_bytes_as_the_pin": true,
-      "group": "in_step",
-      "pin_after": "20261217T005303Z-8f6471e2a49e"
+      "group": "in_step"
     },
     {
       "dataset_id": "community-board-constellation-lookup",
       "owner": "tools/release_held_inputs.mjs",
       "pin_file": "ops/first-class-refresh/lookup-tail-release-pin.json",
-      "pin_before": "20261213T151929Z-f4f02238e26f",
+      "pinned_release": "20261213T151929Z-f4f02238e26f",
       "active_release": "20261213T151929Z-f4f02238e26f",
       "data_path_answered_by": "r2",
       "same_bytes_as_the_pin": true,
-      "group": "in_step",
-      "pin_after": "20261213T151929Z-f4f02238e26f"
+      "group": "in_step"
     },
     {
       "dataset_id": "district-activity",
       "owner": "tools/release_held_inputs.mjs",
       "pin_file": "ops/first-class-refresh/org-entity-geo-release-pin.json",
-      "pin_before": "20261217T125259Z-754fcabfc973",
+      "pinned_release": "20261217T125259Z-754fcabfc973",
       "active_release": "20261217T125259Z-754fcabfc973",
       "data_path_answered_by": "r2",
       "same_bytes_as_the_pin": true,
-      "group": "in_step",
-      "pin_after": "20261217T125259Z-754fcabfc973"
+      "group": "in_step"
     },
     {
       "dataset_id": "entity-intelligence-lookup",
       "owner": "tools/release_held_inputs.mjs",
       "pin_file": "ops/first-class-refresh/org-entity-geo-release-pin.json",
-      "pin_before": "objects-b1e34e0183a1",
+      "pinned_release": "objects-b1e34e0183a1",
       "active_release": "20261226T122718Z-875d8df400f6",
       "data_path_answered_by": "r2",
       "same_bytes_as_the_pin": false,
-      "group": "other_bytes_needs_a_publication",
-      "pin_after": "objects-b1e34e0183a1"
+      "group": "other_bytes_active"
     },
     {
       "dataset_id": "entity-intelligence-shards-passport-graph",
       "owner": "tools/release_held_inputs.mjs",
       "pin_file": "ops/first-class-refresh/lookup-tail-release-pin.json",
-      "pin_before": "20261213T151951Z-f43356367430",
+      "pinned_release": "20261213T151951Z-f43356367430",
       "active_release": "20261226T122848Z-a1125f6b22a7",
       "data_path_answered_by": "r2",
       "same_bytes_as_the_pin": false,
-      "group": "other_bytes_needs_a_publication",
-      "pin_after": "20261213T151951Z-f43356367430"
+      "group": "other_bytes_active"
     },
     {
       "dataset_id": "notice-context-lookup",
       "owner": "tools/release_held_inputs.mjs",
       "pin_file": "ops/first-class-refresh/lookup-tail-release-pin.json",
-      "pin_before": "20261213T152028Z-4a40b1883486",
+      "pinned_release": "20261213T152028Z-4a40b1883486",
       "active_release": "20261213T152028Z-4a40b1883486",
       "data_path_answered_by": "r2",
       "same_bytes_as_the_pin": true,
-      "group": "in_step",
-      "pin_after": "20261213T152028Z-4a40b1883486"
+      "group": "in_step"
     },
     {
       "dataset_id": "process-conformance-lookup",
       "owner": "tools/release_held_inputs.mjs",
       "pin_file": "ops/first-class-refresh/lookup-tail-release-pin.json",
-      "pin_before": "20261219T133045Z-a7e47efad993",
+      "pinned_release": "20261219T133045Z-a7e47efad993",
       "active_release": "20261219T133045Z-a7e47efad993",
       "data_path_answered_by": "r2",
       "same_bytes_as_the_pin": true,
-      "group": "in_step",
-      "pin_after": "20261219T133045Z-a7e47efad993"
+      "group": "in_step"
     },
     {
       "dataset_id": "zap-bbl-warehouse-lookup",
       "owner": "tools/refresh_linked_land_generation.mjs",
       "pin_file": "ops/first-class-refresh/org-entity-geo-release-pin.json",
-      "pin_before": "20261210T122219Z-a5da46201315",
+      "pinned_release": "20261210T122219Z-a5da46201315",
       "active_release": null,
       "data_path_answered_by": "r2-group-head",
       "same_bytes_as_the_pin": null,
-      "group": "active_release_not_recorded",
-      "pin_after": "20261210T122219Z-a5da46201315"
+      "group": "active_release_not_recorded"
     },
     {
       "dataset_id": "zap-projects-warehouse-lookup",
       "owner": "tools/refresh_linked_land_generation.mjs",
       "pin_file": "ops/first-class-refresh/lookup-tail-release-pin.json",
-      "pin_before": "20261213T152143Z-27eddf9bc635",
+      "pinned_release": "20261213T152143Z-27eddf9bc635",
       "active_release": null,
       "data_path_answered_by": "r2-group-head",
       "same_bytes_as_the_pin": null,
-      "group": "active_release_not_recorded",
-      "pin_after": "20261213T152143Z-27eddf9bc635"
+      "group": "active_release_not_recorded"
     },
     {
       "dataset_id": "land-project-catalog",
       "owner": "tools/refresh_linked_land_generation.mjs",
       "pin_file": "ops/first-class-refresh/lookup-tail-release-pin.json",
-      "pin_before": "20261213T152007Z-15ae6672bd85",
+      "pinned_release": "20261213T152007Z-15ae6672bd85",
       "active_release": null,
       "data_path_answered_by": "r2-group-head",
       "same_bytes_as_the_pin": null,
-      "group": "active_release_not_recorded",
-      "pin_after": "20261213T152007Z-15ae6672bd85"
+      "group": "active_release_not_recorded"
     }
   ],
   "evening_after_the_catalog_pass": {
@@ -418,7 +392,8 @@
         "vendor-paths",
         "--skip-dataset",
         "bid-openings",
-        "--skip-published-source-acquisitions"
+        "--skip-published-source-acquisitions",
+        "--include-pin-owned-datasets"
       ],
       "control_dataset": {
         "catalog_pass_before_the_branch_merges": "left as it was: same bytes as the active release",
@@ -1098,9 +1073,20 @@
     "after": {
       "catalog_pass_arguments": [
         "--skip-group-members",
-        "--skip-pin-owned-datasets",
         "--skip-dataset",
         "parcel-open-data-spines",
+        "--skip-dataset",
+        "zap-bbl-warehouse-lookup",
+        "--skip-dataset",
+        "zap-projects-warehouse-lookup",
+        "--skip-dataset",
+        "land-project-catalog",
+        "--skip-dataset",
+        "person-votes-lookup",
+        "--skip-dataset",
+        "staffing-exams",
+        "--skip-dataset",
+        "exam-sources",
         "--skip-dataset",
         "agency-mwbe-contract-share",
         "--skip-dataset",

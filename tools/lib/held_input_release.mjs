@@ -187,7 +187,8 @@ export const PIN_PUBLISHING_STEPS = Object.freeze([
 // the generation main pins. A second publisher would therefore put the
 // earlier generation back until the pull request merged, and then publish the
 // new one again under an id no pin names. So a release listed here has that
-// step as its only publisher, and the scheduler's catalog pass skips each one.
+// step as its only publisher, and the publisher's registry pass leaves each
+// one out (tools/publish_data_release.mjs).
 export function pinOwnedReleases() {
   return new Map(PIN_PUBLISHING_STEPS.flatMap((step) => step.datasets.map((row) => [row.dataset_id, step.owner])));
 }

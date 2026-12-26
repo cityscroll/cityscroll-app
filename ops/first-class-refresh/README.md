@@ -795,12 +795,15 @@ pin. The scheduler's catalog pass used to publish the same releases from its
 own tree, which holds the generation `main` pins. Until the evening pull
 request merged it put the earlier generation back over the one the step had
 just published, and after the merge it published the new one again under an id
-no pin names. So the catalog pass skips every release in
-`PIN_PUBLISHING_STEPS` (`--skip-pin-owned-datasets`, which reads
-`pinOwnedReleases` from the same module), and a release moves only when its
-step publishes it.
+no pin names. So the publisher's registry pass (`--registry`, which the
+catalog pass runs) leaves out every release in `PIN_PUBLISHING_STEPS` and
+names each in its receipt as `skipped: pin_owned` with its owner. A step
+publishes by name (`--dataset`), which the rule does not touch, and a release
+moves only when its step publishes it. `--include-pin-owned-datasets` restores
+the old registry pass for filling a store that has never held these releases;
+no installed job passes it.
 
-Replay two evenings with the catalog pass between them, with the catalog pass
+Replay two evenings with the catalog pass between them, with the registry pass
 as it was and as it is, offline against a local object store:
 
 ```sh
