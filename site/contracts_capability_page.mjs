@@ -20,6 +20,7 @@
 import { serializeCapabilityXml } from "../capabilities/semantic_view_projection.mjs";
 import { canonicalAgency, resolveAgencyIdentity } from "./agency_identity.mjs";
 import { renderCapabilityPageShell } from "./capability_ui_shell.mjs";
+import { recordCardData, recordCardDeadline, renderRecordCardHTML } from "./record_card.mjs";
 import { entityHref, entityRouteRef } from "./entity_pivot.mjs";
 import { resolveProcurementBridge } from "./external_bridge.mjs";
 import { normalizeProcurementTitle } from "./procurement_title_normalizer.mjs";
@@ -731,7 +732,6 @@ export async function loadContractsPage(state, { env = {}, readAsset, clock, fet
 // ---------------------------------------------------------------------------
 // Rendering
 
-const signal = (text, tone = "") => `<span class="cap-signal${tone ? ` cap-signal-${tone}` : ""}">${esc(text)}</span>`;
 
 function renderAgency(row) {
   if (!row.agency) return "";
@@ -753,34 +753,50 @@ function trailAttribute(row) {
   return text ? ` data-trail="${esc(text)}"` : "";
 }
 
-function renderOpenRow(row) {
-  const meta = [renderAgency(row), esc(row.category || ""), esc(row.method || "")].filter(Boolean).join(" · ");
-  const badges = [
-    signal("Open for responses", "success"),
-    row.pin ? signal(`PIN ${row.pin}`) : "",
-    row.epin ? signal(`EPIN ${row.epin}`) : "",
-  ].join("");
-  const due = row.due_date ? `<p class="cap-row-meta">Responses due ${esc(contractsDeadline(row.due_date))}${row.amount != null ? ` · ${esc(contractsMoney(row.amount))}` : ""}</p>` : "";
-  return `<li class="cap-row" data-id="${esc(row.id)}"${trailAttribute(row)}><div class="cap-row-main"><h2 class="cap-row-title"><a href="${esc(row.href)}">${esc(row.display_title)}</a></h2><p class="cap-row-meta">${meta}</p>${due}</div><div class="cap-row-aside">${badges}</div></li>`;
+/** One open solicitation as the shared record card: category and method are its facts. */
+export function openContractRecordCard(row, { now = null } = {}) {
+  return recordCardData({
+    id: row.id,
+    kind: "bid",
+    kindLabel: "Bid",
+    agency: row.agency,
+    agencyHref: row.agency_href,
+    deadline: recordCardDeadline(row.due_date, { now, time: true, label: "Responses due", mode: "left" }),
+    title: row.display_title,
+    href: row.href,
+    facts: [row.category, row.method, row.amount != null ? contractsMoney(row.amount) : ""],
+    gaps: [row.amount == null ? "Amount not published" : ""],
+    primary: row.href ? { label: "See how to respond", href: row.href } : null,
+  });
+}
+
+/** One registered contract as the shared record card: vendor, amount and method are its facts. */
+export function awardContractRecordCard(row) {
+  return recordCardData({
+    id: row.id,
+    kind: "award",
+    kindLabel: "Contract",
+    agency: row.agency,
+    agencyHref: row.agency_href,
+    deadline: recordCardDeadline(row.registration_date, { label: "Registered", mode: "none" }),
+    title: row.display_title,
+    href: row.href,
+    facts: [row.vendor, row.amount != null ? contractsMoney(row.amount) : "", row.award_method ? readableLabel(row.award_method) : "", row.industry],
+    gaps: [row.amount == null ? "Amount not published" : ""],
+    primary: row.href ? { label: "Open the contract", href: row.href } : null,
+  });
+}
+
+function renderOpenRow(row, now) {
+  return renderRecordCardHTML(openContractRecordCard(row, { now }), {
+    esc, heading: "h2", headingClassName: "cap-row-title", className: "cap-row", attributes: ` data-id="${esc(row.id)}"${trailAttribute(row)}`,
+  });
 }
 
 function renderAwardRow(row) {
-  const title = row.href
-    ? `<a href="${esc(row.href)}">${esc(row.display_title)}</a>`
-    : esc(row.display_title);
-  const meta = [esc(row.vendor || ""), renderAgency(row)].filter(Boolean).join(" · ");
-  const facts = [
-    row.registration_date ? `Registered ${esc(contractsDay(row.registration_date))}` : "",
-    row.fiscal_year ? `FY${esc(row.fiscal_year)}` : "",
-    row.award_method ? esc(readableLabel(row.award_method)) : "",
-    row.industry ? esc(row.industry) : "",
-  ].filter(Boolean).join(" · ");
-  const badges = [
-    signal("Registered contract", "success"),
-    row.amount != null ? signal(contractsMoney(row.amount)) : "",
-    row.pin ? signal(`PIN ${row.pin}`) : "",
-  ].join("");
-  return `<li class="cap-row" data-id="${esc(row.id)}"${trailAttribute(row)}><div class="cap-row-main"><h2 class="cap-row-title">${title}</h2><p class="cap-row-meta">${meta}</p><p class="cap-row-meta">${facts}</p></div><div class="cap-row-aside">${badges}</div></li>`;
+  return renderRecordCardHTML(awardContractRecordCard(row), {
+    esc, heading: "h2", headingClassName: "cap-row-title", className: "cap-row", attributes: ` data-id="${esc(row.id)}"${trailAttribute(row)}`,
+  });
 }
 
 function renderChips(state, chips) {
@@ -969,7 +985,7 @@ export function renderContractsCapabilityPage(browseResult, opts = {}) {
   const xmlHref = `${href}${href.includes("?") ? "&" : "?"}format=xml`;
   const rows = Array.isArray(browseResult.results) ? browseResult.results : [];
   const list = rows.length
-    ? `<ul class="cap-list" data-contracts-list>${rows.map(state.mode === "award" ? renderAwardRow : renderOpenRow).join("")}</ul>`
+    ? `<ul class="cap-list" data-contracts-list>${rows.map((row) => (state.mode === "award" ? renderAwardRow(row) : renderOpenRow(row, opts.now || null))).join("")}</ul>`
     : renderEmptyState(state, browseResult, options, chips);
   const deck = state.mode === "award"
     ? "Registered contracts, including small purchases and PASSPort-only registrations."

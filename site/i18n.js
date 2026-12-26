@@ -1243,6 +1243,11 @@ const STRINGS = {
     now_date_source_field: "Source field: {field}",
     now_event_meeting: "Meeting",
     now_open_details: "Open details",
+    record_card_today: "Today",
+    record_card_tomorrow: "Tomorrow",
+    record_card_day_left: "1 day left",
+    record_card_days_left: "{n} days left",
+    record_card_in_days: "In {n} days",
     now_empty_act: "No dated action windows are open in this range.",
     now_empty_events: "No upcoming events are published in this range.",
     // An `act_by` badge names the kind of window; the control beside it names the

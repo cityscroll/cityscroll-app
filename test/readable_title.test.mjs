@@ -50,7 +50,7 @@ test("every capitalised rule notice in the published rules snapshot reads as a h
 
 test("the server-rendered rules list prints the readable heading and keeps the apostrophe", () => {
   const html = renderBrowseView(buildBrowseView("rules", dataset));
-  const headings = [...html.matchAll(/<h3 data-source-title="([^"]*)">/g)].map((match) => match[1]);
+  const headings = [...html.matchAll(/<h3[^>]*data-source-title="([^"]*)">/g)].map((match) => match[1]);
   assert.ok(headings.length >= 10, `${headings.length} rule headings rendered`);
   assert.ok(headings.every((heading) => !/\u001a/.test(heading)), "no control character reaches a heading");
   assert.ok(headings.some((heading) => heading.includes("Mayor’s Office")), "the Mayor's Office notice reads with its apostrophe");

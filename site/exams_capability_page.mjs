@@ -10,6 +10,7 @@
 import { examsBrowseProvider, executeExamsBrowse, EXAMS_BROWSE_CAPABILITY_REFERENCE, EXAMS_BROWSE_ELIGIBILITY, EXAMS_BROWSE_LIMITS, EXAMS_BROWSE_STATUS_FILTERS } from "../capabilities/exams.mjs";
 import { serializeCapabilityXml } from "../capabilities/semantic_view_projection.mjs";
 import { renderCapabilityPageShell } from "./capability_ui_shell.mjs";
+import { recordCardData, recordCardDeadline, renderRecordCardHTML } from "./record_card.mjs";
 
 export const EXAMS_PAGE_SCHEMA = "cityscroll.exams_capability_page.v1";
 export const EXAMS_PAGE_ROUTE = "/browse/exams/";
@@ -120,16 +121,43 @@ export async function loadExamsPage(state, { readAsset, clock } = {}) {
 
 const STATUS_TONE = Object.freeze({ open: " cap-signal-success", canceled: " cap-signal-danger", postponed: " cap-signal-caution" });
 
-function renderRow(row) {
-  const meta = [`Exam ${esc(row.id)}`, esc(row.eligibility_label)].join(" · ");
-  const lines = [
-    row.application_window ? `<p class="cap-row-meta">Applications ${esc(row.application_window)}</p>` : "",
-    row.pay_line ? `<p class="cap-row-meta">${esc(row.pay_line)}</p>` : "",
-  ].join("");
-  const action = row.status === "open" && row.application_url
-    ? `<a class="cap-row-link" href="${esc(row.application_url)}">Apply on the official site</a>`
-    : (row.notice_url ? `<a class="cap-row-link" href="${esc(row.notice_url)}">Notice of Examination</a>` : "");
-  return `<li class="cap-row career-card" data-id="${esc(row.id)}" data-status="${esc(row.status)}"><div class="cap-row-main"><h2 class="cap-row-title"><a href="${esc(row.exam_href)}">${esc(row.display_title)}</a></h2><p class="cap-row-meta">${meta}</p>${lines}</div><div class="cap-row-aside"><span class="cap-signal${STATUS_TONE[row.status] || ""}">${esc(row.status_label)}</span>${action}</div></li>`;
+const EXAM_STATUS_NOTE = Object.freeze({ canceled: "Canceled", postponed: "Postponed", unscheduled: "Dates not published" });
+
+/** One exam as the shared record card's data: salary, fee and who can apply are its facts. */
+export function examRecordCard(row, { now = null } = {}) {
+  const deadline = row.status === "open"
+    ? recordCardDeadline(row.application_end, { now, label: "Apply by", mode: "left" })
+    : row.status === "upcoming"
+      ? recordCardDeadline(row.application_start, { now, label: "Opens", mode: "in" })
+      : row.status === "closed"
+        ? recordCardDeadline(row.application_end, { now, label: "Closed", mode: "none" })
+        : null;
+  const apply = row.status === "open" && row.application_url
+    ? { label: "Apply on the official site", href: row.application_url, external: true }
+    : null;
+  const notice = row.notice_url ? { label: "Notice of Examination", href: row.notice_url, external: true } : null;
+  return recordCardData({
+    id: row.id,
+    kind: "exam",
+    kindLabel: "Exam",
+    agency: "DCAS",
+    deadline,
+    title: row.display_title,
+    href: row.exam_href,
+    facts: [row.salary?.label, row.fee?.label, row.eligibility_label],
+    gaps: [EXAM_STATUS_NOTE[row.status]],
+    primary: apply || notice,
+    secondary: apply ? notice : null,
+  });
+}
+
+function renderRow(row, now) {
+  return renderRecordCardHTML(examRecordCard(row, { now }), {
+    esc,
+    heading: "h2", headingClassName: "cap-row-title",
+    className: `cap-row career-card${STATUS_TONE[row.status] ? ` record-card-status-${row.status}` : ""}`,
+    attributes: ` data-id="${esc(row.id)}" data-status="${esc(row.status)}"`,
+  });
 }
 
 function renderStatusBar(state, result) {
@@ -216,7 +244,7 @@ export function renderExamsCapabilityPage(result, opts = {}) {
   const href = examsHref(state);
   const xmlHref = `${href}${href.includes("?") ? "&" : "?"}format=xml`;
   const unavailable = result.availability === "unavailable";
-  const body = `<link rel="stylesheet" href="${esc(`${opts.assetPrefix || "/"}contracts-capability.css`)}"><header class="cap-header"><div><h1>Exams</h1><p class="cap-subtitle">Civil-service exams from DCAS, soonest deadline first.</p></div></header><div id="career-guide" data-exams-region data-browse-surface="exams">${unavailable ? "" : `${renderStatusBar(state, result)}${renderFilterForm(state, result)}${renderChips(state, result)}${renderCount(result)}`}<div id="career-results">${rows.length ? `<ul class="cap-list" data-exams-list>${rows.map(renderRow).join("")}</ul>` : renderEmpty(state, result)}</div>${renderPagination(state, result)}${unavailable ? "" : renderSourceCheck(result)}</div>`;
+  const body = `<link rel="stylesheet" href="${esc(`${opts.assetPrefix || "/"}contracts-capability.css`)}"><header class="cap-header"><div><h1>Exams</h1><p class="cap-subtitle">Civil-service exams from DCAS, soonest deadline first.</p></div></header><div id="career-guide" data-exams-region data-browse-surface="exams">${unavailable ? "" : `${renderStatusBar(state, result)}${renderFilterForm(state, result)}${renderChips(state, result)}${renderCount(result)}`}<div id="career-results">${rows.length ? `<ul class="cap-list" data-exams-list>${rows.map((row) => renderRow(row, opts.now || result.freshness?.as_of || null)).join("")}</ul>` : renderEmpty(state, result)}</div>${renderPagination(state, result)}${unavailable ? "" : renderSourceCheck(result)}</div>`;
   return renderCapabilityPageShell({
     route: EXAMS_PAGE_ROUTE,
     title: "Exams",

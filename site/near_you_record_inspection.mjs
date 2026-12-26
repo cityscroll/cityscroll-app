@@ -570,16 +570,32 @@ export function renderNearYouRecordInspectButton(facts, options = {}) {
     ` aria-label="${esc(label)}">${inner}</button>`;
 }
 
-export function renderNearYouRecordFullRecordLink(facts, options = {}) {
-  if (!facts) return "";
+/**
+ * The full-record control as parts (label, href, class, attributes, trailing
+ * markup), so the shared record card can draw it as its primary action.
+ */
+export function nearYouRecordFullRecordAction(facts, options = {}) {
+  if (!facts) return null;
   const esc = escapeFor(options);
   const openPresentation = affordanceHandoffPresentation({ href: facts.href, escape: esc });
   const actionOpen = facts.timing?.action_open === true;
-  return `<a class="${NEAR_YOU_RECORD_FULL_RECORD_CLASS}" href="${esc(facts.href)}"` +
-    ` data-browse-return-uid="${esc(facts.uid)}"` +
-    ` data-action-open="${actionOpen ? "true" : "false"}"` +
-    `${openPresentation.attributes}>${esc(recordActionLabel(facts, openPresentation))}` +
-    `${openPresentation.glyph}${openPresentation.announcement}</a>`;
+  return {
+    label: recordActionLabel(facts, openPresentation),
+    href: facts.href,
+    className: NEAR_YOU_RECORD_FULL_RECORD_CLASS,
+    attributes: ` data-browse-return-uid="${esc(facts.uid)}"` +
+      ` data-action-open="${actionOpen ? "true" : "false"}"` +
+      `${openPresentation.attributes}`,
+    html: `${openPresentation.glyph}${openPresentation.announcement}`,
+    external: openPresentation.role === AFFORDANCE_ACTION_ROLES.handoff,
+  };
+}
+
+export function renderNearYouRecordFullRecordLink(facts, options = {}) {
+  const action = nearYouRecordFullRecordAction(facts, options);
+  if (!action) return "";
+  const esc = escapeFor(options);
+  return `<a class="${action.className}" href="${esc(action.href)}"${action.attributes}>${esc(action.label)}${action.html}</a>`;
 }
 
 function definitionRow(term, value, esc) {

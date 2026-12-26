@@ -189,9 +189,12 @@ export function renderNowInspectionOverviewHTML(itemOrProjection, options = {}) 
   const rows = [
     definitionRow("Agency", projection.agency, esc),
     definitionRow("Summary", projection.summary, esc),
-    definitionRow("Notice", projection.identity?.request_id, esc),
-    definitionRow("PIN", projection.identity?.pin, esc),
-    definitionRow("Exam", projection.identity?.exam_number, esc),
+    // Reference numbers stay on the record page; a card asks for them to be left out.
+    ...(options.withIdentity === false ? [] : [
+      definitionRow("Notice", projection.identity?.request_id, esc),
+      definitionRow("PIN", projection.identity?.pin, esc),
+      definitionRow("Exam", projection.identity?.exam_number, esc),
+    ]),
   ].filter(Boolean);
   if (!rows.length) return "";
   return `<dl class="${NOW_CARD_OVERVIEW_CLASS}" data-now-overview="1">${rows.join("")}</dl>`;
@@ -207,7 +210,7 @@ export function renderNowInspectionDetailHTML(itemOrProjection, options = {}) {
     : projectNowInspection(itemOrProjection);
   if (!projection) return "";
   const esc = typeof options.esc === "function" ? options.esc : defaultEscape;
-  const overview = renderNowInspectionOverviewHTML(projection, { esc });
+  const overview = renderNowInspectionOverviewHTML(projection, { esc, withIdentity: options.withIdentity });
   const status = options.detailStatus
     ? `<p class="now-card-detail-status" role="status">${esc(options.detailStatus)}</p>`
     : "";
@@ -234,11 +237,11 @@ export function renderNowCardTitleClusterHTML(itemOrProjection, options = {}) {
   const esc = typeof options.esc === "function" ? options.esc : defaultEscape;
   const title = esc(projection.title);
   const inspectLabel = `Inspect: ${projection.title}`;
-  return `<h3 class="now-card-title">` +
-    `<a class="${NOW_CARD_TITLE_LINK_CLASS}" href="${esc(projection.route)}" lang="en" dir="ltr">${title}</a>` +
+  const cluster = `<a class="${NOW_CARD_TITLE_LINK_CLASS}" href="${esc(projection.route)}" lang="en" dir="ltr">${title}</a>` +
     `<button type="button" class="${NOW_CARD_INSPECT_CLASS}" ${NOW_CARD_INSPECT_ATTRIBUTE}="${esc(projection.id)}"` +
-    ` aria-expanded="false" aria-label="${esc(inspectLabel)}" lang="en" dir="ltr">${title}</button>` +
-    `</h3>`;
+    ` aria-expanded="false" aria-label="${esc(inspectLabel)}" lang="en" dir="ltr">${title}</button>`;
+  // `inner` hands the link and control to a caller that owns the heading (the shared record card).
+  return options.inner ? cluster : `<h3 class="now-card-title">${cluster}</h3>`;
 }
 
 /**
