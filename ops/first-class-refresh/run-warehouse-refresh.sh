@@ -7,6 +7,9 @@
 # README.md in this directory before installing it.
 set -euo pipefail
 
+# This host acquires production inputs outside the CI runner.
+export CITYSCROLL_PIN_MODE="${CITYSCROLL_PIN_MODE:-live}"
+
 DRY_RUN=0
 IN_WORKTREE=0
 PUBLISH_ONLY=0

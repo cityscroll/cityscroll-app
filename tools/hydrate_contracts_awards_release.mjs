@@ -93,7 +93,9 @@ async function fetchBytes(fetchImpl, url) {
 
 function writeBytes(root, relativePath, bytes) {
   const dest = join(root, relativePath);
+  // determinism-lint: allow write only the disposable hydration tree, never a check-mode destination
   mkdirSync(dirname(dest), { recursive: true });
+  // determinism-lint: allow write only the disposable hydration tree, never a check-mode destination
   writeFileSync(dest, bytes);
 }
 
@@ -210,7 +212,9 @@ export async function hydrateContractsAwardsRelease({
     if (overlaySiteDir) {
       const overlayDest = contractsAwardsOverlayPath(resolve(root, overlaySiteDir), file.path);
       if (!existsSync(overlayDest) || readFileSync(overlayDest).length !== file.bytes.length || sha256(readFileSync(overlayDest)) !== file.sha256) {
+        // determinism-lint: allow write explicit disposable browser overlay only
         mkdirSync(dirname(overlayDest), { recursive: true });
+        // determinism-lint: allow write explicit disposable browser overlay only
         writeFileSync(overlayDest, file.bytes);
       }
     }
@@ -233,7 +237,9 @@ export async function hydrateContractsAwardsRelease({
     datasets: [...byDataset.values()],
   };
   const receiptPath = join(root, receiptOut);
+  // determinism-lint: allow write explicit hydration receipt, outside read-only validation
   mkdirSync(dirname(receiptPath), { recursive: true });
+  // determinism-lint: allow write explicit hydration receipt, outside read-only validation
   writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`);
   return receipt;
 }

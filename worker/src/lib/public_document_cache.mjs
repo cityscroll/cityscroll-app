@@ -1,9 +1,17 @@
+const attribution = new Set([
+  "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content",
+  "utm_id", "gclid", "fbclid",
+]);
+
 // Keep every application parameter, including order and duplicate values.
 // Remove only attribution fields, before rendering as well as keying links.
 export function publicDocumentUrl(request) {
   const url = new URL(request.url);
-  const kept = url.search.slice(1).split("&").filter((pair) =>
-    !/^(?:utm_(?:source|medium|campaign|term|content|id)|gclid|fbclid)(?:=|$)/i.test(pair));
+  const kept = url.search.slice(1).split("&").filter((pair) => {
+    const equals = pair.indexOf("=");
+    const name = equals === -1 ? pair : pair.slice(0, equals);
+    return !attribution.has(name.toLowerCase());
+  });
   url.search = kept.join("&");
   return url;
 }

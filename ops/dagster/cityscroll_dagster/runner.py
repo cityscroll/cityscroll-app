@@ -98,6 +98,9 @@ def build_refresh_env(extra: Mapping[str, str] | None = None) -> dict[str, str]:
     if "--max-old-space-size" not in node_opts:
         heap = env.get("CITYSCROLL_REFRESH_MAX_OLD_SPACE_MB", str(DEFAULT_NODE_HEAP_MB))
         env["NODE_OPTIONS"] = f"{node_opts} --max-old-space-size={heap}".strip()
+    # Scheduled warehouse acquisition must work on a clean host. Local
+    # rehearsals can explicitly supply offline mode in the refresh environment.
+    env.setdefault("CITYSCROLL_PIN_MODE", "live")
     env.setdefault("CITYSCROLL_VERIFY_TEST_CONCURRENCY", "2")
     if env.get("CITYSCROLL_R2_PUBLISH_BUCKET"):
         env.setdefault("CITYSCROLL_R2_PRODUCTION_WRITER", "dagster-warehouse-refresh")

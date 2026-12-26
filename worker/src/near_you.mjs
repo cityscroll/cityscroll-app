@@ -253,12 +253,10 @@ export async function handleNearYou(request, env = {}, ctx = {}) {
   const requestedLoaded = routeReadModel.sections?.primary?.state !== "unavailable";
   const partial = routeReadModel.partial === true;
   if (requestedLoaded && scope.place.neighborhood && !scope.place.geographies?.length) {
-    const layers = new Map();
-    for (const definition of Object.values(routeReadModel.activity?.geography_items?.definitions || {})) {
-      if (!layers.has(definition.type)) layers.set(definition.type, {type:definition.type, features:[]});
-      layers.get(definition.type).features.push(definition);
-    }
-    const entry = resolveGeographyEntryFromPlaceLabel(scope.place.neighborhood, {layerData:[...layers.values()]});
+    const definitions = Object.values(routeReadModel.activity?.geography_items?.definitions || {});
+    const layers = Map.groupBy(definitions, (definition) => definition.type);
+    const layerData = Array.from(layers, ([type, features]) => ({ type, features }));
+    const entry = resolveGeographyEntryFromPlaceLabel(scope.place.neighborhood, { layerData });
     if (entry.ok && entry.selection) {
       const target = geographyNavigationUrlWithFilters({
         ...entry.selection, surface:"map", drawer:"open", lens:scope.facets.domains[0],

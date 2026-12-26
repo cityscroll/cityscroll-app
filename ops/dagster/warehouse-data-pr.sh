@@ -14,6 +14,9 @@
 # acquisition resets the worktree, and the record with it.
 set -euo pipefail
 
+# This host acquires production inputs outside the CI runner.
+export CITYSCROLL_PIN_MODE="${CITYSCROLL_PIN_MODE:-live}"
+
 date_id="${1:?scheduled date is required}"
 worktree="${2:?dedicated worktree is required}"
 source_checkout="$PWD"

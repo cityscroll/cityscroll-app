@@ -320,7 +320,7 @@ test("a fresh checkout replays verified pins offline and refuses a cold or poiso
     const pinPath = writePin(root, pinFor(bytes));
     const cacheDir = join(root, "cache");
     let calls = 0;
-    const opts = { root, cacheDir, pinPath, disposableTree: true, fetchImpl: async () => {
+    const opts = { root, cacheDir, pinPath, mode: "offline", disposableTree: true, fetchImpl: async () => {
       calls++;
       return new Response(bytes, { headers: r2Headers("ignored") });
     } };
@@ -384,4 +384,23 @@ test("every offline CI job restores the shared pin cache once before hydration",
     }
   }
   assert.ok(checked >= 12, `expected offline hydrating jobs, saw ${checked}`);
+});
+
+test("scheduled warehouse jobs acquire live pins outside GitHub Actions", () => {
+  const runner = spawnSync("python3", ["-c", [
+    "import os, sys",
+    "sys.path.insert(0, 'ops/dagster/cityscroll_dagster')",
+    "from runner import build_refresh_env",
+    "os.environ.pop('CITYSCROLL_REFRESH_ENV_FILE', None)",
+    "os.environ.pop('CITYSCROLL_PIN_MODE', None)",
+    "assert build_refresh_env()['CITYSCROLL_PIN_MODE'] == 'live'",
+    "os.environ['CITYSCROLL_PIN_MODE'] = 'offline'",
+    "assert build_refresh_env()['CITYSCROLL_PIN_MODE'] == 'offline'",
+  ].join("\n")], { cwd: REPO, encoding: "utf8" });
+  assert.equal(runner.status, 0, runner.stderr);
+  for (const script of ["ops/dagster/warehouse-data-pr.sh", "ops/first-class-refresh/run-warehouse-refresh.sh"]) {
+    const text = readFileSync(join(REPO, script), "utf8");
+    const mode = text.indexOf('export CITYSCROLL_PIN_MODE="${CITYSCROLL_PIN_MODE:-live}"');
+    assert.ok(mode >= 0 && mode < text.indexOf("tools/hydrate_"), script);
+  }
 });

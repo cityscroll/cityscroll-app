@@ -35,12 +35,17 @@ export async function pinnedObject(file, load, { mode = pinMode(), cacheDir = pi
   if (mode !== "seed") throw new Error(`Missing or corrupt offline pin ${file.sha256}. Run make seed-pins once with network access.`);
   const result = await load();
   if (!matches(result.bytes, file)) throw new Error("Refusing to cache mismatched release bytes");
+  // determinism-lint: allow write only explicit seed mode may populate the cache
   mkdirSync(cacheDir, { recursive: true, mode: 0o700 });
+  // determinism-lint: allow random temporary seed file name only, never part of cached bytes or receipts
   const temp = join(cacheDir, randomUUID());
   try {
+    // determinism-lint: allow write exclusive temporary file in seed mode only
     writeFileSync(temp, result.bytes, { flag: "wx", mode: 0o600 });
+    // determinism-lint: allow write atomic publication after digest verification in seed mode only
     renameSync(temp, dest);
   } finally {
+    // determinism-lint: allow write cleanup of this seed operation only
     rmSync(temp, { force: true });
   }
   return result;
