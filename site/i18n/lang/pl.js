@@ -1079,7 +1079,7 @@
     connected_records_heading: "Powiązane dokumenty",
     agency_summary_heading: "Dokumenty w skrócie",
     agency_summary_buying_now: "Bieżące zakupy",
-    agency_summary_contracts: "Umowy",
+    agency_summary_contracts: "Kontrakty",
     agency_summary_board_requests: "O co prosiły rady",
     agency_summary_rules: "Przepisy i obowiązki",
     agency_summary_hearings: "Wysłuchania",

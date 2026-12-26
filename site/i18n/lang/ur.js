@@ -1073,7 +1073,7 @@
     connected_records_heading: "متعلقہ ریکارڈ",
     agency_summary_heading: "ریکارڈ ایک نظر میں",
     agency_summary_buying_now: "ابھی خریداری",
-    agency_summary_contracts: "معاہدے",
+    agency_summary_contracts: "ٹھیکے",
     agency_summary_board_requests: "بورڈز نے کیا مانگا",
     agency_summary_rules: "قواعد اور ذمہ داریاں",
     agency_summary_hearings: "سماعتیں",
