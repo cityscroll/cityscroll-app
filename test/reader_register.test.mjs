@@ -43,23 +43,42 @@ test("the preflight and the CI static-standards family both run the lint", () =>
   );
 });
 
+// A listed string that still awaits its editorial pass. The real list is empty,
+// so the tests supply one.
+const LISTED = `strings["listed_copy_key"] = "Your answer joins an aggregate count."
+module.KNOWN_DEVELOPER_REGISTER_KEYS = {"listed_copy_key"}`;
+
+test("the known-string list is empty", () => {
+  const source = readFileSync(SCRIPT, "utf8");
+  assert.match(source, /^KNOWN_DEVELOPER_REGISTER_KEYS: set\[str\] = set\(\)$/m);
+});
+
+test("a listed string passes while it still trips a pattern", () => {
+  const result = runLint(LISTED);
+  assert.equal(result.status, 0, result.output);
+  assert.match(result.output, /1 known developer-register strings await an editorial pass/);
+});
+
 test("a new developer-register string fails even while known strings remain", () => {
-  const result = runLint(`strings["new_copy_key"] = "These two records are joined on a shared key."`);
+  const result = runLint(`${LISTED}
+strings["new_copy_key"] = "These two records are joined on a shared key."`);
   assert.equal(result.status, 1);
   assert.match(result.output, /FAIL: new_copy_key uses developer-register join mechanics/);
-  assert.doesNotMatch(result.output, /guide_text_/);
+  assert.doesNotMatch(result.output, /listed_copy_key/);
 });
 
 test("the known-string list can only shrink", () => {
-  const rewritten = runLint(`strings["outcome_prompt_self_report"] = "Share what happened if you choose."`);
+  const rewritten = runLint(`${LISTED}
+strings["listed_copy_key"] = "Your answer is added to an aggregate count."`);
   assert.equal(rewritten.status, 1);
   assert.match(
     rewritten.output,
-    /FAIL: outcome_prompt_self_report no longer trips this lint; remove it from KNOWN_DEVELOPER_REGISTER_KEYS/,
+    /FAIL: listed_copy_key no longer trips this lint; remove it from KNOWN_DEVELOPER_REGISTER_KEYS/,
   );
-  const removed = runLint(`del strings["outcome_prompt_self_report"]`);
+  const removed = runLint(`${LISTED}
+del strings["listed_copy_key"]`);
   assert.equal(removed.status, 1);
-  assert.match(removed.output, /FAIL: outcome_prompt_self_report no longer trips this lint/);
+  assert.match(removed.output, /FAIL: listed_copy_key no longer trips this lint/);
 });
 
 test("a public action that says join is not developer register", () => {

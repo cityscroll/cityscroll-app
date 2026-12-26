@@ -103,7 +103,7 @@ four different ways a source can be working perfectly and still not answer your 
 | The case | What it means for what you see |
 | --- | --- |
 | The source is complete but narrow | The City Record covers what the city publishes in The City Record. Things the city does elsewhere are not in it |
-| The source is read but not joined | The record is here and the record that would connect it to what you are reading is not, so the connection is absent although both ends exist |
+| The source is read but not connected | The record is here and the record that would connect it to what you are reading is not, so the connection is absent although both ends exist |
 | The source is closed | The publisher has stopped adding to it. It stays because it is the record of its period |
 | The source is paused | It is not currently being read. It stays listed rather than quietly disappearing, so a stopped feed cannot be mistaken for a subject with nothing in it |
 
@@ -116,7 +116,7 @@ blank. It is not a zero and not a “no”.
 - **Anything the city has not published.** Where a decision was made and no public record of it was
   released, you will not find it here. That absence tells you about publication and nothing about
   the decision.
-- **Anything published in a form that cannot be joined.** A document released only as a scan, or with
+- **Anything published in a form that cannot be matched to other records.** A document released only as a scan, or with
   no identifier tying it to anything else, may be published and still unreachable from a record you
   are reading.
 - **Anything private.** Records about identifiable individuals, such as exam scores or applicant

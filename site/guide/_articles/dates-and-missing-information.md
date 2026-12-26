@@ -45,11 +45,11 @@ does not answer it.
 An empty field is not one thing, and the difference between these is the difference between an
 absence of publication and an absence of an event.
 
-- **Not yet shown here** — the city publishes this, and CityScroll has not joined it. The gap is
+- **Not yet shown here** — the city publishes this, and CityScroll has not connected it. The gap is
   here, not in the city's publishing.
-- **The city does not publish this** — no public, joinable release of the field is known. Where there
+- **The city does not publish this** — no public release of the field that can be matched to other records is known. Where there
   is an obvious place it would appear if it were released, the record names it.
-- **Not yet joined** — the record exists and the connecting record does not, so the two cannot be put
+- **Not yet connected** — the record exists and the connecting record does not, so the two cannot be put
   together with confidence.
 - **Unknown** — the source itself carries no value.
 
@@ -78,6 +78,6 @@ the estimate rather than sitting beside it.
 ## No published outcome is not a decision
 
 Many proceedings publish their result long after the event, in a different record, sometimes in a
-form that cannot be joined to the one you are reading. A hearing with no published outcome is not a
+form that cannot be matched to the one you are reading. A hearing with no published outcome is not a
 hearing where nothing was decided. When you need the result, the official source on the record is
 where to go and ask.
