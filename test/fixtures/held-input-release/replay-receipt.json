@@ -33,6 +33,13 @@
         "bytes": 1142
       }
     },
+    "recorded_generations": {
+      "site/data/community_board_land_positions.json": {
+        "path": "test/fixtures/held-input-release/community_board_land_positions.recorded.json",
+        "sha256": "fc62b2cb2b613e74f7c3eeac1803a0b0f29e299e6853164611bdd6eb154ade26",
+        "bytes": 90944
+      }
+    },
     "committed_inputs": {
       "site/data/money_default_open.json": {
         "sha256": "b090a0ec9e91101ed105db98085823ae5c7daf0bb00ee9d0da164eb4d33af968",
@@ -57,11 +64,15 @@
       "site/data/non_council_outcome_sources/community_board_committees.json": {
         "sha256": "a78369bf0e2c637a63586ad26a4002a763bc40ffcdfad74553beb16d5f9d94ba",
         "bytes": 1142
+      },
+      "site/data/community_board_land_positions.json": {
+        "sha256": "d3a814c0ed5b05bee742708115404412f8678c7c29d80a09696c7cfb7ba4ad09",
+        "bytes": 100470
       }
     },
     "release_pins": {
       "ops/first-class-refresh/lookup-tail-release-pin.json": {
-        "sha256": "aea330bad5622d50f89d64f5c3f63d6323bef50dcdcc0ba8ee6ccc94f6b607d1",
+        "sha256": "3938a6737000c87bcf2f541f76561d6ff4b3e830ca8f60f897e78fbeb557d2ed",
         "bytes": 26633
       },
       "ops/first-class-refresh/meetings-release-pin.json": {
@@ -76,6 +87,7 @@
     "pinned_releases": {
       "agency-constellation-lookup": "20261225T125312Z-1b4ec7e6b029",
       "agency-entity-publication": "20261225T131950Z-d684033e3133",
+      "community-board-activity-lookup": "20261217T005303Z-8f6471e2a49e",
       "community-board-constellation-lookup": "20261213T151929Z-f4f02238e26f",
       "district-activity": "20261217T010138Z-17b10a9af69c",
       "entity-intelligence-lookup": "objects-b1e34e0183a1",
@@ -111,7 +123,16 @@
       "with_an_installed_schedule": 11,
       "without_one": []
     },
-    "pull_request_checks_failing_before_any_acquisition": [],
+    "installed_publishers": {
+      "releases_built_from_a_tracked_file": 16,
+      "with_an_installed_publisher": 15,
+      "without_one": [
+        "legislative-matter-lookup"
+      ]
+    },
+    "pull_request_checks_failing_before_any_acquisition": [
+      "test/near_you_board_activity_evidence.test.mjs"
+    ],
     "rebuilt_from_committed_inputs": {
       "releases": {
         "agency-constellation-lookup": {
@@ -122,6 +143,11 @@
           "pinned_release": "20261225T131950Z-d684033e3133",
           "rebuilt_sha256": "9dc15a74c5e776ecf2c129006e85f14024f6d8aa17166d2546aed0736fb92145",
           "pin_names_rebuilt_bytes": true
+        },
+        "community-board-activity-lookup": {
+          "pinned_release": "20261217T005303Z-8f6471e2a49e",
+          "rebuilt_sha256": "8bbcdcf082def1b063a6ffbc00731266a94a745a3fc0425af6714d30251b9200",
+          "pin_names_rebuilt_bytes": false
         },
         "community-board-constellation-lookup": {
           "pinned_release": "20261213T151929Z-f4f02238e26f",
@@ -166,7 +192,8 @@
         "failing_with_the_old_pins": [
           "tools/build_agency_constellation_documents.mjs --check",
           "tools/build_agency_entity_publication.mjs --check",
-          "tools/build_keyword_search_index.mjs --check"
+          "tools/build_keyword_search_index.mjs --check",
+          "test/near_you_board_activity_evidence.test.mjs"
         ],
         "failing_with_the_pins_the_owner_commands_advanced": []
       },
@@ -184,6 +211,12 @@
         },
         "owner_commands": {
           "uploads_requested": [
+            {
+              "dataset_id": "community-board-activity-lookup",
+              "files": 1,
+              "expected_previous_release": "20261217T005303Z-8f6471e2a49e",
+              "observed_at": "2026-12-23T00:00:00.000Z"
+            },
             {
               "dataset_id": "community-board-constellation-lookup",
               "files": 1,
@@ -247,6 +280,21 @@
         }
       }
     },
+    "board_activity_lookup": {
+      "pinned": {
+        "sha256": "b25d2a302a1d4e70591be377e383e2f03c06ad59101ef88b00a0561c03fad3bb",
+        "bytes": 731995,
+        "boards": 59,
+        "actions": 5024
+      },
+      "rebuilt_from_committed_inputs": {
+        "sha256": "8bbcdcf082def1b063a6ffbc00731266a94a745a3fc0425af6714d30251b9200",
+        "bytes": 733307,
+        "boards": 59,
+        "actions": 5080
+      },
+      "boards_with_a_different_count": 30
+    },
     "acquisitions": {
       "contracts-open": {
         "delivers": [
@@ -288,7 +336,8 @@
           "failing_with_the_old_pins": [
             "tools/build_agency_constellation_documents.mjs --check",
             "tools/build_agency_entity_publication.mjs --check",
-            "tools/build_keyword_search_index.mjs --check"
+            "tools/build_keyword_search_index.mjs --check",
+            "test/near_you_board_activity_evidence.test.mjs"
           ],
           "failing_with_the_pins_the_owner_commands_advanced": []
         },
@@ -309,6 +358,12 @@
           },
           "owner_commands": {
             "uploads_requested": [
+              {
+                "dataset_id": "community-board-activity-lookup",
+                "files": 1,
+                "expected_previous_release": "20261217T005303Z-8f6471e2a49e",
+                "observed_at": "2026-12-23T00:00:00.000Z"
+              },
               {
                 "dataset_id": "community-board-constellation-lookup",
                 "files": 1,
@@ -425,7 +480,8 @@
             "tools/build_keyword_search_index.mjs --check",
             "test/process_conformance.test.mjs",
             "test/map_exploration.test.mjs",
-            "test/cross_domain_object_links.test.mjs"
+            "test/cross_domain_object_links.test.mjs",
+            "test/near_you_board_activity_evidence.test.mjs"
           ],
           "failing_with_the_pins_the_owner_commands_advanced": []
         },
@@ -447,6 +503,12 @@
           },
           "owner_commands": {
             "uploads_requested": [
+              {
+                "dataset_id": "community-board-activity-lookup",
+                "files": 1,
+                "expected_previous_release": "20261217T005303Z-8f6471e2a49e",
+                "observed_at": "2026-12-23T00:00:00.000Z"
+              },
               {
                 "dataset_id": "community-board-constellation-lookup",
                 "files": 1,
@@ -560,7 +622,8 @@
           "failing_with_the_old_pins": [
             "tools/build_agency_constellation_documents.mjs --check",
             "tools/build_agency_entity_publication.mjs --check",
-            "tools/build_keyword_search_index.mjs --check"
+            "tools/build_keyword_search_index.mjs --check",
+            "test/near_you_board_activity_evidence.test.mjs"
           ],
           "failing_with_the_pins_the_owner_commands_advanced": []
         },
@@ -581,6 +644,12 @@
           },
           "owner_commands": {
             "uploads_requested": [
+              {
+                "dataset_id": "community-board-activity-lookup",
+                "files": 1,
+                "expected_previous_release": "20261217T005303Z-8f6471e2a49e",
+                "observed_at": "2026-12-23T00:00:00.000Z"
+              },
               {
                 "dataset_id": "community-board-constellation-lookup",
                 "files": 1,
@@ -699,7 +768,8 @@
           "failing_with_the_old_pins": [
             "tools/build_agency_constellation_documents.mjs --check",
             "tools/build_agency_entity_publication.mjs --check",
-            "tools/build_keyword_search_index.mjs --check"
+            "tools/build_keyword_search_index.mjs --check",
+            "test/near_you_board_activity_evidence.test.mjs"
           ],
           "failing_with_the_pins_the_owner_commands_advanced": []
         },
@@ -721,6 +791,12 @@
           },
           "owner_commands": {
             "uploads_requested": [
+              {
+                "dataset_id": "community-board-activity-lookup",
+                "files": 1,
+                "expected_previous_release": "20261217T005303Z-8f6471e2a49e",
+                "observed_at": "2026-12-23T00:00:00.000Z"
+              },
               {
                 "dataset_id": "community-board-constellation-lookup",
                 "files": 1,
@@ -839,7 +915,8 @@
           "failing_with_the_old_pins": [
             "tools/build_agency_constellation_documents.mjs --check",
             "tools/build_agency_entity_publication.mjs --check",
-            "tools/build_keyword_search_index.mjs --check"
+            "tools/build_keyword_search_index.mjs --check",
+            "test/near_you_board_activity_evidence.test.mjs"
           ],
           "failing_with_the_pins_the_owner_commands_advanced": []
         },
@@ -860,6 +937,145 @@
           },
           "owner_commands": {
             "uploads_requested": [
+              {
+                "dataset_id": "community-board-activity-lookup",
+                "files": 1,
+                "expected_previous_release": "20261217T005303Z-8f6471e2a49e",
+                "observed_at": "2026-12-23T00:00:00.000Z"
+              },
+              {
+                "dataset_id": "community-board-constellation-lookup",
+                "files": 1,
+                "expected_previous_release": "20261213T151929Z-f4f02238e26f",
+                "observed_at": "2026-12-16"
+              },
+              {
+                "dataset_id": "district-activity",
+                "files": 1,
+                "expected_previous_release": "20261217T010138Z-17b10a9af69c",
+                "observed_at": "2026-12-16T21:22:06.498Z"
+              },
+              {
+                "dataset_id": "entity-intelligence-lookup",
+                "files": 1,
+                "expected_previous_release": "objects-b1e34e0183a1"
+              },
+              {
+                "dataset_id": "entity-intelligence-shards-passport-graph",
+                "files": 1,
+                "expected_previous_release": "20261213T151951Z-f43356367430",
+                "observed_at": "2026-12-19T11:59:45.428Z"
+              },
+              {
+                "dataset_id": "notice-context-lookup",
+                "files": 1,
+                "expected_previous_release": "20261213T152028Z-4a40b1883486",
+                "observed_at": "2026-12-25T09:32:10.729Z"
+              },
+              {
+                "dataset_id": "process-conformance-lookup",
+                "files": 1,
+                "expected_previous_release": "20261219T133045Z-a7e47efad993"
+              },
+              {
+                "dataset_id": "agency-constellation-lookup",
+                "files": 1,
+                "expected_previous_release": "20261225T125312Z-1b4ec7e6b029"
+              },
+              {
+                "dataset_id": "shared-meeting-read-model",
+                "files": 3,
+                "expected_previous_release": "20261211T153346Z-3fa3b2cb177e",
+                "observed_at": "2026-12-10T22:52:06.314Z"
+              }
+            ],
+            "held_release_step": "proposed",
+            "unpinned_inputs_of_derived_lookups": {
+              "before_the_held_release_step": [
+                "agency-constellation-lookup: site/data/entity_intelligence_lookup.json",
+                "agency-constellation-lookup: site/data/entity_intelligence_shards/passport_graph.json"
+              ],
+              "after_it": []
+            },
+            "retained_pin_step": "proposed",
+            "gaps": []
+          },
+          "after_the_owner_commands": {
+            "releases_not_pinned_at_rebuilt_bytes": [],
+            "commit": "allowed"
+          }
+        }
+      }
+    },
+    "rebuilt_inputs": {
+      "community-board-land-positions": {
+        "path": "site/data/community_board_land_positions.json",
+        "generation": {
+          "committed": {
+            "generated_at": "2026-12-23T00:00:00.000Z",
+            "recorded_positions": 67
+          },
+          "recorded": {
+            "generated_at": "2026-12-16T16:00:00.000Z",
+            "recorded_positions": 64
+          }
+        },
+        "releases_rebuilt_from_the_recorded_generation": {
+          "agency-constellation-lookup": {
+            "pinned_release": "20261225T125312Z-1b4ec7e6b029",
+            "pin_names_rebuilt_bytes": false
+          },
+          "agency-entity-publication": {
+            "pinned_release": "20261225T131950Z-d684033e3133",
+            "rebuilt_sha256": "9dc15a74c5e776ecf2c129006e85f14024f6d8aa17166d2546aed0736fb92145",
+            "pin_names_rebuilt_bytes": true
+          },
+          "community-board-activity-lookup": {
+            "pinned_release": "20261217T005303Z-8f6471e2a49e",
+            "rebuilt_sha256": "1bdad00147e233c4f426555ec27eb7a095b86f5c2dba1d56947f8a2bf0eccde3",
+            "pin_names_rebuilt_bytes": false
+          },
+          "entity-intelligence-lookup": {
+            "pinned_release": "objects-b1e34e0183a1",
+            "pin_names_rebuilt_bytes": false
+          },
+          "entity-intelligence-shards-passport-graph": {
+            "pinned_release": "20261213T151951Z-f43356367430",
+            "rebuilt_sha256": "433d53a990992d3ef363c2794362f84f0324cee3ce918a7d32302d5a508a7e7a",
+            "pin_names_rebuilt_bytes": false
+          }
+        },
+        "pull_request_checks": {
+          "failing_with_the_old_pins": [
+            "tools/build_agency_constellation_documents.mjs --check",
+            "tools/build_agency_entity_publication.mjs --check",
+            "tools/build_keyword_search_index.mjs --check",
+            "test/near_you_board_activity_evidence.test.mjs"
+          ],
+          "failing_with_the_pins_the_owner_commands_advanced": []
+        },
+        "commit_check": {
+          "paths_the_check_reads_that_moved": [
+            "site/data/community_board_land_positions.json",
+            "worker/src/data/passport_ei_graph.json"
+          ],
+          "before_the_owner_commands": {
+            "releases_not_pinned_at_rebuilt_bytes": [
+              "agency-constellation-lookup",
+              "community-board-activity-lookup",
+              "entity-intelligence-lookup",
+              "entity-intelligence-shards-passport-graph"
+            ],
+            "commit": "refused"
+          },
+          "owner_commands": {
+            "uploads_requested": [
+              {
+                "dataset_id": "community-board-activity-lookup",
+                "files": 1,
+                "expected_previous_release": "20261217T005303Z-8f6471e2a49e",
+                "observed_at": "2026-12-16T16:00:00.000Z"
+              },
               {
                 "dataset_id": "community-board-constellation-lookup",
                 "files": 1,

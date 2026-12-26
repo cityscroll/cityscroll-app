@@ -7,8 +7,9 @@
  * can deliver each of those inputs instead:
  *
  *   1. which withheld inputs an installed schedule acquires;
- *   2. what each release rebuilds to from the committed inputs alone and
- *      from a recorded acquisition of one input;
+ *   2. what each release rebuilds to from the committed inputs alone, from
+ *      a recorded acquisition of one input, and from a recorded generation
+ *      of a tracked file the rebuild writes;
  *   3. what the pull request checks say about that rebuild with the old pins,
  *      and with the pins the owner commands advanced: every release they did
  *      not publish is put back to the bytes its pin names first, as a pull
@@ -17,7 +18,8 @@
  *      bytes, and admits it once the owner commands have advanced the pins.
  *
  * Frozen inputs: the pinned releases this checkout names by content hash, and
- * one recorded acquisition of each input under test/fixtures. The publisher
+ * one recorded acquisition of each input, and one recorded generation of each
+ * rebuilt file, under test/fixtures. The publisher
  * is recorded, not run: the replay notes each upload the owner commands ask
  * for and answers it as a successful upload would. Nothing is uploaded.
  *
@@ -41,8 +43,13 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { vintageFrom } from "../../tools/first_class_refresh.mjs";
-import { GATED_PIN_INPUTS } from "../../tools/lib/gated_release_outputs.mjs";
-import { COMMIT_CHECK_ROWS, HELD_RELEASE_DATASETS, classifyHeldInputs } from "../../tools/lib/held_input_release.mjs";
+import { GATED_PIN_INPUTS, deriveRebuildPinnedInputs } from "../../tools/lib/gated_release_outputs.mjs";
+import {
+  COMMIT_CHECK_ROWS,
+  HELD_RELEASE_DATASETS,
+  classifyHeldInputs,
+  classifyRebuiltReleases,
+} from "../../tools/lib/held_input_release.mjs";
 import { RETAINED_DERIVED_PINNED_INPUTS, RETAINED_PIN_DATASETS, sha256Hex } from "../../tools/lib/linked_release_generation.mjs";
 import { driftedRetainedPinnedInputs, runRetainedPinPropose, vintageOverrides } from "../../tools/refresh_retained_pin_generations.mjs";
 import { heldInputPinGaps, releasesOwed } from "../../tools/release_held_inputs.mjs";
@@ -96,6 +103,23 @@ export const ACQUISITIONS = Object.freeze([
   }),
 ]);
 
+// A tracked file the rebuild writes that a pinned release is built from, with
+// a generation of it other than the committed one. `recorded` is the file as
+// a refresh committed it on 2026-12-16; the committed file is later. Either
+// direction moves the path, and a moved path is all the commit check reads.
+// `summarize` names the generation in the receipt.
+export const REBUILT_INPUT_MOVEMENTS = Object.freeze([
+  Object.freeze({
+    id: "community-board-land-positions",
+    path: "site/data/community_board_land_positions.json",
+    recorded: `${FIXTURES}/community_board_land_positions.recorded.json`,
+    summarize: (document) => ({
+      generated_at: document.generated_at,
+      recorded_positions: document.counts.board_positions,
+    }),
+  }),
+]);
+
 // The builders of every release the commit check reads, and of the search
 // index built from those releases, in the order the read-model rebuild runs
 // them. Every acquisition is followed by all of them, so no build reads a
@@ -107,14 +131,20 @@ export const BUILDERS = Object.freeze([
   "tools/build_process_conformance.mjs",
   "tools/build_agency_constellation_documents.mjs",
   "tools/build_community_board_constellation_documents.mjs",
+  "tools/build_community_board_activity_lookup.mjs",
   "tools/build_primary_documents.mjs",
   "tools/build_district_activity.mjs",
   "tools/build_keyword_search_index.mjs",
   "tools/build_agency_entity_publication.mjs",
 ]);
 
+export const BOARD_ACTIVITY_CHECK = "test/near_you_board_activity_evidence.test.mjs";
+
 // The checks a pull request runs that rebuild from the committed inputs and
-// compare with the releases its pins restore.
+// compare with the releases its pins restore. A pull request rebuilds the
+// board activity lookup before it runs the last one, so there that check
+// cannot see a pin left behind. The replay runs it on the bytes the pin
+// restores, where it can.
 export const PULL_REQUEST_CHECKS = Object.freeze([
   Object.freeze(["tools/build_agency_constellation_documents.mjs", "--check"]),
   Object.freeze(["tools/build_agency_entity_publication.mjs", "--check"]),
@@ -123,6 +153,7 @@ export const PULL_REQUEST_CHECKS = Object.freeze([
   Object.freeze(["--test", "test/map_exploration.test.mjs"]),
   Object.freeze(["--test", "test/notice_context_lookup.test.mjs"]),
   Object.freeze(["--test", "test/cross_domain_object_links.test.mjs"]),
+  Object.freeze(["--test", BOARD_ACTIVITY_CHECK]),
 ]);
 
 // The entity intelligence lookup carries the time it was built, and the agency
@@ -178,6 +209,27 @@ export function replaySchedule({ root = ROOT, textOf = (rel) => readFileSync(pat
     withheld_inputs: rows.length,
     with_an_installed_schedule: rows.length - orphaned.length,
     without_one: orphaned,
+  };
+}
+
+/**
+ * Part 1, for releases: every pinned release built from a tracked file, and
+ * whether an installed step publishes it and advances its pin.
+ */
+export function replayPublishers({ root = ROOT, textOf = (rel) => readFileSync(path.join(root, rel), "utf8") } = {}) {
+  const rows = classifyRebuiltReleases({
+    inputs: [
+      ...GATED_PIN_INPUTS,
+      ...deriveRebuildPinnedInputs(root),
+      ...COMMIT_CHECK_ROWS.map((row) => ({ path: row.path, feeds: row.releases })),
+    ],
+    scheduledText: SCHEDULES.map(textOf).join("\n"),
+  });
+  const unpublished = rows.filter((row) => !row.publisher).map((row) => row.dataset_id).sort();
+  return {
+    releases_built_from_a_tracked_file: rows.length,
+    with_an_installed_publisher: rows.length - unpublished.length,
+    without_one: unpublished,
   };
 }
 
@@ -528,6 +580,48 @@ function replayAcquisition(root, scratch, tree, acquisition, artifacts) {
   }
 }
 
+function replayMovement(root, scratch, tree, movement) {
+  try {
+    const committed = movement.summarize(readJson(root, movement.path));
+    writeFileSync(path.join(root, movement.path), readFileSync(path.join(root, movement.recorded)));
+    const recorded = movement.summarize(readJson(root, movement.path));
+    const { releases, ...rebuild } = replayRebuild(root, scratch, tree, movement.id);
+    return {
+      path: movement.path,
+      generation: { committed, recorded },
+      releases_rebuilt_from_the_recorded_generation: releases,
+      ...rebuild,
+    };
+  } finally {
+    tree.restore();
+  }
+}
+
+const BOARD_ACTIVITY_PATH = RELEASE_ROWS.get("community-board-activity-lookup").path;
+
+// What the board activity lookup in the tree says, in the counts a board page shows.
+function boardActivity(root) {
+  const boards = Object.values(readJson(root, BOARD_ACTIVITY_PATH).by_board);
+  return {
+    ...hashOf(root, BOARD_ACTIVITY_PATH),
+    boards: boards.length,
+    actions: boards.reduce((sum, board) => sum + board.total_count, 0),
+    actions_by_board: Object.fromEntries(boards.map((board) => [board.board_id, board.total_count])),
+  };
+}
+
+// The lookup the pin restores beside the one the committed files rebuild to.
+function boardActivityComparison(pinned, rebuilt) {
+  const differing = Object.keys(rebuilt.actions_by_board)
+    .filter((boardId) => rebuilt.actions_by_board[boardId] !== pinned.actions_by_board[boardId]);
+  const counts = ({ actions_by_board: _perBoard, ...rest }) => rest;
+  return {
+    pinned: counts(pinned),
+    rebuilt_from_committed_inputs: counts(rebuilt),
+    boards_with_a_different_count: differing.length,
+  };
+}
+
 /** Parts 2 to 4. Rebuilds under `root` and restores every file it wrote. */
 export function replayRelease({ root = ROOT, only = null } = {}) {
   const absent = NEEDED.filter((rel) => !existsSync(path.join(root, rel)));
@@ -541,14 +635,23 @@ export function replayRelease({ root = ROOT, only = null } = {}) {
     const out = {
       pull_request_checks_failing_before_any_acquisition: failingChecks(root),
     };
+    const pinnedBoardActivity = boardActivity(root);
     // The rebuild alone, with nothing acquired: what the read-model rebuild
     // moves from the inputs already committed.
     out.rebuilt_from_committed_inputs = replayRebuild(root, scratch, tree, "committed", OWED);
+    // The owner commands published the lookup if it had moved, so the tree
+    // still holds what the committed files rebuild to.
+    out.board_activity_lookup = boardActivityComparison(pinnedBoardActivity, boardActivity(root));
     tree.restore();
     out.acquisitions = {};
     for (const acquisition of ACQUISITIONS) {
       if (only && !only.includes(acquisition.id)) continue;
       out.acquisitions[acquisition.id] = replayAcquisition(root, scratch, tree, acquisition, artifacts);
+    }
+    out.rebuilt_inputs = {};
+    for (const movement of REBUILT_INPUT_MOVEMENTS) {
+      if (only && !only.includes(movement.id)) continue;
+      out.rebuilt_inputs[movement.id] = replayMovement(root, scratch, tree, movement);
     }
     return out;
   } finally {
@@ -566,8 +669,14 @@ export function replayInputs(root = ROOT) {
       committed[rel] = committedHash(root, "HEAD", rel);
     }
   }
+  const generations = {};
+  for (const movement of REBUILT_INPUT_MOVEMENTS) {
+    generations[movement.path] = { path: movement.recorded, ...hashOf(root, movement.recorded) };
+    committed[movement.path] = committedHash(root, "HEAD", movement.path);
+  }
   return {
     recorded_acquisitions: recorded,
+    recorded_generations: generations,
     // Each input as HEAD holds it, so the receipt names it whatever the working tree holds.
     committed_inputs: committed,
     release_pins: Object.fromEntries(PIN_FILES.map((pin) => [pin, hashOf(root, pin)])),
@@ -595,7 +704,7 @@ function parseArgs(argv) {
 }
 
 function summary(after) {
-  return Object.entries(after.acquisitions).map(([id, row]) => {
+  return Object.entries({ ...after.acquisitions, ...after.rebuilt_inputs }).map(([id, row]) => {
     const check = row.commit_check;
     return `${id}: commit ${check.before_the_owner_commands.commit} before the pins advance, ${check.after_the_owner_commands.commit} after`;
   }).join("\n");
@@ -606,9 +715,9 @@ if (isMain) {
   try {
     const args = parseArgs(process.argv.slice(2));
     const recorded = existsSync(path.join(ROOT, REPLAY_RECEIPT)) ? readJson(ROOT, REPLAY_RECEIPT) : null;
-    const after = { installed_schedules: replaySchedule() };
+    const after = { installed_schedules: replaySchedule(), installed_publishers: replayPublishers() };
     if (args.scheduleOnly) {
-      process.stdout.write(`${JSON.stringify(after.installed_schedules, null, 2)}\n`);
+      process.stdout.write(`${JSON.stringify(after, null, 2)}\n`);
     } else {
       Object.assign(after, replayRelease({ only: args.only }));
       const before = args.beforeRef

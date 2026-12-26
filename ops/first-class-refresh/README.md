@@ -703,9 +703,10 @@ the meetings one, and both are staged together.
 
 Two owner commands publish the rebuilt releases after the rebuild verifies.
 `tools/release_held_inputs.mjs --propose` runs first and publishes the ones
-that had no installed publisher: the board constellation, district activity,
-the notice context, process conformance, the entity intelligence lookup, its
-passport graph and the agency entity publication. `HELD_RELEASE_DATASETS` in
+that had no installed publisher: the board constellation, the board activity
+lookup, district activity, the notice context, process conformance, the entity
+intelligence lookup, its passport graph and the agency entity publication.
+`HELD_RELEASE_DATASETS` in
 `tools/lib/held_input_release.mjs` lists them, with the field each release's
 recorded age is read from. A release that cannot be published keeps its prior
 generation and leaves the other pin rows alone.
@@ -718,6 +719,17 @@ entity publication are rebuilt from those releases, and pull request checks
 compare them. The hosted refresh withholds that graph for the same reason.
 `REBUILT_INPUT_RELEASES` in the same module names these tracked files and the
 releases each one owes.
+
+The board activity lookup is the same kind of release with a quieter failure.
+It is built from two tracked files, the board land positions and the board
+decisions, and the rebuild rewrites the land positions whenever a board
+position is observed. Pull request checks and the deploy rebuild the lookup
+before they read it, so a pin left behind those files failed nothing: the pin
+stayed on the 2026-12-13 bytes while the land positions moved three times, and
+only a checkout restored from its pins showed the difference (5,024 board
+actions pinned, 5,080 rebuilt, 30 of 59 boards with a different count). Both
+files are in `REBUILT_INPUT_RELEASES`, so staging either owes the lookup at
+the commit check.
 
 A derived lookup is published only from pinned inputs. The agency
 constellation is built from the entity intelligence lookup and its passport
@@ -750,9 +762,22 @@ selection in the publisher, and, when the retained pin step does not publish
 one of its releases, a row in `HELD_RELEASE_DATASETS`. That module must then be
 listed in the release's `owner_files` in `r2-data-plane-datasets.json`.
 
-Replay the rebuild alone and the delivery of every held input offline, from
-the pinned releases and one recorded acquisition of each, with nothing
-uploaded:
+The same test lists every pinned release built from a tracked file and names
+the installed step that publishes it: the retained pin step, the held release
+step or the land generation step, each counted only when a schedule runs it
+with `--propose` for all its releases. `classifyRebuiltReleases` in
+`tools/lib/held_input_release.mjs` does the comparison. Sixteen releases are
+built from a tracked file and fifteen have a publisher. The known gap is
+`legislative-matter-lookup`: the only command that advances its pin,
+`tools/refresh_gated_output_pins.mjs`, is run by
+`ops/first-class-refresh/run-warehouse-refresh.sh`, which nothing installs.
+That list may only shrink too. A newly pinned release whose builder reads a
+tracked file fails the test until a step lists it.
+
+Replay the rebuild alone, the delivery of every held input and the movement of
+a tracked file the rebuild writes offline, from the pinned releases, one
+recorded acquisition of each input and one recorded generation of the board
+land positions, with nothing uploaded:
 
 ```sh
 node tools/hydrate_r2_inputs.mjs --disposable-tree
