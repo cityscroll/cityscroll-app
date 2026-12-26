@@ -179,6 +179,9 @@ function actionHTML(item, className, esc) {
  * the agency name with a pivot link, `afterTitle`,
  * `afterFacts` and `end` add blocks. `options.tag`, `options.className` and
  * `options.attributes` keep the surface's list semantics and hooks.
+ * `options.idAttribute: false` drops `data-record-card-id` for a surface whose
+ * own attributes already carry the record id, so a byte-budgeted list does not
+ * print every id twice.
  */
 export function renderRecordCardHTML(card, options = {}) {
   const esc = options.esc || defaultEsc;
@@ -213,7 +216,7 @@ export function renderRecordCardHTML(card, options = {}) {
   const actions = card.primary
     ? `<div class="record-card-actions">${actionHTML(card.primary, "record-card-primary", esc)}${actionHTML(card.secondary, "record-card-secondary", esc)}</div>`
     : "";
-  return `<${tag} class="${esc(className)}" data-record-card="${esc(card.kind)}"${card.id ? ` data-record-card-id="${esc(card.id)}"` : ""}${options.attributes || ""}>${head}<${heading} class="${esc(["record-card-title", options.headingClassName].filter(Boolean).join(" "))}"${options.headingAttributes || ""}>${titleInner}</${heading}>${slots.afterTitle || ""}${facts}${slots.afterFacts || ""}${actions}${slots.end || ""}</${tag}>`;
+  return `<${tag} class="${esc(className)}" data-record-card="${esc(card.kind)}"${card.id && options.idAttribute !== false ? ` data-record-card-id="${esc(card.id)}"` : ""}${options.attributes || ""}>${head}<${heading} class="${esc(["record-card-title", options.headingClassName].filter(Boolean).join(" "))}"${options.headingAttributes || ""}>${titleInner}</${heading}>${slots.afterTitle || ""}${facts}${slots.afterFacts || ""}${actions}${slots.end || ""}</${tag}>`;
 }
 
 /** Convenience: build the data and draw it in one call. */

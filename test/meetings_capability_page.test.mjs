@@ -42,7 +42,7 @@ import {
 import { meetingEntryKind } from "../site/meeting_object_contract.mjs";
 import { orderMeetingsByUpcomingFirst } from "../site/meetings_explorer.mjs";
 import { loadSharedMeetingReadModelDocument } from "../site/shared_meeting_read_model_shards.mjs";
-import { assertCapabilityParity, auditCapabilityHtml } from "../tools/verify_capability_ui_tier1.mjs";
+import { assertCapabilityParity, auditCapabilityHtml, RECORD_CARD_LIST_MAX_HTML_BYTES } from "../tools/verify_capability_ui_tier1.mjs";
 
 const readSite = (path) => JSON.parse(fs.readFileSync(`site${path}`, "utf8"));
 const MODEL = await loadSharedMeetingReadModelDocument("/data/shared_meeting_read_model.json", async (path) => readSite(path));
@@ -231,10 +231,10 @@ test("the committed read model supplies a real, multi-page list", () => {
   assert.equal(FIRST.input.order, "upcoming_first");
 });
 
-test("the first page is at most 25 rows, <= 30 KB, with a labelled next-page link and no diamond", () => {
-  const rows = HTML.match(/<li class="cap-row cap-meeting-row"/g) || [];
+test("the first page is at most 25 rows, within the record-card list budget, with a labelled next-page link and no diamond", () => {
+  const rows = HTML.match(/<li class="cap-row cap-meeting-row record-card"/g) || [];
   assert.ok(rows.length > 0 && rows.length <= 25, `${rows.length} rows`);
-  assert.ok(Buffer.byteLength(HTML) <= 30 * 1024, `${Buffer.byteLength(HTML)} bytes`);
+  assert.ok(Buffer.byteLength(HTML) <= RECORD_CARD_LIST_MAX_HTML_BYTES, `${Buffer.byteLength(HTML)} bytes`);
   assert.ok((HTML.match(/<button\b/g) || []).length <= 120);
   assert.doesNotMatch(HTML, /◆/);
   assert.match(HTML, /<a href="[^"]+" rel="next" data-meetings-more>Next 25<\/a>/);
@@ -244,7 +244,7 @@ test("the first page is at most 25 rows, <= 30 KB, with a labelled next-page lin
 });
 
 test("Tier 1: the document is clean and agrees 1:1 with the capability result and the XML view", () => {
-  const audit = auditCapabilityHtml(HTML, { route: "/browse/meetings/", maxBytes: 30 * 1024, requireShellMarker: true });
+  const audit = auditCapabilityHtml(HTML, { route: "/browse/meetings/", maxBytes: RECORD_CARD_LIST_MAX_HTML_BYTES, requireShellMarker: true });
   assert.deepEqual(audit.failures, []);
   const xml = renderMeetingsCapabilityXml(FIRST.result, { state: STATE });
   const viewParity = assertCapabilityParity({ route: "/browse/meetings/", capabilityRef: "meetings.browse@1", capabilityPayload: meetingsViewPayload(FIRST.result), html: HTML, xml });
@@ -268,7 +268,7 @@ test("stage-count pills are spaced, labelled once, and never jammed", () => {
 });
 
 test("no card prints its title or its venue more than once", () => {
-  const cards = HTML.match(/<li class="cap-row cap-meeting-row"[\s\S]*?<\/li>/g) || [];
+  const cards = HTML.match(/<li class="cap-row cap-meeting-row record-card"[\s\S]*?<\/li>/g) || [];
   assert.ok(cards.length > 0);
   for (const [index, card] of cards.entries()) {
     const item = meetingsViewPayload(FIRST.result).items[index];
@@ -471,7 +471,7 @@ test("the edge serves the capability document, its XML view, and a 503 when the 
     assert.match(page.headers.get("content-type"), /text\/html/);
     assert.equal(page.headers.get("vary"), "Accept");
     const html = await page.text();
-    assert.ok(Buffer.byteLength(html) <= 30 * 1024);
+    assert.ok(Buffer.byteLength(html) <= RECORD_CARD_LIST_MAX_HTML_BYTES);
     assert.match(html, /data-capability-ref="meetings\.browse@1"/);
     const edgeModel = withBsaSessions(MODEL, readSite("/data/bsa_calendar.json"));
     const edgeToday = meetingsCurrentNycDay(new Date());

@@ -398,7 +398,7 @@ function residentText(html) {
 }
 
 function recordIds(html) {
-  return [...String(html).matchAll(/<li class="near-record" data-record-id="([^"]+)"/g)]
+  return [...String(html).matchAll(/<li class="near-record(?: [^"]*)?"[^>]*? data-record-id="([^"]+)"/g)]
     .map((match) => match[1].replaceAll("&amp;", "&")).sort();
 }
 

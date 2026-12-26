@@ -28,6 +28,11 @@ import {
 import { renderCapabilityPageShell } from "../site/capability_ui_shell.mjs";
 
 export const DEFAULT_MAX_HTML_BYTES = 35 * 1024;
+// A list drawn with the shared record card (site/record_card.mjs) gives every
+// row a kind chip, a deadline pill and an explicit primary action. Those rows
+// measured 34.7–36.9 KB on their fullest committed pages, so card lists get
+// this ceiling; every other route keeps the default.
+export const RECORD_CARD_LIST_MAX_HTML_BYTES = 40 * 1024;
 
 const LEAK_RULES = Object.freeze([
   ["overloaded_diamond", /◆/],
@@ -261,7 +266,7 @@ async function main(argv) {
   }
   if (argv.includes("--all")) {
     const { verifyAllCapabilityRoutes } = await import("./capability_ui_route_matrix.mjs");
-    const res = await verifyAllCapabilityRoutes({ assertCapabilityParity, auditCapabilityHtml, DEFAULT_MAX_HTML_BYTES });
+    const res = await verifyAllCapabilityRoutes({ assertCapabilityParity, auditCapabilityHtml, DEFAULT_MAX_HTML_BYTES, RECORD_CARD_LIST_MAX_HTML_BYTES });
     const failures = res.routes.flatMap((route) => route.failures);
     if (argv.includes("--json")) {
       console.log(JSON.stringify(res, null, 2));

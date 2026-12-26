@@ -156,6 +156,7 @@ function renderRow(row, now) {
     esc,
     heading: "h2", headingClassName: "cap-row-title",
     className: `cap-row career-card${STATUS_TONE[row.status] ? ` record-card-status-${row.status}` : ""}`,
+    idAttribute: false,
     attributes: ` data-id="${esc(row.id)}" data-status="${esc(row.status)}"`,
   });
 }

@@ -403,6 +403,7 @@ function renderCard(card, now) {
     esc,
     heading: "h2", headingClassName: "cap-row-title",
     className: "cap-row cap-meeting-row",
+    idAttribute: false,
     attributes: ` data-id="${esc(card.meeting_id)}" data-stage="${esc(card.stage)}"`,
     slots: { end: source },
   });

@@ -117,7 +117,7 @@ export function ruleRecordCard(row) {
     deadline: recordCardDeadline(row.published_on, { label: "Published", mode: "none" }),
     title: row.display_title,
     href: row.notice_href,
-    facts: [row.stage_label, places.length ? `Affects ${places.join(", ")}` : ""],
+    facts: [row.stage_label, places.length ? { text: `Affects ${places.join(", ")}`, className: "cap-places" } : ""],
     primary: row.notice_href ? { label: "Read the notice", href: row.notice_href } : null,
   });
 }
@@ -127,6 +127,7 @@ function renderRow(row) {
     esc,
     heading: "h2", headingClassName: "cap-row-title",
     className: `cap-row${STAGE_TONE[row.stage] ? ` record-card-stage-${STAGE_TONE[row.stage]}` : ""}`,
+    idAttribute: false,
     attributes: ` data-id="${esc(row.id)}" data-stage="${esc(row.stage)}"`,
   });
 }
@@ -181,6 +182,7 @@ function renderRelatedLanguage(result) {
       esc,
       heading: "h3", headingClassName: "cap-row-title",
       className: "cap-row",
+      idAttribute: false,
       attributes: ` data-id="${esc(row.id)}" data-record-type="rule"`,
       slots: { afterFacts: `<blockquote class="cap-passage" lang="en" translate="no">${esc(row.source_passage)}</blockquote>` },
     });

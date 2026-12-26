@@ -789,13 +789,13 @@ export function awardContractRecordCard(row) {
 
 function renderOpenRow(row, now) {
   return renderRecordCardHTML(openContractRecordCard(row, { now }), {
-    esc, heading: "h2", headingClassName: "cap-row-title", className: "cap-row", attributes: ` data-id="${esc(row.id)}"${trailAttribute(row)}`,
+    esc, heading: "h2", headingClassName: "cap-row-title", className: "cap-row", idAttribute: false, attributes: ` data-id="${esc(row.id)}"${trailAttribute(row)}`,
   });
 }
 
 function renderAwardRow(row) {
   return renderRecordCardHTML(awardContractRecordCard(row), {
-    esc, heading: "h2", headingClassName: "cap-row-title", className: "cap-row", attributes: ` data-id="${esc(row.id)}"${trailAttribute(row)}`,
+    esc, heading: "h2", headingClassName: "cap-row-title", className: "cap-row", idAttribute: false, attributes: ` data-id="${esc(row.id)}"${trailAttribute(row)}`,
   });
 }
 

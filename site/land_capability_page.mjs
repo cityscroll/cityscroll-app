@@ -226,7 +226,7 @@ export function landRecordCard(project) {
 
 function renderRow(project) {
   const card = landRecordCard(project);
-  return renderRecordCardHTML(card, { esc, heading: "h2", headingClassName: "cap-row-title", className: "cap-row", attributes: ` data-id="${esc(card.id)}"` });
+  return renderRecordCardHTML(card, { esc, heading: "h2", headingClassName: "cap-row-title", className: "cap-row", idAttribute: false, attributes: ` data-id="${esc(card.id)}"` });
 }
 
 function renderCount(state, result) {

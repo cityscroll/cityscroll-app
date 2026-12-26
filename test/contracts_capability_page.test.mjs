@@ -20,7 +20,7 @@ import {
   renderContractsCapabilityXml,
 } from "../site/contracts_capability_page.mjs";
 import { normalizeProcurementTitle } from "../site/procurement_title_normalizer.mjs";
-import { assertCapabilityParity, auditCapabilityHtml, DEFAULT_MAX_HTML_BYTES } from "../tools/verify_capability_ui_tier1.mjs";
+import { assertCapabilityParity, auditCapabilityHtml, RECORD_CARD_LIST_MAX_HTML_BYTES } from "../tools/verify_capability_ui_tier1.mjs";
 import { handleContractsBrowse } from "../worker/src/contracts.mjs";
 
 const SNAPSHOT = JSON.parse(fs.readFileSync("site/data/money_default_open.json", "utf8"));
@@ -85,7 +85,7 @@ const visible = (html) => html.replace(/<(script|style)[\s\S]*?<\/\1>/g, " ").re
 
 test("the open list is a thin document that leads with its records and ships only its island and collector scripts", () => {
   const { html, result } = openPage();
-  assert.ok(Buffer.byteLength(html) <= 30 * 1024, `open list is ${Buffer.byteLength(html)} bytes`);
+  assert.ok(Buffer.byteLength(html) <= RECORD_CARD_LIST_MAX_HTML_BYTES, `open list is ${Buffer.byteLength(html)} bytes`);
   assert.ok(result.results.length >= 3 && result.results.length <= CONTRACTS_PAGE_LIMIT);
   // The shared header names its translation keys on every page that carries it.
   assert.doesNotMatch(html.replace(/<header class="document-mast[\s\S]*?<\/header>/, ""), /id="tab-money"|data-i18n=/, "the application shell is not copied into the response");
@@ -94,7 +94,8 @@ test("the open list is a thin document that leads with its records and ships onl
     '<script type="module" src="/contracts_island.mjs">',
     '<script type="module" src="/analytics.js?v=1.4.0">',
   ]);
-  assert.ok(html.indexOf('class="cap-row"') < 9000, "records begin near the top of the document");
+  const firstRecord = html.indexOf('<li class="cap-row record-card"');
+  assert.ok(firstRecord > 0 && firstRecord < 9000, "records begin near the top of the document");
   assert.match(html, /<a class="cap-hub-tab" href="\/browse\/contracts\/" aria-current="page" data-contracts-nav>Open RFPs<\/a>/);
 });
 
@@ -112,7 +113,9 @@ test("open rows carry the capability's titles, identifiers, deadlines and agency
   assert.ok(source, "the first open row is a notice in the snapshot");
   assert.equal(first.display_title, normalizeProcurementTitle(source.short_title, { pin: source.pin }).display_title);
   assert.ok(result.results.every((row) => !/^[^a-z]{40,}$/.test(row.display_title)), "no heading is all capitals");
-  assert.match(html, new RegExp(`PIN ${first.pin}`));
+  // The card carries the record id as its hook; the PIN itself stays on the record page.
+  assert.ok(html.includes(` data-id="${first.id}"`), "the first open row carries its record id");
+  if (first.pin) assert.doesNotMatch(visible(html), new RegExp(`PIN ${first.pin}`), "no PIN on the card");
   // The first open row is whichever solicitation currently closes soonest, so its deadline
   // and agency are read from the snapshot rather than pinned to one record.
   assert.match(html, new RegExp(`Responses due ${contractsDeadline(source.due_date).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`));
@@ -121,9 +124,9 @@ test("open rows carry the capability's titles, identifiers, deadlines and agency
   const linked = result.results.filter((row) => row.agency_href);
   assert.ok(linked.length > 0, "open rows link the agencies the registry resolves");
   for (const row of linked) assert.ok(html.includes(`href="${row.agency_href}"`));
-  const audit = auditCapabilityHtml(html, { route: "/browse/contracts/", requireShellMarker: true });
+  const audit = auditCapabilityHtml(html, { route: "/browse/contracts/", maxBytes: RECORD_CARD_LIST_MAX_HTML_BYTES, requireShellMarker: true });
   assert.deepEqual(audit.failures, []);
-  assert.ok(audit.bytes <= DEFAULT_MAX_HTML_BYTES);
+  assert.ok(audit.bytes <= RECORD_CARD_LIST_MAX_HTML_BYTES);
   const xml = renderContractsCapabilityXml(result, { state: parseContractsQuery("") });
   const parity = assertCapabilityParity({ route: "/browse/contracts/", capabilityRef: "contracts.browse@1", capabilityPayload: result, html, xml });
   assert.deepEqual(parity.failures, []);
@@ -300,7 +303,7 @@ test("the edge serves the capability document, its XML view, and a plain redirec
     assert.equal(page.status, 200);
     assert.match(page.headers.get("content-type"), /text\/html/);
     const html = await page.text();
-    assert.ok(Buffer.byteLength(html) <= 35 * 1024);
+    assert.ok(Buffer.byteLength(html) <= RECORD_CARD_LIST_MAX_HTML_BYTES);
     assert.match(html, /data-capability-ref="contracts\.browse@1"/);
     assert.doesNotMatch(html, /id="tab-money"/);
     const xml = await edgeWorker.fetch(new Request("https://cityscroll.org/browse/contracts/", { headers: { accept: "application/xml" } }), env);
@@ -389,7 +392,7 @@ test("a current open-solicitation snapshot carries no freshness warning marker a
   const html = renderContractsCapabilityPage(result, { state, options });
   assert.doesNotMatch(html, /data-contracts-freshness/);
   assert.match(html, /<p class="cap-provenance">[^<]*As of [^<]*\.<\/p>/);
-  assert.match(html, /<li class="cap-row"/);
+  assert.match(html, /<li class="cap-row record-card"/);
 });
 
 test("a page number past the end answers the last page instead of an empty list", () => {
