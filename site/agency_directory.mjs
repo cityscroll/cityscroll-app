@@ -43,6 +43,7 @@ import {
   agencyDirectorySummary,
   filterAgencyDirectoryRows,
 } from "./agency_directory_contract.mjs";
+import { renderCivicDocumentMast, renderNodeFooter } from "./civic_document_chrome.mjs";
 import { constellationLink, officialSourceLink } from "./affordance_grammar.mjs";
 
 export const AGENCY_DIRECTORY_SCHEMA = "cityscroll.agency_directory.v1";
@@ -322,6 +323,7 @@ export function renderAgencyDirectoryDocument(model, { search = "" } = {}) {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${directoryEsc(AGENCY_DIRECTORY_TITLE)} · CityScroll</title><link rel="stylesheet" href="/brand.css"><link rel="stylesheet" href="/civic-documents.css"></head>
 <body><a class="skip" href="#main">Skip to content</a>
+${renderCivicDocumentMast({ current: "browse", surfaceClass: "civic-object-mast" })}
 <main id="main" class="node-document civic-object-document" data-node-document="1"><p class="node-back"><a href="/browse/">Back to Browse</a></p>
 <header class="node-hero civic-object-hero"><h1>${directoryEsc(AGENCY_DIRECTORY_TITLE)}</h1>
 <p class="node-lede">${directoryEsc(AGENCY_DIRECTORY_LEDE)}</p>
@@ -340,7 +342,7 @@ ${renderDirectoryGroupNav(model, state)}
 <p class="agency-directory-empty" data-directory-empty="1" hidden>No public body in this directory matches that search. Clear the search to see all ${model.total}, or choose another group.</p>
 ${model.sections.map(renderDirectorySection).join("\n")}
 </div>
-</main><footer class="node-footer civic-object-footer">CityScroll is an unofficial reading aid. <a href="/guide/">Guide</a>. <a href="/about.html">About the data</a>.</footer>
+</main>${renderNodeFooter({ extraClass: "civic-object-footer" })}
 <script type="module" src="/agency_directory_runtime.mjs"></script>
 </body></html>`;
 }

@@ -1,3 +1,4 @@
+import { renderCivicDocumentMast, renderNodeFooter } from "./civic_document_chrome.mjs";
 import { materializeConsultations } from "./consultation_acquisition.mjs";
 import { consultationMatchesScope } from "./consultation_place_time.mjs";
 import { humanDateText } from "./human_date.mjs";
@@ -159,7 +160,7 @@ export function buildConsultationDetail(id, { materialization = sourceMaterializ
 }
 
 function chrome(title, description, body, canonical) {
-  return `<!doctype html><html lang="en"><head><base href="/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · CityScroll</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="https://cityscroll.org${esc(canonical)}"><link rel="stylesheet" href="/brand.css"><link rel="stylesheet" href="/civic-documents.css"></head><body><header class="document-mast"><div class="document-mast-inner"><a class="document-brand brand-lockup home" href="/">CityScroll</a><nav class="document-nav" aria-label="Primary"><a href="/now/">Now</a><a href="/near-you/">Near you</a><a href="/browse/">Browse</a><a href="/consultations/" aria-current="page">Consultations</a><a href="/guide/">Guide</a></nav></div></header><main id="main" data-document-rendered="true" class="civic-document consultation-document" tabindex="-1">${body}</main></body></html>`;
+  return `<!doctype html><html lang="en"><head><base href="/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · CityScroll</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="https://cityscroll.org${esc(canonical)}"><link rel="stylesheet" href="/brand.css"><link rel="stylesheet" href="/civic-documents.css"></head><body>${renderCivicDocumentMast({ current: "browse" })}<main id="main" data-document-rendered="true" class="civic-document consultation-document" tabindex="-1">${body}</main>${renderNodeFooter()}</body></html>`;
 }
 
 function actionHTML(record, locale) {

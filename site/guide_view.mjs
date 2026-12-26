@@ -17,6 +17,7 @@
 import {
   renderCivicDocumentAssets,
   renderCivicDocumentMast,
+  renderDocumentLanguage,
   renderNodeFooter,
 } from "./civic_document_chrome.mjs";
 import { GUIDE_GROUPS, escapeHtml as esc } from "./guide_article_source.mjs";
@@ -53,8 +54,8 @@ function head({ title, description, canonical, locale = "en", dir = "ltr", t = i
 ${renderCivicDocumentMast({ current: "guide", surfaceClass: "guide-mast", translate: t })}`;
 }
 
-function foot(t = identity) {
-  return `${renderNodeFooter({ text: "CityScroll is an unofficial reading aid. Check each record at its official source.", extraClass: "guide-footer", translate: t })}
+function foot(t = identity, languageControl = renderDocumentLanguage()) {
+  return `${renderNodeFooter({ text: "CityScroll is an unofficial reading aid. Check each record at its official source.", extraClass: "guide-footer", translate: t, languageControl })}
 </body></html>`;
 }
 
@@ -92,7 +93,7 @@ function groupSection(group, articles, description, t = identity, locale = "en")
 }
 
 /** The guide home: an orientation and the four reader-facing sections. */
-export function renderGuideHome(home, articles, { translate: t = identity, locale = "en", dir = "ltr" } = {}) {
+export function renderGuideHome(home, articles, { translate: t = identity, locale = "en", dir = "ltr", languageControl } = {}) {
   const sections = home.sections;
   const groups = GUIDE_GROUPS
     .map((group) => groupSection(group, articles, sections.get(group.label), t, locale))
@@ -119,7 +120,7 @@ export function renderGuideHome(home, articles, { translate: t = identity, local
     ${sections.get("About this guide") || ""}
   </section>
 </main>
-${foot(t)}`;
+${foot(t, languageControl)}`;
 }
 
 /**
@@ -176,7 +177,7 @@ function articleKicker(article, t = identity) {
 }
 
 /** One guide article. */
-export function renderGuideArticle(article, { translate: t = identity, locale = "en", dir = "ltr" } = {}) {
+export function renderGuideArticle(article, { translate: t = identity, locale = "en", dir = "ltr", languageControl } = {}) {
   return `${head({
     title: article.page_title || `${article.title} · CityScroll`,
     description: article.description,
@@ -197,5 +198,5 @@ ${article.bodyHtml}
   ${sourcesSection(article, t)}
   <p class="guide-return">${linkHtml(article.return_to_task, t)}</p>
 </main>
-${foot(t)}`;
+${foot(t, languageControl)}`;
 }

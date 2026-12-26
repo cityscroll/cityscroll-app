@@ -208,7 +208,8 @@ test("A6: positive and absent access controls remain keyboard-usable and no-Java
       "absent no-JavaScript render must keep observer controls and watch addresses absent");
 
     const civicDocumentsCss = readFileSync(new URL("../site/civic-documents.css", import.meta.url), "utf8");
-    assert.match(civicDocumentsCss, /@media \(max-width: 560px\)[\s\S]*?\.document-mast-inner[\s\S]*?flex-direction: column/,
+    const brandCss = readFileSync(new URL("../site/brand.css", import.meta.url), "utf8");
+    assert.match(brandCss, /@media \(max-width: 560px\)[\s\S]*?\.document-mast-inner[\s\S]*?flex-direction: column/,
       "narrow rendered pages must use the masthead's width-aware column layout");
     assert.match(civicDocumentsCss, /@media \(max-width: 560px\)[\s\S]*?\.node-action,[\s\S]*?\.civic-object-action[\s\S]*?width: 100%/,
       "narrow rendered controls must expand within the viewport instead of using a fixed width");

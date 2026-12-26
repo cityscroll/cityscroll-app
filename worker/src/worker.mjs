@@ -15,7 +15,7 @@ import { handleSubscribe } from "./subscribe.mjs";
 import { handleMonitorPackSubscribe } from "./monitor_packs.mjs";
 import { handleConfirm } from "./confirm.mjs";
 import { handleUnsubscribe } from "./unsubscribe.mjs";
-import { handlePrefs } from "./prefs.mjs";
+import { handlePrefsRoute } from "./prefs_request.mjs";
 import { handleSession } from "./session.mjs";
 import { handleAccount } from "./account.mjs";
 import { handleAccountPage } from "./account-page.mjs";
@@ -575,7 +575,7 @@ const worker = {
         return handleNearYou(request, env, ctx);
       }
       if (followingDocument) return handleFollowing(request, env, ctx);
-      if (pathname === "/prefs") return handlePrefs(request, env);
+      if (pathname === "/prefs" || pathname === "/prefs/") return handlePrefsRoute(request, env, { ctx });
       // The common-account sign-in shell and its one-time confirmation page are
       // engine-served on the canonical site host (the email link points at
       // cityscroll.org/account/confirm). Without this the apex request falls to
@@ -623,7 +623,7 @@ const worker = {
     if (pathname === "/subscribe-pack") return handleMonitorPackSubscribe(request, env);
     if (pathname === "/confirm") return handleConfirm(request, env);
     if (pathname === "/unsubscribe") return handleUnsubscribe(request, env);
-    if (pathname === "/prefs") return handlePrefs(request, env);
+    if (pathname === "/prefs" || pathname === "/prefs/") return handlePrefsRoute(request, env, { ctx });
     if (pathname === "/session" || pathname === "/session/logout") return handleSession(request, env, pathname);
     // Common CityScroll account (default off; every route 404s until enabled).
     if (pathname === "/account" || pathname === "/account/" || pathname === "/account/confirm") {

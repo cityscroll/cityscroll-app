@@ -232,6 +232,10 @@ SOURCE_VAULT_ENABLED = "false"
 # Public content-addressed R2 data plane for /data/* (progressive cutover with
 # automatic fallback to Cloudflare Pages for any dataset not yet in R2).
 DATA_PLANE_ENABLED = "true"
+# Fail-closed gate for bulk Parquet/JSONL document-corpus exports under
+# /data/documents/downloads/*. Keep "false" so publishing corpus/documents/head.json
+# activates bounded search/citation contracts only without exposing bulk archives.
+DOCUMENT_CORPUS_BULK_DOWNLOADS_ENABLED = "false"
 # Immutable release-group reads under /data/releases/procurement/ (the mutable
 # head, a bounded descriptor, and registered member files of one promoted group).
 # On since two production groups (an active group and its predecessor) were

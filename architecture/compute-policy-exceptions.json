@@ -3058,47 +3058,46 @@
       "symbol": "applyStrings",
       "owner": "product-desk",
       "input_scale": {
-        "max_elements": 500,
+        "max_elements": 600,
         "unit": "tagged chrome elements and anchors on one page"
       },
       "budget": {
         "value": 25,
         "unit": "ms"
       },
-      "rationale": "Keep the existing compute budget after rechecking the caller against its offline fixtures with this dependency change.",
+      "rationale": "Translate the tagged labels and links of one page when its language changes. The footer language control and the shared header are part of that page.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "fixture": "site/i18n.js",
-        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
+        "sampling": "One warm-up pass, then five timed passes over the built Now document in jsdom, which walks the document more slowly than a browser does.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "0cbd9bf9b35084162f8048cff245bd49a5c7677e7f0ee74f66d361d1014b38f7",
+          "input_digest": "153a2238d3822cec06be0a3b4a58a9fea8992544850a0a7ae2cbe7ebe7d57180",
           "revisions": {
-            "base": "a227fd238638ee47b879ea2e5590729f99da7170",
-            "caller": "12ed31ffae592cf62711f59aeaa74a978789bfeaa49fcf90dbcb175fd54839f4"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 125776,
-            "unit": "KiB process high-water RSS"
+            "value": 560656,
+            "unit": "KiB process rss"
           },
           "samples": [
-            19.562667,
-            14.258375,
-            14.173292,
-            19.821,
-            12.81775
+            27.60912499999995,
+            22.365291999999954,
+            23.22345800000039,
+            21.228708000000097,
+            21.002208999999766
           ],
-          "median": 14.258375
+          "median": 22.365291999999954
         }
       },
-      "evidence_digest": "59b38401ce1b257e76178eb99fab43c2be4a550e2fad1b8b8ba505736418c252",
+      "evidence_digest": "02b177c24f2a1bed127fd3d6237ce4c71edb31708a6e7bcd9ef787bb445bacca",
       "expires_at": "2027-12-31",
-      "code_digest": "b38bda064c1e511335d33dbd696aba79e3afd1fcad6ece6b4dbe24af22b9c369"
+      "code_digest": "9efed6f0c0e196d90bc9c9faa1617affdbf0374b34191d052c00b91c5ef0fbec"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -6005,7 +6004,7 @@
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "5ef74b4f34bd8e4416d18d625e5fd8b894f82cb280a73580f3f32e1aa5bca851",
+          "input_digest": "5725dbf10c3a92db181adf89ddd663924dfd1c5fbbf1aff7545cf2c962946e83",
           "revisions": {
             "base": "origin/main"
           },
@@ -6014,24 +6013,24 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 64976,
+            "value": 64800,
             "unit": "KiB process rss"
           },
           "samples": [
-            1.0202089999999941,
-            0.7707089999999965,
-            0.8093329999999952,
-            0.8219589999999997,
-            0.8117079999999959
+            1.1655000000000015,
+            0.9135419999999996,
+            0.8205419999999961,
+            0.8177500000000038,
+            0.8018749999999955
           ],
-          "median": 0.8117079999999959
+          "median": 0.8205419999999961
         },
         "fixture": "test/community_board_signal_harvest.test.mjs",
         "sampling": "One warm-up pass, then five timed passes over 2,000 titles cycled from the committee-title cases in the named test."
       },
-      "evidence_digest": "4e1273a04e252dc6ad5a85ece90a7e2a08c3b9d2661acfa7204fecedb519b92a",
+      "evidence_digest": "214c85c532e43713a4822092e87d03e0304d3fb3ac21a82d535c4127e4bee68f",
       "expires_at": "2027-12-31",
-      "code_digest": "5095ba347b98c74eb930fe31161631186e93e64db827760c4b0a4f5d26b08782"
+      "code_digest": "01d7f65e59cf324f67dd1d6876afd47d2e205b14cdf6a372d8bc1455a536b2e3"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8860,22 +8859,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 90064,
+            "value": 119153,
             "unit": "KiB process rss"
           },
           "samples": [
-            0.5259159999999952,
-            0.5869169999999997,
-            0.4324579999999969,
-            0.38862500000000466,
-            0.48741700000000776
+            0.7833329999999705,
+            0.7912910000000011,
+            0.8107499999999845,
+            0.7289160000000265,
+            0.7728329999999914
           ],
-          "median": 0.48741700000000776
+          "median": 0.7833329999999705
         }
       },
-      "evidence_digest": "129a080fc17e5bdbf0e90b58ef0ca15a39b7da789387f5b719bee5e7348d6945",
+      "evidence_digest": "7feb3ec30afeb5666493dc97db669f8c9678525afec3b42150e70d1fd3f1fc9a",
       "expires_at": "2027-12-31",
-      "code_digest": "9958a4aa75841489943968e1354d5acec266b3903117081cda08fdf888eb0f54"
+      "code_digest": "29ee183e7e5fdbc094e416c8f87bceac3339b74030c35d9cce1509dcc98aa33f"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -10350,7 +10349,7 @@
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "6ec2a099fdd9f8e570075f20433c7ee70a3e08bf3f51bb0d79eaa772b6b71ae1",
+          "input_digest": "2329e5aeced07a0814d3847a9cb3ff79c3b468ccbc011516eb1e0ced26d61ce1",
           "revisions": {
             "base": "origin/main"
           },
@@ -10359,22 +10358,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 161296,
+            "value": 159360,
             "unit": "KiB process rss"
           },
           "samples": [
-            0.1255000000000166,
-            0.09841699999998355,
-            0.09399999999999409,
-            0.08504199999998718,
-            0.07587499999999636
+            0.14912500000002638,
+            0.11712499999998727,
+            0.11095799999998235,
+            0.09962500000000318,
+            0.09504200000003493
           ],
-          "median": 0.09399999999999409
+          "median": 0.11095799999998235
         }
       },
-      "evidence_digest": "db4e9bcfd4b5099a5d0d9c0c01f6cba8c84f885dc25d8e96d19ef3e66b169fab",
+      "evidence_digest": "f9ec55881856c90ec8fcbecef9bf0fc757d3e613d7db95733ed407ee37d5ed7a",
       "expires_at": "2027-06-30",
-      "code_digest": "507ab3777aa42a0c5a9dc86c1436de929ad95a4195afff2a71da3d0ce256fa39"
+      "code_digest": "b306b49391fa983850aade534d45de3091a2f51967b56f526286cdd974dc0805"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -10393,11 +10392,11 @@
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "fixture": "test/near_you_static.test.mjs",
-        "sampling": "One warm-up pass, then five timed passes on Node 22.23.3 (load average about 6) over a whole Near you document render with 262 areas repeated from the tracked district data.",
+        "sampling": "One warm-up pass, then five timed passes over the whole citywide Near you document, which draws five boroughs and lists all 262 neighborhood areas.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "8d44d77c61df4b6473250ee9a8cbee7c0aa5a099eadd946bac1dddfa960122ef",
+          "input_digest": "c57dfd0d70282edb6236a7951a785fdb4fa5a9aceac1bf7c7b630c1296dfcc9e",
           "revisions": {
             "base": "origin/main"
           },
@@ -10406,22 +10405,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 152752,
+            "value": 246608,
             "unit": "KiB process rss"
           },
           "samples": [
-            3.3685839999999985,
-            2.0227080000000086,
-            1.740707999999998,
-            1.6419159999999948,
-            1.5293749999999875
+            6.563124999999985,
+            5.729624999999999,
+            6.269041999999985,
+            6.348375000000004,
+            7.0262500000000045
           ],
-          "median": 1.740707999999998
+          "median": 6.348375000000004
         }
       },
       "expires_at": "2027-12-31",
-      "evidence_digest": "923489a1ddb6fff00b1ff5897476e84b855be98f49b65158e148367b8b9d6fae",
-      "code_digest": "c2121628c98416ee33ea046e5e885f8aa57dad82406599e13f497b413f7e071a"
+      "evidence_digest": "0d3bc63db42b73fc01cc4896a04a40ad6eabba22fc68ee42b79f55f8ab3179de",
+      "code_digest": "60c3252f6912ba6cb885a048106db6aac97a9515bf3f2c3869f87ce3c9a3657b"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -10633,6 +10632,150 @@
         "action": "Repeat the measurement when the English dictionary exceeds 15,000 keys, about three times the measured 4,380."
       },
       "code_digest": "888f01482587871b81627544cfbf434fbc42aaa13552a034b0d2c3d99a41d4f4"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/prefs_request.mjs",
+      "symbol": "handleSendLink",
+      "owner": "product-desk",
+      "input_scale": {
+        "max_watches": 40,
+        "max_subscriptions_scanned": 2000,
+        "unit": "watches read for one address from its index, or subscription records scanned once when the address has no index yet"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "One \"Send link\" request reads the watches for the one address it names through the existing listWatchesForEmail helper, the same read the preference center already does on every visit. The read runs after the response when the runtime allows it, behind the signup bot check and the per-network and per-address daily limits.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "worker/test/prefs_request_page.test.mjs",
+        "sampling": "Five timed runs after one warm-up run on Node v26.15.1 (load average about 4.5), each calling the /prefs route with action=send_link for one address twice: once with 40 indexed watches and once with a cold scan of 2,000 in-memory subscription records (40 of them the address's). Each sample is the slower of the two calls. The bot check and mail send are stubbed. The input digest is the SHA-256 of both generated fixtures as JSON.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "d15ae04e5f91dece322c5d6c9ce9d1b90fc1e71e1f01ab3e15b36f88e523b35d",
+          "revisions": {
+            "base": "ad0bf9ebe152c3e427e5f94323bf1154eebb552d",
+            "caller": "5c5d3824d6ca993052b5bd1da122e47ae90dd0129b2ff67bfefac40038a53753",
+            "node": "v26.15.1"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 186112,
+            "unit": "KiB process high-water RSS"
+          },
+          "samples": [
+            2.832125,
+            2.425834,
+            2.494125,
+            2.72725,
+            2.326625
+          ],
+          "median": 2.494125
+        }
+      },
+      "evidence_digest": "b87c085e8de0dbc850e06308dfd6a23406ca031cf7827834f5ad62b9bdd63520",
+      "expires_at": "2027-12-31",
+      "code_digest": "5c5d3824d6ca993052b5bd1da122e47ae90dd0129b2ff67bfefac40038a53753"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_guide_documents.mjs",
+      "symbol": "renderGuideDocuments",
+      "owner": "product-desk",
+      "input_scale": {
+        "max_documents": 400,
+        "unit": "guide documents across every language in one build"
+      },
+      "budget": {
+        "value": 15000,
+        "unit": "ms"
+      },
+      "rationale": "Render each hand-written guide page once per language at build time. The loops visit pages and languages, and no reader request runs them.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "test/guide_documents.test.mjs",
+        "sampling": "One warm-up build, then five timed builds of every guide document in every language, 242 documents.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "f74faf874d43dcbe397b0685b3dbd3f8570893df9688a0ccbaae630e08266be8",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 514672,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            7750.352709000001,
+            7649.055291000001,
+            5484.708959,
+            5853.162207999998,
+            6144.2093749999985
+          ],
+          "median": 6144.2093749999985
+        }
+      },
+      "evidence_digest": "f2328ad67f214668226ceb60099cd4b13ca324a133b71a3cdbf62b0479239f08",
+      "expires_at": "2027-06-30",
+      "code_digest": "16cb9e50e3c82111a1654b71d39a643a60b5591e072e833d1d2f98ef83ee96eb"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/app/map.mjs",
+      "symbol": "installNearYouLocalization",
+      "owner": "product-desk",
+      "input_scale": {
+        "max_elements": 100,
+        "unit": "tagged labels on one Near you page"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "Fill the three strings the Near you page carries itself and leave every other tagged label as rendered. It runs over one page's labels when that page starts or changes language, and the only replacement is a plain string one.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "site/near-you/index.html",
+        "sampling": "One warm-up pass, then five timed passes installing the fallback and applying it to the committed Near you document in jsdom.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "2ed4ddcb1fd104ac617fcda188e541d6469192862af67508dbe8cd8c4971b910",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 216157,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            1.3352499999999736,
+            1.0467499999999745,
+            1.0251670000000104,
+            0.9490419999999631,
+            3.2305840000000217
+          ],
+          "median": 1.0467499999999745
+        }
+      },
+      "expires_at": "2027-12-31",
+      "code_digest": "00e0dc1e2957dc18865dfa10af4ca58bed55ed06466aa65987fe0ea388c2bb69",
+      "evidence_digest": "12d7d0c4a2030ab8e54248f925aa3a56bdffb8c0ac18ad5dec98337a5bc019a7"
     }
   ]
 }

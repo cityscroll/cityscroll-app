@@ -26,6 +26,8 @@ export const BOARD_PEOPLE = "site/data/community_board_people.json";
 export const BOARD_COMMITTEES = "site/data/non_council_outcome_sources/community_board_committees.json";
 // Tracked, written by the rebuild's entity intelligence step, never acquired.
 export const PASSPORT_GRAPH = "worker/src/data/passport_ei_graph.json";
+// Acquired by this rail and not a held input: no pinned release is built from it.
+export const BSA = "site/data/bsa_calendar.json";
 // Written by the open contracts command, delivered by the hosted refresh.
 export const HOSTED = [
   "site/data/money_open_solicitations.json",
@@ -44,6 +46,11 @@ export const ACQUISITIONS = [
   { datasets: "community-board-people", artifact: BOARD_PEOPLE, writes: [BOARD_PEOPLE] },
   { datasets: "community-board-committees", artifact: BOARD_COMMITTEES, writes: [BOARD_COMMITTEES] },
 ];
+const OTHER_ACQUISITIONS = [
+  { datasets: "bsa-calendar", artifact: BSA, writes: [BSA] },
+];
+// The name of the test the rebuild stub reports when its checks fail.
+export const FAILING_CHECK = "a hearing is expected in the meetings window";
 
 const ARTIFACTS = [
   ["contracts-open", OPEN],
@@ -58,15 +65,22 @@ const ARTIFACTS = [
   ["city-record-pin-chain", "site/data/city_record_pin_chain_warehouse_lookup.json"],
   ["agency-procurement-history", "site/data/agency_procurement_history.json"],
   ["staffing-exams", "site/data/exam_sources"],
+  ["bsa-calendar", BSA],
 ];
-const TRACKED = [OPEN, SNAPSHOT, MEETINGS, RULES, HIRES, BOARD_PEOPLE, BOARD_COMMITTEES, PASSPORT_GRAPH, ...HOSTED];
+const TRACKED = [OPEN, SNAPSHOT, MEETINGS, RULES, HIRES, BOARD_PEOPLE, BOARD_COMMITTEES, PASSPORT_GRAPH, BSA, ...HOSTED];
 
 /**
  * `due` lists the dataset ids that are due. `failing` lists the selections
  * whose acquisition reports a failed command. `rebuilt` lists the tracked
  * files the rebuild rewrites. `releasesPublished` is what the held-release
  * step answers, `heldReleasesCurrent` what the check straight after it
- * answers, and `pinsCurrent` what the commit check answers.
+ * answers, and `pinsCurrent` what the commit check answers. `breaks` lists
+ * the files whose acquired bytes make the rebuild's checks fail, `checksFail`
+ * makes them fail whatever the tree holds, and `activityPutBack` is what the
+ * put-back of district activity answers, and `stoppedInSecondPass` stops the
+ * script once, in the rebuild that follows the put-back. `stages` runs the script once per
+ * stage named, in order, instead of once for the whole night; `result` is
+ * then the last run and `results` holds every run.
  */
 export function publish({
   due,
@@ -75,6 +89,11 @@ export function publish({
   pinsCurrent = false,
   releasesPublished = true,
   heldReleasesCurrent = true,
+  breaks = [],
+  checksFail = false,
+  activityPutBack = true,
+  stoppedInSecondPass = false,
+  stages = null,
 }, check) {
   const root = mkdtempSync(join(tmpdir(), "held-input-publisher-"));
   try {
@@ -132,7 +151,7 @@ export function publish({
         console.log(JSON.stringify({ due: due.map((id) => ({ id })), due_count: due.length }));
       } else {
         const selected = args[args.indexOf("--datasets") + 1];
-        const row = ${JSON.stringify(ACQUISITIONS)}.find((entry) => entry.datasets === selected);
+        const row = ${JSON.stringify([...ACQUISITIONS, ...OTHER_ACQUISITIONS])}.find((entry) => entry.datasets === selected);
         let commands = [];
         const current = row && readFileSync(row.artifact, "utf8") === ${JSON.stringify(ACQUIRED)};
         if (row && !current && selected.split(",").some((id) => due.includes(id))) {
@@ -147,23 +166,44 @@ export function publish({
       ${record("release_held_inputs")}
       const propose = process.argv.includes("--propose");
       const early = process.argv.includes("--held-releases");
+      if (process.argv.includes("--put-back")) process.exit(${activityPutBack ? 0 : 1});
       process.exit(propose ? ${releasesPublished ? 0 : 1} : early ? ${heldReleasesCurrent ? 0 : 1} : ${pinsCurrent ? 0 : 1});
     `);
     // The rebuild records the tree it was given, which is the tree that is
     // committed when the refresh is published, and rewrites the files a case
     // names. Asked for its published paths, it names the Worker's data, which
-    // the real staging script then stages.
+    // the real staging script then stages. Its checks fail while a file the
+    // case names holds acquired bytes: it then leaves the receipt the real
+    // rebuild leaves, naming the test that failed, and no proof.
     put("ops/first-class-refresh/rebuild-committed-read-models.mjs", `
-      import { readFileSync, writeFileSync } from "node:fs";
+      import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
       const proof = process.env.WAREHOUSE_REFRESH_PROOF;
       const tree = proof ? Object.fromEntries(${JSON.stringify(TRACKED)}.map((path) => [path, readFileSync(path, "utf8")])) : null;
       ${record("rebuild", ", tree")}
       if (process.argv.includes("--published-paths")) console.log("worker/src/data");
       if (proof) {
+        const broken = ${JSON.stringify(checksFail)} || ${JSON.stringify(breaks)}.some((path) => tree[path] === ${JSON.stringify(ACQUIRED)});
+        const stopped = ${JSON.stringify(join(root, "stopped"))};
+        if (!broken && ${JSON.stringify(stoppedInSecondPass)} && !existsSync(stopped)) {
+          // The step is stopped at its limit while the second pass runs.
+          writeFileSync(stopped, "");
+          process.kill(process.ppid, "SIGKILL");
+          process.exit(1);
+        }
+        if (broken) {
+          mkdirSync(".artifacts", { recursive: true });
+          writeFileSync(".artifacts/first-class-rebuild-receipt.json", JSON.stringify({
+            steps: [],
+            verification: { families: [{ family: "site", status: "failed", failure_summary: ${JSON.stringify(`✖ ${FAILING_CHECK} (1.5ms)`)} }] },
+          }));
+          process.exit(1);
+        }
         for (const path of ${JSON.stringify(rebuilt)}) writeFileSync(path, ${JSON.stringify(ACQUIRED)});
         writeFileSync(proof, "verified\\n");
       }
     `);
+    // The real summary of a rebuild that did not verify, which names the checks.
+    put("tools/lib/rebuild_failure_summary.mjs", readFileSync(join(repo, "tools/lib/rebuild_failure_summary.mjs"), "utf8"));
     put("tools/stage_declared_refresh_paths.sh", readFileSync(join(repo, "tools/stage_declared_refresh_paths.sh"), "utf8"));
     // The commit and push tail is stubbed too. Without these, a script that
     // got past the refusal would still fail and push nothing.
@@ -182,17 +222,23 @@ export function publish({
     const warehouse = join(root, "warehouse");
     mkdirSync(join(warehouse, "duckdb"), { recursive: true });
     writeFileSync(join(warehouse, "duckdb", "cityscroll.duckdb"), "");
-    const result = run("bash", [daily, "20261215", join(root, "daily")], work, {
+    const results = (stages || [null]).map((stage) => run("bash", [daily, "20261215", join(root, "daily")], work, {
       CITYSCROLL_REPO: work,
       CITYSCROLL_WAREHOUSE_ROOT: warehouse,
       CITYSCROLL_NODE_BIN: process.execPath,
       GH_TOKEN: "fixture-credential",
-    });
+      WAREHOUSE_DATA_PR_STAGE: stage || "all",
+    }));
+    const result = results.at(-1);
     const rows = readFileSync(log, "utf8").trim().split("\n").filter(Boolean).map((line) => JSON.parse(line));
     const refs = run("git", ["--git-dir", remote, "for-each-ref", "--format=%(refname)", "refs/heads"], root);
     assert.equal(refs.status, 0, refs.stderr);
     const pushed = (path, branch = DATED_BRANCH) => run("git", ["--git-dir", remote, "show", `${branch}:${path}`], root).stdout;
-    check({ result, rows, branches: refs.stdout.trim().split("\n"), pushed });
+    // The night's worktree as the script left it: the files staged in it, and one file's bytes.
+    const night = join(root, "daily");
+    const staged = () => run("git", ["diff", "--cached", "--name-only"], night).stdout.trim().split("\n").filter(Boolean);
+    const left = (path) => readFileSync(join(night, path), "utf8");
+    check({ result, results, rows, branches: refs.stdout.trim().split("\n"), pushed, staged, left });
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
@@ -233,3 +279,18 @@ export function releaseOrder(rows) {
 export const releaseProposals = (rows) => rows.filter(({ tool, args }) => tool === "release_held_inputs" && args.includes("--propose"));
 /** The tree the rebuild read. Absent when the rebuild did not run. */
 export const rebuiltTree = (rows) => rows.find(({ tool, tree }) => tool === "rebuild" && tree)?.tree || null;
+/** The tree each rebuild read, in order: one per run of the checks. */
+export const rebuiltTrees = (rows) => rows.filter(({ tool, tree }) => tool === "rebuild" && tree).map(({ tree }) => tree);
+/**
+ * Where the put-back of district activity ran, with the rebuilds either side
+ * of it, by position in the log. -1 when a step did not run.
+ */
+export function putBackOrder(rows) {
+  const rebuilds = rows.flatMap((row, index) => row.tool === "rebuild" && row.tree ? [index] : []);
+  return {
+    firstRebuild: rebuilds[0] ?? -1,
+    putBack: rows.findIndex(({ tool, args }) => tool === "release_held_inputs" && args.includes("--put-back")),
+    secondRebuild: rebuilds[1] ?? -1,
+    activityPublished: rows.findIndex(({ tool, args }) => tool === "refresh_retained_pin_generations" && args[args.indexOf("--only") + 1] === "district-activity"),
+  };
+}

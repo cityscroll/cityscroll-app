@@ -16,7 +16,7 @@
     },
     {
       "dataset_id": "district-activity",
-      "release_id": "20261217T010138Z-17b10a9af69c",
+      "release_id": "20261217T125259Z-754fcabfc973",
       "files": [
         {
           "path": "site/data/district_activity.json",

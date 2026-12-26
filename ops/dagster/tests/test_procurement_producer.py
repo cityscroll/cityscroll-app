@@ -54,7 +54,10 @@ class WarehouseDataPRAssetTest(unittest.TestCase):
         now = dt.datetime.fromisoformat(RUN_AT).timestamp()
         scheduled = {assets.WAREHOUSE_DATA_PR_DATE_TAG: "20261214"}
         with mock.patch.object(assets.time, "time", return_value=now), mock.patch.object(assets, "run_step") as step:
-            context = SimpleNamespace(run=SimpleNamespace(tags={}), log=mock.Mock())
+            context = SimpleNamespace(
+                run=SimpleNamespace(tags={}), log=mock.Mock(),
+                instance=mock.Mock(get_latest_materialization_event=mock.Mock(return_value=None)),
+            )
             result = assets.warehouse_data_pr.op.compute_fn.decorated_fn(context)
             self.assertEqual(result.metadata["status"], "not_scheduled")
             # A scheduled delivery whose window has closed is a missed delivery.
@@ -66,7 +69,10 @@ class WarehouseDataPRAssetTest(unittest.TestCase):
 
         for remaining in (30, assets.WAREHOUSE_DATA_PR_BUDGET_S + 60):
             tags = {**scheduled, assets.OPTIONAL_REFRESH_CUTOFF_TAG: str(now + remaining)}
-            context = SimpleNamespace(run=SimpleNamespace(tags=tags), log=mock.Mock())
+            context = SimpleNamespace(
+                run=SimpleNamespace(tags=tags), log=mock.Mock(),
+                instance=mock.Mock(get_latest_materialization_event=mock.Mock(return_value=None)),
+            )
             def side_effect(command, **kwargs):
                 if GATE in command:
                     return StepResult(command=list(command), returncode=0, duration_s=0.01, stdout_tail="", stderr_tail="")
@@ -86,6 +92,7 @@ class WarehouseDataPRAssetTest(unittest.TestCase):
             self.assertEqual(step.call_args.kwargs["timeout_s"], min(remaining, assets.WAREHOUSE_DATA_PR_BUDGET_S))
             self.assertTrue(step.call_args.kwargs["kill_process_group"])
             self.assertEqual(step.call_args.args[0][2:], ["20261214", "/fixture/staging-data-pr"])
+            self.assertEqual(step.call_args.kwargs["env"][assets.WAREHOUSE_DATA_PR_STAGE_ENV], "deliver")
 
 
 def _script(command: list[str]) -> str:

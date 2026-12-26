@@ -11,6 +11,7 @@
 // Inert until CITYSCROLL_ACCOUNTS_ENABLED is "true": otherwise it 404s.
 
 import { accountsEnabled } from "./account.mjs";
+import { renderCivicDocumentAssets, renderCivicDocumentMast, renderNodeFooter } from "../../site/civic_document_chrome.mjs";
 import { externalOriginReturnLink, isSafeSameOriginPath, resolveProcurementBridge } from "../../site/external_bridge.mjs";
 
 const AUTH_BASE = "https://api.cityscroll.org/account/v1";
@@ -56,7 +57,8 @@ function pageResponse(html, scriptNonce) {
         "base-uri 'none'",
         "form-action 'none'",
         "img-src 'self' data:",
-        "style-src 'unsafe-inline'",
+        "style-src 'unsafe-inline' https://cityscroll.org https://fonts.googleapis.com",
+        "font-src https://fonts.gstatic.com",
         // Turnstile loads its script and renders its challenge in an iframe from
         // challenges.cloudflare.com, and the widget posts back to the same origin.
         // These are exactly the origins the civic signup surface already allows
@@ -69,20 +71,38 @@ function pageResponse(html, scriptNonce) {
   });
 }
 
+// The header, footer, type and colours come from the site's own stylesheets,
+// named by absolute address because this page can be served on another host.
+// Only the form's layout is local, and it uses the shared tokens throughout.
+const SITE_ORIGIN = "https://cityscroll.org";
+
 const SHELL_STYLE = `
-  body{font:16px/1.5 system-ui,sans-serif;max-width:34rem;margin:0 auto;padding:2rem 1rem;color:#111;background:#fff}
-  h1{font-size:1.4rem}
-  .card{border:1px solid #d7d7d7;border-radius:12px;padding:1.25rem;margin-top:1rem}
-  label{display:block;font-weight:600;margin-bottom:.35rem}
-  input[type=email]{width:100%;box-sizing:border-box;padding:.6rem;border:1px solid #bbb;border-radius:8px;font:inherit}
-  button{margin-top:1rem;padding:.6rem 1.1rem;border:0;border-radius:8px;background:#0a4;color:#fff;font:inherit;font-weight:600;cursor:pointer}
-  .muted{color:#555;font-size:.95rem}
-  .status{margin-top:1rem;font-weight:600}
-  .return-link{display:inline-block;margin-bottom:.75rem;color:#1f3a6e;font-weight:600;text-decoration:none}
+  .account-document{padding-block:var(--space-6)}
+  .account-document h1{margin:0;font-size:clamp(1.6rem,4vw,2.35rem);line-height:1.1}
+  .account-document>*{max-width:34rem}
+  .card{box-sizing:border-box;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface);padding:var(--space-5);margin-top:var(--space-4)}
+  .card label{display:block;font-weight:600;margin-bottom:var(--space-2)}
+  .card input[type=email]{width:100%;box-sizing:border-box;min-height:46px;padding:var(--space-2) var(--space-3);border:1px solid var(--color-border-strong);border-radius:var(--radius-sm);background:var(--color-surface);color:var(--color-text)}
+  .card button,.return-cta{box-sizing:border-box;min-height:46px;margin-top:var(--space-4);padding:var(--space-2) var(--space-4);border:1px solid var(--color-action);border-radius:var(--radius-sm);background:var(--color-action);color:var(--color-surface);font-weight:600;cursor:pointer}
+  .card button:hover,.return-cta:hover{border-color:var(--color-action-hover);background:var(--color-action-hover)}
+  .account-document :is(a,button,input):focus-visible{outline:2px solid var(--color-action);outline-offset:2px}
+  .muted{color:var(--color-text-muted)}
+  .status{margin-top:var(--space-4);font-weight:600}
+  .return-link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
   .return-link:hover{text-decoration:underline}
-  .return-cta{display:inline-block;margin-top:1rem;padding:.6rem 1.1rem;border-radius:8px;background:#1f3a6e;color:#fff;font-weight:600;text-decoration:none}
+  .return-cta{display:inline-flex;align-items:center;text-decoration:none}
   .return-cta[hidden]{display:none}
 `;
+
+function shellHead(title) {
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>${title}</title>${renderCivicDocumentAssets(`${SITE_ORIGIN}/`)}<style>${SHELL_STYLE}</style></head>
+<body><a class="skip" href="#main">Skip to content</a>${renderCivicDocumentMast({ siteBase: SITE_ORIGIN })}
+<main id="main" class="node-document account-document">`;
+}
+
+const SHELL_FOOT = `</main>${renderNodeFooter({ siteBase: SITE_ORIGIN })}`;
 
 function signInShell(scriptNonce, { returnLink = null, bridgeLabel = "" } = {}) {
   const scopeSentence = bridgeLabel
@@ -92,10 +112,7 @@ function signInShell(scriptNonce, { returnLink = null, bridgeLabel = "" } = {}) 
     ? `<p><a class="return-link" id="return-top" href="${esc(returnLink.href)}">${esc(returnLink.label)}</a></p>`
     : "";
   const returnJson = JSON.stringify(returnLink?.href || "");
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
-<title>Sign in to CityScroll</title><style>${SHELL_STYLE}</style></head>
-<body>${returnMarkup}<h1>Sign in to CityScroll</h1>
+  return `${shellHead("Sign in to CityScroll")}${returnMarkup}<h1>Sign in to CityScroll</h1>
 <p class="muted">One CityScroll account, by email. ${scopeSentence} We send a one-time sign-in link; there is no password, and this does not sign you up for any email updates.</p>
 <div class="card">
   <label for="email">Email address</label>
@@ -104,6 +121,7 @@ function signInShell(scriptNonce, { returnLink = null, bridgeLabel = "" } = {}) 
   <button id="continue" type="button">Continue</button>
   <p id="status" class="status" role="status" aria-live="polite"></p>
 </div>
+${SHELL_FOOT}
 <script nonce="${scriptNonce}">
   (function(){
     var RETURN_TO=${returnJson};
@@ -177,10 +195,7 @@ function confirmShell(scriptNonce, { returnLink = null, bridge = null } = {}) {
   const initialLabel = JSON.stringify(returnLink?.label || "");
   const bridgeBase = JSON.stringify((bridge?.basePath || "").replace(/\/+$/, ""));
   const bridgeReturnLabel = JSON.stringify(bridge?.returnLabel || "");
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
-<title>Finish signing in</title><style>${SHELL_STYLE}</style></head>
-<body><h1>Finish signing in</h1>
+  return `${shellHead("Finish signing in")}<h1>Finish signing in</h1>
 <div class="card">
   <p class="muted">For your security, finishing sign-in is an explicit step. Open this link in the same browser where you started.</p>
   <button id="continue" type="button">Continue to CityScroll</button>
@@ -188,6 +203,7 @@ function confirmShell(scriptNonce, { returnLink = null, bridge = null } = {}) {
   <p><a id="return-cta" class="return-cta" href="/" hidden>Return to CityScroll</a></p>
   <p id="recover" class="muted" hidden><a href="/account">Request a new sign-in link</a></p>
 </div>
+${SHELL_FOOT}
 <script nonce="${scriptNonce}">
   (function(){
     var token='';var h=window.location.hash||'';

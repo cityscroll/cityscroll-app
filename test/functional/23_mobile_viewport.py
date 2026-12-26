@@ -132,7 +132,10 @@ def assert_mobile_surface(page: Page, name: str) -> None:
     assert "width=device-width" in metrics["viewport"], (name, metrics)
     failures = rendered_target_failures(page)
     assert not failures, f"{name}: touch targets below 44px: {failures[:12]}"
-    if name == "contracts":
+    if page.locator("header.document-mast").count():
+        assert_hub_header_and_language(page, name)
+    else:
+        # The app shell keeps its own masthead, with the language select beside the title.
         collision = page.evaluate(
             """() => {
               const a = document.querySelector('.lang-switcher').getBoundingClientRect();
@@ -140,7 +143,54 @@ def assert_mobile_surface(page: Page, name: str) -> None:
               return !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
             }"""
         )
-        assert not collision, "language selector overlaps the masthead title at 360px"
+        assert not collision, f"{name}: language selector overlaps the masthead title at 360px"
+
+
+def assert_hub_header_and_language(page: Page, name: str) -> None:
+    """The brand and nav links never overlap, and the language control fits the phone.
+
+    The control lives in the footer. A notice opened inside the app shell instead shows
+    the shell's own control in the strip below the header.
+    """
+    layout = page.evaluate(
+        """() => {
+          const box = el => {
+            const r = el.getBoundingClientRect();
+            return {
+              label: (el.getAttribute('aria-label') || el.textContent).trim(),
+              left: r.left, right: r.right, top: r.top, bottom: r.bottom,
+              width: r.width, height: r.height,
+            };
+          };
+          const mast = document.querySelector('header.document-mast');
+          const language = document.querySelector('footer .document-language')
+            || document.querySelector('body.notice-route .notice-language-slot .lang-switcher');
+          return {
+            width: document.documentElement.clientWidth,
+            brand: box(mast.querySelector('.document-brand')),
+            links: [...mast.querySelectorAll('.document-nav a')].map(box),
+            language: language && box(language),
+            select: language?.querySelector('select') && box(language.querySelector('select')),
+          };
+        }"""
+    )
+    assert len(layout["links"]) == 5, (name, layout["links"])
+    header = [layout["brand"], *layout["links"]]
+    assert layout["language"], f"{name}: no language control in the footer or the notice strip"
+    placed = [*header, layout["language"]]
+    for index, first in enumerate(placed):
+        for second in placed[index + 1:]:
+            apart = (
+                first["right"] <= second["left"] or first["left"] >= second["right"]
+                or first["bottom"] <= second["top"] or first["top"] >= second["bottom"]
+            )
+            assert apart, f"{name}: header or language control overlap at 360px: {first} {second}"
+    for link in layout["links"]:
+        assert link["width"] >= 43.5 and link["height"] >= 43.5, f"{name}: header link below 44px: {link}"
+    for item in [*placed, *([layout["select"]] if layout["select"] else [])]:
+        assert item["left"] >= 0 and item["right"] <= layout["width"] + 1, (
+            f"{name}: item runs past the 360px viewport: {item}"
+        )
 
 
 def install_and_measure_table(page: Page) -> dict:

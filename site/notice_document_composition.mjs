@@ -15,6 +15,9 @@ export function applyNoticeRouteState(active) {
   if (typeof document === "undefined") return;
   const isActive = Boolean(active);
   document.body?.classList.toggle(NOTICE_ROUTE_CLASS, isActive);
+  // A hub document already carries the standard header, and its language control
+  // stays in the footer, so a notice opened inside one needs neither moved in.
+  if (document.querySelector(".hub-mast")) return;
   const chrome = document.querySelector("#notice-route-chrome");
   if (!chrome) return;
   if (!chrome.dataset.noticeChromeReady) {

@@ -85,6 +85,7 @@ OPTIONAL_REFRESH_BUDGET_S = 120 * 60
 # verification before the capture steps and the push, so the two hours it
 # shared with the optional refresh stopped it on a slow night. The procurement
 # margin still ends the run before the next procurement tick.
+# Each stage has this limit; the run's cutoff bounds the three together.
 WAREHOUSE_DATA_PR_BUDGET_S = 4 * 60 * 60
 PROCUREMENT_START_MARGIN_S = 15 * 60
 OPTIONAL_REFRESH_CUTOFF_TAG = "cityscroll/optional_refresh_cutoff"
@@ -98,6 +99,8 @@ CATCH_UP_SCHEDULE_TAG = "cityscroll/catch_up_schedule"
 RETIREMENT_DECISION_ENV = "CITYSCROLL_RETIREMENT_DECISION"
 # The line the delivery tail prints when the gate verified a retirement.
 WAREHOUSE_DATA_PR_RETIRED_MARKER = "warehouse data PR trigger retired for proven cohorts"
+# The delivery tail runs the one stage this variable names.
+WAREHOUSE_DATA_PR_STAGE_ENV = "WAREHOUSE_DATA_PR_STAGE"
 # The delivery tail puts this directory first on PATH for the read-model rebuild
 # and its verification, whose capture steps and tests start `python3`.
 REBUILD_PYTHON_BIN_ENV = "CITYSCROLL_REBUILD_PYTHON_BIN"
@@ -2166,23 +2169,19 @@ def _missed_delivery(context, description: str, metadata: dict[str, Any]) -> Fai
 
     A warning in the step log reached nobody: five nights passed without a
     delivery while every run was recorded as a success. This job holds only
-    this step, so failing it fails only this run, and the run failure sensor
-    notifies.
+    the delivery stages, so failing one fails only this run, and the run
+    failure sensor notifies.
     """
     context.log.error(description)
     return Failure(description=description, metadata=metadata, allow_retries=False)
 
 
-@asset(
-    group_name="publish",
-    retry_policy=RetryPolicy(max_retries=0),
-    description="Deliver due Git-tracked warehouse outputs independently of the civic refresh job.",
-)
-def warehouse_data_pr(context: AssetExecutionContext) -> MaterializeResult:
+def _run_warehouse_data_pr_stage(context: AssetExecutionContext, stage: str) -> MaterializeResult:
+    """Run one stage of the delivery tail: acquire, verify or deliver."""
     tags = context.run.tags
     date = tags.get(WAREHOUSE_DATA_PR_DATE_TAG)
     if not date:
-        return MaterializeResult(metadata={"status": "not_scheduled"})
+        return MaterializeResult(metadata={"status": "not_scheduled", "stage": stage})
     try:
         remaining = float(tags.get(OPTIONAL_REFRESH_CUTOFF_TAG, "0")) - time.time()
     except ValueError:
@@ -2191,7 +2190,7 @@ def warehouse_data_pr(context: AssetExecutionContext) -> MaterializeResult:
         raise _missed_delivery(
             context,
             f"The {date} warehouse data pull request started after its window closed.",
-            {"status": "window_expired"},
+            {"status": "window_expired", "stage": stage},
         )
     decision = "unset"
     try:
@@ -2208,9 +2207,13 @@ def warehouse_data_pr(context: AssetExecutionContext) -> MaterializeResult:
                 context,
                 f"The warehouse data pull request did not start: {error}. "
                 "Run 'make setup-a11y' on the scheduler host.",
-                {"status": "gap", "reason": "browser_runtime_unavailable", "retirement_decision": decision},
+                {
+                    "status": "gap", "stage": stage, "reason": "browser_runtime_unavailable",
+                    "retirement_decision": decision,
+                },
             ) from error
         _require_owner_epoch(workspace, env, "publish")
+        env[WAREHOUSE_DATA_PR_STAGE_ENV] = stage
         result = run_step(
             ["bash", "ops/dagster/warehouse-data-pr.sh", date, str(workspace.with_name(workspace.name + "-data-pr"))],
             cwd=workspace,
@@ -2226,7 +2229,8 @@ def warehouse_data_pr(context: AssetExecutionContext) -> MaterializeResult:
             context,
             f"Warehouse data pull request stopped: {reason}",
             {
-                "status": "gap", "reason": reason, "error_type": type(error).__name__, "retirement_decision": decision,
+                "status": "gap", "stage": stage, "reason": reason, "error_type": type(error).__name__,
+                "retirement_decision": decision,
                 **({"output_tail": output[-1500:]} if output else {}),
             },
         ) from error
@@ -2240,7 +2244,7 @@ def warehouse_data_pr(context: AssetExecutionContext) -> MaterializeResult:
             )
         lines = result.stderr_tail.strip().splitlines()
         metadata = {
-            "status": "gap", "exit_code": result.returncode, "retirement_decision": decision,
+            "status": "gap", "stage": stage, "exit_code": result.returncode, "retirement_decision": decision,
             "output_tail": result.stderr_tail[-1500:],
         }
         if result.stdout_tail.strip():
@@ -2254,9 +2258,53 @@ def warehouse_data_pr(context: AssetExecutionContext) -> MaterializeResult:
     retired = WAREHOUSE_DATA_PR_RETIRED_MARKER in result.stdout_tail.splitlines()
     return MaterializeResult(metadata={
         "status": "completed",
+        "stage": stage,
         "retirement_decision": decision,
         "retirement": "deactivated" if retired else "retained",
     })
+
+
+def _continue_warehouse_data_pr(
+    context: AssetExecutionContext, upstream: AssetsDefinition, stage: str,
+) -> MaterializeResult:
+    """Run a later stage, unless this run's earlier stage found the trigger retired.
+
+    A run launched on the later stages alone has no earlier stage to read. The
+    tail itself refuses when there is nothing to continue.
+    """
+    recorded = _metadata_from_this_run(context, upstream)
+    if recorded and recorded.get("retirement") == "deactivated":
+        return MaterializeResult(metadata={"status": "retired", "retirement": "deactivated", "stage": stage})
+    return _run_warehouse_data_pr_stage(context, stage)
+
+
+@asset(
+    group_name="publish",
+    retry_policy=RetryPolicy(max_retries=0),
+    description="Acquire the due warehouse datasets and record them for the later delivery stages.",
+)
+def warehouse_data_pr_acquire(context: AssetExecutionContext) -> MaterializeResult:
+    return _run_warehouse_data_pr_stage(context, "acquire")
+
+
+@asset(
+    group_name="publish",
+    deps=[warehouse_data_pr_acquire],
+    retry_policy=RetryPolicy(max_retries=0),
+    description="Rebuild the committed read models from the recorded acquisition and run the checks.",
+)
+def warehouse_data_pr_verify(context: AssetExecutionContext) -> MaterializeResult:
+    return _continue_warehouse_data_pr(context, warehouse_data_pr_acquire, "verify")
+
+
+@asset(
+    group_name="publish",
+    deps=[warehouse_data_pr_verify],
+    retry_policy=RetryPolicy(max_retries=0),
+    description="Commit and push the verified warehouse outputs and open the data pull request.",
+)
+def warehouse_data_pr(context: AssetExecutionContext) -> MaterializeResult:
+    return _continue_warehouse_data_pr(context, warehouse_data_pr_verify, "deliver")
 
 
 @asset_check(

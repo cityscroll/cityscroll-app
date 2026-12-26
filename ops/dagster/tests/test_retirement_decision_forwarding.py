@@ -50,7 +50,11 @@ def _materialize(environ: dict[str, str], *, stdout: str = NOTHING_DUE, returnco
         assets.WAREHOUSE_DATA_PR_DATE_TAG: "20261216",
         assets.OPTIONAL_REFRESH_CUTOFF_TAG: str(now + 600),
     }
-    context = SimpleNamespace(run=SimpleNamespace(tags=tags), log=mock.Mock())
+    # No earlier stage ran in this run.
+    context = SimpleNamespace(
+        run=SimpleNamespace(tags=tags), log=mock.Mock(),
+        instance=mock.Mock(get_latest_materialization_event=mock.Mock(return_value=None)),
+    )
     launches: list[tuple[list[str], dict[str, str]]] = []
 
     def step(command, *, cwd, env=None, **_kwargs) -> StepResult:
@@ -75,6 +79,7 @@ def _materialize(environ: dict[str, str], *, stdout: str = NOTHING_DUE, returnco
     assert len(launches) == 1, launches
     command, env = launches[0]
     assert command[:2] == ["bash", "ops/dagster/warehouse-data-pr.sh"], command
+    assert env[assets.WAREHOUSE_DATA_PR_STAGE_ENV] == "deliver", env
     return result, env
 
 

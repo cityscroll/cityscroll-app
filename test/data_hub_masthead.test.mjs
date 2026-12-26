@@ -8,7 +8,6 @@ import { primaryDocumentOutputs } from "../tools/build_primary_documents.mjs";
 // Data Hub routes open on records. These checks read the exact documents the
 // build emits (no browser), so they also guard the no-JS first paint.
 const HUB_ROUTES = ["/now/", "/browse/", "/browse/contracts/", "/browse/rules/", "/browse/meetings/", "/browse/exams/", "/browse/documents/"];
-const HUB_CONTEXT = ':is([data-primary-context="browse"],[data-primary-context="now"])';
 
 const outputs = new Map(primaryDocumentOutputs().map(([path, body]) => [path.replace(/\\/g, "/"), body]));
 function documentFor(route) {
@@ -25,33 +24,34 @@ test("every Data Hub route renders without an empty traversal bar", () => {
   }
 });
 
-test("every Data Hub route is in a context the slim masthead selects", () => {
-  const appCss = readFileSync("site/app-shell.css", "utf8");
-  assert.ok(appCss.includes(`${HUB_CONTEXT} .masthead .home-local-entry`), "app-shell.css ships the slim masthead rules");
+test("every Data Hub route opens on its records under the shared header, without the homepage shell", () => {
   for (const route of HUB_ROUTES) {
     const html = documentFor(route);
     assert.match(html, /<body[^>]*data-primary-context="(?:browse|now)"/, `${route} carries a hub context`);
-    assert.ok(
-      html.includes('href="/app-shell.css"') || html.includes(`${HUB_CONTEXT} .masthead .home-local-entry`),
-      `${route} ships the slim masthead rules`,
-    );
+    assert.match(html, /<header class="document-mast hub-mast">/, `${route} carries the shared header`);
+    assert.ok(/<base href="\/"/.test(html) && html.includes('href="brand.css"'), `${route} loads the sheet that styles it`);
+    assert.doesNotMatch(html, /class="(?:masthead|home-local-entry|home-topic-entry|now-entry-row|cr-tagline)"/, `${route} leaves the homepage shell behind`);
+    assert.equal((html.match(/<h1\b/g) || []).length, 1, `${route} keeps one page heading`);
+    assert.ok(html.indexOf('id="langNotice"') > html.indexOf('<main id="main"'), `${route} keeps the translation notice`);
+    assert.ok(html.indexOf('id="sessionBanner"') > html.indexOf('<main id="main"'), `${route} keeps the signed-in banner`);
+    assert.equal(html.includes('id="browse-child-nav"'), route !== "/now/", `${route} record-type tabs`);
+    if (route !== "/now/") assert.match(html, /<section class="wrap hub-tabs" aria-label="Browse by type"[^>]*><div class="browse-child-nav"/, `${route} names the region its tabs sit in`);
   }
 });
 
-test("the slim masthead replaces the homepage address card and wrapped pills on hub routes", () => {
-  const shell = readFileSync("site/app-shell.css", "utf8");
-  const hidden = shell.slice(shell.indexOf(`${HUB_CONTEXT} .masthead .home-local-entry`));
-  const selectorList = hidden.slice(0, hidden.indexOf("{display:none}"));
-  for (const part of [".home-local-entry", ".cr-rule--mid", ".cr-tagline", ".browse-facet-label", ".now-entry span"]) {
-    assert.ok(selectorList.includes(`.masthead ${part}`), `${part} is hidden on hub routes`);
+test("a language picked before the application starts is still bound beside the footer select", () => {
+  for (const route of HUB_ROUTES) {
+    const html = documentFor(route);
+    const footer = html.slice(html.lastIndexOf("<footer"), html.lastIndexOf("</footer>"));
+    assert.match(footer, /<\/select><script data-lang-select-early-bind="true">/, route);
+    assert.equal((html.match(/data-lang-select-early-bind/g) || []).length, 1, route);
   }
-  // The primary links stay as one compact row instead of being hidden or wrapped into ovals.
-  assert.match(shell, new RegExp(`${HUB_CONTEXT.replace(/[()[\]]/g, "\\$&")} \\.masthead \\.now-entry-row\\{display:flex;flex-wrap:wrap;justify-content:center`));
-  // The old route-by-route override is gone: the slim treatment is the hub default.
-  assert.doesNotMatch(shell, /body:has\(#tab-money\.active\) \.now-entry-row/);
-  // The homepage keeps its own hero: the markup is still in the shell and no rule hides it for home.
+});
+
+test("the homepage keeps its own hero, and no slim-masthead rules are left over for hub routes", () => {
+  const shell = readFileSync("site/app-shell.css", "utf8");
+  assert.doesNotMatch(shell, /\[data-primary-context="(?:browse|now)"\]\) \.masthead/);
   assert.match(readFileSync("site/index.html", "utf8"), /<section class="home-local-entry"/);
-  assert.doesNotMatch(selectorList, /data-primary-context="home"/);
 });
 
 test("Browse record-type cards ask plain-English questions and name sources without pipeline arrows", () => {

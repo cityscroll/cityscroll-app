@@ -20,6 +20,12 @@
  *                           tracked copies there are the fallback; do not run
  *                           this against a working tree you mean to commit.
  *   --receipt-out <file>    where to write the input receipt.
+ *   --consumer-receipts-dir <dir>
+ *                           also store a completed hydration as the installed
+ *                           App hydration receipt in <dir>. Without it,
+ *                           CITYSCROLL_DATA_STATE_DIR names
+ *                           <state dir>/consumer-receipts; with neither, or in
+ *                           CI, nothing more is written.
  *
  * Exit status: 0 hydrated; 3 a DATA condition (the group is not promoted, is
  * expired against its source policy, is an incompatible schema, or is
@@ -58,6 +64,7 @@ import {
   inputDigest,
   sealedCohortMatchesCheckout,
 } from "./lib/procurement_release_input.mjs";
+import { storeAppHydrationReceipt } from "./lib/consumer_receipts.mjs";
 
 export { INPUT_RECEIPT_SCHEMA };
 export const DEFAULT_REGISTRY = R2_REGISTRY_PATH;
@@ -446,6 +453,10 @@ async function main(argv) {
       matchCheckoutInputs: Boolean(opts.matchCheckoutInputs),
     });
     writeReceipt(receipt);
+    // An installed host names a state directory; store the completed
+    // hydration where the data repository's retirement evidence reads it.
+    const stored = storeAppHydrationReceipt(receipt, { explicitDir: opts.consumerReceiptsDir || null });
+    if (stored) console.log(`stored installed App hydration receipt ${stored.file} (sha256 ${stored.sha256})`);
     if (receipt.stale && receipt.stale_warnings?.length) {
       console.warn(`[stale-while-revalidate] procurement group ${receipt.group_id} hydrated with stale members (code deploy decoupled from data age): ${receipt.stale_warnings.map((w) => w.message).join("; ")}`);
     }
