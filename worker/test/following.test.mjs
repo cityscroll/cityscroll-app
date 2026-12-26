@@ -118,7 +118,8 @@ test("choose-step Following URLs keep scope without previewing or saving", async
   assert.match(html, /following-scope-link on"[^>]*data-following-scope-value="Brooklyn"/);
   assert.doesNotMatch(html, /data-following-subscribe-form/);
   assert.doesNotMatch(html, /name="email"/);
-  assert.match(html, /Choosing a topic or place does not start a watch/);
+  assert.match(html, /class="following-form-action-preview"[^>]*>Preview matches<\/button>/);
+  assert.doesNotMatch(html, /data-following-next-action/);
 });
 
 test("the edge Following renderer keeps the create-first empty state on a fresh visit", async () => {

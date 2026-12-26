@@ -1165,7 +1165,7 @@ const STRINGS = {
     now_about_data: "About the data",
     now_email_me: "Email me these",
     now_act_by_title: "Act by",
-    now_act_by_deck: "Open action windows, ordered by their published deadline.",
+    now_act_by_deck: "Things you can still act on. The soonest deadline comes first.",
     now_happening_title: "Happening soon",
     now_happening_deck: "Hearings, auctions, and effective dates, ordered by event time.",
     now_loading: "Loading current deadlines and events…",
