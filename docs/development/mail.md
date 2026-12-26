@@ -17,9 +17,11 @@ pnpm exec wrangler dev --local --var MAIL_TRANSPORT:sink --var ANALYTICS_ENVIRON
 For local watch signup, set a fixture `TOKEN_SECRET` in `worker/.dev.vars` and a
 [documented Turnstile testing secret](https://developers.cloudflare.com/turnstile/troubleshooting/testing/),
 and use the matching testing sitekey in the local form. The sink works without a Resend API
-key. Restore the Worker's pinned build inputs if starting from a source-only
-checkout. The Worker unit job in [CI](../../.github/workflows/ci.yml) lists
-the exact hydration steps.
+key. Run `make seed-pins` once with network access, then restore the Worker's
+pinned build inputs if starting from a source-only checkout. The
+[offline release inputs](../../ARCHITECTURE.md#building-blocks) own the cache
+and pin-mode contract, and the Worker unit job in
+[CI](../../.github/workflows/ci.yml) lists the exact hydration steps.
 
 The existing `ALERTS_LIVE` gate still controls digest attempts. Set it to
 `true` in the local sink environment to capture a digest; a rehearsal or

@@ -23,7 +23,11 @@ re-reads completed state before deciding whether publication is still needed.
 Publication receipts keep planned operations separate from operations actually
 attempted and confirmed, including provider calls that fail.
 Confirmed counts are provider-acknowledged lower bounds, not provider or billed
-totals. The deployment workflow still attempts the independent Worker code deployment
+totals. Each receipt also reports how many immutable keys the active and rollback
+generations reference, how many are rollback-only, and how many the prior rollback
+generation referenced that neither current generation does. Those counts are an
+observation for churn review; publication lists no keys and deletes none.
+The deployment workflow still attempts the independent Worker code deployment
 before reporting a route-data publication failure.
 
 ## Provider-native invocation profiles

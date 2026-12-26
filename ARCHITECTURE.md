@@ -30,7 +30,7 @@ The [scheduled hosting monitor](.github/workflows/cutover-regression.yml) select
 
 Exercise data transformations against pinned releases. Run browser interactions against the local site with explicit fixtures and deny other origins, since opening a list also starts outcome prefetches. The [functional runner](test/functional/run.sh) leaves `*_live.py` to deployment workflows when serving on loopback. Label live Land checks with `CityScrollSmoke` for attribution and permit one outcome read per Worker host for the asserted project. The label grants no privileges. [Browser policy](test/functional/land_network.py) · [Network check](test/functional/40_land_map_activation.py)
 
-Reflectionbot shares a per-location allowance across Near You and Following so changing filters cannot multiply its budget. Reject excess requests before document work. [Worker check](worker/test/reflectionbot.test.mjs)
+Named high-volume crawlers — Reflectionbot, GPTBot, Amazonbot, SemrushBot, and ClaudeBot — each have one allowance across Near You and Following in each Cloudflare location, so changing filters or documents cannot multiply a crawler's budget. Reject excess requests before document work. [Worker check](worker/test/reflectionbot.test.mjs)
 
 ## Where should a new read get its data?
 

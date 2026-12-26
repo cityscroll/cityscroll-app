@@ -4,10 +4,11 @@
  *
  * One command (`npm run replay:rust`) freezes the published contracts and
  * awards release named in ops/first-class-refresh/contracts-awards-release-pin.json
- * by content hash (fetched and verified by the same code path as
- * tools/hydrate_contracts_awards_release.mjs, cached outside the repository)
- * and runs the two shipped Rust modules against their JavaScript references
- * over the real solicitation and contract text, offline:
+ * by content hash (read from the shared offline pin cache seeded by
+ * `make seed-pins`, or fetched when CITYSCROLL_PIN_MODE=live, and verified by
+ * the same code path as tools/hydrate_contracts_awards_release.mjs, then staged
+ * outside the repository) and runs the two shipped Rust modules against their
+ * JavaScript references over the real solicitation and contract text, offline:
  *
  *   keyword_matcher_wasm  Runs site/keyword_matcher.mjs (JavaScript reference)
  *                         and worker/src/lib/keyword_matcher_wasm over the same
