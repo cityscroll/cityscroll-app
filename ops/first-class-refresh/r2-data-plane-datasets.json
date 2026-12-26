@@ -1272,6 +1272,7 @@
       "owner_files": [
         "tools/build_agency_entity_publication.mjs",
         "tools/build_evaluated_agency_fixture.mjs",
+        "tools/lib/gated_release_outputs.mjs",
         "tools/worker_startup_budget.mjs"
       ],
       "served_reader_files": [

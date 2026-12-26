@@ -197,6 +197,56 @@ test("propose advances a pin from the published manifest and check rejects a rel
   });
 });
 
+test("the agency entity publication is republished after the constellation and its pin row advances", () => {
+  const ids = GATED_PIN_OUTPUTS.map((entry) => entry.dataset_id);
+  const output = GATED_PIN_OUTPUTS.find((entry) => entry.dataset_id === "agency-entity-publication");
+  assert.ok(output, "the entity publication is a gated output");
+  assert.equal(output.pin, GATED_PIN_OUTPUTS.find((entry) => entry.dataset_id === "agency-constellation-lookup").pin);
+  assert.equal(output.path, "site/data/agency_entity_publication.json");
+  assert.equal(output.builder, "tools/build_agency_entity_publication.mjs");
+  assert.ok(output.freshness_gates.includes("tools/build_agency_entity_publication.mjs"));
+  assert.ok(ids.indexOf("agency-constellation-lookup") < ids.indexOf("agency-entity-publication"));
+  assert.ok(Object.values(AGENCY_ENTITY_INPUTS).includes("site/data/agency_constellation_lookup.json"));
+  assert.equal(namedHostedPinPublishers(ROOT).get("agency-entity-publication"), GATED_OUTPUT_PIN_OWNER);
+  withTempDirSync("gated-entity-pin", (root) => {
+    const constellation = GATED_PIN_OUTPUTS.find((entry) => entry.dataset_id === "agency-constellation-lookup");
+    mkdirSync(path.join(root, path.dirname(output.pin)), { recursive: true });
+    mkdirSync(path.join(root, path.dirname(output.path)), { recursive: true });
+    const pin = {
+      schema: "test",
+      datasets: [
+        pinDocument(constellation, "constellation-release", "e".repeat(64), 3).datasets[0],
+        pinDocument(output, "old-entity-release", "c".repeat(64), 2).datasets[0],
+      ],
+    };
+    writeFileSync(path.join(root, output.pin), `${JSON.stringify(pin, null, 2)}\n`);
+    writeFileSync(path.join(root, output.path), `${JSON.stringify({ generated_at: "2026-01-02T00:00:00.000Z" })}\n`);
+    const manifest = {
+      dataset_id: output.dataset_id,
+      release_id: "20260102T000000Z-eeeeeeeeeeee",
+      files: [{ served_path: output.path.replace(/^site\//, ""), sha256: "f".repeat(64), bytes: 7 }],
+    };
+    const published = [];
+    const receipt = proposeGatedOutputPins({
+      sourceRoot: root,
+      worktree: root,
+      datasets: [output],
+      publish: ({ dataset }) => {
+        published.push(dataset.dataset_id);
+        return { ok: true, manifest };
+      },
+    });
+    assert.deepEqual(published, ["agency-entity-publication"]);
+    assert.equal(receipt.status, "pinned");
+    assert.equal(receipt.datasets[0].status, "advanced");
+    const after = JSON.parse(readFileSync(path.join(root, output.pin), "utf8"));
+    assert.equal(after.datasets[0].release_id, "constellation-release");
+    assert.equal(after.datasets[1].release_id, manifest.release_id);
+    assert.equal(after.datasets[1].files[0].sha256, "f".repeat(64));
+    assert.equal(checkGatedOutputPins({ worktree: root, datasets: [output], readManifest: () => manifest }).ok, true);
+  });
+});
+
 test("a hosted deferral restores a gated input and names the finding", () => {
   const input = GATED_PIN_INPUTS.find((entry) => entry.artifact_id === "meetings-domain");
   withTempDirSync("gated-input", (root) => {
