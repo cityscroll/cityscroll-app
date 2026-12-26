@@ -215,14 +215,16 @@ load_night() {
   done < "$night/incomplete_paths"
 }
 
-# A stage started alone may find the base branch moved, usually by the fix the
-# night was waiting for. The night's files are carried onto the new base, and
-# the read models are rebuilt and checked there. They are not carried when the
-# base moved a release pin, because the inputs restored for the old pin are
-# what the night was acquired against, or when it changed a file the night
-# also changed.
+# A check stage may find the base branch moved since the acquisition, by the
+# fix the night was waiting for or by any other merge during the hour the
+# acquisition takes. Where Git can carry the night's files onto the new base,
+# the read models are rebuilt and checked there. Where it cannot, because the
+# base moved a release pin (the inputs restored for the old pin are what the
+# night was acquired against) or changed a file the night also changed, the
+# night is checked on the commit it was acquired on, as a night run in one
+# process is, and the deliver stage replays its commit onto the base.
 continue_on_current_base() {
-  local acquired_on current
+  local acquired_on current refusal
   acquired_on="$(git rev-parse HEAD)"
   current="$(git rev-parse "origin/$base")"
   if [ "$acquired_on" = "$current" ]; then
@@ -230,12 +232,12 @@ continue_on_current_base() {
   fi
   if ! git diff --quiet "$acquired_on" "$current" -- \
       ':(glob)ops/first-class-refresh/*-release-pin.json' test/pinned-replay/input-pin.json; then
-    echo "The base branch moved a release pin after this night was acquired, so the inputs restored for it are out of date. Start the acquire stage again." >&2
-    exit 1
+    echo "The base branch moved a release pin after this night was acquired. Checking the night on ${acquired_on:0:9}, the commit it was acquired on; the deliver stage carries it onto $base."
+    return 0
   fi
-  if ! git checkout --quiet --detach "$current"; then
-    echo "The base branch changed files this night also changed; Git names them above. Start the acquire stage again." >&2
-    exit 1
+  if ! refusal="$(git checkout --quiet --detach "$current" 2>&1)"; then
+    echo "The base branch changed $(printf '%s\n' "$refusal" | grep -c "^$(printf '\t')") files this night also changed. Checking the night on ${acquired_on:0:9}, the commit it was acquired on; the deliver stage carries it onto $base."
+    return 0
   fi
   echo "Continuing the night acquired on ${acquired_on:0:9} on $base at ${current:0:9}."
   install_root_packages
