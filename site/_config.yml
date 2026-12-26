@@ -199,6 +199,8 @@ exclude:
   - data/nys_dol_contractor_registry
   - data/nyc_sca_prequalified_firms
   - data/historical_project_context
+  - data/city_wording/title_category_model.json
+  - data/city_wording/title_category_receipt.json
   - experimental
   - internal
   - node_modules
