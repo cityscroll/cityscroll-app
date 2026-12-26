@@ -97,7 +97,7 @@ import {
 } from "./procurement_contract_substance_ui.mjs";
 import { EMMONS_ANCHORS, EMMONS_ROUTES } from "./emmons_shelter_monitor_pack.mjs";
 import { procurementIntentSurfaceHtmlFromOptions } from "./procurement_intent_public_surfaces.mjs";
-import { humanDateText } from "./human_date.mjs";
+import { formatHumanDate, humanDateText } from "./human_date.mjs";
 
 
 function esc(value) {
@@ -208,10 +208,22 @@ function procurementFactValue(facts, kind, value, object) {
     return href ? `<a class="ui-constellation-link procurement-identifier-link" href="${esc(href)}" data-search-key="${esc(label)}">${esc(label)}</a>` : esc(label);
   }
   if (["notice_publication_date", "registration_date", "award_date"].includes(kind) && entry?.date_basis) {
-    return `${esc(humanDateText(entry.value || label))} <span class="procurement-date-basis" data-date-basis="${esc(entry.date_basis)}">(basis: ${esc(entry.date_basis)})</span>`;
+    return `${procurementDateHtml(entry.value || label)} <span class="procurement-date-basis" data-date-basis="${esc(entry.date_basis)}">(basis: ${esc(entry.date_basis)})</span>`;
   }
   const shown = entry?.value || label;
-  return esc(kind.endsWith("_date") ? humanDateText(shown) : shown);
+  return kind.endsWith("_date") ? procurementDateHtml(shown) : esc(shown);
+}
+
+/**
+ * A date fact in words, with its source ISO value kept machine-readable in
+ * `<time datetime>`. A value that is not an ISO day stays as written, unwrapped.
+ */
+function procurementDateHtml(value) {
+  const source = String(value ?? "").trim();
+  const shown = esc(humanDateText(source));
+  return /^\d{4}-\d{2}-\d{2}(?!\d)/.test(source) && formatHumanDate(source)
+    ? `<time datetime="${esc(source)}">${shown}</time>`
+    : shown;
 }
 
 // Stages whose date, amount and source record the spine states in full. The
@@ -835,7 +847,7 @@ export function renderProcurementDocument(object = {}, observations = [], {
     ["Contract Reporter number", object?.identity_keys?.contract_reporter_numbers?.[0], "contract_reporter_number"],
     ["Solicitation", object?.identity_keys?.solicitation_ids?.[0], "solicitation_id"],
     ["Event", object?.identity_keys?.event_ids?.[0], "event_id"],
-  ].filter(([, value]) => value).map(([label, value, kind]) => `<div><dt>${esc(label)}</dt><dd>${kind ? procurementFactValue(facts, kind, value, object) : esc(/^Contract (start|end)$/.test(label) ? humanDateText(value) : value)}</dd></div>`).join("");
+  ].filter(([, value]) => value).map(([label, value, kind]) => `<div><dt>${esc(label)}</dt><dd>${kind ? procurementFactValue(facts, kind, value, object) : (/^Contract (start|end)$/.test(label) ? procurementDateHtml(value) : esc(value))}</dd></div>`).join("");
   const sourceItems = procurementOfficialSourceItems(object, observations, { lookupReceipt });
   const coverageLedger = object?.cross_source_coverage_ledger || buildCrossSourceCoverageLedger({
     object,
