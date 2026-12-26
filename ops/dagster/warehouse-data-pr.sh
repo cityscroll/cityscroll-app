@@ -1,11 +1,30 @@
 #!/usr/bin/env bash
 # The daily Git delivery tail. Dagster owns the shared writer and the deadline.
+#
+# The night runs in three stages, and WAREHOUSE_DATA_PR_STAGE starts one alone:
+#
+#   acquire  resets the worktree, fetches what is due and stages it
+#   verify   rebuilds the committed read models and runs the pull request's checks
+#   deliver  publishes the pins, commits, pushes and opens the pull request
+#
+# Unset, or `all`, runs the three in one process. Each stage records what the
+# night has reached under .artifacts in the worktree, and a stage started alone
+# continues from that record. A failure in the checks or in the push is then
+# repeated on its own, without an hour of acquisition in front of it. A new
+# acquisition resets the worktree, and the record with it.
 set -euo pipefail
 
 date_id="${1:?scheduled date is required}"
 worktree="${2:?dedicated worktree is required}"
 source_checkout="$PWD"
 [[ "$date_id" =~ ^[0-9]{8}$ ]] || exit 2
+stage="${WAREHOUSE_DATA_PR_STAGE:-all}"
+case "$stage" in
+  all|acquire|verify|deliver) ;;
+  *)
+    echo "Unknown stage '$stage'. Expected acquire, verify, deliver or all." >&2
+    exit 2 ;;
+esac
 : "${CITYSCROLL_REPO:?source checkout is required}"
 : "${CITYSCROLL_WAREHOUSE_ROOT:?retained warehouse is required}"
 : "${GH_TOKEN:?the existing refresh automation token is required}"
@@ -35,6 +54,7 @@ staffing="staffing-exams"
 rules="rules-domain"
 bsa="bsa-calendar"
 open="contracts-open"
+selection="$council,$roll,$codes,$pin,$agency,$staffing,$rules,$bsa,$open"
 FIRST_CLASS_REFRESH_STARTED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 export FIRST_CLASS_REFRESH_STARTED_AT
 
@@ -50,6 +70,9 @@ if [ "$(git -C "$CITYSCROLL_REPO" rev-parse --is-shallow-repository)" = true ]; 
 else
   git -C "$CITYSCROLL_REPO" fetch --quiet origin "$base_refspec"
 fi
+night=.artifacts/warehouse-data-pr-night
+reached=""
+if [ "$stage" = all ] || [ "$stage" = acquire ]; then
 if [ ! -f "$worktree/.git" ]; then
   git -C "$CITYSCROLL_REPO" worktree add --quiet --force --detach "$worktree" "origin/$base"
 fi
@@ -61,11 +84,21 @@ for directory in worker/node_modules warehouse/.venv; do
     ln -s "$source_checkout/$directory" "$directory"
   fi
 done
+else
+  # A stage that continues a night leaves the worktree as that night left it.
+  if [ ! -f "$worktree/.git" ] || [ ! -f "$worktree/$night/reached" ]; then
+    echo "No acquisition is recorded in $worktree. Start the acquire stage first." >&2
+    exit 1
+  fi
+  cd "$worktree"
+fi
+owner_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
 # The site test family imports the root lockfile's packages. They belong to
 # this tree's lockfile, not to the prepared checkout, so install them here and
 # again only when the lockfile moves. A tree that cannot be verified cannot be
 # delivered: stop before any acquisition starts.
+install_root_packages() {
 if [ -f package-lock.json ]; then
   root_lock="$(git hash-object package-lock.json)"
   root_stamp=node_modules/.root-lockfile
@@ -78,7 +111,89 @@ if [ -f package-lock.json ]; then
     printf '%s\n' "$root_lock" > "$root_stamp"
   fi
 fi
+}
+if [ "$stage" = all ] || [ "$stage" = acquire ]; then
+  install_root_packages
+fi
 
+# What the night has reached, for a stage that is started alone: the receipts
+# and the incomplete outputs the acquisition named, whether a dataset stayed on
+# its prior generation, and the commit and index the stage ended on.
+save_night() {
+  rm -f "$night/reached"
+  mkdir -p "$night"
+  printf '%s\n' "$date_id" > "$night/date"
+  printf '%s\n' "$FIRST_CLASS_REFRESH_STARTED_AT" > "$night/started_at"
+  printf '%s\n' "$due_count" > "$night/due_count"
+  printf '%s\n' "$failed" > "$night/failed"
+  printf '%s\n' ${receipt_args[@]+"${receipt_args[@]}"} > "$night/receipt_args"
+  printf '%s\n' ${incomplete_paths[@]+"${incomplete_paths[@]}"} > "$night/incomplete_paths"
+  git rev-parse HEAD > "$night/head"
+  git write-tree > "$night/tree"
+  # Written last: a record only ever describes a stage that finished.
+  printf '%s\n' "$1" > "$night/reached"
+  reached="$1"
+}
+
+# Kept work is never yesterday's: the same limit the acquisition journal uses.
+load_night() {
+  local recorded line
+  recorded="$(cat "$night/date")"
+  if [ "$recorded" != "$date_id" ]; then
+    echo "The worktree holds the night of $recorded, not $date_id. Start the acquire stage for $date_id." >&2
+    exit 1
+  fi
+  FIRST_CLASS_REFRESH_STARTED_AT="$(cat "$night/started_at")"
+  export FIRST_CLASS_REFRESH_STARTED_AT
+  if ! "$node" -e 'process.exit(Date.now() - Date.parse(process.argv[1]) <= 12 * 3600 * 1000 ? 0 : 1)' \
+      "$FIRST_CLASS_REFRESH_STARTED_AT"; then
+    echo "This night's acquisition started at $FIRST_CLASS_REFRESH_STARTED_AT, more than 12 hours ago. Start the acquire stage again." >&2
+    exit 1
+  fi
+  reached="$(cat "$night/reached")"
+  due_count="$(cat "$night/due_count")"
+  failed="$(cat "$night/failed")"
+  receipt_args=()
+  while IFS= read -r line; do
+    [ -n "$line" ] || continue
+    receipt_args+=("$line")
+  done < "$night/receipt_args"
+  incomplete_paths=()
+  while IFS= read -r line; do
+    [ -n "$line" ] || continue
+    incomplete_paths+=("$line")
+  done < "$night/incomplete_paths"
+}
+
+# A stage started alone may find the base branch moved, usually by the fix the
+# night was waiting for. The night's files are carried onto the new base, and
+# the read models are rebuilt and checked there. They are not carried when the
+# base moved a release pin, because the inputs restored for the old pin are
+# what the night was acquired against, or when it changed a file the night
+# also changed.
+continue_on_current_base() {
+  local acquired_on current
+  acquired_on="$(git rev-parse HEAD)"
+  current="$(git rev-parse "origin/$base")"
+  if [ "$acquired_on" = "$current" ]; then
+    return 0
+  fi
+  if ! git diff --quiet "$acquired_on" "$current" -- \
+      ':(glob)ops/first-class-refresh/*-release-pin.json' test/pinned-replay/input-pin.json; then
+    echo "The base branch moved a release pin after this night was acquired, so the inputs restored for it are out of date. Start the acquire stage again." >&2
+    exit 1
+  fi
+  if ! git checkout --quiet --detach "$current"; then
+    echo "The base branch changed files this night also changed; Git names them above. Start the acquire stage again." >&2
+    exit 1
+  fi
+  echo "Continuing the night acquired on ${acquired_on:0:9} on $base at ${current:0:9}."
+  install_root_packages
+}
+
+# Stage one. The body keeps its indentation so the history of each step stays
+# readable; the same holds for the two stages below.
+stage_acquire() {
 # The producer advanced the spine and awards pin rows to the cohort its
 # promoted group seals. Carry those rows into this tree before anything reads
 # the pin, then restore the pinned bytes, so every read model rebuilt below is
@@ -122,12 +237,10 @@ if [ -f "$source_checkout/tools/refresh_procurement_input_pins.mjs" ] \
   fi
 fi
 
-selection="$council,$roll,$codes,$pin,$agency,$staffing,$rules,$bsa,$open"
 due="$("$node" tools/first_class_refresh.mjs --list-due --datasets "$selection" --now "$FIRST_CLASS_REFRESH_STARTED_AT")"
 due_count="$("$node" -p 'JSON.parse(require("node:fs").readFileSync(0)).due_count' <<< "$due")"
 
 mkdir -p .artifacts
-owner_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 "$node" "$owner_root/tools/refresh_owner_epoch.mjs" --entry warehouse-job --phase acquire --scope owned --write-ticket .artifacts/refresh-owner-epoch-ticket.json
 # The orchestrator may name a retirement decision file in
 # CITYSCROLL_RETIREMENT_DECISION. Only a decision the gate verifies for the
@@ -491,6 +604,15 @@ if [ "$cohort_adopted" = 1 ] && [ "${#receipt_args[@]}" -gt 0 ]; then
     fi
   fi
 fi
+save_night acquired
+}
+
+# Stage two. Nothing here contacts a publisher: it reads the tree stage one
+# left, so it can be repeated after a fix without acquiring again.
+stage_verify() {
+if [ "$stage" = verify ]; then
+  continue_on_current_base
+fi
 if [ "$due_count" != 0 ] || ! git diff --cached --quiet; then
   export CITYSCROLL_VERIFY_TEST_CONCURRENCY="${CITYSCROLL_VERIFY_TEST_CONCURRENCY:-2}"
   proof="$(mktemp .artifacts/warehouse-refresh-proof.XXXXXXXX)"
@@ -541,7 +663,14 @@ if [ "$due_count" != 0 ] || ! git diff --cached --quiet; then
     fi
   fi
 fi
+save_night verified
+}
 
+# Stage three. Started again after it committed, it continues from that commit:
+# a push the privacy scan or the forge refused is repeated without publishing
+# the pins or writing the run history a second time.
+stage_deliver() {
+if [ "$reached" != committed ]; then
 # Derived retained lookups must be published from already-pinned inputs. The
 # read-model rebuild may restamp entity-intelligence locally without publishing
 # it. Restore those pinned inputs and rebuild the constellation before the
@@ -630,6 +759,10 @@ GITHUB_EVENT_NAME=schedule "$node" tools/first_class_refresh_run_receipt.mjs \
 git add -- "$history"
 git commit --quiet -m "Refresh warehouse-backed resident datasets"
 git checkout --quiet -B "${ref#refs/heads/}"
+save_night committed
+else
+  expected="$(git ls-remote --heads origin "$ref" | cut -f1)"
+fi
 bash tools/publish_refresh_data_commit.sh "$base"
 if git diff --quiet HEAD^ HEAD -- . ":(exclude)$history"; then
   echo "The current base already contains the warehouse dataset changes."
@@ -644,3 +777,52 @@ if [ "$failed" != 0 ]; then
   echo "The data pull request was opened with at least one dataset left on its prior generation; the lines above name it." >&2
 fi
 exit "$failed"
+}
+
+# A stage that ends here has recorded what it reached. A dataset left on its
+# prior generation does not stop the night: the delivery stage reports it, as
+# the single process does, after the pull request for the others is open.
+stage_ended() {
+  echo "The night of $date_id is $reached. $1"
+  if [ "$failed" != 0 ]; then
+    echo "At least one dataset stayed on its prior generation; the lines above name it." >&2
+  fi
+}
+
+case "$stage" in
+  all)
+    stage_acquire
+    stage_verify
+    stage_deliver ;;
+  acquire)
+    stage_acquire
+    stage_ended "Start the verify stage to continue." ;;
+  verify)
+    load_night
+    case "$reached" in
+      acquired|verified) ;;
+      *)
+        echo "The night of $date_id is already committed. Start the deliver stage to push it." >&2
+        exit 1 ;;
+    esac
+    stage_verify
+    stage_ended "Start the deliver stage to continue." ;;
+  deliver)
+    load_night
+    case "$reached" in
+      verified)
+        if [ "$(git rev-parse HEAD)" != "$(cat "$night/head")" ] || [ "$(git write-tree)" != "$(cat "$night/tree")" ]; then
+          echo "The worktree changed after the night of $date_id was verified. Start the verify stage again." >&2
+          exit 1
+        fi ;;
+      committed)
+        if [ "$(git symbolic-ref --quiet --short HEAD || true)" != "${ref#refs/heads/}" ]; then
+          echo "The worktree is no longer on the commit made for the night of $date_id. Start the acquire stage again." >&2
+          exit 1
+        fi ;;
+      *)
+        echo "The night of $date_id has not been verified. Start the verify stage first." >&2
+        exit 1 ;;
+    esac
+    stage_deliver ;;
+esac

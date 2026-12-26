@@ -31,6 +31,9 @@ from cityscroll_dagster.definitions import (
     warehouse_data_pr_job,
 )
 
+# The nightly Git delivery, in the order it runs.
+DELIVERY_STAGES = ("warehouse_data_pr_acquire", "warehouse_data_pr_verify", "warehouse_data_pr")
+
 
 class CityScrollDagsterDefinitionsTest(unittest.TestCase):
     def test_definitions_load_cleanly(self) -> None:
@@ -49,6 +52,8 @@ class CityScrollDagsterDefinitionsTest(unittest.TestCase):
             "r2_bid_openings_publish",
             "r2_gap_refresh",
             "r2_parcel_spines",
+            "warehouse_data_pr_acquire",
+            "warehouse_data_pr_verify",
             "warehouse_data_pr",
             "cohort_meetings_publish",
             "cohort_entity_geo_publish",
@@ -70,7 +75,7 @@ class CityScrollDagsterDefinitionsTest(unittest.TestCase):
         for asset_def in ALL_ASSETS:
             op_def = asset_def.op
             self.assertIsNotNone(op_def.retry_policy, f"{asset_def.key} missing retry policy")
-            if asset_def.key.to_user_string() == "warehouse_data_pr":
+            if asset_def.key.to_user_string() in DELIVERY_STAGES:
                 self.assertEqual(op_def.retry_policy.max_retries, 0)
             elif asset_def.key.to_user_string() == "r2_gap_refresh":
                 # One: it resumes, and the catch-up sensor owns later attempts.
@@ -84,15 +89,19 @@ class CityScrollDagsterDefinitionsTest(unittest.TestCase):
         pr_job = defs.resolve_job_def(warehouse_data_pr_job.name)
         self.assertTrue(full.graph.has_node_named("r2_gap_refresh"))
         self.assertFalse(fast.graph.has_node_named("r2_gap_refresh"))
-        self.assertFalse(full.graph.has_node_named("warehouse_data_pr"))
-        self.assertFalse(fast.graph.has_node_named("warehouse_data_pr"))
-        self.assertTrue(pr_job.graph.has_node_named("warehouse_data_pr"))
+        for stage in DELIVERY_STAGES:
+            self.assertFalse(full.graph.has_node_named(stage))
+            self.assertFalse(fast.graph.has_node_named(stage))
+            self.assertTrue(pr_job.graph.has_node_named(stage))
         graph = defs.resolve_asset_graph()
         optional = next(k for k in graph.materializable_asset_keys if k.to_user_string() == "r2_gap_refresh")
         self.assertEqual({k.to_user_string() for k in graph.get(optional).parent_keys}, {"r2_full_catalog_publish"})
-        daily = next(k for k in graph.materializable_asset_keys if k.to_user_string() == "warehouse_data_pr")
-        self.assertFalse(graph.get(daily).parent_keys)
-        self.assertFalse(graph.get(daily).child_keys)
+        # The stages form one chain that nothing else feeds or follows.
+        keys = {k.to_user_string(): k for k in graph.materializable_asset_keys}
+        parents = [{k.to_user_string() for k in graph.get(keys[stage]).parent_keys} for stage in DELIVERY_STAGES]
+        children = [{k.to_user_string() for k in graph.get(keys[stage]).child_keys} for stage in DELIVERY_STAGES]
+        self.assertEqual(parents, [set(), {DELIVERY_STAGES[0]}, {DELIVERY_STAGES[1]}])
+        self.assertEqual(children, [{DELIVERY_STAGES[1]}, {DELIVERY_STAGES[2]}, set()])
         self.assertGreaterEqual(PROCUREMENT_START_MARGIN_S, 15 * 60)
 
         # Tick direction and timezone match Dagster's scheduler, including
@@ -151,7 +160,7 @@ class CityScrollDagsterDefinitionsTest(unittest.TestCase):
             k.to_user_string()
             for k in asset_graph.materializable_asset_keys
             # Each of these two has its own job and clock, outside the subgroups.
-            if k.to_user_string() not in {"warehouse_data_pr", "r2_bid_openings_publish"}
+            if k.to_user_string() not in {*DELIVERY_STAGES, "r2_bid_openings_publish"}
         }
         subgroups = (
             procurement_fast_refresh_job,
@@ -165,7 +174,8 @@ class CityScrollDagsterDefinitionsTest(unittest.TestCase):
             for key, value in SINGLE_WRITER_RUN_TAGS.items():
                 self.assertEqual(resolved.tags.get(key), value)
             if job in subgroups:
-                self.assertFalse(resolved.graph.has_node_named("warehouse_data_pr"))
+                for stage in DELIVERY_STAGES:
+                    self.assertFalse(resolved.graph.has_node_named(stage))
                 self.assertFalse(resolved.graph.has_node_named("r2_bid_openings_publish"))
                 covered.update(
                     key for key in expected_non_pr if resolved.graph.has_node_named(key)
