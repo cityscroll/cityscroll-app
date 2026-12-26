@@ -11,6 +11,7 @@ import {
 } from "../tools/lib/investigate_page.mjs";
 import { detectNodePageCruft } from "../site/civic_document_chrome.mjs";
 import { renderBrowseLanding } from "../site/browse_view.mjs";
+import { renderBrowseCapabilityPage } from "../site/browse_capability_page.mjs";
 
 const at = (path) => new URL(`../site/${path}`, import.meta.url);
 const read = (path) => readFileSync(at(path), "utf8");
@@ -165,4 +166,9 @@ test("Browse links to the page once, and the sitemap lists it", () => {
   const landing = renderBrowseLanding({ cards: [] });
   assert.equal((landing.match(/href="\/investigate\/"/g) || []).length, 1);
   assert.match(read("sitemap.xml"), /<loc>https:\/\/cityscroll\.org\/investigate\/<\/loc>/);
+});
+
+test("the Browse page the site serves links to the page once", () => {
+  const served = renderBrowseCapabilityPage({ items: [], search: { action: "/search/", parameter: "q", capability: "search.federated@1" } });
+  assert.equal((served.match(/href="\/investigate\/"/g) || []).length, 1);
 });
