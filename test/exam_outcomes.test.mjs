@@ -7,8 +7,10 @@ import {
   assertSourceFresh,
   buildArtifact,
   joinOutcomeOntoExam,
+  joinOutcomesAndListOntoExam,
   outcomesByExamNumber,
 } from "../tools/build_staffing_exams.mjs";
+import { buildListAggregateIndex } from "../worker/src/lib/civil_service_list_join.mjs";
 
 const require = createRequire(import.meta.url);
 const Staffing = require("../site/staffing.js");
@@ -74,7 +76,11 @@ const JOINED_FIELD_CASES = {
   },
 };
 
-const PENDING_FIELD_CASES = ["7013", "7016", "7331"];
+// The artifact is refreshed from the publisher every night, and an exam stops
+// being pending the day the city establishes its list (exam 7016 did on
+// 2026-12-23). Select pending exams by the property under test instead of
+// naming upstream exam numbers.
+const pendingExams = artifact.exams.filter((row) => row.outcome == null && row.list_aggregate == null);
 
 test("every exam carries a build-time outcome join, list depth, or an explicit class-(a) gap", () => {
   assert.ok(artifact.exams.length > 0);
@@ -118,18 +124,40 @@ test("characterization: acceptance exams join real outcomes by exam_number", () 
   }
 });
 
-test("characterization: open exams without annual or list rows use class-(a) not-yet-ingested", () => {
-  for (const examNumber of PENDING_FIELD_CASES) {
-    const exam = artifact.exams.find((row) => row.exam_number === examNumber);
-    assert.ok(exam, `missing exam ${examNumber}`);
-    assert.equal(exam.outcome, null);
-    assert.equal(exam.list_aggregate, null);
-    assert.equal(exam.outcome_gap.class, "not_yet_ingested");
-    assert.equal(exam.outcome_gap.pending_stage, "list_establishment");
+test("characterization: exams without annual or list rows use class-(a) not-yet-ingested", () => {
+  for (const exam of pendingExams) {
+    assert.equal(exam.outcome_gap?.class, "not_yet_ingested", exam.exam_number);
+    assert.equal(exam.outcome_gap?.pending_stage, "list_establishment", exam.exam_number);
     const view = Staffing.examOutcomeView(exam);
-    assert.equal(view.kind, "not_yet_ingested");
-    assert.equal(view.pending_stage, "list_establishment");
+    assert.equal(view.kind, "not_yet_ingested", exam.exam_number);
+    assert.equal(view.pending_stage, "list_establishment", exam.exam_number);
   }
+});
+
+test("an exam leaves class-(a) the day the city establishes its list", () => {
+  const exam = {
+    exam_number: "9100",
+    title: "Sample Open Exam",
+    application_start: "2026-07-01",
+    application_end: "2026-07-21",
+  };
+  const pending = joinOutcomesAndListOntoExam(exam, new Map(), buildListAggregateIndex([]));
+  assert.equal(pending.outcome, null);
+  assert.equal(pending.list_aggregate, null);
+  assert.equal(pending.outcome_gap.class, "not_yet_ingested");
+  assert.equal(pending.outcome_gap.pending_stage, "list_establishment");
+  assert.equal(Staffing.examOutcomeView(pending).kind, "not_yet_ingested");
+
+  const established = joinOutcomesAndListOntoExam(exam, new Map(), buildListAggregateIndex([
+    { exam_number: "9100", list_count: 1382, established_date: "2026-12-23", title_count: 1 },
+  ]));
+  assert.equal(established.outcome, null);
+  assert.equal(established.list_aggregate.list_count, 1382);
+  assert.equal(established.outcome_gap, null);
+  const view = Staffing.examOutcomeView(established);
+  assert.equal(view.kind, "list_joined");
+  assert.equal(view.list_count, 1382);
+  assert.equal(view.established_date, "2026-12-23");
 });
 
 test("characterization: closed exam has non-null list_aggregate from Civil Service List", () => {
