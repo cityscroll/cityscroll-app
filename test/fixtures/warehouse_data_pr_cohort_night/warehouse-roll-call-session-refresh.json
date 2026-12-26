@@ -1,0 +1,51 @@
+{
+  "schema": "cityscroll.first_class_refresh_receipt.v1",
+  "generated_at": "2026-12-26T00:59:41.000Z",
+  "required_failure_paths": [],
+  "status": "succeeded",
+  "artifacts": [
+    {
+      "id": "official-roll-call-session",
+      "status": "finished"
+    }
+  ],
+  "commands": [
+    {
+      "kind": "acquisition",
+      "command": [
+        "node",
+        "tools/build_official_roll_call_tranche.mjs",
+        "--session"
+      ],
+      "status": "succeeded",
+      "exit_code": 0,
+      "source_contract_ids": [
+        "nyc-council-legistar"
+      ],
+      "artifact_paths": [
+        "site/data/person_votes_lookup.json"
+      ],
+      "started_at": "2026-12-26T01:00:03.347Z",
+      "finished_at": "2026-12-26T02:04:19.368Z",
+      "duration_ms": 3856021
+    },
+    {
+      "kind": "dependent-materializer",
+      "command": [
+        "node",
+        "tools/build_person_votes_lookup.mjs"
+      ],
+      "status": "succeeded",
+      "exit_code": 0,
+      "source_contract_ids": [
+        "nyc-council-legistar"
+      ],
+      "artifact_paths": [
+        "site/data/person_votes_lookup.json"
+      ],
+      "started_at": "2026-12-26T02:04:19.670Z",
+      "finished_at": "2026-12-26T02:04:20.054Z",
+      "duration_ms": 384
+    }
+  ]
+}

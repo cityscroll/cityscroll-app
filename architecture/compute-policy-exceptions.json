@@ -4250,7 +4250,7 @@
         }
       },
       "evidence_digest": "c08d1746e243b75dbd6e106feb3769b9dc636f336d0043e59008294816538dc5",
-      "code_digest": "d4c0e6fc3bda34fd285aae7b7fae689f4c28c9b7fec52d97686a175921766cca",
+      "code_digest": "f91ec3a7b83f43b13c5bb1b91c610d563f7cfe7c9f9f8d5f671ab7164d52c14f",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
         "threshold": 80,
@@ -8320,7 +8320,7 @@
         }
       },
       "evidence_digest": "b035a77f979f7772b4d9761163d4f5e463745e7ef7d554bbfc450fab3d6d1c6a",
-      "code_digest": "e6d266c6a09ae3d8178d9e1284167c97c18c6fb7f676b3ea74e189ef691ee4b3",
+      "code_digest": "bf79e1e3e19dea0f56377794a3ca9c36a72a139ac7bd1452c387402d021777cb",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
         "threshold": 80,
@@ -8366,7 +8366,7 @@
         }
       },
       "evidence_digest": "e5513e46807e852471b23dfb80fcdfe5e864269735db5e6069cddf13169e8971",
-      "code_digest": "3f86e78eb9d67fe1fe5a48fd1af5079d75441c858ec0d71b8a2143bd350c7745",
+      "code_digest": "d8fe284942e0c2e50cd94696c6ce4d443bc5f896284d75d2ad7cc88a337416ab",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
         "threshold": 80,

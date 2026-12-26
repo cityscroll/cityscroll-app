@@ -75,15 +75,22 @@ test("strict 2025 time-split uses the shared scorecard and withholds undercovera
   assert.equal(result.scorecard.public_projection, "cohort_statistic_only");
 });
 
+// The staffing artifact is refreshed from the live publisher every night, so
+// exams leave the open window and gain an established list. Select exams by
+// the property under test instead of naming upstream exam numbers.
+const openCompetitiveForecasts = artifact.exams.filter((row) =>
+  row.list_establishment_forecast?.cohort === "open_competitive");
+
 test("qualified emission uses cityscroll.prediction.v0 and the registered staffing kind", () => {
-  const exam = artifact.exams.find((row) => row.exam_number === "7016");
+  const exam = openCompetitiveForecasts[0];
+  assert.ok(exam, "the refreshed artifact carries at least one open-competitive forecast");
   const stamped = attachStaffingListForecast(exam, model, {
     publicProjection: "per_matter_projection",
     generatedAt: "2026-08-03T00:00:00Z",
   });
   const prediction = stamped.list_establishment_forecast.prediction;
   validatePrediction(prediction);
-  assert.equal(prediction.subject_ref, "exam:7016");
+  assert.equal(prediction.subject_ref, `exam:${exam.exam_number}`);
   assert.equal(prediction.predicted_event_kind, "staffing.list_established");
   assert.equal(prediction.basis.method, STAFFING_LIST_METHOD);
 });
@@ -121,8 +128,8 @@ test("exam phase spine links to the compact eligible-list timing explainer", () 
 });
 
 test("cohort-only resident copy names the exam-type benchmark, not a title-specific estimate", () => {
-  const openA = artifact.exams.find((row) => row.exam_number === "7016");
-  const openB = artifact.exams.find((row) => row.exam_number === "7006");
+  assert.ok(openCompetitiveForecasts.length >= 2, "two open-competitive forecasts to compare");
+  const [openA, openB] = openCompetitiveForecasts;
   const promotion = artifact.exams.find((row) => row.list_establishment_forecast?.cohort === "promotion");
   assert.ok(openA?.list_establishment_forecast);
   assert.ok(openB?.list_establishment_forecast);

@@ -1,0 +1,69 @@
+{
+  "schema": "cityscroll.first_class_refresh_receipt.v1",
+  "generated_at": "2026-12-26T00:59:41.000Z",
+  "required_failure_paths": [],
+  "status": "succeeded",
+  "artifacts": [
+    {
+      "id": "contracts-open",
+      "status": "finished"
+    }
+  ],
+  "commands": [
+    {
+      "kind": "acquisition",
+      "command": [
+        "node",
+        "tools/build_batch_precompute_snapshots.mjs",
+        "--money-only"
+      ],
+      "status": "succeeded",
+      "exit_code": 0,
+      "source_contract_ids": [
+        "city-record"
+      ],
+      "artifact_paths": [
+        "site/data/money_default_open.json"
+      ],
+      "started_at": "2026-12-26T02:04:58.615Z",
+      "finished_at": "2026-12-26T02:05:01.137Z",
+      "duration_ms": 2522
+    },
+    {
+      "kind": "dependent-materializer",
+      "command": [
+        "node",
+        "tools/build_money_resident_snapshot.mjs"
+      ],
+      "status": "succeeded",
+      "exit_code": 0,
+      "source_contract_ids": [
+        "city-record"
+      ],
+      "artifact_paths": [
+        "site/data/money_default_open.json"
+      ],
+      "started_at": "2026-12-26T02:05:01.226Z",
+      "finished_at": "2026-12-26T02:05:01.438Z",
+      "duration_ms": 212
+    },
+    {
+      "kind": "dependent-materializer",
+      "command": [
+        "node",
+        "tools/build_primary_documents.mjs"
+      ],
+      "status": "succeeded",
+      "exit_code": 0,
+      "source_contract_ids": [
+        "city-record"
+      ],
+      "artifact_paths": [
+        "site/data/money_default_open.json"
+      ],
+      "started_at": "2026-12-26T02:05:01.485Z",
+      "finished_at": "2026-12-26T02:05:11.671Z",
+      "duration_ms": 10186
+    }
+  ]
+}
