@@ -155,7 +155,9 @@ test("A5: overview previews link to records, and board membership is not board a
   }
   assert.ok(overviewClose > overviewOpen, "overview section must close");
   const overview = html.slice(overviewOpen, overviewClose);
-  assert.doesNotMatch(overview, /href="\/projects\//);
+  // Land previews open the project record page, never a retired hash address.
+  assert.match(overview, /href="\/projects\/[^"]+\/"/);
+  assert.doesNotMatch(overview, /#land\//);
   assert.match(overview, /Open the named Community Board/);
   assert.match(overview, /District membership does not imply board action/);
   assert.doesNotMatch(html, /<details class="near-selected-context">[\s\S]*data-near-overview="true"/);

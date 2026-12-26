@@ -74,8 +74,8 @@ test("Tranche 2: land_capability_page renders real land_project_catalog under 35
   const bytes = Buffer.byteLength(html, "utf8");
   assert.ok(bytes < 35_000, `expected thin SSR HTML < 35 KB, got ${bytes} bytes`);
   assert.match(html, /Land-use applications/);
-  assert.match(html, /\/browse\/zoning\/#land\//);
-  assert.doesNotMatch(html, /href="\/#land\//);
+  assert.match(html, /href="\/projects\/[^"]+\/"/);
+  assert.doesNotMatch(html, /#land\//);
   assert.doesNotMatch(html, /August 5, 2026/);
 
   const xml = renderLandCapabilityXml(loaded.result, { state: loaded.state });
