@@ -181,6 +181,18 @@ export const PIN_PUBLISHING_STEPS = Object.freeze([
   Object.freeze({ owner: LAND_OWNER, datasets: LAND_LINKED_DATASETS }),
 ]);
 
+// Every release an installed step publishes, with the step that owns it. The
+// step publishes a release and advances its pin row in one pull request. No
+// other job writes a pin, and a tree that is not that pull request's holds
+// the generation main pins. A second publisher would therefore put the
+// earlier generation back until the pull request merged, and then publish the
+// new one again under an id no pin names. So a release listed here has that
+// step as its only publisher, and the publisher's registry pass leaves each
+// one out (tools/publish_data_release.mjs).
+export function pinOwnedReleases() {
+  return new Map(PIN_PUBLISHING_STEPS.flatMap((step) => step.datasets.map((row) => [row.dataset_id, step.owner])));
+}
+
 // A schedule that only mentions an input in a comment does not acquire it.
 // The installed schedules are shell and Python, so a comment is a line that
 // starts with `#`.
