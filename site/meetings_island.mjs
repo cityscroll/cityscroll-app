@@ -68,7 +68,7 @@ async function showMore(link) {
     const end = Number(nextCount.dataset.end);
     const total = Number(nextCount.dataset.total);
     count.dataset.end = String(end);
-    count.textContent = `Showing ${start.toLocaleString("en-US")}–${end.toLocaleString("en-US")} of ${total.toLocaleString("en-US")} meetings${count.textContent.includes(" · ") ? ` · ${count.textContent.split(" · ").pop()}` : ""}`;
+    count.textContent = `Showing ${start.toLocaleString("en-US")}–${end.toLocaleString("en-US")} of ${total.toLocaleString("en-US")} ${count.dataset.noun || "meetings"}${count.textContent.includes(" · ") ? ` · ${count.textContent.split(" · ").pop()}` : ""}`;
     const pager = region.querySelector(".cap-pagination");
     const freshPager = next.querySelector(".cap-pagination");
     if (freshPager) {

@@ -4,7 +4,7 @@ import { projectPropertyRecord } from "./property_action_projection.mjs";
 import { landProjectDisplayTitle, noticeDisplayTitle } from "./display_title.mjs";
 import { normalizeProcurementTitle } from "./procurement_title_normalizer.mjs";
 import { recordIsCancelled } from "./calendar_occurrence.mjs";
-import { meetingCanonicalHref } from "./meeting_object_contract.mjs";
+import { meetingCanonicalHref, meetingEntryKind, meetingStartIsPlaceholder } from "./meeting_object_contract.mjs";
 import { consultationNowItems } from "./consultation_place_time.mjs";
 
 export const NOW_SURFACE_SCHEMA_VERSION = 1;
@@ -404,7 +404,7 @@ function meetingSourceMeta(row) {
 function meetingEvents(payload, options) {
   const out = [];
   for (const row of payload?.hearings || payload?.rows || []) {
-    if (row?.collection_visibility === "suppressed") continue;
+    if (row?.collection_visibility === "suppressed" || meetingEntryKind(row) !== "meeting") continue;
     if (!withinHorizon(options.today, row.event_date, options.eventHorizonDays)) continue;
     const meetingId = meetingIdFor(row);
     const route = meetingCanonicalHref(meetingId);
@@ -421,7 +421,7 @@ function meetingEvents(payload, options) {
       domain: "meetings",
       source: meetingSourceMeta(row),
       route,
-      time: time(row.event_date, { basis: "published_event_date", precision: String(row.event_date).includes("T") ? "instant" : "day", sourceField: "event_date" }),
+      time: time(row.event_date, { basis: "published_event_date", precision: String(row.event_date).includes("T") && !meetingStartIsPlaceholder(row) ? "instant" : "day", sourceField: "event_date" }),
       place: placeFrom(row.affected_area || row.venue),
       cancelled: itemCancelled(row),
     });

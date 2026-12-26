@@ -359,10 +359,16 @@ The Meetings list at `/browse/meetings/` is a server-rendered document projected
 fact the page prints: it pages 25 meetings by default with an opaque `next_cursor`, the `total_count`
 and the `offset` of the page, and it reduces each row to one `display_title`, one `venue_display` and
 one observed `process_stage`, so a title typed twice or a venue that restates its own address is
-emitted once to the MCP tool, the semantic XML view and the page alike. The page asks for the
-whole read model, past community-board meetings kept as retained details included, so the page total
-equals the count of every row the read model holds, and the stage pills count that same list under
-every other filter (`coverage.stage_counts`), so "Scheduled · 59" and the page total cannot disagree.
+emitted once to the MCP tool, the semantic XML view and the page alike. The page asks for every
+meeting in the read model, past community-board meetings kept as retained details included. Office
+closures and trial calendar entries are published calendar entries that a reader cannot attend as
+meetings, so [`meetingEntryKind`](site/meeting_object_contract.mjs) names them, the page's Show
+filter lists each kind on its own, and the default total counts meetings only. The read model, the
+record pages, search and a `meetings.browse@1` read without `entryKind` keep every entry. The stage
+pills count the same list as the total under every other filter (`coverage.stage_counts`), so
+"Scheduled · 59" and the page total cannot disagree.
+[`test/meeting_entry_kinds.test.mjs`](test/meeting_entry_kinds.test.mjs) holds the classification,
+the default list and each Show option.
 The static Meetings document and resolver catalog use the same
 [`buildSharedMeetingCatalog`](tools/build_primary_documents.mjs) inputs, including the Board of
 Standards and Appeals calendar. A listed session keeps its meeting ID and calendar source receipt in

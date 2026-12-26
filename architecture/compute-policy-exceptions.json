@@ -580,7 +580,7 @@
       },
       "evidence_digest": "1e53726b32a4db31dabf84a36eca3e3d10b1c9b62fa42e3fc20082a4cac84ed7",
       "expires_at": "2027-12-31",
-      "code_digest": "8b4a62205586a15721dfb1f3e3a33d04e78a85e48342562e3aa3358c57b9c518"
+      "code_digest": "37c8b3da26c6775a0e5617f3e941bc4a6e9b5cdd07b709f5c5f1bfa31ac5557f"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -5815,7 +5815,7 @@
       },
       "evidence_digest": "4e1273a04e252dc6ad5a85ece90a7e2a08c3b9d2661acfa7204fecedb519b92a",
       "expires_at": "2027-12-31",
-      "code_digest": "21d8cf12994524da5e2396ac07eb31dba7758edfe696c0324884407443eea4ce"
+      "code_digest": "5095ba347b98c74eb930fe31161631186e93e64db827760c4b0a4f5d26b08782"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -6148,7 +6148,7 @@
       },
       "evidence_digest": "42370dba10f62b11f7d1cf0a63a040702d36ed7460edf4249f9a816649c49071",
       "expires_at": "2027-06-30",
-      "code_digest": "a15c651df209b59072890f4cd968d67fe8e8b4ea3e7e2065b382a3d4d0144550"
+      "code_digest": "45f87050a962f69586d7381bd147c7a4b538311fc895586f151b4fc7deeb727e"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8896,7 +8896,7 @@
       },
       "evidence_digest": "1e3bb19ddea18dabede1d6f2deca61d3467dc2c63098d741826e04919b685d85",
       "expires_at": "2027-12-31",
-      "code_digest": "a33a691ba8a19cc9f6ddd2b365be21de20893fbd8e40d2e8ddc15535df089302"
+      "code_digest": "efb3e5319caaa2880284beaee7ddda404b44252a2616b70ef0b1994713005f56"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8943,7 +8943,7 @@
       },
       "evidence_digest": "51669b33c2284a92c557d0739d14157412b833a11ef92cada3e2f7c4ac2116d8",
       "expires_at": "2027-12-31",
-      "code_digest": "95d9a1c55abe3b01cb2984dbcc930fc596d882bc98fe2711ff2bc66baea7a52c"
+      "code_digest": "c91e9e02987c50407ae5dfe4eb12f2244780caab84c38302cf4d44cb4be74741"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8989,7 +8989,7 @@
       },
       "evidence_digest": "bd25af3cf696f5582c26c9c7797ed77644b2e1491c2df2e7c954a6f7a768b633",
       "expires_at": "2027-12-31",
-      "code_digest": "9bee23c622e50ce76bd0ce60c76a3904acc3bbfa0f495bbcbbb3b85f7e3c4597"
+      "code_digest": "700ebf72b7c5b20649278e0803c172c8dfc4fcf95bd81900c0a93429cc66e8e5"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -10159,6 +10159,92 @@
       "evidence_digest": "db4e9bcfd4b5099a5d0d9c0c01f6cba8c84f885dc25d8e96d19ef3e66b169fab",
       "expires_at": "2027-06-30",
       "code_digest": "647122d39aa1ad8f1a54385fb878ee52e4c16c9b2ea040ce8703aa0106cd9792"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/now_surface.mjs",
+      "symbol": "meetingEvents",
+      "owner": "product-desk",
+      "input_scale": {
+        "max_meeting_rows": 5000,
+        "unit": "rows of the shared meeting read model"
+      },
+      "budget": {
+        "value": 50,
+        "unit": "ms"
+      },
+      "rationale": "One pass over the shared meeting read model with a fixed number of anchored pattern checks per row and no sort. Measured through buildNowSurface with only the meetings source, over 1,241 published rows: the first call took about 10 ms and later calls about 1 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "2bc0755979639b7f6985e4d6e4e81ccda4a9c93cac2c12cac2caf8865fc2484d",
+          "revisions": {
+            "base": "origin/main",
+            "candidate": "meetings-list-real-meetings-first"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 235.328,
+          "samples": [
+            17.316374999999994,
+            1.4621250000000146,
+            1.222915999999998,
+            1.3622500000000173,
+            1.2863340000000107
+          ],
+          "median": 1.3622500000000173
+        }
+      },
+      "evidence_digest": "f7945e633553679892622d3651c743c16b1bb388d387e6507ed120a2ac67808a",
+      "expires_at": "2027-12-31",
+      "code_digest": "94a9d37344c7fb52dd9806ac79769d79b78fc0876109d9547026a99f1c4cca07"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/lib/district_activity.mjs",
+      "symbol": "buildDistrictActivity",
+      "owner": "product-desk",
+      "input_scale": {
+        "max_meeting_rows": 5000,
+        "unit": "rows per source lens in the build-time district index"
+      },
+      "budget": {
+        "value": 1000,
+        "unit": "ms"
+      },
+      "rationale": "The build-time district activity index joins each source lens to district boundaries once per publication and never runs on a read. The change adds one constant-cost kind check per meeting row. Measured over the full publication inputs, including 1,241 meeting rows: the median build took about 110 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "7fe0067557cf18b8630ff85c94e98e45a18a9670ae39a48c0bf43296bb3081b5",
+          "revisions": {
+            "base": "origin/main",
+            "candidate": "meetings-list-real-meetings-first"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 324.063,
+          "samples": [
+            132.27049999999997,
+            97.14366699999994,
+            89.95454200000006,
+            87.364959,
+            84.829792
+          ],
+          "median": 89.95454200000006
+        }
+      },
+      "evidence_digest": "181f896e9e81b3b7bdb78aac92e2910fba7b2968622561baf1f79ea6e019ee14",
+      "expires_at": "2027-12-31",
+      "code_digest": "d9442fbe321e0e696da37e719ecc1393718c1a4c57cd677999c4eccf2915b7ce"
     }
   ]
 }
