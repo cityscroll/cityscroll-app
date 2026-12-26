@@ -1,0 +1,204 @@
+{
+  "schema": "cityscroll.registered_contract_award_match_replay_receipt.v1",
+  "command": "node tools/replay_registered_contract_award_match.mjs",
+  "inputs": {
+    "pin": "test/pinned-replay/registered-contract-award-match-pin.json",
+    "registered_contracts": {
+      "dataset_id": "analytics-registered-contracts",
+      "release_id": "objects-fa3e937b005e",
+      "files": [
+        {
+          "path": "site/data/analytics_registered_contracts.json",
+          "sha256": "d323e4d8379c21cf3e665ea5d7f3b08279eb4876dbac8383f63f133e03199827",
+          "bytes": 2803
+        },
+        {
+          "path": "site/data/analytics_registered_contracts/shard-000.json",
+          "sha256": "f66b63c708291cd92e15521ad91bde060060faa6265bed2114b7551c8c7b6e35",
+          "bytes": 18671869
+        },
+        {
+          "path": "site/data/analytics_registered_contracts/shard-001.json",
+          "sha256": "c6ea6f776cf2152a0ebb3c5528d877a806baee7d11fe264b00ec237b06f0a43f",
+          "bytes": 18673337
+        },
+        {
+          "path": "site/data/analytics_registered_contracts/shard-002.json",
+          "sha256": "39e281edc18ab4ceba32c9eccd42ad6f24b889524f5d2d131a86e8da8f3d45b4",
+          "bytes": 2258251
+        }
+      ],
+      "snapshot_date": "2026-12-10",
+      "rows": 30450
+    },
+    "award_notices": {
+      "dataset_id": "ocp-awards-warehouse-lookup",
+      "release_id": "20261219T120222Z-245802418a06",
+      "files": [
+        {
+          "path": "site/data/ocp_awards_warehouse_lookup.json",
+          "sha256": "dfd84da7f3a55ff24394b6852ceef5cfec31e446a21fe254b928ecceb8a51cb1",
+          "bytes": 20259675
+        }
+      ],
+      "source": "NYC Open Data, Recent Contract Awards (qyyg-4tf5)",
+      "source_snapshot_date": "2026-12-18",
+      "rows": 54236
+    }
+  },
+  "compared": {
+    "unit": "registered contract, one row per prime_contract_id",
+    "contracts": 30450,
+    "award_notices": 54236,
+    "award_notices_with_a_pin": 54138,
+    "award_notices_published_before_2025_01_01": 47928
+  },
+  "before": {
+    "rule": "exact when an award notice published on or after 2025-01-01 carries the contract's PIN",
+    "buckets": {
+      "exact": 5371,
+      "none": 11926,
+      "cannot_evaluate_missing_pin": 13153
+    }
+  },
+  "after": {
+    "rule": "exact when any award notice in the lookup carries the contract's PIN",
+    "buckets": {
+      "exact": 6641,
+      "none": 10656,
+      "cannot_evaluate_missing_pin": 13153
+    }
+  },
+  "differences": {
+    "contracts": 1270,
+    "by_change": {
+      "none to exact": 1270
+    },
+    "by_latest_award_notice_publication": {
+      "2024-07-01 to 2024-12-31": 1169,
+      "2024-01-01 to 2024-06-30": 46,
+      "before 2024-01-01": 55
+    },
+    "by_registration_fiscal_year": {
+      "2025": 1196,
+      "2026": 60,
+      "2027": 14
+    },
+    "by_document_code": {
+      "CT1": 1089,
+      "CTA1": 98,
+      "MA1": 55,
+      "MMA1": 28
+    },
+    "with_an_award_notice_the_previous_rule_counted": 0,
+    "on_a_pin_shorter_than_eight_characters": 0,
+    "examples": {
+      "2024-07-01 to 2024-12-31": [
+        {
+          "prime_contract_id": "CT100220258800728",
+          "pin": "00223G0003001R001",
+          "registration_date": "2024-07-17",
+          "award_notices": [
+            {
+              "request_id": "20240718117",
+              "published": "2024-07-24"
+            }
+          ]
+        },
+        {
+          "prime_contract_id": "CT100220258801867",
+          "pin": "00221N0021001R002",
+          "registration_date": "2024-08-29",
+          "award_notices": [
+            {
+              "request_id": "20240830108",
+              "published": "2024-09-06"
+            }
+          ]
+        }
+      ],
+      "2024-01-01 to 2024-06-30": [
+        {
+          "prime_contract_id": "CT112820258801205",
+          "pin": "00224P0001001",
+          "registration_date": "2024-08-13",
+          "award_notices": [
+            {
+              "request_id": "20240603134",
+              "published": "2024-06-06"
+            }
+          ]
+        },
+        {
+          "prime_contract_id": "CT112820258801230",
+          "pin": "00224P0001008",
+          "registration_date": "2024-08-13",
+          "award_notices": [
+            {
+              "request_id": "20240603125",
+              "published": "2024-06-06"
+            }
+          ]
+        }
+      ],
+      "before 2024-01-01": [
+        {
+          "prime_contract_id": "CT101720241418886",
+          "pin": "01724E0001001",
+          "registration_date": "2024-07-03",
+          "award_notices": [
+            {
+              "request_id": "20231020111",
+              "published": "2023-10-26"
+            }
+          ]
+        },
+        {
+          "prime_contract_id": "CT104020279759030",
+          "pin": "04022P0673040",
+          "registration_date": "2026-09-18",
+          "award_notices": [
+            {
+              "request_id": "20221101118",
+              "published": "2022-11-07"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "vendor_or_amount_agreement": {
+    "note": "Contracts where an award notice with the PIN names the same vendor (first eight letters and digits) or the registered amount. Measured only; the match reads the PIN.",
+    "newly_exact": {
+      "contracts": 1270,
+      "agreeing": 1227
+    },
+    "exact_under_both_rules": {
+      "contracts": 5371,
+      "agreeing": 5354
+    }
+  },
+  "published_file": {
+    "note": "The match the pinned registered-contract file carries, against the previous rule run here. They differ only where the pinned award lookup is newer than the lookup the file was built with.",
+    "buckets": {
+      "exact": 5348,
+      "none": 11949,
+      "cannot_evaluate_missing_pin": 13153
+    },
+    "published_to_previous_rule": {
+      "cannot_evaluate_missing_pin to cannot_evaluate_missing_pin": 13153,
+      "exact to exact": 5348,
+      "none to exact": 23,
+      "none to none": 11926
+    }
+  },
+  "verdict": "pass",
+  "verdict_rule": "Every difference is a contract going from none to exact, none of them has an award notice the previous rule counted, and none is matched on a PIN shorter than eight characters.",
+  "run_milliseconds": 271,
+  "does_not_establish": [
+    "That a notice and a contract with the same PIN are the same contract action. A PIN names a procurement, which can cover a master agreement and the task orders registered under it years later, or several vendors. The match says that an award notice with this PIN exists, as it did before this change.",
+    "Anything about contracts with no PIN. They stay in cannot_evaluate_missing_pin under both rules.",
+    "The counts of a later refresh. These are the counts of the pinned files; the published file takes the new rule the next time it is built.",
+    "That the City published no award notice for a contract still marked none. The match reads one award lookup and compares PINs exactly."
+  ]
+}

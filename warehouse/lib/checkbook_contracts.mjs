@@ -293,18 +293,34 @@ export function measureCheckbookOverlap(rows, passportRows, cityRecordRows) {
 }
 
 /**
- * Project the existing exact-PIN overlap onto each normalized Checkbook row.
- * Missing PINs remain a separate evaluation failure; names never participate.
+ * Say for each normalized Checkbook row whether a City Record award notice
+ * carries its exact PIN. Missing PINs remain a separate evaluation failure;
+ * names never participate.
+ *
+ * Every award notice with a PIN counts, whatever its publication date. The
+ * 2025-01-01 window in measureCheckbookOverlap bounds the award side of its
+ * modern-award rate and is not a rule about contracts: the registered
+ * population starts at fiscal year 2025, which began on 2024-07-01, so the
+ * award notice of a contract registered that summer or autumn was published
+ * in 2024, and a task order registered today can carry the PIN of an award
+ * published years earlier.
  */
 export function classifyCheckbookCityRecordMatches(rows, cityRecordRows) {
   const list = Array.isArray(rows) ? rows : [];
-  const overlap = measureCheckbookOverlap(list, [], cityRecordRows);
-  return list.map((row) => ({
-    ...row,
-    city_record_match: !normId(row?.pin)
-      ? "cannot_evaluate_missing_pin"
-      : overlap._sets.cityRecordPins.has(normId(row.pin)) ? "exact" : "none",
-  }));
+  const awardPins = new Set();
+  for (const award of Array.isArray(cityRecordRows) ? cityRecordRows : []) {
+    const pin = normId(award?.pin);
+    if (pin) awardPins.add(pin);
+  }
+  return list.map((row) => {
+    const pin = normId(row?.pin);
+    return {
+      ...row,
+      city_record_match: !pin
+        ? "cannot_evaluate_missing_pin"
+        : awardPins.has(pin) ? "exact" : "none",
+    };
+  });
 }
 
 function rowSort(a, b) {

@@ -139,7 +139,8 @@ describe("registered contract analytical projection contract", () => {
     const fixture = JSON.parse(readFileSync(new URL("./fixtures/analytical_projection/city_record_coverage.json", import.meta.url)));
     const rows = fixture.registered_contracts;
     const awards = fixture.city_record_awards;
-    const cityRecordPins = new Set(awards.filter((row) => String(row.start_date).slice(0, 10) >= "2025-01-01").map((row) => row.pin));
+    // Every award notice with a PIN counts, whatever its publication date.
+    const cityRecordPins = new Set(awards.map((row) => row.pin).filter(Boolean));
     const projected = classifyCheckbookCityRecordMatches(rows, awards);
     for (const row of projected) {
       const expected = !row.pin ? "cannot_evaluate_missing_pin" : cityRecordPins.has(row.pin) ? "exact" : "none";
@@ -148,7 +149,7 @@ describe("registered contract analytical projection contract", () => {
     const coverage = cityRecordCoverage(projected);
     assert.deepEqual(
       [coverage.matched_contract_count, coverage.unmatched_contract_count, coverage.missing_pin_contract_count],
-      [1, 1, 1],
+      [2, 1, 1],
     );
     const empty = cityRecordCoverage([]);
     assert.equal(empty.eligible_contract_count, 0);
@@ -178,6 +179,28 @@ describe("registered contract analytical projection contract", () => {
       joins: [{ relation: "exact", status: "accepted" }],
       sources: [{ source_system: "city_record" }],
     }).city_record_match, "none");
+  });
+
+  it("finds the award notice of a contract registered in fiscal year 2025 when it was published in 2024", () => {
+    // Fiscal year 2025 began on 2024-07-01, so the award notice of a contract
+    // registered that summer carries a 2024 publication date.
+    const [contract] = classifyCheckbookCityRecordMatches(
+      [{ prime_contract_id: "CT-FY2025", pin: "06924N0032001", registration_date: "2024-07-23" }],
+      [{ request_id: "20240724119", start_date: "2024-07-30 00:00:00", pin: "06924N0032001", type_of_notice_description: "Award" }],
+    );
+    assert.equal(contract.city_record_match, "exact");
+    // An award notice from years earlier with the same PIN is still that PIN's award notice.
+    const [taskOrder] = classifyCheckbookCityRecordMatches(
+      [{ prime_contract_id: "CTA-2026", pin: "84117P8248KXLR001", registration_date: "2025-11-10" }],
+      [{ request_id: "20220506112", start_date: "2022-05-12 00:00:00", pin: "84117P8248KXLR001", type_of_notice_description: "Award" }],
+    );
+    assert.equal(taskOrder.city_record_match, "exact");
+    // A different PIN, or none, is still not a match.
+    const others = classifyCheckbookCityRecordMatches(
+      [{ prime_contract_id: "CT-OTHER", pin: "06924N0032002" }, { prime_contract_id: "CT-NO-PIN" }],
+      [{ request_id: "20240724119", start_date: "2024-07-30 00:00:00", pin: "06924N0032001", type_of_notice_description: "Award" }],
+    );
+    assert.deepEqual(others.map((row) => row.city_record_match), ["none", "cannot_evaluate_missing_pin"]);
   });
 
   it("keeps City Record coverage behind a closed methodology disclosure on Contracts", () => {
