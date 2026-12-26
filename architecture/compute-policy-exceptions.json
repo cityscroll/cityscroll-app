@@ -555,34 +555,30 @@
       "rationale": "Render the static Browse landing once per document build from the fixed list of six record families. Each card joins at most three count facts and two collection links, so the inner loops are bounded by that list rather than by any dataset. Measured over the landing built from the tracked collection payloads with the published family counts: the first call, which includes one-time number-format setup, took 19.5 ms and later calls stay under 0.1 ms. The 25 ms budget covers that single cold call, the only one a build pays.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "test/browse_landing_card_polish.test.mjs",
-        "sampling": "One warm-up pass, then five timed passes on Node 22.23.3 (load average about 6) over the Browse landing built from the tracked facet payloads.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "a963fa620e0c83663cb3ba45a2d189be44129567c32a39fb2d37406fdd9d2d25",
+          "input_digest": "7a43e1c90e11b2d71c03d4dcaea635066351ed91764bcfeaee53b105d8834e15",
           "revisions": {
-            "base": "origin/human-dates-on-record-pages"
+            "incumbent": "origin/main@7f99194de8be279cdaffd812cf0507d8bc5947c4",
+            "candidate": "convoy/la-08-browse-lobbying-and-awards"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": {
-            "value": 89760,
-            "unit": "KiB process rss"
-          },
+          "peak_memory": 11.491,
           "samples": [
-            0.04391700000000753,
-            0.11004199999999287,
-            0.020583000000002016,
-            0.021584000000004266,
-            0.018541999999996506
+            0.08424999999999727,
+            0.0037499999999681677,
+            0.0010419999999840002,
+            0.0029170000000249274,
+            0.0060829999999896245
           ],
-          "median": 0.021584000000004266
+          "median": 0.0037499999999681677
         }
       },
-      "evidence_digest": "3c967b64c227a112748ecc4e6c624b01f94980a3d429fc9b52eb5871313b67a9",
+      "evidence_digest": "1e53726b32a4db31dabf84a36eca3e3d10b1c9b62fa42e3fc20082a4cac84ed7",
       "expires_at": "2027-12-31",
       "code_digest": "321c0e3aebaba70e42d828ae5c4672b9454e09afaa9303ced56df86be820d32e"
     },
@@ -2857,33 +2853,34 @@
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "fixture": "site/i18n.js",
-        "sampling": "One warm-up pass, then five timed passes on Node 22.23.3 (load average about 6) over 400 tagged elements carrying real English catalog keys and 100 same-origin anchors in a stub document.",
+        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "30b002b1731873cce8aa7b485737996e498ebf301d8657efc24169defeff14a2",
+          "input_digest": "0cbd9bf9b35084162f8048cff245bd49a5c7677e7f0ee74f66d361d1014b38f7",
           "revisions": {
-            "base": "origin/human-dates-on-record-pages"
+            "base": "a227fd238638ee47b879ea2e5590729f99da7170",
+            "caller": "12ed31ffae592cf62711f59aeaa74a978789bfeaa49fcf90dbcb175fd54839f4"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 55792,
-            "unit": "KiB process rss"
+            "value": 125776,
+            "unit": "KiB process high-water RSS"
           },
           "samples": [
-            0.6636249999999997,
-            0.6742080000000001,
-            0.6782499999999985,
-            0.8063749999999992,
-            0.8098750000000017
+            19.562667,
+            14.258375,
+            14.173292,
+            19.821,
+            12.81775
           ],
-          "median": 0.6782499999999985
+          "median": 14.258375
         }
       },
-      "evidence_digest": "39ab3063c1dd3af8627e0a16b3251f776a7f2a184acd7f0720b2f03a2785b906",
+      "evidence_digest": "59b38401ce1b257e76178eb99fab43c2be4a550e2fad1b8b8ba505736418c252",
       "expires_at": "2027-12-31",
       "code_digest": "16d04d384fc8864343d747d782c3eaa8bb9cbe682f6d4c60ebcb9d815ed59e6c"
     },
@@ -6937,34 +6934,33 @@
       "rationale": "One offline materialization walks the known agency list and attaches the lobbying summary when that file is present. Five runs on an empty publisher crosswalk stayed under 200 ms.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "test/agency_constellation.test.mjs",
-        "sampling": "One warm-up pass, then five timed passes on Node 22.23.3 (load average about 6) over the whole agency materialization with an empty publisher crosswalk and no other optional sources.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_digest": "9e67a2e0a384e9e2e3e1c9febf1fb3d034d2f6259f645a11658be84d5d17b053",
           "revisions": {
-            "base": "origin/human-dates-on-record-pages"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 184976,
+            "value": 233744,
             "unit": "KiB process rss"
           },
           "samples": [
-            130.17733399999997,
-            123.12729200000001,
-            120.01525000000004,
-            121.91624999999999,
-            116.09945800000003
+            119.51670900000002,
+            111.25091700000002,
+            107.2065,
+            105.93820800000003,
+            109.90079199999991
           ],
-          "median": 121.91624999999999
-        }
+          "median": 109.90079199999991
+        },
+        "sampling": "One warm-up call, then five timed calls with an empty publisher crosswalk and no other optional sources."
       },
-      "evidence_digest": "f3a9d49159fceb9c0863b9a61b457554fc2c0335eabe2d5de2fdc235406b7180",
+      "evidence_digest": "4e922539f2b7e871b1c6211527611e08fe0d6f384e325f3b55b71545260ee318",
       "expires_at": "2027-06-30",
       "code_digest": "1b4a7743e39c046c1ecf24b2d3eea0986f0f122db57d23f82dcf6af72b18a1d8"
     },
@@ -7209,35 +7205,33 @@
       "rationale": "The view imports the shared excelSafeCsv serializer from site/export_workflows.js so CSV downloads match the table with Excel-safe quoting and UTF-8 BOM. Five cold module loads stayed well under 300 ms.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "test/lobbying_awards_view.test.mjs",
-        "sampling": "One warm-up pass, then five timed passes on Node 22.23.3 (load average about 6) over the page and CSV render of 5,000 synthetic organizations built by the index builder.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "e058bded895470b8cefb47751ebc3c0cb60541c8f23486d7801a20e86d0e58ea",
+          "input_digest": "d3ccb183f1bb28f90ff1a2128871f845940f872f3180533040061f4964e80355",
           "revisions": {
-            "base": "origin/human-dates-on-record-pages"
+            "candidate": "convoy/la-08-browse-lobbying-and-awards"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 231792,
+            "value": 60935,
             "unit": "KiB process rss"
           },
           "samples": [
-            9.920708999999988,
-            8.70916699999907,
-            12.900915999998688,
-            9.10150000000067,
-            9.014417000000321
+            102.63387499999999,
+            68.80854099999999,
+            66.32758300000006,
+            65.69858399999998,
+            65.733792
           ],
-          "median": 9.10150000000067
+          "median": 66.32758300000006
         }
       },
       "expires_at": "2027-06-30",
-      "evidence_digest": "6115793cd1a0b89efa609d052e4fca06fe615ba150af3b8d07a97df331bbdd99",
+      "evidence_digest": "695dc2651e849edad93933ff3da8b06f74926618d1942bc4d036492a53cdc3b2",
       "code_digest": "83ef712a037e657aa8f7eba724dedf8b0b912356e4872bfa1fef8e2216e977b3"
     },
     {
@@ -7256,34 +7250,32 @@
       "rationale": "Filtering and sorting the lobbying-and-awards index stays in JavaScript because the page reads one staged JSON index per request. A 200-row fixture including the relationship release stayed under 300 ms.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "test/lobbying_awards_view.test.mjs",
-        "sampling": "One warm-up pass, then five timed passes on Node 22.23.3 (load average about 6) over a year and subject filter with a name sort over 5,000 synthetic organizations.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "e058bded895470b8cefb47751ebc3c0cb60541c8f23486d7801a20e86d0e58ea",
           "revisions": {
-            "base": "origin/human-dates-on-record-pages"
+            "candidate": "convoy/n5-corporate-and-state-lobbying-ui"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
+          "input_digest": "62f30d819dce3b581fb296efa205c0aac33862d5850a9215370d9f7a5158b5d3",
           "peak_memory": {
-            "value": 219168,
+            "value": 23251,
             "unit": "KiB process rss"
           },
           "samples": [
-            3.8209579999993366,
-            3.1536660000001575,
-            3.9284579999994094,
-            2.9006250000002183,
-            1.4220420000001468
+            1.1453330000000008,
+            0.3343750000000014,
+            0.5961670000000012,
+            0.21633299999999878,
+            0.22237499999999955
           ],
-          "median": 3.1536660000001575
+          "median": 0.3343750000000014
         }
       },
-      "evidence_digest": "103c5b5b366dfa1e094592848581c9b34b00a5b0bd768cc379e704000fe1db34",
+      "evidence_digest": "54bb6b9900517e4833f115bb23d6e47d46523f4fc182586e721cf28f33bb1a8f",
       "expires_at": "2027-06-30",
       "code_digest": "642ce2f0fc0eaab051810c0016836820d50831d08c78b452e1e7104d3642e270"
     },
@@ -7303,34 +7295,32 @@
       "rationale": "The browse page reads the staged index parts and, when present, one relationship release through the static asset reader. A one-part fixture stayed under 300 ms.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "test/lobbying_awards_view.test.mjs",
-        "sampling": "One warm-up pass, then five timed passes on Node 22.23.3 (load average about 6) over a load of 32 in-memory JSON parts holding 5,000 synthetic organizations.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "fcceac6663179dc9cd5fd013ccf807f823fce7b0269593a5728afc1f973ca17f",
           "revisions": {
-            "base": "origin/human-dates-on-record-pages"
+            "candidate": "convoy/n5-corporate-and-state-lobbying-ui"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
+          "input_digest": "b28366bfc689f6092220ec6e28f4d8cd6427243131001c6fcf6437392502d4af",
           "peak_memory": {
-            "value": 230720,
+            "value": 24931,
             "unit": "KiB process rss"
           },
           "samples": [
-            5.4716669999997976,
-            5.708708000000115,
-            5.559417000000394,
-            5.875083000000814,
-            5.389957999999751
+            0.1634999999999991,
+            0.01116599999999579,
+            0.013916000000001816,
+            0.02183300000000088,
+            0.022791999999995483
           ],
-          "median": 5.559417000000394
+          "median": 0.02183300000000088
         }
       },
-      "evidence_digest": "4cb1b8187a51f7bf3ff5de772e01235d7454fddcead093bf182e5ef0c0dbd75a",
+      "evidence_digest": "5aa86e7e549ff4a758bb690ec6edb8f1582ac324ad4bead7ce19110bc605664a",
       "expires_at": "2027-06-30",
       "code_digest": "533cd042bdf1ffb15d8ebf158bbfdb53c6410d76721c5003429e6484b2427c6a"
     },
@@ -8641,33 +8631,33 @@
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "fixture": "test/corpus-hub.test.mjs",
-        "sampling": "One warm-up pass, then five timed passes on Node 22.23.3 (load average about 6) over the Data Hub document derived from the tracked site shell.",
+        "sampling": "Five timed calls after three warm-up calls on the tracked site shell.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "eb9a8a890408db982fed480c3fc08ace7127a6be10f386ebf8990637383ae330",
+          "input_digest": "8f9ddb57f12e5457a7a629832f2e941bff813236f7c840aa3980bd80d080ecda",
           "revisions": {
-            "base": "origin/human-dates-on-record-pages"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 98672,
+            "value": 90064,
             "unit": "KiB process rss"
           },
           "samples": [
-            0.7904160000000076,
-            1.4765000000000015,
-            2.149833000000001,
-            0.9701670000000036,
-            0.6638339999999943
+            0.5259159999999952,
+            0.5869169999999997,
+            0.4324579999999969,
+            0.38862500000000466,
+            0.48741700000000776
           ],
-          "median": 0.9701670000000036
+          "median": 0.48741700000000776
         }
       },
-      "evidence_digest": "1b13ceeb18a0589210e20767df0f6148932d4e5bdcc3e4fc64628304515e7ed3",
+      "evidence_digest": "129a080fc17e5bdbf0e90b58ef0ca15a39b7da789387f5b719bee5e7348d6945",
       "expires_at": "2027-12-31",
       "code_digest": "9958a4aa75841489943968e1354d5acec266b3903117081cda08fdf888eb0f54"
     },
@@ -8879,34 +8869,32 @@
       "rationale": "Runs once per Browse document, and only when the payload carries reviewed links: normalize at most 2,000 links, follow one selected record and group the passages of the records it reached. Measured with every link touching the selected record. Measured median 38.613 ms over seven runs at that ceiling.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "test/fixtures/research_connections/connections.json",
-        "sampling": "One warm-up pass, then five timed passes on Node 22.23.3 (load average about 6) over 2,000 reviewed links and 2,000 passages scaled from the named fixture.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "2f4307c0a5d8e99bd1e41d72696a54cee706caf2b3f6297581740df667882e6a",
+          "input_digest": "778ae4bff6e40da868d79193f60f6dbe7a1a824be30dac3fbd3f7ff2bb24d0a2",
           "revisions": {
-            "base": "origin/human-dates-on-record-pages"
+            "incumbent": "origin/main@8a14b5d831540d6704c0094f413b51716283010f",
+            "candidate": "convoy/connections"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": {
-            "value": 107792,
-            "unit": "KiB process rss"
-          },
+          "peak_memory": 79.944,
           "samples": [
-            14.53987500000001,
-            13.696957999999995,
-            13.412875,
-            12.337666999999996,
-            12.205832999999998
+            38.61312499999997,
+            37.56370799999996,
+            36.032917,
+            40.33783299999993,
+            35.544874999999934,
+            44.05962499999998,
+            39.11900000000003
           ],
-          "median": 13.412875
+          "median": 38.61312499999997
         }
       },
-      "evidence_digest": "868e06c2092162f3ead627a102426d4bee2a3bd6d456c2177f04b5be15744296",
+      "evidence_digest": "1e3bb19ddea18dabede1d6f2deca61d3467dc2c63098d741826e04919b685d85",
       "expires_at": "2027-12-31",
       "code_digest": "148441339f9bf783c51bbe8e7239d84185e93cac8616a1d6a90e13d08b1cc803"
     },
@@ -8928,34 +8916,32 @@
       "rationale": "Renders the entrances for the scoped records and one bounded trace. The measurement times the whole Browse document render that contains it. Measured median 0.824 ms over seven runs at that ceiling.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "test/fixtures/research_connections/connections.json",
-        "sampling": "One warm-up pass, then five timed passes on Node 22.23.3 (load average about 6) over a whole Browse document render with 2,000 reviewed links and 2,000 passages scaled from the named fixture.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "2f4307c0a5d8e99bd1e41d72696a54cee706caf2b3f6297581740df667882e6a",
+          "input_digest": "778ae4bff6e40da868d79193f60f6dbe7a1a824be30dac3fbd3f7ff2bb24d0a2",
           "revisions": {
-            "base": "origin/human-dates-on-record-pages"
+            "incumbent": "origin/main@8a14b5d831540d6704c0094f413b51716283010f",
+            "candidate": "convoy/connections"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": {
-            "value": 109616,
-            "unit": "KiB process rss"
-          },
+          "peak_memory": 87.215,
           "samples": [
-            14.530583000000007,
-            13.649666999999994,
-            12.801457999999997,
-            13.599958,
-            13.575458999999995
+            1.8990830000000187,
+            1.3379579999999578,
+            0.7152919999999767,
+            0.6516249999999673,
+            0.6407499999999118,
+            1.3711660000000165,
+            0.8238340000000335
           ],
-          "median": 13.599958
+          "median": 0.8238340000000335
         }
       },
-      "evidence_digest": "649f903ffed003cf4f0a558c9b20a057430c407208180893c79fbd8eb6964795",
+      "evidence_digest": "51669b33c2284a92c557d0739d14157412b833a11ef92cada3e2f7c4ac2116d8",
       "expires_at": "2027-12-31",
       "code_digest": "0945b0006725530ea2283009d5db9316c643607b920d2073be90bb16cfb14dce"
     },
@@ -8976,34 +8962,32 @@
       "rationale": "The module imports the connection helpers for one use: building and rendering the trace of a Browse document whose payload carries reviewed links. Measured as that whole build and render at the 2,000-link ceiling; a document without links does none of this work. Measured median 48.970 ms over seven runs at that ceiling.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "test/fixtures/research_connections/connections.json",
-        "sampling": "One warm-up pass, then five timed passes on Node 22.23.3 (load average about 6) over a whole Browse document build and render with 2,000 reviewed links and 2,000 passages scaled from the named fixture.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "2f4307c0a5d8e99bd1e41d72696a54cee706caf2b3f6297581740df667882e6a",
+          "input_digest": "778ae4bff6e40da868d79193f60f6dbe7a1a824be30dac3fbd3f7ff2bb24d0a2",
           "revisions": {
-            "base": "origin/human-dates-on-record-pages"
+            "incumbent": "origin/main@8a14b5d831540d6704c0094f413b51716283010f",
+            "candidate": "convoy/connections"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": {
-            "value": 109472,
-            "unit": "KiB process rss"
-          },
+          "peak_memory": 107.883,
           "samples": [
-            14.573999999999998,
-            13.799875,
-            12.568916999999999,
-            14.94750000000002,
-            12.82933300000002
+            39.89691600000003,
+            40.88099999999997,
+            42.62433299999998,
+            50.20658299999991,
+            48.9699589999999,
+            63.94637499999999,
+            53.652000000000044
           ],
-          "median": 13.799875
+          "median": 48.9699589999999
         }
       },
-      "evidence_digest": "8ceddc619afc542c75b6a70cf9de98cb686fe996472818478e39b9e7b22a47ba",
+      "evidence_digest": "bd25af3cf696f5582c26c9c7797ed77644b2e1491c2df2e7c954a6f7a768b633",
       "expires_at": "2027-12-31",
       "code_digest": "818ef2ec2a19c6c839231207ebb8683e738d0bb5a723a6e5bb7ba4ef5412f763"
     },
@@ -10146,33 +10130,33 @@
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "fixture": "test/guide_documents.test.mjs",
-        "sampling": "One warm-up pass, then five timed passes on Node 22.23.3 (load average about 6) over the whole English guide home over every committed guide article.",
+        "sampling": "One warm-up render, then five timed renders of the whole English guide home over every committed guide article.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "db8948cb0908f542848a88b63e57fb6866ad253acea4f9312acedb0373ead013",
+          "input_digest": "6ec2a099fdd9f8e570075f20433c7ee70a3e08bf3f51bb0d79eaa772b6b71ae1",
           "revisions": {
-            "base": "origin/human-dates-on-record-pages"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 125376,
+            "value": 161296,
             "unit": "KiB process rss"
           },
           "samples": [
-            0.15033399999998664,
-            0.12741700000003675,
-            0.07949999999999591,
-            0.08191599999997834,
-            0.07450000000000045
+            0.1255000000000166,
+            0.09841699999998355,
+            0.09399999999999409,
+            0.08504199999998718,
+            0.07587499999999636
           ],
-          "median": 0.08191599999997834
+          "median": 0.09399999999999409
         }
       },
-      "evidence_digest": "76792966b6c5fc969b58e9b92b6b4a9ab3d38a47ac64b91fa46f813422c6d022",
+      "evidence_digest": "db4e9bcfd4b5099a5d0d9c0c01f6cba8c84f885dc25d8e96d19ef3e66b169fab",
       "expires_at": "2027-06-30",
       "code_digest": "507ab3777aa42a0c5a9dc86c1436de929ad95a4195afff2a71da3d0ce256fa39"
     },
@@ -10199,7 +10183,7 @@
           "unit": "ms",
           "input_digest": "8d44d77c61df4b6473250ee9a8cbee7c0aa5a099eadd946bac1dddfa960122ef",
           "revisions": {
-            "base": "origin/human-dates-on-record-pages"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
@@ -10220,7 +10204,7 @@
         }
       },
       "expires_at": "2027-12-31",
-      "evidence_digest": "3700361e0acc55317453ad1a067fb44b5c30e0445c3160c0744c015ed1ba35ba",
+      "evidence_digest": "923489a1ddb6fff00b1ff5897476e84b855be98f49b65158e148367b8b9d6fae",
       "code_digest": "c2121628c98416ee33ea046e5e885f8aa57dad82406599e13f497b413f7e071a"
     }
   ]
