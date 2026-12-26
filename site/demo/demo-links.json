@@ -1231,7 +1231,7 @@
     },
     {
       "id": "agency-sanitation-mandates-conformance",
-      "url": "agencies/sanitation/",
+      "url": "agencies/sanitation/#mandates-conformance",
       "feature": "process-conformance-mandates",
       "description": "Sanitation commercial waste-zone mandate links to a densified City Record rule edge; residual evidence-only candidates stay unlinked.",
       "expectations": {
@@ -1242,7 +1242,7 @@
             "text": "Rulemaking mandates"
           },
           {
-            "selector": "#mandates-rules [data-mandate-id='64116-001'][data-observation-status='observed']"
+            "selector": "#mandates-conformance [data-mandate-id='64116-001'][data-observation-status='observed']"
           },
           {
             "selector": "#mandates-conformance",
@@ -1262,7 +1262,7 @@
     },
     {
       "id": "agency-homeless-services-mandates-contracts",
-      "url": "agencies/homeless-services/",
+      "url": "agencies/homeless-services/#mandates-contracts",
       "feature": "mandate-contracts-bridge",
       "description": "Homeless Services mandates connected through procurement records to registered contract subjects.",
       "expectations": {
@@ -1289,7 +1289,7 @@
     },
     {
       "id": "agency-buildings-mandates-rules",
-      "url": "agencies/buildings/",
+      "url": "agencies/buildings/#mandates-rules",
       "feature": "mandate-rules-bridge",
       "description": "Buildings rulemaking mandates joined to Rules-lens City Record filings on the agency constellation.",
       "expectations": {
@@ -1319,7 +1319,7 @@
     },
     {
       "id": "agency-parks-mandates-reports",
-      "url": "agencies/parks-and-recreation/",
+      "url": "agencies/parks-and-recreation/#mandates-reports",
       "feature": "mandate-reports-receipt",
       "description": "Parks report mandates with City Record filing receipts on the agency constellation when observed.",
       "expectations": {
@@ -1346,7 +1346,7 @@
     },
     {
       "id": "agency-parks-mandates-predictions",
-      "url": "agencies/parks-and-recreation/",
+      "url": "agencies/parks-and-recreation/#mandates-predictions",
       "feature": "mandate-prediction-alerts",
       "description": "Parks turns statutory deadlines and recurrence into expected rule or report events with watch links, joining law, evidence, time, and alerts.",
       "expectations": {
