@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { pinMode } from "./lib/pinned_object_cache.mjs";
 import { previousCode, stampStaticAssets } from "./stamp_static_assets.mjs";
 import { spawnSync } from "node:child_process";
 import { existsSync, appendFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -141,6 +142,7 @@ runNode(sourceDir, "hydrate_lookup_tail_release.mjs", lookupTailArgs);
 // build time as exact bytes. A failed or corrupt read keeps the last verified
 // copy; with no copy yet the facility-search artifact stays an honest absence.
 runNode(sourceDir, "hydrate_facility_history_release.mjs", [
+  ...(pinMode() === "offline" ? ["--offline"] : []),
   "--source-dir", sourceDir,
   "--keep-last-good",
   "--allow-missing",

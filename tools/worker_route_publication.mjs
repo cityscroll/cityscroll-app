@@ -29,6 +29,7 @@ try {
     planned: result.planned,
     attempted: result.attempted,
     confirmed: result.confirmed,
+    retention: result.retention,
     writes_avoided: result.writes_avoided,
   }));
 } catch (error) {

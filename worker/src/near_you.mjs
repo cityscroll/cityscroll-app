@@ -1,3 +1,4 @@
+import { publicDocumentCache, publicDocumentUrl } from "./lib/public_document_cache.mjs";
 import boundaries from "./data/district_boundaries.json" with { type: "json" };
 import communityGeography from "../../site/data/community_board_geography_lookup.json" with { type: "json" };
 import nta2020Layer from "./data/geography/layers/nta2020/26B.json" with { type: "json" };
@@ -185,7 +186,7 @@ function sectionEnvelope(sections, view) {
 }
 
 export async function handleNearYou(request, env = {}, ctx = {}) {
-  const url = new URL(request.url);
+  let url = new URL(request.url);
   const deferred = isNearYouDeferredPath(url.pathname);
   if (!deferred && !isNearYouDocumentPath(url.pathname)) {
     return new Response("Not found", { status: 404, headers: { "Content-Type": "text/plain" } });
@@ -199,12 +200,10 @@ export async function handleNearYou(request, env = {}, ctx = {}) {
   if (LEGACY_DOCUMENT_HOSTS.has(url.hostname)) {
     return Response.redirect(`${CANONICAL_BASE}${deferred ? "/deferred.json" : ""}${url.search}`, 301);
   }
-  const edgeCache = typeof caches !== "undefined" ? caches.default : null;
-  const cacheKey = new Request(url.toString(), { method: "GET" });
-  if (request.method === "GET" && edgeCache) {
-    const cached = await edgeCache.match(cacheKey).catch(() => null);
-    if (cached) return cached;
-  }
+  url = publicDocumentUrl(request);
+  const edgeCache = publicDocumentCache(request, url);
+  const hit = await edgeCache?.read();
+  if (hit) return hit;
   const scope = scopeFromNearYouUrl(url, { language: url.searchParams.get("lang") || "en" });
   // Response contract (documented envelope):
   // - The manifest is missing or invalid, or no section could be read: 503 with
@@ -254,12 +253,10 @@ export async function handleNearYou(request, env = {}, ctx = {}) {
   const requestedLoaded = routeReadModel.sections?.primary?.state !== "unavailable";
   const partial = routeReadModel.partial === true;
   if (requestedLoaded && scope.place.neighborhood && !scope.place.geographies?.length) {
-    const layers = new Map();
-    for (const definition of Object.values(routeReadModel.activity?.geography_items?.definitions || {})) {
-      if (!layers.has(definition.type)) layers.set(definition.type, {type:definition.type, features:[]});
-      layers.get(definition.type).features.push(definition);
-    }
-    const entry = resolveGeographyEntryFromPlaceLabel(scope.place.neighborhood, {layerData:[...layers.values()]});
+    const definitions = Object.values(routeReadModel.activity?.geography_items?.definitions || {});
+    const layers = Map.groupBy(definitions, (definition) => definition.type);
+    const layerData = Array.from(layers, ([type, features]) => ({ type, features }));
+    const entry = resolveGeographyEntryFromPlaceLabel(scope.place.neighborhood, { layerData });
     if (entry.ok && entry.selection) {
       const target = geographyNavigationUrlWithFilters({
         ...entry.selection, surface:"map", drawer:"open", lens:scope.facets.domains[0],
@@ -337,10 +334,6 @@ export async function handleNearYou(request, env = {}, ctx = {}) {
     status: requestedLoaded ? 200 : 503,
     headers,
   });
-  if (request.method === "GET" && edgeCache && !partial) {
-    const pending = edgeCache.put(cacheKey, response.clone()).catch(() => {});
-    if (typeof ctx.waitUntil === "function") ctx.waitUntil(pending);
-    else await pending;
-  }
+  if (!partial && requestedLoaded) await edgeCache?.write(response, ctx);
   return response;
 }

@@ -33,3 +33,16 @@ hooks-help:
 # Validate the live module graph and print its check-time fingerprint.
 module-graph-digest:
 	node tools/site_module_architecture.mjs --check
+
+.PHONY: seed-pins
+seed-pins:
+	node tools/seed_pins.mjs
+
+# Materializes generated files. Use only in a disposable development checkout.
+.PHONY: prepare-offline
+prepare-offline: export CITYSCROLL_PIN_MODE := offline
+prepare-offline: export NODE_OPTIONS := $(NODE_OPTIONS) --require=$(CURDIR)/tools/test_network.cjs
+prepare-offline:
+	node tools/hydrate_r2_inputs.mjs --disposable-tree
+	node tools/build_shared_procurement_read_model.mjs
+	node tools/build_community_board_activity_lookup.mjs

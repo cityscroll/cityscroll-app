@@ -998,6 +998,7 @@ export async function withMonitorSnapshot(check, { hydrate = hydrateContractsAwa
     await hydrate({
       root, pinPath: join(ROOT, DEFAULT_PIN), disposableTree: true,
       datasetId: "ocp-awards-warehouse-lookup",
+      mode: "live",
     });
     return check({ root });
   });

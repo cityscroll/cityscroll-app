@@ -1,3 +1,4 @@
+import { publicDocumentCache, publicDocumentUrl } from "./lib/public_document_cache.mjs";
 import suggestedTemplates from "../../site/data/following_procurement_suggestions.json" with { type: "json" };
 import {
   followingCadenceLabel,
@@ -361,6 +362,14 @@ export async function handleFollowing(request, env = {}, ctx = {}, options = {})
     return Response.redirect(`${SITE_ORIGIN}${url.pathname}${url.search}`, 301);
   }
 
+  // Only the anonymous shell is interchangeable. Never store previews,
+  // edit links, personal routes or a response generated with test overrides.
+  const publicUrl = publicDocumentUrl(request);
+  const edgeCache = !publicUrl.search && !Object.keys(options).length
+    ? publicDocumentCache(request, publicUrl) : null;
+  const hit = await edgeCache?.read();
+  if (hit) return hit;
+
   // Product lens is mandates; obligations is a legacy alias that must still resolve.
   const rawLens = url.searchParams.get("lens");
   if (followingLensNeedsRedirect(rawLens)) {
@@ -424,5 +433,7 @@ export async function handleFollowing(request, env = {}, ctx = {}, options = {})
     editKey: url.searchParams.get("edit"),
   }, suggestedTemplates);
   const html = renderFollowingDocument(view, documentOptions);
-  return new Response(request.method === "HEAD" ? null : html, { status: 200, headers: publicHeaders() });
+  const response = new Response(request.method === "HEAD" ? null : html, { status: 200, headers: publicHeaders() });
+  if (!preview.error) await edgeCache?.write(response, ctx);
+  return response;
 }

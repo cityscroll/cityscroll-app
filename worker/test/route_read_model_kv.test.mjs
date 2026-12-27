@@ -160,7 +160,11 @@ test("Near You edge-cache miss fetches the route slice once, then serves the cac
   try {
     const request = new Request("https://cityscroll.org/near-you?v=0&lens=meetings&boro=Queens");
     const first = await handleNearYou(request, { ALERT_STATE: store });
-    const second = await handleNearYou(request, { ALERT_STATE: store });
+    const tracked = new Request("https://cityscroll.org/near-you/?v=0&lens=meetings&boro=Queens&utm_medium=link");
+    const second = await handleNearYou(tracked, { ALERT_STATE: store });
+    assert.equal(cached.size, 1);
+    const head = await handleNearYou(new Request(tracked, { method: "HEAD" }), { ALERT_STATE: store });
+    assert.equal(head.body, null);
     assert.equal(first.status, 200);
     assert.equal(second.status, 200);
     assert.equal(store.getCount(), 2, "edge hit avoids another manifest or slice read");

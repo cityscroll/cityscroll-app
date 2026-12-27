@@ -388,7 +388,11 @@ function pinnedInputs(root, datasets, mode = "verified") {
   `);
   return (executable, [file, ...args]) => {
     assert.equal(file, join(root, HYDRATE));
-    return spawnSync(executable, ["--import", preload, join(ROOT, HYDRATE), ...args], { cwd: root, stdio: "pipe" });
+    // Exercise connected acquisition against the in-memory fetch above. A warm
+    // development cache must never mask a corrupt or unavailable fixture.
+    return spawnSync(executable, ["--import", preload, join(ROOT, HYDRATE), ...args], {
+      cwd: root, stdio: "pipe", env: { ...process.env, CITYSCROLL_PIN_MODE: "live" },
+    });
   };
 }
 

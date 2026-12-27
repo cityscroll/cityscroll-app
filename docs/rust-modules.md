@@ -60,11 +60,14 @@ npm run replay:rust    # node tools/pinned_replay.mjs [--limit N]
 ```
 
 The replay freezes the published contracts and awards release named in
-`ops/first-class-refresh/contracts-awards-release-pin.json` by content hash —
-fetching each object by its sha256 with the same verifier as
-`tools/hydrate_contracts_awards_release.mjs`, caching the bytes outside the
-repository — and runs both committed binaries against their JavaScript
-references over the real solicitation and contract text, offline:
+`ops/first-class-refresh/contracts-awards-release-pin.json` by content hash. It
+reads each object by its sha256 from the shared offline pin cache with the same
+verifier as `tools/hydrate_contracts_awards_release.mjs`, and stages its replay
+inputs under `~/.cache/cityscroll/pinned-replay` outside the repository. Run
+`make seed-pins` once with network access to fill the cache, or set
+`CITYSCROLL_PIN_MODE=live` to fetch; it then runs both committed binaries
+against their JavaScript references over the real solicitation and contract
+text, offline:
 
 - `keyword_matcher_wasm` is compared with `site/keyword_matcher.mjs` on every
   match and every match explanation over the fixed real-query list in

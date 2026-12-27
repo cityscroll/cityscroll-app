@@ -389,3 +389,19 @@ test("a supplied prior state avoids an unissued KV read", async () => {
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("retention counts protect shared slices and rollback without pruning keys", async () => {
+  const remote = fakeWrangler();
+  for (const id of [1, 2, 3]) {
+    const dir = fixture("version-" + id, [{ id: "near-" + id }]);
+    try {
+      const result = await publishRouteReadModels({ routeDir: dir, invoke: remote.invoke });
+      assert.deepEqual(result.retention, {
+        active_keys: 2, rollback_only_keys: id === 1 ? 0 : 1, newly_unreferenced_keys: id === 3 ? 1 : 0,
+      });
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }
+  assert.equal(remote.calls.some(args => args.includes("delete") || args.includes("list")), false);
+});
