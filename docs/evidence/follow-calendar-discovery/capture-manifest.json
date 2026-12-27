@@ -8,28 +8,28 @@
       "viewport": "1440x1000",
       "data_vintage": "site build",
       "assertion": "Browse keeps one Subscribe to calendar control and adds Get email updates plus feed-reader disclosure for the exact agency scope",
-      "sha256": "e21d298c6fea76c117e9313997cceca5f38706b0d414f5ae5338aa8fdbec287d"
+      "sha256": "67f18144989e05163347ec27c108029608868dd10c5b746d08e96579fe6fd43d"
     },
     {
       "route": "/browse/meetings/?agency=City%20Planning",
       "viewport": "390x844",
       "data_vintage": "site build",
       "assertion": "Phone Browse keeps the same Subscribe to calendar control with Get email updates and no duplicate calendar subscription",
-      "sha256": "e21d298c6fea76c117e9313997cceca5f38706b0d414f5ae5338aa8fdbec287d"
+      "sha256": "67f18144989e05163347ec27c108029608868dd10c5b746d08e96579fe6fd43d"
     },
     {
       "route": "/now/",
       "viewport": "1440x1000",
       "data_vintage": "site build",
       "assertion": "Build-rendered Now mounts Keep following this selection without creating a subscription on open",
-      "sha256": "d6d800759e8beae24ce7c2bf0bfd6f6e8366ca7b9ee55265f7410b56187f03b6"
+      "sha256": "721415f574283ec1256c3992c30e914831f6a65c2499e386ce9a1f376e5d049d"
     },
     {
       "route": "/now/",
       "viewport": "390x844",
       "data_vintage": "site build",
       "assertion": "Phone Now keeps Keep following this selection beside the primary deadlines reading without a subscription on open",
-      "sha256": "d6d800759e8beae24ce7c2bf0bfd6f6e8366ca7b9ee55265f7410b56187f03b6"
+      "sha256": "721415f574283ec1256c3992c30e914831f6a65c2499e386ce9a1f376e5d049d"
     },
     {
       "route": "/#meetings?agency=Buildings&q=scaffold",

@@ -187,7 +187,7 @@ test("a rule that affects named boroughs carries them in the capability result, 
   for (const row of local) {
     const card = rowsOf(html).find((item) => item.includes(`data-id="${row.id}"`));
     for (const place of row.places) {
-      assert.match(card, new RegExp(`<span class="cap-signal cap-place">${place}</span>`));
+      assert.match(card, new RegExp(`<span class="cap-places">Affects (?:[^<]*, )?${place}(?:,[^<]*)?</span>`));
       assert.match(xml, new RegExp(`<item index="\\d+">${place}</item>`));
     }
   }
@@ -282,7 +282,9 @@ test("an exam card carries one status, one fee string and one salary string", as
   const cards = rowsOf(html);
   assert.ok(cards.length > 0);
   for (const card of cards) {
-    assert.equal((card.match(/class="cap-signal/g) || []).length, 1, "one status badge");
+    // Status reads once: a deadline label (Apply by, Opens, Closed) or a gap chip (Canceled, Postponed, Dates not published).
+    assert.equal((card.match(/ data-status="[a-z_]+"/g) || []).length, 1, "one status hook");
+    assert.ok((card.match(/class="record-card-(?:deadline-label|gap)"/g) || []).length <= 1, "at most one status cue");
     assert.ok((card.match(/application fee/g) || []).length <= 1, "one fee string");
     assert.ok((card.match(/\$[\d,]+(?:–\$[\d,]+)? a year/g) || []).length <= 1, "one salary string");
     assert.ok((card.match(/Applications /g) || []).length <= 1);
@@ -310,7 +312,7 @@ test("the civil-service exam guide stays reachable: #career-guide holds #career-
   const { html } = await examsPage("");
   assert.match(html, /<div id="career-guide" data-exams-region/);
   const results = html.match(/<div id="career-results">([\s\S]*?)<\/div>(?=<nav class="cap-pagination"|<p class="cap-(?:provenance|note)"|<\/div>)/)?.[1] || "";
-  const cards = results.match(/<li class="cap-row career-card" data-id="[^"]+" data-status="[a-z_]+">/g) || [];
+  const cards = results.match(/<li class="cap-row career-card[^"]*" data-record-card="exam" data-id="[^"]+" data-status="[a-z_]+">/g) || [];
   assert.ok(cards.length > 0 && cards.length <= 25, `${cards.length} cards in #career-results`);
   assert.doesNotMatch(results, /career-empty|class="loading"/);
   const empty = (await examsPage("q=zzzz-no-match")).html;

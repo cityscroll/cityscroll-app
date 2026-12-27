@@ -36,6 +36,15 @@ import {
   STAFFING_SURFACE,
 } from "./browse_surface_contracts.mjs";
 import { rulesCardInteractionProjection } from "./rules_card_interaction.mjs";
+import { formatHumanDate } from "./human_date.mjs";
+import { recordCardData, recordCardDeadline, renderRecordCardHTML } from "./record_card.mjs";
+
+const BROWSE_CARD_KIND = Object.freeze({
+  contracts: "bid", meetings: "meeting", rules: "rule", zoning: "land_use", property: "property", exams: "exam",
+});
+const BROWSE_CARD_KIND_LABEL = Object.freeze({
+  contracts: "Bid", meetings: "Meeting", rules: "Rule", zoning: "Land use", property: "Property", exams: "Exam",
+});
 import { renderRulesSemanticLane, resolveRulesSemanticLane } from "./rules_semantic_lane.mjs";
 import {
   communityBoardDisambiguation,
@@ -1677,7 +1686,7 @@ export function renderBrowseLanding(landing, options = {}) {
 function renderedDate(value) {
   const day = isoDay(value);
   if (!day) return "";
-  return `<time datetime="${esc(day)}">${esc(day)}</time>`;
+  return `<time datetime="${esc(day)}">${esc(formatHumanDate(day) || day)}</time>`;
 }
 
 function contractsMode(view) {
@@ -1778,11 +1787,7 @@ export function renderBrowseView(view) {
     const title = rowTitle(view.facet, row) || "Untitled record";
     const headingLabel = headingLabels.get(rowId(view.facet, row)) || title;
     const agency = rowAgency(view.facet, row);
-    const date = renderedDate(rowDate(view.facet, row));
     const actionTime = browseActionTime(view.facet, row);
-    const actionMarkup = actionTime
-      ? `<p class="browse-record-action"><span class="browse-record-action-label">${esc(actionTime.label)}</span> ${renderedDate(actionTime.date)}</p>`
-      : "";
     const place = view.facet === "people-list" ? "" : rowPlace(view.facet, row);
     const interaction = view.facet === "meetings"
       ? meetingsCardInteractionProjection({
@@ -1878,14 +1883,6 @@ export function renderBrowseView(view) {
         ? `<span class="browse-community-board-reference" data-community-board-state="${esc(boardEdge?.status || "unknown")}">Hosted by ${esc(boardName || "community board")}</span>`
         : "";
     const civicObject = row?.civic_object;
-    const typedMetadata = civicObject && row.show_civic_metadata !== false
-      ? [
-        civicObject.kind_label || civicObject.kind,
-        row.show_relation_state !== false && row.relation_state
-          ? String(row.relation_state).replaceAll("-", " ")
-          : "",
-      ].filter(Boolean).map((label) => staticFact({ label, className: "browse-object-fact", escape: esc })).join(" · ")
-      : "";
     const peopleInstitutionMarkup = view.facet === "people-list"
       ? peopleOrganizationInstitutionMarkup(row, title)
       : "";
@@ -1904,15 +1901,65 @@ export function renderBrowseView(view) {
     const peopleListAttributes = view.facet === "people-list"
       ? ` id="people-row-${esc(String(civicObject?.id || "").replace(/[^A-Za-z0-9_-]/g, "-"))}" data-people-organization-row data-row-kind="${esc(civicObject?.kind || "")}" data-institution="${esc(row.institution || "")}" data-relation-state="${esc(row.relation_state || "unknown")}" data-search-text="${esc(row.search_text || "")}"${row.body_id ? ` data-board-projection="organization" data-body-id="${esc(row.body_id)}"` : ""}`
       : "";
-    return `<article class="browse-static-record${view.facet === "people-list" ? " people-org-row" : ""}"${peopleListAttributes} data-record-id="${esc(rowId(view.facet, row) || "")}"${civicObjectAttributes} data-meeting-origin="${esc(row.meeting_origin || "")}"${boardId ? ` data-community-board-id="${esc(boardId)}"` : ""}>
-      ${actionMarkup}
-      ${interaction.target ? `<div class="ui-object-card-primary"><h3 data-source-title="${esc(title)}">${titleMarkup}</h3>${copyMarkup}${reportMarkup}</div>` : `<h3 data-source-title="${esc(title)}">${titleMarkup}</h3>`}
-      <p class="browse-static-meta">${[typedMetadata, peopleInstitutionMarkup, agencyMarkup, boardMarkup, date, place && staticFact({ label: place, className: "browse-place-fact", escape: esc }), sourceMarkup].filter(Boolean).join(" · ")}${peopleCommunityBoardDetail}</p>
-      ${detailMarkup}${view.facet === "contracts" ? renderProcurementRowCoverageHtml(row) : ""}
-      ${assertionMarkup}
-      ${meetingSourceDetails}
-      ${calendarCoverageMarkup}
-    </article>`;
+    // People and organizations are a directory of entities, not dated
+    // records, so they keep their directory row rather than the record card.
+    if (view.facet === "people-list") {
+      const date = renderedDate(rowDate(view.facet, row));
+      const typedMetadata = civicObject && row.show_civic_metadata !== false
+        ? [
+          civicObject.kind_label || civicObject.kind,
+          row.show_relation_state !== false && row.relation_state
+            ? String(row.relation_state).replaceAll("-", " ")
+            : "",
+        ].filter(Boolean).map((label) => staticFact({ label, className: "browse-object-fact", escape: esc })).join(" · ")
+        : "";
+      return `<article class="browse-static-record${view.facet === "people-list" ? " people-org-row" : ""}"${peopleListAttributes} data-record-id="${esc(rowId(view.facet, row) || "")}"${civicObjectAttributes} data-meeting-origin="${esc(row.meeting_origin || "")}"${boardId ? ` data-community-board-id="${esc(boardId)}"` : ""}>
+                ${interaction.target ? `<div class="ui-object-card-primary"><h3 data-source-title="${esc(title)}">${titleMarkup}</h3>${copyMarkup}${reportMarkup}</div>` : `<h3 data-source-title="${esc(title)}">${titleMarkup}</h3>`}
+        <p class="browse-static-meta">${[typedMetadata, peopleInstitutionMarkup, agencyMarkup, boardMarkup, date, place && staticFact({ label: place, className: "browse-place-fact", escape: esc }), sourceMarkup].filter(Boolean).join(" · ")}${peopleCommunityBoardDetail}</p>
+        ${detailMarkup}${view.facet === "contracts" ? renderProcurementRowCoverageHtml(row) : ""}
+        ${assertionMarkup}
+        ${meetingSourceDetails}
+        ${calendarCoverageMarkup}
+      </article>`;
+    }
+    const deadline = actionTime
+      ? recordCardDeadline(actionTime.date, { now: view.asOf || null, label: actionTime.label, mode: view.facet === "contracts" ? "left" : "in" })
+      : recordCardDeadline(rowDate(view.facet, row), { mode: "none" });
+    // Facts that carry their own link (a hosting board, an institution) keep
+    // their pivot markup; every other fact is plain text in the card's one line.
+    const linkedFacts = [peopleInstitutionMarkup, boardMarkup].filter(Boolean).join(" · ");
+    const card = recordCardData({
+      id: rowId(view.facet, row) || "",
+      kind: BROWSE_CARD_KIND[view.facet] || "record",
+      kindLabel: civicObject?.kind_label || civicObject?.kind || BROWSE_CARD_KIND_LABEL[view.facet] || "",
+      agency: agencyMarkup ? "" : agency,
+      deadline,
+      title: headingLabel,
+      href,
+      facts: [
+        civicObject && row.show_civic_metadata !== false && row.show_relation_state !== false && row.relation_state
+          ? String(row.relation_state).replaceAll("-", " ")
+          : "",
+        place ? { text: place, className: "browse-place-fact" } : "",
+        sourceMarkup ? { text: meetingOriginLabel(row.meeting_origin), className: "browse-source-fact" } : "",
+      ],
+      primary: href ? { label: "Open the record", href } : null,
+    });
+    return renderRecordCardHTML(card, {
+      esc,
+      tag: "article",
+      heading: "h3",
+      className: `browse-static-record${view.facet === "people-list" ? " people-org-row" : ""}`,
+      attributes: `${peopleListAttributes} data-record-id="${esc(rowId(view.facet, row) || "")}"${civicObjectAttributes} data-meeting-origin="${esc(row.meeting_origin || "")}"${boardId ? ` data-community-board-id="${esc(boardId)}"` : ""}`,
+      headingAttributes: ` data-source-title="${esc(title)}"`,
+      slots: {
+        agency: agencyMarkup,
+        title: titleMarkup,
+        afterTitle: `${copyMarkup}${reportMarkup}`,
+        afterFacts: `${linkedFacts ? `<p class="browse-static-meta">${linkedFacts}${peopleCommunityBoardDetail}</p>` : ""}${detailMarkup}${view.facet === "contracts" ? renderProcurementRowCoverageHtml(row) : ""}`,
+        end: `${assertionMarkup}${meetingSourceDetails}${calendarCoverageMarkup}`,
+      },
+    });
   };
   const cards = boardSearch?.ambiguous && view.communityBoardGroups?.length
     ? view.communityBoardGroups.map((group) => `<section class="browse-community-board-group" data-community-board-group="${esc(group.bodyId || "unresolved")}">

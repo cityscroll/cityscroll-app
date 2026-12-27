@@ -262,7 +262,7 @@ test("Now renderer replaces the loading state for populated and empty surfaces",
     compileActionRail: CrolActions.compileActionRail,
   }));
   assert.doesNotMatch(box.innerHTML, /Loading current deadlines and events/);
-  assert.match(box.innerHTML, /class="now-card"/);
+  assert.match(box.innerHTML, /class="now-card[ "]/);
 });
 
 test("closed actions never enter Act by and every item retains route, domain, source, and basis", () => {

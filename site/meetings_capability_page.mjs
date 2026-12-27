@@ -16,6 +16,7 @@
 import { meetingsBrowseFromModel } from "../capabilities/meetings.mjs";
 import { serializeCapabilityXml } from "../capabilities/semantic_view_projection.mjs";
 import { renderCapabilityPageShell } from "./capability_ui_shell.mjs";
+import { recordCardData, recordCardDeadline, renderRecordCardHTML } from "./record_card.mjs";
 import { entityRouteRef } from "./entity_pivot.mjs";
 import { meetingCanonicalHref, meetingStartIsPlaceholder } from "./meeting_object_contract.mjs";
 import { scheduleHasExactTime } from "./meeting_temporal_evidence.mjs";
@@ -380,14 +381,32 @@ function stageLabel(id) {
   return MEETINGS_STAGE_LABELS[id] || MEETINGS_STAGE_LABELS.unstaged;
 }
 
-function renderCard(card) {
-  const meta = [
-    card.when ? `<time datetime="${esc(card.start)}">${esc(card.when)}</time>` : "",
-    card.host ? esc(card.host) : "",
-  ].filter(Boolean).join(" · ");
-  const venue = card.venue_display ? `<p class="cap-row-meta cap-meeting-venue">${esc(card.venue_display)}</p>` : "";
-  const source = SOURCE_LABELS[card.source_system] ? `<p class="cap-row-meta">Source: ${esc(SOURCE_LABELS[card.source_system])}</p>` : "";
-  return `<li class="cap-row cap-meeting-row" data-id="${esc(card.meeting_id)}" data-stage="${esc(card.stage)}"><div class="cap-row-main"><h2 class="cap-row-title"><a href="${esc(card.href)}">${esc(card.display_title)}</a></h2>${meta ? `<p class="cap-row-meta">${meta}</p>` : ""}${venue}${source}</div><div class="cap-row-aside"><span class="cap-signal">${esc(stageLabel(card.stage))}</span></div></li>`;
+/** One meeting as the shared record card: the place is its fact. */
+export function meetingRecordCard(card, { now = null } = {}) {
+  return recordCardData({
+    id: card.meeting_id,
+    kind: "meeting",
+    kindLabel: "Meeting",
+    agency: card.host,
+    deadline: card.start ? recordCardDeadline(card.start, { now, text: card.when, mode: "in" }) : null,
+    title: card.display_title,
+    href: card.href,
+    facts: [card.venue_display, card.stage !== "unstaged" ? stageLabel(card.stage) : ""],
+    gaps: [card.start ? "" : "Date not published"],
+    primary: { label: "Open the meeting", href: card.href },
+  });
+}
+
+function renderCard(card, now) {
+  const source = SOURCE_LABELS[card.source_system] ? `<p class="record-card-source">Source: ${esc(SOURCE_LABELS[card.source_system])}</p>` : "";
+  return renderRecordCardHTML(meetingRecordCard(card, { now }), {
+    esc,
+    heading: "h2", headingClassName: "cap-row-title",
+    className: "cap-row cap-meeting-row",
+    idAttribute: false,
+    attributes: ` data-id="${esc(card.meeting_id)}" data-stage="${esc(card.stage)}"`,
+    slots: { end: source },
+  });
 }
 
 export function activeMeetingFilterChips(state) {
@@ -507,7 +526,7 @@ export function renderMeetingsCapabilityPage(result, opts = {}) {
   const xmlHref = `${pageHref}${pageHref.includes("?") ? "&" : "?"}format=xml`;
   const sortLabel = state.when === "past" ? "Most recent first" : "Upcoming first";
   const list = view.items.length
-    ? `<ul class="cap-list" id="meetingsfeed" data-meetings-list>${view.items.map(renderCard).join("")}</ul>`
+    ? `<ul class="cap-list" id="meetingsfeed" data-meetings-list>${view.items.map((card) => renderCard(card, opts.now || view.as_of)).join("")}</ul>`
     : renderEmptyState(state, result, chips);
   const notes = [
     opts.expiredCursor ? `<p class="cap-note" role="status" data-meetings-cursor="expired">That page link is out of date. Showing the first ${MEETINGS_PAGE_LIMIT} meetings.</p>` : "",

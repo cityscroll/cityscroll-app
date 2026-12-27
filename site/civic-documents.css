@@ -3086,8 +3086,10 @@ select {
   display: none;
 }
 
-/* A card rendered without Inspect keeps its title as the record link. */
-[data-near-you-record-inspection-ready] .near-record:not(:has(> .near-record-inspect)) > .near-record-title-link {
+/* A card rendered without Inspect keeps its title as the record link.
+   The title link and Inspect control sit inside the card heading, so this
+   exception matches them as descendants rather than direct children of the card. */
+[data-near-you-record-inspection-ready] .near-record:not(:has(.near-record-inspect)) .near-record-title-link {
   display: inline;
 }
 

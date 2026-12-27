@@ -933,7 +933,7 @@ function specialSection(html) {
 }
 
 function previewIds(html) {
-  return [...specialSection(html).matchAll(/<li class="near-record" data-record-id="([^"]+)"/g)].map((match) => match[1]);
+  return [...specialSection(html).matchAll(/<li class="near-record(?: [^"]*)?"[^>]*? data-record-id="([^"]+)"/g)].map((match) => match[1]);
 }
 
 function viewAllHref(html) {

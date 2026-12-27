@@ -391,7 +391,7 @@ test("A6: the shared renderers decide handoff presentation once, through the one
     "site/compact_calendar.mjs",
     "site/calendar_event_preview.mjs",
     "site/calendar_day_agenda.mjs",
-    "site/now_view.mjs",
+    "site/now_record_card.mjs",
   ]) {
     const source = readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
     assert.match(source, /affordanceHandoffPresentation/, `${path} uses the shared presentation`);

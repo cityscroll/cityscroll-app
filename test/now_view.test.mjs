@@ -51,23 +51,23 @@ function renderCards() {
   box.innerHTML = "";
   renderNowSurface(buildNowSurface(sources(), { today: TODAY, compileActionRail: CrolActions.compileActionRail }));
   const cards = new Map();
-  for (const [markup] of box.innerHTML.matchAll(/<article class="now-card"[\s\S]*?<\/article>/g)) {
+  for (const [markup] of box.innerHTML.matchAll(/<article class="now-card[^"]*"[\s\S]*?<\/article>/g)) {
     cards.set(markup.match(/data-now-item="([^"]*)"/)[1], markup);
   }
   return cards;
 }
 
 function badgeOf(card) {
-  return card.match(/<span class="tag (?:urgency|open)">([^<]*)</)[1];
+  return card.match(/<span class="record-card-kind">([^<]*)</)[1];
 }
 
 function dateLabelOf(card) {
-  return card.match(/<p class="now-card-when"[^>]*><b>[^<]*<\/b>(?:<span>([^<]*)<\/span>)?/)?.[1] || "";
+  return card.match(/<span class="record-card-deadline-label">([^<]*)<\/span>/)?.[1] || "";
 }
 
 function controlsOf(card) {
-  const actions = card.match(/<div class="actions">([\s\S]*?)<\/div>/)[1];
-  return [...actions.matchAll(/<a class="(act[^"]*)" href="([^"]*)"([^>]*)>([\s\S]*?)<\/a>/g)].map((match) => ({
+  const actions = card.match(/<div class="record-card-actions">([\s\S]*?)<\/div>/)[1];
+  return [...actions.matchAll(/<a class="(record-card-action[^"]*)" href="([^"]*)"([^>]*)>([\s\S]*?)<\/a>/g)].map((match) => ({
     className: match[1],
     href: match[2],
     attributes: match[3],
@@ -167,7 +167,7 @@ test("A2: the badge names the window and the card keeps its civic facts primary"
   assert.match(card, /2026-08-04T14:00:00/);
   assert.match(card, /Transportation/);
   assert.match(card, /Responses due/);
-  assert.match(card, /now-source-badge/);
+  assert.match(card, /<p class="record-card-facts">[^<]*Source: City Record/);
 });
 
 /* ---------- A3: navigation and handoff are visibly different ---------- */
@@ -203,7 +203,7 @@ test("A3: an absolute destination on a host this site owns stays internal naviga
   owned.meetings.hearings[0].source_url = "https://cityscroll.org/notices/hearing-next";
   box.innerHTML = "";
   renderNowSurface(buildNowSurface(owned, { today: TODAY, compileActionRail: CrolActions.compileActionRail }));
-  const card = box.innerHTML.match(/<article class="now-card" data-now-item="meetings:meeting:city_record:hearing-next"[\s\S]*?<\/article>/)[0];
+  const card = box.innerHTML.match(/<article class="now-card[^"]*"[^>]*data-now-item="meetings:meeting:city_record:hearing-next"[\s\S]*?<\/article>/)[0];
   for (const control of controlsOf(card)) {
     assert.doesNotMatch(control.href, /^https:\/\/cityscroll\.org/);
     assert.equal(control.attributes, "");
@@ -284,7 +284,7 @@ test("mixed sources: consultation cards render beside other domains with SOURCE_
   });
 
   const cards = new Map();
-  for (const [markup] of box.innerHTML.matchAll(/<article class="now-card"[\s\S]*?<\/article>/g)) {
+  for (const [markup] of box.innerHTML.matchAll(/<article class="now-card[^"]*"[\s\S]*?<\/article>/g)) {
     cards.set(markup.match(/data-now-item="([^"]*)"/)[1], markup);
   }
 
@@ -292,9 +292,9 @@ test("mixed sources: consultation cards render beside other domains with SOURCE_
   const money = cards.get("money:bid-open");
   assert.ok(money, "procurement card still reaches the mixed render");
   assert.ok(consultation, "eligible consultation reaches the mixed render");
-  assert.match(money, /now-source-badge/);
+  assert.match(money, /<p class="record-card-facts">[^<]*Source: /);
   assert.match(money, /City Record · Procurement/);
-  assert.match(consultation, /now-source-badge/);
+  assert.match(consultation, /<p class="record-card-facts">[^<]*Source: /);
   assert.match(consultation, /Public consultations/);
   assert.doesNotMatch(box.innerHTML, /Loading/);
 });

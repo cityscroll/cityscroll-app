@@ -9,6 +9,7 @@
 import { executeRulesBrowse, RULES_BROWSE_CAPABILITY_REFERENCE, RULES_BROWSE_LIMITS, RULES_BROWSE_STAGES, RULES_BROWSE_STAGE_LABELS, rulesBrowseProvider } from "../capabilities/rules.mjs";
 import { serializeCapabilityXml } from "../capabilities/semantic_view_projection.mjs";
 import { renderCapabilityPageShell } from "./capability_ui_shell.mjs";
+import { recordCardData, recordCardDeadline, renderRecordCardHTML } from "./record_card.mjs";
 
 export const RULES_PAGE_SCHEMA = "cityscroll.rules_capability_page.v1";
 export const RULES_PAGE_ROUTE = "/browse/rules/";
@@ -105,18 +106,30 @@ export async function loadRulesPage(state, { readAsset } = {}) {
 
 const STAGE_TONE = Object.freeze({ proposal: "", public_process: "", adoption: "success", effective: "success", other: "" });
 
-/** The boroughs a rule affects; a citywide rule has none, so no empty label. */
-function renderPlaces(row) {
-  const places = Array.isArray(row.places) ? row.places : [];
-  return places.length
-    ? `<p class="cap-row-meta cap-places">Affects ${places.map((name) => `<span class="cap-signal cap-place">${esc(name)}</span>`).join(" ")}</p>`
-    : "";
+/** One rule notice as the shared record card: its stage and the boroughs it affects are its facts. */
+export function ruleRecordCard(row) {
+  const places = Array.isArray(row.places) ? row.places.filter(Boolean) : [];
+  return recordCardData({
+    id: row.id,
+    kind: "rule",
+    kindLabel: "Rule",
+    agency: row.agency,
+    deadline: recordCardDeadline(row.published_on, { label: "Published", mode: "none" }),
+    title: row.display_title,
+    href: row.notice_href,
+    facts: [row.stage_label, places.length ? { text: `Affects ${places.join(", ")}`, className: "cap-places" } : ""],
+    primary: row.notice_href ? { label: "Read the notice", href: row.notice_href } : null,
+  });
 }
 
 function renderRow(row) {
-  const tone = STAGE_TONE[row.stage] ? ` cap-signal-${STAGE_TONE[row.stage]}` : "";
-  const meta = [esc(row.agency || ""), row.published_on ? `Published ${esc(rulesDay(row.published_on))}` : ""].filter(Boolean).join(" · ");
-  return `<li class="cap-row" data-id="${esc(row.id)}" data-stage="${esc(row.stage)}"><div class="cap-row-main"><h2 class="cap-row-title"><a href="${esc(row.notice_href)}">${esc(row.display_title)}</a></h2><p class="cap-row-meta">${meta}</p>${renderPlaces(row)}</div><div class="cap-row-aside"><span class="cap-signal${tone}">${esc(row.stage_label)}</span></div></li>`;
+  return renderRecordCardHTML(ruleRecordCard(row), {
+    esc,
+    heading: "h2", headingClassName: "cap-row-title",
+    className: `cap-row${STAGE_TONE[row.stage] ? ` record-card-stage-${STAGE_TONE[row.stage]}` : ""}`,
+    idAttribute: false,
+    attributes: ` data-id="${esc(row.id)}" data-stage="${esc(row.stage)}"`,
+  });
 }
 
 function renderStageBar(state, result) {
@@ -165,8 +178,14 @@ function renderRelatedLanguage(result) {
   const related = result.related_language;
   if (!related?.candidates?.length) return "";
   const cards = related.candidates.map((row) => {
-    const meta = [esc(row.agency || ""), row.published_on ? `Published ${esc(rulesDay(row.published_on))}` : ""].filter(Boolean).join(" · ");
-    return `<li class="cap-row" data-id="${esc(row.id)}" data-record-type="rule"><div class="cap-row-main"><h3 class="cap-row-title"><a href="${esc(row.notice_href)}">${esc(row.display_title)}</a></h3>${meta ? `<p class="cap-row-meta">${meta}</p>` : ""}<blockquote class="cap-passage" lang="en" translate="no">${esc(row.source_passage)}</blockquote></div></li>`;
+    return renderRecordCardHTML(ruleRecordCard(row), {
+      esc,
+      heading: "h3", headingClassName: "cap-row-title",
+      className: "cap-row",
+      idAttribute: false,
+      attributes: ` data-id="${esc(row.id)}" data-record-type="rule"`,
+      slots: { afterFacts: `<blockquote class="cap-passage" lang="en" translate="no">${esc(row.source_passage)}</blockquote>` },
+    });
   }).join("");
   return `<section class="rules-semantic-lane" data-rules-semantic-lane="matched" aria-labelledby="rules-related-title"><h2 id="rules-related-title">Related to your search</h2><ul class="cap-list">${cards}</ul></section>`;
 }

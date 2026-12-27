@@ -1539,8 +1539,9 @@ test("Browse record cards lead with typed action time and keep undated rows titl
   const html = renderBrowseView(buildBrowseView("contracts", {
     notices: [{ request_id: "1", short_title: "Bridge repair", due_date: "2026-08-09" }],
   }));
-  assert.match(html, /class="browse-record-action"[^>]*>.*Responses due.*2026-08-09/s);
-  assert.ok(html.indexOf("browse-record-action") < html.indexOf("Bridge repair"));
+  // The shared record card leads with its deadline pill, written in words.
+  assert.match(html, /class="record-card-deadline[^"]*"><span class="record-card-deadline-label">Responses due<\/span> <time datetime="2026-08-09">Aug 9, 2026<\/time>/);
+  assert.ok(html.indexOf("record-card-deadline") < html.indexOf("Bridge repair"));
   assert.doesNotMatch(html, /Official data from/);
 });
 

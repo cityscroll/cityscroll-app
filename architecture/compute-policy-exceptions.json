@@ -580,7 +580,7 @@
       },
       "evidence_digest": "1e53726b32a4db31dabf84a36eca3e3d10b1c9b62fa42e3fc20082a4cac84ed7",
       "expires_at": "2027-12-31",
-      "code_digest": "1262a0fcd2576e65964429041d4237c80f9fcf3e21d85dbfb42437a30e973713"
+      "code_digest": "3fa6f8eaf15d2fad37b188b32f1af3d3dee481487d06f152b1cf255a388ebee2"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3159,7 +3159,7 @@
       },
       "evidence_digest": "02b177c24f2a1bed127fd3d6237ce4c71edb31708a6e7bcd9ef787bb445bacca",
       "expires_at": "2027-12-31",
-      "code_digest": "ef13a80f3353a865b5b4774d0386cc221b97a6dae982bf85802ba3e28c5cb38e"
+      "code_digest": "7fbd3acd6e1306c55cc9ff148d0ecdc051d4ba8810e3b9326705818cd077b117"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3375,7 +3375,7 @@
       },
       "evidence_digest": "f248dd2af3f8a7581b4daae43688a231173bdfc52e0e50cefefecdaf8d405661",
       "expires_at": "2027-12-31",
-      "code_digest": "83354ff63da776dac1a12c9488513a2acb878467463808e8d5640da3185d7e43"
+      "code_digest": "2bd9b6d8d5264671fc755493a76bfbcf0ec35c9bebbfde2549e2514c74a12941"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4673,7 +4673,7 @@
         }
       },
       "evidence_digest": "c08d1746e243b75dbd6e106feb3769b9dc636f336d0043e59008294816538dc5",
-      "code_digest": "408f780edffd0933418dd7df28cb79ddca145cda8deddc410e23c39685d88f85",
+      "code_digest": "23fb1f29e227815b28350d28cd4fc1fa6c4de21cbea8ca33a31b851da93436c2",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
         "threshold": 80,
@@ -7385,7 +7385,7 @@
       },
       "evidence_digest": "4e922539f2b7e871b1c6211527611e08fe0d6f384e325f3b55b71545260ee318",
       "expires_at": "2027-06-30",
-      "code_digest": "8509c2b1dd8f9479ad7e11173e103dafc2ac70920015f9dea1e2d9f144265cab"
+      "code_digest": "03a9a8ce9fd421589f6eb0e642668cd11e62bb3c92fe413f0d2aa6728ca0169a"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8747,7 +8747,7 @@
         }
       },
       "evidence_digest": "b035a77f979f7772b4d9761163d4f5e463745e7ef7d554bbfc450fab3d6d1c6a",
-      "code_digest": "8675ebfdefd3dcc752cc9413af89f3b7acd7f54ca861dec4c4cad5e68327256c",
+      "code_digest": "f05c725d95578a0d82539821c4526de5ccd41a9fa811edc5261da3595e7cd12c",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
         "threshold": 80,
@@ -8793,7 +8793,7 @@
         }
       },
       "evidence_digest": "e5513e46807e852471b23dfb80fcdfe5e864269735db5e6069cddf13169e8971",
-      "code_digest": "a08052a2274a1e6e785e9bfe1eb236b8e297122918fb90ec8cf6124eddd301e6",
+      "code_digest": "33250082e067f03cc4dea2627a387d0292dc8ea927c6632fa866f548b1352f38",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
         "threshold": 80,
@@ -9082,7 +9082,7 @@
       },
       "evidence_digest": "7feb3ec30afeb5666493dc97db669f8c9678525afec3b42150e70d1fd3f1fc9a",
       "expires_at": "2027-12-31",
-      "code_digest": "422ecfeee6c41f18ce9e21f9704a925fa98d9e58eb05053838dcdfa9e96675e7"
+      "code_digest": "559a36a754986e46bb0317e65f917caa878122230fe3ae74e6c56af000f03bac"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -9319,7 +9319,7 @@
       },
       "evidence_digest": "1e3bb19ddea18dabede1d6f2deca61d3467dc2c63098d741826e04919b685d85",
       "expires_at": "2027-12-31",
-      "code_digest": "8f6d1d7c04c882d27da5563af30fc8273d553936377323f4e3cfa4f57ad5d7ce"
+      "code_digest": "c75489548a42001a4089e086b0ef28f6417bd43a1b8387263ea0d948eab61a0d"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -9366,7 +9366,7 @@
       },
       "evidence_digest": "51669b33c2284a92c557d0739d14157412b833a11ef92cada3e2f7c4ac2116d8",
       "expires_at": "2027-12-31",
-      "code_digest": "c73b76b42a60332c8da672983b68a165672a9dcde1e7eeebfc334a94636dc1c8"
+      "code_digest": "2ee01039551728f4784639beb34e87dc82e50f9b066d735ed3bd1398837eac98"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -9412,7 +9412,7 @@
       },
       "evidence_digest": "bd25af3cf696f5582c26c9c7797ed77644b2e1491c2df2e7c954a6f7a768b633",
       "expires_at": "2027-12-31",
-      "code_digest": "5e731e396571290a56da4db0e32a8008847d8f54ba4b9bf3ce5de0c76a2bf4a5"
+      "code_digest": "2355a43ff3524153a930a4d697542bd572ada589f438def95490e91fda24e2c2"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -10677,7 +10677,7 @@
       },
       "expires_at": "2027-12-31",
       "evidence_digest": "0d3bc63db42b73fc01cc4896a04a40ad6eabba22fc68ee42b79f55f8ab3179de",
-      "code_digest": "c10ea1f3177b857a80f95e8f6787bd76edd2dc40f43d55dfb702b4c518b0fd96"
+      "code_digest": "06d9fbab38f76fef942e9bf026de8d7146493265640e8bacc7ee4dda2d8de557"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -11031,7 +11031,7 @@
         }
       },
       "expires_at": "2027-12-31",
-      "code_digest": "47e8e8cd25926771d86757fef6362bc6a2c966f26a02827bb30fecd32e426eba",
+      "code_digest": "cc759da14f9ba269f334ec476a1a9a18419699309b08b5d0c4c4f76d3530ee2b",
       "evidence_digest": "12d7d0c4a2030ab8e54248f925aa3a56bdffb8c0ac18ad5dec98337a5bc019a7"
     },
     {
@@ -11629,6 +11629,190 @@
       "evidence_digest": "5425ece55f459cae34d6dc5cb9a17aed1a4a2af9b3d62fe714c0e96a4ed46725",
       "expires_at": "2027-12-31",
       "code_digest": "4762e78dafbd1c2b7b0db82f854917ad684a785a1c9fbf8867d122fe371ed70a"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/lib/near_you_membership_served_read.py",
+      "symbol": "parse_near_records",
+      "owner": "product-desk",
+      "input_scale": {
+        "max_bytes": 524288,
+        "unit": "bytes of one served Near you results and bags HTML payload"
+      },
+      "budget": {
+        "value": 50,
+        "unit": "ms"
+      },
+      "rationale": "parse_near_records splits one served Near you results payload into rows with a handful of regex passes per row; the largest committed payload (Brooklyn, 114343 bytes, 30 rows) parsed in about 2.2 ms over five samples, far under the 50 ms budget. Its row match now also accepts the classes the shared record card adds.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "bca0fd1f2f4120711febadbd4f3b379e13f243de5195c7a3c2218bf3e614448c",
+          "revisions": {
+            "incumbent": "origin/main",
+            "candidate": "convoy/b1-record-card"
+          },
+          "engine_counts": {
+            "python": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 453.923,
+            "unit": "KiB tracemalloc peak"
+          },
+          "samples": [
+            2.189667,
+            2.649375,
+            2.222458,
+            2.157708,
+            2.068625
+          ],
+          "median": 2.189667
+        }
+      },
+      "expires_at": "2027-12-31",
+      "code_digest": "acac07c3699988e3dd33e8247accddf253af7e77f045127ae3dc3e8462ffb507",
+      "evidence_digest": "161160bd13bd621894d7c225a617529e5a6e77662294571c082bb30a1c87227b"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/capture_chelsea_served_surface_production_read.py",
+      "symbol": "parse_near_record_ids",
+      "owner": "product-desk",
+      "input_scale": {
+        "max_bytes": 524288,
+        "unit": "bytes of one served Near you results and bags HTML payload"
+      },
+      "budget": {
+        "value": 50,
+        "unit": "ms"
+      },
+      "rationale": "parse_near_record_ids reads record ids from one served Near you results section; on the largest committed payload (114343 bytes, 30 rows) five samples stayed near 0.6 ms, far under the 50 ms budget. Its match now also accepts the classes the shared record card adds.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "bca0fd1f2f4120711febadbd4f3b379e13f243de5195c7a3c2218bf3e614448c",
+          "revisions": {
+            "incumbent": "origin/main",
+            "candidate": "convoy/b1-record-card"
+          },
+          "engine_counts": {
+            "python": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 216.668,
+            "unit": "KiB tracemalloc peak"
+          },
+          "samples": [
+            0.602417,
+            0.591584,
+            0.571958,
+            0.574292,
+            0.579
+          ],
+          "median": 0.579
+        }
+      },
+      "expires_at": "2027-12-31",
+      "code_digest": "b4ea7f8e5aa9b8b59926db53e00c0599dd32dcac984e24d443c80c6b90f1c70a",
+      "evidence_digest": "caee91db7c0d167581fa80bd3a5994cefd066d88f1239973ab07673b2e386e96"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/capture_chelsea_served_surface_production_read.py",
+      "symbol": "parse_citywide_bag_ids",
+      "owner": "product-desk",
+      "input_scale": {
+        "max_bytes": 524288,
+        "unit": "bytes of one served Near you results and bags HTML payload"
+      },
+      "budget": {
+        "value": 50,
+        "unit": "ms"
+      },
+      "rationale": "parse_citywide_bag_ids reads record ids from the citywide bag sections of one served Near you payload; on the largest committed payload (114343 bytes) five samples stayed near 0.10 ms, far under the 50 ms budget. Its match now also accepts the classes the shared record card adds.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "bca0fd1f2f4120711febadbd4f3b379e13f243de5195c7a3c2218bf3e614448c",
+          "revisions": {
+            "incumbent": "origin/main",
+            "candidate": "convoy/b1-record-card"
+          },
+          "engine_counts": {
+            "python": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 14.058,
+            "unit": "KiB tracemalloc peak"
+          },
+          "samples": [
+            0.1005,
+            0.095834,
+            0.099542,
+            0.095209,
+            0.094459
+          ],
+          "median": 0.095834
+        }
+      },
+      "expires_at": "2027-12-31",
+      "code_digest": "2a70c6fe746880a8635d1d6adc552cd049c9d28dec864ec9a010c881fc5523df",
+      "evidence_digest": "b5715c6b8aa8bec0f8786ecf995bd301fb061e5a03fc7ced3ef60eec5c95c20a"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/capability_ui_route_matrix.mjs",
+      "symbol": "verifyAllCapabilityRoutes",
+      "owner": "product-desk",
+      "input_scale": {
+        "max_routes": 40,
+        "unit": "capability routes rendered and audited in one Tier 1 pass"
+      },
+      "budget": {
+        "value": 5000,
+        "unit": "ms"
+      },
+      "rationale": "verifyAllCapabilityRoutes renders each of the 26 matrix routes through the edge once and audits its HTML and XML; five in-process passes over the committed read models took about 605 ms, under the 5000 ms budget. Record-card list routes now audit against their own byte ceiling.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "0d4b789bd5f938eeb96232c1bf7deaaa558ea46e4831e04c712322b4920c5b7e",
+          "revisions": {
+            "incumbent": "origin/main",
+            "candidate": "convoy/b1-record-card"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 667465,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            626.743209,
+            583.229375,
+            582.569917,
+            604.664833,
+            648.358375
+          ],
+          "median": 604.664833
+        }
+      },
+      "expires_at": "2027-12-31",
+      "code_digest": "83b6efb3fc3be6e96f8eaa4d3900ea9aa4db15eb8b3256f096d7260a498aaeb1",
+      "evidence_digest": "7d323b2af5a102a13d1cff9f5c9320ff06a9805a9779a737d37923f08321a4d7"
     }
   ]
 }

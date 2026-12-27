@@ -73,11 +73,10 @@ import {
 } from "./near_you_land_handoff.mjs";
 import {
   NEAR_YOU_RECORD_TITLE_LINK_CLASS,
-  nearYouEventTimeLabel,
   nearYouHeldInLabel,
   nearYouRecordInspectionFacts,
   nearYouRecordTiming,
-  renderNearYouRecordFullRecordLink,
+  nearYouRecordFullRecordAction,
   renderNearYouRecordInspectButton,
 } from "./near_you_record_inspection.mjs";
 import {
@@ -104,6 +103,11 @@ import {
   GEOGRAPHY_NAVIGATION_AREA_OVERLAP_EXAMPLE,
 } from "./geography_navigation_capability.mjs";
 import neighborhoodGazetteer from "./data/neighborhood_gazetteer.json" with { type: "json" };
+import { recordCardData, recordCardDeadline, renderRecordCardHTML } from "./record_card.mjs";
+
+const NEAR_YOU_CARD_KIND = Object.freeze({
+  meetings: "meeting", land: "land_use", property: "property", rules: "rule", money: "bid", consultations: "consultation",
+});
 import {
   buildSelectedGeographyOverlapViewModel,
   renderSelectedGeographyOverlapDrawerHtml,
@@ -1316,16 +1320,6 @@ function renderNearYouLocalRecovery(view, surface) {
     </div>`;
 }
 
-function dateLabel(value) {
-  if (!value) return "Date not published";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return value;
-  // determinism-lint: allow timezone a published date is rendered in the reader's own zone, matching every other date on the Near You surface.
-  const day = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" }).format(date);
-  const time = nearYouEventTimeLabel(value);
-  return time ? `${day} · ${time}` : day;
-}
-
 function appearanceReason(record) {
   const evidence = record?.geography_evidence;
   if (evidence?.location_role === "venue" && evidence?.label) {
@@ -1356,28 +1350,39 @@ function placeRoleUserLabel(role) {
   return "All local activity";
 }
 
-function placeRoleBadge(role) {
-  if (!PLACE_ROLES.includes(role)) return "";
-  return `<span class="near-record-role" data-place-role="${esc(role)}">${esc(placeRoleUserLabel(role))}</span>`;
+/** One Near you record as the shared record card's data: where it is and why it is here are its facts. */
+export function nearYouRecordCard(record, { now = null, facts = null } = {}) {
+  const meetingSource = record.meeting_origin
+    ? (record.source_url ? { label: meetingOriginLabel(record.meeting_origin), href: record.source_url, external: true } : null)
+    : record.source_url ? { label: "Official source", href: record.source_url, external: true, attributes: " data-near-you-record-source" } : null;
+  const primary = facts ? nearYouRecordFullRecordAction(facts, { escape: esc }) : null;
+  const roleLabel = PLACE_ROLES.includes(record.matched_place_role) ? placeRoleUserLabel(record.matched_place_role) : "";
+  return recordCardData({
+    id: record.id,
+    kind: NEAR_YOU_CARD_KIND[record.lens] || "record",
+    kindLabel: record.type,
+    agency: record.agency,
+    deadline: record.date
+      ? recordCardDeadline(record.date, { now, time: true, mode: facts?.timing?.action_open ? "left" : "in" })
+      : null,
+    title: record.title,
+    href: record.route,
+    facts: [
+      roleLabel ? { text: roleLabel, className: "near-record-role", attributes: ` data-place-role="${esc(record.matched_place_role)}"` } : "",
+      { text: appearanceReason(record), className: "near-record-basis", attributes: " data-appearance-reason=\"1\"" },
+      venueAddressLabel(record) ? { text: venueAddressLabel(record), className: "near-record-venue", attributes: " data-venue-address=\"1\"" } : "",
+    ],
+    gaps: [record.date ? "" : "Date not published"],
+    primary: primary || (record.route ? { label: "Open the record", href: record.route } : meetingSource),
+    secondary: primary || record.route ? meetingSource : null,
+  });
 }
 
 function recordCard(record, { now = null, inspect = true } = {}) {
-  const meetingSource = record.meeting_origin
-    ? `<div class="near-record-source" data-meeting-origin="${esc(record.meeting_origin)}">${record.source_url
-      ? `<a href="${esc(record.source_url)}" rel="noopener noreferrer">${esc(meetingOriginLabel(record.meeting_origin))}</a>`
-      : esc(meetingOriginLabel(record.meeting_origin))}</div>`
-    : record.source_url
-      ? `<div class="near-record-source"><a href="${esc(record.source_url)}" rel="noopener noreferrer" data-near-you-record-source>Official source</a></div>`
-      : "";
-  const placement = appearanceReason(record);
-  const venueAddress = venueAddressLabel(record);
   const facts = nearYouRecordInspectionFacts(record, { now });
   // A card without Inspect keeps its title as the record link.
   const inspectButton = facts && inspect
     ? renderNearYouRecordInspectButton(facts, { escape: esc })
-    : "";
-  const fullRecord = facts
-    ? renderNearYouRecordFullRecordLink(facts, { escape: esc })
     : "";
   const uncertainty = facts?.uncertainty
     ? `<p class="near-record-uncertainty">${esc(facts.uncertainty)}</p>`
@@ -1385,28 +1390,23 @@ function recordCard(record, { now = null, inspect = true } = {}) {
   const timing = facts?.timing
     ? `<p class="near-record-timing" data-record-timing="${esc(facts.timing.state)}" data-action-open="${facts.timing.action_open ? "true" : "false"}">${esc(facts.timing.label)}</p>`
     : "";
+  const response = record.response_note
+    ? `<p class="near-record-response" data-near-you-record-response="1">${esc(record.response_note)}</p>`
+    : "";
   // Static title link remains for no-JS / failed enhancement. After binding, CSS
-  // swaps it for the title-sized inspect control and the named full-record link.
-  return `<li class="near-record" data-record-id="${esc(record.id)}">
-    <a class="${NEAR_YOU_RECORD_TITLE_LINK_CLASS} near-record-title" href="${esc(record.route)}"
+  // swaps it for the title-sized inspect control.
+  const title = `<a class="${NEAR_YOU_RECORD_TITLE_LINK_CLASS} near-record-title" href="${esc(record.route)}"
       data-pivot-schema="cityscroll.edge_summary.v1" data-pivot-status="accepted"
       data-pivot-relation-label="nearby record" data-pivot-target-kind="notice"
       data-pivot-target-id="${esc(record.id)}" data-pivot-source-kind="place"
-      data-pivot-source-id="near-you">${esc(record.title)}</a>${inspectButton}
-    ${placeRoleBadge(record.matched_place_role)}
-    <div class="near-record-meta">
-      ${record.agency ? `<span>${esc(record.agency)}</span>` : ""}
-      ${record.type ? `<span>${esc(record.type)}</span>` : ""}
-      <span>${esc(dateLabel(record.date))}</span>
-    </div>
-    ${meetingSource}
-    ${record.response_note ? `<p class="near-record-response" data-near-you-record-response="1">${esc(record.response_note)}</p>` : ""}
-    <div class="near-record-basis" data-appearance-reason="1"><strong>${esc(placement)}</strong></div>
-    ${venueAddress ? `<div class="near-record-venue" data-venue-address="1">${esc(venueAddress)}</div>` : ""}
-    ${timing}
-    ${uncertainty}
-    ${fullRecord ? `<p class="near-record-actions">${fullRecord}</p>` : ""}
-  </li>`;
+      data-pivot-source-id="near-you">${esc(record.title)}</a>${inspectButton}`;
+  return renderRecordCardHTML(nearYouRecordCard(record, { now, facts }), {
+    esc,
+    heading: "h3",
+    className: "near-record",
+    attributes: ` data-record-id="${esc(record.id)}"${record.meeting_origin ? ` data-meeting-origin="${esc(record.meeting_origin)}"` : ""}`,
+    slots: { title, afterFacts: `${response}${timing}${uncertainty}` },
+  });
 }
 
 function recordList(records, emptyCopy = "No records match these filters.", { now = null, inspect = true } = {}) {

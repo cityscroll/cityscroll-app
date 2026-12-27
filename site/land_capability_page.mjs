@@ -6,6 +6,7 @@
 import { LAND_PROJECTS_BROWSE_CAPABILITY_REFERENCE, LAND_PROJECTS_BROWSE_LIMITS } from "../capabilities/land_projects.mjs";
 import { serializeCapabilityXml } from "../capabilities/semantic_view_projection.mjs";
 import { renderCapabilityPageShell } from "./capability_ui_shell.mjs";
+import { recordCardData, recordCardDeadline, renderRecordCardHTML } from "./record_card.mjs";
 
 import { landProjectHref } from "./land_project_route.mjs";
 export const LAND_PAGE_SCHEMA = "cityscroll.land_capability_page.v1";
@@ -198,23 +199,34 @@ function renderChips(state) {
   return `<ul class="cap-chip-row" aria-label="Active filters">${items}${clear}</ul>`;
 }
 
-function renderRow(project) {
+/** One land-use application as the shared record card: milestone, status and place are its facts. */
+export function landRecordCard(project) {
   const id = clean(project.project_id, 40);
   const name = clean(project.project_name, 200) || id;
   const href = landProjectHref(id);
-  const meta = [
-    project.primary_applicant ? clean(project.primary_applicant, 120) : "",
-    project.borough ? clean(project.borough, 40) : "",
-    project.community_district ? `CD ${clean(project.community_district, 20)}` : "",
-    project.current_milestone_date ? `Updated ${landDay(project.current_milestone_date)}` : "",
-  ].filter(Boolean).join(" · ");
-  const milestone = project.current_milestone ? `<p class="cap-row-meta">${esc(clean(project.current_milestone, 140))}</p>` : "";
-  const badges = [
-    project.ulurp_non ? `<span class="cap-signal">${esc(clean(project.ulurp_non, 20))}</span>` : "",
-    project.public_status ? `<span class="cap-signal">${esc(clean(project.public_status, 30))}</span>` : "",
-    String(project.mih_flag).toLowerCase() === "true" ? `<span class="cap-signal cap-signal-success">MIH</span>` : "",
-  ].filter(Boolean).join(" ");
-  return `<li class="cap-row" data-id="${esc(id)}"><div class="cap-row-main"><h2 class="cap-row-title"><a href="${esc(href)}">${esc(name)}</a></h2>${meta ? `<p class="cap-row-meta">${esc(meta)}</p>` : ""}${milestone}</div><div class="cap-row-aside">${badges}</div></li>`;
+  return recordCardData({
+    id,
+    kind: "land_use",
+    kindLabel: "Land use",
+    deadline: recordCardDeadline(project.current_milestone_date, { label: "Updated", mode: "none" }),
+    title: name,
+    href,
+    facts: [
+      clean(project.current_milestone, 140),
+      clean(project.public_status, 30),
+      clean(project.ulurp_non, 20),
+      String(project.mih_flag).toLowerCase() === "true" ? "MIH" : "",
+      clean(project.borough, 40),
+      project.community_district ? `CD ${clean(project.community_district, 20)}` : "",
+      clean(project.primary_applicant, 120),
+    ],
+    primary: { label: "Open the application", href },
+  });
+}
+
+function renderRow(project) {
+  const card = landRecordCard(project);
+  return renderRecordCardHTML(card, { esc, heading: "h2", headingClassName: "cap-row-title", className: "cap-row", idAttribute: false, attributes: ` data-id="${esc(card.id)}"` });
 }
 
 function renderCount(state, result) {

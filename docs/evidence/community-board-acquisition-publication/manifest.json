@@ -16,7 +16,7 @@
       "revision": "3929e7a3a206990ddb2b8c77c69c3cca602ddba4",
       "data_vintage": "2026-09-14T12:00:00.000Z deterministic publication fixture",
       "assertion": "Rendered meetings view contains the admitted board record and its working source handoff.",
-      "render_sha256": "4bb1f9fb01bfa0d1c3200982bff0646f6af5e97f69dff9820ca7edd7786a5414"
+      "render_sha256": "027288623053bbc1b197e788e9c95f71399984b6f1198f4d7e7e42e17eebf515"
     },
     {
       "route": "/browse/meetings/",
@@ -27,7 +27,7 @@
       "revision": "3929e7a3a206990ddb2b8c77c69c3cca602ddba4",
       "data_vintage": "2026-09-14T12:00:00.000Z deterministic publication fixture",
       "assertion": "Rendered meetings view retains the last-good board record after the failed refresh.",
-      "render_sha256": "4bb1f9fb01bfa0d1c3200982bff0646f6af5e97f69dff9820ca7edd7786a5414"
+      "render_sha256": "027288623053bbc1b197e788e9c95f71399984b6f1198f4d7e7e42e17eebf515"
     },
     {
       "route": "/browse/meetings/",

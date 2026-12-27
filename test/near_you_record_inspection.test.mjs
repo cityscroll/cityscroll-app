@@ -223,7 +223,7 @@ function resultsHTML(placeRole = null) {
 }
 
 function firstItemHTML(html = resultsHTML("venue")) {
-  return html.match(/<li class="near-record"[\s\S]*?<\/li>/)[0];
+  return html.match(/<li class="near-record record-card"[\s\S]*?<\/li>/)[0];
 }
 
 function mountResults(placeRole = "venue", bindOptions = {}) {
@@ -285,7 +285,7 @@ test("A3 positive fixture: static title link, title-sized inspect, named full-re
   const item = firstItemHTML();
   assert.match(item, new RegExp(`class="${NEAR_YOU_RECORD_TITLE_LINK_CLASS} near-record-title"`));
   assert.match(item, new RegExp(`class="${NEAR_YOU_RECORD_INSPECT_CLASS} near-record-title"`));
-  assert.match(item, new RegExp(`class="${NEAR_YOU_RECORD_FULL_RECORD_CLASS}"`));
+  assert.match(item, new RegExp(`class="record-card-action record-card-primary ${NEAR_YOU_RECORD_FULL_RECORD_CLASS}"`));
   assert.match(item, />Open the full record</);
   assert.match(item, /data-place-role="venue"/);
   assert.match(item, /Happening here/);

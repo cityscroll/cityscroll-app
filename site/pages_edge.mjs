@@ -1915,11 +1915,12 @@ function hasBrowseFilters(url) {
  */
 async function handleContractsPage(request, env, url) {
   const state = parseContractsQuery(url.searchParams);
+  // determinism-lint: allow clock the edge worker is the boundary that reads the day and passes it in; the page module stays a pure function of its arguments.
+  const clock = new Date();
   const data = await loadContractsPage(state, {
     env,
     readAsset: (path) => staticAsset(env, request, path),
-    // determinism-lint: allow clock the edge worker is the boundary that reads the day and passes it in; the page module stays a pure function of its arguments.
-    clock: new Date(),
+    clock,
   });
   const unavailable = data.result.availability === "unavailable";
   const status = unavailable ? 503 : 200;
@@ -1936,6 +1937,7 @@ async function handleContractsPage(request, env, url) {
     ? renderContractsCapabilityXml(data.result, { state })
     : renderContractsCapabilityPage(data.result, {
       state,
+      now: clock,
       options: data.options,
       externalReturn: externalReturnSpec(url.href, { env }),
       externalBridge: resolveProcurementBridge({ env }),

@@ -648,7 +648,8 @@ def parse_near_record_ids(html: str) -> dict[str, list[str]]:
     scope_html = _extract_near_results_html(html)
     exact: list[str] = []
     broader: list[str] = []
-    for match in re.finditer(r'<li class="near-record"([^>]*)>', scope_html or ""):
+    # The shared record card adds classes after `near-record`; older pages have none.
+    for match in re.finditer(r'<li class="near-record(?: [^"]*)?"([^>]*)>', scope_html or ""):
         attrs = match.group(1)
         id_match = re.search(r'data-record-id="([^"]+)"', attrs)
         if not id_match:
@@ -671,7 +672,7 @@ def parse_citywide_bag_ids(html: str) -> list[str]:
         html,
         flags=re.I | re.S,
     ):
-        for item in re.finditer(r'<li class="near-record"([^>]*)>', match.group(1) or ""):
+        for item in re.finditer(r'<li class="near-record(?: [^"]*)?"([^>]*)>', match.group(1) or ""):
             id_match = re.search(r'data-record-id="([^"]+)"', item.group(1))
             if id_match:
                 bags.append(urllib.parse.unquote(id_match.group(1)))

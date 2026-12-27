@@ -174,7 +174,8 @@ def parse_near_records(results_html: str) -> list[dict[str, Any]]:
         raise AssertionError("deferred results_html missing")
     scoped = _results_scope_html(results_html)
     rows: list[dict[str, Any]] = []
-    for match in re.finditer(r'<li class="near-record"([^>]*)>([\s\S]*?)</li>', scoped):
+    # The shared record card adds classes after `near-record`; older pages have none.
+    for match in re.finditer(r'<li class="near-record(?: [^"]*)?"([^>]*)>([\s\S]*?)</li>', scoped):
         attrs = match.group(1)
         body = match.group(2)
         record_id_match = re.search(r'data-record-id="([^"]+)"', attrs)

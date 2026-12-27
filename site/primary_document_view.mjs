@@ -16,12 +16,7 @@ import {
 } from "./civic_document_chrome.mjs";
 import { renderCapabilityPageShell } from "./capability_ui_shell.mjs";
 import { renderFollowDiscoveryForNow } from "./follow_discovery.mjs";
-import {
-  projectNowInspection,
-  renderNowCardTitleClusterHTML,
-  renderNowInspectionDetailHTML,
-  renderNowInspectionOverviewHTML,
-} from "./now_inspection_projection.mjs";
+import { renderNowRecordCardHTML } from "./now_record_card.mjs";
 
 function esc(value) {
   return String(value == null ? "" : value)
@@ -166,31 +161,16 @@ function staticAction(matter) {
   return [{ type: "bid_checklist", delivery: "local" }];
 }
 
-function nowCard(item) {
-  const href = routeHref(item.route);
-  const projection = projectNowInspection({ ...item, route: href });
-  const action = item.action?.destination && item.action.destination !== item.route
-    ? `<a class="act primary" href="${esc(item.action.destination)}" rel="noopener noreferrer">Take action</a>`
-    : `<a class="act primary ${item.action?.destination === item.route || !item.action?.destination ? "now-card-full-record" : ""}" href="${esc(href)}">Open details</a>`;
-  const overview = renderNowInspectionOverviewHTML(projection || { ...item, route: href }, { esc });
-  const detail = renderNowInspectionDetailHTML(projection || { ...item, route: href }, {
-    esc,
-    fullRecordLabel: "Open full record",
-  });
-  return `<article class="now-card" data-now-item="${esc(item.id)}" data-now-lane="${esc(item.lane)}">
-    <div class="now-card-tags"><span class="tag ${item.lane === "act_by" ? "urgency" : "open"}">${esc(item.kind.replaceAll("_", " "))}</span><span class="tag asset">${esc(item.source.label)}</span></div>
-    ${item.time?.value ? `<p class="now-card-when"><time datetime="${esc(item.time.value)}"><b>${esc(item.time.day || item.time.value)}</b></time></p>` : ""}
-    ${renderNowCardTitleClusterHTML(projection || { ...item, route: href }, { esc })}
-    ${overview}
-    ${detail}
-    <div class="actions">${action}</div>
-  </article>`;
+// /now/ is drawn here at build time and again in the browser; both call the
+// one shared card so the words do not change after scripts load.
+function nowCard(item, context) {
+  return renderNowRecordCardHTML({ ...item, route: routeHref(item.route) }, context);
 }
 
-function nowLane(id, title, deck, items, emptyText) {
+function nowLane(id, title, deck, items, emptyText, context) {
   return `<section class="now-lane" aria-labelledby="${id}-title">
     <header class="now-lane-head"><div><h3 id="${id}-title">${esc(title)}</h3><p>${esc(deck)}</p></div><span class="now-count">${items.length} ${items.length === 1 ? "item" : "items"}</span></header>
-    <div class="now-list" data-now-list="${id}" data-now-count="${items.length}">${items.length ? items.map(nowCard).join("") : `<div class="empty">${esc(emptyText)}</div>`}</div>
+    <div class="now-list" data-now-list="${id}" data-now-count="${items.length}">${items.length ? items.map((item) => nowCard(item, context)).join("") : `<div class="empty">${esc(emptyText)}</div>`}</div>
   </section>`;
 }
 
@@ -198,13 +178,16 @@ export function renderNowBuildView(sources, today, strings) {
   const t = (key, vars = {}) => esc(Object.entries(vars)
     .reduce((text, [name, value]) => text.replaceAll(`{${name}}`, value), strings[key]));
   const surface = buildNowSurface(sources, { today, compileActionRail: staticAction });
+  const rawT = (key, vars = {}) => Object.entries(vars)
+    .reduce((text, [name, value]) => text.replaceAll(`{${name}}`, value), strings[key] ?? key);
+  const context = { t: rawT, now: surface.generated_for || today || null, lang: "en" };
   const actions = [...surface.act_by.dated, ...surface.act_by.open_without_date];
   const followDiscovery = renderFollowDiscoveryForNow(surface, { followLabel: strings.now_email_me });
   return `<div class="now-surface" data-build-rendered="now" data-generated-for="${esc(surface.generated_for)}">
     ${renderNodeBack({ href: "/browse/", label: "Browse city topics", extraClass: "now-back" })}
     ${renderNowHeadHTML({ t, dataDay: nowDataDay(sources) || surface.generated_for })}
     ${followDiscovery}
-    <div class="now-lanes">${nowLane("act-by", "Act by", "Applications, responses, comments, and objections with a published date.", actions, strings.now_empty_act)}${nowLane("happening-soon", "Happening soon", "Hearings, meetings, auctions, effective dates, and decisions.", surface.happening_soon.items, strings.now_empty_events)}</div>
+    <div class="now-lanes">${nowLane("act-by", "Act by", "Applications, responses, comments, and objections with a published date.", actions, strings.now_empty_act, context)}${nowLane("happening-soon", "Happening soon", "Hearings, meetings, auctions, effective dates, and decisions.", surface.happening_soon.items, strings.now_empty_events, context)}</div>
   </div>`;
 }
 

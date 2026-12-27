@@ -160,7 +160,7 @@ function isApplicationShell(body) {
 export async function verifyAllCapabilityRoutes(checks = null) {
   const started = performance.now();
   // The verifier passes its own checks in; it is the entry module, so importing it back would wait on itself.
-  const { assertCapabilityParity, auditCapabilityHtml, DEFAULT_MAX_HTML_BYTES } = checks || await import("./verify_capability_ui_tier1.mjs");
+  const { assertCapabilityParity, auditCapabilityHtml, DEFAULT_MAX_HTML_BYTES, RECORD_CARD_LIST_MAX_HTML_BYTES = DEFAULT_MAX_HTML_BYTES } = checks || await import("./verify_capability_ui_tier1.mjs");
   const [{ default: edge }, { handleContractsBrowse }, pages] = await Promise.all([
     import("../site/pages_edge.mjs"),
     import("../worker/src/contracts.mjs"),
@@ -218,11 +218,12 @@ export async function verifyAllCapabilityRoutes(checks = null) {
       maxBytes: BROWSE_DIRECTORY_MAX_BYTES,
       payload: () => browse.loadBrowseDirectory({ env, readAsset, clock: new Date(), loadMeetingsModel: meetingsModel }),
     },
-    { route: "/browse/contracts/", capability: "contracts.browse@1", payload: () => contractsPayload("") },
-    { route: "/browse/contracts/?mode=award", capability: "contracts.browse@1", payload: () => contractsPayload("mode=award") },
+    { route: "/browse/contracts/", capability: "contracts.browse@1", maxBytes: RECORD_CARD_LIST_MAX_HTML_BYTES, payload: () => contractsPayload("") },
+    { route: "/browse/contracts/?mode=award", capability: "contracts.browse@1", maxBytes: RECORD_CARD_LIST_MAX_HTML_BYTES, payload: () => contractsPayload("mode=award") },
     {
       route: "/browse/meetings/",
       capability: "meetings.browse@1",
+      maxBytes: RECORD_CARD_LIST_MAX_HTML_BYTES,
       payload: async () => {
         const model = await meetingsModel();
         const today = meetings.meetingsCurrentNycDay(new Date());
@@ -232,6 +233,7 @@ export async function verifyAllCapabilityRoutes(checks = null) {
     {
       route: "/browse/meetings/?when=past",
       capability: "meetings.browse@1",
+      maxBytes: RECORD_CARD_LIST_MAX_HTML_BYTES,
       payload: async () => {
         const model = await meetingsModel();
         const today = meetings.meetingsCurrentNycDay(new Date());
@@ -245,9 +247,9 @@ export async function verifyAllCapabilityRoutes(checks = null) {
       env: propertyEnv,
       payload: () => propertyPayload("borough=Manhattan&q=South+Street&process=cofo"),
     },
-    { route: "/browse/rules/", capability: "rules.browse@1", payload: async () => (await rules.loadRulesPage(rules.parseRulesQuery(""), { readAsset })).result },
-    { route: "/browse/rules/?stage=adoption", capability: "rules.browse@1", payload: async () => (await rules.loadRulesPage(rules.parseRulesQuery("stage=adoption"), { readAsset })).result },
-    { route: "/browse/exams/", capability: "exams.browse@1", payload: async () => (await exams.loadExamsPage(exams.parseExamsQuery(""), { readAsset, clock: new Date() })).result },
+    { route: "/browse/rules/", capability: "rules.browse@1", maxBytes: RECORD_CARD_LIST_MAX_HTML_BYTES, payload: async () => (await rules.loadRulesPage(rules.parseRulesQuery(""), { readAsset })).result },
+    { route: "/browse/rules/?stage=adoption", capability: "rules.browse@1", maxBytes: RECORD_CARD_LIST_MAX_HTML_BYTES, payload: async () => (await rules.loadRulesPage(rules.parseRulesQuery("stage=adoption"), { readAsset })).result },
+    { route: "/browse/exams/", capability: "exams.browse@1", maxBytes: RECORD_CARD_LIST_MAX_HTML_BYTES, payload: async () => (await exams.loadExamsPage(exams.parseExamsQuery(""), { readAsset, clock: new Date() })).result },
     {
       route: "/vendors/",
       capability: "organizations.browse@1",
@@ -271,9 +273,10 @@ export async function verifyAllCapabilityRoutes(checks = null) {
       const html = await response.text();
       if (response.status !== 200) failures.push(`[${entry.route}] HTTP ${response.status}`);
       if (isApplicationShell(html)) failures.push(`[${entry.route}] served the application shell`);
+      const maxBytes = entry.maxBytes || DEFAULT_MAX_HTML_BYTES;
       const audit = auditCapabilityHtml(html, {
         route: entry.route,
-        maxBytes: entry.maxBytes || DEFAULT_MAX_HTML_BYTES,
+        maxBytes,
         requireShellMarker: Boolean(entry.capability),
       });
       failures.push(...audit.failures);
@@ -288,7 +291,7 @@ export async function verifyAllCapabilityRoutes(checks = null) {
         failures.push(...assertCapabilityParity({ route: entry.route, capabilityRef: entry.capability, capabilityPayload: payload, html, xml }).failures);
         if (entry.route === "/browse/") failures.push(...(await directoryCountParity(payload, html, xml, entry.route)));
       }
-      out.push({ route: entry.route, capability: entry.capability, status: response.status, bytes: Buffer.byteLength(html), ok: failures.length === 0, failures });
+      out.push({ route: entry.route, capability: entry.capability, status: response.status, bytes: Buffer.byteLength(html), max_bytes: maxBytes, ok: failures.length === 0, failures });
     }
     for (const probe of RETIRED_FALLBACK_PROBES) {
       const failures = [];

@@ -21,7 +21,7 @@ import {
   RETAINED_LEGACY_ROUTES,
   verifyAllCapabilityRoutes,
 } from "../tools/capability_ui_route_matrix.mjs";
-import { auditCapabilityHtml } from "../tools/verify_capability_ui_tier1.mjs";
+import { auditCapabilityHtml, DEFAULT_MAX_HTML_BYTES, RECORD_CARD_LIST_MAX_HTML_BYTES } from "../tools/verify_capability_ui_tier1.mjs";
 import { loadSharedMeetingReadModelFromAssets } from "../site/shared_meeting_edge_load.mjs";
 
 const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
@@ -56,7 +56,13 @@ test("every capability route renders through the edge within budget and matches 
   for (const family of ["/notices/", "/procurements/", "/vendors/"]) {
     assert.ok(rendered.some((entry) => entry.route.startsWith(family) && entry.route !== family), `no rendered record under ${family}`);
   }
-  for (const route of rendered) assert.ok(route.bytes <= 35 * 1024, `${route.route} is ${route.bytes} bytes`);
+  // Record-card lists carry their own ceiling; every other route keeps the 35 KB default.
+  const cardLists = new Set(["/browse/contracts/", "/browse/contracts/?mode=award", "/browse/meetings/", "/browse/meetings/?when=past", "/browse/rules/", "/browse/rules/?stage=adoption", "/browse/exams/"]);
+  for (const route of rendered) {
+    const budget = cardLists.has(route.route) ? RECORD_CARD_LIST_MAX_HTML_BYTES : DEFAULT_MAX_HTML_BYTES;
+    assert.ok(route.max_bytes <= budget, `${route.route} audits against ${route.max_bytes} bytes`);
+    assert.ok(route.bytes <= budget, `${route.route} is ${route.bytes} bytes`);
+  }
   assert.ok(rendered.find((route) => route.route === "/browse/").bytes <= BROWSE_DIRECTORY_MAX_BYTES);
 });
 
