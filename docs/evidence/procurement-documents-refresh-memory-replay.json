@@ -1,0 +1,61 @@
+{
+  "schema": "cityscroll.pinned-replay-receipt.v1",
+  "question": "Does the open procurement documents refresh finish inside the installed 1536 MB V8 old-space cap on the production staging cache?",
+  "pilot_method": "pinned_replay",
+  "inputs": {
+    "manifest_sha256": "a273d1817c4d10ea85daa7d48cb051e4972bbbdfc591f255a01d01e493ea4e7a",
+    "files": 3415,
+    "staging_cache": {
+      "files": 2130,
+      "manifest_sha256": "d149f08a4bb6c775e1afe229f60de2df4668b45b1d46797337e6b1a37c14d5cb"
+    },
+    "prior_publication": {
+      "files": 81,
+      "manifest_sha256": "860d61db9a34ce326a44ab1d83bf1885ee22adfbf6b35ad559f579dfd2ab9184"
+    },
+    "listings": {
+      "files": 1,
+      "manifest_sha256": "df4108be506fe2b97bc1039c12c5a04062a3fe389d8209b596998d21fa65c9dc"
+    },
+    "rfx_dump": {
+      "files": 1,
+      "manifest_sha256": "f2a6963d9ca38d31f0b3a70c7ff6644c10828e3278a121a9b534c93327626930"
+    },
+    "http_captures": {
+      "files": 1202,
+      "manifest_sha256": "4afd5ecf46316ecbb29f2dfe1d0f1b5be9a3273a762d257bd112ac07515abf79"
+    },
+    "note": "Staging cache, prior publication and listings were frozen from the installed refresh's last published slot on 2026-12-27; the RFx dump and every navigator and document response were captured once and replayed offline with no network."
+  },
+  "heap_cap": {
+    "flag": "--max-old-space-size=1536",
+    "v8_heap_size_limit_mb": 1728,
+    "source": "ops/dagster/cityscroll_dagster/runner.py DEFAULT_NODE_HEAP_MB"
+  },
+  "reader": {
+    "source": "the installed external document reader",
+    "version": "2"
+  },
+  "node": "v24.16.0",
+  "runs": {
+    "before": {
+      "revision": "origin/main 16626d562",
+      "exit": 134,
+      "result": "FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory",
+      "heap_used_mb_after_cache_load": 1373
+    },
+    "after": {
+      "exit": 0,
+      "peak_heap_used_mb": 685,
+      "seconds": 1271.3,
+      "summary": "targets=76 observed=42 added=0 preserved=23 subjects=61 documents=652 facts=678 ocr_run=776 ocr_failed=0 ocr_deferred=310 ocr_given_up=0 ocr_documents_pending=17 reread_cache=0 reread_fetch=0 left_unread=30 failures=177",
+      "equivalence": "Summary, cache file sets (721 extractions, 78 unfinished, 721 readings) and every published shard and work index file equal the unbounded-heap run of the old code once timestamps and latency fields are set aside."
+    }
+  },
+  "unbounded_reference": {
+    "revision": "origin/main 16626d562",
+    "heap_flag": "--max-old-space-size=4096",
+    "peak_heap_used_mb": 1812,
+    "note": "Diagnostic only, to capture responses and to show the old code needs more than the cap."
+  }
+}

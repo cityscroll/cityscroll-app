@@ -9,6 +9,8 @@
  * authenticate, write document bytes to D1, invoke a model, or run OCR.
  */
 import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import path from "node:path";
 
 import {
   assessPageQuality,
@@ -22,6 +24,7 @@ import {
   readingToExtraction,
 } from "./document_reader.mjs";
 import { notePublisherReading } from "./document_corpus_handoff.mjs";
+import { readCacheFile } from "./json_cache_file.mjs";
 import {
   isProvisionalExtraction,
   projectNavigatorDocumentFacts,
@@ -616,11 +619,220 @@ function publicExtractionSummary(extraction) {
   });
 }
 
-export function createNavigatorObservationState(existingExtractions = [], existingFactProjections = [], unfinishedExtractions = []) {
+const EXTRACTION_FILE_RE = /^([a-f0-9]{64})--[a-f0-9]{64}\.json$/;
+const UNFINISHED_FILE_RE = /^([a-f0-9]{64})\.json$/;
+
+function extractionFileName(key) {
+  const keyDigest = createHash("sha256").update(JSON.stringify(key)).digest("hex");
+  return `${key.sha256}--${keyDigest}.json`;
+}
+
+function jsonFileNames(directory) {
+  if (!directory || !existsSync(directory)) return [];
+  return readdirSync(directory, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.endsWith(".json"))
+    .map((entry) => entry.name);
+}
+
+/**
+ * The staging cache of document reads, kept on disk instead of in memory.
+ *
+ * A refresh used to parse every cached read into memory before it began. Each
+ * read holds every page's text twice (the pages and the receipt's pages) and a
+ * column copy of each page, so the cache grew past the refresh's heap. Here the
+ * files present when the run starts are only indexed by name; one is parsed when
+ * a lookup asks for it and is not kept. Reads made during the run go to a spill
+ * directory and are moved into the cache by `commit()`, which keeps the old rule:
+ * a run that ends early leaves the cache as it found it, and a read still waiting
+ * for OCR goes to the unfinished directory under its file hash.
+ *
+ * `extractions` answers get/set/has/values/forSha like the in-memory Map it
+ * replaces, in the same order: files found at the start, a key read again in the
+ * run in its old place, then keys first read in the run. `unfinished` answers get
+ * by file hash. A file that does not parse is deleted when it is first looked at.
+ */
+export function createExtractionDiskCache({ extractionDir, unfinishedDir, spillDir, serialize, onDiscard = () => {} }) {
+  if (!extractionDir || !unfinishedDir || !spillDir) throw new Error("extraction disk cache needs extraction, unfinished and spill directories");
+  if (typeof serialize !== "function") throw new Error("extraction disk cache needs serialize");
+  rmSync(spillDir, { recursive: true, force: true });
+  mkdirSync(spillDir, { recursive: true });
+
+  // Files present at the start, by file hash, in directory order.
+  const startBySha = new Map();
+  const startOrder = [];
+  for (const name of jsonFileNames(extractionDir)) {
+    const match = EXTRACTION_FILE_RE.exec(name);
+    const file = path.join(extractionDir, name);
+    let sha = match?.[1] ?? null;
+    if (!sha) {
+      // A name this cache did not write: read it once to learn its hash.
+      const parsed = readCacheFile(file, { onDiscard });
+      sha = parsed?.extraction_key?.sha256 ?? null;
+      if (!sha) continue;
+    }
+    if (!startBySha.has(sha)) startBySha.set(sha, []);
+    startBySha.get(sha).push(file);
+    startOrder.push(file);
+  }
+  const unfinishedBySha = new Map();
+  for (const name of jsonFileNames(unfinishedDir)) {
+    const file = path.join(unfinishedDir, name);
+    let sha = UNFINISHED_FILE_RE.exec(name)?.[1] ?? null;
+    if (!sha) sha = readCacheFile(file, { onDiscard })?.extraction_key?.sha256 ?? null;
+    if (sha) unfinishedBySha.set(sha, file);
+  }
+
+  const gone = new Set();
+  const loadStart = (file) => {
+    if (gone.has(file) || !existsSync(file)) return null;
+    const extraction = readCacheFile(file, { onDiscard });
+    // Unfinished or label-skipped OCR is retried, so it never satisfies a later run.
+    // Its key names the wrong reader, so the file is read again under the right one.
+    if (!extraction?.extraction_key || isProvisionalExtraction(extraction) || officeReadingNamedByPdfLibrary(extraction)) {
+      if (extraction === null) gone.add(file);
+      return null;
+    }
+    return extraction;
+  };
+
+  // Reads made in this run: key string -> { file, sha, provisional, key }, in first-set order.
+  const runEntries = new Map();
+  let spillSeq = 0;
+  const loadRun = (entry) => (existsSync(entry.file) ? readCacheFile(entry.file, { onDiscard: () => {} }) : null);
+
+  const startCandidates = (sha) => startBySha.get(sha) || [];
+
+  function startEntryFor(cacheKey) {
+    let sha;
+    try {
+      sha = JSON.parse(cacheKey)[0];
+    } catch {
+      return undefined;
+    }
+    const files = startCandidates(sha);
+    if (!files.length) return undefined;
+    const [, extractor, pdfLibrary, ontologyVersion, rulesVersion] = JSON.parse(cacheKey);
+    const direct = path.join(extractionDir, extractionFileName({
+      sha256: sha, extractor, pdf_library: pdfLibrary, ontology_version: ontologyVersion, rules_version: rulesVersion,
+    }));
+    const ordered = files.includes(direct) ? [direct, ...files.filter((file) => file !== direct)] : files;
+    for (const file of ordered) {
+      const extraction = loadStart(file);
+      if (extraction && extractionKeyString(extraction.extraction_key) === cacheKey) return extraction;
+    }
+    return undefined;
+  }
+
+  function* inOrder(files) {
+    const yielded = new Set();
+    for (const file of files) {
+      const extraction = loadStart(file);
+      if (!extraction) continue;
+      const cacheKey = extractionKeyString(extraction.extraction_key);
+      if (yielded.has(cacheKey)) continue;
+      yielded.add(cacheKey);
+      const run = runEntries.get(cacheKey);
+      yield run ? loadRun(run) : extraction;
+    }
+    return yielded;
+  }
+
+  const extractions = {
+    get(cacheKey) {
+      const run = runEntries.get(cacheKey);
+      if (run) return loadRun(run) ?? undefined;
+      return startEntryFor(cacheKey);
+    },
+    has(cacheKey) {
+      return this.get(cacheKey) !== undefined;
+    },
+    set(cacheKey, extraction) {
+      const existing = runEntries.get(cacheKey);
+      const file = existing && !existing.committed ? existing.file : path.join(spillDir, `${String(spillSeq++).padStart(6, "0")}.json`);
+      writeFileSync(file, serialize(extraction));
+      runEntries.set(cacheKey, {
+        file,
+        sha: extraction.extraction_key.sha256,
+        key: extraction.extraction_key,
+        provisional: isProvisionalExtraction(extraction),
+      });
+      return this;
+    },
+    /** Every read of one file, in Map order. */
+    forSha(sha) {
+      const out = [];
+      const walk = inOrder(startCandidates(sha));
+      let step = walk.next();
+      while (!step.done) {
+        if (step.value) out.push(step.value);
+        step = walk.next();
+      }
+      const yielded = step.value;
+      for (const [cacheKey, entry] of runEntries) {
+        if (entry.sha === sha && !yielded.has(cacheKey)) {
+          const extraction = loadRun(entry);
+          if (extraction) out.push(extraction);
+        }
+      }
+      return out;
+    },
+    /** One read at a time, in Map order. The caller should not hold them all. */
+    *values() {
+      const yielded = yield* inOrder(startOrder);
+      for (const [cacheKey, entry] of runEntries) {
+        if (yielded.has(cacheKey)) continue;
+        const extraction = loadRun(entry);
+        if (extraction) yield extraction;
+      }
+    },
+    [Symbol.iterator]() {
+      return this.values();
+    },
+  };
+
+  const unfinished = {
+    get(sha) {
+      const file = unfinishedBySha.get(sha);
+      if (!file || !existsSync(file)) return undefined;
+      const extraction = readCacheFile(file, { onDiscard });
+      if (!extraction?.extraction_key?.sha256 || !Array.isArray(extraction.pages) || officeReadingNamedByPdfLibrary(extraction)) return undefined;
+      return extraction;
+    },
+  };
+
+  return {
+    extractions,
+    unfinished,
+    /** Reads made in this run, by key string. */
+    get runReads() {
+      return runEntries.size;
+    },
+    /** Move this run's reads into the cache: unfinished ones under their file hash. */
+    commit() {
+      for (const entry of runEntries.values()) {
+        if (entry.committed || !existsSync(entry.file)) continue;
+        const target = entry.provisional
+          ? path.join(unfinishedDir, `${entry.sha}.json`)
+          : path.join(extractionDir, extractionFileName(entry.key));
+        mkdirSync(path.dirname(target), { recursive: true });
+        renameSync(entry.file, target);
+        // Still this run's read: lookups after the commit find it where it now is.
+        entry.file = target;
+        entry.committed = true;
+      }
+    },
+    /** Remove the spill directory once nothing in it is still needed. */
+    dispose() {
+      if ([...runEntries.values()].every((entry) => entry.committed)) rmSync(spillDir, { recursive: true, force: true });
+    },
+  };
+}
+
+export function createNavigatorObservationState(existingExtractions = [], existingFactProjections = [], unfinishedExtractions = [], { cache = null } = {}) {
   const state = {
-    extractions: new Map(),
+    extractions: cache ? cache.extractions : new Map(),
     // The last unfinished read of each file, by hash. An observation never reuses one; a rules change does.
-    unfinished: new Map(),
+    unfinished: cache ? cache.unfinished : new Map(),
     extraction_runs: 0,
     fact_projections: new Map(),
     fact_projection_runs: 0,
@@ -646,7 +858,10 @@ export function createNavigatorObservationState(existingExtractions = [], existi
 }
 
 function extractionsForSha(state, sha256) {
-  return [...state.extractions.values()]
+  const entries = typeof state.extractions.forSha === "function"
+    ? state.extractions.forSha(sha256)
+    : [...state.extractions.values()];
+  return entries
     .filter((entry) => entry.extraction_key?.sha256 === sha256)
     .sort((left, right) => extractionKeyString(left.extraction_key).localeCompare(extractionKeyString(right.extraction_key)));
 }

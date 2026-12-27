@@ -1755,10 +1755,57 @@ test("extraction and reading caches are replaced by rename, never rewritten in p
     const { run, stagingDir } = scannedRefreshFixture(root);
     const options = { enableOcr: true, ocrPageImpl: scannedPageText };
     await run(options);
-    const inodes = () => ["extractions", "readings"].map((name) => statSync(cacheFileIn(stagingDir, name)).ino);
-    const before = inodes();
+    const inode = (name) => statSync(cacheFileIn(stagingDir, name)).ino;
+    const extractionFile = cacheFileIn(stagingDir, "extractions");
+    const firstBytes = readFileSync(extractionFile);
+    const [extractionBefore, readingBefore] = [inode("extractions"), inode("readings")];
+
     await run(options);
-    inodes().forEach((inode, index) => assert.notEqual(inode, before[index]));
+    assert.notEqual(inode("readings"), readingBefore);
+    // A read the run found in the cache is not written again.
+    assert.equal(inode("extractions"), extractionBefore);
+    assert.deepEqual(readFileSync(extractionFile), firstBytes);
+
+    // A read the run makes again replaces the cached file by rename.
+    const stale = JSON.parse(firstBytes);
+    writeFileSync(extractionFile, JSON.stringify({ ...stale, ocr_pending_pages: [1] }));
+    const reread = await run(options);
+    assert.ok(reread.ocr_pages_run > 0);
+    assert.deepEqual(readdirSync(path.join(stagingDir, "extractions")), [path.basename(extractionFile)]);
+    assert.notEqual(inode("extractions"), extractionBefore);
+    const replaced = JSON.parse(readFileSync(extractionFile, "utf8"));
+    assert.deepEqual(replaced.extraction_key, stale.extraction_key);
+    assert.deepEqual(replaced.ocr_pending_pages, stale.ocr_pending_pages);
+    assert.deepEqual(readdirSync(stagingDir).filter((name) => name.startsWith("extractions-spill-")), []);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("a refresh parses only the cached reads it looks up, so the cache can outgrow the heap", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-lazy-cache-"));
+  try {
+    const { run, row, stagingDir } = scannedRefreshFixture(root);
+    const options = { enableOcr: true, ocrPageImpl: scannedPageText };
+    await run(options);
+    const published = row();
+    // Reads of documents this run never asks for. Parsing any of them would delete it as unreadable.
+    const other = "a".repeat(64);
+    const strays = [
+      path.join(stagingDir, "extractions", `${other}--${"b".repeat(64)}.json`),
+      path.join(stagingDir, "extractions-unfinished", `${other}.json`),
+    ];
+    for (const file of strays) {
+      mkdirSync(path.dirname(file), { recursive: true });
+      writeFileSync(file, "{");
+    }
+    const second = await run(options);
+    assert.equal(second.cache_files_discarded, 0);
+    assert.equal(second.ocr_pages_run, 0);
+    for (const file of strays) assert.equal(readFileSync(file, "utf8"), "{");
+    const reading = (item) => [item.extraction_key, item.ocr_applied_pages, item.extractions, item.facts];
+    assert.deepEqual(reading(row()), reading(published));
+    assert.equal(row().reading_receipt.cache_hit, true);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

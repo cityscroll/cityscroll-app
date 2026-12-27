@@ -32,6 +32,7 @@ import {
   NAVIGATOR_DOCUMENT_SCHEMA,
   NAVIGATOR_MANIFEST_SCHEMA,
   boundedHttpGet,
+  createExtractionDiskCache,
   createNavigatorObservationState,
   isAllowedCityRecordDocumentUrl,
   isAllowedNavigatorDocumentUrl,
@@ -43,7 +44,6 @@ import {
 import {
   NAVIGATOR_DOCUMENT_FACTS_VERSION,
   classifySubmissionChannel,
-  isProvisionalExtraction,
   pagesInRow,
 } from "../warehouse/lib/navigator_rfx_document_facts.mjs";
 import {
@@ -331,6 +331,28 @@ export function selectCorroboratedOpenTargets(listingsArtifact, { maxTargets = D
     ),
     subjectsByNoticeId,
   });
+}
+
+const SPILL_PREFIX = "extractions-spill-";
+
+function processIsAlive(pid) {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (error) {
+    return error?.code === "EPERM";
+  }
+}
+
+// A run that was killed leaves its spill directory behind; nothing in it was ever committed.
+function sweepDeadSpillDirs(stagingDir) {
+  if (!existsSync(stagingDir)) return;
+  for (const entry of readdirSync(stagingDir, { withFileTypes: true })) {
+    if (!entry.isDirectory() || !entry.name.startsWith(SPILL_PREFIX)) continue;
+    const pid = Number(entry.name.slice(SPILL_PREFIX.length));
+    if (Number.isInteger(pid) && pid > 0 && pid !== process.pid && processIsAlive(pid)) continue;
+    rmSync(path.join(stagingDir, entry.name), { recursive: true, force: true });
+  }
 }
 
 function readCachedJsonFiles(directory, onDiscard) {
@@ -1022,10 +1044,20 @@ export async function refreshOpenProcurementDocuments({
 
   let cacheFilesDiscarded = 0;
   const countDiscardedCacheFile = () => { cacheFilesDiscarded += 1; };
+  // Document reads stay on disk: the cache is larger than this process's heap.
+  sweepDeadSpillDirs(resolvedStaging);
+  const extractionCache = createExtractionDiskCache({
+    extractionDir,
+    unfinishedDir,
+    spillDir: path.join(resolvedStaging, `${SPILL_PREFIX}${process.pid}`),
+    serialize: stableJson,
+    onDiscard: countDiscardedCacheFile,
+  });
   const state = createNavigatorObservationState(
-    readCachedJsonFiles(extractionDir, countDiscardedCacheFile),
+    [],
     readCachedJsonFiles(readingDir, countDiscardedCacheFile),
-    readCachedJsonFiles(unfinishedDir, countDiscardedCacheFile),
+    [],
+    { cache: extractionCache },
   );
   const priorPublication = previousSiteDataDir && existsSync(path.join(previousSiteDataDir, "procurement_documents.json"))
     ? readProcurementDocumentPublication(previousSiteDataDir)
@@ -1170,18 +1202,15 @@ export async function refreshOpenProcurementDocuments({
       for (const [noticeId, subject] of subjectsByNoticeId) {
         noticeIdByShard.set(String(subject.rfp_id), noticeId);
       }
-      const pagesBySha = new Map();
-      for (const extraction of state.extractions.values()) {
-        if (extraction?.extraction_key?.sha256 && Array.isArray(extraction.pages)) {
-          pagesBySha.set(extraction.extraction_key.sha256, extraction.pages);
-        }
-      }
+      // The last read of the file that has pages, as the in-memory Map order gave it.
+      const pagesFor = (sha256) => state.extractions.forSha(sha256)
+        .filter((extraction) => Array.isArray(extraction.pages)).at(-1)?.pages;
       for (const [shardId, shard] of observedShards.entries()) {
         const shardFactsCount = (shard.rows || []).reduce((acc, r) => acc + (r.facts || []).length, 0);
         if (shardFactsCount > tier2MaxExistingFacts) continue;
         for (const row of shard.rows || []) {
           // Cells are not prose, so the model never sees a spreadsheet.
-          const pages = row.file_kind === "spreadsheet" ? null : pagesBySha.get(row.sha256);
+          const pages = row.file_kind === "spreadsheet" ? null : pagesFor(row.sha256);
           if (!pages || (row.facts || []).length >= 4) continue;
           const t2 = await extractTier2VerifiedFromPages({
             sha256: row.sha256,
@@ -1290,20 +1319,14 @@ export async function refreshOpenProcurementDocuments({
   }
 
   if (totalTargets > 0 || rereadRows.length > 0 || state.extraction_runs > 0) {
-    for (const extraction of state.extractions.values()) {
-      const digest = extraction.extraction_key.sha256;
-      if (isProvisionalExtraction(extraction)) {
-        writeCacheFile(path.join(unfinishedDir, `${digest}.json`), stableJson(extraction));
-        continue;
-      }
-      const keyDigest = sha256Hex(JSON.stringify(extraction.extraction_key));
-      writeCacheFile(path.join(extractionDir, `${digest}--${keyDigest}.json`), stableJson(extraction));
-    }
+    // Reads made in this run move into the cache; the ones found there were not changed.
+    extractionCache.commit();
     for (const reading of state.fact_projections.values()) {
       const keyDigest = sha256Hex(reading.cache_key);
       writeCacheFile(path.join(readingDir, `${keyDigest}.json`), stableJson(reading));
     }
   }
+  extractionCache.dispose();
   // Publishing now would only stamp the old readings with a new date.
   if (totalTargets > 0 && !documentsVerified && !retained.length && !rereadRows.length && failures.length) {
     throw new Error(`no solicitation document could be fetched: ${failures.length} failure(s) across ${totalTargets} target(s)`);
@@ -1313,7 +1336,7 @@ export async function refreshOpenProcurementDocuments({
   const retainedDocumentKeys = new Set(retained.map((item) => `${item.rfp_id}:${item.document_id}`));
   const workIndex = buildProcurementWorkIndex({
     shards: [...observedShards.values()],
-    extractions: [...state.extractions.values()],
+    extractions: state.extractions,
     failures,
     generatedAt,
     retainedDocumentKeys: new Set([...retainedDocumentKeys, ...workIndexRetainedKeys]),

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -7,6 +7,7 @@ import { test } from "node:test";
 
 import { listNavigatorDocuments } from "../tools/lib/open_notice_document_listing.mjs";
 import {
+  createExtractionDiskCache,
   MAX_DOCUMENT_BYTES,
   NAVIGATOR_RFX_OBSERVATION_SCHEMA,
   boundedHttpGet,
@@ -1050,5 +1051,63 @@ test("a spreadsheet row is carried when the same bytes fail to read again; chang
     assert.equal(changed.result.shards.get(BASE_ROW.rfp_id).rows.length, 0);
   } finally {
     for (const run of [first, again, changed]) cleanup(run);
+  }
+});
+
+test("the extraction disk cache answers like the Map it replaces and commits only this run's reads", () => {
+  const root = mkdtempSync(path.join(tmpdir(), "extraction-disk-cache-"));
+  try {
+    const dirs = {
+      extractionDir: path.join(root, "extractions"),
+      unfinishedDir: path.join(root, "extractions-unfinished"),
+      spillDir: path.join(root, "spill"),
+    };
+    const sha = "c".repeat(64);
+    const key = (rules) => ({ sha256: sha, extractor: "pdf 1", pdf_library: "pdf 1", ontology_version: "o1", rules_version: rules });
+    const keyString = (k) => JSON.stringify([k.sha256, k.extractor, k.pdf_library, k.ontology_version, k.rules_version]);
+    const read = (rules, extra = {}) => ({ extraction_key: key(rules), page_count: 1, ocr_required_pages: [], pages: [{ page_number: 1, text: rules }], ...extra });
+    const serialize = (value) => `${JSON.stringify(value, null, 2)}\n`;
+    // Two reads on disk at the start, one of them still waiting for OCR.
+    const seed = createExtractionDiskCache({ ...dirs, serialize });
+    seed.extractions.set(keyString(key("v1")), read("v1"));
+    seed.extractions.set(keyString(key("v0")), read("v0", { ocr_pending_pages: [1] }));
+    seed.commit();
+    seed.dispose();
+    assert.equal(readdirSync(dirs.extractionDir).length, 1);
+    assert.deepEqual(readdirSync(dirs.unfinishedDir), [`${sha}.json`]);
+
+    const cache = createExtractionDiskCache({ ...dirs, serialize });
+    assert.equal(cache.extractions.get(keyString(key("v1"))).pages[0].text, "v1");
+    assert.equal(cache.extractions.get(keyString(key("v0"))), undefined); // waiting for OCR: never reused
+    assert.equal(cache.unfinished.get(sha).pages[0].text, "v0");
+    assert.equal(cache.extractions.get(keyString(key("nope"))), undefined);
+
+    cache.extractions.set(keyString(key("v2")), read("v2"));
+    cache.extractions.set(keyString(key("v1")), read("v1", { pages: [{ page_number: 1, text: "v1 again" }] }));
+    // Map order: the start read in its place (holding this run's value), then new keys.
+    assert.deepEqual(cache.extractions.forSha(sha).map((item) => item.pages[0].text), ["v1 again", "v2"]);
+    assert.deepEqual([...cache.extractions.values()].map((item) => item.pages[0].text), ["v1 again", "v2"]);
+    assert.deepEqual(cache.extractions.forSha("d".repeat(64)), []);
+    // Nothing reaches the cache before the commit.
+    assert.equal(readdirSync(dirs.extractionDir).length, 1);
+    assert.equal(JSON.parse(readFileSync(path.join(dirs.extractionDir, readdirSync(dirs.extractionDir)[0]), "utf8")).pages[0].text, "v1");
+
+    cache.commit();
+    assert.equal(readdirSync(dirs.extractionDir).length, 2);
+    // Still this run's reads after the commit.
+    assert.equal(cache.extractions.get(keyString(key("v2"))).pages[0].text, "v2");
+    cache.dispose();
+    assert.equal(existsSync(dirs.spillDir), false);
+
+    // A run that ends before its commit leaves the cache as it found it.
+    const abandoned = createExtractionDiskCache({ ...dirs, serialize });
+    abandoned.extractions.set(keyString(key("v3")), read("v3"));
+    abandoned.dispose();
+    assert.equal(readdirSync(dirs.extractionDir).length, 2);
+    const next = createExtractionDiskCache({ ...dirs, serialize });
+    assert.equal(next.extractions.get(keyString(key("v3"))), undefined);
+    assert.deepEqual(readdirSync(dirs.spillDir), []);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
   }
 });

@@ -284,7 +284,9 @@ export function composeProcurementWorkIndex({
 
 /**
  * Build the public work index from parent shards and the extractions already
- * acquired for those documents. `generatedAt` is supplied by the caller so the
+ * acquired for those documents. `extractions` is an array, or a cache with
+ * `forSha(sha256)` that is asked once per row, so no more than one document's
+ * reads are held at a time. `generatedAt` is supplied by the caller so the
  * file bytes stay reproducible.
  */
 export function buildProcurementWorkIndex({
@@ -310,8 +312,12 @@ export function buildProcurementWorkIndex({
     for (const row of rows) {
       if (retained.has(`${rfpId}:${row?.document_id}`)) continue;
       const sections = Array.isArray(row?.sections) ? row.sections : [];
+      if (!sections.length) continue;
+      const rowExtractions = typeof extractions?.forSha === "function"
+        ? (/^[a-f0-9]{64}$/.test(hexDigest(row?.sha256)) ? extractions.forSha(hexDigest(row.sha256)) : [])
+        : extractions;
       for (const section of sections) {
-        const decision = decideSection({ shard, row, section, extractions, maxAddendum });
+        const decision = decideSection({ shard, row, section, extractions: rowExtractions, maxAddendum });
         if (!decision) continue;
         if (decision.entry) entries.push(decision.entry);
         if (decision.abstention) abstentions.push(decision.abstention);

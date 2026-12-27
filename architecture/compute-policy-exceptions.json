@@ -599,36 +599,36 @@
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "fixture": "test/navigator_rfx_documents.test.mjs",
-        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
+        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run, timed with performance.now() around the function by a module hook that leaves the source unchanged.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "202fb4a07b8156d357c6f8b91b3c03b546658557726e6bf2d3e22832bd1ae930",
+          "input_digest": "3d6b88c61bcb0582099e486eca411b802892a4ad5253319fda20ce8b2401cb3d",
           "revisions": {
-            "base": "b3b7429e0169412ac4cc8684f678103bfa657c99",
-            "caller": "be5f1c1e84adf5fe50a0fe13847b87669223dee37d4d6b9a9b8d92429569f305"
+            "base": "16626d5625d351e911554791ccb8934a5573c3d7",
+            "caller": "a8106b914a0dfcd00b5b1e47a064fe70dd1acc929e2c8b579ac58909969d25da"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 122240,
+            "value": 123856,
             "unit": "KiB process high-water RSS"
           },
           "samples": [
-            0.08108300000000312,
-            0.08220800000000139,
-            0.08166600000000201,
-            0.08195899999999767,
-            0.08158300000000196
+            0.09229200000000048,
+            0.3890829999999994,
+            0.3514590000000055,
+            0.29241700000000037,
+            0.11949999999999505
           ],
-          "median": 0.08166600000000201
+          "median": 0.29241700000000037
         }
       },
-      "evidence_digest": "d4af708cb058fe57537b03623f430b4ad27d7ba974bd1f30e03b0ac2ef078f9d",
+      "evidence_digest": "9bd3f796bdc15b65cd0d2ef074cb62054d57631ca34454eac6a1c7b2df8b18a1",
       "expires_at": "2027-12-31",
-      "code_digest": "be5f1c1e84adf5fe50a0fe13847b87669223dee37d4d6b9a9b8d92429569f305"
+      "code_digest": "a8106b914a0dfcd00b5b1e47a064fe70dd1acc929e2c8b579ac58909969d25da"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3563,36 +3563,36 @@
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "fixture": "test/refresh_open_procurement_documents.test.mjs",
-        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
+        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run, timed with performance.now() around the function by a module hook that leaves the source unchanged.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "9a0f57a1edd3e9df3a5bcd90f89ed0e889fe19924d8402a69ed49ee0d5d52195",
+          "input_digest": "d3d83a9043be34cca93cb7f35f775d88b7448a51941f4a78537bbba6eb6f6ff4",
           "revisions": {
-            "base": "b3b7429e0169412ac4cc8684f678103bfa657c99",
-            "caller": "271202dffa0dbf8bca5cd804b0cf2e88640daae38fbf3f7894ada6036e49c0f3"
+            "base": "16626d5625d351e911554791ccb8934a5573c3d7",
+            "caller": "df261715f3d0274ecd7cfcd82e5a51b9dfdc2a76e551dfd3d2d9680c6130c974"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 138048,
+            "value": 142672,
             "unit": "KiB process high-water RSS"
           },
           "samples": [
-            35.93674999999999,
-            37.480374999999995,
-            36.914165999999994,
-            36.84804199999999,
-            39.21208399999999
+            65.31449999999998,
+            74.267292,
+            43.66654200000001,
+            46.37750000000001,
+            42.57466600000001
           ],
-          "median": 36.914165999999994
+          "median": 46.37750000000001
         }
       },
-      "evidence_digest": "842b90a2c2167e6ce5726886b93f4d77f6f80793a413404af3d4cfb805b1e64e",
+      "evidence_digest": "dc1e222e50fe33c2d7d54ea50eacf8f7aaba1b64b4d684c9bcbb204ec177e5f6",
       "expires_at": "2027-12-31",
-      "code_digest": "c7381d5713920c4c90ca942eaf4949f0d41163c6aafeabf1312f9fb491927092"
+      "code_digest": "df261715f3d0274ecd7cfcd82e5a51b9dfdc2a76e551dfd3d2d9680c6130c974"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3612,36 +3612,36 @@
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "fixture": "test/refresh_open_procurement_documents.test.mjs",
-        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
+        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run, timed with performance.now() around the function by a module hook that leaves the source unchanged.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "9a0f57a1edd3e9df3a5bcd90f89ed0e889fe19924d8402a69ed49ee0d5d52195",
+          "input_digest": "d3d83a9043be34cca93cb7f35f775d88b7448a51941f4a78537bbba6eb6f6ff4",
           "revisions": {
-            "base": "b3b7429e0169412ac4cc8684f678103bfa657c99",
-            "caller": "b96507dd84068aab748328f98ab2ce8f99863e60adcb6f1ea8f76ace793265c6"
+            "base": "16626d5625d351e911554791ccb8934a5573c3d7",
+            "caller": "fa6d93a09f80f2b32ea85045b53bfd8107f8b3e25780a3a3d7b8682602095cb4"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 138048,
+            "value": 142672,
             "unit": "KiB process high-water RSS"
           },
           "samples": [
-            0.033958999999995854,
-            0.035332999999994286,
-            0.034166999999996506,
-            0.03466699999999889,
-            0.03391599999999784
+            0.04445799999999167,
+            0.036874999999994884,
+            0.07462500000001171,
+            0.03504199999999713,
+            0.03854199999999253
           ],
-          "median": 0.034166999999996506
+          "median": 0.03854199999999253
         }
       },
-      "evidence_digest": "f5c7a757b2db9bc5fa54391f815f21d47f957fdadca7f3658c3750bdb693ab0e",
+      "evidence_digest": "45861fdbfa1a261c4965e2ada88b0fd41c1e60ce0b577e86c84f07efaf443998",
       "expires_at": "2027-12-31",
-      "code_digest": "9ccf3380c1540b1743300926249742f01fb3910168d0080783aa1cf86ca821fb"
+      "code_digest": "fa6d93a09f80f2b32ea85045b53bfd8107f8b3e25780a3a3d7b8682602095cb4"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3661,36 +3661,36 @@
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "fixture": "test/refresh_open_procurement_documents.test.mjs",
-        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
+        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run, timed with performance.now() around the function by a module hook that leaves the source unchanged.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "9a0f57a1edd3e9df3a5bcd90f89ed0e889fe19924d8402a69ed49ee0d5d52195",
+          "input_digest": "d3d83a9043be34cca93cb7f35f775d88b7448a51941f4a78537bbba6eb6f6ff4",
           "revisions": {
-            "base": "b3b7429e0169412ac4cc8684f678103bfa657c99",
-            "caller": "d3577b891fd7a2da1304280ed797d1da67dde5b82103281656d4728c6b500d0e"
+            "base": "16626d5625d351e911554791ccb8934a5573c3d7",
+            "caller": "c661fe0793b67e20a6cfc22e060eefa07b4bcfbeffe08b63223a35322a219554"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 138048,
+            "value": 142672,
             "unit": "KiB process high-water RSS"
           },
           "samples": [
-            6.049499999999995,
-            5.638542000000001,
-            6.2527919999999995,
-            13.373500000000035,
-            5.898208999999994
+            12.485584000000017,
+            12.112791000000016,
+            9.066833999999972,
+            8.257791999999966,
+            8.599792000000036
           ],
-          "median": 6.049499999999995
+          "median": 9.066833999999972
         }
       },
-      "evidence_digest": "fc30b36b16308529af171aa7d6f624aa211beefb75957d1676de75f60e502241",
+      "evidence_digest": "59a9732979f0b7b4f50ed7ab0b015a1921554b76e4725889e2ae8bfbde4f2d39",
       "expires_at": "2027-12-31",
-      "code_digest": "0c40b926deaa2fa421ac65c655a6de9413aa7e29ed9a38d5aafe9946d5ddefe0"
+      "code_digest": "c661fe0793b67e20a6cfc22e060eefa07b4bcfbeffe08b63223a35322a219554"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3709,36 +3709,36 @@
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "fixture": "test/refresh_open_procurement_documents.test.mjs",
-        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
+        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run, timed with performance.now() around the function by a module hook that leaves the source unchanged.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "9a0f57a1edd3e9df3a5bcd90f89ed0e889fe19924d8402a69ed49ee0d5d52195",
+          "input_digest": "d3d83a9043be34cca93cb7f35f775d88b7448a51941f4a78537bbba6eb6f6ff4",
           "revisions": {
-            "base": "b3b7429e0169412ac4cc8684f678103bfa657c99",
-            "caller": "1d3263e7593c7b94f5e30c0fc3ed169c6de6db3b4e69bffb630e29f8b3e6c531"
+            "base": "16626d5625d351e911554791ccb8934a5573c3d7",
+            "caller": "74077c1345eb82eb45bab5c3766777191a067bc6124b96b8c692492b821e3910"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 138048,
+            "value": 142672,
             "unit": "KiB process high-water RSS"
           },
           "samples": [
-            0.015332999999941421,
-            0.012624999999999886,
-            0.011041000000005852,
-            0.012249999999994543,
-            0.012208000000001107
+            0.08241700000007768,
+            0.021583999999847947,
+            0.0532500000000482,
+            0.019709000000034393,
+            0.017707999999970525
           ],
-          "median": 0.012249999999994543
+          "median": 0.021583999999847947
         }
       },
-      "evidence_digest": "804f2ef8fc3f6691b5a3905fbbf31a4f6f4cadf7a0b7836ae0d8203a85236f56",
+      "evidence_digest": "e66994aeeeaaac333634612631078a746e1f8698f69b04bb8e70e8b0984b10ba",
       "expires_at": "2027-12-31",
-      "code_digest": "9a7bfc8002f3fb18d7ab764eeb589aeb033fdc989d7d8d2bc86c8333f3504065"
+      "code_digest": "74077c1345eb82eb45bab5c3766777191a067bc6124b96b8c692492b821e3910"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3758,36 +3758,36 @@
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "fixture": "test/refresh_open_procurement_documents.test.mjs",
-        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
+        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run, timed with performance.now() around the function by a module hook that leaves the source unchanged.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "9a0f57a1edd3e9df3a5bcd90f89ed0e889fe19924d8402a69ed49ee0d5d52195",
+          "input_digest": "d3d83a9043be34cca93cb7f35f775d88b7448a51941f4a78537bbba6eb6f6ff4",
           "revisions": {
-            "base": "b3b7429e0169412ac4cc8684f678103bfa657c99",
-            "caller": "1edb9e27540adf505fc73e99b3e774b034f2a2c90f0dccfe8e7962b94f8cf700"
+            "base": "16626d5625d351e911554791ccb8934a5573c3d7",
+            "caller": "84eeca9000d78e43f9220906eb7821c3b4e0a75b4a3f59906c134b4bb485ce90"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 138048,
+            "value": 142672,
             "unit": "KiB process high-water RSS"
           },
           "samples": [
-            0.1668329999999969,
-            0.17916600000000926,
-            0.18875000000002728,
-            0.17366599999991195,
-            0.169667000000004
+            0.39258300000005875,
+            0.6259580000000824,
+            0.34845899999993435,
+            0.29395800000008876,
+            0.4554160000000138
           ],
-          "median": 0.17366599999991195
+          "median": 0.39258300000005875
         }
       },
-      "evidence_digest": "e0b38ab4d824eb2d5247f792f421f685d64996f54fe06c7a3fd8f30ae3fd0670",
+      "evidence_digest": "c1fb3719b4f9d4d931c44124ccabf7d9a09764712c71d0abfb5b52080b1b223b",
       "expires_at": "2027-12-31",
-      "code_digest": "1edb9e27540adf505fc73e99b3e774b034f2a2c90f0dccfe8e7962b94f8cf700"
+      "code_digest": "84eeca9000d78e43f9220906eb7821c3b4e0a75b4a3f59906c134b4bb485ce90"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3807,36 +3807,36 @@
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "fixture": "test/refresh_open_procurement_documents.test.mjs",
-        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
+        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run, timed with performance.now() around the function by a module hook that leaves the source unchanged.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "9a0f57a1edd3e9df3a5bcd90f89ed0e889fe19924d8402a69ed49ee0d5d52195",
+          "input_digest": "d3d83a9043be34cca93cb7f35f775d88b7448a51941f4a78537bbba6eb6f6ff4",
           "revisions": {
-            "base": "b3b7429e0169412ac4cc8684f678103bfa657c99",
-            "caller": "ae8db7b28029a6d2167a924682cc58a23ab3a959764d3b613241b1f090b9c55d"
+            "base": "16626d5625d351e911554791ccb8934a5573c3d7",
+            "caller": "86e8e76b6b100bd162c0586b50a49fd9052a44bd41e528f98c153135c586edf3"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 138048,
+            "value": 142672,
             "unit": "KiB process high-water RSS"
           },
           "samples": [
-            0.07033300000000509,
-            0.07133299999998144,
-            0.07145900000000438,
-            0.07387499999992997,
-            0.07054099999993468
+            0.16458299999999326,
+            0.08795900000018264,
+            0.07041700000002038,
+            0.08949999999992997,
+            0.09808300000008785
           ],
-          "median": 0.07133299999998144
+          "median": 0.08949999999992997
         }
       },
-      "evidence_digest": "7846a418bfae77522e58e7cdc2f4587aec3354c36446fb133054d57fe54a90bb",
+      "evidence_digest": "b538f493c43cdd0e41566f8aacaebc28f80056417575313beb2a28fc0df1e4bc",
       "expires_at": "2027-12-31",
-      "code_digest": "ae8db7b28029a6d2167a924682cc58a23ab3a959764d3b613241b1f090b9c55d"
+      "code_digest": "86e8e76b6b100bd162c0586b50a49fd9052a44bd41e528f98c153135c586edf3"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3856,36 +3856,36 @@
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "fixture": "test/refresh_open_procurement_documents.test.mjs",
-        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
+        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run, timed with performance.now() around the function by a module hook that leaves the source unchanged.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "9a0f57a1edd3e9df3a5bcd90f89ed0e889fe19924d8402a69ed49ee0d5d52195",
+          "input_digest": "d3d83a9043be34cca93cb7f35f775d88b7448a51941f4a78537bbba6eb6f6ff4",
           "revisions": {
-            "base": "b3b7429e0169412ac4cc8684f678103bfa657c99",
-            "caller": "edbea16a1c201146c462021471a2d3f315fbfd41be05a160645e766c16435b52"
+            "base": "16626d5625d351e911554791ccb8934a5573c3d7",
+            "caller": "4c1a8e587840a4542cfd2cfec37d620e7d2a4bfe38759369463d007aacbbe4bb"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 138048,
+            "value": 142672,
             "unit": "KiB process high-water RSS"
           },
           "samples": [
-            8.136416000000054,
-            7.578417000000059,
-            8.408707999999933,
-            8.327374999999961,
-            7.783292000000074
+            16.31812500000001,
+            17.81016599999998,
+            8.474124999999958,
+            11.275458000000071,
+            14.753540999999814
           ],
-          "median": 8.136416000000054
+          "median": 14.753540999999814
         }
       },
-      "evidence_digest": "bf327ff17cccb4fa18923fb2ddf01df6f00e9995da375b1f9d3836f262c39ee8",
+      "evidence_digest": "baaaddfec9accbaaa00e3a06f95a328bc024f4483dd8b879476611bed144581e",
       "expires_at": "2027-12-31",
-      "code_digest": "edbea16a1c201146c462021471a2d3f315fbfd41be05a160645e766c16435b52"
+      "code_digest": "4c1a8e587840a4542cfd2cfec37d620e7d2a4bfe38759369463d007aacbbe4bb"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3904,36 +3904,36 @@
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "fixture": "test/refresh_open_procurement_documents.test.mjs",
-        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
+        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run, timed with performance.now() around the function by a module hook that leaves the source unchanged.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "9a0f57a1edd3e9df3a5bcd90f89ed0e889fe19924d8402a69ed49ee0d5d52195",
+          "input_digest": "d3d83a9043be34cca93cb7f35f775d88b7448a51941f4a78537bbba6eb6f6ff4",
           "revisions": {
-            "base": "b3b7429e0169412ac4cc8684f678103bfa657c99",
-            "caller": "ce9403d6a5c34f91e491d2bf43f70bc6a02ab864297d8133d0c74c961c8b29cf"
+            "base": "16626d5625d351e911554791ccb8934a5573c3d7",
+            "caller": "b6ca15ce543a0af9432ef85fd7445b82d9825053937e403bdb4b72346758486c"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 138048,
+            "value": 142672,
             "unit": "KiB process high-water RSS"
           },
           "samples": [
-            0.014958999999976186,
-            0.012124999999969077,
-            0.013041999999927611,
-            0.013249999999970896,
-            0.013041000000043823
+            0.02579199999991033,
+            0.022167000000081316,
+            0.015292000000044936,
+            0.05891699999995126,
+            0.01824999999996635
           ],
-          "median": 0.013041999999927611
+          "median": 0.022167000000081316
         }
       },
-      "evidence_digest": "ec06d1ad3aa5cfce50a9113dcf3b19ea623b29dddb1db784c4d054a2152c52d0",
+      "evidence_digest": "1abfa2ebeb34823747c6cf34bc67298ac8253494b81c296416f01a788e86eaea",
       "expires_at": "2027-12-31",
-      "code_digest": "ce9403d6a5c34f91e491d2bf43f70bc6a02ab864297d8133d0c74c961c8b29cf"
+      "code_digest": "b6ca15ce543a0af9432ef85fd7445b82d9825053937e403bdb4b72346758486c"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3952,36 +3952,36 @@
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "fixture": "test/navigator_rfx_documents.test.mjs",
-        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
+        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run, timed with performance.now() around the function by a module hook that leaves the source unchanged.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "202fb4a07b8156d357c6f8b91b3c03b546658557726e6bf2d3e22832bd1ae930",
+          "input_digest": "3d6b88c61bcb0582099e486eca411b802892a4ad5253319fda20ce8b2401cb3d",
           "revisions": {
-            "base": "b3b7429e0169412ac4cc8684f678103bfa657c99",
-            "caller": "310daa8732e45c0015dbf5234f8a52b30a6865bb70d8d036aa60145139f68196"
+            "base": "16626d5625d351e911554791ccb8934a5573c3d7",
+            "caller": "3342e73f825cfa213e990ed006f9c0213938c7a376436b20b7150e8335ddcf29"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 122240,
+            "value": 123856,
             "unit": "KiB process high-water RSS"
           },
           "samples": [
-            0.012124999999997499,
-            0.01404099999999886,
-            0.01187500000000341,
-            0.01229200000000219,
-            0.012208999999998582
+            0.021249999999994884,
+            0.0344999999999942,
+            0.03366700000000833,
+            0.1006670000000014,
+            0.016875000000013074
           ],
-          "median": 0.012208999999998582
+          "median": 0.03366700000000833
         }
       },
-      "evidence_digest": "c4ecee3a4963524e761da5f5c79a12c0ba014d90285c20ae8dc8313c02a39f23",
+      "evidence_digest": "3845f29ebea121fda9dff47d8fd176ced32c1cccd444cfab1a3922f953b0628e",
       "expires_at": "2027-12-31",
-      "code_digest": "310daa8732e45c0015dbf5234f8a52b30a6865bb70d8d036aa60145139f68196"
+      "code_digest": "3342e73f825cfa213e990ed006f9c0213938c7a376436b20b7150e8335ddcf29"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4000,36 +4000,36 @@
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "fixture": "test/navigator_rfx_documents.test.mjs",
-        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
+        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run, timed with performance.now() around the function by a module hook that leaves the source unchanged.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "202fb4a07b8156d357c6f8b91b3c03b546658557726e6bf2d3e22832bd1ae930",
+          "input_digest": "3d6b88c61bcb0582099e486eca411b802892a4ad5253319fda20ce8b2401cb3d",
           "revisions": {
-            "base": "b3b7429e0169412ac4cc8684f678103bfa657c99",
-            "caller": "b85efe1c51b9ce5645afe3d13ff2cb25c64b44036c73b1e8727bc85bbcb1c739"
+            "base": "16626d5625d351e911554791ccb8934a5573c3d7",
+            "caller": "ce2cf86f9fa8afdbf61169d2e19b9d187dadbfa3bc8074503df21e3b6dbc0e84"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 122240,
+            "value": 123856,
             "unit": "KiB process high-water RSS"
           },
           "samples": [
-            35.369457999999995,
-            35.69,
-            36.004999999999995,
-            35.31183299999999,
-            34.911249999999995
+            88.22866699999997,
+            67.274583,
+            70.68075000000002,
+            64.33279200000001,
+            58.776791999999986
           ],
-          "median": 35.369457999999995
+          "median": 67.274583
         }
       },
-      "evidence_digest": "10e008f09b86fdcb3f42503506f946be0c212bcd04d9c5194301f89d89c6575a",
+      "evidence_digest": "a894b22bf38d2364ecf74b9e3a9f0111580779adedbce8370572dca2f670c40c",
       "expires_at": "2027-12-31",
-      "code_digest": "b85efe1c51b9ce5645afe3d13ff2cb25c64b44036c73b1e8727bc85bbcb1c739"
+      "code_digest": "ce2cf86f9fa8afdbf61169d2e19b9d187dadbfa3bc8074503df21e3b6dbc0e84"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4048,36 +4048,36 @@
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "fixture": "test/navigator_rfx_documents.test.mjs",
-        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
+        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run, timed with performance.now() around the function by a module hook that leaves the source unchanged.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "202fb4a07b8156d357c6f8b91b3c03b546658557726e6bf2d3e22832bd1ae930",
+          "input_digest": "3d6b88c61bcb0582099e486eca411b802892a4ad5253319fda20ce8b2401cb3d",
           "revisions": {
-            "base": "b3b7429e0169412ac4cc8684f678103bfa657c99",
-            "caller": "b5120b77c3771c7730791537c904fb93fa5504f1deede7eaac52b26f8e20bff2"
+            "base": "16626d5625d351e911554791ccb8934a5573c3d7",
+            "caller": "93b1882edc1125ac10524bacecb38af8c12df0235d449bef8bf683c282bf10a7"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 122240,
+            "value": 123856,
             "unit": "KiB process high-water RSS"
           },
           "samples": [
-            0.8969589999999954,
-            0.9010829999999999,
-            0.9228749999999906,
-            0.8759579999999971,
-            0.9762079999999997
+            0.964500000000001,
+            1.1642500000000098,
+            1.0721249999999998,
+            1.441375000000022,
+            1.3225000000000051
           ],
-          "median": 0.9010829999999999
+          "median": 1.1642500000000098
         }
       },
-      "evidence_digest": "ebc90a54bdd3c2c960a83f4dae49b775239547d828c26491000b0d2b8760d192",
+      "evidence_digest": "1ae43ca9c58e663632ea6d760fd6ea6c5fb844d38b9c72d8e6e482acd3308b14",
       "expires_at": "2027-12-31",
-      "code_digest": "b5120b77c3771c7730791537c904fb93fa5504f1deede7eaac52b26f8e20bff2"
+      "code_digest": "93b1882edc1125ac10524bacecb38af8c12df0235d449bef8bf683c282bf10a7"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4096,36 +4096,36 @@
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "fixture": "test/refresh_open_procurement_documents.test.mjs",
-        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
+        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run, timed with performance.now() around the function by a module hook that leaves the source unchanged.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "9a0f57a1edd3e9df3a5bcd90f89ed0e889fe19924d8402a69ed49ee0d5d52195",
+          "input_digest": "d3d83a9043be34cca93cb7f35f775d88b7448a51941f4a78537bbba6eb6f6ff4",
           "revisions": {
-            "base": "b3b7429e0169412ac4cc8684f678103bfa657c99",
-            "caller": "43c1258ded9c5f311c045ea5d5a79ffd1cf5ffb189ecc01e16f80d3893dfef36"
+            "base": "16626d5625d351e911554791ccb8934a5573c3d7",
+            "caller": "643a25b3a9887ab2ab4c6c334e1792aed86332f4f2fc3d1d8146dd441a874aee"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 138048,
+            "value": 142672,
             "unit": "KiB process high-water RSS"
           },
           "samples": [
-            0.06379100000003746,
-            0.06183299999997871,
-            0.060541999999941254,
-            0.06158299999992778,
-            0.06562500000006821
+            0.22212500000000546,
+            0.1692920000000413,
+            0.12545799999998053,
+            0.11329200000000128,
+            0.12591699999995853
           ],
-          "median": 0.06183299999997871
+          "median": 0.12591699999995853
         }
       },
-      "evidence_digest": "b8345e8d2984227fe996319855c437e5833ab3d8a8a0ca5b901d804e89ec6a5d",
+      "evidence_digest": "0dd47245e40433b791b2d3bf360aab06d51619984096e799bfa0de667301885e",
       "expires_at": "2027-12-31",
-      "code_digest": "43c1258ded9c5f311c045ea5d5a79ffd1cf5ffb189ecc01e16f80d3893dfef36"
+      "code_digest": "643a25b3a9887ab2ab4c6c334e1792aed86332f4f2fc3d1d8146dd441a874aee"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4143,35 +4143,37 @@
       "rationale": "Choosing the extraction that produced a row filters the staged extractions by content hash and then matches the extraction key. It runs in the scheduled offline document refresh, never on a resident read. Five samples over 500 staged extractions had a median under 0.1 ms.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "test/refresh_open_procurement_documents.test.mjs",
+        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run, timed with performance.now() around the function by a module hook that leaves the source unchanged.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "3c3508dd33f3f6fef6ad5764eb99f0611e35d1018baa1040ad214943c4209cca",
+          "input_digest": "d3d83a9043be34cca93cb7f35f775d88b7448a51941f4a78537bbba6eb6f6ff4",
           "revisions": {
-            "incumbent": "origin/main@1458b94e61964f6e7698c2298eb7ad3d46f822ac",
-            "candidate": "procurement-ocr-backfill"
+            "base": "16626d5625d351e911554791ccb8934a5573c3d7",
+            "caller": "c82d1d468ae42821c38a86c67dcc5f67fb44b6e7689719f291b7a8f2df565e30"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 28.488,
-            "unit": "MB RSS"
+            "value": 142672,
+            "unit": "KiB process high-water RSS"
           },
           "samples": [
-            0.05529100000001108,
-            0.04475000000002183,
-            0.043124999999918145,
-            0.04416700000001583,
-            0.04275000000006912
+            0.07720799999998462,
+            0.037249999999971806,
+            0.02837500000001114,
+            0.031833000000005995,
+            0.028709000000020524
           ],
-          "median": 0.04416700000001583
+          "median": 0.031833000000005995
         }
       },
-      "evidence_digest": "8bd40fcb8c49d137a67be1d90bdb3dcaf2ea3b4fc8a1bcb3f4377d5bd4c572df",
+      "evidence_digest": "6c76ceebb93e9aad7feaba7dceb2570cece5d5106478132a18808bace3a7b89a",
       "expires_at": "2027-12-31",
-      "code_digest": "92ba88d3bea1d43442dbb8c39da51ca5a1c74657b109b482eb8c781fb341da34"
+      "code_digest": "c82d1d468ae42821c38a86c67dcc5f67fb44b6e7689719f291b7a8f2df565e30"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4948,36 +4950,36 @@
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "fixture": "test/refresh_open_procurement_documents.test.mjs",
-        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
+        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run, timed with performance.now() around the function by a module hook that leaves the source unchanged.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "9a0f57a1edd3e9df3a5bcd90f89ed0e889fe19924d8402a69ed49ee0d5d52195",
+          "input_digest": "d3d83a9043be34cca93cb7f35f775d88b7448a51941f4a78537bbba6eb6f6ff4",
           "revisions": {
-            "base": "b3b7429e0169412ac4cc8684f678103bfa657c99",
-            "caller": "e9bd0e9ad1e9ceba56fc40ba7d18dad178d1ca9605eb6c4aeb3a1a131f8d1524"
+            "base": "16626d5625d351e911554791ccb8934a5573c3d7",
+            "caller": "15f637da3dd6fd08b80dbd3f164d55ade74c44268c3a20d8867cd9172b047c98"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 138048,
+            "value": 142672,
             "unit": "KiB process high-water RSS"
           },
           "samples": [
-            1.6397090000000105,
-            1.793042000000014,
-            1.7520409999999913,
-            2.8102090000000146,
-            1.9091669999999965
+            4.031042000000014,
+            4.233167000000009,
+            4.3446659999999895,
+            5.579041000000075,
+            3.742375000000038
           ],
-          "median": 1.793042000000014
+          "median": 4.233167000000009
         }
       },
-      "evidence_digest": "731fb055cc2244bd04ec73fae9af453089e070227c655d73ba41a04619854ff9",
+      "evidence_digest": "28ea447f282d387051a4437941580e03dc1019dbd8e4c43e1160203f465fdadd",
       "expires_at": "2027-12-31",
-      "code_digest": "e9bd0e9ad1e9ceba56fc40ba7d18dad178d1ca9605eb6c4aeb3a1a131f8d1524"
+      "code_digest": "15f637da3dd6fd08b80dbd3f164d55ade74c44268c3a20d8867cd9172b047c98"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -10917,6 +10919,150 @@
       "expires_at": "2027-12-31",
       "code_digest": "afa1424121a78c36bcbbbaaecc17e81e2012a17ced3879ac3f87366f3c12c0af",
       "evidence_digest": "06bf4ce6b11f80eaf336e2bee7b1cbae0c08b2d5ac7e4d923b687707399d6501"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "warehouse/lib/navigator_rfx_documents.mjs",
+      "symbol": "createExtractionDiskCache",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_files": 2000,
+        "unit": "cached document reads named in the staging directory, indexed by file name without parsing"
+      },
+      "budget": {
+        "value": 5,
+        "unit": "ms"
+      },
+      "rationale": "Indexes the staging cache of document reads by file name so a refresh parses only the reads it looks up. It replaces parsing every cached read into memory, which outgrew the refresh's heap; the index is one pass over directory names, run once per offline refresh, never on a resident read.",
+      "expires_at": "2027-12-31",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "test/refresh_open_procurement_documents.test.mjs",
+        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run, timed with performance.now() around the function by a module hook that leaves the source unchanged.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "d3d83a9043be34cca93cb7f35f775d88b7448a51941f4a78537bbba6eb6f6ff4",
+          "revisions": {
+            "base": "16626d5625d351e911554791ccb8934a5573c3d7",
+            "caller": "c3ba4b6f64bebc8680f356fa0c3f92f9d30347ee87075166cb9170036d3eac4e"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 142672,
+            "unit": "KiB process high-water RSS"
+          },
+          "samples": [
+            0.33624999999995,
+            0.3893749999999727,
+            0.2663329999999746,
+            0.24170799999990322,
+            0.4131249999999227
+          ],
+          "median": 0.33624999999995
+        }
+      },
+      "code_digest": "c3ba4b6f64bebc8680f356fa0c3f92f9d30347ee87075166cb9170036d3eac4e",
+      "evidence_digest": "ce231a10bed31d078254abc68d18910d63c4744574e81cacc06142e78bc9b091"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "warehouse/lib/navigator_rfx_documents.mjs",
+      "symbol": "extractionsForSha",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_reads": 8,
+        "unit": "cached reads of one file, compared by key"
+      },
+      "budget": {
+        "value": 5,
+        "unit": "ms"
+      },
+      "rationale": "Sorts the reads of one file by key. The reads come from the disk cache for that one file hash instead of a filter over every read in memory; it runs in the offline refresh, never on a resident read.",
+      "expires_at": "2027-12-31",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "test/refresh_open_procurement_documents.test.mjs",
+        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run, timed with performance.now() around the function by a module hook that leaves the source unchanged.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "d3d83a9043be34cca93cb7f35f775d88b7448a51941f4a78537bbba6eb6f6ff4",
+          "revisions": {
+            "base": "16626d5625d351e911554791ccb8934a5573c3d7",
+            "caller": "d51ed9e5c0802f1159ca1d98a98a315c0183387e559c4c943e22452727b0eaac"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 142672,
+            "unit": "KiB process high-water RSS"
+          },
+          "samples": [
+            0.200458000000026,
+            0.8154590000001463,
+            0.1582080000000019,
+            1.0341250000000173,
+            0.26575000000001125
+          ],
+          "median": 0.26575000000001125
+        }
+      },
+      "code_digest": "d51ed9e5c0802f1159ca1d98a98a315c0183387e559c4c943e22452727b0eaac",
+      "evidence_digest": "b6835b11077c2fb8f331ce1915c9f007dcd5f07befebcafb7a39dc0b89ff84da"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "warehouse/lib/navigator_rfx_work_index.mjs",
+      "symbol": "buildProcurementWorkIndex",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_documents": 111,
+        "unit": "observed solicitation document rows and their scope sections"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "Walks the observed shards' document rows and their sections to build the public work index. Each row's reads are now asked for once from the disk cache, so at most one document's pages are held at a time; it runs in the offline refresh, never on a resident read.",
+      "expires_at": "2027-12-31",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "test/refresh_open_procurement_documents.test.mjs",
+        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run, timed with performance.now() around the function by a module hook that leaves the source unchanged.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "d3d83a9043be34cca93cb7f35f775d88b7448a51941f4a78537bbba6eb6f6ff4",
+          "revisions": {
+            "base": "16626d5625d351e911554791ccb8934a5573c3d7",
+            "caller": "970dbfe5e4098de1aa32fdf259bd64d7c75c562ee7f8d472b0ce957f4248d6f4"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 142672,
+            "unit": "KiB process high-water RSS"
+          },
+          "samples": [
+            1.7220409999999902,
+            1.6034579999999892,
+            0.859375,
+            0.9275000000000091,
+            1.516083000000009
+          ],
+          "median": 1.516083000000009
+        }
+      },
+      "code_digest": "970dbfe5e4098de1aa32fdf259bd64d7c75c562ee7f8d472b0ce957f4248d6f4",
+      "evidence_digest": "6aa4374532dedd70f3fa64effa6ee52d1d7771d6ece4bda02e3b88988e937fac"
     }
   ]
 }
