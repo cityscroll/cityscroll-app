@@ -105,26 +105,67 @@ selection="$council,$roll,$codes,$pin,$agency,$staffing,$rules,$bsa,$open,$snaps
 FIRST_CLASS_REFRESH_STARTED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 export FIRST_CLASS_REFRESH_STARTED_AT
 
-# Reuse just this worktree. A killed run is safe to reset on the next tick.
-# Exclude the linked toolchains from pruning and reuse the prepared checkout's
-# dependencies. The base checkout need only supply the Git worktree.
-# The publication gate checks that retained evidence names commits on the base
-# branch. A checkout that was provisioned with a truncated history cannot
-# answer that, so complete it once here.
+# The night has a repository of its own beside its worktree. The prepared
+# checkout's repository is shared with other tools on the host, and what one of
+# them does there reaches every worktree of it: a fetch with a depth limit in
+# the middle of a night leaves the publication gate unable to see that retained
+# evidence names commits on the base branch.
+#
+# Hooks are looked up in the repository a push starts from, so the new one uses
+# the prepared checkout's hooks directory. A push from here passes the checks a
+# push from there does.
+repository="$worktree.git"
 base_refspec="+refs/heads/$base:refs/remotes/origin/$base"
-if [ "$(git -C "$CITYSCROLL_REPO" rev-parse --is-shallow-repository)" = true ]; then
-  git -C "$CITYSCROLL_REPO" fetch --quiet --unshallow origin "$base_refspec"
-else
-  git -C "$CITYSCROLL_REPO" fetch --quiet origin "$base_refspec"
-fi
+common_dir() {
+  git -C "$1" rev-parse --path-format=absolute --git-common-dir
+}
+prepare_repository() {
+  local source_git setting value
+  source_git="$(common_dir "$CITYSCROLL_REPO")"
+  if [ ! -f "$repository/HEAD" ]; then
+    git init --quiet --bare "$repository"
+  fi
+  git --git-dir="$repository" config remote.origin.url "$(git -C "$CITYSCROLL_REPO" config remote.origin.url)"
+  git --git-dir="$repository" config remote.origin.fetch "$base_refspec"
+  for setting in user.name user.email; do
+    if value="$(git -C "$CITYSCROLL_REPO" config "$setting")"; then
+      git --git-dir="$repository" config "$setting" "$value"
+    fi
+  done
+  if [ "$(readlink "$repository/hooks" 2>/dev/null || true)" != "$source_git/hooks" ]; then
+    rm -rf "$repository/hooks"
+    ln -s "$source_git/hooks" "$repository/hooks"
+  fi
+  # The worktree is reset by every acquisition. One that belongs to another
+  # repository, as those made before this one existed do, is made again here.
+  if [ -f "$worktree/.git" ] &&
+      [ "$(common_dir "$worktree" 2>/dev/null || true)" != "$(common_dir "$repository")" ]; then
+    rm -rf "$worktree"
+    git -C "$CITYSCROLL_REPO" worktree prune
+  fi
+  git --git-dir="$repository" worktree prune
+}
+
+# Complete a truncated history rather than only extending it: the publication
+# gate cannot answer from one.
+fetch_base() {
+  local depth=()
+  if [ "$(git "$1" rev-parse --is-shallow-repository)" = true ]; then depth=(--unshallow); fi
+  git "$1" fetch --quiet ${depth[@]+"${depth[@]}"} origin "$base_refspec"
+}
 night=.artifacts/warehouse-data-pr-night
 reached=""
 rebuilt=0
 held_back=""
 held_back_checks=""
 if [ "$stage" = all ] || [ "$stage" = acquire ]; then
+# Reuse just this worktree. A killed run is safe to reset on the next tick.
+# Exclude the linked toolchains from pruning and reuse the prepared checkout's
+# dependencies.
+prepare_repository
+fetch_base "--git-dir=$repository"
 if [ ! -f "$worktree/.git" ]; then
-  git -C "$CITYSCROLL_REPO" worktree add --quiet --force --detach "$worktree" "origin/$base"
+  git --git-dir="$repository" worktree add --quiet --force --detach "$worktree" "origin/$base"
 fi
 cd "$worktree"
 git checkout --quiet --detach --force "origin/$base"
@@ -141,6 +182,7 @@ else
     exit 1
   fi
   cd "$worktree"
+  fetch_base "--git-dir=$(common_dir .)"
 fi
 owner_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
