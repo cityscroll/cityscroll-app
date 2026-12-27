@@ -341,7 +341,7 @@ test("a form-encoded subscribe request reaches management from the welcome", asy
     assert.equal(managed.status, 200);
     assert.match(managedHtml, /Save/);
     assert.match(managedHtml, /Delete watch/);
-    assert.match(managedHtml, /Unsubscribe all watches/);
+    assert.match(managedHtml, /Unsubscribe all alerts/);
   } finally {
     globalThis.fetch = originalFetch;
   }

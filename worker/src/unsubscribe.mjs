@@ -39,7 +39,7 @@ export async function handleUnsubscribe(req, env) {
       : page(
         "Unsubscribed",
         n
-          ? `You're off all CityScroll alerts for this address (${n} watch${n === 1 ? "" : "es"} removed). This took effect immediately. You can re-subscribe any time on cityscroll.org.`
+          ? `You're off all CityScroll alerts for this address (${n} alert${n === 1 ? "" : "s"} removed). This took effect immediately. You can re-subscribe any time on cityscroll.org.`
           : "No alerts were active for this address. You can re-subscribe any time on cityscroll.org.",
         200,
       );
