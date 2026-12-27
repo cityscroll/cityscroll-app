@@ -10776,6 +10776,147 @@
       "expires_at": "2027-12-31",
       "code_digest": "00e0dc1e2957dc18865dfa10af4ca58bed55ed06466aa65987fe0ea388c2bb69",
       "evidence_digest": "12d7d0c4a2030ab8e54248f925aa3a56bdffb8c0ac18ad5dec98337a5bc019a7"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_elements": 64,
+        "unit": "public procurement release members and head inventory objects"
+      },
+      "budget": {
+        "value": 10,
+        "unit": "ms"
+      },
+      "path": "tools/lib/consumer_receipts.mjs",
+      "symbol": "resolvePublicProcurementHead",
+      "rationale": "Validates one public procurement head and its descriptor and binds the two hydrated members to it. The loops, sorts and digest checks run over one release's members and object inventory, a handful of rows, once per installed hydration; five samples at 16 members and 64 objects stayed under 1 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "synthetic public procurement release: 16 descriptor members, 64 head inventory objects, served from memory",
+        "sampling": "One warm-up pass, then five timed passes of resolvePublicProcurementHead binding a two-member hydration receipt, timed with performance.now() on Node 22.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "e5918c19542edc963d317899a0c423432fc81c3a50c56e7906f3a6d69c239035",
+          "revisions": {
+            "candidate": "convoy/siv4-app-hydration-public-head-receipt"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 23507,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            0.395165999999989,
+            0.5904580000000124,
+            0.25712500000000205,
+            0.8082500000000152,
+            0.2704580000000192
+          ],
+          "median": 0.395165999999989
+        }
+      },
+      "expires_at": "2027-12-31",
+      "code_digest": "4b8f1d2aba06df161e7ea1ad510266be3ed12c4ece25e5f93a1922f717b21574",
+      "evidence_digest": "06bf4ce6b11f80eaf336e2bee7b1cbae0c08b2d5ac7e4d923b687707399d6501"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_elements": 64,
+        "unit": "public procurement release members and head inventory objects"
+      },
+      "budget": {
+        "value": 10,
+        "unit": "ms"
+      },
+      "path": "tools/hydrate_procurement_release.mjs",
+      "symbol": "main",
+      "rationale": "The hydration command calls resolvePublicProcurementHead once after a completed installed hydration; its only scaled work is that one bounded release check, measured under 1 ms at 16 members and 64 objects.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "synthetic public procurement release: 16 descriptor members, 64 head inventory objects, served from memory",
+        "sampling": "One warm-up pass, then five timed passes of resolvePublicProcurementHead binding a two-member hydration receipt, timed with performance.now() on Node 22.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "e5918c19542edc963d317899a0c423432fc81c3a50c56e7906f3a6d69c239035",
+          "revisions": {
+            "candidate": "convoy/siv4-app-hydration-public-head-receipt"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 23507,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            0.395165999999989,
+            0.5904580000000124,
+            0.25712500000000205,
+            0.8082500000000152,
+            0.2704580000000192
+          ],
+          "median": 0.395165999999989
+        }
+      },
+      "expires_at": "2027-12-31",
+      "code_digest": "3d4c1e8a8afa5a91691c545ad656644d12b968fe4bc39718609d87a3b446e4dd",
+      "evidence_digest": "06bf4ce6b11f80eaf336e2bee7b1cbae0c08b2d5ac7e4d923b687707399d6501"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_elements": 64,
+        "unit": "public procurement release members and head inventory objects"
+      },
+      "budget": {
+        "value": 10,
+        "unit": "ms"
+      },
+      "path": "tools/hydrate_procurement_release.mjs",
+      "symbol": "<module>",
+      "rationale": "The hydration command module imports resolvePublicProcurementHead for one bounded release check per installed hydration, measured under 1 ms at 16 members and 64 objects.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "synthetic public procurement release: 16 descriptor members, 64 head inventory objects, served from memory",
+        "sampling": "One warm-up pass, then five timed passes of resolvePublicProcurementHead binding a two-member hydration receipt, timed with performance.now() on Node 22.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "e5918c19542edc963d317899a0c423432fc81c3a50c56e7906f3a6d69c239035",
+          "revisions": {
+            "candidate": "convoy/siv4-app-hydration-public-head-receipt"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 23507,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            0.395165999999989,
+            0.5904580000000124,
+            0.25712500000000205,
+            0.8082500000000152,
+            0.2704580000000192
+          ],
+          "median": 0.395165999999989
+        }
+      },
+      "expires_at": "2027-12-31",
+      "code_digest": "afa1424121a78c36bcbbbaaecc17e81e2012a17ced3879ac3f87366f3c12c0af",
+      "evidence_digest": "06bf4ce6b11f80eaf336e2bee7b1cbae0c08b2d5ac7e4d923b687707399d6501"
     }
   ]
 }
