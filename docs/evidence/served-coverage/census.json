@@ -71,7 +71,7 @@
       "vintage_field": "sources.city_record.generated_at",
       "vintage_basis": "single",
       "state": "measured",
-      "value": 1241,
+      "value": 1225,
       "reason": null
     },
     {
@@ -126,7 +126,7 @@
       "vintage_field": "generated_at",
       "vintage_basis": "single",
       "state": "measured",
-      "value": 2196,
+      "value": 2192,
       "reason": null
     },
     {
@@ -192,7 +192,7 @@
       "vintage_field": "retrieved_at",
       "vintage_basis": "single",
       "state": "measured",
-      "value": 93,
+      "value": 90,
       "reason": null
     },
     {
@@ -451,7 +451,7 @@
             "unit_id": "exams",
             "route": "/browse/exams/",
             "served_records": 226,
-            "evidence_vintage": "2026-12-25T00:00:00.000Z"
+            "evidence_vintage": "2026-12-27T00:00:00.000Z"
           }
         ]
       }
@@ -633,7 +633,7 @@
           {
             "unit_id": "public-meetings",
             "route": "/browse/meetings/",
-            "served_records": 1241,
+            "served_records": 1225,
             "evidence_vintage": "2026-12-10T22:52:06.314Z"
           },
           {
@@ -645,14 +645,14 @@
           {
             "unit_id": "rules",
             "route": "/browse/rules/",
-            "served_records": 93,
-            "evidence_vintage": "2026-12-16T21:22:06.498Z"
+            "served_records": 90,
+            "evidence_vintage": "2026-12-27T15:40:12.171Z"
           },
           {
             "unit_id": "staffing-notices",
             "route": "/browse/staffing/",
             "served_records": 80,
-            "evidence_vintage": "2026-12-16T03:17:18.051Z"
+            "evidence_vintage": "2026-12-27T15:40:44.930Z"
           }
         ]
       }
@@ -1120,7 +1120,7 @@
           {
             "unit_id": "organizations",
             "route": "/browse/people/",
-            "served_records": 2196,
+            "served_records": 2192,
             "evidence_vintage": "2026-12-10T22:55:11.776Z"
           }
         ]
