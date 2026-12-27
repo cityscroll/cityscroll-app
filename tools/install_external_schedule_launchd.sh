@@ -66,6 +66,9 @@ exec "$node_bin" "$root/tools/repair_dispatch.mjs" "\$@"
 LAUNCHER
   chmod 755 "$repair_launcher"
 fi
+# The host plist used to live beside this script as a template file. The
+# schedule is still installed from here; only the separate template file is
+# gone, so the same placeholders are substituted from this script.
 sed -e "s|__CITYSCROLL_ROOT__|$root|g" -e "s|__CROL_EXTERNAL_SCHEDULE_LOG_DIR__|$log_dir|g" \
   -e "s|__CITYSCROLL_NODE__|$node_bin|g" \
   -e "s|__CROL_EXTERNAL_SCHEDULE_STATE_DIR__|$state_dir|g" \
@@ -74,8 +77,49 @@ sed -e "s|__CITYSCROLL_ROOT__|$root|g" -e "s|__CROL_EXTERNAL_SCHEDULE_LOG_DIR__|
   -e "s|__GH_APP_ID_FILE__|$gh_app_id_file|g" \
   -e "s|__GH_APP_INSTALLATION_ID_FILE__|$gh_app_installation_id_file|g" \
   -e "s|__GH_APP_PRIVATE_KEY_FILE__|$gh_app_private_key_file|g" \
-  -e "s|__CITYSCROLL_REPAIR_DISPATCH_COMMAND__|$repair_command|g" \
-  "$root/ops/launchd/$label.plist.template" > "$target"
+  -e "s|__CITYSCROLL_REPAIR_DISPATCH_COMMAND__|$repair_command|g" <<'PLIST' > "$target"
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.cityscroll.external-schedules</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>__CITYSCROLL_NODE__</string>
+    <string>__CITYSCROLL_ROOT__/tools/external_schedule_runner.mjs</string>
+    <string>--due</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>CROL_EXTERNAL_SCHEDULE_STATE_DIR</key>
+    <string>__CROL_EXTERNAL_SCHEDULE_STATE_DIR__</string>
+    <key>CITYSCROLL_ADMIN_KEY_FILE</key>
+    <string>__CITYSCROLL_ADMIN_KEY_FILE__</string>
+    <key>GH_TOKEN_FILE</key>
+    <string>__GH_TOKEN_FILE__</string>
+    <key>GH_APP_ID_FILE</key>
+    <string>__GH_APP_ID_FILE__</string>
+    <key>GH_APP_INSTALLATION_ID_FILE</key>
+    <string>__GH_APP_INSTALLATION_ID_FILE__</string>
+    <key>GH_APP_PRIVATE_KEY_FILE</key>
+    <string>__GH_APP_PRIVATE_KEY_FILE__</string>
+    <key>CITYSCROLL_SCHEDULER_HEARTBEAT_URL</key>
+    <string>https://api.cityscroll.org/admin/reliability/scheduler</string>
+    <key>CITYSCROLL_REPAIR_DISPATCH_COMMAND</key>
+    <string>__CITYSCROLL_REPAIR_DISPATCH_COMMAND__</string>
+  </dict>
+  <key>StartInterval</key>
+  <integer>60</integer>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>__CROL_EXTERNAL_SCHEDULE_LOG_DIR__/runner.stdout.log</string>
+  <key>StandardErrorPath</key>
+  <string>__CROL_EXTERNAL_SCHEDULE_LOG_DIR__/runner.stderr.log</string>
+</dict>
+</plist>
+PLIST
 
 # The agent cannot publish a heartbeat without this credential, and a scheduler
 # that cannot publish one is reported as a failed cycle rather than a quiet one.
