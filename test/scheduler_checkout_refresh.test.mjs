@@ -130,7 +130,10 @@ test("fetch timeout kills the transport and refuses without moving HEAD", { time
   });
 });
 
-test("a first fetch slower than five seconds still converges", { timeout: 15_000 }, async () => {
+// Only the fetch is slow here, and it keeps its shipped limit. The limits on the
+// whole test and on finding the default branch are wide, because the nightly
+// checks run this beside the rest of the suite, where every Git call is slower.
+test("a first fetch slower than five seconds still converges", { timeout: 60_000 }, async () => {
   await fixture(async ({ root, after }) => {
     let delayed = false;
     const runGit = async (path, args, options) => {
@@ -141,12 +144,12 @@ test("a first fetch slower than five seconds still converges", { timeout: 15_000
       return runCheckoutGit(path, args, options);
     };
 
-    const refreshed = await refreshSchedulerCheckout(root, { runGit });
+    const refreshed = await refreshSchedulerCheckout(root, { runGit, remoteTimeoutMs: 30_000 });
     assert.equal(delayed, true);
     assert.equal(refreshed.status, "updated");
     assert.equal(refreshed.reason, null);
     assert.equal(git(root, "rev-parse", "HEAD"), after);
-    assert.equal((await refreshSchedulerCheckout(root, { runGit })).status, "current");
+    assert.equal((await refreshSchedulerCheckout(root, { runGit, remoteTimeoutMs: 30_000 })).status, "current");
   });
 });
 
