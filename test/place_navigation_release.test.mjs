@@ -390,7 +390,7 @@ test("A3: capture contract measures 390 and 1440 with real stylesheet, keyboard,
   assert.match(handoff.results_href || nearYouLandResultsHref(scope), /geo=geography%3Anta2020%3ABX0903/);
   assert.match(
     handoff.record_href || nearYouLandRecordHref(ANCHORS.fdny, { scope }),
-    new RegExp(`#land/${ANCHORS.fdny}`),
+    new RegExp(`^/projects/${ANCHORS.fdny}/$`),
   );
 
   const prepared = prepareLandNtaWatchFilter({

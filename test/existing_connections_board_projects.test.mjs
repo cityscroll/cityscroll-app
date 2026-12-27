@@ -252,7 +252,7 @@ test("Brooklyn CB1 lists the projects recorded in K01, with the named cases amon
   const section = sectionOf(html);
   assert.ok(section, "the board document renders the section");
   for (const named of ids) {
-    assert.ok(section.includes(`href="/browse/zoning/#land/${named}"`), `${named} is reachable from the board page`);
+    assert.ok(section.includes(`href="/projects/${named}/"`), `${named} is reachable from the board page`);
   }
   // Full published titles, not truncated labels — checked against whichever
   // two projects K01 currently carries rather than two fixed titles (the
@@ -329,7 +329,7 @@ test("a failed read is a stated failure with a source, never an empty district",
     communityBoardDistrictProjects: { error: "artifact unreadable", source: LOOKUP.source },
   });
   assert.ok(doc.includes('data-district-projects-state="unavailable"'));
-  assert.ok(!doc.includes('href="/browse/zoning/#land/2024K0358"'));
+  assert.ok(!doc.includes('href="/projects/2024K0358/"'));
 });
 
 test("the visible list is bounded and the rest are reachable by their exact count", () => {
@@ -416,7 +416,7 @@ test("every project link is an ordinary anchor to the canonical project route", 
     assert.ok(!/javascript:/i.test(anchor));
   }
   for (const project of communityBoardDistrictProjectsForBoard(LOOKUP, BROOKLYN_CB1).projects) {
-    assert.equal(project.href, `/browse/zoning/#land/${project.project_id}`);
+    assert.equal(project.href, `/projects/${project.project_id}/`);
   }
   // The disclosure inspects in place: it addresses this page's own fragment and
   // adds no document navigation, no watch and no subscription.

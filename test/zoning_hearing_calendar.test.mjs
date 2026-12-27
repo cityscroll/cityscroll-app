@@ -71,7 +71,7 @@ test("district scope shares one precise upcoming hearing across Browse, Followin
   assert.equal(view.calendarRows.length, 1);
   assert.match(renderBrowseView(view), /Subscribe to calendar/);
   assert.match(renderBrowseView(view), /Known Rezoning/);
-  assert.match(renderBrowseView(view), /browse\/zoning\/#land\/2026Q0001/);
+  assert.match(renderBrowseView(view), /\/projects\/2026Q0001\//);
   assert.ok(calendarSubscriptionHrefForBrowseView(view));
 
   const query = compileSub({ lens: "land", filter }, "2026-09-01");

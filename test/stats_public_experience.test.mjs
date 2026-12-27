@@ -12,6 +12,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import { landProjectPath } from "../site/land_project_route.mjs";
+import { landProjectForward } from "../site/legacy_hash_forward.mjs";
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const PAGE = read("../site/stats.html");
@@ -83,8 +84,13 @@ test("each worked path opens a real record and hands the reader on to the guide"
   // Routes are resolved from the manifests and route modules that own them, never retyped.
   const award = demoUrl("graph-walk-agency-vendor-award");
   const notice = demoUrl("notice-sanitation-connected-mandate");
-  const land = landProjectPath("2022M0258");
-  assert.equal(land, "/projects/2022M0258/");
+  // The worked path stays on the registered Land list address, which the route map
+  // the measurement review reads already knows; the shared forwarder replaces it at
+  // once with the project record page.
+  const land = "/browse/zoning/#land/2022M0258";
+  const forward = landProjectForward({ pathname: "/browse/zoning/", search: "", hash: "#land/2022M0258" });
+  assert.equal(forward?.record, landProjectPath("2022M0258"));
+  assert.equal(forward.record, "/projects/2022M0258/");
 
   for (const href of [award, notice, land.replace(/^\//, "")]) {
     assert.ok(PAGE.includes(`href="${href}"`), `the page does not open ${href}`);

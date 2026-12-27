@@ -161,7 +161,7 @@ test("Monitor Point exposes its own Council matters and each one returns", () =>
   for (const matterId of monitorPointMatters) {
     const context = councilLandMatterContext(matterId);
     assert.equal(context.project_id, MONITOR_POINT);
-    assert.equal(context.project_href, `/browse/zoning/#land/${MONITOR_POINT}`);
+    assert.equal(context.project_href, `/projects/${MONITOR_POINT}/`);
     assert.deepEqual(
       context.companions.map((companion) => companion.matter_id).sort(),
       monitorPointMatters.filter((id) => id !== matterId),
@@ -307,7 +307,7 @@ test("a joined matter document returns to its project and to its companions", ()
 
   // Native links: an href the browser owns, so a modified click and the back
   // button behave exactly as they do everywhere else on the page.
-  assert.match(html, new RegExp(`<a href="/browse/zoning/#land/${MONITOR_POINT}" data-council-land-project="${MONITOR_POINT}">${projectName} \\(${MONITOR_POINT}\\)</a>`));
+  assert.match(html, new RegExp(`<a href="/projects/${MONITOR_POINT}/" data-council-land-project="${MONITOR_POINT}">${projectName} \\(${MONITOR_POINT}\\)</a>`));
   for (const companion of companionMatters) {
     assert.match(html, new RegExp(`<a href="/matters/${companion}/" data-council-land-companion="${companion}">`));
   }

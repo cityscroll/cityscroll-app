@@ -235,7 +235,7 @@ test("a listed project keeps its published name, status field and milestone date
   const [item] = viewFor(subject).items;
   const source = WAREHOUSE_ROWS.find((row) => row.project_id === other);
   assert.equal(item.project_id, other);
-  assert.equal(item.href, `#land/${other}`);
+  assert.equal(item.href, `/projects/${other}/`);
   assert.equal(item.status_field, "public_status");
   // Every displayed field is the publisher's own value for that record, not a
   // derived or reformatted one.
@@ -365,7 +365,7 @@ test("the rendered section is an expanded native disclosure of native links", ()
   const html = render(viewFor(first.project_id));
   assert.match(html, /<details class="land-same-applicant-disclosure"[^>]*open>/);
   assert.match(html, /<summary class="land-same-applicant-summary">/);
-  assert.match(html, new RegExp(`<a class="land-same-applicant-link" href="#land/${second.project_id}"`));
+  assert.match(html, new RegExp(`<a class="land-same-applicant-link" href="/projects/${second.project_id}/"`));
   assert.match(html, new RegExp(`data-project-ref="project:${first.project_id}"`));
   assert.match(html, new RegExp(`data-applicant-label="${label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`));
   assert.match(html, /data-same-applicant-total="1"/);

@@ -74,7 +74,7 @@ function assertHearingIntersectionShape(fieldCase) {
   );
   assert.equal(
     landProjectPath(fieldCase.project_id),
-    `/browse/zoning/#land/${fieldCase.project_id}`,
+    `/projects/${fieldCase.project_id}/`,
   );
 }
 
@@ -196,7 +196,7 @@ test("legacy exact-status URLs still select their source status", () => {
 test("every retained Zoning project has one canonical document permalink", () => {
   assert.ok(projects.length > 0);
   for (const project of projects) {
-    assert.match(landProjectPath(project.project_id), /^\/browse\/zoning\/#land\/[A-Za-z0-9_-]+$/);
+    assert.match(landProjectPath(project.project_id), /^\/projects\/[A-Za-z0-9_-]+\/$/);
     assert.equal(
       landProjectUrl(project.project_id),
       `https://cityscroll.org${landProjectPath(project.project_id)}`,

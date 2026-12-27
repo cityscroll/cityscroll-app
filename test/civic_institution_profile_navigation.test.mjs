@@ -189,7 +189,7 @@ test("NYCEDC project navigation is a typed link with parcel trail and empty cate
   const projection = nycedcProjection();
   const projects = projection.role_capabilities.find((row) => row.id === "projects");
   assert.equal(projects.state, "matched");
-  assert.equal(projects.record_href, `/browse/zoning/#land/${WILLETS_POINT_PROJECT_ID}`);
+  assert.equal(projects.record_href, `/projects/${WILLETS_POINT_PROJECT_ID}/`);
   assert.equal(
     projects.parcel_hrefs.some((href) => href.includes(WILLETS_POINT_PARCEL_BBL)),
     true,
@@ -198,7 +198,7 @@ test("NYCEDC project navigation is a typed link with parcel trail and empty cate
   assert.deepEqual(empty.sort(), ["contracts", "meetings", "obligations", "rules", "staffing", "vendors"].sort());
   assert.equal(empty.every((id) => projection.category_states.find((row) => row.id === id).count === 0), true);
   const html = renderInstitutionProfileNavigation(projection);
-  assert.match(html, /href="\/browse\/zoning\/#land\/2024Q0135"/);
+  assert.match(html, /href="\/projects\/2024Q0135\/"/);
   assert.match(html, /href="\/parcels\/4018200001/);
   assert.match(html, /data-category="vendors"[^>]*data-evidence-state="empty"/);
   assert.match(html, /None in this snapshot\./);
