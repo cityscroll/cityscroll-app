@@ -7,7 +7,8 @@
  *
  *   <state dir>/consumer-receipts/app-hydration-receipt.json
  *     cityscroll.procurement_release_input_receipt.v1, from a completed
- *     procurement release hydration.
+ *     procurement release hydration, naming the public procurement release
+ *     the hydrated group was delivered with (see `resolvePublicProcurementHead`).
  *   <state dir>/consumer-receipts/warehouse-verification-outcome.json
  *     cityscroll.warehouse_verification_outcome.v1, from a warehouse rebuild
  *     whose combined tree passed every verification family.
@@ -22,8 +23,9 @@ import { closeSync, existsSync, fsyncSync, mkdirSync, openSync, readFileSync, re
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 
+import { PUBLIC_GROUP_ID_RE, groupDerivationText, groupIdFor } from "../../worker/src/lib/data_plane_manifest.mjs";
 import { SPINE_SOURCE_PATH } from "./procurement_index_coherence.mjs";
-import { INPUT_RECEIPT_SCHEMA, GROUP_NAME } from "./procurement_release_input.mjs";
+import { INPUT_RECEIPT_SCHEMA, GROUP_NAME, inputDigest } from "./procurement_release_input.mjs";
 
 export const CONSUMER_RECEIPTS_DIRNAME = "consumer-receipts";
 export const APP_HYDRATION_RECEIPT_FILE = "app-hydration-receipt.json";
@@ -44,8 +46,14 @@ export const WAREHOUSE_RUNNER_FILES = Object.freeze([
   "ops/first-class-refresh/run-warehouse-refresh.sh",
 ]);
 
+// The public procurement release: one head naming every member of the
+// handover, and its content-addressed descriptor and objects.
+export const PUBLIC_PROCUREMENT_HEAD_PATH = `/data/releases/public/${GROUP_NAME}/head.json`;
+export const publicProcurementObjectPath = (sha256) => `/data/releases/public/${GROUP_NAME}/objects/${sha256}`;
+
 const FLAGS = ["fixture", "synthetic", "merge", "skipped", "dry_run"];
 const DIGEST = /^[a-f0-9]{64}$/;
+const COMMIT = /^[a-f0-9]{40}$/;
 
 const truthy = (value) => value != null && value !== "" && value !== "0" && value !== "false";
 
@@ -103,22 +111,191 @@ function refuseFlags(doc, label) {
   if (flagged.length) throw new Error(`refusing to store a ${label} flagged ${flagged.join(", ")}`);
 }
 
+function isoInstant(value) {
+  return typeof value === "string" && Number.isFinite(Date.parse(value)) && new Date(value).toISOString() === value;
+}
+
+async function readPublic(transport, requestPath, what, { immutable }) {
+  const response = await transport(requestPath, { immutable });
+  if (!response?.ok) throw new Error(`${what} answered ${response?.status ?? "no status"}`);
+  return new Uint8Array(await response.arrayBuffer());
+}
+
+function parseJsonBytes(bytes, what) {
+  try {
+    return JSON.parse(Buffer.from(bytes).toString("utf8"));
+  } catch {
+    throw new Error(`${what} is not JSON`);
+  }
+}
+
+/**
+ * The public procurement release a completed hydration was delivered with.
+ *
+ * One procurement handover publishes the two-member group the App hydrates
+ * and the public release that names every member of the handover. The data
+ * repository seals the public release, so the installed receipt has to name
+ * it. This reads the public head once, reads the descriptor it names and
+ * checks its digest, re-derives the group id and derivation hash from the
+ * descriptor's members, and binds it to the hydration: every hydrated member
+ * must appear in the public release, under the dataset id its registry entry
+ * names as its source policy, with the same observation instant. Anything
+ * else (a head that moved to a later handover, an older pinned group, a
+ * descriptor that disagrees with its head) throws, so the receipt never names
+ * a release the App did not take part in.
+ *
+ * The input digest is taken over the head's object inventory, each object as
+ * `objects/<sha256>` with its digest and length, sorted by path: the inventory
+ * the data repository seals. Nothing is computed from a guess; every value is
+ * read from the public routes or derived from what they served.
+ */
+export async function resolvePublicProcurementHead({ transport, receipt, members }) {
+  if (typeof transport !== "function") throw new Error("a transport is required");
+  if (receipt?.schema !== INPUT_RECEIPT_SCHEMA || receipt.status !== "hydrated") {
+    throw new Error("the public head is bound only to a completed hydration");
+  }
+  const counter = { requests: 0 };
+  const read = (requestPath, what, options) => {
+    counter.requests += 1;
+    return readPublic(transport, requestPath, what, options);
+  };
+  const head = parseJsonBytes(await read(PUBLIC_PROCUREMENT_HEAD_PATH, "the public procurement head", { immutable: false }), "the public procurement head");
+  if (head?.group_name !== GROUP_NAME) throw new Error("the public head is not a procurement release");
+  if (!PUBLIC_GROUP_ID_RE.test(String(head.group_id || ""))) throw new Error("the public head names no group id");
+  if (!COMMIT.test(head.producer_commit || "")) throw new Error("the public head names no producer commit");
+  if (!DIGEST.test(head.descriptor_sha256 || "")) throw new Error("the public head names no descriptor digest");
+  if (!Array.isArray(head.objects) || head.objects.length === 0) throw new Error("the public head lists no object inventory");
+  if (!head.members || typeof head.members !== "object" || Array.isArray(head.members)) throw new Error("the public head lists no members");
+
+  const descriptorBytes = await read(publicProcurementObjectPath(head.descriptor_sha256), "the public procurement descriptor", { immutable: true });
+  const descriptorSha = createHash("sha256").update(descriptorBytes).digest("hex");
+  if (descriptorSha !== head.descriptor_sha256) throw new Error("the public descriptor does not match its digest");
+  const descriptor = parseJsonBytes(descriptorBytes, "the public procurement descriptor");
+  if (descriptor?.group_name !== GROUP_NAME || descriptor.schema_major !== 1) throw new Error("the public descriptor is not a procurement schema major 1 release");
+  if (descriptor.producer_commit !== head.producer_commit) throw new Error("the public descriptor and head name different producer commits");
+  if (!Array.isArray(descriptor.members) || descriptor.members.length < 2) throw new Error("the public descriptor lists no members");
+  const publicMembers = descriptor.members.map((member) => {
+    if (typeof member?.dataset_id !== "string" || !member.dataset_id.trim() || !isoInstant(member.observed_at) ||
+      !DIGEST.test(member.manifest_sha256 || "") || typeof member.release_id !== "string" || !member.release_id.trim()) {
+      throw new Error("the public descriptor lists an invalid member");
+    }
+    return { dataset_id: member.dataset_id, observed_at: member.observed_at, manifest_sha256: member.manifest_sha256, release_id: member.release_id };
+  });
+  const publicIds = publicMembers.map((member) => member.dataset_id);
+  if (new Set(publicIds).size !== publicIds.length) throw new Error("the public descriptor lists a member twice");
+  const headIds = Object.keys(head.members).sort();
+  if (JSON.stringify([...publicIds].sort()) !== JSON.stringify(headIds) ||
+    publicMembers.some((member) => head.members[member.dataset_id] !== member.release_id)) {
+    throw new Error("the public descriptor does not hold exactly the head's members");
+  }
+  const derivationHash = createHash("sha256").update(groupDerivationText({
+    groupName: GROUP_NAME, schemaMajor: 1, producerCommit: descriptor.producer_commit, members: publicMembers,
+  })).digest("hex");
+  const groupId = groupIdFor({ derivationHash, members: publicMembers });
+  if (descriptor.derivation_hash !== derivationHash || descriptor.group_id !== groupId || head.group_id !== groupId) {
+    throw new Error("the public head, its descriptor and its members name different groups");
+  }
+
+  // Bind the hydrated group to this release.
+  if (!Array.isArray(receipt.members) || receipt.members.length === 0) throw new Error("the hydration receipt lists no members");
+  const publicIdFor = new Map((members || []).map((member) => [member.dataset_id, member.source_policy_id]));
+  const bound = receipt.members.map((member) => {
+    const publicId = publicIdFor.get(member.dataset_id);
+    if (!publicId) throw new Error(`the registry names no public dataset for ${member.dataset_id}`);
+    const match = publicMembers.find((row) => row.dataset_id === publicId);
+    if (!match) throw new Error(`the public release ${groupId} has no ${publicId} member for ${member.dataset_id}`);
+    if (!isoInstant(member.observed_at) || match.observed_at !== member.observed_at) {
+      throw new Error(`hydrated ${member.dataset_id} was observed at ${member.observed_at}, the public release ${groupId} names ${publicId} observed at ${match.observed_at}: not the same handover`);
+    }
+    return { dataset_id: member.dataset_id, public_dataset_id: publicId, observed_at: member.observed_at };
+  });
+
+  const objects = head.objects.map((row) => {
+    if (!DIGEST.test(row?.sha256 || "") || !Number.isSafeInteger(row.bytes) || row.bytes <= 0) {
+      throw new Error("the public head lists an invalid object");
+    }
+    return { path: `objects/${row.sha256}`, sha256: row.sha256, bytes: row.bytes };
+  });
+  if (new Set(objects.map((row) => row.path)).size !== objects.length) throw new Error("the public head lists an object twice");
+
+  return {
+    group_id: groupId,
+    derivation_hash: derivationHash,
+    producer_commit: descriptor.producer_commit,
+    schema_major: 1,
+    descriptor_sha256: descriptorSha,
+    input_digest: inputDigest(objects),
+    objects: objects.length,
+    generation: Number.isInteger(head.generation) ? head.generation : null,
+    epoch: Number.isInteger(head.epoch) ? head.epoch : null,
+    members: publicMembers.sort((a, b) => a.dataset_id.localeCompare(b.dataset_id)),
+    bound_members: bound,
+    requests: counter.requests,
+  };
+}
+
+function checkPublicHead(publicHead) {
+  if (!publicHead) throw new Error("the installed receipt names the public procurement release; resolve it with resolvePublicProcurementHead first");
+  if (!PUBLIC_GROUP_ID_RE.test(String(publicHead.group_id || "")) || !COMMIT.test(publicHead.producer_commit || "") ||
+    !DIGEST.test(publicHead.derivation_hash || "") || !DIGEST.test(publicHead.input_digest || "") ||
+    !DIGEST.test(publicHead.descriptor_sha256 || "") || publicHead.schema_major !== 1) {
+    throw new Error("the public procurement release is not fully identified");
+  }
+  if (!Array.isArray(publicHead.bound_members) || publicHead.bound_members.length === 0) {
+    throw new Error("the public procurement release is not bound to the hydration");
+  }
+}
+
 /**
  * The installed App hydration receipt built from a completed hydration
- * receipt. Only a `hydrated` procurement receipt qualifies; a data condition
- * or any other status is not a completed hydration. The hydration's own source
- * description moves to `hydration_source` so `source` can name the installed
- * consumer.
+ * receipt and the public procurement release it was bound to. Only a
+ * `hydrated` procurement receipt qualifies; a data condition or any other
+ * status is not a completed hydration. The hydration's own source description
+ * moves to `hydration_source` so `source` can name the installed consumer.
+ *
+ * The top-level identity (`group_id`, `derivation_hash`, `producer_commit`,
+ * `input_digest`, `members`) is the public release's, which is what the data
+ * repository seals and compares. The two-member group the App read its bytes
+ * from stays under `wire_group` as a diagnostic, with its own digest over the
+ * site paths it hydrated.
  */
-export function appHydrationConsumerReceipt(receipt, { now } = {}) {
+export function appHydrationConsumerReceipt(receipt, { now, publicHead } = {}) {
   if (receipt?.schema !== INPUT_RECEIPT_SCHEMA) throw new Error(`not a ${INPUT_RECEIPT_SCHEMA} receipt`);
   if (receipt.status !== "hydrated") throw new Error(`hydration did not complete (status ${receipt.status ?? "missing"})`);
   if (receipt.group_name !== GROUP_NAME) throw new Error(`not a ${GROUP_NAME} hydration receipt`);
   if (!receipt.group_id || !DIGEST.test(receipt.input_digest || "")) throw new Error("hydration receipt names no group or input digest");
   refuseFlags(receipt, "hydration receipt");
-  const { source: hydrationSource, ...rest } = receipt;
+  checkPublicHead(publicHead);
+  const {
+    source: hydrationSource, group_id: wireGroupId, derivation_hash: wireDerivation, producer_commit: wireProducer,
+    input_digest: wireDigest, members: wireMembers, schema_major: wireMajor, ...rest
+  } = receipt;
   return {
     ...rest,
+    group_id: publicHead.group_id,
+    derivation_hash: publicHead.derivation_hash,
+    schema_major: publicHead.schema_major,
+    producer_commit: publicHead.producer_commit,
+    input_digest: publicHead.input_digest,
+    members: publicHead.members,
+    public_release: {
+      head_path: PUBLIC_PROCUREMENT_HEAD_PATH,
+      descriptor_sha256: publicHead.descriptor_sha256,
+      generation: publicHead.generation ?? null,
+      epoch: publicHead.epoch ?? null,
+      objects: publicHead.objects ?? null,
+      input_digest_basis: "the public head's object inventory, each object as objects/<sha256> with its digest and length, sorted by path",
+      bound_members: publicHead.bound_members,
+    },
+    wire_group: {
+      group_id: wireGroupId,
+      derivation_hash: wireDerivation ?? null,
+      schema_major: wireMajor ?? null,
+      producer_commit: wireProducer ?? null,
+      input_digest: wireDigest,
+      input_digest_basis: "the hydrated files under site/data, by path relative to data/",
+      members: wireMembers ?? [],
+    },
     hydration_source: hydrationSource ?? null,
     source: "installed",
     installed: true,
@@ -127,14 +304,21 @@ export function appHydrationConsumerReceipt(receipt, { now } = {}) {
   };
 }
 
+/** Whether an installed App hydration receipt would be stored in this environment. */
+export function appHydrationReceiptWanted({ env = process.env, explicitDir = null } = {}) {
+  return Boolean(consumerReceiptsDir({ env, explicitDir })) && !runningInCi(env);
+}
+
 /**
  * Store the installed App hydration receipt when a receipts directory is
- * configured. Returns `{ file, sha256 }`, or null when nothing was written.
+ * configured. `publicHead` is the result of `resolvePublicProcurementHead`
+ * for this hydration. Returns `{ file, sha256 }`, or null when nothing was
+ * written.
  */
-export function storeAppHydrationReceipt(receipt, { env = process.env, explicitDir = null, now } = {}) {
+export function storeAppHydrationReceipt(receipt, { env = process.env, explicitDir = null, now, publicHead } = {}) {
+  if (!appHydrationReceiptWanted({ env, explicitDir })) return null;
   const dir = consumerReceiptsDir({ env, explicitDir });
-  if (!dir || runningInCi(env)) return null;
-  const doc = appHydrationConsumerReceipt(receipt, { now });
+  const doc = appHydrationConsumerReceipt(receipt, { now, publicHead });
   const file = path.join(dir, APP_HYDRATION_RECEIPT_FILE);
   return { file, sha256: writeJsonAtomic(file, doc) };
 }

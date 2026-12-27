@@ -25,12 +25,19 @@
  *                           App hydration receipt in <dir>. Without it,
  *                           CITYSCROLL_DATA_STATE_DIR names
  *                           <state dir>/consumer-receipts; with neither, or in
- *                           CI, nothing more is written.
+ *                           CI, nothing more is written. The stored receipt
+ *                           names the public procurement release the hydrated
+ *                           group was delivered with, read once from the same
+ *                           origin or store after hydration and bound to it by
+ *                           member observation instants.
  *
  * Exit status: 0 hydrated; 3 a DATA condition (the group is not promoted, is
  * expired against its source policy, is an incompatible schema, or is
- * unreadable), written to the receipt as `data_condition`; 2 any other error.
- * A data condition is never repaired by acquiring from a publisher.
+ * unreadable), written to the receipt as `data_condition`; 4 hydrated, but the
+ * installed receipt could not be bound to the public procurement release (the
+ * head moved to a later handover, or the hydrated group is not the current
+ * one), so no installed receipt was stored; 2 any other error. A data
+ * condition is never repaired by acquiring from a publisher.
  */
 import { createHash } from "node:crypto";
 import {
@@ -64,7 +71,11 @@ import {
   inputDigest,
   sealedCohortMatchesCheckout,
 } from "./lib/procurement_release_input.mjs";
-import { storeAppHydrationReceipt } from "./lib/consumer_receipts.mjs";
+import {
+  appHydrationReceiptWanted,
+  resolvePublicProcurementHead,
+  storeAppHydrationReceipt,
+} from "./lib/consumer_receipts.mjs";
 
 export { INPUT_RECEIPT_SCHEMA };
 export const DEFAULT_REGISTRY = R2_REGISTRY_PATH;
@@ -454,9 +465,23 @@ async function main(argv) {
     });
     writeReceipt(receipt);
     // An installed host names a state directory; store the completed
-    // hydration where the data repository's retirement evidence reads it.
-    const stored = storeAppHydrationReceipt(receipt, { explicitDir: opts.consumerReceiptsDir || null });
-    if (stored) console.log(`stored installed App hydration receipt ${stored.file} (sha256 ${stored.sha256})`);
+    // hydration where the data repository's retirement evidence reads it,
+    // naming the public procurement release it was delivered with.
+    const explicitDir = opts.consumerReceiptsDir || null;
+    if (appHydrationReceiptWanted({ explicitDir })) {
+      const registry = JSON.parse(readFileSync(path.resolve(sourceDir, opts.registry || DEFAULT_REGISTRY), "utf8"));
+      let publicHead;
+      try {
+        publicHead = await resolvePublicProcurementHead({
+          transport, receipt, members: resolveGroupDefinition(registry, GROUP_NAME).members,
+        });
+      } catch (error) {
+        console.error(`procurement group ${receipt.group_id} hydrated, but no installed App hydration receipt was stored: ${error?.message || error}`);
+        process.exit(4);
+      }
+      const stored = storeAppHydrationReceipt(receipt, { explicitDir, publicHead });
+      if (stored) console.log(`stored installed App hydration receipt ${stored.file} (sha256 ${stored.sha256}) for public procurement release ${publicHead.group_id}`);
+    }
     if (receipt.stale && receipt.stale_warnings?.length) {
       console.warn(`[stale-while-revalidate] procurement group ${receipt.group_id} hydrated with stale members (code deploy decoupled from data age): ${receipt.stale_warnings.map((w) => w.message).join("; ")}`);
     }
