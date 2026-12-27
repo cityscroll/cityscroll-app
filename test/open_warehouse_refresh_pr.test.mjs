@@ -1073,6 +1073,10 @@ function stagedNight(expected) {
     const pinWorker = "worker/src/data/city_record_pin_chain_warehouse_lookup.json";
     const sbsPin = "ops/first-class-refresh/org-entity-geo-release-pin.json";
     const expectation = "checks/expected_vintage.txt";
+    // Another rail's input, and the read model both rails rebuild from it and
+    // from the night's lookup. Its generator is stated here, not in the script.
+    const hosted = "site/data/hosted_input.json";
+    const derived = "site/data/derived_from_both.json";
     const artifacts = [
       ["upcoming-council-meetings", "site/data/upcoming_council_meetings.json"],
       ["official-roll-call-session", "site/data/person_votes_lookup.json"],
@@ -1095,16 +1099,22 @@ function stagedNight(expected) {
     }));
     for (const path of [...artifacts.map(([, path]) => path), pinWorker]) put(path, '{"vintage":"stale"}');
     put(sbsPin, '{"release":"current"}');
+    put(hosted, '{"hosted":"first"}');
+    put(derived, "stale and first\n");
+    put(".gitignore", readFileSync(new URL("../.gitignore", import.meta.url), "utf8"));
+    put("worker/node_modules/toolchain/package.json", "{}");
     put(expectation, `${expected}\n`);
     for (const [name, path] of Object.entries({
       "open_warehouse_refresh_pr.sh": scriptPath,
       "publish_refresh_data_commit.sh": publishPath,
       "queue_automation_pr_after_checks.sh": new URL("../tools/queue_automation_pr_after_checks.sh", import.meta.url),
       "first_class_refresh_run_receipt.mjs": new URL("../tools/first_class_refresh_run_receipt.mjs", import.meta.url),
+      "stage_declared_refresh_paths.sh": stagePathsPath,
     })) put(`tools/${name}`, readFileSync(path, "utf8"));
     put("ops/first-class-refresh/rebuild-committed-read-models.mjs", `
       import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
       export function readRegistry() { return { rebuild_sequence: [] }; }
+      if (process.argv.includes("--published-paths")) console.log("site\\nworker");
       if (process.env.WAREHOUSE_REFRESH_PROOF) {
         appendFileSync(process.env.FIXTURE_CALLS, "checks\\n");
         // The real checks run this repository's tests, and some of those start
@@ -1119,6 +1129,8 @@ function stagedNight(expected) {
           console.error("the checks expect " + expected + " and the night acquired " + vintage);
           process.exit(1);
         }
+        const { hosted } = JSON.parse(readFileSync(${JSON.stringify(hosted)}, "utf8"));
+        writeFileSync(${JSON.stringify(derived)}, vintage + " and " + hosted + "\\n");
         writeFileSync(process.env.WAREHOUSE_REFRESH_PROOF, "verified\\n");
       }
     `);
@@ -1135,6 +1147,8 @@ function stagedNight(expected) {
         const commands = due.filter(({ id }) => selected.includes(id)).map(({ public_artifact_path }) => {
           writeFileSync(public_artifact_path, JSON.stringify({ vintage: process.env.FIXTURE_VINTAGE }));
           writeFileSync(${JSON.stringify(pinWorker)}, JSON.stringify({ vintage: process.env.FIXTURE_VINTAGE }));
+          // Rewritten by the acquisition too, and left for the rebuild to stage.
+          writeFileSync(${JSON.stringify(derived)}, process.env.FIXTURE_VINTAGE + " before the rebuild\\n");
           return { kind: "owning-builder", status: "succeeded", artifact_paths: [public_artifact_path] };
         });
         writeFileSync(args[args.indexOf("--receipt-out") + 1], JSON.stringify({ status: "succeeded", commands }));
@@ -1166,14 +1180,16 @@ function stagedNight(expected) {
       });
     const called = (kind) => (existsSync(calls) ? readFileSync(calls, "utf8") : "")
       .split("\n").filter((line) => line.split(" ")[0] === kind).length;
-    const landOnBase = (path, text, message) => {
-      put(path, text);
-      git(f.work, "add", path);
+    const landOnBase = (files, message) => {
+      for (const [path, text] of Object.entries(files)) {
+        put(path, text);
+        git(f.work, "add", path);
+      }
       git(f.work, "commit", "-m", message);
       git(f.work, "push", "origin", "main");
       return git(f.work, "rev-parse", "HEAD");
     };
-    return { f, start, called, landOnBase, pin, pinWorker, sbsPin, expectation, tree: join(f.root, "night") };
+    return { f, start, called, landOnBase, pin, pinWorker, sbsPin, hosted, derived, expectation, tree: join(f.root, "night") };
   } catch (error) {
     rmSync(f.root, { recursive: true, force: true });
     throw error;
@@ -1208,7 +1224,7 @@ test("a night that fails its checks is continued from its acquisition once the b
 
     // The fix lands on the base. The night is carried onto it and checked
     // there, and its publishers are not asked a second time.
-    const fixed = night.landOnBase(night.expectation, "fresh\n", "Expect the refreshed vintage");
+    const fixed = night.landOnBase({ [night.expectation]: "fresh\n" }, "Expect the refreshed vintage");
     const verified = start("verify");
     assert.equal(verified.status, 0, verified.stderr);
     assert.match(verified.stdout, /Continuing the night acquired on [0-9a-f]{9} on main at [0-9a-f]{9}/);
@@ -1221,8 +1237,10 @@ test("a night that fails its checks is continued from its acquisition once the b
     assert.equal(called("checks"), 2);
     const dataCommit = `origin/${stagedBranch}`;
     assert.equal(git(f.work, "rev-parse", `${dataCommit}^`), fixed);
+    // The linked toolchain in the night's tree is not part of the night.
+    assert.ok(existsSync(join(night.tree, "worker", "node_modules", "toolchain")));
     assert.deepEqual(git(f.work, "diff", "--name-only", fixed, dataCommit).split("\n"), [
-      night.pin, stagedHistory, night.pinWorker,
+      night.pin, night.derived, stagedHistory, night.pinWorker,
     ]);
     assert.equal(JSON.parse(git(f.work, "show", `${dataCommit}:${night.pin}`)).vintage, "fresh");
     assert.match(ghCalls(f), /pr create --head data\/warehouse-refresh-20260907 --base main/);
@@ -1321,41 +1339,87 @@ test("a stage started alone refuses a night it cannot continue", () => {
 });
 
 // The base branch moves during most acquisitions, which take over an hour.
-// The night is then checked where it was acquired and delivered onto the
-// base, as a night run in one process always was.
-test("a night whose base moved under it is checked where it was acquired and delivered onto the base", () => {
-  for (const [moved, said] of [
-    ["a file the night also changed", /changed 1 files this night also changed\. Checking the night on [0-9a-f]{9}/],
-    ["a release pin", /moved a release pin after this night was acquired\. Checking the night on [0-9a-f]{9}/],
-  ]) {
-    const night = stagedNight("fresh");
-    const { f, start, called } = night;
-    try {
-      assert.equal(start("acquire").status, 0, moved);
-      const acquiredOn = git(night.tree, "rev-parse", "HEAD");
-      const base = moved === "a release pin"
-        ? night.landOnBase(night.sbsPin, '{"release":"next"}', "Advance a release pin")
-        : night.landOnBase(night.pin, '{"vintage":"hosted"}', "Refresh the same lookup on another rail");
+test("a night whose base moved a release pin is checked where it was acquired and delivered onto the base", () => {
+  const night = stagedNight("fresh");
+  const { f, start, called } = night;
+  try {
+    assert.equal(start("acquire").status, 0);
+    const acquiredOn = git(night.tree, "rev-parse", "HEAD");
+    const base = night.landOnBase({ [night.sbsPin]: '{"release":"next"}' }, "Advance a release pin");
 
-      const verified = start("verify");
-      assert.equal(verified.status, 0, `${moved}: ${verified.stderr}`);
-      assert.match(verified.stdout, said);
-      assert.equal(git(night.tree, "rev-parse", "HEAD"), acquiredOn, moved);
-      assert.deepEqual(git(night.tree, "diff", "--cached", "--name-only").split("\n"), [night.pin, night.pinWorker]);
-      assert.equal(called("checks"), 1, moved);
+    const verified = start("verify");
+    assert.equal(verified.status, 0, verified.stderr);
+    assert.match(verified.stdout, /moved a release pin after this night was acquired\. Checking the night on [0-9a-f]{9}/);
+    assert.equal(git(night.tree, "rev-parse", "HEAD"), acquiredOn);
 
-      const delivered = start("deliver");
-      assert.equal(delivered.status, 0, `${moved}: ${delivered.stderr}`);
-      const dataCommit = `origin/${stagedBranch}`;
-      assert.equal(git(f.work, "rev-parse", `${dataCommit}^`), base, moved);
-      // The night's own files are the night's; everything else is the base's.
-      assert.equal(JSON.parse(git(f.work, "show", `${dataCommit}:${night.pin}`)).vintage, "fresh", moved);
-      assert.equal(JSON.parse(git(f.work, "show", `${dataCommit}:${night.pinWorker}`)).vintage, "fresh", moved);
-      assert.equal(git(f.work, "show", `${dataCommit}:${night.sbsPin}`), git(f.work, "show", `${base}:${night.sbsPin}`), moved);
-      assert.equal(called("acquire") > 0 && called("checks"), 1, moved);
-      assert.match(ghCalls(f), /pr create --head data\/warehouse-refresh-20260907 --base main/);
-    } finally {
-      rmSync(f.root, { recursive: true, force: true });
+    const delivered = start("deliver");
+    assert.equal(delivered.status, 0, delivered.stderr);
+    const dataCommit = `origin/${stagedBranch}`;
+    assert.equal(git(f.work, "rev-parse", `${dataCommit}^`), base);
+    // The night's own files are the night's; everything else is the base's.
+    for (const path of [night.pin, night.pinWorker]) {
+      assert.equal(JSON.parse(git(f.work, "show", `${dataCommit}:${path}`)).vintage, "fresh", path);
     }
+    assert.equal(git(f.work, "show", `${dataCommit}:${night.sbsPin}`), git(f.work, "show", `${base}:${night.sbsPin}`));
+    assert.equal(called("checks"), 1);
+    assert.match(ghCalls(f), /pr create --head data\/warehouse-refresh-20260907 --base main/);
+  } finally {
+    rmSync(f.root, { recursive: true, force: true });
+  }
+});
+
+// Another refresh that merges meanwhile changes its own inputs and the read
+// models both rebuild. Delivering the night's copy of those would undo the
+// other refresh's half of them, and fail the pull request's freshness checks.
+test("a night whose base changed the same files is rebuilt on the base from both", () => {
+  const night = stagedNight("fresh");
+  const { f, start, called } = night;
+  try {
+    assert.equal(start("acquire").status, 0);
+    const base = night.landOnBase({
+      [night.pin]: '{"vintage":"hosted"}',
+      [night.hosted]: '{"hosted":"second"}',
+      [night.derived]: "hosted and second\n",
+    }, "Refresh the same read models on another rail");
+
+    const verified = start("verify");
+    assert.equal(verified.status, 0, verified.stderr);
+    assert.match(verified.stdout, /on main at [0-9a-f]{9}, which also changed 2 of its files/);
+    assert.equal(git(night.tree, "rev-parse", "HEAD"), base);
+    assert.equal(called("checks"), 1);
+
+    const delivered = start("deliver");
+    assert.equal(delivered.status, 0, delivered.stderr);
+    const dataCommit = `origin/${stagedBranch}`;
+    assert.equal(git(f.work, "rev-parse", `${dataCommit}^`), base);
+    for (const path of [night.pin, night.pinWorker]) {
+      assert.equal(JSON.parse(git(f.work, "show", `${dataCommit}:${path}`)).vintage, "fresh", path);
+    }
+    assert.equal(JSON.parse(git(f.work, "show", `${dataCommit}:${night.hosted}`)).hosted, "second");
+    assert.equal(git(f.work, "show", `${dataCommit}:${night.derived}`), "fresh and second");
+  } finally {
+    rmSync(f.root, { recursive: true, force: true });
+  }
+});
+
+test("the stage that delivers a night names what an earlier stage left behind", () => {
+  const night = stagedNight("fresh");
+  const { f, start } = night;
+  try {
+    // The served release cannot be verified while the night is acquired.
+    night.landOnBase({ "tools/hydrate_org_entity_geo_release.mjs": "process.exit(1);\n" }, "Refuse the served release");
+    const named = "The served SBS release could not be verified. Retaining the prior pin.";
+    const acquired = start("acquire");
+    assert.equal(acquired.status, 0, acquired.stderr);
+    assert.equal(start("verify").status, 0);
+
+    const delivered = start("deliver");
+    assert.equal(delivered.status, 1);
+    const said = delivered.stderr.trimEnd().split("\n");
+    assert.match(said.at(-1), /left on its prior generation; the lines above name it/);
+    assert.equal(said.at(-2), named);
+    assert.match(ghCalls(f), /pr create --head data\/warehouse-refresh-20260907 --base main/);
+  } finally {
+    rmSync(f.root, { recursive: true, force: true });
   }
 });
