@@ -2151,20 +2151,24 @@ select {
   padding-block: .15rem;
 }
 
-.parcel-record-kind-link,
+.parcel-section-fold {
+  flex: 1 1 auto;
+  min-width: 8rem;
+}
+
+.parcel-section-fold[open] {
+  flex-basis: 100%;
+}
+
 .parcel-section-fold > summary {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   min-width: 44px;
-}
-
-.parcel-section-fold > summary {
   cursor: pointer;
 }
 
-.parcel-section-fold > summary:focus-visible,
-.parcel-record-kind-link:focus-visible {
+.parcel-section-fold > summary:focus-visible {
   outline: 2px solid var(--color-action);
   outline-offset: 2px;
 }

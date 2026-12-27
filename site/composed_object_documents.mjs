@@ -422,7 +422,9 @@ function parcelRecordSummary(view) {
     const held = `${count.toLocaleString("en-US")} ${parcelRecordNoun(kind, count)}`;
     const folded = count >= PARCEL_LONG_SECTION;
     const open = folded ? "" : " open";
-    return [`<li class="parcel-record-kind" data-parcel-kind="${esc(kind)}" data-parcel-held="1"><details class="parcel-section-fold" id="parcel-biography-${esc(kind)}" data-parcel-biography-domain="${esc(kind)}" data-parcel-section-folded="${folded ? "1" : "0"}"${open}><summary><a class="parcel-record-kind-link" href="#parcel-biography-${esc(kind)}">${esc(label)}</a> <span class="parcel-record-kind-count">${esc(held)}</span> ${asOfHtml}</summary>${parcelSectionBody(view, kind, section)}</details></li>`];
+    // The disclosure itself stays a short action. The kind, count, and date sit beside it
+    // so they stay visible while the list is closed and stay under the four-word control ceiling.
+    return [`<li class="parcel-record-kind" data-parcel-kind="${esc(kind)}" data-parcel-held="1"><span class="parcel-record-kind-name">${esc(label)}</span> <span class="parcel-record-kind-count">${esc(held)}</span> ${asOfHtml}<details class="parcel-section-fold" id="parcel-biography-${esc(kind)}" data-parcel-biography-domain="${esc(kind)}" data-parcel-section-folded="${folded ? "1" : "0"}"${open}><summary>Show records</summary>${parcelSectionBody(view, kind, section)}</details></li>`];
   });
   if (!rows.length) return "";
   return `<section class="parcel-record-summary node-section node-card" data-export-class="object_members" aria-labelledby="parcel-record-summary-heading"><h2 id="parcel-record-summary-heading">What is published for this lot</h2><ul class="parcel-record-summary-list">${rows.join("")}</ul></section>`;
@@ -671,7 +673,7 @@ export function renderComposedObjectDocument(view, options = {}) {
   const edgeRail = isParcel ? parcelRecordSummary(view) : "";
   const ledgerPanel = isParcel ? parcelLedgerMarkup(view, options.asOf || null) : "";
   const ledger = ledgerPanel
-    ? `<details class="parcel-section-fold" data-parcel-as-of-fold="1"${options.asOf ? " open" : ""}><summary>Look at these records as of a day</summary>${ledgerPanel}</details>`
+    ? `<details class="parcel-section-fold" data-parcel-as-of-fold="1"${options.asOf ? " open" : ""}><summary>View as of another date</summary>${ledgerPanel}</details>`
     : "";
   const pivot = isPack
     ? ""
