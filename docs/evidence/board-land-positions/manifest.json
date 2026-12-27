@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.board_land_position_capture.v1",
-  "captured_at": "2026-12-27T14:08:07.997777+00:00",
-  "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+  "captured_at": "2026-12-25T09:44:50.837181+00:00",
+  "revision": "37ff318c78ba4b7fc8df4ddb5e4efdd55589a4dd",
   "data_vintage": {
     "community_board_land_positions": "2026-09-09T06:46:42.537Z",
     "community_board_geography_lookup": "2026-11-02",
@@ -32,7 +32,7 @@
         "width": 390,
         "height": 844
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "37ff318c78ba4b7fc8df4ddb5e4efdd55589a4dd",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -87,7 +87,7 @@
       },
       "assertion": "/community-boards/manhattan-cb-04/ at 390x844: Two applications this board recorded on one date with one identical tally render as two rows with two project destinations and two source records, and the copy states that they are two applications rather than two meetings.",
       "screenshot": ".artifacts/board-land-positions/board-land-positions-shared-date-390x844.png",
-      "screenshot_sha256": "a6e8e261cd88759a289c06ad05a54b2f1b967a3841898b22fbf5eb558ff65546",
+      "screenshot_sha256": "2d20cc1b02335cf1616a8fee58bad4fab707013fb512e3990df779958ff4080e",
       "render_sha256": "61516b36f5bd2109ad3cfc05c5a339cfcc4c2c1bb1e22fc693f48d2e76200b02"
     },
     {
@@ -98,7 +98,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "37ff318c78ba4b7fc8df4ddb5e4efdd55589a4dd",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -153,7 +153,7 @@
       },
       "assertion": "/community-boards/manhattan-cb-04/ at 1440x900: Two applications this board recorded on one date with one identical tally render as two rows with two project destinations and two source records, and the copy states that they are two applications rather than two meetings.",
       "screenshot": ".artifacts/board-land-positions/board-land-positions-shared-date-1440x900.png",
-      "screenshot_sha256": "3e4011503bff90b9a79de84323a1f56d436f9b2a1da6daca0b16c5e18ff753a4",
+      "screenshot_sha256": "e7bf92f598a5ae08c056a2c8099daad85650207372dadad8047184ea71ca45dc",
       "render_sha256": "61516b36f5bd2109ad3cfc05c5a339cfcc4c2c1bb1e22fc693f48d2e76200b02"
     },
     {
@@ -164,7 +164,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "37ff318c78ba4b7fc8df4ddb5e4efdd55589a4dd",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -220,7 +220,7 @@
         "width": 390,
         "height": 844
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "37ff318c78ba4b7fc8df4ddb5e4efdd55589a4dd",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -276,7 +276,7 @@
       },
       "assertion": "/community-boards/staten-island-cb-01/ at 390x844: A waiver of recommendation keeps its own published label and its absent tally, and the copy says it is neither support nor opposition.",
       "screenshot": ".artifacts/board-land-positions/board-land-positions-waiver-390x844.png",
-      "screenshot_sha256": "2425c9ada0669d035106d8b68da985e895a1b19b00bb31d4bc86f3ffd3c3234b",
+      "screenshot_sha256": "90de976b8ce4814f62c9d536e1add94256301e3b4ef2c7ea075cdbf643bab956",
       "render_sha256": "fa1cc5da7fd94ae4b5903c7a921f822375d2f8cd7f744f0dc641541c98b2994f"
     },
     {
@@ -287,7 +287,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "37ff318c78ba4b7fc8df4ddb5e4efdd55589a4dd",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -343,7 +343,7 @@
       },
       "assertion": "/community-boards/staten-island-cb-01/ at 1440x900: A waiver of recommendation keeps its own published label and its absent tally, and the copy says it is neither support nor opposition.",
       "screenshot": ".artifacts/board-land-positions/board-land-positions-waiver-1440x900.png",
-      "screenshot_sha256": "e5e363a5425c8ff92cbee775cf0319b4ab547ba3ee02a63e8bfeaf33e591664f",
+      "screenshot_sha256": "92ae21e7544b2e94073bf3ffc7463e4a5dd483638e004667c7ba599da8d27d6a",
       "render_sha256": "fa1cc5da7fd94ae4b5903c7a921f822375d2f8cd7f744f0dc641541c98b2994f"
     },
     {
@@ -354,7 +354,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "37ff318c78ba4b7fc8df4ddb5e4efdd55589a4dd",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -411,7 +411,7 @@
         "width": 390,
         "height": 844
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "37ff318c78ba4b7fc8df4ddb5e4efdd55589a4dd",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -423,7 +423,7 @@
         "dialog_labelled_by": "board-land-position-inspect-title",
         "dialog_title": "Dewitt Clinton Park North (801 Eleventh Avenue)",
         "focus_inside_dialog": true,
-        "scroll_while_open": 2652,
+        "scroll_while_open": 2552,
         "url_unchanged_by_inspection": true,
         "dialog_states_advisory": true,
         "dialog_states_tally_meaning": true,
@@ -432,14 +432,14 @@
         "dialog_open_href": "/browse/zoning/#land/2024M0244",
         "dialog_closed_by_escape": true,
         "focus_returned_to_control": true,
-        "scroll_after_dismiss": 2652,
+        "scroll_after_dismiss": 2552,
         "rows_after_dismiss": 2,
-        "scrolled_to": 2652,
-        "scroll_before_leaving": 2652,
+        "scrolled_to": 2552,
+        "scroll_before_leaving": 2552,
         "left_for_path": "/browse/zoning/",
         "left_for_hash": "land/2024M0244",
         "returned_path": "/.artifacts/board-land-positions/fixtures/board-language-en.html",
-        "scroll_on_return": 2652,
+        "scroll_on_return": 2552,
         "rows_on_return": 2,
         "rows_before": 2,
         "calendar_panels_before": 0,
@@ -452,7 +452,7 @@
       },
       "assertion": "/community-boards/manhattan-cb-04/ at 390x844: a reader inspects one recorded position in place, dismisses it with Escape and gets focus back on the control, then opens the project and returns with the browser's own Back to the board with their scroll position, the list and the board calendar as they left them",
       "screenshot": ".artifacts/board-land-positions/board-position-inspect-journey-390x844.png",
-      "screenshot_sha256": "cc57bf7626c070c7556bdb092eea235c28ae2f4e4551d36518ceac1f6108ba72",
+      "screenshot_sha256": "5039d17ecf350c1130f1c02805d6c56d47ca721aaa0e1c0146b8597278fefee9",
       "render_sha256": "61516b36f5bd2109ad3cfc05c5a339cfcc4c2c1bb1e22fc693f48d2e76200b02"
     },
     {
@@ -463,7 +463,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "37ff318c78ba4b7fc8df4ddb5e4efdd55589a4dd",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -475,7 +475,7 @@
         "dialog_labelled_by": "board-land-position-inspect-title",
         "dialog_title": "Dewitt Clinton Park North (801 Eleventh Avenue)",
         "focus_inside_dialog": true,
-        "scroll_while_open": 2063,
+        "scroll_while_open": 1963,
         "url_unchanged_by_inspection": true,
         "dialog_states_advisory": true,
         "dialog_states_tally_meaning": true,
@@ -484,14 +484,14 @@
         "dialog_open_href": "/browse/zoning/#land/2024M0244",
         "dialog_closed_by_escape": true,
         "focus_returned_to_control": true,
-        "scroll_after_dismiss": 2063,
+        "scroll_after_dismiss": 1963,
         "rows_after_dismiss": 2,
-        "scrolled_to": 2063,
-        "scroll_before_leaving": 2063,
+        "scrolled_to": 1963,
+        "scroll_before_leaving": 1963,
         "left_for_path": "/browse/zoning/",
         "left_for_hash": "land/2024M0244",
         "returned_path": "/.artifacts/board-land-positions/fixtures/board-language-en.html",
-        "scroll_on_return": 2063,
+        "scroll_on_return": 1963,
         "rows_on_return": 2,
         "rows_before": 2,
         "calendar_panels_before": 0,
@@ -504,7 +504,7 @@
       },
       "assertion": "/community-boards/manhattan-cb-04/ at 1440x900: a reader inspects one recorded position in place, dismisses it with Escape and gets focus back on the control, then opens the project and returns with the browser's own Back to the board with their scroll position, the list and the board calendar as they left them",
       "screenshot": ".artifacts/board-land-positions/board-position-inspect-journey-1440x900.png",
-      "screenshot_sha256": "e88b32407ee9b70b65b0b3e2e111692dece607f866980f16928e27ab05828ca0",
+      "screenshot_sha256": "ddfb161cd598d933f79411d3dccdafa987d9488866a65d48b91cc2c2cd048497",
       "render_sha256": "61516b36f5bd2109ad3cfc05c5a339cfcc4c2c1bb1e22fc693f48d2e76200b02"
     },
     {
@@ -515,7 +515,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "37ff318c78ba4b7fc8df4ddb5e4efdd55589a4dd",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -539,7 +539,7 @@
       },
       "assertion": "/community-boards/manhattan-cb-04/ by keyboard alone: Tab reaches the inspect control, Enter opens the record with focus inside it, Tab stays inside, and Escape dismisses it and returns focus to the control it was opened from",
       "screenshot": ".artifacts/board-land-positions/board-position-keyboard-1440x900.png",
-      "screenshot_sha256": "5b75512b91ca46e54b928ed35742678138b74c621036cbe5b4134adeb50b10f8",
+      "screenshot_sha256": "cbd9cd4a216f996062491e43ed65fdce4b1933ad0e036b49a7aa510f778f4819",
       "render_sha256": "61516b36f5bd2109ad3cfc05c5a339cfcc4c2c1bb1e22fc693f48d2e76200b02"
     },
     {
@@ -550,7 +550,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "37ff318c78ba4b7fc8df4ddb5e4efdd55589a4dd",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -587,7 +587,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "37ff318c78ba4b7fc8df4ddb5e4efdd55589a4dd",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -624,7 +624,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "37ff318c78ba4b7fc8df4ddb5e4efdd55589a4dd",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -661,7 +661,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "37ff318c78ba4b7fc8df4ddb5e4efdd55589a4dd",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -698,7 +698,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "37ff318c78ba4b7fc8df4ddb5e4efdd55589a4dd",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -735,7 +735,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "37ff318c78ba4b7fc8df4ddb5e4efdd55589a4dd",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -772,7 +772,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "37ff318c78ba4b7fc8df4ddb5e4efdd55589a4dd",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -809,7 +809,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "37ff318c78ba4b7fc8df4ddb5e4efdd55589a4dd",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -846,7 +846,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "37ff318c78ba4b7fc8df4ddb5e4efdd55589a4dd",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -883,7 +883,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "37ff318c78ba4b7fc8df4ddb5e4efdd55589a4dd",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -920,7 +920,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "37ff318c78ba4b7fc8df4ddb5e4efdd55589a4dd",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -957,7 +957,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "37ff318c78ba4b7fc8df4ddb5e4efdd55589a4dd",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -993,7 +993,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "37ff318c78ba4b7fc8df4ddb5e4efdd55589a4dd",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
