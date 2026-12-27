@@ -286,7 +286,7 @@ test("served bytes round-trip through the procurement group reader", async () =>
   };
   const env = { DATA_PLANE_ENABLED: "true", DATA_PLANE_GROUP_READS: "true", DATA_PLANE: bucket, DATA_PLANE_CHANNEL: "production" };
   const response = await handleDataPlaneRequest(
-    new Request(`https://cityscroll.org/data/releases/procurement/${groupId}/planned_project_evidence.json`),
+    new Request(`https://api.cityscroll.org/data/releases/procurement/${groupId}/planned_project_evidence.json`),
     env,
     { loadChannel: async () => channel, groupLoadChannel: async () => channel },
   );
@@ -296,7 +296,7 @@ test("served bytes round-trip through the procurement group reader", async () =>
   assert.equal(served.icap_leads.rows[0].trade, "electrical");
 
   const missing = await handleDataPlaneRequest(
-    new Request("https://cityscroll.org/data/releases/procurement/head.json"),
+    new Request("https://api.cityscroll.org/data/releases/procurement/head.json"),
     { ...env, DATA_PLANE: { async get() { return null; }, async list() { return { objects: [] }; } } },
     { loadChannel: async () => ({ schema: CHANNEL_SCHEMA, routes: {}, groups: {} }), groupLoadChannel: async () => ({ schema: CHANNEL_SCHEMA, routes: {}, groups: {} }) },
   );

@@ -403,6 +403,12 @@ export const DEFAULT_TARGETS = Object.freeze([
     url: "https://cityscroll.org/about.html",
     marker: CONTENT_MARKER,
   },
+  {
+    id: "cityscroll-apex-procurement-group-closed",
+    url: "https://cityscroll.org/data/releases/procurement/head.json",
+    expectedStatus: 404,
+    marker: /"error"\s*:\s*"group_reads_disabled"/,
+  },
   ...meetingTargetsForBase("https://cityscroll.org"),
 ]);
 
@@ -545,6 +551,7 @@ export function classifyProbe({
   finalStatus,
   body,
   marker = CONTENT_MARKER,
+  expectedStatus = 200,
   finalHeaders = null,
   requireAbsentHeaders = null,
 }) {
@@ -569,11 +576,32 @@ export function classifyProbe({
     if (hop.url) seen.add(hop.url);
   }
 
-  if (finalStatus !== 200) {
-    return { ok: false, reason: `final status ${finalStatus}, expected 200` };
+  if (finalStatus !== expectedStatus) {
+    return { ok: false, reason: `final status ${finalStatus}, expected ${expectedStatus}` };
   }
 
   const text = String(body ?? "");
+  if (expectedStatus !== 200) {
+    if (marker && !marker.test(text)) {
+      return {
+        ok: false,
+        reason: `body missing expected marker ${marker}`,
+      };
+    }
+    if (requireAbsentHeaders?.length) {
+      for (const name of requireAbsentHeaders) {
+        const value = headerValue(finalHeaders, name);
+        if (value) {
+          return {
+            ok: false,
+            reason: `expected absent response header ${name} (got ${value})`,
+          };
+        }
+      }
+    }
+    return { ok: true };
+  }
+
   if (!text.trim()) {
     return { ok: false, reason: "empty body" };
   }
@@ -738,11 +766,13 @@ export async function probeUrl(url, opts = {}) {
 
     const body = await readBody(response);
     const finalHeaders = response.headers ?? null;
+    const expectedStatus = opts.expectedStatus ?? 200;
     const classification = classifyProbe({
       statusChain,
       finalStatus: response.status,
       body,
-      marker: opts.marker ?? CONTENT_MARKER,
+      marker: opts.marker === undefined ? (expectedStatus === 200 ? CONTENT_MARKER : null) : opts.marker,
+      expectedStatus,
       finalHeaders,
       requireAbsentHeaders: opts.requireAbsentHeaders ?? null,
     });
@@ -915,13 +945,15 @@ export async function runSmoke({
         }
         target = resolution.targets.find((item) => item.meetingFamily === target.meetingFamily);
       }
+      const expectedStatus = target.expectedStatus ?? 200;
       const probe = await probeUrl(target.url, {
         fetchImpl,
         maxRedirects,
         requestTimeoutMs,
         cacheBust,
         now: stamp,
-        marker: target.marker ?? CONTENT_MARKER,
+        expectedStatus,
+        marker: expectedStatus === 200 ? (target.marker ?? CONTENT_MARKER) : (target.marker ?? null),
         requireAbsentHeaders: target.requireAbsentHeaders ?? null,
       });
       results.push({ ...probe, id: target.id, meetingId: target.meetingId,
