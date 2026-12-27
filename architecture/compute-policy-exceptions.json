@@ -3422,7 +3422,7 @@
       },
       "evidence_digest": "dd27882504d29642527751d711a58aeaea6bf9b6c836ec67a567356c0a761a43",
       "expires_at": "2027-12-31",
-      "code_digest": "d4b64d99186ca697121817c327cc06ce5b77b437da5962a98e0968cf0f7f2f87"
+      "code_digest": "6fd71891880ae55961cbff92041e4ca1fe10f684ec6c680138ba17fbf1c62b08"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -7880,7 +7880,7 @@
       },
       "expires_at": "2027-06-30",
       "evidence_digest": "5373ab1488a3d5b241d7e8b9d834724f7da5a3ce13e6ab9e610a63e18bd7342d",
-      "code_digest": "8bd2b27491932f9e431bdcfc42f7b1512bb5cbe2e396db278a82b978dfa19c6f"
+      "code_digest": "50726c381fb1103976bbe08cdf2d59e881e93055ed5c1fb0cb5fca0d922623dd"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -7927,7 +7927,7 @@
       },
       "expires_at": "2027-06-30",
       "evidence_digest": "4e2d3ce6dfdc41d7f4c1ce2e7e251300c49e10220eb6f360c1a30688cba36e17",
-      "code_digest": "c3f4c36e4daec9f988936e44bc205da3369024febd0a1089eb07870f783269ef"
+      "code_digest": "d286e35a912cb560baf60f75a8f0eb849e51572d27526bd4194cacc27cfc36a5"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -7972,7 +7972,7 @@
       },
       "expires_at": "2027-06-30",
       "evidence_digest": "bf7cd48658370bfce89d12099b5c386d1abce365464f597c1bfa8ff52f1f157c",
-      "code_digest": "f9a86bd9727803e1d80256d5917cd1111bdd562b5ea50abb36d51c6aeb2cef45"
+      "code_digest": "becc4c125ce1ed03c2b78eff681e9c7da8c12534b0636643f59961c87f53afee"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -10051,7 +10051,7 @@
       },
       "evidence_digest": "bc07a50b78509205f9776f36d9860e2ce74131309d0d9c70041e741fb24debd3",
       "expires_at": "2027-12-31",
-      "code_digest": "460fc362da90d0cf32a96fe38688164815cdc7db6cdef9cd6c5f7a20abc7e866"
+      "code_digest": "c7fcd5375189301baebcea66350ea5a938bd2723b016ca5052754fe298e53095"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -10734,7 +10734,7 @@
         "threshold": 250000,
         "action": "Repeat the benchmark when the two inputs together exceed 250,000 rows, about three times the measured 84,686."
       },
-      "code_digest": "a8d232e57fd812af32f200321370fb7ca62d0b2b7f3833f27d6dee8887474ad5"
+      "code_digest": "537ab6110799a666b7a7c172efeccd21ca7f87404c7d2f512822ef230cf35a14"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -10786,7 +10786,7 @@
         "threshold": 180000000,
         "action": "Repeat the benchmark when the pinned inputs exceed 180 MB, three times the measured 60 MB."
       },
-      "code_digest": "9638bdbeb0ff1126a43a5c53050d5bc3d4eeea0b55845d5da918b3689ff3f5e4"
+      "code_digest": "33af8c6c9b0d13406fb4f3a618a456944e1ebcdba6c44b0440c3afe096fcc382"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -11306,6 +11306,280 @@
       "evidence_digest": "031f26bf7e8ada5a346341ce31bdf81b488273f7e8735c22c2ce04b2071f974b",
       "expires_at": "2027-12-31",
       "code_digest": "36766e703394bf5d2ea81f4d0aa27302ee2bf9eccb93cc2517617696044bc76c"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/hydrate_meetings_release.mjs",
+      "symbol": "hydrateMeetingsRelease",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_files": 256,
+        "max_megabytes": 160,
+        "unit": "pinned release inputs per invocation"
+      },
+      "budget": {
+        "value": 2000,
+        "unit": "ms"
+      },
+      "rationale": "File I/O and native SHA-256 dominate this offline release copy. Five fresh processes each restored the pinned meetings release from verified local objects into an empty temporary directory with network access blocked.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "revisions": {
+            "candidate": "d050f414908d6871d9dccdd09dc64161c889a90aaddd8bad72998f5212e0f806"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "samples": [
+            318.377,
+            858.848,
+            252.517,
+            234.436,
+            609.765
+          ],
+          "median": 318.377,
+          "peak_memory": {
+            "value": 189696,
+            "unit": "KiB process rss"
+          },
+          "input_digest": "baf81388165535b6be61286333edca6c98bdc520611c776b5fd794e5c270cf48"
+        }
+      },
+      "evidence_digest": "511640ca046fed897e5bd05924ad87e654df47a9a3484667dae80d4bdf7b0095",
+      "expires_at": "2027-12-31",
+      "code_digest": "b7c3a9a4f764d40e4fb5c5337b3213dc5a1db056cdf2e063a1c500181da32cc0"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/hydrate_contracts_awards_release.mjs",
+      "symbol": "hydrateContractsAwardsRelease",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_files": 256,
+        "max_megabytes": 160,
+        "unit": "pinned release inputs per invocation"
+      },
+      "budget": {
+        "value": 2000,
+        "unit": "ms"
+      },
+      "rationale": "File I/O and native SHA-256 dominate this offline release copy. Five fresh processes each restored the pinned contracts-awards release from verified local objects into an empty temporary directory with network access blocked.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "revisions": {
+            "candidate": "113866ec2757ef4a8a584f878f87a7f104183326ec22f5dcb86b964eaf9a915d"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "samples": [
+            149.631,
+            362.844,
+            157.71,
+            175.764,
+            147.749
+          ],
+          "median": 157.71,
+          "peak_memory": {
+            "value": 140768,
+            "unit": "KiB process rss"
+          },
+          "input_digest": "f37d08cd512103a5abe4d929d1b389ee8f7cfcbafabf5ab25054c37cdf142320"
+        }
+      },
+      "evidence_digest": "c67e0be60f0219be1820351678def84ecb0a2f4e75937b328befcba2dda42072",
+      "expires_at": "2027-12-31",
+      "code_digest": "8e38a6135ccae9bde14ac59e299fcf560205dfe1d5dfdbf4cfbe976849f4c938"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/hydrate_org_entity_geo_release.mjs",
+      "symbol": "hydrateOrgEntityGeoRelease",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_files": 256,
+        "max_megabytes": 160,
+        "unit": "pinned release inputs per invocation"
+      },
+      "budget": {
+        "value": 2000,
+        "unit": "ms"
+      },
+      "rationale": "File I/O and native SHA-256 dominate this offline release copy. Five fresh processes each restored the pinned org-entity-geo release from verified local objects into an empty temporary directory with network access blocked.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "revisions": {
+            "candidate": "3bc447e74ad1dc42fe85018b847abc90ab32f0867faee630c3e81f838bddaea9"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "samples": [
+            204.7,
+            151.861,
+            204.804,
+            131.895,
+            138.513
+          ],
+          "median": 151.861,
+          "peak_memory": {
+            "value": 134304,
+            "unit": "KiB process rss"
+          },
+          "input_digest": "54af5d72b0cea5eb5d6614479370a27931f606514e2ff4696abc7b40eb7cbcac"
+        }
+      },
+      "evidence_digest": "bde2ced3be19dba0dc8f8b03606c93a01e43aaa253f68927a3baba4f83dd2de3",
+      "expires_at": "2027-12-31",
+      "code_digest": "100107319221af5fa963287478d30032b03a014d88f2951fae3d523a93a82e12"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/seed_pins.mjs",
+      "symbol": "<module>",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_files": 256,
+        "max_megabytes": 400,
+        "unit": "pinned release inputs per invocation"
+      },
+      "budget": {
+        "value": 2000,
+        "unit": "ms"
+      },
+      "rationale": "Explicit preparation walks four manifests serially and verifies all 225 files with native SHA-256. Five fresh processes checked the populated object cache with external access blocked.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "revisions": {
+            "candidate": "ea5ceb28134f83943e91d383b692819d25afdb4d7bdc6cc2cf9e144c259bf622"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "samples": [
+            415.02,
+            413.713,
+            338.332,
+            354.502,
+            383.413
+          ],
+          "median": 383.413,
+          "peak_memory": {
+            "value": 275104,
+            "unit": "KiB process rss"
+          },
+          "input_digest": "3a74bd7b3d1787bcfc25da8abe4d527d6bfa87cecaf21613fa3838f461dba21b"
+        }
+      },
+      "evidence_digest": "3ffb8609469c162ca169250bad1405dbfba8dfbc3e106e3dd3d9e2cf36f78843",
+      "expires_at": "2027-12-31",
+      "code_digest": "06cfebed2f329810e8c4697bd4c12d6c5e601db295681c7bd65484aedd1147f3"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/lib/worker_route_publication.mjs",
+      "symbol": "publishRouteReadModels",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_keys": 3000,
+        "unit": "route slices in the offline publication exercise"
+      },
+      "budget": {
+        "value": 1000,
+        "unit": "ms"
+      },
+      "rationale": "Run once at publication. Counts use the sets of manifest keys already in memory with no additional provider operations. Five offline process runs published 3,000 deterministic near-you keys (SHA-256 of decimal indices 0 through 2999) through a stub and repeated the identical release.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "revisions": {
+            "candidate": "3c3c341f09bb3c98b81203e2df735c7400af9cfd15c6e685591470e31be10073"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "samples": [
+            27.881,
+            22.648,
+            22.526,
+            30.276,
+            30.48
+          ],
+          "median": 27.881,
+          "peak_memory": {
+            "value": 57456,
+            "unit": "KiB process rss"
+          },
+          "input_digest": "8961c7b692dec0021dcbd4c6d69346381747f73b7efa14fec2726bc95e8d1d1d"
+        }
+      },
+      "evidence_digest": "2d8cc7913ded766e267a357b7cf8d3ddc1125c5b39ad059bb3ba26d2d42a125a",
+      "expires_at": "2027-12-31",
+      "code_digest": "331cb190c4d69fbc4809ebe29c15146100fa15cc4d5b7f46ce98281ebc4ea1df"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/test_worker_route_publication_noop.mjs",
+      "symbol": "<module>",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_keys": 3000,
+        "unit": "route slices in the offline publication exercise"
+      },
+      "budget": {
+        "value": 1000,
+        "unit": "ms"
+      },
+      "rationale": "Test-only coverage of publication with local fixture directories and an in-memory provider. Samples time five full runs of the test file with external access blocked.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "revisions": {
+            "candidate": "1f9d2003dcea39c9b59061c1182460a63b16a5c1a225e31bda9f562005c6978d"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "samples": [
+            500.981,
+            697.925,
+            462.22,
+            453.694,
+            443.128
+          ],
+          "median": 462.22,
+          "peak_memory": {
+            "value": 60211200,
+            "unit": "bytes process rss"
+          },
+          "input_digest": "1f9d2003dcea39c9b59061c1182460a63b16a5c1a225e31bda9f562005c6978d"
+        }
+      },
+      "evidence_digest": "5425ece55f459cae34d6dc5cb9a17aed1a4a2af9b3d62fe714c0e96a4ed46725",
+      "expires_at": "2027-12-31",
+      "code_digest": "4762e78dafbd1c2b7b0db82f854917ad684a785a1c9fbf8867d122fe371ed70a"
     }
   ]
 }
