@@ -16,6 +16,9 @@ from typing import Optional, Sequence
 from . import _util
 
 MAX_WORDS = 4
+# Exact English labels the site owner approved word for word in the hub design
+# review. Each stays an action phrase; only the word ceiling is waived.
+APPROVED_LONG_LABELS = frozenset(("View as of another date",))
 CHECK_LANGS = ("en", "es")
 SOURCE_SUFFIXES = frozenset((".html", ".js", ".mjs"))
 SKIP_PARTS = frozenset(("data", "vendor", "node_modules"))
@@ -150,7 +153,7 @@ def _finding(source: str, text: str, lang: str = "en") -> Optional[str]:
     if not normalized:
         return None
     words = _visible_words(normalized)
-    if len(words) > MAX_WORDS:
+    if len(words) > MAX_WORDS and normalized not in APPROVED_LONG_LABELS:
         return f"{source}: {len(words)} words (max {MAX_WORDS}): {normalized!r}"
     if STATUS_RES[lang].search(normalized):
         return f"{source}: status phrasing inside a control: {normalized!r}"

@@ -251,7 +251,7 @@ export function buildOwnedBrowseDocument(shell, surface, { container, view }) {
     `<body data-primary-context="browse" data-browse-surface="${esc(surface.surfaceId)}"`,
   );
   html = addRouteStyles(html, ["browse.css"]);
-  return replaceElementContent(html, container, renderBrowseView(view));
+  return withCiteClient(replaceElementContent(html, container, renderBrowseView(view)));
 }
 
 export function buildBrowseDocument(shell, facet, payload, params = new URLSearchParams(), options = {}) {
@@ -272,7 +272,13 @@ export function buildBrowseDocument(shell, facet, payload, params = new URLSearc
   html = html.replace(`href="${config.route}"`, `href="${config.route}" aria-current="page"`);
   html = addRouteStyles(html, ["browse.css"]);
   if (facet === "property") html = addRouteStyles(html, ["property.css"]);
-  return replaceElementContent(html, config.container, renderBrowseView(view));
+  return withCiteClient(replaceElementContent(html, config.container, renderBrowseView(view)));
+}
+
+/** The list's "Cite or reproduce" row copies its citation through this module. */
+function withCiteClient(html) {
+  const tag = '<script type="module" src="/cite_or_reproduce_client.mjs"></script>';
+  return html.includes(tag) ? html : html.replace("</body>", `${tag}\n</body>`);
 }
 
 export function buildBrowseConceptDocument(shell, kind, sources, options = {}) {

@@ -56,6 +56,7 @@ import { renderFollowDiscoveryForBrowseView } from "./follow_discovery.mjs";
 import { zoningHearingRowsForScope } from "./zoning_hearing_calendar.mjs";
 import { OPEN_CONTRACTS_FRESHNESS_STATES, openContractSnapshotProjection } from "./resident_snapshot_queries.mjs";
 import { CONNECTIONS_QUERY_KEYS, renderMoreToolsRegion } from "./research_discovery.mjs";
+import { renderCiteOrReproduce } from "./cite_or_reproduce.mjs";
 import {
   RESEARCH_CONNECTIONS_SCHEMA,
   connectionGraph,
@@ -1468,6 +1469,10 @@ export function buildBrowseView(facet, payload = {}, params = new URLSearchParam
     edgeInventory: edgeInventory.edgeInventory,
     edgePairs: edgeInventory.edgePairs,
     connections: browseConnections(config.route, search, scopeState.refs, options.connections ?? payload.connections ?? null),
+    // A query receipt for this exact population, when the caller holds one
+    // (site/research_replay.mjs). Without it the list offers no download.
+    queryReceipt: options.queryReceipt || null,
+    retrievedAt: payload.generated_at || payload.retrieved_at || null,
     semanticLane,
     procurementCoverage: facet === "contracts" ? payload.procurement_coverage || null : null,
     contractsFreshness: contractsProjection ? {
@@ -1950,7 +1955,34 @@ export function renderBrowseView(view) {
   const trailRail = contractsFirst && edgeRail
     ? `<details class="browse-edge-disclosure" data-browse-edge-disclosure><summary>Related agencies</summary>${edgeRail}</details>`
     : "";
-  return `<div class="browse-build-view" data-build-rendered="browse" data-browse-facet="${esc(view.facet)}">${traversal}${summary}${contractsDiscoveryHtml(view)}${contractsFreshnessNoticeHtml(view)}${procurementCoverage}${asOfMismatch}${scopeChip}${calendarSubscription}${leadFollow}${boardInstitutionPivot}${boardDisambiguation}${leadRail}${contextualSuggestions}${renderBrowseConnections(view.connections)}${disclosure}${semanticLane}${cards}${trailRail}</div>`;
+  const citeRow = renderBrowseCiteRow(view);
+  return `<div class="browse-build-view" data-build-rendered="browse" data-browse-facet="${esc(view.facet)}">${traversal}${summary}${contractsDiscoveryHtml(view)}${contractsFreshnessNoticeHtml(view)}${procurementCoverage}${asOfMismatch}${scopeChip}${calendarSubscription}${leadFollow}${boardInstitutionPivot}${boardDisambiguation}${leadRail}${contextualSuggestions}${renderBrowseConnections(view.connections)}${disclosure}${semanticLane}${cards}${trailRail}${citeRow}</div>`;
+}
+
+/**
+ * "Cite or reproduce" at the foot of a list. The citation names the list and
+ * its filters, the official sources, the published list file it was read
+ * from and the day that file was retrieved. A list has no single record date.
+ * Lists have no as-of read; Download the query appears only with a receipt.
+ */
+export function renderBrowseCiteRow(view) {
+  if (!view?.config) return "";
+  const filters = [...new URLSearchParams(view.scopeSearch || "")]
+    .filter(([, value]) => String(value || "").trim())
+    .map(([key, value]) => `${key}=${value}`)
+    .join(", ");
+  const route = `${view.config.route}${view.scopeSearch ? `?${view.scopeSearch}` : ""}`;
+  const dataPath = view.config.dataPath ? `https://cityscroll.org${view.config.dataPath}` : "";
+  return renderCiteOrReproduce({
+    name: `${view.config.label}: ${view.total} ${view.total === 1 ? "record" : "records"}${filters ? ` (${filters})` : ""}`,
+    source: view.config.sources || null,
+    release: dataPath,
+    retrievedDate: view.retrievedAt || null,
+    url: route,
+    receipt: view.queryReceipt || null,
+    headingId: "browse-cite-heading",
+    escape: esc,
+  });
 }
 
 export function browseAssetPath(facet) {

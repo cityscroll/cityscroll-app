@@ -150,7 +150,7 @@ test("the notice foot does not repeat the official City Record link from the hea
   });
   assert.match(html, /id="ncopy"/);
   assert.match(html, /id="notice-more-tools"/);
-  assert.doesNotMatch(html, /a856-cityrecord|view_in_city_record|Official record/);
+  assert.doesNotMatch(html, /href="[^"]*a856-cityrecord|view_in_city_record|Official record/);
 });
 
 test("the browser route composes the same head and reference row as the edge", () => {

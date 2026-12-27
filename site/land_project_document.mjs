@@ -17,6 +17,7 @@ import { entityHref, entityRouteRef } from "./entity_pivot.mjs";
 import { followingUrlFromWatch } from "./following_view.mjs";
 import { publishedMatterHref } from "./legislative_matter_availability.mjs";
 import { humanDateText } from "./human_date.mjs";
+import { renderCiteOrReproduce } from "./cite_or_reproduce.mjs";
 
 export const LAND_PROJECT_DOCUMENT_SCHEMA = "cityscroll.land_project_document.v1";
 const PROJECT_ID_RE = /^[A-Za-z0-9][A-Za-z0-9_-]{3,31}$/;
@@ -337,6 +338,17 @@ export function renderLandProjectDocument(view, { currentHref = "", assetPrefix 
     className: "node-source-link",
     escape: esc,
   });
+  // The page carries no record date of its own and no build timestamp, so the
+  // citation names the record, the official ZAP record and the permalink only.
+  const citeRow = renderCiteOrReproduce({
+    name: view.title,
+    source: { name: "NYC Zoning Application Portal (ZAP), official project record", href: view.official_zap_url },
+    release: "",
+    recordDate: null,
+    retrievedDate: null,
+    url: `https://cityscroll.org${view.canonical_href}`,
+    escape: esc,
+  });
   const back = renderNodeBack({
     href: "/browse/zoning/",
     label: "Back to Land & zoning",
@@ -345,5 +357,5 @@ export function renderLandProjectDocument(view, { currentHref = "", assetPrefix 
   const canonical = `https://cityscroll.org${view.canonical_href}`;
   const description = `${view.title} (${view.id}) — NYC land-use application, connected districts, Community Board positions, Council matters, and parcels.`;
 
-  return gateNodePageRender(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(view.title)} · Land-use project · CityScroll</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${esc(canonical)}"><meta property="og:url" content="${esc(canonical)}">${renderCivicDocumentAssets(assetPrefix)}</head><body><a class="skip" href="#main">Skip to content</a>${renderCivicDocumentMast({ current: "browse", surfaceClass: "civic-object-mast" })}<main id="main" class="node-document civic-object-document" data-node-document="1" data-civic-object-kind="project" data-project-id="${esc(view.id)}" data-subject-ref="${esc(view.ref)}">${back}<header class="node-hero civic-object-hero" data-export-class="object_identity"><p class="node-kicker civic-object-kicker">${esc(kickerParts.join(" · "))}</p><h1>${esc(view.title)}</h1><p class="node-lede">${officialLink}</p></header>${actions}${overviewSection}${placeSection}${positionsSection}${mattersSection}${parcelsSection}${hearingsSection}</main>${renderNodeFooter({ extraClass: "civic-object-footer" })}</body></html>`);
+  return gateNodePageRender(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(view.title)} · Land-use project · CityScroll</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${esc(canonical)}"><meta property="og:url" content="${esc(canonical)}">${renderCivicDocumentAssets(assetPrefix)}</head><body><a class="skip" href="#main">Skip to content</a>${renderCivicDocumentMast({ current: "browse", surfaceClass: "civic-object-mast" })}<main id="main" class="node-document civic-object-document" data-node-document="1" data-civic-object-kind="project" data-project-id="${esc(view.id)}" data-subject-ref="${esc(view.ref)}">${back}<header class="node-hero civic-object-hero" data-export-class="object_identity"><p class="node-kicker civic-object-kicker">${esc(kickerParts.join(" · "))}</p><h1>${esc(view.title)}</h1><p class="node-lede">${officialLink}</p></header>${actions}${overviewSection}${placeSection}${positionsSection}${mattersSection}${parcelsSection}${hearingsSection}${citeRow}</main>${renderNodeFooter({ extraClass: "civic-object-footer" })}<script type="module" src="${esc(`${assetPrefix.endsWith("/") ? assetPrefix : `${assetPrefix}/`}cite_or_reproduce_client.mjs`)}"></script></body></html>`);
 }

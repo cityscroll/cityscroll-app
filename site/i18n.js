@@ -4343,6 +4343,15 @@ const STRINGS = {
     notice_agency_fallback: "The agency",
     notice_summary_bid_category: "{who} wants bids for {category} by {due}, and the official record says how to respond.",
     notice_summary_bid: "{who} wants bids by {due}, and the official record says how to respond.",
+    cite_reproduce_title: "Cite or reproduce",
+    cite_copy_citation: "Copy citation",
+    cite_download_query: "Download the query",
+    cite_view_as_of: "View as of another date",
+    cite_copied: "Citation copied",
+    cite_text_source: "Source: {source}.",
+    cite_text_record_date: "Record date: {date}.",
+    cite_text_release: "Data release: {release}.",
+    cite_text_retrieved: "Retrieved {date}.",
     permalink_note_html: "Permalink: <code>{link}</code> · request ID <code>{id}</code> · from <a href=\"https://data.cityofnewyork.us/City-Government/City-Record-Online/dg92-zbpx\" target=\"_blank\" rel=\"noopener noreferrer\">NYC Open Data<span class=\"sr-only\"> (opens in new tab)</span></a>",
 
     // Investigation workspace (2026-07-13 hotfix 2: localStorage-gated panel shipped English-only)

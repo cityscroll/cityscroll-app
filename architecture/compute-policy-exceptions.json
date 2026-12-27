@@ -580,7 +580,7 @@
       },
       "evidence_digest": "1e53726b32a4db31dabf84a36eca3e3d10b1c9b62fa42e3fc20082a4cac84ed7",
       "expires_at": "2027-12-31",
-      "code_digest": "c921934c4cacd40ca8ee4267fabe539091f5a6c4e831996652c0d9462d6143c6"
+      "code_digest": "eeaae3aa859a863f0a0aafe3de1152a9e0ac67ce4a23c7e1dbc4f928e9b3c9a7"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3097,7 +3097,7 @@
       },
       "evidence_digest": "02b177c24f2a1bed127fd3d6237ce4c71edb31708a6e7bcd9ef787bb445bacca",
       "expires_at": "2027-12-31",
-      "code_digest": "b917ccb6a8a0797f96f0ba3de037936dc5972396d9ad060ee609a0807703673a"
+      "code_digest": "399fbc60c20213f63f3598edff7c28ab338c446b80a7cee2ae9d92f9e0e268b6"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3313,7 +3313,7 @@
       },
       "evidence_digest": "f248dd2af3f8a7581b4daae43688a231173bdfc52e0e50cefefecdaf8d405661",
       "expires_at": "2027-12-31",
-      "code_digest": "1cfb023cb30f2a0ccabdff10826c5b2ff8e6b66212b1b8f23fb7e74ad1d734f8"
+      "code_digest": "40a6de9244b903cd25b280d77ce8c8240ca3649627d26442b732b0b8490fe521"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4465,7 +4465,7 @@
         }
       },
       "evidence_digest": "c08d1746e243b75dbd6e106feb3769b9dc636f336d0043e59008294816538dc5",
-      "code_digest": "1bf984b1a0d66503dfadc4017f3291635c1bc1e39e36b0482b5b91151ebd79cd",
+      "code_digest": "3dee40cd002545b8209cc3bc318fa1568f55f67a494e8a78b1cd91f975b57c10",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
         "threshold": 80,
@@ -7177,7 +7177,7 @@
       },
       "evidence_digest": "4e922539f2b7e871b1c6211527611e08fe0d6f384e325f3b55b71545260ee318",
       "expires_at": "2027-06-30",
-      "code_digest": "fa8d49749a9b1a008f1bbc1d5f065a76c48f9875cf80accbdba280d26d125124"
+      "code_digest": "6bed22555bed5fe7bd0fbea22f272e7a90c5c762635ab9ce8027e7402fa1b815"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8539,7 +8539,7 @@
         }
       },
       "evidence_digest": "b035a77f979f7772b4d9761163d4f5e463745e7ef7d554bbfc450fab3d6d1c6a",
-      "code_digest": "f8146d76c5c531dce80432ebdfdd99951a44902a51d12cc1e89dec904cb07058",
+      "code_digest": "de17c2ae9a41f16281b98208084719ba94fdb326af6df5e6840e75fce5009d70",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
         "threshold": 80,
@@ -8585,7 +8585,7 @@
         }
       },
       "evidence_digest": "e5513e46807e852471b23dfb80fcdfe5e864269735db5e6069cddf13169e8971",
-      "code_digest": "a90ac810ae905c7d23fb019eeec3b36e9e6b448eab133ce85879d4207a1f033c",
+      "code_digest": "6b19aee3905e19cf7380980c466236c738f9125e39bd03614974838cb99b9185",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
         "threshold": 80,
@@ -8874,7 +8874,7 @@
       },
       "evidence_digest": "7feb3ec30afeb5666493dc97db669f8c9678525afec3b42150e70d1fd3f1fc9a",
       "expires_at": "2027-12-31",
-      "code_digest": "992c103aa3e061c2a687ee7428a31771f772c4e3474996af08286be9d7b36d5a"
+      "code_digest": "23e557ceea4640dfa75c08b7bf30b35db0d071358255245cc374e9983e2b243f"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -9111,7 +9111,7 @@
       },
       "evidence_digest": "1e3bb19ddea18dabede1d6f2deca61d3467dc2c63098d741826e04919b685d85",
       "expires_at": "2027-12-31",
-      "code_digest": "bb5cbaf7f1bfda4eaa850d3658923050a45a19c16da1a451370ef06da8c3f29e"
+      "code_digest": "787ea25e180faf7337e8e5153c55701fed764b04e8b3664f69b710a27d968e33"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -9158,7 +9158,7 @@
       },
       "evidence_digest": "51669b33c2284a92c557d0739d14157412b833a11ef92cada3e2f7c4ac2116d8",
       "expires_at": "2027-12-31",
-      "code_digest": "d7dd4d2992b07d0056bb967427ad0ecc4b086b7c2fff2d852153cdeff223f30f"
+      "code_digest": "13fd3828b09a18499dbbdd5b1d6ac078c6fc255150fe746106290a06b265d75c"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -9204,7 +9204,7 @@
       },
       "evidence_digest": "bd25af3cf696f5582c26c9c7797ed77644b2e1491c2df2e7c954a6f7a768b633",
       "expires_at": "2027-12-31",
-      "code_digest": "46c12045389c4c1620cca923d207501e72e51a6d3e3a7fa3ac639ef8c75f5046"
+      "code_digest": "1e346ba08b6a2d9ece9051587e83cd0805a0d193d2b17f5b6ea1c2cc79cb4aa0"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -9250,7 +9250,7 @@
       },
       "evidence_digest": "48f26e23b7859145fe4793e7af6e218dd9d73f408589e6580d9972e9f1e58a25",
       "expires_at": "2027-12-31",
-      "code_digest": "1828da2f4bf0c486db25e3a7f500d4a74a84644be91e99a21d7810feba3f9b3b"
+      "code_digest": "a375845afbafbe46f7cb04085dded68d614add139114c709802454809e8de058"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -9295,7 +9295,7 @@
       },
       "evidence_digest": "228a9bf44c4e17839c5f0f10c1001a8104ae2639c9998214815893c09ccfed94",
       "expires_at": "2027-12-31",
-      "code_digest": "c3d9caf94f75d6303a8a9b55df0b9ca3ae95b4b31cf3d2d35ee646ef1c02888e"
+      "code_digest": "c82e7ffe7e4d65a2c2a5cdb79daebeb2dd01a4d11c227f7b5c48d611015aff8d"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -9340,7 +9340,7 @@
       },
       "evidence_digest": "a460df284100eaf5121ca37c206527da292acab36258cebff1b15c801b324016",
       "expires_at": "2027-12-31",
-      "code_digest": "f358e0722803b669ac4e2333850674e6b06e7c39e48edb9f94dd92f8e22ee17d"
+      "code_digest": "657e225f31a0c791e0446f984a31793e422705a7ec8ac50d40eecdc49ef761d7"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -9386,7 +9386,7 @@
       },
       "evidence_digest": "ff3163d97f61e4448efb987368eb96a3ca9f7a77162f10db16057b84f3e84fa3",
       "expires_at": "2027-12-31",
-      "code_digest": "29dbef5ff3f558b5ca71e243469a96554016b339a1e9455f3c526e51be3ccd06"
+      "code_digest": "5dde8766284b1ae0435aebc368fc3ddb7dd8e5331e302d15aec83b50d67b7222"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -9432,7 +9432,7 @@
       },
       "evidence_digest": "770b99151d60fd5a53053d87159da28419bd3a92ac31355754bc6dd8d9e2d0ca",
       "expires_at": "2027-12-31",
-      "code_digest": "baeb3c1201625391607169699f16964ada9b68e08a84bb3cc0ebc2e5c7ba0ddd"
+      "code_digest": "6f844530999712c09de8bb74a07c08654f4ea3b9a35f2337e55dca51ff697f30"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -9477,7 +9477,7 @@
       },
       "evidence_digest": "68976a2c9f56134abc471f3ab1bcfd28676e0e8a02afe5677e242c56b9a1f5e4",
       "expires_at": "2027-12-31",
-      "code_digest": "f95b8912f0326f57dbf8628dca800fad4b27fa167b11f3fa32bf5ff2bc21bf47"
+      "code_digest": "6f4515b6df2c63d25d954d74b6bf5fc3627af3c421aedfc7a3f8c06a4123ac9e"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -9522,7 +9522,7 @@
       },
       "evidence_digest": "01ebf060625b2b972f54c01d79c34e2c0a8ee1adba58b44423783bd252d8d11f",
       "expires_at": "2027-12-31",
-      "code_digest": "c55b84770eecaf45d2dbe53500a7850a9442b8b57ee618efd65f1dc8331b893d"
+      "code_digest": "dbf26abd192d0b97704100f47ec5cd874e784af132b496ceeaccd4724124f26e"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -9568,7 +9568,7 @@
       },
       "evidence_digest": "53ef2593d08a6813bc693c928de94a1f8b32e1333408540135f3d84498bc46ab",
       "expires_at": "2027-12-31",
-      "code_digest": "aa4dbbd30f1a8f1c93bb26218e6fb40d3e1d7047db1ed9e4fc492f73eb884d10"
+      "code_digest": "30b0bc4b21ebe149e04e0eaa53b5d4412ccc2966c62c173d564855e70699025f"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",

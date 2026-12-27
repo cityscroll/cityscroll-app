@@ -1509,6 +1509,7 @@ test/subsidy_phase_spine.test.mjs
 test/subsidy_project_panel.test.mjs
 test/suggestion_destination.test.mjs
 test/suggestions_render.test.mjs
+test/support/document_corpus_fixture.mjs
 test/task_first_entry.test.mjs
 test/tax_lien_cycle_context.test.mjs
 test/tax_lien_sale_prediction.test.mjs

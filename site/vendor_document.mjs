@@ -23,6 +23,7 @@ import { entityHref, entityRouteRef } from "./entity_pivot.mjs";
 import { normalizeProcurementTitle } from "./procurement_title_normalizer.mjs";
 import { procurementVendorFollowHref } from "./procurement_document.mjs";
 import { vendorFootprintScopeHref } from "./vendor_footprint.mjs";
+import { renderCiteOrReproduce } from "./cite_or_reproduce.mjs";
 import { vendorStem, vendorStemMatchKey } from "./vendor_stem.mjs";
 import { lookupRelationship, sharedAddressHref } from "./nys_vendor_relationship.mjs";
 import defaultDosVendorLookup from "./data/dos_entities_vendor_lookup.json" with { type: "json" };
@@ -640,6 +641,26 @@ export function renderVendorContracts(view) {
 }
 
 const SOURCE_LINE = "City Record award notices, PASSPort Public contracts and Checkbook contracts";
+
+export const VENDOR_SOURCE_LINE = SOURCE_LINE;
+
+/**
+ * The foot "Cite or reproduce" row. The vendor page has no record date of its
+ * own and no as-of read, so it carries the citation and nothing else; the
+ * retrieval date is the contracts read's own freshness (`view.as_of`).
+ */
+export function renderVendorCiteOrReproduce(view) {
+  if (view?.state !== "available") return "";
+  return renderCiteOrReproduce({
+    name: view.name,
+    source: { name: SOURCE_LINE, href: null },
+    release: "",
+    recordDate: null,
+    retrievedText: view.as_of || "",
+    url: `https://cityscroll.org${view.canonical_href}`,
+    escape: esc,
+  });
+}
 
 export function renderVendorProvenance(view) {
   const spellings = (view.names || []).length > 1
