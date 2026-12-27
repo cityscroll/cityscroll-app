@@ -18,6 +18,7 @@ site/data/district_activity.json
 worker/src/data/district_activity.json
 docs/evidence/discovery-recovery-journey/local-capture-manifest.json
 architecture/watermark.d/bindings.json
+architecture/watermark.d/observer-coverage.json
 architecture/watermark.d/canary--worker-bindings.json
 architecture/watermark.d/observer-coverage.json
 architecture/watermark.d/performance-observability.json

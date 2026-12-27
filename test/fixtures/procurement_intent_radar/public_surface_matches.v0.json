@@ -1,0 +1,872 @@
+{
+  "schema": "cityscroll.procurement_intent_public_surface_matches.v0",
+  "matches": {
+    "compass-dycd-2025-05-19": {
+      "process_ref": "procurement-intent:dycd-compass-2025",
+      "assertion_id": "faa:compass-dycd-2025-05-19",
+      "source_record_id": "council:testimony:dycd-fy2026-executive-budget",
+      "source_event_id": "council:hearing:2025-05-19:dycd-fy2026-executive-budget",
+      "horizon": {
+        "from": "2025-05-19",
+        "through": "2026-11-19",
+        "months": 18,
+        "agency_family": "dycd"
+      },
+      "candidates": [
+        {
+          "candidate_id": "pir-realization-candidate:procurement-intent:dycd-compass-2025::procurement:city_record:26026P0003",
+          "process_ref": "procurement-intent:dycd-compass-2025",
+          "realization_ref": "procurement:city_record:26026P0003",
+          "published_at": "2025-10-01",
+          "horizon": {
+            "from": "2025-05-19",
+            "through": "2026-11-19",
+            "months": 18
+          },
+          "features": {
+            "features_version": "pir-realization-matcher.v1",
+            "strong": {
+              "program": {
+                "matched": true,
+                "terms": [
+                  "compass"
+                ]
+              },
+              "project": {
+                "matched": true,
+                "terms": [
+                  "COMPASS"
+                ]
+              },
+              "quantity": {
+                "matched": false,
+                "values": []
+              },
+              "population": {
+                "matched": false,
+                "terms": []
+              }
+            },
+            "medium": {
+              "service": {
+                "matched": true,
+                "terms": [
+                  "COMPASS"
+                ]
+              },
+              "agency": {
+                "matched": true,
+                "intent_family": "dycd",
+                "realization_family": "dycd"
+              },
+              "geography": {
+                "matched": false,
+                "terms": []
+              },
+              "money": {
+                "matched": false,
+                "values": []
+              },
+              "method": {
+                "matched": false,
+                "requested": "RFP"
+              }
+            },
+            "score": 13,
+            "strong_evidence_count": 2,
+            "match_confidence": "extremely_high",
+            "decision": "auto_link",
+            "evidence": [
+              {
+                "kind": "strong",
+                "field": "program_refs",
+                "matched_terms": [
+                  "compass"
+                ],
+                "realization_fields": [
+                  "title",
+                  "short_title",
+                  "procurement_name",
+                  "main_commodity",
+                  "industry",
+                  "description",
+                  "additional_description_1",
+                  "object_text",
+                  "service",
+                  "program_name",
+                  "population",
+                  "geography"
+                ]
+              },
+              {
+                "kind": "strong",
+                "field": "object_text",
+                "matched_terms": [
+                  "COMPASS"
+                ],
+                "realization_fields": [
+                  "title",
+                  "short_title",
+                  "procurement_name",
+                  "main_commodity",
+                  "industry",
+                  "description",
+                  "additional_description_1",
+                  "object_text",
+                  "service",
+                  "program_name",
+                  "population",
+                  "geography"
+                ]
+              },
+              {
+                "kind": "medium",
+                "field": "object_text",
+                "matched_terms": [
+                  "COMPASS"
+                ],
+                "realization_fields": [
+                  "title",
+                  "short_title",
+                  "procurement_name",
+                  "main_commodity",
+                  "industry",
+                  "description",
+                  "additional_description_1",
+                  "object_text",
+                  "service",
+                  "program_name",
+                  "population",
+                  "geography"
+                ]
+              },
+              {
+                "kind": "medium",
+                "field": "responsible_agency_ref",
+                "matched_terms": [
+                  "dycd"
+                ],
+                "realization_fields": [
+                  "agency",
+                  "agency_name"
+                ]
+              }
+            ],
+            "temporal_integrity": {
+              "feature_clock": "intent_fields_as_observed_at_only",
+              "excluded_fields": [
+                "epin",
+                "pin",
+                "procurement_id",
+                "vendor",
+                "published_at"
+              ]
+            },
+            "object_term_count": 1
+          },
+          "realization": {
+            "source_system": "city_record",
+            "title": "COMPASS Programs in Public Schools",
+            "agency": "DYCD",
+            "citation_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20250915017"
+          }
+        },
+        {
+          "candidate_id": "pir-realization-candidate:procurement-intent:dycd-compass-2025::procurement:city_record:26026P0004",
+          "process_ref": "procurement-intent:dycd-compass-2025",
+          "realization_ref": "procurement:city_record:26026P0004",
+          "published_at": "2025-10-01",
+          "horizon": {
+            "from": "2025-05-19",
+            "through": "2026-11-19",
+            "months": 18
+          },
+          "features": {
+            "features_version": "pir-realization-matcher.v1",
+            "strong": {
+              "program": {
+                "matched": true,
+                "terms": [
+                  "compass"
+                ]
+              },
+              "project": {
+                "matched": true,
+                "terms": [
+                  "COMPASS"
+                ]
+              },
+              "quantity": {
+                "matched": false,
+                "values": []
+              },
+              "population": {
+                "matched": false,
+                "terms": []
+              }
+            },
+            "medium": {
+              "service": {
+                "matched": true,
+                "terms": [
+                  "COMPASS"
+                ]
+              },
+              "agency": {
+                "matched": true,
+                "intent_family": "dycd",
+                "realization_family": "dycd"
+              },
+              "geography": {
+                "matched": false,
+                "terms": []
+              },
+              "money": {
+                "matched": false,
+                "values": []
+              },
+              "method": {
+                "matched": false,
+                "requested": "RFP"
+              }
+            },
+            "score": 13,
+            "strong_evidence_count": 2,
+            "match_confidence": "extremely_high",
+            "decision": "auto_link",
+            "evidence": [
+              {
+                "kind": "strong",
+                "field": "program_refs",
+                "matched_terms": [
+                  "compass"
+                ],
+                "realization_fields": [
+                  "title",
+                  "short_title",
+                  "procurement_name",
+                  "main_commodity",
+                  "industry",
+                  "description",
+                  "additional_description_1",
+                  "object_text",
+                  "service",
+                  "program_name",
+                  "population",
+                  "geography"
+                ]
+              },
+              {
+                "kind": "strong",
+                "field": "object_text",
+                "matched_terms": [
+                  "COMPASS"
+                ],
+                "realization_fields": [
+                  "title",
+                  "short_title",
+                  "procurement_name",
+                  "main_commodity",
+                  "industry",
+                  "description",
+                  "additional_description_1",
+                  "object_text",
+                  "service",
+                  "program_name",
+                  "population",
+                  "geography"
+                ]
+              },
+              {
+                "kind": "medium",
+                "field": "object_text",
+                "matched_terms": [
+                  "COMPASS"
+                ],
+                "realization_fields": [
+                  "title",
+                  "short_title",
+                  "procurement_name",
+                  "main_commodity",
+                  "industry",
+                  "description",
+                  "additional_description_1",
+                  "object_text",
+                  "service",
+                  "program_name",
+                  "population",
+                  "geography"
+                ]
+              },
+              {
+                "kind": "medium",
+                "field": "responsible_agency_ref",
+                "matched_terms": [
+                  "dycd"
+                ],
+                "realization_fields": [
+                  "agency",
+                  "agency_name"
+                ]
+              }
+            ],
+            "temporal_integrity": {
+              "feature_clock": "intent_fields_as_observed_at_only",
+              "excluded_fields": [
+                "epin",
+                "pin",
+                "procurement_id",
+                "vendor",
+                "published_at"
+              ]
+            },
+            "object_term_count": 1
+          },
+          "realization": {
+            "source_system": "city_record",
+            "title": "COMPASS Center-Based and Non-Public School Site Programs",
+            "agency": "Department of Youth and Community Development",
+            "citation_url": null
+          }
+        }
+      ],
+      "review_candidates": [],
+      "realized_by": [
+        {
+          "relation": "realized_by",
+          "from": "procurement-intent:dycd-compass-2025",
+          "to": "procurement:city_record:26026P0003",
+          "target_type": "procurement",
+          "status": "accepted",
+          "basis": "historical_realization_match",
+          "match_confidence": "extremely_high",
+          "evidence": [
+            {
+              "kind": "strong",
+              "field": "program_refs",
+              "matched_terms": [
+                "compass"
+              ],
+              "realization_fields": [
+                "title",
+                "short_title",
+                "procurement_name",
+                "main_commodity",
+                "industry",
+                "description",
+                "additional_description_1",
+                "object_text",
+                "service",
+                "program_name",
+                "population",
+                "geography"
+              ]
+            },
+            {
+              "kind": "strong",
+              "field": "object_text",
+              "matched_terms": [
+                "COMPASS"
+              ],
+              "realization_fields": [
+                "title",
+                "short_title",
+                "procurement_name",
+                "main_commodity",
+                "industry",
+                "description",
+                "additional_description_1",
+                "object_text",
+                "service",
+                "program_name",
+                "population",
+                "geography"
+              ]
+            },
+            {
+              "kind": "medium",
+              "field": "object_text",
+              "matched_terms": [
+                "COMPASS"
+              ],
+              "realization_fields": [
+                "title",
+                "short_title",
+                "procurement_name",
+                "main_commodity",
+                "industry",
+                "description",
+                "additional_description_1",
+                "object_text",
+                "service",
+                "program_name",
+                "population",
+                "geography"
+              ]
+            },
+            {
+              "kind": "medium",
+              "field": "responsible_agency_ref",
+              "matched_terms": [
+                "dycd"
+              ],
+              "realization_fields": [
+                "agency",
+                "agency_name"
+              ]
+            }
+          ]
+        },
+        {
+          "relation": "realized_by",
+          "from": "procurement-intent:dycd-compass-2025",
+          "to": "procurement:city_record:26026P0004",
+          "target_type": "procurement",
+          "status": "accepted",
+          "basis": "historical_realization_match",
+          "match_confidence": "extremely_high",
+          "evidence": [
+            {
+              "kind": "strong",
+              "field": "program_refs",
+              "matched_terms": [
+                "compass"
+              ],
+              "realization_fields": [
+                "title",
+                "short_title",
+                "procurement_name",
+                "main_commodity",
+                "industry",
+                "description",
+                "additional_description_1",
+                "object_text",
+                "service",
+                "program_name",
+                "population",
+                "geography"
+              ]
+            },
+            {
+              "kind": "strong",
+              "field": "object_text",
+              "matched_terms": [
+                "COMPASS"
+              ],
+              "realization_fields": [
+                "title",
+                "short_title",
+                "procurement_name",
+                "main_commodity",
+                "industry",
+                "description",
+                "additional_description_1",
+                "object_text",
+                "service",
+                "program_name",
+                "population",
+                "geography"
+              ]
+            },
+            {
+              "kind": "medium",
+              "field": "object_text",
+              "matched_terms": [
+                "COMPASS"
+              ],
+              "realization_fields": [
+                "title",
+                "short_title",
+                "procurement_name",
+                "main_commodity",
+                "industry",
+                "description",
+                "additional_description_1",
+                "object_text",
+                "service",
+                "program_name",
+                "population",
+                "geography"
+              ]
+            },
+            {
+              "kind": "medium",
+              "field": "responsible_agency_ref",
+              "matched_terms": [
+                "dycd"
+              ],
+              "realization_fields": [
+                "agency",
+                "agency_name"
+              ]
+            }
+          ]
+        }
+      ],
+      "resolution_events": [
+        {
+          "event_id": "procurement:city_record:26026P0003",
+          "subject_ref": "procurement-intent:dycd-compass-2025",
+          "event_kind": "procurement.notice_published",
+          "published_at": "2025-10-01"
+        },
+        {
+          "event_id": "procurement:city_record:26026P0004",
+          "subject_ref": "procurement-intent:dycd-compass-2025",
+          "event_kind": "procurement.notice_published",
+          "published_at": "2025-10-01"
+        }
+      ],
+      "outcome": {
+        "status": "matched",
+        "occurrence": "hit",
+        "timing": "hit",
+        "lead_days": 135,
+        "match_confidence": "extremely_high",
+        "cardinality": {
+          "intent_count": 1,
+          "realized_count": 2,
+          "relation": "one_to_many"
+        }
+      }
+    },
+    "hra-dv-beds-2024-10-09": {
+      "process_ref": "procurement-intent:hra-dv-94-beds-2024",
+      "assertion_id": "faa:hra-dv-beds-2024-10-09",
+      "source_record_id": "council:transcript:general-welfare:2024-10-09",
+      "source_event_id": "council:hearing:2024-10-09:general-welfare-dv-shelter",
+      "horizon": {
+        "from": "2024-10-09",
+        "through": "2026-04-09",
+        "months": 18,
+        "agency_family": "dss"
+      },
+      "candidates": [
+        {
+          "candidate_id": "pir-realization-candidate:procurement-intent:hra-dv-94-beds-2024::procurement:passport:06925P0010",
+          "process_ref": "procurement-intent:hra-dv-94-beds-2024",
+          "realization_ref": "procurement:passport:06925P0010",
+          "published_at": "2025-03-07",
+          "horizon": {
+            "from": "2024-10-09",
+            "through": "2026-04-09",
+            "months": 18
+          },
+          "features": {
+            "features_version": "pir-realization-matcher.v1",
+            "strong": {
+              "program": {
+                "matched": false,
+                "terms": []
+              },
+              "project": {
+                "matched": false,
+                "terms": []
+              },
+              "quantity": {
+                "matched": true,
+                "values": [
+                  94,
+                  94
+                ]
+              },
+              "population": {
+                "matched": true,
+                "terms": [
+                  "families"
+                ]
+              }
+            },
+            "medium": {
+              "service": {
+                "matched": true,
+                "terms": [
+                  "EMERGENCY",
+                  "SHELTER",
+                  "BEDS",
+                  "DOMESTIC",
+                  "VIOLENCE",
+                  "SURVIVORS"
+                ]
+              },
+              "agency": {
+                "matched": true,
+                "intent_family": "dss",
+                "realization_family": "dss"
+              },
+              "geography": {
+                "matched": false,
+                "terms": []
+              },
+              "money": {
+                "matched": false,
+                "values": []
+              },
+              "method": {
+                "matched": true,
+                "requested": "RFP"
+              }
+            },
+            "score": 14,
+            "strong_evidence_count": 2,
+            "match_confidence": "extremely_high",
+            "decision": "auto_link",
+            "evidence": [
+              {
+                "kind": "strong",
+                "field": "quantity_assertions",
+                "matched_terms": [
+                  "94"
+                ],
+                "realization_fields": [
+                  "title",
+                  "short_title",
+                  "procurement_name",
+                  "main_commodity",
+                  "industry",
+                  "description",
+                  "additional_description_1",
+                  "object_text",
+                  "service",
+                  "program_name",
+                  "population",
+                  "geography"
+                ]
+              },
+              {
+                "kind": "strong",
+                "field": "population_terms",
+                "matched_terms": [
+                  "families"
+                ],
+                "realization_fields": [
+                  "title",
+                  "short_title",
+                  "procurement_name",
+                  "main_commodity",
+                  "industry",
+                  "description",
+                  "additional_description_1",
+                  "object_text",
+                  "service",
+                  "program_name",
+                  "population",
+                  "geography"
+                ]
+              },
+              {
+                "kind": "medium",
+                "field": "object_text",
+                "matched_terms": [
+                  "BEDS",
+                  "DOMESTIC",
+                  "EMERGENCY",
+                  "SHELTER",
+                  "SURVIVORS",
+                  "VIOLENCE"
+                ],
+                "realization_fields": [
+                  "title",
+                  "short_title",
+                  "procurement_name",
+                  "main_commodity",
+                  "industry",
+                  "description",
+                  "additional_description_1",
+                  "object_text",
+                  "service",
+                  "program_name",
+                  "population",
+                  "geography"
+                ]
+              },
+              {
+                "kind": "medium",
+                "field": "responsible_agency_ref",
+                "matched_terms": [
+                  "dss"
+                ],
+                "realization_fields": [
+                  "agency",
+                  "agency_name"
+                ]
+              },
+              {
+                "kind": "medium",
+                "field": "procurement_type",
+                "matched_terms": [
+                  "RFP"
+                ],
+                "realization_fields": [
+                  "title",
+                  "short_title",
+                  "procurement_name",
+                  "main_commodity",
+                  "industry",
+                  "description",
+                  "additional_description_1",
+                  "object_text",
+                  "service",
+                  "program_name",
+                  "population",
+                  "geography"
+                ]
+              }
+            ],
+            "temporal_integrity": {
+              "feature_clock": "intent_fields_as_observed_at_only",
+              "excluded_fields": [
+                "epin",
+                "pin",
+                "procurement_id",
+                "vendor",
+                "published_at"
+              ]
+            },
+            "object_term_count": 6
+          },
+          "realization": {
+            "source_system": "passport",
+            "title": "DVS 94 beds Emergency Shelter and Support Services Open Ended RFx",
+            "agency": "HRA / DSS",
+            "citation_url": null
+          }
+        }
+      ],
+      "review_candidates": [],
+      "realized_by": [
+        {
+          "relation": "realized_by",
+          "from": "procurement-intent:hra-dv-94-beds-2024",
+          "to": "procurement:passport:06925P0010",
+          "target_type": "procurement",
+          "status": "accepted",
+          "basis": "historical_realization_match",
+          "match_confidence": "extremely_high",
+          "evidence": [
+            {
+              "kind": "strong",
+              "field": "quantity_assertions",
+              "matched_terms": [
+                "94"
+              ],
+              "realization_fields": [
+                "title",
+                "short_title",
+                "procurement_name",
+                "main_commodity",
+                "industry",
+                "description",
+                "additional_description_1",
+                "object_text",
+                "service",
+                "program_name",
+                "population",
+                "geography"
+              ]
+            },
+            {
+              "kind": "strong",
+              "field": "population_terms",
+              "matched_terms": [
+                "families"
+              ],
+              "realization_fields": [
+                "title",
+                "short_title",
+                "procurement_name",
+                "main_commodity",
+                "industry",
+                "description",
+                "additional_description_1",
+                "object_text",
+                "service",
+                "program_name",
+                "population",
+                "geography"
+              ]
+            },
+            {
+              "kind": "medium",
+              "field": "object_text",
+              "matched_terms": [
+                "BEDS",
+                "DOMESTIC",
+                "EMERGENCY",
+                "SHELTER",
+                "SURVIVORS",
+                "VIOLENCE"
+              ],
+              "realization_fields": [
+                "title",
+                "short_title",
+                "procurement_name",
+                "main_commodity",
+                "industry",
+                "description",
+                "additional_description_1",
+                "object_text",
+                "service",
+                "program_name",
+                "population",
+                "geography"
+              ]
+            },
+            {
+              "kind": "medium",
+              "field": "responsible_agency_ref",
+              "matched_terms": [
+                "dss"
+              ],
+              "realization_fields": [
+                "agency",
+                "agency_name"
+              ]
+            },
+            {
+              "kind": "medium",
+              "field": "procurement_type",
+              "matched_terms": [
+                "RFP"
+              ],
+              "realization_fields": [
+                "title",
+                "short_title",
+                "procurement_name",
+                "main_commodity",
+                "industry",
+                "description",
+                "additional_description_1",
+                "object_text",
+                "service",
+                "program_name",
+                "population",
+                "geography"
+              ]
+            }
+          ]
+        }
+      ],
+      "resolution_events": [
+        {
+          "event_id": "procurement:passport:06925P0010",
+          "subject_ref": "procurement-intent:hra-dv-94-beds-2024",
+          "event_kind": "procurement.notice_published",
+          "published_at": "2025-03-07"
+        }
+      ],
+      "outcome": {
+        "status": "matched",
+        "occurrence": "hit",
+        "timing": "miss",
+        "lead_days": 149,
+        "match_confidence": "extremely_high",
+        "cardinality": {
+          "intent_count": 1,
+          "realized_count": 1,
+          "relation": "one_to_one"
+        }
+      }
+    }
+  }
+}

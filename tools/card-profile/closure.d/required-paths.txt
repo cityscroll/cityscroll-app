@@ -41,9 +41,6 @@ architecture/evidence.d/cityscroll-engineering--keyword-index-freshness-gate.jso
 architecture/evidence.d/cityscroll-engineering--land-detail-authority-panel.json
 architecture/evidence.d/cityscroll-engineering--land-map-filtered-result-model.json
 architecture/evidence.d/cityscroll-engineering--land-map-project-point-materializer.json
-architecture/evidence.d/cityscroll-engineering--land-prediction-explanation.json
-architecture/evidence.d/cityscroll-engineering--land-prediction-shadow-comparison.json
-architecture/evidence.d/cityscroll-engineering--land-prediction-stance-backtest.json
 architecture/evidence.d/cityscroll-engineering--later-housing-exact-bbl.json
 architecture/evidence.d/cityscroll-engineering--law-capa-authority-joins.json
 architecture/evidence.d/cityscroll-engineering--law-follow-provision-watches.json
@@ -55,7 +52,6 @@ architecture/evidence.d/cityscroll-engineering--ops-alerts-human-grade.json
 architecture/evidence.d/cityscroll-engineering--owner-alert-routing.json
 architecture/evidence.d/cityscroll-engineering--private-adjudication-loop.json
 architecture/evidence.d/cityscroll-engineering--private-generated-evidence-placement.json
-architecture/evidence.d/cityscroll-engineering--procurement-intent-corpus-backtest.json
 architecture/evidence.d/cityscroll-engineering--procurement-process-state-query-and-watch.json
 architecture/evidence.d/cityscroll-engineering--repository-classification.json
 architecture/evidence.d/cityscroll-engineering--root-agents-router.json
@@ -1132,16 +1128,6 @@ test/fixtures/entity-intelligence/hpd_connection_view.json
 test/fixtures/exam_certification_constellation.json
 test/fixtures/franchise_concession/field_cases.json
 test/fixtures/inverse-control-plane/positive/test-example.mjs
-test/fixtures/land_prediction_backtest/gold.v1.json
-test/fixtures/land_prediction_baseline/v1.json
-test/fixtures/land_prediction_explanation/gold.v1.json
-test/fixtures/land_prediction_features/complete.json
-test/fixtures/land_prediction_features/conflicting.json
-test/fixtures/land_prediction_features/cutoff_boundary.json
-test/fixtures/land_prediction_features/multi_stage.json
-test/fixtures/land_prediction_features/sparse.json
-test/fixtures/land_prediction_features/unknown.json
-test/fixtures/land_prediction_shadow/gold.v1.json
 test/fixtures/land_use_action_type/2024M0158.json
 test/fixtures/legistar/upcoming_contracts_22691.json
 test/fixtures/near_you_coverage_semantics.v1.json
@@ -1219,8 +1205,6 @@ test/land_map_model.test.mjs
 test/land_map_resolution_model.test.mjs
 test/land_mapability_census.test.mjs
 test/land_phase_spine.test.mjs
-test/land_prediction_backtest.test.mjs
-test/land_prediction_baseline.test.mjs
 test/land_procedure_facet.test.mjs
 test/land_procedure_profiles.test.mjs
 test/land_project_decision_relations.test.mjs
@@ -1372,10 +1356,7 @@ test/procurement_facet_links.test.mjs
 test/procurement_following.test.mjs
 test/procurement_index_coherence.test.mjs
 test/procurement_intent_ontology.test.mjs
-test/procurement_intent_radar_backtest.test.mjs
-test/procurement_intent_radar_extractor.test.mjs
 test/procurement_intent_radar_fixtures.test.mjs
-test/procurement_intent_realization_matcher.test.mjs
 test/procurement_lifecycle_stitch.test.mjs
 test/procurement_object_contract.test.mjs
 test/procurement_official_source.test.mjs
@@ -1463,7 +1444,6 @@ test/search_intent_projector.test.mjs
 test/search_lens_handoff.test.mjs
 test/search_links_everywhere.test.mjs
 test/search_mode_hierarchy.test.mjs
-test/semantic_layer_trial.test.mjs
 test/semantic_topic_search.test.mjs
 test/session_pins_client.test.mjs
 test/shared_meeting_read_model.test.mjs
@@ -1590,7 +1570,6 @@ tools/audit_rules_generic_notice_classification.mjs
 tools/audit_scheduler_ownership.mjs
 tools/backtest-procurement-forecasts.mjs
 tools/backtest_architecture_canaries.mjs
-tools/backtest_procurement_intent_radar.mjs
 tools/benchmark_civic_geography.mjs
 tools/benchmark_neighborhood_search.mjs
 tools/build-action-registry.mjs
@@ -1673,9 +1652,6 @@ tools/build_geocoder_address_index.mjs
 tools/build_keyword_search_index.mjs
 tools/build_land_authority_summary.mjs
 tools/build_land_mapability_census.mjs
-tools/build_land_prediction_backtest.mjs
-tools/build_land_prediction_baseline.mjs
-tools/build_land_prediction_shadow.mjs
 tools/build_land_project_map_points.mjs
 tools/build_land_upcoming_hearings.mjs
 tools/build_later_housing_activity.mjs
@@ -1699,7 +1675,6 @@ tools/build_oasys_exam_map.mjs
 tools/build_ocp_warehouse_lookup.mjs
 tools/build_official_influence.mjs
 tools/build_official_roll_call_tranche.mjs
-tools/build_offline_embedding_artifact.mjs
 tools/build_payroll_title_warehouse_lookup.mjs
 tools/build_performance_observability.mjs
 tools/build_person_hub.mjs
@@ -1708,7 +1683,6 @@ tools/build_pin_family_review.mjs
 tools/build_primary_documents.mjs
 tools/build_process_conformance.mjs
 tools/build_procurement_crosswalk.mjs
-tools/build_procurement_intent_candidates.mjs
 tools/build_procurement_intent_ontology.mjs
 tools/build_product_updates.mjs
 tools/build_project_agency_vendor_evidence.mjs
@@ -1723,7 +1697,6 @@ tools/build_published_wall_candidates.mjs
 tools/build_regulatory_agenda.mjs
 tools/build_reports_domain_observations.mjs
 tools/build_rule_versions.mjs
-tools/build_rules_adoption_predictions.mjs
 tools/build_rules_exception_modes.mjs
 tools/build_rules_meetings_domain_observations.mjs
 tools/build_rules_semantic_lane.mjs
@@ -1902,7 +1875,6 @@ tools/retain_zap_project_source_records.mjs
 tools/review_procurement_intent_candidates.mjs
 tools/run_capability_semantic_scout.mjs
 tools/run_er_shadow_monitor.mjs
-tools/semantic_layer_trial.mjs
 tools/site_artifact_identity.mjs
 tools/site_module_architecture.mjs
 tools/source_contracts.mjs
@@ -1931,7 +1903,6 @@ tools/worker_deploy_guard.mjs
 tools/worker_startup_budget.mjs
 tools/worker_trigger_coverage.mjs
 warehouse/datasets.v0.json
-warehouse/experiments/semantic-layer-trial/build_corpus.mjs
 warehouse/experiments/semantic-layer-trial/source_passage_map.json
 warehouse/fixtures/authority-native-procurement/mta-opportunities.v1.json
 warehouse/fixtures/authority-native-procurement/typed-source-deadlines.v1.json
@@ -1957,12 +1928,8 @@ warehouse/lib/later_housing_activity.mjs
 warehouse/lib/mta_opportunities.mjs
 warehouse/lib/non_council_outcomes.mjs
 warehouse/lib/ocp_lookup.mjs
-warehouse/lib/offline_embedding_artifact.mjs
 warehouse/lib/payroll_title_lookup.mjs
 warehouse/lib/person_hub_source_records.mjs
-warehouse/lib/procurement_intent_corpus.mjs
-warehouse/lib/procurement_intent_extractor.mjs
-warehouse/lib/procurement_intent_realization_matcher.mjs
 warehouse/lib/query.mjs
 warehouse/lib/semantic_civic_object_groups.mjs
 warehouse/lib/serve_publish_contract.mjs
@@ -2204,17 +2171,6 @@ worker/src/lib/i18n.mjs
 worker/src/lib/inv.mjs
 worker/src/lib/keyword_matcher_wasm.mjs
 worker/src/lib/keyword_matcher_wasm.wasm
-worker/src/lib/land_prediction_actor_resolution.mjs
-worker/src/lib/land_prediction_backtest.mjs
-worker/src/lib/land_prediction_baseline.mjs
-worker/src/lib/land_prediction_explanation.mjs
-worker/src/lib/land_prediction_features.mjs
-worker/src/lib/land_prediction_institutional_signal_registry.mjs
-worker/src/lib/land_prediction_member_stance.mjs
-worker/src/lib/land_prediction_predictor.mjs
-worker/src/lib/land_prediction_regime_targets.mjs
-worker/src/lib/land_prediction_shadow.mjs
-worker/src/lib/land_prediction_snapshot.mjs
 worker/src/lib/land_upcoming_hearings_kv.mjs
 worker/src/lib/legal_code_search.mjs
 worker/src/lib/legistar_client.mjs
@@ -2290,7 +2246,6 @@ worker/src/lib/route_read_model_kv.mjs
 worker/src/lib/rulemaking.mjs
 worker/src/lib/rules.mjs
 worker/src/lib/rules_action_bands.mjs
-worker/src/lib/rules_adoption_lag.mjs
 worker/src/lib/search_activity.mjs
 worker/src/lib/search_activity_view.mjs
 worker/src/lib/search_data_files.mjs
@@ -2524,15 +2479,6 @@ worker/test/honest_data.test.mjs
 worker/test/inbound_helpers.test.mjs
 worker/test/ingest_map.test.mjs
 worker/test/inv.test.mjs
-worker/test/land_prediction_actor_resolution.test.mjs
-worker/test/land_prediction_backtest.test.mjs
-worker/test/land_prediction_explanation.test.mjs
-worker/test/land_prediction_features.test.mjs
-worker/test/land_prediction_institutional_signal_registry.test.mjs
-worker/test/land_prediction_member_stance.test.mjs
-worker/test/land_prediction_predictor.test.mjs
-worker/test/land_prediction_shadow.test.mjs
-worker/test/land_prediction_snapshot.test.mjs
 worker/test/land_upcoming_hearings_kv.test.mjs
 worker/test/legacy_watch_retry.test.mjs
 worker/test/legistar.test.mjs

@@ -89,7 +89,6 @@ sources:
   - worker/src/ingest.mjs
   - worker/src/lib/notices.mjs
   - worker/migrations/0016_notice_fts.sql
-  - tools/semantic_layer_trial.mjs
   - worker/src/digest_shadow_hold.mjs
   - worker/src/checkbook.mjs
   - worker/src/lib/analytics.mjs
