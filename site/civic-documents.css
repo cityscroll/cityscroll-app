@@ -525,75 +525,153 @@ select {
   padding: 0;
 }
 
-.agency-dossier-map,
+.agency-summary,
 .agency-dossier-fiscal {
-  margin: var(--space-3) 0 var(--space-4);
+  margin: var(--space-3) 0 var(--space-3);
   min-width: 0;
 }
 
-.agency-dossier-map h2,
-.agency-dossier-fiscal h2 {
+.agency-summary h2 {
   margin: 0 0 var(--space-2);
   font-size: 1.15rem;
   line-height: 1.2;
 }
 
-.agency-dossier-map-intro,
-.agency-dossier-fiscal-span,
-.agency-dossier-detail,
-.agency-dossier-vintage,
-.agency-dossier-label {
+.agency-summary-rows {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agency-summary-row {
+  display: grid;
+  grid-template-columns: minmax(9rem, 14rem) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-inline-start: 4px solid var(--color-action);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.agency-summary-label {
+  color: var(--color-action);
+  font: 700 1rem/1.3 var(--font-label);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.agency-summary-text {
+  font: 500 .95rem/1.4 var(--font-label);
+}
+
+.agency-summary-asof {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: .8125rem;
+}
+
+.agency-summary-go {
+  color: var(--color-action);
+  font: 700 1.4rem/1 var(--font-label);
+}
+
+.agency-summary-row:hover,
+.agency-summary-row:focus-visible {
+  background: color-mix(in srgb, var(--color-action) 6%, var(--color-surface));
+}
+
+.agency-summary-row:focus-visible {
+  outline: 3px solid var(--color-action);
+  outline-offset: 2px;
+}
+
+.agency-fold > summary,
+.agency-budget-requests-borough > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.agency-fold > summary::-webkit-details-marker,
+.agency-budget-requests-borough > summary::-webkit-details-marker {
+  display: none;
+}
+
+.agency-fold > summary::before,
+.agency-budget-requests-borough > summary::before {
+  content: "";
+  flex: none;
+  width: .55rem;
+  height: .55rem;
+  border-right: 2px solid var(--color-action);
+  border-bottom: 2px solid var(--color-action);
+  transform: rotate(-45deg);
+  transition: transform .15s ease;
+}
+
+.agency-fold[open] > summary::before,
+.agency-budget-requests-borough[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+.agency-fold > summary > h2 {
+  margin: 0;
+}
+
+.agency-fold > summary:focus-visible,
+.agency-budget-requests-borough > summary:focus-visible {
+  outline: 3px solid var(--color-action);
+  outline-offset: 2px;
+}
+
+.agency-budget-requests-borough {
+  border-top: 1px solid var(--color-border);
+}
+
+.agency-budget-requests-borough > summary {
+  font: 600 1rem/1.3 var(--font-label);
+}
+
+.agency-budget-requests-borough-count {
+  color: var(--color-text-muted);
+  font-weight: 500;
+  font-size: .9rem;
+}
+
+.agency-dossier-fiscal-span {
   margin: 0;
   color: var(--color-text-muted);
   font: 500 .8125rem/1.35 var(--font-label);
 }
 
-.agency-dossier-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-2);
-  margin: var(--space-2) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.agency-dossier-tile {
-  display: flex;
-  min-height: 5.25rem;
-  flex-direction: column;
-  gap: 2px;
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-border);
-  border-block-start: 3px solid var(--color-action);
-  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
-  background: var(--color-surface);
-  color: inherit;
-  text-decoration: none;
-}
-
-.agency-dossier-tile:hover,
-.agency-dossier-tile:focus-visible {
-  background: color-mix(in srgb, var(--color-action) 5%, var(--color-surface));
-}
-
-.agency-dossier-tile:focus-visible {
-  outline: 3px solid var(--color-action);
-  outline-offset: 2px;
-}
-
-.agency-dossier-figure {
-  font: 700 1.15rem/1.2 var(--font-label);
-}
-
-.agency-dossier-tile[data-dossier-state="zero"] .agency-dossier-figure,
-.agency-dossier-tile[data-dossier-state="unavailable"] .agency-dossier-figure {
-  color: var(--color-text-muted);
-  font-weight: 600;
-}
-
 .agency-dossier-fiscal-line,
 .agency-dossier-buyer {
   margin: 0 0 var(--space-2);
+}
+
+@media (max-width: 680px) {
+  .agency-summary-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .agency-summary-text {
+    grid-column: 1;
+  }
+
+  .agency-summary-go {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+  }
 }
 
 .agency-time-travel {
@@ -613,11 +691,6 @@ select {
   scroll-margin-top: 1rem;
 }
 
-@media (min-width: 900px) {
-  .agency-dossier-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
 
 /* Phone fold: the six record tiles have to finish inside a 390×844 viewport,
    under the shared mast and the traversal bar. Compact only this page's own
@@ -658,8 +731,7 @@ select {
     margin: .25rem 0;
   }
 
-  .agency-primary-bar .agency-primary-actions,
-  .agency-primary-bar .agency-petition-drawer {
+  .agency-primary-bar .agency-primary-actions {
     flex: 1 1 0;
     min-width: 0;
   }
@@ -673,45 +745,6 @@ select {
     text-align: center;
   }
 
-  .agency-primary-bar .agency-petition-drawer > summary {
-    justify-content: center;
-    font-size: .78rem;
-    line-height: 1.15;
-    text-align: center;
-  }
-
-  .agency-dossier-map {
-    margin: .3rem 0 .5rem;
-  }
-
-  .agency-dossier-map h2 {
-    margin-bottom: .1rem;
-    font-size: 1.02rem;
-  }
-
-  .agency-dossier-map-intro,
-  .agency-dossier-detail,
-  .agency-dossier-vintage,
-  .agency-dossier-label {
-    font-size: .7rem;
-    line-height: 1.2;
-  }
-
-  .agency-dossier-grid {
-    gap: .2rem;
-    margin-top: .15rem;
-  }
-
-  .agency-dossier-tile {
-    min-height: 0;
-    gap: 0;
-    padding: .28rem .4rem .32rem;
-  }
-
-  .agency-dossier-figure {
-    font-size: 1rem;
-    line-height: 1.15;
-  }
 }
 
 @media (max-width: 680px) {

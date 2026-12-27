@@ -622,12 +622,14 @@ test("shared agency template leads with follow + primary browse action and omits
   assert.doesNotMatch(petitionDrawer, />Petition this agency</);
   assert.doesNotMatch(primaryActions, /href="#edge-provenance"/);
   assert.doesNotMatch(primaryActions, /Expected mandate events|Report mandates|Rulemaking mandates|Interactive profile|Copy link|Print|Download/);
-  assert.match(html, /data-agency-dossier-map="1"/);
-  assert.equal((html.match(/data-agency-dossier-tile="/g) || []).length, 6);
-  const mapAt = html.indexOf('data-agency-dossier-map="1"');
+  assert.doesNotMatch(html, /data-agency-dossier-tile=|Connected public records/);
+  // The summary sits under the actions; the petition guidance follows the
+  // agency's own records instead of preceding them.
+  const actionsAt = html.indexOf('aria-label="Primary agency actions"');
+  const summaryAt = html.indexOf('data-agency-summary="1"');
   const petitionAt = html.indexOf('data-petition-drawer="1"');
   const deferredAt = html.indexOf('data-civic-object-deferred-state="loading"');
-  assert.ok(petitionAt > 0 && mapAt > petitionAt && deferredAt > mapAt);
+  assert.ok(actionsAt > 0 && summaryAt > actionsAt && deferredAt > summaryAt && petitionAt > deferredAt);
   const secondaryActions = html.match(/<nav class="node-actions civic-object-actions agency-secondary-actions"[\s\S]*?<\/nav>/)?.[0] || "";
   assert.doesNotMatch(secondaryActions, /href="#edge-provenance"/);
 

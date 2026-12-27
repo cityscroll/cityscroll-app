@@ -8,6 +8,7 @@
  */
 
 import { formatBridgeHref, resolveProcurementBridge } from "./external_bridge.mjs";
+import { formatHumanDate } from "./human_date.mjs";
 
 const AGENCY_DOSSIER_MAP_SCHEMA = "cityscroll.agency_dossier_map.v1";
 const BUYER_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -117,6 +118,7 @@ function openRfpsTile(contracts, view) {
         as_of: open.as_of ?? null,
         source_system: open.source_system ?? null,
         total: open.total ?? null,
+        next_close: dayOf(open.next_close),
       },
     });
   }
@@ -415,6 +417,7 @@ function budgetRequestsTile(budget) {
       raw: {
         state: "available",
         request_count: budget.request_count,
+        board_count: integerOrNull(budget.board_count),
         as_of: vintage,
       },
     });
@@ -538,71 +541,171 @@ export function renderAgencyPetitionDrawer(petitionHtml) {
   return `<details class="agency-petition-drawer" data-petition-drawer="1"><summary>Take action / Petition</summary>${html}</details>`;
 }
 
-function renderTile(entry) {
-  const vintage = entry.vintage
-    ? `<span class="agency-dossier-vintage">As of ${esc(entry.vintage)}</span>`
-    : "";
-  const extraVintage = entry.id === "registered_contracts"
-    && Number.isInteger(entry.raw.linked_count)
-    && entry.raw.linked_as_of
-    && entry.raw.linked_as_of !== entry.vintage
-    ? `<span class="agency-dossier-vintage">Linked records as of ${esc(entry.raw.linked_as_of)}</span>`
-    : "";
-  const detail = entry.detail ? `<span class="agency-dossier-detail">${esc(entry.detail)}</span>` : "";
-  const mwbe = entry.id === "vendors" ? ` data-mwbe="${esc(entry.mwbe || "not_observed")}"` : "";
-  return `<li><a class="agency-dossier-tile" data-agency-dossier-tile="${esc(entry.id)}" href="${esc(entry.href)}" data-source-field="${esc(entry.source_field)}" data-vintage="${esc(entry.vintage || "")}" data-dossier-state="${esc(entry.state)}"${mwbe}><span class="agency-dossier-label">${esc(entry.label)}</span><span class="agency-dossier-figure">${esc(entry.figure)}</span>${detail}${vintage}${extraVintage}</a></li>`;
+/*
+ * The summary that opens an agency page: one row per kind of record the agency
+ * actually has, each a link to the section or list that holds it. A kind with
+ * no records, or whose count could not be read, is left out rather than shown
+ * as zero. Every number sits beside the noun it really counts.
+ */
+const SUMMARY_ROW_ORDER = Object.freeze([
+  "buying_now",
+  "contracts",
+  "board_requests",
+  "rules_mandates",
+  "hearings",
+]);
+
+const SUMMARY_LABELS = Object.freeze({
+  buying_now: ["agency_summary_buying_now", "Buying now"],
+  contracts: ["agency_summary_contracts", "Contracts"],
+  board_requests: ["agency_summary_board_requests", "What boards asked it for"],
+  rules_mandates: ["agency_summary_rules", "Rules and mandates"],
+  hearings: ["agency_summary_hearings", "Hearings"],
+});
+
+// [key stem, singular, plural]: the stem gets _one or _other in the catalog.
+const SUMMARY_NOUNS = Object.freeze({
+  open: ["agency_summary_open", "open solicitation", "open solicitations"],
+  registered: ["agency_summary_registered", "registered contract", "registered contracts"],
+  contract_records: ["agency_summary_contract_records", "contract record", "contract records"],
+  requests: ["agency_summary_requests", "budget request", "budget requests"],
+  boards: ["agency_summary_boards", "community board", "community boards"],
+  rules: ["agency_summary_rule", "rule", "rules"],
+  mandates: ["agency_summary_mandate", "mandate", "mandates"],
+  upcoming: ["agency_summary_upcoming", "upcoming meeting or hearing", "upcoming meetings and hearings"],
+  meetings: ["agency_summary_meetings", "meeting or hearing", "meetings and hearings"],
+});
+
+function positive(value) {
+  return Number.isInteger(value) && value > 0;
 }
 
-const DOSSIER_JUMP_SCRIPT = `<script>
-(() => {
-  const root = document.querySelector("[data-agency-dossier]");
-  if (!root) return;
-  const jump = (id) => {
-    const node = id && document.getElementById(id);
-    if (!node) return false;
-    node.scrollIntoView({ behavior: "smooth", block: "start" });
-    return true;
-  };
-  root.addEventListener("click", (event) => {
-    const link = event.target.closest("[data-agency-dossier-tile], [data-agency-dossier-jump]");
-    if (!link || !root.contains(link)) return;
-    const href = link.getAttribute("href") || "";
-    if (!href.startsWith("#") || href.length < 2) return;
-    const id = decodeURIComponent(href.slice(1));
-    event.preventDefault();
-    history.pushState(null, "", href);
-    if (jump(id)) return;
-    const host = document.getElementById("main");
-    if (!host) return;
-    // determinism-lint: allow clock the eight-second bound is how long the page waits for a deferred section to appear; it is not a published date.
-    const started = Date.now();
-    const observer = new MutationObserver(() => {
-      // determinism-lint: allow clock same browser-side wait bound as the start instant above; it disconnects the observer and does not render a date.
-      if (jump(id) || Date.now() - started > 8000) observer.disconnect();
-    });
-    observer.observe(host, { childList: true, subtree: true });
-    setTimeout(() => observer.disconnect(), 8000);
-  });
-})();
-</script>`;
+function phrase(key, text) {
+  return `<span data-i18n="${esc(key)}">${esc(text)}</span>`;
+}
 
-export function renderAgencyDossier(map) {
+function counted(count, nounId) {
+  const [stem, one, other] = SUMMARY_NOUNS[nounId];
+  return `${esc(grouped(count))} ${count === 1 ? phrase(`${stem}_one`, one) : phrase(`${stem}_other`, other)}`;
+}
+
+function dayText(day) {
+  const text = formatHumanDate(day);
+  return text ? `<time datetime="${esc(day)}">${esc(text)}</time>` : "";
+}
+
+function asOfPart(day) {
+  const text = dayText(day);
+  return text ? `${phrase("as_of_date_control", "As of")} ${text}` : "";
+}
+
+function tileById(map, id) {
+  return map.tiles.find((entry) => entry.id === id) || null;
+}
+
+function buyingNowRow(entry) {
+  if (!entry || entry.state !== "measured" || !positive(entry.raw.count)) return null;
+  const parts = [counted(entry.raw.count, "open")];
+  const close = entry.raw.next_close ? dayText(entry.raw.next_close) : "";
+  if (close) parts.push(`${phrase("agency_summary_next_closes", "next closes")} ${close}`);
+  return { id: "buying_now", href: entry.href, parts, vintage: entry.vintage };
+}
+
+function contractsRow(entry) {
+  if (!entry || entry.state !== "measured") return null;
+  const raw = entry.raw;
+  if (Object.prototype.hasOwnProperty.call(raw, "registered_contract_count")) {
+    const parts = [];
+    if (positive(raw.registered_contract_count)) parts.push(counted(raw.registered_contract_count, "registered"));
+    const dollars = raw.current_registered_value;
+    if (Number.isFinite(dollars) && dollars > 0) {
+      const year = Number.isInteger(Number(raw.fiscal_year)) && raw.fiscal_year != null
+        ? ` ${phrase("agency_summary_registered_in_year", "registered in fiscal year")} ${esc(String(raw.fiscal_year))}`
+        : "";
+      parts.push(`${esc(currency(dollars))}${year}`);
+    }
+    if (!parts.length) return null;
+    return { id: "contracts", href: entry.href, parts, vintage: entry.vintage };
+  }
+  if (!positive(raw.count)) return null;
+  return { id: "contracts", href: entry.href, parts: [counted(raw.count, "contract_records")], vintage: entry.vintage };
+}
+
+function boardRequestsRow(entry) {
+  if (!entry || entry.state !== "measured" || !positive(entry.raw.request_count)) return null;
+  const parts = [counted(entry.raw.request_count, "requests")];
+  if (positive(entry.raw.board_count)) parts.push(counted(entry.raw.board_count, "boards"));
+  return { id: "board_requests", href: entry.href, parts, vintage: entry.vintage };
+}
+
+function rulesMandatesRow(entry) {
+  if (!entry || entry.state !== "measured") return null;
+  const parts = [];
+  if (positive(entry.raw.rules_count)) parts.push(counted(entry.raw.rules_count, "rules"));
+  if (positive(entry.raw.obligations_count)) parts.push(counted(entry.raw.obligations_count, "mandates"));
+  if (!parts.length) return null;
+  return { id: "rules_mandates", href: entry.href, parts, vintage: entry.vintage };
+}
+
+function hearingsRow(entry) {
+  if (!entry) return null;
+  if (entry.state === "measured" && positive(entry.raw.count)) {
+    return { id: "hearings", href: entry.href, parts: [counted(entry.raw.count, "upcoming")], vintage: entry.vintage };
+  }
+  // No upcoming count, but the agency still has linked meetings: name them as
+  // what they are, without calling any of them upcoming.
+  const linked = entry.state === "zero" ? entry.raw.linked_count : entry.raw.count;
+  if (entry.state !== "measured" && positive(linked)) {
+    return { id: "hearings", href: entry.href, parts: [counted(linked, "meetings")], vintage: null };
+  }
+  return null;
+}
+
+/** The summary rows in reading order; kinds without records are left out. */
+export function projectAgencySummaryRows(map) {
+  if (!map || map.schema !== AGENCY_DOSSIER_MAP_SCHEMA) return Object.freeze([]);
+  const rows = {
+    buying_now: buyingNowRow(tileById(map, "open_rfps")),
+    contracts: contractsRow(tileById(map, "registered_contracts")),
+    board_requests: boardRequestsRow(tileById(map, "budget_requests")),
+    rules_mandates: rulesMandatesRow(tileById(map, "rules_mandates")),
+    hearings: hearingsRow(tileById(map, "upcoming_hearings")),
+  };
+  return Object.freeze(SUMMARY_ROW_ORDER.map((id) => rows[id]).filter(Boolean));
+}
+
+function renderSummaryRow(row) {
+  const [labelKey, label] = SUMMARY_LABELS[row.id];
+  const asOf = row.vintage ? asOfPart(row.vintage) : "";
+  return `<li><a class="agency-summary-row" data-agency-summary-row="${esc(row.id)}" href="${esc(row.href)}">`
+    + `<span class="agency-summary-label">${phrase(labelKey, label)}</span>`
+    + `<span class="agency-summary-text">${row.parts.join('<span aria-hidden="true"> · </span>')}`
+    + `${asOf ? `<span class="agency-summary-asof">${asOf}</span>` : ""}</span>`
+    + `<span class="agency-summary-go" aria-hidden="true">›</span></a></li>`;
+}
+
+/**
+ * The opening summary, the closed fiscal history beneath it, and the optional
+ * buyer hand-off. The tile grid this replaces read every figure without its
+ * noun; this reads each one as a sentence fragment.
+ */
+export function renderAgencySummary(map) {
   if (!map || map.schema !== AGENCY_DOSSIER_MAP_SCHEMA) return "";
-  const tiles = TILE_IDS.map((id) => map.tiles.find((entry) => entry.id === id)).filter(Boolean);
-  if (tiles.length !== TILE_IDS.length) return "";
+  const rows = projectAgencySummaryRows(map);
+  const summary = rows.length
+    ? `<section class="agency-summary" data-agency-summary="1" aria-labelledby="agency-summary-heading"><h2 id="agency-summary-heading" data-i18n="agency_summary_heading">Records at a glance</h2><ul class="agency-summary-rows">${rows.map(renderSummaryRow).join("")}</ul></section>`
+    : "";
   const strip = map.fiscal_strip;
-  const lines = strip?.lines?.length
-    ? strip.lines.map((line) => `<p class="agency-dossier-fiscal-line" data-source-field="${esc(line.source_field)}" data-vintage="${esc(strip.publisher_vintage || `FY${line.fiscal_year}`)}">${esc(line.text)}</p>`).join("")
-    : `<p class="agency-dossier-figure" data-source-field="fiscal_context" data-vintage="">Not available</p>`;
-  const span = strip?.year_span ? `<p class="agency-dossier-fiscal-span">IBO fiscal years ${esc(strip.year_span)}.</p>` : "";
-  const tableLink = strip?.href
-    ? `<p><a data-agency-dossier-jump href="${esc(strip.href)}">Open the fiscal table</a></p>`
+  const fiscal = strip?.lines?.length
+    ? `<section class="agency-dossier-fiscal" data-agency-dossier-fiscal="${esc(strip.state)}" aria-labelledby="agency-dossier-fiscal-heading"><details class="agency-fold" data-agency-fold="fiscal-history"><summary class="agency-fold-summary"><h2 id="agency-dossier-fiscal-heading">Fiscal history</h2></summary>${strip.lines.map((line) => `<p class="agency-dossier-fiscal-line" data-source-field="${esc(line.source_field)}" data-vintage="${esc(strip.publisher_vintage || `FY${line.fiscal_year}`)}">${esc(line.text)}</p>`).join("")}${strip.year_span ? `<p class="agency-dossier-fiscal-span">IBO fiscal years ${esc(strip.year_span)}.</p>` : ""}${strip.href ? `<p><a data-agency-dossier-jump href="${esc(strip.href)}">Open the fiscal table</a></p>` : ""}</details></section>`
     : "";
   const buyer = map.buyer
     ? `<p class="agency-dossier-buyer"><a href="${esc(map.buyer.href)}">${esc(map.buyer.label)} <span aria-hidden="true">→</span></a></p>`
     : "";
-  return `<div data-agency-dossier="1"><section class="agency-dossier-map" data-agency-dossier-map="1" aria-labelledby="agency-dossier-map-heading"><h2 id="agency-dossier-map-heading">Connected public records</h2><p class="agency-dossier-map-intro">Each tile uses a published count and its own date.</p><ol class="agency-dossier-grid">${tiles.map(renderTile).join("")}</ol></section><section class="agency-dossier-fiscal" data-agency-dossier-fiscal="${esc(strip?.state || "unavailable")}" aria-labelledby="agency-dossier-fiscal-heading"><h2 id="agency-dossier-fiscal-heading">Fiscal history</h2>${lines}${span}${tableLink}</section>${buyer}${DOSSIER_JUMP_SCRIPT}</div>`;
+  if (!summary && !fiscal && !buyer) return "";
+  return `<div data-agency-dossier="1">${summary}${fiscal}${buyer}</div>`;
 }
 
+export const AGENCY_SUMMARY_ROW_ORDER = SUMMARY_ROW_ORDER;
 export const AGENCY_DOSSIER_TILE_IDS = TILE_IDS;
 export { AGENCY_DOSSIER_MAP_SCHEMA };

@@ -50,8 +50,8 @@ import { serializeReportTarget } from "./report_target.mjs";
 import { renderPetitionHandoff } from "./rules_petition.mjs";
 import {
   projectAgencyDossierMap,
-  renderAgencyDossier,
   renderAgencyPetitionDrawer,
+  renderAgencySummary,
 } from "./agency_dossier_map.mjs";
 import { humanDateText } from "./human_date.mjs";
 import { citeAsOfHref, renderCiteOrReproduce } from "./cite_or_reproduce.mjs";
@@ -67,6 +67,68 @@ const esc = (value) => String(value ?? "").replace(/[<>&"']/g, (char) => ({
 }[char]));
 
 const DEMO_AS_OF_DAY = "2024-06-01";
+
+/*
+ * Long sections start closed. A link to a section, or to anything inside one,
+ * opens every closed disclosure around its target and inside the section's own
+ * fold, so the summary rows and any deep link still land on visible content.
+ * A target in the relationship fragment may arrive after the click; the page
+ * waits a bounded time for it.
+ */
+const AGENCY_FOLD_SCRIPT = `<script>
+(() => {
+  const host = document.getElementById("main");
+  if (!host) return;
+  const reveal = (id) => {
+    const node = id && document.getElementById(id);
+    if (!node) return false;
+    for (let el = node; el && el !== host; el = el.parentElement) {
+      if (el.tagName === "DETAILS" && !el.open) el.open = true;
+    }
+    const own = node.querySelector(":scope > details.agency-fold");
+    if (own && !own.open) own.open = true;
+    node.scrollIntoView({ block: "start" });
+    return true;
+  };
+  const revealWhenReady = (id) => {
+    if (reveal(id)) return;
+    // determinism-lint: allow clock the eight-second bound is how long the page waits for a deferred section to appear; it is not a published date.
+    const started = Date.now();
+    const observer = new MutationObserver(() => {
+      // determinism-lint: allow clock same browser-side wait bound as the start instant above; it disconnects the observer and does not render a date.
+      if (reveal(id) || Date.now() - started > 8000) observer.disconnect();
+    });
+    observer.observe(host, { childList: true, subtree: true });
+    setTimeout(() => observer.disconnect(), 8000);
+  };
+  const hashId = (href) => {
+    if (!href || !href.startsWith("#") || href.length < 2) return "";
+    try { return decodeURIComponent(href.slice(1)); } catch { return ""; }
+  };
+  const folded = (node) => {
+    for (let el = node; el && el !== host; el = el.parentElement) {
+      if (el.tagName === "DETAILS" && !el.open) return true;
+    }
+    const own = node.querySelector(":scope > details.agency-fold");
+    return Boolean(own && !own.open);
+  };
+  host.addEventListener("click", (event) => {
+    if (event.defaultPrevented) return;
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || !host.contains(link)) return;
+    const id = hashId(link.getAttribute("href"));
+    if (!id) return;
+    const node = document.getElementById(id);
+    // A visible target needs nothing from this script; let the browser jump.
+    if (node && !folded(node)) return;
+    event.preventDefault();
+    history.pushState(null, "", "#" + encodeURIComponent(id));
+    revealWhenReady(id);
+  });
+  window.addEventListener("hashchange", () => revealWhenReady(hashId(location.hash)));
+  if (location.hash) revealWhenReady(hashId(location.hash));
+})();
+</script>`;
 
 const CONNECTION_PRESENTATION = Object.freeze({
   published_by_agency: Object.freeze({ title: "Contracts", noun: "record", action: "View contracts", relation: "published by this agency" }),
@@ -354,7 +416,7 @@ export function renderAgencyConstellationDocument(view, options = {}) {
     ? `<p class="agency-time-travel"><a href="${esc(asOfHref(view.path, DEMO_AS_OF_DAY))}" data-ctl-demo-as-of>As of ${humanDateText(DEMO_AS_OF_DAY)}</a></p>`
     : "";
   const petition = renderAgencyPetitionDrawer(renderPetitionHandoff(view.petition_handoff, { mode: "agency" }));
-  const dossier = renderAgencyDossier(projectAgencyDossierMap(displayView));
+  const dossier = renderAgencySummary(projectAgencyDossierMap(displayView));
   return gateNodePageRender(`<!doctype html>
 <html lang="en">
 <head>
@@ -384,7 +446,6 @@ export function renderAgencyConstellationDocument(view, options = {}) {
     </header>
     <div class="agency-primary-bar">
       ${primaryActions}
-      ${petition}
     </div>
     ${dossier}
     <div class="agency-identity-report civic-object-actions" data-agency-report="1" data-report-entity-ref="${esc(view.subject_ref || "")}" data-report-canonical-url="${esc(view.path || "")}" data-report-object-label="${esc(title || "")}"${profileTargetAttr ? ` data-report-profile-target="${profileTargetAttr}"` : ""}${activeClaimId && reportTarget ? ` data-report-claim-id="${esc(activeClaimId)}"` : ""}>${identityReport}</div>
@@ -403,6 +464,7 @@ export function renderAgencyConstellationDocument(view, options = {}) {
     ${timeTravel}
     ${renderAgencyConstellationStaticSections(sectionView)}
     <div data-civic-object-deferred data-civic-object-deferred-state="loading" role="status">Loading public relationships…</div>
+    ${petition}
     ${secondaryActions}
     ${agencyAiTools}
     ${citeRow}
@@ -415,6 +477,7 @@ export function renderAgencyConstellationDocument(view, options = {}) {
   <script type="module" src="${esc(`${assetPrefix.endsWith("/") ? assetPrefix : `${assetPrefix}/`}report_issue.mjs`)}"></script>
   <script type="module" src="${esc(`${assetPrefix.endsWith("/") ? assetPrefix : `${assetPrefix}/`}community_board_budget_requests_boot.mjs`)}"></script>
   <script>${agencyConstellationSectionScripts(sectionView)}</script>
+  ${AGENCY_FOLD_SCRIPT}
 </body>
 </html>`);
 }

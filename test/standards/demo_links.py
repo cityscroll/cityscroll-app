@@ -70,7 +70,7 @@ def validate_entry(entry: object, index: int) -> None:
     )
     url = entry["url"]
     is_hash_route = isinstance(url, str) and url.startswith("#")
-    is_document_route = isinstance(url, str) and bool(re.fullmatch(r"[a-z0-9][^\s:#]*", url))
+    is_document_route = isinstance(url, str) and bool(re.fullmatch(r"[a-z0-9][^\s:#]*(?:#[A-Za-z0-9_-]+)?", url))
     require(is_hash_route or is_document_route, f"{path}.url must be a local hash or document route")
     description = entry["description"]
     require(isinstance(description, str) and 12 <= len(description) <= 160, f"{path}.description length is invalid")
