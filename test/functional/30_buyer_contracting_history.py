@@ -463,6 +463,10 @@ def render_pursuit_fixtures():
 
 
 def run_pursuit_from_opportunity(page):
+    parks_bid = cohort("parks_construction_bid")
+    parks_band = cohort("parks_construction_bid_1m_10m")
+    bid_count = str(parks_bid["contract_count"])
+    band_count = str(parks_band["contract_count"])
     fixtures = render_pursuit_fixtures()
     html = (fixtures / "parks-20260608045.html").read_text()
     page.set_content(html, wait_until="domcontentloaded")
@@ -477,8 +481,8 @@ def run_pursuit_from_opportunity(page):
     wait_for_history(page)
     scope = page.locator("#buyer-history-scope").inner_text()
     metrics = " | ".join(page.locator("#buyer-history-metrics .buyer-history-metric").all_inner_texts())
-    assert "40" in scope, scope
-    assert "5" in metrics, metrics
+    assert bid_count in scope, scope
+    assert str(parks_bid["after_start_count"]) in metrics, metrics
     assert page.locator("#analytics-industry").input_value() == "Construction Services"
     assert page.locator("#analytics-award-method").input_value() == "COMPETITIVE SEALED BIDDING"
     page.locator("#buyer-history-actions a").first.click()
@@ -488,20 +492,20 @@ def run_pursuit_from_opportunity(page):
         timeout=60000,
     )
     wait_for_history(page)
-    wait_for_cases(page, 40)
-    step("opportunity Parks", "5 of 40 from notice 20260608045")
+    wait_for_cases(page, parks_bid["contract_count"])
+    step("opportunity Parks", f"{parks_bid['after_start_count']} of {bid_count} from notice 20260608045")
 
     page.locator("#analytics-amount-band").select_option(AMOUNT_BAND_1M)
     wait_for_function(
         page,
-        "() => (document.querySelector('#buyer-history-scope')?.textContent || '').includes('40') === false"
-        " && (document.querySelector('#buyer-history-scope')?.textContent || '').includes('31')",
+        "() => (document.querySelector('#buyer-history-scope')?.textContent || '').includes(" + json.dumps(bid_count) + ") === false"
+        " && (document.querySelector('#buyer-history-scope')?.textContent || '').includes(" + json.dumps(band_count) + ")",
         timeout=60000,
     )
-    wait_for_cases(page, 31)
+    wait_for_cases(page, parks_band["contract_count"])
     query = parse_qs(urlparse(page.url).query)
     assert query.get("ap_amount_band") == [AMOUNT_BAND_1M], page.url
-    assert "31" in page.locator("#buyer-history-scope").inner_text()
+    assert band_count in page.locator("#buyer-history-scope").inner_text()
     inspect = page.locator("#buyer-history-cases a[data-contract-id]").first
     inspect.focus()
     page.keyboard.press("Enter")
@@ -512,7 +516,7 @@ def run_pursuit_from_opportunity(page):
     )
     wait_for_history(page)
     assert page.locator("#buyer-history-inspect").is_visible()
-    assert "31" in page.locator("#buyer-history-scope").inner_text()
+    assert band_count in page.locator("#buyer-history-scope").inner_text()
     page.locator("#buyer-history-inspect .buyer-history-inspect-actions a").click()
     wait_for_function(
         page,
@@ -520,25 +524,25 @@ def run_pursuit_from_opportunity(page):
         timeout=60000,
     )
     wait_for_history(page)
-    wait_for_cases(page, 31)
+    wait_for_cases(page, parks_band["contract_count"])
     restored_query = parse_qs(urlparse(page.url).query)
     assert restored_query.get("ap_industry") == ["Construction Services"]
     assert restored_query.get("ap_award_method") == ["COMPETITIVE SEALED BIDDING"]
     assert restored_query.get("ap_amount_band") == [AMOUNT_BAND_1M]
-    step("narrow inspect", "4 of 31 restored after dismiss")
+    step("narrow inspect", f"{parks_band['after_start_count']} of {band_count} restored after dismiss")
 
     page.go_back()
     wait_for_history(page)
     page.locator("#analytics-amount-band").select_option("")
     wait_for_function(
         page,
-        "() => (document.querySelector('#buyer-history-scope')?.textContent || '').includes('40')",
+        "() => (document.querySelector('#buyer-history-scope')?.textContent || '').includes(" + json.dumps(bid_count) + ")",
         timeout=60000,
     )
-    wait_for_cases(page, 40)
+    wait_for_cases(page, parks_bid["contract_count"])
     assert "ap_amount_band" not in parse_qs(urlparse(page.url).query), page.url
     hashed = hashlib.sha256(page.locator("#buyer-history").inner_html().encode("utf-8")).hexdigest()
-    step("clear amount", "5 of 40 restored " + hashed)
+    step("clear amount", f"{parks_bid['after_start_count']} of {bid_count} restored " + hashed)
 
     dot = cohort("dot_professional_rfp")
     page.goto(
@@ -561,11 +565,11 @@ def run_pursuit_from_opportunity(page):
         wait_until="domcontentloaded", timeout=60000,
     )
     wait_for_history(page)
-    wait_for_cases(page, 31)
+    wait_for_cases(page, dhs["contract_count"])
     assert str(dhs["after_start_count"]) in " | ".join(
         page.locator("#buyer-history-metrics .buyer-history-metric").all_inner_texts()
     )
-    step("DHS explicit", "29 of 31")
+    step("DHS explicit", f"{dhs['after_start_count']} of {dhs['contract_count']}")
 
 
 def run_save_comparison(page):

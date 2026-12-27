@@ -606,6 +606,15 @@ export async function queryExactPopulation({
   };
 }
 
+function isSha256Hex(key) {
+  if (typeof key !== "string" || key.length !== 64) return false;
+  for (let index = 0; index < 64; index += 1) {
+    const code = key.charCodeAt(index);
+    if (!((code >= 48 && code <= 57) || (code >= 97 && code <= 102))) return false;
+  }
+  return true;
+}
+
 function runCheck() {
   const doc = loadExisting();
   if (!doc) {
@@ -619,7 +628,7 @@ function runCheck() {
   if (!doc.matches.length) problems.push("matches empty");
   const outcomes = doc.exact_name_outcomes || [];
   if (outcomes.length !== doc.coverage?.active_vendor_population
-    || outcomes.some(([key, outcome, observed, record]) => !/^[0-9a-f]{64}$/.test(key)
+    || outcomes.some(([key, outcome, observed, record]) => !isSha256Hex(key)
       || !TERMINAL.has(outcome) || !isoDay(observed)
       || (outcome === "one_match" ? !serveRecord(record) || outcomeKey(record.name) !== key : Boolean(record)))) {
     problems.push("name_cache");

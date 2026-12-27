@@ -28,7 +28,7 @@ import { renderMeetingOutcomesFirstPaint } from "./meeting_outcomes_static.mjs";
 import { renderMeetingDocument } from "./meeting_document.mjs";
 import { stampAgendaSegmentIds } from "./meeting_agenda_segments.mjs";
 import { renderProcurementDocument } from "./procurement_document.mjs";
-import { buildVendorDocumentView, readVendorContracts } from "./vendor_document.mjs";
+import { buildVendorDocumentView, primeVendorDosLookup, readVendorContracts } from "./vendor_document.mjs";
 import { handleVendorDirectory, vendorPageResponse } from "./vendor_capability_page.mjs";
 import { procurementCanonicalHref } from "./procurement_object_contract.mjs";
 import { vendorStem } from "./vendor_stem.mjs";
@@ -2309,7 +2309,8 @@ async function handleVendor(request, env, id) {
       .then((res) => (res?.ok ? res.json() : null))
       .catch(() => null),
   ]);
-  return vendorPageResponse(request, buildVendorDocumentView(stem, browse, { dosLookup }), env);
+  primeVendorDosLookup(dosLookup);
+  return vendorPageResponse(request, buildVendorDocumentView(stem, browse), env);
 }
 
 async function handleEntity(request, env, entity) {
