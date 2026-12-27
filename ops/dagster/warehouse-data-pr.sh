@@ -25,6 +25,9 @@ case "$stage" in
     echo "Unknown stage '$stage'. Expected acquire, verify, deliver or all." >&2
     exit 2 ;;
 esac
+# This process only. The checks run the repository's tests, and some of those
+# start this script themselves and expect a whole night.
+unset WAREHOUSE_DATA_PR_STAGE
 : "${CITYSCROLL_REPO:?source checkout is required}"
 : "${CITYSCROLL_WAREHOUSE_ROOT:?retained warehouse is required}"
 : "${GH_TOKEN:?the existing refresh automation token is required}"

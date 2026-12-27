@@ -1107,6 +1107,12 @@ function stagedNight(expected) {
       export function readRegistry() { return { rebuild_sequence: [] }; }
       if (process.env.WAREHOUSE_REFRESH_PROOF) {
         appendFileSync(process.env.FIXTURE_CALLS, "checks\\n");
+        // The real checks run this repository's tests, and some of those start
+        // the nightly script themselves, expecting a whole night.
+        if (process.env.WAREHOUSE_DATA_PR_STAGE !== undefined) {
+          console.error("the checks were started with the stage " + process.env.WAREHOUSE_DATA_PR_STAGE);
+          process.exit(1);
+        }
         const expected = readFileSync(${JSON.stringify(expectation)}, "utf8").trim();
         const { vintage } = JSON.parse(readFileSync(${JSON.stringify(pin)}, "utf8"));
         if (vintage !== expected) {
