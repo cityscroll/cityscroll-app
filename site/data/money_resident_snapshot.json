@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "delivery_tier": "resident-snapshot",
-  "generated_at": "2026-12-25T09:32:10.729Z",
+  "generated_at": "2026-12-27T15:39:34.845Z",
   "source_vintages": {
-    "default_open": "2026-12-25T09:32:10.729Z",
+    "default_open": "2026-12-27T15:39:34.845Z",
     "domain_observations": "2026-08-03T22:31:10.617Z",
     "award_warehouse": "2026-12-19T11:57:10.800Z"
   },
@@ -371,6 +371,24 @@
       }
     },
     {
+      "request_id": "20261113002",
+      "start_date": "2026-11-24T00:00:00.000",
+      "agency_name": "Housing Authority",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Goods and Services",
+      "short_title": "Bid Extension: Bid Extension and RFQ Amendment SMD_Services_IDIQ Contract for Mold Remediation at Various NYCHA Developments, Citywide",
+      "due_date": "2027-01-07T10:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Bid Extension: Bid Extension and RFQ Amendment SMD_Services_IDIQ Contract for Mold Remediation at Various NYCHA Developments, Citywide",
+      "display_title": "Bid Extension: Bid Extension and RFQ Amendment SMD_Services_IDIQ Contract for Mold Remediation at Various NYCHA Developments, Citywide",
+      "identifiers": {
+        "pin": null,
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261113002"
+      }
+    },
+    {
       "request_id": "20261116018",
       "start_date": "2026-11-23T00:00:00.000",
       "agency_name": "Transportation",
@@ -387,25 +405,6 @@
         "epin": null,
         "contract_id": null,
         "request_id": "20261116018"
-      }
-    },
-    {
-      "request_id": "20261112006",
-      "start_date": "2026-11-19T00:00:00.000",
-      "agency_name": "City University",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction/Construction Services",
-      "short_title": "Hunter College - West Building Lower Roofs Replacement",
-      "pin": "HC-CUCF-20-26",
-      "due_date": "2027-01-11T23:59:00.000",
-      "selection_method_description": "Public Bid",
-      "raw_title": "Hunter College - West Building Lower Roofs Replacement",
-      "display_title": "Hunter College - West Building Lower Roofs Replacement",
-      "identifiers": {
-        "pin": "HC-CUCF-20-26",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261112006"
       }
     },
     {

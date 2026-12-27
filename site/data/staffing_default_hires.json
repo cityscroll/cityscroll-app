@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "delivery_tier": "inline-at-build",
-  "generated_at": "2026-12-16T03:17:18.051Z",
+  "generated_at": "2026-12-27T15:40:44.930Z",
   "source": {
     "name": "City Record Online — Changes in Personnel (APPOINTED)",
     "dataset": "dg92-zbpx",
@@ -17,564 +17,564 @@
   "count": 80,
   "notices": [
     {
-      "request_id": "1005914",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007605",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "OFFICE OF THE COMPTROLLER",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FERRARA,DANIEL  ."
+      "additional_description_1": "Effective Date: 09/20/2026; Provisional Status: Yes; Title Code: 13198; Reason For Change: APPOINTED; Salary: 140000.00; Employee Name: CLEMONS,JADE A."
     },
     {
-      "request_id": "1005913",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007599",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "LAW DEPARTMENT",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DOLDEN,GINGER  ."
+      "additional_description_1": "Effective Date: 09/20/2026; Provisional Status: Yes; Title Code: 30112; Reason For Change: APPOINTED; Salary: 152077.00; Employee Name: VAKLINOV,ERIK  ."
     },
     {
-      "request_id": "1005912",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007593",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "CAMPAIGN FINANCE BOARD",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: EVERETT,DAMYA D."
+      "additional_description_1": "Effective Date: 09/20/2026; Provisional Status: Yes; Title Code: 0660A; Reason For Change: APPOINTED; Salary: 80000.00; Employee Name: MARTINEZ-CLOSE,WESLEY J."
     },
     {
-      "request_id": "1005911",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007589",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "OFFICE OF THE MAYOR",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DECLEMENTE,PRISCILL  ."
+      "additional_description_1": "Effective Date: 09/20/2026; Provisional Status: Yes; Title Code: 0527A; Reason For Change: APPOINTED; Salary: 110000.00; Employee Name: WADHWANIA,RUHEE  ."
     },
     {
-      "request_id": "1005910",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007584",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "DEPARTMENT OF CITY PLANNING",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DODENHOFF,PETER C."
+      "additional_description_1": "Effective Date: 09/20/2026; Provisional Status: Yes; Title Code: 22122; Reason For Change: APPOINTED; Salary: 75777.00; Employee Name: KNOWLTON,JACOB L."
     },
     {
-      "request_id": "1005909",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007582",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "POLICE DEPARTMENT",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FELIX,ERIC A."
+      "additional_description_1": "Effective Date: 09/27/2026; Provisional Status: Yes; Title Code: 10209; Reason For Change: APPOINTED; Salary: 17.75; Employee Name: ASAMOAH,SOLEIL  ."
     },
     {
-      "request_id": "1005908",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007581",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "LAW DEPARTMENT",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: EVERHART,SAVION  ."
+      "additional_description_1": "Effective Date: 09/20/2026; Provisional Status: Yes; Title Code: 30112; Reason For Change: APPOINTED; Salary: 122300.00; Employee Name: PAUL,MARLINE  ."
     },
     {
-      "request_id": "1005907",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007572",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "POLICE DEPARTMENT",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: EVANG,YASMINE A."
+      "additional_description_1": "Effective Date: 09/20/2026; Provisional Status: Yes; Title Code: 21744; Reason For Change: APPOINTED; Salary: 100904.00; Employee Name: CARVAJAL,ESTEBAN  ."
     },
     {
-      "request_id": "1005906",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007568",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "DEPARTMENT OF CITY PLANNING",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: EUDOXIE,SHERRILY S."
+      "additional_description_1": "Effective Date: 09/20/2026; Provisional Status: Yes; Title Code: 22122; Reason For Change: APPOINTED; Salary: 75777.00; Employee Name: SHAW,LEO J."
     },
     {
-      "request_id": "1005905",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007566",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "LAW DEPARTMENT",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DE LA ROSA,MARIA  ."
+      "additional_description_1": "Effective Date: 09/27/2026; Provisional Status: Yes; Title Code: 30112; Reason For Change: APPOINTED; Salary: 95713.00; Employee Name: GROVER,JACOB P."
     },
     {
-      "request_id": "1005904",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007557",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "LAW DEPARTMENT",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FIGUEROA,STEPHANI N."
+      "additional_description_1": "Effective Date: 09/20/2026; Provisional Status: Yes; Title Code: 30112; Reason For Change: APPOINTED; Salary: 159521.00; Employee Name: THEANO,CASSANDR  ."
     },
     {
-      "request_id": "1005903",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007547",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "OFFICE OF THE MAYOR",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FERRARO,SUSAN M."
+      "additional_description_1": "Effective Date: 09/27/2026; Provisional Status: Yes; Title Code: 06393; Reason For Change: APPOINTED; Salary: 64500.00; Employee Name: CRUZ,ERIC A."
     },
     {
-      "request_id": "1005902",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007532",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "LAW DEPARTMENT",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DILIP,MD  ."
+      "additional_description_1": "Effective Date: 09/20/2026; Provisional Status: Yes; Title Code: 40482; Reason For Change: APPOINTED; Salary: 27.68; Employee Name: TEERTHO,AHBABUR R."
     },
     {
-      "request_id": "1005901",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007527",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "POLICE DEPARTMENT",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DIPETTO,LISA  ."
+      "additional_description_1": "Effective Date: 09/27/2026; Provisional Status: Yes; Title Code: 90644; Reason For Change: APPOINTED; Salary: 39970.00; Employee Name: CAESAR,SHERRILL N."
     },
     {
-      "request_id": "1005900",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007524",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "OFFICE OF THE MAYOR",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: EMERT,ANITA K."
+      "additional_description_1": "Effective Date: 09/20/2026; Provisional Status: Yes; Title Code: 06405; Reason For Change: APPOINTED; Salary: 17.50; Employee Name: FARLEY,ROSE S."
     },
     {
-      "request_id": "1005899",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007519",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "OFFICE OF THE MAYOR",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DEL VALLE SR,CLAUDIO A."
+      "additional_description_1": "Effective Date: 09/27/2026; Provisional Status: Yes; Title Code: 0668A; Reason For Change: APPOINTED; Salary: 140000.00; Employee Name: WAHEDI,NERGIS Z."
     },
     {
-      "request_id": "1005898",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007517",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "PRESIDENT BOROUGH OF MANHATTAN",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FINAN,MELINDA J."
+      "additional_description_1": "Effective Date: 09/27/2026; Provisional Status: Yes; Title Code: 56057; Reason For Change: APPOINTED; Salary: 63000.00; Employee Name: MILLER,OLIVIA G."
     },
     {
-      "request_id": "1005897",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007514",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "CAMPAIGN FINANCE BOARD",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DEL RIO,MABEL A."
+      "additional_description_1": "Effective Date: 09/20/2026; Provisional Status: Yes; Title Code: 06793; Reason For Change: APPOINTED; Salary: 125000.00; Employee Name: GOLSTON-FLEMING,JEKERA Q."
     },
     {
-      "request_id": "1005896",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007511",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "DEPARTMENT OF INVESTIGATION",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FELIZ,LORENA  ."
+      "additional_description_1": "Effective Date: 09/27/2026; Provisional Status: Yes; Title Code: 3011A; Reason For Change: APPOINTED; Salary: 120000.00; Employee Name: SIDDIQUI,FAWZIYAH  ."
     },
     {
-      "request_id": "1005895",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007508",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "LAW DEPARTMENT",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FALCHOOK,JASON L."
+      "additional_description_1": "Effective Date: 09/20/2026; Provisional Status: Yes; Title Code: 40482; Reason For Change: APPOINTED; Salary: 27.68; Employee Name: XU,WEI  ."
     },
     {
-      "request_id": "1005894",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007496",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "OFFICE OF THE MAYOR",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: EAGEN,KATHLEEN M."
+      "additional_description_1": "Effective Date: 09/20/2026; Provisional Status: Yes; Title Code: 0527A; Reason For Change: APPOINTED; Salary: 110000.00; Employee Name: COHN,LIBBIE D."
     },
     {
-      "request_id": "1005893",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007492",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "LAW DEPARTMENT",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DEAN,ASHENA K."
+      "additional_description_1": "Effective Date: 09/20/2026; Provisional Status: Yes; Title Code: 30112; Reason For Change: APPOINTED; Salary: 188235.00; Employee Name: WIRENIUS,JOHN F."
     },
     {
-      "request_id": "1005892",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007491",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "OFFICE OF MANAGEMENT & BUDGET",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FAWZI,ASHRAF  ."
+      "additional_description_1": "Effective Date: 07/19/2026; Provisional Status: Yes; Title Code: 12626; Reason For Change: APPOINTED; Salary: 71894.00; Employee Name: WOOLEDGE,ALEXANDE M."
     },
     {
-      "request_id": "1005891",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007489",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "CAMPAIGN FINANCE BOARD",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DEGENESTE,JUSTINA  ."
+      "additional_description_1": "Effective Date: 09/20/2026; Provisional Status: Yes; Title Code: 0660A; Reason For Change: APPOINTED; Salary: 90000.00; Employee Name: FRIEDMAN,ARIANNA  ."
     },
     {
-      "request_id": "1005890",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007484",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "POLICE DEPARTMENT",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FERNANDEZ,LUIS E."
+      "additional_description_1": "Effective Date: 09/20/2026; Provisional Status: Yes; Title Code: 12626; Reason For Change: APPOINTED; Salary: 83484.00; Employee Name: DAWSON,JESSICA L."
     },
     {
-      "request_id": "1005889",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007480",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "LAW DEPARTMENT",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FERGUSON,CLAUDIA  ."
+      "additional_description_1": "Effective Date: 09/27/2026; Provisional Status: Yes; Title Code: 30112; Reason For Change: APPOINTED; Salary: 129744.00; Employee Name: PAOLICELLI,BRIANNA  ."
     },
     {
-      "request_id": "1005888",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007471",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "POLICE DEPARTMENT",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FALCONI,MARIA J."
+      "additional_description_1": "Effective Date: 09/20/2026; Provisional Status: Yes; Title Code: 92510; Reason For Change: APPOINTED; Salary: 346.56; Employee Name: AVERY,NICHOLAS P."
     },
     {
-      "request_id": "1005887",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007457",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "LAW DEPARTMENT",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FORD-WILLIAMS,SYLVIA A."
+      "additional_description_1": "Effective Date: 09/20/2026; Provisional Status: Yes; Title Code: 40482; Reason For Change: APPOINTED; Salary: 27.68; Employee Name: GUICHET JR,JOSEPH  ."
     },
     {
-      "request_id": "1005886",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007455",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "LAW DEPARTMENT",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FELDER,SEAN G."
+      "additional_description_1": "Effective Date: 09/20/2026; Provisional Status: Yes; Title Code: 40482; Reason For Change: APPOINTED; Salary: 26.33; Employee Name: STEWART,JOI S."
     },
     {
-      "request_id": "1005885",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007454",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "LAW DEPARTMENT",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FEMIA,PATRICK T."
+      "additional_description_1": "Effective Date: 09/20/2026; Provisional Status: Yes; Title Code: 30112; Reason For Change: APPOINTED; Salary: 129744.00; Employee Name: DENNIS-NGUYEN,ELIZABET N."
     },
     {
-      "request_id": "1005884",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007449",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "POLICE DEPARTMENT",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ELEMINO,EMELITA D."
+      "additional_description_1": "Effective Date: 09/27/2026; Provisional Status: Yes; Title Code: 31175; Reason For Change: APPOINTED; Salary: 63667.00; Employee Name: DALO,CRYSTAL L."
     },
     {
-      "request_id": "1005883",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007448",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "DEPARTMENT OF CITY PLANNING",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ESTRELLA,DARIEL  ."
+      "additional_description_1": "Effective Date: 09/27/2026; Provisional Status: Yes; Title Code: 95710; Reason For Change: APPOINTED; Salary: 125000.00; Employee Name: NOH,EMILEE  ."
     },
     {
-      "request_id": "1005882",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007447",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "POLICE DEPARTMENT",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DUARTE,JOSIE E."
+      "additional_description_1": "Effective Date: 09/20/2026; Provisional Status: Yes; Title Code: 82800; Reason For Change: APPOINTED; Salary: 223299.00; Employee Name: BUCKNAM,ROBERT W."
     },
     {
-      "request_id": "1005881",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007443",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "CAMPAIGN FINANCE BOARD",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DEFOE,LYNDON  ."
+      "additional_description_1": "Effective Date: 09/20/2026; Provisional Status: Yes; Title Code: 0660A; Reason For Change: APPOINTED; Salary: 89000.00; Employee Name: OLANDER,JACOB F."
     },
     {
-      "request_id": "1005880",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007440",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "LAW DEPARTMENT",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: EBRAHIMI,THOMAS  ."
+      "additional_description_1": "Effective Date: 09/20/2026; Provisional Status: Yes; Title Code: 40482; Reason For Change: APPOINTED; Salary: 27.68; Employee Name: TURNER,CELEADON M."
     },
     {
-      "request_id": "1005879",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007436",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "LAW DEPARTMENT",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FLETCHER,CHERIE  ."
+      "additional_description_1": "Effective Date: 09/20/2026; Provisional Status: Yes; Title Code: 30112; Reason For Change: APPOINTED; Salary: 137188.00; Employee Name: MCDUFFIE,TIFFANY D."
     },
     {
-      "request_id": "1005878",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007434",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FOSTER,TARA E."
+      "additional_description_1": "Effective Date: 09/27/2026; Provisional Status: Yes; Title Code: 94232; Reason For Change: APPOINTED; Salary: 27.70; Employee Name: POLITO,JASON E."
     },
     {
-      "request_id": "1005877",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007413",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "DEPARTMENT OF INVESTIGATION",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DON VALLES III,ANDREW  ."
+      "additional_description_1": "Effective Date: 09/20/2026; Provisional Status: Yes; Title Code: 31143; Reason For Change: APPOINTED; Salary: 80494.00; Employee Name: NAUTH,KAVITA R."
     },
     {
-      "request_id": "1005876",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007412",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "DEPARTMENT OF CITY PLANNING",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DEMULDER,JESSICA  ."
+      "additional_description_1": "Effective Date: 09/20/2026; Provisional Status: Yes; Title Code: 22122; Reason For Change: APPOINTED; Salary: 87144.00; Employee Name: WASIM,SARA  ."
     },
     {
-      "request_id": "1005875",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007408",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "TEACHERS RETIREMENT SYSTEM",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FERREIRA,PATRICIA  ."
+      "additional_description_1": "Effective Date: 09/27/2026; Provisional Status: Yes; Title Code: 95711; Reason For Change: APPOINTED; Salary: 170000.00; Employee Name: AKELLA,CHAKRAVA  ."
     },
     {
-      "request_id": "1005874",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007405",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "LAW DEPARTMENT",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FILOSA,ANITA  ."
+      "additional_description_1": "Effective Date: 09/27/2026; Provisional Status: Yes; Title Code: 30112; Reason For Change: APPOINTED; Salary: 95713.00; Employee Name: JOHNSON,GWENDOLY M."
     },
     {
-      "request_id": "1005873",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007399",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "LAW DEPARTMENT",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DRAVES,ANYA  ."
+      "additional_description_1": "Effective Date: 09/20/2026; Provisional Status: Yes; Title Code: 40482; Reason For Change: APPOINTED; Salary: 27.68; Employee Name: MOJICA,JONATHAN E."
     },
     {
-      "request_id": "1005872",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007397",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "OFFICE OF MANAGEMENT & BUDGET",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FIGUEROA,MARIAH E."
+      "additional_description_1": "Effective Date: 09/27/2026; Provisional Status: Yes; Title Code: 06088; Reason For Change: APPOINTED; Salary: 86995.00; Employee Name: GARNETT,ISAIAH A."
     },
     {
-      "request_id": "1005870",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007378",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "POLICE DEPARTMENT",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ESPOSITO,MARGHERI  ."
+      "additional_description_1": "Effective Date: 09/20/2026; Provisional Status: Yes; Title Code: 06942; Reason For Change: APPOINTED; Salary: 235000.00; Employee Name: BUONASERA,BRADFORD D."
     },
     {
-      "request_id": "1005869",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007374",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "LAW DEPARTMENT",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ERDOS,KATIE  ."
+      "additional_description_1": "Effective Date: 09/20/2026; Provisional Status: Yes; Title Code: 56058; Reason For Change: APPOINTED; Salary: 62868.00; Employee Name: BIRCH,MIATTA I."
     },
     {
-      "request_id": "1005868",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007372",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "POLICE DEPARTMENT",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ESTRELLA,ALEXIS  ."
+      "additional_description_1": "Effective Date: 09/27/2026; Provisional Status: Yes; Title Code: 31121; Reason For Change: APPOINTED; Salary: 32.49; Employee Name: AYALA II II,DOMINGO  ."
     },
     {
-      "request_id": "1005867",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007371",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "LAW DEPARTMENT",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FISHER,PATRICE  ."
+      "additional_description_1": "Effective Date: 09/13/2026; Provisional Status: Yes; Title Code: 30112; Reason For Change: APPOINTED; Salary: 87737.00; Employee Name: CAMBRIDGE,TREVIS N."
     },
     {
-      "request_id": "1005866",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007361",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "OFFICE OF THE MAYOR",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FAGUNDO,ELIZABET  ."
+      "additional_description_1": "Effective Date: 09/20/2026; Provisional Status: Yes; Title Code: 13421; Reason For Change: APPOINTED; Salary: 220000.00; Employee Name: PERLSTEIN,TONY A."
     },
     {
-      "request_id": "1005865",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007360",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "LAW DEPARTMENT",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FIERA,ROSA  ."
+      "additional_description_1": "Effective Date: 09/20/2026; Provisional Status: Yes; Title Code: 30112; Reason For Change: APPOINTED; Salary: 166966.00; Employee Name: MAXSON,MEGAN K."
     },
     {
-      "request_id": "1005864",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007358",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "LAW DEPARTMENT",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ELENTARI,CHOLE  ."
+      "additional_description_1": "Effective Date: 09/20/2026; Provisional Status: Yes; Title Code: 40482; Reason For Change: APPOINTED; Salary: 27.68; Employee Name: MARK,CHERRYL L."
     },
     {
-      "request_id": "1005863",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007355",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "LAW DEPARTMENT",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ENYINNA,CHINEDUM  ."
+      "additional_description_1": "Effective Date: 09/20/2026; Provisional Status: Yes; Title Code: 30112; Reason For Change: APPOINTED; Salary: 106348.00; Employee Name: ROBERTS,ALISON C."
     },
     {
-      "request_id": "1005862",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007354",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "OFFICE OF THE COMPTROLLER",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ESQUITIN,ROBERT  ."
+      "additional_description_1": "Effective Date: 09/27/2026; Provisional Status: Yes; Title Code: 30087; Reason For Change: APPOINTED; Salary: 95000.00; Employee Name: ANWAR,SARAH A."
     },
     {
-      "request_id": "1005860",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007349",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "LAW DEPARTMENT",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: EMPTAGE,ALYSSA B."
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 30726; Reason For Change: APPOINTED; Salary: 55437.00; Employee Name: DIOMEDE,MICHAEL P."
     },
     {
-      "request_id": "1005859",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007336",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "POLICE DEPARTMENT",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ENTRADES,KEVIN  ."
+      "additional_description_1": "Effective Date: 09/27/2026; Provisional Status: Yes; Title Code: 56056; Reason For Change: APPOINTED; Salary: 39970.00; Employee Name: CAI,SHERRY  ."
     },
     {
-      "request_id": "1005858",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007333",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "LAW DEPARTMENT",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DOMOND,JEFFREY  ."
+      "additional_description_1": "Effective Date: 09/20/2026; Provisional Status: Yes; Title Code: 30112; Reason For Change: APPOINTED; Salary: 188235.00; Employee Name: HEATH,HELENA M."
     },
     {
-      "request_id": "1005857",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007328",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "OFFICE OF THE COMPTROLLER",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DONALDSON,MAURICE N."
+      "additional_description_1": "Effective Date: 09/27/2026; Provisional Status: Yes; Title Code: 41030; Reason For Change: APPOINTED; Salary: 256000.00; Employee Name: BOODANIAN,BEDROS L."
     },
     {
-      "request_id": "1005856",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007325",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "OFFICE OF THE MAYOR",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FOLKS,JAYDEN  ."
+      "additional_description_1": "Effective Date: 09/20/2026; Provisional Status: Yes; Title Code: 0527A; Reason For Change: APPOINTED; Salary: 145000.00; Employee Name: AGUILAR,NICHOLAS  ."
     },
     {
-      "request_id": "1005855",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007323",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "PRESIDENT BOROUGH OF MANHATTAN",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DEVORE ROMERO,BRANDON  ."
+      "additional_description_1": "Effective Date: 09/27/2026; Provisional Status: Yes; Title Code: 56058; Reason For Change: APPOINTED; Salary: 85000.00; Employee Name: UGORJI,AMANDA A."
     },
     {
-      "request_id": "1005854",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007320",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "NYC EMPLOYEES RETIREMENT SYS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: EATON,MIA I."
+      "additional_description_1": "Effective Date: 09/27/2026; Provisional Status: Yes; Title Code: 82986; Reason For Change: APPOINTED; Salary: 125000.00; Employee Name: GRIAM,DAVID  ."
     },
     {
-      "request_id": "1005853",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007311",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "LAW DEPARTMENT",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DESUZE,SAMANTHA  ."
+      "additional_description_1": "Effective Date: 09/20/2026; Provisional Status: Yes; Title Code: 30112; Reason For Change: APPOINTED; Salary: 90395.00; Employee Name: BASSIL,JOHN M."
     },
     {
-      "request_id": "1005852",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007300",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "NYC EMPLOYEES RETIREMENT SYS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FERRIS II,THOMAS E."
+      "additional_description_1": "Effective Date: 09/27/2026; Provisional Status: Yes; Title Code: 40493; Reason For Change: APPOINTED; Salary: 58357.00; Employee Name: TAN,RACHEL  ."
     },
     {
-      "request_id": "1005849",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007298",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "POLICE DEPARTMENT",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ERICKSON,KATHRYN M."
+      "additional_description_1": "Effective Date: 09/27/2026; Provisional Status: Yes; Title Code: 90644; Reason For Change: APPOINTED; Salary: 39970.00; Employee Name: BORRERO SANCHEZ,JENNY A."
     },
     {
-      "request_id": "1005848",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007296",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "OFFICE OF MANAGEMENT & BUDGET",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DELSOLE,STACEY A."
+      "additional_description_1": "Effective Date: 09/27/2026; Provisional Status: Yes; Title Code: 06088; Reason For Change: APPOINTED; Salary: 121768.00; Employee Name: FORSTER,MICHAEL E."
     },
     {
-      "request_id": "1005847",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "request_id": "1007295",
+      "start_date": "2026-10-09T00:00:00.000",
+      "agency_name": "LAW DEPARTMENT",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DURSO CAVALIERE,CARA  ."
+      "additional_description_1": "Effective Date: 09/20/2026; Provisional Status: Yes; Title Code: 30112; Reason For Change: APPOINTED; Salary: 122300.00; Employee Name: MESSICK,PAUL J."
     },
     {
-      "request_id": "1005846",
+      "request_id": "1007618",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "BRONX DISTRICT ATTORNEY",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DAVIS,JACQYELY  ."
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 30114; Reason For Change: APPOINTED; Salary: 85000.00; Employee Name: SCHONDORF,SOPHIE R."
     },
     {
-      "request_id": "1005845",
+      "request_id": "1007617",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "DISTRICT ATTORNEY QNS COUNTY",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DEMARTINO,MICHAEL E."
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 56058; Reason For Change: APPOINTED; Salary: 80000.00; Employee Name: MCAFEE,BAILEY L."
     },
     {
-      "request_id": "1005844",
+      "request_id": "1007615",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "DISTRICT ATTORNEY QNS COUNTY",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FAISON,GISELE  ."
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 30114; Reason For Change: APPOINTED; Salary: 85000.00; Employee Name: MELENDEZ,SAMANTHA J."
     },
     {
-      "request_id": "1005843",
+      "request_id": "1007612",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "BRONX DISTRICT ATTORNEY",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FABILA,EDWARD  ."
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 30114; Reason For Change: APPOINTED; Salary: 85000.00; Employee Name: RODRIGUEZ OLIVO,HENRY D."
     },
     {
-      "request_id": "1005842",
+      "request_id": "1007604",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "DISTRICT ATTORNEY-SPECIAL NARC",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FISCHER,CLAIRE  ."
+      "additional_description_1": "Effective Date: 09/13/2026; Provisional Status: Yes; Title Code: 30114; Reason For Change: APPOINTED; Salary: 85000.00; Employee Name: DOSSOUS,NERLYNE  ."
     },
     {
-      "request_id": "1005841",
+      "request_id": "1007603",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "DISTRICT ATTORNEY QNS COUNTY",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FALIVENA,CHARLES  ."
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 30114; Reason For Change: APPOINTED; Salary: 85000.00; Employee Name: COOPER,ERIN K."
     },
     {
-      "request_id": "1005840",
+      "request_id": "1007601",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "DISTRICT ATTORNEY QNS COUNTY",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DOUGHERTY,ELIZABET A."
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 30114; Reason For Change: APPOINTED; Salary: 85000.00; Employee Name: PETRUCCELLI,GENARO  ."
     },
     {
-      "request_id": "1005839",
+      "request_id": "1007597",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "DISTRICT ATTORNEY RICHMOND COU",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: EAGAN,EYMINE  ."
+      "additional_description_1": "Effective Date: 09/13/2026; Provisional Status: Yes; Title Code: 30114; Reason For Change: APPOINTED; Salary: 85000.00; Employee Name: SAJAN,SNEHA  ."
     },
     {
-      "request_id": "1005838",
+      "request_id": "1007595",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "BRONX DISTRICT ATTORNEY",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FORSETH,ALEXANDR P."
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 30114; Reason For Change: APPOINTED; Salary: 85000.00; Employee Name: SELF,HARPER A."
     },
     {
-      "request_id": "1005837",
+      "request_id": "1007583",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "DISTRICT ATTORNEY KINGS COUNTY",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FERGUSON,JACKSON H."
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 56057; Reason For Change: APPOINTED; Salary: 53442.00; Employee Name: SMITH,TERI A."
     },
     {
-      "request_id": "1005836",
+      "request_id": "1007580",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "DISTRICT ATTORNEY RICHMOND COU",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FORBES,MICHAEL  ."
+      "additional_description_1": "Effective Date: 09/13/2026; Provisional Status: Yes; Title Code: 30114; Reason For Change: APPOINTED; Salary: 85000.00; Employee Name: PRIOLO,DENISE  ."
     },
     {
-      "request_id": "1005835",
+      "request_id": "1007577",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "DISTRICT ATTORNEY KINGS COUNTY",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DONLON,CATHERIN M."
+      "additional_description_1": "Effective Date: 09/13/2026; Provisional Status: Yes; Title Code: 30114; Reason For Change: APPOINTED; Salary: 135000.00; Employee Name: KLEINMAN,DYAN L."
     },
     {
-      "request_id": "1005834",
+      "request_id": "1007575",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "DISTRICT ATTORNEY KINGS COUNTY",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DECASPERIS,PETER  ."
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 56057; Reason For Change: APPOINTED; Salary: 53442.00; Employee Name: DUFFY,KATE M."
     },
     {
-      "request_id": "1005833",
+      "request_id": "1007564",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "DISTRICT ATTORNEY QNS COUNTY",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ENGEL,ZOE B."
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 56057; Reason For Change: APPOINTED; Salary: 55000.00; Employee Name: HOSSAIN,SHAHRIAR  ."
     },
     {
-      "request_id": "1005832",
+      "request_id": "1007563",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "DISTRICT ATTORNEY QNS COUNTY",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DAVIS,ROBERT G."
+      "additional_description_1": "Effective Date: 09/15/2026; Provisional Status: Yes; Title Code: 56057; Reason For Change: APPOINTED; Salary: 50000.00; Employee Name: HARDEN,BRIA A."
     },
     {
-      "request_id": "1005831",
+      "request_id": "1007562",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "DISTRICT ATTORNEY QNS COUNTY",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ESTRADA,JOSEPH H."
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 30114; Reason For Change: APPOINTED; Salary: 85000.00; Employee Name: FITZGERALD,KATHERIN A."
     }
   ]
 }

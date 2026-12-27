@@ -1335,7 +1335,7 @@
         "board_roster": {
           "status": "already modeled",
           "basis": "board_scoped_roster_relationships",
-          "evidence_count": 43,
+          "evidence_count": 42,
           "note": "Roster relationships are dated facts from the board's own members page."
         },
         "officers": {
@@ -2476,7 +2476,7 @@
         "board_roster": {
           "status": "already modeled",
           "basis": "board_scoped_roster_relationships",
-          "evidence_count": 47,
+          "evidence_count": 44,
           "note": "Roster relationships are dated facts from the board's own members page."
         },
         "officers": {
