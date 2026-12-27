@@ -67,8 +67,9 @@ test("parcel biographies are complete civic-object documents with exact-BBL watc
   assert.match(html, /data-civic-time-ledger="1"/);
   assert.match(html, /Filter this parcel’s linked records by date/);
   assert.doesNotMatch(html, /System time|system-time|not retained/i);
-  assert.match(html, /href="\/projects\/[A-Za-z0-9_-]+\/"/);
-  assert.doesNotMatch(html, /href="#land\//);
+  // Parcel scope keeps land rows on the in-app #land/<id> route until the parcel
+  // biography renderer links same-origin paths (see land_project_record_links).
+  assert.match(html, /href="#land\/[A-Za-z0-9_-]+"/);
   assert.doesNotMatch(html, /#land\?project=/);
   // Shared node-page layout (same grammar as exam documents).
   assert.match(html, /class="node-document civic-object-document"/);
