@@ -111,7 +111,7 @@ test("parcel biographies are complete civic-object documents with exact-BBL watc
     assert.match(html, /ui-official-source-link[^>]+zap\.planning\.nyc\.gov\/projects\//);
   }
   assert.deepEqual(detectNodePageCruft(html), []);
-  const landHeadings = html.match(/>Land-use process</g) || [];
+  const landHeadings = html.match(/<h2[^>]*>Land-use process<\/h2>/g) || [];
   if (view.sections.land?.items?.length) {
     assert.equal(landHeadings.length, 1, "Land-use process section must appear exactly once when populated");
   } else {

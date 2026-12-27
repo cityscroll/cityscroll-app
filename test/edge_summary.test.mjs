@@ -165,11 +165,12 @@ test("coverage chips show a calendar date instead of a raw timestamp", () => {
   assert.match(html, /edge-summary-freshness/);
 });
 
-test("committed parcel pages keep calendar freshness chips and a wrapping header row", () => {
+test("committed parcel pages keep calendar freshness beside the record it dates", () => {
   const html = readFileSync(new URL("../site/parcels/1000960001/index.html", import.meta.url), "utf8");
   const css = readFileSync(new URL("../site/civic-documents.css", import.meta.url), "utf8");
-  assert.match(html, /as of Dec 1, 2026/);
-  assert.doesNotMatch(html, /class="edge-summary-as-of"[^>]*>as of \d{4}-\d{2}-\d{2}T/);
+  assert.match(html, /data-as-of-for="Property disposition">Property notices as of Dec 1, 2026/);
+  assert.doesNotMatch(html, /Available: \d+ records?/);
+  assert.doesNotMatch(html, /Records not shown/);
   assert.match(css, /\.edge-summary-freshness\{[^}]*flex-wrap:wrap/);
   assert.match(css, /\.edge-summary-rail>h2\{[^}]*flex-wrap:wrap/);
 });

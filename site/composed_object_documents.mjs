@@ -22,10 +22,9 @@ import {
   parcelRef,
 } from "./parcel_scope.mjs";
 import { bblReaderLabel } from "./bbl_reader.mjs";
-import { buildParcelBiographyEdgeSummary } from "./parcel_biography_ui.mjs";
 import { parcelOpenDataSectionLabel } from "./parcel_open_data_spines.mjs";
 import { asOfFilterCanNarrow, buildLedgerSummary, projectAgencyConstellationAsOf, renderCivicTimeLedgerPanel } from "./civic_time_ledger.mjs";
-import { ENTITY_PIVOT_SCHEMA, renderEdgeSummaryRail } from "./edge_summary.mjs";
+import { ENTITY_PIVOT_SCHEMA } from "./edge_summary.mjs";
 import { readerLabel } from "./reader_surface_labels.mjs";
 import { humanDateText } from "./human_date.mjs";
 import { citeAsOfHref, renderCiteOrReproduce } from "./cite_or_reproduce.mjs";
@@ -325,6 +324,112 @@ function parcelItemDetails(item, kind) {
   return parts.filter(Boolean).join(" · ");
 }
 
+/** Reader nouns for one held record kind. The count is never shown as zero. */
+const PARCEL_RECORD_NOUNS = Object.freeze({
+  property: Object.freeze(["property notice", "property notices"]),
+  land: Object.freeze(["land-use application", "land-use applications"]),
+  tax_lien: Object.freeze(["tax-lien listing", "tax-lien listings"]),
+  ll48: Object.freeze(["suitability record", "suitability records"]),
+  cofo: Object.freeze(["certificate of occupancy", "certificates of occupancy"]),
+  pluto: Object.freeze(["tax lot record", "tax lot records"]),
+  dob_permits: Object.freeze(["building permit", "building permits"]),
+  dob_violations: Object.freeze(["buildings violation", "buildings violations"]),
+  hpd: Object.freeze(["housing record", "housing records"]),
+  acris: Object.freeze(["recorded deed", "recorded deeds"]),
+  bsa: Object.freeze(["appeals application", "appeals applications"]),
+});
+
+const PARCEL_AS_OF_SUBJECT = Object.freeze({
+  property: "Property notices",
+  land: "Land-use applications",
+  tax_lien: "Tax-lien list",
+  ll48: "Suitability list",
+  cofo: "Certificates of occupancy",
+  pluto: "Tax lot records",
+  dob_permits: "Building permits",
+  dob_violations: "Buildings violations",
+  hpd: "Housing records",
+  acris: "Recorded deeds",
+  bsa: "Appeals applications",
+});
+
+const PARCEL_LONG_SECTION = 1;
+const PARCEL_UNPUBLISHED = "The city has not published this for this lot";
+
+function parcelRecordNoun(kind, count) {
+  const pair = PARCEL_RECORD_NOUNS[kind];
+  if (pair) return count === 1 ? pair[0] : pair[1];
+  const label = (parcelSectionLabel(kind) || "record").toLowerCase();
+  return count === 1 ? label : `${label}s`;
+}
+
+function parcelAsOfLine(kind, vintage) {
+  const day = humanDateText(clean(vintage).slice(0, 10));
+  if (!day) return "";
+  const subject = PARCEL_AS_OF_SUBJECT[kind] || parcelSectionLabel(kind) || "These records";
+  return `${subject} as of ${day}`;
+}
+
+/** Say what an item date is, in reader words, beside the worded day. */
+function parcelItemDateLine(item) {
+  const day = humanDateText(clean(item?.date));
+  if (!day) return "";
+  const basis = clean(item?.date_basis).toLowerCase();
+  const what = basis.includes("issue")
+    ? "Issued"
+    : basis.includes("completed")
+      ? "Completed"
+      : basis.includes("event") || basis.includes("hearing") || basis.includes("start")
+        ? "Hearing date"
+        : basis.includes("observation") || basis.includes("vintage") || basis.includes("recorded")
+          ? "Recorded"
+          : "Dated";
+  return `${what} ${day}`;
+}
+
+export function parcelStreetAddress(view) {
+  const addresses = Array.isArray(view?.governance?.addresses) ? view.governance.addresses : [];
+  return addresses.map((value) => clean(value)).find(Boolean) || "";
+}
+
+export function parcelPageHeading(view) {
+  const place = bblReaderLabel(view?.bbl) || `Parcel ${view?.bbl || ""}`;
+  const street = parcelStreetAddress(view);
+  return street ? { title: street, placeLine: place } : { title: place, placeLine: "" };
+}
+
+function parcelSectionBody(view, kind, section) {
+  const label = parcelSectionLabel(kind);
+  const list = `<h2>${esc(label)}</h2><ul class="node-record-list">${section.items.map((item) => parcelRecordItem(item, view, kind)).join("")}</ul>${parcelSectionProvenanceMarkup(section)}`;
+  return list;
+}
+
+function parcelRecordSummary(view) {
+  const rows = orderedParcelSections(view.sections || {}).flatMap(([kind, section]) => {
+    const label = parcelSectionLabel(kind);
+    if (!label || section?.status === "not_joined") return [];
+    const count = (section.items || []).length;
+    const asOf = parcelAsOfLine(kind, section.coverage?.vintage);
+    const asOfHtml = asOf
+      ? `<span class="parcel-record-as-of" data-as-of-for="${esc(label)}">${esc(asOf)}</span>`
+      : "";
+    if (!count) {
+      const why = section.status === "unavailable"
+        ? "This lot could not be checked in the city's published records."
+        : PARCEL_UNPUBLISHED;
+      return [`<li class="parcel-record-kind" data-parcel-kind="${esc(kind)}" data-parcel-held="0"><span class="parcel-record-kind-name">${esc(label)}</span> <span class="parcel-record-kind-count">${esc(why)}</span> ${asOfHtml}</li>`];
+    }
+    const held = `${count.toLocaleString("en-US")} ${parcelRecordNoun(kind, count)}`;
+    const folded = count >= PARCEL_LONG_SECTION;
+    const open = folded ? "" : " open";
+    // The disclosure itself stays a short action. The kind, count, and date sit beside it
+    // so they stay visible while the list is closed and stay under the four-word control ceiling.
+    return [`<li class="parcel-record-kind" data-parcel-kind="${esc(kind)}" data-parcel-held="1"><span class="parcel-record-kind-name">${esc(label)}</span> <span class="parcel-record-kind-count">${esc(held)}</span> ${asOfHtml}<details class="parcel-section-fold" id="parcel-biography-${esc(kind)}" data-parcel-biography-domain="${esc(kind)}" data-parcel-section-folded="${folded ? "1" : "0"}"${open}><summary>Show records</summary>${parcelSectionBody(view, kind, section)}</details></li>`];
+  });
+  if (!rows.length) return "";
+  return `<section class="parcel-record-summary node-section node-card" data-export-class="object_members" aria-labelledby="parcel-record-summary-heading"><h2 id="parcel-record-summary-heading">What is published for this lot</h2><ul class="parcel-record-summary-list">${rows.join("")}</ul></section>`;
+}
+
 function parcelRecordItem(item, view, kind = "") {
   const label = readerLabel(clean(item.label || item.id), "Record");
   const href = canonicalParcelItemHref(item, view, kind);
@@ -358,8 +463,7 @@ function parcelRecordItem(item, view, kind = "") {
     })}`
     : "";
   const detail = parcelItemDetails(item, kind);
-  const date = humanDateText(clean(item.date));
-  const meta = [detail, date].filter(Boolean).join(" · ");
+  const meta = [detail, parcelItemDateLine(item)].filter(Boolean).join(" · ");
   return `<li class="node-record">
     <div class="node-record-main">${main}${provenance}</div>
     ${meta ? `<span class="muted node-muted">${esc(meta)}</span>` : ""}
@@ -371,7 +475,11 @@ function parcelGovernanceMarkup(view) {
   if (!gov || typeof gov !== "object") return "";
   const rows = [];
   if (gov.addresses?.length) {
-    rows.push(`<li class="node-record"><div class="node-record-main"><strong>Observed address:</strong> ${esc(gov.addresses.slice(0, 3).join("; "))}</div></li>`);
+    const titled = parcelStreetAddress(view);
+    const rest = gov.addresses.map((value) => clean(value)).filter((value) => value && value !== titled);
+    if (rest.length) {
+      rows.push(`<li class="node-record"><div class="node-record-main"><strong>Also listed at:</strong> ${esc(rest.slice(0, 3).join("; "))}</div></li>`);
+    }
   }
   if (gov.borough?.href) {
     const boroughLink = constellationLink({
@@ -490,17 +598,12 @@ function parcelMembersMarkup(view) {
         exportClass: "object_members",
         extraClass: "node-card civic-object-section",
         attrs: { "data-parcel-biography-domain": kind, "data-parcel-section-unavailable": "1", id: `parcel-biography-${kind}` },
-        body: `<p class="muted node-muted">This source is unavailable for this parcel.</p>`,
+        body: `<p>This lot could not be checked in the city's published records.</p>`,
       });
     }
-    if (!section.items?.length) return "";
-    return renderNodeSection({
-      heading: label,
-      exportClass: "object_members",
-      extraClass: "node-card civic-object-section",
-      attrs: { "data-parcel-biography-domain": kind, id: `parcel-biography-${kind}` },
-      body: `<ul class="node-record-list">${section.items.map((item) => parcelRecordItem(item, view, kind)).join("")}</ul>${parcelSectionProvenanceMarkup(section)}`,
-    });
+    // Held records open from the summary row above. A second card would
+    // repeat the same list and keep the page long while it is closed.
+    return "";
   }).filter(Boolean).join("");
   return `${governance}${sections}`;
 }
@@ -555,7 +658,8 @@ export function renderComposedObjectDocument(view, options = {}) {
   if (!view || !CIVIC_OBJECT_EXPORT_REGISTRY[view.kind]) throw new Error("Unknown composed object");
   const isPack = view.kind === "monitor-pack";
   const isParcel = view.kind === "parcel";
-  const title = isPack ? view.title : isParcel ? bblReaderLabel(view.bbl) || `Parcel ${view.bbl}` : `Council District ${view.council_district} weekly digest`;
+  const parcelHeading = isParcel ? parcelPageHeading(view) : null;
+  const title = isPack ? view.title : isParcel ? parcelHeading.title : `Council District ${view.council_district} weekly digest`;
   const watchHref = isPack
     ? followingUrlFromWatch(view.watches[0] || { lens: "money", filter: {} }, { frequency: "weekly" })
     : isParcel
@@ -566,18 +670,11 @@ export function renderComposedObjectDocument(view, options = {}) {
     : isPack
       ? packMembersMarkup(view)
       : digestMembersMarkup(view);
-  const edgeRail = isParcel
-    ? renderEdgeSummaryRail(buildParcelBiographyEdgeSummary(view, {
-      hrefForKind: (kind) => view.sections?.[kind]?.items?.length
-        ? `#parcel-biography-${kind}`
-        : parcelBiographyHref(view.bbl),
-    }), {
-      heading: "Connected parcel records",
-      id: "parcel-edge-summary-heading",
-      className: "parcel-edge-summary",
-    })
+  const edgeRail = isParcel ? parcelRecordSummary(view) : "";
+  const ledgerPanel = isParcel ? parcelLedgerMarkup(view, options.asOf || null) : "";
+  const ledger = ledgerPanel
+    ? `<details class="parcel-section-fold" data-parcel-as-of-fold="1"${options.asOf ? " open" : ""}><summary>View as of another date</summary>${ledgerPanel}</details>`
     : "";
-  const ledger = isParcel ? parcelLedgerMarkup(view, options.asOf || null) : "";
   const pivot = isPack
     ? ""
     : isParcel
@@ -605,7 +702,7 @@ export function renderComposedObjectDocument(view, options = {}) {
   const ledgerRuntime = isParcel ? '<script type="module" src="/civic_time_ledger_runtime.mjs"></script><script type="module" src="/cite_or_reproduce_client.mjs"></script>' : "";
   // The as-of panel renders exactly when the ledger view replaced the payload.
   const citeRow = isParcel ? parcelCiteRow(view, title, canonical, payloadView !== view) : "";
-  return gateNodePageRender(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · CityScroll</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${esc(canonical)}"><meta property="og:url" content="${esc(canonical)}">${renderCivicDocumentAssets(options.assetPrefix || "/")}</head><body><a class="skip" href="#main">Skip to content</a>${renderCivicDocumentMast({ current: mastHighlight, surfaceClass: "civic-object-mast" })}<main id="main" class="node-document civic-object-document" data-civic-object-kind="${esc(view.kind)}" data-subject-ref="${esc(view.subject_ref)}" data-node-document="1">${back}<header class="node-hero civic-object-hero" data-export-class="object_identity"><p class="node-kicker civic-object-kicker">${esc(kicker)}</p><h1>${esc(title)}</h1><p class="node-lede">${esc(lede)}</p>${pivot}</header>${edgeRail}${actionMarkup(view, watchHref)}${ledger}${members}${citeRow}</main>${renderNodeFooter({ extraClass: "civic-object-footer" })}<script id="civic-object-payload" type="application/json">${payload}</script><script defer src="/export_workflows.js"></script><script type="module" src="/composed_object_documents.mjs"></script>${ledgerRuntime}</body></html>`);
+  return gateNodePageRender(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · CityScroll</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${esc(canonical)}"><meta property="og:url" content="${esc(canonical)}">${renderCivicDocumentAssets(options.assetPrefix || "/")}</head><body><a class="skip" href="#main">Skip to content</a>${renderCivicDocumentMast({ current: mastHighlight, surfaceClass: "civic-object-mast" })}<main id="main" class="node-document civic-object-document" data-civic-object-kind="${esc(view.kind)}" data-subject-ref="${esc(view.subject_ref)}" data-node-document="1">${back}<header class="node-hero civic-object-hero" data-export-class="object_identity"><p class="node-kicker civic-object-kicker">${esc(kicker)}</p><h1>${esc(title)}</h1>${parcelHeading?.placeLine ? `<p class="node-place">${esc(parcelHeading.placeLine)}</p>` : ""}<p class="node-lede">${esc(lede)}</p>${pivot}</header>${edgeRail}${actionMarkup(view, watchHref)}${ledger}${members}${citeRow}</main>${renderNodeFooter({ extraClass: "civic-object-footer" })}<script id="civic-object-payload" type="application/json">${payload}</script><script defer src="/export_workflows.js"></script><script type="module" src="/composed_object_documents.mjs"></script>${ledgerRuntime}</body></html>`);
 }
 
 function exportRows(payload) {

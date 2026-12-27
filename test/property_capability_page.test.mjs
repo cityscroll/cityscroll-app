@@ -151,7 +151,7 @@ test("the Pages entry point serves a listed active lot while the biography is ab
   const parcel = await edgeWorker.fetch(new Request(`${ORIGIN}${parcelPath}`), { ASSETS });
   assert.equal(parcel.status, 200);
   const html = await parcel.text();
-  assert.match(html, /<h1>BBL 3030310015<\/h1>/);
+  assert.match(html, /<h1>Brooklyn — Block 3031, Lot 15 \(BBL 3030310015\)<\/h1>/);
   assert.match(html, /1 connected process · ZAP/);
   assert.doesNotMatch(html, /App shell/);
   const missing = await edgeWorker.fetch(new Request(`${ORIGIN}/parcels/3030310016/`), { ASSETS });
