@@ -2289,6 +2289,7 @@ worker/src/lib/property_disposition_timing.mjs
 worker/src/lib/property_list.mjs
 worker/src/lib/property_saved_watch.mjs
 worker/src/lib/provider_quota.mjs
+worker/src/lib/public_document_cache.mjs
 worker/src/lib/public_search_usage.mjs
 worker/src/lib/published_agency_entity.mjs
 worker/src/lib/recipient_suppression.mjs
