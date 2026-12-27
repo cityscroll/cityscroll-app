@@ -10581,7 +10581,7 @@
       },
       "evidence_digest": "f9ec55881856c90ec8fcbecef9bf0fc757d3e613d7db95733ed407ee37d5ed7a",
       "expires_at": "2027-06-30",
-      "code_digest": "b306b49391fa983850aade534d45de3091a2f51967b56f526286cdd974dc0805"
+      "code_digest": "19e4fbe4c0fe05b74e64a7e2b3bb4cc64a569db0960e70ae81904c7349964406"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -10628,7 +10628,7 @@
       },
       "expires_at": "2027-12-31",
       "evidence_digest": "0d3bc63db42b73fc01cc4896a04a40ad6eabba22fc68ee42b79f55f8ab3179de",
-      "code_digest": "7438420ebb7e41b88496b565993abc7185120daceb1ba6859e8eccf0e466b57e"
+      "code_digest": "999213af57177389b04c7eda353d5dcbc68f120672eddb718b5ba81bb0246d51"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -10936,7 +10936,7 @@
       },
       "evidence_digest": "f2328ad67f214668226ceb60099cd4b13ca324a133b71a3cdbf62b0479239f08",
       "expires_at": "2027-06-30",
-      "code_digest": "7d042aa768e54af75d59bc309de7bf633900f8c1beb60c1e495554ddd9def544"
+      "code_digest": "b6fbe3bced4d509340a9b695bfa8727b608f818d88c07677485a18e1c5cdca38"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",

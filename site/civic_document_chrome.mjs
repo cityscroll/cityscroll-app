@@ -315,7 +315,10 @@ export const NODE_PAGE_ABSENCE_PHRASES = Object.freeze([
 
 /** Detect reader-facing absence / internal-id cruft in rendered node HTML. */
 export function detectNodePageCruft(html) {
-  const text = String(html || "").toLowerCase();
+  // This one sentence is the parcel page's reader explanation of a checked
+  // kind with no city record. The shorter "not published" token still flags
+  // every other absence line.
+  const text = String(html || "").toLowerCase().replaceAll("the city has not published this for this lot", "");
   return NODE_PAGE_ABSENCE_PHRASES.filter((phrase) => text.includes(phrase));
 }
 

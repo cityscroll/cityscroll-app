@@ -2137,6 +2137,38 @@ select {
   font-size: 1rem;
 }
 
+.parcel-record-summary-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.parcel-record-kind {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .75rem;
+  align-items: center;
+  padding-block: .15rem;
+}
+
+.parcel-record-kind-link,
+.parcel-section-fold > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.parcel-section-fold > summary {
+  cursor: pointer;
+}
+
+.parcel-section-fold > summary:focus-visible,
+.parcel-record-kind-link:focus-visible {
+  outline: 2px solid var(--color-action);
+  outline-offset: 2px;
+}
+
 .edge-prov-dl {
   display: grid;
   gap: var(--space-2);

@@ -9,9 +9,10 @@ import {
 import { serializeCapabilityXml } from "../capabilities/semantic_view_projection.mjs";
 import { renderCapabilityPageShell } from "./capability_ui_shell.mjs";
 import { activeZapBblsByProject, PARCEL_SPINE_DATA_ROOT, PARCEL_SPINE_MANIFEST_SCHEMA } from "./parcel_open_data_spines.mjs";
+import { bblReaderLabel } from "./bbl_reader.mjs";
 import { BBL_BOROUGH_BY_DIGIT, EXACT_BBL_METHOD } from "./parcel_scope.mjs";
 
-const BOROUGHS = Object.values(BBL_BOROUGH_BY_DIGIT).sort();
+const BOROUGHS = ["Bronx", "Brooklyn", "Manhattan", "Queens", "Staten Island"];
 const BBL = /^[1-5]\d{9}$/;
 const NOTICE_ID = /^[A-Za-z0-9_-]{1,80}$/;
 const TITLE = "Property & parcels";
@@ -298,11 +299,15 @@ export function renderPropertyCapabilityXml(result, { state }) {
 
 /** A directory-listed lot can still open while its fuller biography is absent. */
 export function renderPropertyParcelSummary(row) {
+  const place = bblReaderLabel(row.id);
+  const heldAddress = row.label && !/^BBL\b/i.test(row.label);
+  const title = heldAddress ? row.label : (place || row.label);
+  const beneath = heldAddress && place ? `<p class="cap-subtitle">${esc(place)}</p>` : "";
   return renderCapabilityPageShell({
     route: row.href,
-    title: row.label,
+    title,
     fallbackBackHref: PROPERTY_BROWSE_ROUTE,
     fallbackBackLabel: "Browse property",
-    bodyHtml: `<header class="cap-header"><h1>${esc(row.label)}</h1></header>${parcelEvidence(row)}<p>The full parcel biography is unavailable. These connections come from published records that share this BBL.</p>`,
+    bodyHtml: `<header class="cap-header"><h1>${esc(title)}</h1>${beneath}</header>${parcelEvidence(row)}<p>The full parcel biography is unavailable. These connections come from published records that share this BBL.</p>`,
   });
 }
