@@ -953,3 +953,59 @@ test("a budget spent before any target answered says so instead of inventing a c
   assert.deepEqual(result.failures.length, 1);
   assert.match(result.failures[0], /no target had answered before it ran out/);
 });
+
+test("default deploy smoke probes that /data/releases/procurement/head.json returns 404 on the public apex", async () => {
+  const target = DEFAULT_TARGETS.find((t) => t.id === "cityscroll-apex-procurement-group-closed");
+  assert.ok(target, "DEFAULT_TARGETS must include the apex procurement group 404 probe");
+  assert.equal(target.url, "https://cityscroll.org/data/releases/procurement/head.json");
+  assert.equal(target.expectedStatus, 404);
+
+  const closedFetch = createFixtureFetch([
+    { status: 404, body: '{"error":"group_reads_disabled"}' },
+  ]);
+  const closed = await probeUrl(target.url, {
+    fetchImpl: closedFetch,
+    cacheBust: false,
+    expectedStatus: target.expectedStatus,
+    marker: target.marker,
+  });
+  assert.equal(closed.classification.ok, true);
+
+  const exposedFetch = createFixtureFetch([
+    { status: 200, body: '{"group_id":"20261227T172853Z-f7a68ef26dbf"}' },
+  ]);
+  const exposed = await probeUrl(target.url, {
+    fetchImpl: exposedFetch,
+    cacheBust: false,
+    expectedStatus: target.expectedStatus,
+    marker: target.marker,
+  });
+  assert.equal(exposed.classification.ok, false);
+  assert.match(exposed.classification.reason, /final status 200, expected 404/);
+
+  const wrong404Fetch = createFixtureFetch([
+    { status: 404, body: "Not Found" },
+  ]);
+  const wrong404 = await probeUrl(target.url, {
+    fetchImpl: wrong404Fetch,
+    cacheBust: false,
+    expectedStatus: target.expectedStatus,
+    marker: target.marker,
+  });
+  assert.equal(wrong404.classification.ok, false);
+  assert.match(wrong404.classification.reason, /missing expected marker/i);
+
+  // The deploy loop forwards only the target marker. The 404 expectation is
+  // resolved inside probeUrl so the retry loop itself stays unchanged.
+  const throughSmoke = await runSmoke({
+    targets: [target],
+    fetchImpl: createFixtureFetch([
+      { status: 404, body: '{"error":"group_reads_disabled"}' },
+    ]),
+    timeoutMs: 1000,
+    intervalMs: 1000,
+    cacheBust: false,
+    now: () => 1_700_000_000_000,
+  });
+  assert.equal(throughSmoke.ok, true, throughSmoke.failures?.join("\n"));
+});

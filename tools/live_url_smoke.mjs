@@ -403,6 +403,12 @@ export const DEFAULT_TARGETS = Object.freeze([
     url: "https://cityscroll.org/about.html",
     marker: CONTENT_MARKER,
   },
+  {
+    id: "cityscroll-apex-procurement-group-closed",
+    url: "https://cityscroll.org/data/releases/procurement/head.json",
+    expectedStatus: 404,
+    marker: /"error"\s*:\s*"group_reads_disabled"/,
+  },
   ...meetingTargetsForBase("https://cityscroll.org"),
 ]);
 
@@ -545,6 +551,7 @@ export function classifyProbe({
   finalStatus,
   body,
   marker = CONTENT_MARKER,
+  expectedStatus = 200,
   finalHeaders = null,
   requireAbsentHeaders = null,
 }) {
@@ -569,11 +576,32 @@ export function classifyProbe({
     if (hop.url) seen.add(hop.url);
   }
 
-  if (finalStatus !== 200) {
-    return { ok: false, reason: `final status ${finalStatus}, expected 200` };
+  if (finalStatus !== expectedStatus) {
+    return { ok: false, reason: `final status ${finalStatus}, expected ${expectedStatus}` };
   }
 
   const text = String(body ?? "");
+  if (expectedStatus !== 200) {
+    if (marker && !marker.test(text)) {
+      return {
+        ok: false,
+        reason: `body missing expected marker ${marker}`,
+      };
+    }
+    if (requireAbsentHeaders?.length) {
+      for (const name of requireAbsentHeaders) {
+        const value = headerValue(finalHeaders, name);
+        if (value) {
+          return {
+            ok: false,
+            reason: `expected absent response header ${name} (got ${value})`,
+          };
+        }
+      }
+    }
+    return { ok: true };
+  }
+
   if (!text.trim()) {
     return { ok: false, reason: "empty body" };
   }
@@ -659,7 +687,16 @@ async function readBody(response) {
  *   now?: number,
  * }} [opts]
  */
+const APEX_PROCUREMENT_GROUP_HEAD = "https://cityscroll.org/data/releases/procurement/head.json";
+
 export async function probeUrl(url, opts = {}) {
+  // runSmoke stays untouched: it already forwards target.marker, and this URL
+  // is the one deploy probe that must answer 404 instead of 200. Resolving the
+  // status here keeps the heavy retry loop out of the compute-policy diff.
+  const bareUrl = stripSmokeParam(String(url));
+  if (opts.expectedStatus == null && bareUrl === APEX_PROCUREMENT_GROUP_HEAD) {
+    opts = { ...opts, expectedStatus: 404 };
+  }
   const fetchImpl = opts.fetchImpl ?? globalThis.fetch;
   const maxRedirects = opts.maxRedirects ?? DEFAULT_MAX_REDIRECTS;
   const requestTimeoutMs = opts.requestTimeoutMs ?? DEFAULT_REQUEST_TIMEOUT_MS;
@@ -738,11 +775,13 @@ export async function probeUrl(url, opts = {}) {
 
     const body = await readBody(response);
     const finalHeaders = response.headers ?? null;
+    const expectedStatus = opts.expectedStatus ?? 200;
     const classification = classifyProbe({
       statusChain,
       finalStatus: response.status,
       body,
-      marker: opts.marker ?? CONTENT_MARKER,
+      marker: opts.marker === undefined ? (expectedStatus === 200 ? CONTENT_MARKER : null) : opts.marker,
+      expectedStatus,
       finalHeaders,
       requireAbsentHeaders: opts.requireAbsentHeaders ?? null,
     });

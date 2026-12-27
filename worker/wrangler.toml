@@ -244,6 +244,11 @@ DOCUMENT_CORPUS_BULK_DOWNLOADS_ENABLED = "false"
 # a reader flag is turned on, and the rest of the data plane is unaffected either
 # way. Set back to "false" to answer 404 group_reads_disabled.
 DATA_PLANE_GROUP_READS = "true"
+# Fail-closed gate for /data/releases/procurement/* on public apex hosts
+# (cityscroll.org, www.cityscroll.org). Keep "false" so unauthenticated
+# requests to the public site apex return 404 while API-host release-group
+# reads remain controlled by DATA_PLANE_GROUP_READS.
+DATA_PLANE_APEX_GROUP_READS = "false"
 # The contracts API reads the shared procurement manifest from one release group
 # (in process, over the DATA_PLANE binding) instead of the static copy. Off until
 # DATA_PLANE_GROUP_READS is on and a group is active; with no eligible group the

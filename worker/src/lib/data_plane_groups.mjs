@@ -29,8 +29,10 @@
  * tampered or half-written group is a 404, not data. Staging metadata (the
  * producer run id, receipts, object keys) is not in any public payload.
  *
- * Reads are off unless `DATA_PLANE_GROUP_READS` is "true"; the rest of the data
- * plane is untouched either way.
+ * Reads are off unless `DATA_PLANE_GROUP_READS` is "true"; public apex hosts
+ * (`cityscroll.org`, `www.cityscroll.org`) additionally fail closed with 404
+ * unless `DATA_PLANE_APEX_GROUP_READS` is explicitly "true". The rest of the
+ * data plane is untouched either way.
  */
 import {
   GROUP_SCHEMA,
@@ -59,9 +61,22 @@ const PROMOTION_RECEIPT_KEY_RE = /^receipts\/procurement\/(\d{8}T\d{6}Z-[a-f0-9]
 const VIEW_CACHE_LIMIT = 4;
 const IMMUTABLE_CACHE = "public, max-age=31536000, immutable";
 const NO_STORE = { "cache-control": "no-store", "access-control-allow-origin": "*" };
+const PUBLIC_APEX_HOSTS = new Set(["cityscroll.org", "www.cityscroll.org"]);
 
 export function isGroupReadsEnabled(env) {
   return env?.DATA_PLANE_GROUP_READS === "true" && Boolean(env?.DATA_PLANE);
+}
+
+export function isPublicApexHost(request) {
+  try {
+    return PUBLIC_APEX_HOSTS.has(new URL(request.url).hostname.toLowerCase());
+  } catch {
+    return false;
+  }
+}
+
+export function isApexGroupReadsEnabled(env) {
+  return String(env?.DATA_PLANE_APEX_GROUP_READS || "").trim().toLowerCase() === "true";
 }
 
 /** True for any path in the reserved release namespace, enabled or not. */
@@ -328,6 +343,7 @@ function documentResponse(request, body, etag, cacheControl, extra = {}) {
  */
 export async function handleGroupReadRequest(request, env, servedPath, { loadChannel, loadView = defaultLoadView } = {}) {
   if (!isGroupReadsEnabled(env)) return notFound("group_reads_disabled");
+  if (isPublicApexHost(request) && !isApexGroupReadsEnabled(env)) return notFound("group_reads_disabled");
   const parsed = parseGroupReadPath(servedPath);
   if (!parsed) return notFound("unknown_release_path");
 
