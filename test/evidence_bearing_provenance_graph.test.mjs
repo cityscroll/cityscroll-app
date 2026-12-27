@@ -1,8 +1,5 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
 import {
   PROVENANCE_GRAPH_SCHEMA_VERSION,
   PROVENANCE_PUBLIC_SCHEMA_VERSION,
@@ -17,12 +14,31 @@ import {
   buildCurationVerdictReceipt,
 } from "../entity_resolution/review/curation_verdicts.mjs";
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const REVIEW_ACTIONS = JSON.parse(readFileSync(
-  join(ROOT, "entity_resolution/eval/fixtures/review_actions_v0.json"),
-  "utf8",
-));
-const HNTB = REVIEW_ACTIONS.rows.find((row) => row.pair_id === "pair-hntb-truncation");
+const HNTB = {
+  id: "act-same-001",
+  pair_id: "pair-hntb-truncation",
+  decision: "same",
+  created_at: "2026-08-01T12:00:00.000Z",
+  method: "false_split_desk",
+  method_version: "v1",
+  evidence: {
+    pair_id: "pair-hntb-truncation",
+    left: {
+      source_system: "city_record",
+      source_system_id: "20260623008",
+      source_record_id: "city_record:20260623008:hash-l",
+      display_name: "HNTB New York Engineering and Architecture, P.C.",
+      observed_fields: { pin: "84124P0003001" },
+    },
+    right: {
+      source_system: "checkbook",
+      source_system_id: "CT184120268807929",
+      source_record_id: "checkbook:CT184120268807929:hash-r",
+      display_name: "HNTB NEW YORK ENGINEERING ARCHITECTURE AND LANDSCAPE ARCHITE",
+      observed_fields: { pin: "84124P0003001" },
+    },
+  },
+};
 const ASSERTION_KEY = "vendor_identity:pair-hntb-truncation";
 const ASSERTION_ID = "assertion:vendor_identity:pair-hntb-truncation:v1";
 const RUN_ID = "resolution-run:hntb:conventional-v2";

@@ -224,7 +224,6 @@ warehouse/receipts/**
 !warehouse/receipts/public-records/
 !warehouse/receipts/public-records/**
 warehouse/.venv/
-entity_resolution/eval/.venv/
 warehouse/.ingest.lock
 warehouse/**/__pycache__/
 *.duckdb

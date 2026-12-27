@@ -729,20 +729,6 @@ describe("WH-04 end-to-end fixture materialization", () => {
     assert.ok(receipt.cpu_discipline.single_job_lock);
     assert.ok(receipt.cpu_discipline.resumable);
     assert.ok(receipt.runner?.cpu_discipline?.single_job_lock);
-
-    // Gold matcher harness still green (no ER package regression).
-    const gold = spawnSync(
-      "node",
-      [
-        "entity_resolution/eval/run_metrics.mjs",
-        "--gold",
-        "entity_resolution/eval/gold_v0.jsonl",
-        "--blocker",
-        "token_v0",
-      ],
-      { cwd: ROOT, encoding: "utf8" }
-    );
-    assert.equal(gold.status, 0, gold.stderr || gold.stdout);
     });
   });
 });

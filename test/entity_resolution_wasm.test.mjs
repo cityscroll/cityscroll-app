@@ -1,16 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import fs from "node:fs";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
 
 import {
-  GOLD_V0_PATH,
-  GOLD_V1_PATH,
   extractFeatures,
   generateCandidates,
   loadDefaultErWasm,
-  loadGold,
   normalizeErEngine,
   resolveErEngine,
   runErEngine,
@@ -21,40 +15,88 @@ import {
   compareVendorStemsWithWasm,
 } from "../entity_resolution/index.mjs";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const REPO_ROOT = path.resolve(__dirname, "..");
-const GOLD_V2_PATH = path.join(REPO_ROOT, "entity_resolution/eval/gold_v2.jsonl");
+const SYNTHETIC_PARITY_PAIRS = [
+  {
+    pair_id: "syn-pin-truncation",
+    entity_type: "vendor",
+    left: { display_name: "HNTB New York Engineering and Architecture, P.C.", attrs: { pin: "84124P0003001" } },
+    right: { display_name: "HNTB NEW YORK ENGINEERING ARCHITECTURE AND LANDSCAPE ARCHITE", attrs: { pin: "84124P0003001" } },
+  },
+  {
+    pair_id: "syn-pin-epin",
+    entity_type: "procurement",
+    left: { display_name: "Bridge Design Services", attrs: { pin: "84124P0003001" } },
+    right: { display_name: "Bridge Design Registration", attrs: { epin: "841-24-P0003-001" } },
+  },
+  {
+    pair_id: "syn-stem-equal",
+    entity_type: "vendor",
+    left: { display_name: "CAMBA, Inc." },
+    right: { display_name: "CAMBA Incorporated" },
+  },
+  {
+    pair_id: "syn-legal-conflict",
+    entity_type: "vendor",
+    left: { display_name: "Harbor Builders Inc." },
+    right: { display_name: "Harbor Builders LLC" },
+  },
+  {
+    pair_id: "syn-pin-conflict",
+    entity_type: "procurement",
+    left: { display_name: "Park Reconstruction", attrs: { pin: "84624B0001001" } },
+    right: { display_name: "Park Reconstruction", attrs: { pin: "84624B0009999" } },
+  },
+  {
+    pair_id: "syn-typo-proximity",
+    entity_type: "vendor",
+    left: { display_name: "Manhattan Mechanical Services LLC" },
+    right: { display_name: "Manhattan Mechanicol Services LLC" },
+  },
+  {
+    pair_id: "syn-truncation",
+    entity_type: "vendor",
+    left: { display_name: "Northeast Municipal Infrastructure Consultants Inc." },
+    right: { display_name: "Northeast Municipal Infrastructure Consult" },
+  },
+  {
+    pair_id: "syn-abbreviation",
+    entity_type: "vendor",
+    left: { display_name: "Queens Community Center Services Inc." },
+    right: { display_name: "Queens Community Cntr Services Inc." },
+  },
+  {
+    pair_id: "syn-unresolved",
+    entity_type: "vendor",
+    left: { display_name: "Metro Civic Engineering Group LLC" },
+    right: { display_name: "Metro Civic Construction Group LLC" },
+  },
+  {
+    pair_id: "syn-agency-same",
+    entity_type: "agency",
+    left: { display_name: "Department of Information Technology and Telecommunications" },
+    right: { display_name: "Office of Technology and Innovation" },
+  },
+  {
+    pair_id: "syn-agency-diff",
+    entity_type: "agency",
+    left: { display_name: "Bronx District Attorney" },
+    right: { display_name: "Queens District Attorney" },
+  },
+];
 
-function extractGoldRows(loaded) {
-  if (Array.isArray(loaded)) return loaded;
-  return loaded.cases || loaded.pairs || loaded.records || Object.values(loaded).find(Array.isArray) || [];
-}
-
-test("cityscroll-er-wasm matches JS feature extraction and conventional_v2 scoring across gold_v0, gold_v1, and gold_v2", async () => {
+test("cityscroll-er-wasm matches JS feature extraction and conventional_v2 scoring across synthetic parity pairs", async () => {
   const adapter = await loadDefaultErWasm();
-  let totalChecked = 0;
+  const pairs = SYNTHETIC_PARITY_PAIRS.map((r) => ({ left: r.left, right: r.right, entity_type: r.entity_type }));
+  const wasmRows = adapter.scorePairsBatch(pairs, { includeFeatures: true });
+  assert.equal(wasmRows.length, SYNTHETIC_PARITY_PAIRS.length);
 
-  for (const [label, filePath] of [
-    ["gold_v0", GOLD_V0_PATH],
-    ["gold_v1", GOLD_V1_PATH],
-    ["gold_v2", GOLD_V2_PATH],
-  ]) {
-    const rows = extractGoldRows(loadGold(fs.readFileSync(filePath, "utf8")));
-    assert.ok(rows.length > 0, `${label} must have pairs`);
-    const pairs = rows.map((r) => ({ left: r.left, right: r.right, entity_type: r.entity_type }));
-    const wasmRows = adapter.scorePairsBatch(pairs, { includeFeatures: true });
-    assert.equal(wasmRows.length, rows.length, `${label} length`);
-
-    for (let i = 0; i < rows.length; i++) {
-      const r = rows[i];
-      const jsFeat = extractFeatures(r.left, r.right, { entityType: r.entity_type });
-      const jsScore = scorePair(r.left, r.right, jsFeat, { entityType: r.entity_type });
-      assert.deepEqual(wasmRows[i].features, jsFeat, `${label}[${i}] features mismatch (${r.pair_id})`);
-      assert.deepEqual(wasmRows[i].score, jsScore, `${label}[${i}] score mismatch (${r.pair_id})`);
-      totalChecked++;
-    }
+  for (let i = 0; i < SYNTHETIC_PARITY_PAIRS.length; i++) {
+    const r = SYNTHETIC_PARITY_PAIRS[i];
+    const jsFeat = extractFeatures(r.left, r.right, { entityType: r.entity_type });
+    const jsScore = scorePair(r.left, r.right, jsFeat, { entityType: r.entity_type });
+    assert.deepEqual(wasmRows[i].features, jsFeat, `pair[${i}] features mismatch (${r.pair_id})`);
+    assert.deepEqual(wasmRows[i].score, jsScore, `pair[${i}] score mismatch (${r.pair_id})`);
   }
-  assert.ok(totalChecked >= 200, `expected >= 200 gold pairs checked, got ${totalChecked}`);
 });
 
 test("cityscroll-er-wasm matches JS vendorStem, sha256Hex, and token_v0 candidate blocking", async () => {

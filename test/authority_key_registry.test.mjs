@@ -1,8 +1,5 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 
 import {
   AUTHORITY_KEY_REGISTRY_VERSION,
@@ -13,12 +10,50 @@ import {
 import { extractFeatures } from "../entity_resolution/features/index.mjs";
 import { scorePair } from "../entity_resolution/matchers/index.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const FIXTURE = join(
-  ROOT,
-  "entity_resolution/eval/fixtures/authority_key_pin_epin_v1.json",
-);
-const fixture = JSON.parse(readFileSync(FIXTURE, "utf8"));
+const fixture = {
+  version: "authority_key_pin_epin_v1",
+  valid: [
+    {
+      name: "City Record PIN",
+      field: "pin",
+      value: "84124P0003001",
+      expected: {
+        scheme: "nyc_procurement_pin",
+        issuing_authority: "841",
+        value: "84124P0003001",
+        scope: "nyc_procurement",
+      },
+    },
+    {
+      name: "PASSPort EPIN alias with separators",
+      field: "epin",
+      value: "816-26-W0043-001",
+      expected: {
+        scheme: "nyc_procurement_pin",
+        issuing_authority: "816",
+        value: "81626W0043001",
+        scope: "nyc_procurement",
+      },
+    },
+    {
+      name: "explicit issuer preserves a narrower agency scope",
+      field: "pin",
+      value: "84124P0003001",
+      context: { issuing_authority: "NYC-DDC", scope: "nyc:ddc:procurement" },
+      expected: {
+        scheme: "nyc_procurement_pin",
+        issuing_authority: "NYCDDC",
+        value: "84124P0003001",
+        scope: "nyc:ddc:procurement",
+      },
+    },
+  ],
+  invalid: [
+    { name: "publisher null sentinel", field: "pin", value: "N/A" },
+    { name: "too short to carry an agency prefix", field: "epin", value: "123" },
+    { name: "unknown field is a different scheme", field: "contract_id", value: "84124P0003001" },
+  ],
+};
 
 test("PIN and EPIN parser fixtures produce structured scoped authority keys", () => {
   assert.equal(AUTHORITY_KEY_REGISTRY_VERSION, fixture.version);
