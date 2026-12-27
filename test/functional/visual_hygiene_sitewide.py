@@ -16,7 +16,8 @@ Beyond the shared gate, the Meetings and Exams routes carry their own
 assertions: Meetings opens with one bounded page of 25 rows and a next-page
 control, prints each card's title and venue once, and never leads with a meeting
 dated more than a year past the as-of day; an Exams card carries one status
-badge and states its fee and salary once.
+cue (the deadline label, or the honest-gap chip when there is no date) and
+states its fee and salary once.
 
 Usage:  python3 test/functional/visual_hygiene_sitewide.py [--out-dir DIR] [--routes ROUTE ...]
 Env:    CROL_SITE_DIR (built tree, default ``_site``)
@@ -159,7 +160,7 @@ def exams_checks(page, vp_name: str, mode: str) -> list[str]:
           const money = text.match(/\\$[\\d,]+(?:\\s*[\\u2013-]\\s*\\$[\\d,]+)?/g) || [];
           return {
             title: card.querySelector('.cap-row-title')?.innerText.trim() || '',
-            badges: card.querySelectorAll('.cap-signal').length,
+            badges: card.querySelectorAll('.record-card-deadline-label, .record-card-gap').length,
             noticeTags: card.querySelectorAll('.tag[data-noe-state], .tag[data-open-window-band], .career-status-chip, .career-status-fact').length,
             repeatedMoney: money.filter((value, index) => money.indexOf(value) !== index),
             noFeeTwice: (text.match(/no application fee/gi) || []).length > 1,
@@ -172,7 +173,7 @@ def exams_checks(page, vp_name: str, mode: str) -> list[str]:
         failures.append(f"[{label}] no exam cards rendered")
     for card in cards:
         if card["badges"] != 1:
-            failures.append(f"[{label}] {card['title'][:40]!r} has {card['badges']} status badges")
+            failures.append(f"[{label}] {card['title'][:40]!r} has {card['badges']} status cues")
         if card["noticeTags"]:
             failures.append(f"[{label}] {card['title'][:40]!r} repeats the window or notice state as a tag")
         if card["repeatedMoney"] or card["noFeeTwice"]:

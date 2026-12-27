@@ -104,6 +104,8 @@ test("the island stays under its byte budget and never reads another origin", ()
   assert.ok(Buffer.byteLength(source) < 6 * 1024, `island is ${Buffer.byteLength(source)} bytes`);
   assert.doesNotMatch(source, /https?:\/\/|workers\.dev|cityofnewyork/);
   assert.match(source, /location\.assign\(url\)/, "a failed swap falls back to a normal navigation");
+  assert.match(source, /querySelector\("\.cap-row-main"\) \|\| row/, "the trail control has a host on a record card");
+  assert.doesNotMatch(source, /querySelector\("\.cap-row-main"\)\.append/);
 });
 
 test("open rows carry the capability's titles, identifiers, deadlines and agency links, and pass the Tier 1 audit", () => {

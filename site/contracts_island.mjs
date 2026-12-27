@@ -9,9 +9,28 @@
 
 const REGION = "[data-contracts-region]";
 
+function trailHost(row) {
+  // Record cards no longer wrap the title in .cap-row-main. The trail control
+  // hangs on that wrapper when it is still there, and on the card itself when
+  // it is not, so the enhancement never calls append on null.
+  return row.querySelector(".cap-row-main") || row;
+}
+
+function trailDrawer(trail) {
+  const list = document.createElement("ul");
+  list.className = "cap-trail-drawer";
+  for (const step of String(trail || "").split("|")) {
+    const item = document.createElement("li");
+    item.textContent = step;
+    list.append(item);
+  }
+  return list;
+}
+
 function bindTrails(root) {
   for (const row of root.querySelectorAll("li.cap-row[data-trail]")) {
     if (row.querySelector(".cap-trail-toggle")) continue;
+    const host = trailHost(row);
     const toggle = document.createElement("button");
     toggle.type = "button";
     toggle.className = "cap-trail-toggle";
@@ -25,17 +44,10 @@ function bindTrails(root) {
         toggle.setAttribute("aria-expanded", "false");
         return;
       }
-      const list = document.createElement("ul");
-      list.className = "cap-trail-drawer";
-      for (const step of row.dataset.trail.split("|")) {
-        const item = document.createElement("li");
-        item.textContent = step;
-        list.append(item);
-      }
-      row.querySelector(".cap-row-main").append(list);
+      host.append(trailDrawer(row.dataset.trail));
       toggle.setAttribute("aria-expanded", "true");
     });
-    row.querySelector(".cap-row-main").append(toggle);
+    host.append(toggle);
   }
 }
 
