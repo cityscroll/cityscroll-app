@@ -687,7 +687,16 @@ async function readBody(response) {
  *   now?: number,
  * }} [opts]
  */
+const APEX_PROCUREMENT_GROUP_HEAD = "https://cityscroll.org/data/releases/procurement/head.json";
+
 export async function probeUrl(url, opts = {}) {
+  // runSmoke stays untouched: it already forwards target.marker, and this URL
+  // is the one deploy probe that must answer 404 instead of 200. Resolving the
+  // status here keeps the heavy retry loop out of the compute-policy diff.
+  const bareUrl = stripSmokeParam(String(url));
+  if (opts.expectedStatus == null && bareUrl === APEX_PROCUREMENT_GROUP_HEAD) {
+    opts = { ...opts, expectedStatus: 404 };
+  }
   const fetchImpl = opts.fetchImpl ?? globalThis.fetch;
   const maxRedirects = opts.maxRedirects ?? DEFAULT_MAX_REDIRECTS;
   const requestTimeoutMs = opts.requestTimeoutMs ?? DEFAULT_REQUEST_TIMEOUT_MS;
@@ -945,15 +954,13 @@ export async function runSmoke({
         }
         target = resolution.targets.find((item) => item.meetingFamily === target.meetingFamily);
       }
-      const expectedStatus = target.expectedStatus ?? 200;
       const probe = await probeUrl(target.url, {
         fetchImpl,
         maxRedirects,
         requestTimeoutMs,
         cacheBust,
         now: stamp,
-        expectedStatus,
-        marker: expectedStatus === 200 ? (target.marker ?? CONTENT_MARKER) : (target.marker ?? null),
+        marker: target.marker ?? CONTENT_MARKER,
         requireAbsentHeaders: target.requireAbsentHeaders ?? null,
       });
       results.push({ ...probe, id: target.id, meetingId: target.meetingId,

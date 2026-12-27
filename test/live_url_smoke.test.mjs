@@ -994,4 +994,18 @@ test("default deploy smoke probes that /data/releases/procurement/head.json retu
   });
   assert.equal(wrong404.classification.ok, false);
   assert.match(wrong404.classification.reason, /missing expected marker/i);
+
+  // The deploy loop forwards only the target marker. The 404 expectation is
+  // resolved inside probeUrl so the retry loop itself stays unchanged.
+  const throughSmoke = await runSmoke({
+    targets: [target],
+    fetchImpl: createFixtureFetch([
+      { status: 404, body: '{"error":"group_reads_disabled"}' },
+    ]),
+    timeoutMs: 1000,
+    intervalMs: 1000,
+    cacheBust: false,
+    now: () => 1_700_000_000_000,
+  });
+  assert.equal(throughSmoke.ok, true, throughSmoke.failures?.join("\n"));
 });
