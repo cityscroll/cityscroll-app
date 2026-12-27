@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.zap_board_disposition_observations.v1",
-  "observed_at": "2026-12-23T00:00:00.000Z",
+  "observed_at": "2026-12-27T00:00:00.000Z",
   "source": {
     "publisher": "NYC Department of City Planning, Zoning Application Portal",
     "api": "https://zap-api-production.herokuapp.com/projects"
@@ -2343,10 +2343,10 @@
           "source_record_id": "12c5123f-94bc-ef11-b8e9-001dd804e9c0",
           "representing": "Borough President",
           "board_id": null,
-          "recommendation": null,
-          "status": "Draft",
+          "recommendation": "Conditional Unfavorable",
+          "status": "Submitted",
           "recorded_on": null,
-          "date_received": null,
+          "date_received": "2026-12-24",
           "votes_for": null,
           "votes_against": null,
           "votes_abstain": null
@@ -3598,6 +3598,18 @@
           "board_id": "staten-island-cb-02",
           "recommendation": null,
           "status": "Deactivated",
+          "recorded_on": null,
+          "date_received": null,
+          "votes_for": null,
+          "votes_against": null,
+          "votes_abstain": null
+        },
+        {
+          "source_record_id": "8920bc62-defe-f111-a2ce-001dd80eb6be",
+          "representing": "Community Board",
+          "board_id": "staten-island-cb-02",
+          "recommendation": null,
+          "status": "Draft",
           "recorded_on": null,
           "date_received": null,
           "votes_for": null,
@@ -5777,10 +5789,10 @@
           "source_record_id": "f3063465-5129-f111-8341-001dd80edacd",
           "representing": "Borough President",
           "board_id": null,
-          "recommendation": null,
-          "status": "Draft",
+          "recommendation": "Conditional Unfavorable",
+          "status": "Submitted",
           "recorded_on": null,
-          "date_received": null,
+          "date_received": "2026-12-24",
           "votes_for": null,
           "votes_against": null,
           "votes_abstain": null
@@ -5789,10 +5801,10 @@
           "source_record_id": "82c42c6b-5129-f111-8341-001dd80edacd",
           "representing": "Borough President",
           "board_id": null,
-          "recommendation": null,
-          "status": "Draft",
+          "recommendation": "Conditional Unfavorable",
+          "status": "Submitted",
           "recorded_on": null,
-          "date_received": null,
+          "date_received": "2026-12-24",
           "votes_for": null,
           "votes_against": null,
           "votes_abstain": null
@@ -9288,7 +9300,7 @@
       "status": "observed",
       "reason": null,
       "project_name": "THAMES AVENUE DEVELOPMENT",
-      "public_status": "In Public Review",
+      "public_status": "Completed",
       "portal_url": "https://zap.planning.nyc.gov/projects/2026R0327",
       "dispositions": [
         {
@@ -9296,7 +9308,7 @@
           "representing": "Community Board",
           "board_id": "staten-island-cb-01",
           "recommendation": null,
-          "status": "Draft",
+          "status": "Deactivated",
           "recorded_on": null,
           "date_received": null,
           "votes_for": null,
