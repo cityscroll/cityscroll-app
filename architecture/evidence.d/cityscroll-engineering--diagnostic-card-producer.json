@@ -22,10 +22,6 @@
       "path": "tests/test_diagnostic_card_producer.py"
     },
     {
-      "id": "diagnostic-card-producer-schedule",
-      "path": "ops/launchd/com.cityscroll.diagnostic-card-producer.plist.template"
-    },
-    {
       "id": "diagnostic-card-producer-runner",
       "path": "tools/run_diagnostic_card_producer.sh"
     },

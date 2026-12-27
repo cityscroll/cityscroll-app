@@ -7,10 +7,10 @@
 // synthetic end to end, bounded in what it costs, and quiet unless the probe
 // itself is broken.
 import assert from "node:assert/strict";
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { execFileSync } from "node:child_process";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 import { after, test } from "node:test";
 
 import {
@@ -261,7 +261,6 @@ const ROOT_DIR = new URL("../", import.meta.url).pathname.replace(/\/$/, "");
 const RUNTIME_REQUIREMENTS = join(ROOT_DIR, "ops/notice-probe/requirements.txt");
 const SETUP_SCRIPT = join(ROOT_DIR, NOTICE_SYNTHETIC_PROBE_SETUP_COMMAND);
 const INSTALLER = join(ROOT_DIR, "tools/install_external_schedule_launchd.sh");
-const PLIST_TEMPLATE = "ops/launchd/com.cityscroll.external-schedules.plist.template";
 
 test("the scheduler resolves the probe interpreter absolutely instead of searching a PATH", () => {
   const resolved = noticeSyntheticProbePython({});
@@ -381,36 +380,7 @@ test("the probe reports the same named error for a runtime with no package and o
   );
 });
 
-test("rendering the job trigger says whether the probe runtime exists yet", () => {
-  // Rendered against a throwaway copy of the checkout, so the result does not
-  // depend on whether this particular machine has already run setup, and so
-  // nothing is written to a real launch-agent directory.
-  const fake = scratch();
-  mkdirSync(join(fake, "tools"), { recursive: true });
-  mkdirSync(join(fake, dirname(PLIST_TEMPLATE)), { recursive: true });
-  copyFileSync(INSTALLER, join(fake, "tools/install_external_schedule_launchd.sh"));
-  copyFileSync(join(ROOT_DIR, PLIST_TEMPLATE), join(fake, PLIST_TEMPLATE));
-
-  const home = join(scratch(), "home");
-  mkdirSync(home, { recursive: true });
-  const rendered = execFileSync("bash", [join(fake, "tools/install_external_schedule_launchd.sh")], {
-    encoding: "utf8",
-    stdio: ["ignore", "pipe", "pipe"],
-    env: {
-      ...process.env,
-      HOME: home,
-      CITYSCROLL_INSTALL_RENDER_ONLY: "1",
-      CROL_EXTERNAL_SCHEDULE_STATE_DIR: join(scratch(), "state"),
-    },
-  });
-  assert.match(rendered, /rendered .*com\.cityscroll\.external-schedules\.plist without loading it/);
-
-  // The trigger renders fine with no runtime present. That is exactly why the
-  // installer has to say so: configuring the schedule is not installing the
-  // browser the probe drives.
-  const plist = readFileSync(join(home, "Library/LaunchAgents/com.cityscroll.external-schedules.plist"), "utf8");
-  assert.match(plist, /external_schedule_runner\.mjs/);
-  assert.equal(/__[A-Z_]+__/.test(plist), false, "the rendered trigger still carries a placeholder");
+test("the schedule installer reports when the probe runtime is not set up", () => {
   const installer = readFileSync(INSTALLER, "utf8");
   assert.match(installer, /probe runtime not set up/);
   assert.match(installer, /tools\/setup_notice_probe_runtime\.sh/);

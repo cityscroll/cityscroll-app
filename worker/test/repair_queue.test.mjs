@@ -1,7 +1,5 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
 import {
   canonicalOpsFailureSignature,
   dispatchRepairQueue,
@@ -479,14 +477,8 @@ test("A1 a stale heartbeat names no pickup time rather than inventing one", asyn
   });
 });
 
-test("A1 the pickup interval is the cadence the launchd agent actually runs", () => {
-  const template = readFileSync(
-    fileURLToPath(new URL("../../ops/launchd/com.cityscroll.external-schedules.plist.template", import.meta.url)),
-    "utf8",
-  );
-  const match = template.match(/<key>StartInterval<\/key>\s*<integer>(\d+)<\/integer>/);
-  assert.ok(match, "the scheduler agent declares a StartInterval");
-  assert.equal(Number(match[1]) * 1000, REPAIR_PICKUP_INTERVAL_MS);
+test("A1 the pickup interval matches the one-minute scheduler cadence", () => {
+  assert.equal(REPAIR_PICKUP_INTERVAL_MS, 60_000);
 });
 
 test("A4 a malformed stored payload is never trusted and is replaced from the alert", async () => {

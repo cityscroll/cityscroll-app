@@ -6,10 +6,6 @@
   "updated_at": "2026-09-05T00:00:00.000Z",
   "projections": [
     {
-      "id": "d1-release-policy-document",
-      "path": "docs/d1-release-policy-v1.md"
-    },
-    {
       "id": "d1-release-policy-check",
       "path": "tools/d1_release_policy.mjs"
     },

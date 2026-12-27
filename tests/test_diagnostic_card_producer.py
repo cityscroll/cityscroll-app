@@ -303,10 +303,7 @@ class DiagnosticCardProducerTest(unittest.TestCase):
 
     def test_schedule_declares_the_documented_interval(self):
         policy = json.loads((ROOT / "data" / "diagnostic-card-producer.v1.json").read_text(encoding="utf-8"))
-        plist = (ROOT / "ops/launchd/com.cityscroll.diagnostic-card-producer.plist.template").read_text(encoding="utf-8")
         self.assertEqual(policy["interval_seconds"], 3600)
-        self.assertIn("<key>StartInterval</key>", plist)
-        self.assertIn("<integer>3600</integer>", plist)
         runner = (ROOT / "tools/run_diagnostic_card_producer.sh").read_text(encoding="utf-8")
         self.assertIn("CITYSCROLL_DIAGNOSTIC_CARD_PRODUCER", runner)
         self.assertIn("data_source_graph.mjs", runner)

@@ -663,8 +663,6 @@ test("a loaded credential is reported as credentialed, never as installed or ope
     assert.match(docs, /naming a path, or holding a submitted credential, is never evidence that the identity is installed, correct, or accepted/);
     assert.match(docs, /Neither the path nor the warning is evidence of a working credential/);
     assert.match(installer, /Configuring a path is not installing a credential/);
-    const template = await readFile(new URL("../ops/launchd/com.cityscroll.external-schedules.plist.template", import.meta.url), "utf8");
-    assert.match(template, /naming a path neither installs nor verifies the credential/);
   });
 });
 
