@@ -31,6 +31,15 @@ its limit, or starts after its window fails, the steps after it do not run,
 and the run is reported through the failure sensor. Each step has four hours,
 or until the procurement margin if that comes first.
 
+The delivery worktree has its own bare repository beside it, named after it
+with `.git` added. The acquire step makes it when it is missing, from the
+prepared checkout's origin, author and hooks directory, and moves an older
+worktree to it. The prepared checkout's repository is shared with other tools
+on the host. A fetch with a depth limit there truncates the history of every
+worktree it has, and the publication gate then cannot see that retained
+evidence names commits on the base branch. Pushes from the night's repository
+run the prepared checkout's hooks, so they are scanned as before.
+
 Each step records what the night has reached in the delivery worktree
 (`.artifacts/warehouse-data-pr-night`), and a run launched on the later steps
 alone continues from that record. When the checks fail, merge the fix and

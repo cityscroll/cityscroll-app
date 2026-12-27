@@ -820,7 +820,7 @@ test("the daily tail commits only scoped complete outputs and retains the replac
     const rebuildPath = join(f.root, "rebuild-path.txt");
     const acquisitionPath = join(f.root, "acquisition-path.txt");
     const rebuildAgency = join(f.root, "rebuild-agency.json");
-    const invokeDaily = (vintage, env = {}, tree = "daily") => run("bash", [daily, "20260907", join(f.root, tree)], f.work, {
+    const invokeDaily = (vintage, env = {}, tree = "daily") => delivery(f, [daily, "20260907", join(f.root, tree)], {
       PATH: hostPath,
       CITYSCROLL_REPO: f.work,
       CITYSCROLL_WAREHOUSE_ROOT: warehouse,
@@ -882,14 +882,16 @@ test("the daily tail commits only scoped complete outputs and retains the replac
     assert.equal(readFileSync(rebuildAgency, "utf8"), '{"vintage":"same"}');
     assert.equal(installs("daily"), 1);
 
-    // A checkout provisioned with a truncated history is completed, because
-    // the publication gate asks whether retained commits are on the base.
+    // The delivery has its own repository. One made beside a checkout with a
+    // truncated history is complete, because the publication gate asks whether
+    // retained commits are on the base, and the checkout is left as it was.
     const truncated = join(f.root, "truncated");
     assert.equal(run("git", ["clone", "--quiet", "--depth", "1", pathToFileURL(f.remote).href, truncated], f.root).status, 0);
     assert.equal(git(truncated, "rev-parse", "--is-shallow-repository"), "true");
     const completed = invokeDaily("", { CITYSCROLL_REPO: truncated }, "daily-truncated");
     assert.equal(completed.status, 0, completed.stderr);
-    assert.equal(git(truncated, "rev-parse", "--is-shallow-repository"), "false");
+    assert.equal(git(join(f.root, "daily-truncated"), "rev-parse", "--is-shallow-repository"), "false");
+    assert.equal(git(truncated, "rev-parse", "--is-shallow-repository"), "true");
 
     // A moved lockfile is installed again, and a failed install stops the
     // refresh before any acquisition starts.
@@ -1020,7 +1022,7 @@ test("a partial warehouse refresh stages generated source-health dependents and 
     mkdirSync(join(warehouse, "duckdb"), { recursive: true });
     writeFileSync(join(warehouse, "duckdb", "cityscroll.duckdb"), "");
     const branch = "data/warehouse-refresh-20261215";
-    const invoke = (env) => run("bash", [daily, "20261215", join(f.root, "daily")], f.work, {
+    const invoke = (env) => delivery(f, [daily, "20261215", join(f.root, "daily")], {
       PATH: `${f.binDir}:${process.env.PATH}`,
       CITYSCROLL_REPO: f.work,
       CITYSCROLL_WAREHOUSE_ROOT: warehouse,
@@ -1054,6 +1056,14 @@ test("a partial warehouse refresh stages generated source-health dependents and 
     rmSync(f.root, { recursive: true, force: true });
   }
 });
+
+// Run the nightly delivery, then bring what it pushed into the checkout the
+// assertions read. The delivery pushes from a repository of its own.
+function delivery(f, args, env) {
+  const result = run("bash", args, f.work, env);
+  run("git", ["fetch", "--quiet", "origin"], f.work);
+  return result;
+}
 
 // The nightly delivery in stages. One dataset is due and its acquisition
 // writes the vintage the run names. The checks stand in for the pull
@@ -1112,6 +1122,7 @@ function stagedNight(expected) {
       "stage_declared_refresh_paths.sh": stagePathsPath,
     })) put(`tools/${name}`, readFileSync(path, "utf8"));
     put("ops/first-class-refresh/rebuild-committed-read-models.mjs", `
+      import { execFileSync, spawnSync } from "node:child_process";
       import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
       export function readRegistry() { return { rebuild_sequence: [] }; }
       if (process.argv.includes("--published-paths")) console.log("site\\nworker");
@@ -1121,6 +1132,16 @@ function stagedNight(expected) {
         // the nightly script themselves, expecting a whole night.
         if (process.env.WAREHOUSE_DATA_PR_STAGE !== undefined) {
           console.error("the checks were started with the stage " + process.env.WAREHOUSE_DATA_PR_STAGE);
+          process.exit(1);
+        }
+        // Another tool on the host at work in the prepared checkout, and the
+        // gate that asks whether a retained commit is on the base branch.
+        if (process.env.FIXTURE_DURING_CHECKS) {
+          execFileSync("bash", ["-c", process.env.FIXTURE_DURING_CHECKS], { cwd: process.env.CITYSCROLL_REPO });
+        }
+        const retained = process.env.FIXTURE_RETAINED_COMMIT;
+        if (retained && spawnSync("git", ["merge-base", "--is-ancestor", retained, "HEAD"]).status !== 0) {
+          console.error("unreachable retained revision " + retained);
           process.exit(1);
         }
         const expected = readFileSync(${JSON.stringify(expectation)}, "utf8").trim();
@@ -1167,8 +1188,8 @@ function stagedNight(expected) {
     writeFileSync(join(warehouse, "duckdb", "cityscroll.duckdb"), "");
     const calls = join(f.root, "stage-calls.log");
     const daily = fileURLToPath(new URL("../ops/dagster/warehouse-data-pr.sh", import.meta.url));
-    const start = (stage, { date = "20260907", tree = "night", vintage = "fresh" } = {}) =>
-      run("bash", [daily, date, join(f.root, tree)], f.work, {
+    const start = (stage, { date = "20260907", tree = "night", vintage = "fresh", env = {} } = {}) =>
+      delivery(f, [daily, date, join(f.root, tree)], {
         PATH: `${f.binDir}:${process.env.PATH}`,
         CITYSCROLL_REPO: f.work,
         CITYSCROLL_WAREHOUSE_ROOT: warehouse,
@@ -1177,6 +1198,7 @@ function stagedNight(expected) {
         FIXTURE_VINTAGE: vintage,
         FIXTURE_CALLS: calls,
         WAREHOUSE_DATA_PR_STAGE: stage,
+        ...env,
       });
     const called = (kind) => (existsSync(calls) ? readFileSync(calls, "utf8") : "")
       .split("\n").filter((line) => line.split(" ")[0] === kind).length;
@@ -1306,6 +1328,33 @@ test("a push that is refused is repeated from the night's commit", () => {
     assert.deepEqual(JSON.parse(git(f.work, "show", `${committed}:${stagedHistory}`)).prior_runs, []);
     assert.equal(ghCalls(f).split("\n").filter((line) => line.startsWith("pr create ")).length, 1);
     assert.equal(called("checks"), 1);
+  } finally {
+    rmSync(f.root, { recursive: true, force: true });
+  }
+});
+
+test("another tool truncating the prepared checkout's history does not reach a night in progress", () => {
+  const night = stagedNight("fresh");
+  const { f, start } = night;
+  try {
+    const retained = git(f.work, "rev-list", "--max-parents=0", "origin/main");
+    // A worktree made from the prepared checkout, as earlier versions made it.
+    git(f.work, "worktree", "add", "--quiet", "--detach", night.tree, "origin/main");
+    const acquired = start("acquire");
+    assert.equal(acquired.status, 0, acquired.stderr);
+
+    const verified = start("verify", { env: {
+      FIXTURE_RETAINED_COMMIT: retained,
+      FIXTURE_DURING_CHECKS: `git fetch --quiet --depth=1 '${pathToFileURL(f.remote).href}' main`,
+    } });
+    assert.equal(git(f.work, "rev-parse", "--is-shallow-repository"), "true");
+    assert.equal(verified.status, 0, verified.stderr);
+    assert.equal(git(night.tree, "rev-parse", "--is-shallow-repository"), "false");
+    assert.equal(git(f.work, "worktree", "list", "--porcelain").match(/^worktree /gm).length, 1);
+
+    // The run history keeps the configured author.
+    assert.equal(start("deliver").status, 0);
+    assert.equal(git(night.tree, "log", "-1", "--format=%an <%ae>"), "Test <warehouse-refresh-test>");
   } finally {
     rmSync(f.root, { recursive: true, force: true });
   }
