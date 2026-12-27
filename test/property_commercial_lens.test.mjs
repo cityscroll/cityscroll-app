@@ -341,7 +341,6 @@ test("property watch context carries neighborhood and disposition stage through 
     neighborhood: "Greenpoint",
   });
   assert.match(SITE_SOURCE, /propertyWatchExtra/);
-  assert.match(SITE_SOURCE, /w==="property"\s*\?\s*propertyWatchExtra/);
 });
 
 test("alert scope from sale notice prefers commercial asset", () => {

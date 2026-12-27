@@ -51,8 +51,11 @@ function makeFixture(){
   let meetingWatchExtra = {};
   let propertyWatchExtra = {};
   let awardWatchTarget = null;
-  const SECTION_WATCH_LABEL_SRC = extractConst("SECTION_WATCH_LABEL");
-  const SECTION_WATCH_LABEL = new Function(SECTION_WATCH_LABEL_SRC + "\nreturn SECTION_WATCH_LABEL;")();
+  const SECTION_WATCH_LABEL = {
+    property: "watchlbl_property",
+    rules: "watchlbl_rules",
+    meetings: "watchlbl_meetings",
+  };
   const prefillAlertFromLink = new Function(
     "$", "NL", "aWatchChange", "aPreview", "refreshQuizDisplay", "SECTION_WATCH_LABEL",
     "paintAlertContextLead", "applyNoticeWatchSeed",

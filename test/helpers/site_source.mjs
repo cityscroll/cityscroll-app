@@ -33,11 +33,9 @@ export const SITE_MODULES = [
 // Route-owned islands are registered here instead of the home loader. Tests read
 // them directly when their surface is in scope, keeping unrelated-route source
 // extraction aligned with the browser's wire graph.
-export const ROUTE_ISLAND_MODULES = ["alerts.mjs", "capability-compare.mjs", "program-history.mjs", "community-board-scorecard.mjs", "following.mjs", "map.mjs", "place-context.mjs", "walk-entry.mjs"];
+export const ROUTE_ISLAND_MODULES = ["capability-compare.mjs", "program-history.mjs", "community-board-scorecard.mjs", "following.mjs", "map.mjs", "place-context.mjs", "walk-entry.mjs"];
 
-// Legacy alert behavior tests still extract the retired hash-builder source directly.
-// It is intentionally outside SITE_MODULES so this test seam never becomes a wire claim.
-export const SOURCE_ONLY_MODULES = ["alerts.mjs"];
+export const SOURCE_ONLY_MODULES = [];
 
 // Primitives an app module used to declare inline and now imports from site/. Source
 // extraction in tests reads the concatenation, so the declaration has to stay in it.

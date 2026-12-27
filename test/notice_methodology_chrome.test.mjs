@@ -4,7 +4,6 @@ import test from "node:test";
 
 const NOTICE_DETAIL_RENDERERS = [
   "site/app/notice-context.mjs",
-  "site/app/alerts.mjs",
   "site/app/procurement-phase.mjs",
   "site/app/subsidy.mjs",
   "site/app/rules.mjs",

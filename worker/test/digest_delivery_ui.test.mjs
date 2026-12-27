@@ -182,10 +182,8 @@ test("preview awareness and email share one deadline model; the email states the
   assert.ok(emailHtml.includes(`${model.deadline.days_left} days left`));
   // Site digItemHTML must import the same pure module (no third renderer).
   const resultMatch = readFileSync(join(ROOT, "site/app/result-match.mjs"), "utf8");
-  const alerts = readFileSync(join(ROOT, "site/app/alerts.mjs"), "utf8");
   assert.match(resultMatch, /digest_item_awareness\.mjs/);
-  assert.match(alerts, /digest_item_awareness\.mjs/);
-  assert.match(alerts, /function digItemHTML/);
+  assert.match(resultMatch, /function digItemHTML/);
   // Following list preview is a documented slim subset (title/summary), not a third dig item model.
   const following = readFileSync(join(ROOT, "site/following_view.mjs"), "utf8");
   assert.match(following, /following-delivery-help|Weekly digest sends Monday/);

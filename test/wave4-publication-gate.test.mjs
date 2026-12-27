@@ -53,7 +53,7 @@ test("the shipped notice surface keeps real joins and omits missing states", () 
   assert.match(html, /\/contract-lifecycle\?id=/);
   assert.doesNotMatch(html, /async function checkbookByPin\(/);
   assert.doesNotMatch(html, /async function checkbookQueryByField\(/);
-  assert.match(html, /async function externalAwardForNotice\(r, el\)/);
+  assert.match(html, /async function externalAwardForNotice\(r,\s*el\)/);
   // The paper trail still comes from the renewal-chain reader; the notice route reaches
   // it through the Contracts lens gate rather than importing that lens on its cold path.
   assert.match(html, /noticeProcurementChain\(r\)/);
