@@ -4,15 +4,15 @@
     "annual-examination-schedule",
     "active-civil-service-list"
   ],
-  "verified_at": "2026-12-25",
+  "verified_at": "2026-12-27",
   "join": {
     "method": "exact_exam_number_zero_pad",
     "schedule_rows": 1271,
     "distinct_schedule_exams": 1271,
-    "distinct_list_aggregate_exams": 888,
-    "matched_pairs": 461,
+    "distinct_list_aggregate_exams": 891,
+    "matched_pairs": 464,
     "misses": {
-      "no_list_aggregate": 750,
+      "no_list_aggregate": 747,
       "missing_application_close": 10,
       "missing_established_date": 50,
       "established_before_application_close": 0
@@ -27,7 +27,7 @@
       "citywide": {
         "key": "citywide",
         "label": "citywide",
-        "n": 461,
+        "n": 464,
         "eligible": true,
         "p10_days": 106,
         "p50_days": 274,
@@ -39,7 +39,7 @@
       "open_competitive": {
         "key": "open_competitive",
         "label": "open competitive",
-        "n": 319,
+        "n": 322,
         "eligible": true,
         "p10_days": 99,
         "p50_days": 239,

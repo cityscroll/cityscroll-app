@@ -53,7 +53,7 @@
   ],
   "evidence_vintage": {
     "oldest": "2026-08-06T00:00:00.000Z",
-    "newest": "2026-12-27T14:03:35.874Z"
+    "newest": "2026-12-27T15:40:44.930Z"
   },
   "domains": [
     {
@@ -187,7 +187,7 @@
           "source_id": "city-record",
           "source_name": "City Record Online",
           "state": "measured",
-          "value": 1241,
+          "value": 1225,
           "evidence_vintage": "2026-12-10T22:52:06.314Z",
           "vintage_field": "sources.city_record.generated_at",
           "vintage_basis": "single"
@@ -264,7 +264,7 @@
           "source_id": "nyc-council-members",
           "source_name": "NYC Council Members (1999 to Present)",
           "state": "measured",
-          "value": 2196,
+          "value": 2192,
           "evidence_vintage": "2026-12-10T22:55:11.776Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single"
@@ -366,8 +366,8 @@
           "source_id": "city-record",
           "source_name": "City Record Online",
           "state": "measured",
-          "value": 93,
-          "evidence_vintage": "2026-12-16T21:22:06.498Z",
+          "value": 90,
+          "evidence_vintage": "2026-12-27T15:40:12.171Z",
           "vintage_field": "retrieved_at",
           "vintage_basis": "single"
         }
@@ -387,7 +387,7 @@
           "source_name": "City Record Online",
           "state": "measured",
           "value": 80,
-          "evidence_vintage": "2026-12-16T03:17:18.051Z",
+          "evidence_vintage": "2026-12-27T15:40:44.930Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single"
         }
@@ -407,7 +407,7 @@
           "source_name": "Annual Examination Schedule",
           "state": "measured",
           "value": 226,
-          "evidence_vintage": "2026-12-25T00:00:00.000Z",
+          "evidence_vintage": "2026-12-27T00:00:00.000Z",
           "vintage_field": "sources_retrieved_as_of",
           "vintage_basis": "single"
         }

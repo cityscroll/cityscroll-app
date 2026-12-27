@@ -1,16 +1,16 @@
 {
   "schema": "cityscroll.first_class_freshness_report.v1",
-  "generated_at": "2026-12-27T14:06:39.816Z",
-  "deployment_identity": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+  "generated_at": "2026-12-27T15:51:12.428Z",
+  "deployment_identity": null,
   "registry": "site/data/source_contracts.json#first_class_artifacts",
   "surface_count": 63,
   "status": "blocked",
   "counts": {
-    "fresh": 0,
+    "fresh": 4,
     "fresh_empty": 0,
-    "degraded": 24,
-    "stale": 12,
-    "unavailable": 27
+    "degraded": 18,
+    "stale": 10,
+    "unavailable": 31
   },
   "surfaces": [
     {
@@ -41,9 +41,9 @@
         "/browse/contracts/"
       ],
       "source_contract_id": "city-record",
-      "source_vintage": "2026-12-27T14:03:40.270Z",
-      "age_hours": 0.05,
-      "freshness_state": "degraded",
+      "source_vintage": "2026-12-23T14:25:23.563Z",
+      "age_hours": 97.43,
+      "freshness_state": "stale",
       "population_state": "populated",
       "population_count": 21,
       "complete_for_empty_claim": false,
@@ -51,7 +51,7 @@
       "production_evidence_field": "first_class.agency_demand_hierarchy",
       "production_freshness_gate": "block",
       "source_health_status": "Delayed",
-      "disclosure": "Retain the last verified agency demand hierarchy within the hard age; a rebuild whose counts do not reconcile is refused before it replaces the artifact."
+      "disclosure": "Do not present open demand counts, planned totals, response windows or payment medians as current after the hard maximum age."
     },
     {
       "id": "agency-mwbe-contract-share",
@@ -99,17 +99,17 @@
         "/browse/contracts/"
       ],
       "source_contract_id": "city-record",
-      "source_vintage": "2026-12-27T00:00:00.000Z",
-      "age_hours": 14.11,
-      "freshness_state": "degraded",
+      "source_vintage": "2026-12-23T00:00:00.000Z",
+      "age_hours": 111.85,
+      "freshness_state": "stale",
       "population_state": "populated",
-      "population_count": 85,
+      "population_count": 86,
       "complete_for_empty_claim": false,
       "owning_builder": "tools/build_agency_procurement_history_by_agency.mjs",
       "production_evidence_field": "first_class.agency_procurement_history_by_agency",
       "production_freshness_gate": "block",
       "source_health_status": "Delayed",
-      "disclosure": "Retain the last verified per-agency history within the hard age; a short, capped or partly invalid pull is published marked incomplete with its reasons and its counts against the publisher count."
+      "disclosure": "Do not present solicitation counts, response windows or registered-contract medians as current after the hard maximum age."
     },
     {
       "id": "agency-procurement-history",
@@ -120,8 +120,8 @@
       ],
       "source_contract_id": "checkbook-contracts",
       "source_vintage": "2026-12-10T22:24:26.058Z",
-      "age_hours": 399.7,
-      "freshness_state": "degraded",
+      "age_hours": 401.45,
+      "freshness_state": "fresh",
       "population_state": "populated",
       "population_count": 2487,
       "complete_for_empty_claim": false,
@@ -129,7 +129,7 @@
       "production_evidence_field": "first_class.agency_procurement_history",
       "production_freshness_gate": "block",
       "source_health_status": "Healthy",
-      "disclosure": "Retain the last verified agency purchasing-history projection within its hard age and label dated or stale families explicitly."
+      "disclosure": null
     },
     {
       "id": "agency-program-sites",
@@ -138,8 +138,8 @@
         "/browse/"
       ],
       "source_contract_id": "dycd-program-sites",
-      "source_vintage": "2026-11-11T01:40:22.368Z",
-      "age_hours": 1116.44,
+      "source_vintage": "2026-11-11T06:40:22.368Z",
+      "age_hours": 1113.18,
       "freshness_state": "degraded",
       "population_state": "populated",
       "population_count": 480,
@@ -216,7 +216,7 @@
       ],
       "source_contract_id": "abo-local-authorities",
       "source_vintage": "2026-12-23T03:05:27.999Z",
-      "age_hours": 107.02,
+      "age_hours": 108.76,
       "freshness_state": "degraded",
       "population_state": "populated",
       "population_count": 12,
@@ -236,7 +236,7 @@
       ],
       "source_contract_id": "city-record",
       "source_vintage": "2026-12-16T03:06:15.842Z",
-      "age_hours": 275.01,
+      "age_hours": 276.75,
       "freshness_state": "stale",
       "population_state": "populated",
       "population_count": 2,
@@ -256,7 +256,7 @@
       ],
       "source_contract_id": "city-record",
       "source_vintage": "2026-12-23T14:25:27.828Z",
-      "age_hours": 95.69,
+      "age_hours": 97.43,
       "freshness_state": "degraded",
       "population_state": "populated",
       "population_count": 8,
@@ -354,8 +354,8 @@
         "/browse/people/"
       ],
       "source_contract_id": "non-council-board-minutes",
-      "source_vintage": "2026-12-16T00:00:00.000Z",
-      "age_hours": 278.11,
+      "source_vintage": "2026-12-27T00:00:00.000Z",
+      "age_hours": 15.85,
       "freshness_state": "degraded",
       "population_state": "populated",
       "population_count": 59,
@@ -374,8 +374,8 @@
         "/now/"
       ],
       "source_contract_id": "public-consultations",
-      "source_vintage": "2026-12-27T13:58:10.969Z",
-      "age_hours": 0.14,
+      "source_vintage": "2026-12-23T14:19:41.886Z",
+      "age_hours": 97.53,
       "freshness_state": "degraded",
       "population_state": "populated",
       "population_count": 4,
@@ -414,7 +414,7 @@
       ],
       "source_contract_id": "dos-active-entities",
       "source_vintage": "2026-12-16T11:02:40.364Z",
-      "age_hours": 267.07,
+      "age_hours": 268.81,
       "freshness_state": "degraded",
       "population_state": "populated",
       "population_count": 3545,
@@ -432,17 +432,17 @@
         "/browse/"
       ],
       "source_contract_id": "irs-eo-bmf-ny",
-      "source_vintage": "2026-12-27T14:04:09.593Z",
-      "age_hours": 0.04,
-      "freshness_state": "degraded",
-      "population_state": "populated",
-      "population_count": 125979,
+      "source_vintage": null,
+      "age_hours": null,
+      "freshness_state": "unavailable",
+      "population_state": "unknown",
+      "population_count": null,
       "complete_for_empty_claim": false,
       "owning_builder": "tools/build_register_shards.mjs",
       "production_evidence_field": "first_class.irs_eo_bmf_ny",
       "production_freshness_gate": "block",
       "source_health_status": "Source-unavailable",
-      "disclosure": "Retain the last verified IRS EO BMF shard set within its hard age and disclose degraded freshness."
+      "disclosure": "Show IRS exempt-organization coverage as unavailable; never infer that no exempt organizations exist."
     },
     {
       "id": "land-default",
@@ -453,7 +453,7 @@
       ],
       "source_contract_id": "zap-projects",
       "source_vintage": "2026-12-10T22:46:39.021Z",
-      "age_hours": 399.33,
+      "age_hours": 401.08,
       "freshness_state": "stale",
       "population_state": "populated",
       "population_count": 40,
@@ -472,11 +472,11 @@
         "/now/"
       ],
       "source_contract_id": "zap-api-outcomes",
-      "source_vintage": "2026-12-27T14:03:35.874Z",
-      "age_hours": 0.05,
+      "source_vintage": "2026-12-23T14:25:20.795Z",
+      "age_hours": 97.43,
       "freshness_state": "degraded",
       "population_state": "populated",
-      "population_count": 15,
+      "population_count": 16,
       "complete_for_empty_claim": false,
       "owning_builder": "tools/build_land_upcoming_hearings.mjs",
       "production_evidence_field": "first_class.land_upcoming_hearings",
@@ -493,7 +493,7 @@
       ],
       "source_contract_id": "city-record",
       "source_vintage": "2026-12-10T00:00:00.000Z",
-      "age_hours": 422.11,
+      "age_hours": 423.85,
       "freshness_state": "stale",
       "population_state": "populated",
       "population_count": 28,
@@ -513,7 +513,7 @@
       ],
       "source_contract_id": "nyc-council-legistar",
       "source_vintage": "2026-12-06T10:35:06.524Z",
-      "age_hours": 507.53,
+      "age_hours": 509.27,
       "freshness_state": "stale",
       "population_state": "populated",
       "population_count": 313,
@@ -533,7 +533,7 @@
       ],
       "source_contract_id": "nyc-property-address-directory",
       "source_vintage": "2026-12-11T14:33:30.695Z",
-      "age_hours": 383.55,
+      "age_hours": 385.29,
       "freshness_state": "stale",
       "population_state": "populated",
       "population_count": 1241,
@@ -552,9 +552,9 @@
         "/browse/meetings/"
       ],
       "source_contract_id": "city-record",
-      "source_vintage": "2026-12-16T21:22:06.498Z",
-      "age_hours": 256.74,
-      "freshness_state": "stale",
+      "source_vintage": "2026-12-27T15:40:12.171Z",
+      "age_hours": 0.18,
+      "freshness_state": "degraded",
       "population_state": "populated",
       "population_count": 120,
       "complete_for_empty_claim": false,
@@ -562,7 +562,7 @@
       "production_evidence_field": "first_class.meetings_domain",
       "production_freshness_gate": "block",
       "source_health_status": "Delayed",
-      "disclosure": "Do not characterize the corpus as recent after the hard maximum age."
+      "disclosure": "Retain the last verified meeting corpus within its hard age and disclose degraded freshness."
     },
     {
       "id": "contracts-award-links",
@@ -571,17 +571,17 @@
         "/browse/contracts/"
       ],
       "source_contract_id": "city-record",
-      "source_vintage": "2026-12-19T00:00:00.000Z",
-      "age_hours": 206.11,
-      "freshness_state": "stale",
-      "population_state": "populated",
-      "population_count": 3856,
+      "source_vintage": null,
+      "age_hours": null,
+      "freshness_state": "unavailable",
+      "population_state": "unknown",
+      "population_count": null,
       "complete_for_empty_claim": false,
       "owning_builder": "tools/build_money_award_links.mjs",
       "production_evidence_field": "first_class.contracts_award_links",
       "production_freshness_gate": "block",
       "source_health_status": "Delayed",
-      "disclosure": "Do not describe a notice as having no award published yet, or an award as the latest, after the hard maximum age."
+      "disclosure": "Show the award link as unavailable; never read a missing file as no award published."
     },
     {
       "id": "contracts-open",
@@ -592,9 +592,9 @@
         "/now/"
       ],
       "source_contract_id": "city-record",
-      "source_vintage": "2026-12-25T00:00:00.000Z",
-      "age_hours": 62.11,
-      "freshness_state": "stale",
+      "source_vintage": "2026-12-27T00:00:00.000Z",
+      "age_hours": 15.85,
+      "freshness_state": "degraded",
       "population_state": "populated",
       "population_count": 40,
       "complete_for_empty_claim": false,
@@ -602,7 +602,7 @@
       "production_evidence_field": "first_class.contracts_open",
       "production_freshness_gate": "block",
       "source_health_status": "Delayed",
-      "disclosure": "Do not describe the snapshot as the current open-contract population after the hard maximum age."
+      "disclosure": "Retain future-dated rows only within the hard age and disclose that the complete open population is degraded."
     },
     {
       "id": "contracts-open-population",
@@ -611,17 +611,17 @@
         "/browse/contracts/"
       ],
       "source_contract_id": "city-record",
-      "source_vintage": "2026-12-27T00:00:00.000Z",
-      "age_hours": 14.11,
-      "freshness_state": "degraded",
+      "source_vintage": "2026-12-23T00:00:00.000Z",
+      "age_hours": 111.85,
+      "freshness_state": "stale",
       "population_state": "populated",
-      "population_count": 204,
+      "population_count": 205,
       "complete_for_empty_claim": false,
       "owning_builder": "tools/build_batch_precompute_snapshots.mjs",
       "production_evidence_field": "first_class.contracts_open_population",
       "production_freshness_gate": "block",
       "source_health_status": "Delayed",
-      "disclosure": "Retain the last verified open population within its hard age; a short, capped or partly invalid pull is published marked incomplete with its reasons and its count against the publisher count."
+      "disclosure": "Do not describe the list as every current open solicitation after the hard maximum age."
     },
     {
       "id": "contracts-agency-filter",
@@ -630,9 +630,9 @@
         "/browse/contracts/"
       ],
       "source_contract_id": "city-record",
-      "source_vintage": "2026-12-27T14:03:37.664Z",
-      "age_hours": 0.05,
-      "freshness_state": "degraded",
+      "source_vintage": "2026-12-23T14:25:23.017Z",
+      "age_hours": 97.43,
+      "freshness_state": "stale",
       "population_state": "populated",
       "population_count": 105,
       "complete_for_empty_claim": false,
@@ -640,7 +640,7 @@
       "production_evidence_field": "first_class.contracts_agency_filter",
       "production_freshness_gate": "block",
       "source_health_status": "Delayed",
-      "disclosure": "Retain the last verified procurement-agency filter within its hard age and disclose degraded freshness."
+      "disclosure": "Do not describe the agency filter as current after the hard maximum age."
     },
     {
       "id": "contracts-resident-snapshot",
@@ -650,8 +650,8 @@
       ],
       "source_contract_id": "ocp-recent-contract-awards",
       "source_vintage": "2026-12-19T11:57:10.800Z",
-      "age_hours": 194.16,
-      "freshness_state": "degraded",
+      "age_hours": 195.9,
+      "freshness_state": "fresh",
       "population_state": "populated",
       "population_count": 379,
       "complete_for_empty_claim": false,
@@ -659,7 +659,7 @@
       "production_evidence_field": "first_class.contracts_resident_snapshot",
       "production_freshness_gate": "block",
       "source_health_status": "Healthy",
-      "disclosure": "Retain the last verified resident contract snapshot within its hard age and disclose degraded freshness."
+      "disclosure": null
     },
     {
       "id": "community-board-committees",
@@ -669,8 +669,8 @@
         "/browse/people/"
       ],
       "source_contract_id": "non-council-board-minutes",
-      "source_vintage": "2026-12-16T00:00:00.000Z",
-      "age_hours": 278.11,
+      "source_vintage": "2026-12-27T00:00:00.000Z",
+      "age_hours": 15.85,
       "freshness_state": "degraded",
       "population_state": "populated",
       "population_count": 2,
@@ -688,17 +688,17 @@
         "/browse/"
       ],
       "source_contract_id": "nyc-sca-prequalified-firms",
-      "source_vintage": "2026-12-27T14:04:11.629Z",
-      "age_hours": 0.04,
-      "freshness_state": "degraded",
-      "population_state": "populated",
-      "population_count": 2139,
+      "source_vintage": null,
+      "age_hours": null,
+      "freshness_state": "unavailable",
+      "population_state": "unknown",
+      "population_count": null,
       "complete_for_empty_claim": false,
       "owning_builder": "tools/build_register_shards.mjs",
       "production_evidence_field": "first_class.nyc_sca_prequalified_firms",
       "production_freshness_gate": "block",
       "source_health_status": "Source-unavailable",
-      "disclosure": "Retain the last verified SCA firm shards within their hard age and disclose degraded freshness."
+      "disclosure": "Show SCA prequalification coverage as unavailable; never infer that no firms are prequalified."
     },
     {
       "id": "contracts-nycha-awarded-contracts",
@@ -726,17 +726,17 @@
         "/browse/"
       ],
       "source_contract_id": "nys-dol-contractor-registry",
-      "source_vintage": "2026-12-27T14:04:16.134Z",
-      "age_hours": 0.04,
-      "freshness_state": "degraded",
-      "population_state": "populated",
-      "population_count": 15600,
+      "source_vintage": null,
+      "age_hours": null,
+      "freshness_state": "unavailable",
+      "population_state": "unknown",
+      "population_count": null,
       "complete_for_empty_claim": false,
       "owning_builder": "tools/build_register_shards.mjs",
       "production_evidence_field": "first_class.nys_dol_contractor_registry",
       "production_freshness_gate": "block",
       "source_health_status": "Source-unavailable",
-      "disclosure": "Retain the last verified DOL contractor registry shards within their hard age and disclose degraded freshness."
+      "disclosure": "Show DOL contractor-registry coverage as unavailable; never infer that no contractors exist."
     },
     {
       "id": "oath-trial-calendar",
@@ -846,8 +846,8 @@
         "/now/"
       ],
       "source_contract_id": "pdc-calendar",
-      "source_vintage": "2026-12-27T14:03:41.733Z",
-      "age_hours": 0.05,
+      "source_vintage": "2026-12-23T14:25:25.321Z",
+      "age_hours": 97.43,
       "freshness_state": "degraded",
       "population_state": "populated",
       "population_count": 13,
@@ -925,8 +925,8 @@
       ],
       "source_contract_id": "ocp-recent-contract-awards",
       "source_vintage": "2026-12-19T11:59:45.428Z",
-      "age_hours": 194.12,
-      "freshness_state": "degraded",
+      "age_hours": 195.86,
+      "freshness_state": "fresh",
       "population_state": "populated",
       "population_count": 20491,
       "complete_for_empty_claim": false,
@@ -934,7 +934,7 @@
       "production_evidence_field": "first_class.contracts_procurement_query",
       "production_freshness_gate": "block",
       "source_health_status": "Healthy",
-      "disclosure": "Retain the last verified procurement query manifest within its hard age and disclose degraded freshness."
+      "disclosure": null
     },
     {
       "id": "contracts-procurement-rows",
@@ -944,8 +944,8 @@
       ],
       "source_contract_id": "ocp-recent-contract-awards",
       "source_vintage": "2026-12-19T11:59:45.428Z",
-      "age_hours": 194.12,
-      "freshness_state": "degraded",
+      "age_hours": 195.86,
+      "freshness_state": "fresh",
       "population_state": "populated",
       "population_count": 20491,
       "complete_for_empty_claim": false,
@@ -953,7 +953,7 @@
       "production_evidence_field": "first_class.contracts_procurement_rows",
       "production_freshness_gate": "block",
       "source_health_status": "Healthy",
-      "disclosure": "Retain the last verified procurement rows within their hard age and disclose degraded freshness."
+      "disclosure": null
     },
     {
       "id": "procurement-codes-naics-2022",
@@ -963,7 +963,7 @@
       ],
       "source_contract_id": "procurement-codes-naics-2022",
       "source_vintage": "2026-12-25T09:27:30.211Z",
-      "age_hours": 52.65,
+      "age_hours": 54.4,
       "freshness_state": "degraded",
       "population_state": "populated",
       "population_count": 2125,
@@ -982,7 +982,7 @@
       ],
       "source_contract_id": "procurement-codes-nyc-commodity-directory",
       "source_vintage": "2026-12-25T09:27:30.610Z",
-      "age_hours": 52.65,
+      "age_hours": 54.39,
       "freshness_state": "degraded",
       "population_state": "populated",
       "population_count": 9038,
@@ -1020,7 +1020,7 @@
       ],
       "source_contract_id": "dycd-program-sites",
       "source_vintage": "2026-12-10T00:00:00.000Z",
-      "age_hours": 422.11,
+      "age_hours": 423.85,
       "freshness_state": "degraded",
       "population_state": "populated",
       "population_count": 9,
@@ -1041,7 +1041,7 @@
       ],
       "source_contract_id": "city-record",
       "source_vintage": "2026-12-10T14:01:00.000Z",
-      "age_hours": 408.09,
+      "age_hours": 409.84,
       "freshness_state": "stale",
       "population_state": "populated",
       "population_count": 133,
@@ -1081,17 +1081,17 @@
         "/now/"
       ],
       "source_contract_id": "city-record",
-      "source_vintage": "2026-12-16T21:22:06.498Z",
-      "age_hours": 256.74,
-      "freshness_state": "stale",
+      "source_vintage": "2026-12-27T15:40:12.171Z",
+      "age_hours": 0.18,
+      "freshness_state": "degraded",
       "population_state": "populated",
-      "population_count": 93,
+      "population_count": 90,
       "complete_for_empty_claim": false,
       "owning_builder": "tools/build_rules_meetings_domain_observations.mjs",
       "production_evidence_field": "first_class.rules_domain",
       "production_freshness_gate": "block",
       "source_health_status": "Delayed",
-      "disclosure": "Do not characterize the rules corpus as recent after the hard maximum age."
+      "disclosure": "Retain the last verified rules corpus within its hard age and disclose degraded freshness."
     },
     {
       "id": "rules-semantic-lane",
@@ -1100,9 +1100,9 @@
         "/browse/rules/"
       ],
       "source_contract_id": "city-record",
-      "source_vintage": "2026-12-16T21:22:06.498Z",
-      "age_hours": 256.74,
-      "freshness_state": "stale",
+      "source_vintage": "2026-12-27T15:40:12.171Z",
+      "age_hours": 0.18,
+      "freshness_state": "degraded",
       "population_state": "populated",
       "population_count": 2,
       "complete_for_empty_claim": false,
@@ -1110,7 +1110,7 @@
       "production_evidence_field": "first_class.rules_semantic_lane",
       "production_freshness_gate": "block",
       "source_health_status": "Delayed",
-      "disclosure": "Do not present semantic rule coverage as current after the hard maximum age."
+      "disclosure": "Retain the last verified semantic projection within its hard age and disclose degraded freshness."
     },
     {
       "id": "sbs-certified-businesses",
@@ -1159,9 +1159,9 @@
         "/browse/staffing/"
       ],
       "source_contract_id": "city-record",
-      "source_vintage": "2026-12-16T03:17:18.051Z",
-      "age_hours": 274.82,
-      "freshness_state": "stale",
+      "source_vintage": "2026-12-27T15:40:44.930Z",
+      "age_hours": 0.17,
+      "freshness_state": "degraded",
       "population_state": "populated",
       "population_count": 80,
       "complete_for_empty_claim": false,
@@ -1169,7 +1169,7 @@
       "production_evidence_field": "first_class.staffing_hires",
       "production_freshness_gate": "block",
       "source_health_status": "Delayed",
-      "disclosure": "Do not describe appointments as recent after the hard maximum age."
+      "disclosure": "Retain the last verified appointments snapshot within its hard age and disclose degraded freshness."
     },
     {
       "id": "staffing-exams",
@@ -1201,8 +1201,8 @@
         "/search/"
       ],
       "source_contract_id": "nyc-council-legistar",
-      "source_vintage": "2026-12-25T08:22:13.494Z",
-      "age_hours": 53.74,
+      "source_vintage": "2026-12-27T14:31:28.755Z",
+      "age_hours": 1.33,
       "freshness_state": "degraded",
       "population_state": "populated",
       "population_count": 38,
