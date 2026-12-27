@@ -461,7 +461,7 @@
     },
     {
       "adapter_id": "mcp.get_land_project@1",
-      "adapter_semantic_sha256": "39d6e01bbceda725f874a5522f7f5891e6ffd0f18bfb20b70f59ce70342fe24a",
+      "adapter_semantic_sha256": "fd766ad98e0b699f6d46ba86b99fa09a110d7face7745b5fccf5842c276d263d",
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -475,7 +475,7 @@
       },
       "calls": 1,
       "capability_reference": "land.project.get@1",
-      "direct_semantic_sha256": "39d6e01bbceda725f874a5522f7f5891e6ffd0f18bfb20b70f59ce70342fe24a",
+      "direct_semantic_sha256": "fd766ad98e0b699f6d46ba86b99fa09a110d7face7745b5fccf5842c276d263d",
       "name": "get_land_project",
       "operation_class": "read",
       "parity": "pass",
@@ -486,7 +486,7 @@
     },
     {
       "adapter_id": "mcp.browse_land_projects@1",
-      "adapter_semantic_sha256": "f1bdddc5fc6dadca8d8294979bfa719ac7fd757aa6be303e761b7b03690d0f9c",
+      "adapter_semantic_sha256": "c3a81879e4ea50392c23bd1f3b665376cfac3b99facd01056cfa8a791df887b6",
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -503,7 +503,7 @@
       },
       "calls": 1,
       "capability_reference": "land.projects.browse@1",
-      "direct_semantic_sha256": "f1bdddc5fc6dadca8d8294979bfa719ac7fd757aa6be303e761b7b03690d0f9c",
+      "direct_semantic_sha256": "c3a81879e4ea50392c23bd1f3b665376cfac3b99facd01056cfa8a791df887b6",
       "name": "browse_land_projects",
       "operation_class": "read",
       "parity": "pass",
