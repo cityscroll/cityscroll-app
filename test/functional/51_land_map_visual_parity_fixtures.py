@@ -135,8 +135,8 @@ READ_MAP_STATE = """() => {
     summary_text: summary ? summary.textContent.trim() : '',
     list_empty: !!document.querySelector('.land-empty-state'),
     list_rows: document.querySelectorAll('#llist .row').length,
-    list_ids: [...document.querySelectorAll('#llist a[href*="#land/"]')]
-      .map((a) => decodeURIComponent(a.getAttribute('href').split('#land/')[1] || ''))
+    list_ids: [...document.querySelectorAll('#llist a[href*="/projects/"]')]
+      .map((a) => decodeURIComponent((a.getAttribute('href').split('/projects/')[1] || '').split('/')[0]))
       .filter(Boolean),
     marker_ids: [...document.querySelectorAll('#land-map-panel [data-land-map-project][role="button"]')]
       .map((m) => m.dataset.landMapProject),

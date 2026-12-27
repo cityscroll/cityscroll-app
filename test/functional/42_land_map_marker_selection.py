@@ -29,7 +29,10 @@ from land_network import isolate_land_page
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "test" / "functional" / "assets"))
-from land_map_specimens import install_point_masking, find_marker_by_method, find_unmapped_project_id  # noqa: E402
+from land_map_specimens import (  # noqa: E402
+    install_point_masking, find_marker_by_method, find_unmapped_project_id,
+    open_retained_land_detail, wait_for_land_record,
+)
 
 BASE = os.environ.get("CROL_BASE", "http://127.0.0.1:8000/").rstrip("/")
 MAP_ROUTE = "/browse/zoning/?view=map"
@@ -267,8 +270,8 @@ def check_detail_and_back_preserve_scope_and_focus(page) -> None:
     selected_href = read_selection(page)["detail_href"]
     list_href = page.evaluate(
         """(id) => {
-          const link = [...document.querySelectorAll('#llist a[href*="#land/"]')]
-            .find((a) => a.getAttribute('href').includes(`#land/${id}`));
+          const link = [...document.querySelectorAll('#llist a[href*="/projects/"]')]
+            .find((a) => a.getAttribute('href').includes(`/projects/${id}/`));
           return link ? new URL(link.getAttribute('href'), location.href).href : null;
         }""",
         ANCHOR_SPECIMEN,
@@ -277,14 +280,9 @@ def check_detail_and_back_preserve_scope_and_focus(page) -> None:
     assert selected_href == list_href, (
         f"the selection offers {selected_href} but the List card offers {list_href}")
 
+    # The canonical detail action leaves for the project's record page.
     page.locator(".land-map-selected-detail").click()
-    page.wait_for_function(
-        "(id) => location.hash.includes(`#land/${id}`)", arg=ANCHOR_SPECIMEN, timeout=20_000)
-    page.wait_for_function(
-        "(id) => (document.getElementById('ldetail') || {}).innerHTML?.includes(id)",
-        arg=ANCHOR_SPECIMEN, timeout=30_000)
-    assert page.evaluate("() => document.getElementById('land-item-card').hidden") is False, (
-        "the canonical detail action opened no project record")
+    wait_for_land_record(page, ANCHOR_SPECIMEN)
 
     page.go_back()
     wait_for_map(page)
@@ -401,13 +399,15 @@ def check_unmapped_project_has_no_marker_to_select(browser) -> None:
     page.goto(f"{BASE}{MAP_ROUTE}", wait_until="domcontentloaded", timeout=45_000)
     wait_for_map(page)
     assert marker(page, UNMAPPED_SPECIMEN).count() == 0, "an unplaced project was given a marker"
-    # It stays reachable exactly the way the List reaches it.
-    page.goto(f"{BASE}/browse/zoning/#land/{UNMAPPED_SPECIMEN}",
-              wait_until="domcontentloaded", timeout=45_000)
-    page.wait_for_function("() => document.body.dataset.appReady === 'true'", timeout=45_000)
-    page.wait_for_function(
-        "(id) => (document.getElementById('ldetail') || {}).innerHTML?.includes(id)",
-        arg=UNMAPPED_SPECIMEN, timeout=30_000)
+    # It stays reachable without a marker: its List card links to its record page, and the
+    # retained detail still opens for it.
+    card_href = page.evaluate(
+        """(id) => [...document.querySelectorAll('#llist a[href*="/projects/"]')]
+          .map((a) => a.getAttribute('href')).find((href) => href.includes(`/projects/${id}/`)) || null""",
+        UNMAPPED_SPECIMEN,
+    )
+    assert card_href, f"the List has no card linking to {UNMAPPED_SPECIMEN}"
+    open_retained_land_detail(page, BASE, UNMAPPED_SPECIMEN)
     assert page.evaluate("() => document.getElementById('land-item-card').hidden") is False
     print("unmapped-selection:", json.dumps({"id": UNMAPPED_SPECIMEN, "marker": False, "reachable": True}))
     page.close()

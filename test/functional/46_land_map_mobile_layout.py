@@ -24,7 +24,9 @@ from land_network import isolate_land_page
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "test" / "functional" / "assets"))
 from land_map_expectations import expected_counts_for_list  # noqa: E402
-from land_map_specimens import install_point_masking, find_marker_by_method, find_unmapped_project_id  # noqa: E402
+from land_map_specimens import (  # noqa: E402
+    install_point_masking, find_marker_by_method, find_unmapped_project_id, wait_for_land_record,
+)
 
 BASE = os.environ.get("CROL_BASE", "http://127.0.0.1:8000/").rstrip("/")
 MAP_ROUTE = "/browse/zoning/?view=map"
@@ -110,8 +112,8 @@ def read_layout(page) -> dict:
             list_link_present: Boolean(listLink),
             list_link_reachable: inViewport(listLink),
             list_link_href: listLink ? listLink.getAttribute('href') : null,
-            list_ids: [...document.querySelectorAll('#llist a[href*="#land/"]')]
-              .map((a) => decodeURIComponent(a.getAttribute('href').split('#land/')[1] || ''))
+            list_ids: [...document.querySelectorAll('#llist a[href*="/projects/"]')]
+              .map((a) => decodeURIComponent((a.getAttribute('href').split('/projects/')[1] || '').split('/')[0]))
               .filter(Boolean),
             list_rows: document.querySelectorAll('#llist .row').length,
           };
@@ -203,16 +205,8 @@ def check_fixture(browser, width: int, height: int) -> None:
         marker(page, ANCHOR_SPECIMEN).tap()
         page.wait_for_selector("#land-map-selected", timeout=15_000)
         page.locator(".land-map-selected-detail").tap()
-        page.wait_for_function(
-            "(id) => location.hash.includes(`#land/${id}`)", arg=ANCHOR_SPECIMEN, timeout=20_000)
-        # Poll until the card exists and is shown. A bare `.hidden` read throws
-        # TypeError while the SPA is mid-transition (card briefly absent), which
-        # Playwright treats as failure instead of continuing to wait.
-        page.wait_for_function(
-            "() => { const el = document.getElementById('land-item-card'); "
-            "return Boolean(el) && el.hidden === false; }",
-            timeout=30_000,
-        )
+        # The canonical detail action leaves for the project's record page.
+        wait_for_land_record(page, ANCHOR_SPECIMEN)
         page.go_back()
         wait_for_map(page)
         page.wait_for_selector("#land-map-selected", timeout=20_000)

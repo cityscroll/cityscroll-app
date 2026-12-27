@@ -18,8 +18,38 @@ from __future__ import annotations
 
 import json
 import re
+from urllib.parse import quote, urlsplit
 
 import land_map_expectations
+
+
+def land_record_path(project_id: str) -> str:
+    """The project record route every Land List card and map marker links to."""
+    return f"/projects/{quote(project_id, safe='')}/"
+
+
+def wait_for_land_record(page, project_id: str, timeout: int = 20_000) -> None:
+    """Wait until the browser has followed a link to the project's record page.
+
+    The record page is rendered at the edge, so the static test server answers it with 404;
+    the address the browser reached is what this proves.
+    """
+    path = land_record_path(project_id)
+    page.wait_for_url(lambda url: urlsplit(url).path == path, timeout=timeout)
+
+
+def open_retained_land_detail(page, base: str, project_id: str) -> None:
+    """Open the retained application's in-place detail for one project.
+
+    The record route sends an id it cannot serve here, so this is the detail a resident still
+    reaches when the record page is unavailable.
+    """
+    page.goto(f"{base.rstrip('/')}/app/#land/{quote(project_id, safe='')}",
+              wait_until="domcontentloaded", timeout=45_000)
+    page.wait_for_function("() => document.body.dataset.appReady === 'true'", timeout=45_000)
+    page.wait_for_function(
+        "(id) => (document.getElementById('ldetail') || {}).innerHTML?.includes(id)",
+        arg=project_id, timeout=30_000)
 
 
 def find_marker_by_method(page, method: str) -> str:
@@ -116,8 +146,8 @@ def _unmapped_ids(page) -> list[str]:
         """() => {
           const mapped = new Set([...document.querySelectorAll(
             '#land-map-panel [data-land-map-project]')].map((el) => el.dataset.landMapProject));
-          return [...document.querySelectorAll('#llist a[href*="#land/"]')]
-            .map((a) => decodeURIComponent(a.getAttribute('href').split('#land/')[1] || ''))
+          return [...document.querySelectorAll('#llist a[href*="/projects/"]')]
+            .map((a) => decodeURIComponent((a.getAttribute('href').split('/projects/')[1] || '').split('/')[0]))
             .filter((id) => id && !mapped.has(id))
             .sort();
         }"""
@@ -145,8 +175,8 @@ def _mask_marked_rows(page, need: int) -> None:
             }
           }
           const mapped = new Set(markers.map((marker) => marker.id));
-          return [...document.querySelectorAll('#llist a[href*="#land/"]')]
-            .map((a) => decodeURIComponent(a.getAttribute('href').split('#land/')[1] || ''))
+          return [...document.querySelectorAll('#llist a[href*="/projects/"]')]
+            .map((a) => decodeURIComponent((a.getAttribute('href').split('/projects/')[1] || '').split('/')[0]))
             .filter((id) => id && mapped.has(id) && !keep.has(id))
             .sort()
             .reverse();
