@@ -10,6 +10,7 @@ import {
   createSiteLifecycleReader,
 } from "./site_lifecycle_reader.mjs";
 
+import { landProjectHref } from "./land_project_route.mjs";
 export const SITE_LIFECYCLE_SCHEMA = READER_SITE_LIFECYCLE_SCHEMA;
 export const SITE_LIFECYCLE_MEMBER_SCHEMA = "cityscroll.site_lifecycle_member.v1";
 export const SITE_LIFECYCLE_SHARD_SIZE = 250;
@@ -55,13 +56,13 @@ function projectMembers(row, projectLots = []) {
   const lots = [...new Set(projectLots.filter((lot) => id(lot?.project_id) === projectId).flatMap((lot) => lot?.bbls || lot?.bbl ? (lot.bbls || [lot.bbl]) : []).map(bbl).filter(Boolean))].sort();
   if (!lots.length) return [];
   const out = [];
-  const href = clean(row.href, 1200) || `/browse/zoning/#land/${encodeURIComponent(projectId)}`;
+  const href = clean(row.href, 1200) || landProjectHref(projectId);
   const title = row.project_name || row.title || projectId;
   const sourceEvents = ["app_filed_date", "noticed_date", "approval_date", "completed_date"].map((field) => ({ event: field.replaceAll("_", " "), date: row[field] })).filter((event) => date(event.date));
   const event = sourceEvents[0]?.date || null;
   out.push(member({ subjectId: `land:project:${projectId}`, subjectHref: href, recordKind: "land_project", sourceSystem: row.source_system || "zap-projects-open-data", sourceEventDate: event, datePrecision: event ? "day" : "unknown", sourceEvents, title, evidencePath: row.evidence_path || `zap-projects-open-data:${projectId}`, footprintScope: lots }));
   const applications = String(row.ulurp_numbers || "").split(/[;,]/).map((v) => clean(v, 80)).filter(Boolean);
-  for (const application of [...new Set(applications)].sort()) out.push(member({ subjectId: `land:application:${application}`, subjectHref: `/browse/zoning/#land/${encodeURIComponent(projectId)}`, recordKind: "land_application", sourceSystem: row.source_system || "zap-projects-open-data", sourceEventDate: event, title: application, evidencePath: row.evidence_path || `zap-projects-open-data:${projectId}#ulurp_numbers`, footprintScope: lots, relationPath: [`land:project:${projectId}`] }));
+  for (const application of [...new Set(applications)].sort()) out.push(member({ subjectId: `land:application:${application}`, subjectHref: landProjectHref(projectId), recordKind: "land_application", sourceSystem: row.source_system || "zap-projects-open-data", sourceEventDate: event, title: application, evidencePath: row.evidence_path || `zap-projects-open-data:${projectId}#ulurp_numbers`, footprintScope: lots, relationPath: [`land:project:${projectId}`] }));
   return out.filter(Boolean);
 }
 

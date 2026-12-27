@@ -350,7 +350,7 @@ test("A1 notice 20260603044 reaches 2023X0149 through about_project with source 
   assert.notEqual(material.canonical_relation, "project_disposition");
   const reader = aboutProjectReaderProjection(material);
   assert.equal(reader.visible, true);
-  assert.equal(reader.href, "#land/2023X0149");
+  assert.equal(reader.href, "/projects/2023X0149/");
   assert.equal(reader.proof.identifier, "240206ZMX");
   assert.equal(reader.proof.source_system, "city_record");
   assert.equal(reader.proof.source_url, specimen.notice.source_url);

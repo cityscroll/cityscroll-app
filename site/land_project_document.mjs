@@ -18,9 +18,11 @@ import { followingUrlFromWatch } from "./following_view.mjs";
 import { publishedMatterHref } from "./legislative_matter_availability.mjs";
 import { humanDateText } from "./human_date.mjs";
 import { renderCiteOrReproduce } from "./cite_or_reproduce.mjs";
+import { LAND_PROJECT_ID_PATTERN, landProjectPath as landProjectRoutePath } from "./land_project_route.mjs";
+import { landSameApplicantProjectsHTML, sameApplicantProjectsView } from "./land_same_applicant_projects.mjs";
 
 export const LAND_PROJECT_DOCUMENT_SCHEMA = "cityscroll.land_project_document.v1";
-const PROJECT_ID_RE = /^[A-Za-z0-9][A-Za-z0-9_-]{3,31}$/;
+const PROJECT_ID_RE = LAND_PROJECT_ID_PATTERN;
 
 const CD_PREFIX_TO_BOROUGH = Object.freeze({
   M: { slug: "manhattan", label: "Manhattan" },
@@ -46,8 +48,7 @@ export function normalizeLandProjectId(value) {
 }
 
 export function landProjectPath(id) {
-  const normalized = normalizeLandProjectId(id);
-  return normalized ? `/projects/${encodeURIComponent(normalized)}/` : "/browse/zoning/";
+  return landProjectRoutePath(normalizeLandProjectId(id)) || "/browse/zoning/";
 }
 
 function boardFromCode(code) {
@@ -69,6 +70,35 @@ function projectRecordFromSources(id, { catalog = null, defaultUlurp = null } = 
   return sources.find((row) => normalizeLandProjectId(row?.project_id) === id) || null;
 }
 
+/**
+ * A project the catalog no longer carries can still be named by the exact
+ * `zap-bbl` parcel links the edge already reads. Only the fields that lookup
+ * published (name, status, its dated event) are carried; nothing is inferred.
+ */
+function projectRecordFromParcelLinks(id, crossDomain = null) {
+  for (const bucket of Object.values(crossDomain?.by_bbl || {})) {
+    const projects = Array.isArray(bucket?.land_projects) ? bucket.land_projects : [];
+    const row = projects.find((item) => normalizeLandProjectId(item?.project_id) === id);
+    if (!row) continue;
+    const when = clean(row.when, 40) || null;
+    const basis = clean(row.date_basis, 80);
+    return {
+      project_id: id,
+      project_name: clean(row.label, 260) || null,
+      public_status: clean(row.public_status, 80) || null,
+      completed_date: /completed/i.test(basis) ? when : null,
+      approval_date: /approv/i.test(basis) ? when : null,
+      _record_source: "parcel_links",
+    };
+  }
+  return null;
+}
+
+function landDateText(value) {
+  const text = clean(value, 40);
+  return text ? humanDateText(text) || null : null;
+}
+
 function communityBoardPositionsForProject(id, boardPositions = null) {
   const out = [];
   const boards = boardPositions?.boards || {};
@@ -84,6 +114,7 @@ function communityBoardPositionsForProject(id, boardPositions = null) {
         position: clean(pos.position, 120) || "Recorded position",
         status: clean(pos.status, 80) || null,
         recorded_on: clean(pos.recorded_on, 40) || null,
+        recorded_on_text: landDateText(pos.recorded_on),
       });
     }
   }
@@ -151,8 +182,13 @@ export function buildLandProjectDocumentView(projectId, {
 } = {}) {
   const id = normalizeLandProjectId(projectId);
   if (!id) return null;
-  const project = projectRecordFromSources(id, { catalog, defaultUlurp });
+  const project = projectRecordFromSources(id, { catalog, defaultUlurp })
+    || projectRecordFromParcelLinks(id, crossDomain);
   if (!project) return null;
+  const projectRows = [
+    ...(Array.isArray(catalog?.projects) ? catalog.projects : []),
+    ...(Array.isArray(defaultUlurp?.projects) ? defaultUlurp.projects : []),
+  ];
 
   const title = clean(project.project_name, 260) || id;
   const borough = clean(project.borough, 60) || null;
@@ -171,8 +207,11 @@ export function buildLandProjectDocumentView(projectId, {
     if (board && !boardMap.has(board.body_id)) boardMap.set(board.body_id, board);
   }
   const councilDistricts = [...new Set(
-    (Array.isArray(layers.council_district?.places) ? layers.council_district.places : [])
-      .map((value) => clean(value, 20))
+    [
+      ...(Array.isArray(layers.council_district?.places) ? layers.council_district.places : []),
+      ...(project.cc_district ? String(project.cc_district).split(/[;,/\s]+/) : []),
+    ]
+      .map((value) => clean(value, 20).replace(/^0+/, ""))
       .filter((value) => /^(?:[1-9]|[1-4]\d|5[01])$/.test(value)),
   )].sort((a, b) => Number(a) - Number(b)).map((district) => ({
     district,
@@ -192,6 +231,20 @@ export function buildLandProjectDocumentView(projectId, {
     procedure: clean(project.ulurp_non, 40) || null,
     public_status: clean(project.public_status, 80) || null,
     current_milestone: clean(project.current_milestone, 200) || null,
+    current_milestone_date: landDateText(project.current_milestone_date),
+    filed_date: landDateText(project.app_filed_date),
+    approval_date: landDateText(project.approval_date),
+    completed_date: landDateText(project.completed_date),
+    record_source: project._record_source || "catalog",
+    same_applicant: projectRows.length
+      ? sameApplicantProjectsView({
+        projectId: id,
+        applicantLabel: project.primary_applicant,
+        rows: projectRows,
+        vintage: clean(catalog?.materialized_at || catalog?.generated_at, 40) || null,
+        scope: "retained_land_project_snapshot",
+      })
+      : null,
     ulurp_numbers: clean(project.ulurp_numbers, 240) || null,
     actions: clean(project.actions, 240) || null,
     mih_flag: String(project.mih_flag).toLowerCase() === "true",
@@ -224,27 +277,89 @@ function linkNode(href, label, { targetKind = "record", targetId = "", relation 
   });
 }
 
+// English copy for the shared same-applicant section. The note is the one the
+// Land detail view already shows (site/i18n.js `land_same_applicant_*`); a
+// field the publisher left empty renders as nothing rather than a gap notice.
+const SAME_APPLICANT_COPY = Object.freeze({
+  land_same_applicant_heading: "Other projects listing this applicant",
+  land_same_applicant_count_one: "1 other project",
+  land_same_applicant_count_other: "{n} other projects",
+  land_same_applicant_note: "These projects record exactly the same applicant name in the Zoning Application Portal. A shared name is a shared published label: on its own it does not establish shared ownership, a parent company, common representation, or a political position.",
+  land_same_applicant_name_unpublished: "Unnamed project",
+  land_same_applicant_status_unpublished: "",
+  land_same_applicant_milestone_unpublished: "",
+  land_same_applicant_truncated: "Showing {shown} of {total} recorded projects.",
+  land_same_applicant_vintage: "Project records as of {date}.",
+});
+
+function sameApplicantT(key, vars = {}) {
+  return String(SAME_APPLICANT_COPY[key] ?? "").replace(/\{(\w+)\}/g, (_, name) => String(vars[name] ?? ""));
+}
+
+function factList(rows) {
+  const present = rows.filter(Boolean);
+  return present.length
+    ? `<dl class="node-facts">${present.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>`
+    : "";
+}
+
 export function renderLandProjectDocument(view, { currentHref = "", assetPrefix = "/" } = {}) {
   if (!view?.id || view?.schema !== LAND_PROJECT_DOCUMENT_SCHEMA) return "";
-  const kickerParts = ["Land-use application", view.procedure, view.public_status].filter(Boolean);
-  const facts = [
-    ["ZAP project ID", view.id],
-    view.applicant ? ["Applicant", view.applicant.href
-      ? linkNode(view.applicant.href, view.applicant.name, { targetKind: "agency", targetId: view.applicant.name, relation: "applicant", projectId: view.id })
-      : esc(view.applicant.name)] : null,
-    view.current_milestone ? ["Current milestone", esc(view.current_milestone)] : null,
-    view.ulurp_numbers ? ["Application numbers", esc(view.ulurp_numbers)] : null,
-    view.actions ? ["Actions", esc(view.actions)] : null,
-    view.mih_flag ? ["Housing", "Mandatory Inclusionary Housing (MIH)"] : null,
-  ].filter(Boolean);
-  const overviewSection = renderNodeSection({
-    heading: "Application details",
-    headingId: "project-overview",
+  const kickerParts = ["Land-use application", view.procedure].filter(Boolean);
+
+  // 1. Where it stands and what you can do now.
+  const milestone = view.current_milestone
+    ? [view.current_milestone, view.current_milestone_date].filter(Boolean).join(" · ")
+    : null;
+  const standingFacts = factList([
+    view.public_status ? ["Status", esc(view.public_status)] : null,
+    milestone ? ["Current step", esc(milestone)] : null,
+    view.completed_date ? ["Completed", esc(view.completed_date)] : null,
+    !view.completed_date && view.approval_date ? ["Approved", esc(view.approval_date)] : null,
+    view.filed_date ? ["Filed", esc(view.filed_date)] : null,
+  ]);
+  const hearingsList = view.hearings.length
+    ? `<h3 class="node-subheading">Public hearings</h3><ul class="node-record-list" data-project-hearings="1">${view.hearings.map((hearing) => {
+      const meta = [humanDateText(hearing.date, { time: true }), hearing.location].filter(Boolean).join(" · ");
+      return `<li class="node-record"><div class="node-record-main">${esc(hearing.body)}</div>${meta ? `<span class="muted node-muted">${esc(meta)}</span>` : ""}</li>`;
+    }).join("")}</ul>`
+    : "";
+  const positionsList = view.board_positions.length
+    ? `<h3 class="node-subheading">Community Board positions</h3><ul class="node-record-list" data-project-cb-positions="1">${view.board_positions.map((pos) => {
+      const board = pos.board_href
+        ? linkNode(pos.board_href, pos.board_label, { targetKind: "community-board", targetId: pos.body_id, relation: "issued position", projectId: view.id })
+        : esc(pos.board_label);
+      const recorded = pos.recorded_on
+        ? `<time datetime="${esc(pos.recorded_on)}">${esc(pos.recorded_on_text || pos.recorded_on)}</time>`
+        : "";
+      const meta = [esc(pos.position), pos.status ? esc(pos.status) : "", recorded].filter(Boolean).join(" · ");
+      return `<li class="node-record"><div class="node-record-main">${board}</div><span class="muted node-muted">${meta}</span></li>`;
+    }).join("")}</ul>`
+    : "";
+  const watchHref = followingUrlFromWatch({ lens: "land", filter: { kw: view.id } }, { frequency: "weekly" });
+  const actions = renderNodeActions([
+    { kind: "link", label: "Watch this project", href: watchHref, primary: true, className: "civic-object-action" },
+    { kind: "link", label: "Open on the map", href: view.map_href, className: "civic-object-action" },
+  ], { ariaLabel: "Project actions", exportClass: "object_actions", extraClass: "civic-object-actions" });
+  const standingSection = renderNodeSection({
+    heading: "Where it stands",
+    headingId: "project-standing",
     extraClass: "node-card civic-object-section",
-    body: `<dl class="node-facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>`,
+    attrs: { "data-project-standing": "1" },
+    body: `${standingFacts}${hearingsList}${positionsList}${actions}`,
     exportClass: "object_identity",
   });
 
+  // 2. Applicant and place.
+  const detailFacts = factList([
+    view.applicant ? ["Applicant", view.applicant.href
+      ? linkNode(view.applicant.href, view.applicant.name, { targetKind: "agency", targetId: view.applicant.name, relation: "applicant", projectId: view.id })
+      : esc(view.applicant.name)] : null,
+    view.actions ? ["Actions", esc(view.actions)] : null,
+    view.mih_flag ? ["Housing", "Mandatory Inclusionary Housing (MIH)"] : null,
+    view.ulurp_numbers ? ["Application numbers", esc(view.ulurp_numbers)] : null,
+    ["Project number", esc(view.id)],
+  ]);
   const placeRows = [];
   if (view.borough) {
     placeRows.push(`<li class="node-record"><div class="node-record-main"><strong>Borough:</strong> ${linkNode(view.borough.href, view.borough.name, { targetKind: "place", targetId: view.borough.name, relation: "located in", projectId: view.id })}</div></li>`);
@@ -257,34 +372,38 @@ export function renderLandProjectDocument(view, { currentHref = "", assetPrefix 
     const links = view.council_districts.map((dist) => linkNode(dist.href, dist.label, { targetKind: "district", targetId: dist.district, relation: "in council district", projectId: view.id })).join(", ");
     placeRows.push(`<li class="node-record"><div class="node-record-main"><strong>City Council district:</strong> ${links}</div></li>`);
   }
-  const placeSection = placeRows.length
+  if (view.parcels.length) {
+    const links = view.parcels.map((parcel) => linkNode(parcel.href, parcel.label, { targetKind: "parcel", targetId: parcel.bbl, relation: "sits on parcel", projectId: view.id })).join(", ");
+    placeRows.push(`<li class="node-record" data-project-parcels="1"><div class="node-record-main"><strong>Parcels:</strong> ${links}</div></li>`);
+  }
+  const applicantSection = renderNodeSection({
+    heading: "Applicant and place",
+    headingId: "project-overview",
+    extraClass: "node-card civic-object-section",
+    attrs: { "data-project-governance": "1" },
+    body: `${detailFacts}${placeRows.length ? `<ul class="node-record-list">${placeRows.join("")}</ul>` : ""}`,
+    exportClass: "object_members",
+  });
+
+  // 3. Linked projects (shared published applicant label, with its note).
+  const sameApplicantHTML = landSameApplicantProjectsHTML(view.same_applicant, {
+    t: sameApplicantT,
+    tn: (base, n) => sameApplicantT(n === 1 ? `${base}_one` : `${base}_other`, { n }),
+    escape: esc,
+    formatDate: (value) => humanDateText(value) || "",
+  });
+  const linkedSection = sameApplicantHTML
     ? renderNodeSection({
-      heading: "Place and local governance",
-      headingId: "project-governance",
+      heading: "Linked projects",
+      headingId: "project-linked",
       extraClass: "node-card civic-object-section",
-      attrs: { "data-project-governance": "1" },
-      body: `<ul class="node-record-list">${placeRows.join("")}</ul>`,
+      attrs: { "data-project-linked": "1" },
+      body: sameApplicantHTML,
       exportClass: "object_members",
     })
     : "";
 
-  const positionsSection = view.board_positions.length
-    ? renderNodeSection({
-      heading: "Community Board positions",
-      headingId: "project-cb-positions",
-      extraClass: "node-card civic-object-section",
-      attrs: { "data-project-cb-positions": "1" },
-      body: `<ul class="node-record-list">${view.board_positions.map((pos) => {
-        const board = pos.board_href
-          ? linkNode(pos.board_href, pos.board_label, { targetKind: "community-board", targetId: pos.body_id, relation: "issued position", projectId: view.id })
-          : esc(pos.board_label);
-        const meta = [pos.position, pos.status, pos.recorded_on].filter(Boolean).join(" · ");
-        return `<li class="node-record"><div class="node-record-main">${board}</div><span class="muted node-muted">${esc(meta)}</span></li>`;
-      }).join("")}</ul>`,
-      exportClass: "object_members",
-    })
-    : "";
-
+  // 4. Council matters.
   const mattersSection = view.matters.length
     ? renderNodeSection({
       heading: "City Council matters",
@@ -300,37 +419,6 @@ export function renderLandProjectDocument(view, { currentHref = "", assetPrefix 
       exportClass: "object_members",
     })
     : "";
-
-  const parcelsSection = view.parcels.length
-    ? renderNodeSection({
-      heading: "Connected parcels",
-      headingId: "project-parcels",
-      extraClass: "node-card civic-object-section",
-      attrs: { "data-project-parcels": "1" },
-      body: `<ul class="node-record-list">${view.parcels.map((parcel) => `<li class="node-record"><div class="node-record-main">${linkNode(parcel.href, parcel.label, { targetKind: "parcel", targetId: parcel.bbl, relation: "sits on parcel", projectId: view.id })}</div></li>`).join("")}</ul>`,
-      exportClass: "object_members",
-    })
-    : "";
-
-  const hearingsSection = view.hearings.length
-    ? renderNodeSection({
-      heading: "Public hearings",
-      headingId: "project-hearings",
-      extraClass: "node-card civic-object-section",
-      attrs: { "data-project-hearings": "1" },
-      body: `<ul class="node-record-list">${view.hearings.map((hearing) => {
-        const meta = [humanDateText(hearing.date, { time: true }), hearing.location].filter(Boolean).join(" · ");
-        return `<li class="node-record"><div class="node-record-main">${esc(hearing.body)}</div>${meta ? `<span class="muted node-muted">${esc(meta)}</span>` : ""}</li>`;
-      }).join("")}</ul>`,
-      exportClass: "object_members",
-    })
-    : "";
-
-  const watchHref = followingUrlFromWatch({ lens: "land", filter: { kw: view.id } }, { frequency: "weekly" });
-  const actions = renderNodeActions([
-    { kind: "link", label: "Watch this project", href: watchHref, primary: true, className: "civic-object-action" },
-    { kind: "link", label: "Open on interactive map", href: view.map_href, className: "civic-object-action" },
-  ], { ariaLabel: "Project actions", exportClass: "object_actions", extraClass: "civic-object-actions" });
 
   const officialLink = officialSourceLink({
     href: view.official_zap_url,
@@ -355,7 +443,7 @@ export function renderLandProjectDocument(view, { currentHref = "", assetPrefix 
     currentHref,
   });
   const canonical = `https://cityscroll.org${view.canonical_href}`;
-  const description = `${view.title} (${view.id}) — NYC land-use application, connected districts, Community Board positions, Council matters, and parcels.`;
+  const description = `${view.title} (${view.id}) — NYC land-use application: where it stands, the applicant and place, linked projects and Council matters.`;
 
-  return gateNodePageRender(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(view.title)} · Land-use project · CityScroll</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${esc(canonical)}"><meta property="og:url" content="${esc(canonical)}">${renderCivicDocumentAssets(assetPrefix)}</head><body><a class="skip" href="#main">Skip to content</a>${renderCivicDocumentMast({ current: "browse", surfaceClass: "civic-object-mast" })}<main id="main" class="node-document civic-object-document" data-node-document="1" data-civic-object-kind="project" data-project-id="${esc(view.id)}" data-subject-ref="${esc(view.ref)}">${back}<header class="node-hero civic-object-hero" data-export-class="object_identity"><p class="node-kicker civic-object-kicker">${esc(kickerParts.join(" · "))}</p><h1>${esc(view.title)}</h1><p class="node-lede">${officialLink}</p></header>${actions}${overviewSection}${placeSection}${positionsSection}${mattersSection}${parcelsSection}${hearingsSection}${citeRow}</main>${renderNodeFooter({ extraClass: "civic-object-footer" })}<script type="module" src="${esc(`${assetPrefix.endsWith("/") ? assetPrefix : `${assetPrefix}/`}cite_or_reproduce_client.mjs`)}"></script></body></html>`);
+  return gateNodePageRender(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(view.title)} · Land-use project · CityScroll</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${esc(canonical)}"><meta property="og:url" content="${esc(canonical)}">${renderCivicDocumentAssets(assetPrefix)}</head><body><a class="skip" href="#main">Skip to content</a>${renderCivicDocumentMast({ current: "browse", surfaceClass: "civic-object-mast" })}<main id="main" class="node-document civic-object-document" data-node-document="1" data-civic-object-kind="project" data-project-id="${esc(view.id)}" data-subject-ref="${esc(view.ref)}">${back}<header class="node-hero civic-object-hero" data-export-class="object_identity"><p class="node-kicker civic-object-kicker">${esc(kickerParts.join(" · "))}</p><h1>${esc(view.title)}</h1><p class="node-lede">${officialLink}</p></header>${standingSection}${applicantSection}${linkedSection}${mattersSection}${citeRow}</main>${renderNodeFooter({ extraClass: "civic-object-footer" })}<script type="module" src="${esc(`${assetPrefix.endsWith("/") ? assetPrefix : `${assetPrefix}/`}cite_or_reproduce_client.mjs`)}"></script></body></html>`);
 }

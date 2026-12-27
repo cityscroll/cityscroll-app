@@ -158,6 +158,7 @@ import {
 import { provisionBackfill, provisionHistoricalChanges } from "./code_history_backfill.mjs";
 import { safeConsultationId, buildConsultationCollection, renderConsultationCollectionDocument } from "./consultation_documents.mjs";
 
+import { landProjectHref } from "./land_project_route.mjs";
 const CITY_RECORD_SODA = "https://data.cityofnewyork.us/resource/dg92-zbpx.json";
 const NOTICE_READ_MODEL = "https://api.cityscroll.org/notice";
 const RULES_READ_MODEL = "https://api.cityscroll.org/rules";
@@ -1029,7 +1030,7 @@ export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklink
       target_kind: "project",
       target_id: projectIdForNeighbors,
       target_name: row.project_name || projectIdForNeighbors,
-      href: `#land/${encodeURIComponent(projectIdForNeighbors)}`,
+      href: landProjectHref(projectIdForNeighbors),
       state: "matched",
       provenance: null,
     }
@@ -1220,7 +1221,7 @@ export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklink
       target_kind: "project",
       target_id: projectId,
       target_name: row.project_name || projectId,
-      canonical_href: `#land/${encodeURIComponent(projectId)}`,
+      canonical_href: landProjectHref(projectId),
       source: noticeSource,
     }, { className: "notice-project-link", escape: esc, showKind: true })}${projectReport ? ` ${projectReport}` : ""}</p>`
     : "";
@@ -2516,6 +2517,15 @@ async function handleLandProject(request, env, id) {
     crossDomain,
     upcomingHearings,
   });
+  // A retired `#land/<id>` address arrives here marked by the browser forwarder.
+  // A served record drops the marker; only an id this page cannot serve goes
+  // on to the retained application, so old bookmarks never dead-end.
+  const url = new URL(request.url);
+  if (url.searchParams.get("via") === "land-hash") {
+    if (!view) return Response.redirect(new URL(`/app/#land/${encodeURIComponent(id)}`, url.origin).toString(), 302);
+    url.searchParams.delete("via");
+    return Response.redirect(url.toString(), 302);
+  }
   if (!view) return landProjectUnavailableResponse();
   const html = renderLandProjectDocument(view, { currentHref: request.url });
   const headers = {

@@ -37,7 +37,9 @@ from land_network import isolate_land_page
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "test" / "functional" / "assets"))
 from a11y_gate import failing_violations  # noqa: E402
-from land_map_specimens import find_marker_by_method, find_unmapped_project_id, install_point_masking  # noqa: E402
+from land_map_specimens import (  # noqa: E402
+    find_marker_by_method, find_unmapped_project_id, install_point_masking, wait_for_land_record,
+)
 
 BASE = os.environ.get("CROL_BASE", "http://127.0.0.1:8000/").rstrip("/")
 MAP_ROUTE = "/browse/zoning/?view=map"
@@ -181,14 +183,9 @@ def check_specimen_walkthrough_by_real_tab_order(page) -> None:
     # semantic attribute assistive technology exposes, not a CSS class alone.
     assert selected["other_marker_has_no_aria_current"], "a non-selected marker still carried aria-current"
 
+    # The detail link the summary offered leaves for the project's record page.
     page.locator(".land-map-selected-detail").click()
-    page.wait_for_function(
-        "(id) => location.hash.includes(`#land/${id}`)", arg=ANCHOR_SPECIMEN, timeout=20_000)
-    page.wait_for_function(
-        "(id) => (document.getElementById('ldetail') || {}).innerHTML?.includes(id)",
-        arg=ANCHOR_SPECIMEN, timeout=30_000)
-    assert page.evaluate("() => document.getElementById('land-item-card').hidden") is False, (
-        "the detail link the summary offered opened no project record")
+    wait_for_land_record(page, ANCHOR_SPECIMEN)
 
     page.go_back()
     wait_for_map(page)
@@ -217,9 +214,9 @@ def find_unmapped_specimen(page) -> dict:
           const mapped = new Set([...document.querySelectorAll(
             '#land-map-panel [role="button"][data-land-map-project]')].map((el) => el.dataset.landMapProject));
           for (const row of document.querySelectorAll('#llist .row')) {
-            const link = row.querySelector('a[href*="#land/"]');
-            const match = link?.getAttribute('href')?.match(/#land\\/([^?&]+)/);
-            const id = match ? match[1] : null;
+            const link = row.querySelector('a[href*="/projects/"]');
+            const match = link?.getAttribute('href')?.match(/\\/projects\\/([^/?#]+)\\//);
+            const id = match ? decodeURIComponent(match[1]) : null;
             if (id && !mapped.has(id)) {
               return {id, role: row.getAttribute('role'), tabindex: row.getAttribute('tabindex')};
             }
@@ -262,9 +259,7 @@ def check_reduced_motion_preserves_the_walkthrough(browser) -> None:
     marker(page, ANCHOR_SPECIMEN).click()
     page.wait_for_selector("#land-map-selected", timeout=15_000)
     page.locator(".land-map-selected-detail").click()
-    page.wait_for_function(
-        "(id) => (document.getElementById('ldetail') || {}).innerHTML?.includes(id)",
-        arg=ANCHOR_SPECIMEN, timeout=30_000)
+    wait_for_land_record(page, ANCHOR_SPECIMEN)
     page.go_back()
     wait_for_map(page)
     rows = page.evaluate("() => document.querySelectorAll('#llist .row').length")

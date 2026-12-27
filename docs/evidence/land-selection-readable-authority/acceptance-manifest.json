@@ -2,7 +2,7 @@
   "schema": "cityscroll.land_selection_readable_authority_acceptance.v1",
   "record": "cityscroll-engineering/cd4108a7db076",
   "route": "/browse/zoning/?view=map",
-  "revision": "87ba48b5ec8d18b6fd934e5302eba60482e1ecef",
+  "revision": "152dfdb8407c31a16bf26e5ba110e03d9812fe32",
   "fixture_vintage": "2026-09-30T13:04:22.921Z",
   "timezone": "America/New_York",
   "captured_at": "2026-09-17T06:26:00.000Z",
@@ -77,7 +77,7 @@
     "route": "/browse/zoning/?view=map",
     "harness": "test/land_selection_readable_authority.test.mjs",
     "assertion": "set map view, inspect Fort Hamilton Mews, clear selection, open the explicit full record, return with Back, and continue; cover narrow/touch, keyboard, no-JavaScript, and failed-detail variants",
-    "html_sha256": "62b9682623aa1c7c85e1678bdc8573c9fabb130de2efb9fe842cb5f1b280503c",
+    "html_sha256": "024d203bb7d3247d5c51007e20154c156acd9897a49da5b51124f665e441c85d",
     "text_sha256": "f5f6fcbfc492f79f87abf7303c7a6559abd391920565b4c7b020471cf59b8747"
   }
 }

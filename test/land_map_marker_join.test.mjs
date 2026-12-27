@@ -141,7 +141,7 @@ test("A1 every mapped filtered row becomes exactly one marker on the canonical L
     assert.ok(listIds.has(marker.projectId), `${marker.projectId} is not a filtered Land row`);
     // The identity a List card links to, produced by the same canonical route builder.
     assert.equal(marker.href, landProjectPath(marker.projectId));
-    assert.match(marker.href, /^\/browse\/zoning\/#land\//);
+    assert.match(marker.href, /^\/projects\/[^/]+\/$/);
     assert.ok(Number.isFinite(marker.lat) && Number.isFinite(marker.lon));
     assert.ok(marker.title, "a marker always has a display name to announce");
   }
@@ -180,7 +180,7 @@ test("A1 the painted map carries one routed marker per mapped row and routes now
   assert.equal(hrefs.length, model.counts.mapped);
   const listIds = new Set(rowsFor().map((row) => row.project_id));
   for (const href of hrefs) {
-    const id = decodeURIComponent(String(href.split("#land/")[1] || ""));
+    const id = decodeURIComponent(String(href.match(/^\/projects\/([^/]+)\/$/)?.[1] || ""));
     assert.ok(listIds.has(id), `${href} does not lead to a filtered Land row`);
     assert.equal(href, landProjectPath(id));
   }

@@ -8,6 +8,7 @@ import { meetingCanonicalHref, meetingEntryKind, meetingStartIsPlaceholder } fro
 import { consultationNowItems } from "./consultation_place_time.mjs";
 import { formatHumanDate } from "./human_date.mjs";
 
+import { landProjectHref } from "./land_project_route.mjs";
 export const NOW_SURFACE_SCHEMA_VERSION = 1;
 export const NOW_ACTION_HORIZON_DAYS = 30;
 export const NOW_EVENT_HORIZON_DAYS = 30;
@@ -458,7 +459,7 @@ function landEvents(payload, options) {
       agency: row.representing || null,
       domain: "land",
       source: source("land"),
-      route: `/#land/${encodeURIComponent(row.project_id)}`,
+      route: landProjectHref(row.project_id),
       time: time(value, {
         basis: "published_zap_event",
         precision: String(value).includes("T") ? "instant" : "day",

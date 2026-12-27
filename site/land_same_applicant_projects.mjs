@@ -20,6 +20,8 @@
  * carries the same exact label.
  */
 
+import { landProjectHref } from "./land_project_route.mjs";
+
 export const LAND_SAME_APPLICANT_SCHEMA = "cityscroll.land_same_applicant_projects.v1";
 
 /** The one relation this section publishes. It is a shared published label, nothing more. */
@@ -89,7 +91,7 @@ function sameApplicantProjectEntry(row) {
     project_id: id,
     project_ref: `project:${id}`,
     project_name: sameApplicantText(row?.project_name, 240),
-    href: `#land/${encodeURIComponent(id)}`,
+    href: landProjectHref(id),
     status: status || null,
     // Which published field the shown status came from, so a reader inspecting
     // the evidence is never left guessing which column was read.

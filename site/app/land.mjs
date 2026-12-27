@@ -1,3 +1,4 @@
+import { landProjectHref } from "../land_project_route.mjs";
 import { bindLandBrowseCatalog } from "../land_catalog_generation.mjs";
 import { landProjectDisplayTitle } from "../display_title.mjs";
 import { boroughScopeLinksHTML, normalizeBoroughScope } from "../borough_scope_links.mjs";
@@ -444,7 +445,7 @@ function landHearingRowHTML(row, i){
     ? `<a class="act" href="${escUiHtml(row.maps_url)}" ${EXT_ATTRS}>${t("land_action_attend_in_person")}${extSR()}</a>`
     : "";
   const open=row.project_id
-    ? `<a class="act" href="#land/${encodeURIComponent(row.project_id)}">${t("land_hearings_open_project")}</a>`
+    ? `<a class="act" href="${escUiHtml(landProjectHref(row.project_id))}">${t("land_hearings_open_project")}</a>`
     : "";
   const roleTxt=landHearingRowRoleHTML(landAuthoritySummaryFor(row), {t, escape:escUiHtml});
   return `<div class="row land-hearing-row" data-i="${i}" data-project-id="${escUiHtml(row.project_id||"")}" tabindex="0" role="group">
@@ -1695,7 +1696,7 @@ function noticeLandSpineHTML(record, phaseTools, joinMeta){
   if(!record) return "";
   const projectId=record.project_id || joinMeta?.project_id || "";
   const landLink=projectId
-    ?`<div class="lc-pct about-project"><a class="view" href="#land/${escUiHtml(projectId)}">${t("notice_about_project")}</a></div>`
+    ?`<div class="lc-pct about-project"><a class="view" href="${escUiHtml(landProjectHref(projectId))}">${t("notice_about_project")}</a></div>`
     :"";
   // Reuse phase-grouped land spine (statutory clocks + zoning stats ride on the record).
   const spineHTML=landSpineHTML(record.spine, record, phaseTools);
@@ -1729,7 +1730,7 @@ async function loadNoticeLandSpine(r, el){
   if(resolution && resolution.reason==="ambiguous_project" && Array.isArray(resolution.candidates) && resolution.candidates.length){
     const links=resolution.candidates.slice(0,6).map(c=>{
       const label=escUiHtml(cleanText(c.project_name)||c.project_id);
-      return `<a class="view" href="#land/${escUiHtml(c.project_id)}">${label} <span lang="en" dir="ltr">(${escUiHtml(c.project_id)})</span></a>`;
+      return `<a class="view" href="${escUiHtml(landProjectHref(c.project_id))}">${label} <span lang="en" dir="ltr">(${escUiHtml(c.project_id)})</span></a>`;
     }).join(" · ");
     el.innerHTML=`<section class="notice-land-spine" data-notice-land-spine="1" data-notice-land-state="ambiguous" aria-label="${escUiHtml(t("notice_land_spine_heading"))}">
       <div class="chain-h">${t("notice_land_spine_heading")}</div>

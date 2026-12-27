@@ -12,6 +12,7 @@ import { cleanNoticeText } from "./text_clean.mjs";
 import { bblReaderLabel } from "./bbl_reader.mjs";
 import { constellationLink } from "./affordance_grammar.mjs";
 import { vendorStem } from "./vendor_stem.mjs";
+import { landProjectHref } from "./land_project_route.mjs";
 export { reconcileAgencyIdentity, resolveAgencyIdentity };
 export { vendorStem };
 
@@ -95,7 +96,7 @@ export function entityHref(entity = {}, options = {}) {
     const composed = scopeTools.intersectScopes(base, parcel);
     return scopeTools.routeHashFromScope(composed, { surface: options.surface || "property" });
   }
-  if (parsed.kind === "project") return `#land/${encodeURIComponent(parsed.id)}`;
+  if (parsed.kind === "project") return landProjectHref(parsed.id);
   if (parsed.kind === "agency") {
     const canonicalId = parsed.id.replace(/^id:/, "");
     const identity = resolveAgencyIdentity(canonicalId);
@@ -130,12 +131,13 @@ export function entityHref(entity = {}, options = {}) {
 export function entityFromHref(href, label = "") {
   const raw = clean(href, 1_000);
   const match = raw.match(/^#(agency|vendor|official|land)\/([^?]+)(?:\?(.*))?$/)
-    || raw.match(/^\/(agencies|vendors|officials)\/([^/?#]+)\/?(?:\?(.*))?$/);
+    || raw.match(/^\/(agencies|vendors|officials)\/([^/?#]+)\/?(?:\?(.*))?$/)
+    || raw.match(/^\/(projects)\/([^/?#]+)\/(?:\?(.*))?$/);
   if (!match) return null;
-  const kind = ({ agencies: "agency", vendors: "vendor", officials: "official", land: "project" })[match[1]] || match[1];
+  const kind = ({ agencies: "agency", vendors: "vendor", officials: "official", land: "project", projects: "project" })[match[1]] || match[1];
   const routed = decoded(match[2]);
   if (!routed) return null;
-  const ref = match[1].endsWith("s")
+  const ref = match[1].endsWith("s") && match[1] !== "projects"
     ? (kind === "agency" ? `agency:id:${routed}` : kind === "vendor" ? `vendor:stem:${encodeURIComponent(routed)}` : `entity:official:${encodeURIComponent(routed)}`)
     : entityRouteRef(kind, routed);
   if (!parseEntityRef(ref)) return null;

@@ -69,6 +69,7 @@ import {
   renderRecurringLanguage,
 } from "./research_connections.mjs";
 
+import { landProjectHref } from "./land_project_route.mjs";
 export const BROWSE_FACETS = Object.freeze({
   contracts: {
     tab: "money",
@@ -998,7 +999,7 @@ function rowHref(facet, row) {
   if (facet === "people-list") return null;
   const id = rowId(facet, row);
   if (!id) return null;
-  if (facet === "zoning") return `/browse/zoning/#land/${encodeURIComponent(id)}`;
+  if (facet === "zoning") return landProjectHref(id);
   if (facet === "meetings") return meetingCanonicalHref(row.meeting_id || id);
   return `/notices/${encodeURIComponent(id)}`;
 }

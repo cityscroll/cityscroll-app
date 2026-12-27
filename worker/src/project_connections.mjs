@@ -17,6 +17,7 @@ import {
   loadEntityIntelligenceMeta,
 } from "./lib/entity_intelligence_read_model.mjs";
 
+import { landProjectHref } from "../../site/land_project_route.mjs";
 const clean = (value) => String(value ?? "").replace(/\s+/g, " ").trim();
 const projectRows = Array.isArray(projectLookup?.rows) ? projectLookup.rows : [];
 const bblRows = Array.isArray(bblLookup?.rows) ? bblLookup.rows : [];
@@ -130,7 +131,7 @@ export async function attachProjectConnections(record, { db = null } = {}) {
       ...milestone,
       object_ref: `project:${id}:milestone:${clean(milestone?.id) || index}`,
       relation: "project_process",
-      canonical_url: `https://cityscroll.org/#land/${encodeURIComponent(id)}`,
+      canonical_url: `https://cityscroll.org${landProjectHref(id)}`,
       source: {
         system: "zap-api-outcomes",
         record_id: clean(milestone?.id) || `${id}:milestone:${index}`,

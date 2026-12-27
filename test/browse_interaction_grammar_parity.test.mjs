@@ -22,7 +22,7 @@ const FIRST_PAINT_FIXTURES = Object.freeze([
     lens: "Land / zoning",
     facet: "zoning",
     payload: { projects: [{ project_id: "2026M0001", project_name: "Example Street rezoning" }] },
-    target: "/browse/zoning/#land/2026M0001",
+    target: "/projects/2026M0001/",
   },
   {
     lens: "Rules",

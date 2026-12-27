@@ -70,8 +70,8 @@ def observe(page) -> dict:
             positive_pointer_events: positive ? getComputedStyle(positive).pointerEvents : null,
             fallback_present: !!byId(ids.fallback),
             marker_count: document.querySelectorAll('#land-map-panel .land-map-marker').length,
-            list_ids: [...document.querySelectorAll('#llist a[href*="#land/"]')]
-              .map((a) => decodeURIComponent(a.getAttribute('href').split('#land/')[1] || ''))
+            list_ids: [...document.querySelectorAll('#llist a[href*="/projects/"]')]
+              .map((a) => decodeURIComponent((a.getAttribute('href').split('/projects/')[1] || '').split('/')[0]))
               .filter(Boolean),
             counts: summary ? {
               total: Number(summary.dataset.landMapTotal),

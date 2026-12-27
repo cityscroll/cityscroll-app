@@ -65,8 +65,8 @@ def read_state(page):
               unmapped: Number(summary.dataset.landMapUnmapped),
             } : null,
             markers: [...document.querySelectorAll('.land-map-marker')].map((node) => node.dataset.landMapProject),
-            list_ids: [...document.querySelectorAll('#llist a[href*="#land/"]')]
-              .map((a) => decodeURIComponent(a.getAttribute('href').split('#land/')[1] || ''))
+            list_ids: [...document.querySelectorAll('#llist a[href*="/projects/"]')]
+              .map((a) => decodeURIComponent((a.getAttribute('href').split('/projects/')[1] || '').split('/')[0]))
               .filter(Boolean),
             boundary_state: panel?.dataset?.landMapBoundaryState || null,
           };

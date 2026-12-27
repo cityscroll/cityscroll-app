@@ -7,6 +7,8 @@
  * review, documentary recommendation, or documented disposition.
  */
 
+import { landProjectHref } from "./land_project_route.mjs";
+
 export const LAND_PROJECT_DECISION_RELATION_SCHEMA = "cityscroll.land_project_decision_relation.v1";
 export const LAND_PROJECT_DECISION_RELATION_VERSION = "1.0.0";
 export const LAND_PROJECT_DECISION_RELATION_METHOD = "land_project_decision_relation_v1";
@@ -586,7 +588,7 @@ export function materializeExactNoticeProjectEdge(input = {}, extras = {}) {
     semantic_threshold: vocab.semantic_threshold,
     reason: null,
     evidence,
-    project_href: `#land/${projectId}`,
+    project_href: landProjectHref(projectId),
     notice_href: noticeId ? `/notices/${encodeURIComponent(noticeId)}` : null,
     canonical_edge: Object.freeze({
       ...edgeBase,

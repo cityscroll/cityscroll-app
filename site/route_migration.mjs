@@ -1,4 +1,5 @@
 import { entityHref, entityRouteRef } from "./entity_pivot.mjs";
+import { landProjectPath, legacyLandProjectHashId } from "./land_project_route.mjs";
 import { decodeTraversalPath, TRAVERSAL_QUERY_KEY } from "./traversal_path.mjs";
 import { ANALYTICAL_PROJECTION_QUERY_KEYS } from "./analytical_projection.mjs";
 import {
@@ -192,6 +193,18 @@ export function migrateLegacyUrl(value, { origin = CANONICAL_ORIGIN } = {}) {
         unsupported: [],
       };
     }
+  }
+
+  const landProjectId = legacyLandProjectHashId(route);
+  if (landProjectId) {
+    const mapped = targetUrl(landProjectPath(landProjectId), url, params, new Set());
+    return {
+      linkClass: "land project permalink",
+      ...mapped,
+      parameterRule: "Preserve validated language only; Land list filters do not apply to one project's record.",
+      forwardingBehavior: "The legacy shim calls location.replace() with the project record page, or the retained application when that page cannot serve the id.",
+      migrated: true,
+    };
   }
 
   const notice = route.match(/^notice\/([A-Za-z0-9_-]{1,80})$/);

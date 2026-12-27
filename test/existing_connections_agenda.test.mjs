@@ -161,7 +161,7 @@ test("each named case groups its own agenda matters under its own project", () =
     const group = byProject.get(projectId);
     assert.ok(group, `${projectId} is missing from the rendered grouping`);
     assert.deepEqual(group.matters.map((matter) => matter.matter_id), members);
-    assert.equal(group.project_href, `/browse/zoning/#land/${projectId}`);
+    assert.equal(group.project_href, `/projects/${projectId}/`);
     assert.equal(group.project_name, LOOKUP.projects[projectId].project_name);
   }
 });

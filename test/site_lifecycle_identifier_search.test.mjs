@@ -97,7 +97,7 @@ test("native land and procurement documents retain exact identifiers and parcel 
     for (const query of ["07122P0010020", "CT107120258802303", "20241104015"]) {
       assert.equal(keywordTextMatches(procurement.search_text, resolveKeywordQuery(query)), true, query);
     }
-    assert.equal(LAND.canonical_href, "/browse/zoning/#land/2020K0270");
+    assert.equal(LAND.canonical_href, "/projects/2020K0270/");
     assert.equal(procurement.object_ref, PROCUREMENT_FIXTURE.object.procurement_id);
     assert.equal(procurement.canonical_href, "/procurements/procurement%3Acontract%3ACT107120258802303");
     assert.deepEqual(procurement.provenance.site_history, {

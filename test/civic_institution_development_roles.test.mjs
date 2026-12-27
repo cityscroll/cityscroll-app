@@ -86,7 +86,7 @@ test("exact ZAP and SBS party evidence mints reciprocal role edges", () => {
   assert.equal(applicant.schema, CIVIC_INSTITUTION_ROLE_EDGE_SCHEMA);
   assert.equal(applicant.from, `civic-institution:${NYCEDC_CANONICAL_ID}`);
   assert.equal(applicant.to, `project:${WILLETS_POINT_PROJECT_ID}`);
-  assert.equal(applicant.href, `/browse/zoning/#land/${WILLETS_POINT_PROJECT_ID}`);
+  assert.equal(applicant.href, `/projects/${WILLETS_POINT_PROJECT_ID}/`);
   assert.equal(applicant.inverse_href, `/agencies/${NYCEDC_CANONICAL_ID}/`);
   assert.equal(applicant.provenance.source_field, "primary_applicant");
   assert.equal(applicant.provenance.source_value, NYCEDC_ZAP_APPLICANT_SPELLING);
@@ -160,7 +160,7 @@ test("NYCEDC profile exposes separate project and procurement paths with inverse
   });
   assert.match(html, /id="agency-institution-projects"/);
   assert.match(html, /id="agency-institution-procurement"/);
-  assert.match(html, /href="\/browse\/zoning\/#land\/2024Q0135"/);
+  assert.match(html, /href="\/projects\/2024Q0135\/"/);
   assert.match(html, /href="\/parcels\/4018200001\//);
   assert.match(html, new RegExp(`/procurements/${encodeURIComponent(SBS_MASTER_PROCUREMENT_ID)}`));
   assert.match(html, /href="\/agencies\/small-business-services\//);

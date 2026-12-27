@@ -485,13 +485,13 @@ test("every project destination is an ordinary anchor to the canonical route", (
   for (const boardId of Object.keys(LOOKUP.boards)) {
     const view = viewFor(boardId);
     for (const row of view.positions) {
-      assert.equal(row.href, `/browse/zoning/#land/${row.project_id}`);
+      assert.equal(row.href, `/projects/${row.project_id}/`);
     }
     const html = renderCommunityBoardLandPositionsSection(view);
     const links = [...html.matchAll(/<a class="[^"]*board-land-position-link"([^>]*)>/g)].map((m) => m[1]);
     assert.equal(links.length, view.visible_count);
     for (const attrs of links) {
-      assert.match(attrs, /href="\/browse\/zoning\/#land\/[A-Za-z0-9_-]+"/);
+      assert.match(attrs, /href="\/projects\/[A-Za-z0-9_-]+\/"/);
       // No new tab, no scripted click, no interception.
       assert.doesNotMatch(attrs, /target=/);
       assert.doesNotMatch(attrs, /\son[a-z]+=/);
@@ -621,7 +621,7 @@ test("activating the control opens the record, and dismissing returns focus", ()
 
   // Opening navigates nothing: the destination is still one explicit choice.
   const open = dialog.querySelector(".board-land-position-dialog-open");
-  assert.equal(open.getAttribute("href"), `/browse/zoning/#land/${DEWITT_54TH}`);
+  assert.equal(open.getAttribute("href"), `/projects/${DEWITT_54TH}/`);
   assert.equal(open.hasAttribute("target"), false);
 
   click(dialog.querySelector("[data-board-land-position-close]"));

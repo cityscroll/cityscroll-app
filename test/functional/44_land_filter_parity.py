@@ -84,8 +84,8 @@ READ_STATE = """() => {
     marker_ids: markers.map((m) => m.dataset.landMapProject),
     marker_labels: markers.map((m) => m.getAttribute('aria-label') || ''),
     selected: panel ? (panel.dataset.landMapSelected || null) : null,
-    list_ids: [...document.querySelectorAll('#llist a[href*="#land/"]')]
-      .map((a) => decodeURIComponent(a.getAttribute('href').split('#land/')[1] || ''))
+    list_ids: [...document.querySelectorAll('#llist a[href*="/projects/"]')]
+      .map((a) => decodeURIComponent((a.getAttribute('href').split('/projects/')[1] || '').split('/')[0]))
       .filter(Boolean),
     list_rows: document.querySelectorAll('#llist .row').length,
     list_empty: !!document.querySelector('.land-empty-state'),

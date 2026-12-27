@@ -265,7 +265,7 @@ test("bounded ZAP rows become provenance-bearing typed Land cards", () => {
     object_ref: "land_use_project:2019K0190",
     object_type: "land_use_project",
     domain: "zoning",
-    canonical_href: "/browse/zoning/#land/2019K0190",
+    canonical_href: "/projects/2019K0190/",
     source_ref: "nyc_open_data:hgx4-8ukb:2019K0190",
   });
 });

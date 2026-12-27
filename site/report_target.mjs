@@ -15,6 +15,7 @@
 
 import { objectCardInteractionProjection } from "./affordance_grammar.mjs";
 
+import { landProjectHref } from "./land_project_route.mjs";
 export const REPORT_TARGET_SCHEMA = "cityscroll.report_target.v1";
 
 export const REPORT_CLAIM_TYPES = Object.freeze([
@@ -424,7 +425,7 @@ function objectDescriptorFromContext(parsed, context) {
   } else if (parts.namespace === "landuse") {
     object_type ||= "land_use_project";
     object_id ||= `project:${parts.value}`;
-    canonical_url ||= `/browse/zoning/#land/${encodeURIComponent(parts.value)}`;
+    canonical_url ||= landProjectHref(parts.value);
     object_label ||= `Land-use project ${parts.value}`;
   } else if (parts.namespace === "meeting") {
     object_type ||= "meeting";

@@ -17,6 +17,7 @@ import {
   uniqueSearchText,
 } from "./search_producer_support.mjs";
 
+import { landProjectHref } from "./land_project_route.mjs";
 export const LAND_SEARCH_PRODUCER_SCHEMA = "cityscroll.land_search_producer.v1";
 export const LAND_SEARCH_PRODUCER = "zap_land_use_project_search_document.v1";
 export const LAND_SEARCH_READ_MODEL_SCHEMA_VERSION = 1;
@@ -75,7 +76,7 @@ export function projectLandSearchDocument(row = {}, { artifact = {}, facilitySea
     object_ref: `land_use_project:${projectId}`,
     object_type: "land_use_project",
     domain: "zoning",
-    canonical_href: `/browse/zoning/#land/${encodeURIComponent(projectId)}`,
+    canonical_href: landProjectHref(projectId),
     title,
     summary: uniqueSearchText([
       row.borough,

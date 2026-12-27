@@ -902,7 +902,7 @@ function taskWhatWillChangeCardHTML(presentation, focused){
     ? `<div class="scope"><span class="lbl">${t("in_plain_english")}</span>${taskEsc(f.brief)}</div>`
     : "";
   const itemHref = presentation.id ? TaskFirst.taskItemHash("what-will-change", presentation.id) : "#task/what-will-change";
-  const landHref = presentation.land_hash || "#land";
+  const landHref = presentation.land_href || "#land";
   const sourceHref = (presentation.source && presentation.source.url) || (f.project_id ? `https://zap.planning.nyc.gov/projects/${encodeURIComponent(f.project_id)}` : "#land");
   return `<article class="task-card${focused?" route-item":""}"${focused?' tabindex="-1"':""} data-task-id="${taskEsc(presentation.id||"")}">
     <p class="task-card-answer">${taskEsc(f.place ? t("task_change_place_lead",{place:f.place}) : t("task_change_place_unknown"))}</p>

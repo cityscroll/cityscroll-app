@@ -21,7 +21,9 @@ from browser_support import launched_chromium  # noqa: E402
 from fixture_clock import pin_fixture_clock  # noqa: E402
 
 CAPTURE_ROOT = ROOT / "docs" / "evidence" / "site-lifecycle-journey" / "captures"
-LAND_ROUTE = "/browse/zoning/?status=active&borough=Brooklyn#land/2020K0270"
+# The in-place Land detail now lives only in the retained application: a retired `#land/<id>`
+# address on the Land list forwards to the edge-rendered record page.
+LAND_ROUTE = "/app/?status=active&borough=Brooklyn#land/2020K0270"
 PROCUREMENT_ROUTE = "/procurements/procurement%3Acontract%3ACT107120258802303"
 OFFICIAL_SOURCE = "https://www.pasport.org/public-search"
 VIEWPORTS = ((1440, 900, "desktop"), (390, 844, "narrow"))
@@ -163,6 +165,9 @@ def handler_factory(directory: Path):
             if route.startswith("/browse"):
                 super().do_GET()
                 return
+            if route == "/app":
+                # Production serves the retained application shell at /app/.
+                self.path = "/index.html"
             SimpleHTTPRequestHandler.do_GET(self)
 
     return functools.partial(Handler, directory=str(directory))

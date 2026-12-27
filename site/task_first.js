@@ -169,7 +169,9 @@
       facts: facts,
       official: official,
       source: (example && example.source) || null,
-      land_hash: official.project_id ? "#land/" + official.project_id : null,
+      land_href: official.project_id && /^[A-Za-z0-9][A-Za-z0-9_-]{3,31}$/.test(String(official.project_id))
+        ? "/projects/" + encodeURIComponent(official.project_id) + "/"
+        : null,
     };
   }
 

@@ -160,7 +160,7 @@ test("the selected detail action is the canonical List route and nothing else", 
   assert.equal(href, landProjectPath(ANCHOR_SPECIMEN));
   assert.ok(selection.includes(`href="${href}"`), "the summary does not offer the canonical route");
   // One project, one address. A selection must never mint a second way to name it.
-  const routes = [...selection.matchAll(/#land\/([A-Za-z0-9_-]+)/g)].map((match) => match[1]);
+  const routes = [...selection.matchAll(/(?:#land\/|\/projects\/)([A-Za-z0-9_-]+)/g)].map((match) => match[1]);
   assert.deepEqual([...new Set(routes)], [ANCHOR_SPECIMEN], `selection linked to ${routes}`);
   // Every marker offers the same canonical route it did before selection existed, so the
   // summary's link and the marker's own identity can never name different projects.

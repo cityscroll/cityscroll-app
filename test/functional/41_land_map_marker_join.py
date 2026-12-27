@@ -29,7 +29,10 @@ from land_network import isolate_land_page
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "test" / "functional" / "assets"))
 from land_map_expectations import expected_counts_for_list  # noqa: E402
-from land_map_specimens import install_point_masking, find_marker_by_method, find_unmapped_project_id  # noqa: E402
+from land_map_specimens import (  # noqa: E402
+    install_point_masking, find_marker_by_method, find_unmapped_project_id,
+    land_record_path, open_retained_land_detail, wait_for_land_record,
+)
 
 BASE = os.environ.get("CROL_BASE", "http://127.0.0.1:8000/").rstrip("/")
 MAP_ROUTE = "/browse/zoning/?view=map"
@@ -108,8 +111,8 @@ def read_map(page) -> dict:
               resolved: new URL(a.dataset.landMapHref, location.href).href,
               label: a.getAttribute('aria-label') || '',
             })),
-            list_ids: [...document.querySelectorAll('#llist a[href*="#land/"]')]
-              .map((a) => decodeURIComponent(a.getAttribute('href').split('#land/')[1] || ''))
+            list_ids: [...document.querySelectorAll('#llist a[href*="/projects/"]')]
+              .map((a) => decodeURIComponent((a.getAttribute('href').split('/projects/')[1] || '').split('/')[0]))
               .filter(Boolean),
             list_rows: document.querySelectorAll('#llist .row').length,
           };
@@ -143,14 +146,14 @@ def check_marker_and_list_share_one_identity(page, state: dict) -> None:
     ids = [link["id"] for link in state["links"]]
     assert len(set(ids)) == len(ids), "a project was marked twice"
     for link in state["links"]:
-        assert f"#land/{link['id']}" in link["href"], f"{link['href']} is not the canonical project route"
+        assert land_record_path(link['id']) in link["href"], f"{link['href']} is not the canonical project route"
 
     specimen = next(link for link in state["links"] if link["id"] == MAPPED_SPECIMEN)
     # The same href the List card for this project offers.
     list_href = page.evaluate(
         """(id) => {
-          const link = [...document.querySelectorAll('#llist a[href*="#land/"]')]
-            .find((a) => a.getAttribute('href').includes(`#land/${id}`));
+          const link = [...document.querySelectorAll('#llist a[href*="/projects/"]')]
+            .find((a) => a.getAttribute('href').includes(`/projects/${id}/`));
           return link ? new URL(link.getAttribute('href'), location.href).href : null;
         }""",
         MAPPED_SPECIMEN,
@@ -161,15 +164,13 @@ def check_marker_and_list_share_one_identity(page, state: dict) -> None:
 
     # Follow the marker to the project. LM-07 made activation select the marker first, so the
     # route is reached through the selected summary's canonical detail action -- the same href
-    # asserted above, and the same one the List card carries.
+    # asserted above, and the same one the List card carries: the project's record page.
     page.locator(f'.land-map-marker-control[data-land-map-project="{MAPPED_SPECIMEN}"]').click()
     page.wait_for_selector("#land-map-selected", timeout=15_000)
     page.locator(".land-map-selected-detail").click()
-    page.wait_for_function(
-        "(id) => location.hash.includes(`#land/${id}`)", arg=MAPPED_SPECIMEN, timeout=20_000)
-    page.wait_for_function(
-        "(id) => (document.getElementById('ldetail') || {}).innerHTML?.includes(id)",
-        arg=MAPPED_SPECIMEN, timeout=30_000)
+    wait_for_land_record(page, MAPPED_SPECIMEN)
+    # The record page is edge-rendered; check the same identity on the retained detail.
+    open_retained_land_detail(page, BASE, MAPPED_SPECIMEN)
     detail = page.evaluate(
         """() => {
           const el = document.getElementById('ldetail');
@@ -225,13 +226,15 @@ def check_unmapped_project_is_listed_never_drawn(page, state: dict) -> None:
     assert UNMAPPED_SPECIMEN not in canvas, "an unplaced project reached the canvas"
     if state["list_ids"]:
         assert UNMAPPED_SPECIMEN in state["list_ids"], "the unmapped project fell out of the List"
-    # It is still reachable the way the List reaches it.
-    page.goto(f"{BASE}/browse/zoning/#land/{UNMAPPED_SPECIMEN}", wait_until="domcontentloaded", timeout=45_000)
-    page.wait_for_function("() => document.body.dataset.appReady === 'true'", timeout=45_000)
-    page.wait_for_timeout(800)
-    page.wait_for_function(
-        "(id) => (document.getElementById('ldetail') || {}).innerHTML?.includes(id)",
-        arg=UNMAPPED_SPECIMEN, timeout=30_000)
+    # It is still reachable the way the List reaches it: its card links to its record page.
+    if state["list_ids"]:
+        card_href = page.evaluate(
+            """(id) => [...document.querySelectorAll('#llist a[href*="/projects/"]')]
+              .map((a) => a.getAttribute('href')).find((href) => href.includes(`/projects/${id}/`)) || null""",
+            UNMAPPED_SPECIMEN,
+        )
+        assert card_href and land_record_path(UNMAPPED_SPECIMEN) in card_href, card_href
+    open_retained_land_detail(page, BASE, UNMAPPED_SPECIMEN)
     hidden = page.evaluate("() => (document.getElementById('land-item-card') || {}).hidden")
     assert hidden is False, "the unmapped project opens no detail of its own"
     print("unmapped-handoff:", json.dumps({"id": UNMAPPED_SPECIMEN, "drawn": False, "reachable": True}))

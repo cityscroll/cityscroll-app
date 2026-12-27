@@ -295,7 +295,7 @@ function assertProject(project) {
       || !LAND_PROJECT_ID_PATTERN.test(project.project_id)
       || project.canonical_id !== `land:project:${project.project_id}`
       || typeof project.deep_link !== "string"
-      || !project.deep_link.startsWith("https://cityscroll.org/browse/zoning/#land/")) {
+      || project.deep_link !== `https://cityscroll.org/projects/${encodeURIComponent(project.project_id)}/`) {
     throw new TypeError("available Land project has incomplete exact identity or deep link");
   }
   if (!project.procedure || !Array.isArray(project.procedure.actions)) {

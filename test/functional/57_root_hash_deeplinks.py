@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+from urllib.parse import urlsplit
+
 import os
 import pathlib
 import subprocess
@@ -36,7 +38,8 @@ CASES = {
     "map": ("map", "[data-near-you-root]"),
     "alerts": ("alerts", "[data-following-root]"),
     "notice-item": ("notice/20260701099", "#tab-notice.active"),
-    "land-item": ("land/2022M0258", "#land-item-card"),
+    # A retired project hash forwards to the edge-rendered record page.
+    "land-item": ("land/2022M0258", "url:/projects/2022M0258/"),
     "exam-item": ("exam/7016", '[data-exam-document="1"]'),
     "vendor": ("vendor/CAMBA", "#tab-entity.active"),
     "agency": (
@@ -92,6 +95,10 @@ def assert_route(browser, base: str, route_id: str, fragment: str, selector: str
     try:
         page.goto(f"{base}#{fragment}", wait_until="domcontentloaded", timeout=60_000)
         try:
+            if selector.startswith("url:"):
+                path = selector[len("url:"):]
+                page.wait_for_url(lambda url: urlsplit(url).path == path, timeout=ROUTE_TIMEOUT_MS)
+                return
             page.locator(selector).first.wait_for(state="visible", timeout=ROUTE_TIMEOUT_MS)
         except PlaywrightTimeoutError as error:
             raise AssertionError(
@@ -186,15 +193,15 @@ def main() -> None:
         # from rescuing this deliberately unsafe direct navigation.
         control = new_page(browser)
         control.add_init_script("globalThis.CROL_DISABLE_ROOT_HASH_BOOT = true")
-        control.goto(f"{base}index.html#land/2022M0258", wait_until="domcontentloaded", timeout=60_000)
+        control.goto(f"{base}index.html#matter/84124P0003001", wait_until="domcontentloaded", timeout=60_000)
         control.locator("[data-near-you-root]").wait_for(state="visible", timeout=30_000)
-        assert control.url == f"{base}#land/2022M0258", control.url
+        assert control.url == f"{base}#matter/84124P0003001", control.url
         failed_as_expected = False
         try:
-            control.locator("#land-item-card").wait_for(state="attached", timeout=1_500)
+            control.locator("#tab-entity.active").wait_for(state="attached", timeout=1_500)
         except PlaywrightTimeoutError:
             failed_as_expected = True
-        assert failed_as_expected, "positive control unexpectedly reached the Land SPA view"
+        assert failed_as_expected, "positive control unexpectedly reached the retained SPA view"
         control.close()
 
         # The bare root is a Worker-owned Near You shell, but a query-bearing

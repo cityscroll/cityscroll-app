@@ -163,7 +163,7 @@ test("A2 contract, notice, and land recipes preserve exact public ids and routes
   assert.equal(land.id, LAND_ID);
   assert.equal(land.arguments.project_id, LAND_ID);
   assert.deepEqual(land.tools, ["get_land_project", "get_land_decision_path"]);
-  assert.equal(land.canonical_href, `/browse/zoning/#land/${LAND_ID}`);
+  assert.equal(land.canonical_href, `/projects/${LAND_ID}/`);
   assert.match(land.task, /decision/);
 
   const search = buildSearchAiContextHandoff({

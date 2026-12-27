@@ -134,6 +134,10 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
     def translate_path(self, path: str) -> str:
         parsed = urlparse(path).path
+        # Production serves the retained application shell at /app/; a retired `#land/<id>`
+        # address on any other document forwards to the edge-rendered record page.
+        if parsed.rstrip("/") == "/app":
+            return str(ROOT / "site" / "index.html")
         site_path = ROOT / "site" / parsed.lstrip("/")
         return str(site_path if site_path.exists() else ROOT / parsed.lstrip("/"))
 
@@ -242,7 +246,7 @@ def open_case(browser, base: str, *, warm_phase: str, refreshed: dict | None, de
         )
     )
     install_routes(page, warm_phase=warm_phase)
-    page.goto(f"{base}/#land/{PROJECT_ID}", wait_until="domcontentloaded")
+    page.goto(f"{base}/app/#land/{PROJECT_ID}", wait_until="domcontentloaded")
     return context, page
 
 

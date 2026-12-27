@@ -356,7 +356,7 @@ test("A12 the capability provider composes the same resident Land route and read
     workerSource,
     /from\s+["']\.\.\/\.\.\/site\/(?:land_action_procedure_resolution|land_project_route|resident_snapshot_queries)/,
   );
-  assert.equal(landProjectUrl("2024Q0356"), "https://cityscroll.org/browse/zoning/#land/2024Q0356");
+  assert.equal(landProjectUrl("2024Q0356"), "https://cityscroll.org/projects/2024Q0356/");
 });
 
 test("adapter source remains delegated and cannot silently rebuild Land identity or procedure resolution", () => {
