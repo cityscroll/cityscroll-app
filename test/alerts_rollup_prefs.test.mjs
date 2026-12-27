@@ -73,8 +73,8 @@ test("rollup preview model uses multi-watch subject and section-per-watch body",
   assert.equal(model.rollupApplies, true);
   assert.equal(model.watchCount, 3);
   assert.ok(model.totalNew >= 1);
-  assert.equal(model.subject, "CityScroll: 3 new updates — 3 watches");
-  assert.match(model.summaryLine, /of 3 watches/);
+  assert.equal(model.subject, "CityScroll: 3 new updates — 3 alerts");
+  assert.match(model.summaryLine, /of 3 alerts/);
   assert.match(model.summaryLine, /\d+ new ·/);
   assert.equal(model.sections.length, 3);
   assert.equal(model.cutover, PREFS_CUTOVER_COPY);
@@ -153,7 +153,7 @@ test("mixed-lens rollup (not all watches money) keeps the existing multi-watch s
   // demoRollupWatches() mixes money/land/entity — the opportunity-first
   // subject only applies when every active watch is money-lens.
   const model = demoRollupPreviewModel();
-  assert.match(model.subject, /3 watches/);
+  assert.match(model.subject, /3 alerts/);
 });
 
 test("English i18n carries alerts rollup preference keys", () => {
@@ -182,6 +182,6 @@ test("public demo contract opens the top-level watch manager in Following", () =
   assert.equal(entry.feature, "alerts-rollup-prefs");
   assert.equal(entry.url, "following/?tab=watches");
   assert.equal(entry.expectations.pathname, "/following/");
-  assert.ok(entry.expectations.visible.some((loc) => loc.selector === "#your-following" && loc.text === "Your watches"));
+  assert.ok(entry.expectations.visible.some((loc) => loc.selector === "#your-following" && loc.text === "Your alerts"));
   assert.ok(entry.expectations.visible.some((loc) => loc.selector === "[data-personal-watch-list]"));
 });

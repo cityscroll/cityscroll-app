@@ -424,7 +424,7 @@ export function prefsHtmlResponse(email, watches, token, flash) {
     </form>` : ""}
   `;
 
-  return new Response(htmlPage("Manage your watches", body), {
+  return new Response(htmlPage("Manage your alerts", body), {
     status: flash?.error?.startsWith("judge-") ? 400 : 200,
     headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
   });

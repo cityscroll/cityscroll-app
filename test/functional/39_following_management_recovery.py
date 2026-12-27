@@ -51,14 +51,14 @@ WATCH_HTML = """
 
 EMPTY_HTML = """
 <div data-session-recognized="true" data-personal-state="empty">
-  <p>No saved watches yet. Create one to get updates on matching City Record rows.</p>
+  <p>No saved alerts yet. Create one to get updates on matching City Record rows.</p>
   <p class="following-personal-recovery"><a href="#create" data-following-create-recovery>Create a watch</a></p>
 </div>
 """
 
 UNRECOGNIZED_HTML = """
 <div data-session-recognized="false" data-personal-state="unrecognized">
-  <p>Open a CityScroll email to see your watches.</p>
+  <p>Open a CityScroll email to see your alerts.</p>
   <p class="following-personal-recovery"><a href="#create" data-following-create-recovery>Create a watch</a></p>
 </div>
 """
@@ -191,10 +191,10 @@ def test_action_failure_keeps_card(browser) -> None:
 
 def test_missing_states(browser) -> None:
     for state, copy, controls in (
-        ("unrecognized", "Open a CityScroll email to see your watches.", 0),
-        ("empty", "No saved watches yet", 0),
-        ("unavailable", "Saved watches are not available right now.", 0),
-        ("error", "Could not load saved watches.", 0),
+        ("unrecognized", "Open a CityScroll email to see your alerts.", 0),
+        ("empty", "No saved alerts yet", 0),
+        ("unavailable", "Saved alerts are not available right now.", 0),
+        ("error", "Could not load saved alerts.", 0),
     ):
         page = browser.new_page()
         install_routes(page, personal=state)

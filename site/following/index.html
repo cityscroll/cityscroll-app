@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Following · CityScroll</title><meta name="description" content="Preview, create, and manage CityScroll watches and City Council District updates.">
+<title>Following · CityScroll</title><meta name="description" content="Preview, create, and manage CityScroll alerts and City Council District updates.">
 <link rel="canonical" href="https://cityscroll.org/following/"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -18,18 +18,18 @@
 <main id="main" data-following-root data-personal-url="https://api.cityscroll.org/following/personal"
     data-following-layout="browse"
     data-following-journey="choose"
-    data-msg-duplicate="You already follow these filters. Manage the saved watch instead of making a copy."
+    data-msg-duplicate="You already follow these filters. Manage the saved alert instead of making a copy."
     data-msg-preview-loading="Updating the preview…"
     data-msg-preview-ready="Preview updated."
     data-msg-preview-error="The quick preview is not ready. Submit again to open the full preview."
     data-msg-submit-loading="Subscribing…"
     data-msg-submit-ready="You're subscribed — we'll email you. Manage or unsubscribe anytime."
-    data-msg-submit-error="We could not create the watch. The selected institution and your edits are still here. Try again."
-    data-msg-submit-retry="Try creating this watch again"
+    data-msg-submit-error="We could not create the alert. The selected institution and your edits are still here. Try again."
+    data-msg-submit-retry="Try creating this alert again"
     data-msg-personal-saving="Saving…"
     data-msg-personal-saved="Saved."
     data-msg-personal-error="Could not save that change. Try again."
-    data-msg-personal-load-error="Could not load saved watches. Try again."
+    data-msg-personal-load-error="Could not load saved alerts. Try again."
     data-msg-personal-retry="Try again"
     data-following-lens="money"
     data-following-filter="{}"
@@ -38,13 +38,13 @@
     >
     <section class="following-hero">
       <h1 data-i18n="tab_alerts">Following</h1>
-      <p class="following-hero-lead">Choose a topic and a place. Preview matching records, then save that watch with your email.</p>
+      <p class="following-hero-lead">Choose a topic and a place. Preview matching records, then save that alert with your email.</p>
       <p class="guide-help"><a href="/guide/how-to/follow-a-search/" data-i18n="guide_help_following">How to follow a search</a></p>
     </section>
     <nav class="following-surface-tabs" data-following-tabs hidden role="tablist" aria-label="Following sections">
-    <button type="button" class="following-surface-tab" role="tab" id="following-tab-watches" data-following-tab="watches" aria-controls="your-following" aria-selected="false">Your watches</button>
-    <button type="button" class="following-surface-tab" role="tab" id="following-tab-create" data-following-tab="create" aria-controls="create" aria-selected="true">Create a watch</button>
-    <button type="button" class="following-surface-tab" role="tab" id="following-tab-packs" data-following-tab="packs" aria-controls="packs" aria-selected="false">Watch sets</button>
+    <button type="button" class="following-surface-tab" role="tab" id="following-tab-watches" data-following-tab="watches" aria-controls="your-following" aria-selected="false">Your alerts</button>
+    <button type="button" class="following-surface-tab" role="tab" id="following-tab-create" data-following-tab="create" aria-controls="create" aria-selected="true">Create an alert</button>
+    <button type="button" class="following-surface-tab" role="tab" id="following-tab-packs" data-following-tab="packs" aria-controls="packs" aria-selected="false">Alerts</button>
   </nav>
     <section id="create" class="following-create" data-following-panel="create" data-following-journey="choose" aria-labelledby="following-create-heading">
     <p class="following-kicker">Create</p>
@@ -85,7 +85,7 @@
         <label>Agency<input name="agency" value="" placeholder="Any agency" data-following-refine="agency"></label>
         <div data-following-council-field hidden>
           <label>City Council District (1–51)<input name="council" value="" inputmode="numeric" pattern="(?:[1-9]|[1-4][0-9]|5[01])" placeholder="1–51" aria-describedby="following-council-help" data-following-refine="council"></label>
-          <p id="following-council-help">Not a Community Board. Boards are 1–18 in each borough; City Council Districts are 1–51 citywide. <a href="https://cityscroll.org/following?lens=meetings&amp;filter=%7B%7D&amp;freq=daily">Choose a Community Board watch</a>.</p>
+          <p id="following-council-help">Not a Community Board. Boards are 1–18 in each borough; City Council Districts are 1–51 citywide. <a href="https://cityscroll.org/following?lens=meetings&amp;filter=%7B%7D&amp;freq=daily">Choose a Community Board alert</a>.</p>
         </div>
         <div data-following-community-board-field hidden>
           <fieldset class="following-community-board-picker">
@@ -200,7 +200,7 @@
       <summary>Need a starting point?</summary>
       <p class="following-kicker">Suggestions</p>
       <h2 id="following-suggestions-heading">Explore ways to follow CityScroll</h2>
-      <p>Not sure what to call it? Pick a start. You can change the sentence, check the preview, then make a watch.</p>
+      <p>Not sure what to call it? Pick a start. You can change the sentence, check the preview, then make an alert.</p>
       <ol class="following-suggestion-list"><li class="following-suggestion" data-following-suggestion data-suggestion-kind="watch-family" data-watch-family-id="contracts-awards" data-suggestion-rank="1">
     <div>
       <h3>Contracts and awards</h3>
@@ -268,40 +268,40 @@
     </div>
     <a class="ui-constellation-link following-suggestion-link" href="https://cityscroll.org/following?lens=district&amp;filter=%7B%22councilDistrict%22%3A%221%22%7D&amp;freq=weekly" data-affordance-role="navigate"><span class="ui-link-label">Preview and edit</span><span class="ui-navigate-scent" aria-hidden="true">→</span></a>
   </li></ol>
-      <p class="following-suggestion-note" data-following-choice-boundary>Pick a suggestion to open its preview. It does not make a watch. Check the sentence, then submit your email.</p>
+      <p class="following-suggestion-note" data-following-choice-boundary>Pick a suggestion to open its preview. It does not make an alert. Check the sentence, then submit your email.</p>
     </details>
   </section>
     <div class="following-workspace" data-following-workspace data-following-panel-workspace></div>
     <section id="your-following" class="following-personal" data-following-panel="watches" data-following-personal-mode="secondary" aria-labelledby="following-personal-heading">
-    <p class="following-kicker">Saved</p><h2 id="following-personal-heading">Your watches</h2><div data-personal-watch-list data-personal-state="unrecognized"><div data-personal-state="unrecognized" data-session-recognized="false"><p>Open a CityScroll email to see your watches.</p><p class="following-personal-recovery"><a href="#create" data-following-create-recovery>Create a watch</a></p></div></div><p data-personal-status role="status" aria-live="polite"></p>
+    <p class="following-kicker">Saved</p><h2 id="following-personal-heading">Your alerts</h2><div data-personal-watch-list data-personal-state="unrecognized"><div data-personal-state="unrecognized" data-session-recognized="false"><p>Open a CityScroll email to see your alerts.</p><p class="following-personal-recovery"><a href="#create" data-following-create-recovery>Create an alert</a></p></div></div><p data-personal-status role="status" aria-live="polite"></p>
   </section>
-    <section id="packs" class="following-packs" data-following-panel="packs" aria-labelledby="following-packs-heading"><h2 id="following-packs-heading">Watch sets</h2><details class="following-secondary-entry" data-following-packs-disclosure><summary>Browse watch sets</summary><p class="following-pack-lead" data-following-choice-boundary>These packs are one type of suggestion. Each watch is made only after you check and submit.</p><div><article class="following-pack" data-pack-id="restaurants" data-suggestion-kind="pack">
+    <section id="packs" class="following-packs" data-following-panel="packs" aria-labelledby="following-packs-heading"><h2 id="following-packs-heading">Alerts</h2><details class="following-secondary-entry" data-following-packs-disclosure><summary>Browse alerts</summary><p class="following-pack-lead" data-following-choice-boundary>These packs are one type of suggestion. Each alert is made only after you check and submit.</p><div><article class="following-pack" data-pack-id="restaurants" data-suggestion-kind="pack">
     <h3>Restaurant rules</h3>
-    <p class="following-pack-cost" data-pack-attention>This set makes 1 watch. You get one weekly email with 1 section.</p>
+    <p class="following-pack-cost" data-pack-attention>This set makes 1 alert. You get one weekly email with 1 section.</p>
     <p class="following-pack-count" data-pack-match-count="10">10 matching records</p>
 
     <ul class="following-pack-watch-list"><li class="following-pack-watch" data-following-pack-watch>
-      <ul class="following-watch-scope-links" aria-label="Watch links"><li><a class="ui-constellation-link following-watch-scope-link" href="/browse/rules/?facet=%7B%22entity_refs_all%22%3A%5B%22agency%3Aid%3Ahealth-and-mental-hygiene%22%5D%7D" data-affordance-role="navigate" data-following-scope-link="topic"><span class="ui-link-label">Rules</span><span class="ui-navigate-scent" aria-hidden="true">→</span></a></li><li><a class="ui-constellation-link following-watch-scope-link" href="/browse/rules/?facet=%7B%22entity_refs_all%22%3A%5B%22agency%3Aid%3Ahealth-and-mental-hygiene%22%5D%7D" data-affordance-role="navigate" data-following-scope-link="agency"><span class="ui-link-label">Health and Mental Hygiene</span><span class="ui-navigate-scent" aria-hidden="true">→</span></a></li></ul>.
+      <ul class="following-watch-scope-links" aria-label="Alert links"><li><a class="ui-constellation-link following-watch-scope-link" href="/browse/rules/?facet=%7B%22entity_refs_all%22%3A%5B%22agency%3Aid%3Ahealth-and-mental-hygiene%22%5D%7D" data-affordance-role="navigate" data-following-scope-link="topic"><span class="ui-link-label">Rules</span><span class="ui-navigate-scent" aria-hidden="true">→</span></a></li><li><a class="ui-constellation-link following-watch-scope-link" href="/browse/rules/?facet=%7B%22entity_refs_all%22%3A%5B%22agency%3Aid%3Ahealth-and-mental-hygiene%22%5D%7D" data-affordance-role="navigate" data-following-scope-link="agency"><span class="ui-link-label">Health and Mental Hygiene</span><span class="ui-navigate-scent" aria-hidden="true">→</span></a></li></ul>.
     </li></ul>
     <a class="ui-constellation-link following-pack-results-link" href="/browse/rules/?facet=%7B%22entity_refs_all%22%3A%5B%22agency%3Aid%3Ahealth-and-mental-hygiene%22%5D%7D" data-affordance-role="navigate"><span class="ui-link-label">See matches</span><span class="ui-navigate-scent" aria-hidden="true">→</span></a>
     <a class="ui-constellation-link following-pack-link" href="/following/packs/restaurants/" data-affordance-role="navigate"><span class="ui-link-label">Open this pack</span><span class="ui-navigate-scent" aria-hidden="true">→</span></a>
   </article><article class="following-pack" data-pack-id="for-hire-vehicles" data-suggestion-kind="pack">
     <h3>Taxi and for-hire car rules</h3>
-    <p class="following-pack-cost" data-pack-attention>This set makes 1 watch. You get one weekly email with 1 section.</p>
+    <p class="following-pack-cost" data-pack-attention>This set makes 1 alert. You get one weekly email with 1 section.</p>
     <p class="following-pack-count" data-pack-match-count="2">2 matching records</p>
 
     <ul class="following-pack-watch-list"><li class="following-pack-watch" data-following-pack-watch>
-      <ul class="following-watch-scope-links" aria-label="Watch links"><li><a class="ui-constellation-link following-watch-scope-link" href="/browse/rules/?facet=%7B%22entity_refs_all%22%3A%5B%22agency%3Aid%3Ataxi-and-limousine-commission%22%5D%7D" data-affordance-role="navigate" data-following-scope-link="topic"><span class="ui-link-label">Rules</span><span class="ui-navigate-scent" aria-hidden="true">→</span></a></li><li><a class="ui-constellation-link following-watch-scope-link" href="/browse/rules/?facet=%7B%22entity_refs_all%22%3A%5B%22agency%3Aid%3Ataxi-and-limousine-commission%22%5D%7D" data-affordance-role="navigate" data-following-scope-link="agency"><span class="ui-link-label">Taxi and Limousine Commission</span><span class="ui-navigate-scent" aria-hidden="true">→</span></a></li></ul>.
+      <ul class="following-watch-scope-links" aria-label="Alert links"><li><a class="ui-constellation-link following-watch-scope-link" href="/browse/rules/?facet=%7B%22entity_refs_all%22%3A%5B%22agency%3Aid%3Ataxi-and-limousine-commission%22%5D%7D" data-affordance-role="navigate" data-following-scope-link="topic"><span class="ui-link-label">Rules</span><span class="ui-navigate-scent" aria-hidden="true">→</span></a></li><li><a class="ui-constellation-link following-watch-scope-link" href="/browse/rules/?facet=%7B%22entity_refs_all%22%3A%5B%22agency%3Aid%3Ataxi-and-limousine-commission%22%5D%7D" data-affordance-role="navigate" data-following-scope-link="agency"><span class="ui-link-label">Taxi and Limousine Commission</span><span class="ui-navigate-scent" aria-hidden="true">→</span></a></li></ul>.
     </li></ul>
     <a class="ui-constellation-link following-pack-results-link" href="/browse/rules/?facet=%7B%22entity_refs_all%22%3A%5B%22agency%3Aid%3Ataxi-and-limousine-commission%22%5D%7D" data-affordance-role="navigate"><span class="ui-link-label">See matches</span><span class="ui-navigate-scent" aria-hidden="true">→</span></a>
     <a class="ui-constellation-link following-pack-link" href="/following/packs/for-hire-vehicles/" data-affordance-role="navigate"><span class="ui-link-label">Open this pack</span><span class="ui-navigate-scent" aria-hidden="true">→</span></a>
   </article><article class="following-pack" data-pack-id="construction-safety" data-suggestion-kind="pack">
     <h3>Construction safety</h3>
-    <p class="following-pack-cost" data-pack-attention>This set makes 1 watch. You get one weekly email with 1 section.</p>
+    <p class="following-pack-cost" data-pack-attention>This set makes 1 alert. You get one weekly email with 1 section.</p>
     <p class="following-pack-count" data-pack-match-count="14">14 matching records</p>
 
     <ul class="following-pack-watch-list"><li class="following-pack-watch" data-following-pack-watch>
-      <ul class="following-watch-scope-links" aria-label="Watch links"><li><a class="ui-constellation-link following-watch-scope-link" href="/browse/rules/?facet=%7B%22entity_refs_all%22%3A%5B%22agency%3Aid%3Abuildings%22%5D%7D" data-affordance-role="navigate" data-following-scope-link="topic"><span class="ui-link-label">Rules</span><span class="ui-navigate-scent" aria-hidden="true">→</span></a></li><li><a class="ui-constellation-link following-watch-scope-link" href="/browse/rules/?facet=%7B%22entity_refs_all%22%3A%5B%22agency%3Aid%3Abuildings%22%5D%7D" data-affordance-role="navigate" data-following-scope-link="agency"><span class="ui-link-label">Buildings</span><span class="ui-navigate-scent" aria-hidden="true">→</span></a></li></ul>.
+      <ul class="following-watch-scope-links" aria-label="Alert links"><li><a class="ui-constellation-link following-watch-scope-link" href="/browse/rules/?facet=%7B%22entity_refs_all%22%3A%5B%22agency%3Aid%3Abuildings%22%5D%7D" data-affordance-role="navigate" data-following-scope-link="topic"><span class="ui-link-label">Rules</span><span class="ui-navigate-scent" aria-hidden="true">→</span></a></li><li><a class="ui-constellation-link following-watch-scope-link" href="/browse/rules/?facet=%7B%22entity_refs_all%22%3A%5B%22agency%3Aid%3Abuildings%22%5D%7D" data-affordance-role="navigate" data-following-scope-link="agency"><span class="ui-link-label">Buildings</span><span class="ui-navigate-scent" aria-hidden="true">→</span></a></li></ul>.
     </li></ul>
     <a class="ui-constellation-link following-pack-results-link" href="/browse/rules/?facet=%7B%22entity_refs_all%22%3A%5B%22agency%3Aid%3Abuildings%22%5D%7D" data-affordance-role="navigate"><span class="ui-link-label">See matches</span><span class="ui-navigate-scent" aria-hidden="true">→</span></a>
     <a class="ui-constellation-link following-pack-link" href="/following/packs/construction-safety/" data-affordance-role="navigate"><span class="ui-link-label">Open this pack</span><span class="ui-navigate-scent" aria-hidden="true">→</span></a>

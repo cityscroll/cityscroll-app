@@ -28,7 +28,7 @@ sources:
 | Recent searches | Lists what you have searched for, with a way to clear it | Kept in this browser when signed out. Recognized email sessions signed in at [Sign in](/account) can keep up to 25 recent searches for 90 days |
 | Browse | Opens one kind of record on its own page, without searching | A listing you can filter |
 | Filters and More filters | Narrow a listing by the things that listing has — a keyword, an agency, a place, a stage, a date window, an amount | A narrower listing, kept in the address |
-| Follow this search | Takes you to Following with the watch builder open | Nothing is started. The watch is still yours to preview and confirm |
+| Follow this search | Takes you to Following with the alert builder open | Nothing is started. The alert is still yours to preview and confirm |
 | Export CSV, Export Excel and Print | Take the listing you are looking at with you | A file or a printable page of the listing as filtered |
 
 Which filters a listing offers depends on what that kind of record has: an amount belongs to
@@ -41,17 +41,17 @@ record pages, and every page of this guide, do not.
 
 | Control | What it does | What you are left with |
 | --- | --- | --- |
-| Create a watch | The tab where a watch is built, from a topic and a place | Nothing is started. Choosing a topic or a place does not start a watch |
-| More topics | Opens the rest of the topics, including staffing and exams, mandates, and a weekly City Council District watch | The same unstarted watch, on a different topic |
-| Narrow it down | Adds a keyword, an agency, a City Council District, or a Community Board | A narrower watch, still unstarted |
-| Match more precisely | On contracts and public meetings, include any or all of a few words, treat an entry as an exact phrase, or exclude words. Exact Council-matter watches and other topics do not show this control | The same unstarted watch, now matching those words in the title or body of each record |
-| Choose a Community Board watch | Takes a borough and then a board number, in that order | A watch identified by both, because a board number alone names several boards |
-| Preview matches | Shows the records this watch would match, with a summary of what the watch is | Nothing is saved and no email is sent. A preview is not a subscription |
+| Create an alert | The tab where an alert is built, from a topic and a place | Nothing is started. Choosing a topic or a place does not start an alert |
+| More topics | Opens the rest of the topics, including staffing and exams, mandates, and a weekly City Council District alert | The same unstarted alert, on a different topic |
+| Narrow it down | Adds a keyword, an agency, a City Council District, or a Community Board | A narrower alert, still unstarted |
+| Match more precisely | On contracts and public meetings, include any or all of a few words, treat an entry as an exact phrase, or exclude words. Exact Council-matter alerts and other topics do not show this control | The same unstarted alert, now matching those words in the title or body of each record |
+| Choose a Community Board alert | Takes a borough and then a board number, in that order | An alert identified by both, because a board number alone names several boards |
+| Preview matches | Shows the records this alert would match, with a summary of what the alert is | Nothing is saved and no email is sent. A preview is not an alert |
 | Email frequency | Daily when there are matches, or a weekly digest that sends on Monday | Which of the two you chose |
-| Create watch | Starts the watch, using the email address you type | A running watch. No account is required to start one |
-| Your watches | Where existing watches are reached | Open the manage link in a CityScroll email, or sign in with your email at [Sign in](/account) |
+| Create alert | Starts the alert, using the email address you type | A running alert. No account is required to start one |
+| Your alerts | Where existing alerts are reached | Open the manage link in a CityScroll email, or sign in with your email at [Sign in](/account) |
 
-Nothing on CityScroll subscribes you to anything as a side effect of reading. Starting a watch is
+Nothing on CityScroll subscribes you to anything as a side effect of reading. Starting an alert is
 always this last control, with your own email address typed into it.
 
 ## Dates and calendars
@@ -59,14 +59,14 @@ always this last control, with your own email address typed into it.
 | Control | What it does | What you are left with |
 | --- | --- | --- |
 | Act by | Separates deadlines you can still act on from the events that follow them | A reading of which dates are yours to meet |
-| Subscribe to calendar | Offers a subscription for what you are looking at | A panel with two ways to take it into your own calendar |
-| Open calendar subscription | Hands the feed to the calendar your device has | Your calendar app takes over |
-| Copy subscription URL | Copies the address to paste into a calendar that asks for one | An address on your clipboard |
+| Subscribe to calendar | Offers an alert for what you are looking at | A panel with two ways to take it into your own calendar |
+| Open the calendar link | Hands the feed to the calendar your device has | Your calendar app takes over |
+| Copy calendar link | Copies the address to paste into a calendar that asks for one | An address on your clipboard |
 
 Two limits are worth knowing. **Subscribe to calendar** appears only where what you are looking at
 has dated events a calendar could hold. On a listing with no such dates it is not offered, so no empty feed is offered. And once the address has reached your calendar app,
 CityScroll cannot
-tell whether your calendar kept the subscription or how often it refreshes — that is a setting in
+tell whether your calendar kept the alert or how often it refreshes — that is a setting in
 your calendar, and some of them take hours to show a change.
 
 ## Keeping and sharing what you found
@@ -97,4 +97,4 @@ In a signed-out visit, pins and notes stay in this browser. Recognized email ses
 across devices. A shared snapshot includes notes and is readable by anyone with its link for 90 days.
 Exports are fixed copies. Clearing the local list does not delete exported or shared copies.
 
-For what CityScroll stores and retains across visits, watches, and shared links, read the [privacy policy](/privacy). For program parameters and feeds, use [the API page](/api).
+For what CityScroll stores and retains across visits, alerts, and shared links, read the [privacy policy](/privacy). For program parameters and feeds, use [the API page](/api).

@@ -1,0 +1,8 @@
+# Exact snippets that may still contain a banned word. One snippet per line.
+# Unsubscribe is not listed: the check matches the word "subscription", not "unsubscribe".
+# Digest is not listed: it remains the name of the email.
+# WinCityWork keeps "Watching" for its saved list. Any string that names WinCityWork is skipped in code, and this repository does not publish that label.
+# Historical changelog sentences already published with a mailbox. Rewriting them would republish the address, so the old wording stays.
+choose the award watch
+the watch starts when the request is processed
+set up watches programmatically

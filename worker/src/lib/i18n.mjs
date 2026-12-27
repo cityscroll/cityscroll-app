@@ -48,8 +48,8 @@ const EMAIL_STRINGS = {
 
     digest_subscribed:    "You subscribed to this on cityscroll.org.",
     digest_unsubscribe:   "Unsubscribe",
-    digest_unsubscribe_all: "Unsubscribe from all watches",
-    digest_manage:        "Manage watches",
+    digest_unsubscribe_all: "Unsubscribe from all alerts",
+    digest_manage:        "Manage alerts",
     // Prefs latency honesty (edits next digest) vs unsub (immediate).
     digest_prefs_cutover: "Changes apply to the next digest (about 9am Eastern).",
     digest_unsub_immediate: "takes effect immediately",
@@ -82,7 +82,7 @@ const EMAIL_STRINGS = {
 
     // search_health: shown on a watch that hasn't matched anything new in a while (see
     // lib/search_health.mjs). {weeks} = how long it's been quiet.
-    search_health_quiet: "This watch hasn't matched anything new in the last {weeks} weeks.",
+    search_health_quiet: "This alert hasn't matched anything new in the last {weeks} weeks.",
     search_health_fix:   "Broaden this search →",
 
     // award_watch: one notice's award-arrival watch (see lib/search_health.mjs's neighbor,

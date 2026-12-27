@@ -437,7 +437,7 @@ test("multi-watch rollup renders matching intent notices in their own section an
   });
   const expectedRollupBaseline = `<div style="font-family:Georgia,serif;max-width:620px">
     <h2 style="font-family:system-ui;margin:0 0 4px">1 new bid</h2>
-    <p data-rollup-summary="1" data-digest-coverage="current" style="color:#5b6470;font-size:14px">0 watches with updates · next due Fri, Jan 15, 2027</p>
+    <p data-rollup-summary="1" data-digest-coverage="current" style="color:#5b6470;font-size:14px">0 alerts with updates · next due Fri, Jan 15, 2027</p>
     
     <section id="watch-0-investigative" data-rollup-section="1" style="margin:0 0 22px;padding-bottom:14px;border-bottom:1px solid #e5dfd3">
       <h3 style="font-family:system-ui;font-size:15px;margin:0 0 8px;color:#12181f">Investigative <span style="font-weight:500;color:#5b6470;font-size:13px">· 1 new</span></h3>

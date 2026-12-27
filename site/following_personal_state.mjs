@@ -43,23 +43,23 @@ export function followingPersonalIslandProjection(state, options = {}) {
   const createHref = options.createHref || CREATE_HREF;
   const views = {
     loading: {
-      message: "Looking up your saved watches…",
+      message: "Looking up your saved alerts…",
       recovery: null,
     },
     unrecognized: {
-      message: "Open a CityScroll email to see your watches.",
-      recovery: { kind: "create", label: "Create a watch", href: createHref },
+      message: "Open a CityScroll email to see your alerts.",
+      recovery: { kind: "create", label: "Create an alert", href: createHref },
     },
     empty: {
-      message: "No saved watches yet. Create one to get updates on matching City Record rows.",
-      recovery: { kind: "create", label: "Create a watch", href: createHref },
+      message: "No saved alerts yet. Create one to get updates on matching City Record rows.",
+      recovery: { kind: "create", label: "Create an alert", href: createHref },
     },
     unavailable: {
-      message: "Saved watches are not available right now.",
+      message: "Saved alerts are not available right now.",
       recovery: { kind: "retry", label: "Try again" },
     },
     error: {
-      message: "Could not load saved watches.",
+      message: "Could not load saved alerts.",
       recovery: { kind: "retry", label: "Try again" },
     },
     recognized: {

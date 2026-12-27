@@ -87,8 +87,8 @@ sources:
 
 | Term | What it means | Where it is explained |
 | --- | --- | --- |
-| Watch | A saved topic that emails you when new records match | [Controls and what they give you](/guide/reference/controls-and-outputs/) |
-| Preview | Seeing what a watch would send, without starting one | [Controls and what they give you](/guide/reference/controls-and-outputs/) |
+| Alert | A saved topic that emails you when new records match | [Controls and what they give you](/guide/reference/controls-and-outputs/) |
+| Preview | Seeing what an alert would send, without starting one | [Controls and what they give you](/guide/reference/controls-and-outputs/) |
 | Investigation | A set of records you pin in your own browser, with notes | [Controls and what they give you](/guide/reference/controls-and-outputs/) |
 | Flag | A computed note saying a record is worth a closer look | [Flags and historical patterns](/guide/understand/flags-and-historical-patterns/) |
 | Source contract | The registry entry describing one source and how current it is | [Where the records come from](/guide/reference/sources-and-coverage/) |

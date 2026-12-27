@@ -65,18 +65,18 @@ test("unrecognized, empty, unavailable, and error recover without minting a watc
 
   const unrecognized = followingPersonalIslandProjection("unrecognized");
   assert.equal(unrecognized.recovery.kind, "create");
-  assert.match(followingPersonalIslandHtml("unrecognized"), /Open a CityScroll email to see your watches/);
+  assert.match(followingPersonalIslandHtml("unrecognized"), /Open a CityScroll email to see your alerts/);
   assert.match(followingPersonalIslandHtml("unrecognized"), /data-following-create-recovery/);
   assert.match(followingPersonalIslandHtml("unrecognized"), /data-session-recognized="false"/);
 
   const empty = followingPersonalIslandHtml("empty");
-  assert.match(empty, /No saved watches yet/);
+  assert.match(empty, /No saved alerts yet/);
   assert.match(empty, /data-session-recognized="true"/);
   assert.match(empty, /data-following-create-recovery/);
   assert.doesNotMatch(empty, /data-watch-key/);
 
   assert.match(followingPersonalIslandHtml("unavailable"), /data-personal-retry/);
-  assert.match(followingPersonalIslandHtml("error"), /Could not load saved watches/);
+  assert.match(followingPersonalIslandHtml("error"), /Could not load saved alerts/);
   assert.equal(followingPersonalIslandProjection("recognized").showControls, true);
   assert.equal(followingPersonalIslandHtml("recognized", {
     watchesHtml: '<article data-watch-key="sub:meetings-queens"></article>',

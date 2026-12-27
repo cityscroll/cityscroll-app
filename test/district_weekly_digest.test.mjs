@@ -159,5 +159,5 @@ test("unified alerts retain district watches while Near you watches its shared s
   assert.match(index, /id="adistrict"/);
   assert.match(boot, /targetLens==="district"/);
   assert.match(nearView, /watchFromScope/);
-  assert.match(nearPage, />Watch these filters</);
+  assert.match(nearPage, />Email me these</);
 });

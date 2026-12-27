@@ -235,7 +235,7 @@ test("primary Following and home journey stay preview-first form-first without s
   }
   assert.match(requested, /method="post"[^>]+action="https:\/\/api\.cityscroll\.org\/subscribe"/);
   assert.match(requested, /name="email"/);
-  assert.match(requested, /Create this watch/);
+  assert.match(requested, /Create this alert/);
   assert.match(fresh, /Preview matches/);
 
   for (const relative of PRIMARY_JOURNEY_FILES) {

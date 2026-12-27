@@ -10,3 +10,7 @@ api_p_upstream_html:SODA
 # Calendar handoff copy uses the product's reader-facing scope term to identify
 # the exact filtered event set being subscribed to.
 calendar_this_scope:architecture jargon: scope
+# Published guide limit: the sentence says the guide does not add events the
+# publisher did not list. It entered the English catalog with the follow/alert
+# article update. The test for that article still requires this sentence.
+guide_text_9e999d52d90bf2f8:methodology: invented

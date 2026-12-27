@@ -858,7 +858,7 @@ export async function runAlerts(env, watches = cfg.watches || [], options = {}) 
 
   await reportProgress({ phase: "builders_complete", evaluated_count: results.length });
   const deferred = results.filter((r) => r.capped).length;
-  if (deferred) console.warn(`alerts: ${deferred} watch(es) deferred by send caps (perRun=${maxPerRun}, perDay=${maxPerDay})`);
+  if (deferred) console.warn(`alerts: ${deferred} alert(es) deferred by send caps (perRun=${maxPerRun}, perDay=${maxPerDay})`);
   const ranAt = now.toISOString();
   let receipt = summarizeDigestRun({
     ranAt, day, live: LIVE, mode, sentThisRun, sentToday, results, enqueued,
@@ -1520,7 +1520,7 @@ export async function processOneSub(env, s, ctx) {
       } else {
         subject = decision.action === "weekly-empty"
           ? `CityScroll: nothing new this week — ${label}`
-          : `CityScroll: still watching — ${label}`;
+          : `CityScroll: still following — ${label}`;
         html = quietHtml(label, decision.action, since, unsubUrl, lang, healthNote, manageUrl, s.filter?.judge?.floor);
       }
       const payload = emailPayload(env, ctx.FROM, s.email, subject, html, `<${unsubUrl}>`, true);
@@ -1731,7 +1731,7 @@ export async function processAccountRollup(env, subs, ctx) {
         kind: "rollup",
         email: email || null,
         emailRedacted: redactEmail(email),
-        queryLabel: `${watchCount} watches`,
+        queryLabel: `${watchCount} alerts`,
         found: totalFound,
         new: decision.totalNew,
         noticeIds: allNoticeIds.slice(0, 100),
@@ -1776,8 +1776,8 @@ export async function processAccountRollup(env, subs, ctx) {
           freq: allWeekly ? "weekly" : "daily",
         });
       const catchUpLabel = (Number.isFinite(Number(watchCount)) && Number(watchCount) > 1)
-        ? `${watchCount} watches`
-        : (decision.labels[0] || "your watches");
+        ? `${watchCount} alerts`
+        : (decision.labels[0] || "your alerts");
       // Opportunity-first subject (procurement-pursuit-decision, Card 1): when
       // every active watch on this account is money-lens (procurement), lead the
       // subject with the opportunity itself. A mixed-lens account keeps the
@@ -1892,7 +1892,7 @@ export async function processAccountRollup(env, subs, ctx) {
       kind: "rollup",
       email: email || null,
       emailRedacted: redactEmail(email),
-      queryLabel: `${watchCount} watches`,
+      queryLabel: `${watchCount} alerts`,
       found: totalFound,
       new: decision.totalNew,
       noticeIds: allNoticeIds.slice(0, 100),
@@ -2642,7 +2642,7 @@ export async function runCatchUpDigests(env, { minLagDays = 2, subKeys = null, n
         kind: "rollup",
         email: normalizeEmail(subs[0]?.email || "") || null,
         emailRedacted: redactEmail(normalizeEmail(subs[0]?.email || "")),
-        queryLabel: `${sections.length} watches`,
+        queryLabel: `${sections.length} alerts`,
         found,
         new: matched,
         enqueued,
@@ -3306,7 +3306,7 @@ async function sendEmail(env, from, to, subject, html, listUnsub, oneClick, opti
   }
 }
 
-// ---- per-watch "already seen" state (Workers KV) -------------------------
+// ---- per-alert "already seen" state (Workers KV) -------------------------
 
 async function getSeen(env, id) {
   if (!env.ALERT_STATE) return new Set();
@@ -3402,7 +3402,7 @@ export async function* iterateDigestSubscriptions(env, { readOnly = false } = {}
 
 export async function listDigestSubscriptions(env, options = {}) {
   const out = [];
-  for await (const subscription of iterateDigestSubscriptions(env, options)) out.push(subscription);
+  for await (const alert of iterateDigestSubscriptions(env, options)) out.push(alert);
   return out;
 }
 
@@ -3828,10 +3828,10 @@ export function rollupDigestHtml({
     : sections.reduce((n, s) => n + (Number(s.new) || (Array.isArray(s.freshRows) ? s.freshRows.length : 0)), 0);
   const gapFill = !!catchUp && !!since;
   const watchBit = nTotal > 1
-    ? `${nWant} of ${nTotal} watches with updates`
-    : `${nWant} watch${nWant === 1 ? "" : "es"} with updates`;
+    ? `${nWant} of ${nTotal} alerts with updates`
+    : `${nWant} alert${nWant === 1 ? "" : "s"} with updates`;
   const judgedCoverage = sections.filter((sec) => !sec.skipped && sec.filter?.judge)
-    .map((sec) => `${sections.length > 1 ? ` · ${sec.label || sec.queryLabel || "Watch"}:` : ""}${judgeCoverage(sec.filter.judge.floor)}`)
+    .map((sec) => `${sections.length > 1 ? ` · ${sec.label || sec.queryLabel || "Alert"}:` : ""}${judgeCoverage(sec.filter.judge.floor)}`)
     .join("");
   const today = /^\d{4}-\d{2}-\d{2}/.test(String(todayOverride || ""))
     ? String(todayOverride).slice(0, 10)
@@ -3852,7 +3852,7 @@ export function rollupDigestHtml({
   const toc = rollupTocEntries(sections);
   // Jump index only when multi-watch — single section does not need a TOC.
   const tocHtml = toc.length > 1
-    ? `<nav data-rollup-toc="1" aria-label="Watches in this digest" style="margin:0 0 18px;padding:10px 12px;background:#f4f6fb;border:1px solid #dde1e7;border-radius:8px;font:13px/1.5 system-ui,sans-serif">
+    ? `<nav data-rollup-toc="1" aria-label="Alerts in this digest" style="margin:0 0 18px;padding:10px 12px;background:#f4f6fb;border:1px solid #dde1e7;border-radius:8px;font:13px/1.5 system-ui,sans-serif">
         <div style="font-weight:600;color:#12181f;margin:0 0 6px">In this email</div>
         <ul style="list-style:none;padding:0;margin:0">${toc.map((entry) => {
           const status = entry.quiet
@@ -3864,7 +3864,7 @@ export function rollupDigestHtml({
     : "";
 
   const sectionHtml = sections.map((sec, index) => {
-    const label = sec.label || sec.queryLabel || sec.lens || "Watch";
+    const label = sec.label || sec.queryLabel || sec.lens || "Alert";
     const anchorId = rollupSectionAnchorId(label, index);
     const tocEntry = toc[index] || { statusLabel: "no new matches", quiet: true };
 
@@ -3886,7 +3886,7 @@ export function rollupDigestHtml({
       }).join("");
       const requestId = sec.awardFilter?.requestId;
       const contextLink = requestId
-        ? `<p style="font-size:13px"><a href="https://cityscroll.org/notices/${encodeURIComponent(requestId)}">View the watched notice on CityScroll</a></p>`
+        ? `<p style="font-size:13px"><a href="https://cityscroll.org/notices/${encodeURIComponent(requestId)}">View the notice on CityScroll</a></p>`
         : "";
       return `<section id="${esc(anchorId)}" data-rollup-section="1" style="margin:0 0 22px;padding-bottom:14px;border-bottom:1px solid #e5dfd3">
         <h3 style="font-family:system-ui;font-size:15px;margin:0 0 8px;color:#12181f">${esc(label)} <span style="font-weight:500;color:#5b6470;font-size:13px">· ${esc(tocEntry.statusLabel)}</span></h3>

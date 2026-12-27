@@ -31,3 +31,34 @@ semicolon	Custom schedule: {days}, {boundary}, {timezone}; unknown starts {unkno
 time_form	Weekdays from 17:00 (inclusive) onward; weekends all day; America/New_York; unknown starts excluded
 time_form	Evenings and weekends: weekdays from 17:00 (inclusive), weekends all day, America/New_York
 time_form	Weekdays from 17:00 (inclusive), all day Saturday and Sunday, Eastern Time (New York). Meetings without a start time stay in ordinary browse.
+
+# Published guide sentences that entered the English catalog when those articles
+# were updated to say follow and alert. OATH and CCRB are the agencies' own
+# abbreviations. The semicolons are the sentences already on the guide pages.
+all_caps	OATH and CCRB use different access paths. OATH asks an observer to contact its calendar unit about a selected trial. CCRB publishes a rolling trial grid. Neither path is a request to testify, and neither source turns an allegation into a finding.
+all_caps	After reading this guide, use the [observation browse]({link_a}) to return to the task. A scheduled detail page should link back to the relevant OATH or CCRB section above; that link carries your place in the explanation, not a promise that the publisher's schedule has stayed unchanged.
+all_caps	Visit a CCRB public trial
+all_caps	Access: Ask OATH's calendar unit for observation access. Write to that unit at the address on its trial calendar, with the calendar **index, date, and time**. Copying the generated request is not sending it and does not promise admission.
+all_caps	Open the [official OATH trial calendar]({link_a}) and choose a current row marked **Scheduled For Trial**.
+all_caps	The [CCRB public trial page]({link_a}) is the official link for the current trial calendar, which the board says publishes trials four months ahead. Open it close to the day you plan to attend because dates are subject to change. The grid may show an incident borough, officer, and charges, but the incident borough is not the venue and charges are allegations, not adjudicated findings.
+all_caps	OATH conference and trial calendar
+all_caps	OATH conference and trial calendar observer instructions
+all_caps	Request an OATH trial observation
+all_caps	Official next step: [Open OATH's trial calendar]({link_a}). Use the [trial-observation request guide]({link_b}) for the email checklist.
+all_caps	What you see: An administrative trial listed in OATH's current calendar. Some trials are remote and some are in person, and the calendar does not confirm that a trial will proceed.
+all_caps	Example shape: `Subject: Request to observe OATH trial — index [index] — [date], [time]`. In the body, say that you would like to observe the trial listed under that index and ask the calendar unit to confirm whether it is proceeding and provide access instructions.
+all_caps	Follow the exact OATH calendar-unit request steps and the current CCRB trial-grid link, with clear limits on dates, allegations, and admission.
+all_caps	Write to OATH's calendar unit at the address on its trial calendar, with those three fields, and ask whether the trial is proceeding and for the observation location or remote access instructions.
+all_caps	OATH — copy three exact fields
+all_caps	Official next step: [Open the current CCRB trial grid]({link_a}). A scheduled detail can return to the [CCRB guide section]({link_b}).
+all_caps	CCRB — use the current rolling grid
+all_caps	Access: Use the current official CCRB trial calendar. It is the source of the available dates. The board publishes trials four months ahead, and dates can change.
+all_caps	Prepare an OATH observation request and find the current CCRB trial grid without confusing either with a testimony or verdict process.
+all_caps	CCRB public trial information
+semicolon	Copy the row's **index**, **date**, and **time**. The index identifies a calendar listing; it is not, by itself, a complete session identifier.
+semicolon	After reading this guide, use the [observation browse]({link_a}) to return to the task. A scheduled detail page should link back to the relevant OATH or CCRB section above; that link carries your place in the explanation, not a promise that the publisher's schedule has stayed unchanged.
+semicolon	The request is a question to the calendar unit, not a confirmation that the trial will happen. Some proceedings are remote and some are in person; the calendar can be changed by settlements or adjournments. A conference entry is not an observation-trial entry, and a generated email draft must never send itself or record attendance.
+semicolon	What you see: A public Civilian Complaint Review Board disciplinary trial at 1 Police Plaza. The officer, borough, and charges in the rolling grid are case information; charges are allegations, not findings.
+semicolon	What you see: A Board of Standards and Appeals executive review of applications and cases. This is listen-only for an observer; the executive review is not a public testimony signup.
+semicolon	What you see: A Ranger-led public visit to Hart Island. General public visits are different from close-person gravesite visits; you do not need a personal connection for the general program.
+semicolon	These are six different experiences, not six versions of the same meeting. Read the preparation note before opening a calendar or registration page. A dated {name_a} detail page is a way back to the matching guide section; it does not change the access rules of the official publisher.

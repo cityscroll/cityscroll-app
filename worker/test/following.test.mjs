@@ -237,7 +237,7 @@ test("the personal island endpoint stays anonymous without a recognized session"
   assert.match(response.headers.get("cache-control") || "", /no-store/);
   assert.match(html, /data-session-recognized="false"/);
   assert.match(html, /data-personal-state="unrecognized"/);
-  assert.match(html, /Open a CityScroll email to see your watches/);
+  assert.match(html, /Open a CityScroll email to see your alerts/);
   assert.match(html, /data-following-create-recovery/);
   assert.doesNotMatch(html, /href="[^"]*prefs/);
   assert.doesNotMatch(html, /data-watch-key=/);
@@ -254,7 +254,7 @@ test("the recognized-session island stays empty without inventing a watch", asyn
 
   assert.match(html, /data-session-recognized="true"/);
   assert.match(html, /data-personal-state="empty"/);
-  assert.match(html, /No saved watches yet/);
+  assert.match(html, /No saved alerts yet/);
   assert.match(html, /data-following-create-recovery/);
   assert.doesNotMatch(html, /data-watch-key=/);
   assert.doesNotMatch(html, /name="action"/);

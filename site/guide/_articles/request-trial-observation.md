@@ -26,7 +26,7 @@ OATH and CCRB use different access paths. OATH asks an observer to contact its c
 
 1. Open the [official OATH trial calendar](https://www.nyc.gov/site/oath/trials/conference-and-trial-calendar.page) and choose a current row marked **Scheduled For Trial**.
 2. Copy the row's **index**, **date**, and **time**. The index identifies a calendar listing; it is not, by itself, a complete session identifier.
-3. Email `OATHCalUnit@OATH.nyc.gov` with those three fields and ask whether the trial is proceeding and for the observation location or remote access instructions.
+3. Write to OATH's calendar unit at the address on its trial calendar, with those three fields, and ask whether the trial is proceeding and for the observation location or remote access instructions.
 
 The request is a question to the calendar unit, not a confirmation that the trial will happen. Some proceedings are remote and some are in person; the calendar can be changed by settlements or adjournments. A conference entry is not an observation-trial entry, and a generated email draft must never send itself or record attendance.
 

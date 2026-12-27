@@ -142,7 +142,7 @@ const server = http.createServer(async (req, res) => {
     }
     if (url.pathname === "/following/personal") {
       res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
-      res.end('<div data-session-recognized="false" data-personal-state="unrecognized"><p>Open a CityScroll email to see your watches.</p><p class="following-personal-recovery"><a href="#create" data-following-create-recovery>Create a watch</a></p></div>');
+      res.end('<div data-session-recognized="false" data-personal-state="unrecognized"><p>Open a CityScroll email to see your alerts.</p><p class="following-personal-recovery"><a href="#create" data-following-create-recovery>Create a watch</a></p></div>');
       return;
     }
     const filePath = safeSitePath(url.pathname === "/" ? "/index.html" : url.pathname);

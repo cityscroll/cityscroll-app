@@ -25,7 +25,7 @@ sources:
 Open [land-use projects](/browse/zoning/) with JavaScript switched on. The list starts on active
 projects, so set **Stage** to **All**, then enter the project's name in **ZIP or place** above the
 list. For practice use **Timbale Terrace**. Select its title and check that the address ends in
-**2022M0258**. Reading here submits nothing and starts no subscription.
+**2022M0258**. Reading here submits nothing and starts no alert.
 
 ## Step 2 — Read the stage and authority
 

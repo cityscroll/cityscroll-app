@@ -153,7 +153,7 @@
               {
                 "number": 1,
                 "selector": "#meetings-toolbar [data-calendar-subscription=\"scope\"]",
-                "label": "\u8ba2\u9605\u65e5\u5386",
+                "label": "订阅日历",
                 "y": 109
               }
             ],
@@ -183,7 +183,7 @@
               {
                 "number": 1,
                 "selector": "#meetings-toolbar [data-calendar-subscription=\"scope\"]",
-                "label": "\u8ba2\u9605\u65e5\u5386",
+                "label": "订阅日历",
                 "y": 51
               }
             ],
@@ -218,7 +218,7 @@
               {
                 "number": 1,
                 "selector": "#meetings-toolbar [data-calendar-subscription=\"scope\"]",
-                "label": "\u0627\u0644\u0627\u0634\u062a\u0631\u0627\u0643 \u0641\u064a \u0627\u0644\u062a\u0642\u0648\u064a\u0645",
+                "label": "الاشتراك في التقويم",
                 "y": 150
               }
             ],
@@ -248,7 +248,7 @@
               {
                 "number": 1,
                 "selector": "#meetings-toolbar [data-calendar-subscription=\"scope\"]",
-                "label": "\u0627\u0644\u0627\u0634\u062a\u0631\u0627\u0643 \u0641\u064a \u0627\u0644\u062a\u0642\u0648\u064a\u0645",
+                "label": "الاشتراك في التقويم",
                 "y": 49
               }
             ],
@@ -265,8 +265,8 @@
     },
     "calendar-options": {
       "locale": "en",
-      "caption": "1. Open calendar subscription opens your calendar app. 2. Copy subscription URL is for apps that ask for a web address.",
-      "alt": "Calendar subscription panel naming Meetings and showing the open and copy options.",
+      "caption": "1. Open the calendar link opens your calendar app. 2. Copy calendar link is for apps that ask for a web address.",
+      "alt": "Calendar link panel naming Meetings and showing the open and copy options.",
       "mobile": {
         "src": "/media/guide/put-dates-in-your-calendar/calendar-options-mobile.png",
         "width": 414,
@@ -342,8 +342,8 @@
       "locales": {
         "es": {
           "locale": "es",
-          "caption": "1. Open calendar subscription opens your calendar app. 2. Copy subscription URL is for apps that ask for a web address.",
-          "alt": "Calendar subscription panel naming Meetings and showing the open and copy options.",
+          "caption": "1. Open the calendar link opens your calendar app. 2. Copy calendar link is for apps that ask for a web address.",
+          "alt": "Calendar link panel naming Meetings and showing the open and copy options.",
           "mobile": {
             "src": "/media/guide/put-dates-in-your-calendar/es/calendar-options-mobile.png",
             "width": 414,
@@ -362,13 +362,13 @@
               {
                 "number": 1,
                 "selector": "[data-calendar-subscription-dialog][open] a[href^=\"webcal:\"]",
-                "label": "Abrir suscripci\u00f3n al calendario",
+                "label": "Abrir suscripción al calendario",
                 "y": 171
               },
               {
                 "number": 2,
                 "selector": "[data-calendar-subscription-dialog][open] [data-calendar-subscription-copy]",
-                "label": "Copiar URL de suscripci\u00f3n",
+                "label": "Copiar URL de suscripción",
                 "y": 223
               }
             ],
@@ -398,13 +398,13 @@
               {
                 "number": 1,
                 "selector": "[data-calendar-subscription-dialog][open] a[href^=\"webcal:\"]",
-                "label": "Abrir suscripci\u00f3n al calendario",
+                "label": "Abrir suscripción al calendario",
                 "y": 172
               },
               {
                 "number": 2,
                 "selector": "[data-calendar-subscription-dialog][open] [data-calendar-subscription-copy]",
-                "label": "Copiar URL de suscripci\u00f3n",
+                "label": "Copiar URL de suscripción",
                 "y": 172
               }
             ],
@@ -419,8 +419,8 @@
         },
         "zh-Hans": {
           "locale": "zh-Hans",
-          "caption": "1. Open calendar subscription opens your calendar app. 2. Copy subscription URL is for apps that ask for a web address.",
-          "alt": "Calendar subscription panel naming Meetings and showing the open and copy options.",
+          "caption": "1. Open the calendar link opens your calendar app. 2. Copy calendar link is for apps that ask for a web address.",
+          "alt": "Calendar link panel naming Meetings and showing the open and copy options.",
           "mobile": {
             "src": "/media/guide/put-dates-in-your-calendar/zh-Hans/calendar-options-mobile.png",
             "width": 414,
@@ -439,13 +439,13 @@
               {
                 "number": 1,
                 "selector": "[data-calendar-subscription-dialog][open] a[href^=\"webcal:\"]",
-                "label": "\u6253\u5f00\u65e5\u5386\u8ba2\u9605",
+                "label": "打开日历订阅",
                 "y": 171
               },
               {
                 "number": 2,
                 "selector": "[data-calendar-subscription-dialog][open] [data-calendar-subscription-copy]",
-                "label": "\u590d\u5236\u8ba2\u9605\u7f51\u5740",
+                "label": "复制订阅网址",
                 "y": 171
               }
             ],
@@ -475,13 +475,13 @@
               {
                 "number": 1,
                 "selector": "[data-calendar-subscription-dialog][open] a[href^=\"webcal:\"]",
-                "label": "\u6253\u5f00\u65e5\u5386\u8ba2\u9605",
+                "label": "打开日历订阅",
                 "y": 172
               },
               {
                 "number": 2,
                 "selector": "[data-calendar-subscription-dialog][open] [data-calendar-subscription-copy]",
-                "label": "\u590d\u5236\u8ba2\u9605\u7f51\u5740",
+                "label": "复制订阅网址",
                 "y": 172
               }
             ],
@@ -496,8 +496,8 @@
         },
         "ar": {
           "locale": "ar",
-          "caption": "1. Open calendar subscription opens your calendar app. 2. Copy subscription URL is for apps that ask for a web address.",
-          "alt": "Calendar subscription panel naming Meetings and showing the open and copy options.",
+          "caption": "1. Open the calendar link opens your calendar app. 2. Copy calendar link is for apps that ask for a web address.",
+          "alt": "Calendar link panel naming Meetings and showing the open and copy options.",
           "mobile": {
             "src": "/media/guide/put-dates-in-your-calendar/ar/calendar-options-mobile.png",
             "width": 414,
@@ -516,13 +516,13 @@
               {
                 "number": 1,
                 "selector": "[data-calendar-subscription-dialog][open] a[href^=\"webcal:\"]",
-                "label": "\u0641\u062a\u062d \u0627\u0634\u062a\u0631\u0627\u0643 \u0627\u0644\u062a\u0642\u0648\u064a\u0645",
+                "label": "فتح اشتراك التقويم",
                 "y": 171
               },
               {
                 "number": 2,
                 "selector": "[data-calendar-subscription-dialog][open] [data-calendar-subscription-copy]",
-                "label": "\u0646\u0633\u062e \u0639\u0646\u0648\u0627\u0646 URL \u0644\u0644\u0627\u0634\u062a\u0631\u0627\u0643",
+                "label": "نسخ عنوان URL للاشتراك",
                 "y": 171
               }
             ],
@@ -552,13 +552,13 @@
               {
                 "number": 1,
                 "selector": "[data-calendar-subscription-dialog][open] a[href^=\"webcal:\"]",
-                "label": "\u0641\u062a\u062d \u0627\u0634\u062a\u0631\u0627\u0643 \u0627\u0644\u062a\u0642\u0648\u064a\u0645",
+                "label": "فتح اشتراك التقويم",
                 "y": 171
               },
               {
                 "number": 2,
                 "selector": "[data-calendar-subscription-dialog][open] [data-calendar-subscription-copy]",
-                "label": "\u0646\u0633\u062e \u0639\u0646\u0648\u0627\u0646 URL \u0644\u0644\u0627\u0634\u062a\u0631\u0627\u0643",
+                "label": "نسخ عنوان URL للاشتراك",
                 "y": 171
               }
             ],

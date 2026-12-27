@@ -106,7 +106,7 @@ async function previewLandGeographyWatch(watch, todayISO, options = {}) {
       return {
         items: [],
         count: null,
-        error: "This scope cannot be previewed yet. You can still manage existing watches below.",
+        error: "This scope cannot be previewed yet. You can still manage existing alerts below.",
         status: null,
         availabilityCounts: null,
       };
@@ -234,7 +234,7 @@ async function previewFor(watch, fetchImpl, todayISO = new Date().toISOString().
     }
   }
   const query = compileSub(watch, todayISO);
-  if (!query) return { items: [], error: "This scope cannot be previewed yet. You can still manage existing watches below." };
+  if (!query) return { items: [], error: "This scope cannot be previewed yet. You can still manage existing alerts below." };
   try {
     let rows;
     let availabilityCounts = null;
@@ -242,7 +242,7 @@ async function previewFor(watch, fetchImpl, todayISO = new Date().toISOString().
       const baseWatch = { ...watch, filter: { ...watch.filter } };
       delete baseWatch.filter.availability;
       const baseQuery = compileSub(baseWatch, todayISO);
-      if (!baseQuery) return { items: [], error: "This scope cannot be previewed yet. You can still manage existing watches below." };
+      if (!baseQuery) return { items: [], error: "This scope cannot be previewed yet. You can still manage existing alerts below." };
       const baseRows = await rowsForCompiledQuery(baseQuery, env, fetchImpl);
       const evaluated = evaluateMeetingAvailabilityRows(baseRows, watch.filter.availability, { asOf: todayISO });
       rows = evaluated.rows;
@@ -299,7 +299,7 @@ function watchFacts(context) {
 function personalWatchHtml(watch, credential) {
   const action = watch.paused ? "unpause" : "pause";
   const context = buildFollowingGraphContext(watch, { backToEntity: true });
-  const summary = context.ruleSentence || watch.query || "Custom watch";
+  const summary = context.ruleSentence || watch.query || "Custom alert";
   const status = watch.paused ? "Paused" : "Active";
   const cadenceLabel = followingCadenceLabel(watch.freq || watch.frequency);
   return `<article class="following-watch" data-watch-key="${esc(watch.key)}" data-watch-lens="${esc(watch.lens)}" data-watch-filter="${esc(JSON.stringify(publicWatchFilter(watch.filter)))}" data-watch-freq="${esc(watch.freq || watch.frequency || "daily")}">
@@ -323,7 +323,7 @@ function personalWatchHtml(watch, credential) {
         ${hiddenCredential(credential, watch)}<input type="hidden" name="action" value="${action}">
         <button type="submit">${watch.paused ? "Resume" : "Pause"}</button>
       </form>
-      <form method="post" action="${SITE_ORIGIN}/prefs" data-watch-action data-confirm="Stop this watch?">
+      <form method="post" action="${SITE_ORIGIN}/prefs" data-watch-action data-confirm="Stop this alert?">
         ${hiddenCredential(credential, watch)}<input type="hidden" name="action" value="delete">
         <button type="submit" class="following-watch-remove">Unsubscribe</button>
       </form>

@@ -97,7 +97,7 @@ test("only the live delivery window sends one welcome and one fixed notice, even
     ids.add(id);
   }
   assert.equal(ids.size, 2);
-  assert.match(sent[0].html, /Your watch is active/);
+  assert.match(sent[0].html, /Your alert is active/);
   assert.match(sent[1].html, /Sample library renovation/);
   assert.equal(sent[1].html.match(/data-digest-item="1"/g).length, 1);
 });

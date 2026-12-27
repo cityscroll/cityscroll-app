@@ -47,8 +47,8 @@ test("Following renders the public control center and a complete no-JavaScript f
   const visible = html.replace(/<[^>]+>/g, " ");
 
   assert.match(html, /<h1[^>]*>Following<\/h1>/);
-  assert.match(html, /Your watches/);
-  assert.match(html, /Watch sets/);
+  assert.match(html, /Your alerts/);
+  assert.match(html, /Alerts/);
   assert.match(html, /data-scope-axis="agency"[^>]*>Transportation/);
   assert.match(html, /data-scope-axis="borough"[^>]*>Queens/);
   assert.match(html, /data-scope-count="17"/);
@@ -95,7 +95,7 @@ test("Following create flow presents preview-first CTA text", () => {
   const html = renderFollowingDocument(buildFollowingViewModel({}, templates));
 
   assert.match(html, /<button[^>]*class="following-form-action-preview"[^>]*>Preview matches<\/button>/);
-  assert.doesNotMatch(html, /<button[^>]*>Create this watch<\/button>/);
+  assert.doesNotMatch(html, /<button[^>]*>Create this alert<\/button>/);
   assert.match(html, /data-following-journey="choose"/);
   assert.doesNotMatch(html, /data-following-subscribe-form/);
   assert.match(html, /class="following-refinements"/);
@@ -127,7 +127,7 @@ test("Following requested watch surface exposes create-watch submit state with s
     matchCount: 7,
   }, templates));
 
-  assert.match(requestedHtml, /<h2 id="following-subscribe-heading"[^>]*>Create this watch<\/h2>/);
+  assert.match(requestedHtml, /<h2 id="following-subscribe-heading"[^>]*>Create this alert<\/h2>/);
   assert.match(requestedHtml, /<form[^>]+method="post"[^>]+data-following-subscribe-form/);
   assert.match(requestedHtml, /name="freq" value="daily"/);
   assert.match(requestedHtml, /name="email"/);
@@ -192,7 +192,7 @@ test("Following has a useful server-rendered empty state before personalization"
 
   assert.match(html, /data-personal-watch-list/);
   assert.match(html, /data-personal-state="unrecognized"/);
-  assert.match(html, /Open a CityScroll email to see your watches/);
+  assert.match(html, /Open a CityScroll email to see your alerts/);
   assert.match(html, /data-following-create-recovery/);
   assert.match(
     html,
@@ -390,21 +390,21 @@ test("Following preview items use digItem-shaped phase, next step, and deep link
     matchCount: 0,
     previewItems: [],
   }, templates));
-  assert.match(empty, /No matches now — still watch for new/);
+  assert.match(empty, /No matches now — still follow for new/);
 });
 
 test("Following pack cards explain rollup attention cost before commit", () => {
   const html = renderFollowingDocument(buildFollowingViewModel({}, templates));
   assert.match(html, /data-pack-attention/);
   assert.match(html, /one weekly email with \d+ sections/);
-  assert.match(html, /Sample subject line: CityScroll: still watching/);
+  assert.match(html, /Sample subject line: CityScroll: still following/);
   const attention = packAttentionCopy({
     title: "Demo",
     watches: [{ label: "A" }, { label: "B" }],
   }, { frequency: "weekly" });
   assert.equal(attention.watchCount, 2);
-  assert.match(attention.summary, /makes 2 watches\. You get one weekly email with 2 sections/);
-  assert.equal(attention.sampleSubject, "CityScroll: still watching — 2 watches");
+  assert.match(attention.summary, /makes 2 alerts\. You get one weekly email with 2 sections/);
+  assert.equal(attention.sampleSubject, "CityScroll: still following — 2 alerts");
 });
 
 test("Following exposes surface tabs for manage-first promotion", () => {
@@ -432,7 +432,7 @@ test("topic and place chips stay on Create a watch when existing watches would p
   assert.equal(
     requestedFollowingTab({ search: topicUrl.search, hash: topicUrl.hash }, "watches"),
     "create",
-    "empty-filter topic click must not bounce to Your watches",
+    "empty-filter topic click must not bounce to Your alerts",
   );
 
   const midCreate = renderFollowingDocument(buildFollowingViewModel({
@@ -465,7 +465,7 @@ test("topic and place chips stay on Create a watch when existing watches would p
     requestedFollowingTab({ search: topicUrl.search, hash: "#your-following" }, "create"),
     "watches",
   );
-  // Bare /following with saved watches still opens Your watches.
+  // Bare /following with saved watches still opens Your alerts.
   assert.equal(requestedFollowingTab({ search: "", hash: "" }, "watches"), "watches");
 });
 
@@ -525,7 +525,7 @@ test("compact Following create journey reaches a Brooklyn rezoning preview with 
   assert.match(previewHtml, /data-following-subscribe-form/);
   assert.match(previewHtml, /name="email"/);
   assert.match(previewHtml, /following-cadence-card/);
-  assert.match(previewHtml, /<button[^>]*>Create watch<\/button>/);
+  assert.match(previewHtml, /<button[^>]*>Create alert<\/button>/);
   assert.match(previewHtml, /data-preview-id="2026K0123"/);
   assert.doesNotMatch(previewHtml, /data-following-suggestions/);
 });

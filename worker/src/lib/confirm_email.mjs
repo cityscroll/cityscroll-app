@@ -115,7 +115,7 @@ export function describeFilter(lens, filter) {
     return `Civil-service exams — ${f.interestLabel || f.interestArea || f.interest}`;
   }
   if (lens === "award") {
-    return `Award watch — notice ${f.requestId || "?"}${f.agency ? ` (${f.agency})` : ""} — you'll hear when the award registers`;
+    return `Award alert — notice ${f.requestId || "?"}${f.agency ? ` (${f.agency})` : ""} — you'll hear when the award registers`;
   }
   if (lens === "entity") {
     const institution = interpretStoredInstitutionFollow({ lens: "entity", filter: f });
@@ -173,7 +173,7 @@ export function welcomeSubject(lang = "en") {
   return lang === "es" ? "Ya estás suscrito a CityScroll" : "You're subscribed to CityScroll";
 }
 
-/** Transactional first-touch sent after the subscription is already active. */
+/** Transactional first-touch sent after the alert is already active. */
 export function welcomeEmailHtml({ manageUrl, unsubscribeUrl, lens, filter, freq = "daily", lang = "en", noTopicDefault = false }) {
   const heading = lang === "es" ? "Ya estás suscrito" : "You're subscribed";
   const intro = noTopicDefault
@@ -182,8 +182,8 @@ export function welcomeEmailHtml({ manageUrl, unsubscribeUrl, lens, filter, freq
       : "You're subscribed to the weekly NYC contracts digest. It contains new contract solicitations, awards, and other procurement notices from across the city.")
     : (lang === "es"
       ? `Tu alerta está activa: ${describeFilter(lens, filter)} (${freq === "weekly" ? "semanal" : "diaria"}). Incluye nuevos registros públicos que coincidan con este alcance.`
-      : `Your watch is active: ${describeFilter(lens, filter)} (${freq === "weekly" ? "weekly" : "daily"}). It contains new public records that match this scope.`);
-  const manage = lang === "es" ? "Administrar suscripción" : "Manage subscription";
+      : `Your alert is active: ${describeFilter(lens, filter)} (${freq === "weekly" ? "weekly" : "daily"}). It contains new public records that match this scope.`);
+  const manage = lang === "es" ? "Administrar alertas" : "Manage alerts";
   const unsubscribe = lang === "es" ? "Darse de baja" : "Unsubscribe";
   return `<div style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:560px;margin:0 auto;color:#12181f;background:#ffffff">
     <div style="font:700 12px/1 system-ui;letter-spacing:.16em;text-transform:uppercase;color:#1a44e0;margin:0 0 16px">CityScroll</div>

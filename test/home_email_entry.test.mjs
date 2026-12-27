@@ -171,7 +171,7 @@ test("A2 [outcome] homepage → Following chooser → preview reaches email fiel
   assert.match(previewHtml, /data-following-subscribe-form/);
   assert.match(previewHtml, /name="email"/);
   assert.match(previewHtml, /Email address/);
-  assert.match(previewHtml, /<button[^>]*>Create watch<\/button>/);
+  assert.match(previewHtml, /<button[^>]*>Create alert<\/button>/);
   assert.match(previewHtml, /action="https:\/\/api\.cityscroll\.org\/subscribe"/);
   assert.match(MODULE_SOURCE, /Never collects email|never enrolls|does not enroll/i);
   assert.match(readFileSync(join(ROOT, "site/app/following.mjs"), "utf8"), /signupTurnstileToken|turnstileToken/);
@@ -195,7 +195,7 @@ test("A2 [outcome] stubbed Create watch posts once to subscribe without inventin
   const email = form.querySelector('input[type="email"][name="email"]');
   assert.ok(email, "labeled email field must exist");
   assert.match(previewHtml, /action="https:\/\/api\.cityscroll\.org\/subscribe"/);
-  assert.match(previewHtml, /Create watch/);
+  assert.match(previewHtml, /Create alert/);
 
   // Stubbed enrollment contract: the form is ready, but homepage navigation
   // never posts. Prove the homepage still has no email field or subscribe form.

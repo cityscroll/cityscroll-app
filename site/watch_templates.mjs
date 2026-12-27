@@ -128,7 +128,7 @@ export function normalizeFilter(filter) {
 export function monitorPackChildren(template) {
   const watches = Array.isArray(template?.watches) ? template.watches : [];
   return watches.map((watch) => ({
-    label: clean(watch?.label) || clean(watch?.lens) || "watch",
+    label: clean(watch?.label) || clean(watch?.lens) || "alert",
     lens: clean(watch?.lens),
     filter: normalizeFilter(watch?.filter),
   })).filter((watch) => watch.lens);
@@ -200,15 +200,15 @@ export function packAttentionCopy(template, opts = {}) {
   const watches = Array.isArray(template?.watches) ? template.watches : [];
   const n = watches.length;
   const frequency = opts.frequency === "daily" ? "daily" : "weekly";
-  const labels = watches.map((w) => clean(w?.label) || "watch").filter(Boolean);
+  const labels = watches.map((w) => clean(w?.label) || "alert").filter(Boolean);
   const sectionWord = n === 1 ? "section" : "sections";
-  const watchWord = n === 1 ? "watch" : "watches";
+  const watchWord = n === 1 ? "alert" : "alerts";
   const summary = n === 0
-    ? "This set has no watches yet."
+    ? "This set has no alerts yet."
     : `This set makes ${n} ${watchWord}. You get one ${frequency} email with ${n} ${sectionWord}.`;
   const sampleSubject = n > 1
-    ? `CityScroll: still watching — ${n} watches`
-    : `CityScroll: still watching — ${labels[0] || template?.title || "your watches"}`;
+    ? `CityScroll: still following — ${n} alerts`
+    : `CityScroll: still following — ${labels[0] || template?.title || "your alerts"}`;
   return { watchCount: n, frequency, labels, summary, sampleSubject };
 }
 

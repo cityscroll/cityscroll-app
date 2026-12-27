@@ -35,7 +35,7 @@ None of these needs an account. Where a step asks for more, the table says so.
 | You want to | Go to | What it asks of you |
 | --- | --- | --- |
 | Search or browse records | [Search](/search/) by topic, place or agency, or [Browse](/browse/) one type of record at a time | Nothing. Recent searches stay in this browser when signed out, or in your account for up to 90 days when signed in at [Sign in](/account). See the [privacy policy](/privacy) for retention details |
-| Follow a topic or place | [Following](/following/) to preview matching records, or [Near you](/near-you/) for meetings around an address | Previewing is free and saves nothing. Saving a watch asks for an email address, because updates arrive by email |
+| Follow a topic or place | [Following](/following/) to preview matching records, or [Near you](/near-you/) for meetings around an address | Previewing is free and saves nothing. Saving an alert asks for an email address, because updates arrive by email |
 | Read about the underlying data | [Stats](/stats) for what is served and how far back it goes, [API and feeds](/api) for machine-readable access, and [the source ledger](https://github.com/cityscroll/cityscroll-app/blob/main/docs/data-sources.md) for every source | Nothing |
 | Find open contracting opportunities | [Browse contracts](/browse/contracts/), which opens on solicitations still accepting responses, then the city's own [PASSPort public solicitations](https://passport.cityofnewyork.us/page.aspx/en/rfp/request_browse_public) | Reading needs no vendor account. Responding happens with the agency named on the solicitation, most often in PASSPort, which needs a vendor account |
 

@@ -177,13 +177,13 @@
               {
                 "number": 1,
                 "selector": "[data-following-primary-choice=\"topic\"]",
-                "label": "Contracts and RFPs\nZoning\nProperty\nRules\n\u542c\u8bc1\u4f1a\u548c\u4f1a\u8bae",
+                "label": "Contracts and RFPs\nZoning\nProperty\nRules\n听证会和会议",
                 "y": 56
               },
               {
                 "number": 2,
                 "selector": ".following-refinements > summary",
-                "label": "\u7f29\u5c0f\u8303\u56f4",
+                "label": "缩小范围",
                 "y": 461
               }
             ],
@@ -213,13 +213,13 @@
               {
                 "number": 1,
                 "selector": "[data-following-primary-choice=\"topic\"]",
-                "label": "Contracts and RFPs\nZoning\nProperty\nRules\n\u542c\u8bc1\u4f1a\u548c\u4f1a\u8bae",
+                "label": "Contracts and RFPs\nZoning\nProperty\nRules\n听证会和会议",
                 "y": 30
               },
               {
                 "number": 2,
                 "selector": ".following-refinements > summary",
-                "label": "\u7f29\u5c0f\u8303\u56f4",
+                "label": "缩小范围",
                 "y": 357
               }
             ],
@@ -254,13 +254,13 @@
               {
                 "number": 1,
                 "selector": "[data-following-primary-choice=\"topic\"]",
-                "label": "Contracts and RFPs\nZoning\nProperty\nRules\n\u062c\u0644\u0633\u0627\u062a \u0627\u0644\u0627\u0633\u062a\u0645\u0627\u0639 \u0648\u0627\u0644\u0627\u062c\u062a\u0645\u0627\u0639\u0627\u062a",
+                "label": "Contracts and RFPs\nZoning\nProperty\nRules\nجلسات الاستماع والاجتماعات",
                 "y": 56
               },
               {
                 "number": 2,
                 "selector": ".following-refinements > summary",
-                "label": "\u062a\u0636\u064a\u064a\u0642 \u0627\u0644\u0646\u062a\u0627\u0626\u062c",
+                "label": "تضييق النتائج",
                 "y": 461
               }
             ],
@@ -290,13 +290,13 @@
               {
                 "number": 1,
                 "selector": "[data-following-primary-choice=\"topic\"]",
-                "label": "Contracts and RFPs\nZoning\nProperty\nRules\n\u062c\u0644\u0633\u0627\u062a \u0627\u0644\u0627\u0633\u062a\u0645\u0627\u0639 \u0648\u0627\u0644\u0627\u062c\u062a\u0645\u0627\u0639\u0627\u062a",
+                "label": "Contracts and RFPs\nZoning\nProperty\nRules\nجلسات الاستماع والاجتماعات",
                 "y": 30
               },
               {
                 "number": 2,
                 "selector": ".following-refinements > summary",
-                "label": "\u062a\u0636\u064a\u064a\u0642 \u0627\u0644\u0646\u062a\u0627\u0626\u062c",
+                "label": "تضييق النتائج",
                 "y": 357
               }
             ],
@@ -398,7 +398,7 @@
               {
                 "number": 1,
                 "selector": ".following-community-board-picker",
-                "label": "Junta Comunitaria\nDISTRITO\nChoose a borough\nManhattan\nBronx\nBrooklyn\nQueens\nStaten Island\nN\u00daMERO DE JUNTA\nChoose a board\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18",
+                "label": "Junta Comunitaria\nDISTRITO\nChoose a borough\nManhattan\nBronx\nBrooklyn\nQueens\nStaten Island\nNÚMERO DE JUNTA\nChoose a board\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18",
                 "y": 89
               }
             ],
@@ -428,7 +428,7 @@
               {
                 "number": 1,
                 "selector": ".following-community-board-picker",
-                "label": "Junta Comunitaria\nDISTRITO\nChoose a borough\nManhattan\nBronx\nBrooklyn\nQueens\nStaten Island\nN\u00daMERO DE JUNTA\nChoose a board\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18",
+                "label": "Junta Comunitaria\nDISTRITO\nChoose a borough\nManhattan\nBronx\nBrooklyn\nQueens\nStaten Island\nNÚMERO DE JUNTA\nChoose a board\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18",
                 "y": 90
               }
             ],
@@ -463,7 +463,7 @@
               {
                 "number": 1,
                 "selector": ".following-community-board-picker",
-                "label": "\u793e\u533a\u59d4\u5458\u4f1a\n\u884c\u653f\u533a\nChoose a borough\nManhattan\nBronx\nBrooklyn\nQueens\nStaten Island\n\u59d4\u5458\u4f1a\u7f16\u53f7\nChoose a board\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18",
+                "label": "社区委员会\n行政区\nChoose a borough\nManhattan\nBronx\nBrooklyn\nQueens\nStaten Island\n委员会编号\nChoose a board\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18",
                 "y": 89
               }
             ],
@@ -493,7 +493,7 @@
               {
                 "number": 1,
                 "selector": ".following-community-board-picker",
-                "label": "\u793e\u533a\u59d4\u5458\u4f1a\n\u884c\u653f\u533a\nChoose a borough\nManhattan\nBronx\nBrooklyn\nQueens\nStaten Island\n\u59d4\u5458\u4f1a\u7f16\u53f7\nChoose a board\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18",
+                "label": "社区委员会\n行政区\nChoose a borough\nManhattan\nBronx\nBrooklyn\nQueens\nStaten Island\n委员会编号\nChoose a board\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18",
                 "y": 90
               }
             ],
@@ -528,7 +528,7 @@
               {
                 "number": 1,
                 "selector": ".following-community-board-picker",
-                "label": "\u0645\u062c\u0644\u0633 \u0645\u062c\u062a\u0645\u0639\u064a\n\u0627\u0644\u0645\u0642\u0627\u0637\u0639\u0629\nChoose a borough\nManhattan\nBronx\nBrooklyn\nQueens\nStaten Island\n\u0631\u0642\u0645 \u0627\u0644\u0645\u062c\u0644\u0633\nChoose a board\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18",
+                "label": "مجلس مجتمعي\nالمقاطعة\nChoose a borough\nManhattan\nBronx\nBrooklyn\nQueens\nStaten Island\nرقم المجلس\nChoose a board\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18",
                 "y": 89
               }
             ],
@@ -558,7 +558,7 @@
               {
                 "number": 1,
                 "selector": ".following-community-board-picker",
-                "label": "\u0645\u062c\u0644\u0633 \u0645\u062c\u062a\u0645\u0639\u064a\n\u0627\u0644\u0645\u0642\u0627\u0637\u0639\u0629\nChoose a borough\nManhattan\nBronx\nBrooklyn\nQueens\nStaten Island\n\u0631\u0642\u0645 \u0627\u0644\u0645\u062c\u0644\u0633\nChoose a board\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18",
+                "label": "مجلس مجتمعي\nالمقاطعة\nChoose a borough\nManhattan\nBronx\nBrooklyn\nQueens\nStaten Island\nرقم المجلس\nChoose a board\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18",
                 "y": 90
               }
             ],
@@ -575,8 +575,8 @@
     },
     "board-preview": {
       "locale": "en",
-      "caption": "1. Watch summary must identify Manhattan Community Board 7 before saving.",
-      "alt": "The watch summary identifies Manhattan Community Board 7 in a disposable preview.",
+      "caption": "1. Alert summary must identify Manhattan Community Board 7 before saving.",
+      "alt": "The alert summary identifies Manhattan Community Board 7 in a disposable preview.",
       "mobile": {
         "src": "/media/guide/follow-a-community-board/board-preview-mobile.png",
         "width": 406,
@@ -640,8 +640,8 @@
       "locales": {
         "es": {
           "locale": "es",
-          "caption": "1. Watch summary must identify Manhattan Community Board 7 before saving.",
-          "alt": "The watch summary identifies Manhattan Community Board 7 in a disposable preview.",
+          "caption": "1. Alert summary must identify Manhattan Community Board 7 before saving.",
+          "alt": "The alert summary identifies Manhattan Community Board 7 in a disposable preview.",
           "mobile": {
             "src": "/media/guide/follow-a-community-board/es/board-preview-mobile.png",
             "width": 406,
@@ -705,8 +705,8 @@
         },
         "zh-Hans": {
           "locale": "zh-Hans",
-          "caption": "1. Watch summary must identify Manhattan Community Board 7 before saving.",
-          "alt": "The watch summary identifies Manhattan Community Board 7 in a disposable preview.",
+          "caption": "1. Alert summary must identify Manhattan Community Board 7 before saving.",
+          "alt": "The alert summary identifies Manhattan Community Board 7 in a disposable preview.",
           "mobile": {
             "src": "/media/guide/follow-a-community-board/zh-Hans/board-preview-mobile.png",
             "width": 406,
@@ -770,8 +770,8 @@
         },
         "ar": {
           "locale": "ar",
-          "caption": "1. Watch summary must identify Manhattan Community Board 7 before saving.",
-          "alt": "The watch summary identifies Manhattan Community Board 7 in a disposable preview.",
+          "caption": "1. Alert summary must identify Manhattan Community Board 7 before saving.",
+          "alt": "The alert summary identifies Manhattan Community Board 7 in a disposable preview.",
           "mobile": {
             "src": "/media/guide/follow-a-community-board/ar/board-preview-mobile.png",
             "width": 406,
@@ -837,7 +837,7 @@
     },
     "watch-confirmation": {
       "locale": "en",
-      "caption": "1. This confirmation means the save succeeded. Keep the welcome email to manage or stop the watch.",
+      "caption": "1. This confirmation means the save succeeded. Keep the welcome email to manage or stop the alert.",
       "alt": "A disposable successful-save example showing the subscribed confirmation and an empty email field.",
       "mobile": {
         "src": "/media/guide/follow-a-community-board/watch-confirmation-mobile.png",
@@ -859,7 +859,7 @@
           {
             "number": 1,
             "selector": "[data-following-submit-status]",
-            "label": "You're subscribed \u2014 we'll email you. Manage or unsubscribe anytime.",
+            "label": "You're subscribed — we'll email you. Manage or unsubscribe anytime.",
             "y": 262
           }
         ],
@@ -891,7 +891,7 @@
           {
             "number": 1,
             "selector": "[data-following-submit-status]",
-            "label": "You're subscribed \u2014 we'll email you. Manage or unsubscribe anytime.",
+            "label": "You're subscribed — we'll email you. Manage or unsubscribe anytime.",
             "y": 262
           }
         ],
@@ -906,7 +906,7 @@
       "locales": {
         "es": {
           "locale": "es",
-          "caption": "1. This confirmation means the save succeeded. Keep the welcome email to manage or stop the watch.",
+          "caption": "1. This confirmation means the save succeeded. Keep the welcome email to manage or stop the alert.",
           "alt": "A disposable successful-save example showing the subscribed confirmation and an empty email field.",
           "mobile": {
             "src": "/media/guide/follow-a-community-board/es/watch-confirmation-mobile.png",
@@ -928,7 +928,7 @@
               {
                 "number": 1,
                 "selector": "[data-following-submit-status]",
-                "label": "Ya est\u00e1s suscrito: te enviaremos correos. Puedes gestionar o cancelar la suscripci\u00f3n cuando quieras.",
+                "label": "Ya estás suscrito: te enviaremos correos. Puedes gestionar o cancelar la suscripción cuando quieras.",
                 "y": 274
               }
             ],
@@ -960,7 +960,7 @@
               {
                 "number": 1,
                 "selector": "[data-following-submit-status]",
-                "label": "Ya est\u00e1s suscrito: te enviaremos correos. Puedes gestionar o cancelar la suscripci\u00f3n cuando quieras.",
+                "label": "Ya estás suscrito: te enviaremos correos. Puedes gestionar o cancelar la suscripción cuando quieras.",
                 "y": 274
               }
             ],
@@ -975,7 +975,7 @@
         },
         "zh-Hans": {
           "locale": "zh-Hans",
-          "caption": "1. This confirmation means the save succeeded. Keep the welcome email to manage or stop the watch.",
+          "caption": "1. This confirmation means the save succeeded. Keep the welcome email to manage or stop the alert.",
           "alt": "A disposable successful-save example showing the subscribed confirmation and an empty email field.",
           "mobile": {
             "src": "/media/guide/follow-a-community-board/zh-Hans/watch-confirmation-mobile.png",
@@ -997,7 +997,7 @@
               {
                 "number": 1,
                 "selector": "[data-following-submit-status]",
-                "label": "\u8ba2\u9605\u6210\u529f\uff0c\u6211\u4eec\u4f1a\u5411\u4f60\u53d1\u9001\u90ae\u4ef6\u3002\u4f60\u53ef\u4ee5\u968f\u65f6\u7ba1\u7406\u6216\u53d6\u6d88\u8ba2\u9605\u3002",
+                "label": "订阅成功，我们会向你发送邮件。你可以随时管理或取消订阅。",
                 "y": 262
               }
             ],
@@ -1029,7 +1029,7 @@
               {
                 "number": 1,
                 "selector": "[data-following-submit-status]",
-                "label": "\u8ba2\u9605\u6210\u529f\uff0c\u6211\u4eec\u4f1a\u5411\u4f60\u53d1\u9001\u90ae\u4ef6\u3002\u4f60\u53ef\u4ee5\u968f\u65f6\u7ba1\u7406\u6216\u53d6\u6d88\u8ba2\u9605\u3002",
+                "label": "订阅成功，我们会向你发送邮件。你可以随时管理或取消订阅。",
                 "y": 263
               }
             ],
@@ -1044,7 +1044,7 @@
         },
         "ar": {
           "locale": "ar",
-          "caption": "1. This confirmation means the save succeeded. Keep the welcome email to manage or stop the watch.",
+          "caption": "1. This confirmation means the save succeeded. Keep the welcome email to manage or stop the alert.",
           "alt": "A disposable successful-save example showing the subscribed confirmation and an empty email field.",
           "mobile": {
             "src": "/media/guide/follow-a-community-board/ar/watch-confirmation-mobile.png",
@@ -1066,7 +1066,7 @@
               {
                 "number": 1,
                 "selector": "[data-following-submit-status]",
-                "label": "\u062a\u0645 \u0627\u0634\u062a\u0631\u0627\u0643\u0643 \u2014 \u0633\u0646\u0631\u0633\u0644 \u0625\u0644\u064a\u0643 \u0631\u0633\u0627\u0626\u0644 \u0625\u0644\u0643\u062a\u0631\u0648\u0646\u064a\u0629. \u064a\u0645\u0643\u0646\u0643 \u0625\u062f\u0627\u0631\u0629 \u0627\u0644\u0627\u0634\u062a\u0631\u0627\u0643 \u0623\u0648 \u0625\u0644\u063a\u0627\u0624\u0647 \u0641\u064a \u0623\u064a \u0648\u0642\u062a.",
+                "label": "تم اشتراكك — سنرسل إليك رسائل إلكترونية. يمكنك إدارة الاشتراك أو إلغاؤه في أي وقت.",
                 "y": 262
               }
             ],
@@ -1098,7 +1098,7 @@
               {
                 "number": 1,
                 "selector": "[data-following-submit-status]",
-                "label": "\u062a\u0645 \u0627\u0634\u062a\u0631\u0627\u0643\u0643 \u2014 \u0633\u0646\u0631\u0633\u0644 \u0625\u0644\u064a\u0643 \u0631\u0633\u0627\u0626\u0644 \u0625\u0644\u0643\u062a\u0631\u0648\u0646\u064a\u0629. \u064a\u0645\u0643\u0646\u0643 \u0625\u062f\u0627\u0631\u0629 \u0627\u0644\u0627\u0634\u062a\u0631\u0627\u0643 \u0623\u0648 \u0625\u0644\u063a\u0627\u0624\u0647 \u0641\u064a \u0623\u064a \u0648\u0642\u062a.",
+                "label": "تم اشتراكك — سنرسل إليك رسائل إلكترونية. يمكنك إدارة الاشتراك أو إلغاؤه في أي وقت.",
                 "y": 263
               }
             ],
@@ -1115,8 +1115,8 @@
     },
     "board-criteria": {
       "locale": "en",
-      "caption": "1. Watch criteria also names Manhattan Community Board 7. Zero matches means this loaded preview is empty.",
-      "alt": "Watch criteria names the topic and Manhattan Community Board 7.",
+      "caption": "1. Alert criteria also names Manhattan Community Board 7. Zero matches means this loaded preview is empty.",
+      "alt": "Alert criteria names the topic and Manhattan Community Board 7.",
       "mobile": {
         "src": "/media/guide/follow-a-community-board/board-criteria-mobile.png",
         "width": 406,
@@ -1180,8 +1180,8 @@
       "locales": {
         "es": {
           "locale": "es",
-          "caption": "1. Watch criteria also names Manhattan Community Board 7. Zero matches means this loaded preview is empty.",
-          "alt": "Watch criteria names the topic and Manhattan Community Board 7.",
+          "caption": "1. Alert criteria also names Manhattan Community Board 7. Zero matches means this loaded preview is empty.",
+          "alt": "Alert criteria names the topic and Manhattan Community Board 7.",
           "mobile": {
             "src": "/media/guide/follow-a-community-board/es/board-criteria-mobile.png",
             "width": 406,
@@ -1245,8 +1245,8 @@
         },
         "zh-Hans": {
           "locale": "zh-Hans",
-          "caption": "1. Watch criteria also names Manhattan Community Board 7. Zero matches means this loaded preview is empty.",
-          "alt": "Watch criteria names the topic and Manhattan Community Board 7.",
+          "caption": "1. Alert criteria also names Manhattan Community Board 7. Zero matches means this loaded preview is empty.",
+          "alt": "Alert criteria names the topic and Manhattan Community Board 7.",
           "mobile": {
             "src": "/media/guide/follow-a-community-board/zh-Hans/board-criteria-mobile.png",
             "width": 406,
@@ -1310,8 +1310,8 @@
         },
         "ar": {
           "locale": "ar",
-          "caption": "1. Watch criteria also names Manhattan Community Board 7. Zero matches means this loaded preview is empty.",
-          "alt": "Watch criteria names the topic and Manhattan Community Board 7.",
+          "caption": "1. Alert criteria also names Manhattan Community Board 7. Zero matches means this loaded preview is empty.",
+          "alt": "Alert criteria names the topic and Manhattan Community Board 7.",
           "mobile": {
             "src": "/media/guide/follow-a-community-board/ar/board-criteria-mobile.png",
             "width": 406,

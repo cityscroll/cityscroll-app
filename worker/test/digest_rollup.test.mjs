@@ -326,7 +326,7 @@ test("multi-watch with only one matching section: subject names N watches, body 
     assert.match(mail.subject, /\d+ new bids? — 3 watches/);
     assert.doesNotMatch(mail.subject, /^CityScroll: \d+ new — contract money/);
     assert.match(mail.html, /data-rollup-summary="1"/);
-    assert.match(mail.html, /of 3 watches with updates/i);
+    assert.match(mail.html, /of 3 alerts with updates/i);
     // Multi-watch TOC jump index for scan recovery.
     assert.match(mail.html, /data-rollup-toc="1"/);
     assert.match(mail.html, /In this email/i);
@@ -688,8 +688,8 @@ test("multi-watch rollup header counts only watches with actual updates, not hea
     assert.equal(sentEmails.length, 1);
     const mail = sentEmails[0];
     // 2 watches have new items; sub:hb triggered heartbeat with 0 new items.
-    // Header must say "2 of 5 watches with updates", matching the 2 non-quiet sections.
-    assert.match(mail.html, /2 of 5 watches with updates/);
-    assert.doesNotMatch(mail.html, /3 of 5 watches with updates/);
+    // Header must say "2 of 5 alerts with updates", matching the 2 non-quiet sections.
+    assert.match(mail.html, /2 of 5 alerts with updates/);
+    assert.doesNotMatch(mail.html, /3 of 5 alerts with updates/);
   });
 });

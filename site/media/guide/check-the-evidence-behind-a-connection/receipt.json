@@ -153,7 +153,7 @@
               {
                 "number": 1,
                 "selector": "a[data-edge-claim=\"rules:notice:20260521021\"]",
-                "label": "\u8be6\u60c5",
+                "label": "详情",
                 "y": 112
               }
             ],
@@ -183,7 +183,7 @@
               {
                 "number": 1,
                 "selector": "a[data-edge-claim=\"rules:notice:20260521021\"]",
-                "label": "\u8be6\u60c5",
+                "label": "详情",
                 "y": 91
               }
             ],
@@ -218,7 +218,7 @@
               {
                 "number": 1,
                 "selector": "a[data-edge-claim=\"rules:notice:20260521021\"]",
-                "label": "\u0627\u0644\u062a\u0641\u0627\u0635\u064a\u0644",
+                "label": "التفاصيل",
                 "y": 112
               }
             ],
@@ -248,7 +248,7 @@
               {
                 "number": 1,
                 "selector": "a[data-edge-claim=\"rules:notice:20260521021\"]",
-                "label": "\u0627\u0644\u062a\u0641\u0627\u0635\u064a\u0644",
+                "label": "التفاصيل",
                 "y": 91
               }
             ],
@@ -265,7 +265,7 @@
     },
     "connection-panel": {
       "locale": "en",
-      "caption": "1. Read the selected record\u2019s Connection evidence. 2. Copy link to this connection reopens this panel.",
+      "caption": "1. Read the selected record’s Connection evidence. 2. Copy link to this connection reopens this panel.",
       "alt": "Expanded Connection evidence with match basis, source and copy-link control.",
       "mobile": {
         "src": "/media/guide/check-the-evidence-behind-a-connection/connection-panel-mobile.png",
@@ -342,7 +342,7 @@
       "locales": {
         "es": {
           "locale": "es",
-          "caption": "1. Read the selected record\u2019s Connection evidence. 2. Copy link to this connection reopens this panel.",
+          "caption": "1. Read the selected record’s Connection evidence. 2. Copy link to this connection reopens this panel.",
           "alt": "Expanded Connection evidence with match basis, source and copy-link control.",
           "mobile": {
             "src": "/media/guide/check-the-evidence-behind-a-connection/es/connection-panel-mobile.png",
@@ -419,7 +419,7 @@
         },
         "zh-Hans": {
           "locale": "zh-Hans",
-          "caption": "1. Read the selected record\u2019s Connection evidence. 2. Copy link to this connection reopens this panel.",
+          "caption": "1. Read the selected record’s Connection evidence. 2. Copy link to this connection reopens this panel.",
           "alt": "Expanded Connection evidence with match basis, source and copy-link control.",
           "mobile": {
             "src": "/media/guide/check-the-evidence-behind-a-connection/zh-Hans/connection-panel-mobile.png",
@@ -496,7 +496,7 @@
         },
         "ar": {
           "locale": "ar",
-          "caption": "1. Read the selected record\u2019s Connection evidence. 2. Copy link to this connection reopens this panel.",
+          "caption": "1. Read the selected record’s Connection evidence. 2. Copy link to this connection reopens this panel.",
           "alt": "Expanded Connection evidence with match basis, source and copy-link control.",
           "mobile": {
             "src": "/media/guide/check-the-evidence-behind-a-connection/ar/connection-panel-mobile.png",

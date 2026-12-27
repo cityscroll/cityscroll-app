@@ -160,7 +160,7 @@ test("handoff keeps HTTPS for copying and uses webcal for native subscription", 
   assert.match(handoff, /href="webcal:/);
   assert.match(handoff, /data-copy-url="https:/);
   assert.match(handoff, /Open calendar subscription/);
-  assert.match(handoff, /Copy subscription URL/);
+  assert.match(handoff, /Copy calendar link/);
   assert.match(handoff, /Google Calendar/);
   assert.match(handoff, /Outlook/);
   assert.match(handoff, /How to subscribe/);

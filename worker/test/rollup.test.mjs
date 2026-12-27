@@ -126,7 +126,7 @@ test("sectionWantsSend + rollupSendDecision", () => {
   assert.ok(d.labels.includes("construction"));
 
   // Quiet check-ins (heartbeat / weekly-empty) may trigger sending an email,
-  // but must NOT be counted as watches with updates in the summary header.
+  // but must NOT be counted as alerts with updates in the summary header.
   assert.equal(
     rollupUpdatedCount([
       { action: "match", new: 9, queryLabel: "rules" },
@@ -150,11 +150,11 @@ test("sectionWantsSend + rollupSendDecision", () => {
 test("rollupSubject: multi-watch with matches", () => {
   assert.match(
     rollupSubject({ totalNew: 5, totalForecasts: 0, labels: ["a", "b"] }),
-    /5 new — 2 watches/,
+    /5 new — 2 alerts/,
   );
   assert.match(
     rollupSubject({ totalNew: 0, totalForecasts: 0, labels: ["a", "b"], quiet: true }),
-    /still watching — 2 watches/,
+    /still following — 2 alerts/,
   );
 });
 
@@ -170,7 +170,7 @@ test("rollupSubject: catch-up names the last digest date on a multi-watch send",
   assert.match(subject, /catching up/i);
   assert.match(subject, /12 new/);
   assert.match(subject, /since your last digest on Aug 5/);
-  assert.match(subject, /2 watches/);
+  assert.match(subject, /2 alerts/);
 });
 
 test("rollupSubject: multi-watch account with only one wanting label still says N watches", () => {
@@ -182,7 +182,7 @@ test("rollupSubject: multi-watch account with only one wanting label still says 
     labels: ["contract money — about “shelter” · awards only"],
     watchCount: 4,
   });
-  assert.match(subject, /1 new — 4 watches/);
+  assert.match(subject, /1 new — 4 alerts/);
   assert.doesNotMatch(subject, /shelter/);
 });
 

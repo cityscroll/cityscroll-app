@@ -867,7 +867,7 @@
         "visible": [
           {
             "selector": "#your-following",
-            "text": "Your watches"
+            "text": "Your alerts"
           },
           {
             "selector": "[data-personal-watch-list]"
