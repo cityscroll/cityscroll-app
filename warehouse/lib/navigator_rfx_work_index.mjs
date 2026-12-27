@@ -130,10 +130,13 @@ function pageSpan(section, row) {
   return [start, end];
 }
 
-function extractionFor(row, extractions) {
+/** The extraction that produced a row. `extractions` is a list, or a function from a file hash to its extractions. */
+export function extractionFor(row, extractions) {
   const wanted = hexDigest(row?.sha256);
   if (!/^[a-f0-9]{64}$/.test(wanted)) return null;
-  const sameBytes = extractions.filter((extraction) => hexDigest(extraction?.extraction_key?.sha256) === wanted);
+  const sameBytes = typeof extractions === "function"
+    ? extractions(wanted)
+    : extractions.filter((extraction) => hexDigest(extraction?.extraction_key?.sha256) === wanted);
   // Staging can hold older extractions of the same bytes, for example pre-OCR.
   return sameBytes.find((extraction) => ["extractor", "pdf_library", "ontology_version", "rules_version"]
     .every((field) => extraction.extraction_key[field] === row.extraction_key?.[field]))
@@ -284,7 +287,8 @@ export function composeProcurementWorkIndex({
 
 /**
  * Build the public work index from parent shards and the extractions already
- * acquired for those documents. `generatedAt` is supplied by the caller so the
+ * acquired for those documents: a list, or a function from a file hash to the
+ * extractions of that file. `generatedAt` is supplied by the caller so the
  * file bytes stay reproducible.
  */
 export function buildProcurementWorkIndex({

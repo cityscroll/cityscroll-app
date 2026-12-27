@@ -537,6 +537,19 @@ function officeReadingNamedByPdfLibrary({ file_kind: fileKind, extraction_key: k
   return (fileKind === "word" || fileKind === "spreadsheet") && namesPdfTextLibrary(key?.extractor);
 }
 
+/** Unfinished or label-skipped OCR is retried, and a key that names the wrong reader is read again under the right one. */
+export function isReusableExtraction(extraction) {
+  return Boolean(extraction?.extraction_key)
+    && !isProvisionalExtraction(extraction)
+    && !officeReadingNamedByPdfLibrary(extraction);
+}
+
+export function isUsableUnfinishedExtraction(extraction) {
+  return Boolean(extraction?.extraction_key?.sha256)
+    && Array.isArray(extraction.pages)
+    && !officeReadingNamedByPdfLibrary(extraction);
+}
+
 function extractionKey({ sha256, extractorVersion, pdfLibraryVersion, ontologyVersion, rulesVersion }) {
   return Object.freeze({
     sha256,
@@ -547,7 +560,7 @@ function extractionKey({ sha256, extractorVersion, pdfLibraryVersion, ontologyVe
   });
 }
 
-function extractionKeyString(key) {
+export function extractionKeyString(key) {
   return JSON.stringify([
     key.sha256,
     key.extractor,
@@ -616,38 +629,32 @@ function publicExtractionSummary(extraction) {
   });
 }
 
-export function createNavigatorObservationState(existingExtractions = [], existingFactProjections = [], unfinishedExtractions = []) {
+export function createNavigatorObservationState(existingExtractions = [], existingFactProjections = [], staged = {}) {
   const state = {
-    extractions: new Map(),
+    extractions: staged.extractions || new Map(),
     // The last unfinished read of each file, by hash. An observation never reuses one; a rules change does.
-    unfinished: new Map(),
+    unfinished: staged.unfinished || new Map(),
     extraction_runs: 0,
     fact_projections: new Map(),
     fact_projection_runs: 0,
     fact_cache_hits: 0,
   };
   for (const extraction of existingExtractions) {
-    // Unfinished or label-skipped OCR is retried, so it never satisfies a later run.
-    if (!extraction?.extraction_key || isProvisionalExtraction(extraction)) continue;
-    // Its key names the wrong reader, so the file is read again under the right one.
-    if (officeReadingNamedByPdfLibrary(extraction)) continue;
+    if (!isReusableExtraction(extraction)) continue;
     state.extractions.set(extractionKeyString(extraction.extraction_key), extraction);
   }
   for (const entry of existingFactProjections) {
     if (typeof entry?.cache_key !== "string" || !entry.projection) continue;
     state.fact_projections.set(entry.cache_key, entry);
   }
-  for (const extraction of unfinishedExtractions) {
-    const sha256 = extraction?.extraction_key?.sha256;
-    if (!sha256 || !Array.isArray(extraction.pages) || officeReadingNamedByPdfLibrary(extraction)) continue;
-    state.unfinished.set(sha256, extraction);
-  }
   return state;
 }
 
 function extractionsForSha(state, sha256) {
-  return [...state.extractions.values()]
-    .filter((entry) => entry.extraction_key?.sha256 === sha256)
+  const sameBytes = typeof state.extractions.forSha === "function"
+    ? state.extractions.forSha(sha256)
+    : [...state.extractions.values()].filter((entry) => entry.extraction_key?.sha256 === sha256);
+  return sameBytes
     .sort((left, right) => extractionKeyString(left.extraction_key).localeCompare(extractionKeyString(right.extraction_key)));
 }
 
