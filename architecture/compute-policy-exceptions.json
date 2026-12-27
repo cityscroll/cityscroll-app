@@ -2739,6 +2739,53 @@
       "schema": "cityscroll.compute-policy-exception.v1",
       "owner": "data-plane",
       "input_scale": {
+        "max_files": 64,
+        "unit": "release group files"
+      },
+      "budget": {
+        "value": 500,
+        "unit": "ms"
+      },
+      "path": "tools/lib/data_release_group.mjs",
+      "symbol": "stageReleaseGroup",
+      "rationale": "Staging loops over a group's two members and about twenty files to upload, read back and describe them. Hashing is native and the rest is store I/O. Five samples that stage 20 files (31 MB) and restage them stayed under 500 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "synthetic two-member release group: 20 files, 18 of them 1.7 MB shards, in a local store",
+        "sampling": "One warm-up pass, then five timed passes. Each pass stages the group into an empty store and restages it under a second run id, timed with performance.now().",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "e6f2df7c4261a561a297a1600e8dbef8e27a122fdd84f066c89673f65992848c",
+          "revisions": {
+            "candidate": "group-descriptor-restage"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 181392,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            94.93104199999999,
+            95.83320800000001,
+            88.71858300000002,
+            108.80466700000005,
+            121.44204200000001
+          ],
+          "median": 95.83320800000001
+        }
+      },
+      "evidence_digest": "e5a023bbe94aea8b81c3563445cdbd44cacb3446d5a007061b2ca072b96c346c",
+      "expires_at": "2027-12-31",
+      "code_digest": "200e6142a3ecb9c900836a46c8387cd776eb46a5ef109b0d4057ffd7d75cd1ee"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "input_scale": {
         "max_files": 8,
         "unit": "dataset files"
       },
@@ -2749,33 +2796,38 @@
       "rationale": "Advancing one group member hashes that dataset's files and writes the missing objects. Five samples of a one-file local advance stayed under 20 ms.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "synthetic two-member release group in a local store; each sample advances the one-file member with new bytes",
+        "sampling": "One warm-up pass, then five timed passes of stageGroupMemberAdvance, timed with performance.now().",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "d6ff9a553e44392a02a542ba7dd3d774fbaa268059ed90a9c4eddfacc26cca80",
+          "input_digest": "7a5b87bb802238cd1c520212a7b3fd55fe7c00bc168353bff26d276063cc4e12",
           "revisions": {
-            "candidate": "convoy/restore-oath-sbs-acquisition"
+            "candidate": "group-descriptor-restage"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 0.11385345458984375,
+          "peak_memory": {
+            "value": 181392,
+            "unit": "KiB process rss"
+          },
           "samples": [
-            0.7254170000000002,
-            0.5976669999999942,
-            0.6327909999999974,
-            0.4990409999999983,
-            0.4836659999999995
+            0.4740000000000464,
+            0.45474999999999,
+            0.45058399999993526,
+            0.446042000000034,
+            0.46174999999993815
           ],
-          "median": 0.5976669999999942
+          "median": 0.45474999999999
         }
       },
-      "evidence_digest": "eb3a9f147fc16c28e8f35f4ce5f94d3e8da7aab5dcee7881c94b4a15ad39ada9",
+      "evidence_digest": "a16cf3d6d44a02716f69894815178019f5d50aa733aaa51ee3ec943e7c35e0d0",
       "expires_at": "2027-12-31",
       "path": "tools/lib/data_release_group.mjs",
       "symbol": "stageGroupMemberAdvance",
-      "code_digest": "c61c5372783cb27034f2a35790e377c8579fda6402c39967368eb71c0128a3cf"
+      "code_digest": "58afe656723c7e82826de638a59ca8e1bf09026001e54beb538656ab73415863"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2791,33 +2843,38 @@
       "rationale": "The release command advances one owned group member and promotes that group. Five samples of that one-file local command stayed under 100 ms.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "synthetic two-member release group in a local store; each sample advances the one-file member with new bytes",
+        "sampling": "One warm-up run, then five timed runs of the release command with --advance-owned-group, each a new process that stages and promotes.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "d6ff9a553e44392a02a542ba7dd3d774fbaa268059ed90a9c4eddfacc26cca80",
+          "input_digest": "7a5b87bb802238cd1c520212a7b3fd55fe7c00bc168353bff26d276063cc4e12",
           "revisions": {
-            "candidate": "convoy/restore-oath-sbs-acquisition"
+            "candidate": "group-descriptor-restage"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 16.89311981201172,
+          "peak_memory": {
+            "value": 51536,
+            "unit": "KiB process rss"
+          },
           "samples": [
-            72.31195799999999,
-            68.96295800000001,
-            71.70741600000002,
-            69.40974999999997,
-            71.20029199999999
+            72.75649999999996,
+            69.23787500000003,
+            67.85620899999981,
+            67.12545799999998,
+            68.11804200000006
           ],
-          "median": 71.20029199999999
+          "median": 68.11804200000006
         }
       },
-      "evidence_digest": "877ff32de3fd41c6732711eefccfe0d10faac15a094a11e5990a89e8dfc85c55",
+      "evidence_digest": "4104ae2872bd1a99ecc9876d47b8d8ba373c564b37783fe34dc4ab29c1c85f07",
       "expires_at": "2027-12-31",
       "path": "tools/publish_data_release.mjs",
       "symbol": "main",
-      "code_digest": "9fdf513042933ba713355e399181755d973a612cdcfc4684a4c22a83389dfe5a"
+      "code_digest": "46228f0715cbf99901d8913de4b5b4727f7b8310d41e5fc48fb328ebe0344fa5"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2833,33 +2890,38 @@
       "rationale": "The release command module advances one owned group member and promotes that group. Five samples of that one-file local command stayed under 100 ms.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "synthetic two-member release group in a local store; each sample advances the one-file member with new bytes",
+        "sampling": "One warm-up run, then five timed runs of the release command with --advance-owned-group, each a new process that stages and promotes.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "d6ff9a553e44392a02a542ba7dd3d774fbaa268059ed90a9c4eddfacc26cca80",
+          "input_digest": "7a5b87bb802238cd1c520212a7b3fd55fe7c00bc168353bff26d276063cc4e12",
           "revisions": {
-            "candidate": "convoy/restore-oath-sbs-acquisition"
+            "candidate": "group-descriptor-restage"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 16.89311981201172,
+          "peak_memory": {
+            "value": 51536,
+            "unit": "KiB process rss"
+          },
           "samples": [
-            72.31195799999999,
-            68.96295800000001,
-            71.70741600000002,
-            69.40974999999997,
-            71.20029199999999
+            72.75649999999996,
+            69.23787500000003,
+            67.85620899999981,
+            67.12545799999998,
+            68.11804200000006
           ],
-          "median": 71.20029199999999
+          "median": 68.11804200000006
         }
       },
-      "evidence_digest": "877ff32de3fd41c6732711eefccfe0d10faac15a094a11e5990a89e8dfc85c55",
+      "evidence_digest": "4104ae2872bd1a99ecc9876d47b8d8ba373c564b37783fe34dc4ab29c1c85f07",
       "expires_at": "2027-12-31",
       "path": "tools/publish_data_release.mjs",
       "symbol": "<module>",
-      "code_digest": "9769235b69158a637791b6af30cb591c0ea544daf495d5838fc4a8666eb605aa"
+      "code_digest": "d8e106137000cf9bf2531704e1bbb551d215b8bf9d8a104265a36e53e18edcd5"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -11014,7 +11076,7 @@
         }
       },
       "expires_at": "2027-12-31",
-      "code_digest": "3d4c1e8a8afa5a91691c545ad656644d12b968fe4bc39718609d87a3b446e4dd",
+      "code_digest": "720785ae7aeac4902263e932682024a85471c76ef11c2f34ad84cfe9a3fa2905",
       "evidence_digest": "06bf4ce6b11f80eaf336e2bee7b1cbae0c08b2d5ac7e4d923b687707399d6501"
     },
     {
@@ -11061,7 +11123,7 @@
         }
       },
       "expires_at": "2027-12-31",
-      "code_digest": "afa1424121a78c36bcbbbaaecc17e81e2012a17ced3879ac3f87366f3c12c0af",
+      "code_digest": "26d78fc39bdce99d142e7644709dc9cd5e24900fae3e15a54f6efbfe90fc469e",
       "evidence_digest": "06bf4ce6b11f80eaf336e2bee7b1cbae0c08b2d5ac7e4d923b687707399d6501"
     }
   ]
