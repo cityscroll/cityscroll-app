@@ -173,6 +173,7 @@ save_night() {
   printf '%s\n' "$FIRST_CLASS_REFRESH_STARTED_AT" > "$night/started_at"
   printf '%s\n' "$due_count" > "$night/due_count"
   printf '%s\n' "$failed" > "$night/failed"
+  printf '%s\n' ${prior_reasons[@]+"${prior_reasons[@]}"} > "$night/prior_reasons"
   printf '%s\n' "$rebuilt" > "$night/rebuilt"
   printf '%s\n' "$held_back" > "$night/held_back"
   printf '%s\n' "$held_back_checks" > "$night/held_back_checks"
@@ -206,6 +207,13 @@ load_night() {
   rebuilt="$(cat "$night/rebuilt" 2>/dev/null || echo 0)"
   held_back="$(cat "$night/held_back" 2>/dev/null || true)"
   held_back_checks="$(cat "$night/held_back_checks" 2>/dev/null || true)"
+  prior_reasons=()
+  if [ -f "$night/prior_reasons" ]; then
+    while IFS= read -r line; do
+      [ -n "$line" ] || continue
+      prior_reasons+=("$line")
+    done < "$night/prior_reasons"
+  fi
   receipt_args=()
   while IFS= read -r line; do
     [ -n "$line" ] || continue
@@ -220,14 +228,13 @@ load_night() {
 
 # A check stage may find the base branch moved since the acquisition, by the
 # fix the night was waiting for or by any other merge during the hour the
-# acquisition takes. Where Git can carry the night's files onto the new base,
-# the read models are rebuilt and checked there. Where it cannot, because the
-# base moved a release pin (the inputs restored for the old pin are what the
-# night was acquired against) or changed a file the night also changed, the
-# night is checked on the commit it was acquired on, as a night run in one
-# process is, and the deliver stage replays its commit onto the base.
+# acquisition takes. The night is carried onto the new base, and the read
+# models are rebuilt and checked there. The exception is a base that moved a
+# release pin: the inputs restored for the old pin are what the night was
+# acquired against. That night is checked on the commit it was acquired on, as
+# a night run in one process is, and the deliver stage replays its commit.
 continue_on_current_base() {
-  local acquired_on current refusal
+  local acquired_on current
   acquired_on="$(git rev-parse HEAD)"
   current="$(git rev-parse "origin/$base")"
   if [ "$acquired_on" = "$current" ]; then
@@ -238,12 +245,56 @@ continue_on_current_base() {
     echo "The base branch moved a release pin after this night was acquired. Checking the night on ${acquired_on:0:9}, the commit it was acquired on; the deliver stage carries it onto $base."
     return 0
   fi
-  if ! refusal="$(git checkout --quiet --detach "$current" 2>&1)"; then
-    echo "The base branch changed $(printf '%s\n' "$refusal" | grep -c "^$(printf '\t')") files this night also changed. Checking the night on ${acquired_on:0:9}, the commit it was acquired on; the deliver stage carries it onto $base."
-    return 0
+  if git checkout --quiet --detach "$current" 2>/dev/null; then
+    echo "Continuing the night acquired on ${acquired_on:0:9} on $base at ${current:0:9}."
+  else
+    carry_night "$acquired_on" "$current"
+    echo "Continuing the night acquired on ${acquired_on:0:9} on $base at ${current:0:9}, which also changed $changed_by_both of its files: what the night acquired is kept, and the rest is rebuilt from both."
   fi
-  echo "Continuing the night acquired on ${acquired_on:0:9} on $base at ${current:0:9}."
   install_root_packages
+}
+
+# Git refuses the checkout when the base changed a file the night also changed.
+# Another refresh that merged meanwhile does that, because both rebuild the
+# same read models. What the night staged is what it acquired, and is kept. A
+# file it only rewrote is taken from the base where the base changed it too:
+# the rebuild that follows writes it again from both.
+changed_by_both=0
+paths_changed_since() {
+  git -c core.quotePath=false diff --name-only --no-renames "$1" "$2" | LC_ALL=C sort
+}
+carry_night() {
+  local acquired_on="$1" current="$2" lists staged_tree night_tree night_index
+  lists="$(mktemp -d)"
+  staged_tree="$(git write-tree)"
+  night_index="$lists/index"
+  cp "$(git rev-parse --git-path index)" "$night_index"
+  GIT_INDEX_FILE="$night_index" git add -u -- .
+  night_tree="$(GIT_INDEX_FILE="$night_index" git write-tree)"
+  paths_changed_since "$acquired_on" "$staged_tree" > "$lists/staged"
+  paths_changed_since "$acquired_on" "$night_tree" > "$lists/night"
+  paths_changed_since "$acquired_on" "$current" > "$lists/base"
+  LC_ALL=C comm -12 "$lists/night" "$lists/base" > "$lists/both"
+  LC_ALL=C comm -23 "$lists/both" "$lists/staged" > "$lists/from_base"
+  LC_ALL=C comm -23 "$lists/night" "$lists/from_base" > "$lists/kept"
+  git checkout --quiet --force --detach "$current"
+  if [ -s "$lists/kept" ]; then
+    git --literal-pathspecs restore --source="$night_tree" --worktree --pathspec-from-file="$lists/kept"
+  fi
+  if [ -s "$lists/staged" ]; then
+    git --literal-pathspecs restore --source="$staged_tree" --staged --pathspec-from-file="$lists/staged"
+  fi
+  changed_by_both="$(wc -l < "$lists/both" | tr -d ' ')"
+  rm -rf "$lists"
+}
+
+# A dataset, release or pin that stays on its prior generation. The night goes
+# on without it and ends as failed. The reason is recorded, so the stage that
+# reports the night can name what an earlier stage left behind.
+stayed_back() {
+  failed=1
+  prior_reasons+=("$1")
+  echo "$1" >&2
 }
 
 # The last lines a stage prints. The scheduler reports the final line of this
@@ -251,6 +302,9 @@ continue_on_current_base() {
 # on their names and the checks that failed with them.
 report_prior_generations() {
   if [ "$failed" != 0 ] && [ -n "${1:-}" ]; then
+    if [ "${#prior_reasons[@]}" -gt 0 ]; then
+      printf '%s\n' "${prior_reasons[@]}" >&2
+    fi
     echo "$1" >&2
   fi
   if [ -n "$held_back" ]; then
@@ -326,6 +380,7 @@ esac
 receipt_args=()
 progress_root="${worktree%/}-progress"
 incomplete_paths=()
+prior_reasons=()
 failed=0
 
 refresh() {
@@ -337,7 +392,7 @@ refresh() {
   if ! "$node" tools/first_class_refresh.mjs --run-due --datasets "$datasets" \
     --now "$FIRST_CLASS_REFRESH_STARTED_AT" --receipt-out "$receipt" \
     --progress-dir "$progress_root/$(basename "$receipt" .json)" "$@"; then
-    failed=1
+    stayed_back "The refresh of $datasets did not finish cleanly."
   fi
 }
 
@@ -404,17 +459,15 @@ NODE
         if ! "$node" tools/hydrate_r2_inputs.mjs --disposable-tree ||
            ! "$node" warehouse/scripts/checkbook_contracts.mjs --check ||
            ! "$node" tools/build_procurement_evidence.mjs --check; then
-          echo "Warehouse verification failed for $agency against pinned releases. Retaining the prior generation." >&2
+          stayed_back "Warehouse verification failed for $agency against pinned releases. Retaining the prior generation."
           # The rebuild's test families read this tree, not the index. Put the
           # refused outputs back so they see the generation that is retained.
           git checkout --quiet -- "$@"
-          failed=1
           return 0
         fi
       fi
       git add -u -- "$@" ;;
     incomplete)
-      failed=1
       while IFS= read -r path; do
         [ -n "$path" ] || continue
         incomplete_paths+=("$path")
@@ -428,7 +481,7 @@ for (const artifact of artifacts) {
 }
 NODE
 )
-      echo "Warehouse refresh incomplete for $datasets. Retaining the prior generation." >&2 ;;
+      stayed_back "Warehouse refresh incomplete for $datasets. Retaining the prior generation." ;;
   esac
 }
 
@@ -495,8 +548,7 @@ agency_receipt=.artifacts/warehouse-agency-history-refresh.json
 if "$node" tools/hydrate_r2_inputs.mjs --disposable-tree; then
   refresh "$agency" "$agency_receipt"
 else
-  failed=1
-  echo "The pinned inputs could not be restored before the agency history refresh. Retaining the prior generation." >&2
+  stayed_back "The pinned inputs could not be restored before the agency history refresh. Retaining the prior generation."
 fi
 stage_complete "$agency_receipt" "$agency" \
   site/data/agency_procurement_history.json \
@@ -561,8 +613,7 @@ if [ "$held_due" = 1 ]; then
     deliver_held "$board_committees" .artifacts/warehouse-board-committees-refresh.json \
       site/data/non_council_outcome_sources/community_board_committees.json
   else
-    failed=1
-    echo "The pinned inputs could not be restored before the held inputs were acquired. Retaining the prior generation of each." >&2
+    stayed_back "The pinned inputs could not be restored before the held inputs were acquired. Retaining the prior generation of each."
   fi
 fi
 
@@ -600,10 +651,9 @@ if git diff --cached --name-only -- site/data/rules_domain_observations.json | g
     retained_pin_failures "$district_activity_receipt"
   fi
   if [ "$district_activity_published" != 1 ]; then
-    echo "District activity was not published with the rules snapshot. Retaining the prior rules generation." >&2
+    stayed_back "District activity was not published with the rules snapshot. Retaining the prior rules generation."
     git reset -q HEAD -- site/data/rules_domain_observations.json ops/first-class-refresh/org-entity-geo-release-pin.json || true
     git checkout --quiet -- site/data/rules_domain_observations.json ops/first-class-refresh/org-entity-geo-release-pin.json || true
-    failed=1
   else
     git add -u -- ops/first-class-refresh/org-entity-geo-release-pin.json
   fi
@@ -666,8 +716,7 @@ if [ -f "$source_checkout/tools/refresh_linked_land_generation.mjs" ]; then
       git add -A -- worker/src/data/keyword_search_index_shards
     fi
   else
-    failed=1
-    echo "Land linked generation was not published. Retaining the prior generation." >&2
+    stayed_back "Land linked generation was not published. Retaining the prior generation."
     git checkout --quiet -- \
       site/data/land_default_ulurp.json \
       site/data/land_project_map_points.json \
@@ -688,8 +737,7 @@ fi
 if "$node" tools/hydrate_org_entity_geo_release.mjs --advance-served-sbs-pin --disposable-tree; then
   git add -u -- ops/first-class-refresh/org-entity-geo-release-pin.json
 else
-  failed=1
-  echo "The served SBS release could not be verified. Retaining the prior pin." >&2
+  stayed_back "The served SBS release could not be verified. Retaining the prior pin."
 fi
 # An adopted cohort is committed only with every file derived from it. When a
 # refresh above leaves a procurement input the rebuild needs blocked, the
@@ -842,7 +890,7 @@ if [ "$due_count" != 0 ] || ! git diff --cached --quiet; then
     fi
     if [ -f tools/stage_declared_refresh_paths.sh ]; then
       if ! bash tools/stage_declared_refresh_paths.sh "${published_specs[@]}" ${exclude_specs[@]+"${exclude_specs[@]}"}; then
-        failed=1
+        stayed_back "The rebuilt files could not all be staged."
       fi
     fi
   fi
@@ -876,8 +924,7 @@ if [ "$reached" != committed ]; then
 if [ "$rebuilt" = 1 ] && [ -f tools/release_held_inputs.mjs ]; then
   if ! "$node" tools/release_held_inputs.mjs --propose --worktree "$PWD" \
       --receipt-out .artifacts/warehouse-held-input-releases.json; then
-    failed=1
-    echo "A release built from a held input kept its prior generation. Other pin rows were left in place." >&2
+    stayed_back "A release built from a held input kept its prior generation. Other pin rows were left in place."
   fi
   git add -u -- \
     ops/first-class-refresh/lookup-tail-release-pin.json \
@@ -903,8 +950,7 @@ if [ -f "$source_checkout/tools/build_agency_constellation_documents.mjs" ] \
     || ! "$node" tools/hydrate_lookup_tail_release.mjs --disposable-tree \
         --dataset entity-intelligence-shards-passport-graph \
     || ! "$node" tools/build_agency_constellation_documents.mjs; then
-    failed=1
-    echo "The agency constellation could not be rebuilt from pinned inputs. Retaining the prior constellation release." >&2
+    stayed_back "The agency constellation could not be rebuilt from pinned inputs. Retaining the prior constellation release."
   fi
 fi
 
@@ -917,9 +963,8 @@ if [ -f "$source_checkout/tools/refresh_retained_pin_generations.mjs" ]; then
   retained_receipt=.artifacts/warehouse-retained-pin-generations.json
   if ! "$node" "$source_checkout/tools/refresh_retained_pin_generations.mjs" --propose \
       --source-root "$source_checkout" --worktree "$PWD" --receipt-out "$retained_receipt"; then
-    failed=1
     retained_pin_failures "$retained_receipt"
-    echo "A retained pin generation kept its prior release. Other pin rows were left in place." >&2
+    stayed_back "A retained pin generation kept its prior release. Other pin rows were left in place."
   fi
   git add -u -- \
     ops/first-class-refresh/lookup-tail-release-pin.json \

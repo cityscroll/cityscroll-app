@@ -39,14 +39,20 @@ night's date tag and a new cutoff tag. When only the push or the pull request
 failed, launch `warehouse_data_pr` alone: it continues from the commit it
 already made. Neither asks the publishers again, which is most of the night.
 The verify step first carries the night onto the current base branch, so the
-checks run on the fix. When the base has moved a release pin, or has changed
-a file the night also changed, the night cannot be carried: the step checks
-it on the commit it was acquired on and says so, and the deliver step replays
-the night's commit onto the base, as it does for a night run in one process.
-A fix for the checks then has to land before the next acquisition, not this
-one. The step refuses, and the night has to be acquired again, when the
-record is more than 12 hours old. The next acquisition resets the worktree
-and the record with it.
+checks run on the fix. Where another refresh merged meanwhile and both changed
+a file, what the night acquired is kept, a file it only rewrote is taken from
+the base, and the rebuild writes the read models again from both. When the
+base has moved a release pin the night cannot be carried: the step checks it on
+the commit it was acquired on and says so, and the deliver step replays the
+night's commit onto the base, as it does for a night run in one process and
+for a base that moves after the checks. That replay keeps the night's copy of
+every file it changed, so a read model both refreshes rebuilt can fail the pull
+request's freshness checks. A fix for the checks of a night that cannot be
+carried has to land before the next acquisition, not this one. The step
+refuses, and the night has to be acquired again, when the record is more than
+12 hours old. The next acquisition resets the worktree and the record with it.
+The deliver step names every dataset, release or pin that any step left on its
+prior generation.
 
 The checks read the whole tree, so one input can fail a night's worth of
 others. When they fail on a night that staged a held input (an input the
