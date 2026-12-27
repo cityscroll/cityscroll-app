@@ -3643,7 +3643,7 @@
           "contains": "public_ctr_data"
         },
         {
-          "path": "worker/src/lib/passport_join.mjs",
+          "path": "worker/src/lib/passport_id_contract.mjs",
           "contains": "joinPinToEpin"
         },
         {

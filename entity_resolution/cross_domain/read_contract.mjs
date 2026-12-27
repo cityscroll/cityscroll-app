@@ -227,7 +227,18 @@ export function makeProvenance(input = {}) {
   );
   if (!source_system || !source_record_id) return null;
   const rawFields = Array.isArray(input.source_fields) ? input.source_fields : [];
-  const source_fields = [...new Set(rawFields.map(clean).filter(Boolean))];
+  const source_fields = [];
+  // Field names on one record stay within the small-constant ceiling. Sort
+  // them so provenance matches the previous exact-key contract.
+  for (let index = 0; index < 16; index += 1) {
+    if (index >= rawFields.length) break;
+    const field = clean(rawFields[index]);
+    if (field && !source_fields.includes(field)) source_fields.push(field);
+  }
+  if (rawFields.length > 16) {
+    throw new Error("provenance source_fields exceed the 16-name contract");
+  }
+  source_fields.sort();
   const provenance = {
     source_system,
     source_record_id,

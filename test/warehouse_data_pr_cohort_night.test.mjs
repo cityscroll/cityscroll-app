@@ -38,7 +38,12 @@ test("that night's Checkbook failure blocks the steps the rebuild receipt skippe
     .map(({ id, blocked_by: input }) => ({ step: id, input }));
   assert.ok(roots.some(({ step }) => step === "procurement-crosswalk"));
   const blocked = cohortInputBlockers(sourceContracts, refreshes, steps);
-  for (const root of roots) assert.ok(blocked.some((entry) => entry.step === root.step && entry.input === root.input),
+  const currentSteps = new Set(steps.map((step) => step.id));
+  // Retired builders stay in the frozen receipt. The live sequence only has to
+  // block the skipped roots that are still rebuilt from those inputs.
+  const liveRoots = roots.filter((root) => currentSteps.has(root.step));
+  assert.ok(liveRoots.length > 0);
+  for (const root of liveRoots) assert.ok(blocked.some((entry) => entry.step === root.step && entry.input === root.input),
     `${root.step} <- ${root.input}`);
   // pin-family-review and served-coverage-snapshot sit behind those roots.
   const skipped = new Set(rebuild.steps.filter((step) => step.status === "skipped").map((step) => step.id));

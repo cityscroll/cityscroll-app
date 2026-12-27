@@ -13,7 +13,7 @@ City Record **award publication** day (`start_date`) to a joined **registration*
 day when one can be identified.
 
 Registration is taken from PASSPort Public `public_ctr_data` via the existing
-strict PIN ↔ EPIN join (`worker/src/lib/passport_join.mjs`). A Checkbook-shaped
+strict PIN ↔ EPIN join (`worker/src/lib/passport_id_contract.mjs`). A Checkbook-shaped
 side-car (`pin` + `registration_date`) is accepted for fixtures and future bulk
 packs.
 
