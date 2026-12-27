@@ -34,7 +34,7 @@ const POLICY = loadPolicy();
 const REFRESHED = governedRefreshedArtifacts(POLICY);
 const COUNT_RE = POLICY.count_property_pattern;
 const TOOL = new URL("../tools/check_refresh_exact_count_assertions.mjs", import.meta.url).pathname;
-const EMPIRICAL_COUNT = 14;
+const EMPIRICAL_COUNT = 13;
 
 function writeTree(root, files) {
   for (const [rel, body] of Object.entries(files)) {
@@ -82,10 +82,6 @@ test("default scan discovers by content and exceeds the empirical starting set",
       `empirical provenance file must stay covered: ${file.relative}`,
     );
   }
-  assert.ok(
-    targetRels.has("test/warehouse_bulk.test.mjs"),
-    "warehouse bulk proof suite must stay covered",
-  );
 });
 
 test("adding an exact-count assert on refreshed site/data fails with file, line, and permitted shapes", () => {
@@ -586,23 +582,6 @@ test("widened discovery scans more than the prior direct-load set and stays clea
   } else {
     assert.match(run.stderr, /finding/);
   }
-});
-
-test("repository warehouse_bulk suite is discovered and stays invariant-clean", () => {
-  const discovered = discoverGovernedTestFiles(POLICY);
-  assert.ok(
-    discovered.some((t) => t.relative === "test/warehouse_bulk.test.mjs"),
-    "test/warehouse_bulk.test.mjs must be discovered via warehouse proof join-load",
-  );
-  const findings = scanRepository({
-    policy: POLICY,
-    files: [new URL("./warehouse_bulk.test.mjs", import.meta.url).pathname],
-  });
-  assert.deepEqual(
-    findings,
-    [],
-    "converted warehouse_bulk invariants must leave zero exact-count findings",
-  );
 });
 
 test("clean repository check exports messages only when findings exist", () => {

@@ -48,10 +48,6 @@ const collectorSource = readFileSync(
   new URL("../warehouse/scripts/non_council_outcomes.mjs", import.meta.url),
   "utf8",
 );
-const runnerSource = readFileSync(
-  new URL("../warehouse/scripts/non_council_outcomes_run.py", import.meta.url),
-  "utf8",
-);
 
 test("registry inventories all 59 boards and five borough presidents without citywide claims", () => {
   assert.equal(registry.schema, "cityscroll.non_council_outcome_source_registry.v1");
@@ -261,7 +257,7 @@ test("payload builder is board-scoped, while the committed killed bridge stays e
   assert.deepEqual(lookup.notices, {});
 });
 
-test("collector and warehouse runner enforce polite, checkpointed, bounded collection", () => {
+test("collector enforces polite, checkpointed, bounded collection", () => {
   assert.match(collectorSource, /User-Agent/);
   assert.match(collectorSource, /1200/);
   assert.match(collectorSource, /checkpoint/i);
@@ -270,9 +266,4 @@ test("collector and warehouse runner enforce polite, checkpointed, bounded colle
   assert.match(collectorSource, /join_bridge_enabled/);
   assert.match(collectorSource, /publisher ULURP|extractUlurpKeys/);
   assert.match(collectorSource, /PRECISION|precision_promotion|precision_review/);
-  assert.match(runnerSource, /IngestLock/);
-  assert.match(runnerSource, /check_headroom/);
-  assert.match(runnerSource, /non_council_outcome_sources/);
-  assert.match(runnerSource, /non_council_outcome_documents/);
-  assert.match(runnerSource, /non_council_outcome_matches/);
 });

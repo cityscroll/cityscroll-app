@@ -220,17 +220,6 @@ test("A1: a project code is never matched inside a longer identifier", () => {
   assert.deepEqual(codesNamedIn({ short_title: "Work under ACEDCA215." }, ["ACEDCA215"]), ["ACEDCA215"]);
 });
 
-test("A1: the committed materialization is exactly what its owning builder produces", () => {
-  const result = spawnSync(
-    "python3",
-    ["warehouse/scripts/capital_project_relations_run.py", "--check"],
-    { cwd: new URL("..", import.meta.url).pathname, encoding: "utf8" },
-  );
-  if (result.error?.code === "ENOENT") return; // no Python here; the gate runs where there is one.
-  assert.equal(result.status, 0,
-    `the materialization is stale against its inputs:\n${result.stderr || result.stdout}`);
-});
-
 /* ---------- A2: the matched project context ---------- */
 
 test("A2: the museum notice joins this agency and ACEDCA215 to the project record", () => {

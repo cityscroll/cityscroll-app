@@ -589,17 +589,28 @@ export function renderSourceDocument(registry, coverage) {
   ].join("\n");
 }
 
+const RETIRED_ACQUISITION_PREFIXES = ["warehouse/scripts", "warehouse/datasets.v0.json"];
+
+function trimTrailingSlash(value) {
+  let out = String(value);
+  while (out.endsWith("/")) out = out.slice(0, -1);
+  return out;
+}
+
 function retiredR2Paths() {
   const registryUrl = new URL("../ops/first-class-refresh/r2-data-plane-datasets.json", import.meta.url);
-  if (!existsSync(registryUrl)) return [];
+  if (!existsSync(registryUrl)) return [...RETIRED_ACQUISITION_PREFIXES];
   try {
     const reg = JSON.parse(readFileSync(registryUrl, "utf8"));
-    return (reg.datasets || [])
-      .filter((d) => d?.git_commit === false)
-      .flatMap((d) => d.paths || [])
-      .map((p) => String(p).replace(/\/+$/, ""));
+    return [
+      ...RETIRED_ACQUISITION_PREFIXES,
+      ...(reg.datasets || [])
+        .filter((d) => d?.git_commit === false)
+        .flatMap((d) => d.paths || [])
+        .map(trimTrailingSlash),
+    ];
   } catch {
-    return [];
+    return [...RETIRED_ACQUISITION_PREFIXES];
   }
 }
 

@@ -97,35 +97,6 @@
       "reason": "This counts pages with pdfinfo under a short deadline and does not read page text. Using the shared reader would extract every page to learn the count and would change that deadline."
     },
     {
-      "path": "warehouse/scripts/procurement_plans_run.py",
-      "symbol": "workbook_plan_rows",
-      "family": "other",
-      "reads": [
-        "spreadsheet"
-      ],
-      "operations": {
-        "openpyxl.load_workbook": 1
-      },
-      "drops": {
-        "scan": "Only workbooks are handled.",
-        "oversized": "No explicit expanded archive limit in the workbook reader.",
-        "word": "Only workbooks are handled."
-      },
-      "status": "stays",
-      "order": 6,
-      "measured_loss": {
-        "corpus": "The two retained publisher procurement plan workbook fixtures.",
-        "documents": 2,
-        "pages": 0,
-        "pages_text_layer": 0,
-        "pages_needing_ocr": 0,
-        "files_refused": 0,
-        "refusal_reasons": [],
-        "sheets": 8
-      },
-      "reason": "These plan workbooks are read with openpyxl data_only so dates and cached formula results stay the values the plan normalizer already publishes. The shared workbook reader returns stored serial numbers, which would change published dates."
-    },
-    {
       "path": "warehouse/scripts/attachment_tables.mjs",
       "symbol": "runExtractor",
       "family": "rule and City Record attachments",

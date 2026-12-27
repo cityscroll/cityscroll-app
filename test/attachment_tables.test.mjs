@@ -22,8 +22,6 @@ const fixtureDocx = new URL(
 );
 const extractor = new URL("../warehouse/lib/attachment_tables_extract.py", import.meta.url);
 const textExtractor = new URL("../warehouse/lib/attachment_text_extract.py", import.meta.url);
-const runner = readFileSync(new URL("../warehouse/scripts/attachment_tables_run.py", import.meta.url), "utf8");
-const workflow = readFileSync(new URL("../.github/workflows/attachment-metadata.yml", import.meta.url), "utf8");
 const storageAdr = readFileSync(new URL("../docs/adr/attachment-tables-storage.md", import.meta.url), "utf8");
 const lookup = JSON.parse(readFileSync(new URL("../site/data/attachment_metadata_lookup.json", import.meta.url), "utf8"));
 
@@ -150,22 +148,6 @@ test("storage judgment prefers JSON at current corpus scale and documents parque
   assert.match(storageAdr, /JSON now/i);
   assert.match(storageAdr, /docs_with_tables ≥ 500/);
   assert.match(storageAdr, /parquet/i);
-});
-
-test("warehouse runner keeps lock, headroom, JSON materialization, and batch caps", () => {
-  assert.match(runner, /IngestLock/);
-  assert.match(runner, /check_headroom/);
-  assert.match(runner, /attachment_tables_by_notice/);
-  assert.match(runner, /format.*json|json_jsonl|JSON/);
-  assert.match(runner, /--limit/);
-  assert.doesNotMatch(runner, /write_parquet|to_parquet/);
-});
-
-test("scheduled attachment jobs run T2 after T1", () => {
-  assert.match(workflow, /attachment_metadata_run\.py/);
-  assert.match(workflow, /attachment_text_run\.py/);
-  assert.match(workflow, /attachment_tables_run\.py/);
-  assert.match(workflow, /--limit 25/);
 });
 
 test("notice chrome exposes progressive attachment table disclosure", () => {
