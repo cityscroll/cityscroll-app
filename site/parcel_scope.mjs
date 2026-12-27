@@ -17,7 +17,6 @@ import { entityHref, entityRouteRef } from "./entity_pivot.mjs";
 import { communityBoardPageHref } from "./community_board_links.mjs";
 import { decodeTaxLienBbl } from "./tax_lien_cycle_context.mjs";
 
-import { landProjectHref } from "./land_project_route.mjs";
 export const BBL_BOROUGH_BY_DIGIT = Object.freeze({
   "1": "Manhattan",
   "2": "Bronx",
@@ -163,7 +162,9 @@ function landItems(source = []) {
       // Project constraints are not a Browse/zoning facet. The in-app land
       // document route owns this exact project identity and keeps the pivot
       // actionable instead of forwarding into legacy=unsupported-filter.
-      href: landProjectHref(projectId),
+      // Stays on the hash route for now: the parcel biography renderer links
+      // only hash hrefs, so a `/projects/<id>/` href would render as plain text.
+      href: `#land/${encodeURIComponent(projectId)}`,
     }];
   });
 }

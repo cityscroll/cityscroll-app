@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import json
 import os
-import re
 from pathlib import Path
 import sys
 from urllib.parse import urlsplit
@@ -440,16 +439,16 @@ def main() -> None:
         assert "observed parcel biography" in biography.inner_text().lower()
         assert biography.locator("[data-parcel-biography-domain]").count() == 5
         assert biography.locator("[data-parcel-biography-domain='property'] a[href^='#notice/']").count() >= 1
-        # Internal land pivots open the project's record page; optional official
+        # Internal land pivots stay on the project document route; optional official
         # provenance ↗ links are separate and must not replace those pivots.
         land_pivots = biography.locator(
-            "[data-parcel-biography-domain='land'] a[href^='/projects/']"
+            "[data-parcel-biography-domain='land'] a[href^='#land/']"
         )
         assert land_pivots.count() >= 1
         for index in range(land_pivots.count()):
             href = land_pivots.nth(index).get_attribute("href") or ""
-            assert re.fullmatch(r"/projects/[A-Za-z0-9_%-]+/", href), (
-                f"parcel land pivot must use the project record route: {href}"
+            assert href.startswith("#land/") and "unsupported-filter" not in href, (
+                f"parcel land pivot must use the supported project document route: {href}"
             )
         land_official = biography.locator(
             "[data-parcel-biography-domain='land'] a.ui-official-source-link"

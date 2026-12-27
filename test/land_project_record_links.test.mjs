@@ -154,7 +154,9 @@ test("no hub-page module emits the retired #land/<id> form or an /app/ link", ()
     // the Land map's own selection state (a map view keeps its selection in the
     // fragment), and the connected-history journeys, whose bytes are pinned by
     // retained browser evidence (their one Land list address forwards, checked below).
-    .filter((file) => !file.startsWith("site/app/") && !/site\/(land_project_route|legacy_hash_forward|spa_hash_routes|place_navigation_continuity|connected_history_journeys)\.mjs$/.test(file));
+    // Parcel scope keeps the hash route until the parcel biography renderer links
+    // same-origin paths; until then a `/projects/<id>/` href there renders as text.
+    .filter((file) => !file.startsWith("site/app/") && !/site\/(land_project_route|legacy_hash_forward|spa_hash_routes|place_navigation_continuity|connected_history_journeys|parcel_scope)\.mjs$/.test(file));
   const offenders = [];
   for (const file of files) {
     const lines = readFileSync(resolve(ROOT, file), "utf8").split("\n");
