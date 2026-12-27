@@ -74,7 +74,8 @@ LENSES = (
         "land",
         "browse/zoning/",
         "#llist .row",
-        re.compile(r"^/browse/zoning/#land/[^/]+$"),
+        # Land-use applications open their own record page.
+        re.compile(r"^/projects/[^/]+/$"),
         "#land-results-grid",
         "#llist, #land-actions, #ldetail > .actions",
         "#ldetail a.ui-object-card-title",
