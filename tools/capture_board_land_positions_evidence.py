@@ -328,6 +328,21 @@ def reveal_position_if_needed(page, project_id):
     return target
 
 
+def full_record_link(page, project_id):
+    """The link to the full record in one project's row.
+
+    Found by the row's own project id, not by the address it links to: a record
+    can move to a new address, and the journey opens whatever the row links to.
+    A row without the link fails here at once, not after Playwright's timeout.
+    """
+    link = page.locator(
+        f'{SECTION} li.board-land-position[data-project-id="{project_id}"] '
+        "a.board-land-position-full-record")
+    if link.count() == 0:
+        raise RuntimeError(f"no full-record link in the row for project {project_id}")
+    return link
+
+
 def capture_inspect_journey(browser, base, manifest, rev, vintage, receipts):
     """Inspect, dismiss, open the full record, Back, and continue."""
     route = f"/community-boards/{POSITIVE_BOARD}/"
@@ -370,7 +385,7 @@ def capture_inspect_journey(browser, base, manifest, rev, vintage, receipts):
         observed["scroll_after_dismiss"] = page.evaluate("() => Math.round(window.scrollY)")
         observed["rows_after_dismiss"] = page.locator(f"{SECTION} li.board-land-position").count()
 
-        link = page.locator(f'{FULL_RECORD_LINK}[href="/browse/zoning/#land/{POSITIVE_PROJECT}"]').first
+        link = full_record_link(page, POSITIVE_PROJECT).first
         link.scroll_into_view_if_needed()
         before_leaving = page.evaluate("() => Math.round(window.scrollY)")
         link.click()

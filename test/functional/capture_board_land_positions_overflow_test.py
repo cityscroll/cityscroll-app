@@ -17,6 +17,10 @@ control missing entirely when the journey was pointed at a live refresh index
 that had rotated the pinned board out. The helper must raise that absence
 immediately instead of letting scroll_into_view_if_needed time out on an empty
 locator, and the journey must load the frozen acceptance fixture page.
+
+A third failure mode (the nightly refresh of 2026-12-27) is a project whose
+record moved to a new address. The journey opens whatever its row links to, so
+it must find that link by the row and not by the address it once had.
 """
 
 from __future__ import annotations
@@ -40,6 +44,7 @@ from capture_board_land_positions_evidence import (  # noqa: E402
     OVERFLOW_MORE,
     POSITIVE_PROJECT,
     fixture_url,
+    full_record_link,
     reveal_position_if_needed,
 )
 
@@ -129,6 +134,23 @@ class RevealOverflowTest(unittest.TestCase):
 
         with self.assertRaisesRegex(RuntimeError, "is not on the served board page"):
             reveal_position_if_needed(page, POSITIVE_PROJECT)
+
+    def test_full_record_link_is_found_by_its_row(self):
+        link = FakeLocator(count=1, visible=True)
+        page = FakePage({
+            f'#board-land-positions li.board-land-position[data-project-id="{POSITIVE_PROJECT}"] '
+            "a.board-land-position-full-record": link,
+        })
+
+        self.assertIs(full_record_link(page, POSITIVE_PROJECT), link)
+
+    def test_raises_when_the_row_has_no_full_record_link(self):
+        class NoLinks:
+            def locator(self, selector):
+                return FakeLocator(count=0)
+
+        with self.assertRaisesRegex(RuntimeError, f"no full-record link.*{POSITIVE_PROJECT}"):
+            full_record_link(NoLinks(), POSITIVE_PROJECT)
 
     def test_fixture_url_resolves_positive_board_page(self):
         manifest = {
