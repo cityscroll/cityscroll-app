@@ -28,7 +28,7 @@ import {
   serializedProcurementBrowseCapabilityShard,
 } from "../site/procurement_browse_capability_index.mjs";
 import { recordsFromMtaOpportunityFixtures } from "../warehouse/lib/mta_opportunities.mjs";
-import { solicitationBudgetFact } from "../warehouse/lib/navigator_rfx_documents.mjs";
+import { solicitationBudgetFact } from "../warehouse/lib/open_notice_navigator_listing.mjs";
 import {
   mtaAnnualContractSourceSystemId,
   mtaCdAwardSourceSystemId,

@@ -20,7 +20,7 @@ import {
   observeListedFiles,
   resolveDefaultObservationCachePath,
 } from "../tools/measure_open_notice_document_listings.mjs";
-import { OFFLINE_MAX_DOCUMENT_BYTES } from "../warehouse/lib/navigator_rfx_documents.mjs";
+import { OFFLINE_MAX_DOCUMENT_BYTES } from "../warehouse/lib/open_notice_navigator_listing.mjs";
 import { withTempDir } from "../tools/lib/with_temp_dir.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
