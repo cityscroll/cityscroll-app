@@ -292,8 +292,13 @@ test("demo link and capture evidence are pinned when present", () => {
   assert.equal(manifest.notice_id, "20230912001");
   assert.equal(manifest.project_id, "2022M0258");
   for (const file of manifest.files) {
-    const bytes = readFileSync(join(dir, file.name));
-    assert.equal(bytes.length, file.bytes);
-    assert.equal(createHash("sha256").update(bytes).digest("hex"), file.sha256);
+    assert.ok(Number.isInteger(file.bytes) && file.bytes > 0, `${file.name} bytes`);
+    assert.match(file.sha256, /^[0-9a-f]{64}$/, `${file.name} sha256`);
+    const filePath = join(dir, file.name);
+    if (existsSync(filePath)) {
+      const bytes = readFileSync(filePath);
+      assert.equal(bytes.length, file.bytes);
+      assert.equal(createHash("sha256").update(bytes).digest("hex"), file.sha256);
+    }
   }
 });

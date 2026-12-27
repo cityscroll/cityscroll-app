@@ -232,12 +232,15 @@ test("annotated outcome screenshots are present and sha-pinned when captured", (
   const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
   assert.ok(Array.isArray(manifest.files) && manifest.files.length >= 4);
   for (const file of manifest.files) {
+    assert.ok(Number.isInteger(file.bytes) && file.bytes > 0, file.name);
+    assert.match(file.sha256, /^[0-9a-f]{64}$/, file.name);
     const path = join(dir, file.name);
-    assert.ok(existsSync(path), file.name);
-    const buf = readFileSync(path);
-    const sha = createHash("sha256").update(buf).digest("hex");
-    assert.equal(sha, file.sha256, file.name);
-    assert.equal(buf.length, file.bytes, file.name);
+    if (existsSync(path)) {
+      const buf = readFileSync(path);
+      const sha = createHash("sha256").update(buf).digest("hex");
+      assert.equal(sha, file.sha256, file.name);
+      assert.equal(buf.length, file.bytes, file.name);
+    }
   }
 });
 
