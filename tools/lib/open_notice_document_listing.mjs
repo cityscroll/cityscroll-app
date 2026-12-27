@@ -7,7 +7,7 @@
  * over the existing document byte cap is listed and not read. This module does
  * not fetch, crawl, schedule a job, authenticate, or call a model.
  */
-import { buildEpinIndex, joinPinToEpin, normId } from "../../worker/src/lib/passport_join.mjs";
+import { buildEpinIndex, joinPinToEpin, normId } from "../../worker/src/lib/passport_id_contract.mjs";
 import {
   MAX_DOCUMENT_BYTES,
   NAVIGATOR_BASE_URL,

@@ -272,8 +272,8 @@ test("RFx recovery fills solicitation and drops orphaned_award", () => {
   const enriched = enrichLifecycleWithPassport(base, notice, {
     contracts: [],
     rfx: [{
-      epin: "84124P0003",
-      epin_norm: "84124P0003",
+      epin: "84124P0003001",
+      epin_norm: "84124P0003001",
       procurement_name: "Bridge design RFx",
       agency: "Transportation",
       rfx_status: "Closed",
@@ -292,7 +292,7 @@ test("RFx recovery fills solicitation and drops orphaned_award", () => {
   assert.equal(enriched.solicitation_recovery.status, "matched");
   assert.equal(enriched.solicitation_recovery.source, "passport-public-rfx");
   assert.ok(!enriched.coherence.issue_kinds.includes("orphaned_award"));
-  assert.equal(enriched.passport.rfx_join.method, "epin_prefix_of_pin");
+  assert.equal(enriched.passport.rfx_join.method, "exact");
 });
 
 test("procurement_lifecycle_coherence_rate on field fixtures is measurable and < 1", () => {

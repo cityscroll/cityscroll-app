@@ -20,7 +20,7 @@ import {
   buildEpinIndex,
   joinPinToEpin,
   normId,
-} from "./passport_join.mjs";
+} from "./passport_id_contract.mjs";
 
 export const HUMAN_SERVICES_CATEGORY = "Human Services/Client Services";
 export const AWARD_TYPE = "Award";

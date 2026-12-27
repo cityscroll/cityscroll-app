@@ -5,10 +5,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { isPublicSameContractCrosswalkRow } from "../entity_resolution/cross_domain/pin_family_mismatch.mjs";
 import {
   classifyCheckbookPassportCorroboration,
   isPassportOnlyProcurement,
+  isPublicSameContractCrosswalkRow,
   publicProcurementAmount,
   servedProcurementForCorroboration,
 } from "../site/checkbook_passport_corroboration.mjs";

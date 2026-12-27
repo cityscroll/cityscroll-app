@@ -13,7 +13,7 @@ import {
   isPassportPendingStatus,
   isPassportRegisteredStatus,
   normId,
-} from "./passport_join.mjs";
+} from "./passport_id_contract.mjs";
 import { CONTRACTS_PORTAL, RFX_PORTAL, passportRfxHandoffUrl } from "./passport_parse.mjs";
 import { buildRfxPackageDocumentSurface } from "./rfx_documents_join.mjs";
 import { passportRfxCommodityCategory } from "./passport_commodity_category.mjs";

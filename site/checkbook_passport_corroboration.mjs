@@ -7,12 +7,23 @@
  * as the same contract, or mint a served detail route.
  */
 
-import {
-  classifyPinFamilyRow,
-  isPublicSameContractCrosswalkRow,
-  moneyNumber,
-} from "../entity_resolution/cross_domain/pin_family_mismatch.mjs";
 import { contractIdKey, pinKey, pinKeysShareFamily } from "./pin_sibling_grouping.mjs";
+
+function moneyNumber(value) {
+  if (typeof value === "number") return Number.isFinite(value) ? value : null;
+  const raw = String(value ?? "").replace(/[$,\s]/g, "").trim();
+  if (!raw) return null;
+  const parsed = Number(raw);
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
+export function isPublicSameContractCrosswalkRow(row = {}) {
+  if (!row || row.status !== "matched") return false;
+  if (row.join_method === "contract_id_exact") return true;
+  const left = contractIdKey(row.checkbook_contract_id);
+  const right = contractIdKey(row.passport_contract_id);
+  return Boolean(left && right && left === right);
+}
 
 export const CHECKBOOK_PASSPORT_CORROBORATION_SCHEMA =
   "cityscroll.checkbook_passport_corroboration.v1";
@@ -178,47 +189,11 @@ function receipt(status, passport, checkbook, extra = {}) {
 }
 
 function pinFamilyReceipt(passport, checkbook, joinMethod) {
-  const classified = classifyPinFamilyRow({
-    status: "matched",
+  return receipt("needs_review", passport, checkbook, {
+    identity_class: "needs_review",
     join_method: joinMethod,
-    checkbook_contract_id: checkbook.contract_id,
-    passport_contract_id: passport.contract_id,
-    checkbook_pin: checkbook.pin,
-    passport_epin: passport.epin || passport.pin,
-  }, {
-    checkbookContracts: [{
-      contract_id: checkbook.contract_id,
-      prime_vendor: checkbook.vendor,
-      vendor: checkbook.vendor,
-      agency: checkbook.agency,
-      current: checkbook.current,
-      original: checkbook.original,
-      start: checkbook.start,
-      end: checkbook.end,
-      registered: checkbook.registered,
-      status: checkbook.status,
-      pin: checkbook.pin,
-    }],
-    passportContracts: [{
-      contract_id: passport.contract_id,
-      epin: passport.epin || passport.pin,
-      vendor: passport.vendor,
-      agency: passport.agency,
-      current_amount: passport.current_amount,
-      award_amount: passport.award_amount,
-      start_date: passport.start_date || passport.start,
-      end_date: passport.end_date || passport.end,
-      status: passport.status,
-    }],
-  });
-  const identityClass = classified.identity_class === "same_contract"
-    ? "needs_review"
-    : classified.identity_class;
-  return receipt(identityClass, passport, checkbook, {
-    identity_class: identityClass,
-    join_method: joinMethod,
-    rule: classified.rule,
-    rationale: classified.rationale,
+    rule: "different_contract_id_shared_pin",
+    rationale: "Checkbook and PASSPort contract IDs differ on a shared PIN family; kept separate pending external verification.",
   });
 }
 

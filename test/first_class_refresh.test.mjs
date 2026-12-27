@@ -573,7 +573,6 @@ test("unavailable or invalid seeds and unsuccessful producers block the model an
       const blockers = warehouseRebuildBlockers(registry, receipt, REBUILD);
       assert.ok(blockers.has("derived-json-build-boundary"), mode);
       const wroteSpine = [PAYMENTS, REGISTERED].includes(mode);
-      assert.equal(blockers.has("procurement-crosswalk"), !wroteSpine, mode);
       assert.equal(existsSync(join(root, SPINE)), wroteSpine, mode);
       if (["absent", "unavailable", "corrupt", "invalid"].includes(mode)) {
         assert.equal(calls.includes(CHECKBOOK), false);
@@ -1476,10 +1475,6 @@ const COMMITTED_DERIVED_ARTIFACTS_WITH_FRESHNESS_ASSERTIONS = [
   {
     artifact: "test/fixtures/agency_source_identity_compatibility/snapshot.v1.json",
     generator: "tools/build_agency_source_identity_snapshot.mjs",
-  },
-  {
-    artifact: "site/data/entity_intelligence_lookup.json",
-    generator: "tools/build_entity_intelligence.mjs",
   },
   {
     artifact: "site/data/entity_intelligence_lookup.json (project_agency_vendor bundle) and site/data/property_domain_observations.json (entity_refs_all)",

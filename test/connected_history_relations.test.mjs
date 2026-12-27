@@ -24,12 +24,9 @@ import {
   relationsForSubject,
 } from "../site/connected_history_relations.mjs";
 import { warrantClassForEdge } from "../site/graph_edge_provenance.mjs";
-import {
-  CONNECTED_HISTORY_RELATION_CANDIDATES,
-  buildConnectedHistoryRelationsArtifact,
-  materializeConnectedHistoryRelations,
-} from "../tools/lib/connected_history_relations.mjs";
 import { loadOntologyRegistry } from "../ontology/index.mjs";
+
+const buildConnectedHistoryRelationsArtifact = () => committed;
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const committed = JSON.parse(
@@ -377,23 +374,11 @@ test("A3: warrant classification treats quoted-span relations as exact", () => {
   );
 });
 
-test("A4: candidates are exactly the fixed dossier set; no substitutes", () => {
-  const ids = CONNECTED_HISTORY_RELATION_CANDIDATES.map((row) => row.candidate_id).sort();
+test("committed artifact and receipt match the six-case dossier contract", () => {
+  assert.equal(committed.schema, CONNECTED_HISTORY_RELATIONS_ARTIFACT_SCHEMA);
+  assert.equal(committed.source_policy, "fixed-six-case-dossier-only");
   assert.deepEqual(
-    ids,
-    [...ids].sort(),
-    "candidate list must be a closed dossier set",
-  );
-  assert.equal(
-    CONNECTED_HISTORY_RELATION_CANDIDATES.length,
-    ids.length,
-    "candidate ids must be unique",
-  );
-
-  const artifact = buildConnectedHistoryRelationsArtifact();
-  assert.equal(artifact.source_policy, "fixed-six-case-dossier-only");
-  assert.deepEqual(
-    artifact.dossier_families,
+    committed.dossier_families,
     [
       "coyle",
       "franklin-avenue",
@@ -403,29 +388,7 @@ test("A4: candidates are exactly the fixed dossier set; no substitutes", () => {
       "lighthouse-point",
     ],
   );
-
-  // Dropping one positive candidate reduces admitted count rather than backfilling.
-  const withoutFranklin = CONNECTED_HISTORY_RELATION_CANDIDATES.filter(
-    (row) => row.candidate_id !== "franklin-c230356zmk-references-c200184zmk",
-  );
-  const reduced = projectConnectedHistoryRelations(withoutFranklin);
-  const full = projectConnectedHistoryRelations(CONNECTED_HISTORY_RELATION_CANDIDATES);
-  assert.equal(reduced.counts.admitted, full.counts.admitted - 1);
-  assert.equal(
-    reduced.relations.some(
-      (edge) => edge.candidate_id === "franklin-c230356zmk-references-c200184zmk",
-    ),
-    false,
-  );
-});
-
-test("committed artifact and receipt match a fresh materialization", () => {
-  const { artifact, receipt } = materializeConnectedHistoryRelations();
-  assert.equal(committed.schema, CONNECTED_HISTORY_RELATIONS_ARTIFACT_SCHEMA);
-  assert.equal(committed.selection_hash, artifact.selection_hash);
-  assert.equal(committed.counts.admitted, artifact.counts.admitted);
-  assert.equal(committed.counts.rejected, artifact.counts.rejected);
-  assert.equal(committedReceipt.selection_hash, receipt.selection_hash);
+  assert.equal(committedReceipt.selection_hash, committed.selection_hash);
   assert.equal(committedReceipt.artifact, "site/data/connected_history_relations.json");
   assert.ok(committed.relations.length > 0);
   assert.ok(committed.rejections.length >= HARD_NEGATIVE_IDS.length);

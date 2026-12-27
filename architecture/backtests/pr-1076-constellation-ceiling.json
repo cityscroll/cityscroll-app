@@ -74,7 +74,7 @@
     "required_paths": [
       "site/agency_constellation_model.mjs",
       "site/agency_search_producer.mjs",
-      "tools/lib/entity_intelligence_build.mjs"
+      "entity_resolution/cross_domain/read_contract.mjs"
     ],
     "signals": {
       "graph_cap": {

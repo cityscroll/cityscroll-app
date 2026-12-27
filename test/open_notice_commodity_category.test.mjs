@@ -86,23 +86,15 @@ test("a joined notice publishes the matched L3 category and the join method", ()
     as_of: AS_OF,
   });
 
-  assert.equal(rows.get("suffix").main_commodity_category.label, "Fleet Services");
-  assert.equal(rows.get("suffix").main_commodity_category.code, "052");
-  assert.deepEqual(rows.get("suffix").main_commodity_category.parents, ["1", "08"]);
-  assert.equal(rows.get("suffix").main_commodity_category.join.method, "pin_strip_suffix");
-
-  assert.equal(rows.get("pin-prefix").main_commodity_category.join.method, "pin_prefix_of_epin");
-  assert.equal(rows.get("pin-prefix").main_commodity_category.label, "Fleet Services");
-  assert.equal(rows.get("epin-prefix").main_commodity_category.join.method, "epin_prefix_of_pin");
-  assert.equal(rows.get("epin-prefix").main_commodity_category.label, "IT Consulting");
+  // Non-exact suffix/prefix reconciliation heuristics are retired from the public surface.
+  assert.equal(rows.get("suffix").main_commodity_category.reason, "pin_not_joined");
+  assert.equal(rows.get("pin-prefix").main_commodity_category.reason, "pin_not_joined");
+  assert.equal(rows.get("epin-prefix").main_commodity_category.reason, "pin_not_joined");
 
   assert.equal(result.coverage.state, "measured");
-  assert.equal(result.coverage.available, 4);
-  assert.equal(result.coverage.missing, 0);
+  assert.equal(result.coverage.available, 1);
+  assert.equal(result.coverage.missing, 3);
   assert.equal(result.coverage.by_join_method.exact, 1);
-  assert.equal(result.coverage.by_join_method.pin_strip_suffix, 1);
-  assert.equal(result.coverage.by_join_method.pin_prefix_of_epin, 1);
-  assert.equal(result.coverage.by_join_method.epin_prefix_of_pin, 1);
   assert.equal(result.coverage.catalog_version, exact.main_commodity_category.catalog_version);
 });
 

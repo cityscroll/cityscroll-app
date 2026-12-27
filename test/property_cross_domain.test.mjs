@@ -21,9 +21,6 @@ import {
   joinPropertyOwnerToContracts,
   buildParcelIntelligence,
   buildPropertyCrossDomainDoc,
-  linkObservation,
-  buildEntityIntelligence,
-  observationFromMoneyRow,
   CROSS_DOMAIN_DOMAINS,
   EXACT_KEY_EDGE_TIER,
 } from "../entity_resolution/cross_domain/index.mjs";
@@ -240,36 +237,6 @@ describe("parcel intelligence + entity property domain", () => {
     assert.equal(view.land.status, "matched");
     assert.ok(view.owners.count >= 1);
     assert.ok(view.owners.items[0].contracts.length >= 1);
-  });
-
-  it("entity intelligence includes property domain for Parks and HPD", () => {
-    assert.ok(CROSS_DOMAIN_DOMAINS.includes("property"));
-    const propertyObs = corpus.property_rows.map((r) => observationFromPropertyRow(r)).filter(Boolean);
-    const moneyObs = corpus.money_rows.map((r) => observationFromMoneyRow(r)).filter(Boolean);
-    const parks = buildEntityIntelligence(
-      { kind: "agency", name: "Department of Parks and Recreation" },
-      [...propertyObs, ...moneyObs],
-    );
-    assert.equal(parks.ok, true);
-    assert.equal(parks.domains.property.status, "matched");
-    assert.ok(parks.domains.property.count >= 1);
-    assert.ok(parks.links.every((l) => l.provenance?.source_record_id));
-
-    const hpd = buildEntityIntelligence(
-      { kind: "agency", name: "Housing Preservation and Development" },
-      propertyObs,
-    );
-    assert.equal(hpd.domains.property.status, "matched");
-  });
-
-  it("linkObservation attaches named_owner for disposition grantee", () => {
-    const obs = observationFromPropertyRow(
-      corpus.property_rows.find((r) => r.request_id === "20241112003"),
-    );
-    const { links, objects } = linkObservation(obs);
-    assert.ok(links.some((l) => l.type === "named_owner"));
-    assert.ok(links.some((l) => l.type === "published_by_agency"));
-    assert.ok(objects.some((o) => o.root_kind === "vendor"));
   });
 
   it("materialization artifact densifies well above five BBLs", () => {

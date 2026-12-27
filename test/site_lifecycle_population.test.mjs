@@ -32,7 +32,7 @@ import {
   SITE_LIFECYCLE_POPULATION_EXPECTED_STRATA,
   SITE_LIFECYCLE_POPULATION_RECEIPT_SCHEMA,
 } from "../tools/lib/site_lifecycle_population.mjs";
-import { CONNECTED_HISTORY_DEMO_FAMILIES } from "../tools/lib/connected_history_cohort.mjs";
+import { CONNECTED_HISTORY_DEMO_FAMILIES } from "../tools/lib/site_lifecycle_population.mjs";
 import { withTempDir } from "../tools/lib/with_temp_dir.mjs";
 import { testClockISOString, withPinnedClock } from "./helpers/test_clock.mjs";
 

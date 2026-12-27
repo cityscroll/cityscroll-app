@@ -6453,7 +6453,6 @@
       "dependent_materializers": [
         "tools/build_primary_documents.mjs",
         "tools/build_district_activity.mjs",
-        "tools/build_entity_intelligence.mjs",
         "tools/build_project_agency_vendor_evidence.mjs"
       ],
       "normal_refresh_cadence_hours": 24,
@@ -7001,7 +7000,6 @@
         "tools/build_property_resident_snapshot.mjs",
         "tools/build_primary_documents.mjs",
         "tools/build_agency_source_identity_snapshot.mjs",
-        "tools/build_entity_intelligence.mjs",
         "tools/build_project_agency_vendor_evidence.mjs"
       ],
       "normal_refresh_cadence_hours": 24,
@@ -7080,7 +7078,6 @@
       "dependent_materializers": [
         "tools/build_rules_semantic_lane.mjs",
         "tools/build_primary_documents.mjs",
-        "tools/build_entity_intelligence.mjs",
         "tools/build_project_agency_vendor_evidence.mjs"
       ],
       "normal_refresh_cadence_hours": 24,

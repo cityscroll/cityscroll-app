@@ -1,9 +1,8 @@
 /**
- * Authenticated PIN-family verify desk.
+ * Authenticated PIN-family verify desk (schema-only contract reader).
  * verify: node --test worker/test/pin_family_verify.test.mjs
  */
 import assert from "node:assert/strict";
-import { buildProcurementCrosswalk } from "../../tools/build_procurement_crosswalk.mjs";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
@@ -11,7 +10,12 @@ import { test } from "node:test";
 import { handleAdminPinFamilyVerify } from "../src/admin.mjs";
 import {
   PIN_FAMILY_VERIFY_VERSION,
+  appendPinFamilyVerdict,
+  findReviewPair,
+  pinFamilyReviewPayload,
   pinFamilyVerdictInput,
+  readPinFamilyVerdicts,
+  renderPinFamilyVerifyPage,
 } from "../src/lib/pin_family_verify.mjs";
 
 function d1(sqlite) {
@@ -36,6 +40,47 @@ function fixtureEnv() {
   return { sqlite, env: { ADMIN_KEY: "secret", DB: d1(sqlite) } };
 }
 
+const SAMPLE_REVIEW = {
+  version: PIN_FAMILY_VERIFY_VERSION,
+  metrics: {
+    pin_family_id_mismatches: 2,
+    auto_related_instrument: 1,
+    needs_review: 1,
+  },
+  pairs: [
+    {
+      pair_id: "pf:CT1-850-20250001::CT1-850-20250002",
+      identity_class: "needs_review",
+      rule: "different_contract_id_shared_pin",
+      rationale: "Distinct contract IDs on shared PIN family.",
+      evidence: {
+        pin: "85025B0001",
+        join_method: "pin_epin_exact",
+        vendor_same: false,
+        amount_ratio: 0.45,
+        term_gap_days: 12,
+        checkbook: { contract_id: "CT1-850-20250001", vendor: "DTN LLC", agency: "DDC", current: 100000 },
+        passport: { contract_id: "CT1-850-20250002", vendor: "OTHER VENDOR INC", agency: "DDC", current: 45000 },
+      },
+    },
+    {
+      pair_id: "pf:MMA1-850-20250010::CT1-850-20250011",
+      identity_class: "related_instrument",
+      rule: "master_and_task_order",
+      rationale: "Master agreement and task order.",
+      evidence: {
+        pin: "85025B0010",
+        join_method: "pin_epin_exact",
+        vendor_same: true,
+        amount_ratio: 0.1,
+        term_gap_days: 0,
+        checkbook: { contract_id: "MMA1-850-20250010", vendor: "WSP USA INC", agency: "DDC", current: 1000000 },
+        passport: { contract_id: "CT1-850-20250011", vendor: "WSP USA INC", agency: "DDC", current: 100000 },
+      },
+    },
+  ],
+};
+
 const jsonRequest = (url, method = "GET", body) => new Request(url, {
   method,
   headers: { accept: "application/json", "content-type": "application/json" },
@@ -54,7 +99,7 @@ test("verdict input accepts one-click aliases and rejects unknown decisions", ()
   }).error, "invalid-decision");
 });
 
-test("GET /admin/pin-family-verify lists the current ambiguous pairs", async () => {
+test("GET /admin/pin-family-verify enforces auth and returns valid empty schema by default", async () => {
   const { env } = fixtureEnv();
   assert.equal(
     (await handleAdminPinFamilyVerify(jsonRequest("https://w/admin/pin-family-verify"), {})).status,
@@ -71,52 +116,31 @@ test("GET /admin/pin-family-verify lists the current ambiguous pairs", async () 
   assert.equal(res.status, 200);
   const body = await res.json();
   assert.equal(body.version, PIN_FAMILY_VERIFY_VERSION);
-  const crosswalk = buildProcurementCrosswalk();
-  const review = JSON.parse(readFileSync(new URL("../src/data/pin_family_mismatch_review.json", import.meta.url)));
-  assert.equal(body.metrics.pin_family_id_mismatches, crosswalk.rows.filter((row) =>
-    row.status === "matched" && row.join_method !== "contract_id_exact"
-    && row.checkbook_contract_id && row.passport_contract_id
-    && row.checkbook_contract_id.trim() !== row.passport_contract_id.trim()).length);
-  assert.equal(body.metrics.needs_review, review.pairs.filter((pair) => pair.identity_class === "needs_review").length);
-  // The listing is the queue itself, not a named set of vendors: which pairs a
-  // generation leaves for a human moves with the population.
-  assert.equal(body.count, body.metrics.needs_review);
-  assert.ok(body.count > 0);
-  assert.ok(body.pairs.every((pair) => pair.identity_class === "needs_review"));
-  assert.ok(body.pairs.every((pair) => pair.evidence.checkbook.vendor && pair.evidence.passport.vendor));
+  assert.equal(body.count, 0);
+  assert.deepEqual(body.pairs, []);
 });
 
-test("POST writes an append-only same-contract / related-instrument verdict", async () => {
+test("review contract filters ambiguous pairs, appends verdicts, and renders desk HTML", async () => {
   const { env } = fixtureEnv();
-  const listed = await handleAdminPinFamilyVerify(
-    jsonRequest("https://w/admin/pin-family-verify?key=secret"),
-    env,
-  );
-  const queue = await listed.json();
-  const pairId = queue.pairs[0].pair_id;
-  const saved = await handleAdminPinFamilyVerify(
-    jsonRequest("https://w/admin/pin-family-verify?key=secret", "POST", {
-      pair_id: pairId,
-      actor: "captain",
-      decision: "related_instrument",
-      note: "Distinct vendors; shared PIN is a sibling or collision.",
-    }),
-    env,
-  );
-  assert.equal(saved.status, 201);
-  const event = await saved.json();
-  assert.equal(event.pair_id, pairId);
-  assert.equal(event.decision, "related_instrument");
-  assert.equal(event.actor, "captain");
+  const payload = pinFamilyReviewPayload(SAMPLE_REVIEW, []);
+  assert.equal(payload.count, 1);
+  assert.equal(payload.pairs[0].identity_class, "needs_review");
 
-  const html = await handleAdminPinFamilyVerify(
-    new Request("https://w/admin/pin-family-verify?key=secret", {
-      headers: { accept: "text/html" },
-    }),
-    env,
-  );
-  assert.equal(html.status, 200);
-  const page = await html.text();
+  const pair = findReviewPair(SAMPLE_REVIEW, payload.pairs[0].pair_id);
+  assert.ok(pair);
+  const saved = await appendPinFamilyVerdict(env.DB, pair, {
+    pair_id: pair.pair_id,
+    actor: "captain",
+    decision: "related_instrument",
+    note: "Distinct vendors; shared PIN is a sibling or collision.",
+  });
+  assert.equal(saved.pair_id, pair.pair_id);
+  assert.equal(saved.decision, "related_instrument");
+
+  const verdicts = await readPinFamilyVerdicts(env.DB, [pair.pair_id]);
+  assert.equal(verdicts.length, 1);
+
+  const page = renderPinFamilyVerifyPage(SAMPLE_REVIEW, { [pair.pair_id]: verdicts });
   assert.match(page, /PIN-family contract verify/);
   assert.match(page, /Same contract/);
   assert.match(page, /Related instrument/);

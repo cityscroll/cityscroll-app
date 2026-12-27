@@ -9,7 +9,7 @@ import { constellationLink, officialSourceLink } from "./affordance_grammar.mjs"
  * or title similarity alone never publishes a connection.
  */
 
-import { makeObjectLink } from "../entity_resolution/cross_domain/object_links.mjs";
+import { makeObjectLink } from "../entity_resolution/cross_domain/read_contract.mjs";
 import {
   DEFAULT_CROSS_SPINE_EDGE_POLICY,
   routeCrossSpineEdge,

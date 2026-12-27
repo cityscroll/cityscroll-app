@@ -127,7 +127,7 @@ test("materialized crosswalks include city-record PIN × passport EPIN with cove
   assert.ok(pinEpin);
   assert.deepEqual(pinEpin.key_path, ["PIN", "EPIN"]);
   assert.ok(pinEpin.realized_coverage?.rate >= 0.3);
-  assert.equal(pinEpin.lineage?.code, "worker/src/lib/passport_join.mjs");
+  assert.equal(pinEpin.lineage?.code, "worker/src/lib/passport_id_contract.mjs");
 });
 
 test("re-derivation is deterministic and --check passes on committed registry", () => {

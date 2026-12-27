@@ -241,7 +241,7 @@ export const SEED_MATERIALIZED_CROSSWALKS = [
     key_path: ["PIN", "EPIN"],
     status: "materialized",
     lineage: {
-      code: "worker/src/lib/passport_join.mjs",
+      code: "worker/src/lib/passport_id_contract.mjs",
       strategy: "exact | pin_strip_suffix | pin_prefix_of_epin | epin_prefix_of_pin",
       measurement_contract: "passport-public-contracts",
       measurement_rate_key: "all_notices_to_contracts",
@@ -254,7 +254,7 @@ export const SEED_MATERIALIZED_CROSSWALKS = [
     key_path: ["PIN", "EPIN"],
     status: "materialized",
     lineage: {
-      code: "worker/src/lib/passport_join.mjs",
+      code: "worker/src/lib/passport_id_contract.mjs",
       strategy: "exact | pin_strip_suffix | pin_prefix_of_epin | epin_prefix_of_pin",
       measurement_contract: "passport-public-rfx",
       measurement_rate_key: "solicitation_to_rfx",

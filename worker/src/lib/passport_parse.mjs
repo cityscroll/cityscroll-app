@@ -5,7 +5,7 @@
 // arrays (`var public_ctr_data = [...]` / `var public_rfx_data = [...]`), not Socrata.
 // Rows are string arrays aligned to the DataTables column titles in contracts.js / rfx.js.
 
-import { normId } from "./passport_join.mjs";
+import { normId } from "./passport_id_contract.mjs";
 
 export const CONTRACT_COLUMNS = [
   "ctr_id",

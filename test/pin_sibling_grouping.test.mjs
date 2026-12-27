@@ -160,8 +160,23 @@ test("Open RFPs mode still excludes registered PASSPort-only rows", () => {
   }, "open"), true);
 });
 
-test("committed p7 review still holds its human queue out of related-instrument clusters", () => {
-  const review = JSON.parse(readFileSync(new URL("../site/data/pin_family_mismatch_review.json", import.meta.url), "utf8"));
+test("review document holds its human queue out of related-instrument clusters", () => {
+  const review = {
+    version: "pin_family_mismatch_review_v1",
+    metrics: { needs_review: 1 },
+    pairs: [
+      {
+        pair_id: "pf:CT1-850-20250001::CT1-850-20250002",
+        identity_class: "needs_review",
+        evidence: {
+          pin: "85025B0001",
+          epin: "85025B0001",
+          checkbook: { contract_id: "CT1-850-20250001", vendor: "ACME BUILDERS LLC" },
+          passport: { contract_id: "CT1-850-20250002", vendor: "METRO CIVIL CORP" },
+        },
+      },
+    ],
+  };
   const queue = review.pairs.filter((pair) => pair.identity_class === "needs_review");
   assert.equal(queue.length, review.metrics.needs_review);
   assert.ok(queue.length > 0, "the review keeps a human queue");

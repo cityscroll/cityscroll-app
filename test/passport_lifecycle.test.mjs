@@ -15,7 +15,7 @@ import {
   joinPinToEpin,
   normId,
   isPassportPendingStatus,
-} from "../worker/src/lib/passport_join.mjs";
+} from "../worker/src/lib/passport_id_contract.mjs";
 import {
   parseContractsDump,
   parseRfxDump,
@@ -45,12 +45,11 @@ test("strict join: exact solicitation PIN → RFx EPIN", () => {
   assert.deepEqual(hit, { method: expected_join_method, epin: normId(passport_rfx.epin) });
 });
 
-test("strict join: EPIN is prefix of longer award PIN", () => {
-  const { pin, epin, expected_method } = cases.prefix_join;
+test("exact-only contract rejects non-exact prefix PINs without heuristic inference", () => {
+  const { pin, epin } = cases.prefix_join;
   const idx = buildEpinIndex([epin]);
   const hit = joinPinToEpin(pin, idx);
-  assert.equal(hit?.method, expected_method);
-  assert.equal(hit?.epin, normId(epin));
+  assert.equal(hit, null);
 });
 
 test("strict join rejects weak shared-prefix false positives", () => {

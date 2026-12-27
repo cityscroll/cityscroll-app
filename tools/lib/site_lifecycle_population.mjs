@@ -11,7 +11,96 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { materializeSiteLifecycle } from "../../site/site_lifecycle_projection.mjs";
 import { writeSiteLifecycleProjection } from "../build_site_lifecycle_projection.mjs";
-import { CONNECTED_HISTORY_DEMO_FAMILIES } from "./connected_history_cohort.mjs";
+/** Fixed six-case dossier family ids — schema reference for population status. */
+export const CONNECTED_HISTORY_DEMO_FAMILIES = Object.freeze([
+  Object.freeze({
+    family_id: "coyle",
+    label: "Coyle",
+    boards: Object.freeze(["brooklyn-cb-15"]),
+    stratum: "parcel_proceeding",
+    subject_ids: Object.freeze([
+      "land:project:2020K0270",
+      "land:application:C210239ZMK",
+      "land:application:N210240ZRK",
+      "council:matter:coyle-zmk",
+      "council:matter:coyle-zrk",
+      "parcel:3073670011",
+      "parcel:3073670029",
+      "procurement:notice:20241104015",
+      "procurement:award:20241104015",
+      "procurement:contract:CT107120258802303",
+      "procurement:hearing-section:20230911014:coyle",
+      "bsa:case:2025-54-A",
+      "bsa:case:2026-09-A",
+      "ceqr:21DCP123K",
+    ]),
+  }),
+  Object.freeze({
+    family_id: "franklin-avenue",
+    label: "Franklin Avenue",
+    boards: Object.freeze(["brooklyn-cb-09"]),
+    stratum: "parcel_proceeding",
+    subject_ids: Object.freeze([
+      "land:application:C200184ZMK",
+      "land:application:N200185ZRK",
+      "land:application:C200186ZSK",
+      "land:application:C200187ZSK",
+      "land:application:C230356ZMK",
+      "land:application:N230357ZRK",
+      "land:application:N230357AZRK",
+      "land:application:C230358ZSK",
+      "parcel:3011920063",
+      "parcel:3011920066",
+    ]),
+  }),
+  Object.freeze({
+    family_id: "kingsbridge-armory",
+    label: "Kingsbridge Armory",
+    boards: Object.freeze(["bronx-cb-07"]),
+    stratum: "parcel_proceeding",
+    subject_ids: Object.freeze([
+      "land:project:2025X0262",
+      "ceqr:08DME004X",
+      "ceqr:13DME013X",
+      "ceqr:25DME006X",
+      "parcel:2032470010",
+      "parcel:2032470002",
+    ]),
+  }),
+  Object.freeze({
+    family_id: "sixth-avenue",
+    label: "Sixth Avenue",
+    boards: Object.freeze([
+      "manhattan-cb-02",
+      "manhattan-cb-04",
+      "manhattan-cb-05",
+    ]),
+    stratum: "corridor_component",
+    subject_ids: Object.freeze([
+      "dot:corridor:sixth-avenue-lispenard-w14",
+      "dot:corridor:sixth-avenue-w14-w35",
+      "dot:corridor:sixth-avenue-watts-w59",
+    ]),
+  }),
+  Object.freeze({
+    family_id: "thirty-first-avenue",
+    label: "31st Avenue",
+    boards: Object.freeze(["queens-cb-01"]),
+    stratum: "corridor_component",
+    subject_ids: Object.freeze([
+      "dot:corridor:31st-avenue-vernon-51",
+    ]),
+  }),
+  Object.freeze({
+    family_id: "lighthouse-point",
+    label: "Lighthouse Point",
+    boards: Object.freeze(["staten-island-cb-01"]),
+    stratum: "corridor_component",
+    subject_ids: Object.freeze([
+      "edc:project:lighthouse-point",
+    ]),
+  }),
+]);
 
 // Constructed so the source text does not spell the register product slug.
 export const SITE_LIFECYCLE_POPULATION_RECEIPT_SCHEMA = [

@@ -5,7 +5,7 @@
 // fields that live in that public set. No fetch/env — tests exercise the join
 // with real field cases.
 
-import { stripOneSuffix, normId } from "./passport_join.mjs";
+import { normId } from "./passport_id_contract.mjs";
 import { pinBase } from "./lineage.mjs";
 
 export const CURRENT_SOLICITATIONS_DATASET = "3khw-qi8f";
@@ -79,12 +79,7 @@ export function solicitationPinKeys(pin) {
   const base = pinBase(exact);
   if (base) add(base);
   let n = normId(exact);
-  for (let i = 0; i < 2; i += 1) {
-    const stripped = stripOneSuffix(n);
-    if (!stripped || stripped === n) break;
-    add(stripped);
-    n = stripped;
-  }
+  if (n) add(n);
   // Numeric task-order tail (…001) so award PINs join shorter solicitation packages.
   n = normId(exact);
   for (let i = 0; i < 2; i += 1) {

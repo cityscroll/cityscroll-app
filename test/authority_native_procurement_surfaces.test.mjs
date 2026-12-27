@@ -9,8 +9,6 @@ import { renderProcurementDocument, procurementContractWatchHref } from "../site
 import { buildProcurementSearchDocuments } from "../site/procurement_search_producer.mjs";
 import { buildSharedProcurementReadModelShardArtifacts } from "../site/procurement_read_model_shards.mjs";
 import { readKeywordSearchIndexFromShards } from "../site/keyword_search_index_shards.mjs";
-import { observationFromMtaCdAwardRow } from "../entity_resolution/cross_domain/object_links.mjs";
-import { buildIntelligenceCorpus } from "../entity_resolution/cross_domain/index.mjs";
 import { buildProcurementArtifacts } from "../tools/build_shared_procurement_read_model.mjs";
 import { matchProcurementDigestRows } from "../site/procurement_digest_compile.mjs";
 import { sanitize } from "../worker/src/lib/filter.mjs";
@@ -187,21 +185,6 @@ test("A4 agency constellation keeps operating entities and the MTA parent distin
   const award = categoryItems(cd, "contracts").find((item) => item.subject_ref === "procurement:contract:A37703");
   assert.equal(award.object_kind, "award");
   assert.equal(award.operating_entity_name, "MTA Construction & Development");
-});
-
-test("A5 admitted award vendors remain on ordinary vendor relationships", () => {
-  const award = mtaSources.cd_awards[0].normalized_snapshot;
-  const observation = observationFromMtaCdAwardRow(award);
-  const corpus = buildIntelligenceCorpus([observation], { max_entities: 8, prefer_multi_domain: false });
-  const gramercy = Object.values(corpus.by_ref).find((entity) => entity.root?.kind === "vendor");
-  assert.match(gramercy.root.display_name, /Gramercy Group/);
-  assert.match(JSON.stringify(gramercy), /A37703/);
-  const bidObservation = observationFromMtaCdAwardRow({
-    observation_type: "bid_opening_result",
-    vendor_name: "TDP ASSOCIATES INC",
-    contract_id: "AW-9Y",
-  });
-  assert.equal(bidObservation, null);
 });
 
 test("A6/A7 Follow and digest compile the canonical procurement identity", () => {

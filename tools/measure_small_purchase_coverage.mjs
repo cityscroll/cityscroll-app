@@ -18,7 +18,7 @@ import {
   parseContractsDump,
   parseRfxDump,
 } from "../worker/src/lib/passport_parse.mjs";
-import { normId } from "../worker/src/lib/passport_join.mjs";
+import { normId } from "../worker/src/lib/passport_id_contract.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DEFAULT_OUTPUT = resolve(ROOT, "warehouse/evaluation/small_purchase_coverage.json");
@@ -53,7 +53,7 @@ const SCOUT_BASELINE = Object.freeze({
 const clean = (value) => String(value ?? "").replace(/\s+/g, " ").trim();
 const wait = (milliseconds) => new Promise((resolveWait) => setTimeout(resolveWait, milliseconds));
 const sha256 = (value) => createHash("sha256").update(value).digest("hex");
-const sortedEntries = (map) => Object.fromEntries([...map.entries()].sort(([a], [b]) => a.localeCompare(b)));
+const sortedEntries = (map) => Object.fromEntries([...map.entries()].toSorted(([a], [b]) => a.localeCompare(b)));
 
 function increment(map, key) {
   const label = clean(key) || "unknown";

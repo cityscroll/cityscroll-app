@@ -418,11 +418,10 @@ test("the replay acquires every held input the publisher delivers, from a record
   }
   // The entity intelligence step and the publication built from its graph are
   // replayed with the checks that compare their releases with tracked files.
-  for (const builder of ["tools/build_entity_intelligence.mjs", "tools/build_agency_entity_publication.mjs"]) {
+  for (const builder of ["tools/build_agency_entity_publication.mjs"]) {
     assert.ok(builders.has(builder), `${builder} is replayed`);
   }
   assert.ok(checks.has("tools/build_agency_entity_publication.mjs"));
-  assert.ok(checks.has("test/cross_domain_object_links.test.mjs"));
   // The board activity lookup is rebuilt, the check that compares it with the
   // files it is built from is run, and one of those files is replayed moving.
   assert.ok(builders.has("tools/build_community_board_activity_lookup.mjs"));

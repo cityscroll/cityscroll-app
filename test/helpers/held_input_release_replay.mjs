@@ -126,7 +126,6 @@ export const REBUILT_INPUT_MOVEMENTS = Object.freeze([
 // them. Every acquisition is followed by all of them, so no build reads a
 // file a previous acquisition left behind.
 export const BUILDERS = Object.freeze([
-  "tools/build_entity_intelligence.mjs",
   "tools/build_money_resident_snapshot.mjs",
   "tools/build_notice_context_lookup.mjs",
   "tools/build_process_conformance.mjs",
@@ -153,7 +152,6 @@ export const PULL_REQUEST_CHECKS = Object.freeze([
   Object.freeze(["--test", "test/process_conformance.test.mjs"]),
   Object.freeze(["--test", "test/map_exploration.test.mjs"]),
   Object.freeze(["--test", "test/notice_context_lookup.test.mjs"]),
-  Object.freeze(["--test", "test/cross_domain_object_links.test.mjs"]),
   Object.freeze(["--test", BOARD_ACTIVITY_CHECK]),
 ]);
 
