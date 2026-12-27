@@ -32,6 +32,7 @@ import {
   buildEntityAiContextHandoff,
   renderMoreToolsRegion,
 } from "./ai_context_handoff.mjs";
+import { renderConnectedRecordsSection } from "./connected_records_section.mjs";
 import {
   asOfFilterCanNarrow,
   asOfHref,
@@ -467,6 +468,11 @@ export function renderAgencyConstellationDocument(view, options = {}) {
     ${petition}
     ${secondaryActions}
     ${agencyAiTools}
+    ${renderConnectedRecordsSection({
+      links: options.reviewedLinks || view.reviewed_links || null,
+      subjectRef: view.subject_ref,
+      pagePath: view.path,
+    })}
     ${citeRow}
   </main>
   ${renderNodeFooter({ extraClass: "civic-object-footer" })}

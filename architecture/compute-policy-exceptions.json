@@ -3159,7 +3159,7 @@
       },
       "evidence_digest": "02b177c24f2a1bed127fd3d6237ce4c71edb31708a6e7bcd9ef787bb445bacca",
       "expires_at": "2027-12-31",
-      "code_digest": "1f32ada4cb13705325814b1ca5aeeab9b7c1e6a9acd74f07a0ed95218cf70dd5"
+      "code_digest": "ef13a80f3353a865b5b4774d0386cc221b97a6dae982bf85802ba3e28c5cb38e"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3375,7 +3375,7 @@
       },
       "evidence_digest": "f248dd2af3f8a7581b4daae43688a231173bdfc52e0e50cefefecdaf8d405661",
       "expires_at": "2027-12-31",
-      "code_digest": "af7173ffddfdff3ab72ef15b9fcd7b9cb74070c2f97d9e5a2baf064682e3d49e"
+      "code_digest": "83354ff63da776dac1a12c9488513a2acb878467463808e8d5640da3185d7e43"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -7385,7 +7385,7 @@
       },
       "evidence_digest": "4e922539f2b7e871b1c6211527611e08fe0d6f384e325f3b55b71545260ee318",
       "expires_at": "2027-06-30",
-      "code_digest": "73526e82ec3d2582a25023dbdad37960c0b5ca73f142c71529c50898f1e1eb51"
+      "code_digest": "8509c2b1dd8f9479ad7e11173e103dafc2ac70920015f9dea1e2d9f144265cab"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -9413,6 +9413,55 @@
       "evidence_digest": "bd25af3cf696f5582c26c9c7797ed77644b2e1491c2df2e7c954a6f7a768b633",
       "expires_at": "2027-12-31",
       "code_digest": "5e731e396571290a56da4db0e32a8008847d8f54ba4b9bf3ce5de0c76a2bf4a5"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/connected_records_section.mjs",
+      "symbol": "<module>",
+      "owner": "research-surfaces",
+      "input_scale": {
+        "max_links": 2000,
+        "unit": "reviewed links already held for one record; a larger set is refused before any work"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "One record page renders the top three admitted links from a set the page already holds. The set is capped at 2,000 links and a larger set is refused before the loop. Seven renders at that ceiling had a median of 11.3 ms, under the 25 ms budget.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "test/connected_records_section.test.mjs",
+        "sampling": "One warm-up render, then seven timed renders of 2,000 verified links already held for one notice.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "984e1509ff3c461cc9f68044fd902503f765922529b0581427c385b997a2a094",
+          "revisions": {
+            "candidate": "convoy/d1-connected-records"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 66425,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            12.627958000000007,
+            11.297207999999998,
+            10.792500000000004,
+            11.347209000000007,
+            11.902958000000012,
+            11.256667000000007,
+            10.391165999999998
+          ],
+          "median": 11.297207999999998
+        }
+      },
+      "evidence_digest": "f1461e3e561d4efe456d030db8f4e1c2f84f3cfbf7504e4f057f732ee5f07b99",
+      "expires_at": "2027-12-31",
+      "code_digest": "224ece73dfa1e38568d671b2f2ffc8199ee88274ee42ebc1b385967699d9d48d"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",

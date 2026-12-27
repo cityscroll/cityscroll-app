@@ -76,6 +76,7 @@ import {
   renderNoticeHeadHtml,
   renderNoticeReferenceRowHtml,
 } from "./notice_reader_head.mjs";
+import { noticeConnectedRecordsHtml } from "./connected_records_section.mjs";
 import {
   findMandateById,
   noticeEvidenceForMandate,
@@ -1355,7 +1356,7 @@ function noticeBackFallback(row, kind) {
       ${renderNoticeEnrichmentRegion({ region: "mandate-backlinks", bodyHtml: mandateBacklinksHTML, escape: esc })}
       ${noticeLocalConstellationHTML}
       ${renderNoticeEnrichmentRegion({ region: "meeting-outcomes", bodyHtml: renderMeetingOutcomesFirstPaint(meetingOutcome, id), escape: esc })}
-      ${renderNoticeFootHtml(`<div class="actions notice-report-actions" data-notice-report-actions="1">${agencyReport}${vendorReport}${documentReport}${relatedObjectReport}</div>${edgeCiteRow}${edgeMoreTools}`)}
+      ${renderNoticeFootHtml(`${noticeConnectedRecordsHtml({ request_id: id, reviewed_links: options.reviewedLinks || null })}<div class="actions notice-report-actions" data-notice-report-actions="1">${agencyReport}${vendorReport}${documentReport}${relatedObjectReport}</div>${edgeCiteRow}${edgeMoreTools}`)}
     </article>
   </div>`;
 }
