@@ -9,6 +9,7 @@ import { renderCapabilityPageShell } from "./capability_ui_shell.mjs";
 import { recordCardData, recordCardDeadline, renderRecordCardHTML } from "./record_card.mjs";
 
 import { landProjectHref } from "./land_project_route.mjs";
+import { landListFacts } from "./land_stage_phrase.mjs";
 export const LAND_PAGE_SCHEMA = "cityscroll.land_capability_page.v1";
 export const LAND_PAGE_ROUTE = "/browse/zoning/";
 export const LAND_PAGE_CAPABILITY = LAND_PROJECTS_BROWSE_CAPABILITY_REFERENCE;
@@ -211,15 +212,7 @@ export function landRecordCard(project) {
     deadline: recordCardDeadline(project.current_milestone_date, { label: "Updated", mode: "none" }),
     title: name,
     href,
-    facts: [
-      clean(project.current_milestone, 140),
-      clean(project.public_status, 30),
-      clean(project.ulurp_non, 20),
-      String(project.mih_flag).toLowerCase() === "true" ? "MIH" : "",
-      clean(project.borough, 40),
-      project.community_district ? `CD ${clean(project.community_district, 20)}` : "",
-      clean(project.primary_applicant, 120),
-    ],
+    facts: landListFacts(project),
     primary: { label: "Open the application", href },
   });
 }

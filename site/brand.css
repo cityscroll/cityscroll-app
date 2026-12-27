@@ -511,6 +511,7 @@ a.record-card-agency{color:var(--color-action)}
 .record-card-title a{color:var(--color-text);text-decoration:none}
 .record-card-title a:hover{text-decoration:underline}
 .record-card-facts{margin:0;font:400 14px/1.5 var(--font-body);color:var(--color-text-soft);overflow-wrap:anywhere}
+.record-card-procedure{font-size:12px;font-weight:600;letter-spacing:.01em}
 .record-card-gap{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:var(--color-canvas-subtle);border:1px dashed var(--color-border-strong);color:var(--color-text-soft);font-size:12.5px}
 .record-card-facts>.record-card-gap:first-child{margin-left:0}
 .record-card-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:2px}
