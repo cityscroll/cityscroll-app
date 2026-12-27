@@ -39,6 +39,28 @@ def spa_entry(base: str = "") -> str:
     """Topic SPA document. Site root `/` is the Near You shell."""
     root = (base or BASE or "http://127.0.0.1/").rstrip("/")
     return f"{root}/index.html"
+
+
+def app_entry(base: str = "") -> str:
+    """Retained application document, published at the canonical /app/ directory."""
+    root = (base or BASE or "http://127.0.0.1/").rstrip("/")
+    return f"{root}/app/index.html"
+
+
+LEGACY_LAND_HASH = re.compile(r"^#land/[^/?#]+$")
+
+
+def opens_on_retained_app(entry: dict, base: str = "") -> bool:
+    """True when a retired `#land/<id>` demo must open on the retained application.
+
+    The root document forwards that fragment to `/projects/<id>/`, which only the
+    Pages edge renders; it sends an id it cannot serve on to `/app/#land/<id>`.
+    The local fixture server has no edge route, so a local run opens the
+    retained application directly, which is where that hop lands.
+    """
+    if is_production_base(base or BASE):
+        return False
+    return bool(LEGACY_LAND_HASH.match(str(entry.get("url") or "")))
 REQUESTED_ENTRY_IDS = {
     value
     for value in re.split(r"[\s,]+", os.environ.get("CROL_DEMO_LINK_IDS", "").strip())
@@ -708,7 +730,10 @@ class DemoLinkContract(unittest.TestCase):
         wait_ms = entry_wait_ms(entry)
         self.page_errors.clear()
         target = entry["url"].lstrip("/")
-        if target.startswith("#"):
+        on_retained_app = opens_on_retained_app(entry)
+        if on_retained_app:
+            href = f"{app_entry()}{target}"
+        elif target.startswith("#"):
             href = f"{spa_entry()}{target}"
         elif not target or target == "index.html":
             href = spa_entry()
@@ -732,7 +757,7 @@ class DemoLinkContract(unittest.TestCase):
         if expected_pathname:
             page.wait_for_function("value => location.pathname === value", arg=expected_pathname, timeout=wait_ms)
             self.assertEqual(page.evaluate("location.pathname"), expected_pathname)
-        elif DEMO_ROUTE_TARGETS.get(entry["id"], "").removeprefix("/") != entry["url"]:
+        elif not on_retained_app and DEMO_ROUTE_TARGETS.get(entry["id"], "").removeprefix("/") != entry["url"]:
             expected_route = DEMO_ROUTE_TARGETS[entry["id"]]
             parsed_expected = urlparse(expected_route)
             page.wait_for_function(
