@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-23T14:25:20.795Z",
+  "generated_at": "2026-12-27T14:03:35.874Z",
   "sources": [
     "zap-api-dispositions",
     "zap-api-milestones"
@@ -9,23 +9,23 @@
   "materialization": {
     "method": "zap_published_hearing_sweep_v2",
     "mode": "live",
-    "today": "2026-12-23",
+    "today": "2026-12-27",
     "projects_listed": 234,
     "projects_fetched": 234,
     "projects_failed": 0,
     "unavailable_project_ids": [],
-    "hearings_extracted": 403,
-    "disposition_hearings_extracted": 93,
+    "hearings_extracted": 405,
+    "disposition_hearings_extracted": 95,
     "milestone_hearings_extracted": 310,
     "disposition_upcoming_count": 3,
-    "milestone_upcoming_count": 13,
-    "incremental_milestone_count": 13,
+    "milestone_upcoming_count": 12,
+    "incremental_milestone_count": 12,
     "accepted_milestone_classes": {
-      "cpc_pre_hearing_review_session": 13
+      "cpc_pre_hearing_review_session": 12
     },
     "published_meeting_dates_evaluated": 820,
     "hearing_shaped_candidates_reviewed": 794,
-    "upcoming_count": 16,
+    "upcoming_count": 15,
     "statuses": [
       "In Public Review",
       "Noticed",
@@ -35,46 +35,6 @@
     "polite_delay_ms": 350
   },
   "hearings": [
-    {
-      "schema_version": 1,
-      "source": "zap-api-milestones",
-      "project_id": "2024M0148",
-      "project_name": "22 East 119th Street Rezoning",
-      "public_status": "In Public Review",
-      "portal_url": "https://zap.planning.nyc.gov/projects/2024M0148",
-      "borough": "Manhattan",
-      "community_district": "M11",
-      "cc_district": "9",
-      "milestone_id": "761b9289-305e-ee11-be6e-001dd804eb39",
-      "milestone_title": "Review Session - Pre-Hearing Review / Post Referral",
-      "milestone_source_title": "Review Session - Pre-Hearing Review / Post Referral",
-      "event_class": "cpc_pre_hearing_review_session",
-      "representing": "City Planning Commission",
-      "phase_id": "cpc",
-      "hearing_date": "2026-12-26",
-      "hearing_at": "2026-12-26T05:00:00.000Z",
-      "hearing_location_raw": null,
-      "venue_address": null,
-      "livestream_url": null,
-      "vote_location": null,
-      "attendance_modes": [],
-      "maps_url": null,
-      "parse_status": "published_date_only",
-      "provenance": {
-        "field": "dcp-reviewmeetingdate",
-        "source": "zap-api-milestones",
-        "value": "2026-12-26T05:00:00.000Z",
-        "title": {
-          "field": "milestonename",
-          "value": "Review Session - Pre-Hearing Review / Post Referral"
-        },
-        "classification": {
-          "method": "exact_published_title_v1",
-          "event_class": "cpc_pre_hearing_review_session"
-        },
-        "derived": []
-      }
-    },
     {
       "schema_version": 1,
       "source": "zap-api-milestones",
