@@ -11651,7 +11651,7 @@
           "unit": "ms",
           "input_digest": "bca0fd1f2f4120711febadbd4f3b379e13f243de5195c7a3c2218bf3e614448c",
           "revisions": {
-            "incumbent": "origin/main@9de891f5584a9b04f11d526adbd922e5bf771976",
+            "incumbent": "origin/main",
             "candidate": "convoy/b1-record-card"
           },
           "engine_counts": {
@@ -11697,7 +11697,7 @@
           "unit": "ms",
           "input_digest": "bca0fd1f2f4120711febadbd4f3b379e13f243de5195c7a3c2218bf3e614448c",
           "revisions": {
-            "incumbent": "origin/main@9de891f5584a9b04f11d526adbd922e5bf771976",
+            "incumbent": "origin/main",
             "candidate": "convoy/b1-record-card"
           },
           "engine_counts": {
@@ -11743,7 +11743,7 @@
           "unit": "ms",
           "input_digest": "bca0fd1f2f4120711febadbd4f3b379e13f243de5195c7a3c2218bf3e614448c",
           "revisions": {
-            "incumbent": "origin/main@9de891f5584a9b04f11d526adbd922e5bf771976",
+            "incumbent": "origin/main",
             "candidate": "convoy/b1-record-card"
           },
           "engine_counts": {
@@ -11789,7 +11789,7 @@
           "unit": "ms",
           "input_digest": "0d4b789bd5f938eeb96232c1bf7deaaa558ea46e4831e04c712322b4920c5b7e",
           "revisions": {
-            "incumbent": "origin/main@9de891f5584a9b04f11d526adbd922e5bf771976",
+            "incumbent": "origin/main",
             "candidate": "convoy/b1-record-card"
           },
           "engine_counts": {
