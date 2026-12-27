@@ -1,0 +1,407 @@
+{
+  "schema": "cityscroll.held_input_put_back_replay.v1",
+  "inputs": {
+    "recorded_acquisitions": {
+      "site/data/money_default_open.json": {
+        "path": "test/fixtures/held-input-release/money_default_open.acquired.json",
+        "sha256": "8274391b5d0dd7dfeb534161a2a6a7ad8620acbcaaaada5f175b9c66437a14e8",
+        "bytes": 33699
+      },
+      "site/data/meetings_domain_observations.json": {
+        "path": "test/fixtures/held-input-release/meetings_domain_observations.acquired.json",
+        "sha256": "36d83b68fc974fcac1122f9838c045d620a3fa5378b71e3f5428ce9e84b8c6e0",
+        "bytes": 186894
+      },
+      "site/data/rules_domain_observations.json": {
+        "path": "test/fixtures/held-input-release/rules_domain_observations.acquired.json",
+        "sha256": "819090b2e40cd5c16fe8702c8c15c0335f727b5c315a024fb3ff20eb0ba4e107",
+        "bytes": 458359
+      },
+      "site/data/staffing_default_hires.json": {
+        "path": "test/fixtures/held-input-release/staffing_default_hires.acquired.json",
+        "sha256": "2e406cdfae9313933ebb7d938204c6314e1a964e72c1c696d862d0f31ff35611",
+        "bytes": 29828
+      },
+      "site/data/community_board_people.json": {
+        "path": "test/fixtures/held-input-release/community_board_people.acquired.json",
+        "sha256": "4b19c086ebad7a21fed57ace544f504855ff5c6c875abd98d49d7b8b505adc16",
+        "bytes": 802382
+      },
+      "site/data/non_council_outcome_sources/community_board_committees.json": {
+        "path": "test/fixtures/held-input-release/community_board_committees.acquired.json",
+        "sha256": "70a1f0eec9f9003c5ea0c5a1568c880b64ceb86c7d335c5a72ca37140c388ecb",
+        "bytes": 1142
+      }
+    },
+    "committed_inputs": {
+      "site/data/money_default_open.json": {
+        "sha256": "b090a0ec9e91101ed105db98085823ae5c7daf0bb00ee9d0da164eb4d33af968",
+        "bytes": 33501
+      },
+      "site/data/meetings_domain_observations.json": {
+        "sha256": "7190b6a94b26ae03667ebba4df53c70d0bd6772732608f2b0b1779274c38ff8b",
+        "bytes": 187886
+      },
+      "site/data/rules_domain_observations.json": {
+        "sha256": "ec7ea56a5e8ce2d388fe06701cc7a43e8cacb82d2db9ecb9713af1c7b6d58af4",
+        "bytes": 466654
+      },
+      "site/data/staffing_default_hires.json": {
+        "sha256": "b61ac3649ae9cb0c19c5f88d01a88e0c40e55ab4ea5dac7f7d1a04186db7b113",
+        "bytes": 29891
+      },
+      "site/data/community_board_people.json": {
+        "sha256": "7bd8b13fc001b3c43c5e9af625dea2f6f5f471e9498eb83c28e131c6da95e022",
+        "bytes": 806181
+      },
+      "site/data/non_council_outcome_sources/community_board_committees.json": {
+        "sha256": "a78369bf0e2c637a63586ad26a4002a763bc40ffcdfad74553beb16d5f9d94ba",
+        "bytes": 1142
+      }
+    },
+    "release_pins": {
+      "ops/first-class-refresh/lookup-tail-release-pin.json": {
+        "sha256": "aea330bad5622d50f89d64f5c3f63d6323bef50dcdcc0ba8ee6ccc94f6b607d1",
+        "bytes": 26633
+      },
+      "ops/first-class-refresh/meetings-release-pin.json": {
+        "sha256": "baf81388165535b6be61286333edca6c98bdc520611c776b5fd794e5c270cf48",
+        "bytes": 20460
+      },
+      "ops/first-class-refresh/org-entity-geo-release-pin.json": {
+        "sha256": "de48a2cbc83d20444c824743ee8ed5c41a5790a61b0a5858b206523c55bb9bb4",
+        "bytes": 4138
+      }
+    },
+    "pinned_releases": {
+      "agency-constellation-lookup": "20261225T125312Z-1b4ec7e6b029",
+      "agency-entity-publication": "20261225T131950Z-d684033e3133",
+      "community-board-constellation-lookup": "20261213T151929Z-f4f02238e26f",
+      "district-activity": "20261217T010138Z-17b10a9af69c",
+      "entity-intelligence-lookup": "objects-b1e34e0183a1",
+      "entity-intelligence-shards-passport-graph": "20261213T151951Z-f43356367430",
+      "notice-context-lookup": "20261213T152028Z-4a40b1883486",
+      "people-organizations-read-model": "20261225T103057Z-20c9cd81d3bc",
+      "process-conformance-lookup": "20261219T133045Z-a7e47efad993",
+      "shared-meeting-read-model": "20261211T153346Z-3fa3b2cb177e"
+    }
+  },
+  "result": {
+    "committed_inputs": {
+      "rebuild": {
+        "steps": 58,
+        "succeeded": 58,
+        "not_succeeded": []
+      },
+      "tracked_files_rebuilt": 160,
+      "rebuilt_again": {
+        "rebuild": {
+          "steps": 58,
+          "succeeded": 58,
+          "not_succeeded": []
+        },
+        "tracked_files_differing": [
+          "docs/evidence/board-land-positions/manifest.json",
+          "docs/evidence/official-committee-co-service/capture-manifest.json",
+          "docs/evidence/vendor-footprint-coverage.json",
+          "site/agencies/administration-for-childrens-services/relationships.json",
+          "site/agencies/administrative-trials-and-hearings/relationships.json",
+          "site/agencies/aging/relationships.json",
+          "site/agencies/board-meetings/relationships.json",
+          "site/agencies/board-of-correction/relationships.json",
+          "site/agencies/board-of-education-retirement-system/relationships.json",
+          "site/agencies/board-of-elections/relationships.json",
+          "site/agencies/board-of-standards-and-appeals/relationships.json",
+          "site/agencies/borough-president-bronx/relationships.json",
+          "site/agencies/borough-president-brooklyn/relationships.json",
+          "site/agencies/borough-president-queens/relationships.json",
+          "site/agencies/buildings/relationships.json",
+          "site/agencies/business-integrity-commission/relationships.json",
+          "site/agencies/campaign-finance-board/relationships.json",
+          "site/agencies/charter-revision-commission/relationships.json",
+          "site/agencies/chief-medical-examiner/relationships.json",
+          "site/agencies/city-clerk/relationships.json",
+          "site/agencies/city-council/relationships.json",
+          "site/agencies/city-planning-commission/relationships.json",
+          "site/agencies/city-planning/relationships.json",
+          "site/agencies/city-university/relationships.json",
+          "site/agencies/citywide-administrative-services/relationships.json",
+          "site/agencies/civilian-complaint-review-board/relationships.json",
+          "site/agencies/commission-on-human-rights/relationships.json",
+          "site/agencies/commission-on-racial-equity/relationships.json",
+          "site/agencies/community-boards/relationships.json",
+          "site/agencies/comptroller/relationships.json",
+          "site/agencies/consumer-and-worker-protection/relationships.json",
+          "site/agencies/correction/relationships.json",
+          "site/agencies/criminal-justice-coordinator/relationships.json",
+          "site/agencies/cultural-affairs/relationships.json",
+          "site/agencies/department-of-social-services/relationships.json",
+          "site/agencies/design-and-construction/relationships.json",
+          "site/agencies/district-attorney-bronx-county/relationships.json",
+          "site/agencies/district-attorney-kings-county/relationships.json",
+          "site/agencies/district-attorney-new-york-county/relationships.json",
+          "site/agencies/district-attorney-queens-county/relationships.json",
+          "site/agencies/district-attorney-richmond-county/relationships.json",
+          "site/agencies/economic-development-corporation/relationships.json",
+          "site/agencies/education/relationships.json",
+          "site/agencies/emergency-management/relationships.json",
+          "site/agencies/employees-retirement-system/relationships.json",
+          "site/agencies/environmental-protection/relationships.json",
+          "site/agencies/equal-employment-practices-commission/relationships.json",
+          "site/agencies/finance/relationships.json",
+          "site/agencies/financial-information-services-agency/relationships.json",
+          "site/agencies/fire-department/relationships.json",
+          "site/agencies/health-and-mental-hygiene/relationships.json",
+          "site/agencies/homeless-services/relationships.json",
+          "site/agencies/housing-authority/relationships.json",
+          "site/agencies/housing-preservation-and-development/relationships.json",
+          "site/agencies/human-resources-administration/relationships.json",
+          "site/agencies/independent-budget-office/relationships.json",
+          "site/agencies/information-technology-and-telecommunications/relationships.json",
+          "site/agencies/investigation/relationships.json",
+          "site/agencies/landmarks-preservation-commission/relationships.json",
+          "site/agencies/law-department/relationships.json",
+          "site/agencies/long-island-rail-road/relationships.json",
+          "site/agencies/management-and-budget/relationships.json",
+          "site/agencies/mayors-office-of-contract-services/relationships.json",
+          "site/agencies/mayors-office-of-criminal-justice/relationships.json",
+          "site/agencies/mayors-office-to-end-domestic-and-gender-based-violence/relationships.json",
+          "site/agencies/metropolitan-transportation-authority/relationships.json",
+          "site/agencies/mta-construction-and-development/relationships.json",
+          "site/agencies/n-y-c-transit-authority/relationships.json",
+          "site/agencies/new-york-city-police-pension-fund/relationships.json",
+          "site/agencies/nyc-department-of-veterans-services/relationships.json",
+          "site/agencies/nyc-health-hospitals/relationships.json",
+          "site/agencies/office-of-collective-bargaining/relationships.json",
+          "site/agencies/office-of-labor-relations/relationships.json",
+          "site/agencies/office-of-racial-equity/relationships.json",
+          "site/agencies/office-of-special-narcotics-prosecutor/relationships.json",
+          "site/agencies/office-of-the-mayor/relationships.json",
+          "site/agencies/parks-and-recreation/relationships.json",
+          "site/agencies/payroll-administration/relationships.json",
+          "site/agencies/police-department/relationships.json",
+          "site/agencies/probation/relationships.json",
+          "site/agencies/public-advocate/relationships.json",
+          "site/agencies/public-design-commission/relationships.json",
+          "site/agencies/records-and-information-services/relationships.json",
+          "site/agencies/rent-guidelines-board/relationships.json",
+          "site/agencies/sanitation/relationships.json",
+          "site/agencies/small-business-services/relationships.json",
+          "site/agencies/tax-commission/relationships.json",
+          "site/agencies/taxi-and-limousine-commission/relationships.json",
+          "site/agencies/teachers-retirement-system/relationships.json",
+          "site/agencies/transportation/relationships.json",
+          "site/agencies/triborough-bridge-and-tunnel-authority/relationships.json",
+          "site/agencies/youth-and-community-development/relationships.json",
+          "site/data/agency_route_identity_report.json",
+          "site/data/agency_sources/verification_receipts/agency_entity_publication.json",
+          "site/data/exam_sources/verification_receipts/noe_fee_salary_densify_latest.json",
+          "site/data/first_class_freshness_report.json",
+          "site/data/vendor_footprint_coverage.json",
+          "test/fixtures/agency_source_identity_compatibility/snapshot.v1.json",
+          "worker/src/data/keyword_search_index_shards/agencies.json.br",
+          "worker/src/data/keyword_search_index_shards/agencies.json.gz",
+          "worker/src/data/keyword_search_index_shards/manifest.json",
+          "worker/src/data/keyword_search_index_shards/people-organizations.json.br",
+          "worker/src/data/keyword_search_index_shards/people-organizations.json.gz",
+          "worker/src/data/keyword_search_index_shards/vendors.json.br",
+          "worker/src/data/keyword_search_index_shards/vendors.json.gz",
+          "worker/src/data/vendor_footprint_coverage.json"
+        ],
+        "releases_differing": [
+          "agency-constellation-lookup",
+          "entity-intelligence-lookup",
+          "process-conformance-lookup"
+        ]
+      }
+    },
+    "held_inputs_acquired": {
+      "inputs_changed": [
+        "site/data/community_board_people.json",
+        "site/data/meetings_domain_observations.json",
+        "site/data/money_default_open.json",
+        "site/data/money_resident_snapshot.json",
+        "site/data/non_council_outcome_sources/community_board_committees.json",
+        "site/data/rules_domain_observations.json",
+        "site/data/staffing_default_hires.json"
+      ],
+      "rebuild": {
+        "steps": 58,
+        "succeeded": 58,
+        "not_succeeded": []
+      },
+      "tracked_files_differing_from_committed_rebuild": 159,
+      "releases_differing_from_committed_rebuild": [
+        "agency-constellation-lookup",
+        "community-board-constellation-lookup",
+        "district-activity",
+        "entity-intelligence-lookup",
+        "notice-context-lookup",
+        "people-organizations-read-model",
+        "process-conformance-lookup",
+        "shared-meeting-read-model"
+      ],
+      "checks": [
+        {
+          "family": "static-standards",
+          "status": "succeeded",
+          "failing_tests": []
+        },
+        {
+          "family": "site-node",
+          "status": "failed",
+          "failing_tests": [
+            "a declared python site is classified and a new undeclared site in the same file still fails",
+            "accepts external converter",
+            "accepts inline program that loads nothing",
+            "accepts module server",
+            "accepts tracked script",
+            "aliased loader",
+            "committed overhead receipt matches source bytes and records deferred production loading",
+            "computed specifier",
+            "evaluated code",
+            "inline node programs resolve their loads against an evaluated working directory",
+            "inline python",
+            "no working directory",
+            "rejects adding a linked git checkout can run hooks",
+            "rejects git run-time configuration",
+            "rejects git run-time subcommand",
+            "rejects inline program loading its run-time operand",
+            "rejects module runner loads operands",
+            "rejects run-time inline program",
+            "rejects run-time script",
+            "rejects test runner loads operands",
+            "rejects unknown program",
+            "rejects untracked script",
+            "run-time operand loaded by position",
+            "the real repository tree passes the contract stage on its current HEAD",
+            "the unresolved report lists public site facts without the private ledger",
+            "unparsable program",
+            "untracked module"
+          ]
+        },
+        {
+          "family": "worker",
+          "status": "failed",
+          "failing_tests": [
+            "test/account_page.test.mjs"
+          ]
+        }
+      ]
+    },
+    "put_back": {
+      "paths": [
+        "site/data/community_board_people.json",
+        "site/data/meetings_domain_observations.json",
+        "site/data/money_default_open.json",
+        "site/data/money_resident_snapshot.json",
+        "site/data/non_council_outcome_sources/community_board_committees.json",
+        "site/data/rules_domain_observations.json",
+        "site/data/staffing_default_hires.json"
+      ]
+    },
+    "held_inputs_put_back": {
+      "rebuild": {
+        "steps": 58,
+        "succeeded": 58,
+        "not_succeeded": []
+      },
+      "tracked_files_differing_from_committed_rebuild": 106,
+      "releases_differing_from_committed_rebuild": [
+        "agency-constellation-lookup",
+        "entity-intelligence-lookup",
+        "process-conformance-lookup"
+      ],
+      "tracked_files_differing_beyond_a_repeated_rebuild": [],
+      "releases_differing_beyond_a_repeated_rebuild": [],
+      "checks": [
+        {
+          "family": "static-standards",
+          "status": "succeeded",
+          "failing_tests": []
+        },
+        {
+          "family": "site-node",
+          "status": "failed",
+          "failing_tests": [
+            "a declared python site is classified and a new undeclared site in the same file still fails",
+            "accepts external converter",
+            "accepts inline program that loads nothing",
+            "accepts module server",
+            "accepts tracked script",
+            "aliased loader",
+            "committed overhead receipt matches source bytes and records deferred production loading",
+            "computed specifier",
+            "evaluated code",
+            "inline node programs resolve their loads against an evaluated working directory",
+            "inline python",
+            "no working directory",
+            "rejects adding a linked git checkout can run hooks",
+            "rejects git run-time configuration",
+            "rejects git run-time subcommand",
+            "rejects inline program loading its run-time operand",
+            "rejects module runner loads operands",
+            "rejects run-time inline program",
+            "rejects run-time script",
+            "rejects test runner loads operands",
+            "rejects unknown program",
+            "rejects untracked script",
+            "run-time operand loaded by position",
+            "the real repository tree passes the contract stage on its current HEAD",
+            "the unresolved report lists public site facts without the private ledger",
+            "unparsable program",
+            "untracked module"
+          ]
+        },
+        {
+          "family": "worker",
+          "status": "failed",
+          "failing_tests": [
+            "test/account_page.test.mjs"
+          ]
+        }
+      ],
+      "failing_only_with_held_inputs": [],
+      "failing_only_after_put_back": []
+    }
+  },
+  "measured": {
+    "machine": "Apple M4, 10 cores",
+    "committed_inputs": {
+      "rebuild": {
+        "status": 0,
+        "seconds": 158.6,
+        "load_average_at_start": 5.4
+      },
+      "rebuild_again": {
+        "status": 0,
+        "seconds": 170.4,
+        "load_average_at_start": 9.9
+      }
+    },
+    "held_inputs_acquired": {
+      "rebuild": {
+        "status": 0,
+        "seconds": 185.9,
+        "load_average_at_start": 7.6
+      },
+      "checks": {
+        "status": 1,
+        "seconds": 1519.2,
+        "load_average_at_start": 4.7
+      }
+    },
+    "held_inputs_put_back": {
+      "rebuild": {
+        "status": 0,
+        "seconds": 340.1,
+        "load_average_at_start": 15.4
+      },
+      "checks": {
+        "status": 1,
+        "seconds": 2473,
+        "load_average_at_start": 16
+      }
+    }
+  }
+}

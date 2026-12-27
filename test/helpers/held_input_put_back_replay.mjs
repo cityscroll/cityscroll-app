@@ -11,7 +11,9 @@
  *   1. Is the put-back complete? The rebuild has already derived other files
  *      from the acquired inputs. After the put-back and one more rebuild, the
  *      tracked files and the pinned releases must be the ones a rebuild from
- *      the committed inputs alone leaves.
+ *      the committed inputs alone leaves. Some files carry the time they were
+ *      built, so the committed inputs are rebuilt twice: a file that differs
+ *      between those two rebuilds says nothing about the put-back.
  *   2. What does the second pass cost? Each rebuild and each run of the checks
  *      is timed on the machine the replay runs on.
  *
@@ -27,7 +29,7 @@
  * The replay needs the pinned inputs restored first
  * (tools/hydrate_r2_inputs.mjs --disposable-tree, then
  * tools/build_shared_procurement_read_model.mjs) and a tree with no edits to
- * tracked files. It runs the full rebuild three times and the checks twice,
+ * tracked files. It runs the full rebuild four times and the checks twice,
  * which is hours on a laptop. Tracked files are put back to the committed
  * bytes when it ends; pinned releases and ignored pages are left as the last
  * rebuild wrote them.
@@ -196,7 +198,15 @@ export function replayPutBack({ root = ROOT, withChecks = true } = {}) {
     const controlTracked = trackedState(root);
     const controlReleases = releaseState(root);
     states.push(controlTracked);
-    measured.committed_inputs = { rebuild: control.measured };
+    // The same inputs once more. What differs between these two rebuilds is
+    // the rebuild's own clock, not anything the night acquired.
+    const again = rebuild(root, "committed-inputs-again");
+    const againTracked = trackedState(root);
+    const againReleases = releaseState(root);
+    states.push(againTracked);
+    const clockTracked = new Set(differing(againTracked, controlTracked));
+    const clockReleases = new Set(differing(againReleases, controlReleases));
+    measured.committed_inputs = { rebuild: control.measured, rebuild_again: again.measured };
 
     // The night's acquisition, from the recordings.
     for (const acquisition of ACQUISITIONS) {
@@ -233,7 +243,15 @@ export function replayPutBack({ root = ROOT, withChecks = true } = {}) {
     const afterFailing = failingWith(secondChecks?.result);
     return {
       result: {
-        committed_inputs: { rebuild: control.result, tracked_files_rebuilt: controlTracked.size },
+        committed_inputs: {
+          rebuild: control.result,
+          tracked_files_rebuilt: controlTracked.size,
+          rebuilt_again: {
+            rebuild: again.result,
+            tracked_files_differing: [...clockTracked].sort(),
+            releases_differing: [...clockReleases].sort(),
+          },
+        },
         held_inputs_acquired: {
           inputs_changed: acquired,
           rebuild: first.result,
@@ -244,8 +262,11 @@ export function replayPutBack({ root = ROOT, withChecks = true } = {}) {
         put_back: { paths: [...PUT_BACK_PATHS] },
         held_inputs_put_back: {
           rebuild: second.result,
-          tracked_files_differing_from_committed_rebuild: differing(secondTracked, controlTracked),
+          tracked_files_differing_from_committed_rebuild: differing(secondTracked, controlTracked).length,
           releases_differing_from_committed_rebuild: differing(secondReleases, controlReleases),
+          // The put-back is complete when both of these are empty.
+          tracked_files_differing_beyond_a_repeated_rebuild: differing(secondTracked, controlTracked).filter((rel) => !clockTracked.has(rel)),
+          releases_differing_beyond_a_repeated_rebuild: differing(secondReleases, controlReleases).filter((id) => !clockReleases.has(id)),
           ...(secondChecks ? {
             checks: secondChecks.result,
             failing_only_with_held_inputs: [...beforeFailing].filter((name) => !afterFailing.has(name)).sort(),
