@@ -620,6 +620,12 @@ function isRetiredR2Reference(refPath, prefixes) {
   return candidates.some((cand) => prefixes.some((prefix) => cand === prefix || cand.startsWith(`${prefix}/`)));
 }
 
+/** Offline acquisition paths this retirement left in registries without keeping the file. */
+export function isRetiredAcquisitionPath(refPath) {
+  const clean = String(refPath || "").replace(/^\.\//, "").replace(/\/+$/, "");
+  return RETIRED_ACQUISITION_PREFIXES.some((prefix) => clean === prefix || clean.startsWith(`${prefix}/`));
+}
+
 export function verifyCodeReferences(registry) {
   const errors = [];
   const retiredPrefixes = retiredR2Paths();

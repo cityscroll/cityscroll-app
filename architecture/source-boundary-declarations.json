@@ -538,6 +538,27 @@
     },
     {
       "code": "PYTHON_SUBPROCESS_TARGET_REQUIRES_OBSERVER",
+      "path": "warehouse/scripts/cpu_guard.py",
+      "site_sha256": "305c919a5b1228ebf8fd0131ed17ce2ab24ebc8bc33b6c1ed5f8a0bb968d9402",
+      "classification": "operator-supplied-module",
+      "reason": "Runs the host headroom script named by HEADROOM_BIN or a default host path outside this repository, asking for a JSON verdict."
+    },
+    {
+      "code": "PYTHON_SUBPROCESS_TARGET_REQUIRES_OBSERVER",
+      "path": "warehouse/scripts/cpu_guard.py",
+      "site_sha256": "9e64009d433bb4b9af7bdc6fa6bd119dfc171fbc4dcb373f370622778a49cac1",
+      "classification": "caller-supplied-command",
+      "reason": "Runs the argv a caller passes behind a host CPU-priority launcher; the warehouse runners and ingest pass only these tracked scripts.",
+      "targets": [
+        "warehouse/scripts/abo_awards.mjs",
+        "warehouse/scripts/attachment_tables.mjs",
+        "warehouse/scripts/attachment_text.mjs",
+        "warehouse/scripts/er_batch.mjs",
+        "warehouse/scripts/non_council_outcomes.mjs"
+      ]
+    },
+    {
+      "code": "PYTHON_SUBPROCESS_TARGET_REQUIRES_OBSERVER",
       "path": "warehouse/scripts/er_batch_run.py",
       "site_sha256": "896f790a355c4adb94c40d684332764fe35af231191bc33d353de059dd58c7c9",
       "classification": "runtime-data-operands",

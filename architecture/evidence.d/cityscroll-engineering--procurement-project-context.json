@@ -10,10 +10,6 @@
       "path": "warehouse/lib/capital_project_relations.py"
     },
     {
-      "id": "capital-project-relation-materializer",
-      "path": "warehouse/scripts/capital_project_relations_run.py"
-    },
-    {
       "id": "procurement-project-context-materialization",
       "path": "site/data/procurement_project_context.json"
     },

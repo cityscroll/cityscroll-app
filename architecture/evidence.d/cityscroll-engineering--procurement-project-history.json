@@ -10,10 +10,6 @@
       "path": "warehouse/lib/capital_project_history.py"
     },
     {
-      "id": "capital-project-history-materializer",
-      "path": "warehouse/scripts/capital_project_history_run.py"
-    },
-    {
       "id": "procurement-project-history-materialization",
       "path": "site/data/procurement_project_history.json"
     },

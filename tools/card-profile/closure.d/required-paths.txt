@@ -878,7 +878,6 @@ test/assertion_inspector.test.mjs
 test/attachment_embeddings.test.mjs
 test/attachment_live_corpus.test.mjs
 test/attachment_metadata.test.mjs
-test/attachment_metadata_workflow.test.mjs
 test/attachment_tables.test.mjs
 test/attachment_text.test.mjs
 test/authority_key_registry.test.mjs
@@ -929,7 +928,6 @@ test/changelog_queue_checks.test.mjs
 test/check_changelog_reading_level.test.mjs
 test/checkbook_apt_pin_fallback.test.mjs
 test/checkbook_contracts_collector.test.mjs
-test/checkbook_nycha_contracts.test.mjs
 test/checkbook_passport_corroboration.test.mjs
 test/checkbook_payment_population.test.mjs
 test/checkbook_spending_collector.test.mjs
@@ -1198,7 +1196,6 @@ test/homepage_cta.test.mjs
 test/hosting_budget_gate.test.mjs
 test/i18n_cache_build.test.mjs
 test/i18n_fallback_sync.test.mjs
-test/ibo_fiscal_history.test.mjs
 test/ida_notice_defects.test.mjs
 test/incremental_list.test.mjs
 test/intelligence_flywheel.test.mjs
@@ -1325,7 +1322,6 @@ test/notice_object_links.test.mjs
 test/notice_share_copy.test.mjs
 test/now_reading_level.test.mjs
 test/now_surface.test.mjs
-test/nycedc_project_documents.test.mjs
 test/nycha_awards_join.test.mjs
 test/oasys_exam_map.test.mjs
 test/offered_facet_actually_filters.test.mjs
@@ -1385,7 +1381,6 @@ test/procurement_object_contract.test.mjs
 test/procurement_official_source.test.mjs
 test/procurement_phase_spine.test.mjs
 test/procurement_planning_surface.test.mjs
-test/procurement_plans.test.mjs
 test/procurement_policy_registry.test.mjs
 test/procurement_process_events.test.mjs
 test/procurement_process_query_watch.test.mjs
@@ -1424,7 +1419,6 @@ test/reconcile_architecture.test.mjs
 test/refresh_live_derived_kv_workflows.test.mjs
 test/refresh_preset_fallback_workflow.test.mjs
 test/regulatory_agenda.test.mjs
-test/release_capture.test.mjs
 test/release_surface_reconciliation.test.mjs
 test/report_adjudication.test.mjs
 test/report_issue_ui.test.mjs
@@ -1549,13 +1543,9 @@ test/vendor_footprint.test.mjs
 test/vendor_identity_note.test.mjs
 test/vendor_phase_spine.test.mjs
 test/walk_entry.test.mjs
-test/warehouse_bulk.test.mjs
-test/warehouse_delta_export.test.mjs
 test/warehouse_entity_intelligence_index.test.mjs
 test/warehouse_er_batch.test.mjs
-test/warehouse_ocp_delta_export.test.mjs
 test/warehouse_ocp_lookup.test.mjs
-test/warehouse_scaffold.test.mjs
 test/warehouse_serve_publish_contract.test.mjs
 test/warehouse_wh05_lookups.test.mjs
 test/warehouse_zap_bbl_lookup.test.mjs
@@ -1990,15 +1980,12 @@ warehouse/lib/zap_project_source_records.mjs
 warehouse/manifests/semantic_retrieval_corpus_manifest.json
 warehouse/scripts/abo_awards.mjs
 warehouse/scripts/checkbook_contracts.mjs
-warehouse/scripts/checkbook_nycha_contracts.mjs
 warehouse/scripts/checkbook_payment_population.mjs
 warehouse/scripts/checkbook_spending.mjs
 warehouse/scripts/dcas_vehicle_auctions.mjs
 warehouse/scripts/er_batch.mjs
 warehouse/scripts/ingest.py
 warehouse/scripts/non_council_outcomes.mjs
-warehouse/scripts/refresh_e_designations.mjs
-warehouse/scripts/refresh_housing_project_activity.mjs
 worker/alerts.config.json
 worker/e2e/nl.mjs
 worker/e2e/routes.mjs

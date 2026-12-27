@@ -7,7 +7,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
-import { loadSourceContracts } from "./source_contracts.mjs";
+import { isRetiredAcquisitionPath, loadSourceContracts } from "./source_contracts.mjs";
 
 export const EVIDENCE_SCHEMA = "nyc-source-evidence.v1";
 export const EVIDENCE_SCHEMA_V0 = "nyc-source-evidence.v0";
@@ -85,7 +85,7 @@ function consumerProblems(row) {
     if (consumer.activates_publication && row.entry_status === "gated") {
       problems.push(`${label}: a gated publication cannot activate a consumer`);
     }
-    if (consumer.path && !existsSync(new URL(`../${consumer.path}`, import.meta.url))) {
+    if (consumer.path && !existsSync(new URL(`../${consumer.path}`, import.meta.url)) && !isRetiredAcquisitionPath(consumer.path)) {
       problems.push(`${label}: consumer path missing ${consumer.path}`);
     }
   }
