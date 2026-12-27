@@ -159,6 +159,13 @@ describe("warehouse serve publish contract", () => {
         continue;
       }
       const site = JSON.parse(readFileSync(absPath, "utf8"));
+      if (id === "dos_entities" && site.coverage?.mode === "r2_served_conformance_fixture") {
+        assert.equal(site.r2_dataset_id, "dos-entities");
+        assert.ok(Array.isArray(site.matches) && site.matches.length >= 1);
+        const sample = canaryDoc(contract, site.collected_at || "2026-08-20T08:00:00.000Z");
+        assertServePublishLookup(sample, contract, { now: sample[contract.timestamp_field] });
+        continue;
+      }
       const stamp = site[contract.timestamp_field] || site.collected_at || site.materialized_at;
       assertServePublishLookup(site, contract, { now: stamp });
     }

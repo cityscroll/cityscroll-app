@@ -26,7 +26,6 @@ import { vendorFootprintScopeHref } from "./vendor_footprint.mjs";
 import { renderCiteOrReproduce } from "./cite_or_reproduce.mjs";
 import { vendorStem, vendorStemMatchKey } from "./vendor_stem.mjs";
 import { lookupRelationship, sharedAddressHref } from "./nys_vendor_relationship.mjs";
-import defaultDosVendorLookup from "./data/dos_entities_vendor_lookup.json" with { type: "json" };
 import { formatHumanDate, humanDateText } from "./human_date.mjs";
 
 export const VENDOR_DOCUMENT_SCHEMA = "cityscroll.vendor_document.v1";
@@ -132,7 +131,7 @@ function sortRows(rows) {
  * Strict link-not-merge policy: only `one_match` with exactly one record
  * renders; `several_matches` and `candidates_only` remain unlinked (null).
  */
-export function resolveVendorCorporateEntity(stem, dosLookup = defaultDosVendorLookup) {
+export function resolveVendorCorporateEntity(stem, dosLookup = null) {
   const matchKey = vendorStemMatchKey(clean(stem, 320));
   if (!matchKey || !Array.isArray(dosLookup?.matches)) return null;
   const entry = dosLookup.matches.find((candidate) => (
@@ -227,7 +226,7 @@ export function buildVendorDocumentView(slug, browse, options = {}) {
   if (stem.length < 3) return null;
   const corporateEntity = resolveVendorCorporateEntity(
     stem,
-    options.dosLookup === undefined ? defaultDosVendorLookup : options.dosLookup,
+    options.dosLookup ?? null,
   );
   const base = {
     schema: VENDOR_DOCUMENT_SCHEMA,

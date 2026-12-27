@@ -2302,8 +2302,14 @@ async function handleVendor(request, env, id) {
       headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=60" },
     });
   }
-  const browse = await readVendorContracts(env, stem);
-  return vendorPageResponse(request, buildVendorDocumentView(stem, browse), env);
+  const snapshotRequest = request.method === "HEAD" ? new Request(request, { method: "GET" }) : request;
+  const [browse, dosLookup] = await Promise.all([
+    readVendorContracts(env, stem),
+    staticAsset(env, snapshotRequest, "/data/dos_entities_vendor_lookup.json")
+      .then((res) => (res?.ok ? res.json() : null))
+      .catch(() => null),
+  ]);
+  return vendorPageResponse(request, buildVendorDocumentView(stem, browse, { dosLookup }), env);
 }
 
 async function handleEntity(request, env, entity) {

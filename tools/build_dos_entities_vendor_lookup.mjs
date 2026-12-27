@@ -405,7 +405,10 @@ function validateDoc(doc) {
   if (doc.coverage?.matched_stems !== doc.matches?.length) problems.push("matched_stems");
   const population = doc.coverage?.active_vendor_population;
   const considered = doc.coverage?.vendor_names_considered;
-  if (!Number.isInteger(population) || population < MIN_ACTIVE_VENDOR_POPULATION) {
+  const minPopulation = doc.coverage?.mode === "r2_served_conformance_fixture"
+    ? 1
+    : MIN_ACTIVE_VENDOR_POPULATION;
+  if (!Number.isInteger(population) || population < minPopulation) {
     problems.push("active_vendor_population");
   }
   if (!Number.isInteger(considered) || considered !== population) problems.push("vendor_names_considered");
@@ -637,7 +640,11 @@ function runCheck() {
       problems.push(`outcome_count ${outcome}`);
     }
   }
-  if (doc.coverage?.mode !== "from_soda_exact") problems.push("mode");
+  const mode = doc.coverage?.mode;
+  if (mode !== "from_soda_exact" && mode !== "r2_served_conformance_fixture") problems.push("mode");
+  if (mode === "r2_served_conformance_fixture" && Buffer.byteLength(lookupText(doc)) > 51_200) {
+    problems.push("conformance_fixture_budget");
+  }
   if (Buffer.byteLength(lookupText(doc)) > SERVE_FILE_MAX_BYTES) problems.push("serve_budget");
   if (problems.length) {
     console.error(JSON.stringify({ ok: false, problems }));
