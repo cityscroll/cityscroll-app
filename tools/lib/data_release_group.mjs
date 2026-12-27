@@ -188,6 +188,31 @@ async function putIfAbsentOrSame(store, key, bytes, what) {
   return true;
 }
 
+/**
+ * Write a group descriptor once. The group id says what the group is made of,
+ * and the descriptor also names the run that first staged it. A later run that
+ * restages the same group (a catch-up run restoring a finished build) differs
+ * only in that run id, so the published descriptor stands and is returned.
+ * Any other difference is refused, and a published descriptor is never rewritten.
+ */
+async function putGroupDescriptor(store, key, descriptor) {
+  const existing = await store.getBytes(key);
+  if (existing) {
+    let runId;
+    try {
+      runId = JSON.parse(existing.toString("utf8"))?.producer?.run_id;
+    } catch {
+      // Unreadable bytes are compared as they are, and refused below.
+    }
+    if (runId === null || typeof runId === "string") {
+      descriptor = { ...descriptor, producer: { ...descriptor.producer, run_id: runId } };
+    }
+  }
+  const bytes = jsonBytes(descriptor);
+  const wrote = await putIfAbsentOrSame(store, key, bytes, "group descriptor");
+  return { descriptor, bytes, wrote };
+}
+
 /** Extra reads of an object whose bytes came back wrong, before it counts as a problem. */
 export const VERIFY_REREADS_ON_MISMATCH = 2;
 
@@ -367,7 +392,7 @@ export async function stageReleaseGroup({
   memberRecords.sort((a, b) => a.dataset_id.localeCompare(b.dataset_id));
   const derivationHash = groupDerivationHash({ groupName, schemaMajor: definition.schema_major, producerCommit, members: memberRecords });
   const groupId = groupIdFor({ derivationHash, members: memberRecords });
-  const descriptor = validateGroupDescriptor({
+  const candidate = validateGroupDescriptor({
     schema: GROUP_SCHEMA,
     group_name: groupName,
     group_id: groupId,
@@ -376,9 +401,8 @@ export async function stageReleaseGroup({
     members: memberRecords,
     derivation_hash: derivationHash,
   }, { groupName });
-  const descriptorBytes = jsonBytes(descriptor);
   const descriptorKey = groupKeyFor(groupName, groupId);
-  const wrote = await putIfAbsentOrSame(store, descriptorKey, descriptorBytes, "group descriptor");
+  const { descriptor, bytes: descriptorBytes, wrote } = await putGroupDescriptor(store, descriptorKey, candidate);
   const readback = await store.getBytes(descriptorKey);
   if (!readback || sha256Hex(readback) !== sha256Hex(descriptorBytes)) {
     throw await failure(store, groupName, "hash_mismatch", "group descriptor failed readback", { ...base, group_id: groupId });
@@ -397,6 +421,7 @@ export async function stageReleaseGroup({
     derivation_hash: derivationHash,
     schema_major: definition.schema_major,
     producer: descriptor.producer,
+    run_id: runId,
     members: memberRecords,
     object_verification: { mode: verification.mode, objects: verification.objects, bytes: verification.bytes, problems: 0 },
     at: stagedAt.toISOString(),
@@ -768,9 +793,8 @@ export async function stageGroupMemberAdvance({
     members: memberRecords,
     derivation_hash: derivationHash,
   }, { groupName: owner.name });
-  const nextBytes = jsonBytes(next);
   const descriptorKey = groupKeyFor(owner.name, groupId);
-  await putIfAbsentOrSame(store, descriptorKey, nextBytes, "group descriptor");
+  await putGroupDescriptor(store, descriptorKey, next);
   return {
     changed: true,
     group_name: owner.name,

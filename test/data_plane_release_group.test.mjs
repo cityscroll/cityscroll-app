@@ -227,6 +227,54 @@ test("restaging identical inputs is idempotent and keeps the same group id", asy
   } finally { s.done(); }
 });
 
+test("a later run that restages the same group keeps the published descriptor", async () => {
+  const s = scratch();
+  try {
+    const store = createLocalObjectStore(path.join(s.dir, "store"));
+    const locks = path.join(s.dir, "locks");
+    const root = path.join(s.dir, "run");
+    writeRun(root, { tag: "A" });
+    const first = await stage(store, root, { runId: "run-one" });
+    await promote(store, first.group_id, locks);
+    const published = await store.getBytes(first.descriptor_key);
+
+    // A catch-up run restores the finished build of the run before it, on the same commit.
+    const again = await stage(store, root, { runId: "run-two", now: () => new Date(NOW.getTime() + 60_000) });
+    assert.equal(again.group_id, first.group_id);
+    assert.equal(again.already_staged, true);
+    assert.equal(again.descriptor_sha256, first.descriptor_sha256);
+    assert.equal(again.producer.run_id, "run-one", "the descriptor names the run that first staged the group");
+    assert.equal(again.run_id, "run-two", "the receipt names the run that asked");
+    assert.deepEqual(await store.getBytes(first.descriptor_key), published);
+    assert.equal((await promote(store, again.group_id, locks)).status, "already_active");
+  } finally { s.done(); }
+});
+
+test("a published descriptor that differs in anything but its run id is never overwritten or accepted", async () => {
+  const s = scratch();
+  try {
+    const store = createLocalObjectStore(path.join(s.dir, "store"));
+    const root = path.join(s.dir, "run");
+    writeRun(root, { tag: "A" });
+    const first = await stage(store, root, { runId: "run-one" });
+    const published = await store.getJson(first.descriptor_key);
+    const altered = [
+      ["member field outside the id", { ...published, members: published.members.map((m, i) => (i ? m : { ...m, file_count: m.file_count + 1 })) }],
+      ["extra field", { ...published, note: "x" }],
+      ["extra producer field", { ...published, producer: { ...published.producer, host: "x" } }],
+      ["run id that is not text", { ...published, producer: { ...published.producer, run_id: { id: "run-one" } } }],
+      ["no producer", { ...published, producer: null }],
+    ].map(([label, value]) => [label, Buffer.from(`${JSON.stringify(value, null, 2)}\n`)]);
+    altered.push(["unreadable", Buffer.from("not json")], ["json null", Buffer.from("null\n")]);
+    for (const [label, bytes] of altered) {
+      await store.put(first.descriptor_key, bytes);
+      await assert.rejects(() => stage(store, root, { runId: "run-two" }),
+        (error) => error instanceof GroupReleaseError && error.code === "hash_mismatch" && /already exists with different bytes/.test(error.message), label);
+      assert.deepEqual(await store.getBytes(first.descriptor_key), bytes, `${label}: left as it was`);
+    }
+  } finally { s.done(); }
+});
+
 test("a partial upload leaves no descriptor and no pointer I/O, and a retry completes", async () => {
   const s = scratch();
   try {
@@ -620,6 +668,15 @@ test("an acquired group member advances inside the group and cannot move backwar
     });
     assert.equal(advanced.changed, true);
     assert.equal(advanced.group_name, "procurement");
+    // Another run repeating the advance before it is promoted finds the same group.
+    const repeated = await stageGroupMemberAdvance({
+      store, rootDir: root, channel: CHANNEL, datasetId: "money-award-links",
+      paths: ["site/data/money_award_links.json"],
+      observedAt: "2026-11-30T21:00:00.000Z",
+      producerCommit: APP_COMMIT,
+      runId: "run-two",
+    });
+    assert.equal(repeated.group_id, advanced.group_id);
     const promoted = await promote(store, advanced.group_id, path.join(s.dir, "locks-2"), {
       now: () => new Date("2026-11-30T21:00:00.000Z"),
     });
