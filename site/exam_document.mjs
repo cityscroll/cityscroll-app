@@ -15,6 +15,7 @@ import { bindCompactMonthCalendar } from "./compact_calendar.mjs";
 import { constellationLink, filterChip, installFilterChipNavigation, officialSourceLink, staticFact } from "./affordance_grammar.mjs";
 import { titleCodeFamilyView } from "./title_code_family.mjs";
 import { formatHumanDate, formatHumanDateRange } from "./human_date.mjs";
+import { renderCiteOrReproduce } from "./cite_or_reproduce.mjs";
 
 export const ELIGIBLE_LIST_GUIDE_HREF = "/guide/understand/flags-and-historical-patterns/#eligible-list-timing";
 
@@ -292,16 +293,29 @@ export function renderExamDocument(exam, options = {}) {
     ["Starting salary", feeSalary.salary_min != null ? `${money(feeSalary.salary_min)}${feeSalary.salary_max != null ? `–${money(feeSalary.salary_max)}` : ""}` : ""],
     ["Eligibility", exam.eligibility === "promotion" ? "Promotion" : "Open competitive"],
   ].filter(([, value]) => value !== "" && value != null);
-  const script = options.includeScript === false ? "" : `<script type="module" src="/guide_navigation.mjs"></script><script defer src="/export_workflows.js"></script><script type="module" src="/exam_document.mjs"></script>`;
+  const script = options.includeScript === false ? "" : `<script type="module" src="/guide_navigation.mjs"></script><script defer src="/export_workflows.js"></script><script type="module" src="/exam_document.mjs"></script><script type="module" src="/cite_or_reproduce_client.mjs"></script>`;
   const actions = renderNodeActions([
     { kind: "source", label: "Apply through the official site", href: applicationURL, primary: true, className: "exam-action", attrs: { "data-exam-action": "apply" } },
     { kind: "source", label: "Read the official exam notice", href: noticeURL, className: "exam-action", attrs: { "data-exam-action": "source" } },
     { kind: "link", label: "Watch this exam", href: watchURL, className: "exam-action", attrs: { "data-exam-watch": id } },
-    { kind: "button", label: "Copy link", className: "exam-action", attrs: { "data-exam-copy": true } },
-    { kind: "button", label: "Print / save PDF", className: "exam-action", attrs: { "data-exam-print": true } },
-    { kind: "button", label: "Download JSON", className: "exam-action", attrs: { "data-exam-export": "json" } },
-    { kind: "button", label: "Download XLSX", className: "exam-action", attrs: { "data-exam-export": "xlsx" } },
   ], { ariaLabel: "Exam actions", exportClass: "exam_actions", extraClass: "exam-actions" });
+  const quiet = "exam-action cite-reproduce-secondary-control";
+  const secondaryActions = renderNodeActions([
+    { kind: "button", label: "Copy link", className: quiet, attrs: { "data-exam-copy": true } },
+    { kind: "button", label: "Print / save PDF", className: quiet, attrs: { "data-exam-print": true } },
+    { kind: "button", label: "Download JSON", className: quiet, attrs: { "data-exam-export": "json" } },
+    { kind: "button", label: "Download XLSX", className: quiet, attrs: { "data-exam-export": "xlsx" } },
+  ], { ariaLabel: "Copy, print and download", exportClass: "exam_actions", extraClass: "exam-actions cite-reproduce-secondary-actions" });
+  const citeRow = renderCiteOrReproduce({
+    name: title,
+    source: { name: "NYC Department of Citywide Administrative Services (DCAS), notice of examination", href: noticeURL },
+    release: "",
+    recordDate: null,
+    retrievedDate: options.retrievedDate || null,
+    url: canonical,
+    secondaryHtml: secondaryActions,
+    escape: esc,
+  });
   const noticeDetails = [
     exam.test_method || exam.exam_format ? `<p><strong>Test format:</strong> ${esc(exam.test_method || exam.exam_format)}</p>` : "",
     exam.qualifications ? `<p><strong>Qualifications:</strong> ${esc(exam.qualifications)}</p>` : "",
@@ -360,6 +374,7 @@ export function renderExamDocument(exam, options = {}) {
     extraClass: "exam-section",
     body: outcomeHTML(outcome),
   })}
+  ${citeRow}
 </main>${renderNodeFooter({ text: "CityScroll is an unofficial interface to public data.", extraClass: "exam-footer" })}${payloadScript(exam)}${script}</body></html>`);
 }
 

@@ -543,6 +543,7 @@ export function renderNoticeClientActionRegions(notice, link, {
   pinBtn,
   cleanText,
   fdate,
+  renderCiteRow = null,
   translate = globalThis.window?.t,
 } = {}) {
   const t = typeof translate === "function" ? translate : ((key) => key);
@@ -561,16 +562,20 @@ export function renderNoticeClientActionRegions(notice, link, {
     : "";
   if (typeof qrButtonHTML !== "function") throw new TypeError("qrButtonHTML is required");
   const emailHref = `mailto:?subject=${encodeURIComponent(`City Record notice: ${title}`)}&body=${encodeURIComponent(`${link}\n\nVia CityScroll — NYC’s public record, linked.`)}`;
-  return renderEligibleRecordTools({
+  // Copy link, Print and the spreadsheet download ride in the Cite or reproduce
+  // row as quiet controls; More tools keeps the rest.
+  const secondaryHtml = `<button class="act mini cite-reproduce-secondary-control" type="button" id="ncopy">${esc(t("copy_link"))}</button><button class="act mini cite-reproduce-secondary-control export-control" type="button" id="nprint">${esc(t("print_save_pdf"))}</button><button class="act mini cite-reproduce-secondary-control export-control" type="button" id="nxlsx">${esc(t("export_xlsx"))}</button>`;
+  const citeRow = (typeof renderCiteRow === "function" ? renderCiteRow({ secondaryHtml, translate: t }) : "")
+    || `<div class="actions cite-reproduce-secondary">${secondaryHtml}</div>`;
+  return `${citeRow}${renderEligibleRecordTools({
     surface: "notice",
     evidencePath: agencyEvidencePath(identity),
     comparativeAgency: notice?.agency_name || null,
     handlers: { share: true, collection: true, export: true, print: true },
-    primaryHtml: `<button class="act primary" type="button" id="ncopy">${esc(t("copy_link"))}</button>`,
-    moreToolsHtml: `${qrButtonHTML("nqr","act")}<a class="act" href="${esc(emailHref)}">${esc(t("notice_email_btn"))}</a><button class="act export-control" type="button" id="nxlsx">${esc(t("export_xlsx"))}</button><button class="act export-control" type="button" id="nprint">${esc(t("print_save_pdf"))}</button>${pin}`,
+    moreToolsHtml: `${qrButtonHTML("nqr","act")}<a class="act" href="${esc(emailHref)}">${esc(t("notice_email_btn"))}</a>${pin}`,
     moreToolsId: "notice-more-tools",
     translate: t,
-  });
+  })}`;
 }
 
 export function researchFamilyIds() {

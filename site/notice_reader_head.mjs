@@ -15,6 +15,7 @@
  */
 
 import { alertScopeFromNotice, alertsHref } from "./alerts_context_carry.mjs";
+import { renderCiteOrReproduce } from "./cite_or_reproduce.mjs";
 import { officialSourceLink } from "./affordance_grammar.mjs";
 import { formatBridgeHref, resolveProcurementBridge } from "./external_bridge.mjs";
 import { formatNoticeMoment } from "./notice_reader_presentation.mjs";
@@ -171,6 +172,42 @@ export function renderNoticeReferenceRowHtml({ row, id, reference = null, transl
 export function renderNoticeFootHtml(bodyHtml = "") {
   const body = String(bodyHtml || "").trim();
   return `<footer class="notice-foot" ${NOTICE_FOOT_ATTR}="1">${body}</footer>`;
+}
+
+/** The City Record open-data release every notice row is read from. */
+export const NOTICE_DATA_RELEASE = "NYC Open Data, City Record Online (dg92-zbpx)";
+
+/**
+ * The "Cite or reproduce" row for a notice. Both render paths call this, so
+ * the citation and the controls match after scripts load. The record date is
+ * the City Record publication date; the retrieval date is when the notice
+ * mirror took the row from the source, and is left out when it is not known.
+ * Notices have no as-of read and no query receipt, so only Copy citation and
+ * the secondary controls appear.
+ */
+export function renderNoticeCiteRow({
+  row,
+  id,
+  title = "",
+  sourceHref = "",
+  retrievedAt = null,
+  secondaryHtml = "",
+  translate,
+  escape = defaultEscape,
+} = {}) {
+  if (!row || !clean(id)) return "";
+  return renderCiteOrReproduce({
+    name: title || noticeHeading(row, id).title,
+    source: { name: "The City Record", href: sourceHref || null },
+    release: NOTICE_DATA_RELEASE,
+    recordDate: row.start_date || null,
+    retrievedDate: retrievedAt || row.retrieved_at || null,
+    url: `/notices/${encodeURIComponent(id)}`,
+    secondaryHtml,
+    headingId: "notice-cite-heading",
+    translate,
+    escape,
+  });
 }
 
 /**

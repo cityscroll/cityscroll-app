@@ -157,6 +157,8 @@
     "site/carto_basemap.mjs",
     "site/ccrb_board_calendar.mjs",
     "site/checkbook_passport_corroboration.mjs",
+    "site/cite_or_reproduce_client.mjs",
+    "site/cite_or_reproduce.mjs",
     "site/city_record_coverage_view.mjs",
     "site/city_record_id.mjs",
     "site/city_record_meeting.mjs",

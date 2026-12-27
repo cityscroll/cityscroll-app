@@ -92,7 +92,8 @@ test("Pages edge serves /projects/<id>/ server-side and returns 404 for unknown 
   assert.match(html, /data-civic-object-kind="project"/);
   assert.match(html, new RegExp(`data-project-id="${projectId}"`));
   assert.ok(Buffer.byteLength(html) < 35_000, "canonical project document stays compact (<35 KB)");
-  assert.doesNotMatch(html, /<script\b/);
+  // The only script is the Cite or reproduce copy button.
+  assert.doesNotMatch(html, /<script\b(?![^>]*src="\/cite_or_reproduce_client\.mjs")/);
 
   const missing = await edgeWorker.fetch(new Request("https://cityscroll.org/projects/9999Z9999/"), env);
   assert.equal(missing.status, 404);

@@ -28,6 +28,7 @@ import { asOfFilterCanNarrow, buildLedgerSummary, projectAgencyConstellationAsOf
 import { ENTITY_PIVOT_SCHEMA, renderEdgeSummaryRail } from "./edge_summary.mjs";
 import { readerLabel } from "./reader_surface_labels.mjs";
 import { humanDateText } from "./human_date.mjs";
+import { citeAsOfHref, renderCiteOrReproduce } from "./cite_or_reproduce.mjs";
 
 export const CIVIC_OBJECT_EXPORT_REGISTRY = Object.freeze({
   "monitor-pack": Object.freeze({ classes: Object.freeze(["object_identity", "object_actions", "object_members", "object_provenance"]) }),
@@ -191,6 +192,16 @@ function actionMarkup(view, watchHref) {
       ], { ariaLabel: "Document actions", exportClass: "object_actions", extraClass: "civic-object-action-tools" })}
     </section>`;
   }
+  if (view.kind === "parcel") {
+    // Copy link, Print and the downloads ride in the foot "Cite or reproduce" row.
+    return renderNodeActions([
+      { kind: "link", label: `Watch this ${noun}`, href: watchHref, primary: true, className: "civic-object-action" },
+    ], {
+      ariaLabel: "Document actions",
+      exportClass: "object_actions",
+      extraClass: "civic-object-actions",
+    });
+  }
   return renderNodeActions([
     { kind: "link", label: `Watch this ${noun}`, href: watchHref, primary: true, className: "civic-object-action" },
     { kind: "button", label: "Copy link", attrs: { "data-object-copy": true }, className: "civic-object-action" },
@@ -201,6 +212,54 @@ function actionMarkup(view, watchHref) {
     ariaLabel: "Document actions",
     exportClass: "object_actions",
     extraClass: "civic-object-actions",
+  });
+}
+
+function parcelSecondaryActionsMarkup() {
+  const quiet = "civic-object-action cite-reproduce-secondary-control";
+  return renderNodeActions([
+    { kind: "button", label: "Copy link", attrs: { "data-object-copy": true }, className: quiet },
+    { kind: "button", label: "Print / save PDF", attrs: { "data-object-print": true }, className: quiet },
+    { kind: "button", label: "Download JSON", attrs: { "data-object-export": "json" }, className: quiet },
+    { kind: "button", label: "Download XLSX", attrs: { "data-object-export": "xlsx" }, className: quiet },
+  ], { ariaLabel: "Copy, print and download", exportClass: "object_actions", extraClass: "civic-object-action-tools cite-reproduce-secondary-actions" });
+}
+
+/** Publishers the parcel's own sections name, in section order, without repeats. */
+function parcelCitationSource(view) {
+  const names = [];
+  for (const [, section] of orderedParcelSections(view.sections || {})) {
+    for (const item of section?.items || []) {
+      const name = clean(item?.source);
+      if (name && !names.includes(name)) names.push(name);
+    }
+    for (const entry of Array.isArray(section?.provenance) ? section.provenance : []) {
+      const name = clean(entry?.name);
+      if (name && entry?.status !== "not_joined" && !names.includes(name)) names.push(name);
+    }
+  }
+  return names.length ? { name: names.slice(0, 6).join("; "), href: null } : null;
+}
+
+/** Latest section vintage the parcel view carries; the data it was read from. */
+function parcelRetrievedDate(view) {
+  const days = Object.values(view.sections || {})
+    .map((section) => clean(section?.coverage?.vintage).slice(0, 10))
+    .filter((day) => /^\d{4}-\d{2}-\d{2}$/.test(day));
+  return days.length ? days.sort().at(-1) : null;
+}
+
+function parcelCiteRow(view, title, canonical, canNarrow) {
+  return renderCiteOrReproduce({
+    name: title,
+    source: parcelCitationSource(view),
+    release: "",
+    recordDate: null,
+    retrievedDate: parcelRetrievedDate(view),
+    url: canonical,
+    asOfHrefValue: citeAsOfHref({ path: view.path, canNarrow }),
+    secondaryHtml: parcelSecondaryActionsMarkup(),
+    escape: esc,
   });
 }
 
@@ -543,8 +602,10 @@ export function renderComposedObjectDocument(view, options = {}) {
   const payload = JSON.stringify(payloadView).replace(/<\/script/gi, "<\\/script");
   // Property is not a primary nav route; highlight Browse for parcel documents.
   const mastHighlight = isParcel ? "browse" : "following";
-  const ledgerRuntime = isParcel ? '<script type="module" src="/civic_time_ledger_runtime.mjs"></script>' : "";
-  return gateNodePageRender(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · CityScroll</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${esc(canonical)}"><meta property="og:url" content="${esc(canonical)}">${renderCivicDocumentAssets(options.assetPrefix || "/")}</head><body><a class="skip" href="#main">Skip to content</a>${renderCivicDocumentMast({ current: mastHighlight, surfaceClass: "civic-object-mast" })}<main id="main" class="node-document civic-object-document" data-civic-object-kind="${esc(view.kind)}" data-subject-ref="${esc(view.subject_ref)}" data-node-document="1">${back}<header class="node-hero civic-object-hero" data-export-class="object_identity"><p class="node-kicker civic-object-kicker">${esc(kicker)}</p><h1>${esc(title)}</h1><p class="node-lede">${esc(lede)}</p>${pivot}</header>${edgeRail}${actionMarkup(view, watchHref)}${ledger}${members}</main>${renderNodeFooter({ extraClass: "civic-object-footer" })}<script id="civic-object-payload" type="application/json">${payload}</script><script defer src="/export_workflows.js"></script><script type="module" src="/composed_object_documents.mjs"></script>${ledgerRuntime}</body></html>`);
+  const ledgerRuntime = isParcel ? '<script type="module" src="/civic_time_ledger_runtime.mjs"></script><script type="module" src="/cite_or_reproduce_client.mjs"></script>' : "";
+  // The as-of panel renders exactly when the ledger view replaced the payload.
+  const citeRow = isParcel ? parcelCiteRow(view, title, canonical, payloadView !== view) : "";
+  return gateNodePageRender(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · CityScroll</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${esc(canonical)}"><meta property="og:url" content="${esc(canonical)}">${renderCivicDocumentAssets(options.assetPrefix || "/")}</head><body><a class="skip" href="#main">Skip to content</a>${renderCivicDocumentMast({ current: mastHighlight, surfaceClass: "civic-object-mast" })}<main id="main" class="node-document civic-object-document" data-civic-object-kind="${esc(view.kind)}" data-subject-ref="${esc(view.subject_ref)}" data-node-document="1">${back}<header class="node-hero civic-object-hero" data-export-class="object_identity"><p class="node-kicker civic-object-kicker">${esc(kicker)}</p><h1>${esc(title)}</h1><p class="node-lede">${esc(lede)}</p>${pivot}</header>${edgeRail}${actionMarkup(view, watchHref)}${ledger}${members}${citeRow}</main>${renderNodeFooter({ extraClass: "civic-object-footer" })}<script id="civic-object-payload" type="application/json">${payload}</script><script defer src="/export_workflows.js"></script><script type="module" src="/composed_object_documents.mjs"></script>${ledgerRuntime}</body></html>`);
 }
 
 function exportRows(payload) {

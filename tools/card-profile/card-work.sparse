@@ -314,6 +314,8 @@
 /site/ccrb_board_calendar.mjs
 /site/changelog-data.json
 /site/checkbook_passport_corroboration.mjs
+/site/cite_or_reproduce.mjs
+/site/cite_or_reproduce_client.mjs
 /site/city_record_coverage_view.mjs
 /site/city_record_id.mjs
 /site/city_record_meeting.mjs

@@ -18,6 +18,7 @@ import { renderCapabilityPageShell } from "./capability_ui_shell.mjs";
 import {
   VENDOR_DOCUMENT_SCHEMA,
   renderVendorContracts,
+  renderVendorCiteOrReproduce,
   renderVendorCorporateEntity,
   renderVendorEvidence,
   renderVendorHero,
@@ -463,7 +464,7 @@ export function renderVendorCapabilityPage(view, options = {}) {
     ? `${vendorSubtitle(view)} published under the vendor name ${view.name}.`
     : `Contracts and awards published under the vendor name ${view.name}.`;
   const body = view.state === "available"
-    ? `${renderVendorKpis(view)}${renderVendorCorporateEntity(view)}${renderVendorEvidence(view)}${renderVendorContracts(view)}${renderVendorProvenance(view)}`
+    ? `${renderVendorKpis(view)}${renderVendorCorporateEntity(view)}${renderVendorEvidence(view)}${renderVendorContracts(view)}${renderVendorProvenance(view)}${renderVendorCiteOrReproduce(view)}`
     : `${renderVendorEvidence(view)}${renderVendorStateBody(view)}`;
   return renderCapabilityPageShell({
     route: view.canonical_href,
@@ -476,6 +477,7 @@ export function renderVendorCapabilityPage(view, options = {}) {
     fallbackBackHref: "/vendors/",
     fallbackBackLabel: "All vendors",
     externalReturn: externalReturnSpec(currentHref, options),
+    extraHeadHtml: view.state === "available" ? '\n  <script type="module" src="/cite_or_reproduce_client.mjs"></script>' : "",
     bodyHtml: `<div class="vendor-document" data-civic-object-kind="vendor" data-vendor-stem="${esc(view.stem)}" data-vendor-state="${esc(view.state)}">${renderVendorHero(view)}${body}</div>`,
     xmlHref: `${view.canonical_href}?format=xml`,
   });

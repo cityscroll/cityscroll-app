@@ -28,7 +28,8 @@ const LEAKS = [
   ["half-cent amount", /\$\d[\d,]*\.\d(?!\d)/],
   ["workers.dev", /workers\.dev/],
   ["Socrata", /data\.cityofnewyork\.us/],
-  ["script", /<script/i],
+  // The only script the vendor page loads is the Cite or reproduce copy button.
+  ["script", /<script(?![^>]*src="\/cite_or_reproduce_client\.mjs")/i],
 ];
 
 function assertNoLeaks(html) {

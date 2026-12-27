@@ -54,6 +54,7 @@ import {
   renderAgencyPetitionDrawer,
 } from "./agency_dossier_map.mjs";
 import { humanDateText } from "./human_date.mjs";
+import { citeAsOfHref, renderCiteOrReproduce } from "./cite_or_reproduce.mjs";
 
 const clean = (value, max = 500) => String(value ?? "")
   .replace(/[\u0000-\u001f\u007f]/g, " ")
@@ -200,6 +201,18 @@ export function agencyConstellationSharePath(viewPath, { claim = null, asOf = nu
   return `${base}${base.includes("?") ? "&" : "?"}${query}`;
 }
 
+/** Publishers the agency's own record categories name, in order, without repeats. */
+function agencyCitationSource(view) {
+  const names = [];
+  for (const category of Array.isArray(view?.categories) ? view.categories : []) {
+    for (const item of Array.isArray(category?.items) ? category.items : []) {
+      const name = typeof item?.source === "string" ? clean(item.source, 80) : "";
+      if (name && !names.includes(name)) names.push(name);
+    }
+  }
+  return names.length ? { name: names.slice(0, 6).join("; "), href: null } : null;
+}
+
 export function renderAgencyConstellationDocument(view, options = {}) {
   if (!view || view.kind !== "agency-constellation") {
     throw new Error("Unknown agency constellation view");
@@ -226,15 +239,34 @@ export function renderAgencyConstellationDocument(view, options = {}) {
     : (matched
       ? ""
       : "Public records for this agency appear here when contracts, vendors, meetings, rules, mandates, or staffing exams join to its published identity.");
-  const secondaryActions = renderNodeActions([
-    { kind: "link", label: "Interactive profile", href: view.interactive_profile_href, className: "civic-object-action" },
-    { kind: "button", label: "Copy link", attrs: { "data-object-copy": true }, className: "civic-object-action" },
-    { kind: "button", label: "Print / save PDF", attrs: { "data-object-print": true }, className: "civic-object-action" },
-    { kind: "button", label: "Download JSON", attrs: { "data-object-export": "json" }, className: "civic-object-action" },
-  ], {
-    ariaLabel: "More agency options",
-    exportClass: "object_utilities",
-    extraClass: "civic-object-actions agency-secondary-actions",
+  const secondaryActions = view.interactive_profile_href
+    ? renderNodeActions([
+      { kind: "link", label: "Interactive profile", href: view.interactive_profile_href, className: "civic-object-action" },
+    ], {
+      ariaLabel: "More agency options",
+      exportClass: "object_utilities",
+      extraClass: "civic-object-actions agency-secondary-actions",
+    })
+    : "";
+  const quietControl = "civic-object-action cite-reproduce-secondary-control";
+  const citeRow = renderCiteOrReproduce({
+    name: title,
+    source: agencyCitationSource(view),
+    release: "",
+    recordDate: null,
+    retrievedDate: view.summary?.generated_at || null,
+    url: canonical,
+    asOfHrefValue: citeAsOfHref({ path: view.path, canNarrow: showAsOf }),
+    secondaryHtml: renderNodeActions([
+      { kind: "button", label: "Copy link", attrs: { "data-object-copy": true }, className: quietControl },
+      { kind: "button", label: "Print / save PDF", attrs: { "data-object-print": true }, className: quietControl },
+      { kind: "button", label: "Download JSON", attrs: { "data-object-export": "json" }, className: quietControl },
+    ], {
+      ariaLabel: "Copy, print and download",
+      exportClass: "object_utilities",
+      extraClass: "civic-object-actions cite-reproduce-secondary-actions",
+    }),
+    escape: esc,
   });
   // Contextual assistant handoff uses the exact agency entity id, never the display name.
   const agencyEntityId = (() => {
@@ -373,11 +405,13 @@ export function renderAgencyConstellationDocument(view, options = {}) {
     <div data-civic-object-deferred data-civic-object-deferred-state="loading" role="status">Loading public relationships…</div>
     ${secondaryActions}
     ${agencyAiTools}
+    ${citeRow}
   </main>
   ${renderNodeFooter({ extraClass: "civic-object-footer" })}
   <script defer src="${esc((assetPrefix.endsWith("/") ? assetPrefix : `${assetPrefix}/`) + "export_workflows.js")}"></script>
   <script type="module" src="${esc(traversalSrc)}"></script>
   <script type="module" src="${esc(runtimeSrc)}"></script>
+  <script type="module" src="${esc(`${assetPrefix.endsWith("/") ? assetPrefix : `${assetPrefix}/`}cite_or_reproduce_client.mjs`)}"></script>
   <script type="module" src="${esc(`${assetPrefix.endsWith("/") ? assetPrefix : `${assetPrefix}/`}report_issue.mjs`)}"></script>
   <script type="module" src="${esc(`${assetPrefix.endsWith("/") ? assetPrefix : `${assetPrefix}/`}community_board_budget_requests_boot.mjs`)}"></script>
   <script>${agencyConstellationSectionScripts(sectionView)}</script>

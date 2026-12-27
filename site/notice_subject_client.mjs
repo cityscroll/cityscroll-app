@@ -31,9 +31,11 @@ import {
   resolveNoticeProjectContextHtml,
 } from "./procurement_project_context.mjs";
 import { cityRecordRequestUrl } from "./city_record_id.mjs";
+import "./cite_or_reproduce_client.mjs";
 import { noticeDeadline } from "./notice_reader_presentation.mjs";
 import {
   noticeHeading,
+  renderNoticeCiteRow,
   renderNoticeFootHtml,
   renderNoticeHeadHtml,
   renderNoticeReferenceRowHtml,
@@ -312,6 +314,15 @@ export async function showNotice(id, watch){
         pinBtn: globalThis.pinBtn,
         cleanText: globalThis.cleanText,
         fdate: globalThis.fdate,
+        renderCiteRow: ({ secondaryHtml, translate }) => renderNoticeCiteRow({
+          row: r,
+          id: r.request_id,
+          title,
+          sourceHref: cityRecordRequestUrl(r.request_id) || `https://a856-cityrecord.nyc.gov/RequestDetail/${encodeURIComponent(r.request_id)}`,
+          secondaryHtml,
+          translate,
+          escape: plainEscape,
+        }),
         translate: globalThis.t,
       });
   // Replace once with the shared quiet hierarchy. Named tools/enrichment regions

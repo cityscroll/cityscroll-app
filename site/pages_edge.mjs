@@ -71,6 +71,7 @@ import {
 } from "./notice_subject_projection.mjs";
 import {
   noticeHeading,
+  renderNoticeCiteRow,
   renderNoticeFootHtml,
   renderNoticeHeadHtml,
   renderNoticeReferenceRowHtml,
@@ -1277,11 +1278,22 @@ export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklink
     }));
   })();
   // Edge first paint is English; data-i18n lets the client retarget after hydrate.
+  // Copy link and Print ride in the Cite or reproduce row as quiet controls.
+  const edgeCiteRow = renderNoticeCiteRow({
+    row,
+    id,
+    title,
+    sourceHref: source,
+    retrievedAt: options.retrievedAt || null,
+    secondaryHtml: [
+      `<button type="button" class="act mini cite-reproduce-secondary-control" data-object-copy="1" data-copy-url="${esc(noticeCanonicalHref)}">Copy link</button>`,
+      `<button type="button" class="act mini cite-reproduce-secondary-control" data-object-print="1">Print / save PDF</button>`,
+    ].join(""),
+    escape: esc,
+  });
   const edgeMoreTools = renderNoticeMoreToolsDisclosure({
     summary: noticeMoreToolsSummaryLabel((key) => (key === "more_tools" ? "More tools" : key)),
     bodyHtml: [
-      `<button type="button" class="act" data-object-copy="1" data-copy-url="${esc(noticeCanonicalHref)}">Copy link</button>`,
-      `<button type="button" class="act" data-object-print="1">Print / save PDF</button>`,
       `<a class="act" href="${esc(edgeEmailHref)}">Email</a>`,
       edgeResearchHtml,
     ].join(""),
@@ -1342,7 +1354,7 @@ function noticeBackFallback(row, kind) {
       ${renderNoticeEnrichmentRegion({ region: "mandate-backlinks", bodyHtml: mandateBacklinksHTML, escape: esc })}
       ${noticeLocalConstellationHTML}
       ${renderNoticeEnrichmentRegion({ region: "meeting-outcomes", bodyHtml: renderMeetingOutcomesFirstPaint(meetingOutcome, id), escape: esc })}
-      ${renderNoticeFootHtml(`<div class="actions notice-report-actions" data-notice-report-actions="1">${agencyReport}${vendorReport}${documentReport}${relatedObjectReport}</div>${edgeMoreTools}`)}
+      ${renderNoticeFootHtml(`<div class="actions notice-report-actions" data-notice-report-actions="1">${agencyReport}${vendorReport}${documentReport}${relatedObjectReport}</div>${edgeCiteRow}${edgeMoreTools}`)}
     </article>
   </div>`;
 }
@@ -1517,6 +1529,9 @@ async function noticeRow(id, readModelOrigin = NOTICE_READ_MODEL) {
       return {
         row: payload?.row || null,
         civic_time: payload?.civic_time || null,
+        // When the notice mirror took this row from the City Record; the
+        // citation states it. The public-source fallback below has none.
+        retrieved_at: typeof payload?.generated_at === "string" ? payload.generated_at : null,
         cache_outcome: cacheOutcome,
         // The same record response may carry the lifecycle of the one contract
         // this notice belongs to; an older API simply omits it.
@@ -1681,7 +1696,8 @@ export function renderNoticeDocument({ title, canonical, id, bodyHtml }) {
 <meta property="og:title" content="${esc(`${title} · CityScroll`)}">
 <meta property="og:url" content="${esc(canonical)}">
 ${renderCivicDocumentAssets("/")}
-<script type="module" src="/report_issue.mjs"></script></head>
+<script type="module" src="/report_issue.mjs"></script>
+<script type="module" src="/cite_or_reproduce_client.mjs"></script></head>
 <body class="notice-route">
 <a class="skip" href="#main">Skip to content</a>
 <div id="notice-route-chrome">${renderCivicDocumentMast({ current: "browse", surfaceClass: "notice-document-mast" })}</div>
@@ -1785,6 +1801,7 @@ async function handleNotice(request, env, id) {
   const record = await recordRead;
   const row = record.ok ? record.result?.row || null : null;
   const civicTime = record.ok ? record.result?.civic_time || null : null;
+  const retrievedAt = record.ok ? record.result?.retrieved_at || null : null;
   const noticeLifecycle = record.ok ? record.result?.lifecycle || null : null;
   const upstreamFailed = !record.ok;
   const status = upstreamFailed ? 503 : row ? 200 : 404;
@@ -1825,6 +1842,7 @@ async function handleNotice(request, env, id) {
       titleElement: "h1",
       now,
       civicTime,
+      retrievedAt,
       lifecycle: noticeLifecycle,
       projectContextMaterialization: procurementProjectContextMaterialization,
       contractLifecycleMaterialization: procurementContractLifecycleMaterialization,

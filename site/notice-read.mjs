@@ -49,6 +49,8 @@ export const read = id => {
     .then(r => r.json()).then(x => {
       if (!x.row) return fallback().then(enrichHearing);
       if (x.civic_time) x.row.civic_time = x.civic_time;
+      // When the notice mirror took this row from the source; the citation states it.
+      if (typeof x.generated_at === "string" && x.generated_at) x.row.retrieved_at = x.generated_at;
       return enrichHearing([x.row]);
     })
     .catch(() => fallback().then(enrichHearing));

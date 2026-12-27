@@ -171,11 +171,12 @@ test("Copy link and QR receive the same canonical URL value", () => {
 });
 
 test("QR stays composed with Excel and print controls in notice action rows", () => {
-  // Detail rows still compose in money-history. Notice-route markup now lives in
-  // research_discovery.mjs (More tools region), keeping the same control order.
+  // Detail rows still compose in money-history. On the notice route Copy link,
+  // Print and Excel sit in the Cite or reproduce row and QR leads More tools
+  // right after them (research_discovery.mjs).
   const noticeDiscoverySource = readFileSync(join(ROOT, "site", "research_discovery.mjs"), "utf8");
   assert.match(indexSource, /id="dcopy"[\s\S]{0,200}qrButtonHTML\("dqr","act"\)[\s\S]{0,200}id="dxlsx"[\s\S]{0,200}id="dprint"/);
-  assert.match(noticeDiscoverySource, /id="ncopy"[\s\S]{0,500}qrButtonHTML\("nqr","act"\)[\s\S]{0,500}id="nxlsx"[\s\S]{0,200}id="nprint"/);
+  assert.match(noticeDiscoverySource, /id="ncopy"[\s\S]{0,300}id="nprint"[\s\S]{0,300}id="nxlsx"[\s\S]{0,1200}qrButtonHTML\("nqr","act"\)/);
   assert.match(indexSource, /bindQRShare\(\$\("#dqr"\), detailURL\);[\s\S]{0,200}exportNoticeXlsx\(r, chain\)[\s\S]{0,200}printCurrentView\("notice", detailURL\)/);
   assert.match(indexSource, /bindQRShare\(\$\("#nqr"\), link\);[\s\S]{0,200}exportNoticeXlsx\(r,await noticeProcurementChain\(r\)\)[\s\S]{0,200}printCurrentView\("notice",link\)/);
 });
