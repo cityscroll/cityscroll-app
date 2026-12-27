@@ -40,6 +40,7 @@ import {
   renderNoticeHeadHtml,
   renderNoticeReferenceRowHtml,
 } from "./notice_reader_head.mjs";
+import { noticeConnectedRecordsHtml } from "./connected_records_section.mjs";
 
 function plainEscape(value){
   return String(value ?? "").replace(/[<>&"']/g, (char)=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;","'":"&#39;"}[char]));
@@ -345,7 +346,7 @@ export async function showNotice(id, watch){
       <div id="nprior" data-export-class="paper_trail"></div>
       <div id="nforecast" data-export-class="agency_forecast"></div>
       <div id="nchain" data-export-class="paper_trail"></div>
-      ${renderNoticeFootHtml(`${noticeFootTools}`)}
+      ${renderNoticeFootHtml(`${noticeConnectedRecordsHtml(r, globalThis.t)}${noticeFootTools}`)}
       <div class="note" style="margin-top:14px">${t("permalink_note_html",{link, id:r.request_id})}</div>
   </div></div>`;
   const clientPrimaryAt=noticePrimaryOwnerNow();

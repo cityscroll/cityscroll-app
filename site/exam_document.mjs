@@ -16,6 +16,7 @@ import { constellationLink, filterChip, installFilterChipNavigation, officialSou
 import { titleCodeFamilyView } from "./title_code_family.mjs";
 import { formatHumanDate, formatHumanDateRange } from "./human_date.mjs";
 import { renderCiteOrReproduce } from "./cite_or_reproduce.mjs";
+import { renderConnectedRecordsSection } from "./connected_records_section.mjs";
 
 export const ELIGIBLE_LIST_GUIDE_HREF = "/guide/understand/flags-and-historical-patterns/#eligible-list-timing";
 
@@ -373,6 +374,11 @@ export function renderExamDocument(exam, options = {}) {
     exportClass: "exam_outcomes",
     extraClass: "exam-section",
     body: outcomeHTML(outcome),
+  })}
+  ${renderConnectedRecordsSection({
+    links: options.reviewedLinks || exam?.reviewed_links || null,
+    subjectRef: examSubjectRef(id),
+    pagePath: examDocumentPath(id),
   })}
   ${citeRow}
 </main>${renderNodeFooter({ text: "CityScroll is an unofficial interface to public data.", extraClass: "exam-footer" })}${payloadScript(exam)}${script}</body></html>`);

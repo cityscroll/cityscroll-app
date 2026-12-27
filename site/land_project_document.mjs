@@ -18,6 +18,7 @@ import { followingUrlFromWatch } from "./following_view.mjs";
 import { publishedMatterHref } from "./legislative_matter_availability.mjs";
 import { humanDateText } from "./human_date.mjs";
 import { renderCiteOrReproduce } from "./cite_or_reproduce.mjs";
+import { renderConnectedRecordsSection } from "./connected_records_section.mjs";
 import { LAND_PROJECT_ID_PATTERN, landProjectPath as landProjectRoutePath } from "./land_project_route.mjs";
 import { landSameApplicantProjectsHTML, sameApplicantProjectsView } from "./land_same_applicant_projects.mjs";
 
@@ -428,6 +429,11 @@ export function renderLandProjectDocument(view, { currentHref = "", assetPrefix 
   });
   // The page carries no record date of its own and no build timestamp, so the
   // citation names the record, the official ZAP record and the permalink only.
+  const connectedRecords = renderConnectedRecordsSection({
+    links: view.reviewed_links || null,
+    subjectRef: view.ref,
+    pagePath: view.canonical_href,
+  });
   const citeRow = renderCiteOrReproduce({
     name: view.title,
     source: { name: "NYC Zoning Application Portal (ZAP), official project record", href: view.official_zap_url },
@@ -445,5 +451,5 @@ export function renderLandProjectDocument(view, { currentHref = "", assetPrefix 
   const canonical = `https://cityscroll.org${view.canonical_href}`;
   const description = `${view.title} (${view.id}) — NYC land-use application: where it stands, the applicant and place, linked projects and Council matters.`;
 
-  return gateNodePageRender(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(view.title)} · Land-use project · CityScroll</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${esc(canonical)}"><meta property="og:url" content="${esc(canonical)}">${renderCivicDocumentAssets(assetPrefix)}</head><body><a class="skip" href="#main">Skip to content</a>${renderCivicDocumentMast({ current: "browse", surfaceClass: "civic-object-mast" })}<main id="main" class="node-document civic-object-document" data-node-document="1" data-civic-object-kind="project" data-project-id="${esc(view.id)}" data-subject-ref="${esc(view.ref)}">${back}<header class="node-hero civic-object-hero" data-export-class="object_identity"><p class="node-kicker civic-object-kicker">${esc(kickerParts.join(" · "))}</p><h1>${esc(view.title)}</h1><p class="node-lede">${officialLink}</p></header>${standingSection}${applicantSection}${linkedSection}${mattersSection}${citeRow}</main>${renderNodeFooter({ extraClass: "civic-object-footer" })}<script type="module" src="${esc(`${assetPrefix.endsWith("/") ? assetPrefix : `${assetPrefix}/`}cite_or_reproduce_client.mjs`)}"></script></body></html>`);
+  return gateNodePageRender(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(view.title)} · Land-use project · CityScroll</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${esc(canonical)}"><meta property="og:url" content="${esc(canonical)}">${renderCivicDocumentAssets(assetPrefix)}</head><body><a class="skip" href="#main">Skip to content</a>${renderCivicDocumentMast({ current: "browse", surfaceClass: "civic-object-mast" })}<main id="main" class="node-document civic-object-document" data-node-document="1" data-civic-object-kind="project" data-project-id="${esc(view.id)}" data-subject-ref="${esc(view.ref)}">${back}<header class="node-hero civic-object-hero" data-export-class="object_identity"><p class="node-kicker civic-object-kicker">${esc(kickerParts.join(" · "))}</p><h1>${esc(view.title)}</h1><p class="node-lede">${officialLink}</p></header>${standingSection}${applicantSection}${linkedSection}${mattersSection}${connectedRecords}${citeRow}</main>${renderNodeFooter({ extraClass: "civic-object-footer" })}<script type="module" src="${esc(`${assetPrefix.endsWith("/") ? assetPrefix : `${assetPrefix}/`}cite_or_reproduce_client.mjs`)}"></script></body></html>`);
 }
