@@ -21,7 +21,7 @@ import {
   REQUIRED_ASSERTIONS,
   checkSourceInventoryCoverage,
 } from "./check_source_inventory_coverage.mjs";
-import { loadSourceContracts } from "./source_contracts.mjs";
+import { isRetiredAcquisitionPath, loadSourceContracts } from "./source_contracts.mjs";
 import { readAgencyFundingLinks } from "./verify_procurement_relations.mjs";
 import {
   PUBLISHER_MANIFEST_SCHEMA,
@@ -372,7 +372,7 @@ function evaluateRegistrationConsumer(registration, registry, rootDir) {
     if (isFixtureOnlyPath(consumer.path)) {
       problems.push(`${label}: fixture-only consumer path ${consumer.path} is not a production reader`);
     }
-    if (!existsSync(path.join(rootDir, consumer.path))) {
+    if (!existsSync(path.join(rootDir, consumer.path)) && !isRetiredAcquisitionPath(consumer.path)) {
       problems.push(`${label}: consumer path missing ${consumer.path}`);
     }
   }

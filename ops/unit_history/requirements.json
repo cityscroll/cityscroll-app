@@ -146,19 +146,6 @@
       ]
     },
     {
-      "id": "procurement-plans-origin-main-baseline",
-      "tests": [
-        "test/procurement_plans.test.mjs"
-      ],
-      "requirements": [
-        {
-          "kind": "commit-path",
-          "revision": "origin/main",
-          "path": "warehouse/lib/procurement_plans.py"
-        }
-      ]
-    },
-    {
       "id": "land-payload-baseline",
       "tests": [
         "test/land_payload_budget.test.mjs"

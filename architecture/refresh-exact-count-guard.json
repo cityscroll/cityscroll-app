@@ -60,8 +60,7 @@
       "test/meeting_geography_backfill.test.mjs",
       "test/official_profile_committee_graph.test.mjs",
       "test/resident_entry_presentation.test.mjs",
-      "test/same_consolidation.test.mjs",
-      "test/warehouse_bulk.test.mjs"
+      "test/same_consolidation.test.mjs"
     ]
   }
 }

@@ -19,8 +19,6 @@ const fixtureDocx = new URL(
   import.meta.url,
 );
 const extractor = new URL("../warehouse/lib/attachment_text_extract.py", import.meta.url);
-const runner = readFileSync(new URL("../warehouse/scripts/attachment_text_run.py", import.meta.url), "utf8");
-const workflow = readFileSync(new URL("../.github/workflows/attachment-metadata.yml", import.meta.url), "utf8");
 const lookup = JSON.parse(readFileSync(new URL("../site/data/attachment_metadata_lookup.json", import.meta.url), "utf8"));
 
 test("T1 classifies high-value office attachments and skips personnel-style noise", () => {
@@ -88,19 +86,6 @@ test("T1 match evidence labels attachment-text provenance", () => {
   assert.equal(ev.field, "attachment-text");
   assert.equal(ev.provenance, TEXT_PROVENANCE);
   assert.match(ev.hit, /187 mbf/i);
-});
-
-test("warehouse runner keeps lock, headroom, and batch caps", () => {
-  assert.match(runner, /IngestLock/);
-  assert.match(runner, /check_headroom/);
-  assert.match(runner, /attachment_text_by_notice/);
-  assert.match(runner, /--limit/);
-});
-
-test("scheduled attachment jobs run T1 after T0", () => {
-  assert.match(workflow, /attachment_metadata_run\.py/);
-  assert.match(workflow, /attachment_text_run\.py/);
-  assert.match(workflow, /--limit 25/);
 });
 
 test("notice chrome exposes progressive attachment extract disclosure", () => {

@@ -11,7 +11,7 @@ import {
   normalizeEvidence,
   replayInventoryGeneration,
 } from "../tools/check_source_inventory_coverage.mjs";
-import { loadSourceContracts } from "../tools/source_contracts.mjs";
+import { isRetiredAcquisitionPath, loadSourceContracts } from "../tools/source_contracts.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const registry = loadSourceContracts();
@@ -65,6 +65,7 @@ test("the production register validates and the pinned receipt is accepted", () 
   assert.equal(traced.get("city-record-online").relation, "alias");
   for (const row of registry.nyc_source_evidence.registrations) {
     for (const consumer of row.consumers) {
+      if (isRetiredAcquisitionPath(consumer.path)) continue;
       assert.equal(existsSync(join(root, consumer.path)), true, consumer.path);
       assert.equal(consumer.test, "test/source-inventory-coverage.test.mjs");
     }

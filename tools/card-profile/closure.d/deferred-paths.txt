@@ -153,7 +153,6 @@ site/data/procurement_contract_substance_access.json
 site/data/procurement_contract_substance_role_corpus.json
 site/data/procurement_place_facts.json
 site/data/procurement_plan_sources/verification_receipts/procurement_plans_2026-12-18.json
-site/data/procurement_planning_payload.schema.json
 site/data/procurement_project_context.json
 site/data/property_disposition_cohort.json
 site/data/property_disposition_timing_model.json
@@ -199,7 +198,6 @@ warehouse/fixtures/award-registration-dwell/city_record_hs_awards.json
 warehouse/fixtures/award-registration-dwell/passport_registrations.json
 warehouse/fixtures/ceqr-project-milestone-reconciliation/source.v1.json
 warehouse/fixtures/checkbook-contracts/collector.json
-warehouse/fixtures/checkbook-nycha-contracts/BA2335819.json
 warehouse/fixtures/checkbook-payment-population/collector.json
 warehouse/fixtures/checkbook-spending/collector.json
 warehouse/fixtures/checkbook-spending/product_seed.csv
@@ -217,7 +215,6 @@ warehouse/fixtures/procurement-intent-radar/candidate_review.v0.json
 warehouse/fixtures/procurement-intent-radar/corpus_backtest.v1.json
 warehouse/fixtures/procurement-intent-radar/corpus_coverage.v1.json
 warehouse/fixtures/procurement-intent-radar/prospective_ontology.v0.json
-warehouse/fixtures/procurement-plans/collector.json
 warehouse/fixtures/zap-bbl/product_seed.csv
 warehouse/fixtures/zap-bbl/sample.csv
 warehouse/fixtures/zap-projects/product_seed.csv
@@ -247,7 +244,6 @@ warehouse/receipts/proof/att_t3_attachment_embeddings_latest.json
 warehouse/receipts/proof/award_registration_dwell_latest.json
 warehouse/receipts/proof/ceqr_project_milestone_reconciliation_latest.json
 warehouse/receipts/proof/checkbook_contracts_population_latest.json
-warehouse/receipts/proof/checkbook_nycha_contracts_population_latest.json
 warehouse/receipts/proof/checkbook_payment_population_conversion_latest.json
 warehouse/receipts/proof/checkbook_payment_population_latest.json
 warehouse/receipts/proof/checkbook_spending_population_latest.json
@@ -261,7 +257,6 @@ warehouse/receipts/proof/community_board_payment_actuals_latest.json
 warehouse/receipts/proof/community_board_payroll_identity_latest.json
 warehouse/receipts/proof/dcas_vehicle_auctions_latest.json
 warehouse/receipts/proof/e_designation_project_digest_latest.json
-warehouse/receipts/proof/e_designation_source_latest.json
 warehouse/receipts/proof/housing_project_activity_source_latest.json
 warehouse/receipts/proof/land-prediction-baseline-v1.json
 warehouse/receipts/proof/land_upcoming_hearings_latest.json
@@ -274,8 +269,6 @@ warehouse/receipts/proof/official_cfb_influence_latest.json
 warehouse/receipts/proof/passport_d1_ingest_meta_latest.json
 warehouse/receipts/proof/passport_public_fields_latest.json
 warehouse/receipts/proof/person_hub_source_records_latest.json
-warehouse/receipts/proof/rc1_procurement_plans_framework_latest.json
-warehouse/receipts/proof/rc2_nycedc_project_documents_latest.json
 warehouse/receipts/proof/rc2_subsidy_project_lookup_speed.json
 warehouse/receipts/proof/rc3_non_council_outcome_precision_2026-08-05.json
 warehouse/receipts/proof/regulatory_agenda_latest.json
@@ -291,14 +284,8 @@ warehouse/receipts/proof/zap-projects_bulk_latest.json
 warehouse/receipts/proof/zap-zoning-statistics_latest.json
 warehouse/receipts/proof/zap_environmental_projection_latest.json
 warehouse/receipts/proof/zap_project_source_records_latest.json
-warehouse/schemas/nycedc_project_feed.v1.schema.json
-warehouse/scripts/attachment_metadata_run.py
-warehouse/scripts/attachment_tables_run.py
-warehouse/scripts/attachment_text_run.py
 warehouse/scripts/convert_parquet.py
 warehouse/scripts/materialize_er_batch.py
-warehouse/scripts/non_council_outcomes_run.py
-warehouse/scripts/nycedc_project_documents_run.py
 warehouse/scripts/publish_payment_input.mjs
 warehouse/scripts/register_duckdb.py
 warehouse/sources/ibo-fiscal-history/materialized/receipt.json

@@ -409,7 +409,7 @@
     {
       "id": "nycida-build-nyc-projects",
       "source_system": "nycida_build_nyc_projects",
-      "importer": "warehouse/scripts/nycedc_project_documents_run.py",
+      "importer": "warehouse/lib/nycedc_projects.py",
       "identity_entities": [
         "project",
         "company",
@@ -432,7 +432,7 @@
         "measured_at": "2026-08-02T17:02:36.000Z"
       },
       "fixture": "warehouse/fixtures/nycedc-project-documents/sample.json",
-      "replay_test": "test/nycedc_project_documents.test.mjs",
+      "replay_test": "test/test_nycedc_projects.py",
       "known_gap": "Immutable warehouse project observations now exist; production source_records and the dependent timeline reader remain separate work."
     },
     {

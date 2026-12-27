@@ -538,46 +538,6 @@
     },
     {
       "code": "PYTHON_SUBPROCESS_TARGET_REQUIRES_OBSERVER",
-      "path": "warehouse/scripts/abo_awards_run.py",
-      "site_sha256": "f31c1227af9631227ae4e0f8c4029dc06c90692011c656660375076ff1f37003",
-      "classification": "runtime-data-operands",
-      "reason": "Runs node on warehouse/scripts/abo_awards.mjs, named in the command list built above; the other elements are stage paths, limits and flags.",
-      "targets": [
-        "warehouse/scripts/abo_awards.mjs"
-      ]
-    },
-    {
-      "code": "PYTHON_SUBPROCESS_TARGET_REQUIRES_OBSERVER",
-      "path": "warehouse/scripts/attachment_metadata_run.py",
-      "site_sha256": "f31c1227af9631227ae4e0f8c4029dc06c90692011c656660375076ff1f37003",
-      "classification": "runtime-data-operands",
-      "reason": "Runs node on warehouse/scripts/attachment_metadata.mjs, named in the command list built above; the other elements are output paths, limits, dates and flags.",
-      "targets": [
-        "warehouse/scripts/attachment_metadata.mjs"
-      ]
-    },
-    {
-      "code": "PYTHON_SUBPROCESS_TARGET_REQUIRES_OBSERVER",
-      "path": "warehouse/scripts/attachment_tables_run.py",
-      "site_sha256": "f31c1227af9631227ae4e0f8c4029dc06c90692011c656660375076ff1f37003",
-      "classification": "runtime-data-operands",
-      "reason": "Runs node on warehouse/scripts/attachment_tables.mjs, named in the command list built above; the other elements are output paths, limits and flags.",
-      "targets": [
-        "warehouse/scripts/attachment_tables.mjs"
-      ]
-    },
-    {
-      "code": "PYTHON_SUBPROCESS_TARGET_REQUIRES_OBSERVER",
-      "path": "warehouse/scripts/attachment_text_run.py",
-      "site_sha256": "f31c1227af9631227ae4e0f8c4029dc06c90692011c656660375076ff1f37003",
-      "classification": "runtime-data-operands",
-      "reason": "Runs node on warehouse/scripts/attachment_text.mjs, named in the command list built above; the other elements are output paths, limits and flags.",
-      "targets": [
-        "warehouse/scripts/attachment_text.mjs"
-      ]
-    },
-    {
-      "code": "PYTHON_SUBPROCESS_TARGET_REQUIRES_OBSERVER",
       "path": "warehouse/scripts/cpu_guard.py",
       "site_sha256": "305c919a5b1228ebf8fd0131ed17ce2ab24ebc8bc33b6c1ed5f8a0bb968d9402",
       "classification": "operator-supplied-module",
@@ -590,9 +550,7 @@
       "classification": "caller-supplied-command",
       "reason": "Runs the argv a caller passes behind a host CPU-priority launcher; the warehouse runners and ingest pass only these tracked scripts.",
       "targets": [
-        "warehouse/scripts/_convert_main.py",
         "warehouse/scripts/abo_awards.mjs",
-        "warehouse/scripts/attachment_metadata.mjs",
         "warehouse/scripts/attachment_tables.mjs",
         "warehouse/scripts/attachment_text.mjs",
         "warehouse/scripts/er_batch.mjs",
@@ -607,16 +565,6 @@
       "reason": "Runs node on warehouse/scripts/er_batch.mjs, named in the command list built above; the other elements are limits, dates, receipts and flags.",
       "targets": [
         "warehouse/scripts/er_batch.mjs"
-      ]
-    },
-    {
-      "code": "PYTHON_SUBPROCESS_TARGET_REQUIRES_OBSERVER",
-      "path": "warehouse/scripts/non_council_outcomes_run.py",
-      "site_sha256": "05cf7d929bfcd103bcf2427204f7c036992a95bca386c4783232e8cd3fce9ed3",
-      "classification": "runtime-data-operands",
-      "reason": "Runs node on warehouse/scripts/non_council_outcomes.mjs, named in the command list built above; the other elements are limits, data paths and flags.",
-      "targets": [
-        "warehouse/scripts/non_council_outcomes.mjs"
       ]
     },
     {

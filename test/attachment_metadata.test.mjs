@@ -14,7 +14,6 @@ const fixture = JSON.parse(readFileSync(new URL("../warehouse/fixtures/attachmen
 const demo = JSON.parse(readFileSync(new URL("../site/demo/demo-links.json", import.meta.url)));
 const sources = JSON.parse(readFileSync(new URL("../site/data/source_contracts.json", import.meta.url)));
 const gaps = JSON.parse(readFileSync(new URL("../site/data/gap_taxonomy.json", import.meta.url)));
-const runner = readFileSync(new URL("../warehouse/scripts/attachment_metadata_run.py", import.meta.url), "utf8");
 const staticLookup = JSON.parse(readFileSync(new URL("../site/data/attachment_metadata_lookup.json", import.meta.url)));
 
 test("T0 merges the archive URL with the richer Cannonsville portal title", () => {
@@ -34,12 +33,6 @@ test("T0 source policy crosses the 2025 export cliff and excludes personnel", ()
   assert.equal(shouldScrapePortal(fixture.rows[0]), false, "pre-2025 archive uses document_links by default");
   assert.equal(shouldScrapePortal(fixture.rows[1]), true, "modern notices use RequestDetail even when document_links is empty");
   assert.equal(shouldScrapePortal(fixture.rows[2]), false, "Changes in Personnel is excluded");
-});
-
-test("warehouse runner preserves CPU, checkpoint, and politeness controls", () => {
-  assert.match(runner, /IngestLock/);
-  assert.match(runner, /check_headroom/);
-  assert.match(runner, /attachment_metadata_by_notice/);
 });
 
 test("notice chrome and demo contract expose the Cannonsville official attachment source", () => {
