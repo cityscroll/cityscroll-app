@@ -21,10 +21,41 @@ import {
   normalizeBbl,
   extractDispositionOwner,
 } from "../entity_resolution/cross_domain/index.mjs";
-import {
-  loadCsvIfExists,
-  loadJsonIfExists,
-} from "./lib/entity_intelligence_build.mjs";
+function splitCsvLine(line) {
+  const out = [];
+  let cur = "";
+  let inQ = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (inQ && line[i + 1] === '"') { cur += '"'; i += 1; } else { inQ = !inQ; }
+      continue;
+    }
+    if (ch === "," && !inQ) { out.push(cur); cur = ""; continue; }
+    cur += ch;
+  }
+  out.push(cur);
+  return out.map((s) => s.trim());
+}
+
+function csvRowToObject(headers, cols) {
+  return Object.fromEntries(
+    headers.map((h, j) => [h, cols[j] != null && cols[j] !== "" ? cols[j] : null]),
+  );
+}
+
+function loadCsvIfExists(filePath) {
+  if (!existsSync(filePath)) return [];
+  const lines = readFileSync(filePath, "utf8").split(/\r?\n/).map((l) => l.trimEnd()).filter(Boolean);
+  if (lines.length < 2) return [];
+  const headers = splitCsvLine(lines[0]);
+  return lines.slice(1).map((line) => csvRowToObject(headers, splitCsvLine(line)));
+}
+
+function loadJsonIfExists(filePath) {
+  if (!existsSync(filePath)) return null;
+  return JSON.parse(readFileSync(filePath, "utf8"));
+}
 import {
   publicPayloadFindings,
   publicRecords,

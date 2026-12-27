@@ -6,7 +6,7 @@
 // join cannot cover stay in the list and say category not published, with the reason.
 // Nothing is guessed, and a failed RFx read is reported instead of omitted.
 
-import { joinPinToEpin, buildEpinIndex, normId } from "../../worker/src/lib/passport_join.mjs";
+import { joinPinToEpin, buildEpinIndex, normId } from "../../worker/src/lib/passport_id_contract.mjs";
 import {
   passportCommodityCategoryIndex,
   passportRfxCommodityCategory,

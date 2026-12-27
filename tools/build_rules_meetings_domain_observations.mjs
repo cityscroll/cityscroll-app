@@ -25,10 +25,181 @@
 import { writeFileSync, readFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import {
-  extractMeetingLandRefs,
-  observationsFromPeopleMaterialization,
-} from "../entity_resolution/cross_domain/index.mjs";
+import { extractUlurpKeys } from "../worker/src/lib/ulurp_recommendations_join.mjs";
+import { formatSubjectRef } from "../worker/src/lib/subject_registry.mjs";
+
+const ZAP_PROJECT_URL_RE =
+  /(?:zap\.planning\.nyc\.gov|zap-api-production\.herokuapp\.com)\/projects\/([A-Za-z0-9]+)/gi;
+
+function cleanObs(value) {
+  return String(value ?? "").replace(/\s+/g, " ").trim();
+}
+
+function extractZapUrls(bodyBlob) {
+  return [...bodyBlob.matchAll(ZAP_PROJECT_URL_RE)].map((m) => cleanObs(m[1])).filter(Boolean);
+}
+
+function extractMeetingLandRefs(rowOrText) {
+  const body_blob = typeof rowOrText === "string"
+    ? cleanObs(rowOrText)
+    : [
+      rowOrText?.short_title, rowOrText?.title, rowOrText?.body, rowOrText?.body_text,
+      rowOrText?.additional_description_1, rowOrText?.additional_description_2,
+      rowOrText?.additional_description_3, rowOrText?.other_info_1,
+      rowOrText?.other_info_2, rowOrText?.other_info_3, rowOrText?.printout_1,
+      rowOrText?.printout_2, rowOrText?.printout_3, rowOrText?.ulurp_numbers,
+    ].filter(Boolean).join(" ").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  const obj = rowOrText && typeof rowOrText === "object" ? rowOrText : null;
+  const ulurpList = [
+    ...extractUlurpKeys(body_blob),
+    ...(obj ? extractUlurpKeys(obj.ulurp_numbers) : []),
+    ...(Array.isArray(obj?.ulurp_keys) ? obj.ulurp_keys.map((k) => cleanObs(k).toUpperCase()).filter(Boolean) : []),
+  ];
+  const explicit = cleanObs(obj?.project_id);
+  const zapList = [
+    ...extractZapUrls(body_blob),
+    ...(Array.isArray(obj?.related_project_ids) ? obj.related_project_ids.map(cleanObs).filter(Boolean) : []),
+    ...(Array.isArray(obj?.zap_project_ids) ? obj.zap_project_ids.map(cleanObs).filter(Boolean) : []),
+    ...(explicit && /^[0-9]{4}[A-Z][0-9]+$/i.test(explicit) ? [explicit] : []),
+  ];
+  return {
+    ulurp_keys: [...new Set(ulurpList)].toSorted(),
+    zap_project_ids: [...new Set(zapList)].toSorted(),
+    body_blob,
+  };
+}
+
+function observationFromPeopleRow(row, opts = {}) {
+  if (!row || typeof row !== "object") return null;
+  const sourceSystem = cleanObs(opts.sourceSystem || row.source_system || "legistar");
+  const personId = cleanObs(row.person_id || row.VotePersonId || row.PersonId || row.PersonID || "");
+  const personName = cleanObs(row.person_name || row.VotePersonName || row.PersonName || row.PersonFullName || row.official?.display_name || "");
+  if (!personId || !personName) return null;
+  const matterId = cleanObs(row.matter_id || row.MatterId);
+  const eventId = cleanObs(row.event_id || row.EventId);
+  const eventItemId = cleanObs(row.event_item_id || row.EventItemId || row.VoteEventItemId);
+  const requestId = cleanObs(row.request_id || row.notice_id);
+  const agencyName = cleanObs(row.agency_name) || cleanObs(row.body_name)
+    || (sourceSystem === "legistar" || /legistar/i.test(sourceSystem) ? "City Council" : "");
+  const vote = cleanObs(row.vote || row.vote_value || row.VoteValueName || row.VoteValue) || null;
+  const voteBucket = cleanObs(row.vote_bucket) || null;
+  const matterFile = cleanObs(row.matter_file) || null;
+  const labelBits = [personName];
+  if (vote) labelBits.push(vote);
+  if (matterFile) labelBits.push(matterFile);
+  return {
+    domain: "people",
+    object_kind: "vote",
+    source_system: sourceSystem,
+    source_record_id: `${sourceSystem}:person:${personId}${matterId ? `:matter:${matterId}` : ""}${eventId ? `:event:${eventId}` : ""}${eventItemId ? `:item:${eventItemId}` : ""}`,
+    native_key: personId,
+    person_id: personId,
+    person_name: personName,
+    agency_name: agencyName || null,
+    label: labelBits.join(" · "),
+    when: cleanObs(row.vote_date || row.event_date) || null,
+    vote,
+    vote_bucket: voteBucket,
+    subject_ref: formatSubjectRef("entity", `official:${personId}`),
+    matter_id: matterId || null,
+    matter_file: matterFile,
+    matter_title: cleanObs(row.matter_title) || null,
+    event_id: eventId || null,
+    event_item_id: eventItemId || null,
+    action: cleanObs(row.action) || null,
+    vote_participation: cleanObs(row.vote_participation) || null,
+    request_id: requestId || null,
+  };
+}
+
+function personVoteObservationsForVote(vote, ctx) {
+  if (vote?.vote_identity === "tally_only") return [];
+  const people = Array.isArray(vote?.by_person) ? vote.by_person : [];
+  return people.map((person) => {
+    const rawId = person?.person_id || (typeof person?.official?.id === "string" && person.official.id.startsWith("official:") ? person.official.id.slice(9) : person?.official?.id);
+    return observationFromPeopleRow({
+      ...person,
+      person_id: rawId,
+      person_name: person?.person_name || person?.official?.display_name,
+      vote: person?.vote_value || person?.vote || vote?.result,
+      matter_id: ctx.matterId,
+      matter_file: ctx.matterFile,
+      matter_title: ctx.matterTitle,
+      event_id: ctx.eventId,
+      event_item_id: cleanObs(vote?.event_item_id || ctx.agendaItemId),
+      action: ctx.action,
+      request_id: ctx.requestId,
+      agency_name: ctx.agencyName,
+      event_date: ctx.eventDate,
+      source_system: ctx.sourceSystem,
+    }, { sourceSystem: ctx.sourceSystem });
+  }).filter(Boolean);
+}
+
+function personVoteObservationsForMatter(matter, ctx) {
+  const votes = Array.isArray(matter?.votes) ? matter.votes : [];
+  const mctx = {
+    ...ctx,
+    matterId: cleanObs(matter?.matter_id || matter?.MatterId),
+    matterFile: cleanObs(matter?.matter_file),
+    matterTitle: cleanObs(matter?.title),
+    agendaItemId: matter?.agenda_item_id,
+    action: cleanObs(matter?.outcome),
+  };
+  return votes.flatMap((vote) => personVoteObservationsForVote(vote, mctx));
+}
+
+function agendaItemMatters(item) {
+  const matters = Array.isArray(item?.matters) ? item.matters : [];
+  return matters.map((m) => ({
+    ...m,
+    agenda_number: item.agenda_number,
+    agenda_item_id: m.agenda_item_id ?? item.agenda_item_id ?? null,
+  }));
+}
+
+function personVoteObservationsForRecord(rec, opts, sourceSystem) {
+  if (!rec || typeof rec !== "object") return [];
+  const ctx = {
+    requestId: cleanObs(opts.requestId) || cleanObs(rec.request_id) || cleanObs(rec.notice?.request_id) || "",
+    eventId: cleanObs(opts.eventId) || cleanObs(rec.council_event?.event_id) || cleanObs(rec.event_id) || "",
+    agencyName: cleanObs(opts.agencyName) || cleanObs(rec.notice?.agency) || cleanObs(rec.council_event?.body_name) || cleanObs(rec.agency_name) || "City Council",
+    eventDate: cleanObs(rec.council_event?.event_date) || cleanObs(rec.council_event?.start_time) || cleanObs(rec.notice?.event_date) || cleanObs(rec.event_date) || "",
+    sourceSystem,
+  };
+  const agenda = Array.isArray(rec.agenda_items) ? rec.agenda_items : [];
+  const matterBags = agenda.length
+    ? agenda.flatMap(agendaItemMatters)
+    : Array.isArray(rec.matters) ? rec.matters : [];
+  const fromMatters = matterBags.flatMap((matter) => personVoteObservationsForMatter(matter, ctx));
+  const flatPeople = Array.isArray(rec.by_person)
+    ? rec.by_person.map((person) => observationFromPeopleRow({
+      ...person, event_id: ctx.eventId, request_id: ctx.requestId, agency_name: ctx.agencyName, event_date: ctx.eventDate, source_system: sourceSystem,
+    }, { sourceSystem })).filter(Boolean)
+    : [];
+  return [...fromMatters, ...flatPeople];
+}
+
+function observationsFromPeopleMaterialization(viewOrRows, opts = {}) {
+  const limit = Number.isFinite(opts.limit) ? Math.max(0, opts.limit) : 500;
+  if (!viewOrRows) return [];
+  const sourceSystem = cleanObs(opts.sourceSystem || viewOrRows?.source?.system || viewOrRows?.source_system || "legistar");
+  if (Array.isArray(viewOrRows?.rows) && viewOrRows.domain === "people") {
+    return viewOrRows.rows.map((row) => observationFromPeopleRow(row, { sourceSystem })).filter(Boolean).slice(0, limit);
+  }
+  const records = Array.isArray(viewOrRows)
+    ? viewOrRows
+    : Array.isArray(viewOrRows?.records)
+      ? viewOrRows.records
+      : viewOrRows?.request_id || viewOrRows?.agenda_items
+        ? [viewOrRows]
+        : Array.isArray(viewOrRows?.rows)
+          ? viewOrRows.rows
+          : [];
+  const all = records.flatMap((rec) => personVoteObservationsForRecord(rec, opts, sourceSystem));
+  const byId = new Map(all.map((obs) => [obs.source_record_id, obs]));
+  return [...byId.values()].slice(0, limit);
+}
 import {
   affectedAreaFromRow,
   meetingPlaceFromRow,

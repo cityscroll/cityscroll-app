@@ -144,23 +144,30 @@ function parseRoutes(contents) {
   return routes;
 }
 
+const QUOTED_CRON_RE = new RegExp('"([^"]+)"', "g");
+const ER_IMPORT_RE = new RegExp("(?:from\\s+|import\\s*\\(\\s*)[\"'']([^\"'']*entity_resolution[^\"'']*)[\"'']", "g");
+
+function quotedCronSchedules(lineText, lineNo) {
+  return [...lineText.matchAll(QUOTED_CRON_RE)].map((match) => ({
+    schedule: match[1],
+    source: source("worker/wrangler.toml", lineNo),
+  }));
+}
+
 function parseCrons(contents) {
   const crons = [];
   let inTriggers = false;
   let inCrons = false;
   for (const row of activeLines(contents)) {
-    const table = row.trimmed.match(/^\[([^\]]+)\]$/);
-    if (table) {
-      inTriggers = table[1] === "triggers";
+    if (row.trimmed.startsWith("[") && row.trimmed.endsWith("]")) {
+      inTriggers = row.trimmed.slice(1, -1) === "triggers";
       inCrons = false;
       continue;
     }
     if (!inTriggers) continue;
     if (row.trimmed.startsWith("crons")) inCrons = true;
     if (!inCrons) continue;
-    for (const match of row.raw.matchAll(/"([^"]+)"/g)) {
-      crons.push({ schedule: match[1], source: source("worker/wrangler.toml", row.line) });
-    }
+    crons.push(...quotedCronSchedules(row.raw, row.line));
     if (row.trimmed.includes("]")) inCrons = false;
   }
   return crons;
@@ -270,20 +277,20 @@ function buildMigrationFacts() {
     .sort((a, b) => a.file.localeCompare(b.file));
 }
 
+function entityResolutionImporterEntry(filePath) {
+  const contents = text(filePath);
+  const imports = [...contents.matchAll(ER_IMPORT_RE)].map((match) => {
+    const resolved = normalize(join(dirname(filePath), match[1])).split("\\").join("/");
+    return resolved.startsWith("./") ? resolved.slice(2) : resolved;
+  });
+  if (!imports.length) return null;
+  return { file: filePath, imports: [...new Set(imports)].toSorted(), source: source(filePath) };
+}
+
 function buildEntityResolutionFacts() {
   const modules = walkFiles("entity_resolution", [".mjs"]);
-  const importers = [];
-  for (const root of ["worker", "site", "tools", "ontology", "test"]) {
-    for (const path of walkFiles(root, [".mjs", ".js"])) {
-      const contents = text(path);
-      const imports = [];
-      for (const match of contents.matchAll(/(?:from\s+|import\s*\(\s*)["']([^"']*entity_resolution[^"']*)["']/g)) {
-        const resolved = normalize(join(dirname(path), match[1])).split("\\").join("/");
-        imports.push(resolved.startsWith("./") ? resolved.slice(2) : resolved);
-      }
-      if (imports.length) importers.push({ file: path, imports: [...new Set(imports)].sort(), source: source(path) });
-    }
-  }
+  const paths = ["worker", "site", "tools", "ontology", "test"].flatMap((root) => walkFiles(root, [".mjs", ".js"]));
+  const importers = paths.map(entityResolutionImporterEntry).filter(Boolean);
   return {
     package: { path: "entity_resolution/index.mjs", exists: existsSync(absolute("entity_resolution/index.mjs")), source: source("entity_resolution/index.mjs") },
     module_count: modules.length,
@@ -430,7 +437,7 @@ function buildSearchFacts() {
 function buildConstellationFacts() {
   const modelPath = "site/agency_constellation_model.mjs";
   const materializerPath = "tools/build_agency_constellation_documents.mjs";
-  const graphPath = "tools/lib/entity_intelligence_build.mjs";
+  const graphPath = "entity_resolution/cross_domain/read_contract.mjs";
   const model = text(modelPath);
   const materializer = text(materializerPath);
   const graph = text(graphPath);

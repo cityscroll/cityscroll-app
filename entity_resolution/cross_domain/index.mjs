@@ -1,11 +1,10 @@
-// Cross-domain object-link layer (entity_resolution package surface).
+// Cross-domain read-contract package surface (re-exports only).
 
 export {
   CROSS_DOMAIN_OBJECT_LINK_VERSION,
+  DEFAULT_PASSPORT_CONTRACT_GRAPH_CAP,
   CROSS_DOMAIN_METHOD,
   CROSS_DOMAIN_METHOD_VERSION,
-  CROSS_DOMAIN_DOMAINS,
-  CROSS_DOMAIN_LINK_TYPES,
   AGENCY_METHOD,
   AGENCY_METHOD_VERSION,
   PIN_METHOD,
@@ -18,84 +17,24 @@ export {
   MEETING_LAND_ULURP_METHOD_VERSION,
   MEETING_LAND_ZAP_METHOD,
   MEETING_LAND_ZAP_METHOD_VERSION,
+  EXACT_KEY_EDGE_TIER,
+  EXACT_KEY_EDGE_TIER_VERSION,
+  CROSS_DOMAIN_DOMAINS,
+  CROSS_DOMAIN_LINK_TYPES,
+  normalizeBbl,
+  resolveParcelSubject,
   resolveAgencySubject,
   resolveVendorSubject,
   resolveRootQuery,
   makeProvenance,
   makeObjectLink,
-  makeExactKeyObjectLink,
-  EXACT_KEY_EDGE_TIER,
-  EXACT_KEY_EDGE_TIER_VERSION,
-  observationFromMoneyRow,
-  observationFromPassportContractRow,
-  observationFromCheckbookContractRow,
-  observationFromCheckbookNychaContractRow,
-  observationFromMtaCdAwardRow,
-  observationFromPaymentRow,
-  procurementContractLinksForObservations,
-  observationFromLandRow,
-  observationFromZapBblRow,
-  observationFromRulesRow,
-  observationFromMeetingsRow,
-  observationFromPeopleRow,
-  observationFromFranchise,
-  observationFromFranchiseRow,
-  flattenRulesMaterializationRecord,
-  flattenMeetingsMaterializationRecord,
-  observationsFromRulesMaterialization,
-  observationsFromMeetingsMaterialization,
-  observationsFromPeopleMaterialization,
-  observationsFromFranchiseMaterialization,
-  hearingBodyBlob,
-  extractZapProjectIds,
-  extractMeetingLandRefs,
-  buildLandProjectJoinIndex,
-  resolveMeetingLandProjects,
-  stampMeetingLandProjects,
-  stampMeetingLandLinksOnCorpus,
-  joinMeetingsToLandProjects,
-  makeMeetingLandProjectLink,
-  meetingLandLinksForObservation,
-  normalizeBbl,
-  resolveParcelSubject,
-  procurementParcelLinksForObservation,
-  mergeBblsOntoLandObservations,
-  rootsForObservation,
-  linkObservation,
-  joinKeyLinksForObservation,
-  indexObservationsByRoot,
-  dedupeObjectLinks,
-  pickDiversePeopleObjects,
-  buildEntityIntelligence,
-  buildEntityIntelligenceFromBucket,
-  buildIntelligenceCorpus,
   lookupEntityIntelligence,
-} from "./object_links.mjs";
+  agencyCanonicalId,
+  vendorStem,
+  SUBJECT_LINK_METHOD,
+  SUBJECT_LINK_METHOD_VERSION,
+} from "./read_contract.mjs";
 
-export {
-  PROCUREMENT_CROSSWALK_VERSION,
-  PROCUREMENT_CROSSWALK_METHOD,
-  buildPassportCheckbookCrosswalk,
-} from "./procurement_crosswalk.mjs";
-
-export {
-  PIN_FAMILY_REVIEW_VERSION,
-  PIN_FAMILY_IDENTITY_CLASSES,
-  PIN_FAMILY_RULES,
-  PIN_FAMILY_DECISIONS,
-  FMS_DOCUMENT_TYPES,
-  parseFmsContractId,
-  isPinFamilyIdMismatch,
-  isPublicSameContractCrosswalkRow,
-  classifyPinFamilyEvidence,
-  classifyPinFamilyRow,
-  buildPinFamilyReview,
-  reviewQueuePairs,
-  findReviewPair,
-} from "./pin_family_mismatch.mjs";
-
-// Property-domain helpers (normalizeBbl / observationFromZapBblRow live on object_links
-// to avoid duplicate package exports; property_links keeps local copies for its joins).
 export {
   PROPERTY_CROSS_DOMAIN_VERSION,
   BBL_JOIN_METHOD,
@@ -112,12 +51,6 @@ export {
   buildParcelIntelligence,
   buildPropertyCrossDomainDoc,
 } from "./property_links.mjs";
-
-export {
-  PROCUREMENT_PARCEL_RELATION_SCHEMA,
-  buildProcurementParcelRelations,
-  validateProcurementParcelRelations,
-} from "../../warehouse/lib/procurement_parcel_relations.mjs";
 
 export {
   CROSS_SPINE_EDGE_POLICY_SCHEMA,

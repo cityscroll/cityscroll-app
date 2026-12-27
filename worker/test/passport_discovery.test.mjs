@@ -13,7 +13,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { DatabaseSync } from "node:sqlite";
 
-import { normId } from "../src/lib/passport_join.mjs";
+import { normId } from "../src/lib/passport_id_contract.mjs";
 import { parseRfxDump, passportRfxHandoffUrl } from "../src/lib/passport_parse.mjs";
 import { ensurePassportSchema } from "../src/passport.mjs";
 import {
@@ -258,7 +258,7 @@ test("released education RFI and competitive proposal stay outside the notice li
   ];
   const result = buildPassportDiscovery({
     rows,
-    notices: ["NOT26Y3008A001", "26026N0011014"],
+    notices: ["NOT26Y3008", "26026N0011014"],
     meta: freshMeta(),
     now: NOW,
   });
@@ -1011,9 +1011,7 @@ test("released rows past a low-EPIN crowd stay inside the bounded candidate wind
     assert.equal(byName["Ambiguous prefix second"].type, "competitive_solicitation");
     assert.equal(byName["Historical collision solicitation"].id, "rfx:26026N0011098:6101");
     for (const name of [
-      "Ambiguous prefix first",
       "Exact noticed request",
-      "Suffix noticed request",
       "Future release",
       "Restricted method",
       "Past due released",

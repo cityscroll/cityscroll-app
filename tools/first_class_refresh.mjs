@@ -713,7 +713,6 @@ const WAREHOUSE_COMMAND_INPUTS = new Map([
   ["tools/build_analytical_performance_evidence.mjs", ["contracts-registered"]],
   ["tools/build_shared_procurement_read_model.mjs", PROCUREMENT_INPUTS],
   ["tools/build_money_resident_snapshot.mjs", ["ocp-awards"]],
-  ["tools/build_procurement_crosswalk.mjs", [SPINE]],
   ["tools/build_first_payment_timing.mjs", ["contracts-registered"]],
   ["tools/build_procurement_evidence.mjs", ["contracts-registered"]],
   ["tools/build_committee_graph.mjs", ["person-hub", "official-committee-memberships"]],

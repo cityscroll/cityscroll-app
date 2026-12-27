@@ -146,47 +146,6 @@
       "after": []
     },
     {
-      "id": "procurement-crosswalk",
-      "command": [
-        "tools/build_procurement_crosswalk.mjs"
-      ],
-      "covers": [
-        "tools/build_procurement_crosswalk.mjs"
-      ],
-      "after": [
-        "publication-guard"
-      ]
-    },
-    {
-      "id": "pin-family-review",
-      "command": [
-        "tools/build_pin_family_review.mjs"
-      ],
-      "covers": [
-        "tools/build_pin_family_review.mjs"
-      ],
-      "after": [
-        "procurement-crosswalk"
-      ]
-    },
-    {
-      "id": "entity-intelligence",
-      "command": [
-        "tools/build_entity_intelligence.mjs"
-      ],
-      "covers": [
-        "tools/build_entity_intelligence.mjs"
-      ],
-      "after": [
-        "procurement-crosswalk",
-        "pin-family-review"
-      ],
-      "keeps_release_outputs": [
-        "site/data/entity_intelligence_lookup.json",
-        "site/data/entity_intelligence_shards/passport_graph.json"
-      ]
-    },
-    {
       "id": "project-agency-vendor-evidence",
       "command": [
         "tools/build_project_agency_vendor_evidence.mjs"
@@ -194,9 +153,7 @@
       "covers": [
         "tools/build_project_agency_vendor_evidence.mjs"
       ],
-      "after": [
-        "entity-intelligence"
-      ],
+      "after": [],
       "keeps_release_outputs": [
         "site/data/entity_intelligence_lookup.json",
         "site/data/entity_intelligence_shards/passport_graph.json"
@@ -335,8 +292,6 @@
       "after": [
         "publication-guard",
         "staffing-exams",
-        "procurement-crosswalk",
-        "entity-intelligence",
         "rules-semantic",
         "legislative-matters",
         "board-land-positions",
@@ -937,7 +892,6 @@
     "tools/build_cross_spine_shadow_census.mjs",
     "tools/build_data_health_page.mjs",
     "tools/build_district_activity.mjs",
-    "tools/build_entity_intelligence.mjs",
     "tools/build_exam_documents.mjs",
     "tools/build_following_page.mjs",
     "tools/build_following_procurement_suggestions.mjs",
@@ -950,11 +904,9 @@
     "tools/build_near_you_pages.mjs",
     "tools/build_notice_context_lookup.mjs",
     "tools/build_person_votes_lookup.mjs",
-    "tools/build_pin_family_review.mjs",
     "tools/build_primary_documents.mjs",
     "tools/build_process_conformance.mjs",
     "tools/build_procurement_code_manifest.mjs",
-    "tools/build_procurement_crosswalk.mjs",
     "tools/build_procurement_evidence.mjs",
     "tools/build_project_agency_vendor_evidence.mjs",
     "tools/build_property_disposition_cohort.mjs",

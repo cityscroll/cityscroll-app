@@ -139,7 +139,7 @@ test("registered architecture canaries are first-class observed", () => {
     "site/agency_constellation_model.mjs",
     "site/civic_geography_registry.mjs",
     "tools/build_agency_constellation_documents.mjs",
-    "tools/lib/entity_intelligence_build.mjs",
+    "entity_resolution/cross_domain/read_contract.mjs",
     "site/exams_surface.mjs",
     "site/code_version_materialization.mjs",
     "site/pages_edge.mjs",
@@ -216,7 +216,7 @@ test("constellation, pages-edge, and primary-document facts match source text", 
     assert.ok(facts.constellation.agency.categories.includes(category), category);
   }
   assert.equal(facts.constellation.materializer.lookup, "site/data/agency_constellation_lookup.json");
-  assert.equal(facts.constellation.graph.path, "tools/lib/entity_intelligence_build.mjs");
+  assert.equal(facts.constellation.graph.path, "entity_resolution/cross_domain/read_contract.mjs");
   assert.equal(facts.constellation.graph.cap, 20000);
   assert.equal(facts.exams.surface.path, "site/exams_surface.mjs");
   assert.equal(facts.exams.surface.row_kind, "civil_service_exam");

@@ -17,7 +17,7 @@ import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 
 import { parseDeadlineValue } from "../../site/procurement_deadline_projection.mjs";
-import { buildEpinIndex, joinPinToEpin, normId } from "../src/lib/passport_join.mjs";
+import { buildEpinIndex, joinPinToEpin, normId } from "../src/lib/passport_id_contract.mjs";
 import { ensurePassportSchema, PASSPORT_STALE_AFTER_MS } from "../src/passport.mjs";
 import { buildPassportDiscovery, handlePassportDiscovery } from "../src/passport_discovery.mjs";
 

@@ -247,8 +247,7 @@
         "worker/src/contracts.mjs"
       ],
       "release_recording_reader_files": [
-        "tools/pinned_replay.mjs",
-        "tools/replay_registered_contract_award_match.mjs"
+        "tools/pinned_replay.mjs"
       ]
     },
     {
@@ -282,17 +281,14 @@
         "site/pages_edge.mjs",
         "tools/build_agency_constellation_documents.mjs",
         "tools/build_cross_spine_shadow_census.mjs",
-        "tools/build_entity_intelligence.mjs",
         "tools/build_keyword_search_index.mjs",
         "tools/build_notice_mandate_backlinks.mjs",
         "tools/build_process_conformance.mjs",
         "tools/build_project_agency_vendor_evidence.mjs",
         "tools/capture_guide_journeys.py",
         "tools/d1_deploy_fingerprint.mjs",
-        "tools/lib/entity_intelligence_build.mjs",
         "tools/lib/held_input_release.mjs",
-        "tools/lib/linked_release_generation.mjs",
-        "tools/measure_passport_ei_densify.mjs"
+        "tools/lib/linked_release_generation.mjs"
       ],
       "served_reader_files": [
         "site/pages_edge.mjs"
@@ -583,22 +579,17 @@
         "site/data/procurement_spine_sources.json"
       ],
       "owner_files": [
-        "entity_resolution/cross_domain/pin_family_mismatch.mjs",
         "ops/first-class-refresh/rebuild-institution-census.mjs",
         "site/organization_index_contract.mjs",
-        "tools/build_entity_intelligence.mjs",
         "tools/build_lobbying_vendor_links.mjs",
-        "tools/build_procurement_crosswalk.mjs",
         "tools/build_shared_procurement_read_model.mjs",
         "tools/check_institution_source_census.mjs",
         "tools/contract_ceiling_use.mjs",
         "tools/contract_date_discrepancies.mjs",
         "tools/contract_record_changes.mjs",
         "tools/densify_passport_public_fields.mjs",
-        "tools/lib/entity_intelligence_build.mjs",
         "tools/lib/organization_index_sources.mjs",
         "tools/lib/procurement_index_coherence.mjs",
-        "tools/measure_passport_ei_densify.mjs",
         "tools/merge_retained_passport_families.mjs",
         "tools/remeasure_rc1_plan_passport_prefix.py",
         "tools/source_health_observations.mjs",
@@ -642,7 +633,6 @@
         "tools/build_shared_procurement_read_model.mjs",
         "tools/d1_deploy_fingerprint.mjs",
         "tools/evaluate_comparative_signals.mjs",
-        "tools/lib/entity_intelligence_build.mjs",
         "tools/lib/organization_index_sources.mjs",
         "tools/lib/procurement_index_coherence.mjs",
         "tools/source_health_observations.mjs",
@@ -652,8 +642,7 @@
         "worker/src/lib/data_plane_production_head.mjs"
       ],
       "release_recording_reader_files": [
-        "tools/pinned_replay.mjs",
-        "tools/replay_registered_contract_award_match.mjs"
+        "tools/pinned_replay.mjs"
       ]
     },
     {
@@ -971,7 +960,6 @@
         "tools/build_primary_documents.mjs",
         "tools/build_process_conformance.mjs",
         "tools/capture_guide_journeys.py",
-        "tools/lib/entity_intelligence_build.mjs",
         "tools/prepare_guide_preview.mjs",
         "worker/src/lib/compile.mjs",
         "worker/src/lib/filter.mjs",
@@ -1005,10 +993,7 @@
       "paths": [
         "site/data/passport_checkbook_crosswalk.json"
       ],
-      "owner_files": [
-        "entity_resolution/cross_domain/pin_family_mismatch.mjs",
-        "tools/build_procurement_crosswalk.mjs"
-      ]
+      "owner_files": []
     },
     {
       "dataset_id": "procurement-evidence",
@@ -1169,7 +1154,6 @@
         "tools/build_property_cross_domain.mjs",
         "tools/build_zap_bbl_warehouse_lookup.mjs",
         "tools/land_place_refresh.mjs",
-        "tools/lib/entity_intelligence_build.mjs",
         "tools/lib/land_mapability_census.mjs",
         "tools/lib/linked_release_generation.mjs",
         "tools/lib/warehouse_route_scoped_publication.mjs",
@@ -1375,7 +1359,6 @@
         "tools/build_community_board_financial_identity.mjs",
         "tools/build_community_board_money.mjs",
         "tools/build_community_board_payment_actuals.mjs",
-        "tools/build_connected_history_cohort.mjs",
         "tools/build_keyword_search_index.mjs",
         "tools/capture_connected_histories_geographic_discoverability_production_read.py",
         "tools/capture_connected_history_coverage.py",
@@ -1516,8 +1499,7 @@
       "owner_files": [
         "tools/build_agency_constellation_documents.mjs",
         "tools/lib/held_input_release.mjs",
-        "tools/lib/linked_release_generation.mjs",
-        "tools/measure_passport_ei_densify.mjs"
+        "tools/lib/linked_release_generation.mjs"
       ]
     },
     {
@@ -2017,7 +1999,6 @@
         "tools/build_property_disposition_cohort.mjs",
         "tools/build_property_ll48_lookup.mjs",
         "tools/lib/agency_source_identity_snapshot.mjs",
-        "tools/lib/entity_intelligence_build.mjs",
         "tools/lib/property_disposition_cohort.mjs"
       ],
       "served_reader_files": [
@@ -2115,7 +2096,6 @@
         "tools/build_board_bp_land_bridge.mjs",
         "tools/build_ceqr_project_milestone_reconciliation.mjs",
         "tools/build_community_board_district_projects.mjs",
-        "tools/build_connected_history_cohort.mjs",
         "tools/build_council_land_bridge.mjs",
         "tools/build_council_land_matter_links.mjs",
         "tools/build_cross_spine_shadow_census.mjs",
@@ -2133,8 +2113,6 @@
         "tools/capture_land_same_applicant_projects.py",
         "tools/capture_notice_land_zap_spine.py",
         "tools/capture_phc06_land_hearing_authority_copy.mjs",
-        "tools/lib/connected_history_cohort.mjs",
-        "tools/lib/entity_intelligence_build.mjs",
         "tools/lib/linked_release_generation.mjs",
         "tools/lib/warehouse_route_scoped_publication.mjs",
         "tools/render_project_matter_connection_fixtures.mjs",

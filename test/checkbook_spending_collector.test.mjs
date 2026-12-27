@@ -89,13 +89,19 @@ describe("Checkbook Spending normalization + retention", () => {
     assert.equal(mismatch.method, "seed_contract_id_mismatch");
     assert.equal(mismatch.precision_ok, false);
 
-    // Residual pin prefix: payment pin is a proper prefix of a longer contract pin/epin.
+    // Exact residual PIN matches under the public contract; prefix heuristics are retired.
     const pinJoin = joinPaymentToContract(
-      { contract_id: "CT-UNKNOWN", pin: "10026P0001", document_id: "3" },
+      { contract_id: "CT-UNKNOWN", pin: "10026P0001001", document_id: "3" },
       [{ contract_id: "CT-ALPHA", pin: "10026P0001001" }],
     );
     assert.equal(pinJoin.matched, true);
-    assert.ok(["pin_prefix_of_epin", "exact"].includes(pinJoin.method) || pinJoin.method === "pin_prefix_of_epin");
+    assert.equal(pinJoin.method, "exact");
+
+    const prefixOnly = joinPaymentToContract(
+      { contract_id: "CT-UNKNOWN", pin: "10026P0001", document_id: "4" },
+      [{ contract_id: "CT-ALPHA", pin: "10026P0001001" }],
+    );
+    assert.equal(prefixOnly.matched, false);
   });
 
   it("measures usefulness and precision gates on the fixture kill sample", () => {

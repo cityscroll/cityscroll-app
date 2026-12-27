@@ -10,14 +10,6 @@
       "path": "site/connected_history_time.mjs"
     },
     {
-      "id": "connected-history-time-lib",
-      "path": "tools/lib/connected_history_time.mjs"
-    },
-    {
-      "id": "connected-history-time-builder",
-      "path": "tools/build_connected_history_time.mjs"
-    },
-    {
       "id": "connected-history-time-artifact",
       "path": "site/data/connected_history_time.json"
     },

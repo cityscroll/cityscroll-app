@@ -27,7 +27,7 @@ import {
   checkbookAcquisitionState,
   normalizeCheckbookContractId,
 } from "./lib/checkbook_lifecycle.mjs";
-import { stripOneSuffix, normId } from "./lib/passport_join.mjs";
+import { normId } from "./lib/passport_id_contract.mjs";
 import {
   dualWriteCheckbookContractObservations,
   dualWriteCheckbookSpendingObservations,
@@ -369,14 +369,8 @@ export function relatedPinCandidates(pin) {
   add(exact);
   const base = pinBase(exact);
   if (base) add(base);
-  // Alnum-normalized strip of A001 / R001-style tails (and a second strip).
   let n = normId(exact);
-  for (let i = 0; i < 2; i += 1) {
-    const stripped = stripOneSuffix(n);
-    if (!stripped || stripped === n) break;
-    add(stripped);
-    n = stripped;
-  }
+  if (n) add(n);
   // Numeric task-order tail (…001) — common on award PINs vs solicitation stems.
   n = normId(exact);
   for (let i = 0; i < 2; i += 1) {

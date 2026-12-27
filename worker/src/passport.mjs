@@ -16,7 +16,7 @@ import {
   mapContractRow,
   mapRfxRow,
 } from "./lib/passport_parse.mjs";
-import { joinPinToEpin, normId, stripOneSuffix, EPIN_PREFIX_MIN_LEN, restOkForPrefixJoin } from "./lib/passport_join.mjs";
+import { matchExactPinToEpin, normId } from "./lib/passport_id_contract.mjs";
 import {
   computeSourceRecordHash,
   SOURCE_RECORD_INSERT_SQL,
@@ -1445,9 +1445,7 @@ function payloadsFrom(rows) {
 }
 
 /**
- * SQL-backed EPIN lookup for one PIN. Tries exact → strip-suffix → pin-prefix-of-epin
- * → epin-prefix-of-pin (len ≥ EPIN_PREFIX_MIN_LEN, remainder task/line tails) without loading
- * the full EPIN corpus into memory.
+ * SQL-backed exact EPIN lookup for one PIN.
  */
 async function resolveTableForPin(env, table, pin) {
   if (!PASSPORT_TABLES.has(table)) {
@@ -1456,74 +1454,11 @@ async function resolveTableForPin(env, table, pin) {
   const p = normId(pin);
   if (!p) return { rows: [], join: null };
 
-  // 1) exact
-  let res = await env.DB.prepare(
+  const res = await env.DB.prepare(
     `SELECT payload, epin_norm FROM ${table} WHERE epin_norm = ? LIMIT 25`,
   ).bind(p).all();
   if (res.results?.length) {
     return { rows: payloadsFrom(res), join: { method: "exact", epin: p } };
-  }
-
-  // 2) strip one (or two) trailing suffixes from PIN
-  let stripped = stripOneSuffix(p);
-  if (stripped) {
-    res = await env.DB.prepare(
-      `SELECT payload, epin_norm FROM ${table} WHERE epin_norm = ? LIMIT 25`,
-    ).bind(stripped).all();
-    if (res.results?.length) {
-      return { rows: payloadsFrom(res), join: { method: "pin_strip_suffix", epin: stripped } };
-    }
-    const stripped2 = stripOneSuffix(stripped);
-    if (stripped2) {
-      res = await env.DB.prepare(
-        `SELECT payload, epin_norm FROM ${table} WHERE epin_norm = ? LIMIT 25`,
-      ).bind(stripped2).all();
-      if (res.results?.length) {
-        return { rows: payloadsFrom(res), join: { method: "pin_strip_suffix", epin: stripped2 } };
-      }
-    }
-  }
-
-  // 3) PIN is prefix of EPIN (short notice PIN → longer PASSPort EPIN)
-  if (p.length >= EPIN_PREFIX_MIN_LEN) {
-    res = await env.DB.prepare(
-      `SELECT payload, epin_norm FROM ${table}
-        WHERE epin_norm LIKE ? AND length(epin_norm) > ?
-        LIMIT 25`,
-    ).bind(`${p}%`, p.length).all();
-    const filtered = (res.results || []).filter((row) => {
-      const rest = String(row.epin_norm).slice(p.length);
-      return restOkForPrefixJoin(rest);
-    });
-    if (filtered.length) {
-      return {
-        rows: payloadsFrom({ results: filtered }),
-        join: { method: "pin_prefix_of_epin", epin: filtered[0].epin_norm },
-      };
-    }
-  }
-
-  // 4) EPIN is prefix of PIN — candidate EPINs are prefixes of p with len ≥ min
-  const prefixCandidates = [];
-  for (let L = Math.min(p.length - 1, 20); L >= EPIN_PREFIX_MIN_LEN; L--) {
-    const rest = p.slice(L);
-    if (restOkForPrefixJoin(rest)) {
-      prefixCandidates.push(p.slice(0, L));
-    }
-  }
-  if (prefixCandidates.length) {
-    // Prefer longest prefix (first in list)
-    for (const cand of prefixCandidates) {
-      res = await env.DB.prepare(
-        `SELECT payload, epin_norm FROM ${table} WHERE epin_norm = ? LIMIT 25`,
-      ).bind(cand).all();
-      if (res.results?.length) {
-        return {
-          rows: payloadsFrom(res),
-          join: { method: "epin_prefix_of_pin", epin: cand },
-        };
-      }
-    }
   }
 
   return { rows: [], join: null };
@@ -1624,5 +1559,5 @@ export async function lookupPassportForPin(env, pin) {
   };
 }
 
-// Re-export pure join helpers for tests / other modules.
-export { joinPinToEpin, normId };
+// Re-export exact-ID helpers for tests / other modules.
+export { matchExactPinToEpin, normId };

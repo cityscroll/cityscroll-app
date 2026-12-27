@@ -3,7 +3,7 @@
 
 import { parseDeadlineValue } from "../../site/procurement_deadline_projection.mjs";
 import { parseUsDate } from "./lib/passport_lifecycle.mjs";
-import { buildEpinIndex, joinPinToEpin, normId } from "./lib/passport_join.mjs";
+import { buildEpinIndex, joinPinToEpin, normId } from "./lib/passport_id_contract.mjs";
 import { passportPublicOfficialSource } from "./lib/passport_parse.mjs";
 import {
   ensurePassportSchema,

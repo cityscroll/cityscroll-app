@@ -28,7 +28,7 @@ Host-side reseed: `node tools/passport_remote_reseed.mjs`.
 
 ## Join
 
-See `worker/src/lib/passport_join.mjs` and measured rates in
+See `worker/src/lib/passport_id_contract.mjs` and measured rates in
 `site/data/source_contracts.json` (`join_measurement`) and
 `verification_receipts/passport_public_2026-07-30.json`.
 

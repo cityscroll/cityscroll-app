@@ -200,8 +200,8 @@ export function buildProcurementCoherenceCases() {
   }, {
     contracts: [],
     rfx: [{
-      epin: "84125B0005",
-      epin_norm: "84125B0005",
+      epin: "84125B0005001",
+      epin_norm: "84125B0005001",
       procurement_name: "Signal redesign",
       agency: "Transportation",
       rfx_status: "Closed",

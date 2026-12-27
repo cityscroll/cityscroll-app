@@ -8,7 +8,7 @@
 
 import { officialSourceLink } from "./affordance_grammar.mjs";
 import { passportPublicOfficialSource } from "../worker/src/lib/passport_parse.mjs";
-import { isPassportPendingStatus, isPassportRegisteredStatus } from "../worker/src/lib/passport_join.mjs";
+import { isPassportPendingStatus, isPassportRegisteredStatus } from "../worker/src/lib/passport_id_contract.mjs";
 import {
   PROCUREMENT_PROCESS_STATE_LABELS,
   procurementProcessStateRank,

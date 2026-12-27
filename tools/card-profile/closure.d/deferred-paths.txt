@@ -144,7 +144,6 @@ site/data/passport_sources/verification_receipts/passport_rfx_documents_2026-07-
 site/data/people_domain_observations.json
 site/data/performance_evidence_sources.json
 site/data/person_hub_sources/verification_receipts/person_hub_source_records_2026-08-11.json
-site/data/pin_family_mismatch_review.json
 site/data/procurement_browse_rows.json
 site/data/procurement_contract_lifecycle.json
 site/data/procurement_contract_service_geography.json
@@ -233,7 +232,6 @@ warehouse/lib/navigator_rfx_document_facts.mjs
 warehouse/lib/navigator_rfx_documents.mjs
 warehouse/lib/non_council_document_read.mjs
 warehouse/lib/ocp_catalog_freshness.mjs
-warehouse/lib/procurement_parcel_relations.mjs
 warehouse/lib/sbs_certified_business_directory.mjs
 warehouse/lib/zap_board_dispositions.mjs
 warehouse/receipts/proof/analytics_registered_contracts_population_latest.json

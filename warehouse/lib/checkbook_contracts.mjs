@@ -2,7 +2,7 @@
 
 import { createHash } from "node:crypto";
 import { matchesCrolAwardPublication } from "../../site/crol_notice_publication_policy.mjs";
-import { normId } from "../../worker/src/lib/passport_join.mjs";
+import { normId } from "../../worker/src/lib/passport_id_contract.mjs";
 
 const clean = (value) => String(value ?? "")
   .replace(/&amp;/gi, "&")

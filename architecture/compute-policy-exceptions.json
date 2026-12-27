@@ -887,7 +887,7 @@
       },
       "evidence_digest": "2c6196e459c804b4ae61738f727adc6642c0b12e8bbd8bf1cf000a3edd20093d",
       "expires_at": "2027-12-31",
-      "code_digest": "e96f3956fc321928e034b487cbdfbad59e7cf7c1a5b07c066c329bc68e8023c5"
+      "code_digest": "3614dfe219cf27d4daff760cc30048a4391ad2912c4819cafad1a3219b1db3a7"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2201,7 +2201,7 @@
       },
       "evidence_digest": "05b24ade10161baa830724f71168a3c2d8deab7261aa32918443f870ed6c28e8",
       "expires_at": "2027-12-31",
-      "code_digest": "cc1949d6074fa10ceeaa576a52c8a3e571c32beaabbe63854760304830408035"
+      "code_digest": "4653c82180781b1873b5bdef7bac742515cd4e70dae9e5b7327629cbd3019d37"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3062,7 +3062,7 @@
         }
       },
       "evidence_digest": "34efdce90cdeacf0d42dff48b88b4c46b3fc027aa3b36ca86cad81c301d85c7d",
-      "code_digest": "7c035d4d5f58524255d3f7915bda2b2bf53867741235f3e7840e789230752a7c"
+      "code_digest": "e3e71647f5958cfad1c845f1b62650aa521c3910fd4042f6ca26694a939ce15b"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3112,7 +3112,7 @@
         }
       },
       "evidence_digest": "5a8642cf4ff187492fa81070e63274bb69fb89abc413b477d0aa4db6f6293212",
-      "code_digest": "013103ac595a33e39a4a663b992b6895813271efc035235e5c9d50512559fd5f"
+      "code_digest": "de3c9caf03caebf10b0c4d0e69a342945707b340d34cb4222c523b36f897a7f3"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3654,7 +3654,7 @@
       },
       "evidence_digest": "7391aeff47d1529198073bd048ea122c39f618360cfeb0a7f780de44d629b2b7",
       "expires_at": "2027-12-31",
-      "code_digest": "d9c13a2c558d9a1842604f87cc3ce88a2130a0eda1172f958551778b180b33d0"
+      "code_digest": "7aa5d0aa28328823f07c02bb1da27295e146d843f3c4fbd207c76eccd4cd2a6b"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3703,7 +3703,7 @@
       },
       "evidence_digest": "5d6ac09f20336460f8fb67d85a7b68c53b4e02283f0cf8a885962c4417a693f0",
       "expires_at": "2027-12-31",
-      "code_digest": "d6fc94981a7287f6a7054cf8d80b402c9798606e9b50ddf82bcb14b7d263f7eb"
+      "code_digest": "182e81500fb084fab9c69df4fe54a88300e25bded6565251fc7130fef8c25f2c"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3752,7 +3752,7 @@
       },
       "evidence_digest": "9da0bf97967217d4aaab2ff07da46115093def958f5317190ff7664ca50aa9c2",
       "expires_at": "2027-12-31",
-      "code_digest": "20b066d956c159d353e0f41c314730aeb8206796accc0db5986ea84b02ec9d30"
+      "code_digest": "22d6bbbe9e387725773d90d95679055fc408eeea103b960e0e739362fd61c9b9"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3800,7 +3800,7 @@
       },
       "evidence_digest": "f9fc5c1b8da3570588a04eaa5290fa00ac172271a5aa3e2d9bb3bc9f1d5ea992",
       "expires_at": "2027-12-31",
-      "code_digest": "42d98575d9ee2504d71debbef6f111bf7b72788ba134c66e2329621a3e167e1c"
+      "code_digest": "3714b79464c656b448a1b4fa1afa871f7e4da2c3689b57c77df21fa6d1ca00ef"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4673,7 +4673,7 @@
         }
       },
       "evidence_digest": "c08d1746e243b75dbd6e106feb3769b9dc636f336d0043e59008294816538dc5",
-      "code_digest": "23fb1f29e227815b28350d28cd4fc1fa6c4de21cbea8ca33a31b851da93436c2",
+      "code_digest": "93a35eaa522e7c4a0792347397d608695a7f2292516116c0303c7076ad9d5c4d",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
         "threshold": 80,
@@ -5705,7 +5705,7 @@
         "threshold": 30450,
         "action": "Repeat the benchmark when the input exceeds the measured row count."
       },
-      "code_digest": "43192d4a0a499f96adead13efaf853b35f41b986343bb56c082bb0efa45b0d11"
+      "code_digest": "2e05fd8e601c8f9f2aaebcffe89e0a68f03bb8579f9c1ef834d24365e98c89e5"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -5756,7 +5756,7 @@
         "threshold": 100000,
         "action": "Repeat the benchmark when the collector's raw-row bound exceeds the measured row count."
       },
-      "code_digest": "df6a5fdc382c606c20d263d1829f9c724cb7cd5478542909dcbdd3f0778d9334"
+      "code_digest": "fd1313b8881d5c791387a4c470d08d4adbde054617064cd7735d24d62f86bfbc"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -5807,7 +5807,7 @@
         "threshold": 100000,
         "action": "Repeat the benchmark when the collector's raw-row bound exceeds the measured row count."
       },
-      "code_digest": "6e54c0b942d3e6ebe15e557e1565477a728a0e7d79d4fae06c3fe1d5e13cdab9"
+      "code_digest": "e60a91f153d1785e22650fed7f9339af6256de89f9882a6145ea866be7cd2255"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -6571,7 +6571,7 @@
       },
       "evidence_digest": "42370dba10f62b11f7d1cf0a63a040702d36ed7460edf4249f9a816649c49071",
       "expires_at": "2027-06-30",
-      "code_digest": "45f87050a962f69586d7381bd147c7a4b538311fc895586f151b4fc7deeb727e"
+      "code_digest": "6ebd4f4bd1768250c844659d853c7b2591d24b5f55fbad8384f39fc4a525e61c"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8747,7 +8747,7 @@
         }
       },
       "evidence_digest": "b035a77f979f7772b4d9761163d4f5e463745e7ef7d554bbfc450fab3d6d1c6a",
-      "code_digest": "f05c725d95578a0d82539821c4526de5ccd41a9fa811edc5261da3595e7cd12c",
+      "code_digest": "edbfca5c1f0ddc2e1b57876cf83a1e7d67f9ffa4c032d9bc1217b32c780d6b38",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
         "threshold": 80,
@@ -8793,7 +8793,7 @@
         }
       },
       "evidence_digest": "e5513e46807e852471b23dfb80fcdfe5e864269735db5e6069cddf13169e8971",
-      "code_digest": "33250082e067f03cc4dea2627a387d0292dc8ea927c6632fa866f548b1352f38",
+      "code_digest": "083fcfd4f110799dd108cb48ec12be2d7dc7cd9fc58d2d519a1207a5cb1f55c5",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
         "threshold": 80,
@@ -10730,112 +10730,7 @@
         "threshold": 250000,
         "action": "Repeat the benchmark when the two inputs together exceed 250,000 rows, about three times the measured 84,686."
       },
-      "code_digest": "ea08dc4a684127653ed694129ba313f10482daf9c3532dbe6994398acb069d31"
-    },
-    {
-      "schema": "cityscroll.compute-policy-exception.v1",
-      "path": "tools/replay_registered_contract_award_match.mjs",
-      "symbol": "compareAwardMatchRules",
-      "owner": "procurement-records",
-      "input_scale": {
-        "max_rows": 84686,
-        "unit": "registered contracts plus City Record award notices"
-      },
-      "budget": {
-        "value": 500,
-        "unit": "ms"
-      },
-      "rationale": "The pinned replay's comparison: it groups award notices by PIN once, runs the previous rule and the shipped rule over every registered contract, and counts the differences by period, fiscal year and document code. Each sort is over one PIN's few notices or over a handful of count labels. It runs only in the offline replay and its test, started by hand or by the test suite, never in a build or a request.",
-      "evidence": {
-        "schema": "cityscroll.compute-policy-evidence.v1",
-        "sampling": "Seven timed calls after one warm-up call, in one process, over the registered-contract file and award lookup pinned in test/pinned-replay/registered-contract-award-match-pin.json (30,450 registered contracts, 54,236 award notices); the input digest is the SHA-256 of that pin's file list.",
-        "measurement": {
-          "method": "within_budget",
-          "unit": "ms",
-          "input_digest": "afa4ebdebf6e40e21ddee9dee78ffdd3c6be85f2864f7610fad472e454573119",
-          "revisions": {
-            "base": "origin/main@69da85c30431",
-            "node": "v26.15.1"
-          },
-          "engine_counts": {
-            "javascript": 1
-          },
-          "errors": 0,
-          "peak_memory": {
-            "value": 400.9,
-            "unit": "MiB process high-water RSS, including both parsed inputs"
-          },
-          "samples": [
-            50.728,
-            48.294,
-            46.581,
-            70.121,
-            42.812,
-            42.367,
-            40.84
-          ],
-          "median": 46.581
-        }
-      },
-      "evidence_digest": "92544cbc980711ca1bedbd42b6c7cbe3366b4ceaf04d75a89429f326bd4da107",
-      "recheck_trigger": {
-        "metric": "registered contract rows plus award notice rows",
-        "threshold": 250000,
-        "action": "Repeat the benchmark when the two inputs together exceed 250,000 rows, about three times the measured 84,686."
-      },
-      "code_digest": "537ab6110799a666b7a7c172efeccd21ca7f87404c7d2f512822ef230cf35a14"
-    },
-    {
-      "schema": "cityscroll.compute-policy-exception.v1",
-      "path": "tools/replay_registered_contract_award_match.mjs",
-      "symbol": "main",
-      "owner": "procurement-records",
-      "input_scale": {
-        "max_files": 5,
-        "max_bytes": 59866035,
-        "unit": "pinned files checked against their SHA-256 before the replay reads them"
-      },
-      "budget": {
-        "value": 6000,
-        "unit": "ms"
-      },
-      "rationale": "The replay command freezes its inputs through the release hydrator, which hashes each pinned file in the cache and fetches only a file that is missing, then reads them and runs the comparison. It is an offline command started by hand; hashing and parsing 60 MB of JSON take nearly all of its time.",
-      "evidence": {
-        "schema": "cityscroll.compute-policy-evidence.v1",
-        "sampling": "Five timed runs of the whole command as a child process after one warm-up run, with every pinned file already in the cache so nothing is fetched, over the registered-contract file and award lookup pinned in test/pinned-replay/registered-contract-award-match-pin.json (30,450 registered contracts, 54,236 award notices); the input digest is the SHA-256 of that pin's file list.",
-        "measurement": {
-          "method": "within_budget",
-          "unit": "ms",
-          "input_digest": "afa4ebdebf6e40e21ddee9dee78ffdd3c6be85f2864f7610fad472e454573119",
-          "revisions": {
-            "base": "origin/main@69da85c30431",
-            "node": "v26.15.1"
-          },
-          "engine_counts": {
-            "javascript": 1
-          },
-          "errors": 0,
-          "peak_memory": {
-            "value": 478.6,
-            "unit": "MiB high-water RSS of one run of the command"
-          },
-          "samples": [
-            327.645,
-            320.329,
-            321.2,
-            310.64,
-            323.556
-          ],
-          "median": 321.2
-        }
-      },
-      "evidence_digest": "fcf09d3cfbcdb6e60749ed2e98256959245c65ccff91c03c40f3432ec9c79ad6",
-      "recheck_trigger": {
-        "metric": "bytes of pinned input",
-        "threshold": 180000000,
-        "action": "Repeat the benchmark when the pinned inputs exceed 180 MB, three times the measured 60 MB."
-      },
-      "code_digest": "33af8c6c9b0d13406fb4f3a618a456944e1ebcdba6c44b0440c3afe096fcc382"
+      "code_digest": "96f670ca465875664b0fed5a9dc604bd930d40b9e975acd391cc4ab2b3894bf9"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",

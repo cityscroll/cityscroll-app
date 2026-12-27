@@ -10,7 +10,7 @@
 import {
   resolveAgencySubject,
   resolveVendorSubject,
-} from "./object_links.mjs";
+} from "./read_contract.mjs";
 import {
   projectAgencyVendorAssertionIdentity,
   projectAgencyVendorSubjectInspectorHref,

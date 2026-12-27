@@ -10,10 +10,6 @@
       "path": "tools/connected_history_coverage.mjs"
     },
     {
-      "id": "connected-history-coverage-builder",
-      "path": "tools/build_connected_history_coverage.mjs"
-    },
-    {
       "id": "connected-history-coverage-capture",
       "path": "tools/capture_connected_history_coverage.py"
     },
@@ -24,10 +20,6 @@
     {
       "id": "connected-history-coverage-receipt",
       "path": "site/data/connected_history_sources/verification_receipts/connected_history_coverage_latest.json"
-    },
-    {
-      "id": "connected-history-coverage-tests",
-      "path": "test/connected_history_coverage.test.mjs"
     }
   ]
 }

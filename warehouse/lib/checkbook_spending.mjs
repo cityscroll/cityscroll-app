@@ -5,7 +5,7 @@ import {
   buildEpinIndex,
   joinPinToEpin,
   normId,
-} from "../../worker/src/lib/passport_join.mjs";
+} from "../../worker/src/lib/passport_id_contract.mjs";
 import {
   checkbookSpendingSourceSystemId,
   CHECKBOOK_SPENDING_SOURCE_SYSTEM,

@@ -25,7 +25,7 @@
 // RFx metadata (due date, method, status, commodity) remains edge-materialized
 // via passport_rfx / passport_join — this module is documents-only.
 
-import { buildEpinIndex, joinPinToEpin } from "./passport_join.mjs";
+import { buildEpinIndex, joinPinToEpin } from "./passport_id_contract.mjs";
 
 /** Columns present on public_rfx_data rows after mapRfxRow (no document URLs). */
 export const RFX_PUBLIC_COLUMNS = Object.freeze([

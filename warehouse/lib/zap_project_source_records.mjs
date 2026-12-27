@@ -6,9 +6,13 @@ import {
   ZAP_PROJECTS_SOURCE_SYSTEM,
 } from "../../worker/src/lib/zap_project_source_records.mjs";
 import {
-  linkObservation,
-  observationFromLandRow,
-} from "../../entity_resolution/cross_domain/object_links.mjs";
+  makeObjectLink,
+  resolveAgencySubject,
+  resolveVendorSubject,
+  AGENCY_METHOD,
+  AGENCY_METHOD_VERSION,
+} from "../../entity_resolution/cross_domain/index.mjs";
+import { formatSubjectRef } from "../../worker/src/lib/subject_registry.mjs";
 
 export const USEFULNESS_FLOOR = 0.3;
 export const PRECISION_FLOOR = 0.95;
@@ -57,20 +61,34 @@ export function retainZapProjectSourceRecords(rows = [], { observedAt } = {}) {
     retained.push(normalized);
     records.push(sourceRecord(normalized, raw, at));
 
-    const observation = observationFromLandRow(normalized, {
-      sourceSystem: ZAP_PROJECTS_SOURCE_SYSTEM,
-    });
-    const linked = observation ? linkObservation(observation) : { links: [] };
-    // Some publisher rows have no civic event date. The retention clock is an
-    // observation clock, not a fabricated milestone, and completes provenance
-    // only on this shadow edge projection.
-    edges.push(...linked.links.map((edge) => ({
-      ...edge,
-      provenance: {
-        ...edge.provenance,
-        observed_at: edge.provenance?.observed_at || at,
-      },
-    })));
+    const landRef = formatSubjectRef("project", normalized.project_id || normalized.source_system_id);
+    const applicant = String(normalized.primary_applicant || "").trim();
+    const applicantLinks = [];
+    if (landRef && applicant) {
+      const agency = resolveAgencySubject(applicant);
+      const vendor = !agency ? resolveVendorSubject(applicant) : null;
+      const target = agency || vendor;
+      if (target) {
+        const edge = makeObjectLink({
+          type: agency ? "applicant_agency" : "applicant_vendor",
+          from: landRef,
+          to: target.ref,
+          domain: "land",
+          confidence: "strong",
+          method: agency ? AGENCY_METHOD : "vendor_stem_v1",
+          method_version: agency ? AGENCY_METHOD_VERSION : "1",
+          provenance: {
+            source_system: ZAP_PROJECTS_SOURCE_SYSTEM,
+            source_record_id: `${ZAP_PROJECTS_SOURCE_SYSTEM}:${normalized.source_system_id}`,
+            source_fields: ["primary_applicant"],
+            observed_at: normalized.observed_at || at,
+            input_value: applicant,
+          },
+        });
+        if (edge) applicantLinks.push(edge);
+      }
+    }
+    edges.push(...applicantLinks);
   }
 
   const linkedRecordIds = new Set(edges.map((edge) => edge?.provenance?.source_record_id));

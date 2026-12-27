@@ -89,8 +89,7 @@ const MONEY_DEFAULT_SNAPSHOT_URL="data/money_default_open.json";
 const MONEY_AGENCIES_SNAPSHOT_URL="data/money_procurement_agencies.json";
 const MONEY_RESIDENT_SNAPSHOT_URL="data/money_resident_snapshot.json";
 const MONEY_PROCUREMENT_QUERY_URL="data/procurement_browse_query.json";
-const PIN_FAMILY_REVIEW_URL="data/pin_family_mismatch_review.json";
-let moneyDefaultSnapshotPromise=null,moneyAgenciesSnapshotPromise=null,moneyResidentSnapshotPromise=null,moneyActionLocationToolsPromise=null,moneyPinSiblingPromise=null,pinFamilyReviewPromise=null;
+let moneyDefaultSnapshotPromise=null,moneyAgenciesSnapshotPromise=null,moneyResidentSnapshotPromise=null,moneyActionLocationToolsPromise=null,moneyPinSiblingPromise=null;
 let analyticalProjectionPromise=null;
 // Resolved at call time: these helpers come from the shared application scope,
 // so binding them while this module is still evaluating can read a declaration
@@ -1530,12 +1529,7 @@ function moneyPinSiblingGrouping(){
   return moneyPinSiblingPromise||=import("../pin_sibling_grouping.mjs").catch(()=>null);
 }
 function loadPinFamilyReview(){
-  if(!pinFamilyReviewPromise){
-    pinFamilyReviewPromise=fetch(PIN_FAMILY_REVIEW_URL)
-      .then(r=>r.ok?r.json():null)
-      .catch(()=>null);
-  }
-  return pinFamilyReviewPromise;
+  return Promise.resolve(null);
 }
 const moneyPinCandidateByRow=new WeakMap();
 function moneyPinCandidateChipHTML(row){

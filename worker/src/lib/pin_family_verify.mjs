@@ -3,20 +3,39 @@
  * Verdicts are append-only evidence; they do not rewrite the public crosswalk.
  */
 
-import reviewDoc from "../data/pin_family_mismatch_review.json" with { type: "json" };
-import {
-  PIN_FAMILY_DECISIONS,
-  PIN_FAMILY_REVIEW_VERSION,
-  findReviewPair,
-  reviewQueuePairs,
-} from "../../../entity_resolution/cross_domain/pin_family_mismatch.mjs";
-
+export const PIN_FAMILY_REVIEW_VERSION = "pin_family_mismatch_review_v1";
 export const PIN_FAMILY_VERIFY_VERSION = PIN_FAMILY_REVIEW_VERSION;
+export const PIN_FAMILY_DECISIONS = Object.freeze([
+  "same_contract",
+  "related_instrument",
+]);
+
+const EMPTY_REVIEW_DOC = Object.freeze({
+  version: PIN_FAMILY_REVIEW_VERSION,
+  pairs: Object.freeze([]),
+  metrics: Object.freeze({
+    pin_family_id_mismatches: 0,
+    auto_related_instrument: 0,
+    needs_review: 0,
+  }),
+});
+
+export function reviewQueuePairs(review = EMPTY_REVIEW_DOC, { includeAuto = false } = {}) {
+  const pairs = Array.isArray(review?.pairs) ? review.pairs : [];
+  return includeAuto ? pairs : pairs.filter((pair) => pair?.identity_class === "needs_review");
+}
+
+export function findReviewPair(review = EMPTY_REVIEW_DOC, pairId) {
+  const target = clean(pairId);
+  if (!target) return null;
+  const pairs = Array.isArray(review?.pairs) ? review.pairs : [];
+  return pairs.find((pair) => pair?.pair_id === target) || null;
+}
 
 const clean = (value) => String(value ?? "").replace(/\s+/g, " ").trim();
 
-export function loadPinFamilyReview(doc = reviewDoc) {
-  return doc;
+export function loadPinFamilyReview(doc = EMPTY_REVIEW_DOC) {
+  return doc || EMPTY_REVIEW_DOC;
 }
 
 export function pinFamilyVerdictInput(body = {}) {
@@ -173,7 +192,7 @@ export function pinFamilyReviewPayload(doc = reviewDoc, events = [], { includeAu
   };
 }
 
-export function renderPinFamilyVerifyPage(doc = reviewDoc, eventsByPair = {}, currentUrl = "https://desk.invalid/admin/pin-family-verify") {
+export function renderPinFamilyVerifyPage(doc = EMPTY_REVIEW_DOC, eventsByPair = {}, currentUrl = "https://desk.invalid/admin/pin-family-verify") {
   const url = new URL(currentUrl);
   const includeAuto = url.searchParams.get("view") === "auto";
   const sessionActor = url.searchParams.get("actor") || "";
@@ -221,5 +240,3 @@ export function renderPinFamilyVerifyPage(doc = reviewDoc, eventsByPair = {}, cu
     ${cards || '<p class="empty">No genuinely ambiguous PIN-family pairs are waiting. Auto-labeled related instruments are on the audit view.</p>'}
   </body></html>`;
 }
-
-export { findReviewPair, reviewQueuePairs };

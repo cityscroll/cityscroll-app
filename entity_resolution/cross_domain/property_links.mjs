@@ -21,13 +21,31 @@ import {
   makeProvenance,
   resolveAgencySubject,
   resolveVendorSubject,
-  observationFromMoneyRow,
   CROSS_DOMAIN_METHOD,
   CROSS_DOMAIN_METHOD_VERSION,
   CROSS_DOMAIN_OBJECT_LINK_VERSION,
   EXACT_KEY_EDGE_TIER,
   EXACT_KEY_EDGE_TIER_VERSION,
-} from "./object_links.mjs";
+} from "./read_contract.mjs";
+
+function observationFromMoneyRow(r) {
+  if (!r || typeof r !== "object") return null;
+  const vendor_name = clean(r.vendor_name || r.vendor || r.prime_vendor);
+  const id = clean(r.request_id || r.contract_id || r.id);
+  if (!vendor_name || !id) return null;
+  return {
+    domain: "money",
+    subject_ref: r.subject_ref || formatSubjectRef("notice", id),
+    vendor_name,
+    title: clean(r.short_title || r.title || r.purpose),
+    amount: r.contract_amount ?? r.current_amount ?? r.amount ?? null,
+    date: clean(r.start_date || r.award_date || r.date) || null,
+    source_system: clean(r.source_system) || "city_record",
+    source_record_id: id,
+    native_key: id,
+    request_id: clean(r.request_id) || id,
+  };
+}
 import { primaryPropertyBbl, propertyLocationFromRow } from "../../site/property_location.mjs";
 
 export { normalizeBbl };
