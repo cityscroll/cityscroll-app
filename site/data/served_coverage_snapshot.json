@@ -326,8 +326,8 @@
           "source_id": "zap-api-outcomes",
           "source_name": "Zoning Application Portal — project outcomes (Planning Labs API)",
           "state": "measured",
-          "value": 16,
-          "evidence_vintage": "2026-12-23T14:25:20.795Z",
+          "value": 15,
+          "evidence_vintage": "2026-12-27T14:03:35.874Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single"
         }
