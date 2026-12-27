@@ -98,8 +98,6 @@ text only adds facts, each marked `text_source: "ocr"`; it never changes or
 removes a fact read from the text layer in the same document. Between documents, precedence decides as it does
 for typed text: a scanned addendum that moves a bid date supersedes the
 booklet, and between documents of equal precedence the text-layer value is used.
-The staging cache only grows, so the refresh reads it one file hash at a time and
-never holds more than one document's page text from it in memory.
 
 An optional model pass (`--tier2-ollama-url`) is a review aid for finding
 sentences that a later fixed rule might cover. It never adds facts or dates to
