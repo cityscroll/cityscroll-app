@@ -23,6 +23,7 @@ import {
 import { detectFileKind, runWithDocumentReader } from "../warehouse/lib/document_reader.mjs";
 import { readingFromPageTexts, withStandIn } from "./helpers/document_reader_stand_in.mjs";
 import * as standInReader from "./helpers/document_reader_stand_in.mjs";
+import { Worker } from "node:worker_threads";
 import { inflateRawSync } from "node:zlib";
 
 function zipEntryTexts(buf) {
@@ -166,6 +167,8 @@ async function refreshOpenProcurementDocuments(options = {}) {
   }, () => refreshOpenProcurementDocumentsProduction(rest)));
 }
 import { NAVIGATOR_DOCUMENT_FACTS_VERSION } from "../warehouse/lib/navigator_rfx_document_facts.mjs";
+import { extractionKeyString } from "../warehouse/lib/navigator_rfx_documents.mjs";
+import { openStagedExtractions } from "../warehouse/lib/navigator_staged_extractions.mjs";
 import { buildProcurementWorkIndex } from "../warehouse/lib/navigator_rfx_work_index.mjs";
 import { buildOpenNoticeDocumentListings } from "../tools/lib/open_notice_document_listing.mjs";
 import { textDocx, textXlsx } from "./helpers/office_files.mjs";
@@ -1755,10 +1758,19 @@ test("extraction and reading caches are replaced by rename, never rewritten in p
     const { run, stagingDir } = scannedRefreshFixture(root);
     const options = { enableOcr: true, ocrPageImpl: scannedPageText };
     await run(options);
-    const inodes = () => ["extractions", "readings"].map((name) => statSync(cacheFileIn(stagingDir, name)).ino);
-    const before = inodes();
+    const inode = (name) => statSync(cacheFileIn(stagingDir, name)).ino;
+    const before = { extractions: inode("extractions"), readings: inode("readings") };
     await run(options);
-    inodes().forEach((inode, index) => assert.notEqual(inode, before[index]));
+    assert.notEqual(inode("readings"), before.readings);
+    // A second run changes nothing in an extraction, so its file is left alone. Storing one again replaces it.
+    assert.equal(inode("extractions"), before.extractions);
+    const stored = JSON.parse(readFileSync(cacheFileIn(stagingDir, "extractions"), "utf8"));
+    const { extractions } = openStagedExtractions({
+      extractionDir: path.join(stagingDir, "extractions"), unfinishedDir: path.join(stagingDir, "extractions-unfinished"),
+    });
+    extractions.set(extractionKeyString(stored.extraction_key), stored);
+    assert.notEqual(inode("extractions"), before.extractions);
+    assert.deepEqual(JSON.parse(readFileSync(cacheFileIn(stagingDir, "extractions"), "utf8")), stored);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
@@ -2477,6 +2489,58 @@ test("a notice that has left the open list is read again from cached page text w
 
     const again = await runUnlisted();
     assert.deepEqual([again.rows_reread_from_cache, again.rows_reread_from_fetch, again.updated_shards], [0, 0, 0]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("a refresh whose cached page text is larger than its memory still reads the rows that are due", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-cache-larger-than-memory-"));
+  try {
+    const { rows, asFirstRead, reading, siteDataDir, stagingDir } = await unlistedNoticeFixture(root);
+    rewritePublishedShard(siteDataDir, readUnderOlderRules);
+    // Text of 60 other files, 4 MB each: 240 MB beside the two files that are due, for a 128 MB heap.
+    const extractionDir = path.join(stagingDir, "extractions");
+    const [sample] = readdirSync(extractionDir).map((name) => JSON.parse(readFileSync(path.join(extractionDir, name), "utf8")));
+    for (let index = 0; index < 60; index += 1) {
+      const sha256 = createHash("sha256").update(`other file ${index}`).digest("hex");
+      const key = { ...sample.extraction_key, sha256 };
+      const pages = [{ ...sample.pages[0], text: String(index % 10).repeat(4_000_000) }];
+      writeFileSync(
+        path.join(extractionDir, `${sha256}--${createHash("sha256").update(JSON.stringify(key)).digest("hex")}.json`),
+        JSON.stringify({ ...sample, extraction_key: key, pages }),
+      );
+    }
+    const listingsPath = path.join(root, "listings.json");
+    writeFileSync(listingsPath, JSON.stringify({ notices: [] }));
+
+    const summary = await new Promise((resolve, reject) => {
+      const worker = new Worker(`
+        const { parentPort, workerData } = require("node:worker_threads");
+        (async () => {
+          const { refreshOpenProcurementDocuments } = await import(workerData.refresh);
+          const { runWithDocumentReader } = await import(workerData.runner);
+          const reader = await import(workerData.reader);
+          parentPort.postMessage(await runWithDocumentReader(reader, () => reader.withStandIn({ textLayer: "test-pdf 1.0" },
+            () => refreshOpenProcurementDocuments(workerData.options))));
+        })();
+      `, {
+        eval: true,
+        resourceLimits: { maxOldGenerationSizeMb: 128 },
+        workerData: {
+          refresh: new URL("../tools/refresh_open_procurement_documents.mjs", import.meta.url).href,
+          runner: new URL("../warehouse/lib/document_reader.mjs", import.meta.url).href,
+          reader: new URL("./helpers/document_reader_stand_in.mjs", import.meta.url).href,
+          options: { listingsPath, siteDataDir, stagingDir, summaryOut: path.join(root, "summary.json"), pauseMs: 0, rereadFetchSeconds: 0 },
+        },
+      });
+      worker.once("message", resolve);
+      worker.once("error", reject);
+      worker.once("exit", (code) => reject(new Error(`the refresh ended with exit code ${code} and no summary`)));
+    });
+
+    assert.deepEqual([summary.rows_reread_from_cache, summary.rows_left_unread], [2, 0]);
+    assert.deepEqual(rows().map(reading), asFirstRead.map(reading));
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

@@ -43,7 +43,6 @@ import {
 import {
   NAVIGATOR_DOCUMENT_FACTS_VERSION,
   classifySubmissionChannel,
-  isProvisionalExtraction,
   pagesInRow,
 } from "../warehouse/lib/navigator_rfx_document_facts.mjs";
 import {
@@ -52,7 +51,9 @@ import {
   WORK_INDEX_VERSION,
   buildProcurementWorkIndex,
   composeProcurementWorkIndex,
+  extractionFor,
 } from "../warehouse/lib/navigator_rfx_work_index.mjs";
+import { openStagedExtractions } from "../warehouse/lib/navigator_staged_extractions.mjs";
 import { documentReaderStatus, readDocument, readingToExtraction, requireDocumentOcr } from "../warehouse/lib/document_reader.mjs";
 import { notePublisherReading, reconcileCorpusHandoff } from "../warehouse/lib/document_corpus_handoff.mjs";
 import { readCacheFile, writeCacheFile } from "../warehouse/lib/json_cache_file.mjs";
@@ -1022,11 +1023,8 @@ export async function refreshOpenProcurementDocuments({
 
   let cacheFilesDiscarded = 0;
   const countDiscardedCacheFile = () => { cacheFilesDiscarded += 1; };
-  const state = createNavigatorObservationState(
-    readCachedJsonFiles(extractionDir, countDiscardedCacheFile),
-    readCachedJsonFiles(readingDir, countDiscardedCacheFile),
-    readCachedJsonFiles(unfinishedDir, countDiscardedCacheFile),
-  );
+  const staged = openStagedExtractions({ extractionDir, unfinishedDir, onDiscard: countDiscardedCacheFile });
+  const state = createNavigatorObservationState([], readCachedJsonFiles(readingDir, countDiscardedCacheFile), staged);
   const priorPublication = previousSiteDataDir && existsSync(path.join(previousSiteDataDir, "procurement_documents.json"))
     ? readProcurementDocumentPublication(previousSiteDataDir)
     : null;
@@ -1170,19 +1168,14 @@ export async function refreshOpenProcurementDocuments({
       for (const [noticeId, subject] of subjectsByNoticeId) {
         noticeIdByShard.set(String(subject.rfp_id), noticeId);
       }
-      const pagesBySha = new Map();
-      for (const extraction of state.extractions.values()) {
-        if (extraction?.extraction_key?.sha256 && Array.isArray(extraction.pages)) {
-          pagesBySha.set(extraction.extraction_key.sha256, extraction.pages);
-        }
-      }
       for (const [shardId, shard] of observedShards.entries()) {
         const shardFactsCount = (shard.rows || []).reduce((acc, r) => acc + (r.facts || []).length, 0);
         if (shardFactsCount > tier2MaxExistingFacts) continue;
         for (const row of shard.rows || []) {
           // Cells are not prose, so the model never sees a spreadsheet.
-          const pages = row.file_kind === "spreadsheet" ? null : pagesBySha.get(row.sha256);
-          if (!pages || (row.facts || []).length >= 4) continue;
+          if (row.file_kind === "spreadsheet" || !row.sha256 || (row.facts || []).length >= 4) continue;
+          const pages = extractionFor(row, state.extractions.forSha)?.pages;
+          if (!pages) continue;
           const t2 = await extractTier2VerifiedFromPages({
             sha256: row.sha256,
             label: row.label,
@@ -1290,15 +1283,7 @@ export async function refreshOpenProcurementDocuments({
   }
 
   if (totalTargets > 0 || rereadRows.length > 0 || state.extraction_runs > 0) {
-    for (const extraction of state.extractions.values()) {
-      const digest = extraction.extraction_key.sha256;
-      if (isProvisionalExtraction(extraction)) {
-        writeCacheFile(path.join(unfinishedDir, `${digest}.json`), stableJson(extraction));
-        continue;
-      }
-      const keyDigest = sha256Hex(JSON.stringify(extraction.extraction_key));
-      writeCacheFile(path.join(extractionDir, `${digest}--${keyDigest}.json`), stableJson(extraction));
-    }
+    staged.writeUnfinished();
     for (const reading of state.fact_projections.values()) {
       const keyDigest = sha256Hex(reading.cache_key);
       writeCacheFile(path.join(readingDir, `${keyDigest}.json`), stableJson(reading));
@@ -1313,12 +1298,12 @@ export async function refreshOpenProcurementDocuments({
   const retainedDocumentKeys = new Set(retained.map((item) => `${item.rfp_id}:${item.document_id}`));
   const workIndex = buildProcurementWorkIndex({
     shards: [...observedShards.values()],
-    extractions: [...state.extractions.values()],
+    extractions: state.extractions.forSha,
     failures,
     generatedAt,
     retainedDocumentKeys: new Set([...retainedDocumentKeys, ...workIndexRetainedKeys]),
   });
-  const staged = stageMergedProcurementPublication({
+  const publication = stageMergedProcurementPublication({
     existingSiteDataDir: previousSiteDataDir,
     observedShards,
     observedSubjects: subjectsByNoticeId,
@@ -1342,13 +1327,13 @@ export async function refreshOpenProcurementDocuments({
     passport_targets_selected: rfpIds.length,
     city_record_targets_selected: cityRecordTargets.length,
     observed_shards: observedShardCount,
-    preserved_shards: staged.preserved_rfp_ids.length,
-    added_shards: staged.added_rfp_ids.length,
-    updated_shards: staged.updated_rfp_ids.length,
+    preserved_shards: publication.preserved_rfp_ids.length,
+    added_shards: publication.added_rfp_ids.length,
+    updated_shards: publication.updated_rfp_ids.length,
     total_shards: published.shards.length,
-    total_subjects: staged.total_subjects,
-    coverage: staged.manifest.coverage,
-    work: staged.manifest.coverage.work || null,
+    total_subjects: publication.total_subjects,
+    coverage: publication.manifest.coverage,
+    work: publication.manifest.coverage.work || null,
     extraction_cache_misses: state.extraction_runs,
     fact_cache_hits: state.fact_cache_hits ?? 0,
     fact_cache_misses: state.fact_projection_runs ?? 0,
