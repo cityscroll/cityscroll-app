@@ -590,3 +590,47 @@ test("a vendor with neither lobbying filings nor Council funding matches the pag
   assert.equal(html, previous);
   assert.doesNotMatch(html, /Lobbying filings|City Council funding|vendor-name-match/);
 });
+
+test("the edge loads dos_entities_vendor_lookup.json from the data plane when ASSETS misses", async () => {
+  const oneMatchBrowse = {
+    ...browse,
+    results: [{
+      ...browse.results[0],
+      fields: { ...browse.results[0].fields, vendor_name: "CHINATOWN MANPOWER PROJECT, INC." },
+    }],
+  };
+  const dosLookup = {
+    schema: "cityscroll.dos_entities_vendor_lookup.v1",
+    matches: [{
+      stem: "CHINATOWN MANPOWER PROJECT",
+      status: "one_match",
+      records: [{
+        register_record_id: "268736",
+        name: "CHINATOWN MANPOWER PROJECT, INC.",
+        entity_type: "DOMESTIC NOT-FOR-PROFIT CORPORATION",
+        status: "ACTIVE",
+        source_url: "https://data.ny.gov/d/n9v6-gdp6",
+      }],
+    }],
+  };
+  const dataPlaneRequests = [];
+  await withContractsRead(async () => Response.json(oneMatchBrowse), async () => {
+    const response = await edgeWorker.fetch(
+      new Request("https://cityscroll.org/vendors/CHINATOWN%20MANPOWER%20PROJECT/"),
+      {
+        ASSETS: { fetch: async () => new Response("not found", { status: 404 }) },
+        CONTRACTS_READ_MODEL: "https://reads.test/contracts",
+        DATA_PLANE_FETCH: async (url) => {
+          dataPlaneRequests.push(String(url));
+          if (String(url).endsWith("/data/dos_entities_vendor_lookup.json")) return Response.json(dosLookup);
+          return new Response("not found", { status: 404 });
+        },
+      },
+    );
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    assert.match(html, /data-vendor-dos-entity="1"/);
+    assert.match(html, /268736/);
+    assert.ok(dataPlaneRequests.some((url) => url.endsWith("/data/dos_entities_vendor_lookup.json")));
+  });
+});

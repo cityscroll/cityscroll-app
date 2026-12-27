@@ -52,8 +52,8 @@
 # search/shards, parcel-geography, address-index, parcel-spines, irs_eo_bmf_ny,
 # nys_dol_contractor_registry, nyc_sca_prequalified_firms, and
 # historical_project_context) are excluded so hydrated copies never ship to Pages.
-# data/dos_entities_vendor_lookup.json stays included while
-# site/vendor_document.mjs statically imports it.
+# data/dos_entities_vendor_lookup.json is served from the R2 data plane
+# (dos-entities); site/pages_edge.mjs loads it via staticAsset at request time.
 # data/agency_mwbe_contract_share.json remains included until live R2 serves it.
 # data/shared_procurement_read_model and data/organization_index stay included
 # while the local functional test site copies them without a Worker.
@@ -74,6 +74,7 @@ exclude:
   - PAPERCUTS.md
   - backlog
   - data/ocp_awards_warehouse_lookup.json
+  - data/dos_entities_vendor_lookup.json
   - data/people_domain_observations.json
   - data/passport_checkbook_crosswalk.json
   - data/passport_sources/retained_contract_families.json

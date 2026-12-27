@@ -28,7 +28,7 @@ import { renderMeetingOutcomesFirstPaint } from "./meeting_outcomes_static.mjs";
 import { renderMeetingDocument } from "./meeting_document.mjs";
 import { stampAgendaSegmentIds } from "./meeting_agenda_segments.mjs";
 import { renderProcurementDocument } from "./procurement_document.mjs";
-import { buildVendorDocumentView, readVendorContracts } from "./vendor_document.mjs";
+import { buildVendorDocumentView, primeVendorDosLookup, readVendorContracts } from "./vendor_document.mjs";
 import { handleVendorDirectory, vendorPageResponse } from "./vendor_capability_page.mjs";
 import { procurementCanonicalHref } from "./procurement_object_contract.mjs";
 import { vendorStem } from "./vendor_stem.mjs";
@@ -2302,7 +2302,14 @@ async function handleVendor(request, env, id) {
       headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=60" },
     });
   }
-  const browse = await readVendorContracts(env, stem);
+  const snapshotRequest = request.method === "HEAD" ? new Request(request, { method: "GET" }) : request;
+  const [browse, dosLookup] = await Promise.all([
+    readVendorContracts(env, stem),
+    staticAsset(env, snapshotRequest, "/data/dos_entities_vendor_lookup.json")
+      .then((res) => (res?.ok ? res.json() : null))
+      .catch(() => null),
+  ]);
+  primeVendorDosLookup(dosLookup);
   return vendorPageResponse(request, buildVendorDocumentView(stem, browse), env);
 }
 

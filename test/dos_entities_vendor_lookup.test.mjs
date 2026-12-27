@@ -18,13 +18,18 @@ const committed = JSON.parse(readFileSync(
   "utf8",
 ));
 
-test("committed DOS lookup covers the active vendor population", () => {
+test("committed DOS lookup covers the active vendor population or R2 conformance stub", () => {
   const coverage = committed.coverage || {};
   const population = coverage.active_vendor_population;
   const considered = coverage.vendor_names_considered;
-  assert.equal(coverage.mode, "from_soda_exact");
+  const isConformanceStub = coverage.mode === "r2_served_conformance_fixture";
+  assert.ok(
+    coverage.mode === "from_soda_exact" || isConformanceStub,
+    `unexpected mode ${coverage.mode}`,
+  );
   assert.equal(committed.link_policy, "candidate_only");
-  assert.ok(Number.isInteger(population) && population >= 1000, `active_vendor_population ${population}`);
+  const minPopulation = isConformanceStub ? 1 : 1000;
+  assert.ok(Number.isInteger(population) && population >= minPopulation, `active_vendor_population ${population}`);
   assert.ok(
     Number.isInteger(considered) && considered >= population,
     `vendor_names_considered ${considered} is below active_vendor_population ${population}`,

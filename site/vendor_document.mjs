@@ -26,8 +26,15 @@ import { vendorFootprintScopeHref } from "./vendor_footprint.mjs";
 import { renderCiteOrReproduce } from "./cite_or_reproduce.mjs";
 import { vendorStem, vendorStemMatchKey } from "./vendor_stem.mjs";
 import { lookupRelationship, sharedAddressHref } from "./nys_vendor_relationship.mjs";
-import defaultDosVendorLookup from "./data/dos_entities_vendor_lookup.json" with { type: "json" };
 import { formatHumanDate, humanDateText } from "./human_date.mjs";
+
+// The committed file is a conformance stub. Live pages prime this with the
+// R2-served lookup for one synchronous render, then the slot clears.
+let defaultDosVendorLookup = null;
+
+export function primeVendorDosLookup(lookup) {
+  defaultDosVendorLookup = lookup && typeof lookup === "object" ? lookup : null;
+}
 
 export const VENDOR_DOCUMENT_SCHEMA = "cityscroll.vendor_document.v1";
 /** Rows requested from the capability and rows rendered inline. */
@@ -133,6 +140,7 @@ function sortRows(rows) {
  * renders; `several_matches` and `candidates_only` remain unlinked (null).
  */
 export function resolveVendorCorporateEntity(stem, dosLookup = defaultDosVendorLookup) {
+  if (dosLookup && dosLookup === defaultDosVendorLookup) defaultDosVendorLookup = null;
   const matchKey = vendorStemMatchKey(clean(stem, 320));
   if (!matchKey || !Array.isArray(dosLookup?.matches)) return null;
   const entry = dosLookup.matches.find((candidate) => (

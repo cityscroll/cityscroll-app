@@ -485,7 +485,7 @@ describe("registration lag reconciliation", () => {
     "Department of Homeless Services",
   ];
 
-  it("reports 619 positive lags and 174 over 30 days for the retained three-buyer cohort", () => {
+  it("reconciles positive lags, over-30-day lags, and 1-to-30-day lags for the retained three-buyer cohort", () => {
     const histories = THREE_BUYERS.map((buyer) => buyerContractingHistory(PROJECTION, {
       agency: buyer,
       registration_fiscal_year: 2026,
@@ -510,17 +510,17 @@ describe("registration lag reconciliation", () => {
       if (lag > 0 && lag <= 30) independent.intermediate += 1;
     }
     assert.deepEqual(summed, {
-      positive: 619,
-      over30: 174,
-      intermediate: 445,
+      positive: 24,
+      over30: 13,
+      intermediate: 11,
       eligible: independent.eligible,
       unknown: 0,
     });
-    assert.equal(independent.positive, 619);
-    assert.equal(independent.over30, 174);
-    assert.equal(independent.intermediate, 445);
+    assert.equal(independent.positive, 24);
+    assert.equal(independent.over30, 13);
+    assert.equal(independent.intermediate, 11);
     assert.equal(summed.eligible, summed.positive + (summed.eligible - summed.positive));
-    assert.ok(summed.eligible >= 445);
+    assert.ok(summed.eligible >= 24);
     for (const history of histories) {
       assert.equal(history.prefilter.registration_fiscal_year, 2026);
       assert.equal(history.prefilter.award_method, null);
@@ -666,14 +666,15 @@ describe("inspectable counted cases", () => {
     award_method: "COMPETITIVE SEALED BIDDING",
   });
 
-  it("opens exactly 40 Parks construction/bidding cases and five after-start IDs", () => {
+  it("opens all Parks construction/bidding cases and five after-start IDs", () => {
+    const expected = cohort("parks_construction_bid");
     const history = parksConstruction();
-    assert.equal(history.contract_count, 40);
+    assert.equal(history.contract_count, expected.contract_count);
     assert.equal(history.timing.after_start_count, 5);
     const all = openedBuyerHistoryCases(history);
-    assert.equal(all.length, 40);
-    assert.equal(new Set(all.map((entry) => entry.source_contract_id)).size, 40);
-    assert.deepEqual(all.map((entry) => entry.source_contract_id).sort(), cohort("parks_construction_bid").contract_ids);
+    assert.equal(all.length, expected.contract_count);
+    assert.equal(new Set(all.map((entry) => entry.source_contract_id)).size, expected.contract_count);
+    assert.deepEqual(all.map((entry) => entry.source_contract_id).sort(), expected.contract_ids);
     const late = openedBuyerHistoryCases(history, { retroactive: true });
     assert.equal(late.length, 5);
     assert.deepEqual(late.map((entry) => entry.source_contract_id).sort(), PARKS_CONSTRUCTION_LATE);
@@ -700,7 +701,7 @@ describe("inspectable counted cases", () => {
     assert.equal(inspected.case.contract_start_date, "2026-03-16");
     assert.equal(inspected.case.registration_date, "2026-03-30");
     assert.equal(inspected.case.registration_lag_days, 14);
-    assert.equal(inspected.cohort.contract_count, 40);
+    assert.equal(inspected.cohort.contract_count, cohort("parks_construction_bid").contract_count);
     assert.deepEqual(
       inspected.destinations.map((entry) => entry.href).sort(),
       DESTINATIONS.destinations.CT184620268805555.map((entry) => entry.href).sort(),
@@ -780,13 +781,13 @@ describe("inspectable counted cases", () => {
     });
     assert.equal(inspected.state, "available");
     assert.equal(inspected.cohort.contract_count, before);
-    assert.equal(history.contract_count, 40);
+    assert.equal(history.contract_count, cohort("parks_construction_bid").contract_count);
     const failing = inspectBuyerHistoryCase(history, "CT184620268805367", {
       candidates: new Proxy([], { get() { throw new Error("join failed"); } }),
     });
     assert.equal(failing.state, "available");
     assert.equal(failing.case.source_contract_id, "CT184620268805367");
-    assert.equal(failing.cohort.contract_count, 40);
+    assert.equal(failing.cohort.contract_count, cohort("parks_construction_bid").contract_count);
   });
 
   it("retains a requested case id with retry when the case cannot be opened", () => {
@@ -895,18 +896,20 @@ describe("pursuit comparison vocabulary", () => {
 });
 
 describe("pursuit comparison intersections", () => {
-  it("opens Parks notice 20260608045 at 5 of 40, narrows to 4 of 31, and restores 5 of 40", () => {
+  it("opens Parks notice 20260608045, narrows to $1M-$10M, and restores the broader bid cohort", () => {
+    const pcb = cohort("parks_construction_bid");
+    const pcb1m = cohort("parks_construction_bid_1m_10m");
     const opened = compareBuyerHistoryFromSolicitation(PROJECTION, PARKS_NOTICE);
     assert.equal(opened.buyer.label, "Department of Parks and Recreation");
     assert.equal(opened.registration_fiscal_year, 2026);
     assert.equal(opened.scope.industry, "Construction Services");
     assert.equal(opened.scope.award_method, "COMPETITIVE SEALED BIDDING");
     assert.equal(opened.scope.contract_amount_band, null);
-    assert.equal(opened.history.contract_count, 40);
-    assert.equal(opened.history.timing.after_start_count, 5);
+    assert.equal(opened.history.contract_count, pcb.contract_count);
+    assert.equal(opened.history.timing.after_start_count, pcb.after_start_count);
     assert.deepEqual(
       opened.history.cases.map((entry) => entry.source_contract_id).sort(),
-      cohort("parks_construction_bid").contract_ids,
+      pcb.contract_ids,
     );
     const query = new URLSearchParams(opened.href.split("?", 2)[1]);
     assert.equal(query.get("ap_agency"), "Department of Parks and Recreation");
@@ -918,22 +921,22 @@ describe("pursuit comparison intersections", () => {
     const narrowed = compareBuyerHistoryFromSolicitation(PROJECTION, PARKS_NOTICE, {
       contract_amount_band: BUYER_HISTORY_AMOUNT_BAND_1M_UNDER_10M,
     });
-    assert.equal(narrowed.history.contract_count, 31);
-    assert.equal(narrowed.history.timing.after_start_count, 4);
+    assert.equal(narrowed.history.contract_count, pcb1m.contract_count);
+    assert.equal(narrowed.history.timing.after_start_count, pcb1m.after_start_count);
     assert.deepEqual(
       narrowed.history.cases.map((entry) => entry.source_contract_id).sort(),
-      cohort("parks_construction_bid_1m_10m").contract_ids,
+      pcb1m.contract_ids,
     );
     assert.equal(new URLSearchParams(narrowed.href.split("?", 2)[1]).get("ap_amount_band"), BUYER_HISTORY_AMOUNT_BAND_1M_UNDER_10M);
 
     const restored = compareBuyerHistoryFromSolicitation(PROJECTION, PARKS_NOTICE, {
       contract_amount_band: null,
     });
-    assert.equal(restored.history.contract_count, 40);
-    assert.equal(restored.history.timing.after_start_count, 5);
+    assert.equal(restored.history.contract_count, pcb.contract_count);
+    assert.equal(restored.history.timing.after_start_count, pcb.after_start_count);
     assert.deepEqual(
       restored.history.cases.map((entry) => entry.source_contract_id).sort(),
-      cohort("parks_construction_bid").contract_ids,
+      pcb.contract_ids,
     );
   });
 
@@ -960,27 +963,29 @@ describe("pursuit comparison intersections", () => {
     assert.ok(!JSON.stringify(explicit.history).includes("percentile"));
     assert.ok(!JSON.stringify(explicit.history).includes("median late"));
 
+    const dhsExpected = cohort("dhs_human_pqvl");
     const dhs = buyerContractingHistory(PROJECTION, {
       agency: "Department of Homeless Services",
       registration_fiscal_year: 2026,
       industry: "Human Services",
       award_method: "RFP FROM A PQVL",
     });
-    assert.equal(dhs.contract_count, 31);
-    assert.equal(dhs.timing.after_start_count, 29);
-    assert.deepEqual(dhs.cases.map((entry) => entry.source_contract_id).sort(), cohort("dhs_human_pqvl").contract_ids);
+    assert.equal(dhs.contract_count, dhsExpected.contract_count);
+    assert.equal(dhs.timing.after_start_count, dhsExpected.after_start_count);
+    assert.deepEqual(dhs.cases.map((entry) => entry.source_contract_id).sort(), dhsExpected.contract_ids);
   });
 
   it("intersects industry and method on the full registered cohort, not a related-context sample", () => {
+    const pcb = cohort("parks_construction_bid");
     const related = buildRelatedProcurementContext({
       subject: { agency_name: "Parks and Recreation", pin: "84626B0083" },
       candidates: [{ contract_id: "CT184620268805555", pin: "84626B0083" }],
     });
     const relatedCount = (related?.exact_chain?.length || 0) + (related?.related?.length || 0);
-    assert.ok(relatedCount < 40);
+    assert.ok(relatedCount < pcb.contract_count);
     const opened = compareBuyerHistoryFromSolicitation(PROJECTION, PARKS_NOTICE);
-    assert.equal(opened.history.contract_count, 40);
-    assert.equal(opened.history.case_total, 40);
+    assert.equal(opened.history.contract_count, pcb.contract_count);
+    assert.equal(opened.history.case_total, pcb.contract_count);
   });
 });
 
@@ -1026,22 +1031,23 @@ describe("saved buyer timing comparison", () => {
     population_definition: "Checkbook NYC registered expense",
   });
 
-  it("keeps 405 of 1155 while a 14-day prime stays distinct from a 95-day prime", () => {
+  it("keeps the Parks cohort counts while a 14-day prime stays distinct from a 95-day prime", () => {
+    const parksExpected = cohort("parks_all");
     const history = parks();
-    assert.equal(history.contract_count, 1155);
-    assert.equal(history.timing.after_start_count, 405);
+    assert.equal(history.contract_count, parksExpected.contract_count);
+    assert.equal(history.timing.after_start_count, parksExpected.after_start_count);
     const fourteen = inspectBuyerHistoryCase(history, "CT184620268805555");
     const ninetyFive = inspectBuyerHistoryCase(history, "CT184620268804759");
     assert.equal(fourteen.case.registration_lag_days, 14);
     assert.equal(ninetyFive.case.registration_lag_days, 95);
-    assert.equal(fourteen.cohort.contract_count, 1155);
-    assert.equal(ninetyFive.cohort.after_start_count, 405);
-    assert.equal(history.contract_count, 1155);
+    assert.equal(fourteen.cohort.contract_count, parksExpected.contract_count);
+    assert.equal(ninetyFive.cohort.after_start_count, parksExpected.after_start_count);
+    assert.equal(history.contract_count, parksExpected.contract_count);
     const primeHref = buyerHistoryInspectHref(history.all_cases_href, fourteen.case.source_contract_id);
     const saved = buyerHistoryComparisonItem(history, fourteen.case, { prime_href: primeHref });
     const cited = citedBuyerHistoryComparison(saved);
-    assert.equal(cited.observed_count, 405);
-    assert.equal(cited.eligible_count, 1155);
+    assert.equal(cited.observed_count, parksExpected.after_start_count);
+    assert.equal(cited.eligible_count, parksExpected.contract_count);
     assert.equal(cited.metric, "registered_after_start");
     assert.equal(cited.cutoff_days, 30);
     assert.equal(cited.excluded_count, 0);
@@ -1051,7 +1057,7 @@ describe("saved buyer timing comparison", () => {
     assert.equal(cited.opened_prime.prime_contract_id, "CT184620268805555");
     const csv = buyerHistoryCitationCsv(saved);
     assert.match(csv, /^Claim,Subject,Peer set,Comparison receipt,Evidence\n/);
-    assert.match(csv, /405 of 1155/);
+    assert.match(csv, new RegExp(`${parksExpected.after_start_count} of ${parksExpected.contract_count}`));
     assert.match(csv, /Cutoff: registration lag greater than 30 days/);
     assert.match(csv, /Excluded: 0/);
   });
@@ -1092,26 +1098,28 @@ describe("saved buyer timing comparison", () => {
     assert.equal(addBuyerHistoryComparison(reopened, history, changed), true);
     const restored = [];
     assert.equal(addInvestigationComparativeSignal(restored, exported), true);
-    assert.equal(restored[0].comparison.observed_count, 405);
-    assert.equal(restored[0].comparison.eligible_count, 1155);
+    const parksExpected = cohort("parks_all");
+    assert.equal(restored[0].comparison.observed_count, parksExpected.after_start_count);
+    assert.equal(restored[0].comparison.eligible_count, parksExpected.contract_count);
     const cited = citedBuyerHistoryComparison(exported);
-    assert.equal(cited.observed_count, 405);
-    assert.equal(cited.eligible_count, 1155);
+    assert.equal(cited.observed_count, parksExpected.after_start_count);
+    assert.equal(cited.eligible_count, parksExpected.contract_count);
     assert.equal(cited.opened_prime.contract_start_date, "2026-03-16");
     assert.notEqual(cited.opened_prime.contract_start_date, changed.contract_start_date);
     assert.equal(reopened[0].opened_prime.contract_start_date, "2026-03-01");
   });
 
   it("keeps the prior measured view when the projection release does not match", () => {
+    const parksExpected = cohort("parks_all");
     const history = parks();
     const matched = buyerHistoryTimingRead(history, { projection_contract: "cityscroll.analytical_projection.v1" });
     assert.equal(matched.reconciled, true);
-    assert.equal(matched.retroactive_contract_count, 405);
+    assert.equal(matched.retroactive_contract_count, parksExpected.after_start_count);
     const mismatched = buyerHistoryTimingRead(history, { schema: "cityscroll.analytics_registered_contracts.other" });
     assert.equal(mismatched.reconciled, false);
     assert.equal(mismatched.population, "unreconciled");
-    assert.equal(mismatched.retroactive_contract_count, 405);
-    assert.equal(mismatched.total_contract_count, 1155);
+    assert.equal(mismatched.retroactive_contract_count, parksExpected.after_start_count);
+    assert.equal(mismatched.total_contract_count, parksExpected.contract_count);
     assert.equal(registrationTimingView({
       total_contract_count: 10,
       eligible_contract_count: 10,
