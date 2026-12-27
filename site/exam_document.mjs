@@ -324,6 +324,15 @@ export function renderExamDocument(exam, options = {}) {
     feeSalary.fee_waiver ? `<p><strong>Fee waiver:</strong> ${esc(feeSalary.fee_waiver)}</p>` : "",
     `<p class="exam-note" data-export-class="exam_disclaimer">Official details are in English. Read the full official exam notice before applying.</p>`,
   ].join("");
+  // An exam with no admitted link keeps the previous foot. An empty
+  // interpolation on its own line would insert a blank line and make every
+  // committed exam page look stale.
+  const connectedRecords = renderConnectedRecordsSection({
+    links: options.reviewedLinks || exam?.reviewed_links || null,
+    subjectRef: examSubjectRef(id),
+    pagePath: examDocumentPath(id),
+  });
+  const connectedRecordsBlock = connectedRecords ? `${connectedRecords}\n  ` : "";
   // Machine identity stays on data-subject-ref only — never printed as reader copy.
   return gateNodePageRender(`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -375,12 +384,7 @@ export function renderExamDocument(exam, options = {}) {
     extraClass: "exam-section",
     body: outcomeHTML(outcome),
   })}
-  ${renderConnectedRecordsSection({
-    links: options.reviewedLinks || exam?.reviewed_links || null,
-    subjectRef: examSubjectRef(id),
-    pagePath: examDocumentPath(id),
-  })}
-  ${citeRow}
+  ${connectedRecordsBlock}${citeRow}
 </main>${renderNodeFooter({ text: "CityScroll is an unofficial interface to public data.", extraClass: "exam-footer" })}${payloadScript(exam)}${script}</body></html>`);
 }
 
