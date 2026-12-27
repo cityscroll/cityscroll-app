@@ -57,6 +57,16 @@ from fixture_clock import pin_fixture_clock  # noqa: E402
 BASE = os.environ.get("CROL_BASE", "http://localhost:8000/")
 # Site root `/` is the Near You shell; the topic SPA (tabs, #langSelect) is index.html.
 SPA_ENTRY = BASE.rstrip("/") + "/index.html"
+# The same document published at the canonical application directory
+# (tools/build_public_site.mjs). The root entry forwards a retired `#land/<id>`
+# fragment to the project record page; the retained in-place land detail is
+# reached here, where the record route sends an id it cannot serve.
+APP_ENTRY = BASE.rstrip("/") + "/app/index.html"
+
+
+def _is_app_document(url):
+    path = url.split("#", 1)[0].rstrip("/")
+    return path in {SPA_ENTRY.rstrip("/"), APP_ENTRY.rstrip("/")}
 AXE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "axe.min.js")
 
 # Public content pages only. data.html and changelog.html are handoff shells that
@@ -134,16 +144,15 @@ def _restore_ready_page(page, url=None, hash_value=None):
         # bare BASE and waiting for it here can never succeed. The hash branch
         # below applies the route first and then waits, which is the order that
         # actually boots the application.
-        spa_path = SPA_ENTRY.split("#", 1)[0].rstrip("/")
-        if hash_value is None and url.split("#", 1)[0].rstrip("/") == spa_path:
+        if hash_value is None and _is_app_document(url):
             wait_for_app_ready(page)
     elif hash_value is None:
         page.reload(timeout=30000, wait_until="domcontentloaded")
         _wait_for_document(page)
-        if page.url.split("#", 1)[0].rstrip("/") == SPA_ENTRY.split("#", 1)[0].rstrip("/"):
+        if _is_app_document(page.url):
             wait_for_app_ready(page)
     if hash_value is not None:
-        if page.url.split("#", 1)[0].rstrip("/") == SPA_ENTRY.split("#", 1)[0].rstrip("/"):
+        if _is_app_document(page.url):
             # The static-first SPA boots the application from a hashchange
             # listener that home_entry.mjs attaches during an async import, so
             # document-ready does not imply the listener exists yet. A hash
@@ -436,7 +445,7 @@ def run_index_states(pw, lang, viewport, failures):
         and response.status == 200,
         timeout=15000,
     ):
-        page.goto(SPA_ENTRY + project_hash, wait_until="domcontentloaded", timeout=30000)
+        page.goto(APP_ENTRY + project_hash, wait_until="domcontentloaded", timeout=30000)
     _wait_for_home(page)
     wait_for_locator(page.locator("#project-connections"), state="attached", label="project connections host")
     wait_for_function(
@@ -447,7 +456,7 @@ def run_index_states(pw, lang, viewport, failures):
     assert page.locator("#project-connections").inner_html().strip() == ""
     run_axe(
         page, f"index.html [{lang}] [{viewport_name}] [land:project-connections-omitted]", failures,
-        restore_url=SPA_ENTRY, restore_hash=project_hash,
+        restore_url=APP_ENTRY, restore_hash=project_hash,
     )
 
     # Agency profile: legacy #agency/… hash forwards to the static constellation
