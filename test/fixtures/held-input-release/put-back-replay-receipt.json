@@ -24,8 +24,8 @@
       },
       "site/data/community_board_people.json": {
         "path": "test/fixtures/held-input-release/community_board_people.acquired.json",
-        "sha256": "4b19c086ebad7a21fed57ace544f504855ff5c6c875abd98d49d7b8b505adc16",
-        "bytes": 802382
+        "sha256": "b83f93307dc97c7edc6f4ac75d5f9484203a324e6c898374910f0eadf65f8116",
+        "bytes": 12303
       },
       "site/data/non_council_outcome_sources/community_board_committees.json": {
         "path": "test/fixtures/held-input-release/community_board_committees.acquired.json",

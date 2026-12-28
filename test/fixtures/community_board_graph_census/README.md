@@ -1,5 +1,7 @@
 # Community board graph census fixtures
 
-Frozen main-vintage census pins (`record_count: 451`, `boards_with_records: 27`, ...).
-Scheduled refresh advances the meeting index to 500/28. Suites must keep the
-exact main pins via these fixtures rather than retargeting counts.
+Compact synthetic census fixtures covering all 59 community boards and every
+Card 1 meeting/source measurement dimension (`record_count: 16`,
+`boards_with_records: 6`, explicit vs. structured committee signals, full board
+meetings, public hearings, joint committees, minutes, and agendas) without
+retaining large or compressed production snapshots.

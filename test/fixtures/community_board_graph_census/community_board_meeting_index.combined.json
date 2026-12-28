@@ -1,0 +1,134 @@
+{
+  "schema": "cityscroll.community_board_meeting_index.v1",
+  "generated_at": "2026-09-23T05:09:59.711Z",
+  "receipts": [
+    {
+      "board_id": "manhattan-cb-06",
+      "role": "upcoming_meetings",
+      "state": "ok"
+    },
+    {
+      "board_id": "manhattan-cb-06",
+      "role": "minutes",
+      "state": "ok"
+    },
+    {
+      "board_id": "brooklyn-cb-14",
+      "role": "upcoming_meetings",
+      "state": "ok"
+    },
+    {
+      "board_id": "brooklyn-cb-14",
+      "role": "minutes",
+      "state": "ok"
+    },
+    {
+      "board_id": "queens-cb-07",
+      "role": "upcoming_meetings",
+      "state": "ok"
+    },
+    {
+      "board_id": "bronx-cb-10",
+      "role": "upcoming_meetings",
+      "state": "ok"
+    },
+    {
+      "board_id": "staten-island-cb-01",
+      "role": "upcoming_meetings",
+      "state": "ok"
+    },
+    {
+      "board_id": "manhattan-cb-01",
+      "role": "upcoming_meetings",
+      "state": "ok"
+    }
+  ],
+  "rows": [
+    {
+      "board_id": "manhattan-cb-06",
+      "title": "Land Use & Waterfront Committee",
+      "committee": "Land Use & Waterfront"
+    },
+    {
+      "board_id": "manhattan-cb-06",
+      "title": "Transportation Committee",
+      "committee": "Transportation"
+    },
+    {
+      "board_id": "manhattan-cb-06",
+      "title": "Housing & Homelessness Committee",
+      "committee": "Housing & Homelessness"
+    },
+    {
+      "board_id": "manhattan-cb-06",
+      "title": "Budget & Governmental Affairs Committee"
+    },
+    {
+      "board_id": "manhattan-cb-06",
+      "title": "Full Board Meeting"
+    },
+    {
+      "board_id": "manhattan-cb-06",
+      "title": "Joint Parks and Education Committees"
+    },
+    {
+      "board_id": "brooklyn-cb-14",
+      "title": "Housing and Land Use Committee",
+      "committee": "Housing and Land Use"
+    },
+    {
+      "board_id": "brooklyn-cb-14",
+      "title": "Youth Services Committee"
+    },
+    {
+      "board_id": "brooklyn-cb-14",
+      "title": "Public Hearing on ULURP Application"
+    },
+    {
+      "board_id": "brooklyn-cb-14",
+      "title": "General Board Meeting"
+    },
+    {
+      "board_id": "queens-cb-07",
+      "title": "Public Hearing on Capital Budget"
+    },
+    {
+      "board_id": "queens-cb-07",
+      "title": "Full Board Meeting"
+    },
+    {
+      "board_id": "bronx-cb-10",
+      "title": "Monthly District Session"
+    },
+    {
+      "board_id": "staten-island-cb-01",
+      "title": "Joint Waterfront and Transit Committees"
+    },
+    {
+      "board_id": "staten-island-cb-01",
+      "title": "Board Meeting"
+    },
+    {
+      "board_id": "manhattan-cb-01",
+      "title": "Quality of Life Committee"
+    }
+  ],
+  "source_records_by_board": {
+    "manhattan-cb-06": [
+      {
+        "source_role": "minutes",
+        "title": "September 2026 Full Board Minutes"
+      },
+      {
+        "source_role": "minutes",
+        "title": "September 2026 Land Use Agenda"
+      }
+    ],
+    "brooklyn-cb-14": [
+      {
+        "source_role": "minutes",
+        "title": "September 2026 General Board Minutes"
+      }
+    ]
+  }
+}

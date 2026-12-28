@@ -1471,7 +1471,11 @@ async function readCaptureServer(env, path) {
 
 test("discovery-recovery [A1] the capture server serves the pinned frozen blob and names it as its generation", async () => {
   const pinned = await readCaptureServer(
-    { ...process.env, NEAR_YOU_CAPTURE_ACTIVITY_BLOB: FROZEN_ACTIVITY_BLOB },
+    {
+      ...process.env,
+      NEAR_YOU_CAPTURE_ACTIVITY_BLOB: FROZEN_ACTIVITY_BLOB,
+      NEAR_YOU_CAPTURE_ACTIVITY_FILE: join(ROOT, "test/fixtures/discovery-recovery-activity/district_activity.json"),
+    },
     "/near-you/deferred.json?lens=meetings",
   );
   assert.equal(pinned.status, 200);

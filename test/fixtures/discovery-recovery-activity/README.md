@@ -1,21 +1,13 @@
-# Discovery-recovery frozen district-activity
+# Discovery-recovery district-activity fixture
 
-Pinned `district_activity.json` bytes for the discovery-recovery local proof
-(`tools/discovery_recovery_journey.py` `FROZEN_ACTIVITY.blob`).
+Compact synthetic `district_activity.json` slice for local Near You capture
+server verification (`test/default_local_home_journey.test.mjs`).
 
-The capture server still serves by blob id (`git cat-file`). This committed
-file keeps those bytes in the tip tree so shallow checkouts can resolve the
-pin without a historical object pack.
-
-- Observed base: `site/data/district_activity.json` at revision
-  `d886b385d647f4534df985f5922749a9414fab26`, blob
-  `5deaa202fe578e09b58380d43755419dbb85ec60`
-- Current pin: blob `559cb7204c3d3484df792cd42def54ec7af36b1e`
-- Derivation: single citywide meeting swap
-  `meeting:nyc_legistar_events:22568` → `meeting:nyc_legistar_events:22854`
-  because `22568` left the shared meeting read model. Derived snapshot, not
-  observed live. Clock, midwood, zero, unsupported, suggestions, and
-  citywide total stay as in the `5deaa202` controls.
+Includes representative citywide, virtual, unlocated, and neighborhood
+(`nta2020:BK1403`) meeting records plus an explicit-zero neighborhood
+(`nta2020:BX0101`) so `tools/serve_near_you_capture.mjs` can materialize the
+Near You read model in shallow checkouts via `NEAR_YOU_CAPTURE_ACTIVITY_FILE`
+without retaining a multi-megabyte production snapshot.
 
 Independent of `test/fixtures/near-you-location-activity/` (functional Near You
 location shard); editing one does not require editing the other.
