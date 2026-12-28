@@ -32,7 +32,6 @@ import {
   runProviderSuppressionReconcile,
 } from "../src/lib/recipient_suppression.mjs";
 import { operatorQuarantineForRecipient } from "../src/lib/operator_quarantine.mjs";
-import { emitRecipientSuppressionFreshnessAlert } from "../src/reliability_watchdogs.mjs";
 import {
   claimWelcomeDelivery,
   completeWelcomeDelivery,
@@ -582,22 +581,6 @@ test("freshness is not fresh until a reconciliation applies, then stales past th
   });
   assert.equal(stale.status, "stale");
   assert.equal(stale.fresh, false);
-});
-
-test("the freshness watchdog raises an ops alert when the authority is not fresh, and nothing when it is", async () => {
-  const { DB } = d1();
-  const environment = env(DB);
-
-  const neverAlert = await emitRecipientSuppressionFreshnessAlert(environment, { now: new Date("2026-11-25T00:00:00Z") });
-  assert.equal(neverAlert.freshness.fresh, false);
-  assert.ok(neverAlert.alert, "a never-reconciled authority routes an alert");
-  assert.equal(neverAlert.alert.signature !== undefined, true);
-
-  await reconcileRecipientSuppressions(DB, pageSource([{ entries: [{ email: fixtureRecipient("x"), reason: "bounce" }] }]),
-    { authority: "2026-11-25T00:00:00Z", mode: "apply", now: new Date("2026-11-25T00:00:00Z") });
-  const freshResult = await emitRecipientSuppressionFreshnessAlert(environment, { now: new Date("2026-11-25T06:00:00Z") });
-  assert.equal(freshResult.freshness.fresh, true);
-  assert.equal(freshResult.alert, null, "a fresh authority raises no alert");
 });
 
 // ---- G2: one welcome per recipient -------------------------------------------

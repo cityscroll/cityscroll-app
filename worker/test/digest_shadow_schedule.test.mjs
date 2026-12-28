@@ -8,6 +8,7 @@ import {
   DIGEST_SHADOW_ATTENTION,
   DIGEST_SHADOW_DEGRADED_UPSTREAM,
   DIGEST_SHADOW_FRESHNESS_SUBREQUEST_BUDGET,
+  DIGEST_SHADOW_LEDGER_PREFIX,
   DIGEST_SHADOW_STARTED,
   applyFreshnessDegradation,
   buildDigestShadowFailureSummary,
@@ -17,6 +18,7 @@ import {
   persistDigestShadowFailure,
   persistDigestShadowStarted,
   recordDigestShadowQueuedFreshness,
+  recordDigestShadowReceipt,
   runBudgetedNoticeFreshness,
   recordDigestShadowProgress,
   runDigestShadow,
@@ -27,11 +29,6 @@ import {
   recordDigestShadowHoldState,
   resolveDigestShadowHold,
 } from "../src/digest_shadow_hold.mjs";
-import {
-  DIGEST_SHADOW_LEDGER_PREFIX,
-  digestWatchdogSnapshot,
-  recordDigestShadowReceipt,
-} from "../src/reliability_watchdogs.mjs";
 
 const NOW = "2026-10-05T10:00:45.000Z";
 const DAY = "2026-10-05";
@@ -596,12 +593,9 @@ test("same-owner STARTED receipt cannot overwrite READY revision", async () => {
   await recordDigestShadowReceipt({ ALERT_STATE }, ready, new Date(NOW));
   release();
   await stale;
-  const snapshot = await digestWatchdogSnapshot({ DB, ALERT_STATE }, {
-    now: new Date(NOW),
-    deadlineHour: 24,
-  });
-  assert.equal(snapshot.shadow.status, "READY");
-  assert.equal(snapshot.shadow.result_revision, "ready-revision");
+  const revisioned = JSON.parse(await ALERT_STATE.get(`${DIGEST_SHADOW_LEDGER_PREFIX}${DAY}:ready-revision`));
+  assert.equal(revisioned.status, "READY");
+  assert.equal(revisioned.result_revision, "ready-revision");
 });
 
 test("D1-unavailable hold resolution ignores unverifiable mutable cache", async () => {
@@ -619,22 +613,15 @@ test("D1-unavailable hold resolution ignores unverifiable mutable cache", async 
   assert.equal(state.fail_policy, "fail_open_without_digest_scope");
 });
 
-test("watchdog selects the receipt owned by the current D1 summary", async () => {
-  const DB = shadowDb();
+test("revisioned receipt survives a mutable compatibility-key overwrite", async () => {
   const ALERT_STATE = kv();
   const current = { ...readySummary(), invocation_id: "shadow:current" };
-  await DB.prepare(`INSERT INTO digest_shadow_runs
-    (run_day, ran_at, status, digest_count, total_items, summary_json) VALUES (?, ?, ?, ?, ?, ?)`)
-    .bind(DAY, NOW, "READY", 1, 0, JSON.stringify(current)).run();
   await ALERT_STATE.put(`${DIGEST_SHADOW_LEDGER_PREFIX}${DAY}`, JSON.stringify({ status: "FAILED" }));
   await recordDigestShadowReceipt({ ALERT_STATE }, current, new Date(NOW));
   await ALERT_STATE.put(`${DIGEST_SHADOW_LEDGER_PREFIX}${DAY}`, JSON.stringify({ status: "FAILED" }));
-  const snapshot = await digestWatchdogSnapshot({ DB, ALERT_STATE }, {
-    now: new Date(NOW),
-    deadlineHour: 24,
-  });
-  assert.equal(snapshot.shadow.status, "READY");
-  assert.equal(snapshot.shadow.owner, "shadow:current");
+  const revisioned = JSON.parse(await ALERT_STATE.get(`${DIGEST_SHADOW_LEDGER_PREFIX}${DAY}:shadow:current`));
+  assert.equal(revisioned.status, "READY");
+  assert.equal(revisioned.owner, "shadow:current");
 });
 
 test("0 10 cron hands the day to the rebuild queue before advisory freshness", async () => {

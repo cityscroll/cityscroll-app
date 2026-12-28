@@ -55,10 +55,8 @@ const graph = JSON.parse(generatedGraphFiles()[JSON_OUTPUT]);
 const html = generatedGraphFiles()[JSON_OUTPUT] && renderGraphHtml(graph);
 const deskContract = JSON.parse(readFileSync(join(ROOT, DESK_CONSUMER_CONTRACT_PATH), "utf8"));
 const workflow = readFileSync(join(ROOT, ".github/workflows/deploy-cloudflare-pages.yml"), "utf8");
-const watchdogs = readFileSync(join(ROOT, ".github/workflows/reliability-watchdogs.yml"), "utf8");
 const pagesBuild = readFileSync(join(ROOT, "tools/build_cloudflare_pages.mjs"), "utf8");
 const runner = readFileSync(join(ROOT, "tools/external_schedule_runner.mjs"), "utf8");
-const reliability = readFileSync(join(ROOT, "worker/src/reliability_watchdogs.mjs"), "utf8");
 
 function cycle(overrides = {}) {
   return evaluatePublicationCycle({
@@ -308,16 +306,12 @@ test("existing scheduled rails collect, stage, and independently watch the publi
   assert.match(workflow, /--publication-at/);
   assert.match(workflow, /--event "\$\{GITHUB_EVENT_NAME\}"/);
   assert.match(workflow, /overwrite: true/);
-  assert.match(watchdogs, /cron:\s*"50 \* \* \* \*"/);
-  assert.match(watchdogs, /admin\/reliability\/scheduler/);
   assert.match(pagesBuild, /desk_health_publication_cycle/);
   assert.match(pagesBuild, /appendOutput\("data-source-graph-dir"/);
   assert.match(pagesBuild, /--event/);
   assert.match(pagesBuild, /DESK_PUBLICATION_OBSERVATION_AT/);
   assert.match(pagesBuild, /GITHUB_EVENT_NAME/);
   assert.match(runner, /evaluatePublicationCycle|publication_cycle/);
-  assert.match(reliability, /DESK_PUBLICATION_HEARTBEAT/);
-  assert.match(reliability, /frozen-publication/);
   assert.doesNotMatch(workflow, /on:\s*\n\s+schedule:[\s\S]*desk-publication-liveness-cron/);
 });
 

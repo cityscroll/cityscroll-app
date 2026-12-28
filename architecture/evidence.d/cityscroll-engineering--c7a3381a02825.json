@@ -22,10 +22,6 @@
       "path": "data/data-source-graph-desk-contract.v1.json"
     },
     {
-      "id": "ops-alert-signature-ledger",
-      "path": "worker/src/reliability_watchdogs.mjs"
-    },
-    {
       "id": "publication-cycle-tests",
       "path": "test/desk-health-publication-cycle.test.mjs"
     },

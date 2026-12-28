@@ -82,7 +82,8 @@ import {
 } from "./lib/desk_release_authorization.mjs";
 import { RECOVERY_HOLD_RELEASE_ROUTE, handleRecoveryHoldRelease } from "./lib/digest_recovery_hold_release.mjs";
 import { readPendingDarkHold } from "./digest_shadow_hold.mjs";
-import { recordDigestDeliveryReceipt, recordDigestDeliveryStarted, recordDigestQueueFailure, recordDigestShadowReceipt, recordInboundEmailReceipt } from "./reliability_watchdogs.mjs";
+import { recordDigestDeliveryReceipt, recordDigestDeliveryStarted, recordDigestQueueFailure } from "./lib/digest_ops.mjs";
+import { recordInboundEmailReceipt } from "./lib/mail_probe_state.mjs";
 import { redactEmail } from "./lib/subscriptions.mjs";
 import { recoverDeprecatedDoubleOptIn } from "./recovered_signups.mjs";
 import { ingestNotices } from "./ingest.mjs";

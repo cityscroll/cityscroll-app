@@ -316,7 +316,6 @@ test("CLI writes a boundary receipt, reconciles 1-of-2 as incomplete, and checks
 test("Pages and Worker workflows emit only their own deployment-health receipt", () => {
   const pages = read(".github/workflows/deploy-cloudflare-pages.yml");
   const worker = read(".github/workflows/deploy-worker.yml");
-  const watchdogs = read(".github/workflows/reliability-watchdogs.yml");
   assert.match(pages, /tools\/check_deployment_health\.mjs --write/);
   assert.match(pages, /--boundary cloudflare-pages/);
   assert.match(pages, /\.artifacts\/deployment-health\/cloudflare-pages\.json/);
@@ -325,5 +324,4 @@ test("Pages and Worker workflows emit only their own deployment-health receipt",
   assert.match(worker, /--boundary cloudflare-worker/);
   assert.match(worker, /\.artifacts\/deployment-health\/cloudflare-worker\.json/);
   assert.doesNotMatch(worker, /--boundary cloudflare-pages/);
-  assert.doesNotMatch(watchdogs, /check_deployment_health\.mjs/);
 });

@@ -58,11 +58,7 @@ return_to_default_branch() {
 
 dispatch_preflight_refusal_alert() {
   local branch="$1"
-  echo "preflight: dispatching an owner alert for the refused refresh on $branch" >&2
-  gh workflow run reliability-watchdogs.yml \
-    --repo cityscroll/cityscroll-app \
-    --ref "$DEFAULT_BRANCH" \
-    -f operator_preflight_refusal=true
+  echo "preflight: refresh refused on dirty branch $branch" >&2
 }
 
 preflight() {

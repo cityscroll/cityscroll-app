@@ -19,7 +19,7 @@ import { withWorkerAcquisitionReceipt } from "./lib/worker_acquisition_runtime.m
 import cfg from "../alerts.config.json" with { type: "json" };
 import { buildDigestJobs, isWatchActive } from "./lib/rollup.mjs";
 import { digestIdForJob, recordDigestShadowHoldState } from "./digest_shadow_hold.mjs";
-import { recordDigestShadowReceipt } from "./reliability_watchdogs.mjs";
+import { recordDigestShadowReceipt } from "./digest_shadow.mjs";
 
 export const DIGEST_SHADOW_REBUILD_SCHEMA = "cityscroll.digest-shadow-rebuild.v1";
 export const DIGEST_SHADOW_REBUILD_RUN_TABLE = "digest_shadow_rebuild_runs";

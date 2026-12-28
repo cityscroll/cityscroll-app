@@ -595,30 +595,3 @@ test("owed rows restore a run whose watermark holds every candidate", async () =
   assert.match(result.preview.html, /the watermark had already swallowed/);
   sqlite.close();
 });
-
-test("the watchdog finding names the collapsing stage beside its redline codes", async () => {
-  const { digestShadowFinding } = await import("../src/reliability_watchdogs.mjs");
-
-  // The finding text is the alert's dedupe signature, so it carries names, never counts.
-  assert.equal(
-    digestShadowFinding({
-      status: "DEGRADED",
-      redline_codes: ["aggregate_count_collapse", "selection_stage_collapse"],
-      reason: "Aggregate digest items collapsed against the trailing average.",
-      collapse_stage: "watermark_fresh",
-    }),
-    "shadow receipt is DEGRADED (aggregate_count_collapse, selection_stage_collapse; "
-      + "selection collapsed at watermark_fresh: Aggregate digest items collapsed against the trailing average.)",
-  );
-
-  // A degraded run with no selection collapse keeps the existing finding unchanged.
-  assert.equal(
-    digestShadowFinding({
-      status: "DEGRADED",
-      redline_codes: ["broken_digest_link"],
-      reason: "The rendered digest has a missing or malformed unsubscribe/context link.",
-    }),
-    "shadow receipt is DEGRADED (broken_digest_link: "
-      + "The rendered digest has a missing or malformed unsubscribe/context link.)",
-  );
-});

@@ -131,11 +131,3 @@ test("the alarm still carries the evidence the relay requires, from the delivery
   assert.match(delivery, /actions\/runs\/\$\{runId\}/);
   assert.match(delivery, /#artifacts/);
 });
-
-test("the watchdog workflow sends the observing run identity with its scheduler probe", () => {
-  const workflow = readFileSync(new URL("../.github/workflows/reliability-watchdogs.yml", import.meta.url), "utf8");
-  assert.match(workflow, /observer_workflow=/);
-  assert.match(workflow, /observer_run_url=\$GITHUB_SERVER_URL\/\$GITHUB_REPOSITORY\/actions\/runs\/\$GITHUB_RUN_ID/);
-  assert.match(workflow, /observer_revision=\$GITHUB_SHA/);
-  assert.match(workflow, /admin\/reliability\/scheduler\?\$observer/);
-});

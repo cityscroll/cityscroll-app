@@ -2299,7 +2299,6 @@ worker/src/property.mjs
 worker/src/public_relationship_graph.mjs
 worker/src/recovered_signups.mjs
 worker/src/redirect.mjs
-worker/src/reliability_watchdogs.mjs
 worker/src/rules.mjs
 worker/src/search.mjs
 worker/src/search_activity.mjs
@@ -2498,7 +2497,6 @@ worker/test/property_saved_watch.test.mjs
 worker/test/public_relationship_graph.test.mjs
 worker/test/queue_lastsent.test.mjs
 worker/test/recovered_signups.test.mjs
-worker/test/reliability_watchdogs.test.mjs
 worker/test/remote_mcp_fixture.mjs
 worker/test/rollup.test.mjs
 worker/test/route_read_model_kv.test.mjs

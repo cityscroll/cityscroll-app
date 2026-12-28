@@ -12,10 +12,6 @@
     {
       "id": "owner-alert-repair-queue",
       "path": "worker/src/lib/repair_queue.mjs"
-    },
-    {
-      "id": "owner-alert-repair-queue-contract",
-      "path": "worker/test/repair_queue.test.mjs"
     }
   ]
 }

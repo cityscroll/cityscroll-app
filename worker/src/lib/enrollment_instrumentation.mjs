@@ -154,10 +154,9 @@ async function armContainment(db, { route, reason, window, observedCount, budget
   return { route, armed_at: now.toISOString(), expires_at: expiresAt, reason, observed_count: observedCount, budget };
 }
 
-/** Inject point for the ops alert emitter, so tests capture inputs without the watchdog graph. */
-async function defaultEmitOpsAlert(env, input) {
-  const { emitOpsAlertOnce } = await import("../reliability_watchdogs.mjs");
-  return emitOpsAlertOnce(env, input);
+/** Inject point for optional alert capture in tests; runtime alert relay is retired. */
+async function defaultEmitOpsAlert() {
+  return { sent: false, reason: "retired" };
 }
 
 /**

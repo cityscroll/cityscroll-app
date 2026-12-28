@@ -2,9 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import worker from "../src/worker.mjs";
-import { readMailProbes } from "../src/lib/mail_probe_state.mjs";
+import { mailDeliverySnapshot, readMailProbes } from "../src/lib/mail_probe_state.mjs";
 import { createMailSink } from "./helpers/mail_sink.mjs";
-import { mailWatchdogSnapshot } from "../src/reliability_watchdogs.mjs";
 
 const ADDRESS = "mail-probe@cityscroll.org";
 const START = Date.parse("2026-12-01T13:00:00.000Z");
@@ -43,7 +42,7 @@ function fixture(t) {
     }),
     receive: (message) => invoke(worker.email, message),
     read: () => readMailProbes(env),
-    snapshot: () => mailWatchdogSnapshot(env),
+    snapshot: () => mailDeliverySnapshot(env, new Date()),
   };
 }
 
@@ -61,12 +60,12 @@ function inbound(message, checks = "spf=pass smtp.mailfrom=example.org; DKIM=pas
 }
 
 test("before the first delivery, an unrouted mailbox is informational", async () => {
-  const snapshot = await mailWatchdogSnapshot({
+  const delivery = await mailDeliverySnapshot({
     MAIL_PROBE_ADDRESS: ADDRESS, ALERTS_LIVE: "true",
     DB: { prepare: () => ({ all: async () => ({ results: [] }) }) },
-  }, { now: new Date(START) });
-  assert.equal(snapshot.delivery?.status, "not routed yet");
-  assert.deepEqual(snapshot.findings, []);
+  }, new Date(START));
+  assert.equal(delivery.status, "not routed yet");
+  assert.deepEqual(delivery.findings, []);
 });
 
 test("only the live delivery window sends one welcome and one fixed notice, even on replay", async (t) => {
@@ -115,7 +114,7 @@ test("a rejected welcome cannot cancel the digest or trigger a duplicate on repl
   assert.match(errors.mock.calls[0].arguments.join(" "), /failed for welcome/);
   await receive(inbound(sent[0]));
   t.mock.timers.setTime(START + DAY);
-  assert.equal((await snapshot()).delivery.welcome.status, "late");
+  assert.equal((await snapshot()).welcome.status, "late");
 });
 
 test("only the issued mailbox and a single unexpired id permit parsing", async (t) => {
@@ -139,7 +138,7 @@ test("only the issued mailbox and a single unexpired id permit parsing", async (
     assert.equal(value.disposition, "retired");
   }
   const never = await snapshot();
-  assert.equal(never.delivery.status, "not routed yet");
+  assert.equal(never.status, "not routed yet");
   assert.deepEqual(never.findings, []);
 });
 
@@ -159,10 +158,10 @@ test("received mail keeps the delivered subject, HTML and first hop checks priva
   }]);
   await receive(inbound(sent[1]));
   const fresh = await snapshot();
-  assert.equal(fresh.ok, true);
-  assert.equal(fresh.delivery.welcome.status, "fresh");
-  assert.equal(fresh.delivery.welcome.last_received.transit_seconds, 7.5);
-  assert.equal(fresh.delivery.digest.last_received.dkim, "pass");
+  assert.deepEqual(fresh.findings, []);
+  assert.equal(fresh.welcome.status, "fresh");
+  assert.equal(fresh.welcome.last_received.transit_seconds, 7.5);
+  assert.equal(fresh.digest.last_received.dkim, "pass");
   assert.doesNotMatch(JSON.stringify(fresh), /Delivered welcome|Received copy|Sample library/);
 });
 
@@ -171,23 +170,22 @@ test("a newer pending pair cannot conceal a missing delivery or failed sender ch
   await schedule();
   await receive(inbound(sent[0], "spf=softfail; dkim=fail; dmarc=fail"));
   const failed = await snapshot();
-  assert.equal(failed.ok, false);
-  assert.equal(failed.delivery.welcome.status, "failed check");
-  assert.equal(failed.delivery.digest.status, "pending");
+  assert.equal(failed.welcome.status, "failed check");
+  assert.equal(failed.digest.status, "pending");
   assert.match(failed.findings.join(" "), /welcome failed spf, dkim, dmarc/);
   t.mock.timers.setTime(START + DAY);
   await schedule({ scheduledTime: START + DAY });
   const late = await snapshot();
-  assert.equal(late.delivery.digest.status, "late");
+  assert.equal(late.digest.status, "late");
   assert.match(late.findings.join(" "), /digest missed/);
   assert.equal(late.findings.length, 2);
   t.mock.timers.setTime(START + DAY + 1000);
   await receive(inbound(sent[1]));
-  assert.equal((await snapshot()).delivery.digest.status, "late");
+  assert.equal((await snapshot()).digest.status, "late");
   await receive(inbound(sent[2]));
   await receive(inbound(sent[3], "spf=pass; dkim=pass"));
   const recovered = await snapshot();
-  assert.equal(recovered.delivery.digest.last_received.dmarc, null);
+  assert.equal(recovered.digest.last_received.dmarc, null);
   assert.deepEqual(recovered.findings, []);
 });
 
@@ -205,13 +203,11 @@ test("the inbox retains exactly the newest 30 arrivals across both kinds", async
     sent.slice(2).reverse().map((message) => message.headers["X-Mail-Probe-Id"]));
 });
 
-test("an unavailable probe store preserves the other mail observations", async () => {
-  const snapshot = await mailWatchdogSnapshot({
+test("an unavailable probe store reports unavailable findings cleanly", async () => {
+  const delivery = await mailDeliverySnapshot({
     MAIL_PROBE_ADDRESS: ADDRESS,
     DB: { prepare() { throw new Error("unavailable"); } },
-    ALERT_STATE: { async get(key) { return key === "ops:mail:outbound:latest" ? '{"accepted":true}' : null; } },
-  }, { now: new Date(START) });
-  assert.equal(snapshot.delivery.status, "unavailable");
-  assert.equal(snapshot.outbound_ops.accepted, true);
-  assert.deepEqual(snapshot.findings, ["mail probe storage unavailable"]);
+  }, new Date(START));
+  assert.equal(delivery.status, "unavailable");
+  assert.deepEqual(delivery.findings, ["mail probe storage unavailable"]);
 });

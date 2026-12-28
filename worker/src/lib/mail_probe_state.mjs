@@ -2,6 +2,35 @@ import { isSelfOriginEmail, isValidEmail, normalizeEmail } from "./subscriptions
 
 export const KINDS = ["welcome", "digest"];
 export const DAY_MS = 86_400_000;
+export const MAIL_INBOUND_LATEST_KEY = "ops:mail:inbound:latest";
+export const MAIL_OUTBOUND_LATEST_KEY = "ops:mail:outbound:latest";
+
+export async function recordInboundEmailReceipt(env, message, now = new Date()) {
+  const receipt = {
+    schema: "cityscroll.mail-inbound-receipt.v1",
+    observed_at: now.toISOString(),
+    to: String(message?.to || "").toLowerCase(),
+    disposition: "retired",
+  };
+  if (env?.ALERT_STATE?.put) {
+    await env.ALERT_STATE.put(MAIL_INBOUND_LATEST_KEY, JSON.stringify(receipt));
+  }
+  return receipt;
+}
+
+export async function recordOutboundOpsSendReceipt(env, result = {}, now = new Date()) {
+  const receipt = {
+    schema: "cityscroll.mail-outbound-ops-receipt.v1",
+    observed_at: now.toISOString(),
+    accepted: result.accepted === true,
+    reason: result.reason || null,
+    provider_id: result.provider?.id || null,
+  };
+  if (env?.ALERT_STATE?.put) {
+    await env.ALERT_STATE.put(MAIL_OUTBOUND_LATEST_KEY, JSON.stringify(receipt));
+  }
+  return receipt;
+}
 
 export function probeAddress(env) {
   const address = normalizeEmail(env?.MAIL_PROBE_ADDRESS);

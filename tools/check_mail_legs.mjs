@@ -6,9 +6,10 @@ import { readFile } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import path from "node:path";
 
-import {
-  mailLegFindings,
-} from "../worker/src/reliability_watchdogs.mjs";
+function mailLegFindings(state = {}) {
+  const findings = state.outbound_ops?.accepted === false ? ["ops mailbox send was not accepted"] : [];
+  return findings.concat(state.delivery?.findings ?? []);
+}
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_FIXTURE = path.join(HERE, "../test/fixtures/mail-legs/snapshot.v1.json");
