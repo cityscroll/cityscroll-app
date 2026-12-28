@@ -265,15 +265,20 @@ test("a hosted deferral restores a gated input and names the finding", () => {
 
 test("a rebuild-written input of a pinned output is deferred", () => {
   const rows = deriveRebuildPinnedInputs(ROOT);
-  const graph = rows.find((row) => row.path === "worker/src/data/passport_ei_graph.json");
-  assert.ok(graph, "passport graph is an input of the pinned agency entity publication");
-  assert.ok(graph.feeds.includes("agency-entity-publication"));
+  const crosswalk = rows.find((row) => row.path === "worker/src/data/agency_crosswalk.json");
+  assert.ok(crosswalk, "agency crosswalk is a tracked input of the pinned agency entity publication");
+  assert.ok(crosswalk.feeds.includes("agency-entity-publication"));
+  assert.equal(
+    rows.find((row) => row.path === "worker/src/data/passport_ei_graph.json"),
+    undefined,
+    "retired static passport graph is no longer a tracked rebuild input",
+  );
   assert.deepEqual(
     Object.values(AGENCY_ENTITY_INPUTS).sort(),
     [
       "site/data/agency_constellation_lookup.json",
+      "site/data/entity_intelligence_shards/passport_graph.json",
       "worker/src/data/agency_crosswalk.json",
-      "worker/src/data/passport_ei_graph.json",
     ],
   );
   withTempDirSync("rebuild-input", (root) => {
@@ -291,12 +296,12 @@ test("a rebuild-written input of a pinned output is deferred", () => {
 
 test("a hosted acquisition holds a rebuild-written input of a pinned output for its whole run", () => {
   // Regression: the acquisition step's due entity-intelligence builder
-  // restamped the PASSPort graph from the pinned spine before the rebuild took
-  // its snapshot, so the rebuild "restored" the restamped bytes and the pinned
-  // agency entity publication failed its freshness gate on the data PR.
-  const rel = "worker/src/data/passport_ei_graph.json";
-  assert.ok(deriveRebuildPinnedInputs(ROOT).some((row) => row.path === rel));
+  // restamped a tracked rebuild input before the rebuild took its snapshot,
+  // so the rebuild "restored" the restamped bytes and the pinned agency
+  // entity publication failed its freshness gate on the data PR.
+  assert.ok(deriveRebuildPinnedInputs(ROOT).some((row) => row.path === "worker/src/data/agency_crosswalk.json"));
   withTempDirSync("acquisition-hold", (root) => {
+    const rel = "worker/src/data/passport_ei_graph.json";
     const file = path.join(root, rel);
     mkdirSync(path.dirname(file), { recursive: true });
     writeFileSync(file, "{\"observed_on\":\"2026-12-10\"}\n");

@@ -301,7 +301,7 @@ test("validation rejects a published zero-demand edge and a guessed pay median",
 });
 
 // ---------------------------------------------------------------------------------------------
-// The committed artifact and its source-contract registration.
+// Synthetic enriched fixture and its source-contract registration.
 
 test("source_contracts.json registers the enriched edge schema and honesty invariants", () => {
   const registry = readJson("site/data/source_contracts.json");
@@ -316,16 +316,28 @@ test("source_contracts.json registers the enriched edge schema and honesty invar
   assert.deepEqual(entry.demand_states, [...DEMAND_STATES]);
   assert.deepEqual(entry.hurdle_evidence_states, [...HURDLE_EVIDENCE_STATES]);
   assert.deepEqual(entry.honesty_invariants, [...HONESTY_INVARIANTS]);
-  for (const id of ["city-record", "passport-public-rfx", "mocs-ll63-plans", "mocs-ll1-plans"]) {
+  for (const id of ["city-record", "passport-public-rfx"]) {
     const contract = registry.contracts.find((item) => item.id === id);
-    assert.ok(contract.code_references.some((ref) => ref.path === "site/data/vendor_product_space.json"), id);
+    assert.ok(contract.code_references.some((ref) => ref.path === "tools/enrich_vendor_product_space.mjs"), id);
+  }
+  for (const id of ["mocs-ll63-plans", "mocs-ll1-plans"]) {
+    const contract = registry.contracts.find((item) => item.id === id);
+    assert.ok(contract, `${id} remains registered`);
   }
 });
 
-test("the committed artifact validates against the registered schema", () => {
-  const text = readFileSync(join(ROOT, "site/data/vendor_product_space.json"), "utf8");
-  const doc = JSON.parse(text);
-  assert.equal(text, `${canonicalJson(doc)}\n`);
+test("an enriched product-space fixture validates against the registered schema", () => {
+  const sampleInputs = readJson("test/fixtures/vendor_product_space/sample_inputs.json");
+  const base = {
+    ...baseDoc(),
+    sources: [
+      { source_contract_id: "sbs-certified-business-list", dataset_id: "ci93-uc8s" },
+      { source_contract_id: "checkbook-contracts" },
+    ],
+  };
+  const doc = enrichProductSpace({ doc: base, taxonomy, ...sampleInputs });
+  const text = `${canonicalJson(doc)}\n`;
+  assert.equal(text, `${canonicalJson(JSON.parse(text))}\n`);
   assert.deepEqual(validateProductSpace(doc), []);
   assert.deepEqual(validateDemandEnrichment(doc), []);
   const entry = readJson("site/data/source_contracts.json").contracts

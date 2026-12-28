@@ -57,6 +57,8 @@ export const RETAINED_PIN_DATASETS = Object.freeze([
 // pinned releases. The evening publisher may restamp these inputs locally
 // without publishing them; publishing the derived lookup then fails CI. Each
 // row names the pin dataset and path that must already match before upload.
+export const PASSPORT_GRAPH_PINNED_PATH = "site/data/entity_intelligence_shards/passport_graph.json";
+
 export const RETAINED_DERIVED_PINNED_INPUTS = Object.freeze({
   "agency-constellation-lookup": Object.freeze([
     Object.freeze({
@@ -67,7 +69,7 @@ export const RETAINED_DERIVED_PINNED_INPUTS = Object.freeze({
     Object.freeze({
       pin: LOOKUP_TAIL_PIN,
       dataset_id: "entity-intelligence-shards-passport-graph",
-      path: "site/data/entity_intelligence_shards/passport_graph.json",
+      path: PASSPORT_GRAPH_PINNED_PATH,
     }),
   ]),
 });

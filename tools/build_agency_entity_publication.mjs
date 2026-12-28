@@ -19,12 +19,13 @@ import {
   AGENCY_ENTITY_PUBLICATION_SCHEMA,
   buildAgencyEntityPublication,
 } from "../site/agency_entity_publication.mjs";
+import { PASSPORT_GRAPH_PINNED_PATH } from "./lib/linked_release_generation.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const INPUTS = {
   crosswalk: "worker/src/data/agency_crosswalk.json",
   constellation: "site/data/agency_constellation_lookup.json",
-  contractGraph: "worker/src/data/passport_ei_graph.json",
+  contractGraph: PASSPORT_GRAPH_PINNED_PATH,
 };
 const OUTPUTS = [
   "site/data/agency_entity_publication.json",

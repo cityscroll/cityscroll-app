@@ -1,0 +1,77 @@
+{
+  "schema": "cityscroll.passport_ei_graph.v1",
+  "method": "passport_ei_graph_v1",
+  "observed_on": "2026-08-18",
+  "generated_at": "2026-08-18T00:00:00.000Z",
+  "source": {
+    "path": "test/fixtures/passport_ei_graph/spine_sample.json",
+    "census_rows": 6,
+    "source_population_rows": 6,
+    "compatibility_rows": 1,
+    "source_null_policy": "synthetic_fixture"
+  },
+  "worker_core": {
+    "cap": 10,
+    "selected_rows": 6,
+    "selected_agency_count": 2,
+    "strategy": "synthetic_fixture"
+  },
+  "published_graph": {
+    "cap": 10,
+    "selected_rows": 6,
+    "selected_agency_count": 2,
+    "selected_vendor_count": 2,
+    "strategy": "synthetic_fixture"
+  },
+  "excluded": {
+    "above_graph_ceiling": 0,
+    "not_in_award_corroborated_census": 0,
+    "unresolved_agency_rows": 0,
+    "unresolved_vendor_rows": 0,
+    "rfx_rows": 0,
+    "note": "Synthetic fixture for unit tests."
+  },
+  "coverage": {
+    "census_share": 1,
+    "population_share": 1,
+    "age_days": 0
+  },
+  "by_agency": {
+    "parks-and-recreation": {
+      "selected_rows": 3,
+      "preview": [
+        {
+          "ctr_id": "p-1",
+          "contract_id": "CT1-846-1",
+          "epin": "84626W0002001",
+          "vendor": "Parks One Inc",
+          "registration_date": "2026-01-15",
+          "method": "passport_ei_graph_v1"
+        }
+      ]
+    },
+    "police-department": {
+      "selected_rows": 2,
+      "preview": [
+        {
+          "ctr_id": "n-1",
+          "contract_id": "CT1-056-1",
+          "epin": "05626W0001001",
+          "vendor": "Police Vendor Inc",
+          "registration_date": "2026-04-01",
+          "method": "passport_ei_graph_v1"
+        }
+      ]
+    }
+  },
+  "by_vendor": {
+    "PARKS ONE": {
+      "selected_rows": 4,
+      "agency_count": 1
+    },
+    "DEMO SYNTHETIC VENDOR": {
+      "selected_rows": 7,
+      "agency_count": 2
+    }
+  }
+}
