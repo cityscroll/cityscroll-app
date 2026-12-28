@@ -93,12 +93,9 @@ not distributed cosplay for a single-maintainer product.
   view; the separately keyed `/admin/possibly-same` desk owns review writes.
 - **No destructive merges** from the shadow path; production dual-write flags capture source
   snapshots and exact-stem links without changing publisher records.
-- **No LLM as primary matcher** — the alias proposal seam in `review/llm_alias_proposals.mjs`
-  may suggest pairs over an injected model adapter, but persists only `PROPOSED` entries with
-  prompt/model provenance and evidence. `reviewAliasProposal()` is the explicit human gate;
-  only `ACCEPTED` entries are visible to `policies/`, and proposals never auto-link.
+- **No LLM as primary matcher** — only reviewed `ACCEPTED` entries in
+  `review/alias_registry.json` are visible to `policies/`; unreviewed suggestions never auto-link.
 - **No destructive merge of source rows** — links only (`entity_link` taxonomy).
-- **No silent gold mutation** — eval gold versioning rules in `eval/README.md`.
 - **Not a published npm package** — monorepo path imports; no separate versioned registry
   artifact required for Worker deploy.
 
@@ -177,25 +174,17 @@ node --test worker/test/entity_dossier.test.mjs
 node --test worker/test/public_relationship_graph.test.mjs
 ```
 
-Existing normalize + gold harnesses stay green:
+Existing normalize + matcher characterizations stay green:
 
 ```bash
 node --test worker/test/vendor_stem.test.mjs worker/test/normalize_fixtures.test.mjs
 node --test worker/test/entity_resolution_matcher.test.mjs
-node --test test/entity_resolution_clerical_audit.test.mjs
-node entity_resolution/eval/run_metrics.mjs --gold entity_resolution/eval/gold_v1.jsonl --dry-run
-node entity_resolution/eval/run_metrics.mjs --gold entity_resolution/eval/gold_v1.jsonl --blocker token_v0
-node entity_resolution/eval/run_metrics.mjs --gold entity_resolution/eval/gold_v1.jsonl --blocker token_v0 --pipeline
-node entity_resolution/eval/run_authority.mjs --source-records entity_resolution/eval/fixtures/source_records_authority_v0.jsonl
-node entity_resolution/eval/run_bakeoff.mjs --gold entity_resolution/eval/gold_v1.jsonl --out-dir entity_resolution/eval/bakeoff/2026-08-06
 ```
 
-The bake-off report records scorer name, model/artifact hash, config hash, feature
-version, calibration by score band, pair metrics, cluster fragmentation, negative
-constraint violations, and incremental-scoring status. Splink/DuckDB, Dedupe
-Gazetteer, and GoldenMatch adapters are optional eval-only tools under
-`eval/contenders/`; they are never part of the site build or production Worker
-path. See `eval/README.md`.
+Offline gold corpora, bake-off harnesses, clerical audit batch exporters, and alias-proposal
+tooling are retired from this repository; the remaining modules under `entity_resolution/`
+serve the live Worker/Pages runtime, search-index build, public publication contracts, and
+warehouse batch boundary.
 
 ## Related cards
 

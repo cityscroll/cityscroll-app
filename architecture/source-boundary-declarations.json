@@ -162,19 +162,6 @@
       ]
     },
     {
-      "code": "PYTHON_SUBPROCESS_TARGET_REQUIRES_OBSERVER",
-      "path": "tools/capture_agency_false_splits.py",
-      "site_sha256": "f568f0cc9f87378626d039ede6df14d92fc1a297f0b806413c08ac0fb659a169",
-      "classification": "inline-interpreter-program",
-      "reason": "Inline Node program, with the gold agency pairs written into its text, imports the agency normalizer, identity and crosswalk modules.",
-      "targets": [
-        "entity_resolution/normalizers/agency.mjs",
-        "worker/src/data/agency_crosswalk.json",
-        "worker/src/lib/agencies.mjs",
-        "worker/src/lib/agency_identity.mjs"
-      ]
-    },
-    {
       "code": "PYTHON_IMPORT_REQUIRES_OBSERVER",
       "path": "tools/capture_browse_filter_first_landing.py",
       "site_sha256": "78b864cf6acb155594584b9e79fc43d18295dbb071148f83aa90711d0e1213b5",
