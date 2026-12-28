@@ -8,7 +8,7 @@
   "evidence_class": "local_protocol_interop",
   "evidence_notes": "Exercises the current MCP SDK client against handleMcp() with the client transport's fetch overridden to dispatch in-process. It proves protocol and semantic parity, not that a deployed https://api.cityscroll.org/mcp endpoint is reachable.",
   "execution_environment": "node-intercepted-transport-fixture",
-  "fixture_sha256": "0d2454834d3b1bfcb9269b557d6012bc5accf37c7087b1c3d8363720353373fd",
+  "fixture_sha256": "5afb3a6ce5483dc87975ae6c470cd03ae46dcd8467dd6e847485b7031f4a6ec8",
   "layers": {
     "adapter_policy": "worker/src/mcp.mjs plus capabilities/mcp_tool_declarations.mjs",
     "cloudflare_os_runtime": "downstream and not built by cs-06",
@@ -162,7 +162,7 @@
     },
     {
       "adapter_id": "mcp.retrieve_cited_passages@1",
-      "adapter_semantic_sha256": "f603325194a0daf58c3618082e2e1a140fdf4f82f849162a83a149f6d74ecdde",
+      "adapter_semantic_sha256": "d6b19f86cd5b47d81cb23afd7bc67030d654bcc39474a5dadb04351b6a2f49a3",
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -178,7 +178,7 @@
       },
       "calls": 1,
       "capability_reference": "cited.passages.retrieve@1",
-      "direct_semantic_sha256": "f603325194a0daf58c3618082e2e1a140fdf4f82f849162a83a149f6d74ecdde",
+      "direct_semantic_sha256": "d6b19f86cd5b47d81cb23afd7bc67030d654bcc39474a5dadb04351b6a2f49a3",
       "name": "retrieve_cited_passages",
       "operation_class": "read",
       "parity": "pass",

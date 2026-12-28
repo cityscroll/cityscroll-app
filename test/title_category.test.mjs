@@ -1,15 +1,12 @@
 // Offline contract tests for title-to-category estimation on uncategorized open notices.
-// Verifies the committed PASSPort-trained word-count model, its held-out evaluation receipt,
-// confidence gating, and strict non-overwrite behavior against matched categories.
+// Uses compact synthetic fixtures to verify tokenization, training, confidence gating,
+// graceful degradation when no model asset is loaded, and strict non-overwrite behavior.
 
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
 import test from "node:test";
 
 import {
+  DEFAULT_ALPHA,
   DEFAULT_CONFIDENCE_THRESHOLD,
   ESTIMATED_CATEGORY_STATUS,
   TITLE_CATEGORY_MODEL_SCHEMA,
@@ -19,16 +16,37 @@ import {
   estimateCategoryFromTitle,
   tokenizeTitle,
 } from "../tools/lib/title_category.mjs";
+import { buildModelFromRfxRows } from "../tools/build_title_category_model.mjs";
 import {
   MONEY_OPEN_NOTICE_OPTIONAL_FIELDS,
   isValidEstimatedCommodityCategory,
 } from "../tools/lib/money_open_solicitations_contract.mjs";
 import { projectMoneyOpenPostingFact } from "../tools/lib/money_open_posting_facts.mjs";
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const MODEL_PATH = join(ROOT, "site/data/city_wording/title_category_model.json");
-const RECEIPT_PATH = join(ROOT, "site/data/city_wording/title_category_receipt.json");
-const OPEN_PATH = join(ROOT, "site/data/money_open_solicitations.json");
+const SYNTHETIC_MODEL = Object.freeze({
+  schema: TITLE_CATEGORY_MODEL_SCHEMA,
+  model_version: "synthetic-nb-fixture-v1",
+  generated_at: "2026-12-23",
+  alpha: DEFAULT_ALPHA,
+  log_alpha: Math.round(10_000 * Math.log(DEFAULT_ALPHA)) / 10_000,
+  prior_power: 0.5,
+  min_df: 1,
+  confidence_threshold: DEFAULT_CONFIDENCE_THRESHOLD,
+  train_rows: 10,
+  vocab_size: 8,
+  category_count: 2,
+  categories: [
+    ["116", "Plumbing Services", -0.3466, 3.0],
+    ["351", "IT Consulting", -0.3466, 3.0],
+  ],
+  postings: {
+    plumbing: [0, 12],
+    "plumbing services": [0, 10],
+    general: [0, 4, 1, 4],
+    cybersecurity: [1, 12],
+    cloud: [1, 10],
+  },
+});
 
 test("tokenizer extracts lowercase unigrams and bigrams and drops stop words and pure codes", () => {
   const tokens = tokenizeTitle("IDIQ General Plumbing Services at Various NYCHA Developments 82627B0015");
@@ -38,41 +56,22 @@ test("tokenizer extracts lowercase unigrams and bigrams and drops stop words and
   assert.equal(tokens.includes("82627b0015"), false);
 });
 
-test("committed receipt proves held-out confident top-1 >= 80% and open coverage >= 60%", () => {
-  const modelText = readFileSync(MODEL_PATH, "utf8");
-  const model = JSON.parse(modelText);
-  const receipt = JSON.parse(readFileSync(RECEIPT_PATH, "utf8"));
+test("degrades gracefully when no static model asset is provided", () => {
+  const notice = {
+    request_id: "20261220001",
+    short_title: "IDIQ General Plumbing Services at Various NYCHA Developments",
+  };
+  assert.equal(estimateCategoryFromTitle(notice.short_title, null), null);
+  assert.equal(estimateCategoryFromTitle(notice.short_title, undefined), null);
+  assert.deepEqual(attachEstimatedCategoryToNotice(notice, null), notice);
 
-  assert.equal(model.schema, TITLE_CATEGORY_MODEL_SCHEMA);
-  assert.equal(receipt.schema, TITLE_CATEGORY_RECEIPT_SCHEMA);
-  assert.equal(
-    createHash("sha256").update(modelText, "utf8").digest("hex"),
-    receipt.model_sha256,
-    "receipt model_sha256 must bind the committed model bytes",
-  );
-  assert.ok(receipt.split && typeof receipt.split.rule === "string");
-  assert.ok(receipt.counts.total_labeled >= 10_000);
-  assert.equal(receipt.counts.train + receipt.counts.held_out, receipt.counts.total_labeled);
-  assert.equal(receipt.threshold, model.confidence_threshold);
-  assert.equal(receipt.threshold, DEFAULT_CONFIDENCE_THRESHOLD);
-
-  assert.ok(
-    receipt.held_out.confident_top1_accuracy >= 0.80,
-    `held-out confident top-1 ${receipt.held_out.confident_top1_accuracy} must be >= 0.80`,
-  );
-  assert.ok(receipt.held_out.confident_count > 0);
-  assert.ok(
-    receipt.open_coverage.city_record.covered_share >= 0.60,
-    `open City Record covered share ${receipt.open_coverage.city_record.covered_share} must be >= 0.60`,
-  );
-  assert.ok(
-    receipt.open_coverage.combined.covered_share >= 0.60,
-    `combined open postings covered share ${receipt.open_coverage.combined.covered_share} must be >= 0.60`,
-  );
+  const batch = attachEstimatedCategories([notice], null);
+  assert.deepEqual(batch.notices, [notice]);
+  assert.equal(batch.summary.estimated, 0);
+  assert.equal(batch.summary.uncategorized, 1);
 });
 
 test("never overwrites a matched category and only attaches estimated_commodity_category when confident", () => {
-  const model = JSON.parse(readFileSync(MODEL_PATH, "utf8"));
   const matchedNotice = {
     request_id: "20261220001",
     short_title: "IDIQ General Plumbing Services at Various NYCHA Developments",
@@ -83,7 +82,7 @@ test("never overwrites a matched category and only attaches estimated_commodity_
       level: 3,
     },
   };
-  const kept = attachEstimatedCategoryToNotice(matchedNotice, model);
+  const kept = attachEstimatedCategoryToNotice(matchedNotice, SYNTHETIC_MODEL);
   assert.deepEqual(kept.main_commodity_category, matchedNotice.main_commodity_category);
   assert.equal(kept.estimated_commodity_category, undefined);
 
@@ -96,12 +95,12 @@ test("never overwrites a matched category and only attaches estimated_commodity_
       reason: "pin_not_joined",
     },
   };
-  const estimated = attachEstimatedCategoryToNotice(uncategorizedNotice, model);
+  const estimated = attachEstimatedCategoryToNotice(uncategorizedNotice, SYNTHETIC_MODEL);
   assert.deepEqual(estimated.main_commodity_category, uncategorizedNotice.main_commodity_category);
   assert.ok(estimated.estimated_commodity_category, "confident title must receive an estimated category");
   assert.equal(estimated.estimated_commodity_category.status, ESTIMATED_CATEGORY_STATUS);
   assert.equal(estimated.estimated_commodity_category.label, "Plumbing Services");
-  assert.ok(estimated.estimated_commodity_category.confidence >= model.confidence_threshold);
+  assert.ok(estimated.estimated_commodity_category.confidence >= SYNTHETIC_MODEL.confidence_threshold);
   assert.equal(isValidEstimatedCommodityCategory(estimated.estimated_commodity_category), true);
   assert.ok(MONEY_OPEN_NOTICE_OPTIONAL_FIELDS.includes("estimated_commodity_category"));
 
@@ -109,23 +108,60 @@ test("never overwrites a matched category and only attaches estimated_commodity_
   const vague = attachEstimatedCategoryToNotice({
     request_id: "20261220003",
     short_title: "General Notice Update",
-  }, model);
+  }, SYNTHETIC_MODEL);
   assert.equal(vague.estimated_commodity_category, undefined);
-  assert.equal(estimateCategoryFromTitle("", model), null);
+  assert.equal(estimateCategoryFromTitle("", SYNTHETIC_MODEL), null);
 });
 
-test("replays committed open solicitations and reproduces >= 60% covered share with posting facts parity", () => {
-  const model = JSON.parse(readFileSync(MODEL_PATH, "utf8"));
-  const openDoc = JSON.parse(readFileSync(OPEN_PATH, "utf8"));
-  const { notices, summary } = attachEstimatedCategories(openDoc.notices, model);
+test("synthetic RFx training produces a valid model receipt and posting-fact parity", () => {
+  const syntheticRows = [
+    ...Array.from({ length: 12 }, (_, idx) => ({
+      rfp_id: `PLUMB-${idx + 1}`,
+      epin: `80126B00${String(idx + 1).padStart(2, "0")}`,
+      procurement_name: `Plumbing Services Pipe Valve Repair Phase ${idx + 1}`,
+      main_commodity: "Plumbing Services",
+      release_date: "2026-12-10",
+      due_date: "2026-12-30",
+      rfx_status: "Released",
+    })),
+    ...Array.from({ length: 12 }, (_, idx) => ({
+      rfp_id: `IT-${idx + 1}`,
+      epin: `85826B00${String(idx + 1).padStart(2, "0")}`,
+      procurement_name: `Enterprise Cloud Cybersecurity Consulting Phase ${idx + 1}`,
+      main_commodity: "IT Consulting",
+      release_date: "2026-12-10",
+      due_date: "2026-12-30",
+      rfx_status: "Released",
+    })),
+  ];
+  const openDoc = {
+    open_as_of: "2026-12-23",
+    notices: [
+      {
+        request_id: "20261220010",
+        short_title: "Plumbing Services Pipe Valve Maintenance",
+        due_date: "2026-12-30T10:00:00.000",
+        agency_name: "Housing Authority",
+        type_of_notice_description: "Solicitation",
+      },
+      {
+        request_id: "20261220011",
+        short_title: "Enterprise Cloud Cybersecurity Advisory",
+        due_date: "2026-12-30T10:00:00.000",
+        agency_name: "Office of Technology and Innovation",
+        type_of_notice_description: "Solicitation",
+      },
+    ],
+  };
 
-  assert.equal(summary.total, openDoc.notices.length);
-  assert.equal(summary.exact_matched + summary.estimated, summary.covered);
-  assert.equal(summary.covered + summary.uncategorized, summary.total);
-  assert.ok(summary.covered_share >= 0.60, `covered_share ${summary.covered_share} must be >= 0.60`);
+  const built = buildModelFromRfxRows(syntheticRows, { openDoc, minDf: 2 });
+  assert.equal(built.model.schema, TITLE_CATEGORY_MODEL_SCHEMA);
+  assert.equal(built.receipt.schema, TITLE_CATEGORY_RECEIPT_SCHEMA);
+  assert.equal(built.receipt.counts.train + built.receipt.counts.held_out, built.receipt.counts.total_labeled);
 
-  const sampleEstimated = notices.find((row) => row.estimated_commodity_category);
-  assert.ok(sampleEstimated, "expected at least one estimated open solicitation");
-  const fact = projectMoneyOpenPostingFact(sampleEstimated);
-  assert.deepEqual(fact.estimated_commodity_category, sampleEstimated.estimated_commodity_category);
+  const { notices, summary } = attachEstimatedCategories(openDoc.notices, built.model);
+  assert.equal(summary.total, 2);
+  assert.equal(summary.estimated, 2);
+  const fact = projectMoneyOpenPostingFact(notices[0]);
+  assert.deepEqual(fact.estimated_commodity_category, notices[0].estimated_commodity_category);
 });

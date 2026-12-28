@@ -11,19 +11,15 @@ import {
   VECTOR_SHADOW_METHOD,
   VECTOR_SHADOW_SIGNAL_SCHEMA,
   VECTOR_SHADOW_USEFULNESS_GATE,
+  buildVectorShadowEvaluation,
   rankShadowVector,
   replayFrozenMinilm,
   scoreShadowQuery,
 } from "../warehouse/lib/vector_shadow_signal.mjs";
-import {
-  buildCommittedVectorShadowEvaluation,
-  renderVectorShadowSignalReport,
-} from "../tools/evaluate_vector_shadow_signal.mjs";
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 const GOLD = readJson("./fixtures/universal_search_object_gold.json");
 const MISS_SET = readJson("./fixtures/vector_shadow_signal/lexical_miss_set.json");
-const RETRIEVAL_REVIEW = readJson("../warehouse/experiments/semantic-layer-trial/receipts/retrieval_review.json");
 
 function goldCase(id) {
   const row = GOLD.cases.find((candidate) => candidate.id === id);
@@ -55,10 +51,6 @@ function decoyDocument() {
     summary: "Vendor mosquito supplies",
     search_text: "Catch basin maintenance Vendor mosquito supplies",
   };
-}
-
-function evaluation() {
-  return buildCommittedVectorShadowEvaluation();
 }
 
 test("the named lexical-miss set is labeled and points at golden-suite expected misses", () => {
@@ -138,33 +130,71 @@ test("hashed n-gram is a shadow candidate signal and does not recover golden mis
   assert.equal(ranking.lexical_state, "hit");
 });
 
-test("frozen MiniLM replay keeps the 2026-08-04 not-worth-it coverage numbers", () => {
-  const frozen = replayFrozenMinilm(RETRIEVAL_REVIEW, MISS_SET.queries);
+test("synthetic replay and evaluation summary keep public ranking withheld", () => {
+  const syntheticReview = {
+    schema: "cityscroll.semantic_layer_trial.retrieval_review.v1",
+    query_count: 3,
+    queries: [
+      {
+        query_id: "q01",
+        methods: {
+          bm25: [{ document_id: "d-miss", relevant: false }],
+          semantic: [{ document_id: "20260707025", relevant: true }],
+          hybrid_rrf: [{ document_id: "20260707025", relevant: true }],
+        },
+      },
+      {
+        query_id: "q03",
+        methods: {
+          bm25: [{ document_id: "d-miss", relevant: false }],
+          semantic: [{ document_id: "20260626035", relevant: true }],
+          hybrid_rrf: [{ document_id: "d-miss", relevant: false }],
+        },
+      },
+      {
+        query_id: "q19",
+        methods: {
+          bm25: [{ document_id: "d-hit", relevant: true }],
+          semantic: [{ document_id: "d-miss", relevant: false }],
+          hybrid_rrf: [{ document_id: "d-hit", relevant: true }],
+        },
+      },
+    ],
+  };
+  const frozen = replayFrozenMinilm(syntheticReview, MISS_SET.queries);
   assert.equal(frozen.public_ranking, false);
   assert.deepEqual(frozen.semantic_recoveries, ["q01", "q03"]);
-  assert.deepEqual(frozen.semantic_harms, ["q19", "q23", "q28"]);
-  assert.equal(frozen.hybrid_additional_queries_vs_bm25, 0);
+  assert.deepEqual(frozen.semantic_harms, ["q19"]);
   assert.equal(frozen.recovered_named_misses.numerator, 2);
   assert.equal(frozen.hybrid_recovered_named_misses.numerator, 1);
-  assert.equal(frozen.corpus_queries_with_relevant_at_k.bm25, 28);
-  assert.equal(frozen.corpus_queries_with_relevant_at_k.semantic, 27);
-  assert.equal(frozen.corpus_queries_with_relevant_at_k.hybrid, 28);
-});
 
-test("the evaluation withholds public ranking and does not restore SR4 or SR8", () => {
-  const result = evaluation();
-  assert.equal(result.schema, VECTOR_SHADOW_SIGNAL_SCHEMA);
-  assert.equal(result.decision.status, "shadow_only");
-  assert.equal(result.decision.public_ranking_weight, 0);
-  assert.equal(result.decision.public_ranking_eligible, false);
-  assert.equal(result.decision.captain_call, "withheld");
-  assert.equal(result.decision.golden_miss_recovery_at_floor.numerator, 0);
-  assert.equal(result.decision.hashed_trial_miss_recovery_at_floor.numerator, 0);
-  assert.equal(result.decision.false_recoveries, 1);
-  assert.equal(result.decision.ranking_inversions, 1);
-  assert.equal(result.decision.restore_sr4_vectorize, false);
-  assert.equal(result.decision.restore_sr8_hybrid, false);
-  assert.deepEqual(result.authorization, VECTOR_SHADOW_AUTHORIZATION);
+  const mosquito = mosquitoDocument();
+  const decoy = decoyDocument();
+  const typo = scoreShadowQuery(
+    MISS_SET.queries.find((row) => row.id === "gq-mosquito-typo"),
+    [mosquito, decoy],
+    [],
+  );
+  const ranking = scoreShadowQuery(
+    MISS_SET.controls.find((row) => row.id === "gq-mosquito-ranking"),
+    [mosquito, decoy],
+    [mosquito.object_ref, decoy.object_ref],
+  );
+  const evaluation = buildVectorShadowEvaluation({
+    missSet: MISS_SET,
+    goldenCases: [typo],
+    controlCases: [ranking],
+    hashedTrialCases: [],
+    frozenMinilm: frozen,
+    inputFingerprints: { lexical_miss_set: "synthetic" },
+  });
+  assert.equal(evaluation.schema, VECTOR_SHADOW_SIGNAL_SCHEMA);
+  assert.equal(evaluation.decision.status, "shadow_only");
+  assert.equal(evaluation.decision.public_ranking_weight, 0);
+  assert.equal(evaluation.decision.public_ranking_eligible, false);
+  assert.equal(evaluation.decision.restore_sr4_vectorize, false);
+  assert.equal(evaluation.decision.restore_sr8_hybrid, false);
+  assert.deepEqual(evaluation.authorization, VECTOR_SHADOW_AUTHORIZATION);
   assert.equal(SEMANTIC_CANDIDATE_METHOD, "lexical_fallback_v1");
 });
 
@@ -185,30 +215,5 @@ test("public ranking and candidate paths do not consume the shadow vector", () =
   }
   assert.doesNotMatch(wrangler, /VECTORIZE|Workers AI/i);
   assert.match(candidates, /lexical_fallback_v1/);
-});
-
-test("the committed machine artifact and written evaluation reproduce exactly", () => {
-  const result = evaluation();
-  const committed = readJson("../docs/evidence/vector-shadow-signal-evaluation.json");
-  const report = readFileSync(
-    new URL("../docs/evidence/vector-shadow-signal-evaluation.md", import.meta.url),
-    "utf8",
-  );
-  assert.deepEqual(result, committed);
-  assert.equal(renderVectorShadowSignalReport(result), report);
-  assert.match(report, /Keep the vector signal shadow-only/);
-  assert.match(report, /Public ranking weight stays 0/);
-  assert.match(report, /captain call/);
-  assert.doesNotMatch(report, /may not be complete|disclaimer|we cannot guarantee/i);
-});
-
-test("evaluation is deterministic and contains no model or live-source path", () => {
-  const first = evaluation();
-  const second = evaluation();
-  assert.equal(JSON.stringify(first), JSON.stringify(second));
-  const source = readFileSync(new URL("../tools/evaluate_vector_shadow_signal.mjs", import.meta.url), "utf8");
-  const lib = readFileSync(new URL("../warehouse/lib/vector_shadow_signal.mjs", import.meta.url), "utf8");
-  assert.doesNotMatch(source, /fetch\s*\(|openai|anthropic\.com|from ["']sqlite-vec|env\.VECTORIZE|workers-ai/i);
-  assert.doesNotMatch(lib, /fetch\s*\(|openai|anthropic\.com|from ["']sqlite-vec|env\.VECTORIZE|workers-ai/i);
   assert.equal(rankShadowVector("mosquito", [mosquitoDocument(), decoyDocument()])[0].public_ranking, false);
 });

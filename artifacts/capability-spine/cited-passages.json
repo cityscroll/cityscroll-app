@@ -38,13 +38,13 @@
     "corpus": {
       "schema": "cityscroll.semantic_retrieval.corpus_manifest.v1",
       "manifest_version": 1,
-      "manifest_sha256": "236a61160a3d2fd27c4d6010c4ccae824917b65bea27dddf2f8874293158c50f",
-      "content_sha256": "fc0c29536838a1521f95d55f603bfb2adb7de545db0ea9e9ac4790dad0e7cc81"
+      "manifest_sha256": "a165242ef6be685a00d58a9637bbb17327a3eab14e93ab70efd191ed38997154",
+      "content_sha256": "f0efb4dc29768e7e23f18381cdd72e25735bed131b22b8abb07cf4d9c8404338"
     },
     "passage_map": {
       "schema": "cityscroll.semantic_retrieval.source_passage_map.v1",
-      "version": "acf9e6484f95ca814320e2ae8e2480dd9cd684e53d4764f8ce31e9530ef2028e",
-      "corpus_sha256": "66c16c80898d20b79f27d376687039efffca1a7335a11f8fb2b69d1db15c1b0a"
+      "version": "2abbd0ed53d0e17fc9e43f616354b40bfb2ff35d4e8d5142d30beaeb558051fa",
+      "corpus_sha256": "c9de37c9156b1480b71a5f329c21c35a6cfb743629f5ff5cad3eddef3a9f2b66"
     }
   },
   "fixtures": [
@@ -53,10 +53,10 @@
       "query": "forest management",
       "limit": 5,
       "coverage_state": "partial",
-      "corpus_manifest_sha256": "236a61160a3d2fd27c4d6010c4ccae824917b65bea27dddf2f8874293158c50f",
-      "corpus_content_sha256": "fc0c29536838a1521f95d55f603bfb2adb7de545db0ea9e9ac4790dad0e7cc81",
-      "passage_map_sha256": "acf9e6484f95ca814320e2ae8e2480dd9cd684e53d4764f8ce31e9530ef2028e",
-      "response_sha256": "794eac7cf702f530e83872cded589f970530d051222689416a92d52cc400d6ab",
+      "corpus_manifest_sha256": "a165242ef6be685a00d58a9637bbb17327a3eab14e93ab70efd191ed38997154",
+      "corpus_content_sha256": "f0efb4dc29768e7e23f18381cdd72e25735bed131b22b8abb07cf4d9c8404338",
+      "passage_map_sha256": "2abbd0ed53d0e17fc9e43f616354b40bfb2ff35d4e8d5142d30beaeb558051fa",
+      "response_sha256": "766ab45547541f427ec38579156de7330042e4d809c50e36f17ca2945d157109",
       "citations": [
         {
           "citation_id": "attachment_text:20240515016%23attachment-37470:p0001",
@@ -103,10 +103,10 @@
       "query": "energy conservation",
       "limit": 5,
       "coverage_state": "partial",
-      "corpus_manifest_sha256": "236a61160a3d2fd27c4d6010c4ccae824917b65bea27dddf2f8874293158c50f",
-      "corpus_content_sha256": "fc0c29536838a1521f95d55f603bfb2adb7de545db0ea9e9ac4790dad0e7cc81",
-      "passage_map_sha256": "acf9e6484f95ca814320e2ae8e2480dd9cd684e53d4764f8ce31e9530ef2028e",
-      "response_sha256": "aecc3836d330a30ffdefdbba82237f5e8565fdc687333258036872d96c9eeb90",
+      "corpus_manifest_sha256": "a165242ef6be685a00d58a9637bbb17327a3eab14e93ab70efd191ed38997154",
+      "corpus_content_sha256": "f0efb4dc29768e7e23f18381cdd72e25735bed131b22b8abb07cf4d9c8404338",
+      "passage_map_sha256": "2abbd0ed53d0e17fc9e43f616354b40bfb2ff35d4e8d5142d30beaeb558051fa",
+      "response_sha256": "47bdc9d7ce0dd8ec9059da4a5b8b1d0d8291d9fe8fc6275d220b62d98b0cbfac",
       "citations": [
         {
           "citation_id": "city_record_notice:20260715041:p0001",
@@ -134,10 +134,10 @@
       "query": "mountain bike trail",
       "limit": 5,
       "coverage_state": "partial",
-      "corpus_manifest_sha256": "236a61160a3d2fd27c4d6010c4ccae824917b65bea27dddf2f8874293158c50f",
-      "corpus_content_sha256": "fc0c29536838a1521f95d55f603bfb2adb7de545db0ea9e9ac4790dad0e7cc81",
-      "passage_map_sha256": "acf9e6484f95ca814320e2ae8e2480dd9cd684e53d4764f8ce31e9530ef2028e",
-      "response_sha256": "90605850ab818f020c4cf56d261dfe74b84458843374de276683e426ea905afb",
+      "corpus_manifest_sha256": "a165242ef6be685a00d58a9637bbb17327a3eab14e93ab70efd191ed38997154",
+      "corpus_content_sha256": "f0efb4dc29768e7e23f18381cdd72e25735bed131b22b8abb07cf4d9c8404338",
+      "passage_map_sha256": "2abbd0ed53d0e17fc9e43f616354b40bfb2ff35d4e8d5142d30beaeb558051fa",
+      "response_sha256": "65342ba60a016de302a8a935c6d9428b6b2e65a39f1b59b7ccfb3da2b11fe188",
       "citations": [
         {
           "citation_id": "community_board_minutes:queens-cb-08%3A2026-06-10%3Aminutes:p0003",
@@ -204,12 +204,33 @@
     "civic_relationships": "forbidden"
   },
   "test_results": [
-    { "id": "direct-provider", "status": "pass" },
-    { "id": "all-source-families", "status": "pass" },
-    { "id": "bounded-input-output", "status": "pass" },
-    { "id": "exact-join-provenance", "status": "pass" },
-    { "id": "score-answer-relationship-redaction", "status": "pass" },
-    { "id": "mcp-structured-byte-parity", "status": "pass" },
-    { "id": "mcp-text-meaning-parity", "status": "pass" }
+    {
+      "id": "direct-provider",
+      "status": "pass"
+    },
+    {
+      "id": "all-source-families",
+      "status": "pass"
+    },
+    {
+      "id": "bounded-input-output",
+      "status": "pass"
+    },
+    {
+      "id": "exact-join-provenance",
+      "status": "pass"
+    },
+    {
+      "id": "score-answer-relationship-redaction",
+      "status": "pass"
+    },
+    {
+      "id": "mcp-structured-byte-parity",
+      "status": "pass"
+    },
+    {
+      "id": "mcp-text-meaning-parity",
+      "status": "pass"
+    }
   ]
 }

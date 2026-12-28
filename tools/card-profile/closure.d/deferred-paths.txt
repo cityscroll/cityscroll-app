@@ -166,9 +166,6 @@ site/data/zoning_statistics.json
 site/parcels/1000960001/index.html
 warehouse/derived_json_build_manifest.json
 warehouse/evaluation/small_purchase_coverage.json
-warehouse/experiments/semantic-layer-trial/corpus.json
-warehouse/experiments/semantic-layer-trial/receipts/retrieval_review.json
-warehouse/experiments/semantic-layer-trial/source_manifest.json
 warehouse/fixtures/abo-awards-residual/labeled_sample.json
 warehouse/fixtures/attachment_binaries/37470-cannonsville.docx
 warehouse/fixtures/attachment_embeddings_corpus.json

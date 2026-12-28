@@ -29,7 +29,7 @@ const receipt = JSON.parse(
   readFileSync(new URL("../warehouse/receipts/proof/att_t3_attachment_embeddings_latest.json", import.meta.url), "utf8"),
 );
 const passageMap = JSON.parse(
-  readFileSync(new URL("../warehouse/experiments/semantic-layer-trial/source_passage_map.json", import.meta.url), "utf8"),
+  readFileSync(new URL("../worker/src/data/cited_passage_source_map.json", import.meta.url), "utf8"),
 );
 
 test("T3 decision record chooses precomputed edges over query-time index", () => {

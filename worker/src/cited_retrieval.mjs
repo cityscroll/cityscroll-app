@@ -1,5 +1,5 @@
-import corpusManifest from "../../warehouse/manifests/semantic_retrieval_corpus_manifest.json" with { type: "json" };
-import sourcePassageMap from "../../warehouse/experiments/semantic-layer-trial/source_passage_map.json" with { type: "json" };
+import corpusManifest from "./data/cited_passage_corpus_manifest.json" with { type: "json" };
+import sourcePassageMap from "./data/cited_passage_source_map.json" with { type: "json" };
 import { corsHeaders, isAllowedRequestOrigin } from "./lib/cors.mjs";
 
 import {

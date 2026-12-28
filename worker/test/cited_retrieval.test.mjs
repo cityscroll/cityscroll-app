@@ -106,8 +106,8 @@ test("empty and nonempty retrieval preserve each retained family's date and cove
     assert.equal(corpus.observed_on, "2026-08-04");
     assert.notEqual(corpus.observed_on, "2024-08-04");
     assert.equal(corpus.coverage.state, "partial");
-    assert.equal(corpus.record_count, 122);
-    assert.equal(corpus.passage_count, 238);
+    assert.equal(corpus.record_count, 3);
+    assert.equal(corpus.passage_count, 5);
     assert.deepEqual(corpus.source_families.map((family) => family.source_family), ["attachment_text", "city_record_notice", "community_board_minutes"]);
     assert.equal(corpus.source_families.reduce((sum, family) => sum + family.record_count, 0), corpus.record_count);
     for (const family of corpus.source_families) {
