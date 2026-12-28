@@ -16,6 +16,7 @@ import {
   DEFAULT_CONFIRMATIONS,
   DEFAULT_HEALTH_ENDPOINT,
   commitExistsInHistory,
+  commitIncludes,
   verifyLiveDeployedCommit,
   waitForDeployedCommit,
 } from "../tools/wait_for_live_deployed_commit.mjs";
@@ -286,4 +287,146 @@ test("the deploy workflow waits for its own commit before the live canary and ca
   assert.match(a6, /commit_verified_in_git_history, true/);
   assert.match(a6, /CS10_EXPECTED_COMMIT/);
   assert.equal(new URL(DEFAULT_HEALTH_ENDPOINT).protocol, "https:");
+});
+
+const PAGES_MANIFEST = "https://cityscroll.org/artifact-manifest.json";
+// A later commit whose served build already contains the deployed one.
+const LATER_COMMIT = "1a7e4c0d".padEnd(40, "0");
+
+/** Injected fetch answering a Pages artifact manifest, plus a virtual clock. */
+function virtualManifest(shaFor) {
+  let clock = 0;
+  let requests = 0;
+  return {
+    fetchImpl: async () => {
+      requests += 1;
+      return new Response(JSON.stringify({ schema: "cityscroll.served-artifact-manifest.v1", source_commit_sha: shaFor(requests) }), { status: 200 });
+    },
+    sleep: async (ms) => { clock += ms; },
+    now: () => clock,
+    requests: () => requests,
+  };
+}
+
+test("a Pages manifest that still names the previous build is waited out until it names the deployed commit", async () => {
+  const manifest = virtualManifest((n) => (n <= 4 ? PREVIOUS_COMMIT : HEAD_COMMIT));
+  const result = await verifyLiveDeployedCommit({
+    expectedCommit: HEAD_COMMIT,
+    healthEndpoint: PAGES_MANIFEST,
+    commitField: "source_commit_sha",
+    timeoutMs: 720_000,
+    intervalMs: 10_000,
+    fetchImpl: manifest.fetchImpl,
+    sleep: manifest.sleep,
+    now: manifest.now,
+  });
+  assert.equal(result.status, "reached");
+  assert.equal(result.served_commit, HEAD_COMMIT);
+  assert.equal(manifest.requests(), 4 + DEFAULT_CONFIRMATIONS);
+
+  // Read from the default field, the same manifest never satisfies the wait.
+  const wrongField = virtualManifest(() => HEAD_COMMIT);
+  await assert.rejects(
+    waitForDeployedCommit({ expectedCommit: HEAD_COMMIT, timeoutMs: 60_000, intervalMs: 10_000, fetchImpl: wrongField.fetchImpl, sleep: wrongField.sleep, now: wrongField.now }),
+    { code: "deployed_commit_timeout", message: /last probe: no_commit_reported/ },
+  );
+});
+
+test("a served build of a later commit counts only when descendants are allowed and it contains the deployed commit", async () => {
+  const later = () => virtualManifest(() => LATER_COMMIT);
+  const contains = (expected, served) => expected === HEAD_COMMIT && served === LATER_COMMIT;
+  const base = { expectedCommit: HEAD_COMMIT, commitField: "source_commit_sha", timeoutMs: 720_000, intervalMs: 10_000 };
+
+  const strict = later();
+  await assert.rejects(
+    waitForDeployedCommit({ ...base, includesCommit: contains, fetchImpl: strict.fetchImpl, sleep: strict.sleep, now: strict.now }),
+    { code: "deployed_commit_timeout" },
+    "without --accept-descendant only the exact commit is good enough",
+  );
+
+  const allowed = later();
+  const reached = await waitForDeployedCommit({ ...base, acceptDescendants: true, includesCommit: contains, fetchImpl: allowed.fetchImpl, sleep: allowed.sleep, now: allowed.now });
+  assert.equal(reached.commit, HEAD_COMMIT);
+  assert.equal(reached.served_commit, LATER_COMMIT);
+
+  const unrelated = later();
+  await assert.rejects(
+    waitForDeployedCommit({ ...base, acceptDescendants: true, includesCommit: () => false, fetchImpl: unrelated.fetchImpl, sleep: unrelated.sleep, now: unrelated.now }),
+    { code: "deployed_commit_timeout", message: new RegExp(`last reported commit ${LATER_COMMIT}`) },
+    "a served commit that does not contain the deployed one is never accepted",
+  );
+});
+
+test("an unknown served commit gets one history refresh before it is judged", async () => {
+  let refreshes = 0;
+  let known = false;
+  const manifest = virtualManifest(() => LATER_COMMIT);
+  const reached = await waitForDeployedCommit({
+    expectedCommit: HEAD_COMMIT,
+    commitField: "source_commit_sha",
+    acceptDescendants: true,
+    timeoutMs: 720_000,
+    intervalMs: 10_000,
+    includesCommit: () => known,
+    commitExists: (sha) => sha !== LATER_COMMIT || known,
+    refreshHistory: () => { refreshes += 1; known = true; },
+    fetchImpl: manifest.fetchImpl,
+    sleep: manifest.sleep,
+    now: manifest.now,
+  });
+  assert.equal(reached.served_commit, LATER_COMMIT);
+  assert.equal(refreshes, 1, "the history is refreshed once for a newly seen commit, not on every probe");
+});
+
+test("commit inclusion is answered from this checkout's history", () => {
+  assert.equal(commitIncludes(HEAD_COMMIT, HEAD_COMMIT), true);
+  assert.equal(commitIncludes(ABSENT_COMMIT, HEAD_COMMIT), false);
+  assert.equal(commitIncludes(HEAD_COMMIT, ABSENT_COMMIT), false);
+  assert.equal(commitIncludes(HEAD_COMMIT, "not-a-commit"), false);
+});
+
+test("the command reads a named manifest field", async () => {
+  const run = promisify(execFile);
+  const env = { ...process.env, GITHUB_SHA: "" };
+  const manifest = await stubHealthEndpoint([{ body: { source_commit_sha: PREVIOUS_COMMIT } }, { body: { source_commit_sha: HEAD_COMMIT } }]);
+  try {
+    const passed = await run(process.execPath, [
+      TOOL, "--expected-commit", HEAD_COMMIT, "--health-url", manifest.url, "--commit-field", "source_commit_sha",
+      "--accept-descendant", "--interval-seconds", "0.02", "--timeout-seconds", "20",
+    ], { env });
+    assert.match(passed.stdout, new RegExp(`^live endpoint serves deployed commit ${HEAD_COMMIT} after 4 probes`));
+  } finally {
+    await manifest.close();
+  }
+});
+
+test("the deploy workflow waits for Pages to serve its commit before any live page check", () => {
+  const workflow = readFileSync(resolve(ROOT, ".github/workflows/deploy-worker.yml"), "utf8");
+  const smokeJob = workflow.slice(workflow.indexOf("\n  smoke:"));
+  const pagesIndex = smokeJob.indexOf(`--health-url ${PAGES_MANIFEST}`);
+  assert.ok(pagesIndex >= 0, "the smoke job must wait on the served Pages manifest");
+  for (const check of ["tools/live_url_smoke.mjs", "test/functional/27_project_connections_live.py", "test/functional/20_demo_links.py"]) {
+    const checkIndex = smokeJob.indexOf(check);
+    assert.ok(checkIndex > pagesIndex, `${check} must run after Pages serves the deployed commit`);
+  }
+
+  const lineStart = smokeJob.lastIndexOf("\n", pagesIndex);
+  const pagesLine = smokeJob.slice(lineStart, smokeJob.indexOf("\n", pagesIndex));
+  assert.match(pagesLine, /node tools\/wait_for_live_deployed_commit\.mjs --expected-commit "\$GITHUB_SHA"/);
+  assert.match(pagesLine, /--commit-field source_commit_sha/);
+  assert.match(pagesLine, /--accept-descendant/, "Pages may skip a queued build and serve a later commit that contains this one");
+  const timeoutSeconds = Number(pagesLine.match(/--timeout-seconds (\d+)/)?.[1]);
+  const intervalSeconds = Number(pagesLine.match(/--interval-seconds (\d+)/)?.[1]);
+  assert.ok(timeoutSeconds > 0 && intervalSeconds > 0, "the Pages wait must state an explicit bound and interval");
+
+  const pagesStep = smokeJob.slice(smokeJob.lastIndexOf("- name:", pagesIndex), pagesIndex);
+  assert.doesNotMatch(pagesStep, /continue-on-error|if:/, "the Pages wait must not be skippable or allowed to fail silently");
+  assert.match(pagesStep, /CITYSCROLL_LIVE_CHECK: deployed-commit/);
+
+  const [, budget] = JSON.parse(readFileSync(resolve(ROOT, "tools/test_network.json"), "utf8")).node["wait_for_live_deployed_commit.mjs"];
+  assert.ok(budget >= Math.ceil(timeoutSeconds / intervalSeconds), "the request budget must cover the whole Pages wait");
+
+  const waits = [...smokeJob.matchAll(/wait_for_live_deployed_commit\.mjs[^\n]*--timeout-seconds (\d+)/g)].map((m) => Number(m[1]));
+  const jobTimeoutMinutes = Number(smokeJob.match(/timeout-minutes: (\d+)/)?.[1]);
+  assert.ok(waits.reduce((a, b) => a + b, 0) < jobTimeoutMinutes * 60, "both waits must end before the job is cancelled, so their message is the one reported");
 });

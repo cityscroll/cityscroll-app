@@ -1053,7 +1053,7 @@ jobs:
     name: Live URL smoke
     needs: deploy
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -1088,6 +1088,18 @@ jobs:
           CITYSCROLL_LIVE_CHECK: deployed-commit
           NODE_OPTIONS: --require=${{ github.workspace }}/tools/test_network.cjs
         run: node tools/wait_for_live_deployed_commit.mjs --expected-commit "$GITHUB_SHA" --timeout-seconds 300 --interval-seconds 5
+      - name: Wait for Pages to serve this revision
+        # The Worker renders the HTML, but the scripts, styles and strings it
+        # loads come from the Pages origin, which deploys in its own workflow
+        # and can go live minutes later. Checking pages before then pairs new
+        # HTML with old assets (an unknown string key shows its raw name), so
+        # wait (bounded) until the served artifact manifest names this commit.
+        # Pages may skip a queued build for a later one, so a served commit
+        # that already contains this one also counts.
+        env:
+          CITYSCROLL_LIVE_CHECK: deployed-commit
+          NODE_OPTIONS: --require=${{ github.workspace }}/tools/test_network.cjs
+        run: node tools/wait_for_live_deployed_commit.mjs --expected-commit "$GITHUB_SHA" --health-url https://cityscroll.org/artifact-manifest.json --commit-field source_commit_sha --accept-descendant --timeout-seconds 720 --interval-seconds 10
       - name: CS-10 · Live MCP endpoint canary
         # Crosses public DNS to the just-deployed production MCP endpoint:
         # initialize, tools/list against the generated deployed inventory,
