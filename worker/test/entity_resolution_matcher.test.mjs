@@ -21,12 +21,7 @@ import {
   lookupAlias,
   routeDecision,
 } from "../../entity_resolution/policies/index.mjs";
-import {
-  computeMetrics,
-  predictWithMatcher,
-  predictWithPipeline,
-  runBlocker,
-} from "../../entity_resolution/eval/run_metrics.mjs";
+import { isCandidatePair } from "../../entity_resolution/eval/blockers/token_v0.mjs";
 
 const cases = [
   {
@@ -212,10 +207,53 @@ test("different-entity traps do not auto-same", () => {
   assert.equal(overlapTrap.score.decision, "unresolved");
 });
 
+function evaluateSyntheticCases(rows, { usePolicy = false } = {}) {
+  const candidateIds = new Set(
+    rows
+      .filter((row) => isCandidatePair(row.left, row.right, row.entity_type))
+      .map((row) => row.id),
+  );
+  let tp = 0;
+  let fp = 0;
+  let fn = 0;
+  let unresolved = 0;
+  let sameTotal = 0;
+  let sameCandidate = 0;
+
+  for (const row of rows) {
+    if (row.label === "same") {
+      sameTotal += 1;
+      if (candidateIds.has(row.id)) sameCandidate += 1;
+    }
+    let decision = "unresolved";
+    if (candidateIds.has(row.id)) {
+      const features = extractFeatures(row.left, row.right, { entityType: row.entity_type });
+      const scored = scorePair(row.left, row.right, features, { entityType: row.entity_type });
+      decision = usePolicy
+        ? routeDecision(scored, { left: row.left, right: row.right, entityType: row.entity_type }).decision
+        : scored.decision;
+    }
+    if (decision === "unresolved") unresolved += 1;
+    if (decision === "same") {
+      if (row.label === "same") tp += 1;
+      else fp += 1;
+    } else if (row.label === "same") {
+      fn += 1;
+    }
+  }
+
+  return {
+    precision: tp + fp > 0 ? tp / (tp + fp) : 1,
+    recall: sameTotal > 0 ? tp / sameTotal : 1,
+    candidate_recall: sameTotal > 0 ? sameCandidate / sameTotal : 1,
+    unresolved_rate: rows.length > 0 ? unresolved / rows.length : 0,
+    false_merge: fp,
+    false_split: fn,
+  };
+}
+
 test("built-in matcher yields numeric metrics while preserving candidate recall", () => {
-  const blocker = runBlocker("token_v0", cases);
-  const predictions = predictWithMatcher(cases, blocker.candidateIds);
-  const metrics = computeMetrics(cases, predictions, blocker.candidateIds);
+  const metrics = evaluateSyntheticCases(cases, { usePolicy: false });
   for (const key of ["precision", "recall", "unresolved_rate", "false_merge", "false_split"]) {
     assert.equal(typeof metrics[key], "number", `${key} must be numeric`);
   }
@@ -230,9 +268,7 @@ test("built-in matcher yields numeric metrics while preserving candidate recall"
 });
 
 test("pipeline (matcher + policy + alias registry) closes all false splits", () => {
-  const blocker = runBlocker("token_v0", cases);
-  const predictions = predictWithPipeline(cases, blocker.candidateIds);
-  const metrics = computeMetrics(cases, predictions, blocker.candidateIds);
+  const metrics = evaluateSyntheticCases(cases, { usePolicy: true });
   assert.equal(metrics.precision, 1);
   assert.equal(metrics.false_merge, 0);
   assert.equal(metrics.false_split, 0);

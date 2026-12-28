@@ -34,9 +34,6 @@ import {
   POLICIES_VERSION,
   REVIEW_VERSION,
   INVESTIGATION_WORKSPACE_VERSION,
-  GOLD_V0_PATH,
-  loadGold,
-  buildClericalAudit,
   serializePublicEntity,
   serializePublicEntityLink,
   PUBLICATION_VERSION,
@@ -73,7 +70,6 @@ test("package directories and README exist", () => {
   }
   assert.ok(existsSync(join(PACKAGE, "README.md")), "missing entity_resolution/README.md");
   assert.ok(existsSync(join(PACKAGE, "index.mjs")), "missing entity_resolution/index.mjs");
-  assert.ok(existsSync(join(PACKAGE, "eval", "run_metrics.mjs")));
 });
 
 test("normalizers import resolves and stems vendors", () => {
@@ -149,28 +145,6 @@ test("candidate generation and conventional matcher stay non-linking", () => {
       link_confidence: { status: "not_scored", basis: "entity_link" },
     },
   );
-});
-
-test("evaluation re-exports load gold helpers", () => {
-  assert.equal(typeof GOLD_V0_PATH, "string");
-  const sampleJsonl = [
-    JSON.stringify({ _meta: true, schema_version: 1, gold_version: "synthetic_v0" }),
-    JSON.stringify({
-      id: "syn-001",
-      entity_type: "vendor",
-      label: "same",
-      sources: ["synthetic"],
-      rationale: "legal suffix normalization",
-      left: { source_system: "synthetic", source_system_id: "l1", display_name: "Acme Construction LLC" },
-      right: { source_system: "synthetic", source_system_id: "r1", display_name: "ACME CONSTRUCTION INC." },
-    }),
-  ].join("\n");
-  const { meta, cases, contentHash } = loadGold(sampleJsonl);
-  assert.equal(meta.gold_version, "synthetic_v0");
-  assert.equal(cases.length, 1);
-  assert.equal(typeof contentHash, "string");
-  assert.ok(contentHash.length >= 8);
-  assert.equal(typeof buildClericalAudit, "function");
 });
 
 test("no generic public entity-resolution service routes in worker modules", () => {

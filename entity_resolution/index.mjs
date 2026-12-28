@@ -62,17 +62,12 @@ export {
 } from "./matchers/index.mjs";
 
 export {
-  SCORER_CONTRACT_VERSION,
-  SCORE_RESULT_SCHEMA_VERSION,
-  createScorer,
-  hashJson,
-  pairId,
-  scoreCandidatePairs,
-  scorerIdentity,
-  sha256,
-  stableJson,
+  sha256Hex as sha256,
+} from "./hash.mjs";
+
+export {
   conventionalV2Scorer,
-} from "./scorers/index.mjs";
+} from "./scorers/conventional_v2.mjs";
 
 export {
   POLICIES_VERSION,
@@ -84,14 +79,6 @@ export {
 } from "./policies/index.mjs";
 
 export {
-  loadGold,
-  loadPredictions,
-  loadCandidates,
-  computeMetrics,
-  predictWithMatcher,
-  predictWithPipeline,
-  GOLD_V0_PATH,
-  GOLD_V1_PATH,
   AUTHORITY_LABEL,
   AUTHORITY_VERSION,
   AUTHORITY_FIXTURE_V0_PATH,
@@ -101,12 +88,6 @@ export {
   latestSourceRecords,
   loadSourceRecords,
   predictAuthorityCases,
-  CLERICAL_AUDIT_SCHEMA_VERSION,
-  buildClericalAudit,
-  formatAuditJsonl,
-  formatLabelSheet,
-  parseLabelSheet,
-  promoteLabelsToGold,
   DEFAULT_MONITOR_WINDOW_DAYS,
   DEFAULT_SOURCE_STALE_AFTER_DAYS,
   SHADOW_MONITOR_SCHEMA_VERSION,
@@ -143,25 +124,6 @@ export {
   versionedAssertionId,
   walkProvenance,
 } from "./provenance_graph.mjs";
-
-// Node-only alias proposal tooling is part of the package API, but must remain
-// outside the Worker entrypoint graph. Keep this export explicit so a Worker
-// import of the desk review helpers cannot pull filesystem dependencies into
-// the production bundle.
-export {
-  ALIAS_ACCEPTED_STATUS,
-  ALIAS_PROPOSAL_STATUS,
-  ALIAS_PROPOSAL_PROMPT_VERSION,
-  ALIAS_PROPOSAL_VERSION,
-  ALIAS_REJECTED_STATUS,
-  appendProposedAliases,
-  buildAliasProposalPrompt,
-  generateAliasProposals,
-  parseAliasProposalResponse,
-  promoteAliasProposal,
-  readAliasRegistry,
-  reviewAliasProposal,
-} from "./review/llm_alias_proposals.mjs";
 
 export {
   CROSS_DOMAIN_OBJECT_LINK_VERSION,

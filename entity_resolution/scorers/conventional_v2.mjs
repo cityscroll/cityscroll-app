@@ -1,10 +1,11 @@
 // Baseline scorer. This is the existing conservative statistical judgment,
-// moved behind the scorer contract without changing its policy-facing output.
+// keeping its policy-facing output and deterministic receipt identity hashes.
 
 import { extractFeatures, FEATURES_VERSION } from "../features/index.mjs";
-import { createScorer, hashJson } from "./contract.mjs";
+import { sha256Hex } from "../hash.mjs";
 
 export const MATCHERS_VERSION = "conventional_v2";
+const SCORER_CONTRACT_VERSION = "scorer_contract_v1";
 
 function result(decision, confidence, method) {
   return {
@@ -75,32 +76,17 @@ export function scorePair(left = {}, right = {}, features = null, opts = {}) {
 }
 
 const RULESET = {
-  matcher_version: MATCHERS_VERSION,
-  features_version: FEATURES_VERSION,
   confidence_is_calibrated_probability: false,
+  features_version: FEATURES_VERSION,
+  matcher_version: MATCHERS_VERSION,
   policy_compatible: true,
 };
 
-export const conventionalV2Scorer = createScorer({
+export const conventionalV2Scorer = Object.freeze({
+  contract_version: SCORER_CONTRACT_VERSION,
   name: MATCHERS_VERSION,
   version: MATCHERS_VERSION,
-  artifactHash: hashJson({ scorer: MATCHERS_VERSION, ruleset: RULESET }),
-  configHash: hashJson(RULESET),
-  scoreBatch({ candidate_pairs: pairs }) {
-    return pairs.map((pair) => {
-      const score = scorePair(pair.left, pair.right, pair.features, {
-        entityType: pair.entity_type || pair.features.family,
-      });
-      return {
-        pair_id: pair.pair_id,
-        probability: score.confidence,
-        evidence: {
-          ...score,
-          evidence_type: "deterministic_rules",
-          features_version: pair.features.features_version,
-          probability_semantics: "fixed_confidence_not_calibrated_probability",
-        },
-      };
-    });
-  },
+  artifact_hash: sha256Hex(JSON.stringify({ ruleset: RULESET, scorer: MATCHERS_VERSION })),
+  config_hash: sha256Hex(JSON.stringify(RULESET)),
+  supports_incremental: false,
 });

@@ -179,10 +179,7 @@ entity_resolution/cross_domain/project_agency_vendor_evidence.mjs
 entity_resolution/cross_domain/property_links.mjs
 entity_resolution/cross_domain/vendor_coverage_key.mjs
 entity_resolution/eval/blockers/token_v0.mjs
-entity_resolution/eval/clerical_audit.mjs
-entity_resolution/eval/run_metrics.mjs
 entity_resolution/evaluation/authority.mjs
-entity_resolution/evaluation/bakeoff.mjs
 entity_resolution/evaluation/entity_components.mjs
 entity_resolution/evaluation/index.mjs
 entity_resolution/evaluation/labeling_functions.mjs
@@ -217,10 +214,7 @@ entity_resolution/review/assertion_evidence.mjs
 entity_resolution/review/curation_verdicts.mjs
 entity_resolution/review/index.mjs
 entity_resolution/review/investigation_workspace.mjs
-entity_resolution/review/llm_alias_proposals.mjs
-entity_resolution/scorers/contract.mjs
 entity_resolution/scorers/conventional_v2.mjs
-entity_resolution/scorers/index.mjs
 entity_resolution/source_coverage.json
 examples/external-contract-desk/index.mjs
 examples/external-search-proof/index.mjs
@@ -1063,7 +1057,6 @@ test/entity_double_escaping_preview_cards.test.mjs
 test/entity_identity_reporting.test.mjs
 test/entity_pivot_links.test.mjs
 test/entity_pivot_scope.test.mjs
-test/entity_resolution_alias_proposals.test.mjs
 test/entity_resolution_assertion_evidence.test.mjs
 test/evidence_bearing_provenance_graph.test.mjs
 test/evidence_store.test.mjs
@@ -1586,7 +1579,6 @@ tools/build_ceqr_project_milestone_reconciliation.mjs
 tools/build_city_record_pin_chain_lookup.mjs
 tools/build_civic_action_paths_documentation.mjs
 tools/build_civic_geography.mjs
-tools/build_clerical_label_batch.mjs
 tools/build_cloudflare_pages.mjs
 tools/build_committee_graph.mjs
 tools/build_committee_memberships_lookup.mjs
@@ -1743,7 +1735,6 @@ tools/ensure_stable_pages.mjs
 tools/evaluate_comparative_signals.mjs
 tools/evaluate_vector_shadow_signal.mjs
 tools/export_entity_audit_sample.mjs
-tools/export_er_clerical_audit.mjs
 tools/export_review_actions_to_gold.mjs
 tools/external_schedule_jobs.json
 tools/external_schedule_outbox.mjs
