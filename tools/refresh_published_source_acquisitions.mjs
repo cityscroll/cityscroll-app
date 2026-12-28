@@ -15,6 +15,7 @@ import {
 } from "./lib/published_source_acquisition.mjs";
 
 const ROOT = resolve(import.meta.dirname, "..");
+const OATH_SOURCE = "oath-trial-calendar";
 const SBS_SOURCE = "sbs-certified-business-list";
 
 // A missing active release used to be recorded and skipped. The civic job
@@ -83,12 +84,15 @@ export async function preparePublishedSourceAcquisitions({
   origin,
   procurementReceipt,
   entityGeo = false,
+  meetings = false,
   skipFencedSbs = false,
+  skipFencedOath = false,
   run = runRefreshCommands,
 } = {}) {
   const rows = [];
   for (const [sourceId, { artifactId, datasetId }] of Object.entries(PUBLISHED_ACQUISITION_SOURCES)) {
     if (entityGeo && sourceId !== SBS_SOURCE) continue;
+    if (meetings && sourceId !== OATH_SOURCE) continue;
     const { artifact, dataset } = sourceContract(registry, r2Registry, sourceId, artifactId, datasetId);
     const row = { source_contract_id: sourceId, dataset_id: datasetId };
     rows.push(row);
@@ -107,6 +111,11 @@ export async function preparePublishedSourceAcquisitions({
     row.active_receipt = active.receipt;
     const fencedSbs = sourceId === SBS_SOURCE && active.plane === "r2-group-head";
     if ((entityGeo && !fencedSbs) || (skipFencedSbs && fencedSbs)) {
+      row.status = "owned_by_other_publisher";
+      continue;
+    }
+    const fencedOath = sourceId === OATH_SOURCE && active.plane === "r2-group-head";
+    if ((meetings && !fencedOath) || (skipFencedOath && fencedOath)) {
       row.status = "owned_by_other_publisher";
       continue;
     }
@@ -139,7 +148,7 @@ export async function preparePublishedSourceAcquisitions({
       row.status = due ? "acquisition_not_advanced" : "not_due";
       continue;
     }
-    if (!due && !entityGeo) {
+    if (!due && !entityGeo && !meetings) {
       row.status = "not_due";
       continue;
     }
@@ -193,7 +202,9 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     procurementReceipt,
     origin: process.env.CITYSCROLL_PUBLIC_ORIGIN || undefined,
     entityGeo: mode === "--entity-geo",
+    meetings: mode === "--meetings",
     skipFencedSbs: mode === "--catalog",
+    skipFencedOath: mode === "--catalog",
   });
   place(ROOT, receiptPath, `${JSON.stringify({ sources: rows }, null, 2)}\n`);
   const failure = acquisitionPreparationFailure(rows);

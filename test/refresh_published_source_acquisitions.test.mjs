@@ -21,6 +21,87 @@ const NOW = "2026-12-22T10:30:00.000Z";
 const RELEASE = "contracts-nycha-awarded-contracts@20261222T000000Z-d0ff2994b683";
 const YEAR_SHA = "d0ff2994b683".padEnd(64, "0");
 
+test("a due fenced OATH release is rebuilt by the meetings cohort and skipped by the catalog pass", async () => {
+  const registry = loadSourceContracts();
+  const artifact = registry.first_class_artifacts.find(({ id }) => id === "oath-trial-calendar");
+  const r2Registry = JSON.parse(readFileSync(join(ROOT, "ops/first-class-refresh/r2-data-plane-datasets.json"), "utf8"));
+  const previous = "2026-12-10T22:52:49.134Z";
+  const sourceRev = "1bbe551aa6fa".padEnd(64, "0");
+  const makeOathPayload = (checkedAt, fetchStatus) => ({
+    schema: "cityscroll.oath_trial_calendar.v1",
+    source_revision: sourceRev,
+    generated_at: checkedAt,
+    records: [{
+      source_receipt: {
+        source_id: "oath-trial-calendar",
+        status: "ok",
+        fetch_status: fetchStatus,
+        bytes: 34105,
+        source_revision: sourceRev,
+        acquired_at: previous,
+        checked_at: checkedAt,
+        observed_at: checkedAt,
+      },
+    }],
+  });
+  const activePayload = JSON.stringify(makeOathPayload(previous, "snapshot"));
+  const refreshedPayload = JSON.stringify(makeOathPayload(NOW, "not_modified"));
+  const digest = (body) => createHash("sha256").update(body).digest("hex");
+  let servedPlane = "r2-group-head";
+  let servedBody = activePayload;
+  const fetchImpl = async (url) => {
+    const pathname = new URL(url).pathname.slice(1);
+    if (pathname !== "data/oath_trial_calendar.json") return new Response(null, { status: 404 });
+    return new Response(servedBody, {
+      headers: {
+        "x-cityscroll-data-plane": servedPlane,
+        "x-cityscroll-data-release": "oath-trial-calendar@20261210T225249Z-489ae3045387",
+        etag: '"' + digest(servedBody) + '"',
+      },
+    });
+  };
+  await withTempDir("served-oath-refresh", async (root) => {
+    const outFile = join(root, artifact.public_artifact_path);
+    let acquisitions = 0;
+    const options = {
+      root,
+      now: NOW,
+      registry,
+      r2Registry,
+      fetchImpl,
+      run(_registry, { artifactIds }) {
+        acquisitions += 1;
+        assert.deepEqual(artifactIds, [artifact.id]);
+        assert.equal(JSON.parse(readFileSync(outFile, "utf8")).generated_at, previous);
+        writeFileSync(outFile, refreshedPayload);
+        return { status: "succeeded", commands: [{ status: "succeeded" }] };
+      },
+    };
+    const prepared = await preparePublishedSourceAcquisitions({ ...options, meetings: true });
+    assert.equal(prepared.length, 1);
+    assert.equal(prepared[0].source_contract_id, "oath-trial-calendar");
+    assert.equal(prepared[0].status, "ready");
+    assert.equal(prepared[0].receipt.observed_at, NOW);
+    assert.equal(acquisitions, 1);
+
+    // Catalog pass skips fenced OATH cleanly instead of failing against individual dataset pointers.
+    const catalog = await preparePublishedSourceAcquisitions({ ...options, skipFencedOath: true });
+    assert.equal(catalog.find(({ source_contract_id }) => source_contract_id === "oath-trial-calendar").status, "owned_by_other_publisher");
+    assert.equal(acquisitions, 1);
+
+    // Within cadence, meetings mode restores the active artifact without re-acquiring.
+    servedBody = refreshedPayload;
+    const withinCadence = await preparePublishedSourceAcquisitions({ ...options, meetings: true });
+    assert.equal(withinCadence[0].status, "not_due");
+    assert.equal(acquisitions, 1);
+
+    // On individual r2 plane, meetings mode leaves ownership to the catalog pass.
+    servedPlane = "r2";
+    const unfenced = await preparePublishedSourceAcquisitions({ ...options, meetings: true });
+    assert.equal(unfenced[0].status, "owned_by_other_publisher");
+  });
+});
+
 test("a due fenced SBS release is rebuilt once and the pin follows the verified served generation", async () => {
   const artifact = loadSourceContracts().first_class_artifacts.find(({ id }) => id === "sbs-certified-businesses");
   const registry = loadSourceContracts();
