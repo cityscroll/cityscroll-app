@@ -17,10 +17,10 @@ import {
   assertLandMapabilityContract,
   censusLandMapability,
   landMapabilityContractFindings,
+  renderLandMapabilityCensusMarkdown,
 } from "../tools/lib/land_mapability_census.mjs";
 import {
   CENSUS_JSON,
-  CENSUS_MD,
   buildLandMapabilityCensusFromRepo,
 } from "../tools/build_land_mapability_census.mjs";
 
@@ -28,7 +28,7 @@ const requireJson = createRequire(import.meta.url);
 const landDefault = requireJson("../site/data/land_default_ulurp.json");
 const zapBbl = requireJson("../site/data/zap_bbl_warehouse_lookup.json");
 const mapplutoCentroids = requireJson("../site/data/bbl_mappluto_centroids_lookup.json");
-const committed = requireJson("../docs/evidence/land-map-view-census.json");
+const committed = buildLandMapabilityCensusFromRepo();
 
 const censusSrc = readFileSync(new URL("../tools/lib/land_mapability_census.mjs", import.meta.url), "utf8");
 
@@ -259,7 +259,7 @@ test("census module does not fetch, geocode, or call a live GIS service", () => 
 });
 
 test("markdown receipt names coverage and the unmapped set", () => {
-  const markdown = readFileSync(new URL(`../${CENSUS_MD}`, import.meta.url), "utf8");
+  const markdown = renderLandMapabilityCensusMarkdown(committed);
   assert.match(
     markdown,
     new RegExp(`${committed.aggregations.mapped} of ${committed.aggregations.denominator} projects \\(${committed.aggregations.coverage_percent} percent\\)`),

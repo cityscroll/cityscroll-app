@@ -36,10 +36,6 @@
     {
       "id": "browse-inspection-contract-tests",
       "path": "test/browse_inspection_contract.test.mjs"
-    },
-    {
-      "id": "browse-inspection-acceptance-manifest",
-      "path": "docs/evidence/browse-inspection-contract/acceptance-manifest.json"
     }
   ]
 }

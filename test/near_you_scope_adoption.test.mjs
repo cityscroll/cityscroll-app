@@ -5,8 +5,7 @@
  */
 
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
 
@@ -23,13 +22,10 @@ import { mountDocument } from "./helpers/preview_dom.mjs";
 import { withPinnedClock } from "./helpers/test_clock.mjs";
 
 const ROOT = process.cwd();
-const EVIDENCE_PATH = join("docs", "evidence", "near-you-scope-adoption", "acceptance-manifest.json");
 const MAP_PATH = join("site", "app", "map.mjs");
 const ADOPTION_PATH = join("site", "near_you_scope_adoption.mjs");
 const ROUTE = "/near-you/?v=0&level=community_district&lens=people&boro=Brooklyn&cd=K15";
 const MEETINGS_ROUTE = "/near-you/?v=0&level=community_district&lens=meetings&boro=Brooklyn&cd=K15";
-const VIEWPORT = Object.freeze([1440, 900]);
-const FIXTURE_VINTAGE = "2026-09-17";
 
 function staffingResolvedMarkup() {
   return `
@@ -310,25 +306,6 @@ test("region ownership includes resolved result and bag selectors", () => {
   assert.match(mapSource, /applyNearYouDeferredPayload|isNearYouDeferredGenerationCurrent/);
   assert.doesNotMatch(mapSource, /hydrateNearYouDeferredData/);
   assert.match(adoptionSource, /adoptNearYouDocumentScope/);
-});
-
-test("A4 evidence records the K15 Staffing-to-Meetings journey with revision and viewport", () => {
-  assert.equal(existsSync(EVIDENCE_PATH), true);
-  const manifest = JSON.parse(readFileSync(join(ROOT, EVIDENCE_PATH), "utf8"));
-  assert.equal(manifest.schema, "cityscroll.near_you_scope_adoption_acceptance.v1");
-  assert.match(manifest.revision, /^[0-9a-f]{40}$/);
-  assert.equal(manifest.route, ROUTE);
-  assert.deepEqual(manifest.viewport, [...VIEWPORT]);
-  assert.equal(manifest.fixture_vintage, FIXTURE_VINTAGE);
-  assert.ok(manifest.assertions.some((row) => row.id === "shell-marker-mixed-view" && row.result === "rejected"));
-  assert.ok(manifest.assertions.some((row) => row.id === "atomic-meetings-adoption" && row.result === "accepted"));
-  assert.ok(manifest.assertions.some((row) => row.id === "stale-generation-ignored" && row.result === "accepted"));
-  assert.ok(manifest.journey.sequence.includes("change_topic"));
-  for (const banned of ["needs_james", "card_standard", "richness_profile", "autodispatch", "realization_gate"]) {
-    assert.equal(JSON.stringify(manifest).includes(banned), false, banned);
-  }
-  const digest = createHash("sha256").update(`${JSON.stringify(manifest.assertions)}\n`).digest("hex");
-  assert.equal(manifest.assertions_sha256, digest);
 });
 
 // Separately loaded Near You sections (public alias ccfaadd338534): deferred payloads

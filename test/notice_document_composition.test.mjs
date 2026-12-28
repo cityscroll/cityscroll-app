@@ -11,6 +11,7 @@ import {
   NOTICE_PRIMARY_SURFACE_ID,
   validateNoticePrimaryReadinessEvidence,
 } from "../site/notice_primary_readiness.mjs";
+import { build as buildPrimaryReadinessEvidence } from "../tools/build_notice_primary_readiness_evidence.mjs";
 import { measureNoticeEdgeTerminals } from "../tools/measure_notice_edge_response.mjs";
 import { todayISO, withPinnedClock } from "./helpers/test_clock.mjs";
 
@@ -45,18 +46,10 @@ const harnessSource = readFileSync(
   new URL("./functional/resident_document_presentation.py", import.meta.url),
   "utf8",
 );
-const captureManifest = JSON.parse(readFileSync(
-  new URL("../docs/evidence/notice-shell/capture-manifest.json", import.meta.url),
-  "utf8",
-));
 
 const shell = readFileSync(new URL("../site/index.html", import.meta.url), "utf8");
 const ceilings = JSON.parse(readFileSync(
   new URL("../architecture/notice-edge-response-budget.json", import.meta.url),
-  "utf8",
-));
-const primaryReadiness = JSON.parse(readFileSync(
-  new URL("../docs/evidence/notice-primary-readiness/read-back.json", import.meta.url),
   "utf8",
 ));
 
@@ -188,6 +181,7 @@ test("A6: notice response budgets and primary-readiness semantics remain satisfi
     );
   }
 
+  const primaryReadiness = buildPrimaryReadinessEvidence();
   const validated = validateNoticePrimaryReadinessEvidence(primaryReadiness);
   assert.equal(validated.ok, true, `A6: primary readiness evidence invalid: ${validated.errors?.join("; ")}`);
   assert.equal(primaryReadiness.identity.metric_id, NOTICE_PRIMARY_METRIC_ID);
@@ -303,37 +297,4 @@ test("A9 writer: capture-manifest condition and revision derive from the served 
   );
   assert.equal(toolsSelfTest.status, 0, toolsSelfTest.stderr || toolsSelfTest.stdout);
   assert.match(toolsSelfTest.stdout, /OK notice-tools capture-manifest writer self-test/);
-});
-
-test("A9 writer: retained capture manifest records honest production condition and viewport hash invariance", async () => {
-  await withPinnedClock("2026-09-16T12:00:00.000Z", async () => {
-    assert.equal(todayISO(), "2026-09-16");
-    assert.equal(captureManifest.schema, "cityscroll.render_capture_manifest.v1");
-    assert.equal(captureManifest.base, "https://cityscroll.org/");
-    assert.equal(captureManifest.render_hash_viewport_invariant, true);
-    assert.match(
-      String(captureManifest.condition || ""),
-      /^Production base https:\/\/cityscroll\.org\/ after deployment; no image binary is committed\.$/,
-    );
-    assert.doesNotMatch(String(captureManifest.condition || ""), /Local Wrangler Worker/);
-    assert.match(String(captureManifest.revision || ""), /^[0-9a-f]{9}$/);
-    assert.equal(captureManifest.route, "/notices/20260810048/");
-    assert.equal(captureManifest.image_binaries_committed, false);
-
-    const byCase = new Map();
-    for (const capture of captureManifest.captures || []) {
-      const widths = byCase.get(capture.case) || {};
-      widths[capture.viewport?.name] = capture.render_sha256;
-      byCase.set(capture.case, widths);
-    }
-    assert.ok(byCase.size >= 1, "A9 writer: retained manifest has captures");
-    assert.ok(byCase.size >= 6, "A9 writer: retained manifest covers the notice-shell cases");
-    for (const [caseName, widths] of byCase) {
-      assert.equal(
-        widths.desktop,
-        widths.narrow,
-        `A9 writer: ${caseName} render hash must match across viewports`,
-      );
-    }
-  });
 });

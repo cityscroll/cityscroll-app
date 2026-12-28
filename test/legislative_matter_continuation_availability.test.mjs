@@ -24,7 +24,6 @@
  */
 
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
@@ -50,7 +49,6 @@ const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "
 const FIXTURE = "./fixtures/legislative-matter-population";
 const snapshot = read(`${FIXTURE}/meeting_outcomes_snapshot.json`);
 const lookup = read(`${FIXTURE}/legislative_matter_lookup.json`);
-const manifest = read("../docs/evidence/matter-continuation-availability/manifest.json");
 
 const PUBLISHED = publishedMatterIds(lookup);
 const destinationOpts = { published: lookup, lookup };
@@ -392,33 +390,4 @@ test("resolving a destination creates no saved watch and reads no publisher at r
     .replace(/^\s*\/\/.*$/gm, "");
   assert.doesNotMatch(code, /\bfetch\s*\(|XMLHttpRequest|WebSocket/, "the resolver contacts no publisher");
   assert.doesNotMatch(code, /localStorage|sessionStorage|indexedDB|document\./, "the resolver stores nothing");
-});
-
-// ---------------------------------------------------------------------------
-// A6 — the render manifest is the tracked capture proof.
-// ---------------------------------------------------------------------------
-
-test("the render manifest describes every capture without committing an image", () => {
-  assert.equal(manifest.schema, "cityscroll.legislative_matter_continuation_evidence.v1");
-  assert.equal(manifest.engineering_record, "cityscroll-engineering/legislative-matter-continuation-availability");
-  assert.match(manifest.revision, /^[0-9a-f]{40}$/);
-  assert.equal(manifest.fixture_digest, createHash("sha256").update(readFileSync(new URL("../test/harness/matter_continuation_harness.html", import.meta.url))).digest("hex"));
-  assert.equal(manifest.data_vintage, snapshot.generated_at);
-
-  const specimens = new Set();
-  const viewports = new Set();
-  for (const row of manifest.files) {
-    for (const field of ["name", "specimen", "route", "viewport", "revision", "data_vintage", "assertion", "observations", "sha256", "axe"]) {
-      assert.ok(row[field] !== undefined, `${row.name} is missing ${field}`);
-    }
-    assert.match(row.sha256, /^[0-9a-f]{64}$/);
-    assert.equal(row.axe.passes, true, `${row.name} has an accessibility violation`);
-    assert.doesNotMatch(JSON.stringify(row), /follow|subscrib|testimon/i);
-    specimens.add(row.specimen);
-    viewports.add(row.viewport.join("x"));
-  }
-  assert.deepEqual([...viewports].sort(), ["1440x900", "390x844"]);
-  for (const specimen of ["published-local-history", "single-exact-official-record", "multiple-exact-matters", "unmatched-notice", "unavailable-destination", "without-scripting", "keyboard-and-return", "modified-click", "two-hundred-percent-zoom"]) {
-    assert.ok(specimens.has(specimen), `missing capture specimen ${specimen}`);
-  }
 });

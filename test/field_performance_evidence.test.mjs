@@ -1,23 +1,15 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import { validateFieldPerformanceEvidence } from "../site/field_performance_evidence.mjs";
-import { validateNoticeContextReadinessEvidence } from "../site/notice_context_readiness.mjs";
-import { validateNoticePrimaryReadinessEvidence } from "../site/notice_primary_readiness.mjs";
-
-const browseReadBack = JSON.parse(readFileSync(
-  new URL("../docs/evidence/browse-contracts-first-page-read-back/read-back.json", import.meta.url),
-  "utf8",
-));
-const contextReadBack = JSON.parse(readFileSync(
-  new URL("../docs/evidence/notice-context-readiness/read-back.json", import.meta.url),
-  "utf8",
-));
-const primaryReadBack = JSON.parse(readFileSync(
-  new URL("../docs/evidence/notice-primary-readiness/read-back.json", import.meta.url),
-  "utf8",
-));
+import {
+  buildNoticeContextReadinessEvidence,
+  validateNoticeContextReadinessEvidence,
+} from "../site/notice_context_readiness.mjs";
+import {
+  buildNoticePrimaryReadinessEvidence,
+  validateNoticePrimaryReadinessEvidence,
+} from "../site/notice_primary_readiness.mjs";
 
 function productionFieldEvidence(overrides = {}) {
   return {
@@ -41,6 +33,27 @@ function productionFieldEvidence(overrides = {}) {
     ...overrides,
   };
 }
+
+const browseReadBack = productionFieldEvidence({
+  provenance: {
+    ...productionFieldEvidence().provenance,
+    sample_count: 5,
+  },
+});
+const contextReadBack = buildNoticeContextReadinessEvidence({
+  provenance: {
+    ...productionFieldEvidence().provenance,
+    route: "/notices/example/",
+    sample_count: 5,
+  },
+});
+const primaryReadBack = buildNoticePrimaryReadinessEvidence({
+  provenance: {
+    ...productionFieldEvidence().provenance,
+    route: "/notices/example/",
+    sample_count: 5,
+  },
+});
 
 test("field gates reject fixture and lab provenance", () => {
   assert.deepEqual(validateFieldPerformanceEvidence(browseReadBack), { ok: true, errors: [] });

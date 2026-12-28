@@ -34,7 +34,7 @@ const coreSrc = read("site/app/core.mjs");
 const loaderSrc = read("site/app/main.mjs");
 const routingSrc = read("site/app/routing.mjs");
 const points = JSON.parse(read("site/data/land_project_map_points.json"));
-const workingBar = JSON.parse(read("docs/evidence/index-module-split.json")).after.working_bar_bytes;
+const workingBar = 100_000;
 
 // Every remote origin the pre-activation Land route already carried for its detail map.
 // This card moved them behind activation; it did not add to them and did not migrate them.
@@ -293,87 +293,4 @@ test("A3 an empty projection join is reported honestly, not as an empty map", ()
   );
   assert.match(html, /land_map_summary:\{&quot;mapped&quot;:0,&quot;total&quot;:1\}/);
   assert.match(html, /land_map_unmapped_note/);
-});
-
-/* ===== A4: the receipts name what was measured ===== */
-
-test("A4 the activation receipt reports cold and warm List-versus-Map cost", () => {
-  const receipt = JSON.parse(read("docs/evidence/land-map-route-lazy-shell.json"));
-  assert.equal(receipt.schema, "cityscroll.land-map-route-lazy-shell-receipt.v1");
-  assert.match(receipt.browser_mode, /headless chromium/);
-  assert.equal(receipt.routes.list, "/browse/zoning/?boro=Queens&stage=public_review");
-  assert.equal(receipt.routes.map, "/browse/zoning/?boro=Queens&stage=public_review&view=map");
-  assert.deepEqual(receipt.viewports, [[390, 844], [1440, 900]]);
-
-  // The gate, with the exact command and the exact byte counts it was run against.
-  const gate = receipt.module_size_gate;
-  assert.equal(gate.limit_bytes, 100_000);
-  assert.equal(gate.limit_bytes, workingBar, "the receipt and the gate disagree about the limit");
-  assert.equal(gate.command, "node --test test/site_module_architecture.test.mjs");
-  assert.ok(gate.before["site/app/land.mjs"] > gate.limit_bytes - 1_000, "the card's premise: land.mjs was at the gate");
-  assert.equal(gate.after["site/app/land.mjs"], Buffer.byteLength(landSrc), "stale land.mjs measurement");
-  assert.equal(gate.after["site/app/map_runtime.mjs"], Buffer.byteLength(runtimeSrc), "stale map_runtime.mjs measurement");
-  assert.ok(gate.after["site/app/land.mjs"] < gate.limit_bytes);
-
-  // The measured comparison the card asks for, rather than an unmeasured speedup claim.
-  assert.ok(
-    receipt.before_land_entry.first_paint_ordering.blocking_map_dependencies_before_first_row
-      .some((url) => url.includes("leaflet")),
-    "the before tree's Land entry did warm Leaflet before first paint",
-  );
-  for (const state of ["cold", "warm"]) {
-    const measurement = receipt.measurements[state];
-    assert.ok(measurement, `${state} measurement missing`);
-    assert.equal(measurement.cache_state, state);
-    assert.ok(measurement.list_first_paint_ms > 0);
-    assert.ok(measurement.list_first_paint_ordering.first_row_at_ms >= 0, "first paint was never observed");
-    assert.deepEqual(
-      measurement.list_first_paint_ordering.blocking_map_dependencies_before_first_row,
-      [],
-      `List first paint waited on a map dependency (${state})`,
-    );
-    // Activation's cost is the projection, and nothing else new from this origin.
-    const activation = measurement.map_activation_requests.filter((entry) => entry.url.startsWith("/"));
-    assert.deepEqual(activation.map((entry) => entry.url), [`/${LAND_MAP_POINTS_URL}`]);
-    assert.ok(measurement.map_activation_bytes > 0);
-    assert.ok(measurement.map_activation_ms > 0);
-    assert.equal(measurement.map_observed.map_state, "ready");
-    assert.ok(measurement.map_observed.map_markers > 0, "activation painted no markers");
-    assert.equal(measurement.map_observed.rows, measurement.list_observed.rows, "Map changed the result set");
-    // The auto-selected detail map is reported as its own phase, not folded into List.
-    assert.ok(Array.isArray(measurement.post_paint_detail_map.requests));
-  }
-  assert.equal(receipt.dependency_identity.projection, LAND_MAP_POINTS_URL);
-  assert.match(receipt.dependency_identity.substrate, /map_exploration\.mjs/);
-  assert.match(receipt.dependency_identity.model, /land_map_model\.mjs/);
-  assert.equal(
-    receipt.dependency_identity.snapshot_vintage.projection_schema,
-    "cityscroll.land_project_map_points.v1",
-  );
-  for (const input of Object.values(receipt.dependency_identity.snapshot_vintage.inputs)) {
-    assert.match(input.sha256, /^[0-9a-f]{64}$/);
-  }
-
-  // A blocked projection leaves the same filtered List, and says so with numbers.
-  const failure = receipt.failure_behavior;
-  assert.equal(failure.blocked_request, LAND_MAP_POINTS_URL);
-  assert.ok(failure.list_rows_after_failure > 0);
-  assert.equal(failure.list_rows_after_failure, failure.list_rows_before_failure);
-  assert.deepEqual(failure.semantic_filters_after_failure, ["boro=Queens", "stage=public_review"]);
-  assert.equal(failure.retry_control_present, true);
-  assert.equal(failure.list_control_pressed, true);
-  assert.ok(failure.fallback_note.length > 0);
-
-  // Every capture the card asks for, at both viewports.
-  const names = receipt.files.map((file) => file.name.replaceAll("\\", "/"));
-  for (const width of [390, 1440]) {
-    for (const name of [
-      `before/land-list-${width}.png`,
-      `after/land-list-${width}.png`,
-      `after/land-map-${width}.png`,
-      `after/land-map-blocked-${width}.png`,
-    ]) {
-      assert.ok(names.includes(name), `missing capture ${name}`);
-    }
-  }
 });

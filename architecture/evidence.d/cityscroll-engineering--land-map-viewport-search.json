@@ -14,10 +14,6 @@
       "path": "tools/build_land_viewport_feasibility_receipt.mjs"
     },
     {
-      "id": "land-viewport-feasibility-receipt",
-      "path": "docs/evidence/land-map-viewport-feasibility.json"
-    },
-    {
       "id": "land-viewport-feasibility-gate-contract",
       "path": "test/land_viewport_feasibility_gate.test.mjs"
     }

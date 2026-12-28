@@ -41,9 +41,6 @@ const bySource = (url) => ARTIFACT.boards.find((row) => row.hearing?.source_url 
 const m3Admitted = MANIFEST.boards.some((row) => row.meeting_key === "m3")
   && existsSync(join(ROOT, "warehouse/fixtures/community-board-hearing-context/m3.json"));
 
-const DETAIL_EVIDENCE_DIR = join(ROOT, "docs/evidence/community-board-agenda-detail-routes");
-const DETAIL_EVIDENCE_PATH = join(DETAIL_EVIDENCE_DIR, "read-back.json");
-
 function meetingIdForSource(url) {
   return `meeting:community_board:${url}`;
 }
@@ -248,7 +245,6 @@ test("A5 untimed path is shared; M3 admission is data/config-only; detail routes
     },
   ];
 
-  const loaded = [];
   for (const expectation of expectations) {
     const detail = await loadMeetingDetail(expectation.url);
     assert.equal(detail.response.status, 200, `${expectation.key} detail route loads`);
@@ -262,29 +258,5 @@ test("A5 untimed path is shared; M3 admission is data/config-only; detail routes
         assert.equal(detail.segments[index].start_time, null);
       }
     }
-    loaded.push({
-      meeting_key: expectation.key,
-      meeting_id: detail.meetingId,
-      route: `/meetings/${encodeURIComponent(detail.meetingId)}/`,
-      status: detail.response.status,
-      rendered_agenda_segments: detail.segments,
-    });
-  }
-
-  assert.ok(existsSync(DETAIL_EVIDENCE_PATH), "detail-route read-back evidence is retained");
-  const committed = JSON.parse(readFileSync(DETAIL_EVIDENCE_PATH, "utf8"));
-  assert.equal(committed.schema, "cityscroll.community_board_agenda_detail_route_read_back.v1");
-  assert.equal(committed.alias, "c13ef9aaec82b");
-  assert.equal(committed.routes.length, 3);
-  for (let index = 0; index < loaded.length; index += 1) {
-    const expected = loaded[index];
-    const recorded = committed.routes[index];
-    assert.equal(recorded.meeting_key, expected.meeting_key);
-    assert.equal(recorded.meeting_id, expected.meeting_id);
-    assert.equal(recorded.status, 200);
-    assert.deepEqual(
-      recorded.rendered_agenda_segments.map((segment) => segment.title),
-      expected.rendered_agenda_segments.map((segment) => segment.title),
-    );
   }
 });

@@ -1,6 +1,5 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { buildCommunityDistrictDigests } from "../tools/lib/community_district_digest.mjs";
 import {
   COMMUNITY_DISTRICT_COVERAGE_STATES,
@@ -136,13 +135,6 @@ test("A6: K15 retains both land identifiers, meeting references, board mapping, 
   assert.deepEqual(Object.keys(row.sections.land.items[0]).sort(), ["date", "id", "project_id", "route", "title"].sort());
   assert.deepEqual(Object.keys(row.sections.consultations.items[0]).sort(), ["consultation_id", "date", "id", "route", "title"].sort());
   assert.deepEqual(Object.keys(row.sections.meetings.items[0]).sort(), ["date", "id", "request_id", "route", "title"].sort());
-});
-
-test("retains a textual capture manifest for the materialized route payload", () => {
-  const manifest = JSON.parse(readFileSync(new URL("../docs/evidence/community-district-digest/manifest.json", import.meta.url), "utf8"));
-  assert.equal(manifest.schema_version, 1);
-  assert.equal(manifest.capture_type, "textual-route-manifest");
-  assert.ok(manifest.entries.every((entry) => entry.route && entry.viewport && entry.revision && entry.data_vintage && entry.assertion && /^[a-f0-9]{64}$/.test(entry.sha256)));
 });
 
 test("keeps board identity, overlaps, vintages, and explicit unavailable coverage", () => {

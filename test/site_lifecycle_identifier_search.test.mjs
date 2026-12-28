@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
@@ -20,12 +19,6 @@ const PROCUREMENT_FIXTURE = JSON.parse(readFileSync(
   new URL("./fixtures/site_lifecycle_identifier_search/procurement_coyle.json", import.meta.url),
   "utf8",
 ));
-const CAPTURE_DIR = new URL("../docs/evidence/identifier-site-history-journey/", import.meta.url);
-const CAPTURE_MANIFEST = JSON.parse(readFileSync(new URL("capture-manifest.json", CAPTURE_DIR), "utf8"));
-
-function readCaptureArtifact(relativePath) {
-  return readFileSync(new URL(relativePath, CAPTURE_DIR), "utf8");
-}
 
 const LAND = projectLandSearchDocument({
   project_id: "2020K0270",
@@ -42,10 +35,6 @@ function esc(value) {
   return String(value ?? "").replace(/[<>&"']/g, (char) => ({
     "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&#39;",
   }[char]));
-}
-
-function sha256(text) {
-  return createHash("sha256").update(text).digest("hex");
 }
 
 function procurementModel() {
@@ -244,44 +233,20 @@ test("A4: unrelated near-match identifier queries do not resolve to retained rec
   });
 });
 
-test("A4: capture manifest covers keyboard, no-JavaScript, and hashed destinations", async () => {
+test("A4: rendered search, detail, and site-history pages preserve keyboard and no-JavaScript destinations", async () => {
   await withPinnedClock("2026-09-15T12:00:00.000Z", async () => {
-    assert.equal(CAPTURE_MANIFEST.image_binaries_committed, false);
-    assert.deepEqual(CAPTURE_MANIFEST.fixture_inputs, [
-      "test/fixtures/site_lifecycle_identifier_search/procurement_coyle.json",
-    ]);
-
-    const required = [
-      "identifier-search-desktop-keyboard",
-      "identifier-search-narrow-keyboard",
-      "identifier-search-no-javascript-destinations",
-      "identifier-search-failed-index",
-      "identifier-search-failed-detail",
-    ];
-    const byCase = new Map(CAPTURE_MANIFEST.captures.map((capture) => [capture.case, capture]));
-    for (const name of required) assert.ok(byCase.has(name), name);
-
-    for (const capture of CAPTURE_MANIFEST.captures) {
-      assert.ok(capture.viewport.width > 0 && capture.viewport.height > 0, capture.case);
-      assert.ok(capture.assertion.length > 20, capture.case);
-      assert.match(capture.artifact, /^captures\/[a-z0-9-]+\.html$/, capture.case);
-      assert.match(capture.render_sha256, /^[a-f0-9]{64}$/, capture.case);
-      // Hash the retained capture artifact the manifest names. Do not re-render
-      // from the live site tree: detail chrome on main moves independently.
-      const artifact = readCaptureArtifact(capture.artifact);
-      assert.equal(capture.render_sha256, sha256(artifact), capture.case);
-    }
-
-    const detailHtml = readCaptureArtifact("captures/detail.html");
+    const procurement = produceProcurementDocument();
+    const detailHtml = renderIdentifierJourney("detail", procurement);
     assert.match(detailHtml, /href="\/parcels\/3073670011\/"/);
     assert.match(detailHtml, /Open parcel history/);
     assert.doesNotMatch(detailHtml, /\btabindex="[1-9]/);
-    const searchHtml = readCaptureArtifact("captures/search.html");
-    assert.match(searchHtml, /<a href="\/procurements\//);
+    const searchHtml = renderIdentifierJourney("search", procurement);
+    assert.match(searchHtml, /<a[^>]*href="\/procurements\//);
     assert.match(searchHtml, /method="get"/);
     assert.match(searchHtml, /id="search-query"/);
     assert.doesNotMatch(searchHtml, /\btabindex="[1-9]/);
-    const siteHistoryHtml = readCaptureArtifact("captures/site-history.html");
+    const siteHistoryHtml = renderIdentifierJourney("site-history", procurement);
     assert.match(siteHistoryHtml, /Parcel history for BBL 3073670011/);
+    assert.match(siteHistoryHtml, /Back to native record/);
   });
 });

@@ -4,8 +4,7 @@ import { SITE_SOURCE } from "./helpers/site_source.mjs";
 
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";
-import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -267,13 +266,9 @@ test("measureNoticeLandJoinResolution separates malformed from genuine misses", 
   assert.equal(classifyUlurpKeySet(["302621MEET"]).has_malformed, true);
   assert.equal(isPlausibleUlurpKey("302621MEET"), false);
   assert.equal(isPlausibleUlurpKey("240046HAM"), true);
-  assert.ok(
-    existsSync(join(ROOT, "docs/evidence/notice-land-join-resolution.json")),
-    "class measurement receipt",
-  );
 });
 
-test("demo link and capture evidence are pinned when present", () => {
+test("demo link entry is pinned for notice-land-zap-spine", () => {
   const demos = JSON.parse(readFileSync(join(ROOT, "site/demo/demo-links.json"), "utf8"));
   const entry = demos.entries.find((e) => e.id === "notice-land-zap-spine");
   assert.ok(entry, "demo entry notice-land-zap-spine");
@@ -284,21 +279,4 @@ test("demo link and capture evidence are pinned when present", () => {
       (v) => v.selector && /nland|notice-land-spine|land-phase-stepper/.test(v.selector),
     ),
   );
-
-  const dir = join(ROOT, "docs/screenshots/notice-land-zap-spine");
-  assert.ok(existsSync(dir), "screenshot directory");
-  const manifest = JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8"));
-  assert.equal(manifest.feature, "notice-land-zap-spine");
-  assert.equal(manifest.notice_id, "20230912001");
-  assert.equal(manifest.project_id, "2022M0258");
-  for (const file of manifest.files) {
-    assert.ok(Number.isInteger(file.bytes) && file.bytes > 0, `${file.name} bytes`);
-    assert.match(file.sha256, /^[0-9a-f]{64}$/, `${file.name} sha256`);
-    const filePath = join(dir, file.name);
-    if (existsSync(filePath)) {
-      const bytes = readFileSync(filePath);
-      assert.equal(bytes.length, file.bytes);
-      assert.equal(createHash("sha256").update(bytes).digest("hex"), file.sha256);
-    }
-  }
 });

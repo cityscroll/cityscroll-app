@@ -14,10 +14,6 @@
       "path": "tools/capture_documented_history_journeys.py"
     },
     {
-      "id": "documented-history-capture-manifest",
-      "path": "docs/evidence/documented-history-journeys/capture-manifest.json"
-    },
-    {
       "id": "documented-history-verifier",
       "path": "test/connected_history_journeys.test.mjs"
     }

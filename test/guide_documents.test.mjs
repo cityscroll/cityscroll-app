@@ -183,12 +183,33 @@ test("the everyday-task how-tos are published and addressed as how-to guides", (
 const newGovernmentGuides = new Set(["H10", "H11"]);
 const compactProcedures = articles.filter((article) =>
   ["tutorial", "how-to"].includes(article.type) && article.id !== "H9" && !newGovernmentGuides.has(article.id));
-const baseline = JSON.parse(readFileSync(new URL(
-  "../docs/evidence/public-user-guide/compact-article-baseline.json", import.meta.url), "utf8"));
+const COMPACT_ARTICLE_BASELINE = [
+  { url: "/guide/understand/what-a-public-record-tells-you/", type: "explanation" },
+  { url: "/guide/understand/how-records-are-connected/", type: "explanation" },
+  { url: "/guide/understand/dates-and-missing-information/", type: "explanation" },
+  { url: "/guide/understand/flags-and-historical-patterns/", type: "explanation" },
+  { url: "/guide/how-to/find-and-narrow-records/", type: "how-to" },
+  { url: "/guide/how-to/follow-a-search/", type: "how-to" },
+  { url: "/guide/how-to/follow-a-community-board/", type: "how-to", visible_main_path: 1094, total_body: 1068 },
+  { url: "/guide/how-to/put-dates-in-your-calendar/", type: "how-to", visible_main_path: 1128, total_body: 1095 },
+  { url: "/guide/how-to/read-a-land-use-projects-next-step/", type: "how-to" },
+  { url: "/guide/how-to/check-the-evidence-behind-a-connection/", type: "how-to" },
+  { url: "/guide/how-to/look-at-records-as-of-a-day/", type: "how-to" },
+  { url: "/guide/how-to/collect-records-and-export-them/", type: "how-to" },
+  { url: "/guide/how-to/read-a-budget-request-and-the-answer/", type: "how-to" },
+  { url: "/guide/reference/glossary/", type: "reference" },
+  { url: "/guide/reference/controls-and-outputs/", type: "reference" },
+  { url: "/guide/reference/sources-and-coverage/", type: "reference" },
+  { url: "/guide/start/explore-housing-across-city-records/", type: "tutorial" },
+  { url: "/guide/start/trace-a-notice-to-the-duty-behind-it/", type: "tutorial" },
+  { url: "/guide/start/trace-an-award-and-keep-the-trail/", type: "tutorial" },
+];
 
 test("the revision preserves every existing article route and category", () => {
-  assert.deepEqual(articles.filter((article) => !newGovernmentGuides.has(article.id)).map(({url, type}) => ({url, type})),
-    baseline.articles.map(({url, type}) => ({url, type})));
+  assert.deepEqual(
+    articles.filter((article) => !newGovernmentGuides.has(article.id)).map(({ url, type }) => ({ url, type })),
+    COMPACT_ARTICLE_BASELINE.map(({ url, type }) => ({ url, type })),
+  );
   assert.equal(compactProcedures.length, 11);
 });
 
@@ -210,7 +231,7 @@ test("procedures open directly with a linked action, with setup and results besi
 test("board and calendar reductions remove body prose as well as visible framing", () => {
   for (const id of ["H3", "H4"]) {
     const article = articles.find(article => article.id === id);
-    const before = baseline.articles.find(row => row.url === article.url);
+    const before = COMPACT_ARTICLE_BASELINE.find(row => row.url === article.url);
     const after = guideWordCounts(renderGuideArticle(article));
     assert.ok(after.visible_main_path <= before.visible_main_path * 0.6, article.title);
     assert.ok(after.total_body <= before.total_body * 0.6, `${article.title}: no disclosure-only reduction`);

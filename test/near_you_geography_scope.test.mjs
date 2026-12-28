@@ -224,16 +224,9 @@ function populatedKey(type, lens) {
       && activity.geography_items.by_key[definition.key]?.[lens]?.length)?.key;
 }
 
-test("A3: live read-back receipt retains the five borough fixtures and activation proofs", () => {
-  const receipt = readJson("docs/evidence/near-you-place-slices/live-readback-receipt.json");
-  assert.equal(receipt.schema, "cityscroll.near_you_place_slices_live_readback.v1");
-  assert.equal(receipt.record, "cityscroll-engineering/c76db1a2c9474");
-  assert.equal(receipt.grounded_at, "fbefd38e164a77ec9f18a8d530e933a7ed1cd67c");
-  assert.ok(["awaiting_production_readback", "recorded"].includes(receipt.status));
-  assert.deepEqual(receipt.fixtures.map((row) => row.id), ["BK0101", "QN0103", "SI0101", "MN0102", "BX0101"]);
+test("A3: five borough fixtures keep their observed-only coverage and projection states", () => {
   // Current observed-only semantics: Mott Haven property membership no longer
   // fabricates an empty meetings array, so BX0101 meetings is source_unavailable.
-  // The receipt keeps its capture-time expectation for audit.
   const currentCoverageByFixture = {
     BK0101: "source_unavailable",
     QN0103: "source_unavailable",
@@ -242,31 +235,21 @@ test("A3: live read-back receipt retains the five borough fixtures and activatio
     BX0101: "source_unavailable",
   };
   const built = buildNearYou(activity, {}, "receipt-check", { residentialPlaces });
-  for (const fixture of receipt.fixtures) {
-    const sliceId = `geography:nta2020:${fixture.id}:meetings`;
+  for (const [id, expectedCoverage] of Object.entries(currentCoverageByFixture)) {
+    const sliceId = `geography:nta2020:${id}:meetings`;
     const slice = JSON.parse(built.entries.find((row) => row.key === built.manifest.slices[sliceId]).value);
-    assert.equal(slice.coverage.state, currentCoverageByFixture[fixture.id], fixture.id);
-    assert.ok(
-      ["ready", "zero", "source_unavailable"].includes(fixture.expected_local_coverage),
-      fixture.id,
-    );
-    const key = `geography:nta2020:${fixture.id}`;
+    assert.equal(slice.coverage.state, expectedCoverage, id);
+    const key = `geography:nta2020:${id}`;
     const projection = geographyRecordProjection(slice.activity, { key, lens: "meetings" });
-    if (currentCoverageByFixture[fixture.id] === "ready") {
-      assert.equal(projection.state, "ready", fixture.id);
-      assert.ok(projection.count > 0, fixture.id);
+    if (expectedCoverage === "ready") {
+      assert.equal(projection.state, "ready", id);
+      assert.ok(projection.count > 0, id);
     } else {
-      assert.equal(projection.exact, false, fixture.id);
-      assert.equal(projection.count, null, fixture.id);
-      assert.equal(projection.state, geographyRecordProjection(activity, { key, lens: "meetings" }).state, fixture.id);
+      assert.equal(projection.exact, false, id);
+      assert.equal(projection.count, null, id);
+      assert.equal(projection.state, geographyRecordProjection(activity, { key, lens: "meetings" }).state, id);
     }
   }
-  assert.ok(receipt.assertions.some((row) => row.id === "canonical-registry-census" && row.result === "accepted"));
-  assert.ok(receipt.assertions.some((row) => row.id === "fail-then-recover-activation" && row.result === "accepted"));
-  assert.ok(receipt.assertions.some((row) => row.id === "atomic-publication-gate" && row.result === "accepted"));
-  assert.ok(receipt.assertions.some((row) => row.id === "production-five-fixture-readback"));
-  assert.equal(JSON.stringify(receipt).includes("/Users/"), false);
-  assert.doesNotMatch(JSON.stringify(receipt), /file:\/\//);
 });
 
 test("all five Near You lenses carry role- and provenance-preserving generic geography matches", () => {

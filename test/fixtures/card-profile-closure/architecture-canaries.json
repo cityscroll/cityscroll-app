@@ -1,0 +1,32 @@
+{
+  "schema": "cityscroll.card-profile.observation.v1",
+  "gate_class": "architecture-canaries",
+  "title": "Architecture canary backtest",
+  "command": "node tools/backtest_architecture_canaries.mjs --check",
+  "revision": "fixture-revision",
+  "exit_status": 0,
+  "method": "Recorded by tools/card_profile_sentinel.cjs on a full checkout. Every repository-relative path the process read through fs or loaded as a module, filtered to tracked paths and de-duplicated.",
+  "path_count": 20,
+  "paths": [
+    "architecture/backtests/frozen-set.json",
+    "architecture/backtests/land-action-collapse.json",
+    "architecture/backtests/pr-1056-exams-eligibility.json",
+    "architecture/backtests/pr-1058-committees-search.json",
+    "architecture/backtests/pr-1076-constellation-ceiling.json",
+    "architecture/observer-canaries.json",
+    "architecture/performance-observability.v1.json",
+    "architecture/watermark.d/bindings.json",
+    "architecture/watermark.d/canary--agency-constellation-model.json",
+    "architecture/watermark.d/canary--agency-search-producer.json",
+    "architecture/watermark.d/canary--browser-rum-collector.json",
+    "architecture/watermark.d/canary--civic-geography-registry.json",
+    "architecture/watermark.d/canary--code-version-materialization.json",
+    "architecture/watermark.d/canary--constellation-document-materializer.json",
+    "architecture/watermark.d/canary--exams-eligibility.json",
+    "site/data/geography/layer_registry.json",
+    "site/data/land_procedure_profiles.json",
+    "warehouse/datasets.v0.json",
+    "warehouse/scripts/ingest.py",
+    "worker/src/data/route_read_model_floor.mjs"
+  ]
+}

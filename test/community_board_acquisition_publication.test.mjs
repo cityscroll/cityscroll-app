@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import { buildBrowseView, renderBrowseView } from "../site/browse_view.mjs";
@@ -11,8 +10,6 @@ import {
 import { withPinnedClock } from "./helpers/test_clock.mjs";
 
 const OBSERVED_AT = "2026-09-14T12:00:00.000Z";
-const GROUNDED_REVISION = "3929e7a3a206990ddb2b8c77c69c3cca602ddba4";
-const CAPTURE_MANIFEST = JSON.parse(readFileSync(new URL("../docs/evidence/community-board-acquisition-publication/manifest.json", import.meta.url)));
 const BOARD_IDS = [
   "bronx-cb-01", "bronx-cb-02", "brooklyn-cb-01", "manhattan-cb-01",
   "queens-cb-01", "staten-island-cb-01", "manhattan-cb-02",
@@ -203,7 +200,7 @@ test("stale and genuinely empty states remain distinct, and closures are not adm
   assert.deepEqual(cancelled.rows[0].participation.links, []);
 });
 
-test("capture manifest hashes the rendered fixture pages it describes", async () => {
+test("rendered browse fixtures stay deterministic across populated, retained-failure, and empty states", async () => {
   await withPinnedClock(OBSERVED_AT, async () => {
     const first = await buildCommunityBoardMeetingIndex({
       ...buildOptions(),
@@ -220,24 +217,21 @@ test("capture manifest hashes the rendered fixture pages it describes", async ()
     });
     const fixtures = [first, failed, empty];
 
-    assert.equal(CAPTURE_MANIFEST.schema, "cityscroll.community_board_acquisition_publication_manifest.v1");
-    assert.equal(CAPTURE_MANIFEST.captures.length, fixtures.length);
-    const renderedHashes = [];
-    for (const [capture, index] of CAPTURE_MANIFEST.captures.map((capture, i) => [capture, fixtures[i]])) {
-      assert.equal(capture.route, "/browse/meetings/");
-      assert.equal(capture.revision, GROUNDED_REVISION);
-      assert.match(capture.data_vintage, /^2026-09-14T12:00:00\.000Z/);
-      assert.ok(capture.assertion);
-      assert.match(capture.render_sha256, /^[0-9a-f]{64}$/);
+    const hashes = [];
+    for (const index of fixtures) {
       const rendered = renderBoardFixture(index);
+      const repeated = renderBoardFixture(index);
       assert.match(rendered, /data-build-rendered="browse"/);
       if (index === first || index === failed) {
         assert.match(rendered, /https:\/\/bronx-cb-01\.sources\.example\/calendar\.ics/);
       } else {
         assert.doesNotMatch(rendered, /data-record-id=/);
       }
-      renderedHashes.push(renderSha256(rendered));
+      const digest = renderSha256(rendered);
+      assert.match(digest, /^[0-9a-f]{64}$/);
+      assert.equal(renderSha256(repeated), digest);
+      hashes.push(digest);
     }
-    assert.deepEqual(renderedHashes, CAPTURE_MANIFEST.captures.map((capture) => capture.render_sha256));
+    assert.notEqual(hashes[0], hashes[2]);
   });
 });

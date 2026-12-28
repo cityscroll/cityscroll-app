@@ -34,18 +34,6 @@
       "path": "test/geography_navigation_runtime.test.mjs"
     },
     {
-      "id": "near-you-map-record-health-capture",
-      "path": "docs/evidence/near-you-map-record-health/capture-manifest.json"
-    },
-    {
-      "id": "near-you-map-record-health-read-back",
-      "path": "docs/evidence/near-you-map-record-health/read-back.json"
-    },
-    {
-      "id": "near-you-map-record-health-production-read",
-      "path": "docs/evidence/near-you-map-record-health/production-read.json"
-    },
-    {
       "id": "near-you-map-record-health-capture-tool",
       "path": "tools/capture_near_you_map_record_health.py"
     },

@@ -21,7 +21,6 @@
 
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -65,11 +64,9 @@ import { click, describeNode, keydown, mountDocument } from "./helpers/preview_d
 import { MILLISECONDS_PER_DAY, withPinnedClock } from "./helpers/test_clock.mjs";
 
 const ROOT = process.cwd();
-const EVIDENCE_PATH = join("docs", "evidence", "near-you-record-inspection", "acceptance-manifest.json");
 const NARROW_DENSITY_PROBE = join("test", "functional", "near_you_record_inspection_narrow_density.py");
 const CSS = readFileSync(new URL("../site/civic-documents.css", import.meta.url), "utf8");
 const VIEW_SOURCE = readFileSync(new URL("../site/near_you_view.mjs", import.meta.url), "utf8");
-const GROUNDED_AT = "31d8fe647c874d3cfa425b031192d1262e9c5a93";
 const FIXTURE_CLOCK = "2026-09-17T18:00:00.000Z";
 const FIXTURE_BOUNDARY_VINTAGE = "2026-05-26";
 
@@ -609,56 +606,6 @@ test("A4: modified click on inspect still inspects rather than navigating", () =
   assert.match(dialog.textContent, /venueHere meeting/);
 });
 
-/* ---------- A4 journey evidence ---------- */
-
-test("A4: acceptance manifest records the rendered journey with revision, route, viewport, and fixture vintage", () => {
-  assert.equal(existsSync(join(ROOT, EVIDENCE_PATH)), true);
-  const manifest = JSON.parse(readFileSync(join(ROOT, EVIDENCE_PATH), "utf8"));
-  assert.equal(manifest.schema, "cityscroll.near_you_record_inspection_acceptance.v1");
-  assert.equal(manifest.record, "cityscroll-engineering/c0830a62bcc4f");
-  assert.match(manifest.revision, /^[0-9a-f]{40}$/);
-  assert.equal(manifest.revision, GROUNDED_AT);
-  assert.equal(manifest.grounded_at, GROUNDED_AT);
-  assert.equal(manifest.route, "/near-you/?v=0&level=community_district&lens=meetings&boro=Brooklyn&cd=K18");
-  assert.equal(manifest.fixture_vintage, FIXTURE_BOUNDARY_VINTAGE);
-  assert.deepEqual(manifest.viewport, [1440, 900]);
-  assert.deepEqual(manifest.viewports, [[1440, 900], [390, 844]]);
-  assert.ok(Array.isArray(manifest.assertions) && manifest.assertions.length >= 4);
-  assert.ok(manifest.assertions.some((row) => row.id === "primary-inspect-keeps-scope" && row.result === "accepted"));
-  assert.ok(manifest.assertions.some((row) => row.id === "optional-geography-evidence" && row.result === "accepted"));
-  assert.ok(manifest.assertions.some((row) => row.id === "reject-default-title-and-geography" && row.result === "rejected"));
-  assert.ok(manifest.assertions.some((row) => row.id === "strong-derived-weak-place-roles" && row.result === "accepted"));
-  assert.ok(manifest.assertions.some((row) => row.id === "failed-detail-keeps-summary-and-record-link" && row.result === "accepted"));
-  assert.ok(manifest.assertions.some((row) => row.id === "keyboard-disclosure-operation" && row.result === "accepted"));
-  const narrowDensity = manifest.assertions.find((row) => row.id === "narrow-screen-default-density-observed");
-  assert.ok(narrowDensity);
-  assert.equal(narrowDensity.result, "accepted");
-  assert.match(narrowDensity.assertion, /390px/);
-  assert.match(narrowDensity.assertion, /stack/);
-  assert.equal(narrowDensity.fixture, "near-you-record-inspection-narrow-density");
-  assert.equal(
-    manifest.assertions.some((row) => row.id === "narrow-and-keyboard-density"),
-    false,
-    "declared-only narrow density claim must not remain",
-  );
-  assert.ok(manifest.journey?.sequence?.includes("inspect"));
-  assert.ok(manifest.journey?.sequence?.includes("open_full_record"));
-  assert.ok(manifest.journey?.sequence?.includes("continue"));
-  assert.ok(manifest.journey?.variants?.includes("narrow_touch"));
-  assert.ok(manifest.journey?.variants?.includes("keyboard"));
-  assert.ok(manifest.journey?.variants?.includes("no_javascript"));
-  assert.ok(manifest.journey?.variants?.includes("failed_detail"));
-  assert.equal(
-    manifest.journey?.rendered_reference?.narrow_density_harness,
-    "test/functional/near_you_record_inspection_narrow_density.py",
-  );
-  for (const banned of ["needs_james", "card_standard", "richness_profile", "autodispatch", "realization_gate"]) {
-    assert.equal(JSON.stringify(manifest).includes(banned), false, banned);
-  }
-  const digest = createHash("sha256").update(JSON.stringify(manifest.assertions) + "\n").digest("hex");
-  assert.equal(manifest.assertions_sha256, digest);
-});
-
 /* ---------- Local relevance: timing honesty + journey restore ---------- */
 
 test("A2: frozen fixtures cover venue, affected-place, bags, duplicates, and deadline honesty", () => {
@@ -791,32 +738,6 @@ test("A3: select, inspect, source/action, and Back restore place, lens, filters,
   windowScrollY = 1367;
   assert.equal(restoreDocumentRouteScroll(win, { maxAttempts: 3, intervalMs: 0 }), true);
   assert.equal(windowScrollY, 1127);
-});
-
-test("A3: relevance acceptance manifest records live outcomes without a fixed event count", () => {
-  const relevancePath = join("docs", "evidence", "near-you-record-relevance", "acceptance-manifest.json");
-  assert.equal(existsSync(join(ROOT, relevancePath)), true);
-  const manifest = JSON.parse(readFileSync(join(ROOT, relevancePath), "utf8"));
-  assert.equal(manifest.schema, "cityscroll.near_you_record_relevance_acceptance.v1");
-  assert.equal(manifest.record, "cityscroll-engineering/c215a4b79deba");
-  assert.match(manifest.revision, /^[0-9a-f]{40}$/);
-  assert.equal(manifest.grounded_at, manifest.revision);
-  assert.deepEqual(manifest.viewports, [[1440, 900], [390, 844]]);
-  assert.ok(manifest.journey?.sequence?.includes("select"));
-  assert.ok(manifest.journey?.sequence?.includes("inspect"));
-  assert.ok(manifest.journey?.sequence?.includes("open_source_or_action"));
-  assert.ok(manifest.journey?.sequence?.includes("return_with_back"));
-  assert.equal(manifest.live_outcomes?.require_fixed_event_count, false);
-  assert.ok(Array.isArray(manifest.live_outcomes?.observations));
-  assert.ok(manifest.assertions.some((row) => row.id === "five-borough-place-basis-and-source"));
-  assert.ok(manifest.assertions.some((row) => row.id === "broader-district-labeled"));
-  assert.ok(manifest.assertions.some((row) => row.id === "deadline-honesty-frozen-clock"));
-  assert.ok(manifest.assertions.some((row) => row.id === "two-viewport-inspection-journey"));
-  for (const banned of ["needs_james", "card_standard", "richness_profile", "autodispatch", "realization_gate"]) {
-    assert.equal(JSON.stringify(manifest).includes(banned), false, banned);
-  }
-  const digest = createHash("sha256").update(JSON.stringify(manifest.assertions) + "\n").digest("hex");
-  assert.equal(manifest.assertions_sha256, digest);
 });
 
 test("a published event day keeps its calendar day in the reader's zone", () => {

@@ -14,7 +14,7 @@ import {
 } from "../site/property_plain_summary.mjs";
 
 const fixture = JSON.parse(await readFile(new URL("./fixtures/property_plain_summary/real_notices.json", import.meta.url)));
-const fallbackVerdicts = JSON.parse(await readFile(new URL("../docs/evidence/property-a11y-template-fallbacks/verdicts.json", import.meta.url)));
+const fallbackVerdicts = JSON.parse(await readFile(new URL("./fixtures/evidence-retired/batch5/property_fallback_verdicts.json", import.meta.url)));
 const expectedLead = new Map([
   ["pending-destruction", "The listed products were seized and may be destroyed."],
   ["unclaimed-property", "The Property Clerk has listed items with no one claiming ownership."],

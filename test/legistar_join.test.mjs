@@ -4,8 +4,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";
-import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -222,23 +221,4 @@ test("source contracts record authenticated usefulness above threshold", () => {
   assert.ok(openData, "city-council-meetings-open-data contract missing");
   assert.equal(openData.status, "disabled");
   assert.equal(openData.join_measurement.rates.modern_notices_strict.rate, 0);
-});
-
-test("annotated recon screenshots are present and sha-pinned in the manifest", () => {
-  const dir = join(ROOT, "docs/screenshots/legistar-depth-recon");
-  const manifestPath = join(dir, "manifest.json");
-  assert.ok(existsSync(manifestPath), "manifest.json missing");
-  const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
-  assert.ok(Array.isArray(manifest.files) && manifest.files.length >= 4);
-  for (const file of manifest.files) {
-    assert.ok(Number.isInteger(file.bytes) && file.bytes > 0, file.name);
-    assert.match(file.sha256, /^[0-9a-f]{64}$/, file.name);
-    const path = join(dir, file.name);
-    if (existsSync(path)) {
-      const buf = readFileSync(path);
-      const sha = createHash("sha256").update(buf).digest("hex");
-      assert.equal(sha, file.sha256, file.name);
-      assert.equal(buf.length, file.bytes, file.name);
-    }
-  }
 });

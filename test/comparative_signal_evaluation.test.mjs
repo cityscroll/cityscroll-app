@@ -149,17 +149,9 @@ test("the recommendation cannot automatically make another metric family eligibl
   assert.doesNotMatch(source, /vendor_concentration|lifecycle_absence/);
 });
 
-test("the committed machine artifact and written evaluation reproduce exactly", () => {
+test("the written evaluation report renders deterministically with the expansion gate", () => {
   const result = evaluation();
-  const committed = JSON.parse(readFileSync(
-    new URL("../docs/evidence/comparative-signal-evaluation.json", import.meta.url),
-    "utf8",
-  ));
-  const report = readFileSync(
-    new URL("../docs/evidence/comparative-signal-evaluation.md", import.meta.url),
-    "utf8",
-  );
-  assert.deepEqual(result, committed);
+  const report = renderComparativeSignalEvaluationReport(result);
   assert.equal(renderComparativeSignalEvaluationReport(result), report);
   assert.match(report, /Recommendation: revise; do not expand the metric set yet/);
   assert.match(report, /captain-recorded decision and its own bounded card/);

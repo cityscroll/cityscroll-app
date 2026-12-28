@@ -1,15 +1,37 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
-import { surfaces } from "../tools/council_native_launch_resident_readback.mjs";
+import { collectReadback, surfaces } from "../tools/council_native_launch_resident_readback.mjs";
 
-const ROOT = join(import.meta.dirname, "..");
-const FILE = join(ROOT, "docs/evidence/council-native-launch/event-22691-resident-surface-readback.json");
 const IDS = ["meetings", "search", "now", "canonical-detail", "ics", "watch-preview"];
+const CODE_REV = "a".repeat(40);
+const DATA_REV = "b".repeat(64);
 
-test("retained Council resident-surface read-back covers all six surfaces", async () => {
-  const envelope = JSON.parse(await readFile(FILE, "utf8"));
+test("collectReadback builds a six-surface resident-surface read-back envelope", async () => {
+  const byUrl = new Map(surfaces().map((surface) => [surface.url, surface]));
+  const fetchImpl = async (url) => {
+    const surface = byUrl.get(url);
+    assert.ok(surface, `unexpected url ${url}`);
+    if (surface.id === "watch-preview") {
+      throw new Error("simulated network timeout");
+    }
+    const isJson = surface.id === "meetings" || surface.id === "search";
+    const body = isJson
+      ? JSON.stringify({ surface: surface.id, text: surface.needles.join(" ") })
+      : `prefix ${surface.needles.join(" ")} ${"x".repeat(800)}`;
+    return {
+      status: 200,
+      headers: { get: () => (isJson ? "application/json" : "text/html") },
+      text: async () => body,
+    };
+  };
+
+  const envelope = await collectReadback({
+    fetchImpl,
+    now: new Date("2026-09-23T12:00:00.000Z"),
+    sourceRevision: CODE_REV,
+    dataRevision: DATA_REV,
+  });
+
   assert.equal(envelope.schema, "cityscroll.resident_surface_presence_readback.v1");
   assert.deepEqual(envelope.proceeding, {
     event_day: "2026-09-23",
@@ -25,8 +47,14 @@ test("retained Council resident-surface read-back covers all six surfaces", asyn
     assert.match(entry.url, /^https:\/\//);
     assert.equal(entry.revisions.code, envelope.revisions.code);
     assert.equal(entry.revisions.data, envelope.revisions.data);
-    if (entry.measurement_state === "measured") assert.ok(entry.seen?.excerpt.length <= 600);
-    if (entry.measurement_state === "not_measured") assert.ok(entry.not_measured_reason);
+    if (entry.measurement_state === "measured") {
+      assert.equal(entry.found, true);
+      assert.ok(entry.seen?.excerpt.length <= 600);
+    }
+    if (entry.measurement_state === "not_measured") {
+      assert.equal(entry.found, false);
+      assert.match(entry.not_measured_reason, /simulated network timeout/);
+    }
   }
 });
 

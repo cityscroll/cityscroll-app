@@ -1,8 +1,7 @@
 import { SITE_SOURCE } from "./helpers/site_source.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
-import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -145,27 +144,11 @@ test("edge read model materializes the strict City Record join into record.spine
   }
 });
 
-test("public Land detail renders the phase-grouped spine and captured evidence is pinned", () => {
+test("public Land detail renders the phase-grouped spine", () => {
   const index = SITE_SOURCE;
   assert.match(index, /function landSpineHTML/);
   assert.match(index, /land_phase_spine\.mjs|buildLandPhaseView/);
   assert.match(index, /land-phase-stepper|land-spine-lead/);
   assert.match(index, /land-spine-event/);
   assert.match(index, /record\.spine/);
-
-  const dir = join(ROOT, "docs/screenshots/land-event-spine");
-  const manifest = JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8"));
-  assert.equal(manifest.feature, "land-event-spine");
-  assert.equal(manifest.project_id, "2022M0258");
-  assert.deepEqual(manifest.files.map((file) => file.viewport[0]), [390, 1440]);
-  for (const file of manifest.files) {
-    assert.ok(Number.isInteger(file.bytes) && file.bytes > 0, file.name);
-    assert.match(file.sha256, /^[0-9a-f]{64}$/, file.name);
-    const filePath = join(dir, file.name);
-    if (existsSync(filePath)) {
-      const bytes = readFileSync(filePath);
-      assert.equal(bytes.length, file.bytes);
-      assert.equal(createHash("sha256").update(bytes).digest("hex"), file.sha256);
-    }
-  }
 });

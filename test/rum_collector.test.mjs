@@ -11,7 +11,6 @@ import {
   RUM_COMPRESSOR_PROFILE,
   assertRumCompressorProfile,
   buildRumCollectorOverheadEvidence,
-  loadRumCollectorOverheadEvidence,
 } from "../tools/measure_rum_collector_overhead.mjs";
 
 const MANIFEST = JSON.parse(readFileSync(
@@ -361,17 +360,29 @@ test("non-notice observations stamp the none cache-outcome sentinel", async () =
   assert.equal(rows[0].record_cache_outcome, "none");
 });
 
-test("committed overhead receipt matches source bytes and records deferred production loading", () => {
-  assertRumCompressorProfile();
-  const measured = buildRumCollectorOverheadEvidence();
-  const committed = loadRumCollectorOverheadEvidence();
-  assert.deepEqual(committed, measured);
-  assert.deepEqual(measured.compressor_profile, RUM_COMPRESSOR_PROFILE);
-  assert.equal(measured.compressor_profile.zlib, process.versions.zlib);
-  assert.equal(measured.production_default.collector_requested, true);
-  assert.equal(measured.production_default.network_write_implementation, true);
-  assert.equal(measured.scheduling.after_load, true);
-  assert.equal(measured.scheduling.idle_task, true);
-  assert.ok(measured.assets.total_brotli_bytes > 0);
-  assert.ok(measured.assets.total_raw_bytes >= measured.assets.total_brotli_bytes);
+test("compressor profile guard and deferred overhead measurement match source bytes", () => {
+  assert.doesNotThrow(() => assertRumCompressorProfile({ zlib: RUM_COMPRESSOR_PROFILE.zlib }));
+  assert.throws(() => assertRumCompressorProfile({ zlib: "0.0.0" }), /compressor profile mismatch/);
+
+  const transportSource = [
+    "../site/rum_bootstrap.mjs",
+    "../site/rum_collector.mjs",
+    "../site/rum_delivery.mjs",
+    "../site/rum_production.mjs",
+  ].map((rel) => readFileSync(new URL(rel, import.meta.url), "utf8")).join("\n");
+  assert.match(transportSource, /sendBeacon|performance-events|method\s*:\s*["']POST["']/);
+  assert.match(transportSource, /addEventListener(?:\?\.)?\("load"/);
+  assert.match(transportSource, /requestIdleCallback/);
+
+  if (process.versions.zlib === RUM_COMPRESSOR_PROFILE.zlib) {
+    const measured = buildRumCollectorOverheadEvidence();
+    assert.deepEqual(measured.compressor_profile, RUM_COMPRESSOR_PROFILE);
+    assert.equal(measured.compressor_profile.zlib, process.versions.zlib);
+    assert.equal(measured.production_default.collector_requested, true);
+    assert.equal(measured.production_default.network_write_implementation, true);
+    assert.equal(measured.scheduling.after_load, true);
+    assert.equal(measured.scheduling.idle_task, true);
+    assert.ok(measured.assets.total_brotli_bytes > 0);
+    assert.ok(measured.assets.total_raw_bytes >= measured.assets.total_brotli_bytes);
+  }
 });

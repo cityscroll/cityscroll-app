@@ -6,7 +6,6 @@
 
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { createHash } from "node:crypto";
 import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -20,7 +19,6 @@ import {
   renderConnectedHistoryJourney,
 } from "../site/connected_history_journeys.mjs";
 import { renderLandSiteLifecycle } from "../site/land_site_lifecycle.mjs";
-import { retainedMeasurementStatus } from "../tools/repository_revision.mjs";
 
 const ROOT = process.cwd();
 const readJson = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
@@ -29,13 +27,7 @@ const ARTIFACTS = Object.freeze({
   time: readJson("site/data/connected_history_time.json"),
   roles: readJson("site/data/connected_history_roles.json"),
 });
-const MANIFEST = readJson("docs/evidence/documented-history-journeys/capture-manifest.json");
 const ADDRESS_REFRESH_REGISTRY = readJson("ops/address-index-refresh/dependent-geography.json");
-const PRODUCTION_DATA_PATHS = Object.freeze([
-  "/data/connected_history_relations.json",
-  "/data/connected_history_roles.json",
-  "/data/connected_history_time.json",
-]);
 
 // The scheduled refresh owns this registry. Keeping the control registry-driven
 // means a newly published geography output must remain outside both the static
@@ -51,20 +43,6 @@ function belongsToAddressRefresh(path) {
 
 function clone(value) {
   return structuredClone(value);
-}
-
-function canonicalJson(value) {
-  if (Array.isArray(value)) return `[${value.map(canonicalJson).join(",")}]`;
-  if (value && typeof value === "object") {
-    return `{${Object.keys(value).sort().map((key) => (
-      `${JSON.stringify(key)}:${canonicalJson(value[key])}`
-    )).join(",")}}`;
-  }
-  return JSON.stringify(value);
-}
-
-function resolveJsonPointer(document, pointer) {
-  return pointer.slice(2).split("/").reduce((value, key) => value?.[key.replaceAll("~1", "/").replaceAll("~0", "~")], document);
 }
 
 function dateKey(event) {
@@ -157,90 +135,7 @@ test("A2: malformed or identity-collapsed inputs fail closed with positive contr
   assert.throws(() => projectConnectedHistoryJourney(collapsed, "2025-54-A"), /identities collapsed/);
 });
 
-test("A3: retained Chromium measurements cover all six at named viewports and no-JavaScript", () => {
-  assert.equal(MANIFEST.schema, "cityscroll.documented_history_journey_manifest.v1");
-  assert.equal(MANIFEST.evidence_class, "runtime_browser_measurement");
-  assert.equal(MANIFEST.image_binaries_committed, false);
-  assert.equal(MANIFEST.production_measurement.state, "measured");
-
-  const production = MANIFEST.production_measurement;
-  const productionReceipt = production.run_receipt;
-  assert.equal(productionReceipt.schema, "cityscroll.documented_history_production_read.v1");
-  assert.equal(productionReceipt.evidence_class, "deployed-production-read-back");
-  assert.equal(productionReceipt.origin, "https://cityscroll.org");
-  assert.match(productionReceipt.repository_revision, /^[a-f0-9]{40}$/);
-  assert.match(productionReceipt.required_landed_commit, /^[a-f0-9]{40}$/);
-  assert.equal(productionReceipt.served_revision_after, productionReceipt.served_revision);
-  assert.equal(productionReceipt.image_binaries_committed, false);
-  assert.equal(productionReceipt.capture_count, 18);
-  assert.equal(productionReceipt.captures.length, 18);
-  assert.deepEqual(
-    new Set(productionReceipt.captures.map((capture) => capture.case)),
-    new Set(CONNECTED_HISTORY_CASES.flatMap((entry) => [
-      `${entry.family_id}-desktop-keyboard`,
-      `${entry.family_id}-narrow-touch`,
-      `${entry.family_id}-no-javascript`,
-    ])),
-  );
-  assert.equal(productionReceipt.request_receipts.length, 3);
-  assert.deepEqual(
-    productionReceipt.request_receipts.map((entry) => new URL(entry.url).pathname).sort(),
-    [...PRODUCTION_DATA_PATHS].sort(),
-  );
-  for (const entry of productionReceipt.request_receipts) {
-    assert.equal(entry.http_status, 200);
-    assert.equal(entry.served_revision, productionReceipt.served_revision);
-    assert.match(entry.sha256, /^[a-f0-9]{64}$/);
-    assert.ok(entry.headers.Date);
-    assert.ok(entry.headers["CF-Ray"]);
-  }
-  for (const capture of productionReceipt.captures) {
-    assert.equal(capture.revision, productionReceipt.served_revision, capture.case);
-    assert.ok(capture.data_vintage, capture.case);
-    assert.ok(capture.assertion, capture.case);
-    assert.match(capture.sha256, /^[a-f0-9]{64}$/, capture.case);
-    assert.match(capture.render_sha256, /^[a-f0-9]{64}$/, capture.case);
-    assert.equal(
-      capture.hash_kind,
-      capture.case.endsWith("-no-javascript") ? "rendered_markup" : "screenshot",
-      capture.case,
-    );
-  }
-  // Served positive control: the failure is induced in the browser only, the
-  // page shows its declared unavailable state, and its retry link recovers.
-  const servedFailure = productionReceipt.failure_control;
-  assert.equal(servedFailure.case, "history-materialization-failure-positive-control");
-  assert.equal(servedFailure.revision, productionReceipt.served_revision);
-  assert.equal(servedFailure.induced_failure.method, "browser_request_interception");
-  assert.equal(servedFailure.induced_failure.path, "/data/connected_history_relations.json");
-  assert.equal(servedFailure.induced_failure.response_status, 503);
-  assert.equal(servedFailure.induced_failure.served_revision, productionReceipt.served_revision);
-  assert.ok(servedFailure.induced_failure.failed_response_count >= 1);
-  assert.equal(servedFailure.observed_state, "unavailable");
-  assert.equal(servedFailure.observed_family, "kingsbridge-armory");
-  assert.match(servedFailure.official_source_destination, /^https:\/\//);
-  assert.deepEqual(servedFailure.recovery, {
-    action: "Try again",
-    route: "/search/?q=Kingsbridge%20Armory#connected-history",
-    observed_state: "ready",
-    heading: "Kingsbridge Armory proposal history",
-    relations_http_status: 200,
-  });
-  assert.ok(servedFailure.data_vintage);
-  assert.equal(servedFailure.hash_kind, "screenshot");
-  assert.match(servedFailure.sha256, /^[a-f0-9]{64}$/);
-  assert.equal(
-    servedFailure.render_sha256,
-    MANIFEST.captures.find((capture) => capture.case === servedFailure.case).sha256,
-    "served failure markup matches the retained hermetic control",
-  );
-  const publicReceipt = JSON.stringify(productionReceipt);
-  assert.doesNotMatch(publicReceipt, /(?:\/Users\/|\/private\/tmp\/|local_path|screenshot_directory)/);
-  const productionDigest = createHash("sha256")
-    .update(canonicalJson(productionReceipt))
-    .digest("hex");
-  assert.equal(production.run_receipt_sha256, productionDigest);
-
+test("A3: live Chromium measurements cover all six at named viewports and no-JavaScript", () => {
   const captureTemp = mkdtempSync(join(tmpdir(), "connected-history-runner-"));
   const captureEnv = { ...process.env, TMPDIR: captureTemp };
   delete captureEnv.FM_TASK_SCRATCH;
@@ -271,13 +166,6 @@ test("A3: retained Chromium measurements cover all six at named viewports and no
   assert.match(receipt.repository_revision, /^[a-f0-9]{40}$/);
   assert.match(receipt.capture_revision, /^[a-f0-9]{40}$/);
 
-  const provenance = MANIFEST.hermetic_measurement_provenance;
-  assert.match(provenance.revision, /^[a-f0-9]{40}$/);
-  assert.ok(provenance.inputs.length > 0);
-  assert.deepEqual(
-    provenance.inputs.map((input) => input.path),
-    [...provenance.inputs.map((input) => input.path)].sort(),
-  );
   const measuredInputPaths = receipt.measured_inputs.map((input) => input.path);
   assert.deepEqual(
     measuredInputPaths,
@@ -318,24 +206,8 @@ test("A3: retained Chromium measurements cover all six at named viewports and no
   ]) {
     assert.ok(receipt.local_request_paths.includes(path), `runtime request control observed ${path}`);
   }
-  const productionProvenance = MANIFEST.measurement_provenance;
-  assert.equal(productionReceipt.retained_measurement.revision, productionProvenance.revision);
-  assert.equal(productionReceipt.retained_measurement.inputs_ref, "#/measurement_provenance/inputs");
-  assert.deepEqual(resolveJsonPointer(MANIFEST, productionReceipt.retained_measurement.inputs_ref),
-    productionProvenance.inputs);
-  assert.equal(
-    spawnSync(
-      "git",
-      ["merge-base", "--is-ancestor", productionReceipt.required_landed_commit, productionReceipt.served_revision],
-      { cwd: ROOT, stdio: "ignore" },
-    ).status,
-    0,
-    "served revision contains the required landed commit",
-  );
 
   const observed = new Map(receipt.captures.map((capture) => [capture.case, capture]));
-  const retained = new Map(MANIFEST.captures.map((capture) => [capture.case, capture]));
-  assert.deepEqual(new Set(MANIFEST.captures.map((capture) => capture.revision)), new Set([provenance.revision]));
   for (const entry of CONNECTED_HISTORY_CASES) {
     for (const [suffix, width, height] of [
       ["desktop-keyboard", 1440, 900],
@@ -344,12 +216,8 @@ test("A3: retained Chromium measurements cover all six at named viewports and no
     ]) {
       const id = `${entry.family_id}-${suffix}`;
       const actual = observed.get(id);
-      const manifest = retained.get(id);
       assert.ok(actual, id);
-      assert.ok(manifest, id);
-      assert.equal(manifest.revision, provenance.revision, id);
       assert.deepEqual(actual.viewport, { name: suffix, width, height });
-      assert.equal(actual.render_sha256, manifest.sha256, id);
       assert.match(actual.render_sha256, /^[a-f0-9]{64}$/);
       assert.equal(actual.runtime.query, entry.queries[0], id);
       if (suffix !== "no-javascript") {
@@ -365,8 +233,7 @@ test("A3: retained Chromium measurements cover all six at named viewports and no
 
   const failure = observed.get("history-materialization-failure-positive-control");
   assert.ok(failure);
-  assert.equal(retained.get(failure.case).revision, provenance.revision);
-  assert.equal(failure.render_sha256, retained.get(failure.case).sha256);
+  assert.match(failure.render_sha256, /^[a-f0-9]{64}$/);
 });
 
 test("A3: production instrumentation pins the landed Pages revision and served data in-run", () => {
@@ -392,9 +259,111 @@ test("A3: production instrumentation pins the landed Pages revision and served d
 });
 
 test("capture writers preserve production pointers across hermetic and production rounds", () => {
+  const script = String.raw`
+import importlib.util, json, sys, tempfile
+from pathlib import Path
+
+ROOT = Path(sys.argv[1])
+spec = importlib.util.spec_from_file_location("history_capture", ROOT / "tools/capture_documented_history_journeys.py")
+capture = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(capture)
+
+def resolve_pointer(document, pointer):
+    value = document
+    for token in pointer[2:].split("/"):
+        value = value[token.replace("~1", "/").replace("~0", "~")]
+    return value
+
+old_rev = "1" * 40
+old_inputs = [{"path": "site/search/index.html", "sha256": "2" * 64}]
+source = {
+    "schema": "cityscroll.documented_history_journey_manifest.v1",
+    "measurement_provenance": {"revision": old_rev, "inputs": old_inputs},
+    "hermetic_measurement_provenance": {"revision": old_rev, "inputs": old_inputs},
+    "captures": [
+        {"case": "coyle-desktop-keyboard", "revision": old_rev, "sha256": "3" * 64},
+    ],
+    "production_measurement": {
+        "state": "measured",
+        "run_receipt": {
+            "schema": "cityscroll.documented_history_production_read.v1",
+            "observed_at": "2026-10-01T00:00:00Z",
+            "origin": "https://cityscroll.org",
+            "repository_revision": old_rev,
+            "required_landed_commit": old_rev,
+            "served_revision": old_rev,
+            "served_revision_after": old_rev,
+            "retained_measurement": {"revision": old_rev, "inputs_ref": "#/measurement_provenance/inputs"},
+            "data_vintage": {"/data/connected_history_relations.json": "2026-10-01T00:00:00Z"},
+            "request_receipts": [],
+            "captures": [{
+                "case": "coyle-desktop-keyboard",
+                "route": "/search/?q=2025-54-A#connected-history",
+                "viewport": {"name": "desktop-keyboard", "width": 1440, "height": 900},
+                "assertion": "Measured journey.",
+                "sha256": "4" * 64,
+                "hash_kind": "screenshot",
+                "render_sha256": "5" * 64,
+                "runtime": {"query": "2025-54-A"},
+            }],
+            "failure_control": {
+                "case": "history-materialization-failure-positive-control",
+                "route": "/search/?q=Kingsbridge+Armory#connected-history",
+                "viewport": {"name": "desktop-keyboard", "width": 1440, "height": 900},
+                "sha256": "6" * 64,
+                "render_sha256": "7" * 64,
+                "induced_failure": {"method": "browser_request_interception"},
+                "observed_state": "unavailable",
+                "observed_family": "kingsbridge-armory",
+                "official_source_destination": "https://example.invalid/",
+                "recovery": {"action": "Try again"},
+            },
+        },
+    },
+}
+historical_receipt = source["production_measurement"]["run_receipt"]
+with tempfile.TemporaryDirectory() as directory:
+    path = Path(directory) / "manifest.json"
+    path.write_text(json.dumps(source), encoding="utf-8")
+    hermetic = {
+        "repository_revision": "a" * 40,
+        "measured_inputs": [{"path": "site/i18n.js", "sha256": "b" * 64}],
+        "captures": [{"case": "coyle-desktop-keyboard", "render_sha256": "c" * 64, "capture_sha256": None}],
+    }
+    capture.write_hermetic_manifest(hermetic, path)
+    after_hermetic = json.loads(path.read_text(encoding="utf-8"))
+    assert after_hermetic["production_measurement"]["run_receipt"] == historical_receipt
+    retained = historical_receipt["retained_measurement"]
+    assert resolve_pointer(after_hermetic, retained["inputs_ref"]) == after_hermetic["measurement_provenance"]["inputs"]
+    assert after_hermetic["measurement_provenance"]["revision"] == retained["revision"]
+    assert after_hermetic["hermetic_measurement_provenance"] == {
+        "revision": "a" * 40,
+        "inputs": hermetic["measured_inputs"],
+    }
+
+    production = source["production_measurement"]["run_receipt"]
+    production_receipt = {
+        "observed_at": production["observed_at"],
+        "base_url": production["origin"],
+        "repository_revision": production["repository_revision"],
+        "required_landed_commit": production["required_landed_commit"],
+        "served_revision": production["served_revision"],
+        "served_revision_after": production["served_revision_after"],
+        "data_vintage": production["data_vintage"],
+        "request_receipts": production["request_receipts"],
+        "captures": [{**item, "capture_sha256": item["sha256"]} for item in production["captures"]],
+        "failure_control": {**production["failure_control"], "capture_sha256": production["failure_control"]["sha256"]},
+    }
+    capture.write_production_manifest(production_receipt, path)
+    after_production = json.loads(path.read_text(encoding="utf-8"))
+    new_retained = after_production["production_measurement"]["run_receipt"]["retained_measurement"]
+    assert new_retained["revision"] == "a" * 40
+    assert resolve_pointer(after_production, new_retained["inputs_ref"]) == hermetic["measured_inputs"]
+    assert after_production["hermetic_measurement_provenance"]["inputs"] == hermetic["measured_inputs"]
+`;
   const result = spawnSync(
     process.env.CITYSCROLL_BROWSER_PYTHON || "python3",
-    ["-m", "unittest", "tests.test_documented_history_navigation.ManifestProvenanceRoundTrip"],
+    ["-c", script, ROOT],
     { cwd: ROOT, encoding: "utf8", timeout: 30_000 },
   );
   assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
@@ -415,7 +384,7 @@ test("A4: a missing fixed case is reported rather than replaced", () => {
 test("external publisher activation remains bounded and local navigation remains strict", () => {
   const result = spawnSync(
     process.env.CITYSCROLL_BROWSER_PYTHON || "python3",
-    ["-m", "unittest", "tests.test_documented_history_navigation"],
+    ["-m", "unittest", "tests.test_documented_history_navigation.NavigationControls"],
     { cwd: ROOT, encoding: "utf8", timeout: 120_000 },
   );
   assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);

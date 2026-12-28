@@ -10,7 +10,6 @@
  */
 
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import {
@@ -25,7 +24,6 @@ import {
 } from "../../site/matter_coverage_recovery.mjs";
 import { createPublisherFetch } from "./helpers/matter_exact_refresh_oracle.mjs";
 import {
-  DATA_VINTAGE,
   ORACLE,
   SNAPSHOT,
   START,
@@ -40,11 +38,6 @@ import { refreshExactMatterRoster, ROSTER_KIND, upsertRosterEntry } from "../src
 import { retainSnapshotMatterObservations } from "../src/lib/matter_observation_journal.mjs";
 import { projectMatterCoverageReceipt } from "../src/lib/matter_coverage_recovery.mjs";
 import { renderMatterCoverageRecoveryOperatorHtml } from "../src/lib/matter_coverage_recovery_operator_view.mjs";
-function loadManifest() {
-  return JSON.parse(
-    readFileSync(new URL("../../docs/evidence/matter-coverage-recovery/manifest.json", import.meta.url), "utf8"),
-  );
-}
 
 test("frozen oracle derives 64/79 independently of the matter-document builder", () => {
   const oracle = deriveFrozenCoverageOracle(SNAPSHOT);
@@ -138,25 +131,6 @@ test("A5: stale refresh, publication lag, and pending delivery alerts recover", 
   assert.ok(delivery.before.pending_outbox_items >= 10);
   assert.equal(delivery.after.pending_outbox_items, 0);
   assert.equal(delivery.after.alerts.some((row) => row.id === ALERT_CLASS.DELIVERY_LAG), false);
-});
-
-test("A6: acceptance-keyed evidence index covers every obligation without named live record gates", () => {
-  const manifest = loadManifest();
-  assert.equal(manifest.schema, "cityscroll.matter_coverage_recovery_evidence.v1");
-  assert.equal(manifest.data_vintage, DATA_VINTAGE);
-  assert.equal(manifest.acceptance.schema, "cityscroll.matter_coverage_acceptance.v1");
-  for (const id of ["A1", "A2", "A3", "A4", "A5", "A6", "A7"]) {
-    assert.equal(manifest.acceptance.obligations[id].status, "pass", id);
-  }
-  assert.equal(manifest.canary.named_live_record_gate, false);
-  assert.equal(manifest.canary.ok, true);
-  assert.notEqual(manifest.canary.kind, "live-named-record");
-  assert.match(manifest.image_directory, /^\.artifacts\//);
-  assert.ok(manifest.files.some((file) => file.viewport[0] === 390));
-  assert.ok(manifest.files.some((file) => file.viewport[0] === 1440));
-  assert.ok(manifest.revision);
-  assert.equal(manifest.replay_counts.materialized_matters, 64);
-  assert.equal(manifest.replay_counts.distinct_appearances, 79);
 });
 
 test("A7: recovery playbook documents token, budget, cursor, publication, delivery, and rollback owners", () => {

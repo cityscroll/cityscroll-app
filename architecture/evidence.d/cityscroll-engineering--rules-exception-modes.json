@@ -8,10 +8,6 @@
     {
       "id": "rules-exception-modes",
       "path": "site/rules_exception_modes.mjs"
-    },
-    {
-      "id": "rules-exception-modes-coverage",
-      "path": "docs/evidence/rules-exception-modes/coverage.json"
     }
   ]
 }

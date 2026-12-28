@@ -16,10 +16,6 @@
     {
       "id": "report-verdict-labels",
       "path": "site/data/report_verdict_labels.json"
-    },
-    {
-      "id": "cc9-adjudication-rehearsal",
-      "path": "docs/evidence/cc9-adjudication/rehearsal.json"
     }
   ]
 }

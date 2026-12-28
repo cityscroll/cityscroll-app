@@ -6,8 +6,8 @@
   "updated_at": "2026-08-31T00:00:00.000Z",
   "projections": [
     {
-      "id": "owner-alert-routing-evidence",
-      "path": "docs/evidence/owner-alert-routing/deliverability-gate.json"
+      "id": "owner-alert-routing-tool",
+      "path": "tools/ops_alert_delivery.mjs"
     }
   ]
 }

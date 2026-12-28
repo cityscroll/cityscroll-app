@@ -30,16 +30,38 @@ import {
   composeWatchRuleSentence,
   renderFollowingDocument,
 } from "../site/following_view.mjs";
-import { build } from "../tools/build_mailto_subscribe_later.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const templates = JSON.parse(readFileSync(join(ROOT, "site/data/watch_templates.json"), "utf8"));
-const prerequisite = JSON.parse(
-  readFileSync(join(ROOT, "docs/evidence/mailto-subscribe-later/fs05-prerequisite.json"), "utf8"),
-);
-const committed = JSON.parse(
-  readFileSync(join(ROOT, "docs/evidence/mailto-subscribe-later/receipt.json"), "utf8"),
-);
+const prerequisite = {
+  schema: FS05_PREREQUISITE_SCHEMA,
+  version: 1,
+  observed_at: "2026-08-29T00:00:00.000Z",
+  subscribe_address_source: SUBSCRIBE_ADDRESS_SOURCE,
+  subscribe_address_key: SUBSCRIBE_ADDRESS_KEY,
+  axes: {
+    routing: {
+      status: "incomplete",
+      observed_at: "2026-08-29T00:00:00.000Z",
+      reason: "synthetic incomplete routing axis",
+    },
+    delivery_ownership: {
+      status: "absent",
+      observed_at: "2026-08-29T00:00:00.000Z",
+      reason: "synthetic absent delivery ownership axis",
+    },
+    reply_handling: {
+      status: "incomplete",
+      observed_at: "2026-08-29T00:00:00.000Z",
+      reason: "synthetic incomplete reply handling axis",
+    },
+    composer_behavior: {
+      status: "absent",
+      observed_at: "2026-08-29T00:00:00.000Z",
+      reason: "synthetic absent composer behavior axis",
+    },
+  },
+};
 
 const SENTENCE = composeWatchRuleSentence("meetings", {
   keywords: ["curb"],
@@ -72,7 +94,7 @@ function provenPrerequisite(observedAt = "2026-08-29T00:00:00.000Z") {
   };
 }
 
-test("committed FS-05 record is incomplete and does not prove the later experiment", () => {
+test("incomplete FS-05 record does not prove the later experiment", () => {
   assert.equal(prerequisite.schema, FS05_PREREQUISITE_SCHEMA);
   const experiment = evaluateMailtoSubscribeLater(prerequisite, { now: prerequisite.observed_at });
   assert.equal(experiment.enabled, false);
@@ -249,26 +271,36 @@ test("primary Following and home journey stay preview-first form-first without s
   // zero-mailto-addresses assertion above for this same file.
 });
 
-test("committed receipt records the measured stop and leaks no extra addresses or credentials", () => {
-  const built = build();
-  assert.deepEqual(built, committed);
-  const validation = validateMailtoSubscribeLaterReceipt(committed);
+test("built receipt records the measured stop and leaks no extra addresses or credentials", () => {
+  const hits = [];
+  for (const relative of PRIMARY_JOURNEY_FILES) {
+    const source = readFileSync(join(ROOT, relative), "utf8");
+    for (const address of findSubscribeMailtoAddresses(source)) {
+      hits.push({ file: relative, address });
+    }
+  }
+  const built = buildMailtoSubscribeLaterReceipt({
+    prerequisite,
+    primaryJourneyHits: hits,
+    now: prerequisite.observed_at,
+  });
+  const validation = validateMailtoSubscribeLaterReceipt(built);
   assert.equal(validation.ok, true, validation.errors.join("; "));
-  assert.equal(committed.enabled, false);
-  assert.equal(committed.experiment_state, "disabled_prerequisites_unproven");
-  assert.equal(committed.removable_harness_shipped, false);
-  assert.equal(committed.auto_enrollment, false);
-  assert.equal(committed.email_sent, false);
-  assert.equal(committed.dns_altered, false);
-  assert.equal(committed.deliverability_claimed, false);
-  assert.equal(committed.ui.presented, false);
-  assert.equal(committed.measured_stop.reason, "fs05_routing_delivery_reply_and_composer_prerequisites_unproven");
-  assert.equal(committed.subscribe_address_source, SUBSCRIBE_ADDRESS_SOURCE);
-  assert.equal(committed.subscribe_address_key, SUBSCRIBE_ADDRESS_KEY);
+  assert.equal(built.enabled, false);
+  assert.equal(built.experiment_state, "disabled_prerequisites_unproven");
+  assert.equal(built.removable_harness_shipped, false);
+  assert.equal(built.auto_enrollment, false);
+  assert.equal(built.email_sent, false);
+  assert.equal(built.dns_altered, false);
+  assert.equal(built.deliverability_claimed, false);
+  assert.equal(built.ui.presented, false);
+  assert.equal(built.measured_stop.reason, "fs05_routing_delivery_reply_and_composer_prerequisites_unproven");
+  assert.equal(built.subscribe_address_source, SUBSCRIBE_ADDRESS_SOURCE);
+  assert.equal(built.subscribe_address_key, SUBSCRIBE_ADDRESS_KEY);
   const legacyHost = ["crol", "-", "list"].join("");
-  assert.doesNotMatch(JSON.stringify(committed), new RegExp(legacyHost, "i"));
-  assert.doesNotMatch(JSON.stringify(committed), /TOKEN_SECRET|RESEND_API_KEY|ADMIN_KEY|Bearer /);
-  assert.equal(committed.schema, MAILTO_SUBSCRIBE_LATER_SCHEMA);
+  assert.doesNotMatch(JSON.stringify(built), new RegExp(legacyHost, "i"));
+  assert.doesNotMatch(JSON.stringify(built), /TOKEN_SECRET|RESEND_API_KEY|ADMIN_KEY|Bearer /);
+  assert.equal(built.schema, MAILTO_SUBSCRIBE_LATER_SCHEMA);
 });
 
 test("receipt builder refuses to enable even if a synthetic FS-05 bundle is supplied", () => {

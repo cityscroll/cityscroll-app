@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
@@ -378,89 +377,4 @@ test("atom and phrase conversion, stale preview, and no-JS params", () => {
   assert.equal(reversed.includeMode, "any");
   assert.ok(reversed.include.some((slot) => slot.value === "software"));
   assert.ok(reversed.exclude.some((slot) => slot.value === "maintenance"));
-});
-
-test("A6 capture manifest records hashed textual proof, not images", () => {
-  const html = renderFollowingDocument(buildFollowingViewModel({
-    lens: "money",
-    filter: { text_query: E2, noticeType: "award" },
-    requested: true,
-    previewItems: [{
-      id: "20260713036",
-      title: awardRows.find((row) => row.request_id === "20260713036")?.short_title || "Software",
-      url: "/notices/20260713036",
-    }],
-    excludedItems: [{
-      id: "20260723004",
-      title: "SolarWinds Software Maintenance",
-      url: "/notices/20260723004",
-      excerpt: "Software Maintenance",
-    }],
-  }, templates));
-  const sha = createHash("sha256").update(html).digest("hex");
-  const manifestPath = new URL("../docs/evidence/watch-text-query-reader-controls/capture-manifest.json", import.meta.url);
-  const fixtureSha = createHash("sha256")
-    .update(readFileSync(new URL("./fixtures/watch_text_query/procurement_titles_snapshot.json", import.meta.url)))
-    .digest("hex");
-  const ddcSha = createHash("sha256")
-    .update(readFileSync(new URL("../warehouse/fixtures/procurement-project-context/city-record-ddc-notices.json", import.meta.url)))
-    .digest("hex");
-  const manifest = {
-    schema: "cityscroll.watch-text-query-reader-controls.capture.v1",
-    note: "Textual capture manifest. No image binaries are committed; local captures stay under the ignored .artifacts/ path.",
-    route: "/following/?lens=money",
-    surface: "site/following_view.mjs precise matching controls",
-    revision: "d4dba5307c4e0d6c5f48411691ced218ddd0f4d4",
-    runner: "test/watch_text_query_ui.test.mjs",
-    data_vintage: "Frozen award-title snapshot 2026-09-09 and DDC notice fixture 2026-09-04. Counts are not a live census.",
-    inputs: [
-      { path: "test/fixtures/watch_text_query/procurement_titles_snapshot.json", sha256: fixtureSha },
-      { path: "warehouse/fixtures/procurement-project-context/city-record-ddc-notices.json", sha256: ddcSha },
-    ],
-    captures: [
-      {
-        assertion: "Desktop Following preview for software excluding maintenance shows labelled any/all and exclusion controls and the E2 award identities.",
-        population: "measured",
-        viewport: { width: 1440, height: 900 },
-        route: "/following/?lens=money&tq_i0=software&tq_x0=maintenance&type=award",
-        sha256: sha,
-      },
-      {
-        assertion: "Narrow/touch layout keeps the same labelled controls, 44px summary target, and excluded SolarWinds passage.",
-        population: "measured",
-        viewport: { width: 390, height: 844 },
-        route: "/following/?lens=money&tq_i0=software&tq_x0=maintenance&type=award",
-        sha256: sha,
-      },
-    ],
-  };
-  // Keep committed evidence read-only. Assert the live capture shape in memory
-  // and compare stable fields against the tracked fixture.
-  assert.equal(manifest.captures.length, 2);
-  assert.equal(manifest.captures[0].sha256.length, 64);
-  assert.doesNotMatch(JSON.stringify(manifest), /\.png|\.jpg|image binary/i);
-  const committed = JSON.parse(readFileSync(manifestPath, "utf8"));
-  assert.equal(committed.schema, manifest.schema);
-  assert.equal(committed.route, manifest.route);
-  assert.equal(committed.surface, manifest.surface);
-  assert.equal(committed.revision, manifest.revision);
-  assert.equal(committed.runner, manifest.runner);
-  assert.deepEqual(
-    committed.captures.map(({ assertion, population, viewport, route }) => ({
-      assertion, population, viewport, route,
-    })),
-    manifest.captures.map(({ assertion, population, viewport, route }) => ({
-      assertion, population, viewport, route,
-    })),
-  );
-  assert.deepEqual(
-    committed.inputs.map(({ path }) => path),
-    manifest.inputs.map(({ path }) => path),
-  );
-  assert.equal(committed.inputs[0].sha256, fixtureSha);
-  assert.match(committed.inputs[1].sha256, /^[0-9a-f]{64}$/);
-  assert.equal(ddcSha.length, 64);
-  for (const capture of committed.captures) {
-    assert.equal(capture.sha256.length, 64);
-  }
 });

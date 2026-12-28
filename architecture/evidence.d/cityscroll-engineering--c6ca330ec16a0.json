@@ -32,10 +32,6 @@
     {
       "id": "calendar-primary-inspection-tests",
       "path": "test/calendar_primary_inspection.test.mjs"
-    },
-    {
-      "id": "calendar-primary-inspection-acceptance-manifest",
-      "path": "docs/evidence/calendar-primary-inspection/acceptance-manifest.json"
     }
   ]
 }

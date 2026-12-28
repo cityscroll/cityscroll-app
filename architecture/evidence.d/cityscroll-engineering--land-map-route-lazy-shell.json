@@ -8,10 +8,6 @@
     {
       "id": "land-map-runtime",
       "path": "site/app/map_runtime.mjs"
-    },
-    {
-      "id": "land-map-route-lazy-shell-receipt",
-      "path": "docs/evidence/land-map-route-lazy-shell.json"
     }
   ]
 }

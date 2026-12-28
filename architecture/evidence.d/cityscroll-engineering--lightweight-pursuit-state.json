@@ -36,10 +36,6 @@
     {
       "id": "procurement-pursuit-controls-production-read-tool",
       "path": "tools/capture_local_pursuit_controls_production_read.py"
-    },
-    {
-      "id": "procurement-pursuit-controls-production-readback",
-      "path": "docs/evidence/local-pursuit-controls/read-back.json"
     }
   ]
 }

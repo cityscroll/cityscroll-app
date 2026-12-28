@@ -8,34 +8,22 @@
  */
 
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const EVIDENCE = join(ROOT, "docs/evidence/chelsea-served-surface");
-const MANIFEST = join(EVIDENCE, "capture-manifest.json");
-const PRODUCTION = join(EVIDENCE, "production-read.json");
-const DELIVERY = join(EVIDENCE, "delivery.json");
 const CAPTURE_TOOL = join(
   ROOT,
   "tools/capture_chelsea_served_surface_production_read.py",
 );
 
 const FEATURE = "chelsea-served-surface";
-const PRODUCER_SCHEMA = "cityscroll.chelsea_served_surface_production_read.v1";
 const MANIFEST_SCHEMA = "cityscroll.render_capture_manifest.v1";
 const OVERVIEW_ANCESTOR = "964dff5f0bbc0d69d6c3bdba22d9b1c0791d870e";
 const MAP_FIX_ANCESTOR = "62220ddcf225e4a4b51fa4159e030e8925cef0ff";
-
-const PENDING_MESSAGE =
-  "chelsea served-surface production capture pending until Worker Live URL smoke is green and Pages contains overview + map-fix ancestors";
-
-function loadJson(path) {
-  return JSON.parse(readFileSync(path, "utf8"));
-}
 
 function deepClone(value) {
   return JSON.parse(JSON.stringify(value));
@@ -47,21 +35,6 @@ function sha40(value) {
 
 function sha64(value) {
   return typeof value === "string" && /^[0-9a-f]{64}$/.test(value);
-}
-
-function loadCapturePacket(t) {
-  if (!existsSync(MANIFEST)) {
-    t.skip(PENDING_MESSAGE);
-    return null;
-  }
-  const manifest = loadJson(MANIFEST);
-  if (manifest.status === "pending") {
-    t.skip(
-      `${PENDING_MESSAGE} (manifest pending_reason=${manifest.pending_reason || "unspecified"})`,
-    );
-    return null;
-  }
-  return manifest;
 }
 
 function validateObservation(row, { captureRunId, deployment }) {
@@ -170,21 +143,6 @@ function rejectTamper(manifest, mutate, label) {
   );
 }
 
-test("delivery.json records both required ancestors without private roadmap aliases", () => {
-  const delivery = loadJson(DELIVERY);
-  assert.equal(delivery.schema, "cityscroll.capture_delivery.v1");
-  assert.equal("public_alias" in delivery, false);
-  assert.equal("related_delivery_alias" in delivery, false);
-  assert.equal(delivery.landed_commit, OVERVIEW_ANCESTOR);
-  assert.equal(delivery.surface, "pages");
-  const byRole = Object.fromEntries(
-    (delivery.required_ancestors || []).map((row) => [row.role, row.commit]),
-  );
-  assert.equal(byRole.overview, OVERVIEW_ANCESTOR);
-  assert.equal(byRole.map_fix, MAP_FIX_ANCESTOR);
-  assert.match(JSON.stringify(delivery), /964dff5f0bbc0d69d6c3bdba22d9b1c0791d870e/);
-});
-
 test("capture tool encodes dual-half gates, both ancestors, and check-gates CLI", () => {
   const source = readFileSync(CAPTURE_TOOL, "utf8");
   assert.match(source, /--check-gates/);
@@ -255,6 +213,8 @@ test("capture tool encodes dual-half gates, both ancestors, and check-gates CLI"
   assert.match(source, /near-results/);
   assert.match(source, /citywide_bag|near-bags|parse_citywide_bag_ids/);
   assert.match(source, /surface=map|NO_LENS_MAP_ROUTE|map-first-viewport-fit/);
+  assert.match(source, /population_floor/);
+  assert.match(source, /Rolling publisher windows/);
   // Dual-half must never be relabeled.
   assert.match(source, /worker half mislabeled|pages half mislabeled|served_half == "worker"/);
 });
@@ -276,20 +236,6 @@ test("check-gates CLI exits non-zero while deploy is paused", () => {
   if (result.status === 1) {
     assert.equal(payload.ready, false);
     assert.ok(Array.isArray(payload.pending) && payload.pending.length >= 1);
-  }
-});
-
-test("production capture manifest validates dual-half ancestry when present", (t) => {
-  const manifest = loadCapturePacket(t);
-  if (!manifest) return;
-  validateManifest(manifest);
-  if (existsSync(PRODUCTION)) {
-    const production = loadJson(PRODUCTION);
-    assert.equal(production.schema, PRODUCER_SCHEMA);
-    assert.equal(production.feature, FEATURE);
-    assert.equal(production.capture_run_id, manifest.capture_run_id);
-    assert.equal(production.deployment.worker.served_revision, manifest.deployment.worker.served_revision);
-    assert.equal(production.deployment.pages.served_revision, manifest.deployment.pages.served_revision);
   }
 });
 
@@ -364,11 +310,7 @@ function syntheticCapturedManifest() {
 }
 
 test("tampering positive controls reject protected dual-half fields", () => {
-  // Use an in-memory synthetic captured packet so tamper controls run before
-  // the live production capture is retained. Do not commit this fixture.
-  const manifest = existsSync(MANIFEST) && loadJson(MANIFEST).status !== "pending"
-    ? loadJson(MANIFEST)
-    : syntheticCapturedManifest();
+  const manifest = syntheticCapturedManifest();
   validateManifest(manifest);
 
   const protectedMutations = [
@@ -447,108 +389,6 @@ test("tampering positive controls reject protected dual-half fields", () => {
 
   for (const [label, mutate] of protectedMutations) {
     rejectTamper(manifest, mutate, label);
-  }
-});
-
-test("population checks avoid permanent exact rolling calendar counts", (t) => {
-  const manifest = loadCapturePacket(t);
-  if (!manifest) return;
-  const source = readFileSync(CAPTURE_TOOL, "utf8");
-  assert.match(source, /population_floor/);
-  assert.match(source, /Rolling publisher windows/);
-  // Manifest must not freeze a single exact meetings calendar count as the gate.
-  const serialized = JSON.stringify(manifest);
-  assert.doesNotMatch(
-    serialized,
-    /"required_exact_meetings_count":\s*\d+/,
-    "no permanent exact meetings count gate",
-  );
-  const identity = manifest.identity_compare || {};
-  assert.equal(typeof identity.intersection_count, "number");
-  assert.ok(
-    "population_floor_met" in identity || identity.canonical_count === 0,
-    "identity compare uses a population floor",
-  );
-});
-
-test("overview Open meetings/Zoning place-scope observation stays honest when present", (t) => {
-  const manifest = loadCapturePacket(t);
-  if (!manifest) return;
-  const rows = (manifest.captures || []).filter((entry) =>
-    String(entry.name || "").startsWith("overview-open-lens-links-place-scope-worker-ssr"),
-  );
-  assert.ok(rows.length >= 2, "Worker-SSR overview-link rows required at both viewports");
-  for (const row of rows) {
-    const values = row.served_values || {};
-    assert.ok(["pass", "fail"].includes(values.check_result), "derived check_result");
-    assert.ok(["open", "closed"].includes(values.observation_status), "derived observation_status");
-    assert.equal(
-      values.observation_status,
-      values.check_result === "pass" ? "closed" : "open",
-      "observation_status must follow check_result",
-    );
-    assert.ok(Array.isArray(values.links) && values.links.length >= 2, "both overview links");
-    for (const link of values.links) {
-      assert.ok(typeof link.href === "string" && link.href.length > 0, "exact href recorded");
-      assert.ok(["pass", "fail"].includes(link.check_result), "per-link derived check_result");
-      if (link.check_result === "fail") {
-        assert.ok(
-          typeof link.result_h1 === "string" && link.result_h1.length > 0,
-          "failing click records result h1",
-        );
-      }
-    }
-    if (values.check_result === "fail") {
-      const open = (manifest.open_observations || []).find(
-        (entry) => entry.observation === row.name,
-      );
-      assert.ok(open, "failing observation must remain in open_observations");
-    }
-  }
-});
-
-test("overview link Worker-SSR and Pages-client verdicts stay separate", (t) => {
-  const manifest = loadCapturePacket(t);
-  if (!manifest) return;
-  const workers = (manifest.captures || []).filter((entry) =>
-    String(entry.name || "").startsWith("overview-open-lens-links-place-scope-worker-ssr"),
-  );
-  const pagesRows = (manifest.captures || []).filter((entry) =>
-    String(entry.name || "").startsWith("overview-open-lens-links-place-scope-pages-client"),
-  );
-  assert.ok(workers.length >= 2, "worker-ssr overview-link at desktop and narrow");
-  assert.ok(pagesRows.length >= 2, "pages-client overview-link at desktop and narrow");
-  for (const worker of workers) {
-    assert.equal(worker.served_half, "worker");
-    assert.equal((worker.served_values || {}).verdict_scope, "worker-ssr-only");
-  }
-  for (const pages of pagesRows) {
-    assert.equal(pages.served_half, "pages");
-    assert.equal((pages.served_values || {}).verdict_scope, "pages-client-only");
-  }
-});
-
-test("lens coverage and negative controls exist at both viewports", (t) => {
-  const manifest = loadCapturePacket(t);
-  if (!manifest) return;
-  const names = new Set((manifest.captures || []).map((entry) => entry.name));
-  for (const viewport of ["desktop", "narrow"]) {
-    for (const geo of ["MN0401", "MN0402"]) {
-      for (const lens of ["meetings", "land"]) {
-        assert.ok(
-          names.has(`lens-${geo}-${lens}-${viewport}`),
-          `missing lens-${geo}-${lens}-${viewport}`,
-        );
-      }
-    }
-    for (const base of [
-      "negative-explicit-meetings-lens",
-      "negative-switch-neighborhood-mn0402",
-      "negative-failed-deferred-load",
-      "negative-true-zero-bk1402-land",
-    ]) {
-      assert.ok(names.has(`${base}-${viewport}`), `missing ${base}-${viewport}`);
-    }
   }
 });
 

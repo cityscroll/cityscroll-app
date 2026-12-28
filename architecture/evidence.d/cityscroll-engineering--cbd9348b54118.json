@@ -18,10 +18,6 @@
       "path": "worker/test/performance_coverage.test.mjs"
     },
     {
-      "id": "field-coverage-read-back",
-      "path": "docs/evidence/field-coverage-lattice-read-back/read-back.json"
-    },
-    {
       "id": "field-coverage-tail-disagreement-lib",
       "path": "tools/lib/tail_artifact_disagreement.mjs"
     },

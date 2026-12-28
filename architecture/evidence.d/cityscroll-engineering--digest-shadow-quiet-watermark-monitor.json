@@ -26,10 +26,6 @@
       "path": "tools/digest_shadow_monitor.mjs"
     },
     {
-      "id": "quiet-watermark-cycle-evidence",
-      "path": "docs/evidence/digest-shadow-monitor/quiet-watermark-cycles-2026-09-14.json"
-    },
-    {
       "id": "quiet-watermark-letter-receipts",
       "path": "test/fixtures/digest-shadow-monitor/letter-receipts.json"
     },

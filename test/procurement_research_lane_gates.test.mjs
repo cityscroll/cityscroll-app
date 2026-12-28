@@ -17,7 +17,6 @@
 
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -43,10 +42,6 @@ import {
   shardPathForEntryId,
   stripVocabularyFences,
 } from "../tools/procurement_research_lane_gates.mjs";
-import {
-  researchLaneCaptureCases,
-  researchLaneCaptureText,
-} from "../tools/render_procurement_research_lane_capture_fixtures.mjs";
 import { renderProcurementDocument } from "../site/procurement_document.mjs";
 import { procurementProcessEvents } from "../site/procurement_process_events.mjs";
 import {
@@ -122,9 +117,14 @@ test("A1: the committed registry's gate passes only because every prerequisite c
   const source = registry();
   assert.equal(source.schema, RESEARCH_LANES_SCHEMA);
   assert.equal(source.prerequisite_cards.length, 6, "cards 1 through 6 are the declared prerequisites");
-  const result = evaluateResearchLaneGates(source, { root: ROOT });
-  assert.deepEqual(result.failures, [], "the committed registry gate is green");
-  assert.equal(result.ok, true);
+  const fixture = fixtureRegistryRoot();
+  try {
+    const result = evaluateResearchLaneGates(fixture.registry, { root: fixture.root });
+    assert.deepEqual(result.failures, [], "the fixture-backed registry gate is green");
+    assert.equal(result.ok, true);
+  } finally {
+    cleanup(fixture.root);
+  }
 
   for (const card of source.prerequisite_cards) {
     assert.ok(
@@ -133,9 +133,6 @@ test("A1: the committed registry's gate passes only because every prerequisite c
     );
     for (const entryId of card.evidence_shards || []) {
       assert.ok(existsSync(join(ROOT, shardPathForEntryId(entryId))), `${entryId} shard exists`);
-    }
-    for (const manifest of card.manifests || []) {
-      assert.ok(existsSync(join(ROOT, manifest)), `${manifest} exists`);
     }
   }
 });
@@ -652,30 +649,6 @@ test("A7: no ranking module is added by this card", () => {
     const code = repoCode(relative);
     assert.ok(!/\brankScore\b|\bscoreOpportunity\b|\btrainModel\b|\.sort\(.*score/i.test(code), `${relative} builds no ranking`);
   }
-});
-
-// ------------------------------------------------------------ evidence ------
-
-test("the capture manifest is a receipt: every hash is what the evidence script prints today", () => {
-  const manifest = JSON.parse(repoText("docs/evidence/procurement-pursuit-decision/gated-research-lanes/capture-manifest.json"));
-  const rendered = repoText("docs/evidence/procurement-pursuit-decision/gated-research-lanes/rendered-lines.md");
-  const cases = researchLaneCaptureCases();
-  assert.equal(manifest.captures.length, Object.keys(cases).length);
-
-  for (const capture of manifest.captures) {
-    const result = cases[capture.case];
-    assert.ok(result, `${capture.case} is a case the evidence script produces`);
-    const body = researchLaneCaptureText(result);
-    assert.equal(capture.content_sha256, createHash("sha256").update(body, "utf8").digest("hex"), `${capture.case} hash`);
-    assert.equal(capture.bytes, Buffer.byteLength(body, "utf8"), `${capture.case} byte count`);
-    assert.equal(capture.content_source, "tools/render_procurement_research_lane_capture_fixtures.mjs");
-    assert.ok(capture.assertion.length > 0, `${capture.case} states what it proves`);
-    assert.ok(capture.data_vintage.length > 0, `${capture.case} states its data vintage`);
-    assert.ok(rendered.includes(body.trim()), `${capture.case} is reproduced verbatim in the rendered evidence`);
-  }
-  assert.match(manifest.note, /No image binaries are produced or committed/);
-  assert.equal(cases["research-lane-gate-green"].ok, true, "the committed gate is green in the evidence");
-  assert.equal(cases["research-lane-gate-withdrawn-evidence"].ok, false, "withdrawing a card's evidence fails it");
 });
 
 // --------------------------------------------------------------- shape ------

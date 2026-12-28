@@ -28,10 +28,6 @@
     {
       "id": "browse-return-evidence-capture",
       "path": "tools/capture_browse_journey_evidence.py"
-    },
-    {
-      "id": "browse-return-evidence-manifest",
-      "path": "docs/evidence/browse-return-context/manifest.json"
     }
   ]
 }

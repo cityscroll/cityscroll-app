@@ -373,24 +373,23 @@ test("the capture tool keeps a real-transport boundary: no fetch override, no fi
   assert.ok(/await fetch\(/.test(source), "capture tool must use the global fetch");
 });
 
-test("committed deployed parity observation re-validates offline", () => {
-  const path = new URL("../docs/evidence/board-acquisition/deployed-parity-readback.json", import.meta.url);
-  const committed = JSON.parse(readFileSync(path, "utf8"));
-  const verdict = validateBoardAcquisitionDeployedParityObservation(committed);
+test("round-tripped deployed parity observation re-validates offline with matching digests", () => {
+  const observation = JSON.parse(JSON.stringify(buildObservation()));
+  const verdict = validateBoardAcquisitionDeployedParityObservation(observation);
   assert.deepEqual(verdict, { valid: true, errors: [] });
-  assert.equal(committed.schema, BOARD_ACQUISITION_DEPLOYED_PARITY_SCHEMA);
-  // The helpers the validator recomputes with must agree with the file's own digests.
-  for (const source of committed.sources) {
+  assert.equal(observation.schema, BOARD_ACQUISITION_DEPLOYED_PARITY_SCHEMA);
+  // The helpers the validator recomputes with must agree with the observation's own digests.
+  for (const source of observation.sources) {
     assert.equal(boardIdentitiesDigest(source.record_binding.identities), source.record_binding.identities_sha256);
   }
   assert.equal(
     evidenceBindingDigest({
-      schema: committed.schema,
-      observedAt: committed.observed_at,
-      runId: committed.provenance.run_id,
-      commit: committed.deployment.commit,
-      sources: committed.sources,
+      schema: observation.schema,
+      observedAt: observation.observed_at,
+      runId: observation.provenance.run_id,
+      commit: observation.deployment.commit,
+      sources: observation.sources,
     }),
-    committed.evidence_binding.digest,
+    observation.evidence_binding.digest,
   );
 });

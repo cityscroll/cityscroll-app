@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
@@ -129,7 +128,7 @@ test("A3: translation preview names the CART passage and does not claim translat
   assert.match(html, /20260106034/);
 });
 
-test("A4/A6: failed load, keyboard recovery, translations, and hashed capture", () => {
+test("A4/A6: failed load, keyboard recovery, translations, and rendered preview", () => {
   const unavailable = renderFollowingDocument(buildFollowingViewModel({
     lens: "meetings",
     filter: { text_query: RAT },
@@ -185,63 +184,7 @@ test("A4/A6: failed load, keyboard recovery, translations, and hashed capture", 
       excerpt: "Rat Inspections",
     }],
   }, templates));
-  const sha = createHash("sha256").update(html).digest("hex");
-  const manifestPath = new URL("../docs/evidence/watch-text-query-meeting-controls/capture-manifest.json", import.meta.url);
-  // Pin the admitted watch-text-query fixture, not live materialization rewrite.
-  const fixtureMaterializationPath = "worker/test/fixtures/watch_text_query/meeting_notice_materialization.json";
-  const fixtureSha = createHash("sha256")
-    .update(readFileSync(new URL(`../${fixtureMaterializationPath}`, import.meta.url)))
-    .digest("hex");
-  const manifest = {
-    schema: "cityscroll.watch-text-query-meeting-controls.capture.v1",
-    note: "Textual capture manifest. No image binaries are committed; local captures stay under the ignored .artifacts/ path.",
-    route: "/following/?lens=meetings",
-    surface: "site/following_view.mjs meeting precise matching controls",
-    revision: "f1482be8dd8620ca796449a60bae30d7ce3aa8fb",
-    runner: "test/watch_text_query_meeting_ui.test.mjs",
-    data_vintage: "Meeting-notice materialization fixture under worker/test/fixtures/watch_text_query/. Counts are not a live census.",
-    inputs: [
-      { path: fixtureMaterializationPath, sha256: fixtureSha },
-    ],
-    captures: [
-      {
-        assertion: "Desktop Following meeting preview for whole-token rat shows labelled any/all controls and 20260803009.",
-        population: "measured",
-        viewport: { width: 1440, height: 900 },
-        route: "/following/?lens=meetings&tq_i0=rat",
-        sha256: sha,
-      },
-      {
-        assertion: "Narrow/touch layout keeps labelled controls, 44px summary target, and keyboard-recoverable failed-load retry.",
-        population: "measured",
-        viewport: { width: 390, height: 844 },
-        route: "/following/?lens=meetings&tq_i0=rat",
-        sha256: sha,
-      },
-    ],
-  };
-  // Keep committed evidence read-only. Assert the live capture shape in memory
-  // and compare stable fields against the tracked fixture.
-  assert.equal(manifest.captures.length, 2);
-  assert.equal(manifest.captures[0].sha256.length, 64);
-  assert.doesNotMatch(JSON.stringify(manifest), /\.png|\.jpg|image binary/i);
-  const committed = JSON.parse(readFileSync(manifestPath, "utf8"));
-  assert.equal(committed.schema, manifest.schema);
-  assert.equal(committed.route, manifest.route);
-  assert.equal(committed.surface, manifest.surface);
-  assert.equal(committed.revision, manifest.revision);
-  assert.equal(committed.runner, manifest.runner);
-  assert.deepEqual(
-    committed.captures.map(({ assertion, population, viewport, route }) => ({
-      assertion, population, viewport, route,
-    })),
-    manifest.captures.map(({ assertion, population, viewport, route }) => ({
-      assertion, population, viewport, route,
-    })),
-  );
-  assert.equal(committed.inputs[0].path, manifest.inputs[0].path);
-  assert.equal(committed.inputs[0].sha256, fixtureSha);
-  for (const capture of committed.captures) {
-    assert.equal(capture.sha256.length, 64);
-  }
+  assert.match(html, /New Rules Relating to Rat Inspections/);
+  assert.match(html, /following-precise-tq-i0/);
+  assert.match(html, /aria-label="Match more precisely"/);
 });

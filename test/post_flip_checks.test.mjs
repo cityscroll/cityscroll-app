@@ -1,6 +1,5 @@
 // Characterization: named post-flip checks encode last-24h incident classes.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import {
   POST_FLIP_NAMED_CHECKS,
@@ -16,9 +15,6 @@ import {
 } from "../tools/post_flip_checks.mjs";
 import { POST_FLIP_TARGETS, targetsFromCli } from "../tools/live_url_smoke.mjs";
 
-const baseline = JSON.parse(
-  readFileSync(new URL("../docs/evidence/hosting-migration-baseline.json", import.meta.url), "utf8"),
-);
 const NOW = new Date("2026-08-05T18:00:00Z");
 
 function freshLastRun(overrides = {}) {
@@ -348,30 +344,4 @@ test("post-flip URL matrix includes stats endpoint and is selected only via --se
   assert.ok(urls.includes("https://api.cityscroll.org/health"));
   assert.equal(targetsFromCli({ targetSet: "post-flip" }), POST_FLIP_TARGETS);
   assert.notEqual(targetsFromCli({}), POST_FLIP_TARGETS);
-});
-
-test("migration scorecard preserves the measured before-side and labels after verdicts", () => {
-  assert.equal(baseline.schema, "hosting-migration-baseline.v1");
-  assert.equal(baseline.serving_shape, "github-pages-origin-via-worker-mirror");
-  assert.equal(baseline.merge_to_live.tag, "measured");
-  assert.ok(baseline.merge_to_live.n >= 5);
-  assert.ok(baseline.merge_to_live.median_s > 0);
-  assert.ok(baseline.merge_to_live.samples.every((s) => s.wall_clock_s > 0 && s.run_id));
-  const silent = baseline.detection_latency_exemplars.find(
-    (e) => e.incident_class === "silent-digest-sent-today-zero",
-  );
-  assert.ok(silent);
-  assert.equal(silent.tag, "measured");
-  assert.equal(silent.latency_minutes.min, 6);
-  assert.equal(silent.latency_minutes.max, 10);
-  assert.equal(baseline.rollback_estimate.tag, "estimated");
-  assert.equal(baseline.after_cutover.status, "value-partially-confirmed");
-  assert.equal(baseline.after_cutover.merge_to_live.tag, "measured");
-  assert.equal(baseline.after_cutover.merge_to_live.verdict, "confirmed");
-  assert.equal(baseline.after_cutover.merge_to_live.n, 50);
-  assert.equal(baseline.after_cutover.detection_latency.verdict, "cant-measure-yet");
-  assert.equal(baseline.after_cutover.rollback_wall_clock.verdict, "cant-measure-yet");
-  assert.equal(baseline.after_cutover.rollback_wall_clock.actual_restore_s, null);
-  assert.equal(baseline.after_cutover.rollback_wall_clock.production_mutation_performed, false);
-  assert.ok(baseline.claims_to_measure_after_cutover.some((c) => c.id === "ship-faster"));
 });

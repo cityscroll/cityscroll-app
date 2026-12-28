@@ -10,10 +10,6 @@
       "path": "test/contextual_ux_result_groups.test.mjs"
     },
     {
-      "id": "cx-01-result-group-navigation-captures",
-      "path": "docs/evidence/result-group-navigation/capture-manifest.json"
-    },
-    {
       "id": "cx-01-result-group-navigation-principle",
       "path": "docs/design-principles-contextual-ux.md"
     }

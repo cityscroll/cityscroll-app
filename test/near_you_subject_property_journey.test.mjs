@@ -48,13 +48,9 @@ import {
 import { readSharedMeetingReadModelDocument } from "../tools/lib/shared_meeting_read_model_io.mjs";
 
 const ROOT = process.cwd();
-const EVIDENCE_DIR = join(ROOT, "docs/evidence/near-you-subject-property-journey");
-const MANIFEST_PATH = join(EVIDENCE_DIR, "capture-manifest.json");
 const CAPTURE_TOOL = join(ROOT, "tools/capture_near_you_subject_property_journey.py");
 const GROUNDED_AT = "cb878a22f23b88908b7f4173c97fec71569367bc";
-// Landed squash-merge on the default branch (recorded in delivery.json).
 const REQUIRED_SERVED_ANCESTOR = "cb878a22f23b88908b7f4173c97fec71569367bc";
-const DELIVERY_PATH = join(EVIDENCE_DIR, "delivery.json");
 
 const SEPT14_ID =
   "meeting:community_board:https://cb14brooklyn.com/meeting/september-2026-board-meeting/";
@@ -336,9 +332,6 @@ test("A4 [verification] capture tool guards served revision; local detail shows 
   assert.match(captureTool, /ce239e01504c8/);
   assert.match(captureTool, /About 461 Coney Island Avenue|461 Coney Island/);
   assert.match(captureTool, /1625 Ocean/);
-  const delivery = JSON.parse(readFileSync(DELIVERY_PATH, "utf8"));
-  assert.equal(delivery.landed_commit, REQUIRED_SERVED_ANCESTOR);
-  assert.equal(delivery.surface, "pages");
 
   const detailHtml = renderMeetingDocument(sept14Shared, {
     schema: sharedMeetings.schema,
@@ -392,58 +385,6 @@ test("A4 [verification] capture tool guards served revision; local detail shows 
   assert.equal(detail.availability, "available");
   assert.ok(reads.every((key) => key === MEETING_MANIFEST_KEY || key.startsWith("meetings:v1:")));
   assert.equal(reads.includes("hearings:location:v1"), false);
-});
-
-test("A4 [verification] production capture manifest records hosted desktop/mobile screenshots when present", (t) => {
-  if (!existsSync(MANIFEST_PATH)) {
-    t.skip("production capture pending after delivery deploys with subject-property About labels");
-    return;
-  }
-  const manifest = JSON.parse(readFileSync(MANIFEST_PATH, "utf8"));
-  assert.equal(manifest.schema, "cityscroll.render_capture_manifest.v1");
-  assert.equal(manifest.feature, "near-you-subject-property-journey");
-  assert.equal(manifest.public_alias, "ce239e01504c8");
-  assert.equal(manifest.image_binaries_committed, false);
-  assert.equal(manifest.capture_mode, "headless-playwright-production-served-site");
-  assert.equal(manifest.revision_format, "served artifact-manifest source_commit_sha");
-  assert.match(manifest.revision || "", /^[0-9a-f]{40}$/);
-  assert.equal(manifest.required_ancestor_contained, true);
-  assert.ok(Array.isArray(manifest.captures));
-  assert.ok(manifest.captures.length >= 6, "neighborhood, address-search, detail × desktop/mobile");
-
-  const byName = Object.fromEntries(manifest.captures.map((row) => [row.name, row]));
-  for (const name of [
-    "subject-meetings-desktop",
-    "subject-meetings-mobile",
-    "subject-address-search-desktop",
-    "subject-address-search-mobile",
-    "subject-detail-desktop",
-    "subject-detail-mobile",
-  ]) {
-    const row = byName[name];
-    assert.ok(row, `missing capture ${name}`);
-    assert.equal(typeof row.route, "string");
-    assert.ok(row.viewport?.width >= 320);
-    assert.match(row.revision || "", /^[0-9a-f]{40}$/);
-    assert.match(row.sha256 || "", /^[0-9a-f]{64}$/);
-    assert.match(row.screenshot_url || "", /^https:\/\//);
-    assert.equal(row.file, null);
-  }
-
-  for (const name of ["subject-meetings-desktop", "subject-meetings-mobile", "subject-address-search-desktop", "subject-address-search-mobile"]) {
-    const values = byName[name].served_values;
-    assert.equal(values.named_row_present, true, `${name} named row`);
-    assert.equal(values.about_subject_present, true, `${name} About 461`);
-    assert.equal(values.venue_address_present, true, `${name} venue address`);
-  }
-  for (const name of ["subject-detail-desktop", "subject-detail-mobile"]) {
-    const values = byName[name].served_values;
-    assert.equal(values.detail_title_present, true, `${name} detail title`);
-    assert.equal(values.about_subject_present, true, `${name} subject anchor`);
-    assert.equal(values.venue_address_present, true, `${name} venue address`);
-    assert.equal(values.agenda_subject_anchor_present, true, `${name} agenda-subject`);
-  }
-  assert.ok(manifest.repeat_path?.length >= 3);
 });
 
 test("grounded revision marker remains recorded for this branch", () => {

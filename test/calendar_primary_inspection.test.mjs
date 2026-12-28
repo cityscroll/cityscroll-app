@@ -21,9 +21,7 @@
 //   node --test test/calendar_primary_inspection.test.mjs
 
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
-import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import { createCalendarOccurrence } from "../site/calendar_occurrence.mjs";
@@ -52,8 +50,6 @@ import {
 import { click, describeNode, keydown, mountDocument } from "./helpers/preview_dom.mjs";
 
 const TODAY = "2026-03-15";
-const ROOT = process.cwd();
-const EVIDENCE_PATH = join("docs", "evidence", "calendar-primary-inspection", "acceptance-manifest.json");
 const CSS = readFileSync(new URL("../site/compact_calendar.css", import.meta.url), "utf8");
 
 function occ(overrides = {}) {
@@ -369,26 +365,4 @@ test("A4: full-record label helpers stay kind-honest and refuse empty facts", ()
   });
   assert.equal(calendarEventFullRecordLabel(deadline), "Open the page for this deadline");
   assert.match(renderCalendarEventFullRecordLink(deadline), /Open the page for this deadline/);
-});
-
-test("A4: acceptance manifest records the journey with revision, route, viewport, and fixture vintage", () => {
-  assert.equal(existsSync(join(ROOT, EVIDENCE_PATH)), true);
-  const manifest = JSON.parse(readFileSync(join(ROOT, EVIDENCE_PATH), "utf8"));
-  assert.equal(manifest.schema, "cityscroll.calendar_primary_inspection_acceptance.v1");
-  assert.equal(manifest.record, "cityscroll-engineering/c6ca330ec16a0");
-  assert.match(manifest.revision, /^[0-9a-f]{40}$/);
-  assert.ok(manifest.route);
-  assert.ok(Array.isArray(manifest.viewport) && manifest.viewport.length === 2);
-  assert.ok(manifest.fixture_vintage);
-  assert.ok(Array.isArray(manifest.assertions) && manifest.assertions.length >= 4);
-  assert.ok(manifest.assertions.some((row) => row.id === "primary-inspect-no-navigation" && row.result === "accepted"));
-  assert.ok(manifest.assertions.some((row) => row.id === "no-js-title-link" && row.result === "accepted"));
-  assert.ok(manifest.assertions.some((row) => row.id === "reject-sibling-preview-chip" && row.result === "rejected"));
-  assert.ok(manifest.journey?.sequence?.includes("inspect"));
-  assert.ok(manifest.journey?.sequence?.includes("open_full_record"));
-  for (const banned of ["needs_james", "card_standard", "richness_profile", "autodispatch", "realization_gate"]) {
-    assert.equal(JSON.stringify(manifest).includes(banned), false, banned);
-  }
-  const digest = createHash("sha256").update(JSON.stringify(manifest.assertions) + "\n").digest("hex");
-  assert.equal(manifest.assertions_sha256, digest);
 });

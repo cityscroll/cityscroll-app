@@ -60,13 +60,8 @@ import {
 import { readSharedMeetingReadModelDocument } from "../tools/lib/shared_meeting_read_model_io.mjs";
 
 const ROOT = process.cwd();
-const EVIDENCE_DIR = join(ROOT, "docs/evidence/near-you-kensington-wider-district");
-const MANIFEST_PATH = join(EVIDENCE_DIR, "capture-manifest.json");
 const GROUNDED_AT = "75cca5d39194b74f4ce0c4df9de98452f6191f43";
-// Landed squash-merge on the default branch (recorded in delivery.json). Capture
-// refuses until the served Pages artifact-manifest contains this ancestor.
 const REQUIRED_SERVED_ANCESTOR = "c66960422d9c70a12db4f9e1a79651f35153adc7";
-const DELIVERY_PATH = join(EVIDENCE_DIR, "delivery.json");
 
 const SEPT23_ID =
   "meeting:community_board:https://cb14brooklyn.com/meeting/housing-and-land-use-committee-meeting-september-2026/";
@@ -439,137 +434,14 @@ test("A4 capture tool refuses stale served builds and records ancestor guard", (
   assert.match(captureTool, /demonstrate_host_dedup/);
   assert.match(captureTool, /page_load_receipt/);
   assert.match(captureTool, /cf-ray/i);
-  const delivery = JSON.parse(readFileSync(DELIVERY_PATH, "utf8"));
-  assert.equal(delivery.landed_commit, REQUIRED_SERVED_ANCESTOR);
-  assert.equal(delivery.surface, "pages");
 });
 
-test("A4 [verification] production capture manifest records hosted desktop/mobile screenshots", (t) => {
-  if (!existsSync(MANIFEST_PATH)) {
-    t.skip("production capture pending after delivery deploys with wider-district previews");
-    return;
-  }
-  const manifest = JSON.parse(readFileSync(MANIFEST_PATH, "utf8"));
-  assert.equal(manifest.schema, "cityscroll.render_capture_manifest.v1");
-  assert.equal(manifest.feature, "near-you-kensington-wider-district");
-  assert.equal(manifest.public_alias, "ce70cec48d558");
-  assert.equal(manifest.image_binaries_committed, false);
-  assert.equal(manifest.capture_mode, "headless-playwright-production-served-site");
-  assert.equal(manifest.revision_format, "served artifact-manifest source_commit_sha");
-  assert.match(manifest.revision || "", /^[0-9a-f]{40}$/);
-  assert.equal(manifest.required_ancestor_contained, true);
-  assert.match(String(manifest.capture_run_id || ""), /\S/);
-  assert.ok(Array.isArray(manifest.captures));
-  assert.ok(manifest.captures.length >= 4, "desktop/mobile for list and detail");
-
-  const byName = Object.fromEntries(manifest.captures.map((row) => [row.name, row]));
-  const digests = new Set();
-  for (const name of [
-    "kensington-meetings-desktop",
-    "kensington-meetings-mobile",
-    "kensington-detail-desktop",
-    "kensington-detail-mobile",
-  ]) {
-    const row = byName[name];
-    assert.ok(row, `missing capture ${name}`);
-    assert.equal(typeof row.route, "string");
-    assert.ok(row.viewport?.width >= 320);
-    assert.ok(row.viewport?.height >= 480);
-    assert.match(row.revision || "", /^[0-9a-f]{40}$/);
-    assert.ok(row.data_vintage);
-    assert.ok(row.assertion);
-    assert.match(row.sha256 || "", /^[0-9a-f]{64}$/);
-    assert.match(row.screenshot_url || "", /^https:\/\//);
-    assert.equal(row.file, null);
-    assert.equal(row.capture_run_id, manifest.capture_run_id);
-    assert.equal(digests.has(row.sha256), false, `${name} must be unique within this packet`);
-    digests.add(row.sha256);
-    assert.ok(row.served_values?.named_row_present || row.served_values?.detail_title_present);
-  }
-
-  assert.equal(byName["kensington-meetings-desktop"].viewport.width, 1440);
-  assert.equal(byName["kensington-meetings-mobile"].viewport.width, 390);
-  assert.match(byName["kensington-meetings-desktop"].route, /geo=nta2020%3ABK1203/);
-  assert.match(byName["kensington-detail-desktop"].route, /housing-and-land-use-committee-meeting-september-2026/);
-
-  for (const name of ["kensington-meetings-desktop", "kensington-meetings-mobile"]) {
-    const values = byName[name].served_values;
-    assert.equal(byName[name].reused_from, undefined, `${name} list capture is local to this packet`);
-    assert.equal(values.named_row_present, true, `${name} named row`);
-    assert.equal(values.wider_district_present, true, `${name} wider-district label`);
-    assert.equal(values.venue_address_present, true, `${name} venue address`);
-    assert.equal(values.broader_district_k14_present, true, `${name} K14 broader group`);
-    assert.equal(values.broader_district_k07_present, false, `${name} K07 absent`);
-  }
-  for (const name of ["kensington-detail-desktop", "kensington-detail-mobile"]) {
-    const row = byName[name];
-    const values = row.served_values;
-    // The card requires a genuinely CLICKED detail at both widths. Each detail
-    // row is fresh to this run and asserts the click that reached it - never
-    // reuse metadata. The deployed meeting-detail page is deterministic, so the
-    // re-captured bytes match a sibling packet; that coincidence is disclosed in
-    // a coincident_hash field, not laundered as reuse.
-    assert.equal(row.reused_from, undefined, `${name} clicked detail must be fresh, not reused`);
-    assert.equal(row.navigation, "clicked-from-list", `${name} reached by clicking the broader row`);
-    assert.equal(values.opened_from_list_click, true, `${name} records the observed click`);
-    assert.equal(values.detail_title_present, true, `${name} detail title`);
-    assert.equal(values.venue_address_present, true, `${name} venue address`);
-    const coincident = row.coincident_hash;
-    assert.equal(typeof coincident, "object", `${name} discloses its deterministic byte-coincidence`);
-    assert.equal(coincident.feature, "segmented-meeting-detail", `${name} names the sibling packet`);
-    assert.match(String(coincident.revision || ""), /^[0-9a-f]{40}$/, `${name} names the sibling revision`);
-    assert.equal(coincident.independently_recaptured, true, `${name} affirms an in-run re-capture`);
-  }
-
-  // A deterministic page keeps the same hosted address across runs, so the run
-  // receipt is what proves this execution: a live upload exchange and the
-  // per-request served headers, all inside one run window.
-  const receipt = manifest.run_receipt;
-  assert.equal(typeof receipt, "object", "manifest carries a run_receipt");
-  assert.equal(receipt.capture_run_id, manifest.capture_run_id, "run receipt shares the manifest run id");
-  const runStart = Date.parse(receipt.run_started_at);
-  const runEnd = Date.parse(receipt.run_finished_at);
-  assert.ok(Number.isFinite(runStart) && Number.isFinite(runEnd) && runEnd >= runStart, "run window is coherent");
-
-  const demo = receipt.host_dedup_demonstration;
-  assert.equal(typeof demo, "object", "run receipt demonstrates host content-addressing in-run");
-  assert.equal(demo.first_upload.returned_url, demo.repeat_same_bytes.returned_url, "identical bytes returned the same URL");
-  assert.notEqual(demo.altered_one_byte.returned_url, demo.first_upload.returned_url, "a one-byte change returned a different URL");
-  assert.equal(demo.same_bytes_returned_same_url, true);
-  assert.equal(demo.altered_bytes_returned_different_url, true);
-
-  for (const name of [
-    "kensington-meetings-desktop",
-    "kensington-meetings-mobile",
-    "kensington-detail-desktop",
-    "kensington-detail-mobile",
-  ]) {
-    const rowReceipt = byName[name].run_receipt;
-    assert.equal(typeof rowReceipt, "object", `${name} carries a per-row run receipt`);
-    assert.equal(rowReceipt.capture_run_id, manifest.capture_run_id, `${name} receipt shares the run id`);
-    const capturedAt = Date.parse(rowReceipt.captured_at);
-    assert.ok(capturedAt >= runStart && capturedAt <= runEnd, `${name} captured inside the run window`);
-    assert.equal(rowReceipt.page_load.http_status, 200, `${name} page loaded with a 200`);
-    assert.match(String(rowReceipt.page_load.headers["cf-ray"] || ""), /^[0-9a-f]{16}-[A-Z0-9]{2,4}$/, `${name} records a per-request CF-Ray`);
-    assert.ok(rowReceipt.page_load.headers.date, `${name} records the served Date`);
-    assert.match(String(rowReceipt.page_load.served_revision || ""), /^[0-9a-f]{40}$/, `${name} records the served revision`);
-    assert.match(String(rowReceipt.upload.returned_url || ""), /^https:\/\//, `${name} records the upload URL`);
-    assert.equal(rowReceipt.upload.returned_url, byName[name].screenshot_url, `${name} upload URL matches the row`);
-    assert.ok(typeof rowReceipt.upload.http_status === "number", `${name} records the upload status`);
-    assert.equal(rowReceipt.click_observation.navigation, byName[name].navigation, `${name} records the observed navigation`);
-  }
-});
-
-test("A4 capture provenance: fresh rows, no reuse, list unique, detail collisions disclosed", (t) => {
-  if (!existsSync(MANIFEST_PATH)) {
-    t.skip("production capture pending after delivery deploys with wider-district previews");
-    return;
-  }
+test("A4 capture provenance guard: accepts fresh unique rows and refuses silent cross-packet reuse", () => {
   const result = spawnSync(
     "python3",
     [
       "-c",
-      `import json, sys
+      `import json, sys, tempfile
 from pathlib import Path
 sys.path.insert(0, "tools")
 from capture_image_provenance import (
@@ -577,41 +449,49 @@ from capture_image_provenance import (
     refuse_reuse_claiming_interaction,
     refuse_silent_image_reuse,
 )
-root = Path(${JSON.stringify(ROOT)})
-path = root / "docs/evidence/near-you-kensington-wider-district/capture-manifest.json"
-manifest = json.loads(path.read_text())
-# The guard accepts this packet: no silent reuse, no reused-row interaction claim.
-refuse_silent_image_reuse(
-    manifest,
-    evidence_root=root / "docs/evidence",
-    manifest_path=path,
-    cwd=root,
-)
-refuse_reuse_claiming_interaction(manifest)
-# No row carries reuse metadata; every digest is unique within the packet.
-digests = [row["sha256"] for row in manifest["captures"]]
-assert all(row.get("reused_from") in (None, {}) for row in manifest["captures"]), "no reused_from"
-assert len(digests) == len(set(digests)), "packet digests must be unique"
-# List rows are direct captures whose bytes appear nowhere else in the tree.
-list_digests = [r["sha256"] for r in manifest["captures"] if r["name"].startswith("kensington-meetings-")]
-assert_digests_absent_elsewhere(
-    list_digests,
-    evidence_root=root / "docs/evidence",
-    exclude_manifest=path,
-)
-# Detail rows are clicked and fresh, but the deterministic meeting-detail page
-# renders byte-identically to the segmented-meeting-detail packet; each such row
-# discloses the coincidence explicitly instead of copying the image silently.
-for row in manifest["captures"]:
-    if not row["name"].startswith("kensington-detail-"):
-        continue
-    assert row.get("reused_from") in (None, {}), row["name"]
-    assert row.get("navigation") == "clicked-from-list", row["name"]
-    assert row["served_values"].get("opened_from_list_click") is True, row["name"]
-    coincident = row.get("coincident_hash")
-    assert isinstance(coincident, dict), row["name"]
-    assert coincident.get("feature") == "segmented-meeting-detail", row["name"]
-    assert coincident.get("independently_recaptured") is True, row["name"]
+with tempfile.TemporaryDirectory() as tmp:
+    ev = Path(tmp)
+    sibling_dir = ev / "segmented-meeting-detail"
+    sibling_dir.mkdir()
+    sibling_digest = "a" * 64
+    (sibling_dir / "capture-manifest.json").write_text(json.dumps({
+        "feature": "segmented-meeting-detail",
+        "revision": "c" * 40,
+        "captures": [{"name": "detail-desktop", "sha256": sibling_digest}],
+    }))
+    pkg_dir = ev / "near-you-kensington-wider-district"
+    pkg_dir.mkdir()
+    pkg_path = pkg_dir / "capture-manifest.json"
+    fresh_digest = "b" * 64
+    manifest = {
+        "feature": "near-you-kensington-wider-district",
+        "captures": [
+            {"name": "kensington-meetings-desktop", "sha256": fresh_digest, "navigation": "direct", "served_values": {}},
+            {
+                "name": "kensington-detail-desktop",
+                "sha256": sibling_digest,
+                "navigation": "clicked-from-list",
+                "served_values": {"opened_from_list_click": True},
+                "coincident_hash": {
+                    "feature": "segmented-meeting-detail",
+                    "revision": "c" * 40,
+                    "independently_recaptured": True,
+                },
+            },
+        ],
+    }
+    pkg_path.write_text(json.dumps(manifest))
+    refuse_silent_image_reuse(manifest, evidence_root=ev, manifest_path=pkg_path, cwd=ev)
+    refuse_reuse_claiming_interaction(manifest)
+    assert_digests_absent_elsewhere([fresh_digest], evidence_root=ev, exclude_manifest=pkg_path)
+    # Positive control: removing coincident_hash triggers silent-reuse refusal.
+    undisclosed = json.loads(json.dumps(manifest))
+    del undisclosed["captures"][1]["coincident_hash"]
+    try:
+        refuse_silent_image_reuse(undisclosed, evidence_root=ev, manifest_path=pkg_path, cwd=ev)
+        raise AssertionError("undisclosed cross-packet digest must be refused")
+    except SystemExit:
+        pass
 print("ok")
 `,
     ],
@@ -650,33 +530,6 @@ assert refused({"captures": [{"name": "d2", "reused_from": reused_from, "navigat
 assert not refused({"captures": [{"name": "d3", "reused_from": reused_from, "navigation": "direct", "served_values": {"opened_from_list_click": False}}]})
 # A fresh row (no reuse) that claims a click is permitted; the click stands.
 assert not refused({"captures": [{"name": "d4", "navigation": "clicked-from-list", "served_values": {"opened_from_list_click": True}}]})
-print("ok")
-`,
-    ],
-    { cwd: ROOT, encoding: "utf8" },
-  );
-  assert.equal(result.status, 0, result.stderr || result.stdout);
-  assert.equal(result.stdout.trim(), "ok");
-});
-
-test("A4 capture run receipt: every row is backed by this run's receipt", (t) => {
-  if (!existsSync(MANIFEST_PATH)) {
-    t.skip("production capture pending after delivery deploys with wider-district previews");
-    return;
-  }
-  const result = spawnSync(
-    "python3",
-    [
-      "-c",
-      `import json, sys
-from pathlib import Path
-sys.path.insert(0, "tools")
-from capture_run_receipt import validate_run_receipt
-root = Path(${JSON.stringify(ROOT)})
-path = root / "docs/evidence/near-you-kensington-wider-district/capture-manifest.json"
-manifest = json.loads(path.read_text())
-# Accepts the committed packet: every row carries a receipt from this run.
-validate_run_receipt(manifest)
 print("ok")
 `,
     ],

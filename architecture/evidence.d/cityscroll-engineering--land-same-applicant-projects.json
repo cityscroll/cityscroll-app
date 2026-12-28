@@ -16,10 +16,6 @@
     {
       "id": "land-same-applicant-projects-capture",
       "path": "tools/capture_land_same_applicant_projects.py"
-    },
-    {
-      "id": "land-same-applicant-projects-capture-manifest",
-      "path": "docs/screenshots/land-same-applicant-projects/manifest.json"
     }
   ]
 }

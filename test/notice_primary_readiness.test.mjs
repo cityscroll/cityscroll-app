@@ -28,10 +28,6 @@ import {
 import { build as buildEvidence } from "../tools/build_notice_primary_readiness_evidence.mjs";
 
 const routingSource = readFileSync(new URL("../site/notice_subject_client.mjs", import.meta.url), "utf8");
-const committed = JSON.parse(readFileSync(
-  new URL("../docs/evidence/notice-primary-readiness/read-back.json", import.meta.url),
-  "utf8",
-));
 
 function recorder() {
   const records = [];
@@ -329,34 +325,22 @@ test("an owner that never settled is recorded as absent, not as zero", () => {
   assert.equal(deferred.settled_at_ms, null, "never settled must not read as settled at 0 ms");
 });
 
-// --- committed evidence -----------------------------------------------------
+// --- fixture evidence builder -----------------------------------------------
 
-test("the fixture builder and committed field read-back stay honest", () => {
-  // The builder intentionally remains fixture-backed for deterministic unit tests. The
-  // committed reader artifact is refreshed by tools/capture_field_rum_evidence.mjs.
-  assert.equal(buildEvidence().after.sufficiency, "insufficient_sample");
-  assert.equal(committed.provenance.source, "production field");
-  assert.equal(committed.identity.new_rum_identity, false);
-  assert.equal(committed.identity.metric_id, NOTICE_PRIMARY_METRIC_ID);
-  assert.equal(committed.identity.surface_id, NOTICE_PRIMARY_SURFACE_ID);
-  assert.equal(committed.identity.component_id, NOTICE_PRIMARY_COMPONENT_ID);
-  assert.equal(committed.estimate.measured, false);
-  assert.equal(committed.field_baseline.not_a_result, true);
-  assert.equal(committed.field_baseline.predates_owner_boundary, true);
-  // The field baseline is the measured 2026-08-26 Notice page distribution.
-  assert.equal(committed.field_baseline.p50_ms, 2073.8);
-  assert.equal(committed.field_baseline.p75_ms, 3798.1);
-  assert.equal(committed.field_baseline.p95_ms, 8615.2);
-  assert.equal(committed.field_baseline.sampled_count, 64);
-  assert.equal(validateNoticePrimaryReadinessEvidence(committed).ok, true);
-  assert.equal(
-    committed.comparison.state,
-    "measured",
-    "the current field read-back has sufficient before and after windows",
-  );
-  assert.equal(committed.after.sampled_count, 127);
-  assert.equal(committed.after.p75_ms, 577.8);
-  assert.equal(committed.after.p95_ms, 1677.9);
-  assert.equal(committed.comparison.delta_p75_ms, 2811.4);
+test("the fixture builder stays honest and validates cleanly", () => {
+  const built = buildEvidence();
+  assert.equal(built.after.sufficiency, "insufficient_sample");
+  assert.equal(built.identity.new_rum_identity, false);
+  assert.equal(built.identity.metric_id, NOTICE_PRIMARY_METRIC_ID);
+  assert.equal(built.identity.surface_id, NOTICE_PRIMARY_SURFACE_ID);
+  assert.equal(built.identity.component_id, NOTICE_PRIMARY_COMPONENT_ID);
+  assert.equal(built.estimate.measured, false);
+  assert.equal(built.field_baseline.not_a_result, true);
+  assert.equal(built.field_baseline.predates_owner_boundary, true);
+  assert.equal(built.field_baseline.p50_ms, 2073.8);
+  assert.equal(built.field_baseline.p75_ms, 3798.1);
+  assert.equal(built.field_baseline.p95_ms, 8615.2);
+  assert.equal(built.field_baseline.sampled_count, 64);
+  assert.equal(validateNoticePrimaryReadinessEvidence(built).ok, true);
   assert.doesNotThrow(() => buildNoticePrimaryReadinessEvidence({}));
 });

@@ -25,7 +25,9 @@ import {
   checkRehearsal,
   replayRehearsalCase,
   runRehearsal,
+  writeRehearsal,
 } from "../tools/cc9_adjudication_rehearsal.mjs";
+import { withTempDirSync } from "../tools/lib/with_temp_dir.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -310,9 +312,15 @@ test("the controlled rehearsal covers every verdict and preserves unresolved civ
   }
 });
 
-test("committed public seam and rehearsal receipt match the current projector", () => {
-  assert.equal(checkRehearsal().ok, true);
-  const labels = JSON.parse(readFileSync(join(ROOT, "site/data/report_verdict_labels.json"), "utf8"));
+test("committed public seam and rehearsal round-trip match the current projector", () => {
+  const labelsPath = join(ROOT, "site/data/report_verdict_labels.json");
+  withTempDirSync("cc9-adjudication-rehearsal", (dir) => {
+    const tempLabelsPath = join(dir, "report_verdict_labels.json");
+    const tempReceiptPath = join(dir, "rehearsal.json");
+    writeRehearsal({ labelsPath: tempLabelsPath, receiptPath: tempReceiptPath });
+    assert.equal(checkRehearsal({ labelsPath, receiptPath: tempReceiptPath }).ok, true);
+  });
+  const labels = JSON.parse(readFileSync(labelsPath, "utf8"));
   assert.equal(labels.schema, "cityscroll.report_verdict_labels.v1");
   assert.equal(publicVerdictSeamLeaksPrivate(labels.labels), false);
   assert.equal(JSON.stringify(labels).includes("maintainer:rehearsal"), false);

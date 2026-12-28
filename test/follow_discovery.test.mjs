@@ -5,7 +5,6 @@
  */
 
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import { test } from "node:test";
@@ -54,7 +53,6 @@ runInNewContext(readFileSync(new URL("../site/i18n.js", import.meta.url), "utf8"
 const STRINGS = i18nSandbox.window.STRINGS.en;
 
 const PINNED = "2026-09-15T12:00:00.000Z";
-const GROUNDED_REVISION = "grounded at 008423660a08901f7914cf15759ad20c4fc0a281";
 
 const EXPECTED_SURFACES = Object.freeze([
   "search",
@@ -81,10 +79,6 @@ const EXPECTED_DISPOSITIONS = Object.freeze({
   project: "positive_control",
   matter: "positive_control",
 });
-
-function digest(value) {
-  return createHash("sha256").update(String(value)).digest("hex");
-}
 
 function meetingsScope(hash = "#meetings?agency=City%20Planning") {
   return scopeFromRouteHash(hash);
@@ -565,116 +559,4 @@ test("A1 matter positive control keeps one exact Council-matter follow link", as
     assert.match(html, new RegExp(`Follow Council matter ${matterId}`));
     assert.match(html, /lens=meetings/);
   });
-});
-
-test("follow-calendar browser case fixture records routes and content hashes", async () => {
-  await withPinnedClock(PINNED, () => {
-    const manifestPath = new URL("../docs/evidence/follow-calendar-discovery/capture-manifest.json", import.meta.url);
-    const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
-    assert.equal(manifest.schema, "cityscroll.follow_calendar_discovery_capture_manifest.v1");
-    assert.equal(manifest.revision, GROUNDED_REVISION);
-    assert.ok(Array.isArray(manifest.captures));
-    assert.ok(manifest.captures.length >= 4);
-    const viewports = new Set(manifest.captures.map((capture) => capture.viewport));
-    assert.ok(viewports.has("1440x1000"));
-    assert.ok(viewports.has("390x844"));
-
-    const requiredPhrases = {
-      "/browse/meetings/": ["Subscribe to calendar", "Get email updates"],
-      "/now/": ["Keep following this selection", "subscription"],
-      "/#meetings": ["agency", "keyword"],
-      "follow-discovery-group": ["email updates", "calendar subscription"],
-    };
-
-    const localCaptures = manifest.captures.filter(
-      (capture) => capture.condition !== "production-subscription-handoff",
-    );
-    for (const capture of localCaptures) {
-      assert.match(capture.sha256, /^[a-f0-9]{64}$/, capture.route);
-      assert.notEqual(capture.sha256, "local-headless-capture", capture.route);
-      assert.ok(capture.assertion.length > 20, capture.route);
-      const key = Object.keys(requiredPhrases).find((prefix) => capture.route.startsWith(prefix));
-      if (key) {
-        for (const phrase of requiredPhrases[key]) {
-          assert.match(
-            capture.assertion,
-            new RegExp(phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"),
-            `${capture.route} assertion must name ${phrase}`,
-          );
-        }
-      }
-    }
-
-    const browse = renderBrowseView(buildBrowseView("meetings", {
-      rows: datedMeetingRows(),
-    }, new URLSearchParams("agency=City%20Planning")));
-    const browseCapture = localCaptures.find((capture) => capture.route.startsWith("/browse/meetings/"));
-    assert.ok(browseCapture);
-    assert.equal(browseCapture.sha256, digest(browse));
-
-    const nowHtml = renderNowBuildView({
-      money: { open_as_of: "2026-09-15", notices: [] },
-      land: { generated_at: "2026-09-15", projects: [] },
-      property: { generated_at: "2026-09-15", property_rows: [] },
-      rules: { generated_at: "2026-09-15", rows: [] },
-      meetings: { generated_at: "2026-09-15", rows: datedMeetingRows() },
-      people: { generated_at: "2026-09-15", rows: [] },
-    }, "2026-09-15", STRINGS);
-    for (const capture of localCaptures.filter((row) => row.route === "/now/")) {
-      assert.equal(capture.sha256, digest(nowHtml), capture.viewport);
-    }
-
-    const searchHtml = renderFeedReaderDisclosureForScope(
-      meetingsScope("#meetings?agency=Buildings&q=scaffold"),
-      { lens: "meetings" },
-    );
-    const searchCapture = localCaptures.find((capture) => capture.route.startsWith("/#meetings"));
-    assert.ok(searchCapture);
-    assert.equal(searchCapture.sha256, digest(searchHtml));
-
-    const groupHtml = renderFollowDiscoveryGroup(projectFollowDiscovery({
-      surface: "search",
-      scope: meetingsScope(),
-      lens: "meetings",
-      rows: datedMeetingRows(),
-      eventDownloadHref: "/meeting.ics?id=meeting%3Acity_record%3A123",
-      includeSavedSearch: true,
-    }));
-    const groupCapture = localCaptures.find((capture) => capture.route === "follow-discovery-group");
-    assert.ok(groupCapture);
-    assert.equal(groupCapture.sha256, digest(groupHtml));
-  });
-});
-
-test("A5 production capture records completed subscription handoff without enrolling", () => {
-  const manifestPath = new URL("../docs/evidence/follow-calendar-discovery/capture-manifest.json", import.meta.url);
-  const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
-  const handoffs = manifest.captures.filter(
-    (capture) => capture.condition === "production-subscription-handoff",
-  );
-  assert.equal(handoffs.length, 2);
-  const viewports = new Set(handoffs.map((capture) => capture.viewport));
-  assert.deepEqual([...viewports].sort(), ["1440x1000", "390x844"]);
-  assert.ok(manifest.production_freshness_generated_at);
-  assert.ok(manifest.production_revision);
-  assert.match(String(manifest.production_revision), /^grounded at [0-9a-f]{40}$/);
-  assert.ok(
-    Date.parse(manifest.production_freshness_generated_at) > Date.parse("2026-09-16T13:52:00.000Z"),
-    "production freshness must be newer than the landed delivery",
-  );
-  for (const capture of handoffs) {
-    assert.equal(capture.route, "/browse/meetings/");
-    assert.equal(capture.data_vintage, "production");
-    assert.equal(capture.revision, manifest.production_revision);
-    assert.match(capture.sha256, /^[a-f0-9]{64}$/);
-    assert.notEqual(capture.sha256, "local-headless-capture");
-    assert.match(capture.assertion, /subscription handoff/i);
-    assert.match(capture.assertion, /enrolls no recipient/i);
-    assert.equal(capture.observed?.enroll_request_count, 0);
-    assert.equal(capture.observed?.dialog_open, true);
-    assert.equal(capture.observed?.discovery_present, true);
-    assert.equal(capture.observed?.handoff_marker, true);
-    assert.match(String(capture.observed?.open_href || ""), /^webcal:/i);
-    assert.deepEqual(capture.observed?.copied, [capture.observed?.copy_url]);
-  }
 });

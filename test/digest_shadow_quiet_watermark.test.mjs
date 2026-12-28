@@ -16,7 +16,6 @@ import { persistScheduleResult, replayOutbox } from "../tools/external_schedule_
 import { withTempDir } from "../tools/lib/with_temp_dir.mjs";
 import { withPinnedClock } from "./helpers/test_clock.mjs";
 import {
-  DIGEST_SHADOW_MONITOR_EVIDENCE_RELPATH,
   DIGEST_SHADOW_MONITOR_OBSERVATION_SCHEMA,
   DIGEST_SHADOW_MONITOR_TOOL,
   UNCHANGED_OBSERVATION,
@@ -34,7 +33,6 @@ const FIXTURE_DIR = join(ROOT, "test/fixtures/digest-shadow-monitor");
 const RETAINED = JSON.parse(await readFile(join(FIXTURE_DIR, "retained-cycles.json"), "utf8"));
 const LETTER_RECEIPTS = JSON.parse(await readFile(join(FIXTURE_DIR, "letter-receipts.json"), "utf8"));
 const SYNTHETIC = JSON.parse(await readFile(join(FIXTURE_DIR, "synthetic-trailing-series.json"), "utf8"));
-const EVIDENCE = JSON.parse(await readFile(join(ROOT, DIGEST_SHADOW_MONITOR_EVIDENCE_RELPATH), "utf8"));
 
 function spikeHistory() {
   return SYNTHETIC.history.map((row) => ({ ...row }));
@@ -359,47 +357,55 @@ test("A3 named assertion: retained cycles and synthetic trailing series raise no
   });
 });
 
-test("the committed quiet-watermark evidence names each retained cycle", async () => {
+function seededObservationDocument() {
+  return {
+    schema: DIGEST_SHADOW_MONITOR_OBSERVATION_SCHEMA,
+    updated_at: "2026-09-14T12:00:00.000Z",
+    observations: seedObservations(RETAINED.cycles),
+    provenance: digestShadowMonitorProvenance({
+      observed_at: "2026-09-11T20:47:50.607Z",
+      source_revision: "a".repeat(40),
+    }),
+  };
+}
+
+test("seeded quiet-watermark observations name each retained cycle", async () => {
   await withPinnedClock("2026-09-14T12:00:00.000Z", () => {
-    assert.equal(EVIDENCE.schema, DIGEST_SHADOW_MONITOR_OBSERVATION_SCHEMA);
+    const document = seededObservationDocument();
+    assert.equal(document.schema, DIGEST_SHADOW_MONITOR_OBSERVATION_SCHEMA);
     const expected = seedObservations(RETAINED.cycles);
-    assert.deepEqual(EVIDENCE.observations.map((row) => row.run_key), expected.map((row) => row.run_key));
-    for (const [index, row] of EVIDENCE.observations.entries()) {
-      const want = expected[index];
-      assert.equal(row.collapse_stage, want.collapse_stage, row.run_key);
-      assert.equal(row.source_candidates, want.source_candidates, row.run_key);
-      assert.equal(row.finding_severity, want.finding_severity, row.run_key);
-      assert.equal(row.comment_written, want.comment_written, row.run_key);
-      assert.equal(row.comment_suppressed, want.comment_suppressed, row.run_key);
-    }
-    const quiet = EVIDENCE.observations.filter((row) => row.run_day === "2026-09-08" || row.run_day === "2026-09-09" || row.run_day === "2026-09-10");
+    assert.deepEqual(document.observations.map((row) => row.run_key), expected.map((row) => row.run_key));
+    const quiet = document.observations.filter((row) => row.run_day === "2026-09-08" || row.run_day === "2026-09-09" || row.run_day === "2026-09-10");
     assert.ok(quiet.length >= 5);
     assert.ok(quiet.every((row) => row.finding_severity === "info" && row.comment_written === false && row.collapse_stage === "watermark_fresh"));
   });
 });
 
-test("the committed quiet-watermark evidence carries production provenance", () => {
-  const document = assertDigestShadowMonitorDocument(EVIDENCE);
-  assert.equal(document.provenance.schema, PRODUCTION_PROVENANCE_SCHEMA);
-  assert.equal(document.provenance.isolated, false);
-  assert.equal(document.provenance.observer.tool, DIGEST_SHADOW_MONITOR_TOOL);
-  assert.ok(document.provenance.observer.source_revision);
-  assert.deepEqual(document.provenance.methods, ["GET"]);
-  assert.ok(document.provenance.bases.includes("https://api.cityscroll.org"));
+test("quiet-watermark observation document validator checks production provenance", async () => {
+  await withPinnedClock("2026-09-14T12:00:00.000Z", () => {
+    const document = assertDigestShadowMonitorDocument(seededObservationDocument());
+    assert.equal(document.provenance.schema, PRODUCTION_PROVENANCE_SCHEMA);
+    assert.equal(document.provenance.isolated, false);
+    assert.equal(document.provenance.observer.tool, DIGEST_SHADOW_MONITOR_TOOL);
+    assert.ok(document.provenance.observer.source_revision);
+    assert.deepEqual(document.provenance.methods, ["GET"]);
+    assert.ok(document.provenance.bases.includes("https://api.cityscroll.org"));
+  });
 });
 
 test("appending a later cycle keeps production provenance", async () => {
   await withTempDir("digest-shadow-provenance", async (dir) => {
+    const observations = await withPinnedClock("2026-09-14T12:00:00.000Z", () => seedObservations(RETAINED.cycles));
     const path = join(dir, "quiet-watermark-cycles-2026-09-14.json");
     const provenance = digestShadowMonitorProvenance({
       observed_at: "2026-09-11T20:47:50.607Z",
       source_revision: "233a42d95a73c0d10b49ce5e96d59f6ebf386b65",
     });
-    await appendDigestShadowMonitorObservation(path, EVIDENCE.observations[0], {
+    await appendDigestShadowMonitorObservation(path, observations[0], {
       now: "2026-09-10T10:10:00.000Z",
       provenance,
     });
-    const written = await appendDigestShadowMonitorObservation(path, EVIDENCE.observations.at(-1), {
+    const written = await appendDigestShadowMonitorObservation(path, observations.at(-1), {
       now: "2026-09-11T20:47:50.607Z",
     });
     assert.equal(written.observations.length, 2);

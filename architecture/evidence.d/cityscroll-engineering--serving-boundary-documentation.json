@@ -16,10 +16,6 @@
     {
       "id": "architecture-reference-serving-seams",
       "path": "docs/architecture.md"
-    },
-    {
-      "id": "serving-claim-to-source-matrix",
-      "path": "docs/evidence/serving-boundary-documentation/claim-to-source-matrix.md"
     }
   ]
 }

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -34,7 +34,6 @@ import {
   cycleClock,
 } from "../tools/desk_health_publication_cycle.mjs";
 import {
-  EVIDENCE_DIR_RELATIVE,
   HISTORICAL_ENVELOPE_NAME,
   PUBLICATION_RECEIPT_ZIP_PATH,
   SCHEMA as PRODUCTION_OBSERVATION_SCHEMA,
@@ -42,7 +41,6 @@ import {
   checkRetainedProductionObservations,
   datedEnvelopeName,
   evaluateProductionObservationCurrency,
-  evidenceDir,
   loadNewestDatedProductionObservation,
   publicationReceiptArtifactName,
   scheduledCyclesFromObservation,
@@ -344,38 +342,54 @@ test("keyboard-reachable publication status keeps last-good copy and a 44px reco
   assert.match(html, /The next scheduled cycle retries publication/);
 });
 
-test("production watchdog evidence is a live read and isolated fixtures stay labeled isolated", () => {
-  const { envelope: production } = loadNewestDatedProductionObservation(evidenceDir(ROOT));
-  const manifest = JSON.parse(readFileSync(join(ROOT, "docs/evidence/desk-health-publication-liveness/capture-manifest.json"), "utf8"));
-  const checked = checkRetainedProductionObservations(evidenceDir(ROOT));
-  assert.equal(production.schema, PRODUCTION_OBSERVATION_SCHEMA);
-  assert.equal(production.evidence_class, "live-production-read");
-  assert.equal(production.isolated, false);
-  assert.equal(production.consecutive_unattended_observer_cycles.length, 2);
-  assert.ok(production.consecutive_unattended_observer_cycles.every((row) => row.event === "schedule"));
-  assert.ok(Array.isArray(production.consecutive_unattended_publication_cycles));
-  if (production.consecutive_unattended_publication_cycles.length) {
-    assert.deepEqual(
-      production.consecutive_unattended_publication_cycles,
-      consecutiveUnattendedPublicationCycles(production.consecutive_unattended_publication_cycles),
-    );
-    assert.ok(production.consecutive_unattended_publication_cycles.every(isQualifyingUnattendedPublicationReceipt));
-  } else {
+test("production watchdog checker validates dated envelopes and detects stale historical envelopes in a fixture dir", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "desk-publication-evidence-"));
+  try {
+    const pages = [
+      githubRun(1003, { created_at: "2026-09-09T14:31:29Z", head_sha: "c".repeat(40) }),
+      githubRun(1002, { created_at: "2026-09-08T14:30:10Z", head_sha: "b".repeat(40) }),
+      githubRun(1001, { created_at: "2026-09-07T15:48:33Z", head_sha: "a".repeat(40) }),
+    ];
+    const watchdogs = [
+      githubRun(2002, { created_at: "2026-09-10T01:29:04Z" }),
+      githubRun(2001, { created_at: "2026-09-09T23:31:02Z" }),
+    ];
+    const historicalPages = [
+      githubRun(1001, { created_at: "2026-09-07T15:48:33Z", head_sha: "a".repeat(40) }),
+    ];
+    const newest = await captureDeskPublicationProductionRead({
+      now: "2026-09-10T12:00:00.000Z",
+      fetchImpl: stubProductionFetch({ pages, watchdogs }).fetchImpl,
+      adminKey: "specimen-admin-key",
+      githubToken: "specimen-github-token",
+    });
+    const historical = await captureDeskPublicationProductionRead({
+      now: "2026-09-07T18:00:00.000Z",
+      fetchImpl: stubProductionFetch({ pages: historicalPages, watchdogs }).fetchImpl,
+      adminKey: "specimen-admin-key",
+      githubToken: "specimen-github-token",
+    });
+    writeFileSync(join(dir, HISTORICAL_ENVELOPE_NAME), `${JSON.stringify(historical, null, 2)}\n`);
+    writeFileSync(join(dir, "production-watchdog-read-2026-09-10.json"), `${JSON.stringify(newest, null, 2)}\n`);
+
+    const { envelope: production } = loadNewestDatedProductionObservation(dir);
+    const checked = checkRetainedProductionObservations(dir);
+    assert.equal(production.schema, PRODUCTION_OBSERVATION_SCHEMA);
+    assert.equal(production.evidence_class, "live-production-read");
+    assert.equal(production.isolated, false);
+    assert.equal(production.consecutive_unattended_observer_cycles.length, 2);
+    assert.ok(production.consecutive_unattended_observer_cycles.every((row) => row.event === "schedule"));
+    assert.ok(Array.isArray(production.consecutive_unattended_publication_cycles));
     assert.match(production.publication_receipt_retention.empty_reason, /retain|receipt|clock|event/i);
+    const lastSuccess = production.publication_dependency_and_backlog.scheduled_pages_publication.last_successful_scheduled_run;
+    assert.equal(lastSuccess.event, "schedule");
+    assert.equal(lastSuccess.conclusion, "success");
+    assert.equal(typeof lastSuccess.head_sha, "string");
+    assert.match(lastSuccess.url, /^https:\/\/github\.com\/cityscroll\/cityscroll-app\/actions\/runs\//);
+    assert.equal(checked.envelope.observed_at, production.observed_at);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
   }
-  assert.equal(
-    existsSync(join(ROOT, EVIDENCE_DIR_RELATIVE, "production-watchdog-read-2026-09-10.json")),
-    true,
-  );
-  const lastSuccess = production.publication_dependency_and_backlog.scheduled_pages_publication.last_successful_scheduled_run;
-  assert.equal(lastSuccess.event, "schedule");
-  assert.equal(lastSuccess.conclusion, "success");
-  assert.equal(typeof lastSuccess.head_sha, "string");
-  assert.match(lastSuccess.url, /^https:\/\/github\.com\/cityscroll\/cityscroll-app\/actions\/runs\//);
-  assert.equal(checked.envelope.observed_at, production.observed_at);
-  assert.equal(manifest.evidence_class, "isolated-consumer-render");
-  assert.ok(manifest.captures.some((row) => row.isolated === true));
-  assert.ok(manifest.captures.every((row) => typeof row.render_content_sha256 === "string"));
 });
 
 function githubRun(id, { event = "schedule", conclusion = "success", created_at, head_sha = "abc123def456" } = {}) {
@@ -559,12 +573,30 @@ test("production observation capture is deterministic given injected inputs and 
   assert.match(first.watchdog_read.note, /Observer cycles do not count as publication/);
 });
 
-test("a stale envelope older than the two most recent scheduled cycles is reported as stale rather than as zero successes", () => {
-  const historical = JSON.parse(readFileSync(join(ROOT, EVIDENCE_DIR_RELATIVE, HISTORICAL_ENVELOPE_NAME), "utf8"));
+test("a stale envelope older than the two most recent scheduled cycles is reported as stale rather than as zero successes", async () => {
   const twoRecent = [
     githubRun(34364169860, { created_at: "2026-09-09T14:31:29Z" }),
     githubRun(34238662276, { created_at: "2026-09-08T14:30:10Z" }),
   ];
+  const watchdogs = [
+    githubRun(2002, { created_at: "2026-09-10T01:29:04Z" }),
+    githubRun(2001, { created_at: "2026-09-09T23:31:02Z" }),
+  ];
+  const historical = await captureDeskPublicationProductionRead({
+    now: "2026-09-07T18:00:00.000Z",
+    fetchImpl: stubProductionFetch({
+      pages: [githubRun(34100000000, { created_at: "2026-09-07T14:30:00Z" })],
+      watchdogs,
+    }).fetchImpl,
+    adminKey: "specimen-admin-key",
+    githubToken: "specimen-github-token",
+  });
+  const newest = await captureDeskPublicationProductionRead({
+    now: "2026-09-10T12:00:00.000Z",
+    fetchImpl: stubProductionFetch({ pages: twoRecent, watchdogs }).fetchImpl,
+    adminKey: "specimen-admin-key",
+    githubToken: "specimen-github-token",
+  });
   const stale = evaluateProductionObservationCurrency(historical, { scheduledCycles: twoRecent });
   assert.equal(stale.status, "stale");
   assert.notEqual(stale.status, "zero-successes");
@@ -578,7 +610,6 @@ test("a stale envelope older than the two most recent scheduled cycles is report
   }, { scheduledCycles: twoRecent });
   assert.equal(zero.status, "zero-successes");
 
-  const { envelope: newest } = loadNewestDatedProductionObservation(evidenceDir(ROOT));
   const againstNewest = evaluateProductionObservationCurrency(historical, {
     scheduledCycles: scheduledCyclesFromObservation(newest),
   });

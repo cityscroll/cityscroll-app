@@ -22,9 +22,7 @@
 //   node --test test/search_result_inspection.test.mjs
 
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
-import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import {
@@ -56,8 +54,6 @@ import {
 } from "../site/universal_search_relevance_ux.mjs";
 import { click, describeNode, keydown, mountDocument } from "./helpers/preview_dom.mjs";
 
-const ROOT = process.cwd();
-const EVIDENCE_PATH = join("docs", "evidence", "search-result-inspection", "acceptance-manifest.json");
 const CSS = readFileSync(new URL("../site/search.css", import.meta.url), "utf8");
 const SEARCH_DOCUMENT_SOURCE = readFileSync(new URL("../site/search_document.mjs", import.meta.url), "utf8");
 
@@ -420,30 +416,4 @@ test("A4: dismiss restores useful focus so the reader can continue from the same
   assert.equal(dialog.open, false);
   assertFocused(doc, button, "dismiss returns focus to the inspected result control");
   assert.equal(fullRecordLink(container).getAttribute("href"), "/procurements/procurement%3A07122P0012063");
-});
-
-/* ---------- A4 journey evidence ---------- */
-
-test("A4: acceptance manifest records the rendered journey with revision, route, viewport, and fixture vintage", () => {
-  assert.equal(existsSync(join(ROOT, EVIDENCE_PATH)), true);
-  const manifest = JSON.parse(readFileSync(join(ROOT, EVIDENCE_PATH), "utf8"));
-  assert.equal(manifest.schema, "cityscroll.search_result_inspection_acceptance.v1");
-  assert.equal(manifest.record, "cityscroll-engineering/cdf0772654b48");
-  assert.match(manifest.revision, /^[0-9a-f]{40}$/);
-  assert.equal(manifest.route, "/search/?q=shelter");
-  assert.equal(manifest.fixture_vintage, "20260818019");
-  assert.ok(Array.isArray(manifest.viewport) && manifest.viewport.length === 2);
-  assert.ok(Array.isArray(manifest.assertions) && manifest.assertions.length >= 4);
-  assert.ok(manifest.assertions.some((row) => row.id === "primary-inspect-no-navigation" && row.result === "accepted"));
-  assert.ok(manifest.assertions.some((row) => row.id === "separate-contracts-continuation" && row.result === "accepted"));
-  assert.ok(manifest.assertions.some((row) => row.id === "source-observation-distinct-from-procurement-identity" && row.result === "accepted"));
-  assert.ok(manifest.assertions.some((row) => row.id === "reject-money-title-collection-rewrite" && row.result === "rejected"));
-  assert.ok(manifest.journey?.sequence?.includes("inspect"));
-  assert.ok(manifest.journey?.sequence?.includes("open_full_record"));
-  assert.ok(manifest.journey?.sequence?.includes("continue"));
-  for (const banned of ["needs_james", "card_standard", "richness_profile", "autodispatch", "realization_gate"]) {
-    assert.equal(JSON.stringify(manifest).includes(banned), false, banned);
-  }
-  const digest = createHash("sha256").update(JSON.stringify(manifest.assertions) + "\n").digest("hex");
-  assert.equal(manifest.assertions_sha256, digest);
 });

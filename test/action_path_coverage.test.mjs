@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import {
@@ -17,11 +16,10 @@ import {
   assembleActionPathCoverageReceipt,
   assertActionPathCoverageReceipt,
   collectActionPathCoverageRows,
-  COVERAGE_JSON,
 } from "../tools/lib/action_path_coverage.mjs";
 import { buildActionPathCoverageFromRepo } from "../tools/build_action_path_coverage.mjs";
 
-const committed = JSON.parse(readFileSync(new URL(`../${COVERAGE_JSON}`, import.meta.url), "utf8"));
+const measured = buildActionPathCoverageFromRepo();
 
 function classOf(receipt, id) {
   return receipt.rows.find((row) => row.id === id)?.classification;
@@ -78,47 +76,47 @@ test("diagnostic classes distinguish absence, unknown, replay, grounded, and sta
   }), "stale_opportunity");
 });
 
-test("committed coverage receipt matches a fresh measurement of retained fixtures", () => {
+test("fresh coverage measurement of retained fixtures is deterministic and passes contract", () => {
   const rebuilt = buildActionPathCoverageFromRepo();
-  assert.deepEqual(rebuilt, committed);
+  assert.deepEqual(rebuilt, measured);
   assertActionPathCoverageReceipt(rebuilt);
 });
 
 test("metrics use measured denominators and keep DOT on one rulemaking", () => {
-  assert.equal(committed.schema, ACTION_PATH_COVERAGE_SCHEMA);
-  assert.equal(committed.reward_button_density, false);
-  assert.equal(committed.unknown_as_zero, false);
-  assert.equal(committed.metrics.actions_sampled.basis, "measured");
-  assert.equal(committed.metrics.continuations_proposed.basis, "measured");
-  assert.equal(committed.metrics.entities_sampled.basis, "measured");
-  assert.equal(committed.metrics.application_ctas.basis, "measured");
-  assert.equal(committed.metrics.cross_board_inference_violations.value, 0);
-  assert.equal(committed.metrics.cross_board_inference_violations.basis, "measured");
-  assert.equal(committed.dot_bicycle_racks.same_rulemaking, true);
-  assert.equal(committed.dot_bicycle_racks.rulemaking_subject, "rulemaking:dot:bicycle-owned-racks");
-  assert.equal(committed.metrics.grounded_target_rate.basis, "derived");
-  assert.ok(committed.metrics.actions_sampled.value >= 1);
-  assert.ok(committed.metrics.application_ctas.value >= 1);
-  assert.ok(committed.metrics.current_application_ctas_with_current_source.value >= 1);
+  assert.equal(measured.schema, ACTION_PATH_COVERAGE_SCHEMA);
+  assert.equal(measured.reward_button_density, false);
+  assert.equal(measured.unknown_as_zero, false);
+  assert.equal(measured.metrics.actions_sampled.basis, "measured");
+  assert.equal(measured.metrics.continuations_proposed.basis, "measured");
+  assert.equal(measured.metrics.entities_sampled.basis, "measured");
+  assert.equal(measured.metrics.application_ctas.basis, "measured");
+  assert.equal(measured.metrics.cross_board_inference_violations.value, 0);
+  assert.equal(measured.metrics.cross_board_inference_violations.basis, "measured");
+  assert.equal(measured.dot_bicycle_racks.same_rulemaking, true);
+  assert.equal(measured.dot_bicycle_racks.rulemaking_subject, "rulemaking:dot:bicycle-owned-racks");
+  assert.equal(measured.metrics.grounded_target_rate.basis, "derived");
+  assert.ok(measured.metrics.actions_sampled.value >= 1);
+  assert.ok(measured.metrics.application_ctas.value >= 1);
+  assert.ok(measured.metrics.current_application_ctas_with_current_source.value >= 1);
 });
 
 test("Council, DOT, Community Board, no-action, and stale cases keep their classes", () => {
-  assert.equal(classOf(committed, "council-action-only"), "action_only");
-  assert.equal(classOf(committed, "council-single-continuation"), "continuation_not_replayable");
-  assert.equal(classOf(committed, "council-multiple-candidates"), "continuation_unknown");
-  assert.equal(classOf(committed, "council-unsupported-lossy"), "continuation_not_replayable");
-  assert.equal(classOf(committed, "council-unavailable-action"), "no_action");
-  assert.equal(classOf(committed, "dot-t1-before-hearing"), "grounded_path");
-  assert.equal(classOf(committed, "dot-t2-after-adoption"), "grounded_path");
-  assert.equal(classOf(committed, "dot-t3-after-effective"), "grounded_path");
-  assert.equal(classOf(committed, "dot-t1-after-comment-close"), "stale_opportunity");
-  assert.equal(classOf(committed, "cb-bronx-no-apply"), "no_action");
-  assert.equal(classOf(committed, "cb-stale-application"), "stale_opportunity");
-  assert.equal(classOf(committed, "cb-current-application"), "action_only");
-  assert.equal(classOf(committed, "no-action-archive"), "no_action");
-  assert.equal(classOf(committed, "target-unknown-comment"), "target_unknown");
+  assert.equal(classOf(measured, "council-action-only"), "action_only");
+  assert.equal(classOf(measured, "council-single-continuation"), "continuation_not_replayable");
+  assert.equal(classOf(measured, "council-multiple-candidates"), "continuation_unknown");
+  assert.equal(classOf(measured, "council-unsupported-lossy"), "continuation_not_replayable");
+  assert.equal(classOf(measured, "council-unavailable-action"), "no_action");
+  assert.equal(classOf(measured, "dot-t1-before-hearing"), "grounded_path");
+  assert.equal(classOf(measured, "dot-t2-after-adoption"), "grounded_path");
+  assert.equal(classOf(measured, "dot-t3-after-effective"), "grounded_path");
+  assert.equal(classOf(measured, "dot-t1-after-comment-close"), "stale_opportunity");
+  assert.equal(classOf(measured, "cb-bronx-no-apply"), "no_action");
+  assert.equal(classOf(measured, "cb-stale-application"), "stale_opportunity");
+  assert.equal(classOf(measured, "cb-current-application"), "action_only");
+  assert.equal(classOf(measured, "no-action-archive"), "no_action");
+  assert.equal(classOf(measured, "target-unknown-comment"), "target_unknown");
   for (const name of ACTION_PATH_COVERAGE_CLASSIFICATIONS) {
-    assert.ok(committed.classifications[name].length >= 1, name);
+    assert.ok(measured.classifications[name].length >= 1, name);
   }
 });
 

@@ -6,7 +6,7 @@
  */
 
 import assert from "node:assert/strict";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
@@ -52,7 +52,6 @@ import { buildSharedProcurementReadModel } from "../site/shared_procurement_read
 import { withPinnedClock, testClockISOString } from "./helpers/test_clock.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const EVIDENCE_DIR = join(ROOT, "docs/evidence/minimum-lead-time");
 const read = (path) => JSON.parse(readFileSync(join(ROOT, path), "utf8"));
 
 const MTA_FIXTURES = read("warehouse/fixtures/authority-native-procurement/mta-opportunities.v1.json");
@@ -118,11 +117,8 @@ function governorsIslandNoticeRow() {
   };
 }
 
-function writeEvidence(name, payload) {
-  mkdirSync(EVIDENCE_DIR, { recursive: true });
-  const path = join(EVIDENCE_DIR, name);
-  writeFileSync(path, `${JSON.stringify(payload, null, 2)}\n`);
-  return path;
+function writeEvidence(_name, payload) {
+  return JSON.parse(`${JSON.stringify(payload, null, 2)}\n`);
 }
 
 function discoveryFilter(extra = {}) {

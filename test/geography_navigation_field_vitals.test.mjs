@@ -1,7 +1,4 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { join, dirname } from "node:path";
-import { fileURLToPath } from "node:url";
 import test from "node:test";
 
 import {
@@ -10,12 +7,6 @@ import {
   queriedWindowDays,
   recomputeObservationEarliestFloorDates,
 } from "../tools/lib/geography_navigation_field_vitals.mjs";
-
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const OBSERVATION_PATH = join(
-  ROOT,
-  "docs/evidence/geography-navigation-release/field-vitals-observation.json",
-);
 
 const NEAR_YOU_LCP_DESKTOP = {
   sampledCount: 2,
@@ -26,6 +17,144 @@ const NEAR_YOU_LCP_DESKTOP = {
   firstObservationAt: "2026-09-25T18:40:19.000Z",
   latestObservationAt: "2026-09-25T23:50:43.000Z",
 };
+
+const WINDOW_RETENTION = {
+  query_start: "2026-09-23T18:41:06.000Z",
+  query_end: "2026-09-30T18:41:06.000Z",
+};
+
+function syntheticObservationFixture() {
+  return {
+    sample_floor: 30,
+    queried_at: "2026-09-30T18:41:06.194Z",
+    observations: [
+      {
+        surface_id: "home",
+        metric_id: "lcp_ms",
+        device_class: "desktop",
+        status: "available",
+        sampled_count: 45,
+        quantile_value: 1420,
+        retention: WINDOW_RETENTION,
+        first_observation_at: "2026-09-24T01:00:00.000Z",
+        latest_observation_at: "2026-09-30T17:00:00.000Z",
+      },
+      {
+        surface_id: "home",
+        metric_id: "cls_score",
+        device_class: "desktop",
+        status: "available",
+        sampled_count: 45,
+        quantile_value: 0.02,
+        retention: WINDOW_RETENTION,
+        first_observation_at: "2026-09-24T01:00:00.000Z",
+        latest_observation_at: "2026-09-30T17:00:00.000Z",
+      },
+      {
+        surface_id: "home",
+        metric_id: "lcp_ms",
+        device_class: "mobile",
+        status: "insufficient_sample",
+        sampled_count: 11,
+        quantile_value: null,
+        retention: WINDOW_RETENTION,
+        first_observation_at: "2026-09-24T02:00:00.000Z",
+        latest_observation_at: "2026-09-30T12:00:00.000Z",
+      },
+      {
+        surface_id: "home",
+        metric_id: "inp_ms",
+        device_class: "desktop",
+        status: "insufficient_sample",
+        sampled_count: 11,
+        quantile_value: null,
+        retention: WINDOW_RETENTION,
+        first_observation_at: "2026-09-24T02:00:00.000Z",
+        latest_observation_at: "2026-09-30T12:00:00.000Z",
+      },
+      {
+        surface_id: "home",
+        metric_id: "inp_ms",
+        device_class: "mobile",
+        status: "insufficient_sample",
+        sampled_count: 3,
+        quantile_value: null,
+        retention: WINDOW_RETENTION,
+        first_observation_at: "2026-09-24T02:00:00.000Z",
+        latest_observation_at: "2026-09-29T12:00:00.000Z",
+      },
+      {
+        surface_id: "home",
+        metric_id: "cls_score",
+        device_class: "mobile",
+        status: "insufficient_sample",
+        sampled_count: 9,
+        quantile_value: null,
+        retention: WINDOW_RETENTION,
+        first_observation_at: "2026-09-24T02:00:00.000Z",
+        latest_observation_at: "2026-09-29T12:00:00.000Z",
+      },
+      {
+        surface_id: "near-you",
+        metric_id: "lcp_ms",
+        device_class: "desktop",
+        status: "insufficient_sample",
+        sampled_count: 2,
+        quantile_value: null,
+        retention: WINDOW_RETENTION,
+        first_observation_at: "2026-09-25T18:40:19.000Z",
+        latest_observation_at: "2026-09-25T23:50:43.000Z",
+      },
+      {
+        surface_id: "near-you",
+        metric_id: "cls_score",
+        device_class: "desktop",
+        status: "insufficient_sample",
+        sampled_count: 2,
+        quantile_value: null,
+        retention: WINDOW_RETENTION,
+        first_observation_at: "2026-09-25T18:40:19.000Z",
+        latest_observation_at: "2026-09-25T23:50:43.000Z",
+      },
+      {
+        surface_id: "near-you",
+        metric_id: "lcp_ms",
+        device_class: "mobile",
+        status: "no_data",
+        sampled_count: 0,
+        quantile_value: null,
+        retention: WINDOW_RETENTION,
+      },
+      {
+        surface_id: "near-you",
+        metric_id: "inp_ms",
+        device_class: "desktop",
+        status: "no_data",
+        sampled_count: 0,
+        quantile_value: null,
+        retention: WINDOW_RETENTION,
+      },
+      {
+        surface_id: "near-you",
+        metric_id: "inp_ms",
+        device_class: "mobile",
+        status: "no_data",
+        sampled_count: 0,
+        quantile_value: null,
+        retention: WINDOW_RETENTION,
+      },
+      {
+        surface_id: "near-you",
+        metric_id: "cls_score",
+        device_class: "mobile",
+        status: "no_data",
+        sampled_count: 0,
+        quantile_value: null,
+        retention: WINDOW_RETENTION,
+      },
+    ],
+  };
+}
 
 function cell(observation, surfaceId, metricId, deviceClass) {
   return observation.observations.find(
@@ -144,8 +273,8 @@ test("zero-sample cell records no_positive_sample_rate with null date", () => {
   assert.equal(projection.basis, "no_positive_sample_rate");
 });
 
-test("acceptance 1: retained near-you desktop LCP/CLS null with insufficient_rate_to_project", () => {
-  const observation = JSON.parse(readFileSync(OBSERVATION_PATH, "utf8"));
+test("acceptance 1: recomputed near-you desktop LCP/CLS null with insufficient_rate_to_project", () => {
+  const observation = recomputeObservationEarliestFloorDates(syntheticObservationFixture());
   for (const metricId of ["lcp_ms", "cls_score"]) {
     const row = cell(observation, "near-you", metricId, "desktop");
     assert.equal(row.sampled_count, 2);
@@ -156,8 +285,8 @@ test("acceptance 1: retained near-you desktop LCP/CLS null with insufficient_rat
   }
 });
 
-test("acceptance 2: in-horizon home cells keep their window-basis dates", () => {
-  const observation = JSON.parse(readFileSync(OBSERVATION_PATH, "utf8"));
+test("acceptance 2: in-horizon home cells produce window-basis dates", () => {
+  const observation = recomputeObservationEarliestFloorDates(syntheticObservationFixture());
   assert.equal(cell(observation, "home", "lcp_ms", "mobile").earliest_floor_date.earliest_date, "2026-10-12");
   assert.equal(cell(observation, "home", "inp_ms", "desktop").earliest_floor_date.earliest_date, "2026-10-12");
   assert.equal(cell(observation, "home", "inp_ms", "mobile").earliest_floor_date.earliest_date, "2026-12-02");
@@ -165,7 +294,7 @@ test("acceptance 2: in-horizon home cells keep their window-basis dates", () => 
 });
 
 test("acceptance 3: floor-met cells keep percentiles; zero-sample cells stay no_positive_sample_rate", () => {
-  const observation = JSON.parse(readFileSync(OBSERVATION_PATH, "utf8"));
+  const observation = recomputeObservationEarliestFloorDates(syntheticObservationFixture());
   const homeLcp = cell(observation, "home", "lcp_ms", "desktop");
   assert.equal(homeLcp.status, "available");
   assert.equal(typeof homeLcp.quantile_value, "number");
@@ -207,8 +336,8 @@ test("acceptance 4: raising rate into horizon creates a date; lowering removes i
   assert.equal(outside.basis, "insufficient_rate_to_project");
 });
 
-test("acceptance 5+6: recomputing every retained cell with module constant matches the file", () => {
-  const observation = JSON.parse(readFileSync(OBSERVATION_PATH, "utf8"));
+test("acceptance 5+6: recomputing every cell with module constant is idempotent and matches default", () => {
+  const observation = recomputeObservationEarliestFloorDates(syntheticObservationFixture());
   const recomputed = recomputeObservationEarliestFloorDates(observation, {
     retentionHorizonDays: FIELD_VITALS_DATASET_RETENTION_DAYS,
   });
@@ -216,13 +345,13 @@ test("acceptance 5+6: recomputing every retained cell with module constant match
   const defaultRecompute = recomputeObservationEarliestFloorDates(observation);
 
   for (let i = 0; i < observation.observations.length; i += 1) {
-    const retained = observation.observations[i].earliest_floor_date;
+    const initial = observation.observations[i].earliest_floor_date;
     const again = recomputed.observations[i].earliest_floor_date;
     const viaDefault = defaultRecompute.observations[i].earliest_floor_date;
-    assert.deepEqual(again, retained, `row ${i} explicit constant`);
-    assert.deepEqual(viaDefault, retained, `row ${i} default recompute`);
-    if (retained && retained.retention_horizon_days != null) {
-      assert.equal(retained.retention_horizon_days, FIELD_VITALS_DATASET_RETENTION_DAYS);
+    assert.deepEqual(again, initial, `row ${i} explicit constant`);
+    assert.deepEqual(viaDefault, initial, `row ${i} default recompute`);
+    if (initial && initial.retention_horizon_days != null) {
+      assert.equal(initial.retention_horizon_days, FIELD_VITALS_DATASET_RETENTION_DAYS);
     }
   }
 });

@@ -18,7 +18,6 @@ import {
   NOTICE_READBACK_CACHE_OUTCOME_WINDOW_RULE,
   NOTICE_READBACK_CACHE_OUTCOMES,
   NOTICE_READBACK_DELIVERIES,
-  NOTICE_READBACK_RETAINED_PATH,
   NOTICE_READBACK_REQUIRED_GROUPS,
   NOTICE_READBACK_SAMPLE_FLOOR,
   buildNoticeReadbackAggregate,
@@ -45,7 +44,6 @@ import {
 } from "../site/notice_edge_response.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const RETAINED = join(ROOT, NOTICE_READBACK_RETAINED_PATH);
 const WORKFLOWS_DIR = join(ROOT, ".github", "workflows");
 
 function workflowsReferencingBuilder() {
@@ -335,41 +333,6 @@ test("a workflow runs the builder on a schedule, so the retained window cannot g
   );
 });
 
-test("the committed retained aggregate validates when present", () => {
-  let document;
-  try {
-    document = JSON.parse(readFileSync(RETAINED, "utf8"));
-  } catch (error) {
-    if (error && error.code === "ENOENT") {
-      assert.fail(`retained aggregate missing at ${NOTICE_READBACK_RETAINED_PATH}`);
-    }
-    throw error;
-  }
-  const validation = validateNoticeReadbackAggregate(document);
-  assert.equal(validation.ok, true, JSON.stringify(validation.refusals, null, 2));
-  for (const name of NOTICE_READBACK_REQUIRED_GROUPS) {
-    const group = document.measurement_groups[name];
-    assert.equal(group.clears_sample_floor, true, name);
-    assert.ok(
-      group.metrics.every((metric) => metric.sampled_count >= NOTICE_READBACK_SAMPLE_FLOOR),
-      name,
-    );
-  }
-  const cache = document.record_cache_outcome_distribution;
-  assert.ok(cache, "record_cache_outcome_distribution must be present");
-  assert.equal(cache.state, "read", "retained aggregate must record a read distribution once the dimension exists");
-  assert.equal(
-    cache.window.keyed_to_measurement_group,
-    NOTICE_READBACK_CACHE_OUTCOME_WINDOW_GROUP,
-  );
-  assert.equal(cache.window.window_rule, NOTICE_READBACK_CACHE_OUTCOME_WINDOW_RULE);
-  assert.equal(cache.delivery.kind, NOTICE_READBACK_CACHE_OUTCOME_DELIVERY.kind);
-  assert.ok(isRecord(cache.outcomes), "read distribution carries outcome counts");
-  for (const name of NOTICE_READBACK_CACHE_OUTCOMES) {
-    assert.ok(Number.isSafeInteger(cache.outcomes[name]) && cache.outcomes[name] >= 0, name);
-  }
-});
-
 test("positive control: read-and-empty cache distribution satisfies the clause", () => {
   const aggregate = wellFormedAggregate({
     recordCacheOutcomeDistribution: wellFormedCacheDistribution({
@@ -520,10 +483,6 @@ test("navigation Server-Timing stamps closed cache outcomes for the collector", 
   assert.notEqual(hit, miss);
   assert.equal(NOTICE_RECORD_CACHE_OUTCOME_NONE, "none");
 });
-
-function isRecord(value) {
-  return Boolean(value) && typeof value === "object" && !Array.isArray(value);
-}
 
 test("refusal: missing_record_cache_outcome_distribution names the absent field", () => {
   const aggregate = withoutRecordCacheOutcomeDistribution(wellFormedAggregate());

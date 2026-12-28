@@ -10,10 +10,6 @@
       "path": "tools/capture_connected_histories_geographic_discoverability_production_read.py"
     },
     {
-      "id": "connected-histories-geographic-discoverability-readback",
-      "path": "docs/evidence/connected-histories/geographic-discoverability-readback.json"
-    },
-    {
       "id": "connected-histories-geographic-discoverability-tests",
       "path": "test/connected_histories_geographic_discoverability_production_read.test.mjs"
     }

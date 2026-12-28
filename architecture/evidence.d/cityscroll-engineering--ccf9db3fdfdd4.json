@@ -28,10 +28,6 @@
     {
       "id": "citizen-entry-browser-case",
       "path": "test/functional/citizen_entry_case.py"
-    },
-    {
-      "id": "citizen-entry-capture-manifest",
-      "path": "docs/evidence/citizen-entry/capture-manifest.json"
     }
   ]
 }

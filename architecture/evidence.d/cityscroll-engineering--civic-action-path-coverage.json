@@ -6,14 +6,6 @@
   "updated_at": "2026-08-31T00:00:00.000Z",
   "projections": [
     {
-      "id": "action-path-coverage",
-      "path": "docs/evidence/civic-action-paths/action-path-coverage.json"
-    },
-    {
-      "id": "action-path-coverage-report",
-      "path": "docs/evidence/civic-action-paths/action-path-coverage.md"
-    },
-    {
       "id": "civic-action-paths-coverage-boundary",
       "path": "docs/civic-action-paths.md"
     }

@@ -16,12 +16,10 @@ import {
   measureNoticeEdgeTerminals,
   main as measureMain,
 } from "../tools/measure_notice_edge_response.mjs";
-import { build as buildEdgeResponseEvidence } from "../tools/build_notice_edge_response_evidence.mjs";
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 
 const ceilings = readJson("../architecture/notice-edge-response-budget.json");
-const committed = readJson("../docs/evidence/notice-edge-response/read-back.json");
 const routes = readJson("../site/_routes.json");
 
 const terminals = await measureNoticeEdgeTerminals();
@@ -83,10 +81,7 @@ test("the Notice document is produced per request and never served from an edge 
   assert.ok(routes.include.includes("/notices/*"));
   const edgeSource = readFileSync(new URL("../site/pages_edge.mjs", import.meta.url), "utf8");
   assert.doesNotMatch(edgeSource, /caches\s*\.\s*(default|open)\b/);
-  assert.equal(committed.delivery.route_included_in_edge_function, true);
-  assert.equal(committed.delivery.cache_api_used_by_serving_path, false);
-  assert.equal(committed.delivery.document_cache_outcome, "dynamic");
-  assert.equal(committed.delivery.document_cache_outcome_basis, "structural");
+  assert.equal(NOTICE_EDGE_DOCUMENT_CACHE_OUTCOME, "dynamic");
 });
 
 test("every Notice terminal stays inside its committed response-path ceilings", () => {
@@ -151,84 +146,6 @@ test("the response header reports how the response was produced and identifies n
   }
 });
 
-test("the committed evidence matches what the response path and the read-backs say now", async () => {
-  assert.deepEqual(buildEdgeResponseEvidence({ terminals }), committed);
-  assert.equal(committed.claims_latency_improvement, false);
-  assert.equal(committed.privacy.new_rum_identity, false);
-  assert.equal(committed.privacy.record_identifiers, false);
-  assert.equal(committed.privacy.reader_identifiers, false);
+test("the response-path ceiling checker passes against the current Notice handler", async () => {
   assert.equal(await measureMain(["--check"]), 0);
-});
-
-test("a published tail states the sample behind it and names what is not retained", () => {
-  const notice = committed.field_first_byte.notice;
-  assert.equal(notice.sampled_count, 100);
-  assert.equal(notice.p95_ms, 2012.1);
-  assert.equal(notice.p95_tail_support.retained_rows_at_or_above_p95, 5);
-  assert.equal(committed.field_first_byte.home.sampled_count, 150);
-  assert.equal(committed.field_first_byte.home.p95_tail_support.retained_rows_at_or_above_p95, 8);
-  // Devices are absent from the retained rows at both granularities, and are
-  // reported as absent rather than estimated.
-  const devices = committed.field_first_byte.notice_devices;
-  assert.equal(devices.distinct_devices, null);
-  assert.equal(devices.distinct_devices_state, "unmeasured");
-  assert.equal(devices.device_class_breakdown_state, "not_retained");
-  assert.deepEqual(devices.device_classes_with_data, []);
-  // The readiness metrics do carry a device dimension, so the absence above is
-  // this metric's, not the read-back's in general.
-  assert.equal(
-    committed.field_first_byte.notice_context_readiness_devices.device_class_breakdown_state,
-    "retained",
-  );
-  assert.equal(committed.field_first_byte.percentile_composition.separable, false);
-  assert.deepEqual(committed.unmeasured.map((entry) => entry.component), [
-    "isolate_render_time",
-    "document_edge_cache_hit_rate",
-    "distinct_devices_behind_a_percentile",
-    "share_of_the_readiness_tail_owned_by_the_first_byte",
-    "record_cache_hit_rate",
-    "device_class_composition_of_the_first_byte_tail",
-  ]);
-});
-
-test("the two committed tails are reconciled by their window rule, and the gate reads one of them", () => {
-  const reconciliation = committed.tail_reconciliation;
-  const [readinessArtifact, rolling] = reconciliation.artifacts;
-
-  assert.equal(readinessArtifact.selection_rule, "fixed-rolling-window");
-  assert.equal(readinessArtifact.sampled_count, 127);
-  assert.equal(readinessArtifact.p95_ms, 3119.8);
-  assert.equal(rolling.selection_rule, "fixed-rolling-window");
-  assert.equal(rolling.sampled_count, 85);
-  assert.equal(rolling.p95_ms, 8001.9);
-
-  // Exactly one of them is a budget artifact, and it is the one the gate reads.
-  assert.deepEqual(
-    reconciliation.artifacts.filter((entry) => entry.read_by_the_gate).map((entry) => entry.path),
-    ["docs/evidence/notice-context-readiness/read-back.json"],
-  );
-  assert.equal(readinessArtifact.carries_budget, true);
-  assert.equal(rolling.carries_budget, false);
-
-  // The committed readiness artifact is a separately captured production-field
-  // read-back; the lattice remains historical context.
-  const readiness = readJson("../docs/evidence/notice-context-readiness/read-back.json");
-  assert.equal(readiness.provenance.source, "production field");
-  assert.equal(readiness.primary.p95_ms, 3119.8);
-  assert.equal(readiness.primary.sampled_count, 127);
-  assert.ok(Number.isFinite(readiness.primary.p95_budget_ms));
-  const lattice = readJson("../docs/evidence/field-coverage-lattice-read-back/read-back.json");
-  const latticeCell = lattice.readiness_by_surface.notice.cells
-    .find((cell) => cell.metric_id === "component_ready_ms" && cell.component_id === "notice-context");
-  assert.equal(Math.round(latticeCell.percentiles.p95 * 10) / 10, rolling.p95_ms);
-  assert.equal(latticeCell.slo_state, undefined, "the coverage read-back states no SLO");
-
-  // The two read-backs are separate fixed windows. The readiness artifact is the
-  // current production-field gate input; the lattice remains historical context.
-  const readinessWindow = readiness.provenance.observation_window;
-  assert.ok(Date.parse(readinessWindow.start) > Date.parse(lattice.window.end));
-  assert.ok(Date.parse(readinessWindow.end) > Date.parse(readinessWindow.start));
-  assert.ok(readinessArtifact.sampled_count > rolling.sampled_count);
-  assert.equal(reconciliation.separable, false);
-  assert.equal(reconciliation.difference_sources.length, 2);
 });

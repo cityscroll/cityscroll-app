@@ -22,10 +22,6 @@
       "path": "architecture/notice-edge-response-budget.json"
     },
     {
-      "id": "notice-edge-response-evidence",
-      "path": "docs/evidence/notice-edge-response/read-back.json"
-    },
-    {
       "id": "notice-edge-response-tests",
       "path": "test/notice_edge_response.test.mjs"
     }

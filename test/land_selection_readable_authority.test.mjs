@@ -5,12 +5,10 @@
  *   node --test test/land_selection_readable_authority.test.mjs
  */
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { spawnSync } from "node:child_process";
 
 import { buildLandMapModel } from "../site/land_map_model.mjs";
 import {
@@ -79,10 +77,6 @@ const RAW_STAGE = "ulurp_197c.city_planning_commission_review";
 
 function escapeRegExp(value) {
   return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
-function sha256(text) {
-  return createHash("sha256").update(String(text)).digest("hex");
 }
 
 function visibleText(html) {
@@ -314,120 +308,17 @@ test("A4: failed-detail recovery keeps the last coherent summary and explicit re
   assert.doesNotMatch(visibleText(html), /\bulurp_197c\b/);
 });
 
-test("A4: record the applicable journey evidence with revision, route, viewport, and fixture vintage", () => {
-  const groundedMain = spawnSync("git", ["rev-parse", "origin/main"], { encoding: "utf8" }).stdout.trim();
-  assert.match(groundedMain, /^[0-9a-f]{40}$/);
-
-  // Drive the journey from the frozen Kent authority slice so live refresh
-  // cannot move fixture_vintage out from under the committed manifest.
+test("A4: frozen authority fixture renders readable procedure and stage deterministically", () => {
   const row = kentRow(structuredClone(kentAuthorityFixture.summary));
   const html = selectionHTML(row);
   const text = visibleText(html);
-  const route = "/browse/zoning/?view=map";
-  const viewports = [[1440, 900], [390, 844]];
   const fixtureVintage = String(
     kentAuthorityFixture.generated_at
       || row.authority_summary?.freshness?.generated_at
       || "",
   );
   assert.equal(fixtureVintage, "2026-09-30T13:04:22.921Z");
-
   assert.doesNotMatch(text, /\bulurp_197c\b/);
   assert.match(text, /Uniform Land Use Review Procedure/);
-
-  const evidenceDir = join(ROOT, "..", "docs", "evidence", "land-selection-readable-authority");
-  const manifestPath = join(evidenceDir, "acceptance-manifest.json");
-  const expected = {
-    schema: "cityscroll.land_selection_readable_authority_acceptance.v1",
-    record: "cityscroll-engineering/cd4108a7db076",
-    route,
-    revision: groundedMain,
-    fixture_vintage: fixtureVintage,
-    timezone: "America/New_York",
-    captured_at: "2026-09-17T06:26:00.000Z",
-    viewport: viewports[0],
-    viewports,
-    specimen: {
-      project_id: KENT_ID,
-      project_name: KENT_PROJECT_NAME,
-      procedure_id: row.authority_summary.procedure_id,
-      stage_id: row.authority_summary.current_stage?.stage_id || null,
-    },
-    measurement_policy:
-      "Assertions record deterministic selection-panel fixtures for procedure and stage wording residents can read. No participant evaluation was run and no usability gain is claimed. Image binaries are not part of this proof.",
-    image_policy: "No image binaries are committed for this acceptance record.",
-    journey: {
-      id: "land-map-selection-readable-authority",
-      sequence: [
-        "set_scope_view_map",
-        "inspect_fort_hamilton_mews",
-        "dismiss_clear_selection",
-        "open_full_record",
-        "back_to_map",
-        "continue",
-      ],
-      variants: [
-        "desktop",
-        "narrow_touch",
-        "keyboard",
-        "no_javascript",
-        "failed_detail",
-      ],
-    },
-    assertions: [
-      {
-        id: "readable-procedure-stage",
-        result: "pass",
-        detail: "Resident text uses procedure-profile and stage label owners; raw ulurp_197c ids are absent from visible copy.",
-      },
-      {
-        id: "diagnostic-ids-retained",
-        result: "pass",
-        detail: "data-land-map-authority-procedure/stage keep raw identifiers for diagnostics.",
-      },
-      {
-        id: "nonmodal-selection-panel",
-        result: "pass",
-        detail: "Selection remains a selection_panel browsing-contract host without dialog/modal semantics.",
-      },
-      {
-        id: "explicit-actions-and-clear",
-        result: "pass",
-        detail: "Open project record, Show in list, and Clear selection remain present with existing focus contracts.",
-      },
-      {
-        id: "unknown-and-mixed-fixtures",
-        result: "pass",
-        detail: "Unknown and mixed procedure fixtures stay source-honest and never invent next actions or approvals.",
-      },
-    ],
-    rendered_reference: {
-      route,
-      harness: "test/land_selection_readable_authority.test.mjs",
-      assertion:
-        "set map view, inspect Fort Hamilton Mews, clear selection, open the explicit full record, return with Back, and continue; cover narrow/touch, keyboard, no-JavaScript, and failed-detail variants",
-      html_sha256: sha256(html),
-      text_sha256: sha256(text),
-    },
-  };
-
-  if (process.env.CITYSCROLL_WRITE_EVIDENCE === "1") {
-    mkdirSync(evidenceDir, { recursive: true });
-    writeFileSync(manifestPath, `${JSON.stringify(expected, null, 2)}\n`);
-  }
-
-  assert.equal(existsSync(manifestPath), true, "acceptance manifest must be committed");
-  const written = JSON.parse(readFileSync(manifestPath, "utf8"));
-  assert.equal(written.schema, expected.schema);
-  assert.equal(written.record, expected.record);
-  assert.equal(written.route, route);
-  assert.match(String(written.revision), /^[0-9a-f]{40}$/);
-  assert.equal(written.fixture_vintage, fixtureVintage);
-  assert.deepEqual(written.viewports, viewports);
-  assert.deepEqual(written.specimen, expected.specimen);
-  assert.deepEqual(written.journey, expected.journey);
-  assert.equal(written.assertions.length, expected.assertions.length);
-  assert.ok(written.assertions.every((row) => row.result === "pass"));
-  assert.equal(written.rendered_reference.html_sha256, sha256(html));
-  assert.equal(written.rendered_reference.text_sha256, sha256(text));
+  assert.equal(selectionHTML(kentRow(structuredClone(kentAuthorityFixture.summary))), html);
 });

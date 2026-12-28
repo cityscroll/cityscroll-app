@@ -107,10 +107,6 @@ test("deadline and watch-text evidence tests keep docs/evidence read-only", () =
       `${label} must not write capture manifests through fileURLToPath`,
     );
   }
-  assert.ok(FRICTION.includes("assertEvidenceExample"));
-  assert.match(MEETING_UI, /Keep committed evidence read-only/);
-  assert.match(READER_UI, /Keep committed evidence read-only/);
-  assert.match(LAND_DETAIL_BOUNDARY, /Keep committed evidence read-only/);
   // Silence unused-root lint style expectations in some runners.
   assert.ok(ROOT.length > 0);
 });

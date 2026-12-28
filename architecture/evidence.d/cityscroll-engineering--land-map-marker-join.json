@@ -6,10 +6,6 @@
   "updated_at": "2026-09-01T00:00:00.000Z",
   "projections": [
     {
-      "id": "land-map-marker-join-receipt",
-      "path": "docs/evidence/land-map-marker-join.json"
-    },
-    {
       "id": "land-map-marker-join-capture",
       "path": "tools/capture_land_map_marker_join.py"
     },

@@ -24,10 +24,6 @@
     {
       "id": "watch-text-query-meeting-receipt",
       "path": "test/fixtures/watch_text_query/meeting_acceptance.md"
-    },
-    {
-      "id": "watch-text-query-meeting-capture",
-      "path": "docs/evidence/watch-text-query-meeting-controls/capture-manifest.json"
     }
   ]
 }

@@ -6,7 +6,6 @@ import {
   CAPA_ADDENDUM_FIXTURE_IDS,
   evaluateCapaAddendumFixtures,
 } from "../tools/capa_addendum_eval.mjs";
-import coverageReceipt from "../docs/evidence/rules-petition-handoff/coverage.json" with { type: "json" };
 
 const manifest = JSON.parse(readFileSync(new URL("./fixtures/capa_addendum/shared_fixtures.v1.json", import.meta.url), "utf8"));
 
@@ -32,10 +31,29 @@ test("the shared matrix proves handoff, source, and absence behavior without aut
   assert.equal(byId.source_stated_citations.petition_action_target, "action_only_guidance");
   assert.equal(byId.agency_no_active_proposal.petition_action_target, "exact_petition_target");
   assert.equal(byId.agency_no_active_proposal.petition_procedure_basis, "institution_procedure");
-  assert.deepEqual(result.coverage.action_targets, coverageReceipt.action_targets);
-  assert.deepEqual(result.coverage.response_expectation, coverageReceipt.response_expectation);
-  assert.deepEqual(result.coverage.contacts, coverageReceipt.contacts);
-  assert.deepEqual(result.coverage.petition_contract, coverageReceipt.petition_contract);
+  assert.deepEqual(result.coverage.action_targets, {
+    exact_petition_target: 1,
+    action_only_guidance: 2,
+    target_unknown: 0,
+    no_supported_workflow: 4,
+  });
+  assert.deepEqual(result.coverage.response_expectation, {
+    source_backed: 7,
+    unknown: 0,
+  });
+  assert.deepEqual(result.coverage.contacts, {
+    resolved: 0,
+    unresolved: 0,
+    lookup_fallback: 7,
+  });
+  assert.deepEqual(result.coverage.petition_contract, {
+    agency_entry_points: 1,
+    effective_rule_entry_points: 2,
+    official_form: 7,
+    official_guidance: 7,
+    explicit_contacts: 0,
+    two_outcome_explanations: 7,
+  });
   assert.equal(result.coverage.workflow_by_procedure_mode.rulemaking_petition.missing_workflow_is_not_unavailable, true);
   assert.deepEqual(result.coverage.workflow_by_procedure_mode.rulemaking_petition.form_vintages, ["2025-06"]);
   assert.deepEqual(result.coverage.workflow_by_procedure_mode.rulemaking_petition.guidance_vintages, ["2026-02"]);
