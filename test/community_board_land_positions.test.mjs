@@ -801,7 +801,7 @@ test("board land capture renderer binds the frozen LOOKUP fixture, not ambient l
 
 test("the capture manifest is the proof, and no image binary is committed", () => {
   assert.equal(CAPTURE.schema, "cityscroll.board_land_position_capture.v1");
-  assert.match(CAPTURE.revision, /^[0-9a-f]{40}$/);
+  assert.match(CAPTURE.revision, /^[0-9a-f]{12}$/);
   // Capture vintage tracks the frozen LOOKUP fixture, never ambient live refresh.
   assert.equal(CAPTURE.data_vintage.community_board_land_positions, LOOKUP.source.observed_on);
   assert.equal(CAPTURE.data_vintage.community_board_land_positions, LOOKUP.generated_at);
@@ -909,9 +909,9 @@ test("the captured journey preserves scope, scroll and the list through inspect 
     assert.equal(observed.dialog_closed_by_escape, true, at);
     assert.equal(observed.focus_returned_to_control, true, at);
     // The full record is a real destination, and Back returns the board intact.
-    assert.equal(observed.dialog_open_href, `/browse/zoning/#land/${DEWITT_ELEVENTH}`, at);
-    assert.equal(observed.left_for_path, "/browse/zoning/", at);
-    assert.equal(observed.left_for_hash, `land/${DEWITT_ELEVENTH}`, at);
+    assert.equal(observed.dialog_open_href, `/projects/${DEWITT_ELEVENTH}/`, at);
+    assert.equal(observed.left_for_path, `/projects/${DEWITT_ELEVENTH}/`, at);
+    assert.equal(observed.left_for_hash, "", at);
     // Captures run against rendered fixtures so a live refresh cannot remove the
     // pinned board mid-journey. Back returns to that fixture path; the receipt's
     // `route` still names the logical board URL the fixture stands in for.

@@ -26,7 +26,7 @@
         "2026-01-15T00:00:00.000Z"
       ],
       "before": {
-        "sha": "7642b23f04851c94ab00568eab8e4279eb7273de",
+        "sha": "1600f056dd6d",
         "exit_code": 86,
         "worktree_clean": true,
         "oracle_pass": false,
@@ -50,7 +50,7 @@
         ]
       },
       "after": {
-        "sha": "88e4e26140c0542c9509ee90731a6c378d079ab5",
+        "sha": "2343204b2ed2",
         "exit_code": 0,
         "worktree_clean": true,
         "oracle_pass": true,
@@ -82,7 +82,7 @@
         "https://cityscroll.org/?utm_source=demo&boro=Queens"
       ],
       "before": {
-        "sha": "82d5de6cb912dcfe69bd4dd36e6c160631524df8",
+        "sha": "82d5de6cb912",
         "exit_code": 0,
         "worktree_clean": true,
         "oracle_pass": false,
@@ -145,7 +145,7 @@
         ]
       },
       "after": {
-        "sha": "194099ab872e45e9ffa8791dfd141870578aa4b0",
+        "sha": "194099ab872e",
         "exit_code": 0,
         "worktree_clean": true,
         "oracle_pass": true,
@@ -224,7 +224,7 @@
         "https://cityscroll.org/?utm_source=demo&boro=Queens"
       ],
       "before": {
-        "sha": "e8f492bec674df5398d6c9424cbe6deb916fb5f5",
+        "sha": "e8f492bec674",
         "exit_code": 0,
         "worktree_clean": true,
         "oracle_pass": false,
@@ -287,7 +287,7 @@
         ]
       },
       "after": {
-        "sha": "8646b0403b3d1e856129c20783959679731e34c7",
+        "sha": "8646b0403b3d",
         "exit_code": 0,
         "worktree_clean": true,
         "oracle_pass": true,

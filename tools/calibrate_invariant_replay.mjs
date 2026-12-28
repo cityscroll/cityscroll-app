@@ -47,8 +47,8 @@ export const CALIBRATION_CONTROLS = Object.freeze([
     summary: "Pull request 3579: a refresh preview must not fall through into acquisition or writes.",
     layer: "tools/first_class_refresh.mjs",
     kind: "refresh-preview",
-    before_sha: "7642b23f04851c94ab00568eab8e4279eb7273de",
-    after_sha: "88e4e26140c0542c9509ee90731a6c378d079ab5",
+    before_sha: "1600f056dd6d",
+    after_sha: "2343204b2ed2",
   },
   {
     control_id: "pr-3458-tracking-query-homepage",
@@ -57,8 +57,8 @@ export const CALIBRATION_CONTROLS = Object.freeze([
     layer: "worker/src/worker.mjs",
     kind: "homepage",
     entry: "worker",
-    before_sha: "82d5de6cb912dcfe69bd4dd36e6c160631524df8",
-    after_sha: "194099ab872e45e9ffa8791dfd141870578aa4b0",
+    before_sha: "82d5de6cb912",
+    after_sha: "194099ab872e",
   },
   {
     control_id: "pr-3461-pages-tracking-query",
@@ -67,8 +67,8 @@ export const CALIBRATION_CONTROLS = Object.freeze([
     layer: "site/_worker.js",
     kind: "homepage",
     entry: "pages",
-    before_sha: "e8f492bec674df5398d6c9424cbe6deb916fb5f5",
-    after_sha: "8646b0403b3d1e856129c20783959679731e34c7",
+    before_sha: "e8f492bec674",
+    after_sha: "8646b0403b3d",
   },
 ]);
 

@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.board_land_position_capture.v1",
-  "captured_at": "2026-12-27T15:56:40.873580+00:00",
-  "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+  "captured_at": "2026-12-28T03:41:54.925243+00:00",
+  "revision": "8f50516b0b21",
   "data_vintage": {
     "community_board_land_positions": "2026-09-09T06:46:42.537Z",
     "community_board_geography_lookup": "2026-11-02",
@@ -32,7 +32,7 @@
         "width": 390,
         "height": 844
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "8f50516b0b21",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -52,10 +52,10 @@
           "2026-02-04"
         ],
         "project_hrefs": [
-          "/browse/zoning/#land/2023M0213",
-          "/browse/zoning/#land/2023M0213",
-          "/browse/zoning/#land/2024M0244",
-          "/browse/zoning/#land/2024M0244"
+          "/projects/2023M0213/",
+          "/projects/2023M0213/",
+          "/projects/2024M0244/",
+          "/projects/2024M0244/"
         ],
         "distinct_project_hrefs": 2,
         "no_horizontal_overflow": true,
@@ -98,7 +98,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "8f50516b0b21",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -118,10 +118,10 @@
           "2026-02-04"
         ],
         "project_hrefs": [
-          "/browse/zoning/#land/2023M0213",
-          "/browse/zoning/#land/2023M0213",
-          "/browse/zoning/#land/2024M0244",
-          "/browse/zoning/#land/2024M0244"
+          "/projects/2023M0213/",
+          "/projects/2023M0213/",
+          "/projects/2024M0244/",
+          "/projects/2024M0244/"
         ],
         "distinct_project_hrefs": 2,
         "no_horizontal_overflow": true,
@@ -164,7 +164,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "8f50516b0b21",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -184,10 +184,10 @@
           "2026-02-04"
         ],
         "project_hrefs": [
-          "/browse/zoning/#land/2023M0213",
-          "/browse/zoning/#land/2023M0213",
-          "/browse/zoning/#land/2024M0244",
-          "/browse/zoning/#land/2024M0244"
+          "/projects/2023M0213/",
+          "/projects/2023M0213/",
+          "/projects/2024M0244/",
+          "/projects/2024M0244/"
         ],
         "distinct_project_hrefs": 2,
         "no_horizontal_overflow": true,
@@ -220,7 +220,7 @@
         "width": 390,
         "height": 844
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "8f50516b0b21",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -241,10 +241,10 @@
           "2026-05-12"
         ],
         "project_hrefs": [
-          "/browse/zoning/#land/2026R0127",
-          "/browse/zoning/#land/2026R0127",
-          "/browse/zoning/#land/2025R0137",
-          "/browse/zoning/#land/2025R0137"
+          "/projects/2026R0127/",
+          "/projects/2026R0127/",
+          "/projects/2025R0137/",
+          "/projects/2025R0137/"
         ],
         "distinct_project_hrefs": 2,
         "no_horizontal_overflow": true,
@@ -287,7 +287,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "8f50516b0b21",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -308,10 +308,10 @@
           "2026-05-12"
         ],
         "project_hrefs": [
-          "/browse/zoning/#land/2026R0127",
-          "/browse/zoning/#land/2026R0127",
-          "/browse/zoning/#land/2025R0137",
-          "/browse/zoning/#land/2025R0137"
+          "/projects/2026R0127/",
+          "/projects/2026R0127/",
+          "/projects/2025R0137/",
+          "/projects/2025R0137/"
         ],
         "distinct_project_hrefs": 2,
         "no_horizontal_overflow": true,
@@ -354,7 +354,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "8f50516b0b21",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -375,10 +375,10 @@
           "2026-05-12"
         ],
         "project_hrefs": [
-          "/browse/zoning/#land/2026R0127",
-          "/browse/zoning/#land/2026R0127",
-          "/browse/zoning/#land/2025R0137",
-          "/browse/zoning/#land/2025R0137"
+          "/projects/2026R0127/",
+          "/projects/2026R0127/",
+          "/projects/2025R0137/",
+          "/projects/2025R0137/"
         ],
         "distinct_project_hrefs": 2,
         "no_horizontal_overflow": true,
@@ -411,7 +411,7 @@
         "width": 390,
         "height": 844
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "8f50516b0b21",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -429,15 +429,15 @@
         "dialog_states_tally_meaning": true,
         "dialog_states_other_body": true,
         "dialog_states_missing_vote_date": true,
-        "dialog_open_href": "/browse/zoning/#land/2024M0244",
+        "dialog_open_href": "/projects/2024M0244/",
         "dialog_closed_by_escape": true,
         "focus_returned_to_control": true,
         "scroll_after_dismiss": 2600,
         "rows_after_dismiss": 2,
         "scrolled_to": 2600,
         "scroll_before_leaving": 2600,
-        "left_for_path": "/browse/zoning/",
-        "left_for_hash": "land/2024M0244",
+        "left_for_path": "/projects/2024M0244/",
+        "left_for_hash": "",
         "returned_path": "/.artifacts/board-land-positions/fixtures/board-language-en.html",
         "scroll_on_return": 2600,
         "rows_on_return": 2,
@@ -463,7 +463,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "8f50516b0b21",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -481,15 +481,15 @@
         "dialog_states_tally_meaning": true,
         "dialog_states_other_body": true,
         "dialog_states_missing_vote_date": true,
-        "dialog_open_href": "/browse/zoning/#land/2024M0244",
+        "dialog_open_href": "/projects/2024M0244/",
         "dialog_closed_by_escape": true,
         "focus_returned_to_control": true,
         "scroll_after_dismiss": 1963,
         "rows_after_dismiss": 2,
         "scrolled_to": 1963,
         "scroll_before_leaving": 1963,
-        "left_for_path": "/browse/zoning/",
-        "left_for_hash": "land/2024M0244",
+        "left_for_path": "/projects/2024M0244/",
+        "left_for_hash": "",
         "returned_path": "/.artifacts/board-land-positions/fixtures/board-language-en.html",
         "scroll_on_return": 1963,
         "rows_on_return": 2,
@@ -515,7 +515,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "8f50516b0b21",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -550,7 +550,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "8f50516b0b21",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -587,7 +587,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "8f50516b0b21",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -624,7 +624,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "8f50516b0b21",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -661,7 +661,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "8f50516b0b21",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -698,7 +698,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "8f50516b0b21",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -735,7 +735,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "8f50516b0b21",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -772,7 +772,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "8f50516b0b21",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -809,7 +809,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "8f50516b0b21",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -846,7 +846,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "8f50516b0b21",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -883,7 +883,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "8f50516b0b21",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -920,7 +920,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "8f50516b0b21",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -957,7 +957,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "8f50516b0b21",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",
@@ -993,7 +993,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c",
+      "revision": "8f50516b0b21",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-11-02",

@@ -70,8 +70,10 @@ test("retained historical replays are red before the fix and green after it", ()
     assert.equal(control.comparable, true);
     assert.equal(control.before.sha, declared.before_sha);
     assert.equal(control.after.sha, declared.after_sha);
-    assert.equal(git(["rev-parse", `${control.after.sha}^{}`]), control.after.sha);
-    assert.equal(git(["rev-parse", `${control.after.sha}^`]), control.before.sha);
+    assert.equal(git(["rev-parse", `${control.after.sha}^`]), git(["rev-parse", `${control.before.sha}^{commit}`]));
+    // A commit that is not in this branch's own history is only found by a clone
+    // that can fetch it on demand. A complete clone of the base branch cannot.
+    git(["merge-base", "--is-ancestor", control.after.sha, "HEAD"]);
     assert.equal(control.before.oracle_pass, false);
     assert.equal(control.after.oracle_pass, true);
     assert.equal(control.before.worktree_clean, true);
@@ -153,7 +155,7 @@ test("historical findings stay in also_covers on a valid invariant receipt", () 
   const receipt = {
     schema: "cityscroll.invariant_check.v1",
     run_id: "historical-calibration-current",
-    base_sha: preview.before.sha,
+    base_sha: git(["rev-parse", `${preview.before.sha}^{commit}`]),
     tested_sha: tested,
     change_key: "ccd2a6a27a895",
     eligible: true,
