@@ -39,6 +39,7 @@ import {
 import { buildNoticesQuery, searchNotices } from "./lib/notices.mjs";
 import { describeFilter } from "./lib/confirm_email.mjs";
 import { emailT } from "./lib/i18n.mjs";
+import { earlierPurchaseForDigestItem, stillOpenFromEarlierWeeks } from "./lib/digest_context_line.mjs";
 import { digestDecision, digestCoversBacklogWindow, dedupeFreshByContent, matchEvidence, matchEvidenceFromTextQuery } from "./lib/digest.mjs";
 import {
   emailDate,
@@ -1521,7 +1522,10 @@ export async function processOneSub(env, s, ctx) {
         subject = decision.action === "weekly-empty"
           ? `CityScroll: nothing new this week — ${label}`
           : `CityScroll: still following — ${label}`;
-        html = quietHtml(label, decision.action, since, unsubUrl, lang, healthNote, manageUrl, s.filter?.judge?.floor);
+        const openEarlier = decision.action === "weekly-empty"
+          ? stillOpenFromEarlierWeeks(rows, { seen, idField: q.idField, today: ctx.today })
+          : [];
+        html = quietHtml(label, decision.action, since, unsubUrl, lang, healthNote, manageUrl, s.filter?.judge?.floor, openEarlier);
       }
       const payload = emailPayload(env, ctx.FROM, s.email, subject, html, `<${unsubUrl}>`, true);
       if (ctx.capturePreviews) preview = { subject, html, listUnsubscribe: `<${unsubUrl}>` };
@@ -3522,11 +3526,21 @@ function digestItemHtml(r, {
   showJudge = false,
   intent = false,
   noticeHref = null,
+  contextLines = true,
+  lineageLookup = null,
 }) {
   const usd = (n) => (n == null || n === "" ? "" : "$" + Number(n).toLocaleString("en-US"));
   const itemKind = district ? r.district_kind : kind;
   const itemClass = district ? ' class="district-item"' : "";
   const facts = (values) => wordDates(values.filter(Boolean).join(" · "), lang, today);
+  const purchase = contextLines === false ? null : earlierPurchaseForDigestItem(r, lineageLookup);
+  const purchaseHtml = purchase
+    ? esc(emailT(lang, "digest_last_bought", {
+      year: purchase.year,
+      vendor: purchase.vendor,
+      amount: "$" + Number(purchase.amount).toLocaleString("en-US"),
+    }))
+    : "";
   const whenText = (rowKind) => itemWhen(r, { kind: rowKind, lang, today, intent }).text;
   const cardKind = {
     rfp: "bid", award: "award", meetings: "meeting", exam: "exam", rezone: "land_use",
@@ -3547,6 +3561,7 @@ function digestItemHtml(r, {
       noteHtml: note,
       evidenceHtml: evidence,
       factsHtml: meta,
+      contextHtml: purchaseHtml,
       deadlineHtml,
       extraLinks: extra,
       attrs,
@@ -3714,7 +3729,9 @@ function digestItemHtml(r, {
     attrs: intent ? ' data-intent-notice="1"' : "",
     title: titleHtml(titleText, ev, esc),
     note: showJudge ? judgeNoteHtml(r, esc) : "",
-    evidence: evidenceLineHtml(ev, esc, lang),
+    // The history line counts toward the five-line cap, so it takes the
+    // evidence line's slot when both would be present.
+    evidence: purchaseHtml ? "" : evidenceLineHtml(ev, esc, lang),
     meta: [factText, access].filter(Boolean).join(" · "),
     when: outcomeHtml ? "" : whenText(rowKind),
     deadlineHtml: outcomeHtml,
@@ -3724,7 +3741,7 @@ function digestItemHtml(r, {
   });
 }
 
-export function subDigestHtml(label, kind, rows, unsubUrl, since, base = "https://api.cityscroll.org", forecasts = [], lang = "en", keywords = [], w = null, healthNote = "", sessionTok = null, manageUrl = null, todayOverride = null, catchUp = false, judgeFloor = null) {
+export function subDigestHtml(label, kind, rows, unsubUrl, since, base = "https://api.cityscroll.org", forecasts = [], lang = "en", keywords = [], w = null, healthNote = "", sessionTok = null, manageUrl = null, todayOverride = null, catchUp = false, judgeFloor = null, contextLines = true, lineageLookup = null) {
   const usd = (n) => (n == null || n === "" ? "" : "$" + Number(n).toLocaleString("en-US"));
   const esc = (s) => String(s == null ? "" : s).replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c]));
   // Event-clock "today" for open / closing-soon / closed — render-only; does not affect send timing.
@@ -3732,7 +3749,7 @@ export function subDigestHtml(label, kind, rows, unsubUrl, since, base = "https:
   const today = /^\d{4}-\d{2}-\d{2}/.test(String(todayOverride || ""))
     ? String(todayOverride).slice(0, 10)
     : new Date().toISOString().slice(0, 10);
-  const itemOptions = { kind, district: kind === "district", esc, lang, today, base, sessionTok, w, keywords };
+  const itemOptions = { kind, district: kind === "district", esc, lang, today, base, sessionTok, w, keywords, contextLines, lineageLookup };
   const item = (r) => digestItemHtml(r, { ...itemOptions, showJudge: !!judgeFloor });
 
   let forecastsHtml = "";
@@ -3795,7 +3812,7 @@ export function subDigestHtml(label, kind, rows, unsubUrl, since, base = "https:
 // The "no news" email — a weekly check-in or a daily heartbeat. Same house style as the digest so
 // silence never reads as a malfunction: the subscriber hears from us on a predictable cadence.
 // Explicit still-subscribed sentence so quiet is never confused with an outage.
-export function quietHtml(label, action, since, unsubUrl, lang = "en", healthNote = "", manageUrl = null, judgeFloor = null) {
+export function quietHtml(label, action, since, unsubUrl, lang = "en", healthNote = "", manageUrl = null, judgeFloor = null, openEarlier = []) {
   const esc = (s) => String(s == null ? "" : s).replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c]));
   const stillKey = action === "weekly-empty" ? "quiet_still_subscribed_week" : "quiet_still_subscribed";
   const statement = emailT(lang, stillKey, {
@@ -3803,12 +3820,23 @@ export function quietHtml(label, action, since, unsubUrl, lang = "en", healthNot
     date: esc(emailDate(since, lang) || emailT(lang, "quiet_last_check_in")),
   });
   const coverage = judgeCoverage(judgeFloor).trim();
+  const openItems = (Array.isArray(openEarlier) ? openEarlier : [])
+    .map((item) => {
+      const when = emailDate(item?.deadline, lang);
+      if (!item?.title || !when) return "";
+      return `<li style="margin:0 0 6px">${esc(item.title)} — ${esc(when)}</li>`;
+    })
+    .filter(Boolean)
+    .join("");
+  const openList = openItems
+    ? `\n    <p style="color:#12181f;font-size:15px;margin:16px 0 8px">${esc(emailT(lang, "quiet_still_open"))}</p><ul data-quiet-still-open="1" style="list-style:none;padding:0;margin:0;color:#555;font-size:14px">${openItems}</ul>`
+    : "";
   return renderEmailShell({
     lang,
     preview: statement.replace(/<[^>]+>/g, "").split(/You are still subscribed|Sigue suscrito/)[0].replace(/\s+$/, "").replace(/\.$/, ""),
     bodyHtml: `<h2 style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif">CityScroll</h2>
     <p data-quiet-still-subscribed="1" style="color:#12181f;font-size:15px;margin:10px 0">${statement}</p>
-    ${coverage ? `<p style="color:#666;font-size:13px">${esc(coverage)}</p>` : ""}
+    ${coverage ? `<p style="color:#666;font-size:13px">${esc(coverage)}</p>` : ""}${openList}
     ${healthNote}`,
     changeHref: manageUrl,
     unsubscribeHref: unsubUrl,
@@ -3842,6 +3870,8 @@ export function rollupDigestHtml({
   totalNew: totalNewOverride = null,
   since = null,
   catchUp = false,
+  contextLines = true,
+  lineageLookup = null,
 } = {}) {
   const esc = (s) => String(s == null ? "" : s).replace(/[<>&"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c]));
   const usd = (n) => (n == null || n === "" ? "" : "$" + Number(n).toLocaleString("en-US"));
@@ -3925,7 +3955,7 @@ export function rollupDigestHtml({
     const forecasts = sec.forecastRows || [];
     const keywords = sec.keywords || [];
     const w = sec.w || null;
-    const itemOptions = { kind: sec.kind, district: sec.kind === "district", esc, lang, today, base, sessionTok, w, keywords };
+    const itemOptions = { kind: sec.kind, district: sec.kind === "district", esc, lang, today, base, sessionTok, w, keywords, contextLines, lineageLookup };
     const renderRow = (r) => digestItemHtml(r, { ...itemOptions, showJudge: !!sec.filter?.judge });
     const renderIntentRow = (r) => digestItemHtml(r, { ...itemOptions, kind: "rfp", district: false, intent: true });
     const intentRows = sec.kind === "rfp" ? rows.filter(isIntentNoticeRow) : [];

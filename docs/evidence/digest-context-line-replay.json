@@ -1,0 +1,81 @@
+{
+  "schema": "cityscroll.digest_context_line_replay.v1",
+  "command": "node tools/digest_context_line_replay.mjs",
+  "inputs": [
+    {
+      "path": "worker/test/fixtures/digest_context_line_inputs.json",
+      "sha256": "da08194bc1e4e9a2dac97fcd68474b59e913160226ea3bd9f0b414ec387f2dd0",
+      "bytes": 2935
+    }
+  ],
+  "compared_items": 4,
+  "items_gaining_a_line": 2,
+  "each_gained_line_is_an_admitted_link": true,
+  "no_item_over_five_text_lines": true,
+  "items_without_a_line_byte_identical": true,
+  "elapsed_ms": 15,
+  "verdict": "pass",
+  "does_not_establish": "This replay does not show that a live mailbox from last month contained these rows, and it does not send mail.",
+  "digests": [
+    {
+      "id": "notice-no-link",
+      "items": 1,
+      "gained_line": 0,
+      "items_detail": [
+        {
+          "index": 0,
+          "changed": false,
+          "has_context_line": false,
+          "text_lines": 5,
+          "over_five": false,
+          "byte_identical": true
+        }
+      ]
+    },
+    {
+      "id": "notice-admitted-link",
+      "items": 1,
+      "gained_line": 1,
+      "items_detail": [
+        {
+          "index": 0,
+          "changed": true,
+          "has_context_line": true,
+          "text_lines": 5,
+          "over_five": false,
+          "byte_identical": false
+        }
+      ]
+    },
+    {
+      "id": "notice-unverified-link",
+      "items": 1,
+      "gained_line": 0,
+      "items_detail": [
+        {
+          "index": 0,
+          "changed": false,
+          "has_context_line": false,
+          "text_lines": 5,
+          "over_five": false,
+          "byte_identical": true
+        }
+      ]
+    },
+    {
+      "id": "lookup-admitted",
+      "items": 1,
+      "gained_line": 1,
+      "items_detail": [
+        {
+          "index": 0,
+          "changed": true,
+          "has_context_line": true,
+          "text_lines": 5,
+          "over_five": false,
+          "byte_identical": false
+        }
+      ]
+    }
+  ]
+}

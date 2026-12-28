@@ -22,6 +22,7 @@ export function renderEmailRecordCard(card, {
   noteHtml = "",
   evidenceHtml = "",
   factsHtml = "",
+  contextHtml = "",
   deadlineHtml = "",
   extraLinks = [],
   attrs = "",
@@ -37,6 +38,9 @@ export function renderEmailRecordCard(card, {
     : titleInner;
   const facts = factsHtml || (card.facts.length ? esc(card.facts.join(" · ")) : "");
   const factsLine = facts ? `<div style="color:#555;font-size:14px;margin:3px 0">${facts}</div>` : "";
+  const contextLine = contextHtml
+    ? `<div data-purchase-context="1" style="color:#555;font-size:14px;margin:3px 0">${contextHtml}</div>`
+    : "";
   const button = card.primary
     ? `<a href="${esc(card.primary.href)}" style="${BUTTON_STYLE}">${esc(card.primary.label)}</a>`
     : "";
@@ -48,5 +52,5 @@ export function renderEmailRecordCard(card, {
     .map((link) => ` &nbsp; <a href="${esc(link.href)}" style="font-size:14px">${esc(link.label)}</a>`)
     .join("");
   const actions = button ? `<div style="margin:8px 0 0">${button}${source}${extras}</div>` : "";
-  return `<li data-digest-item="1" data-record-card="${esc(card.kind)}"${attrs}${itemClass} style="margin:0 0 18px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%"><tr><td>${deadline}<div style="margin:0 0 4px"><b>${title}</b>${noteHtml}</div>${factsLine}${evidenceHtml}${actions}</td></tr></table></li>`;
+  return `<li data-digest-item="1" data-record-card="${esc(card.kind)}"${attrs}${itemClass} style="margin:0 0 18px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%"><tr><td>${deadline}<div style="margin:0 0 4px"><b>${title}</b>${noteHtml}</div>${factsLine}${contextLine}${evidenceHtml}${actions}</td></tr></table></li>`;
 }
