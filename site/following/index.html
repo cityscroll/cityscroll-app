@@ -33,55 +33,45 @@
     data-msg-personal-retry="Try again"
     data-following-lens="money"
     data-following-filter="{}"
+    data-following-sentence-form="true"
     data-following-scope-status="ok"
 
     >
-    <section class="following-hero">
-      <h1 data-i18n="tab_alerts">Following</h1>
-      <p class="following-hero-lead">Choose a topic and a place. Preview matching records, then save that alert with your email.</p>
-      <p class="guide-help"><a href="/guide/how-to/follow-a-search/" data-i18n="guide_help_following">How to follow a search</a></p>
+    <section class="following-hero following-hero--sentence">
+
+      <h1 id="following-sentence-heading" data-i18n="following_sentence_heading">Get an email when something changes.</h1>
     </section>
-    <nav class="following-surface-tabs" data-following-tabs hidden role="tablist" aria-label="Following sections">
-    <button type="button" class="following-surface-tab" role="tab" id="following-tab-watches" data-following-tab="watches" aria-controls="your-following" aria-selected="false">Your alerts</button>
-    <button type="button" class="following-surface-tab" role="tab" id="following-tab-create" data-following-tab="create" aria-controls="create" aria-selected="true">Create an alert</button>
-    <button type="button" class="following-surface-tab" role="tab" id="following-tab-packs" data-following-tab="packs" aria-controls="packs" aria-selected="false">Alerts</button>
-  </nav>
-    <section id="create" class="following-create" data-following-panel="create" data-following-journey="choose" aria-labelledby="following-create-heading">
-    <p class="following-kicker">Create</p>
-    <h2 id="following-create-heading">Follow what you care about</h2>
-    <p class="following-create-lead">Save a topic, place, agency, or keyword. We email matching public records when they appear.</p>
-    <div class="following-scope-pickers" data-following-primary-start>
-    <section class="following-scope-block">
-      <p class="following-scope-title" data-i18n="following_choose_topic">What do you want to follow?</p>
-      <div class="following-scope-rail" role="group" aria-label="Topic">
-        <p class="following-scope-rail-label">Topic</p>
-        <div class="following-scope-links" data-following-topic-scope>
-          <div class="following-scope-links" data-following-primary-choice="topic"><button type="button" class="ui-filter-chip following-scope-link on" aria-pressed="true" data-following-scope-axis="topic" data-following-scope-value="money" data-scope-edge="following.topic.money" data-filter-href="https://cityscroll.org/following?lens=money&amp;filter=%7B%7D&amp;freq=daily&amp;step=choose">Contracts and RFPs</button><button type="button" class="ui-filter-chip following-scope-link" aria-pressed="false" data-following-scope-axis="topic" data-following-scope-value="land" data-scope-edge="following.topic.land" data-filter-href="https://cityscroll.org/following?lens=land&amp;filter=%7B%7D&amp;freq=daily&amp;step=choose">Zoning</button><button type="button" class="ui-filter-chip following-scope-link" aria-pressed="false" data-following-scope-axis="topic" data-following-scope-value="property" data-scope-edge="following.topic.property" data-filter-href="https://cityscroll.org/following?lens=property&amp;filter=%7B%7D&amp;freq=daily&amp;step=choose">Property</button><button type="button" class="ui-filter-chip following-scope-link" aria-pressed="false" data-following-scope-axis="topic" data-following-scope-value="rules" data-scope-edge="following.topic.rules" data-filter-href="https://cityscroll.org/following?lens=rules&amp;filter=%7B%7D&amp;freq=daily&amp;step=choose">Rules</button><button type="button" class="ui-filter-chip following-scope-link" aria-pressed="false" data-following-scope-axis="topic" data-i18n="quiz_meetings" data-following-scope-value="meetings" data-scope-edge="following.topic.meetings" data-filter-href="https://cityscroll.org/following?lens=meetings&amp;filter=%7B%7D&amp;freq=daily&amp;step=choose">Hearings and meetings</button></div>
-          <details class="following-more-topics">
-            <summary>More topics</summary>
-            <div class="following-scope-links" data-following-more-topics><button type="button" class="ui-filter-chip following-scope-link" aria-pressed="false" data-following-scope-axis="topic" data-following-scope-value="people" data-scope-edge="following.topic.people" data-filter-href="https://cityscroll.org/following?lens=people&amp;filter=%7B%7D&amp;freq=daily&amp;step=choose">Staffing and exams</button><button type="button" class="ui-filter-chip following-scope-link" aria-pressed="false" data-following-scope-axis="topic" data-following-scope-value="district" data-scope-edge="following.topic.district" data-filter-href="https://cityscroll.org/following?lens=district&amp;filter=%7B%7D&amp;freq=daily&amp;step=choose">City Council District weekly</button><button type="button" class="ui-filter-chip following-scope-link" aria-pressed="false" data-following-scope-axis="topic" data-following-scope-value="entity" data-scope-edge="following.topic.entity" data-filter-href="https://cityscroll.org/following?lens=entity&amp;filter=%7B%7D&amp;freq=daily&amp;step=choose">Agency, vendor, or project</button><button type="button" class="ui-filter-chip following-scope-link" aria-pressed="false" data-following-scope-axis="topic" data-following-scope-value="mandates" data-scope-edge="following.topic.mandates" data-filter-href="https://cityscroll.org/following?lens=mandates&amp;filter=%7B%7D&amp;freq=daily&amp;step=choose">Mandates</button></div>
-          </details>
-        </div>
-      </div>
-    </section>
-    <section class="following-scope-block">
-      <p class="following-scope-title">Where?</p>
-      <div class="following-scope-rail" role="group" aria-label="Place">
-        <p class="following-scope-rail-label">Any place / borough</p>
-        <div class="following-scope-links" data-following-place-scope data-following-primary-choice="place"><button type="button" class="ui-filter-chip following-scope-link on" aria-pressed="true" data-following-scope-axis="place" data-following-scope-value="all" data-scope-edge="following.place.all" data-filter-href="https://cityscroll.org/following?lens=money&amp;filter=%7B%7D&amp;freq=daily&amp;step=choose">Any place</button><button type="button" class="ui-filter-chip following-scope-link" aria-pressed="false" data-following-scope-axis="place" data-following-scope-value="Manhattan" data-scope-edge="following.place.Manhattan" data-filter-href="https://cityscroll.org/following?lens=money&amp;filter=%7B%22borough%22%3A%22Manhattan%22%7D&amp;freq=daily&amp;step=choose">Manhattan</button><button type="button" class="ui-filter-chip following-scope-link" aria-pressed="false" data-following-scope-axis="place" data-following-scope-value="Brooklyn" data-scope-edge="following.place.Brooklyn" data-filter-href="https://cityscroll.org/following?lens=money&amp;filter=%7B%22borough%22%3A%22Brooklyn%22%7D&amp;freq=daily&amp;step=choose">Brooklyn</button><button type="button" class="ui-filter-chip following-scope-link" aria-pressed="false" data-following-scope-axis="place" data-following-scope-value="Queens" data-scope-edge="following.place.Queens" data-filter-href="https://cityscroll.org/following?lens=money&amp;filter=%7B%22borough%22%3A%22Queens%22%7D&amp;freq=daily&amp;step=choose">Queens</button><button type="button" class="ui-filter-chip following-scope-link" aria-pressed="false" data-following-scope-axis="place" data-following-scope-value="Bronx" data-scope-edge="following.place.Bronx" data-filter-href="https://cityscroll.org/following?lens=money&amp;filter=%7B%22borough%22%3A%22Bronx%22%7D&amp;freq=daily&amp;step=choose">Bronx</button><button type="button" class="ui-filter-chip following-scope-link" aria-pressed="false" data-following-scope-axis="place" data-following-scope-value="Staten Island" data-scope-edge="following.place.Staten Island" data-filter-href="https://cityscroll.org/following?lens=money&amp;filter=%7B%22borough%22%3A%22Staten+Island%22%7D&amp;freq=daily&amp;step=choose">Staten Island</button></div>
-      </div>
-    </section>
-  </div>
-  <form id="following-preview-form" class="following-form" method="get" action="https://cityscroll.org/following" data-following-preview-form>
+    <section id="create" class="following-create following-create--sentence" data-following-panel="create" data-following-journey="choose" aria-labelledby="following-sentence-heading">
+    <div class="following-sentence-layout">
+      <form id="following-preview-form" class="following-form following-sentence-form" method="get" action="https://cityscroll.org/following" data-following-preview-form>
     <input type="hidden" name="lens" value="money">
     <input type="hidden" name="filter" value="{}">
 
+    <p class="following-sentence" data-following-sentence data-following-primary-start>
+    <span data-i18n="following_email_me">Email me</span>
+    <label class="following-sentence-choice">
+      <span class="following-sentence-label" data-i18n="following_email_frequency">Email frequency</span>
+      <select name="freq" data-following-sentence-freq data-following-primary-choice="cadence"><option value="daily" selected data-i18n="following_sentence_daily">daily</option><option value="weekly" data-i18n="following_sentence_weekly">weekly</option></select>
+    </label>
+    <span data-i18n="following_sentence_when_new">when new</span>
+    <label class="following-sentence-choice">
+      <span class="following-sentence-label" data-i18n="following_sentence_topic_label">Topic</span>
+      <select data-following-sentence-topic data-following-primary-choice="topic"><option value="money" selected>Contracts and RFPs</option><option value="land">Zoning</option><option value="property">Property</option><option value="rules">Rules</option><option value="meetings" data-i18n="quiz_meetings">Hearings and meetings</option><option value="people">Staffing and exams</option><option value="district">City Council District weekly</option><option value="entity">Agency, vendor, or project</option><option value="mandates">Mandates</option></select>
+    </label>
+    <label class="following-sentence-choice">
+      <span class="following-sentence-label" data-i18n="following_sentence_place_label">Place</span>
+      <select name="boro" data-following-sentence-place data-following-primary-choice="place"><option value="" selected>anywhere in the city</option><option value="Manhattan">Manhattan</option><option value="Brooklyn">Brooklyn</option><option value="Queens">Queens</option><option value="Bronx">Bronx</option><option value="Staten Island">Staten Island</option></select>
+    </label>
+    <span data-i18n="following_sentence_mention">mention</span>
+    <label class="following-sentence-choice">
+      <span class="following-sentence-label" data-i18n="following_term_label">Word or phrase</span>
+      <input name="q" value="" placeholder="a word, optional" data-i18n-placeholder="following_sentence_word" data-following-refine="keywords" autocomplete="off">
+    </label><span aria-hidden="true">.</span>
+  </p>
 
-    <input type="hidden" name="freq" value="daily" data-following-choose-freq>
     <details class="following-refinements">
       <summary data-i18n="following_refine">Narrow it down</summary>
       <div class="following-refinement-grid">
-        <label>Keyword<input name="q" value="" placeholder="housing, school buses, curb…" data-following-refine="keywords"></label>
         <label>Agency<input name="agency" value="" placeholder="Any agency" data-following-refine="agency"></label>
         <div data-following-council-field hidden>
           <label>City Council District (1–51)<input name="council" value="" inputmode="numeric" pattern="(?:[1-9]|[1-4][0-9]|5[01])" placeholder="1–51" aria-describedby="following-council-help" data-following-refine="council"></label>
@@ -109,22 +99,22 @@
   </select>
         </div>
         <div class="following-precise-entry">
-    <label class="following-precise-term" for="following-precise-tq-i0"><span data-i18n="following_term_label">Word or phrase</span>
+    <label class="following-precise-term" for="following-precise-tq-i0"><span data-i18n="following_term_label">Word or phrase.</span>
     <input id="following-precise-tq-i0" name="tq_i0" value="" autocomplete="off" data-following-precise-input></label>
     <label class="following-precise-phrase" for="following-precise-tq-i0p"><input id="following-precise-tq-i0p" type="checkbox" name="tq_i0p" value="1" data-following-precise-phrase> <span data-i18n="following_treat_phrase">Treat this as an exact phrase</span></label>
   </div><div class="following-precise-entry">
-    <label class="following-precise-term" for="following-precise-tq-i1"><span data-i18n="following_term_label">Word or phrase</span>
+    <label class="following-precise-term" for="following-precise-tq-i1"><span data-i18n="following_term_label">Word or phrase.</span>
     <input id="following-precise-tq-i1" name="tq_i1" value="" autocomplete="off" data-following-precise-input></label>
     <label class="following-precise-phrase" for="following-precise-tq-i1p"><input id="following-precise-tq-i1p" type="checkbox" name="tq_i1p" value="1" data-following-precise-phrase> <span data-i18n="following_treat_phrase">Treat this as an exact phrase</span></label>
   </div>
         <details class="following-precise-more">
           <summary data-i18n-aria="following_more_alternatives" aria-label="More alternatives"><span data-i18n="following_more_alternatives">More alternatives</span></summary>
           <div class="following-precise-entry">
-    <label class="following-precise-term" for="following-precise-tq-i2"><span data-i18n="following_term_label">Word or phrase</span>
+    <label class="following-precise-term" for="following-precise-tq-i2"><span data-i18n="following_term_label">Word or phrase.</span>
     <input id="following-precise-tq-i2" name="tq_i2" value="" autocomplete="off" data-following-precise-input></label>
     <label class="following-precise-phrase" for="following-precise-tq-i2p"><input id="following-precise-tq-i2p" type="checkbox" name="tq_i2p" value="1" data-following-precise-phrase> <span data-i18n="following_treat_phrase">Treat this as an exact phrase</span></label>
   </div><div class="following-precise-entry">
-    <label class="following-precise-term" for="following-precise-tq-i3"><span data-i18n="following_term_label">Word or phrase</span>
+    <label class="following-precise-term" for="following-precise-tq-i3"><span data-i18n="following_term_label">Word or phrase.</span>
     <input id="following-precise-tq-i3" name="tq_i3" value="" autocomplete="off" data-following-precise-input></label>
     <label class="following-precise-phrase" for="following-precise-tq-i3p"><input id="following-precise-tq-i3p" type="checkbox" name="tq_i3p" value="1" data-following-precise-phrase> <span data-i18n="following_treat_phrase">Treat this as an exact phrase</span></label>
   </div>
@@ -140,11 +130,11 @@
   </select>
         </div>
         <div class="following-precise-entry">
-    <label class="following-precise-term" for="following-precise-tq-g2-0"><span data-i18n="following_term_label">Word or phrase</span>
+    <label class="following-precise-term" for="following-precise-tq-g2-0"><span data-i18n="following_term_label">Word or phrase.</span>
     <input id="following-precise-tq-g2-0" name="tq_g2_0" value="" autocomplete="off" data-following-precise-input></label>
     <label class="following-precise-phrase" for="following-precise-tq-g2-0p"><input id="following-precise-tq-g2-0p" type="checkbox" name="tq_g2_0p" value="1" data-following-precise-phrase> <span data-i18n="following_treat_phrase">Treat this as an exact phrase</span></label>
   </div><div class="following-precise-entry">
-    <label class="following-precise-term" for="following-precise-tq-g2-1"><span data-i18n="following_term_label">Word or phrase</span>
+    <label class="following-precise-term" for="following-precise-tq-g2-1"><span data-i18n="following_term_label">Word or phrase.</span>
     <input id="following-precise-tq-g2-1" name="tq_g2_1" value="" autocomplete="off" data-following-precise-input></label>
     <label class="following-precise-phrase" for="following-precise-tq-g2-1p"><input id="following-precise-tq-g2-1p" type="checkbox" name="tq_g2_1p" value="1" data-following-precise-phrase> <span data-i18n="following_treat_phrase">Treat this as an exact phrase</span></label>
   </div>
@@ -152,22 +142,22 @@
       <fieldset class="following-precise-exclude">
         <legend data-i18n="following_exclude_label">Exclude these words or phrases</legend>
         <div class="following-precise-entry">
-    <label class="following-precise-term" for="following-precise-tq-x0"><span data-i18n="following_term_label">Word or phrase</span>
+    <label class="following-precise-term" for="following-precise-tq-x0"><span data-i18n="following_term_label">Word or phrase.</span>
     <input id="following-precise-tq-x0" name="tq_x0" value="" autocomplete="off" data-following-precise-input></label>
     <label class="following-precise-phrase" for="following-precise-tq-x0p"><input id="following-precise-tq-x0p" type="checkbox" name="tq_x0p" value="1" data-following-precise-phrase> <span data-i18n="following_treat_phrase">Treat this as an exact phrase</span></label>
   </div><div class="following-precise-entry">
-    <label class="following-precise-term" for="following-precise-tq-x1"><span data-i18n="following_term_label">Word or phrase</span>
+    <label class="following-precise-term" for="following-precise-tq-x1"><span data-i18n="following_term_label">Word or phrase.</span>
     <input id="following-precise-tq-x1" name="tq_x1" value="" autocomplete="off" data-following-precise-input></label>
     <label class="following-precise-phrase" for="following-precise-tq-x1p"><input id="following-precise-tq-x1p" type="checkbox" name="tq_x1p" value="1" data-following-precise-phrase> <span data-i18n="following_treat_phrase">Treat this as an exact phrase</span></label>
   </div>
         <details class="following-precise-more">
           <summary data-i18n-aria="following_more_exclusions" aria-label="More exclusions"><span data-i18n="following_more_exclusions">More exclusions</span></summary>
           <div class="following-precise-entry">
-    <label class="following-precise-term" for="following-precise-tq-x2"><span data-i18n="following_term_label">Word or phrase</span>
+    <label class="following-precise-term" for="following-precise-tq-x2"><span data-i18n="following_term_label">Word or phrase.</span>
     <input id="following-precise-tq-x2" name="tq_x2" value="" autocomplete="off" data-following-precise-input></label>
     <label class="following-precise-phrase" for="following-precise-tq-x2p"><input id="following-precise-tq-x2p" type="checkbox" name="tq_x2p" value="1" data-following-precise-phrase> <span data-i18n="following_treat_phrase">Treat this as an exact phrase</span></label>
   </div><div class="following-precise-entry">
-    <label class="following-precise-term" for="following-precise-tq-x3"><span data-i18n="following_term_label">Word or phrase</span>
+    <label class="following-precise-term" for="following-precise-tq-x3"><span data-i18n="following_term_label">Word or phrase.</span>
     <input id="following-precise-tq-x3" name="tq_x3" value="" autocomplete="off" data-following-precise-input></label>
     <label class="following-precise-phrase" for="following-precise-tq-x3p"><input id="following-precise-tq-x3p" type="checkbox" name="tq_x3p" value="1" data-following-precise-phrase> <span data-i18n="following_treat_phrase">Treat this as an exact phrase</span></label>
   </div>
@@ -185,15 +175,28 @@
   </fieldset>
     </details>
 
-
-    <div class="following-form-actions">
-      <button type="submit" class="following-form-action-preview" data-following-primary-choice="preview" data-i18n="following_preview_matches" data-i18n-aria="following_preview_matches" aria-label="Preview matches before saving">Preview matches</button>
-    </div>
     <p data-following-preview-status role="status" aria-live="polite"></p>
   </form>
-  <div class="following-rule" data-following-rule-panel>
-    <p class="following-rule-line" aria-live="polite" role="status" aria-atomic="true" data-following-rule-line>Notify me when new contracts are published citywide.</p>
-  </div>
+      <section class="following-subscribe" data-following-subscribe-panel aria-labelledby="following-subscribe-heading">
+    <h2 id="following-subscribe-heading" class="following-sentence-label" data-i18n="following_start_alert">Start alert</h2>
+    <form method="post" action="https://api.cityscroll.org/subscribe" data-following-subscribe-form>
+      <input type="hidden" name="lens" value="money">
+      <input type="hidden" name="filter" value="{}">
+      <input type="hidden" name="freq" value="daily" data-following-subscribe-freq>
+      <input type="hidden" name="lang" value="en">
+      <label><span data-i18n="email_label">Email address</span><input type="email" name="email" required autocomplete="email" inputmode="email" aria-describedby="following-delivery-help"></label>
+      <button type="submit" data-following-subscribe-submit data-i18n="following_start_alert">Start alert</button>
+      <p id="following-delivery-help" class="following-note" data-following-delivery-help data-i18n="following_stop_line">One click to stop, in every email.</p>
+      <p data-following-submit-status role="status" aria-live="polite"></p>
+    </form>
+    <noscript><p class="following-note">Enable JavaScript to complete the signup security check.</p></noscript>
+  </section>
+    </div>
+    <p class="guide-help"><a href="/guide/how-to/follow-a-search/" data-i18n="guide_help_following">How to follow a search</a></p>
+  </section>
+    <div class="following-workspace" data-following-workspace data-following-panel-workspace></div>
+    <section id="your-following" class="following-personal" data-following-panel="watches" data-following-personal-mode="secondary" aria-labelledby="following-personal-heading">
+    <p class="following-kicker">Saved</p><h2 id="following-personal-heading">Your alerts</h2><div data-personal-watch-list data-personal-state="unrecognized"><div data-personal-state="unrecognized" data-session-recognized="false"><p>Open a CityScroll email to see your alerts.</p><p class="following-personal-recovery"><a href="#create" data-following-create-recovery>Create an alert</a></p></div></div><p data-personal-status role="status" aria-live="polite"></p>
   </section>
     <section class="following-suggestions" data-following-suggestions data-suggestion-kind="watch-family" aria-labelledby="following-suggestions-heading">
     <details class="following-secondary-entry" data-following-suggestions-disclosure>
@@ -271,10 +274,6 @@
       <p class="following-suggestion-note" data-following-choice-boundary>Pick a suggestion to open its preview. It does not make an alert. Check the sentence, then submit your email.</p>
     </details>
   </section>
-    <div class="following-workspace" data-following-workspace data-following-panel-workspace></div>
-    <section id="your-following" class="following-personal" data-following-panel="watches" data-following-personal-mode="secondary" aria-labelledby="following-personal-heading">
-    <p class="following-kicker">Saved</p><h2 id="following-personal-heading">Your alerts</h2><div data-personal-watch-list data-personal-state="unrecognized"><div data-personal-state="unrecognized" data-session-recognized="false"><p>Open a CityScroll email to see your alerts.</p><p class="following-personal-recovery"><a href="#create" data-following-create-recovery>Create an alert</a></p></div></div><p data-personal-status role="status" aria-live="polite"></p>
-  </section>
     <section id="packs" class="following-packs" data-following-panel="packs" aria-labelledby="following-packs-heading"><h2 id="following-packs-heading">Alerts</h2><details class="following-secondary-entry" data-following-packs-disclosure><summary>Browse alerts</summary><p class="following-pack-lead" data-following-choice-boundary>These packs are one type of suggestion. Each alert is made only after you check and submit.</p><div><article class="following-pack" data-pack-id="restaurants" data-suggestion-kind="pack">
     <h3>Restaurant rules</h3>
     <p class="following-pack-cost" data-pack-attention>This set makes 1 alert. You get one weekly email with 1 section.</p>
@@ -306,6 +305,11 @@
     <a class="ui-constellation-link following-pack-results-link" href="/browse/rules/?facet=%7B%22entity_refs_all%22%3A%5B%22agency%3Aid%3Abuildings%22%5D%7D" data-affordance-role="navigate"><span class="ui-link-label">See matches</span><span class="ui-navigate-scent" aria-hidden="true">→</span></a>
     <a class="ui-constellation-link following-pack-link" href="/following/packs/construction-safety/" data-affordance-role="navigate"><span class="ui-link-label">Open this pack</span><span class="ui-navigate-scent" aria-hidden="true">→</span></a>
   </article></div></details></section>
+    <nav class="following-surface-tabs" data-following-tabs hidden role="tablist" aria-label="Following sections">
+    <button type="button" class="following-surface-tab" role="tab" id="following-tab-watches" data-following-tab="watches" aria-controls="your-following" aria-selected="false">Your alerts</button>
+    <button type="button" class="following-surface-tab" role="tab" id="following-tab-create" data-following-tab="create" aria-controls="create" aria-selected="true">Create an alert</button>
+    <button type="button" class="following-surface-tab" role="tab" id="following-tab-packs" data-following-tab="packs" aria-controls="packs" aria-selected="false">Alerts</button>
+  </nav>
   </main>
 <footer class="following-footer">Check each item at its source. <a href="/guide/">Guide</a> · <a class="ask-with-ai-link" href="/use-with-ai/">Ask with AI</a>.<div class="document-language" data-document-language="choice"><label for="langSelect" data-i18n="lang_switcher_label">Language</label> <select id="langSelect" autocomplete="off"><option value="en" lang="en" selected>English</option><option value="es" lang="es">Español</option><option value="zh-Hans" lang="zh-Hans">中文（简体）</option><option value="ru" lang="ru">Русский</option><option value="bn" lang="bn">বাংলা</option><option value="ht" lang="ht">Kreyòl ayisyen</option><option value="ko" lang="ko">한국어</option><option value="fr" lang="fr">Français</option><option value="pl" lang="pl">Polski</option><option value="ar" lang="ar" dir="rtl">العربية</option><option value="ur" lang="ur" dir="rtl">اردو</option></select></div></footer>
 <script type="module" src="/analytics.js?v=1.4.0"></script>

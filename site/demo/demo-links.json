@@ -842,11 +842,11 @@
           },
           {
             "selector": "[data-following-panel=\"create\"]",
-            "text": "Follow what you care about"
+            "text": "Get an email when something changes."
           },
           {
-            "selector": "[data-following-preview-form] .following-form-action-preview",
-            "text": "Preview matches"
+            "selector": "[data-following-subscribe-submit]",
+            "text": "Start alert"
           }
         ],
         "notVisible": [
@@ -1048,11 +1048,11 @@
         "visible": [
           {
             "selector": "#create",
-            "text": "What do you want to follow?"
+            "text": "Email me"
           },
           {
-            "selector": "[data-following-preview-form] .following-form-action-preview",
-            "text": "Preview matches"
+            "selector": "[data-following-subscribe-submit]",
+            "text": "Start alert"
           },
           {
             "selector": "[data-following-preview-form]"

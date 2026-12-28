@@ -349,7 +349,7 @@ export function textQueryControlsHtml({
   const requireOpen = state.requireOpen || (state.require || []).some((slot) => slot.value) ? " open" : "";
   const termSlot = (name, slot) => slotInput(name, slot, {
     phraseLabel: "Treat this as an exact phrase",
-    termLabel: "Word or phrase",
+    termLabel: "Word or phrase.",
   });
   const includeFields = state.include.slice(0, 2).map((slot, index) => termSlot(`tq_i${index}`, slot)).join("");
   const extraInclude = state.include.slice(2).map((slot, index) => termSlot(`tq_i${index + 2}`, slot)).join("");

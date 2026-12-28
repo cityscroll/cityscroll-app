@@ -160,7 +160,7 @@ test("Following URLs, confirmation copy, and provision pages stay exact-scope", 
   const html = renderFollowingDocument(view);
   assert.match(html, /name="lens"[^>]+value="legal_code"/);
   assert.match(html, /data-following-subscribe-form/);
-  assert.match(html, /Create this alert/);
+  assert.match(html, /Start alert/);
   assert.match(describeFilter("legal_code", parsed.filter), /Administrative Code § 16-120/);
   assert.equal(followingUrlFromWatch({ lens: "legal_code", filter: { keywords: ["all legislation"] } }), "/following/");
   const unknown = watchFromFollowingParams(new URLSearchParams({

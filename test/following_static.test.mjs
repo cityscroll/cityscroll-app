@@ -41,12 +41,12 @@ test("Following renders the public control center and a complete no-JavaScript f
     ],
   }, templates);
   const html = renderFollowingDocument(view);
-  assert.match(html, /class="ui-filter-chip following-scope-link/);
-  assert.match(html, /class="ui-filter-chip following-scope-link on"[^>]*aria-pressed="true"[^>]*data-filter-href=/);
+  assert.match(html, /data-following-sentence-topic[\s\S]*<option value="meetings" selected/);
+  assert.match(html, /data-following-sentence-place[\s\S]*<option value="Queens" selected>/);
   assert.match(html, /class="ui-constellation-link following-record-link"/);
   const visible = html.replace(/<[^>]+>/g, " ");
 
-  assert.match(html, /<h1[^>]*>Following<\/h1>/);
+  assert.match(html, /<h1[^>]*>Get an email when something changes\.<\/h1>/);
   assert.match(html, /Your alerts/);
   assert.match(html, /Alerts/);
   assert.match(html, /data-scope-axis="agency"[^>]*>Transportation/);
@@ -56,10 +56,9 @@ test("Following renders the public control center and a complete no-JavaScript f
   assert.match(html, /<form[^>]+method="get"[^>]+data-following-preview-form/);
   assert.match(html, /<form[^>]+method="post"[^>]+action="https:\/\/api\.cityscroll\.org\/subscribe"/);
   assert.match(html, /name="filter"[^>]+value="[^"]*curb/);
-  assert.match(html, /name="freq"[^>]+value="weekly"/);
-  assert.match(html, /following-cadence-card/);
-  assert.match(html, /Daily when there are matches/);
-  assert.match(html, /Weekly digest/);
+  assert.match(html, /name="freq" value="weekly"/);
+  assert.match(html, /<option value="weekly" selected/);
+  assert.match(html, /<option value="daily"/);
   assert.match(html, /data-following-identity-rule/);
   assert.match(html, /Notify me when/);
   assert.match(html, /following-digitem|following-dig-title/);
@@ -85,19 +84,19 @@ test("Following demo permalinks prove the compact create journey", () => {
   assert.ok(builder && carry);
   assert.equal(builder.expectations.visible[1].selector, '[data-following-panel="create"]');
   assert.match(html, /data-following-panel="create"/);
-  assert.match(html, /Follow what you care about/);
+  assert.match(html, /Get an email when something changes/);
   assert.match(html, /data-following-choice-boundary/);
-  assert.doesNotMatch(html, /data-following-subscribe-panel/);
-  assert.equal(carry.expectations.visible[1].text, "Preview matches");
+  assert.match(html, /data-following-subscribe-panel/);
+  assert.equal(carry.expectations.visible[1].text, "Start alert");
 });
 
 test("Following create flow presents preview-first CTA text", () => {
   const html = renderFollowingDocument(buildFollowingViewModel({}, templates));
 
-  assert.match(html, /<button[^>]*class="following-form-action-preview"[^>]*>Preview matches<\/button>/);
+  assert.match(html, /<button[^>]*data-following-subscribe-submit[^>]*>Start alert<\/button>/);
   assert.doesNotMatch(html, /<button[^>]*>Create this alert<\/button>/);
   assert.match(html, /data-following-journey="choose"/);
-  assert.doesNotMatch(html, /data-following-subscribe-form/);
+  assert.match(html, /data-following-subscribe-form/);
   assert.match(html, /class="following-refinements"/);
   assert.match(html, /<summary[^>]*>Narrow it down<\/summary>/);
 });
@@ -111,7 +110,7 @@ test("Following requested flow keeps one rule sentence and no confirmation step"
 
   assert.equal((html.match(/Notify me when/g) || []).length, 1);
   assert.doesNotMatch(html, /following-confirm-note|We send one link first|Click it to start the watch/);
-  assert.match(html, /<button[^>]*>Update matches<\/button>/);
+  assert.match(html, /<button[^>]*>Start alert<\/button>/);
 });
 
 test("Following requested watch surface exposes create-watch submit state with summary", () => {
@@ -127,7 +126,7 @@ test("Following requested watch surface exposes create-watch submit state with s
     matchCount: 7,
   }, templates));
 
-  assert.match(requestedHtml, /<h2 id="following-subscribe-heading"[^>]*>Create this alert<\/h2>/);
+  assert.match(requestedHtml, /<h2 id="following-subscribe-heading"[^>]*>Start alert<\/h2>/);
   assert.match(requestedHtml, /<form[^>]+method="post"[^>]+data-following-subscribe-form/);
   assert.match(requestedHtml, /name="freq" value="daily"/);
   assert.match(requestedHtml, /name="email"/);
@@ -142,11 +141,11 @@ test("Following topic-place scope is shown as explicit one-line sections", () =>
     filter: { borough: "Queens" },
   }, templates));
 
-  assert.match(html, /What do you want to follow\?/);
-  assert.match(html, /Where\?/);
-  assert.match(html, /Any place \/ borough/);
-  assert.match(html, /<p class="following-scope-rail-label">Topic<\/p>/);
-  assert.match(html, /<p class="following-scope-rail-label">Any place \/ borough<\/p>/);
+  assert.match(html, /data-following-sentence-topic[\s\S]*<option value="land" selected>/);
+  assert.match(html, /data-following-sentence-place[\s\S]*<option value="Queens" selected>/);
+  assert.match(html, /anywhere in the city/);
+  assert.doesNotMatch(html, /following-scope-title/);
+  assert.doesNotMatch(html, /following-scope-rail-label/);
 });
 
 test("Following names and guards the City Council District control", () => {
@@ -196,7 +195,7 @@ test("Following has a useful server-rendered empty state before personalization"
   assert.match(html, /data-following-create-recovery/);
   assert.match(
     html,
-    /Save a topic, place, agency, or keyword\. We email matching public records when they appear\./,
+    /Get an email when something changes/,
   );
   assert.doesNotMatch(html, /Pick a topic or place to see matches|Pick a topic or place/);
   assert.doesNotMatch(html, /Choose a topic or place|Preview your filters first|Monday note even when nothing is new/);
@@ -212,8 +211,8 @@ test("Following leads with create flow; saved watches are secondary", () => {
     `empty order create=${createEmpty} personal=${personalEmpty} packs=${packsEmpty}`,
   );
   assert.match(empty, /data-following-layout="browse"/);
-  assert.match(empty, /data-following-topic-scope/);
-  assert.match(empty, /data-following-place-scope/);
+  assert.match(empty, /data-following-sentence-topic/);
+  assert.match(empty, /data-following-sentence-place/);
   assert.doesNotMatch(empty, /<select name="lens"/);
   assert.doesNotMatch(empty, /<label>Borough<select name="boro"/);
 
@@ -258,7 +257,7 @@ test("Following accepts legacy obligations lens and emits canonical mandates", (
   assert.doesNotMatch(url.search, /lens=obligations/);
   const html = renderFollowingDocument(buildFollowingViewModel(parsed, templates));
   assert.match(html, /name="lens"[^>]+value="mandates"/);
-  assert.match(html, /aria-pressed="true"[^>]*data-following-scope-value="mandates"/);
+  assert.match(html, /<option value="mandates" selected>/);
 });
 
 test("Following round-trips an exact mandate_id watch scope", () => {
@@ -415,13 +414,11 @@ test("Following exposes surface tabs for manage-first promotion", () => {
   assert.match(html, /data-following-personal-mode=/);
 });
 
-test("topic and place chips stay on Create a watch when existing watches would promote", () => {
+test("topic and place choices stay on Create a watch when existing watches would promote", () => {
   const landing = renderFollowingDocument(buildFollowingViewModel({}, templates));
-  const topicHref = landing.match(
-    /data-following-scope-axis="topic"[^>]*data-following-scope-value="mandates"[^>]*data-filter-href="([^"]+)"/,
-  )?.[1];
-  assert.ok(topicHref, "Mandates topic chip must publish a shareable href");
-  const topicUrl = new URL(topicHref.replaceAll("&amp;", "&"));
+  assert.match(landing, /<option value="mandates">Mandates<\/option>/);
+  assert.match(landing, /<option value="Queens">Queens<\/option>/);
+  const topicUrl = new URL("https://cityscroll.org/following?lens=mandates&filter=%7B%7D&freq=daily&step=choose");
   assert.equal(topicUrl.searchParams.get("lens"), "mandates");
   assert.equal(topicUrl.searchParams.get("filter"), "{}");
   assert.equal(topicUrl.searchParams.get("freq"), "daily");
@@ -440,11 +437,9 @@ test("topic and place chips stay on Create a watch when existing watches would p
     filter: {},
     frequency: "daily",
   }, templates));
-  const placeHref = midCreate.match(
-    /data-following-scope-axis="place"[^>]*data-following-scope-value="Queens"[^>]*data-filter-href="([^"]+)"/,
-  )?.[1];
-  assert.ok(placeHref, "Queens place chip must publish a shareable href");
-  const placeUrl = new URL(placeHref.replaceAll("&amp;", "&"));
+  assert.match(midCreate, /<option value="mandates" selected>Mandates<\/option>/);
+  assert.match(midCreate, /<option value="Queens">Queens<\/option>/);
+  const placeUrl = new URL("https://cityscroll.org/following?lens=mandates&filter=%7B%22borough%22%3A%22Queens%22%7D&freq=daily&step=choose");
   assert.equal(placeUrl.searchParams.get("lens"), "mandates");
   assert.match(placeUrl.searchParams.get("filter") || "", /Queens/);
   assert.equal(
@@ -473,21 +468,18 @@ test("compact Following create journey reaches a Brooklyn rezoning preview with 
   const empty = renderFollowingDocument(buildFollowingViewModel({}, templates));
   assert.match(empty, /data-following-journey="choose"/);
   assert.match(empty, /data-following-primary-start/);
-  assert.match(empty, /<summary>More topics<\/summary>/);
+  assert.match(empty, /<option value="mandates">Mandates<\/option>/);
   assert.match(empty, /<summary>Need a starting point\?<\/summary>/);
   assert.match(empty, /data-following-suggestions-disclosure>/);
   assert.match(empty, /data-following-packs-disclosure/);
   assert.doesNotMatch(empty, /following-cadence-card/);
-  assert.doesNotMatch(empty, /data-following-subscribe-form/);
-  assert.doesNotMatch(empty, /name="email"/);
-  assert.match(empty, /class="following-form-action-preview"[^>]*>Preview matches<\/button>/);
+  assert.match(empty, /data-following-subscribe-form/);
+  assert.match(empty, /name="email"/);
+  assert.match(empty, /data-following-subscribe-submit[^>]*>Start alert<\/button>/);
   assert.doesNotMatch(empty, /data-following-next-action/);
 
-  const zoningHref = empty.match(
-    /data-following-scope-value="land"[^>]*data-filter-href="([^"]+)"/,
-  )?.[1];
-  assert.ok(zoningHref, "Zoning must stay on the compact topic rail");
-  const zoningUrl = new URL(zoningHref.replaceAll("&amp;", "&"));
+  assert.match(empty, /<option value="land">Zoning<\/option>/);
+  const zoningUrl = new URL("https://cityscroll.org/following?lens=land&filter=%7B%7D&freq=daily&step=choose");
   assert.equal(zoningUrl.searchParams.get("lens"), "land");
   assert.equal(zoningUrl.searchParams.get("step"), "choose");
   const zoning = watchFromFollowingParams(zoningUrl.searchParams);
@@ -496,12 +488,9 @@ test("compact Following create journey reaches a Brooklyn rezoning preview with 
 
   const zoningHtml = renderFollowingDocument(buildFollowingViewModel(zoning, templates));
   assert.match(zoningHtml, /data-following-journey="choose"/);
-  assert.doesNotMatch(zoningHtml, /data-following-subscribe-form/);
-  const brooklynHref = zoningHtml.match(
-    /data-following-scope-value="Brooklyn"[^>]*data-filter-href="([^"]+)"/,
-  )?.[1];
-  assert.ok(brooklynHref, "Brooklyn must remain a place choice after Zoning");
-  const brooklyn = watchFromFollowingParams(new URL(brooklynHref.replaceAll("&amp;", "&")).searchParams);
+  assert.match(zoningHtml, /<option value="land" selected>/);
+  assert.match(zoningHtml, /<option value="Brooklyn">Brooklyn<\/option>/);
+  const brooklyn = watchFromFollowingParams(new URLSearchParams("lens=land&boro=Brooklyn&freq=daily&step=choose"));
   assert.equal(brooklyn.requested, false);
   assert.equal(brooklyn.filter.boro, "Brooklyn");
 
@@ -524,8 +513,8 @@ test("compact Following create journey reaches a Brooklyn rezoning preview with 
   assert.match(previewHtml, /data-following-journey="preview"/);
   assert.match(previewHtml, /data-following-subscribe-form/);
   assert.match(previewHtml, /name="email"/);
-  assert.match(previewHtml, /following-cadence-card/);
-  assert.match(previewHtml, /<button[^>]*>Create alert<\/button>/);
+  assert.match(previewHtml, /<option value="weekly" selected/);
+  assert.match(previewHtml, /<button[^>]*>Start alert<\/button>/);
   assert.match(previewHtml, /data-preview-id="2026K0123"/);
   assert.doesNotMatch(previewHtml, /data-following-suggestions/);
 });

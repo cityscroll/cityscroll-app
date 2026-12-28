@@ -461,8 +461,8 @@ def run(base: str) -> None:
                 scopeCount: Number(document.querySelector('[data-scope-count]')?.dataset.scopeCount || 0),
                 previewRows: document.querySelectorAll('[data-following-preview-panel] [data-record-id]').length,
                 criteriaMethod: document.querySelector('[data-following-preview-form]')?.method,
-              primaryActionLabel: document.querySelector('[data-following-preview-form] button[type="submit"]')?.textContent?.trim(),
-              quietPrompt: /Follow what you care about/.test(
+              primaryActionLabel: document.querySelector('[data-following-subscribe-submit]')?.textContent?.trim(),
+              quietPrompt: /Get an email when something changes/.test(
                 document.querySelector('[data-following-panel="create"]')?.textContent || ''
               ),
               noSubscribeForm: !document.querySelector('[data-following-subscribe-form]'),
@@ -480,7 +480,7 @@ def run(base: str) -> None:
             })"""
         )
         assert following_contract["scopeCount"] == following_contract["previewRows"], following_contract
-        assert following_contract["primaryActionLabel"] == "Preview matches", following_contract
+        assert following_contract["primaryActionLabel"] == "Start alert", following_contract
         assert following_contract["criteriaMethod"] == "get", following_contract
         assert following_contract["quietPrompt"], following_contract
         assert following_contract["noSubscribeForm"], following_contract

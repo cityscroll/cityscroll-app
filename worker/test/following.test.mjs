@@ -114,11 +114,11 @@ test("choose-step Following URLs keep scope without previewing or saving", async
 
   assert.equal(response.status, 200);
   assert.match(html, /data-following-journey="choose"/);
-  assert.match(html, /following-scope-link on"[^>]*data-following-scope-value="land"/);
-  assert.match(html, /following-scope-link on"[^>]*data-following-scope-value="Brooklyn"/);
-  assert.doesNotMatch(html, /data-following-subscribe-form/);
-  assert.doesNotMatch(html, /name="email"/);
-  assert.match(html, /class="following-form-action-preview"[^>]*>Preview matches<\/button>/);
+  assert.match(html, /<option value="land" selected>/);
+  assert.match(html, /<option value="Brooklyn" selected>/);
+  assert.match(html, /data-following-subscribe-form/);
+  assert.match(html, /name="email"/);
+  assert.match(html, /data-following-subscribe-submit[^>]*>Start alert<\/button>/);
   assert.doesNotMatch(html, /data-following-next-action/);
 });
 
@@ -129,8 +129,9 @@ test("the edge Following renderer keeps the create-first empty state on a fresh 
   assert.equal(response.status, 200);
   assert.match(html, /data-following-preview-form/);
   assert.match(html, /data-following-journey="choose"/);
-  assert.doesNotMatch(html, /data-following-subscribe-form/);
-  assert.match(html, /Save a topic, place, agency, or keyword\. We email matching public records when they appear\./);
+  assert.match(html, /data-following-subscribe-form/);
+  assert.match(html, /Get an email when something changes/);
+  assert.match(html, /Start alert/);
   assert.match(html, /data-personal-watch-list/);
 });
 

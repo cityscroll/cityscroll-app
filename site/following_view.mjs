@@ -1022,6 +1022,8 @@ export function buildFollowingViewModel(input = {}, templateRegistry = {}) {
     templates: registry.templates,
     familySuggestions: rankWatchFamilySuggestions(input.suggestionQuery || ""),
     createStep: unrecognized || requested ? FOLLOWING_CREATE_STEP_PREVIEW : FOLLOWING_CREATE_STEP_CHOOSE,
+    recentMatchCount: Number.isInteger(input.recentMatchCount) ? input.recentMatchCount : null,
+    recentWindowDays: input.recentWindowDays === 30 ? 30 : null,
     followingUrl: unrecognized ? "/following/" : followingUrlFromWatch(watch, {
       frequency,
       matchCount,
@@ -1120,6 +1122,59 @@ function topicChipsHtml(view, lenses) {
     LENS_LABELS[lens],
     { active: view.lens === lens, axis: "topic", value: lens },
   )).join("");
+}
+
+function sentenceOption(value, label, selected, extra = "") {
+  return `<option value="${esc(value)}"${selected ? " selected" : ""}${extra}>${esc(label)}</option>`;
+}
+
+function recentMatchLineHtml(view) {
+  if (view.recentWindowDays !== 30 || !Number.isInteger(view.recentMatchCount)) return "";
+  const count = view.recentMatchCount;
+  const noun = count === 1 ? "record" : "records";
+  return `<p class="following-recent" data-following-recent-count="${count}">${count} ${noun} matched in the last 30 days. <a href="#following-preview-heading" data-following-see-matches data-i18n="following_see_matches">See them</a></p>`;
+}
+
+/** The subscribe sentence. Topic and place choices live in the sentence. */
+function sentenceFormHtml(view) {
+  const described = describeTextQuery(view.filter);
+  const query = Array.isArray(view.filter.keywords) && view.filter.keywords.length
+    ? view.filter.keywords.join(" ")
+    : (described?.groups?.[0]?.[0]?.value || "");
+  const borough = placeBorough(view.filter);
+  const freq = view.frequency === "weekly" ? "weekly" : "daily";
+  const topicOptions = [...PRIMARY_LENSES, ...MORE_LENSES].map((lens) => sentenceOption(
+    lens,
+    LENS_LABELS[lens],
+    view.lens === lens,
+    lens === "meetings" ? ` data-i18n="quiz_meetings"` : "",
+  )).join("");
+  const placeOptions = [
+    sentenceOption("", "anywhere in the city", !borough),
+    ...BOROUGHS.map((name) => sentenceOption(name, name, borough === name)),
+  ].join("");
+  return `<p class="following-sentence" data-following-sentence data-following-primary-start>
+    <span data-i18n="following_email_me">Email me</span>
+    <label class="following-sentence-choice">
+      <span class="following-sentence-label" data-i18n="following_email_frequency">Email frequency</span>
+      <select name="freq" data-following-sentence-freq data-following-primary-choice="cadence">${sentenceOption("daily", "daily", freq === "daily", ` data-i18n="following_sentence_daily"`)}${sentenceOption("weekly", "weekly", freq === "weekly", ` data-i18n="following_sentence_weekly"`)}</select>
+    </label>
+    <span data-i18n="following_sentence_when_new">when new</span>
+    <label class="following-sentence-choice">
+      <span class="following-sentence-label" data-i18n="following_sentence_topic_label">Topic</span>
+      <select data-following-sentence-topic data-following-primary-choice="topic">${topicOptions}</select>
+    </label>
+    <label class="following-sentence-choice">
+      <span class="following-sentence-label" data-i18n="following_sentence_place_label">Place</span>
+      <select name="boro" data-following-sentence-place data-following-primary-choice="place">${placeOptions}</select>
+    </label>
+    <span data-i18n="following_sentence_mention">mention</span>
+    <label class="following-sentence-choice">
+      <span class="following-sentence-label" data-i18n="following_term_label">Word or phrase</span>
+      <input name="q" value="${esc(query)}" placeholder="a word, optional" data-i18n-placeholder="following_sentence_word" data-following-refine="keywords" autocomplete="off">
+    </label><span aria-hidden="true">.</span>
+  </p>
+  ${recentMatchLineHtml(view)}`;
 }
 
 /** Topic + place as shareable scope-link chips (not bare selects). */
@@ -1314,7 +1369,6 @@ function subscribeHtml(view) {
       <p>This alert link is not recognized, so there is nothing to save.</p>
     </section>`;
   }
-  if (!view.requested) return "";
   if (view.editKey) {
     return `<section class="following-subscribe" data-following-subscribe-panel aria-labelledby="following-subscribe-heading">
     <p class="following-kicker">Delivery</p><h2 id="following-subscribe-heading" data-i18n="following_save_changes">Save changes</h2>
@@ -1332,17 +1386,15 @@ function subscribeHtml(view) {
   </section>`;
   }
   return `<section class="following-subscribe" data-following-subscribe-panel aria-labelledby="following-subscribe-heading">
-    <p class="following-kicker">Delivery</p><h2 id="following-subscribe-heading" data-i18n="following_create_heading">Create this alert</h2>
+    <h2 id="following-subscribe-heading" class="following-sentence-label" data-i18n="following_start_alert">Start alert</h2>
     <form method="post" action="${API_BASE}/subscribe" data-following-subscribe-form>
       <input type="hidden" name="lens" value="${esc(view.lens)}">
       <input type="hidden" name="filter" value="${esc(JSON.stringify(view.filter))}">
       <input type="hidden" name="freq" value="${esc(view.frequency)}" data-following-subscribe-freq>
       <input type="hidden" name="lang" value="en">
       <label><span data-i18n="email_label">Email address</span><input type="email" name="email" required autocomplete="email" inputmode="email" aria-describedby="following-delivery-help"></label>
-      <button type="submit" data-following-subscribe-submit data-i18n="following_create_button">Create alert</button>
-      <p id="following-delivery-help" class="following-note" data-following-delivery-help>
-        Daily sends when there are matches. Weekly digest sends Monday.
-      </p>
+      <button type="submit" data-following-subscribe-submit data-i18n="following_start_alert">Start alert</button>
+      <p id="following-delivery-help" class="following-note" data-following-delivery-help data-i18n="following_stop_line">One click to stop, in every email.</p>
       <p data-following-submit-status role="status" aria-live="polite"></p>
     </form>
     <noscript><p class="following-note">Enable JavaScript to complete the signup security check.</p></noscript>
@@ -1420,7 +1472,6 @@ function controlsHtml(view) {
   const query = Array.isArray(view.filter.keywords) && view.filter.keywords.length
     ? view.filter.keywords.join(" ")
     : (described?.groups?.[0]?.[0]?.value || "");
-  const borough = placeBorough(view.filter);
   const exactMatter = Boolean(view.filter.matter_ref);
   const refinementsOpen = !exactMatter && (query || described || view.filter.agency || view.filter.councilDistrict || view.filter.communityBoard || view.lens === "meetings") ? " open" : "";
   const councilFieldHidden = view.lens !== "district" ? " hidden" : "";
@@ -1437,22 +1488,14 @@ function controlsHtml(view) {
   const noticeField = view.noticeId ? `<input type="hidden" name="notice" value="${esc(view.noticeId)}">` : "";
   const projectField = view.projectId ? `<input type="hidden" name="project" value="${esc(view.projectId)}">` : "";
   const originField = view.originRoute ? `<input type="hidden" name="from" value="${esc(view.originRoute)}">` : "";
-  return `${topicPlacePickersHtml(view)}
-  <form id="following-preview-form" class="following-form" method="get" action="${SITE_BASE}/following" data-following-preview-form>
+  return `<form id="following-preview-form" class="following-form following-sentence-form" method="get" action="${SITE_BASE}/following" data-following-preview-form>
     <input type="hidden" name="lens" value="${esc(view.lens || "money")}">
     <input type="hidden" name="filter" value="${esc(JSON.stringify(view.filter || {}))}">
     ${noticeField}${projectField}${originField}
-    ${borough ? `<input type="hidden" name="boro" value="${esc(borough)}">` : ""}
-    ${view.requested ? "" : `<input type="hidden" name="freq" value="${esc(view.frequency)}" data-following-choose-freq>`}
-    ${exactMatter || view.requested ? `<p class="following-next-action" data-following-next-action data-following-choice-boundary>${
-      exactMatter
-        ? "This alert is for one Council matter. Review the latest observed action, then enter your email to save it."
-        : "Review the matching records, then enter your email to create this alert."
-    }</p>
-    ` : ""}${exactMatter ? "" : `<details class="following-refinements"${refinementsOpen}>
+    ${sentenceFormHtml(view)}
+    ${exactMatter ? "" : `<details class="following-refinements"${refinementsOpen}>
       <summary data-i18n="following_refine">Narrow it down</summary>
       <div class="following-refinement-grid">
-        <label>Keyword<input name="q" value="${esc(query)}" placeholder="housing, school buses, curb…" data-following-refine="keywords"></label>
         <label>Agency<input name="agency" value="${esc(view.filter.agency || "")}" placeholder="Any agency" data-following-refine="agency"></label>
         <div data-following-council-field${councilFieldHidden}>
           <label>City Council District (1–51)<input name="council" value="${esc(view.filter.councilDistrict || "")}" inputmode="numeric" pattern="(?:[1-9]|[1-4][0-9]|5[01])" placeholder="1–51" aria-describedby="following-council-help" data-following-refine="council"></label>
@@ -1471,13 +1514,8 @@ function controlsHtml(view) {
       ${moneyLeadTimeControlsHtml(view)}
     </details>`}
     ${meetingAvailabilityControlsHtml(view)}
-    ${view.requested ? cadenceCardsHtml(view) : ""}
-    <div class="following-form-actions">
-      <button type="submit" class="following-form-action-preview" data-following-primary-choice="preview" data-i18n="${view.requested ? "following_update_matches" : "following_preview_matches"}" data-i18n-aria="${view.requested ? "following_update_matches" : "following_preview_matches"}" aria-label="${view.requested ? "Update matches" : "Preview matches"} before saving">${view.requested ? "Update matches" : "Preview matches"}</button>
-    </div>
     <p data-following-preview-status role="status" aria-live="polite"></p>
-  </form>
-  ${view.requested ? "" : ruleLineHtml({ ...view, requested: true, ruleSentence: composeWatchRuleSentence(view.lens, view.filter) })}`;
+  </form>`;
 }
 
 function personalSectionHtml(view) {
@@ -1500,23 +1538,12 @@ function personalSectionHtml(view) {
 }
 
 function createSectionHtml(view) {
-  if (view.requested) {
-    // Meetings availability controls stay directly accessible when landing on a meetings watch;
-    // other pre-scoped handoffs (such as contracts/NYCHA) collapse the generic builder so the
-    // Watch summary and live matching records sit above the fold.
-    const editScopeOpen = view.lens === "meetings" ? " open" : "";
-    return `<section id="create" class="following-create following-create--compact" data-following-panel="create" data-following-journey="${esc(view.createStep || FOLLOWING_CREATE_STEP_PREVIEW)}" aria-labelledby="following-create-heading">
-    <details class="following-edit-scope" data-following-edit-scope${editScopeOpen}>
-      <summary><span id="following-create-heading">Edit alert criteria</span></summary>
+  return `<section id="create" class="following-create following-create--sentence" data-following-panel="create" data-following-journey="${esc(view.createStep || FOLLOWING_CREATE_STEP_CHOOSE)}" aria-labelledby="following-sentence-heading">
+    <div class="following-sentence-layout">
       ${controlsHtml(view)}
-    </details>
-  </section>`;
-  }
-  return `<section id="create" class="following-create" data-following-panel="create" data-following-journey="${esc(view.createStep || FOLLOWING_CREATE_STEP_CHOOSE)}" aria-labelledby="following-create-heading">
-    <p class="following-kicker">Create</p>
-    <h2 id="following-create-heading">Follow what you care about</h2>
-    <p class="following-create-lead">Save a topic, place, agency, or keyword. We email matching public records when they appear.</p>
-    ${controlsHtml(view)}
+      ${subscribeHtml(view)}
+    </div>
+    ${renderGuideHelpLink("following")}
   </section>`;
 }
 
@@ -1535,7 +1562,7 @@ export function renderFollowingBody(view, options = {}) {
   // Panel workspace attribute supports the multi-watch surface tabs from main.
   const identity = view.requested && view.graphContext ? followingWatchIdentityHtml(view.graphContext) : "";
   const matterSummary = view.filter?.matter_ref ? councilMatterWatchSummaryHtml(view) : "";
-  const workspace = `<div class="following-workspace" data-following-workspace data-following-panel-workspace>${identity}${matterSummary}${scopeHtml(view)}${previewHtml(view)}${subscribeHtml(view)}</div>`;
+  const workspace = `<div class="following-workspace" data-following-workspace data-following-panel-workspace>${identity}${matterSummary}${scopeHtml(view)}${previewHtml(view)}</div>`;
   const personal = personalSectionHtml(view);
   const packs = `<section id="packs" class="following-packs" data-following-panel="packs" aria-labelledby="following-packs-heading"><h2 id="following-packs-heading">Alerts</h2><details class="following-secondary-entry" data-following-packs-disclosure><summary>Browse alerts</summary><p class="following-pack-lead" data-following-choice-boundary>These packs are one type of suggestion. Each alert is made only after you check and submit.</p><div>${view.templates.map(templateHtml).join("")}</div></details></section>`;
   // Create flow leads for first-time / empty sessions; client reorders when
@@ -1558,24 +1585,23 @@ export function renderFollowingBody(view, options = {}) {
     data-msg-personal-retry="Try again"
     data-following-lens="${esc(view.lens || "")}"
     data-following-filter="${esc(JSON.stringify(view.filter || {}))}"
+    data-following-sentence-form="true"
     data-following-scope-status="${esc(view.scopeStatus || "ok")}"
     ${view.noticeId ? `data-following-focus-kind="notice" data-following-focus-id="${esc(view.noticeId)}"` : view.projectId ? `data-following-focus-kind="project" data-following-focus-id="${esc(view.projectId)}"` : ""}
     ${view.originRoute ? `data-following-origin="${esc(view.originRoute)}"` : ""}>
-    <section class="following-hero">
+    <section class="following-hero following-hero--sentence">
       ${(() => {
         const originLink = externalOriginReturnLink(view.originRoute, options);
         return originLink ? `<p class="following-return"><a href="${esc(originLink.href)}" data-following-return-origin>${esc(originLink.label)}</a></p>` : "";
       })()}
-      <h1 data-i18n="tab_alerts">Following</h1>
-      ${view.requested ? "" : `<p class="following-hero-lead">Choose a topic and a place. Preview matching records, then save that alert with your email.</p>`}
-      ${renderGuideHelpLink("following")}
+      <h1 id="following-sentence-heading" data-i18n="following_sentence_heading">Get an email when something changes.</h1>
     </section>
-    ${surfaceTabsHtml()}
     ${create}
-    ${familySuggestionsHtml(view)}
     ${workspace}
     ${personal}
+    ${familySuggestionsHtml(view)}
     ${packs}
+    ${surfaceTabsHtml()}
   </main>`;
 }
 
