@@ -86,9 +86,9 @@ select {
   padding-block: 0.75rem 0.25rem;
 }
 
-.following-hero.following-hero--sentence h1 {
+#following-sentence-heading {
   max-width: 40rem;
-  margin: 0;
+  margin: 0.75rem 0 0.25rem;
   font-size: 1.75rem;
   font-weight: 600;
   line-height: 1.25;

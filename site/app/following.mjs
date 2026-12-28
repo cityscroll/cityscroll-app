@@ -404,6 +404,9 @@ function setTab(tab, { historyMode = "replace" } = {}) {
       button.classList.toggle("is-selected", on);
     }
     const panelId = tab === "watches" ? "your-following" : tab;
+    if (tab === "packs") {
+      root.querySelector("[data-following-packs-disclosure]")?.setAttribute("open", "");
+    }
     root.querySelector(`#${panelId}`)?.scrollIntoView?.({ block: "start" });
     syncLocationForTab(tab, historyMode);
     return;

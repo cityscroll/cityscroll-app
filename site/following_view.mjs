@@ -1539,6 +1539,7 @@ function personalSectionHtml(view) {
 
 function createSectionHtml(view) {
   return `<section id="create" class="following-create following-create--sentence" data-following-panel="create" data-following-journey="${esc(view.createStep || FOLLOWING_CREATE_STEP_CHOOSE)}" aria-labelledby="following-sentence-heading">
+    <h1 id="following-sentence-heading" data-i18n="following_sentence_heading">Get an email when something changes.</h1>
     <div class="following-sentence-layout">
       ${controlsHtml(view)}
       ${subscribeHtml(view)}
@@ -1589,13 +1590,12 @@ export function renderFollowingBody(view, options = {}) {
     data-following-scope-status="${esc(view.scopeStatus || "ok")}"
     ${view.noticeId ? `data-following-focus-kind="notice" data-following-focus-id="${esc(view.noticeId)}"` : view.projectId ? `data-following-focus-kind="project" data-following-focus-id="${esc(view.projectId)}"` : ""}
     ${view.originRoute ? `data-following-origin="${esc(view.originRoute)}"` : ""}>
-    <section class="following-hero following-hero--sentence">
-      ${(() => {
-        const originLink = externalOriginReturnLink(view.originRoute, options);
-        return originLink ? `<p class="following-return"><a href="${esc(originLink.href)}" data-following-return-origin>${esc(originLink.label)}</a></p>` : "";
-      })()}
-      <h1 id="following-sentence-heading" data-i18n="following_sentence_heading">Get an email when something changes.</h1>
-    </section>
+    ${(() => {
+      const originLink = externalOriginReturnLink(view.originRoute, options);
+      return originLink
+        ? `<section class="following-hero following-hero--sentence"><p class="following-return"><a href="${esc(originLink.href)}" data-following-return-origin>${esc(originLink.label)}</a></p></section>`
+        : "";
+    })()}
     ${create}
     ${workspace}
     ${personal}
