@@ -114,8 +114,25 @@ def assert_slow_map_wait_then_directory(page, base: str) -> None:
     assert early["state"] in {None, "", "loading"}, early
 
     started = time.monotonic()
-    wait_for_near_you_geography_map(page, attempts=1)
+    # Poll instead of page.wait_for_function. The delayed layer route yields with
+    # page.wait_for_timeout, and a function wait held for the whole settle keeps
+    # that yield from running, so the layer stays pending until the wait expires.
+    settled_ok = False
+    deadline = started + 45
+    while time.monotonic() < deadline:
+        settled_ok = page.evaluate(
+            """() => {
+              const root = document.querySelector('[data-near-you-root]');
+              if (!root || root.dataset.enhanced !== 'true') return false;
+              return root.dataset.nearGeographyMapState === 'ready'
+                && Number(root.dataset.nearGeographyLayerCount || 0) > 0;
+            }"""
+        )
+        if settled_ok:
+            break
+        page.wait_for_timeout(100)
     elapsed_ms = (time.monotonic() - started) * 1000
+    assert settled_ok, "slow map wait expired before the layer was ready"
     assert elapsed_ms >= SLOW_LAYER_DELAY_MS * 0.6, (
         f"settle wait returned too quickly ({elapsed_ms:.0f}ms) to have observed the slow layer"
     )

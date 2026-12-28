@@ -189,6 +189,33 @@ test("A4 root cause: shell-marker-only adoption leaves resolved Staffing results
   assert.match(root.querySelectorAll(".near-results")[1]?.textContent || "", /Meetings/);
 });
 
+test("address-first adoption does not hoist a nested advanced-filters form", () => {
+  const entry = mountDocument(`
+    <main data-near-you-root data-near-surface="map">
+      <section class="near-geo-entry"><h1>What's near you?</h1></section>
+    </main>`);
+  const selected = mountDocument(`
+    <main data-near-you-root data-near-surface="map">
+      <section class="near-hero"><h1>Tribeca</h1></section>
+      <div class="near-records-surface">
+        <details class="near-advanced"><summary>Advanced filters</summary>
+          <form class="near-form" method="get" action="/near-you/"><button type="submit">Apply filters</button></form>
+        </details>
+      </div>
+      <div class="near-geo-workspace"></div>
+    </main>`);
+  const root = entry.doc.querySelector("[data-near-you-root]");
+  const next = selected.doc.querySelector("[data-near-you-root]");
+  adoptNearYouDocumentScope(root, next, {
+    importNode: (node) => entry.doc.importNode(node, true),
+  });
+  const forms = root.querySelectorAll(".near-form");
+  assert.equal(forms.length, 1);
+  assert.equal(forms[0].parentNode?.matches?.(".near-advanced"), true);
+  assert.equal(forms[0].parentNode?.parentNode?.matches?.(".near-records-surface"), true);
+  assert.equal(root.querySelector(".near-geo-entry"), null);
+});
+
 test("A1: atomic adoption keeps one Meetings result set and preserves K15", () => {
   const { root, next, current } = mountPair();
   const generation = adoptNearYouDocumentScope(root, next, {
