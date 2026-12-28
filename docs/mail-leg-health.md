@@ -53,7 +53,7 @@ Offline (CI / no secrets):
 
 ```bash
 node tools/check_mail_legs.mjs
-node --test test/mail_legs.test.mjs worker/test/reliability_watchdogs.test.mjs
+node --test test/mail_legs.test.mjs
 ```
 
 Live (operator key, not a pull-request gate):

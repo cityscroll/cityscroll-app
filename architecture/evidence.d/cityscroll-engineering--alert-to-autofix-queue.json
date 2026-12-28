@@ -10,10 +10,6 @@
       "path": "worker/src/lib/repair_queue.mjs"
     },
     {
-      "id": "owner-alert-repair-queue-contract",
-      "path": "worker/test/repair_queue.test.mjs"
-    },
-    {
       "id": "owner-alert-repair-dispatch-contract",
       "path": "test/repair_dispatch.test.mjs"
     },
@@ -40,10 +36,6 @@
     {
       "id": "repair-dispatch-wiring-contract",
       "path": "test/repair_dispatch_wiring.test.mjs"
-    },
-    {
-      "id": "monitor-to-queue-contract",
-      "path": "worker/test/repair_monitor_findings.test.mjs"
     },
     {
       "id": "ops-notification-policy",

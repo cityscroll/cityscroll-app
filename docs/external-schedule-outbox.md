@@ -37,8 +37,6 @@ Verification:
 node --test test/external_schedule_trigger.test.mjs test/external_schedule_outbox.test.mjs \
   test/github_app_identity.test.mjs test/repair_dispatch.test.mjs \
   test/repair_findings.test.mjs test/repair_playbooks.test.mjs test/repair_dispatch_wiring.test.mjs
-node --test worker/test/reliability_watchdogs.test.mjs worker/test/repair_queue.test.mjs \
-  worker/test/repair_monitor_findings.test.mjs
 node tools/audit_scheduler_ownership.mjs --check
 ```
 
