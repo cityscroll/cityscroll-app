@@ -13,9 +13,9 @@
   "rows_updated_at": "2026-11-10T14:39:18.000Z",
   "collected_at": "2026-11-11T23:52:18Z",
   "publisher_row_count": 11772,
-  "row_count": 199,
-  "distinct_accounts": 199,
-  "content_sha256": "e76f094a11d173a0752db975877b5d2691d307ad290a8cc1547f030af26bebca",
+  "row_count": 25,
+  "distinct_accounts": 25,
+  "content_sha256": "69132459448b754f271066ef35b0bd3553468824f068d741da7c0e93d933a0bf",
   "fields": [
     "account_number",
     "vendor_formal_name",
@@ -121,80 +121,80 @@
   "quality_flag_counts": {
     "name_error_token": 1,
     "name_missing": 0,
-    "multi_valued_date": 68,
+    "multi_valued_date": 9,
     "renewal_dates_count_differs_from_programmes": 0,
     "unparseable_date": 0,
-    "date_out_of_range": 6,
-    "website_is_email_address": 4,
+    "date_out_of_range": 1,
+    "website_is_email_address": 1,
     "unparseable_amount": 0,
-    "negative_amount": 2,
+    "negative_amount": 1,
     "unparseable_percent": 0,
     "percent_out_of_range": 0,
     "zip_padded_three_digits": 1,
     "zip_unparseable": 0,
-    "phone_not_ten_digits": 5,
+    "phone_not_ten_digits": 1,
     "phone_placeholder": 1,
     "unknown_certification_code": 0
   },
   "shard_contract": {
     "schema": "cityscroll.sbs_certified_businesses.shard.v1",
     "keying": "account_number numeric ascending range",
-    "max_rows": 50,
+    "max_rows": 8,
     "max_bytes": 1048576,
     "max_index_bytes": 524288
   },
   "shards": [
     {
       "path": "data/sbs_certified_businesses/rows-000.json",
-      "rows": 50,
-      "bytes": 158640,
-      "sha256": "c11b01fde8246f1a113028fe81ede94780e699a1c0c822ed90c7b6feb239884a",
+      "rows": 8,
+      "bytes": 21706,
+      "sha256": "74a5f4a103810bd10c556bfb7333aadd3e74963f9fb304c765898850e1cee3fa",
       "first_account": "473",
-      "last_account": "13612"
+      "last_account": "252364"
     },
     {
       "path": "data/sbs_certified_businesses/rows-001.json",
-      "rows": 50,
-      "bytes": 154759,
-      "sha256": "f8b172957f9960aad48741da02b23235d9463b72e55a8b4bc20a0a897b298616",
-      "first_account": "13724",
-      "last_account": "104119"
+      "rows": 8,
+      "bytes": 22897,
+      "sha256": "4e8eab9a8d2e4ce65fbcdff77bf753140194cfc4757e075d3ed90e38c3b995be",
+      "first_account": "324591",
+      "last_account": "367374"
     },
     {
       "path": "data/sbs_certified_businesses/rows-002.json",
-      "rows": 50,
-      "bytes": 161451,
-      "sha256": "b17063eaeaca77d7fdefb1aa2db576fa7f55da996ef99dd2fb9013d5dd5ae29e",
-      "first_account": "212434",
-      "last_account": "363996"
+      "rows": 8,
+      "bytes": 22724,
+      "sha256": "ab376c6acdbe81b18d86e045ac91f2ae4a61c138a4df0b87a27d8963536a4792",
+      "first_account": "372188",
+      "last_account": "397988"
     },
     {
       "path": "data/sbs_certified_businesses/rows-003.json",
-      "rows": 49,
-      "bytes": 160898,
-      "sha256": "7b6886035a37b1354f68e5c45f23b13f0102d7d585f01b2bcb8d741e21898897",
-      "first_account": "364197",
+      "rows": 1,
+      "bytes": 3329,
+      "sha256": "9baa73e98544914008bff13dbd5f4cbc4c4e2ea749733941cd7c1a53995262f7",
+      "first_account": "403954",
       "last_account": "403954"
     }
   ],
   "names": {
     "path": "data/sbs_certified_businesses/names.json",
-    "bytes": 8657,
-    "sha256": "c77b39887b96d70396c652bd04445f1ecd21bc0ea5609b71bddbcb4bbd960fab",
-    "name_stems": 198,
-    "dba_stems": 53
+    "bytes": 1111,
+    "sha256": "9a7d8c4ca332d7b96248d0a02895ca4b6afbd70b0ca23e2627d079b0b4aaeaf7",
+    "name_stems": 24,
+    "dba_stems": 6
   },
   "facets": {
     "path": "data/sbs_certified_businesses/facets.json",
-    "bytes": 32699,
-    "sha256": "7ecfd506c8c5275e67e177c9c3e93402d517181cf0d7890b1e0fa4a9209b7d28",
+    "bytes": 4158,
+    "sha256": "5f26ec508fafda77d7ee73c81eb4ed23a9647600a7224f281415c27096dd7089",
     "groups": {
       "programme": 4,
-      "naics6": 98,
-      "naics_sector": 17,
-      "nigp": 892,
-      "borough": 5,
-      "zip": 168
+      "naics6": 20,
+      "naics_sector": 11,
+      "nigp": 89,
+      "borough": 4,
+      "zip": 25
     }
   }
 }

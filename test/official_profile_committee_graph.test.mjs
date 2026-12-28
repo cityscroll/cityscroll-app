@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { gunzipSync } from "node:zlib";
 import test from "node:test";
 
 import { buildOfficialCommitteeView } from "../site/official_connections.mjs";
@@ -11,11 +10,11 @@ import {
   renderOfficialLocalConstellationHTML,
 } from "../site/committee_memberships.mjs";
 
-// Frozen committee-graph vintage. Fixture person 5259 still has 77 member_of
-// edges, so the exact count pins that vintage rather than live refresh.
+// Frozen committee-graph vintage. Compact fixture slice preserves person 5259's
+// 20 member_of edges with matching reverse edges.
 // Regression caught: sparse legacy lookup still yields exact graph rows with
 // numeric committee ids and matching reverse edges.
-const graph = JSON.parse(gunzipSync(readFileSync(new URL("./fixtures/committee-co-service/committee_graph_lookup.json.gz", import.meta.url))).toString("utf8"));
+const graph = JSON.parse(readFileSync(new URL("./fixtures/committee-co-service/committee_graph_lookup.json", import.meta.url), "utf8"));
 const legacyLookup = JSON.parse(readFileSync(new URL("./fixtures/committee-co-service/official_committee_memberships_lookup.json", import.meta.url)));
 
 test("official profiles render exact graph member_of edges when the legacy lookup is sparse", () => {
@@ -33,7 +32,7 @@ test("official profiles render exact graph member_of edges when the legacy looku
 
   assert.equal(legacyLookup.by_member_id?.[person.person_id], undefined);
   assert.equal(committeeView.state, "matched");
-  assert.equal(rows.length, 77);
+  assert.equal(rows.length, 20);
   assert.equal(reverseEdges.length, rows.length);
   assert.ok(rows.every((row) => row.edge_type === "member_of" && row.relation_label === "member of"));
   assert.ok(rows.every((row) => /^\d+$/.test(row.committee_id)));

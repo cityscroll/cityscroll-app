@@ -63,8 +63,8 @@
   },
   "selection": {
     "file": "sample-rows.json",
-    "rows": 199,
-    "sha256": "fb377c3264dab0526d43f403a32b251c9b4571ec924bfa580c05827faff5cd43",
+    "rows": 25,
+    "sha256": "401bd10c2f6130029176a8ce43f841947c4b5b2f1fefa6d40eaab15e33eb5228",
     "seed": 20261111,
     "prng": "mulberry32",
     "rule": "see make_fixtures.mjs; every certification combination present in the full pull, short-zip NJ/CT/MA/RI/NH rows, PA rows (no PA row has a short zip in the full pull), every known-dirty row type, DBA and borough presence/absence, seeded random fill to about 200",

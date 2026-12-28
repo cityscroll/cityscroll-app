@@ -19,7 +19,7 @@ import { filterBusinesses, findByDba, findByName, getByAccount, openSbsDirectory
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const FIXTURES = join(ROOT, "test/fixtures/sbs_certified_businesses");
-const FIXTURE_LIMITS = Object.freeze({ max_rows: 50, max_bytes: 1024 * 1024, max_index_bytes: 512 * 1024 });
+const FIXTURE_LIMITS = Object.freeze({ max_rows: 8, max_bytes: 1024 * 1024, max_index_bytes: 512 * 1024 });
 const TOOL = join(ROOT, "tools/build_sbs_certified_business_directory.mjs");
 const J = (p) => JSON.parse(readFileSync(join(FIXTURES, p), "utf8"));
 const rawRows = J("sample-rows.json");
@@ -235,13 +235,13 @@ test("(iv) every row is reachable by account and by stem; no duplicates; limits 
   for (const list of [...Object.values(dir.names.by_name_stem), ...Object.values(dir.names.by_dba_stem), ...Object.values(dir.facets).flatMap((g) => Object.values(g))]) for (const a of list) assert.ok(seen.has(a), `index names unknown account ${a}`);
   assert.deepEqual(shardPathsForAccounts(dir, [norm[0].account_number, norm.at(-1).account_number]).length, 2);
   // full-size limits on a larger synthetic set built from real rows with distinct accounts
-  const big = []; for (let k = 0; k < 45; k += 1) for (const r of rawRows) big.push({ ...r, account_number: String(Number(r.account_number) + k * 1000000) });
+  const big = []; for (let k = 0; k < 360; k += 1) for (const r of rawRows) big.push({ ...r, account_number: String(Number(r.account_number) + k * 1000000) });
   const b = buildDirectory(big, { collected_at: "2026-11-11T00:00:00Z", rows_updated_at: "2026-11-10T00:00:00Z", publisher_row_count: big.length });
   assert.equal(b.manifest.row_count, big.length);
   assert.ok(b.manifest.shards.length >= 9);
   for (const s of b.manifest.shards) assert.ok(s.rows <= 1000 && s.bytes <= 6 * 1024 * 1024);
-  const tight = buildDirectory(rawRows, { collected_at: "x", rows_updated_at: "y", publisher_row_count: rawRows.length }, { max_rows: 1000, max_bytes: 120000, max_index_bytes: 2 * 1024 * 1024 });
-  assert.ok(tight.manifest.shards.length >= 3 && tight.manifest.shards.every((s) => s.bytes <= 120000), "the byte limit splits shards before the row limit does");
+  const tight = buildDirectory(rawRows, { collected_at: "x", rows_updated_at: "y", publisher_row_count: rawRows.length }, { max_rows: 1000, max_bytes: 15000, max_index_bytes: 2 * 1024 * 1024 });
+  assert.ok(tight.manifest.shards.length >= 3 && tight.manifest.shards.every((s) => s.bytes <= 15000), "the byte limit splits shards before the row limit does");
   assert.throws(() => buildDirectory([...rawRows, rawRows[0]], { collected_at: "x", rows_updated_at: "y", publisher_row_count: 1 }), /duplicate account_number/);
 });
 
