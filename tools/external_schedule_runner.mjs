@@ -1905,8 +1905,9 @@ export async function publishHeartbeat(stateDir, now, dueJobs, options = {}) {
     outboxDeliveryTokenExpiresAt = null,
     missedSlots = [],
   } = options;
-  const url = process.env.CITYSCROLL_SCHEDULER_HEARTBEAT_URL
-    || "https://api.cityscroll.org/admin/reliability/scheduler";
+  // No default receiver: the Worker's scheduler heartbeat route was retired
+  // with the watchdog that read it, and answers 410 to every request.
+  const url = process.env.CITYSCROLL_SCHEDULER_HEARTBEAT_URL || null;
   const runId = options.runId || schedulerRunId(now);
   const revision = options.sourceRevision === undefined ? sourceRevision() : options.sourceRevision;
   const base = {
@@ -1945,10 +1946,14 @@ export async function publishHeartbeat(stateDir, now, dueJobs, options = {}) {
     // a daily job that quietly misses a day and leaves nothing behind at all.
     missed_slots: Array.isArray(missedSlots) ? missedSlots.slice(0, 30) : [],
   };
+  if (!revision) return persistHeartbeatReceipt(stateDir, { ...base, status: "failed", reason: "source-revision-unresolved" });
+  // With no receiver configured, the local receipt is the liveness record: the
+  // cycle ran to this point under a resolved revision, and says it published
+  // nothing rather than claiming a write that never happened.
+  if (!url) return persistHeartbeatReceipt(stateDir, { ...base, status: "succeeded", reason: null, published: false });
   const key = adminKey();
-  // An unpublishable heartbeat is a failed cycle, not a quiet one: the runner
-  // exits nonzero and leaves the reason behind instead of returning silently.
-  if (!url) return persistHeartbeatReceipt(stateDir, { ...base, status: "failed", reason: "heartbeat-url-missing" });
+  // A configured receiver that cannot be written is a failed cycle, not a quiet
+  // one: the runner exits nonzero and leaves the reason behind.
   if (!key) return persistHeartbeatReceipt(stateDir, { ...base, status: "failed", reason: "admin-credential-missing" });
   if (!revision) return persistHeartbeatReceipt(stateDir, { ...base, status: "failed", reason: "source-revision-unresolved" });
   // rel-12: the same heartbeat reports the previous cycle's repair outcomes and

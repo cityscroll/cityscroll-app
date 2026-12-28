@@ -282,6 +282,7 @@ test("the due-cycle receipt carries the refresh handoff and its actual source re
         [CHECKOUT_REFRESH_HANDOFF]: JSON.stringify(receipt),
         CITYSCROLL_SOURCE_REVISION: "c".repeat(40),
         CITYSCROLL_ADMIN_KEY_FILE: join(stateDir, "absent-key"),
+        CITYSCROLL_SCHEDULER_HEARTBEAT_URL: "https://api.example.test/admin/reliability/scheduler",
         GH_TOKEN_FILE: join(stateDir, "absent-token"),
       },
     });
@@ -294,5 +295,36 @@ test("the due-cycle receipt carries the refresh handoff and its actual source re
     assert.equal(cycle.heartbeat.source_revision, receipt.revision_after);
     assert.equal(cycle.heartbeat.reason, "admin-credential-missing");
     assert.deepEqual(cycle.due, []);
+  });
+});
+
+test("a due cycle with no heartbeat receiver configured exits 0 on its local liveness receipt", async () => {
+  // The Worker's scheduler heartbeat route is retired (410). Without a receiver
+  // the cycle must not fail every minute; it records liveness locally instead.
+  await withTempDir("scheduler-cycle-local-heartbeat", async (stateDir) => {
+    const handoff = {
+      status: "current", revision_before: "b".repeat(40), revision_after: "b".repeat(40),
+      reason: null, consecutive_refusals: 0,
+    };
+    const offline = join(stateDir, "offline.mjs");
+    await writeFile(offline, "globalThis.fetch = () => { throw new Error('Unexpected network access'); };\n");
+    const result = spawnSync(process.execPath, [
+      "--import", offline, fileURLToPath(new URL("../tools/external_schedule_runner.mjs", import.meta.url)),
+      "--due", "--state-dir", stateDir,
+    ], {
+      encoding: "utf8", timeout: 10_000,
+      env: {
+        [CHECKOUT_REFRESH_HANDOFF]: JSON.stringify(handoff),
+        CITYSCROLL_SOURCE_REVISION: "c".repeat(40),
+        CITYSCROLL_ADMIN_KEY_FILE: join(stateDir, "absent-key"),
+        GH_TOKEN_FILE: join(stateDir, "absent-token"),
+      },
+    });
+    assert.equal(result.status, 0, result.stderr);
+    const cycle = JSON.parse(result.stdout);
+    assert.equal(cycle.heartbeat.status, "succeeded");
+    assert.equal(cycle.heartbeat.reason, null);
+    assert.equal(cycle.heartbeat.published, false);
+    assert.equal(cycle.heartbeat.source_revision, handoff.revision_after);
   });
 });
