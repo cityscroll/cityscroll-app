@@ -74,7 +74,6 @@
     "site/analytical_projection.mjs",
     "site/analytics_surface_taxonomy.mjs",
     "site/analytics.js",
-    "site/app/alerts.mjs",
     "site/app/authority-award.mjs",
     "site/app/boot.mjs",
     "site/app/capability-compare.mjs",

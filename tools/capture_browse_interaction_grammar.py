@@ -19,7 +19,7 @@ from cityscroll_browser import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "test" / "functional" / "assets"
 OUT = ROOT / "docs" / "screenshots" / "browse-interaction-grammar"
-RECEIPT = OUT / "capture-receipt.json"
+RECEIPT = ROOT / "test" / "fixtures" / "synthetic" / "browse-interaction-grammar-capture.json"
 VIEWPORTS = ((390, 844), (1440, 1000))
 SCHEMA = "cityscroll.browse-interaction-grammar-capture.v1"
 PRIVATE_EVIDENCE_ROOT = "backstage" + "://" + "cityscroll-evidence"

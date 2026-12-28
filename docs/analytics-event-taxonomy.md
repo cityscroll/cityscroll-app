@@ -131,7 +131,7 @@ surfaces. Never commit signing material.
 
 Configure the signing secret with `wrangler secret put ANALYTICS_DEV_KEY` (minimum 32 characters).
 That secret is the **developer key** documented in the ops contract (`GET /admin/ops-contract` /
-`worker/ops-contract.v1.json`). It is distinct from `USAGE_KEY` (Haiku `/usage` spend report only)
+`worker/src/lib/ops_contract.mjs`). It is distinct from `USAGE_KEY` (Haiku `/usage` spend report only)
 and from `ADMIN_KEY` (operator admin routes). Private operational SQL keeps rows where `blob7` is
 null, empty, or `production`, so pre-traffic_class history stays continuous.
 

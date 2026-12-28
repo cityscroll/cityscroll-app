@@ -506,7 +506,6 @@
       ],
       "owner_files": [
         "capabilities/meetings.mjs",
-        "site/app/alerts.mjs",
         "site/app/boot.mjs",
         "site/app/feed-actions.mjs",
         "site/app/land.mjs",
@@ -546,7 +545,6 @@
         "worker/src/lib/data_plane_production_head.mjs"
       ],
       "served_reader_files": [
-        "site/app/alerts.mjs",
         "site/app/boot.mjs",
         "site/app/feed-actions.mjs",
         "site/app/land.mjs",

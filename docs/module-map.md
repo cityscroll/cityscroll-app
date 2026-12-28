@@ -87,7 +87,6 @@ Start here for JavaScript work on the main site. Read the named module and `core
 | `site/near_you_view.mjs` | Shared static/edge Near-you view model and HTML renderer over versioned scope, district activity, and boundaries. |
 | `site/following_view.mjs` | Shared static/edge Following view model and HTML renderer. The create journey is choose (`step=choose`) then one preview transition then explicit `/subscribe` save; topic/place chips, suggestions, and watch sets carry the same `lens`/`filter` and do not enroll on selection. |
 | `site/app/following.mjs` | Following-only personal island plus preview, duplicate-warning, and submission enhancements. Public reading and forms do not depend on it. |
-| `site/app/alerts.mjs` | Legacy hash-route watch UI retained for source characterization only; it is not in the home loader graph. |
 | `site/app/procurement-lifecycle.mjs` | Contract-lifecycle stages, sources, documents, payment state, and lifecycle cards. |
 | `site/app/procurement-phase.mjs` | Procurement phase grouping, stepper, dollars panel, lifecycle loading, M/WBE solicitation detail, and prime sub-outreach mount. |
 | `site/procurement_planning_surface.mjs` | Pure receipt-gated MOCS plan-row joins that add the optional Money planning phase; an absent or edge-empty payload is inert. |

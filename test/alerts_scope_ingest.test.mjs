@@ -51,22 +51,7 @@ test("the main alert flow renders one keyword input, not two synchronized copies
   assert.doesNotMatch(tab, /id="amoneykw"/);
 });
 
-test("money refinements are honest-absent when the selected notice type cannot use them", () => {
-  assert.match(html, /id="amoneyminbox"[^>]*hidden/);
-  assert.match(html, /id="amoneymonthsbox"[^>]*hidden/);
-  const sync = extractFunction("syncAlertConditionalFields");
-  assert.match(sync, /noticeType\s*===\s*"solicitation"/);
-  assert.match(sync, /noticeType\s*===\s*"award"/);
-});
-
-test("money context descriptions include carried agency and notice type", () => {
-  const describe = extractFunction("aDescribe");
-  assert.match(describe, /watch_scope_awards/);
-  assert.match(describe, /watch_scope_solicitations/);
-  assert.match(describe, /moneynlExtra/);
-});
-
-test("source-list result count travels as a receipt and is exposed by the preview", () => {
+test("source-list result count travels as a receipt", () => {
   const countHelper = new Function(
     "currentRows", "lRows", "feedRows",
     `${extractFunction("currentLensResultCount")}\nreturn currentLensResultCount;`,
@@ -87,7 +72,6 @@ test("source-list result count travels as a receipt and is exposed by the previe
     "an absent receipt must not become an invented zero-result count");
   assert.match(SITE_SOURCE, /currentLensResultCount/);
   assert.match(SITE_SOURCE, /alertEntryMatchCount/);
-  assert.match(SITE_SOURCE, /data-scope-count/);
 });
 
 test("browse route facets remain visible in the active scope chip and watch handoff", () => {

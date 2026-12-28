@@ -564,7 +564,6 @@ test("runtime boundaries all invoke the scope adapter", () => {
     routing: readFileSync(new URL("../site/app/routing.mjs", import.meta.url), "utf8"),
     search: readFileSync(new URL("../site/app/search-share.mjs", import.meta.url), "utf8"),
     now: readFileSync(new URL("../site/now_view.mjs", import.meta.url), "utf8"),
-    alerts: readFileSync(new URL("../site/app/alerts.mjs", import.meta.url), "utf8"),
     carry: readFileSync(new URL("../site/alerts_context_carry.mjs", import.meta.url), "utf8"),
     templates: readFileSync(new URL("../site/watch_templates.mjs", import.meta.url), "utf8"),
   };
@@ -572,7 +571,6 @@ test("runtime boundaries all invoke the scope adapter", () => {
   assert.match(files.routing, /scopeFromRouteHash|scopeFromMapState/);
   assert.match(files.search, /scopeHash/);
   assert.match(files.now, /nowItemMatchesScope/);
-  assert.match(files.alerts, /scopeFromWatch/);
   assert.match(files.carry, /watchFromScope/);
   assert.match(files.templates, /scopeFromWatch|watchFromScope/);
 });

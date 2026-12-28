@@ -52,10 +52,7 @@ test("interpreted scope remains inert data, not another teaching control", () =>
   assert.match(SITE_SOURCE, /class="nlunderstood/);
 });
 
-test("each multi-watch preset card states how many watches it creates", () => {
-  assert.match(SITE_SOURCE, /watch_tpl_creates_watches/);
-  assert.match(SITE_SOURCE, /\(tpl\.watches\|\|\[\]\)\.length/);
-  assert.match(SITE_SOURCE, /class="watch-tpl-consequence"/);
+test("i18n carries watch-preset count wording", () => {
   assert.match(i18n, /watch_tpl_creates_watches:\s*"Creates \{n\} watches"/);
 });
 

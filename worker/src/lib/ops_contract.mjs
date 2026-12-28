@@ -434,21 +434,6 @@ export const PERFORMANCE_CONTRACT = Object.freeze({
     daily_series: "UTC-day rows bounded by the selected window and adapter limits.",
     inventory: ["catalog", "coverage", "freshness", "data_health"],
   },
-  consumer_handoff: {
-    owner_repository: "cityscroll-internal",
-    integration_status: "separate_cross_repository_deliverable",
-    manifest: "data/desk-contract-fixtures/desk-consumer-contract.v1.json",
-    reference_response: "worker/test/fixtures/admin_performance_available.v1.json",
-    edge_states: "worker/test/fixtures/admin_performance_states.v1.json",
-    acceptance_test: "worker/test/admin_performance_consumer_contract.test.mjs",
-    views: [
-      "overview",
-      "surface_detail",
-      "phase_decomposition",
-      "architecture_coverage",
-      "telemetry_health",
-    ],
-  },
 });
 
 /** Admin and operator-auth routes. */

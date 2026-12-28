@@ -41,8 +41,7 @@ function build(target) {
     "t", "window", "awardWatchTarget",
     extractConst("escUiHtml") +
     extractFn("awardWatchOfferHTML") +
-    extractFn("awardWatchPreviewHTML") +
-    "return { awardWatchOfferHTML, awardWatchPreviewHTML };"
+    "return { awardWatchOfferHTML };"
   )(t, windowStub, target);
 }
 
@@ -58,23 +57,4 @@ test("awardWatchOfferHTML: renders nothing without a notice, or a notice with no
   assert.equal(awardWatchOfferHTML(undefined), "");
   assert.equal(awardWatchOfferHTML(null), "");
   assert.equal(awardWatchOfferHTML({ agency_name: "Housing Authority" }), "");
-});
-
-test("awardWatchPreviewHTML: no target set — tells the reader to open a specific notice first, not a silent blank preview", () => {
-  const { awardWatchPreviewHTML } = build(null);
-  const html = awardWatchPreviewHTML();
-  assert.match(html, /Open a specific notice/);
-});
-
-test("awardWatchPreviewHTML: a target is set — confirms what's being watched by label", () => {
-  const { awardWatchPreviewHTML } = build({ requestId: "20260701001", agency: "Housing Authority", label: "ELEVATOR MODERNIZATION AT VARIOUS DEVELOPMENTS" });
-  const html = awardWatchPreviewHTML();
-  assert.match(html, /ELEVATOR MODERNIZATION AT VARIOUS DEVELOPMENTS/);
-  assert.match(html, /No preview to show yet/);
-});
-
-test("awardWatchPreviewHTML: falls back to the agency name when no notice label was carried", () => {
-  const { awardWatchPreviewHTML } = build({ requestId: "20260701001", agency: "Housing Authority", label: "" });
-  const html = awardWatchPreviewHTML();
-  assert.match(html, /Housing Authority/);
 });

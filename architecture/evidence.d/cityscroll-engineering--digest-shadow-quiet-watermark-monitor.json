@@ -58,8 +58,8 @@
       "path": "worker/migrations/0035_digest_shadow_rebuild_base.sql"
     },
     {
-      "id": "digest-shadow-recovery-ops-contract",
-      "path": "worker/ops-contract.v1.json"
+      "id": "search-activity-ops-contract",
+      "path": "worker/src/lib/ops_contract.mjs"
     },
     {
       "id": "digest-shadow-recovery-bounded-memory-tests",

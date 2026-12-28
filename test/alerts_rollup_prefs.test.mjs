@@ -33,9 +33,7 @@ const FIXTURE_C_ROW = {
 };
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const html = SITE_SOURCE;
 const i18n = readFileSync(join(ROOT, "site/i18n.js"), "utf8");
-const alertsApp = readFileSync(join(ROOT, "site/app/alerts.mjs"), "utf8");
 
 test("demo account has more than one active watch so rollup applies", () => {
   const watches = demoRollupWatches();
@@ -158,17 +156,6 @@ test("mixed-lens rollup (not all watches money) keeps the existing multi-watch s
   assert.match(model.subject, /3 watches/);
 });
 
-test("#alerts mounts rollup prefs panel and group-by chips", () => {
-  assert.match(html, /id="alerts-rollup-prefs"/);
-  assert.match(html, /id="rollupgroupby"/);
-  assert.match(html, /id="alerts-rollup-emailmock"/);
-  assert.match(html, /id="alertsPrefsManage"/);
-  assert.match(html, /function renderAlertsRollupPrefs/);
-  assert.match(html, /function initAlertsRollupPrefs/);
-  assert.match(html, /import\("\.\.\/alerts_rollup_prefs\.mjs"\)/);
-  assert.match(html, /view"\) === "rollup"/);
-});
-
 test("English i18n carries alerts rollup preference keys", () => {
   for (const key of [
     "alerts_rollup_summary",
@@ -197,8 +184,4 @@ test("public demo contract opens the top-level watch manager in Following", () =
   assert.equal(entry.expectations.pathname, "/following/");
   assert.ok(entry.expectations.visible.some((loc) => loc.selector === "#your-following" && loc.text === "Your watches"));
   assert.ok(entry.expectations.visible.some((loc) => loc.selector === "[data-personal-watch-list]"));
-});
-
-test("the owning client module documents the alerts rollup prefs surface", () => {
-  assert.match(alertsApp, /alerts-rollup-prefs|#alerts\?view=rollup|multi-watch digest rollup/i);
 });

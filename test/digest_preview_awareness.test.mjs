@@ -21,12 +21,11 @@ const esc = (s) => String(s == null ? "" : s).replace(/[<>&]/g, (c) => ({
   "<": "&lt;", ">": "&gt;", "&": "&amp;",
 }[c]));
 
-test("index.html wires dig awareness into aPreview and digItemHTML", () => {
+test("site source wires dig awareness into digItemHTML", () => {
   assert.match(INDEX, /import\("\.\.\/digest_item_awareness\.mjs"\)/);
   assert.match(INDEX, /ensureDigAwarenessTools/);
   assert.match(INDEX, /digAwarenessHTML/);
   assert.match(INDEX, /function digItemHTML\(kind, r, keywords, awarenessTools\)/);
-  assert.match(INDEX, /await ensureDigAwarenessTools\(\)/);
 });
 
 test("preview solicitation fixture carries closing-soon + package next step", () => {

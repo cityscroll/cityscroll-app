@@ -117,7 +117,7 @@ contracts above rather than a second inventory here:
 | Search-execution receipt fields and retention | [`capabilities/search_activity.mjs`](../capabilities/search_activity.mjs) |
 | Account search-history entries and retention | [`capabilities/search_history.mjs`](../capabilities/search_history.mjs) |
 | The published projection and its allowlist | [`worker/src/lib/public_search_usage.mjs`](../worker/src/lib/public_search_usage.mjs) |
-| KV prefix semantics for all of the above | `worker/ops-contract.v1.json` |
+| KV prefix semantics for all of the above | [`worker/src/lib/ops_contract.mjs`](../worker/src/lib/ops_contract.mjs) |
 
 ## Verification
 
