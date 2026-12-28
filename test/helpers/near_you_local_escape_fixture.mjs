@@ -28,8 +28,24 @@ export const LOCAL_ESCAPE_KEYS = Object.freeze([
 /** Community districts overlapping Kensington (BK1203), kept for wider-district previews. */
 export const LOCAL_ESCAPE_DISTRICTS = Object.freeze(["K12", "K14"]);
 
+const RECORD_FIELDS = Object.freeze(["id", "title", "agency", "type", "date", "status", "basis", "confidence", "basis_method", "route"]);
+const GEO_FIELDS = Object.freeze(["key", "type", "id", "label", "relation", "method", "location_role", "basis", "confidence"]);
+
 function pick(source, keys) {
   return Object.fromEntries(keys.filter((key) => source && key in source).map((key) => [key, source[key]]));
+}
+
+function reduceRecord(record, retainedKeys) {
+  const out = pick(record, RECORD_FIELDS);
+  const geographies = record?.place?.geographies;
+  if (Array.isArray(geographies)) {
+    out.place = {
+      geographies: geographies
+        .filter((row) => retainedKeys.has(row?.key))
+        .map((row) => pick(row, GEO_FIELDS)),
+    };
+  }
+  return out;
 }
 
 /** Reduce the full published activity to the rows these tests read. */
@@ -37,15 +53,22 @@ export function reduceDistrictActivity(full) {
   const geography = full.geography_items;
   const byKey = pick(geography.by_key, LOCAL_ESCAPE_KEYS);
   const districts = pick(full.district_items.by_level.community_district, LOCAL_ESCAPE_DISTRICTS);
+  const retainedKeys = new Set([
+    ...LOCAL_ESCAPE_KEYS,
+    ...LOCAL_ESCAPE_DISTRICTS.map((code) => `geography:community_district:${code}`),
+  ]);
   const idsFor = (lens) => [...new Set([
     ...Object.values(byKey).flatMap((row) => row?.[lens] || []),
     ...Object.values(districts).flatMap((row) => row?.[lens] || []),
   ].map(String))].sort();
   // Meetings is the lens under test; Sheepshead Bay's one Land project proves
   // that other-lens membership never becomes Meetings membership.
+  const reduceLens = (source, ids) => Object.fromEntries(
+    Object.entries(pick(source, ids)).map(([id, record]) => [id, reduceRecord(record, retainedKeys)]),
+  );
   const records = {
-    meetings: pick(full.records.meetings, idsFor("meetings")),
-    land: pick(full.records.land, byKey["geography:nta2020:BK1503"]?.land || []),
+    meetings: reduceLens(full.records.meetings, idsFor("meetings")),
+    land: reduceLens(full.records.land, byKey["geography:nta2020:BK1503"]?.land || []),
   };
   return {
     schema: full.schema,

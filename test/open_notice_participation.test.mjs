@@ -283,9 +283,12 @@ function captureText() {
   // Synthetic text for the retained capture: every notice has a text row, and about one row in
   // eleven cites section 6-129 so the size measurement includes quotes. That share is set above
   // the one in twenty-one measured on the publisher's open list of 2026-12-10.
+  const firstHuman = RAW.findIndex((r) => r.category_description === "Human Services/Client Services");
   return RAW.map((row, index) => ({
     request_id: row.request_id,
-    additional_description_1: index % 15 === 0 ? GOAL_TEXT : index % 41 === 0 ? CITE_ONLY_TEXT : "Scope of work as described in the solicitation documents.",
+    additional_description_1: ((index % 6 === 0 && index < 96) || index === firstHuman)
+      ? GOAL_TEXT
+      : index % 41 === 0 ? CITE_ONLY_TEXT : "Scope of work as described in the solicitation documents.",
   }));
 }
 
@@ -354,20 +357,20 @@ test("snapshot: participation adds no more than 15 percent to the file", () => {
 test("builder fixture mode publishes the block; a failed text read keeps every notice", async () => {
   const built = await buildAll({ fixture: true, now: NOW, moneyOpenSolicitationsOnly: true });
   const snap = built.money_open_solicitations;
-  assert.equal(snap.count, 194);
+  assert.equal(snap.count, 105);
   assert.equal(snap.participation.schema, OPEN_NOTICE_PARTICIPATION_SCHEMA);
   assert.equal(sumCounts(snap.participation.by_state) + snap.participation.state_not_derived, snap.count);
   assert.equal(sumCounts(snap.participation.by_state), 13, "the retained text fixture covers 13 notices");
-  assert.equal(snap.participation.state_not_derived_by_reason.notice_text_missing, 181);
+  assert.equal(snap.participation.state_not_derived_by_reason.notice_text_missing, 92);
 
   const failed = buildMoneyOpenSolicitationsSnapshot(
     { rows: RAW, sourceCount: COUNT, workSite: { unavailable: "text-http-503", observedAt: NOW.toISOString() } },
     { now: NOW },
   );
-  assert.equal(failed.count, 194);
+  assert.equal(failed.count, 105);
   assert.equal(failed.population.state, "complete");
   assert.equal(failed.participation.state, "unavailable");
-  assert.equal(failed.participation.state_not_derived, 194);
+  assert.equal(failed.participation.state_not_derived, 105);
 });
 
 test("committed artifact: when it carries the block, its counts and references hold", () => {

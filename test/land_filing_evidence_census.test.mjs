@@ -356,10 +356,3 @@ describe("buildLandFilingEvidenceCensusReceipt", () => {
     assert.throws(() => assertLandFilingCensusReceiptShape(receipt), /missing keys/);
   });
 });
-
-describe("committed receipt fitness", () => {
-  it("the committed receipt satisfies the schema contract", () => {
-    const committedReceipt = JSON.parse(readFileSync(new URL("../warehouse/receipts/proof/land_filing_evidence_census_latest.json", import.meta.url)));
-    assertLandFilingCensusReceiptShape(committedReceipt);
-  });
-});

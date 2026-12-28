@@ -23,8 +23,23 @@ export const SECTION_ISOLATION_KEYS = Object.freeze([MIDWOOD, SHEEPSHEAD_BAY]);
 export const SPECIAL_BUCKETS = Object.freeze(["citywide", "virtual", "unlocated"]);
 const LENS = "meetings";
 
+const RECORD_FIELDS = Object.freeze(["id", "title", "agency", "type", "date", "status", "basis", "confidence", "basis_method", "route"]);
+const GEO_FIELDS = Object.freeze(["key", "type", "id", "label", "relation", "method", "location_role", "basis", "confidence"]);
+
 function pick(source, keys) {
   return Object.fromEntries(keys.filter((key) => source && key in source).map((key) => [key, source[key]]));
+}
+
+function reduceRecord(record) {
+  const out = pick(record, RECORD_FIELDS);
+  const geographies = record?.place?.geographies;
+  if (Array.isArray(geographies)) {
+    const kept = geographies
+      .filter((row) => SECTION_ISOLATION_KEYS.includes(row?.key))
+      .map((row) => pick(row, GEO_FIELDS));
+    if (kept.length > 0) out.place = { geographies: kept };
+  }
+  return out;
 }
 
 /** Reduce the full published activity to the Meetings rows these tests read. */
@@ -54,7 +69,11 @@ export function reduceSectionIsolationActivity(full) {
       definitions: pick(geography.definitions, SECTION_ISOLATION_KEYS),
       by_key: byKey,
     },
-    records: { [LENS]: pick(full.records[LENS], ids) },
+    records: {
+      [LENS]: Object.fromEntries(
+        Object.entries(pick(full.records[LENS], ids)).map(([id, record]) => [id, reduceRecord(record)]),
+      ),
+    },
   };
 }
 

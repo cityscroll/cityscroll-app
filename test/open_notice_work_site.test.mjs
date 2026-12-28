@@ -432,11 +432,11 @@ test("the snapshot builder publishes work_site_coverage beside the category cove
     { now: NOW },
   );
   assert.equal(snap.population.state, "complete");
-  assert.equal(snap.count, 194);
+  assert.equal(snap.count, 105);
   assert.equal(snap.work_site_coverage.state, "measured");
-  assert.equal(snap.work_site_coverage.open_notices, 194);
-  assert.equal(snap.work_site_coverage.available + snap.work_site_coverage.missing, 194);
-  assert.equal(snap.work_site_coverage.by_reason.notice_text_missing, 194 - TEXT.length);
+  assert.equal(snap.work_site_coverage.open_notices, 105);
+  assert.equal(snap.work_site_coverage.available + snap.work_site_coverage.missing, 105);
+  assert.equal(snap.work_site_coverage.by_reason.notice_text_missing, 105 - TEXT.length);
   assert.equal(snap.work_site_coverage.available, 6);
   for (const notice of snap.notices) {
     assert.ok(["available", "missing"].includes(notice.coverage.work_site.state));
@@ -457,19 +457,19 @@ test("an unavailable text read is recorded on the artifact and does not drop the
     { rows: RAW, sourceCount: COUNT, workSite: { unavailable: "soda-http-503", observedAt: NOW.toISOString() } },
     { now: NOW },
   );
-  assert.equal(snap.count, 194);
+  assert.equal(snap.count, 105);
   assert.equal(snap.work_site_coverage.state, "unavailable");
-  assert.equal(snap.work_site_coverage.by_reason.text_unavailable, 194);
+  assert.equal(snap.work_site_coverage.by_reason.text_unavailable, 105);
 });
 
 test("builder fixture mode reads the retained text and publishes the measured cohort", async () => {
   const built = await buildAll({ fixture: true, now: NOW, moneyOpenSolicitationsOnly: true });
   const coverage = built.money_open_solicitations.work_site_coverage;
   assert.equal(coverage.state, "measured");
-  assert.equal(coverage.open_notices, 194);
+  assert.equal(coverage.open_notices, 105);
   assert.equal(coverage.available, 6);
   assert.equal(coverage.by_reason.resolved, 6);
-  assert.equal(coverage.by_reason.notice_text_missing, 194 - 13);
+  assert.equal(coverage.by_reason.notice_text_missing, 105 - 13);
   const strip = built.money_open_solicitations.notices.find((row) => row.request_id === "20260930001");
   assert.deepEqual(strip.work_sites.map((site) => site.community_district.id), ["X07"]);
 });

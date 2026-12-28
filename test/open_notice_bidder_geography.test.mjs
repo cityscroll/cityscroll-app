@@ -411,7 +411,7 @@ test("batch fixture snapshot publishes bidder_geography_coverage beside work_sit
   const coverage = snap.bidder_geography_coverage;
   assert.equal(coverage.schema, OPEN_NOTICE_BIDDER_GEOGRAPHY_COVERAGE_SCHEMA);
   assert.equal(coverage.state, "measured");
-  assert.equal(coverage.open_notices, 194);
+  assert.equal(coverage.open_notices, 105);
   assert.equal(coverage.available + coverage.missing, coverage.open_notices);
   assert.deepEqual(Object.keys(coverage.by_basis), [...BIDDER_GEOGRAPHY_PRECEDENCE]);
   assert.equal(Object.values(coverage.by_basis).reduce((sum, value) => sum + value, 0), coverage.open_notices);

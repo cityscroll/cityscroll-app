@@ -21,8 +21,10 @@ import {
   validateCommunityBoardFinancialIdentity,
 } from "../site/community_board_financial_identity.mjs";
 
+import { buildCommunityBoardFinancialIdentityReceipt } from "./helpers/community_board_financial_identity_receipt.mjs";
+
 const registry = JSON.parse(readFileSync("site/data/community_board_financial_identity_crosswalk.json", "utf8"));
-const identityReceipt = JSON.parse(readFileSync("warehouse/receipts/proof/community_board_financial_identity_latest.json", "utf8"));
+const identityReceipt = buildCommunityBoardFinancialIdentityReceipt(registry);
 const inventory = JSON.parse(readFileSync("warehouse/fixtures/community-board-payroll/fy2025_identity_inventory.json", "utf8"));
 const contextFixture = JSON.parse(readFileSync("warehouse/fixtures/community-board-payroll/fy2025_payroll_context.json", "utf8"));
 const titleMart = JSON.parse(readFileSync("site/data/payroll_title_warehouse_lookup.json", "utf8"));
