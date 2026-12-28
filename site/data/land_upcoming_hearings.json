@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-27T14:03:35.874Z",
+  "generated_at": "2026-12-28T19:48:05.861Z",
   "sources": [
     "zap-api-dispositions",
     "zap-api-milestones"
@@ -9,15 +9,15 @@
   "materialization": {
     "method": "zap_published_hearing_sweep_v2",
     "mode": "live",
-    "today": "2026-12-27",
+    "today": "2026-12-28",
     "projects_listed": 234,
     "projects_fetched": 234,
     "projects_failed": 0,
     "unavailable_project_ids": [],
-    "hearings_extracted": 405,
-    "disposition_hearings_extracted": 95,
+    "hearings_extracted": 408,
+    "disposition_hearings_extracted": 98,
     "milestone_hearings_extracted": 310,
-    "disposition_upcoming_count": 3,
+    "disposition_upcoming_count": 5,
     "milestone_upcoming_count": 12,
     "incremental_milestone_count": 12,
     "accepted_milestone_classes": {
@@ -25,7 +25,7 @@
     },
     "published_meeting_dates_evaluated": 820,
     "hearing_shaped_candidates_reviewed": 794,
-    "upcoming_count": 15,
+    "upcoming_count": 17,
     "statuses": [
       "In Public Review",
       "Noticed",
@@ -441,6 +441,116 @@
       "public_status": "In Public Review",
       "community_district": "R02",
       "cc_district": "50",
+      "latitude": null,
+      "longitude": null
+    },
+    {
+      "schema_version": 1,
+      "source": "zap-api-dispositions",
+      "project_id": "2025Q0124",
+      "portal_url": "https://zap.planning.nyc.gov/projects/2025Q0124",
+      "borough": "Queens",
+      "disposition_id": "c5a75626-1c17-f111-8406-001dd803ffab",
+      "disposition_name": "2025Q0124_ZM_QN BP",
+      "representing": "Borough President",
+      "phase_id": "borough_president",
+      "hearing_date": "2027-01-07",
+      "hearing_at": "2027-01-07T14:30:00.000Z",
+      "hearing_location_raw": "Virtually on youtube.com/@queensbp OR in-person at 120-55 Queens Blvd, Borough President's Conference Room",
+      "venue_address": "120-55 Queens Blvd, Borough President's Conference Room",
+      "livestream_url": "https://youtube.com/@queensbp",
+      "vote_location": null,
+      "attendance_modes": [
+        "livestream",
+        "in_person"
+      ],
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=120-55%20Queens%20Blvd%2C%20Borough%20President's%20Conference%20Room%2C%20New%20York%2C%20NY",
+      "parse_status": "parsed",
+      "provenance": {
+        "field": "dcp-publichearinglocation",
+        "source": "zap-api-dispositions",
+        "derived": [
+          {
+            "field": "livestream_url",
+            "method": "regex_location_text",
+            "excerpt": "youtube.com/@queensbp"
+          },
+          {
+            "field": "venue_address",
+            "method": "regex_in_person_at",
+            "excerpt": "in-person at 120-55 Queens Blvd, Borough President's Conference Room"
+          }
+        ],
+        "hearing_at": {
+          "field": "dcp-dateofpublichearing",
+          "source": "zap-api-dispositions",
+          "value": "2027-01-07T14:30:00.000Z"
+        },
+        "representing": {
+          "field": "dcp-representing",
+          "source": "zap-api-dispositions",
+          "value": "Borough President"
+        }
+      },
+      "project_name": "Steinway Street and 34th Avenue Rezoning",
+      "public_status": "In Public Review",
+      "community_district": "Q01",
+      "cc_district": "22",
+      "latitude": null,
+      "longitude": null
+    },
+    {
+      "schema_version": 1,
+      "source": "zap-api-dispositions",
+      "project_id": "2026Q0198",
+      "portal_url": "https://zap.planning.nyc.gov/projects/2026Q0198",
+      "borough": "Queens",
+      "disposition_id": "5b11565f-9c92-f111-ab0f-001dd80055e6",
+      "disposition_name": "2026Q0198_ZM_QN BP",
+      "representing": "Borough President",
+      "phase_id": "borough_president",
+      "hearing_date": "2027-01-07",
+      "hearing_at": "2027-01-07T14:30:00.000Z",
+      "hearing_location_raw": "Virtually at www.youtube.com/@queensbp OR In-person at 120-55 Queens Blvd in the Borough President's Conference Room",
+      "venue_address": "120-55 Queens Blvd in the Borough President's Conference Room",
+      "livestream_url": "https://www.youtube.com/@queensbp",
+      "vote_location": null,
+      "attendance_modes": [
+        "livestream",
+        "in_person"
+      ],
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=120-55%20Queens%20Blvd%20in%20the%20Borough%20President's%20Conference%20Room%2C%20New%20York%2C%20NY",
+      "parse_status": "parsed",
+      "provenance": {
+        "field": "dcp-publichearinglocation",
+        "source": "zap-api-dispositions",
+        "derived": [
+          {
+            "field": "livestream_url",
+            "method": "regex_location_text",
+            "excerpt": "www.youtube.com/@queensbp"
+          },
+          {
+            "field": "venue_address",
+            "method": "regex_in_person_at",
+            "excerpt": "In-person at 120-55 Queens Blvd in the Borough President's Conference Room"
+          }
+        ],
+        "hearing_at": {
+          "field": "dcp-dateofpublichearing",
+          "source": "zap-api-dispositions",
+          "value": "2027-01-07T14:30:00.000Z"
+        },
+        "representing": {
+          "field": "dcp-representing",
+          "source": "zap-api-dispositions",
+          "value": "Borough President"
+        }
+      },
+      "project_name": "34-49 Steinway Street Rezoning",
+      "public_status": "Noticed",
+      "community_district": "Q01",
+      "cc_district": "22",
       "latitude": null,
       "longitude": null
     },
