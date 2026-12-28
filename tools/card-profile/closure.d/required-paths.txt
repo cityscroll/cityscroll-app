@@ -1045,7 +1045,6 @@ test/entity_double_escaping_preview_cards.test.mjs
 test/entity_identity_reporting.test.mjs
 test/entity_pivot_links.test.mjs
 test/entity_pivot_scope.test.mjs
-test/entity_resolution_alias_proposals.test.mjs
 test/entity_resolution_assertion_evidence.test.mjs
 test/evidence_bearing_provenance_graph.test.mjs
 test/evidence_store.test.mjs
