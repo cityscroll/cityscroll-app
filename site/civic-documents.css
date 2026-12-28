@@ -794,6 +794,54 @@ select {
   color: var(--color-text-muted);
 }
 
+.exam-lead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-3) 0 0;
+  color: var(--color-text);
+  font: 600 1rem/1.45 var(--font-interface);
+}
+
+.exam-document .exam-primary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  padding-block: var(--space-5);
+}
+
+.exam-document a.exam-primary-action {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-action);
+  border-radius: var(--radius-sm);
+  background: var(--color-action);
+  color: var(--color-surface);
+  font: 700 .9375rem/1.2 var(--font-interface);
+  text-decoration: none;
+}
+
+.exam-document a.exam-primary-action:hover,
+.exam-document a.exam-primary-action:focus-visible {
+  background: var(--color-action-hover);
+}
+
+.exam-document a.exam-notice-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+
+.exam-document a.exam-primary-action:focus-visible,
+.exam-document a.exam-notice-link:focus-visible {
+  outline: 2px solid var(--color-focus, var(--color-action));
+  outline-offset: 2px;
+}
+
 .node-actions,
 .exam-actions,
 .civic-object-actions {
@@ -2262,6 +2310,7 @@ select {
   .exam-back,
   .node-actions,
   .exam-actions,
+  .exam-primary-actions,
   .civic-object-actions,
   .node-footer,
   .exam-footer,

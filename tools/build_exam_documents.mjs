@@ -7,7 +7,17 @@ import { createRequire } from "node:module";
 import { retireLegacyDiamondLinks } from "../site/affordance_grammar.mjs";
 import { buildExamProcessSpine } from "../site/exam_process_spine.mjs";
 import { buildExamPhaseView } from "../site/exam_phase_spine.mjs";
-import { renderExamDocument, examDocumentPath, ELIGIBLE_LIST_GUIDE_HREF } from "../site/exam_document.mjs";
+import {
+  renderExamDocument,
+  examDocumentPath,
+  ELIGIBLE_LIST_GUIDE_HREF,
+  EXAM_COHORT_HEADING,
+  EXAM_FAMILY_HEADING,
+  EXAM_LIST_TIMING_HEADING,
+  examResearchAnswer,
+  examLeadHtml,
+  examPrimaryActionsHtml,
+} from "../site/exam_document.mjs";
 import { buildTitleCodeFamilyIndex } from "../site/title_code_family.mjs";
 import { formatHumanDate, formatHumanDateRange } from "../site/human_date.mjs";
 
@@ -38,11 +48,15 @@ export function examDocumentOutputs(artifact = JSON.parse(readFileSync(join(SITE
   const directory = join(SITE, "exams");
   if (existsSync(directory)) for (const entry of readdirSync(directory)) {
     const path = join(directory, entry, "index.html");
-    if (!/^\d+$/.test(entry) || current.has(path) || !existsSync(path)) continue;
+    if (!isExamDirectoryName(entry) || current.has(path) || !existsSync(path)) continue;
     const html = readFileSync(path, "utf8");
-    outputs.push([path, refreshRetainedExamNavigation(html)]);
+    outputs.push([path, refreshRetainedExamNavigation(html, { today })]);
   }
   return outputs;
+}
+
+function isExamDirectoryName(entry) {
+  return /^\d+$/.test(entry);
 }
 
 function retainedEligibilityCohort(html) {
@@ -76,7 +90,8 @@ export function refreshRetainedExamListTiming(html) {
   const nText = Number(n).toLocaleString("en-US");
   const replacement = [
     `<section class="node-section exam-section" aria-labelledby="exam-list-timing-benchmark-heading" data-export-class="exam_prediction">`,
-    `<h2 id="exam-list-timing-benchmark-heading">Eligible-list timing benchmark</h2>`,
+    `<h2 id="exam-list-timing-benchmark-heading">${EXAM_LIST_TIMING_HEADING}</h2>`,
+    `<p class="exam-answer" data-exam-answer="1">${examResearchAnswer({ n: Number(n), sinceYear: Number(year), medianMonths: Number(months) })}</p>`,
     `<p class="exam-list-timing-benchmark" data-staffing-list-benchmark="1" data-benchmark-subject="eligible-list-establishment" data-benchmark-cohort="${cohort}" data-benchmark-value="${months}-months" data-benchmark-n="${n}" data-benchmark-since-year="${year}">${label} benchmark: Across <strong>${nText} exams since ${year}</strong>, the median time from application close to eligible-list establishment was about <strong>${months} months</strong>.</p>`,
     `<p class="exam-muted"><a href="${href}">How this is calculated</a>.</p>`,
     `</section>`,
@@ -97,17 +112,77 @@ export function refreshRetainedExamDates(html) {
       (whole, lead, value) => `${lead}${formatHumanDate(value) || value}`);
 }
 
-export function refreshRetainedExamNavigation(retained) {
+function decodeAttr(value) {
+  return String(value || "").replaceAll("&amp;", "&").replaceAll("&quot;", '"').replaceAll("&#39;", "'");
+}
+
+/** Bring a retained exam page's reader order in line with the current document. */
+export function refreshRetainedExamReaderChrome(html, { today } = {}) {
+  let updated = html
+    .replaceAll(">Explore exam cohorts<", `>${EXAM_COHORT_HEADING}<`)
+    .replaceAll(">Explore this title-code family<", `>${EXAM_FAMILY_HEADING}<`)
+    .replaceAll(">Eligible-list timing benchmark<", `>${EXAM_LIST_TIMING_HEADING}<`);
+  if (!updated.includes('data-exam-answer="1"')) {
+    updated = updated.replace(
+      /(<h2 id="exam-list-timing-benchmark-heading">[\s\S]*?<\/h2>)(\s*)(<p class="exam-list-timing-benchmark"[^>]*>)/,
+      (whole, heading, space, paragraph) => {
+        const count = paragraph.match(/data-benchmark-n="(\d+)"/);
+        const year = paragraph.match(/data-benchmark-since-year="(\d{4})"/);
+        const months = paragraph.match(/data-benchmark-value="(\d+)-months"/);
+        if (!count || !year || !months) return whole;
+        const sentence = examResearchAnswer({
+          n: Number(count[1]),
+          sinceYear: Number(year[1]),
+          medianMonths: Number(months[1]),
+        });
+        if (!sentence) return whole;
+        return `${heading}${space}<p class="exam-answer" data-exam-answer="1">${sentence}</p>${space}${paragraph}`;
+      },
+    );
+  }
+  updated = updated.replace(
+    /<nav class="node-actions exam-actions" aria-label="Exam actions" data-export-class="exam_actions">[\s\S]*?<\/nav>/,
+    (nav) => {
+      const hrefs = [...nav.matchAll(/href="([^"]+)"/g)].map((match) => decodeAttr(match[1]));
+      const id = (nav.match(/data-exam-watch="(\d+)"/) || [])[1];
+      if (!id || hrefs.length < 2) return nav;
+      return examPrimaryActionsHtml({ examNumber: id, applicationURL: hrefs[0], noticeURL: hrefs[1] });
+    },
+  );
+  if (today && !updated.includes('data-exam-lead="1"')) {
+    const payload = updated.match(/<script id="exam-payload" type="application\/json">([\s\S]*?)<\/script>/);
+    if (payload) {
+      let exam = null;
+      try { exam = JSON.parse(payload[1]); } catch { exam = null; }
+      if (exam) {
+        const lead = examLeadHtml(exam, {
+          today,
+          status: Staffing.statusFor(exam, today),
+          feeSalary: Staffing.examFeeSalaryView(exam),
+        });
+        if (lead) {
+          updated = updated.replace(/<span>Application window: [^<]*<\/span>/, "");
+          updated = updated.replace(/<nav class="exam-primary-actions"/, `${lead}\n  <nav class="exam-primary-actions"`);
+        }
+      }
+    }
+  }
+  return updated;
+}
+
+export function refreshRetainedExamNavigation(retained, options = {}) {
   // A retained page keeps its published facts, but never the retired link prefix.
   const html = refreshRetainedExamDates(retireLegacyDiamondLinks(retained));
   const oldHref = "/about.html#staffing-list-establishment-formula";
-  if (!html.includes(oldHref) && !html.includes(ELIGIBLE_LIST_GUIDE_HREF)
-      && !html.includes("Expect the eligible list about")) return html;
-  let updated = html.replaceAll(oldHref, ELIGIBLE_LIST_GUIDE_HREF);
-  updated = refreshRetainedExamListTiming(updated);
-  if (!updated.includes('src="/guide_navigation.mjs"')) {
-    updated = updated.replace("</body>", '<script type="module" src="/guide_navigation.mjs"></script></body>');
+  let updated = html;
+  if (html.includes(oldHref) || html.includes(ELIGIBLE_LIST_GUIDE_HREF) || html.includes("Expect the eligible list about")) {
+    updated = html.replaceAll(oldHref, ELIGIBLE_LIST_GUIDE_HREF);
+    updated = refreshRetainedExamListTiming(updated);
+    if (!updated.includes('src="/guide_navigation.mjs"')) {
+      updated = updated.replace("</body>", '<script type="module" src="/guide_navigation.mjs"></script></body>');
+    }
   }
+  updated = refreshRetainedExamReaderChrome(updated, options);
   return updated;
 }
 

@@ -20,6 +20,27 @@ import { renderConnectedRecordsSection } from "./connected_records_section.mjs";
 
 export const ELIGIBLE_LIST_GUIDE_HREF = "/guide/understand/flags-and-historical-patterns/#eligible-list-timing";
 
+/** Questions the research sections answer. The detail under each heading stays. */
+export const EXAM_COHORT_HEADING = "Which other exams share this timing, format, pay, or fee?";
+export const EXAM_FAMILY_HEADING = "What other exams fill this job?";
+export const EXAM_LIST_TIMING_HEADING = "How long until people are hired from this list?";
+
+/**
+ * One sentence only when the published count and the year it was measured
+ * are both present. A missing count is left out, never printed as zero.
+ */
+export function examResearchAnswer({ n, sinceYear, medianMonths } = {}) {
+  const count = Number(n);
+  const year = Number(sinceYear);
+  const months = Number(medianMonths);
+  if (!Number.isInteger(count) || count < 1) return "";
+  if (!Number.isInteger(year) || year < 1900) return "";
+  if (!Number.isFinite(months)) return "";
+  const monthWord = months === 1 ? "month" : "months";
+  const examWord = count === 1 ? "exam" : "exams";
+  return `About ${months.toLocaleString("en-US")} ${monthWord}, across ${count.toLocaleString("en-US")} ${examWord} since ${year}.`;
+}
+
 const DCAS_AGENCY_NAME = "Citywide Administrative Services";
 const DCAS_AGENCY_REF = entityRouteRef("agency", DCAS_AGENCY_NAME);
 const DCAS_AGENCY_HREF = entityHref({ ref: DCAS_AGENCY_REF, label: DCAS_AGENCY_NAME });
@@ -136,7 +157,7 @@ function examFacetPivotsHTML(exam, today) {
     })}</span>`;
   }).filter(Boolean);
   return renderNodeSection({
-    heading: "Explore exam cohorts",
+    heading: EXAM_COHORT_HEADING,
     headingId: "exam-facet-heading",
     extraClass: "exam-section exam-facet-pivots",
     body: rows.length ? `<div class="exam-facet-pivot-list">${rows.join("")}</div>` : "",
@@ -164,14 +185,14 @@ function titleCodeFamilyHTML(exam, familyMembers = []) {
     ? `the civil-service job title these exams fill.`
     : `exams that appear to fill the same civil-service job title.`;
   return renderNodeSection({
-    heading: "Explore this title-code family",
+    heading: EXAM_FAMILY_HEADING,
     headingId: "exam-title-code-family-heading",
     extraClass: "exam-section exam-title-code-family",
     attrs: {
       "data-title-code-family-surface": "navigational",
       "data-consequence-tier": "navigational_exploratory",
     },
-    body: `<p class="exam-title-family-lede"><span>${esc(family.label)}</span>${marker}: <code>${esc(family.code)}</code> — ${meaning}</p><nav class="exam-title-family-list" aria-label="Related exams in this title-code family">${links}</nav>`,
+    body: `<p class="exam-title-family-lede"><span>${esc(family.label)}</span>${marker}: <code>${esc(family.code)}</code> — ${meaning}</p><nav class="exam-title-family-list" aria-label="Other exams for this job">${links}</nav>`,
   });
 }
 
@@ -192,12 +213,15 @@ function predictionHTML(exam) {
   const months = Number(forecast.median_months);
   const monthsText = Number.isFinite(months) ? months.toLocaleString("en-US") : "—";
   const monthsValue = Number.isFinite(months) ? `${months}-months` : "unknown";
+  const answer = examResearchAnswer({ n: forecast.n, sinceYear: forecast.since_year, medianMonths: forecast.median_months });
+  const answerHtml = answer ? `<p class="exam-answer" data-exam-answer="1">${esc(answer)}</p>` : "";
   if (hasQualifiedListPrediction(forecast)) {
     const window = forecast.prediction?.predicted_window;
     const basis = Number.isFinite(Number(forecast.n))
       ? `Historical cohort: ${Number(forecast.n).toLocaleString("en-US")} past exams since ${esc(forecast.since_year || 2018)}.`
       : "Historical cohort from the current exam snapshot.";
     return [
+      answerHtml,
       `<p class="exam-prediction-claim" data-prediction-subject="eligible-list-establishment" data-prediction-value="${esc(monthsValue)}">Expect the eligible list about <strong>${monthsText} months after applications close.</strong></p>`,
       window ? `<p class="exam-prediction-window">Statistical range ${dateRange(window.p10, window.p90)}; median ${date(window.p50)}.</p>` : "",
       `<p class="exam-muted">${basis} <a href="${ELIGIBLE_LIST_GUIDE_HREF}">How this range is calculated</a>.</p>`,
@@ -208,9 +232,77 @@ function predictionHTML(exam) {
   const year = forecast.since_year || 2018;
   const nText = Number.isFinite(n) ? n.toLocaleString("en-US") : "—";
   return [
+    answerHtml,
     `<p class="exam-list-timing-benchmark" data-staffing-list-benchmark="1" data-benchmark-subject="eligible-list-establishment" data-benchmark-cohort="${esc(cohort)}" data-benchmark-value="${esc(monthsValue)}" data-benchmark-n="${esc(Number.isFinite(n) ? String(n) : "")}" data-benchmark-since-year="${esc(String(year))}">${esc(cohortBenchmarkLabel(cohort))} benchmark: Across <strong>${nText} exams since ${esc(String(year))}</strong>, the median time from application close to eligible-list establishment was about <strong>${monthsText} months</strong>.</p>`,
     `<p class="exam-muted"><a href="${ELIGIBLE_LIST_GUIDE_HREF}">How this is calculated</a>.</p>`,
-  ].join("\n");
+  ].filter(Boolean).join("\n");
+}
+
+function daysApart(today, day) {
+  const end = Date.parse(`${String(day).slice(0, 10)}T12:00:00Z`);
+  const now = Date.parse(`${String(today).slice(0, 10)}T12:00:00Z`);
+  if (!Number.isFinite(end) || !Number.isFinite(now)) return null;
+  return Math.round((end - now) / 86400000);
+}
+
+function filingWords(exam, today, status) {
+  if (!exam?.application_start || !exam?.application_end) return "";
+  const range = dateRange(exam.application_start, exam.application_end);
+  if (!range) return "";
+  const key = String(status || "").toLowerCase();
+  if (key === "open") {
+    const left = daysApart(today, exam.application_end);
+    if (left == null || left < 0) return `Filing ${range}`;
+    if (left === 0) return `Filing ${range} · closes today`;
+    const word = left === 1 ? "day" : "days";
+    return `Filing ${range} · ${left.toLocaleString("en-US")} ${word} left`;
+  }
+  if (key === "upcoming") {
+    const left = daysApart(today, exam.application_start);
+    if (left == null || left < 0) return `Filing ${range}`;
+    if (left === 0) return `Filing ${range} · opens today`;
+    const word = left === 1 ? "day" : "days";
+    return `Filing ${range} · opens in ${left.toLocaleString("en-US")} ${word}`;
+  }
+  if (key === "closed") {
+    const closed = date(exam.application_end);
+    return closed ? `Filing closed ${closed}` : `Filing ${range}`;
+  }
+  return `Filing ${range}`;
+}
+
+export function examLeadHtml(exam, { today, status, feeSalary = {}, escape = esc } = {}) {
+  const filing = filingWords(exam, today, status);
+  const salary = feeSalary.salary_min != null
+    ? `Salary ${money(feeSalary.salary_min)}${feeSalary.salary_max != null ? `–${money(feeSalary.salary_max)}` : ""}`
+    : "";
+  const fee = feeSalary.fee != null ? `Fee ${money(feeSalary.fee)}` : "";
+  const parts = [
+    filing ? `<span class="exam-filing">${escape(filing)}</span>` : "",
+    salary ? `<span class="exam-lead-salary">${escape(salary)}</span>` : "",
+    fee ? `<span class="exam-lead-fee">${escape(fee)}</span>` : "",
+  ].filter(Boolean);
+  return parts.length ? `<p class="exam-lead" data-exam-lead="1">${parts.join("")}</p>` : "";
+}
+
+export function examPrimaryActionsHtml({ examNumber, applicationURL, noticeURL, escape = esc } = {}) {
+  const id = clean(examNumber);
+  const apply = officialSourceLink({
+    href: applicationURL,
+    label: "Apply",
+    className: "exam-primary-action primary",
+    attributes: { "data-exam-action": "apply" },
+    escape,
+  });
+  const email = `<a class="exam-primary-action primary" href="${escape(examWatchUrl(id))}" data-exam-watch="${escape(id)}">Email me changes</a>`;
+  const notice = officialSourceLink({
+    href: noticeURL,
+    label: "Read the notice",
+    className: "exam-notice-link",
+    attributes: { "data-exam-action": "source" },
+    escape,
+  });
+  return `<nav class="exam-primary-actions" aria-label="Exam actions" data-export-class="exam_actions">${apply}${email}${notice}</nav>`;
 }
 
 function listTimingSection(exam) {
@@ -218,7 +310,7 @@ function listTimingSection(exam) {
   if (!forecast) return "";
   const qualified = hasQualifiedListPrediction(forecast);
   return renderNodeSection({
-    heading: qualified ? "What may happen next" : "Eligible-list timing benchmark",
+    heading: qualified ? "What may happen next" : EXAM_LIST_TIMING_HEADING,
     headingId: qualified ? "exam-prediction-heading" : "exam-list-timing-benchmark-heading",
     exportClass: "exam_prediction",
     extraClass: "exam-section",
@@ -286,7 +378,6 @@ export function renderExamDocument(exam, options = {}) {
     : "";
   const applicationURL = exam.official_application_url || OASYS_URL;
   const noticeURL = exam.notice_url || DCAS_SCHEDULE_URL;
-  const watchURL = examWatchUrl(id);
   const facts = [
     ["Exam number", id],
     ["Application window", exam.application_start && exam.application_end ? dateRange(exam.application_start, exam.application_end) : ""],
@@ -295,11 +386,8 @@ export function renderExamDocument(exam, options = {}) {
     ["Eligibility", exam.eligibility === "promotion" ? "Promotion" : "Open competitive"],
   ].filter(([, value]) => value !== "" && value != null);
   const script = options.includeScript === false ? "" : `<script type="module" src="/guide_navigation.mjs"></script><script defer src="/export_workflows.js"></script><script type="module" src="/exam_document.mjs"></script><script type="module" src="/cite_or_reproduce_client.mjs"></script>`;
-  const actions = renderNodeActions([
-    { kind: "source", label: "Apply through the official site", href: applicationURL, primary: true, className: "exam-action", attrs: { "data-exam-action": "apply" } },
-    { kind: "source", label: "Read the official exam notice", href: noticeURL, className: "exam-action", attrs: { "data-exam-action": "source" } },
-    { kind: "link", label: "Watch this exam", href: watchURL, className: "exam-action", attrs: { "data-exam-watch": id } },
-  ], { ariaLabel: "Exam actions", exportClass: "exam_actions", extraClass: "exam-actions" });
+  const actions = examPrimaryActionsHtml({ examNumber: id, applicationURL, noticeURL });
+  const lead = examLeadHtml(exam, { today, status, feeSalary });
   const quiet = "exam-action cite-reproduce-secondary-control";
   const secondaryActions = renderNodeActions([
     { kind: "button", label: "Copy link", className: quiet, attrs: { "data-exam-copy": true } },
@@ -345,7 +433,8 @@ export function renderExamDocument(exam, options = {}) {
   <header class="node-hero exam-hero" data-export-class="exam_identity">
     <p class="node-kicker exam-kicker">Civil-service exam</p><h1>${esc(title)}</h1>
     <p class="exam-subject-line"><span class="exam-number">Exam ${esc(id)}</span> · ${DCAS_AGENCY_HREF ? constellationLink({ href: DCAS_AGENCY_HREF, label: "Published by DCAS", className: "exam-publisher-link", attributes: { "data-subject-ref": DCAS_AGENCY_REF }, escape: esc }) : "Published by DCAS"}</p>
-    <div class="exam-status-row"><span class="exam-status exam-status-${esc(status.toLowerCase())}" data-exam-status="${esc(status.toLowerCase())}">${esc(status)}</span>${exam.application_start && exam.application_end ? `<span>Application window: ${esc(dateRange(exam.application_start, exam.application_end))}</span>` : ""}</div>
+    <div class="exam-status-row"><span class="exam-status exam-status-${esc(status.toLowerCase())}" data-exam-status="${esc(status.toLowerCase())}">${esc(status)}</span></div>
+    ${lead}
   </header>
   ${actions}
   ${renderNodeSection({
