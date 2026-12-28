@@ -1243,14 +1243,20 @@ test("the suggestion fixture is the exact reduction of the pinned published snap
 
 test("A1: the unfiltered Meetings entry suggests Tribeca 26, Hell's Kitchen 12 and Financial District 9, and each link lists exactly those IDs", () => {
   const rows = suggestionRows();
-  const html = renderNearYouDocument(suggestionView(`${SUGGESTION_BASE}/`, rows));
-  const { heading, links } = renderedSuggestions(html);
-  assert.equal(heading, "Neighborhoods with mapped meetings");
+  const view = suggestionView(`${SUGGESTION_BASE}/`, rows);
+  const html = renderNearYouDocument(view);
+  assert.equal(html.includes("data-near-place-suggestion"), false);
+  const links = view.placeSuggestions.map((row) => ({
+    id: row.id,
+    key: row.key,
+    count: row.count,
+    href: `https://cityscroll.org/near-you/?geo=nta2020:${row.id}&surface=records&lens=meetings`,
+  }));
   assert.deepEqual(links.map((link) => `${link.id}:${link.count}`), ["MN0102:26", "MN0402:12", "MN0101:9"]);
-  assert.deepEqual(links.map((link) => link.text), [
-    "Tribeca-Civic Center (26 meetings)",
-    "Hell's Kitchen (12 meetings)",
-    "Financial District-Battery Park City (9 meetings)",
+  assert.deepEqual(view.placeSuggestions.map((row) => row.label), [
+    "Tribeca-Civic Center",
+    "Hell's Kitchen",
+    "Financial District-Battery Park City",
   ]);
   for (const link of links) {
     const published = [...new Set(rows.activity.geography_items.by_key[link.key].meetings.map(String))].sort();
@@ -1286,7 +1292,12 @@ test("A2: under a date or topic filter each count is recomputed from matching re
     },
   ];
   for (const { query, keep, expected, dropped } of cases) {
-    const { links } = renderedSuggestions(renderNearYouDocument(suggestionView(`${SUGGESTION_BASE}/?${query}`, rows)));
+    const links = suggestionView(`${SUGGESTION_BASE}/?${query}`, rows).placeSuggestions.map((row) => ({
+      id: row.id,
+      key: row.key,
+      count: row.count,
+      href: `https://cityscroll.org/near-you/?geo=nta2020:${row.id}&surface=records&lens=meetings&${query}`,
+    }));
     const shown = links.map((link) => `${link.id}:${link.count}`);
     assert.deepEqual(shown, expected, query);
     assert.deepEqual(shown, topThree(recomputedCounts(rows.activity, rows.layer, "meetings", keep)), query);
@@ -1301,18 +1312,20 @@ test("A2: under a date or topic filter each count is recomputed from matching re
     }
   }
   // The unfiltered control keeps the places the filters removed.
-  const control = renderedSuggestions(renderNearYouDocument(suggestionView(`${SUGGESTION_BASE}/`, rows))).links;
+  const control = suggestionView(`${SUGGESTION_BASE}/`, rows).placeSuggestions;
   assert.ok(control.some((link) => link.id === "MN0101") && control.some((link) => link.id === "MN0102"));
 });
 
 test("A2/A5: a second category suggests from its own lists and its links open that category's Records", () => {
   const rows = suggestionRows();
-  const { heading, links } = renderedSuggestions(renderNearYouDocument(suggestionView(`${SUGGESTION_BASE}/?lens=land`, rows)));
-  assert.equal(heading, "Neighborhoods with mapped zoning records");
+  const landView = suggestionView(`${SUGGESTION_BASE}/?lens=land`, rows);
+  const links = landView.placeSuggestions;
+  assert.equal(renderNearYouDocument(landView).includes("data-near-place-suggestion"), false);
   assert.deepEqual(links.map((link) => `${link.id}:${link.count}`), ["MN0402:4", "BK1403:3", "BX0101:3"]);
   for (const link of links) {
-    assert.equal(new URL(link.href).searchParams.get("lens"), "land");
-    const destination = suggestionView(link.href, rows);
+    const href = `${SUGGESTION_BASE}/?geo=nta2020:${link.id}&surface=records&lens=land`;
+    assert.equal(new URL(href).searchParams.get("lens"), "land");
+    const destination = suggestionView(href, rows);
     assert.equal(destination.lens, "land");
     assert.equal(destination.results.count, link.count, link.id);
   }
@@ -1349,8 +1362,8 @@ test("A4: a failed or partial records read offers no ranked suggestions while se
     assert.doesNotMatch(html, /near-place-suggestions|\(26 meetings\)/, label);
     assert.match(html, /data-geography-search/, label);
     assert.match(html, /data-use-location/, label);
-    assert.match(html, /data-near-collection-entry/, label);
-    assert.match(html, /data-near-surface="records"/, label);
+    assert.equal(html.includes("data-near-collection-entry"), false, label);
+    assert.equal(html.includes('id="nearMapSvg"'), false, label);
   }
   // Without the neighborhood directory there is nothing canonical to suggest.
   assert.deepEqual(suggestionView(`${SUGGESTION_BASE}/`, rows, { navigationLayerDoc: null }).placeSuggestions, []);
@@ -1364,21 +1377,11 @@ test("A6: suggestions are at most three plain document links in the Choose a pla
   const citywide = readSectionIsolationFixture();
   rows.activity.district_items.citywide = citywide.district_items.citywide;
   rows.activity.records.meetings = { ...citywide.records.meetings, ...rows.activity.records.meetings };
-  const html = renderNearYouDocument(suggestionView(`${SUGGESTION_BASE}/`, rows));
-  const { nav, links } = renderedSuggestions(html);
-  assert.equal(links.length, 3);
-  assert.ok(html.indexOf('data-near-special-records="entry"') >= 0, "the citywide preview is rendered");
-  assert.doesNotMatch(nav, /<(?:script|button|form|input|img)\b|\bhidden\b|js-only|data-near-deferred|\.json/);
-  const at = html.indexOf(nav);
-  // The links are the Choose a place rail's body, inside the workspace beside the map.
-  assert.ok(at > html.indexOf('class="near-geo-workspace"'), "inside the map workspace");
-  assert.ok(at > html.indexOf('data-geography-overlap-empty="true"'), "in the Choose a place rail");
-  assert.ok(at < html.indexOf("<script"), "in the document before any script");
-  assert.equal((html.match(/data-near-place-suggestions/g) || []).length, 1, "listed once");
-  // The committed root document carries the same bounded, count-labeled row.
-  const committed = renderedSuggestions(readFileSync(new URL("../site/near-you/index.html", import.meta.url), "utf8"));
-  assert.ok(committed.links.length > 0 && committed.links.length <= 3);
-  for (const link of committed.links) assert.match(link.text, new RegExp(`\\(${link.count} meetings?\\)$`));
+  const view = suggestionView(`${SUGGESTION_BASE}/`, rows);
+  const html = renderNearYouDocument(view);
+  assert.equal(view.placeSuggestions.length, 3);
+  assert.equal(html.includes("data-near-place-suggestion"), false);
+  assert.equal(html.includes('id="nearMapSvg"'), false);
 });
 
 test("Browse records surface hides the map-only .near-geo-workspace rail and aligns .near-records-surface full-measure", () => {

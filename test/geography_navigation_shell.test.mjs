@@ -32,6 +32,7 @@ import {
   directoryEntryMatchesQuery,
   estimateNeighborhoodLabelBudget,
   geographyShellAreasListHtml,
+  geographyShellCollectionEntryHtml,
   geographyShellSearchFormHtml,
   geographyShellLayerSwitcherHtml,
   groupDirectoryEntriesByBorough,
@@ -204,36 +205,20 @@ test("A1/A6/A8/A10: unselected document leads with map-first shell and keeps no-
   const resultsAt = html.indexOf("near-results");
   assert.ok(headingAt >= 0, "heading present");
   assert.match(html, /What(?:'|&#39;)s near you\?/);
+  assert.match(html, /Address, neighborhood, or board/);
   assert.match(html, /data-use-location/);
   assert.match(html, /Use my location/);
-  assert.match(html, /data-geography-layer-switcher/);
-  assert.match(html, /Neighborhoods/);
-  assert.match(html, /Community districts/);
-  assert.match(html, /Council districts/);
-  assert.match(html, /More boundaries/);
-  assert.match(html, /data-near-surface="records">Local records<\/a>/);
-  assert.match(html, /data-near-surface="map"/);
-  assert.match(html, /data-near-surface="records"/);
-  assert.match(html, /id="near-map-enhanced"/);
-  assert.match(html, /id="nearMapSvg"/);
-  assert.match(html, /<h3>Areas<\/h3>/);
-  assert.match(html, /data-geography-key="geography:nta2020:/);
-  assert.match(html, /method="get"/);
-  assert.match(html, /near-results/);
-  assert.doesNotMatch(html, /equivalent area list/i);
-  // Advanced filters must not precede the location task / map on the unselected shell.
-  if (advancedAt > 0) {
-    assert.ok(headingAt < advancedAt, "heading precedes advanced filters");
-    assert.ok(mapAt < advancedAt || areasAt < advancedAt, "map/areas precede advanced filters");
-  }
-  assert.ok(headingAt < mapAt, "heading precedes map");
-  assert.ok(areasAt > 0 && resultsAt > 0);
-  // No duplicate layer switcher ids.
-  assert.equal((html.match(/data-geography-layer-switcher/g) || []).length, 1);
+  assert.match(html, /<button type="submit">Search<\/button>/);
+  assert.equal(html.includes('id="nearMapSvg"'), false);
+  assert.equal(html.includes("Local records"), false);
+  assert.equal(html.includes("More ways to choose"), false);
+  assert.equal(html.includes("Advanced filters"), false);
   assert.equal((html.match(/id="near-geo-heading"/g) || []).length, 1);
-  assert.equal((html.match(/id="nearMapSvg"/g) || []).length, 1);
-  assert.equal((html.match(/id="near-area-list"/g) || []).length, 1);
-  assert.equal((html.match(/id="near-map-enhanced"/g) || []).length, 1);
+  assert.equal(mapAt, -1);
+  assert.equal(areasAt, -1);
+  assert.equal(resultsAt, -1);
+  assert.ok(headingAt >= 0);
+  assert.equal(advancedAt, -1);
 });
 
 test("A10: selected-place routes keep the heading first and secondary context after the map", () => {
@@ -313,19 +298,15 @@ test("entry chrome render includes required first-viewport controls", () => {
   });
   assert.match(html, /What(?:'|&#39;)s near you\?/);
   assert.match(html, /near-geo-search-input/);
+  assert.match(html, /Address, neighborhood, or board/);
+  assert.match(html, /<button type="submit">Search<\/button>/);
   assert.match(html, /Use my location/);
-  assert.match(html, /data-near-surface="records">Local records<\/a>/);
-  assert.match(html, /near-geo-primary-controls[\s\S]*near-surface-switch[\s\S]*data-use-location/);
-  assert.match(html, /data-near-surface="map"[^>]*aria-current="true"|aria-current="true"[^>]*data-near-surface="map"/);
-  assert.match(html, /<details class="near-entry-secondary">\s*<summary>More ways to choose<\/summary>/);
-  assert.match(html, /<div class="near-map-secondary"[^>]*>\s*<span class="near-map-secondary-label">Follow or share<\/span>/);
-  assert.doesNotMatch(html, /near-entry-secondary[\s\S]*<details class="near-map-secondary">/);
-  assert.ok(html.indexOf("near-geo-search-input") < html.indexOf("near-entry-secondary"));
-  assert.ok(html.indexOf('data-near-surface="records"') < html.indexOf("near-entry-secondary"));
-  assert.ok(html.indexOf("data-use-location") < html.indexOf("near-entry-secondary"));
-  assert.ok(html.indexOf("data-use-location") < html.indexOf("data-near-collection-entry"));
-  assert.ok(html.indexOf("data-near-collection-entry") > html.indexOf("near-entry-secondary"));
-  assert.ok(html.indexOf("near-entry-secondary") < html.indexOf("data-geography-layer-switcher"));
+  assert.equal(html.includes("Local records"), false);
+  assert.equal(html.includes("near-entry-secondary"), false);
+  assert.equal(html.includes("data-near-collection-entry"), false);
+  const under = html.slice(html.indexOf("</form>"));
+  const controls = [...under.matchAll(/<(?:button|a|summary)\b/g)];
+  assert.ok(controls.length <= 2, `controls under the box: ${controls.length}`);
 });
 
 // The entry's collection links, as rendered: order, kind, family, label, href.
@@ -362,7 +343,8 @@ function unselectedEntryDocument(lens = "meetings") {
 test("A5: the entry row links the six Browse families in Browse order to their established collections", () => {
   const expected = canonicalCollectionEntryLinks();
   assert.equal(expected.filter((link) => link.kind === "family").length, 6);
-  const links = collectionEntryLinks(unselectedEntryDocument());
+  assert.equal(unselectedEntryDocument().includes("data-near-collection-entry"), false);
+  const links = collectionEntryLinks(geographyShellCollectionEntryHtml());
   assert.deepEqual(links, expected);
   assert.deepEqual(links.map((link) => link.label).slice(0, 6), [
     "Contracts", "People + organizations", "Land", "Rules", "Meetings", "Exams",
@@ -371,7 +353,7 @@ test("A5: the entry row links the six Browse families in Browse order to their e
   assert.equal(links.find((link) => link.family === "land-property").href, BROWSE_FACETS.zoning.route);
   assert.equal(links.some((link) => link.href === BROWSE_FACETS.property.route), false);
   // One compact group: a heading and links only; no counts, grid or second search box.
-  const row = unselectedEntryDocument().match(/<nav class="near-collection-entry"[\s\S]*?<\/nav>/)[0];
+  const row = geographyShellCollectionEntryHtml().match(/<nav class="near-collection-entry"[\s\S]*?<\/nav>/)[0];
   assert.match(row, new RegExp(`<h2 id="near-collection-entry-heading">${GEOGRAPHY_SHELL_COLLECTIONS_HEADING}</h2>`));
   assert.doesNotMatch(row, /<(?:input|form|button|script|img|strong)\b/);
   assert.doesNotMatch(row.replace(/<[^>]*>/g, " "), /\d/, "no category counts");
@@ -398,18 +380,12 @@ test("A5: the shell's record-family list matches the Browse taxonomy", () => {
   assert.notDeepEqual(parity([...GEOGRAPHY_SHELL_RECORD_FAMILIES].reverse()), canonical);
 });
 
-test("A2/A4: the collection row follows place entry, precedes the map, and appears only before a place is chosen", () => {
+test("A2/A4: before an address there is no collection row and no map", () => {
   const html = unselectedEntryDocument();
-  const order = ["near-geo-search-input", "data-use-location", "data-near-collection-entry", 'class="near-map-wrap"']
-    .map((marker) => html.indexOf(marker));
-  assert.ok(order.every((at) => at > 0), `markers present: ${order}`);
-  assert.deepEqual([...order].sort((left, right) => left - right), order);
-  assert.equal((html.match(/data-near-collection-entry/g) || []).length, 1);
-  // Secondary collections remain available inside More ways to choose.
-  const beforeRow = html.slice(0, html.indexOf("data-near-collection-entry"));
-  assert.equal((beforeRow.match(/<details\b/g) || []).length, (beforeRow.match(/<\/details>/g) || []).length + 1);
-
-  // Converse: a selected neighborhood keeps its own records switch and no entry row.
+  assert.ok(html.indexOf("near-geo-search-input") >= 0);
+  assert.ok(html.indexOf("data-use-location") > html.indexOf("near-geo-search-input"));
+  assert.equal(html.includes("data-near-collection-entry"), false);
+  assert.equal(html.includes('class="near-map-wrap"'), false);
   const selected = renderNearYouDocument(buildNearYouViewModel(
     scopeWithGeographies(scopeFromLensState("meetings"), ["geography:nta2020:BK0101"]),
     fixtureActivity(),
@@ -417,20 +393,18 @@ test("A2/A4: the collection row follows place entry, precedes the map, and appea
     { canonicalBase: "https://cityscroll.org/near-you", navigationLayerDoc: NTA_LAYER, navigationLayerType: "nta2020" },
   ));
   assert.equal(selected.includes("data-near-collection-entry"), false);
-  assert.match(selected, new RegExp(`data-near-surface="records">${GEOGRAPHY_SHELL_BROWSE_RECORDS_LABEL}`));
+  assert.match(selected, /data-near-surface="records">List</);
+  assert.match(selected, /Within half a mile/);
 });
 
-test("Local records names the category the local views show", () => {
+test("the unselected search box is labelled for an address, neighborhood, or board", () => {
   const meetings = unselectedEntryDocument("meetings");
-  assert.match(meetings, new RegExp(`data-near-surface="records">${GEOGRAPHY_SHELL_LOCAL_RECORDS_LABEL}</a>`));
-  assert.match(meetings, /aria-label="Show local Meetings as" data-near-surface-switch/);
-  assert.match(meetings, /Find local <strong data-near-entry-category>Meetings<\/strong> by address or place/);
+  assert.match(meetings, /Address, neighborhood, or board/);
+  assert.equal(meetings.includes("Local records"), false);
+  assert.equal(meetings.includes("Find local"), false);
   const land = unselectedEntryDocument("land");
-  assert.match(land, /aria-label="Show local Zoning as" data-near-surface-switch/);
-  assert.match(land, /<strong data-near-entry-category>Zoning<\/strong>/);
-  assert.doesNotMatch(land, /data-near-entry-category>Meetings/);
-  // The collection row itself does not change with the local category.
-  assert.deepEqual(collectionEntryLinks(land), collectionEntryLinks(meetings));
+  assert.match(land, /Address, neighborhood, or board/);
+  assert.equal(land.includes("data-near-entry-category"), false);
 });
 
 test("A1: residential directory groups by borough and keeps special-use behind a labeled option", () => {
@@ -546,21 +520,9 @@ test("A3: directory fixtures and Browse records precede the area-link tab sequen
     navigationLayerType: "nta2020",
   });
   const html = renderNearYouDocument(view);
-  const recordsAt = html.search(/data-near-surface="records"/);
-  const firstAreaLink = html.search(/data-map-area="/);
-  assert.ok(recordsAt >= 0 && firstAreaLink >= 0);
-  assert.ok(recordsAt < firstAreaLink, "Browse records precedes area links");
-  assert.ok(!html.slice(0, recordsAt).includes("data-map-area="));
-
-  const withoutDisclosures = html
-    .replace(/<details class="near-area-directory-list"[\s\S]*?<\/details>/, "")
-    .replace(/<details class="near-area-special-use"[\s\S]*?<\/details>/, "");
-  const defaultTabAreaLinks = (withoutDisclosures.match(/data-map-area="/g) || []).length;
-  assert.equal(defaultTabAreaLinks, 0);
-  assert.ok(defaultTabAreaLinks < 262, "area links stay behind closed disclosures in the default tab sequence");
+  assert.equal(html.includes("data-map-area="), false, "no empty map area list before an address");
   assert.equal(view.navigationDirectory.residential_total, 197);
   assert.equal(view.navigationDirectory.special_use_total, 65);
-  assert.match(html, /data-geography-directory-list/);
 
   for (const expected of DIRECTORY_ACCEPTANCE_CASES) {
     const entry = [...view.navigationDirectory.residential, ...view.navigationDirectory.special_use]
@@ -570,8 +532,7 @@ test("A3: directory fixtures and Browse records precede the area-link tab sequen
     assert.equal(entry.borough, expected.borough);
     assert.equal(entry.is_special_use, expected.membership === "special_use");
   }
-  assert.match(html, /data-geography-special-use-directory/);
-  assert.match(html, /data-geography-borough-group="Brooklyn"/);
+  assert.equal(html.includes("data-geography-special-use-directory"), false);
   assert.ok(aliases.BK0101?.includes("Greenpoint") || aliases.BX0101?.includes("Mott Haven"));
 });
 

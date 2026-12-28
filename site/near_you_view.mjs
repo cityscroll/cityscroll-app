@@ -43,8 +43,10 @@ import {
 import { renderAskWithAiLink } from "./ai_discovery.mjs";
 import {
   buildPlaceLocalConstellation,
+  communityBoardIdForMeeting,
   councilDistrictsIntersectingCommunity,
 } from "./community_board_geography.mjs";
+import { formatHumanDate } from "./human_date.mjs";
 import {
   BROADER_DISTRICT_PREVIEW_LIMIT,
   buildNearYouBroaderDistrictSection,
@@ -542,6 +544,90 @@ function boardPresentationForCommunityDistrict(community, geography) {
  * relations only. Never written into scope.place, so the selected neighborhood
  * stays exact.
  */
+const HALF_MILE_METERS = 804.672;
+
+function publishedDistanceMeters(record) {
+  const value = Number(record?.distance_meters ?? record?.distance_m);
+  return Number.isFinite(value) && value >= 0 ? value : null;
+}
+
+function newYorkMonthKey(instant) {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/New_York",
+    year: "numeric",
+    month: "2-digit",
+  }).formatToParts(new Date(instant));
+  const year = parts.find((part) => part.type === "year")?.value;
+  const month = parts.find((part) => part.type === "month")?.value;
+  return year && month ? `${year}-${month}` : null;
+}
+
+function recordMonthKey(record) {
+  const match = String(record?.date || record?.event_date || "").match(/^(\d{4}-\d{2})/);
+  return match ? match[1] : null;
+}
+
+/** Count only rows that publish a distance. No distance means the count is unknown. */
+function countMeasuredHalfMile(records, predicate) {
+  const measured = (records || []).filter((record) => publishedDistanceMeters(record) != null);
+  if (!measured.length) return null;
+  return measured.filter((record) => publishedDistanceMeters(record) <= HALF_MILE_METERS && predicate(record)).length;
+}
+
+function publishedCouncilMemberName(councilId, geography = {}) {
+  if (!councilId) return null;
+  const node = (geography.nodes || []).find((candidate) => candidate?.id === `council-district:${Number(councilId)}`);
+  const name = node?.properties?.member_name || node?.properties?.person_name || null;
+  return name ? String(name) : null;
+}
+
+/**
+ * Board, council district, and half-mile counts from data this page already
+ * holds. A missing meeting, member, or distance is left out rather than filled in.
+ */
+function buildNearYouAddressAnswer({
+  board = null,
+  boardId = null,
+  meetings = [],
+  landRecords = [],
+  now = null,
+  councilId = null,
+  councilMember = null,
+  emailHref = null,
+} = {}) {
+  const clock = Date.parse(now || "") || Date.now();
+  const month = newYorkMonthKey(clock);
+  const next = (meetings || []).filter((record) => {
+    if (!boardId || communityBoardIdForMeeting(record) !== boardId) return false;
+    const when = Date.parse(record.date || "");
+    return Number.isFinite(when) && when >= clock;
+  }).sort((left, right) => Date.parse(left.date) - Date.parse(right.date)
+    || String(left.title).localeCompare(String(right.title)))[0] || null;
+  const whenText = next ? formatHumanDate(next.date) : "";
+  return {
+    board: board?.boardLabel ? {
+      name: board.boardLabel,
+      href: board.boardHref || null,
+      emailHref: emailHref || null,
+      nextMeeting: next && whenText ? {
+        when: whenText,
+        place: venueAddressLabel(next),
+        agendaHref: next.agenda_href || next.agenda_url || next.route || null,
+      } : null,
+    } : null,
+    council: councilId ? {
+      label: formatCouncilDistrict(councilId),
+      member: councilMember || null,
+    } : null,
+    nearby: {
+      landUseCount: countMeasuredHalfMile(landRecords, (record) => /application/i.test(`${record.type || ""} ${record.title || ""}`)),
+      hearingsCount: countMeasuredHalfMile(meetings, (record) => (
+        recordMonthKey(record) === month && /hearing/i.test(`${record.type || ""} ${record.title || ""}`)
+      )),
+    },
+  };
+}
+
 function coveringCommunityDistrictFromBroader(broaderDistricts) {
   const relation = first(broaderDistricts?.relations || []);
   return relation?.id ? String(relation.id) : null;
@@ -1079,8 +1165,31 @@ export function buildNearYouViewModel(inputScope, activity, boundaries, options 
       exactIds: [...exactIdSet],
     });
   }
+  const scopedCouncil = scope.place.council_districts.length === 1
+    ? first(scope.place.council_districts)
+    : null;
+  const overlappingCouncils = councilDistrictsIntersectingCommunity(
+    first(scope.place.community_districts) || coveringCommunityDistrict,
+    options.communityGeography || {},
+  );
+  const councilId = scopedCouncil || (overlappingCouncils.length === 1 ? overlappingCouncils[0] : null);
+  const meetingsScope = normalizeScope({
+    ...scope,
+    facets: { ...scope.facets, domains: ["meetings"] },
+  });
+  const addressAnswer = hasPlace ? buildNearYouAddressAnswer({
+    board: coveringBoardPresentation,
+    boardId: coveringBoardId,
+    meetings: overviewAll.meetings,
+    landRecords: overviewAll.land,
+    now,
+    councilId,
+    councilMember: publishedCouncilMemberName(councilId, options.communityGeography || {}),
+    emailHref: watchHref(meetingsScope, "meetings", null),
+  }) : null;
   const view = {
     schema: "cityscroll.near_you_view.v1",
+    addressAnswer,
     scope,
     lens,
     mapped,
@@ -1839,6 +1948,67 @@ function renderNearYouBoroughChoices(view) {
     </nav>`;
 }
 
+function nearbyCountLine(count, singular, plural) {
+  if (count == null) return "";
+  const noun = count === 1 ? singular : plural;
+  return `<p data-near-nearby-count="${esc(singular)}">${esc(String(count))} ${esc(noun)}</p>`;
+}
+
+/** Board, council district, and half-mile summary shown after an address. */
+function renderNearYouAddressAnswer(view) {
+  const answer = view.addressAnswer;
+  if (!answer) return "";
+  const board = answer.board;
+  const meeting = board?.nextMeeting;
+  const meetingLine = meeting?.when
+    ? `<p data-near-next-meeting>Next meeting: ${esc(meeting.when)}${meeting.place ? ` at ${esc(meeting.place)}` : ""}</p>`
+    : "";
+  const agenda = meeting?.agendaHref
+    ? `<a href="${esc(meeting.agendaHref)}">Agenda</a>`
+    : "";
+  const email = board?.emailHref
+    ? `<a href="${esc(board.emailHref)}">Email me its meetings</a>`
+    : "";
+  const boardHtml = board?.name
+    ? `<section class="near-address-board" aria-labelledby="near-address-board-heading" data-near-address-board>
+      <h2 id="near-address-board-heading">Your community board</h2>
+      <p class="near-address-name">${board.href ? `<a href="${esc(board.href)}">${esc(board.name)}</a>` : esc(board.name)}</p>
+      ${meetingLine}
+      ${agenda || email ? `<div class="near-place-actions">${agenda}${email}</div>` : ""}
+    </section>`
+    : "";
+  const council = answer.council;
+  const councilHtml = council?.label
+    ? `<section class="near-address-council" aria-labelledby="near-address-council-heading" data-near-address-council>
+      <h2 id="near-address-council-heading">Your council district</h2>
+      <p>${esc(council.label)}${council.member ? `, ${esc(council.member)}` : ""}</p>
+    </section>`
+    : "";
+  const counts = `${nearbyCountLine(answer.nearby?.landUseCount, "land-use application", "land-use applications")}${nearbyCountLine(answer.nearby?.hearingsCount, "hearing this month", "hearings this month")}`;
+  const listMapRaw = renderGeographyShellSurfaceSwitch({
+    canonicalBase: view.shareHref || view.canonicalBase || "/near-you/",
+    surface: view.shellSurface,
+    recordsLabel: "List",
+    geo: view.geographyState?.geo || view.overlapModel?.selected?.key?.replace(/^geography:/, "") || null,
+    compare: view.geographyState?.compare || null,
+    lens: view.isOverview ? null : view.lens,
+    drawer: view.geographyState?.drawer || null,
+    focus: view.geographyState?.focus || null,
+  }).replace("Near you view", "List or map");
+  const mapLink = listMapRaw.match(/<a\b[^>]*data-near-surface="map"[^>]*>Map<\/a>/)?.[0];
+  const listLink = listMapRaw.match(/<a\b[^>]*data-near-surface="records"[^>]*>List<\/a>/)?.[0];
+  const listMap = mapLink && listLink
+    ? listMapRaw.replace(mapLink, "__MAP_LINK__").replace(listLink, mapLink).replace("__MAP_LINK__", listLink)
+    : listMapRaw;
+  return `${boardHtml}
+    ${councilHtml}
+    <section class="near-address-nearby" aria-labelledby="near-address-nearby-heading" data-near-address-nearby>
+      <h2 id="near-address-nearby-heading">Within half a mile</h2>
+      ${counts}
+      ${listMap}
+    </section>`;
+}
+
 function renderNearYouGeoWorkspace(view) {
   const drawerState = view.geographyState?.drawer
     || view.overlapModel?.drawer
@@ -1974,20 +2144,8 @@ export function renderNearYouBody(view) {
     siteBase: view.siteBase,
     categoryLabel: view.lensLabel,
   });
-  const surfaceSwitch = view.hasPlace
-    ? renderGeographyShellSurfaceSwitch({
-      canonicalBase: view.shareHref || view.canonicalBase || "/near-you/",
-      surface: shellSurface,
-      recordsLabel: knownCount(view.results.count) == null ? "Browse records" : "Browse records",
-      recordsCount: knownCount(view.results.count),
-      geo: view.geographyState?.geo || view.overlapModel?.selected?.key?.replace(/^geography:/, "") || null,
-      compare: view.geographyState?.compare || null,
-      lens: view.isOverview ? null : view.lens,
-      drawer: view.geographyState?.drawer || null,
-      focus: view.geographyState?.focus || null,
-    })
-    : "";
-  // Unselected entry already includes the surface switch; selected routes add one here.
+  const addressHtml = view.hasPlace ? renderNearYouAddressAnswer(view) : "";
+  const workspace = view.hasPlace ? renderNearYouGeoWorkspace(view) : "";
   return `<main id="main" data-near-you-root data-geography-shell="map-first" data-near-surface="${esc(shellSurface)}" data-geography-layer="${esc(view.activeGeographyLayer || "nta2020")}" data-lens="${esc(view.isOverview ? "" : view.lens)}" data-level="${esc(view.level)}"
     data-near-data-state="${esc(view.dataState)}" data-near-geometry-state="${esc(view.geometryState || "missing")}" data-near-map-state="${esc(view.mapState)}" data-near-recovery-href="${esc(view.recoveryHref)}"
     data-near-deferred-href="${esc(view.deferredDataHref || "")}" data-near-deferred-state="${esc(view.dataState === "error" ? "error" : "pending")}"
@@ -2010,12 +2168,11 @@ export function renderNearYouBody(view) {
     data-translation-context-strip-label="Context">
     ${selectedHero}
     ${unselectedEntry}
-    ${surfaceSwitch}
+    ${addressHtml}
     ${overviewBlock}
-    ${renderNearYouGeoWorkspace(view)}
+    ${workspace}
     ${selectedSecondary}
-    ${recordsBlock}
-    ${view.hasPlace ? "" : renderNearYouSpecialRecords(view, { position: "entry", shell: true })}
+    ${view.hasPlace ? recordsBlock : ""}
     ${view.hasPlace ? renderNearYouSpecialRecords(view, { position: "after-results", shell: true }) : ""}
   </main>`;
 }

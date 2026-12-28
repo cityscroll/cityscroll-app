@@ -21,7 +21,6 @@ import {
   geographyNavigationFilterParams,
 } from "./geography_navigation_state.mjs";
 import { normalizeSearchText } from "./neighborhood_search.mjs";
-import { renderHomeEmailEntryHtml } from "./home_email_entry_render.mjs";
 
 export const RESIDENT_GEOGRAPHY_SHELL_SCHEMA = "cityscroll.resident_geography_shell.v1";
 
@@ -40,6 +39,8 @@ export const GEOGRAPHY_SHELL_ENTRY_RETRY_LABEL = "Try again";
 export const GEOGRAPHY_SHELL_ENTRY_RECOVERY_LABEL = "Other ways to find records";
 export const GEOGRAPHY_SHELL_SEARCH_LABEL = "Address or place";
 export const GEOGRAPHY_SHELL_SEARCH_PLACEHOLDER = "Neighborhood, district, or address";
+/** Label on the Near You box before a place is chosen. */
+export const GEOGRAPHY_SHELL_ADDRESS_LABEL = "Address, neighborhood, or board";
 export const GEOGRAPHY_SHELL_AREAS_HEADING = "Areas";
 export const GEOGRAPHY_SHELL_DIRECTORY_FILTER_LABEL = "Filter neighborhoods";
 export const GEOGRAPHY_SHELL_DIRECTORY_FILTER_PARAM = "area_q";
@@ -501,12 +502,15 @@ export function geographyShellSearchFormHtml({
   action = "/near-you/",
   value = "",
   category = null,
+  labelText = null,
 } = {}) {
-  // On the unselected entry the label also names the category the local
-  // Map / Local records views show, so it never reads as every record type.
-  const label = category
-    ? `Find local <strong data-near-entry-category>${esc(category)}</strong> by address or place`
-    : esc(GEOGRAPHY_SHELL_SEARCH_LABEL);
+  // A caller may name the box for an address, neighborhood, or board. The
+  // older category sentence stays available for surfaces that still pass one.
+  const label = labelText
+    ? esc(labelText)
+    : category
+      ? `Find local <strong data-near-entry-category>${esc(category)}</strong> by address or place`
+      : esc(GEOGRAPHY_SHELL_SEARCH_LABEL);
   const filters = geographyNavigationFilterParams(action);
   const target = new URL(action, "https://cityscroll.invalid");
   target.search = "";
@@ -516,7 +520,7 @@ export function geographyShellSearchFormHtml({
   return `<form class="near-geo-search" method="get" action="${esc(actionPath)}" data-geography-search>${hidden}
       <label for="near-geo-search-input">${label}</label>
       <div class="near-geo-search-row">
-        <input id="near-geo-search-input" name="neighborhood" type="search" value="${esc(value)}" placeholder="${esc(GEOGRAPHY_SHELL_SEARCH_PLACEHOLDER)}" autocomplete="street-address" enterkeyhint="search">
+        <input id="near-geo-search-input" name="neighborhood" type="search" value="${esc(value)}" placeholder="${esc(labelText || GEOGRAPHY_SHELL_SEARCH_PLACEHOLDER)}" autocomplete="street-address" enterkeyhint="search">
         <button type="submit">Search</button>
       </div>
     </form>`;
@@ -593,79 +597,26 @@ export function geographyShellEntryRecoveryHtml(actions = [], { siteBase = "" } 
 }
 
 /**
- * Entry chrome for a fresh, unselected Near You page: heading, search, location,
- * the Map / Local records switch for the current category, the citywide
- * collection links, and the layer switcher.
+ * Entry chrome before an address: heading, one search box, Search, and
+ * Use my location. Map, subscription, and other choices wait until a place
+ * is chosen.
  */
 export function renderGeographyShellEntry({
   canonicalBase = "/near-you/",
-  surface = GEOGRAPHY_NAVIGATION_DEFAULT_SURFACE,
-  activeType = "nta2020",
   searchValue = "",
-  recordsHref = null,
-  listHref = null,
-  watchHref = null,
   shareHref = null,
-  followDiscoveryHtml = "",
-  emailUpdatesHtml = "",
-  siteBase = "",
-  categoryLabel = GEOGRAPHY_SHELL_DEFAULT_CATEGORY_LABEL,
 } = {}) {
-  const category = String(categoryLabel || GEOGRAPHY_SHELL_DEFAULT_CATEGORY_LABEL);
-  const browseHref = recordsHref || geographyNavigationUrlFromState({
-    ok: true,
-    surface: GEOGRAPHY_NAVIGATION_SURFACE_RECORDS,
-  }, { base: canonicalBase });
-  const mapHref = geographyNavigationUrlFromState({
-    ok: true,
-    surface: GEOGRAPHY_NAVIGATION_SURFACE_MAP,
-  }, { base: canonicalBase });
-  const actionLinks = [
-    listHref ? `<a href="${esc(listHref)}">Open as a list</a>` : "",
-    watchHref ? `<a href="${esc(watchHref)}">Email me these</a>` : "",
-    shareHref ? `<a href="${esc(shareHref)}">Share this map</a>` : "",
-  ].filter(Boolean).join("\n        ");
-  const actions = actionLinks
-    ? `<nav class="near-actions" aria-label="Map actions">
-        ${actionLinks}
-      </nav>`
-    : "";
-  // Local records and the one-shot location action stay outside the secondary
-  // disclosure so the primary ways to enter a local scope remain immediately
-  // available. The email-updates handoff sits in that same primary-controls row
-  // so a person can reach Following onboarding above the fold without opening
-  // "More ways to choose", while the phone viewport keeps the map's first-fold
-  // visible height. Citywide collection links and secondary controls stay in
-  // the disclosure. Nested details/summaries are avoided here: focusing a
-  // parent summary can reveal an inner summary under the enhanced map canvas
-  // and fail the focus-not-obscured gate.
   return `<section class="near-geo-entry" aria-labelledby="near-geo-heading" data-geography-entry>
       <h1 id="near-geo-heading">${esc(GEOGRAPHY_SHELL_HEADING)}</h1>
-      ${geographyShellSearchFormHtml({ action: shareHref || canonicalBase, value: searchValue, category })}
-      <div class="near-geo-primary-controls">
-        <nav class="near-surface-switch" aria-label="${esc(`Show local ${category} as`)}" data-near-surface-switch>
-          <a class="near-surface-link${surface === GEOGRAPHY_NAVIGATION_SURFACE_MAP ? " is-active" : ""}" href="${esc(mapHref)}" data-near-surface="${GEOGRAPHY_NAVIGATION_SURFACE_MAP}"${surface === GEOGRAPHY_NAVIGATION_SURFACE_MAP ? ' aria-current="true"' : ""}>Map</a>
-          <a class="near-surface-link${surface === GEOGRAPHY_NAVIGATION_SURFACE_RECORDS ? " is-active" : ""}" href="${esc(browseHref)}" data-near-surface="${GEOGRAPHY_NAVIGATION_SURFACE_RECORDS}"${surface === GEOGRAPHY_NAVIGATION_SURFACE_RECORDS ? ' aria-current="true"' : ""}>${esc(GEOGRAPHY_SHELL_LOCAL_RECORDS_LABEL)}</a>
-        </nav>
-        ${emailUpdatesHtml || renderHomeEmailEntryHtml({ explain: false })}
-        <div class="near-place-actions near-geo-actions">
-          <button type="button" class="js-only near-location-action" data-use-location hidden>${esc(GEOGRAPHY_SHELL_USE_LOCATION_LABEL)}</button>
-        </div>
+      ${geographyShellSearchFormHtml({
+        action: shareHref || canonicalBase,
+        value: searchValue,
+        labelText: GEOGRAPHY_SHELL_ADDRESS_LABEL,
+      })}
+      <div class="near-place-actions near-geo-actions">
+        <button type="button" class="js-only near-location-action" data-use-location hidden>${esc(GEOGRAPHY_SHELL_USE_LOCATION_LABEL)}</button>
       </div>
       <p class="near-map-status" data-map-status aria-live="polite"></p>
-      <details class="near-entry-secondary">
-        <summary>More ways to choose</summary>
-        ${geographyShellCollectionEntryHtml({ siteBase })}
-        <div class="near-place-actions">
-          <a href="#near-area-list">Browse the area list</a>
-        </div>
-        ${geographyShellLayerSwitcherHtml({ activeType, base: canonicalBase, surface })}
-        <div class="near-map-secondary" role="group" aria-label="Follow or share">
-          <span class="near-map-secondary-label">Follow or share</span>
-          ${actions}
-          ${followDiscoveryHtml || ""}
-        </div>
-      </details>
     </section>`;
 }
 

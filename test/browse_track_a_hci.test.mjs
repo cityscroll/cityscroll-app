@@ -125,14 +125,10 @@ test("Near-you initial body keeps the map frame and exposes the deferred list", 
     results: { count: 3, records: [] },
     activity: { boundary_vintage: "test" },
   });
-  assert.match(body, /data-near-surface-switch/);
-  assert.doesNotMatch(body, /data-near-surface-panel="list"/);
-  assert.match(body, /data-near-deferred="results"/);
-  assert.match(body, /data-near-surface-panel="map"/);
-  assert.match(body, /data-near-surface-panel="records"/);
-  assert.equal((body.match(/data-near-surface-panel="records"/g) || []).length, 1);
-  const listSlot = body.indexOf('data-near-deferred="results"');
-  const mapPanel = body.indexOf('data-near-surface-panel="map"');
-  assert.ok(listSlot >= 0 && mapPanel >= 0 && mapPanel < listSlot, "map precedes deferred records for map-first shell");
+  assert.match(body, /What(?:'|&#39;)s near you\?/);
+  assert.match(body, /Use my location/);
+  assert.equal(body.includes("data-near-surface-switch"), false);
+  assert.equal(body.includes('data-near-surface-panel="map"'), false);
+  assert.equal(body.includes('data-near-surface-panel="records"'), false);
   assert.match(map, /wireSurfaceSwitch/);
 });
