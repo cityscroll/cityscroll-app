@@ -22,10 +22,6 @@
       "path": "docs/evidence/board-neighborhood-journey/delivery.json"
     },
     {
-      "id": "board-neighborhood-journey-evidence-readme",
-      "path": "docs/evidence/board-neighborhood-journey/README.md"
-    },
-    {
       "id": "board-neighborhood-journey-capture-manifest",
       "path": "docs/evidence/board-neighborhood-journey/capture-manifest.json"
     },

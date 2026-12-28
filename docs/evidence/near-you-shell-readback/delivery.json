@@ -1,7 +1,0 @@
-{
-  "schema": "cityscroll.capture_delivery.v1",
-  "public_alias": "ced62a84f8213",
-  "landed_commit": "8e62e3a92d1c47b748d48e028ed27d9bc7194907",
-  "surface": "pages",
-  "note": "Squash-merge commit on the default branch that keeps selected-view labels clear of primary controls."
-}

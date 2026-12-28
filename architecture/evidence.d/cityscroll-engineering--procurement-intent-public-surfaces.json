@@ -16,10 +16,6 @@
     {
       "id": "procurement-intent-public-authorization-observer",
       "path": "tools/observe_procurement_intent_public_authorization.mjs"
-    },
-    {
-      "id": "procurement-intent-public-authorization-readme",
-      "path": "docs/evidence/procurement-intent-radar/README.md"
     }
   ]
 }

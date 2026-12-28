@@ -30,10 +30,6 @@
       "path": "tools/capture_desk_publication_production_read.mjs"
     },
     {
-      "id": "production-watchdog-read",
-      "path": "docs/evidence/desk-health-publication-liveness/production-watchdog-read-2026-09-10T0523.json"
-    },
-    {
       "id": "production-watchdog-read-history-2026-09-10",
       "path": "docs/evidence/desk-health-publication-liveness/production-watchdog-read-2026-09-10.json"
     },

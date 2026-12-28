@@ -24,10 +24,6 @@
     {
       "id": "home-local-entry-capture-delivery",
       "path": "docs/evidence/home-local-entry-journey/delivery.json"
-    },
-    {
-      "id": "home-local-entry-capture-readme",
-      "path": "docs/evidence/home-local-entry-journey/README.md"
     }
   ]
 }
