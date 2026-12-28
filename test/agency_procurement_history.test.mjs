@@ -14,7 +14,7 @@ const read = n => {
   return JSON.parse(existsSync(u) ? readFileSync(u, 'utf8') : gunzipSync(readFileSync(new URL(u.href + '.gz'))).toString('utf8'));
 };
 const NOTICES = read('dycd-solicitations-24months.raw.json');
-const CONTRACTS = read('dycd-registered-contracts-2026-09-09.json').rows;
+const CONTRACTS = JSON.parse(readFileSync(new URL('./fixtures/agency-history/dycd-contracts-sample.json', import.meta.url), 'utf8'));
 const READBACK = read('engine-registered-contracts-readback-2026-11-10.json');
 const WINDOW = { windowStart: '2024-11-11', windowEnd: '2026-11-11' };
 

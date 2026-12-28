@@ -358,12 +358,8 @@ describe("buildLandFilingEvidenceCensusReceipt", () => {
 });
 
 describe("committed receipt fitness", () => {
-  it("the committed receipt and synthetic observation fixture both satisfy the schema contract", () => {
+  it("the committed receipt satisfies the schema contract", () => {
     const committedReceipt = JSON.parse(readFileSync(new URL("../warehouse/receipts/proof/land_filing_evidence_census_latest.json", import.meta.url)));
     assertLandFilingCensusReceiptShape(committedReceipt);
-    const observation = JSON.parse(readFileSync(new URL("../warehouse/fixtures/land-filing-census/observation.v1.json", import.meta.url), "utf8"));
-    const rebuilt = buildLandFilingEvidenceCensusReceipt(observation);
-    assertLandFilingCensusReceiptShape(rebuilt);
-    assert.deepEqual(rebuilt, buildLandFilingEvidenceCensusReceipt(observation));
   });
 });

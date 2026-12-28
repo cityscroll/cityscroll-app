@@ -19,7 +19,7 @@ const CONTRACTS = fx('contracts.json');
 const SOURCE = fx('source.json');
 const OPEN = fx('open-agencies.json');
 const DYCD_NOTICES = wh('dycd-solicitations-24months.raw.json');
-const DYCD_CONTRACTS = wh('dycd-registered-contracts-2026-09-09.json').rows;
+const DYCD_CONTRACTS = fx('dycd-contracts-sample.json');
 const WINDOW = { windowStart: '2024-11-11', windowEnd: '2026-11-11' };
 const DYCD = 'youth-and-community-development';
 
