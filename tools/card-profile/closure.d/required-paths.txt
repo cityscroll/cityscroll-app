@@ -180,14 +180,6 @@ entity_resolution/cross_domain/property_links.mjs
 entity_resolution/cross_domain/vendor_coverage_key.mjs
 entity_resolution/eval/blockers/token_v0.mjs
 entity_resolution/eval/clerical_audit.mjs
-entity_resolution/eval/entity_audit_sampling.mjs
-entity_resolution/eval/entity_audits/2026-08-01/label_sheet.csv
-entity_resolution/eval/entity_audits/2026-08-01/receipt.json
-entity_resolution/eval/gold_v0.jsonl
-entity_resolution/eval/gold_v1.jsonl
-entity_resolution/eval/review_action_export.mjs
-entity_resolution/eval/run_authority.mjs
-entity_resolution/eval/run_entity_components.mjs
 entity_resolution/eval/run_metrics.mjs
 entity_resolution/evaluation/authority.mjs
 entity_resolution/evaluation/bakeoff.mjs
@@ -889,7 +881,6 @@ test/beta_flags.test.mjs
 test/beta_surface_retired.test.mjs
 test/beta_worker_frontend.test.mjs
 test/bid_tabulations_join.test.mjs
-test/boards_wall.test.mjs
 test/borough_scope_links.test.mjs
 test/browse_concept_view.test.mjs
 test/browse_exams_route.test.mjs
@@ -1036,9 +1027,6 @@ test/crol_notice_publication_policy.test.mjs
 test/cross_domain_object_links.test.mjs
 test/cross_source_coverage_ledger.test.mjs
 test/cross_source_evidence_receipt.test.mjs
-test/cross_spine_edge_policy.test.mjs
-test/cross_spine_eval.test.mjs
-test/cross_spine_monitor.test.mjs
 test/cross_spine_shadow_census.test.mjs
 test/current_solicitations.test.mjs
 test/cutover_regression.test.mjs
@@ -1077,13 +1065,6 @@ test/entity_pivot_links.test.mjs
 test/entity_pivot_scope.test.mjs
 test/entity_resolution_alias_proposals.test.mjs
 test/entity_resolution_assertion_evidence.test.mjs
-test/entity_resolution_authority.test.mjs
-test/entity_resolution_blocker.test.mjs
-test/entity_resolution_clerical_audit.test.mjs
-test/entity_resolution_entity_components.test.mjs
-test/entity_resolution_labeling_function_accounting.test.mjs
-test/entity_resolution_scorer_bakeoff.test.mjs
-test/entity_resolution_shadow_monitor.test.mjs
 test/evidence_bearing_provenance_graph.test.mjs
 test/evidence_store.test.mjs
 test/exam_certification_constellation.test.mjs
@@ -1391,7 +1372,6 @@ test/property_timed_events.test.mjs
 test/public-interest-queue.test.mjs
 test/public_payload_integrity.test.mjs
 test/public_surface_vocab.test.mjs
-test/published_walls_candidate_generation.test.mjs
 test/qr_share.test.mjs
 test/qr_share_preflight_split.test.mjs
 test/quiz_narrow_resolve.test.mjs
@@ -1409,7 +1389,6 @@ test/repository_governance_manifest.test.mjs
 test/research_package.test.mjs
 test/resident_snapshot_queries.test.mjs
 test/resident_surface_catalog.test.mjs
-test/review_action_export.test.mjs
 test/rfx_documents_join.test.mjs
 test/route_migration.test.mjs
 test/rule_attachment_densify.test.mjs
@@ -2411,7 +2390,6 @@ worker/test/digest_shadow_hold.test.mjs
 worker/test/digest_silently_skipped_after_event_dual_write.test.mjs
 worker/test/district_weekly_digest.test.mjs
 worker/test/edge_cache.test.mjs
-worker/test/entity_audit_sampling.test.mjs
 worker/test/entity_dossier.test.mjs
 worker/test/entity_dossier_capability.test.mjs
 worker/test/entity_intelligence.test.mjs
