@@ -96,6 +96,11 @@ export function refreshCommitHistory({ cwd = ROOT } = {}) {
   }
 }
 
+/** True when an endpoint's reported value is shaped like a commit id at all. */
+function isReportedCommitId(value) {
+  return typeof value === "string" && REPORTED_COMMIT_PATTERN.test(value);
+}
+
 function defaultSleep(ms) {
   return new Promise((done) => setTimeout(done, ms));
 }
@@ -180,7 +185,7 @@ export async function waitForDeployedCommit({
     last = await probeReportedCommit(healthEndpoint, fetchImpl, Math.max(1, Math.ceil(Math.min(PROBE_TIMEOUT_MS, remainingMs))), commitField);
 
     if (last.state === "reported") {
-      if (typeof last.commit !== "string" || !REPORTED_COMMIT_PATTERN.test(last.commit)) {
+      if (!isReportedCommitId(last.commit)) {
         throw new DeployedCommitError(
           "deployed_commit_malformed",
           `live endpoint reported a malformed commit (${JSON.stringify(last.commit).slice(0, 80)}); refusing to wait on a value that is not a commit id`,
