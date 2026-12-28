@@ -627,7 +627,7 @@
       "id": "alerts-watch-templates",
       "url": "following/?tab=packs",
       "feature": "ready-made-watch-sets",
-      "description": "Following turns curated multi-filter watch sets into one-click, results-backed subscriptions; this opens the packs without requiring an account.",
+      "description": "Following turns curated multi-filter alert packs into one-click, results-backed subscriptions; this opens the packs without requiring an account.",
       "expectations": {
         "visible": [
           {
@@ -635,7 +635,7 @@
           },
           {
             "selector": "#packs",
-            "text": "Watch sets"
+            "text": "Alerts"
           },
           {
             "selector": ".following-pack"
