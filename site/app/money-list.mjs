@@ -790,12 +790,12 @@ function renderAnalyticalFactComparison(projection, filters){
     agency:filters.agency, prime_vendor:filters.prime_vendor, fiscal_year:filters.fiscal_year,
   });
   const paymentRows=filterAnalyticalPayments(payments.rows || [], filters);
-  const registeredSummary=populationSummary(registeredRows);
+  const currentRegisteredValue=registeredRows.reduce((sum,row)=>sum+(Number(row.current_registered_amount)||0),0);
   const paymentSummary=paymentPopulationSummary(paymentRows, payments);
   const registeredHref=analyticalDrillThroughHref({ agency:filters.agency, prime_vendor:filters.prime_vendor, registration_fiscal_year:filters.fiscal_year });
   const paymentHref=paymentTransactionDrillThroughHref({ agency:filters.agency, prime_vendor:filters.prime_vendor, fiscal_year:filters.fiscal_year });
   const contractHref=paymentRelatedContractDrillThroughHref({ agency:filters.agency, prime_vendor:filters.prime_vendor, fiscal_year:filters.fiscal_year });
-  cards.innerHTML=`<div class="contracts-analytics-fact-card"><span>${escUiHtml(t("analytics_fact_registered"))}</span><strong>${escUiHtml(formatRegisteredValue(registeredSummary.current_registered_value))}</strong><small>${escUiHtml(t("analytics_measure_current"))}</small><a href="${escUiHtml(registeredHref)}">${escUiHtml(t("analytics_view_contract_records"))}</a></div><div class="contracts-analytics-fact-card"><span>${escUiHtml(t("analytics_fact_payments"))}</span><strong>${escUiHtml(formatRegisteredValue(paymentSummary.actual_payment_amount))}</strong><small>${escUiHtml(t("analytics_payment_measure_amount"))}</small><a href="${escUiHtml(paymentHref)}">${escUiHtml(t("analytics_view_payment_transactions"))}</a><a href="${escUiHtml(contractHref)}">${escUiHtml(t("analytics_view_related_contracts"))}</a></div>`;
+  cards.innerHTML=`<div class="contracts-analytics-fact-card"><span>${escUiHtml(t("analytics_fact_registered"))}</span><strong>${escUiHtml(formatRegisteredValue(currentRegisteredValue))}</strong><small>${escUiHtml(t("analytics_measure_current"))}</small><a href="${escUiHtml(registeredHref)}">${escUiHtml(t("analytics_view_contract_records"))}</a></div><div class="contracts-analytics-fact-card"><span>${escUiHtml(t("analytics_fact_payments"))}</span><strong>${escUiHtml(formatRegisteredValue(paymentSummary.actual_payment_amount))}</strong><small>${escUiHtml(t("analytics_payment_measure_amount"))}</small><a href="${escUiHtml(paymentHref)}">${escUiHtml(t("analytics_view_payment_transactions"))}</a><a href="${escUiHtml(contractHref)}">${escUiHtml(t("analytics_view_related_contracts"))}</a></div>`;
   panel.hidden=false;
 }
 

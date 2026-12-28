@@ -10388,7 +10388,7 @@
         "threshold": 30450,
         "action": "Repeat the benchmark when the input exceeds the measured row count."
       },
-      "code_digest": "b0e3b78ac27abbb90d903895d8965ab6717999ad9f3749ba846b2648e7cf7412"
+      "code_digest": "6748843deb6fb72c202ca4cfc0b8ccb5fc0b1a703e73d364915cbcf1f645136e"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
