@@ -19,6 +19,7 @@ from pathlib import Path
 import sys
 import threading
 import time
+from urllib.parse import urlsplit
 
 from cityscroll_browser import Route, TimeoutError as PlaywrightTimeoutError, sync_playwright
 
@@ -50,29 +51,52 @@ def open_near_you_directory_list(page) -> None:
     )
 
 
+def layer_body(route: Route) -> bytes:
+    """Read the simplified layer the page asked for.
+
+    route.fetch() goes out through the API client. Browser checks point that
+    client at a dead proxy, and the browser's loopback bypass does not apply,
+    so the fetch never returns and the map stays on loading. The page request
+    itself is already held by this route.
+    """
+    path = urlsplit(route.request.url).path
+    prefix = "/data/geography/layers/"
+    if not path.startswith(prefix) or ".." in path:
+        raise AssertionError(f"unexpected geography layer URL: {route.request.url}")
+    file_path = (ROOT / "site" / path.lstrip("/")).resolve()
+    site_root = (ROOT / "site").resolve()
+    if site_root not in file_path.parents:
+        raise AssertionError(f"geography layer path escapes the site tree: {path}")
+    return file_path.read_bytes()
+
+
 class HeldLayer:
     """Keep a geography layer response off the page until the test releases it.
 
     Waiting inside the route handler shares Playwright's dispatcher with the
     settle poll. That poll cancels the handler wait, and the cancelled route
-    never delivers the layer, so the map stays on loading. Fetching here and
-    fulfilling later leaves the browser request pending without nesting waits.
+    never delivers the layer, so the map stays on loading. Reading the body
+    here and fulfilling later leaves the browser request pending without
+    nesting waits.
     """
 
     def __init__(self, *, hang: bool = False) -> None:
         self.hang = hang
         self.released = False
-        self.pending: list[tuple[Route, object | None]] = []
+        self.pending: list[tuple[Route, bytes | None]] = []
+
+    def fulfill_layer(self, route: Route, body: bytes) -> None:
+        route.fulfill(status=200, content_type="application/json", body=body)
 
     def handler(self, route: Route) -> None:
         if self.hang:
             self.pending.append((route, None))
             return
-        response = route.fetch()
+        body = layer_body(route)
         if self.released:
-            route.fulfill(response=response)
+            self.fulfill_layer(route, body)
             return
-        self.pending.append((route, response))
+        self.pending.append((route, body))
 
     def release(self) -> None:
         if self.hang or self.released:
@@ -80,8 +104,10 @@ class HeldLayer:
         self.released = True
         pending = self.pending
         self.pending = []
-        for route, response in pending:
-            route.fulfill(response=response)
+        for route, body in pending:
+            if body is None:
+                continue
+            self.fulfill_layer(route, body)
 
     def abort(self) -> None:
         pending = self.pending
