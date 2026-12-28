@@ -12,10 +12,6 @@
     {
       "id": "notice-context-owner",
       "path": "site/app/notice-context.mjs"
-    },
-    {
-      "id": "notice-context-readiness-read-back",
-      "path": "docs/evidence/notice-context-readiness/read-back.json"
     }
   ]
 }

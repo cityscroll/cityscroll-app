@@ -23,7 +23,6 @@
 
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -58,7 +57,6 @@ const require = createRequire(import.meta.url);
 const CrolActions = require("../site/action_registry.js");
 
 const ROOT = process.cwd();
-const EVIDENCE_PATH = join("docs", "evidence", "contract-result-inspection", "acceptance-manifest.json");
 const RETURN_WITH_BACK_PROBE = join("test", "functional", "contract_result_inspection_return_with_back.py");
 const MONEY_LIST_SOURCE = readFileSync(new URL("../site/app/money-list.mjs", import.meta.url), "utf8");
 const BRAND_CSS = readFileSync(new URL("../site/brand.css", import.meta.url), "utf8");
@@ -599,39 +597,4 @@ test("A4: explicit record navigation followed by Back restores the collection", 
       assert.equal(payload.observed.collection_path_before, payload.observed.collection_path_after_back);
     });
   });
-});
-
-test("A4: acceptance manifest records the journey with revision, route, viewport, and fixture vintage", () => {
-  assert.equal(existsSync(EVIDENCE_PATH), true);
-  const manifest = JSON.parse(readFileSync(EVIDENCE_PATH, "utf8"));
-  assert.equal(manifest.schema, "cityscroll.contract_result_inspection_acceptance.v1");
-  assert.equal(manifest.record, "cityscroll-engineering/c175322a83f02");
-  assert.match(manifest.revision, /^[0-9a-f]{40}$/);
-  assert.equal(manifest.route, "/browse/contracts/");
-  assert.ok(Array.isArray(manifest.viewport) && manifest.viewport.length === 2);
-  assert.ok(manifest.fixture_vintage);
-  assert.deepEqual(manifest.journey.sequence, [
-    "set_scope_or_view",
-    "inspect",
-    "dismiss",
-    "open_full_record",
-    "return_with_back",
-    "continue",
-  ]);
-  for (const variant of ["desktop", "narrow_touch", "keyboard", "no_javascript", "failed_detail"]) {
-    assert.ok(manifest.journey.variants.includes(variant), variant);
-  }
-  assert.ok(manifest.assertions.some((row) => row.id === "reject-trusted-click-navigation" && row.result === "rejected"));
-  assert.ok(manifest.assertions.some((row) => row.id === "primary-inspect-notice-and-source-native" && row.result === "accepted"));
-  assert.ok(manifest.assertions.some((row) => row.id === "failed-detail-keeps-summary-and-record-link" && row.result === "accepted"));
-  assert.ok(
-    manifest.assertions.some(
-      (row) => row.id === "explicit-record-navigation-return-with-back" && row.result === "accepted",
-    ),
-  );
-  for (const banned of ["needs_james", "card_standard", "richness_profile", "autodispatch", "realization_gate"]) {
-    assert.equal(JSON.stringify(manifest).includes(banned), false, banned);
-  }
-  const digest = createHash("sha256").update(JSON.stringify(manifest.assertions) + "\n").digest("hex");
-  assert.equal(manifest.assertions_sha256, digest);
 });

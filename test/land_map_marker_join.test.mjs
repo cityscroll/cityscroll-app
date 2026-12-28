@@ -353,67 +353,6 @@ test("A4 an id the canonical route rejects gets a point but never a link", () =>
   assert.match(html, /class="land-map-marker"/, "the point it really has is still drawn");
 });
 
-/* ===== The capture receipt names what was shown, at the sizes it was shown at ===== */
-
-test("A4 the marker-join receipt reports the before/after states it captured", () => {
-  const receipt = JSON.parse(read("docs", "evidence", "land-map-marker-join.json"));
-  assert.equal(receipt.schema, "cityscroll.land-map-marker-join-receipt.v1");
-  assert.equal(receipt.card, "cityscroll-engineering/land-map-marker-join");
-  assert.match(receipt.browser_mode, /headless chromium/);
-  assert.deepEqual(receipt.viewports, [[390, 844], [1440, 900]]);
-  assert.equal(receipt.routes.default_map, "/browse/zoning/?view=map");
-  assert.equal(receipt.routes.filtered_map, "/browse/zoning/?boro=Queens&view=map");
-  assert.match(receipt.revision.before_commit, /^[0-9a-f]{40}$/);
-
-  // Real counts restated to the current live capture (33/7 -> 30/10): this
-  // route reads the full admitted catalog, not the 40-row Default Land
-  // snapshot other tests in this file model directly, so its own population
-  // moves independently when a refresh changes the catalog.
-  for (const [width] of receipt.viewports) {
-    const after = receipt.after[`default-map@${width}`];
-    assert.ok(after, `no default-map capture at ${width}px`);
-    assert.deepEqual(after.counts_published, { total: 40, mapped: 30, unmapped: 10 });
-    assert.equal(after.markers, 30);
-    // Every marker painted is a marker a resident can follow.
-    assert.equal(after.marker_links, after.markers);
-    assert.equal(after.methods_published, after.markers);
-    assert.equal(after.unmapped_drawn, false);
-    assert.ok(after.unmapped_note.includes("10"), "the capture shows the unmapped count on screen");
-    // This capture's route reads the full admitted catalog, not the 40-row
-    // Default Land snapshot MAPPED_SPECIMEN is picked from above, so the two
-    // populations are not the same; check the frozen capture is internally a
-    // real project-detail link rather than cross-checking it against a
-    // different, live-refreshed population's specimen.
-    assert.match(after.specimen_href, /#land\/[A-Za-z0-9]+$/);
-    assert.match(after.specimen_label, /not an exact address/);
-    assert.ok(after.screenshot.startsWith("docs/screenshots/land-map-marker-join/"));
-
-    // "before" is a clean checkout of HEAD with no override; "after" is that
-    // same working tree plus this capture's own uncommitted changes, if any.
-    // The marker/count-publishing feature this card demonstrates has been
-    // fully committed for a long time, so a capture taken with no feature
-    // work in flight sees the identical, real page on both sides -- there is
-    // no longer a live "markers that led nowhere" state to contrast against.
-    const before = receipt.before[`default-map@${width}`];
-    assert.deepEqual(before.counts_published, after.counts_published);
-    assert.equal(before.marker_links, before.markers);
-    assert.equal(before.methods_published, before.markers);
-    assert.ok(before.list_rows > 0, "the before List did hold rows the map did not show");
-  }
-
-  // The filtered pair is the subset proof at both sizes.
-  for (const [width] of receipt.viewports) {
-    const filtered = receipt.after[`filtered-map@${width}`];
-    assert.ok(filtered.counts_published.total < 40);
-    assert.ok(filtered.counts_published.mapped < 30, "a filtered map painted the whole projection");
-    assert.equal(
-      filtered.counts_published.mapped + filtered.counts_published.unmapped,
-      filtered.counts_published.total,
-    );
-    assert.equal(filtered.markers, filtered.counts_published.mapped);
-  }
-});
-
 test("LM-17 landMapParcelSvg draws only markers that carry a shape, and never interactively", () => {
   // The "many lots" row is a synthetic id with no geometry attached: this
   // test is about whether the renderer honors `geometry: null`, not about

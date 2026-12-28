@@ -24,7 +24,8 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const readJson = (path) => JSON.parse(readFileSync(join(ROOT, path), "utf8"));
 
 const snapshot = readJson("site/data/served_coverage_snapshot.json");
-const census = readJson("docs/evidence/served-coverage/census.json");
+const rebuiltCoverage = buildServedCoverage({ root: ROOT, previousSnapshot: snapshot });
+const census = rebuiltCoverage.census;
 const registry = readJson("site/data/source_contracts.json");
 const units = snapshot.domains.flatMap((domain) => domain.units);
 const unitById = new Map(units.map((unit) => [unit.unit_id, unit]));

@@ -17,31 +17,30 @@ import {
   measureDotBicycleRacksCanary,
 } from "../tools/lib/action_path_generalization_audit.mjs";
 import {
-  AUDIT_JSON,
   buildActionPathGeneralizationAuditFromRepo,
 } from "../tools/build_action_path_generalization_audit.mjs";
 
 const fixtures = JSON.parse(readFileSync(new URL("./fixtures/action_path_v0.json", import.meta.url), "utf8"));
-const committed = JSON.parse(readFileSync(new URL(`../${AUDIT_JSON}`, import.meta.url), "utf8"));
+const measured = buildActionPathGeneralizationAuditFromRepo();
 const feedActions = readFileSync(new URL("../site/app/feed-actions.mjs", import.meta.url), "utf8");
 
 function domain(audit, name) {
   return audit.domains.find((row) => row.domain === name);
 }
 
-test("committed generalization audit matches a fresh measurement of retained fixtures", () => {
+test("fresh generalization audit of retained fixtures is deterministic and passes contract", () => {
   const rebuilt = buildActionPathGeneralizationAuditFromRepo();
-  assert.deepEqual(rebuilt, committed);
+  assert.deepEqual(rebuilt, measured);
   assertActionPathGeneralizationContract(rebuilt);
 });
 
 test("the matrix covers seven domains and five columns with cited cells", () => {
-  assert.equal(committed.schema, ACTION_PATH_GENERALIZATION_SCHEMA);
-  assert.equal(committed.stopping_rule, true);
-  assert.equal(committed.rebuild_every_domain, false);
-  assert.equal(committed.exact_replay_family, EXACT_REPLAY_FAMILY);
-  assert.deepEqual(committed.domains.map((row) => row.domain), [...ACTION_PATH_GENERALIZATION_DOMAINS]);
-  for (const row of committed.domains) {
+  assert.equal(measured.schema, ACTION_PATH_GENERALIZATION_SCHEMA);
+  assert.equal(measured.stopping_rule, true);
+  assert.equal(measured.rebuild_every_domain, false);
+  assert.equal(measured.exact_replay_family, EXACT_REPLAY_FAMILY);
+  assert.deepEqual(measured.domains.map((row) => row.domain), [...ACTION_PATH_GENERALIZATION_DOMAINS]);
+  for (const row of measured.domains) {
     for (const column of ACTION_PATH_GENERALIZATION_COLUMNS) {
       const cell = row[column];
       assert.ok(cell, `${row.domain}.${column}`);
@@ -57,7 +56,7 @@ test("the matrix covers seven domains and five columns with cited cells", () => 
 });
 
 test("Meetings publish a grounded matter continuation without claiming exact matter replay", () => {
-  const meetings = domain(committed, "meetings");
+  const meetings = domain(measured, "meetings");
   assert.equal(meetings.action.status, ESTABLISHED);
   assert.equal(meetings.continuation.status, ESTABLISHED);
   assert.match(meetings.continuation.claim, /matter:79200/);
@@ -69,8 +68,8 @@ test("Meetings publish a grounded matter continuation without claiming exact mat
 });
 
 test("Rules are measured from the DOT T1/T2/T3 canary, including snapshot-specific CTAs", () => {
-  const rules = domain(committed, "rules");
-  const canary = committed.dot_bicycle_racks;
+  const rules = domain(measured, "rules");
+  const canary = measured.dot_bicycle_racks;
   assert.equal(canary.same_rulemaking, true);
   assert.equal(canary.rulemaking_subject, "rulemaking:dot:bicycle-owned-racks");
   assert.deepEqual(canary.snapshots.map((row) => row.snapshot), [
@@ -139,22 +138,22 @@ test("live DOT fixtures still build one rulemaking path and exact replay at each
 
 test("Land, Money, Staffing, and Property stay not-established for exact replay and rank follow-on work", () => {
   for (const name of ["land", "money", "staffing", "property"]) {
-    const row = domain(committed, name);
+    const row = domain(measured, name);
     assert.equal(row.replay.status, NOT_ESTABLISHED, name);
     assert.equal(row.card_decision.additional, "follow-on", name);
     assert.equal(row.card_decision.cost, "substantial-ingestion-or-compiler", name);
     assert.equal(row.card_decision.rebuild_domain, false, name);
   }
   assert.match(feedActions, /href:`#land\/\$\{encodeURIComponent\(projectId\)\}`/);
-  assert.doesNotMatch(domain(committed, "land").replay.claim, /#land\//);
-  assert.equal(domain(committed, "land").continuation.notes.includes("not exact replay"), true);
-  assert.equal(domain(committed, "money").continuation.status, NOT_ESTABLISHED);
-  assert.equal(domain(committed, "staffing").continuation.status, NOT_ESTABLISHED);
-  assert.equal(domain(committed, "property").continuation.status, NOT_ESTABLISHED);
+  assert.doesNotMatch(domain(measured, "land").replay.claim, /#land\//);
+  assert.equal(domain(measured, "land").continuation.notes.includes("not exact replay"), true);
+  assert.equal(domain(measured, "money").continuation.status, NOT_ESTABLISHED);
+  assert.equal(domain(measured, "staffing").continuation.status, NOT_ESTABLISHED);
+  assert.equal(domain(measured, "property").continuation.status, NOT_ESTABLISHED);
 });
 
 test("Community Boards keep board-local actions and leave committee replay not-established", () => {
-  const boards = domain(committed, "community_boards");
+  const boards = domain(measured, "community_boards");
   assert.equal(boards.action.status, ESTABLISHED);
   assert.equal(boards.continuation.status, ESTABLISHED);
   assert.equal(boards.grounding.status, ESTABLISHED);

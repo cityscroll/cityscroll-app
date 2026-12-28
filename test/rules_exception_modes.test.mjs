@@ -1,8 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import gold from "./fixtures/rules_exception_modes/gold.v1.json" with { type: "json" };
-import coverageReceipt from "../docs/evidence/rules-exception-modes/coverage.json" with { type: "json" };
 import {
   EXCEPTION_MODE_IDS,
   RULES_EXCEPTION_MODES_SCHEMA,
@@ -159,8 +157,6 @@ test("exception receipts report per-mode coverage independently and omit a blend
   assert.equal(measured.procedure_projection.ordinary_spine, 7);
   assert.equal(measured.date_evidence.unknown_is_not_expired, true);
   assert.equal(measured.date_evidence.absent_is_not_unanticipated, true);
-  assert.deepEqual(measured.per_mode, coverageReceipt.per_mode);
-  assert.deepEqual(measured.procedure_projection, coverageReceipt.procedure_projection);
   assert.equal(Object.hasOwn(measured, "exception_rate"), false);
 });
 

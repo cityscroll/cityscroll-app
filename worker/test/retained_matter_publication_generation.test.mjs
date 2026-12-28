@@ -524,29 +524,6 @@ test("watch activation requires collector and delivery readiness", async () => {
   assert.match(councilMatterWatchSummaryHtml(sub, { confirmation: "failed" }), /not confirmed/);
 });
 
-test("A7: evidence manifest records routes, viewports, vintage, generation ids, and hashes without images", () => {
-  const manifest = JSON.parse(readFileSync(new URL("../../docs/evidence/retained-matter-publication-generation/manifest.json", import.meta.url), "utf8"));
-  assert.equal(manifest.schema, "cityscroll.retained_matter_publication_generation_evidence.v1");
-  assert.equal(manifest.data_vintage, DATA_VINTAGE);
-  assert.match(manifest.image_directory, /^\.artifacts\//);
-  assert.ok(manifest.files.length >= 20);
-  for (const file of manifest.files) {
-    assert.ok(file.route);
-    assert.equal(file.viewport.length, 2);
-    assert.ok(file.sha256);
-    assert.ok(file.assertion);
-    assert.equal(file.data_vintage, DATA_VINTAGE);
-    assert.ok(file.observations.render_hash);
-    assert.ok(file.observations.fixture_vintage);
-  }
-  assert.ok(manifest.files.some((file) => file.viewport[0] === 390));
-  assert.ok(manifest.files.some((file) => file.viewport[0] === 1440));
-  assert.ok(manifest.files.some((file) => file.specimen === "keyboard-back"));
-  assert.ok(manifest.files.some((file) => file.specimen === "native-link"));
-  assert.ok(manifest.files.some((file) => file.specimen === "older-fallback"));
-  assert.ok(manifest.files.some((file) => file.specimen === "failed-confirmation"));
-});
-
 test("follow markup preserves exact save controls", () => {
   const href = councilMatterFollowMarkup({ lens: "meetings", matter_id: MATTER_ID });
   assert.match(href, /data-matter-ref="legistar:nyc:matter:78605"/);

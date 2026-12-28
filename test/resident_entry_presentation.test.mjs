@@ -278,7 +278,6 @@ test("English catalog ships the citizen-entry keys", () => {
 test("A6: translated citizen-entry layout asserts Spanish lang and distinct catalog copy", () => {
   const es = read("site/i18n/lang/es.js");
   const harness = read("test/functional/citizen_entry_case.py");
-  const manifest = JSON.parse(read("docs/evidence/citizen-entry/capture-manifest.json"));
 
   assert.match(es, /topic_search_heading:\s*"¿Qué está pasando en tu ciudad\?"/);
   assert.match(es, /browse_facet_label:\s*"Explorar por tipo"/);
@@ -299,27 +298,4 @@ test("A6: translated citizen-entry layout asserts Spanish lang and distinct cata
     harness,
     /Either the translated catalog applied, or English fallback remains coherent/
   );
-
-  const translated = (manifest.captures || []).filter((entry) => entry.case === "citizen-entry-translated");
-  assert.equal(translated.length, 2, "translated captures retained for both viewports");
-  for (const entry of translated) {
-    assert.equal(entry.lang, "es", "retained translated capture must record lang=es");
-    assert.equal(entry.passed, true);
-  }
-  const englishCases = new Set([
-    "citizen-entry-no-javascript",
-    "citizen-entry-failed-enhancement",
-    "citizen-entry-successful-enhancement",
-  ]);
-  const englishHashes = new Set(
-    (manifest.captures || [])
-      .filter((entry) => englishCases.has(entry.case))
-      .map((entry) => entry.render_sha256)
-  );
-  const translatedHashes = new Set(translated.map((entry) => entry.render_sha256));
-  assert.ok(englishHashes.size >= 1, "English captures must retain at least one body hash");
-  assert.ok(translatedHashes.size >= 1, "translated captures must retain at least one body hash");
-  for (const hash of translatedHashes) {
-    assert.ok(!englishHashes.has(hash), "translated body hash must differ from English captures");
-  }
 });

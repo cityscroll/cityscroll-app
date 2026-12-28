@@ -16,10 +16,6 @@
     {
       "id": "notice-primary-readiness-owner",
       "path": "site/app/routing.mjs"
-    },
-    {
-      "id": "notice-primary-readiness-read-back",
-      "path": "docs/evidence/notice-primary-readiness/read-back.json"
     }
   ]
 }

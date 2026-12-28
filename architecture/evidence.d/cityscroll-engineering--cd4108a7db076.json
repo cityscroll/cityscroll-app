@@ -36,10 +36,6 @@
     {
       "id": "land-selection-readable-authority-tests",
       "path": "test/land_selection_readable_authority.test.mjs"
-    },
-    {
-      "id": "land-selection-readable-authority-acceptance",
-      "path": "docs/evidence/land-selection-readable-authority/acceptance-manifest.json"
     }
   ]
 }

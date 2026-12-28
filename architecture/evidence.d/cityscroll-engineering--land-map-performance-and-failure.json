@@ -18,10 +18,6 @@
       "path": "site/land_map_boundary_context.mjs"
     },
     {
-      "id": "land-map-performance-and-failure-receipt",
-      "path": "docs/evidence/land-map-performance-and-failure.json"
-    },
-    {
       "id": "land-map-performance-and-failure-capture",
       "path": "tools/capture_land_map_performance_and_failure.py"
     },

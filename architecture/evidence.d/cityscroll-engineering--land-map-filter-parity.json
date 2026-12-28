@@ -10,10 +10,6 @@
       "path": "site/land_filter_parity.mjs"
     },
     {
-      "id": "land-filter-parity-receipt",
-      "path": "docs/evidence/land-filter-parity.json"
-    },
-    {
       "id": "land-filter-parity-receipt-generator",
       "path": "tools/land_filter_parity_receipt.mjs"
     },

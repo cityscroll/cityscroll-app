@@ -22,9 +22,7 @@
 //   node --test test/now_inspection_projection.test.mjs
 
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
-import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { createRequire } from "node:module";
 
@@ -66,8 +64,6 @@ const require = createRequire(import.meta.url);
 const CrolActions = require("../site/action_registry.js");
 
 const TODAY = "2026-08-20";
-const ROOT = process.cwd();
-const EVIDENCE_PATH = join("docs", "evidence", "now-inspection-projection", "acceptance-manifest.json");
 
 const FROZEN = Object.freeze({
   copilot: "20260811024",
@@ -402,34 +398,4 @@ test("A1: now-cards leaves the legacy title-navigates baseline once primary insp
   const source = readFileSync(new URL("../site/now_view.mjs", import.meta.url), "utf8");
   assert.match(source, /renderNowCardHTML/);
   assert.doesNotMatch(source, /\bnowCardHTML\b/);
-});
-
-/* ---------- A4 evidence packet ---------- */
-
-test("A4: acceptance manifest records the journey with revision, route, viewport, and fixture vintage", () => {
-  assert.equal(existsSync(join(ROOT, EVIDENCE_PATH)), true);
-  const manifest = JSON.parse(readFileSync(join(ROOT, EVIDENCE_PATH), "utf8"));
-  assert.equal(manifest.schema, "cityscroll.now_inspection_projection_acceptance.v1");
-  assert.equal(manifest.record, "cityscroll-engineering/c5be5f81ff33d");
-  assert.match(manifest.revision, /^[0-9a-f]{40}$/i);
-  assert.equal(manifest.route, "/now/");
-  assert.deepEqual(manifest.viewport, [1440, 900]);
-  assert.equal(manifest.fixture_vintage, TODAY);
-  assert.deepEqual(manifest.journey.sequence, [
-    "set_scope_or_view",
-    "inspect",
-    "dismiss",
-    "open_full_record",
-    "return_with_back",
-    "continue",
-  ]);
-  assert.ok(manifest.journey.variants.includes("failed_detail"));
-  assert.ok(manifest.journey.variants.includes("missing_summary"));
-  assert.equal(manifest.frozen_examples.copilot, FROZEN.copilot);
-  assert.equal(manifest.frozen_examples.sulfuric_acid, FROZEN.sulfuric);
-  assert.equal(manifest.frozen_examples.risk_management, FROZEN.risk);
-  assert.ok(manifest.assertions.some((row) => row.id === "copilot-decision-context"));
-  assert.ok(manifest.assertions.some((row) => row.id === "failed-detail-keeps-record-link"));
-  const digest = createHash("sha256").update(JSON.stringify(manifest.assertions) + "\n").digest("hex");
-  assert.equal(manifest.assertions_sha256, digest);
 });

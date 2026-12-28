@@ -63,30 +63,45 @@ const SEPT14_ID =
 const SUBJECT_ADDRESS = "461 Coney Island Avenue";
 
 test("recorded deliveries pin the landed squash merges on the page surface", () => {
-  const subject = spawnSync(
-    "python3",
-    [
-      "-c",
-      `${helperPrelude()}
-print(load_recorded_delivery(ROOT / "docs/evidence/near-you-subject-property-journey/delivery.json"))
+  const dir = mkdtempSync(join(tmpdir(), "deployed-capture-delivery-"));
+  try {
+    const subjectFile = join(dir, "subject-delivery.json");
+    const kensingtonFile = join(dir, "kensington-delivery.json");
+    writeFileSync(
+      subjectFile,
+      JSON.stringify({ schema: "cityscroll.capture_delivery.v1", landed_commit: SUBJECT_LANDED, surface: "pages" }),
+    );
+    writeFileSync(
+      kensingtonFile,
+      JSON.stringify({ schema: "cityscroll.capture_delivery.v1", landed_commit: KENSINGTON_LANDED, surface: "pages" }),
+    );
+    const subject = spawnSync(
+      "python3",
+      [
+        "-c",
+        `${helperPrelude()}
+print(load_recorded_delivery(Path(${JSON.stringify(subjectFile)})))
 `,
-    ],
-    { cwd: ROOT, encoding: "utf8" },
-  );
-  const kensington = spawnSync(
-    "python3",
-    [
-      "-c",
-      `${helperPrelude()}
-print(load_recorded_delivery(ROOT / "docs/evidence/near-you-kensington-wider-district/delivery.json"))
+      ],
+      { cwd: ROOT, encoding: "utf8" },
+    );
+    const kensington = spawnSync(
+      "python3",
+      [
+        "-c",
+        `${helperPrelude()}
+print(load_recorded_delivery(Path(${JSON.stringify(kensingtonFile)})))
 `,
-    ],
-    { cwd: ROOT, encoding: "utf8" },
-  );
-  assert.equal(subject.status, 0, subject.stderr || subject.stdout);
-  assert.equal(kensington.status, 0, kensington.stderr || kensington.stdout);
-  assert.equal(subject.stdout.trim(), SUBJECT_LANDED);
-  assert.equal(kensington.stdout.trim(), KENSINGTON_LANDED);
+      ],
+      { cwd: ROOT, encoding: "utf8" },
+    );
+    assert.equal(subject.status, 0, subject.stderr || subject.stdout);
+    assert.equal(kensington.status, 0, kensington.stderr || kensington.stdout);
+    assert.equal(subject.stdout.trim(), SUBJECT_LANDED);
+    assert.equal(kensington.stdout.trim(), KENSINGTON_LANDED);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test("guard accepts a page revision that contains the landed merge commit", (t) => {

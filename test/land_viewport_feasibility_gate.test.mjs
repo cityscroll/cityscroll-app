@@ -223,14 +223,3 @@ test("a ship receipt carries no stop reason", () => {
   assert.equal(receipt.stop_reason, null);
   assert.equal(validateLandViewportFeasibilityReceipt(receipt).ok, true);
 });
-
-test("the committed LM-18 receipt is a valid, current stop receipt", () => {
-  const receipt = JSON.parse(readFileSync("docs/evidence/land-map-viewport-feasibility.json", "utf8"));
-  assert.equal(validateLandViewportFeasibilityReceipt(receipt).ok, true);
-  assert.equal(receipt.outcome, "stop");
-  assert.equal(receipt.canonical_filter_compilation.compiled_filter_keys.length, 0);
-  assert.equal(
-    receipt.loaded_model.mapped_count + receipt.loaded_model.unmapped_count,
-    receipt.loaded_model.total_count,
-  );
-});

@@ -26,7 +26,7 @@ const readBytes = (path) => readFileSync(new URL(path, ROOT));
 
 const landSrc = read("site/app/land.mjs");
 const mainSrc = read("site/app/main.mjs");
-const evidence = JSON.parse(read("docs/evidence/index-module-split.json"));
+const WORKING_BAR_BYTES = 100_000;
 
 function gitShow(ref, path) {
   return readHistoricalBlob({
@@ -89,7 +89,7 @@ test("A6 the compact filing-evidence eager surface stays within its own, stated 
 
 test("A6/A7 site/app/land.mjs itself stays under the short-context working bar after this card's additions", () => {
   const bytes = Buffer.byteLength(landSrc);
-  assert.ok(bytes < evidence.after.working_bar_bytes, `land.mjs: ${bytes} bytes`);
+  assert.ok(bytes < WORKING_BAR_BYTES, `land.mjs: ${bytes} bytes`);
 });
 
 test("A6 the compact per-project summary is a thin pointer, not the full report -- the structured detail is markedly larger", () => {

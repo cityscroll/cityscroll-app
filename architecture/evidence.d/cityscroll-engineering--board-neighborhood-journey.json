@@ -16,18 +16,6 @@
     {
       "id": "board-neighborhood-journey-capture-tool",
       "path": "tools/capture_board_neighborhood_journey.py"
-    },
-    {
-      "id": "board-neighborhood-journey-delivery",
-      "path": "docs/evidence/board-neighborhood-journey/delivery.json"
-    },
-    {
-      "id": "board-neighborhood-journey-capture-manifest",
-      "path": "docs/evidence/board-neighborhood-journey/capture-manifest.json"
-    },
-    {
-      "id": "board-neighborhood-journey-readback",
-      "path": "docs/evidence/board-neighborhood-journey/readback.json"
     }
   ]
 }

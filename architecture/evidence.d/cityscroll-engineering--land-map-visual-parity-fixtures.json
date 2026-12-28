@@ -16,10 +16,6 @@
     {
       "id": "land-map-visual-parity-fixtures-capture",
       "path": "test/functional/51_land_map_visual_parity_fixtures.py"
-    },
-    {
-      "id": "land-map-visual-parity-fixtures-receipt",
-      "path": "docs/evidence/land-map-visual-parity-fixtures.json"
     }
   ]
 }

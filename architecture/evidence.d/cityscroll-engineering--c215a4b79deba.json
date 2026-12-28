@@ -42,14 +42,6 @@
       "path": "test/document_route_scroll.test.mjs"
     },
     {
-      "id": "near-you-record-relevance-acceptance-manifest",
-      "path": "docs/evidence/near-you-record-relevance/acceptance-manifest.json"
-    },
-    {
-      "id": "near-you-record-relevance-production-readback",
-      "path": "docs/evidence/near-you-record-relevance/production-read.json"
-    },
-    {
       "id": "near-you-record-relevance-production-readback-tool",
       "path": "tools/capture_near_you_record_relevance_production_read.py"
     },

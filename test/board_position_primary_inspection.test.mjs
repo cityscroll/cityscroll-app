@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
-import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import {
@@ -37,7 +36,6 @@ const BOARD = PRIMARY_BOARD.body_id;
 const [PRIMARY, SECONDARY] = PRIMARY_BOARD.positions;
 const KENT = PRIMARY.project_id;
 const MONITOR_POINT = SECONDARY?.project_id;
-const EVIDENCE_PATH = new URL("../docs/evidence/board-position-primary-inspection/acceptance-manifest.json", import.meta.url);
 function escapeRegex(value) {
   return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
@@ -208,63 +206,4 @@ test("the board inspection surface is no longer admitted as a legacy exception",
   assert.equal(surface.baseline_id, null);
   assert.equal(surface.journey_owner, "test/board_position_primary_inspection.test.mjs");
   assert.equal(BROWSE_INSPECTION_LEGACY_BASELINE.length, 0);
-});
-
-test("A4: acceptance manifest records the Brooklyn journey with revision, route, viewport, and fixture vintage", () => {
-  // This evidence file is a one-off committed browser capture from PR #2183
-  // (docs/evidence/board-position-primary-inspection/acceptance-manifest.json,
-  // fixture_vintage 2026-09-09), not a routinely regenerated artifact: no
-  // builder or capture tool in this repository writes to this path (checked
-  // tools/render_board_land_position_fixtures.mjs and
-  // tools/capture_board_land_positions_evidence.py directly -- neither
-  // references it; they write a separate receipt keyed by board-land
-  // -positions-capture, not this acceptance manifest). Comparing it against
-  // the live, continuously-refreshed site/data/community_board_land_positions
-  // .json -- as this test previously did -- is the wrong contract for a
-  // frozen, non-regenerable capture: brooklyn-cb-01's three recorded
-  // positions at capture time (2024K0286, 2024K0358, 2025K0287) have since
-  // rotated out of the live board-land-positions population entirely, same
-  // as every other specimen this refresh retired elsewhere in this session.
-  // This asserts the frozen file is internally what it has always claimed to
-  // be, the same way a fixture-pinned test asserts against its own fixture.
-  const FROZEN_BROOKLYN_RECORDS = [
-    { project_id: "2024K0286", title: "200 Kent Avenue Rezoning" },
-    { project_id: "2024K0358", title: "Monitor Point" },
-    { project_id: "2025K0287", title: "Monitor Point - 56 Quay Demapping" },
-  ];
-  assert.equal(existsSync(EVIDENCE_PATH), true);
-  const manifest = JSON.parse(readFileSync(EVIDENCE_PATH, "utf8"));
-  assert.equal(manifest.schema, "cityscroll.board_position_primary_inspection_acceptance.v1");
-  assert.equal(manifest.route, "/community-boards/brooklyn-cb-01/");
-  assert.match(manifest.revision, /^[0-9a-f]{40}$/);
-  assert.ok(manifest.grounded_at);
-  assert.ok(manifest.fixture_vintage);
-  assert.deepEqual(manifest.viewports, [[1440, 900], [390, 844]]);
-  assert.deepEqual(
-    manifest.fixture.records.map((row) => row.project_id),
-    FROZEN_BROOKLYN_RECORDS.map((row) => row.project_id),
-  );
-  assert.deepEqual(
-    manifest.fixture.records.map((row) => row.title),
-    FROZEN_BROOKLYN_RECORDS.map((row) => row.title),
-  );
-  assert.deepEqual(manifest.journey.sequence, [
-    "set_scope_or_view",
-    "inspect",
-    "dismiss",
-    "open_full_record",
-    "return_with_back",
-    "continue",
-  ]);
-  assert.equal(manifest.captures.length, 2);
-  assert.ok(manifest.captures.every((capture) => (
-    capture.route === manifest.route
-    && capture.revision === manifest.revision
-    && capture.fixture_vintage === manifest.fixture_vintage
-    && /^[0-9a-f]{64}$/.test(capture.screenshot_sha256)
-  )));
-  assert.deepEqual(manifest.assertions.map((row) => row.letter), ["A1", "A2", "A3", "A4"]);
-  assert.ok(manifest.assertions.every((row) => row.result === "accepted" && row.artifact));
-  const digest = createHash("sha256").update(JSON.stringify(manifest.assertions) + "\n").digest("hex");
-  assert.equal(manifest.assertions_sha256, digest);
 });

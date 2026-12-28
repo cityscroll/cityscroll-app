@@ -6,8 +6,8 @@
   "updated_at": "2026-09-28T00:00:00.000Z",
   "projections": [
     {
-      "id": "connected-history-release-readback",
-      "path": "docs/evidence/connected-history-release/release-readback.json"
+      "id": "connected-history-cycle",
+      "path": "site/data/connected_history_cycle.json"
     }
   ]
 }

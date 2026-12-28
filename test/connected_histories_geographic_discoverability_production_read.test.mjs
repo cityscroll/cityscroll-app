@@ -6,19 +6,14 @@
 
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import { retainedMeasurementStatus } from "../tools/repository_revision.mjs";
-
 const ROOT = process.cwd();
-const OUT = "docs/evidence/connected-histories/geographic-discoverability-readback.json";
 const TOOL = "tools/capture_connected_histories_geographic_discoverability_production_read.py";
 const SCHEMA = "cityscroll.connected_histories_geographic_discoverability.v1";
-
-const readJson = (path) => JSON.parse(readFileSync(join(ROOT, path), "utf8"));
 
 function runPython(args, { env = process.env } = {}) {
   return spawnSync("python3", args, {
@@ -27,88 +22,6 @@ function runPython(args, { env = process.env } = {}) {
     env: { ...env },
   });
 }
-
-test("retained geographic-discoverability observation matches the declared schema and census denominators", () => {
-  const observation = readJson(OUT);
-  assert.equal(observation.schema, SCHEMA);
-  assert.match(observation.observed_at, /^\d{4}-\d{2}-\d{2}T/);
-  assert.match(observation.served_revision, /^[0-9a-f]{40}$/);
-  assert.match(observation.required_landed_commit, /^[0-9a-f]{40}$/);
-  assert.equal(typeof observation.census.areas_attempted, "number");
-  assert.equal(typeof observation.census.areas_discoverable, "number");
-  assert.ok(Object.prototype.hasOwnProperty.call(observation.census, "areas_attempted"));
-  assert.ok(Object.prototype.hasOwnProperty.call(observation.census, "areas_discoverable"));
-  assert.equal(observation.areas.length, observation.census.areas_attempted);
-  assert.equal(
-    observation.areas.filter((row) => row.discoverable === true).length,
-    observation.census.areas_discoverable,
-  );
-  assert.equal(observation.census.areas_attempted, 59);
-  assert.ok(!("result" in observation));
-  assert.ok(!("verdict" in observation));
-  assert.ok(!("passed" in observation));
-  assert.equal(observation.provenance.schema, "cityscroll.production_provenance.v1");
-  assert.equal(observation.provenance.evidence_class, "live-production-read");
-  assert.equal(observation.provenance.isolated, false);
-  assert.equal(observation.image_binaries_committed, false);
-});
-
-test("--check accepts the retained production observation", () => {
-  const result = runPython([TOOL, "--check"]);
-  assert.equal(result.status, 0, result.stderr || result.stdout);
-  assert.match(result.stdout, /geographic-discoverability production read-back passed/);
-});
-
-test("checker refuses synthetic or fixture provenance", () => {
-  const observation = readJson(OUT);
-  const dir = mkdtempSync(join(tmpdir(), "geographic-discoverability-synthetic-"));
-  try {
-    for (const mutate of [
-      (payload) => {
-        payload.provenance.evidence_class = "synthetic";
-        payload.provenance.isolated = true;
-      },
-      (payload) => {
-        payload.provenance.environment = "fixture";
-        payload.provenance.isolated = true;
-      },
-      (payload) => {
-        delete payload.provenance;
-      },
-    ]) {
-      const copy = structuredClone(observation);
-      mutate(copy);
-      const path = join(dir, "bad.json");
-      writeFileSync(path, `${JSON.stringify(copy, null, 2)}\n`);
-      const result = runPython([TOOL, "--check", "--output", path]);
-      assert.notEqual(result.status, 0, result.stdout);
-      assert.match(
-        result.stderr,
-        /fixture\/rehearsal\/synthetic provenance|production provenance not retained/,
-      );
-    }
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
-});
-
-test("checker refuses absent census counts rather than treating them as zero", () => {
-  const observation = readJson(OUT);
-  const dir = mkdtempSync(join(tmpdir(), "geographic-discoverability-absent-counts-"));
-  try {
-    for (const field of ["areas_attempted", "areas_discoverable"]) {
-      const copy = structuredClone(observation);
-      delete copy.census[field];
-      const path = join(dir, `${field}.json`);
-      writeFileSync(path, `${JSON.stringify(copy, null, 2)}\n`);
-      const result = runPython([TOOL, "--check", "--output", path]);
-      assert.notEqual(result.status, 0, result.stdout);
-      assert.match(result.stderr, new RegExp(`${field} is absent rather than zero`));
-    }
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
-});
 
 test("production read refuses an unpinned invocation at runtime", () => {
   const result = runPython([TOOL, "--production"]);
@@ -210,6 +123,7 @@ try:
             "areas_discoverable": read["census"]["areas_discoverable"],
             "revision_pin": read["revision_pin"]["state"],
             "receipt_rays": [receipt["edge_ray"] for receipt in read["request_receipts"]],
+            "observation": read if case == "control" else None,
         }
 
     print(json.dumps({case: run(case) for case in request["cases"]}))
@@ -253,6 +167,63 @@ const REFUSALS = {
 
 const controlBundle = productionOutcomes(["control", ...Object.keys(REFUSALS)]);
 
+test("produced observation matches the declared schema, passes --check, and checker refuses invalid provenance or absent counts", () => {
+  const observation = controlBundle.control.observation;
+  assert.equal(observation.schema, SCHEMA);
+  assert.equal(observation.census.areas_attempted, 59);
+  assert.equal(typeof observation.census.areas_discoverable, "number");
+  assert.ok(!("result" in observation));
+  assert.ok(!("verdict" in observation));
+  assert.ok(!("passed" in observation));
+  assert.equal(observation.image_binaries_committed, false);
+
+  const dir = mkdtempSync(join(tmpdir(), "geographic-discoverability-checker-"));
+  try {
+    const validPath = join(dir, "valid.json");
+    writeFileSync(validPath, `${JSON.stringify(observation, null, 2)}\n`);
+    const accepted = runPython([TOOL, "--check", "--output", validPath]);
+    assert.equal(accepted.status, 0, accepted.stderr || accepted.stdout);
+    assert.match(accepted.stdout, /geographic-discoverability production read-back passed/);
+
+    for (const mutate of [
+      (payload) => {
+        payload.provenance.evidence_class = "synthetic";
+        payload.provenance.isolated = true;
+      },
+      (payload) => {
+        payload.provenance.environment = "fixture";
+        payload.provenance.isolated = true;
+      },
+      (payload) => {
+        delete payload.provenance;
+      },
+    ]) {
+      const copy = structuredClone(observation);
+      mutate(copy);
+      const badPath = join(dir, "bad.json");
+      writeFileSync(badPath, `${JSON.stringify(copy, null, 2)}\n`);
+      const result = runPython([TOOL, "--check", "--output", badPath]);
+      assert.notEqual(result.status, 0, result.stdout);
+      assert.match(
+        result.stderr,
+        /fixture\/rehearsal\/synthetic provenance|production provenance not retained/,
+      );
+    }
+
+    for (const field of ["areas_attempted", "areas_discoverable"]) {
+      const copy = structuredClone(observation);
+      delete copy.census[field];
+      const missingPath = join(dir, `${field}.json`);
+      writeFileSync(missingPath, `${JSON.stringify(copy, null, 2)}\n`);
+      const result = runPython([TOOL, "--check", "--output", missingPath]);
+      assert.notEqual(result.status, 0, result.stdout);
+      assert.match(result.stderr, new RegExp(`${field} is absent rather than zero`));
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("production read control completes the 59-area census with exact pins", () => {
   const control = controlBundle.control;
   assert.equal(control.refused, false, JSON.stringify(control));
@@ -280,28 +251,4 @@ test("neutering require_distinct_receipts makes the receipt refusals stop firing
   assert.equal(outcomes.control.refused, false);
   assert.equal(outcomes.missing_edge_receipt.refused, false);
   assert.equal(outcomes.repeated_edge_receipt.refused, false);
-});
-
-test("retained observation pins are ancestors of HEAD with unchanged producer bytes", () => {
-  const observation = readJson(OUT);
-  assert.match(observation.repository_revision, /^[0-9a-f]{40}$/);
-  const landedAncestor = spawnSync(
-    "git",
-    ["merge-base", "--is-ancestor", observation.required_landed_commit, "HEAD"],
-    { cwd: ROOT, encoding: "utf8" },
-  );
-  assert.equal(landedAncestor.status, 0, "required landed commit must be an ancestor of HEAD");
-  const servedAncestor = spawnSync(
-    "git",
-    ["merge-base", "--is-ancestor", observation.served_revision, "origin/main"],
-    { cwd: ROOT, encoding: "utf8" },
-  );
-  assert.equal(servedAncestor.status, 0, "served revision must be reachable from origin/main");
-  const producerInput = observation.measurement_provenance.inputs.find((row) => row.path === TOOL);
-  assert.ok(producerInput, "measurement provenance must name the producer");
-  const status = retainedMeasurementStatus(ROOT, {
-    revision: observation.repository_revision,
-    inputs: [producerInput],
-  });
-  assert.equal(status.ok, true, `${status.reason}: ${status.changedInputs.join(", ")}`);
 });

@@ -285,8 +285,22 @@ test("the manifest lint warns but always exits zero", () => {
 });
 
 test("the manifest lint is quiet when every capture has a sha256", () => {
-  withTempFile(["docs/evidence/result-group-navigation/capture-manifest.json"], (file) => {
-    const output = runManifestLint(file);
-    assert.match(output, /OK/);
-  });
+  const dir = mkdtempSync(join(tmpdir(), "capture-manifest-lint-ok-"));
+  try {
+    mkdirSync(join(dir, "docs", "evidence", "scratch"), { recursive: true });
+    const manifestPath = "docs/evidence/scratch/capture-manifest.json";
+    writeFileSync(
+      join(dir, manifestPath),
+      JSON.stringify({ captures: [{ fixture: "with-sha", sha256: "a".repeat(64) }] }),
+    );
+    writeFileSync(join(dir, "paths.txt"), `${manifestPath}\n`);
+    const result = spawnSync(process.execPath, [MANIFEST_LINT, "--paths-file", "paths.txt"], {
+      cwd: dir,
+      encoding: "utf8",
+    });
+    assert.equal(result.status, 0);
+    assert.match(result.stdout, /OK/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

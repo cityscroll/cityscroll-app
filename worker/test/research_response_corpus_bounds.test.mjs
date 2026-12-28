@@ -10,7 +10,6 @@
  */
 
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
@@ -33,7 +32,6 @@ import {
 // Resolve from this file so Unit family (worker) and Time-travel (worker),
 // which run with cwd=worker/, still find repo-root evidence and projection data.
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const EVIDENCE_PATH = join("docs", "evidence", "research-response-bounds", "bounded-identifier-arrays.json");
 const PROJECTION_PATH = join("site", "data", "analytics_registered_contracts.json");
 const FIXTURE_CLOCK = "2026-09-17T18:00:00.000Z";
 const HEALTH_AGENCY = "Department of Health and Mental Hygiene";
@@ -43,7 +41,6 @@ const MIN_PROJECTION_ROWS = 1_000;
 // identifiers=full page, not merely under the absolute budget.
 const BOUNDED_TO_UNBOUNDED_MAX_RATIO = 0.25;
 
-const evidence = JSON.parse(readFileSync(join(ROOT, EVIDENCE_PATH), "utf8"));
 const projection = readAnalyticalProjectionDocument(join(ROOT, PROJECTION_PATH));
 const env = { ANALYTICAL_PROJECTION: projection };
 
@@ -92,27 +89,13 @@ async function analyze(input) {
 
 test("A3 largest corpus group response stays within the stated bound", async () => {
   await withPinnedClock(FIXTURE_CLOCK, async () => {
-    assert.equal(evidence.schema, "cityscroll.research_response_bounds.recording.v1");
-    assert.equal(evidence.acceptance_assertions.A3.artifact, EVIDENCE_PATH);
-    assert.equal(evidence.response_budget_bytes, RESEARCH_RESPONSE_MAX_BYTES);
     assert.equal(todayISO(), FIXTURE_CLOCK.slice(0, 10));
     assertProjectionProvenance(projection);
-    // Historical recording stays self-consistent; it is not a live vintage pin.
-    assert.equal(evidence.projection.schema, projection.schema);
-    assert.equal(evidence.projection.path, PROJECTION_PATH.replaceAll("\\", "/"));
-    assert.ok(evidence.projection.row_count >= MIN_PROJECTION_ROWS);
-    assert.match(String(evidence.projection.generated_at || ""), /^\d{4}-\d{2}-\d{2}T/);
 
     const [agency, count] = largestAgencyGroup(projection.rows);
     assert.ok(agency);
     assert.ok(count >= 1);
     assert.ok(count <= projection.rows.length);
-
-    const recorded = evidence.cases.largest_corpus_group;
-    assert.equal(recorded.letter, "A3");
-    assert.equal(recorded.bound_visible, true);
-    assert.equal(recorded.turn_completes, true);
-    assert.ok(recorded.response_bytes < evidence.response_budget_bytes);
 
     const body = await analyze({
       groupBy: "agency",
@@ -139,15 +122,8 @@ test("A3 largest corpus group response stays within the stated bound", async () 
 
 test("A5 demonstrated Health Department cases are recorded and complete", async () => {
   await withPinnedClock(FIXTURE_CLOCK, async () => {
-    assert.equal(evidence.acceptance_assertions.A5.artifact, EVIDENCE_PATH);
     assert.equal(todayISO(), FIXTURE_CLOCK.slice(0, 10));
     assertProjectionProvenance(projection);
-    // Diagnosed-failure recording remains a historical receipt, not a live pin.
-    assert.ok(evidence.diagnosed_failure.identifiers_health_all_years >= 1);
-    assert.ok(evidence.diagnosed_failure.identifiers_health_fiscal_year_2026 >= 1);
-    assert.ok(evidence.diagnosed_failure.tool_output_bytes > RESEARCH_RESPONSE_MAX_BYTES);
-    assert.ok(evidence.reconstructed_unbounded_agency_page.response_bytes > RESEARCH_RESPONSE_MAX_BYTES);
-    assert.ok(evidence.reconstructed_unbounded_agency_page.group_count >= 1);
 
     const unbounded = await handleContractsAnalysis(
       new Request("https://api.cityscroll.org/contracts/analysis?group_by=agency&identifiers=full&limit=100"),
@@ -191,16 +167,6 @@ test("A5 demonstrated Health Department cases are recorded and complete", async 
     ];
 
     for (const item of cases) {
-      const recorded = evidence.cases[item.key];
-      assert.equal(recorded.letter, "A5");
-      assert.equal(recorded.agency, HEALTH_AGENCY);
-      assert.equal(recorded.turn_completes, true);
-      assert.ok(recorded.response_bytes_before_diagnosed_turn > RESEARCH_RESPONSE_MAX_BYTES);
-      assert.ok(
-        recorded.response_bytes_before_reconstructed_unbounded_page
-          > RESEARCH_RESPONSE_MAX_BYTES,
-      );
-
       const body = await analyze(item.input);
       const group = body.groups[0];
       const bytes = mcpBytes(body);
@@ -217,8 +183,6 @@ test("A5 demonstrated Health Department cases are recorded and complete", async 
         bytes / unboundedBytes < BOUNDED_TO_UNBOUNDED_MAX_RATIO,
         `${item.key} bounded ${bytes} vs unbounded ${unboundedBytes} exceeds ratio ${BOUNDED_TO_UNBOUNDED_MAX_RATIO}`,
       );
-      assert.ok(bytes < recorded.response_bytes_before_diagnosed_turn);
-      assert.ok(bytes < recorded.response_bytes_before_reconstructed_unbounded_page);
     }
   });
 });

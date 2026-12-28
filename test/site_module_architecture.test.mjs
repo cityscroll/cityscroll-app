@@ -7,9 +7,7 @@ import { ROUTE_ISLAND_MODULES, SITE_MODULES } from "./helpers/site_source.mjs";
 import { computeModuleGraphDigest, validateModuleGraph } from "../tools/site_module_architecture.mjs";
 import { bootChain } from "../tools/notice_cold_path.mjs";
 
-const evidence = JSON.parse(
-  readFileSync(new URL("../docs/evidence/index-module-split.json", import.meta.url), "utf8"),
-);
+const SHORT_CONTEXT_WORKING_BAR_BYTES = 100_000;
 const index = readFileSync(new URL("../site/index.html", import.meta.url), "utf8");
 const loader = readFileSync(new URL("../site/app/main.mjs", import.meta.url), "utf8");
 const nearYou = readFileSync(new URL("../site/near-you/index.html", import.meta.url), "utf8");
@@ -115,7 +113,7 @@ test("Meetings stays off the Rules route activation path", () => {
 test("every application module stays below the short-context working bar", () => {
   for (const name of [...SITE_MODULES, ...ROUTE_ISLAND_MODULES]) {
     const bytes = Buffer.byteLength(moduleSource(name));
-    assert.ok(bytes < evidence.after.working_bar_bytes, `${name}: ${bytes} bytes`);
+    assert.ok(bytes < SHORT_CONTEXT_WORKING_BAR_BYTES, `${name}: ${bytes} bytes`);
   }
 });
 
@@ -136,8 +134,4 @@ test("module-graph digest is derived from the registered modules at check time",
   });
 });
 
-// Historical split evidence (before/after token measurements on representative tasks)
-// remains in docs/evidence/index-module-split.json for the modular-split write-up.
-// One-time migration assertions (hard-coded after_bytes + token_reduction >= 9.5)
-// were retired: they re-proved the split forever and broke on every intentional module edit.
 // Inspect the live fingerprint with: node tools/site_module_architecture.mjs --print

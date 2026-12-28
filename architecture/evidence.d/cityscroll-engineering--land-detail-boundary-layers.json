@@ -12,10 +12,6 @@
     {
       "id": "land-detail-boundary-layers-verify-test",
       "path": "test/land_detail_boundary_layers.test.mjs"
-    },
-    {
-      "id": "land-detail-boundary-layers-evidence",
-      "path": "docs/evidence/land-detail-boundary-layers/capture-manifest.json"
     }
   ]
 }

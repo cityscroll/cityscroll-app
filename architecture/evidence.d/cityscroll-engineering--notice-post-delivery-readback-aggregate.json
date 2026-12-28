@@ -14,10 +14,6 @@
       "path": "tools/build_notice_readback_aggregate.mjs"
     },
     {
-      "id": "notice-readback-aggregate-retained",
-      "path": "docs/evidence/performance-drift/notice-readback-aggregate.json"
-    },
-    {
       "id": "notice-readback-aggregate-tests",
       "path": "test/notice_readback_aggregate.test.mjs"
     },

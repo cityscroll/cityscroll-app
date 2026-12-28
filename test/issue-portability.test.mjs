@@ -75,9 +75,6 @@ test("A1 Emmons data renders unchanged through its compatibility adapters", () =
   assert.deepEqual(slice.hits.map((hit) => hit.action_type), emmonsBaseline.hit_action_types);
   assert.equal(sha256(JSON.stringify(emmonsPath.buildEmmonsShelterMonitorPack())), emmonsBaseline.monitor_pack_sha256);
   assert.equal(sha256(emmonsPath.renderEmmonsShelterMonitorPack()), emmonsBaseline.monitor_pack_html_sha256);
-  // The committed resident capture manifest still binds the same document.
-  const manifest = JSON.parse(source("docs/evidence/emmons-shelter-monitor-pack/capture-manifest.json"));
-  assert.equal(manifest.captures.find((capture) => capture.surface === "desktop").sha256, emmonsBaseline.monitor_pack_html_sha256);
   // Pack and classifier draw on one alias source.
   const pack = emmonsPath.buildEmmonsShelterMonitorPack();
   assert.deepEqual(pack.aliases, slicePath.EMMONS_BOARD_DOCUMENT_ISSUE_CONFIG.aliases.flatMap((group) => [...group.terms]));

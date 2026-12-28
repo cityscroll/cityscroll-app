@@ -35,22 +35,6 @@
       "path": "test/geography_navigation_shell.test.mjs"
     },
     {
-      "id": "near-you-preserve-place-capture",
-      "path": "docs/evidence/geography-navigation-preserve-place/capture-manifest.json"
-    },
-    {
-      "id": "near-you-preserve-place-production-read",
-      "path": "docs/evidence/geography-navigation-preserve-place/production-read.json"
-    },
-    {
-      "id": "near-you-preserve-place-read-back",
-      "path": "docs/evidence/geography-navigation-preserve-place/read-back.json"
-    },
-    {
-      "id": "near-you-preserve-place-delivery",
-      "path": "docs/evidence/geography-navigation-preserve-place/delivery.json"
-    },
-    {
       "id": "near-you-preserve-place-capture-tool",
       "path": "tools/capture_geography_preserve_place.py"
     },

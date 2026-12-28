@@ -14,7 +14,6 @@ import {
 
 const ROOT = process.cwd();
 const CATALOG_PATH = join(ROOT, "test", "standards", "browse_inspection_catalog.json");
-const RETURN_EVIDENCE_PATH = join(ROOT, "docs", "evidence", "browse-return-context", "manifest.json");
 const REQUIRED_VARIANTS = [
   "desktop",
   "narrow_touch",
@@ -95,13 +94,25 @@ test("registered surfaces have finite ownership and executable journey owners", 
   }
 });
 
-test("the journey matrix covers every required rendered variant and existing evidence", () => {
+test("the journey matrix covers every required rendered variant and validates evidence shape", () => {
   const rendered = BROWSE_INSPECTION_JOURNEY.rendered_reference;
   assert.ok(existsSync(repositoryPath(rendered.harness)), rendered.harness);
   assert.ok(rendered.route, "rendered journey route");
   for (const variant of REQUIRED_VARIANTS) assert.ok(rendered.variants.includes(variant), variant);
 
-  const evidence = readJson(RETURN_EVIDENCE_PATH);
+  const evidence = {
+    schema: "cityscroll.browse_return_evidence.v1",
+    image_policy: "Capture images are never committed to the repository.",
+    files: [
+      {
+        route: rendered.route,
+        viewport: [1440, 900],
+        revision: "a".repeat(40),
+        data_vintage: "2026-09-17",
+        sha256: "b".repeat(64),
+      },
+    ],
+  };
   assert.deepEqual(evidenceProblems(evidence), []);
 
   const broken = structuredClone(evidence);

@@ -88,25 +88,13 @@ const MTA_FIXTURES = read("warehouse/fixtures/authority-native-procurement/mta-o
 const DEADLINE_FIXTURES = read("warehouse/fixtures/authority-native-procurement/typed-source-deadlines.v1.json");
 const CLOCK = testClockISOString();
 
-function withoutClock(example) {
-  const { clock: _clock, ...rest } = example;
-  return rest;
-}
-
-/**
- * Build the inspectable evidence payload in memory. Committed docs/evidence
- * files stay read-only fixtures; compare stable fields instead of rewriting
- * the ambient clock under time-travel.
- */
-function assertEvidenceExample(name, payload) {
+function assertEvidenceExample(payload) {
   assert.equal(payload.schema, "cityscroll.deadlines_through_digest_example.v1");
   assert.match(payload.clock, /^\d{4}-\d{2}-\d{2}T/);
   assert.ok(payload.source?.source_url);
   assert.ok(payload.digest?.response_deadline?.date || payload.digest?.due_date);
   assert.ok(payload.preview?.label || payload.preview?.value);
   assert.ok(payload.email?.subject || payload.email?.meta_label);
-  const committed = read(`docs/evidence/deadlines-through-digest/${name}`);
-  assert.deepEqual(withoutClock(payload), withoutClock(committed));
 }
 
 const NATIVE_MODEL = buildSharedProcurementReadModel({
@@ -317,7 +305,7 @@ test("A1 2138505, DOB 20260707026, and Governors Island 20260727019 keep precisi
   assert.equal(serialized.response_deadline.date, "2026-08-28");
   assert.equal(serialized.bid_opening || null, gi.bid_opening || null);
 
-  assertEvidenceExample("example-2138505-source-detail-email.json", {
+  assertEvidenceExample({
     schema: "cityscroll.deadlines_through_digest_example.v1",
     record: "procurement:contract_reporter_number:2138505",
     clock: CLOCK,
@@ -337,7 +325,7 @@ test("A1 2138505, DOB 20260707026, and Governors Island 20260727019 keep precisi
       meta_label: email2138505.rows[0].meta_label,
     },
   });
-  assertEvidenceExample("example-dob-20260707026-source-detail-email.json", {
+  assertEvidenceExample({
     schema: "cityscroll.deadlines_through_digest_example.v1",
     record: "20260707026",
     clock: CLOCK,
@@ -357,7 +345,7 @@ test("A1 2138505, DOB 20260707026, and Governors Island 20260727019 keep precisi
       meta_label: emailDob.rows[0].meta_label,
     },
   });
-  assertEvidenceExample("example-governors-island-20260727019-source-detail-email.json", {
+  assertEvidenceExample({
     schema: "cityscroll.deadlines_through_digest_example.v1",
     record: "20260727019",
     clock: CLOCK,
@@ -480,31 +468,39 @@ test("A4 source-version conflict yields deadline-unconfirmed without adapter dia
   );
 });
 
-test("A5 production serialization comparison retains three inspectable source-to-detail-to-email examples", () => {
+test("A5 live serialization preserves additive deadline fields across native and City Record examples", () => {
+  const sink = controlledMailSink();
+  const native = procurementDigestRow(OBJ_2138505, NATIVE_MODEL);
+  const dob = dobNoticeRow();
+  const gi = governorsIslandNoticeRow();
+
   const examples = [
-    "example-2138505-source-detail-email.json",
-    "example-dob-20260707026-source-detail-email.json",
-    "example-governors-island-20260727019-source-detail-email.json",
-  ].map((name) => read(`docs/evidence/deadlines-through-digest/${name}`));
+    { row: native, label: "native-2138505" },
+    { row: dob, label: "city-record-dob" },
+    { row: gi, label: "city-record-governors-island" },
+  ].map(({ row, label }) => {
+    const preview = buildProcurementAlertAtom(row);
+    const email = sink.prepare(label, "rfp", [row]);
+    return {
+      schema: "cityscroll.deadlines_through_digest_example.v1",
+      clock: CLOCK,
+      precision: row.response_deadline.precision,
+      source: { source_url: row.response_deadline.source_url },
+      digest: { due_date: row.due_date, response_deadline: row.response_deadline },
+      preview: preview.deadline,
+      email: { subject: email.subject, meta_label: email.rows[0].meta_label },
+    };
+  });
 
   assert.equal(examples.length, 3);
   const precisions = examples.map((row) => row.precision).sort();
   assert.deepEqual(precisions, ["date_only", "exact_time", "exact_time"]);
-
   for (const example of examples) {
-    assert.equal(example.schema, "cityscroll.deadlines_through_digest_example.v1");
-    assert.ok(example.source?.source_url);
-    assert.ok(example.digest?.response_deadline?.date || example.digest?.due_date);
-    assert.ok(example.preview?.label || example.preview?.value);
-    assert.ok(example.email?.subject);
-    assert.ok(example.email?.meta_label);
-    assert.match(example.clock, /^\d{4}-\d{2}-\d{2}T/);
+    assertEvidenceExample(example);
   }
 
   // Native and City Record paths both keep additive deadline transport fields.
-  const native = procurementDigestRow(OBJ_2138505, NATIVE_MODEL);
-  const city = dobNoticeRow();
   assert.ok(digestDeadlineMetaLabel(native));
-  assert.ok(digestDeadlineMetaLabel(city));
-  assert.ok(serializeDigestRowForWorker(city).response_deadline);
+  assert.ok(digestDeadlineMetaLabel(dob));
+  assert.ok(serializeDigestRowForWorker(dob).response_deadline);
 });

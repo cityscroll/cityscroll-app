@@ -4,9 +4,8 @@ import { SITE_SOURCE } from "./helpers/site_source.mjs";
  * cs-pred-11: applicant-conditioned outcome rates on the same cohort engine.
  */
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
 import { test } from "node:test";
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 
 import {
   MIN_ZONING_COHORT,
@@ -184,31 +183,6 @@ test("land timeline renders the base-rate register and links to a compact explai
   assert.match(guide, /same action type and borough, widening below 20 cases/);
   assert.match(worker, /attachZoningStatistics/);
   assert.match(worker, /zoning_statistics\.json/);
-});
-
-test("before/after land-timeline evidence is committed and checksum-pinned", () => {
-  const evidenceRoot = new URL("../docs/screenshots/zoning-statistics/", import.meta.url);
-  const manifest = JSON.parse(readFileSync(new URL("manifest.json", evidenceRoot), "utf8"));
-  assert.equal(manifest.feature, "zoning-duration-outcome-base-rates");
-  assert.deepEqual(
-    manifest.files.map((file) => file.name).sort(),
-    [
-      "land-timeline-after-1440.png",
-      "land-timeline-after-390.png",
-      "land-timeline-before-1440.png",
-      "land-timeline-before-390.png",
-    ],
-  );
-  for (const file of manifest.files) {
-    assert.ok(Number.isInteger(file.bytes) && file.bytes > 0, `${file.name} bytes`);
-    assert.match(file.sha256, /^[0-9a-f]{64}$/, `${file.name} sha256`);
-    const fileUrl = new URL(file.name, evidenceRoot);
-    if (existsSync(fileUrl)) {
-      const bytes = readFileSync(fileUrl);
-      assert.equal(bytes.length, file.bytes);
-      assert.equal(createHash("sha256").update(bytes).digest("hex"), file.sha256);
-    }
-  }
 });
 
 function applicantTrainingRows(applicant, count, overrides = {}) {
@@ -393,32 +367,4 @@ test("Guide and the land UI state applicant-history constraints", () => {
   assert.match(guide, /descriptive history or no display/);
   assert.match(i18n, /land_applicant_conditioned_predict_html/);
   assert.match(i18n, /compared with \{p0\}% overall/);
-});
-
-test("before/after applicant-entity evidence is committed and checksum-pinned", () => {
-  const evidenceRoot = new URL(
-    "../docs/screenshots/applicant-conditioned-ulurp/",
-    import.meta.url,
-  );
-  const manifest = JSON.parse(readFileSync(new URL("manifest.json", evidenceRoot), "utf8"));
-  assert.equal(manifest.feature, "applicant-conditioned-ulurp-outcome-rates");
-  assert.deepEqual(
-    manifest.files.map((file) => file.name).sort(),
-    [
-      "applicant-entity-after-1440.png",
-      "applicant-entity-after-390.png",
-      "applicant-entity-before-1440.png",
-      "applicant-entity-before-390.png",
-    ],
-  );
-  for (const file of manifest.files) {
-    assert.ok(Number.isInteger(file.bytes) && file.bytes > 0, `${file.name} bytes`);
-    assert.match(file.sha256, /^[0-9a-f]{64}$/, `${file.name} sha256`);
-    const fileUrl = new URL(file.name, evidenceRoot);
-    if (existsSync(fileUrl)) {
-      const bytes = readFileSync(fileUrl);
-      assert.equal(bytes.length, file.bytes);
-      assert.equal(createHash("sha256").update(bytes).digest("hex"), file.sha256);
-    }
-  }
 });

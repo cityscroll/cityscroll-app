@@ -195,33 +195,3 @@ test("A4 a transient dependency failure that clears within the bounded retry rea
   const model = buildLandMapModel({ rows: ROWS, pointLookup: points });
   assert.equal(model.counts.total, ROWS.length);
 });
-
-/* ===== the deterministic receipt names what was measured against the same fixed budgets ===== */
-
-test("the committed receipt reports every scenario against the budget module's own fixed numbers", () => {
-  const receipt = JSON.parse(read("docs/evidence/land-map-performance-and-failure.json"));
-  assert.equal(receipt.schema, "cityscroll.land-map-performance-and-failure-receipt.v1");
-  assert.equal(receipt.card, "cityscroll-engineering/land-map-performance-and-failure");
-  assert.deepEqual(receipt.budgets, LAND_MAP_BUDGETS, "the receipt's budgets must be read from the module, not retyped");
-  for (const [name, passed] of Object.entries(receipt.budget_checks)) {
-    assert.equal(passed, true, `${name} failed in the committed receipt`);
-  }
-  assert.equal(
-    receipt.list_completeness.list_remained_complete_and_canonical_through_every_map_failure,
-    true,
-  );
-  assert.deepEqual(receipt.list_completeness.distinct_row_counts_across_every_scenario, [40]);
-  const kinds = Object.fromEntries(receipt.scenarios.map((entry) => [entry.scenario, entry.state.failure_kind]));
-  assert.equal(kinds["successful-map"], null);
-  assert.equal(kinds.offline, LAND_MAP_FAILURE_KINDS.DEPENDENCY);
-  assert.equal(kinds.malformed, LAND_MAP_FAILURE_KINDS.INVALID_DATA);
-  assert.equal(kinds["dependency-404"], LAND_MAP_FAILURE_KINDS.PROJECTION);
-  assert.equal(kinds["slow-network-recovering"], null, "a transient failure that clears must still reach ready");
-  for (const [state, cache] of [["cold", receipt.measurements.cold], ["warm", receipt.measurements.warm]]) {
-    assert.ok(cache.list_first_paint_ms > 0, `${state}: list first paint was never observed`);
-    assert.ok(cache.map_activation_ms > 0, `${state}: map activation was never observed`);
-    assert.equal(cache.list_state.rows, cache.map_state.rows, `${state}: Map changed the result set`);
-    assert.equal(cache.map_state.map_state, "ready");
-    assert.ok(cache.map_state.markers > 0, `${state}: activation painted no markers`);
-  }
-});

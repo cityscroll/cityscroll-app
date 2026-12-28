@@ -32,10 +32,6 @@
     {
       "id": "response-contract",
       "path": "docs/research-response-bounds.md"
-    },
-    {
-      "id": "corpus-bounds-recording",
-      "path": "docs/evidence/research-response-bounds/bounded-identifier-arrays.json"
     }
   ]
 }

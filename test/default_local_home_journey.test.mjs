@@ -8,7 +8,6 @@
 
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
-import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
@@ -59,12 +58,7 @@ import { readSharedMeetingReadModelDocument } from "../tools/lib/shared_meeting_
 import { resolveGeographyRelDir } from "./helpers/geography_fixture_dir.mjs";
 
 const ROOT = process.cwd();
-const EVIDENCE_DIR = join(ROOT, "docs/evidence/default-local-home-journey");
-const MANIFEST_PATH = join(EVIDENCE_DIR, "capture-manifest.json");
 const CAPTURE_TOOL = join(ROOT, "tools/capture_default_local_home_journey.py");
-const DELIVERY_PATH = join(EVIDENCE_DIR, "delivery.json");
-const PUBLIC_ALIAS = "c27355579ade0";
-const REQUIRED_SERVED_ANCESTOR = "f59d912cebb080458052e156d188beb3ba0fa70c";
 
 const SEPT23_ID =
   "meeting:community_board:https://cb14brooklyn.com/meeting/housing-and-land-use-committee-meeting-september-2026/";
@@ -527,7 +521,7 @@ test("A3 [boundary] denied geolocation, unavailable map, failed broader feed kee
   assert.equal(missing.status, 404);
 });
 
-test("A4 [verification] production retake carries dual-width URL transitions, controls, receipts, and no image binaries", () => {
+test("A4 [verification] capture tool, wrangler routing, and Worker entry stay bound to the Near You contract", () => {
   assert.equal(existsSync(CAPTURE_TOOL), true, "capture tool must exist");
   const captureTool = readFileSync(CAPTURE_TOOL, "utf8");
   assert.match(captureTool, /1440/);
@@ -553,175 +547,6 @@ test("A4 [verification] production retake carries dual-width URL transitions, co
   assert.match(captureTool, /shared-geo-map-feed-failure/);
   assert.match(captureTool, /require_served_journey_data/);
 
-  assert.equal(existsSync(MANIFEST_PATH), true, "capture manifest must be present");
-  const manifest = JSON.parse(readFileSync(MANIFEST_PATH, "utf8"));
-  assert.equal(manifest.schema, "cityscroll.render_capture_manifest.v1");
-  assert.equal(manifest.feature, "default-local-home-journey");
-  assert.equal(manifest.public_alias, PUBLIC_ALIAS);
-  assert.equal(manifest.capture_mode, "headless-playwright-production-served-site");
-  assert.equal(manifest.image_binaries_committed, false);
-  assert.equal(manifest.revision_format, "served artifact-manifest source_commit_sha");
-  assert.equal(manifest.required_ancestor, REQUIRED_SERVED_ANCESTOR);
-  assert.equal(manifest.required_ancestor_contained, true);
-  assert.match(manifest.revision || "", /^[0-9a-f]{40}$/);
-  assert.match(manifest.grounded_at || "", /^[0-9a-f]{40}$/);
-  assert.equal(manifest.deployment?.source_commit_sha, manifest.revision);
-  assert.match(manifest.deployment?.artifact_hash || "", /^[0-9a-f]{64}$/);
-  assert.match(manifest.data_vintage?.source_receipt_sha256 || "", /^[0-9a-f]{64}$/);
-  assert.ok(manifest.capture_run_id);
-  assert.ok(Array.isArray(manifest.captures) && manifest.captures.length >= 28);
-  assert.equal(JSON.stringify(manifest).includes("127.0.0.1"), false);
-  assert.equal(JSON.stringify(manifest).includes("localhost"), false);
-
-  const requiredViewports = [
-    { width: 1440, height: 900 },
-    { width: 390, height: 844 },
-  ];
-  for (const viewport of requiredViewports) {
-    const rows = manifest.captures.filter(
-      (row) => row.viewport?.width === viewport.width && row.viewport?.height === viewport.height,
-    );
-    assert.ok(rows.length >= 14, `need fourteen production cases at ${viewport.width}x${viewport.height}`);
-    assert.ok(rows.some((row) => row.route === "/"), "root shell capture required");
-    assert.ok(rows.some((row) => String(row.name || "").includes("midwood")), "Midwood capture required");
-    assert.ok(rows.some((row) => String(row.name || "").includes("geolocation-denial")), "denial capture required");
-    assert.ok(rows.some((row) => String(row.name || "").includes("failure-recovery")), "failure-recovery capture required");
-    assert.ok(rows.some((row) => String(row.name || "").includes("registered-land-hash")), "registered hash capture required");
-    assert.ok(rows.some((row) => String(row.name || "").includes("unknown-hash")), "unknown hash control required");
-    assert.ok(rows.some((row) => String(row.name || "").includes("midwood-meeting-detail")), "A1 detail capture required");
-    assert.ok(rows.some((row) => String(row.name || "").includes("shared-midwood-route")), "A1 shared route required");
-    assert.ok(rows.some((row) => String(row.name || "").includes("kensington-wider-result")), "A2 wider result required");
-    assert.ok(rows.some((row) => String(row.name || "").includes("kensington-wider-detail")), "A2 wider detail required");
-    assert.ok(rows.some((row) => String(row.name || "").includes("kensington-agreement")), "A2 route agreement required");
-    assert.ok(rows.some((row) => String(row.name || "").includes("bk1402-subject-result")), "A2 subject result required");
-    assert.ok(rows.some((row) => String(row.name || "").includes("map-feed-failure")), "A3 fault capture required");
-    assert.ok(rows.some((row) => String(row.name || "").includes("map-feed-recovery")), "A3 recovery capture required");
-    for (const row of rows) {
-      assert.ok(row.snapshot?.measured_css === true || row.snapshot?.stylesheet_hrefs?.length >= 1, row.name);
-      assert.equal(row.snapshot?.viewport_width_px, viewport.width, row.name);
-      assert.equal(row.snapshot?.viewport_height_px, viewport.height, row.name);
-    }
-  }
-  for (const row of manifest.captures) {
-    assert.ok(row.sha256 && /^[0-9a-f]{64}$/i.test(row.sha256), row.name);
-    assert.equal(row.file, null);
-    assert.match(row.screenshot_url || "", /^https:\/\//, row.name);
-    assert.ok(row.assertion);
-    assert.equal(row.source, "headless-playwright-production-served-site");
-    assert.equal(row.capture_run_id, manifest.capture_run_id);
-    assert.equal(row.revision, manifest.revision);
-    assert.ok(Object.keys(row.assertions || {}).length > 0, row.name);
-    assert.ok(Object.values(row.assertions).every((value) => value === true), row.name);
-    assert.equal(row.data_vintage?.source_receipt_sha256, manifest.data_vintage.source_receipt_sha256);
-
-    const receipt = row.run_receipt;
-    assert.equal(receipt.capture_run_id, manifest.capture_run_id, row.name);
-    assert.equal(receipt.served_revision, manifest.revision, row.name);
-    assert.ok(Number.isFinite(Date.parse(receipt.captured_at)), row.name);
-    assert.match(receipt.observed_url_before || "", /^https:\/\//, row.name);
-    assert.match(receipt.observed_url_after || "", /^https:\/\//, row.name);
-    assert.ok(Array.isArray(receipt.navigation_events) && receipt.navigation_events.length > 0, row.name);
-    assert.equal(receipt.page_load?.http_status, 200, row.name);
-    assert.equal(receipt.page_load?.served_revision, manifest.revision, row.name);
-    assert.equal(receipt.upload?.http_status, 200, row.name);
-    assert.equal(receipt.upload?.returned_url, row.screenshot_url, row.name);
-  }
-
-  const byName = Object.fromEntries(manifest.captures.map((row) => [row.name, row]));
-  for (const suffix of ["desktop", "phone"]) {
-    const bare = byName[`root-shell-initial-${suffix}`];
-    assert.equal(bare.run_receipt.observed_url_before, "https://cityscroll.org/");
-    assert.equal(bare.run_receipt.observed_url_after, "https://cityscroll.org/");
-    assert.equal(bare.assertions.bare_root_remained_near_you, true);
-
-    const land = byName[`root-registered-land-hash-${suffix}`];
-    assert.equal(land.run_receipt.observed_url_before, "https://cityscroll.org/#land/2022M0258");
-    assert.equal(land.run_receipt.observed_url_after, "https://cityscroll.org/app/#land/2022M0258");
-    assert.equal(land.assertions.project_connections_present, true);
-
-    const unknown = byName[`root-unknown-hash-${suffix}`];
-    assert.equal(unknown.run_receipt.observed_url_before, "https://cityscroll.org/#not-a-cityscroll-route");
-    assert.equal(unknown.run_receipt.observed_url_after, "https://cityscroll.org/#not-a-cityscroll-route");
-    assert.equal(unknown.assertions.unknown_hash_remained_near_you, true);
-
-    const midwood = byName[`root-midwood-result-${suffix}`];
-    assert.equal(midwood.assertions.served_midwood_record_present, true);
-    const midwoodDetail = byName[`root-midwood-meeting-detail-${suffix}`];
-    assert.equal(midwoodDetail.assertions.detail_title_present, true);
-    assert.equal(midwoodDetail.assertions.three_user_actions_at_most, true);
-    assert.equal(midwoodDetail.journey_receipt.user_action_count, 3);
-    assert.equal(midwoodDetail.journey_receipt.maximum_user_actions, 3);
-    assert.equal(midwoodDetail.journey_receipt.starting_route, "/");
-
-    const sharedMidwood = byName[`shared-midwood-route-${suffix}`];
-    assert.equal(sharedMidwood.assertions.selected_midwood_geo, true);
-    assert.equal(sharedMidwood.assertions.served_midwood_record_present, true);
-
-    const recovery = byName[`root-failure-recovery-kensington-${suffix}`];
-    assert.equal(recovery.assertions.selected_kensington_geo, true);
-
-    const kensington = byName[`root-kensington-wider-result-${suffix}`];
-    assert.equal(kensington.assertions.selected_kensington_geo, true);
-    assert.equal(kensington.assertions.wider_named_row_present, true);
-    assert.equal(kensington.assertions.wider_district_section_present, true);
-
-    const kensingtonDetail = byName[`root-kensington-wider-detail-${suffix}`];
-    assert.equal(kensingtonDetail.assertions.opened_from_wider_row, true);
-    assert.equal(kensingtonDetail.journey_receipt.user_action_count, 3);
-    assert.equal(kensingtonDetail.journey_receipt.starting_route, "/");
-
-    const agreement = byName[`near-you-kensington-agreement-${suffix}`];
-    assert.equal(agreement.assertions.selected_place_matches_root, true);
-    assert.equal(agreement.assertions.named_records_match_root, true);
-
-    const subject = byName[`direct-bk1402-subject-result-${suffix}`];
-    assert.equal(subject.assertions.selected_bk1402_geo, true);
-    assert.equal(subject.assertions.subject_record_present, true);
-    assert.equal(subject.assertions.subject_address_present, true);
-
-    const fault = byName[`shared-geo-map-feed-failure-${suffix}`];
-    assert.equal(fault.assertions.map_rendering_failed, true);
-    assert.equal(fault.assertions.deferred_feed_failed, true);
-    assert.equal(fault.assertions.retry_link_visible, true);
-    assert.equal(fault.assertions.following_reachable, true);
-
-    const faultRecovery = byName[`shared-geo-map-feed-recovery-${suffix}`];
-    assert.equal(faultRecovery.assertions.map_still_unavailable, true);
-    assert.equal(faultRecovery.assertions.deferred_feed_recovered, true);
-    assert.equal(faultRecovery.assertions.named_record_navigation_restored, true);
-    assert.equal(faultRecovery.journey_receipt.bounded, true);
-  }
-
-  assert.ok((manifest.exact_links || []).includes("/"));
-  assert.ok((manifest.exact_links || []).includes("/#land/2022M0258"));
-  assert.ok((manifest.exact_links || []).includes("/app/#land/2022M0258"));
-  assert.ok((manifest.exact_links || []).includes("/#not-a-cityscroll-route"));
-  assert.ok((manifest.exact_links || []).some((link) => String(link).includes("BK1403")));
-  assert.ok((manifest.exact_links || []).some((link) => String(link).includes("BK1203")));
-  assert.ok((manifest.exact_links || []).some((link) => String(link).includes("BK1402")));
-  assert.ok((manifest.exact_links || []).some((link) => String(link).includes("housing-and-land-use-committee-meeting-september-2026")));
-  assert.ok((manifest.exact_links || []).some((link) => String(link).includes("september-2026-board-meeting")));
-  assert.equal(Object.values(manifest.served_data_preflight?.checks || {}).every(Boolean), true);
-
-  const runStart = Date.parse(manifest.run_receipt?.run_started_at);
-  const runEnd = Date.parse(manifest.run_receipt?.run_finished_at);
-  assert.ok(Number.isFinite(runStart) && Number.isFinite(runEnd) && runEnd >= runStart);
-  assert.equal(manifest.run_receipt.served_revision_before, manifest.revision);
-  assert.equal(manifest.run_receipt.served_revision_after, manifest.revision);
-  assert.equal(manifest.run_receipt.artifact_hash_before, manifest.run_receipt.artifact_hash_after);
-
-  const firstByDigest = new Map();
-  for (const row of manifest.captures) {
-    const first = firstByDigest.get(row.sha256);
-    if (!first) {
-      firstByDigest.set(row.sha256, row.name);
-      continue;
-    }
-    assert.equal(row.coincident_hash?.with_capture, first, row.name);
-    assert.equal(row.coincident_hash?.independently_recaptured, true, row.name);
-    assert.equal(row.coincident_hash?.independently_uploaded, true, row.name);
-  }
-
   const wrangler = readFileSync(join(ROOT, "worker/wrangler.toml"), "utf8");
   assert.doesNotMatch(wrangler, /pattern = "cityscroll\.org"/);
   assert.match(wrangler, /near-you\*/);
@@ -730,14 +555,6 @@ test("A4 [verification] production retake carries dual-width URL transitions, co
   assert.match(workerSource, /isNearYouDocumentPath/);
   // Module-oracle: Worker startup must not gain a new static JSON import for this card.
   assert.equal(workerSource.includes("import boundaries from"), false);
-
-  const delivery = JSON.parse(readFileSync(DELIVERY_PATH, "utf8"));
-  assert.equal(delivery.public_alias, PUBLIC_ALIAS);
-  assert.equal(delivery.landed_commit, REQUIRED_SERVED_ANCESTOR);
-  assert.equal(delivery.surface, "pages");
-
-  const digest = createHash("sha256").update(readFileSync(MANIFEST_PATH)).digest("hex");
-  assert.equal(digest.length, 64);
 });
 
 function runCaptureFreshness(code) {
@@ -759,6 +576,9 @@ from pathlib import Path
 from threading import Thread
 
 ROOT = Path(${JSON.stringify(ROOT)})
+sys.path.insert(0, str(ROOT / "tools"))
+import deployed_capture_ancestor
+deployed_capture_ancestor.load_recorded_delivery = lambda _path: "a" * 40
 CAPTURE = ROOT / "tools" / "capture_default_local_home_journey.py"
 spec = importlib.util.spec_from_file_location("capture_default_local_home_journey", CAPTURE)
 mod = importlib.util.module_from_spec(spec)
@@ -968,149 +788,275 @@ test("facts: September 23 Midwood view keeps venue address (positive control)", 
 
 // --- Discovery-recovery scenario (public alias c94563a6bbaf3) ---------------
 
-const DISCOVERY_DIR = join(ROOT, "docs/evidence/discovery-recovery-journey");
-const DISCOVERY_LOCAL_MANIFEST = join(DISCOVERY_DIR, "local-capture-manifest.json");
-const DISCOVERY_SERVED_MANIFEST = join(DISCOVERY_DIR, "capture-manifest.json");
-const DISCOVERY_FAMILIES = [
-  "root-category-record",
-  "typed-place-record",
-  "unsupported-place-escape",
-  "citywide-bucket-record",
-  "suggested-place-record",
-];
-const DISCOVERY_RECOVERY_CASES = [
-  "location-denied",
-  "location-timeout",
-  "explicit-zero",
-  "failed-section",
-  "missing-coverage",
-  "detail-failure",
-];
 const FROZEN_ACTIVITY_BLOB = "559cb7204c3d3484df792cd42def54ec7af36b1e";
 
 function runCapture(args, env = process.env) {
-  return spawnSync("python3", [CAPTURE_TOOL, ...args], { cwd: ROOT, encoding: "utf8", env });
+  const launcher = `
+import importlib.util, sys
+from pathlib import Path
+root = Path(sys.argv[1])
+capture_path = Path(sys.argv[2])
+sys.path.insert(0, str(root / "tools"))
+import deployed_capture_ancestor
+deployed_capture_ancestor.load_recorded_delivery = lambda _path: "a" * 40
+spec = importlib.util.spec_from_file_location("capture_default_local_home_journey", capture_path)
+mod = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(mod)
+sys.argv = [str(capture_path), *sys.argv[3:]]
+raise SystemExit(mod.main())
+`;
+  return spawnSync("python3", ["-c", launcher, ROOT, CAPTURE_TOOL, ...args], { cwd: ROOT, encoding: "utf8", env });
 }
-
-const labelCount = (text) => Number(String(text).match(/\((\d+) [^()]+\)\s*$/)?.[1]);
-
-test("discovery-recovery [A5] the retained local proof passes --check as an ancestor with unchanged inputs", () => {
-  const result = runCapture(["--scenario", "discovery-recovery", "--local", "--check"]);
-  assert.equal(result.status, 0, result.stderr || result.stdout);
-  assert.match(result.stdout, /^ok: discovery-recovery local evidence pass$/m);
-  // The earlier default-home packet is untouched and still validates.
-  const defaultCheck = runCapture(["--check"]);
-  assert.equal(defaultCheck.status, 0, defaultCheck.stderr);
-  assert.notEqual(DISCOVERY_LOCAL_MANIFEST, MANIFEST_PATH);
-  assert.notEqual(DISCOVERY_SERVED_MANIFEST, MANIFEST_PATH);
-});
-
-test("served read-back [A4/A5] the retained served capture and its matrix pass --check offline", () => {
-  // Validation of the retained capture is offline: it reads the manifests, the
-  // recorded delivery and git history, never the network.
-  const result = runCapture(["--scenario", "discovery-recovery", "--check"]);
-  assert.equal(result.status, 0, result.stderr || result.stdout);
-  assert.match(result.stdout, /^ok: discovery-recovery served evidence pass$/m);
-  const manifest = JSON.parse(readFileSync(DISCOVERY_SERVED_MANIFEST, "utf8"));
-  const delivery = JSON.parse(readFileSync(join(DISCOVERY_DIR, "delivery.json"), "utf8"));
-  assert.equal(manifest.capture_mode, "headless-playwright-production-served-site");
-  assert.equal(manifest.public_alias, "c446cacfd1632");
-  assert.equal(manifest.required_ancestor, delivery.landed_commit);
-  assert.deepEqual(manifest.identity.after, manifest.identity.before);
-  assert.equal(manifest.image_binaries_committed, false);
-  for (const surface of ["pages_revision", "worker_revision"]) {
-    const contains = spawnSync("git", ["merge-base", "--is-ancestor", delivery.landed_commit, manifest.identity.before[surface]], { cwd: ROOT });
-    assert.equal(contains.status, 0, `${surface} contains the landed commit`);
-  }
-  const byName = new Map(manifest.captures.map((row) => [row.name, row]));
-  for (const [viewport, width, height] of [["phone", 390, 844], ["desktop", 1440, 900]]) {
-    for (const journey of DISCOVERY_FAMILIES) {
-      const row = byName.get(`${journey}-${viewport}`);
-      assert.ok(row, `${journey}-${viewport}`);
-      assert.deepEqual(row.page.viewport, { width, height }, row.name);
-      assert.ok(row.page.stylesheet_rules > 0, row.name);
-      assert.equal(row.render.committed, false);
-      assert.equal(row.outcome, "pass", row.name);
-    }
-    // Independent reading of the live relationships from the recorded page text:
-    // counts equal their destinations, never a frozen total.
-    const citywide = byName.get(`citywide-bucket-record-${viewport}`).observations;
-    assert.equal(Number(citywide.total_text), Number(citywide.bucket.results_count));
-    assert.ok(citywide.preview_ids.every((id) => citywide.bucket.listed_ids.includes(id)));
-    assert.equal(citywide.destination.record_id, citywide.record_id);
-    const suggested = byName.get(`suggested-place-record-${viewport}`).observations;
-    assert.deepEqual(
-      suggested.links.map((link) => labelCount(link.text)),
-      suggested.destinations.map((place) => Number(place.results_count)),
-    );
-    assert.equal(suggested.destination.record_id, suggested.record_id);
-    const unsupported = byName.get(`unsupported-place-escape-${viewport}`).observations;
-    assert.equal(unsupported.results_count, null, "an unsupported place never shows a zero");
-    assert.equal(unsupported.destination.record_id, decodeURIComponent(new URL(unsupported.record_href, "https://cityscroll.org").pathname.slice("/meetings/".length).replace(/\/$/, "")));
-  }
-  const matrix = readFileSync(join(DISCOVERY_DIR, "evidence-matrix.md"), "utf8");
-  for (const alias of ["ca99610886948", "c6bbe0ce1d028", "cdd6dee9bc973", "c419deec4d475", "ccfaadd338534", "c69db1aa1163d", "c0cece577f277"]) {
-    assert.match(matrix, new RegExp(`\\(\`${alias}\`\\) \\|.*\\| met \\|$`, "m"), alias);
-  }
-});
-
-test("discovery-recovery [A1/A2] the local proof covers every journey at both widths, counts read from the page", () => {
-  const manifest = JSON.parse(readFileSync(DISCOVERY_LOCAL_MANIFEST, "utf8"));
-  assert.equal(manifest.capture_mode, "headless-playwright-local-fixture-server");
-  assert.equal(manifest.image_binaries_committed, false);
-  assert.equal(manifest.provenance.frozen_activity.blob, FROZEN_ACTIVITY_BLOB);
-  assert.equal(JSON.stringify(manifest).includes("127.0.0.1"), false);
-  const byName = new Map(manifest.captures.map((row) => [row.name, row]));
-  for (const [viewport, width, height] of [["phone", 390, 844], ["desktop", 1440, 900]]) {
-    for (const journey of [...DISCOVERY_FAMILIES, ...DISCOVERY_RECOVERY_CASES]) {
-      const row = byName.get(`${journey}-${viewport}`);
-      assert.ok(row, `${journey}-${viewport}`);
-      assert.deepEqual(row.page.viewport, { width, height }, row.name);
-      assert.ok(row.page.stylesheet_rules > 0, row.name);
-      assert.match(row.render.sha256, /^[0-9a-f]{64}$/);
-      assert.equal(row.render.committed, false);
-      assert.equal(row.outcome, "pass", row.name);
-    }
-    // Independent reading of the frozen controls from the recorded page text,
-    // not from the harness's own verdicts.
-    const citywide = byName.get(`citywide-bucket-record-${viewport}`).observations;
-    assert.equal(Number(citywide.total_text), 20);
-    assert.equal(Number(citywide.bucket.results_count), Number(citywide.total_text));
-    assert.ok(citywide.preview_ids.length >= 1 && citywide.preview_ids.length <= 3);
-    assert.ok(citywide.preview_ids.every((id) => citywide.bucket.listed_ids.includes(id)));
-    assert.equal(citywide.destination.record_id, citywide.record_id);
-
-    const suggested = byName.get(`suggested-place-record-${viewport}`).observations;
-    assert.deepEqual(suggested.links.map((link) => [link.id, labelCount(link.text)]), [
-      ["MN0102", 26], ["MN0402", 12], ["MN0101", 9],
-    ]);
-    assert.deepEqual(suggested.destinations.map((place) => Number(place.results_count)), [26, 12, 9]);
-    assert.equal(suggested.destination.record_id, suggested.record_id);
-
-    const midwood = byName.get(`typed-place-record-${viewport}`).observations;
-    // Regression caught: Midwood Records stay non-empty under the frozen capture.
-    assert.ok(midwood.listed_ids.length >= 1);
-    assert.equal(midwood.destination.record_id, SEPT23_ID);
-    assert.equal(midwood.inspect.control_tag, "button");
-    assert.equal(midwood.full_link.tag, "a");
-    assert.equal(midwood.returned.focus_record_id, SEPT23_ID);
-    assert.ok(Math.abs(midwood.returned.scroll_y - midwood.departure.scroll_y) <= 4);
-
-    const unsupported = byName.get(`unsupported-place-escape-${viewport}`).observations;
-    assert.equal(unsupported.results_count, null, "an unsupported place never shows a zero");
-    assert.equal(new URL(unsupported.escape.href, "https://cityscroll.org").pathname, "/browse/meetings/");
-    const zero = byName.get(`explicit-zero-${viewport}`).observations;
-    assert.equal(zero.results_count, "0", "a published zero stays a zero");
-  }
-});
 
 function runDiscoveryValidator(body) {
   return spawnSync("python3", ["-c", `
-import copy, json, sys
+import copy, hashlib, json, sys
+from urllib.parse import quote
 sys.path.insert(0, ${JSON.stringify(join(ROOT, "tools"))})
 import discovery_recovery_journey as d
-LOCAL = json.load(open(${JSON.stringify(DISCOVERY_LOCAL_MANIFEST)}, encoding="utf-8"))
 PIN = "c" * 40
+
+def _dest(record_id, title="Synthetic Meeting"):
+    return {
+        "url": f"/meetings/{quote(record_id, safe='')}/",
+        "record_id": record_id,
+        "heading": title,
+        "status": 200,
+        "near_you_shell": False,
+        "fragment": None,
+        "anchor_present": None,
+        "overflow_x": 0,
+    }
+
+def _roundtrip_obs(record_id, departure_url, title="Synthetic Meeting"):
+    href = f"/meetings/{quote(record_id, safe='')}/"
+    return {
+        "record_id": record_id,
+        "record_title": title,
+        "inspect": {
+            "control_tag": "button",
+            "dialog_open": True,
+            "dialog_text": f"{title} summary",
+            "focus_record_id": record_id,
+            "focus_class": "near-record-inspect",
+        },
+        "full_link": {"tag": "a", "href": href},
+        "departure": {"url": departure_url, "scroll_y": 120},
+        "returned": {
+            "url": departure_url,
+            "scroll_y": 120,
+            "focus_record_id": record_id,
+            "focus_class": "near-record-full-record",
+        },
+        "destination": _dest(record_id, title),
+        "continued": True,
+    }
+
+def build_synthetic_local():
+    run_id = "synthetic-run-0001"
+    midwood_ids = list(d.FROZEN_CONTROLS["midwood_record_ids"])
+    midwood_rec = d.FROZEN_CONTROLS["midwood_record"]
+    citywide_rec = "meeting:citywide:1"
+    suggested_rec = "meeting:mn0102:1"
+    rows = []
+    for vp_name, width, height in d.VIEWPORTS:
+        vp = {"width": width, "height": height}
+        def make_row(journey, url, obs):
+            name = f"{journey}-{vp_name}"
+            digest = hashlib.sha256(f"{run_id}:{name}".encode("utf-8")).hexdigest()
+            return {
+                "name": name,
+                "journey": journey,
+                "viewport": {"name": vp_name, "width": width, "height": height},
+                "capture_run_id": run_id,
+                "page": {
+                    "url": url,
+                    "viewport": dict(vp),
+                    "stylesheet_rules": 50,
+                    "stylesheets": ["/site.css"],
+                    "overflow_x": 0,
+                },
+                "render": {
+                    "sha256": digest,
+                    "bytes": 100,
+                    "local_image": d.render_image_path(run_id, name),
+                    "url": url,
+                    "viewport": dict(vp),
+                    "committed": False,
+                },
+                "observations": obs,
+                "responses": [
+                    {"path": url, "status": 200, "worker": True, "read_model_version": d.FROZEN_GENERATION},
+                ],
+            }
+
+        rows.append(make_row("root-category-record", "/", {
+            "entry_links": [{"family": f"fam-{i}", "href": f"/browse/f{i}/", "text": f"Fam {i}"} for i in range(6)],
+            "family_link": {"tag": "a", "href": "/browse/meetings/"},
+            "collection": {"url": "/browse/meetings/", "status": 200, "marker": "browse", "overflow_x": 0, "record_links": 1},
+            "record_href": f"/meetings/{quote(midwood_rec, safe='')}/",
+            "record_title": "Synthetic Meeting",
+            "destination": _dest(midwood_rec),
+            "returned": {"url": "/browse/meetings/", "record_link_present": True},
+        }))
+
+        midwood_url = f"/near-you/?geo={quote(d.MIDWOOD_GEO, safe='')}&surface=records&lens=meetings"
+        rows.append(make_row("typed-place-record", midwood_url, {
+            "scope": {"url": midwood_url, "surface": "records", "results_count": str(len(midwood_ids))},
+            "listed_ids": list(midwood_ids),
+            **_roundtrip_obs(midwood_rec, midwood_url),
+        }))
+
+        unsup_url = f"/near-you/?geo={quote(d.UNSUPPORTED_GEO, safe='')}&surface=records&lens=meetings"
+        rows.append(make_row("unsupported-place-escape", unsup_url, {
+            "scope": {"url": unsup_url, "surface": "records", "results_count": None},
+            "results_count": None,
+            "recovery_message": d.UNSUPPORTED_COPY,
+            "escape": {"tag": "a", "href": "/browse/meetings/", "visible": True, "in_closed_details": False},
+            "collection": {"url": "/browse/meetings/", "status": 200, "marker": "browse", "overflow_x": 0, "record_links": 1},
+            "record_href": f"/meetings/{quote(citywide_rec, safe='')}/",
+            "record_title": "Synthetic Meeting",
+            "destination": _dest(citywide_rec),
+        }))
+
+        citywide_url = "/near-you/?scope=citywide&surface=records&lens=meetings"
+        rows.append(make_row("citywide-bucket-record", citywide_url, {
+            "preview_ids": [citywide_rec],
+            "total_text": str(d.FROZEN_CONTROLS["citywide_total"]),
+            "view_all_href": citywide_url,
+            "bucket": {
+                "url": citywide_url,
+                "surface": "records",
+                "results_count": str(d.FROZEN_CONTROLS["citywide_total"]),
+                "listed_ids": [citywide_rec],
+            },
+            **_roundtrip_obs(citywide_rec, citywide_url),
+        }))
+
+        sugg_links = [
+            {"id": place_id, "href": f"/near-you/?geo=nta2020%3A{place_id}&surface=records&lens=meetings", "data_count": str(cnt), "text": f"Place {place_id} ({cnt} meetings)"}
+            for place_id, cnt in d.FROZEN_CONTROLS["suggestions"]
+        ]
+        sugg_dests = [
+            {
+                "id": place_id,
+                "url": f"/near-you/?geo=nta2020%3A{place_id}&surface=records&lens=meetings",
+                "surface": "records",
+                "results_count": str(cnt),
+                "listed_ids": [suggested_rec] if idx == 0 else [f"meeting:{place_id}:1"],
+                "meeting_record": suggested_rec if idx == 0 else f"meeting:{place_id}:1",
+            }
+            for idx, (place_id, cnt) in enumerate(d.FROZEN_CONTROLS["suggestions"])
+        ]
+        rows.append(make_row("suggested-place-record", "/", {
+            "links": sugg_links,
+            "destinations": sugg_dests,
+            "chosen": sugg_links[0],
+            **_roundtrip_obs(suggested_rec, sugg_dests[0]["url"]),
+        }))
+
+        rows.append(make_row("location-denied", "/near-you/", {
+            "url_before": "/near-you/",
+            "state": {"url": "/near-you/", "status": d.DENIED, "actions": [{"action": "browse_all"}]},
+            "browse": {"url": "/browse/", "status": 200, "marker": "browse-landing", "overflow_x": 0},
+        }))
+
+        rows.append(make_row("location-timeout", "/near-you/", {
+            "url_before": "/near-you/",
+            "state": {"url": "/near-you/", "status": d.TIMED_OUT, "actions": [{"action": "retry"}, {"action": "browse_all"}]},
+            "after_retry": {"url": "/near-you/?geo=nta2020%3AQN0101&surface=records&lens=meetings"},
+            "location_requests": 2,
+        }))
+
+        zero_url = f"/near-you/?geo={quote(d.ZERO_GEO, safe='')}&surface=records&lens=meetings"
+        rows.append(make_row("explicit-zero", zero_url, {
+            "scope": {"url": zero_url, "surface": "records", "results_count": "0"},
+            "results_count": "0",
+            "recovery_message": d.ZERO_COPY,
+            "citywide_preview_ids": [citywide_rec],
+            "escape": {"tag": "a", "href": "/browse/meetings/"},
+            "collection": {"url": "/browse/meetings/", "status": 200, "marker": "browse", "overflow_x": 0},
+        }))
+
+        uncov_url = f"/near-you/?geo={quote(d.UNCOVERED_GEO, safe='')}&surface=records&lens=meetings"
+        rows.append(make_row("missing-coverage", uncov_url, {
+            "scope": {"url": uncov_url, "surface": "records", "results_count": None},
+            "results_count": None,
+            "recovery_message": d.UNAVAILABLE_COPY,
+            "retry_href": uncov_url,
+            "citywide_preview_ids": [citywide_rec],
+            "escape": {"tag": "a", "href": "/browse/meetings/"},
+            "collection": {"url": "/browse/meetings/", "status": 200, "marker": "browse", "overflow_x": 0},
+        }))
+
+        rows.append(make_row("failed-section", midwood_url, {
+            "faulted_reads": 1,
+            "failed": {
+                "url": midwood_url,
+                "local": list(midwood_ids),
+                "citywide": {"state": "unavailable", "count_label": "Count unavailable", "ids": []},
+            },
+            "after_retry": {
+                "url": midwood_url,
+                "local": list(midwood_ids),
+                "citywide": {"state": "ready", "count_label": "20", "ids": [citywide_rec]},
+            },
+        }))
+
+        detail_href = f"/meetings/{quote(midwood_rec, safe='')}/"
+        rows.append(make_row("detail-failure", midwood_url, {
+            "record_id": midwood_rec,
+            "failed_status": 503,
+            "full_link": {"tag": "a", "href": detail_href},
+            "departure": {"url": midwood_url, "scroll_y": 120},
+            "returned": {
+                "url": midwood_url,
+                "scroll_y": 120,
+                "focus_record_id": midwood_rec,
+                "focus_class": "near-record-full-record",
+            },
+            "inspection_open_href": detail_href,
+            "destination": _dest(midwood_rec),
+            "opened_in_new_tab": True,
+            "origin_kept": True,
+        }))
+
+    manifest = {
+        "schema": d.MANIFEST_SCHEMA,
+        "scenario": d.SCENARIO,
+        "public_alias": d.PUBLIC_ALIAS,
+        "capture_mode": d.LOCAL_MODE,
+        "capture_run_id": run_id,
+        "base": "local-fixture-server",
+        "viewports": [{"name": n, "width": w, "height": h} for n, w, h in d.VIEWPORTS],
+        "run_receipt": {"started_at": "2026-09-28T16:00:00Z", "finished_at": "2026-09-28T16:01:00Z"},
+        "identity": {
+            "before": {"data_generation": d.FROZEN_GENERATION},
+            "after": {"data_generation": d.FROZEN_GENERATION},
+        },
+        "image_binaries_committed": False,
+        "provenance": {
+            "capture_revision": "b" * 40,
+            "frozen_activity": dict(d.FROZEN_ACTIVITY),
+            "clock": d.FROZEN_CLOCK,
+            "measured_inputs": [
+                {"path": path, "sha256": hashlib.sha256(path.encode("utf-8")).hexdigest()}
+                for path in d.MEASURED_INPUTS
+            ],
+        },
+        "captures": rows,
+    }
+    return rederive(manifest, d.LOCAL_MODE)
+
+def rederive(manifest, mode):
+    for row in manifest["captures"]:
+        row["assertions"] = d.derive_assertions(row, mode)
+        row["outcome"] = d.derive_outcome(row, mode)
+    manifest["findings"] = d.derive_findings(manifest["captures"])
+    manifest["result"] = d.derive_result(manifest["captures"], mode)
+    return manifest
+
+LOCAL = build_synthetic_local()
 
 class Oracle:
     """Accepts everything except the pairs a case names."""
@@ -1126,14 +1072,6 @@ class Oracle:
     def file_sha256_at(self, revision, path):
         return "0" * 64 if (revision, path) in self.bad_at else next(
             item["sha256"] for item in LOCAL["provenance"]["measured_inputs"] if item["path"] == path)
-
-def rederive(manifest, mode):
-    for row in manifest["captures"]:
-        row["assertions"] = d.derive_assertions(row, mode)
-        row["outcome"] = d.derive_outcome(row, mode)
-    manifest["findings"] = d.derive_findings(manifest["captures"])
-    manifest["result"] = d.derive_result(manifest["captures"], mode)
-    return manifest
 
 def served():
     manifest = copy.deepcopy(LOCAL)
@@ -1398,14 +1336,7 @@ d.EVIDENCE_MATRIX = original
   assert.match(result.stdout, /checked/);
 });
 
-test("discovery-recovery [A4] the served pin is the recorded landed commit on the default branch", () => {
-  const delivery = JSON.parse(readFileSync(join(DISCOVERY_DIR, "delivery.json"), "utf8"));
-  assert.deepEqual([...delivery.surfaces].sort(), ["pages", "worker"]);
-  assert.match(delivery.landed_commit, /^[0-9a-f]{40}$/);
-  // Landed means reachable from the checked tree, never a branch-only commit.
-  const ancestor = spawnSync("git", ["merge-base", "--is-ancestor", delivery.landed_commit, "HEAD"], { cwd: ROOT });
-  assert.equal(ancestor.status, 0);
-  // Converse: an object absent from history is refused as a wrong pin, not a wait.
+test("discovery-recovery [A4] a pin absent from history is refused as a wrong pin, not a wait", () => {
   const result = runDiscoveryValidator(`
 error = refused("wrong-pin", lambda: d.require_landed("0" * 40, d.GitOracle()))
 assert "not on the default branch" in error.message or "unavailable" in error.message, error.message

@@ -18,14 +18,6 @@
       "path": "tools/verify_live_remote_mcp_canary.mjs"
     },
     {
-      "id": "hosted-client-compatibility-evidence",
-      "path": "docs/evidence/assistant-discovery-live-proof/hosted-client-compatibility.json"
-    },
-    {
-      "id": "discovery-live-conditions-capture-manifest",
-      "path": "docs/evidence/assistant-discovery-live-proof/capture-manifest.json"
-    },
-    {
       "id": "capability-discovery-functional",
       "path": "test/functional/capability_discovery.py"
     }

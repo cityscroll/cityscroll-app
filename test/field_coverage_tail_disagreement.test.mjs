@@ -12,7 +12,7 @@
  */
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { after, test } from "node:test";
@@ -31,8 +31,70 @@ import {
 } from "../tools/lib/tail_artifact_disagreement.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const LATTICE_FILE = join(ROOT, LATTICE_PATH);
-const READINESS_FILE = join(ROOT, READINESS_PATH);
+const HEAD_REVISION = execFileSync("git", ["rev-parse", "HEAD"], {
+  cwd: ROOT,
+  encoding: "utf8",
+}).trim().toLowerCase();
+
+const SYNTHETIC_READINESS = Object.freeze({
+  schema: "cityscroll.notice_context_readiness.v1",
+  provenance: { sample_floor: 30 },
+  primary: {
+    metric_id: "component_ready_ms",
+    surface_id: "notice",
+    component_id: "notice-context",
+    sampled_count: 127,
+    sample_floor: 30,
+    p75_ms: 1940.2,
+    p95_ms: 3119.8,
+  },
+});
+
+const SYNTHETIC_BASE_LATTICE = Object.freeze({
+  schema: "cityscroll.field_coverage_lattice.v1",
+  sample_floor: 30,
+  observation_counts: {
+    retained_readiness_rows: 555,
+    readiness_cells: 23,
+    device_cells: 48,
+    phase_cells: 36,
+    device_states: { measured: 36, insufficient_sample: 12 },
+  },
+  acceptance_checks: { sample_floor_enforced: true, device_identity_absent: true },
+  devices: [
+    { device_class: "desktop", state: "measured", sampled_count: 85 },
+    { device_class: "mobile", state: "insufficient_sample", reason: "below_floor", sampled_count: 5 },
+  ],
+  readiness_by_surface: {
+    notice: {
+      cells: [
+        {
+          metric_id: "component_ready_ms",
+          component_id: "notice-context",
+          state: "measured",
+          sampled_count: 85,
+          percentiles: { p75: 2450.5, p95: 8001.9 },
+        },
+        {
+          metric_id: "component_ready_ms",
+          component_id: "notice-timeline",
+          state: "insufficient_sample",
+          reason: "below_floor",
+          sampled_count: 8,
+          percentiles: null,
+        },
+      ],
+    },
+  },
+});
+
+function syntheticStampedLattice() {
+  return buildFieldCoverageTailDisagreement({
+    lattice: clone(SYNTHETIC_BASE_LATTICE),
+    readiness: clone(SYNTHETIC_READINESS),
+    repository_revision: HEAD_REVISION,
+  });
+}
 
 const tempDirs = [];
 after(() => {
@@ -44,8 +106,6 @@ after(() => {
     }
   }
 });
-
-const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
 
 function clone(value) {
   return JSON.parse(JSON.stringify(value));
@@ -60,9 +120,9 @@ function assertAncestor(revision) {
   });
 }
 
-test("retained lattice names both artifacts, both p95 values, and the difference", () => {
-  const lattice = readJson(LATTICE_FILE);
-  const readiness = readJson(READINESS_FILE);
+test("stamped lattice names both artifacts, both p95 values, and the difference", () => {
+  const lattice = syntheticStampedLattice();
+  const readiness = clone(SYNTHETIC_READINESS);
   const disagreement = lattice.tail_artifact_disagreement;
   assert.ok(disagreement, "tail_artifact_disagreement must be retained on the lattice");
 
@@ -191,7 +251,7 @@ test("mutation control: perturbing one artifact moves the difference; restore re
 });
 
 test("no device identity keys are introduced; bucket keys remain", () => {
-  const lattice = readJson(LATTICE_FILE);
+  const lattice = syntheticStampedLattice();
   const forbidden = collectForbiddenDeviceIdentityKeys(lattice);
   assert.deepEqual(forbidden, []);
 
@@ -211,8 +271,8 @@ test("no device identity keys are introduced; bucket keys remain", () => {
 });
 
 test("observation counts, percentiles, and too-few markers are unchanged by the stamp", () => {
-  const before = readJson(LATTICE_FILE);
-  // Snapshot the protected fields from the committed lattice before a rebuild.
+  const before = syntheticStampedLattice();
+  // Snapshot the protected fields before a rebuild.
   const protectedSnapshot = {
     observation_counts: clone(before.observation_counts),
     sample_floor: before.sample_floor,
@@ -237,7 +297,7 @@ test("observation counts, percentiles, and too-few markers are unchanged by the 
   tempDirs.push(dir);
   const rebuilt = buildFieldCoverageTailDisagreement({
     lattice: before,
-    readiness: readJson(READINESS_FILE),
+    readiness: clone(SYNTHETIC_READINESS),
     repository_revision: before.tail_artifact_disagreement.repository_revision,
   });
   writeFileSync(join(dir, "read-back.json"), `${JSON.stringify(rebuilt, null, 2)}\n`);
@@ -259,8 +319,8 @@ test("observation counts, percentiles, and too-few markers are unchanged by the 
 });
 
 test("builder --check / stamp round-trip stays derived from both sources", () => {
-  const lattice = readJson(LATTICE_FILE);
-  const readiness = readJson(READINESS_FILE);
+  const lattice = syntheticStampedLattice();
+  const readiness = clone(SYNTHETIC_READINESS);
   const stamped = buildFieldCoverageTailDisagreement({
     lattice,
     readiness,

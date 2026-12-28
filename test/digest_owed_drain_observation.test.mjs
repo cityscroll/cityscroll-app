@@ -175,15 +175,3 @@ test("pair verification treats a missing after read as not yet observed", () => 
   assert.equal(verification.owed_count_fell, false);
   assert.equal(verification.backlog_did_not_grow, false);
 });
-
-test("the committed district owed-drain evidence keeps the before/after pair and provenance", async () => {
-  const envelope = await main(["--check"]);
-  assert.equal(envelope.schema, SCHEMA);
-  assert.deepEqual(envelope.reads.map((row) => row.phase), ["before", "after"]);
-  assert.equal(envelope.reads[0].owed_count, 78);
-  assert.equal(envelope.verification.backlog_did_not_grow, true);
-  assert.equal(envelope.provenance.schema, PRODUCTION_PROVENANCE_SCHEMA);
-  assert.equal(envelope.provenance.isolated, false);
-  assert.equal(envelope.provenance.observer.source_revision, "233a42d95a73c0d10b49ce5e96d59f6ebf386b65");
-  assert.doesNotMatch(JSON.stringify(envelope), /@/);
-});

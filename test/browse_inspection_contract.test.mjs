@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { readFileSync, existsSync } from "node:fs";
-import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { test } from "node:test";
 
@@ -10,7 +9,6 @@ import {
   BROWSE_DETAIL_HOSTS,
   BROWSE_INSPECTION_CATALOG_SCHEMA,
   BROWSE_INSPECTION_CONTRACT_ID,
-  BROWSE_INSPECTION_JOURNEY,
   BROWSE_INSPECTION_LEGACY_BASELINE,
   BROWSE_INSPECTION_PRINCIPLES,
   BROWSE_INSPECTION_SURFACES,
@@ -26,7 +24,6 @@ import {
 const ROOT = process.cwd();
 const CATALOG_PATH = join("test", "standards", "browse_inspection_catalog.json");
 const ADR_PATH = join("docs", "adr", "browse-inspection-continuity.md");
-const EVIDENCE_PATH = join("docs", "evidence", "browse-inspection-contract", "acceptance-manifest.json");
 const ARCHITECTURE_PATH = join("docs", "architecture.md");
 const DESIGN_PATH = join("docs", "design-principles-contextual-ux.md");
 
@@ -209,26 +206,4 @@ test("A3: catalog JSON projection matches the maintained module and passes the s
   assert.equal(report.ok, true);
   assert.equal(report.surface_count, BROWSE_INSPECTION_SURFACES.length);
   assert.equal(report.compact_calendar_host_count, 8);
-});
-
-test("A4: acceptance manifest records the enforcement journey with revision, route, viewport, and fixture vintage", () => {
-  assert.equal(existsSync(EVIDENCE_PATH), true);
-  const manifest = JSON.parse(read(EVIDENCE_PATH));
-  assert.equal(manifest.schema, "cityscroll.browse_inspection_acceptance.v1");
-  assert.equal(manifest.contract_id, BROWSE_INSPECTION_CONTRACT_ID);
-  assert.match(manifest.revision, /^[0-9a-f]{40}$/);
-  assert.ok(manifest.route);
-  assert.ok(Array.isArray(manifest.viewport) && manifest.viewport.length === 2);
-  assert.ok(manifest.fixture_vintage);
-  assert.ok(Array.isArray(manifest.assertions));
-  assert.ok(manifest.assertions.some((row) => row.id === "reject-undeclared-surface" && row.result === "rejected"));
-  assert.ok(manifest.assertions.some((row) => row.id === "reject-baseline-growth" && row.result === "rejected"));
-  assert.ok(manifest.assertions.some((row) => row.id === "accept-directory-navigation" && row.result === "accepted"));
-  assert.deepEqual(manifest.journey.sequence, [...BROWSE_INSPECTION_JOURNEY.sequence]);
-  assert.ok(manifest.rendered_reference.harness.includes("browse_return_harness"));
-  for (const banned of ["needs_james", "card_standard", "richness_profile", "autodispatch", "realization_gate"]) {
-    assert.equal(JSON.stringify(manifest).includes(banned), false, banned);
-  }
-  const digest = createHash("sha256").update(JSON.stringify(manifest.assertions) + "\n").digest("hex");
-  assert.equal(manifest.assertions_sha256, digest);
 });

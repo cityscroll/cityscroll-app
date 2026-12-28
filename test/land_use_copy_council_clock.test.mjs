@@ -35,15 +35,124 @@ import {
 } from "../site/ulurp_statutory_clock.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const SCREEN = join(ROOT, "docs/screenshots/fix-zoning-landuse-copy-council-clock");
+
+function dayTime(value, basis = "actual_end", certainty = "actual") {
+  return { value, precision: "day", basis, certainty };
+}
+
+function makeEvents(projectId, milestones, extra = []) {
+  return {
+    schema_version: 1,
+    project_id: projectId,
+    events: [
+      ...milestones.map((m, idx) => ({
+        id: `zap-milestone:${projectId}-${idx + 1}`,
+        kind: "zap_milestone",
+        title: m.title,
+        detail: m.status,
+        status: m.status,
+        outcome: m.outcome ?? null,
+        time: m.time,
+      })),
+      ...extra,
+    ],
+  };
+}
+
+const SYNTHETIC_FIXTURES = {
+  "2026R0127": (() => {
+    const milestones = [
+      { id: "m1", title: "Land Use Application Filed", status: "Completed", outcome: null, time: dayTime("2026-04-16") },
+      { id: "m2", title: "Land Use Application Filed", status: "Completed", outcome: null, time: dayTime("2026-05-01") },
+      { id: "m3", title: "Application Reviewed at City Planning Commission Review Session", status: "Completed", outcome: "Certified", time: dayTime("2026-05-11", "review_meeting") },
+      { id: "m4", title: "Community Board Review", status: "Completed", outcome: "Waiver of Recommendation", time: dayTime("2026-05-26") },
+      { id: "m5", title: "Borough President Review", status: "Completed", outcome: "Favorable", time: dayTime("2026-06-25") },
+      { id: "m6", title: "Review Session - Pre-Hearing Review / Post Referral", status: "Completed", outcome: "To Public Hearing", time: dayTime("2026-06-29", "review_meeting") },
+      { id: "m7", title: "City Planning Commission Review", status: "Completed", outcome: "Hearing Closed", time: dayTime("2026-07-01", "review_meeting") },
+      { id: "m8", title: "Post Hearing Follow-Up / Future Votes", status: "Completed", outcome: null, time: dayTime("2026-07-27", "review_meeting") },
+      { id: "m9", title: "City Planning Commission Vote", status: "Completed", outcome: "Approval", time: dayTime("2026-07-29", "review_meeting") },
+      { id: "m10", title: "City Council Review", status: "In Progress", outcome: null, time: dayTime("2026-07-31", "actual_start") },
+      { id: "m11", title: "Mayoral Review", status: "Not Started", outcome: null, time: dayTime("2026-09-24", "planned_completion", "planned") },
+    ];
+    return {
+      project_id: "2026R0127",
+      public_status: "In Public Review",
+      certified_referred: "2026-05-11",
+      actions: [{ action: "PQ", ulurp_number: "C260330PQR", status: "Certified" }],
+      open_data: {
+        project_id: "2026R0127",
+        public_status: "Noticed",
+        project_status: "Active",
+        actions: "PQ",
+        ulurp_non: "ULURP",
+      },
+      milestones,
+      spine: makeEvents("2026R0127", milestones),
+    };
+  })(),
+  "2023M0213": (() => {
+    const milestones = [
+      { id: "m1", title: "CEQR Fee Paid", status: "Completed", outcome: null, time: dayTime("2024-12-20") },
+      { id: "m2", title: "Land Use Application Filed", status: "Completed", outcome: null, time: dayTime("2025-08-05") },
+      { id: "m3", title: "Application Reviewed at City Planning Commission Review Session", status: "Completed", outcome: "Certified", time: dayTime("2025-12-15", "review_meeting") },
+      { id: "m4", title: "Community Board Review", status: "Completed", outcome: "Disapproved With Modifications", time: dayTime("2026-02-23") },
+      { id: "m5", title: "Borough President Review", status: "Completed", outcome: "Multiple Borough President Recommendations", time: dayTime("2026-03-25") },
+      { id: "m6", title: "City Planning Commission Vote", status: "Completed", outcome: "Approval", time: dayTime("2026-05-13", "review_meeting") },
+      { id: "m7", title: "City Council Review", status: "Completed", outcome: "Adopted with Modifications", time: dayTime("2026-07-16") },
+      { id: "m8", title: "Request for Appeals Board Review", status: "Completed", outcome: "No Appeal", time: dayTime("2026-07-21") },
+      { id: "m9", title: "Approval Letter Sent to Responsible Agency", status: "In Progress", outcome: null, time: dayTime("2026-07-22", "actual_start") },
+    ];
+    return {
+      project_id: "2023M0213",
+      public_status: "Completed",
+      certified_referred: "2025-12-15",
+      actions: [{ action: "ZM" }, { action: "ZR" }, { action: "ZS" }],
+      open_data: {
+        project_id: "2023M0213",
+        public_status: "In Public Review",
+        project_status: "Active",
+        actions: "ZM; ZR; ZS",
+        ulurp_non: "ULURP",
+      },
+      milestones,
+      spine: makeEvents("2023M0213", milestones),
+    };
+  })(),
+  "2026K0123": (() => {
+    const milestones = [
+      { id: "m1", title: "Land Use Application Filed", status: "Completed", outcome: null, time: dayTime("2026-06-30") },
+      { id: "m2", title: "Land Use Fee Paid", status: "Completed", outcome: null, time: dayTime("2026-07-02") },
+      { id: "m3", title: "Land Use Application Filed", status: "In Progress", outcome: null, time: dayTime("2026-08-04", "actual_start") },
+      { id: "m4", title: "Application Reviewed at City Planning Commission Review Session", status: "Not Started", outcome: null, time: dayTime("2026-09-08", "review_meeting") },
+      { id: "m5", title: "Environmental Assessment Statement Filed", status: "Not Started", outcome: null, time: dayTime("2026-09-13", "planned_completion", "planned") },
+      { id: "m6", title: "CEQR Fee Paid", status: "Not Started", outcome: null, time: dayTime("2026-09-20", "planned_completion", "planned") },
+      { id: "m7", title: "City Planning Commission Review", status: "Not Started", outcome: null, time: dayTime("2026-12-02", "review_meeting") },
+      { id: "m8", title: "City Planning Commission Vote", status: "Not Started", outcome: null, time: dayTime("2026-12-12", "review_meeting") },
+      { id: "m9", title: "Community Board Review", status: "Not Started", outcome: null, time: dayTime("2027-02-24", "planned_completion", "planned") },
+      { id: "m10", title: "Borough President Review", status: "Not Started", outcome: null, time: dayTime("2027-03-31", "planned_completion", "planned") },
+      { id: "m11", title: "City Council Review", status: "Not Started", outcome: null, time: dayTime("2027-06-15", "planned_completion", "planned") },
+      { id: "m12", title: "Request for Appeals Board Review", status: "Not Started", outcome: null, time: dayTime("2027-06-21", "planned_completion", "planned") },
+    ];
+    return {
+      project_id: "2026K0123",
+      public_status: "Noticed",
+      certified_referred: null,
+      actions: [{ action: "ZM" }, { action: "ZR" }],
+      open_data: {
+        project_id: "2026K0123",
+        public_status: "Filed",
+        project_status: "Active",
+        actions: "UK; ZM; ZR; EAS",
+        current_milestone: "ZM - Review Filed Land Use Application",
+      },
+      milestones,
+      spine: makeEvents("2026K0123", milestones),
+    };
+  })(),
+};
 
 function loadLive(id) {
-  const path = join(SCREEN, `${id}-live-api.json`);
-  try {
-    return JSON.parse(readFileSync(path, "utf8")).record;
-  } catch {
-    return null;
-  }
+  return SYNTHETIC_FIXTURES[id] || null;
 }
 
 test("1 acquisition project does not get this-rezoning participation copy", () => {

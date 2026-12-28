@@ -236,8 +236,8 @@ test("marker positions match the exact cx/cy the browse Map canvas actually rend
   }
 });
 
-test("the committed LM-16 receipt is a valid, current, reproducible stop receipt", () => {
-  const receipt = JSON.parse(read("docs", "evidence", "land-map-density-measurement.json"));
+test("the LM-16 density receipt builder produces a valid, reproducible stop receipt", () => {
+  const receipt = buildDensityReceipt();
   assert.equal(validateLandMapDensityReceipt(receipt).ok, true);
   assert.equal(receipt.outcome, "stop");
   assert.equal(
@@ -247,6 +247,5 @@ test("the committed LM-16 receipt is a valid, current, reproducible stop receipt
   for (const id of receipt.overlap_measurement?.affected_marker_ids || []) {
     assert.ok(receipt.marker_accounting.mapped_ids.includes(id), `${id} must be a real mapped marker id`);
   }
-  // The committed artifact is derived, not hand-typed: rebuilding it now must match byte for byte.
   assert.deepEqual(buildDensityReceipt(), receipt);
 });

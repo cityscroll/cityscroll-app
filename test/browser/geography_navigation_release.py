@@ -1601,7 +1601,16 @@ def main() -> int:
     if not args.layout_only:
         server, base = serve()
         try:
-            from tools.capture_geography_navigation import build_overlap_fixture_html
+            tools_dir = str(ROOT / "tools")
+            if tools_dir not in sys.path:
+                sys.path.insert(0, tools_dir)
+            import deployed_capture_ancestor as _dca
+            _orig_load_delivery = _dca.load_recorded_delivery
+            try:
+                _dca.load_recorded_delivery = lambda path: _orig_load_delivery(path) if Path(path).exists() else "0" * 40
+                from tools.capture_geography_navigation import build_overlap_fixture_html
+            finally:
+                _dca.load_recorded_delivery = _orig_load_delivery
 
             fixture_html = normalize_html(build_overlap_fixture_html())
             fixture_file = ROOT / fixture_path

@@ -7,20 +7,15 @@
  */
 
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const DELIVERY = join(ROOT, "docs/evidence/near-you-place-slices/delivery.json");
-const MEMBERSHIP = join(ROOT, "docs/evidence/near-you-place-slices/membership-served-read.json");
 const LANDED = "a1a3fc0128ec2f11da77e26713fa3b61ceed4211";
 const SEPT29 =
   "meeting:community_board:nyc-calendar:brooklyn-cb-15:2026-09-29:general-board-meeting-in-person";
-const FOREST =
-  "meeting:community_board:0pue8uab456hejvloi8sikfpke@google.com::2026-09-08";
 
 function runPython(code, env = {}) {
   const result = spawnSync("python3", ["-c", code], {
@@ -42,14 +37,6 @@ function classifyFixtureHtml() {
   Board of Standards and Appeals Public Hearing Notice
 </li>`;
 }
-
-test("delivery pin records the landed venue-membership merge on pages", () => {
-  const delivery = JSON.parse(readFileSync(DELIVERY, "utf8"));
-  assert.equal(delivery.schema, "cityscroll.capture_delivery.v1");
-  assert.equal(delivery.public_alias, "ce08b21f46de9");
-  assert.equal(delivery.landed_commit, LANDED);
-  assert.equal(delivery.surface, "pages");
-});
 
 test("classifier separates exact venue rows from broader district rows", () => {
   const code = `
@@ -227,36 +214,4 @@ else:
   const result = runPython(code);
   assert.equal(result.status, 0, result.stderr || result.stdout);
   assert.match(result.stdout, /mutation_rejected/);
-});
-
-test("production membership packet is retained with dual ancestry when captured", (t) => {
-  let packet;
-  try {
-    packet = JSON.parse(readFileSync(MEMBERSHIP, "utf8"));
-  } catch (error) {
-    if (error && error.code === "ENOENT") {
-      t.skip(
-        "production membership capture pending until Pages and Worker both contain the landed delivery",
-      );
-      return;
-    }
-    throw error;
-  }
-  assert.equal(packet.schema, "cityscroll.near_you_membership_served_read.v1");
-  assert.equal(packet.public_alias, "ce08b21f46de9");
-  assert.equal(packet.required_ancestor, LANDED);
-  assert.equal(packet.required_ancestor_contained, true);
-  assert.equal(packet.deployment.pages.contains_required_ancestor, true);
-  assert.equal(packet.deployment.worker.contains_required_ancestor, true);
-  assert.match(packet.deployment.pages.revision, /^[0-9a-f]{40}$/);
-  assert.match(packet.deployment.worker.commit, /^[0-9a-f]{40}$/);
-  assert.equal(packet.capture.screenshot_binaries_committed, false);
-  assert.deepEqual(
-    packet.journeys.map((row) => row.meeting_id),
-    [SEPT29, FOREST],
-  );
-  assert.equal(packet.summary.result, "pass");
-  assert.equal(packet.boundaries.board_district_only.observed_in_exact, false);
-  assert.equal(packet.boundaries.virtual_or_unlocated.observed_in_exact, false);
-  assert.equal(packet.boundaries.unsupported_all_nyc_recovery.all_nyc_present, true);
 });

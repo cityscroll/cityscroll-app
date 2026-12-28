@@ -3,10 +3,6 @@
   "id": "cityscroll-engineering/c13ef9aaec82b",
   "projections": [
     {
-      "id": "community-board-agenda-detail-route-read-back",
-      "path": "docs/evidence/community-board-agenda-detail-routes/read-back.json"
-    },
-    {
       "id": "community-board-agenda-m3-data-only-admission-receipt",
       "path": "warehouse/receipts/proof/community_board_agenda_m3_data_only_admission.json"
     },

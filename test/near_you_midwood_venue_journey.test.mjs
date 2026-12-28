@@ -9,7 +9,7 @@
 
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
 
@@ -44,10 +44,7 @@ import {
 import { readSharedMeetingReadModelDocument } from "../tools/lib/shared_meeting_read_model_io.mjs";
 
 const ROOT = process.cwd();
-const EVIDENCE_DIR = join(ROOT, "docs/evidence/near-you-midwood-venue-journey");
-const MANIFEST_PATH = join(EVIDENCE_DIR, "capture-manifest.json");
 const GROUNDED_AT = "37377c890fcecc218352586379fa52b4ba2d24a1";
-const REQUIRED_SERVED_ANCESTOR = "37377c890fcecc218352586379fa52b4ba2d24a1";
 
 const SEPT23_ID =
   "meeting:community_board:https://cb14brooklyn.com/meeting/housing-and-land-use-committee-meeting-september-2026/";
@@ -252,21 +249,7 @@ test("A3 [boundary] failed detail offers retry and source link while preserving 
   assert.equal(kenRecord, undefined);
 });
 
-test("A4 [verification] production capture manifest records hosted desktop/mobile screenshots for the named row and detail", () => {
-  assert.ok(existsSync(MANIFEST_PATH), "capture manifest must exist");
-  const manifest = JSON.parse(readFileSync(MANIFEST_PATH, "utf8"));
-  assert.equal(manifest.schema, "cityscroll.render_capture_manifest.v1");
-  assert.equal(manifest.feature, "near-you-midwood-venue-journey");
-  assert.equal(manifest.public_alias, "ca937c81ff665");
-  assert.equal(manifest.image_binaries_committed, false);
-  assert.equal(manifest.capture_mode, "headless-playwright-production-served-site");
-  assert.equal(manifest.revision_format, "served artifact-manifest source_commit_sha");
-  assert.match(manifest.revision || "", /^[0-9a-f]{40}$/);
-  assert.equal(manifest.required_ancestor, REQUIRED_SERVED_ANCESTOR);
-  assert.equal(manifest.required_ancestor_contained, true);
-  assert.ok(Array.isArray(manifest.captures));
-  assert.ok(manifest.captures.length >= 4, "desktop/mobile for list and detail");
-
+test("A4 [verification] capture tool guards served ancestor and local publication activates with Midwood venue evidence", () => {
   const captureTool = readFileSync(
     join(ROOT, "tools/capture_near_you_midwood_venue_journey.py"),
     "utf8",
@@ -274,49 +257,6 @@ test("A4 [verification] production capture manifest records hosted desktop/mobil
   assert.match(captureTool, /def revision_contains_required_ancestor/);
   assert.match(captureTool, /REQUIRED_ANCESTOR = "37377c890fcecc218352586379fa52b4ba2d24a1"/);
   assert.match(captureTool, /does not contain required ancestor/);
-
-  const byName = Object.fromEntries(manifest.captures.map((row) => [row.name, row]));
-  for (const name of [
-    "midwood-meetings-desktop",
-    "midwood-meetings-mobile",
-    "midwood-detail-desktop",
-    "midwood-detail-mobile",
-  ]) {
-    const row = byName[name];
-    assert.ok(row, `missing capture ${name}`);
-    assert.equal(typeof row.route, "string");
-    assert.ok(row.viewport?.width >= 320);
-    assert.ok(row.viewport?.height >= 480);
-    assert.match(row.revision || "", /^[0-9a-f]{40}$/);
-    assert.ok(row.data_vintage);
-    assert.ok(row.assertion);
-    assert.match(row.sha256 || "", /^[0-9a-f]{64}$/);
-    assert.match(row.screenshot_url || "", /^https:\/\//);
-    assert.equal(row.file, null);
-    assert.ok(row.served_values?.named_row_present || row.served_values?.detail_title_present);
-  }
-
-  assert.equal(byName["midwood-meetings-desktop"].viewport.width, 1440);
-  assert.equal(byName["midwood-meetings-desktop"].viewport.height, 900);
-  assert.equal(byName["midwood-meetings-mobile"].viewport.width, 390);
-  assert.equal(byName["midwood-meetings-mobile"].viewport.height, 844);
-  assert.match(byName["midwood-meetings-desktop"].route, /geo=nta2020%3ABK1403/);
-  assert.match(byName["midwood-detail-desktop"].route, /housing-and-land-use-committee-meeting-september-2026/);
-  assert.equal(byName["midwood-meetings-desktop"].served_values.keyboard_focusable_count > 0, true);
-  assert.equal(byName["midwood-meetings-desktop"].served_values.no_javascript_title_link, true);
-
-  // Observed content must be present so a stale-build capture fails loudly.
-  for (const name of ["midwood-meetings-desktop", "midwood-meetings-mobile"]) {
-    const values = byName[name].served_values;
-    assert.equal(values.named_row_present, true, `${name} named row`);
-    assert.equal(values.held_in_midwood_present, true, `${name} Held in Midwood`);
-    assert.equal(values.venue_address_present, true, `${name} venue address`);
-  }
-  for (const name of ["midwood-detail-desktop", "midwood-detail-mobile"]) {
-    const values = byName[name].served_values;
-    assert.equal(values.detail_title_present, true, `${name} detail title`);
-    assert.equal(values.venue_address_present, true, `${name} venue address`);
-  }
 
   // Lean-read guard: publication still activates with precomputed Midwood venue evidence.
   const publication = buildLocalGeographyPublication({

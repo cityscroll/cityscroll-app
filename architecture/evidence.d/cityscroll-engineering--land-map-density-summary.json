@@ -16,10 +16,6 @@
     {
       "id": "land-map-density-measurement-receipt-builder",
       "path": "tools/build_land_map_density_receipt.mjs"
-    },
-    {
-      "id": "land-map-density-measurement-receipt",
-      "path": "docs/evidence/land-map-density-measurement.json"
     }
   ]
 }

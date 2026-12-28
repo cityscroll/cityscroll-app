@@ -14,10 +14,6 @@
       "path": "site/index.html"
     },
     {
-      "id": "home-email-updates-evidence",
-      "path": "docs/evidence/home-email-entry/capture-manifest.json"
-    },
-    {
       "id": "home-email-updates-test",
       "path": "test/home_email_entry.test.mjs"
     },

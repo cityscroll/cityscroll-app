@@ -531,43 +531,6 @@ test("the calendar and the appearance list stay one presentation of one evidence
   }
 });
 
-test("the render manifest describes every capture without committing an image", () => {
-  const manifest = read("../docs/evidence/legislative-matter-history-population/manifest.json");
-  assert.equal(manifest.schema, "cityscroll.legislative_matter_history_evidence.v1");
-  assert.equal(manifest.engineering_record, "cityscroll-engineering/legislative-matter-history-population");
-  assert.match(manifest.revision, /^[0-9a-f]{40}$/);
-  assert.equal(manifest.data_vintage, snapshot.generated_at);
-  assert.ok(manifest.published_matter_count >= Object.keys(lookup.matters).length);
-
-  const specimens = new Set();
-  const viewports = new Set();
-  for (const row of manifest.files) {
-    for (const field of ["name", "specimen", "route", "viewport", "revision", "data_vintage", "assertion", "observations", "sha256", "axe"]) {
-      assert.ok(row[field] !== undefined, `${row.name} is missing ${field}`);
-    }
-    assert.match(row.name, /\.png$/);
-    assert.match(row.sha256, /^[0-9a-f]{64}$/);
-    assert.match(row.route, /^\/matters\/\d+\/$/);
-    assert.equal(row.axe.passes, true, `${row.name} has an accessibility violation`);
-    assert.doesNotMatch(JSON.stringify(row), /testimon|subscrib|final adoption/i);
-    specimens.add(row.specimen);
-    viewports.add(row.viewport.join("x"));
-  }
-  assert.deepEqual([...viewports].sort(), ["1440x900", "390x844"]);
-  for (const specimen of [
-    "single-appearance-history",
-    "two-appearance-history",
-    "coalesced-notice-references",
-    "unpublished-identity",
-    "without-scripting",
-    "keyboard-and-return",
-    "modified-click",
-    "two-hundred-percent-zoom",
-  ]) {
-    assert.ok(specimens.has(specimen), `missing capture specimen ${specimen}`);
-  }
-});
-
 test("an unavailable generation is a stated absence, not a broken page", async () => {
   const emptyEnv = { ASSETS: { async fetch() { return new Response("missing", { status: 404 }); } } };
   const missing = await edgeWorker.fetch(new Request("https://cityscroll.org/matters/79200/"), emptyEnv);

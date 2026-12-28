@@ -24,14 +24,6 @@
     {
       "id": "documentation-claim-frozen-case",
       "path": "architecture/backtests/documentation-claim-drift.json"
-    },
-    {
-      "id": "documentation-claim-to-source-matrix",
-      "path": "docs/evidence/documentation-drift-review/claim-to-source-matrix.md"
-    },
-    {
-      "id": "documentation-consumer-rehearsal-receipt",
-      "path": "docs/evidence/documentation-drift-review/consumer-rehearsal-receipt.json"
     }
   ]
 }

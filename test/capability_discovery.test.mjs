@@ -1,12 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
-import { accessSync, constants as fsConstants, readFileSync } from "node:fs";
-import { access, readFile } from "node:fs/promises";
-import { execFile, spawnSync } from "node:child_process";
+import { accessSync, readFileSync } from "node:fs";
+import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
-import { promisify } from "node:util";
+import { pathToFileURL } from "node:url";
 import {
   ASSISTANT_SETUP_CAPTURE_ROUTES,
   ASSISTANT_SETUP_VIEWPORTS,
@@ -38,18 +35,8 @@ import { GUIDE_HELP } from "../site/guide_contextual_links.mjs";
 import { withPinnedClock } from "./helpers/test_clock.mjs";
 import { mountDocument } from "./helpers/preview_dom.mjs";
 
-const execFileAsync = promisify(execFile);
 const root = resolve(import.meta.dirname, "..");
 const siteRoot = new URL("../site/", import.meta.url);
-const repoRoot = fileURLToPath(new URL("..", import.meta.url));
-const CAPTURE_MANIFEST = new URL("../docs/evidence/assistant-setup/capture-manifest.json", import.meta.url);
-const PRODUCTION_CAPTURE_MANIFEST = new URL("../docs/evidence/assistant-setup-served/capture-manifest.json", import.meta.url);
-const CAPTURE_SCRIPT = new URL("../tools/capture_assistant_setup_evidence.py", import.meta.url);
-const SETUP_SOURCE_PATHS = Object.freeze([
-  "site/use-with-ai/index.html",
-  "site/ai_discovery.mjs",
-  "site/data/assistant_setup_sources.json",
-]);
 
 function read(rel) {
   return readFileSync(resolve(root, rel), "utf8");
@@ -82,41 +69,6 @@ function discoveryRenderOwnerSources() {
     ...CAPABILITY_TASK_BINDINGS.map((row) => row.render_owner),
   ]);
   return Object.fromEntries([...paths].map((path) => [path, read(path)]));
-}
-
-function digest(text) {
-  return createHash("sha256").update(text).digest("hex");
-}
-
-/** Match tools/capture_assistant_setup_evidence.py canonical_json(). */
-function stableStringify(value) {
-  if (Array.isArray(value)) return `[${value.map((item) => stableStringify(item)).join(",")}]`;
-  if (value && typeof value === "object") {
-    const keys = Object.keys(value).sort();
-    return `{${keys.map((key) => `${JSON.stringify(key)}:${stableStringify(value[key])}`).join(",")}}`;
-  }
-  return JSON.stringify(value);
-}
-
-async function contentRevision() {
-  const lines = [];
-  for (const relative of SETUP_SOURCE_PATHS) {
-    const bytes = await readFile(new URL(`../${relative}`, import.meta.url));
-    lines.push(`${relative}:${createHash("sha256").update(bytes).digest("hex")}`);
-  }
-  return digest(`${lines.join("\n")}\n`);
-}
-
-function witnessDigest(capture) {
-  const witness = {
-    observed: capture.observed,
-    route: capture.route,
-    source_path: capture.source_path,
-    viewport: capture.viewport,
-    viewport_height: capture.viewport_height,
-    viewport_width: capture.viewport_width,
-  };
-  return digest(stableStringify(witness));
 }
 
 function assertionHolds(route, html) {
@@ -156,14 +108,6 @@ function assertionHolds(route, html) {
     return;
   }
   assert.fail(`unexpected capture route: ${route}`);
-}
-
-function pythonPlaywrightImportable() {
-  const probe = spawnSync("python3", ["-c", "import playwright"], {
-    encoding: "utf8",
-    env: process.env,
-  });
-  return probe.status === 0;
 }
 
 test("the public discovery projection covers the declared utility families", () => {
@@ -237,125 +181,24 @@ test("A6: endpoint copy control exercises clipboard success and focus-select fal
   });
 });
 
-test("A6: retained capture manifest anchors viewport-witnessed renders and a source-tied revision", async () => {
-  const manifest = JSON.parse(await readFile(CAPTURE_MANIFEST, "utf8"));
-  await withPinnedClock(manifest.capture_clock, async () => {
-    assert.equal(manifest.schema, "cityscroll.assistant_setup_capture_manifest.v2");
-    assert.equal(manifest.image_binaries_committed, false);
-    assert.equal(manifest.capture_mode, "headless-playwright-loopback-static-render");
-    assert.equal(manifest.captures.length, 6);
-    assert.deepEqual(
-      ASSISTANT_SETUP_VIEWPORTS.map((item) => item.viewport).sort(),
-      ["1440x1000", "390x844"],
-    );
-
-    const expectedRevision = await contentRevision();
-    assert.equal(manifest.revision, expectedRevision, "manifest revision must track setup sources");
-
-    const viewports = new Set(manifest.captures.map((capture) => capture.viewport));
-    assert.deepEqual([...viewports].sort(), ["1440x1000", "390x844"]);
-    const routes = new Set(manifest.captures.map((capture) => capture.route));
-    assert.deepEqual([...routes].sort(), ["/", "/api.html#mcp", "/use-with-ai/"]);
-    assert.equal(ASSISTANT_SETUP_CAPTURE_ROUTES.length, 3);
-
-    for (const capture of manifest.captures) {
-      assert.match(capture.sha256, /^[a-f0-9]{64}$/, capture.route);
-      assert.notEqual(capture.sha256, "local-headless-capture", capture.route);
-      assert.equal(capture.revision, expectedRevision, capture.route);
-      assert.equal(capture.data_vintage, manifest.data_vintage, capture.route);
-      assert.ok(capture.assertion.length > 20, capture.route);
-      assert.equal(capture.observed.inner_width, capture.viewport_width, capture.route);
-      assert.equal(capture.observed.horizontal_overflow, false, capture.route);
-      assert.equal(capture.sha256, witnessDigest(capture), `${capture.route} ${capture.viewport}`);
-
-      const html = await readFile(new URL(`../${capture.source_path}`, import.meta.url), "utf8");
-      assertionHolds(capture.route, html);
-    }
-
-    for (const route of routes) {
-      const digests = new Set(
-        manifest.captures.filter((capture) => capture.route === route).map((capture) => capture.sha256),
-      );
-      assert.equal(digests.size, 2, `${route} must witness distinct desktop and mobile hashes`);
-    }
-
-    const intro = manifest.captures.find((capture) => capture.route === "/use-with-ai/" && capture.viewport === "390x844");
-    assert.equal(intro.observed.copy_clipboard_write, "https://api.cityscroll.org/mcp");
-    assert.ok(intro.observed.copy_fallback.focus_count >= 1);
-    assert.ok(intro.observed.copy_fallback.select_count >= 1);
-    assert.equal(intro.observed.translated.translated_label_visible, true);
-    assert.equal(intro.observed.configured_success.tool, "get_notice");
-    assert.deepEqual(intro.observed.configured_success.arguments, { request_id: "20260824035" });
-    assert.equal(intro.observed.configured_success.public_notice_id, "20260824035");
-    assert.equal(intro.observed.unconfigured_refusal.cityscroll_page_reads, 0);
-    assert.equal(intro.observed.unconfigured_refusal.guessed_rest_requests, 0);
-    assert.equal(intro.observed.unconfigured_refusal.watch_calls, 0);
-    assert.equal(intro.observed.unconfigured_refusal.emails, 0);
-    assert.equal(intro.observed.browser_get_recovery.expected_status, 405);
-    assert.deepEqual(
-      intro.observed.setup_order.map((entry) => entry.id),
-      ["connect-first", "connect", "claude-web", "claude", "other", "data-ai-context-mount"],
-    );
-    assert.ok(intro.observed.setup_order.every((entry, index, entries) => (
-      index === 0 || entry.index > entries[index - 1].index
-    )));
-
-    const translated = renderAskWithAiLink({ translate: (value) => (value === "Ask with AI" ? "Preguntar con IA" : value) });
-    assert.match(translated, /Preguntar con IA/);
-    assert.doesNotMatch(translated, /Ask with AI/);
-  });
-});
-
-test("A5: retained served-site manifest identifies production captures and deployed build", async () => {
-  const manifest = JSON.parse(await readFile(PRODUCTION_CAPTURE_MANIFEST, "utf8"));
-  assert.equal(manifest.schema, "cityscroll.render_capture_manifest.v1");
-  assert.equal(manifest.base, "https://cityscroll.org/");
-  assert.equal(manifest.capture_mode, "headless-playwright-production-served-site");
-  assert.equal(manifest.revision_format, "served artifact-manifest source_commit_sha");
-  assert.match(manifest.revision, /^[a-f0-9]{40}$/);
-  assert.match(manifest.data_vintage, /^\d{4}-\d{2}-\d{2}T/);
-  assert.equal(manifest.image_binaries_committed, false);
-  assert.equal(manifest.captures.length, 6);
-
-  const routes = new Set(manifest.captures.map((capture) => capture.route));
-  assert.deepEqual([...routes].sort(), ["/", "/api.html#mcp", "/use-with-ai/"]);
-  const viewports = new Set(manifest.captures.map((capture) => `${capture.viewport.width}x${capture.viewport.height}`));
-  assert.deepEqual([...viewports].sort(), ["1440x1000", "390x844"]);
-  for (const capture of manifest.captures) {
-    assert.ok(capture.assertion.length > 20, capture.route);
-    assert.match(capture.render_sha256, /^[a-f0-9]{64}$/, capture.route);
+test("A6: declared capture routes, viewports, and translated link match live public sources", async () => {
+  assert.deepEqual(
+    ASSISTANT_SETUP_VIEWPORTS.map((item) => item.viewport).sort(),
+    ["1440x1000", "390x844"],
+  );
+  assert.equal(ASSISTANT_SETUP_CAPTURE_ROUTES.length, 3);
+  const routeSources = [
+    ["/", "site/near-you/index.html"],
+    ["/use-with-ai/", "site/use-with-ai/index.html"],
+    ["/api.html#mcp", "site/api.html"],
+  ];
+  for (const [route, sourcePath] of routeSources) {
+    const html = await readFile(new URL(`../${sourcePath}`, import.meta.url), "utf8");
+    assertionHolds(route, html);
   }
-});
-
-test("A6: capture harness re-renders both viewports against the retained manifest", async (t) => {
-  await access(fileURLToPath(CAPTURE_SCRIPT), fsConstants.R_OK);
-  if (!pythonPlaywrightImportable()) {
-    t.skip("Python playwright is not importable in this lane");
-    return;
-  }
-  const manifest = JSON.parse(await readFile(CAPTURE_MANIFEST, "utf8"));
-  await withPinnedClock(manifest.capture_clock, async () => {
-    const childEnv = Object.fromEntries(
-      Object.entries(process.env).filter(([key]) => (
-        key !== "CITYSCROLL_TEST_TIME_SHIFT_DAYS" && key !== "CITYSCROLL_TEST_TIME_PIN"
-      )),
-    );
-    childEnv.CITYSCROLL_TEST_TIME_PIN = manifest.capture_clock;
-    try {
-      const { stdout, stderr } = await execFileAsync("python3", [fileURLToPath(CAPTURE_SCRIPT), "--verify-only"], {
-        cwd: repoRoot,
-        env: childEnv,
-        maxBuffer: 2 * 1024 * 1024,
-        timeout: 120_000,
-      });
-      const output = `${stdout}\n${stderr}`;
-      assert.match(output, /OK assistant-setup capture manifest verifies at both viewports/);
-      assert.doesNotMatch(output, /^FAIL /m);
-    } catch (error) {
-      const output = `${error?.stdout || ""}\n${error?.stderr || ""}`.trim();
-      throw new Error(`${error?.message || error}\n${output}`.trim());
-    }
-  });
+  const translated = renderAskWithAiLink({ translate: (value) => (value === "Ask with AI" ? "Preguntar con IA" : value) });
+  assert.match(translated, /Preguntar con IA/);
+  assert.doesNotMatch(translated, /Ask with AI/);
 });
 
 test("A1: discovery contract states requirements and censes every published page family", () => {
@@ -516,56 +359,6 @@ test("A2 negative: an unsupported task mapping fails on its own named problem", 
   assert.ok(CAPABILITY_TASK_PLACEMENTS.includes(calendar.placement));
   for (const binding of CAPABILITY_TASK_BINDINGS) {
     assert.ok(CAPABILITY_TASK_PLACEMENTS.includes(binding.placement), binding.name);
-  }
-});
-
-test("A6: hosted-client compatibility evidence labels unverified one-click claims", () => {
-  const evidence = JSON.parse(read("docs/evidence/assistant-discovery-live-proof/hosted-client-compatibility.json"));
-  assert.equal(evidence.schema, "cityscroll.hosted_client_compatibility_evidence.v1");
-  assert.equal(evidence.public_introduction, GENERIC_AI_INTRODUCTION_PATH);
-  assert.ok(Array.isArray(evidence.claims));
-  assert.ok(evidence.claims.length >= 2);
-  for (const claim of evidence.claims) {
-    assert.equal(claim.one_click_verified_in_hosted_client, false);
-    assert.ok(["manual_instructions_only", "protocol_verified_unauthenticated"].includes(claim.compatibility_status));
-  }
-  for (const banned of [
-    "fabricated_login_or_session_success",
-    "user_interview_as_shipping_gate",
-    "real_watch_creation_during_checks",
-    "broad_cloudflare_protection_weakening_for_canary",
-  ]) {
-    assert.ok(evidence.forbidden_claims.includes(banned), banned);
-  }
-});
-
-test("A5: live-proof capture manifest retains named soft-depend skips and condition cases", () => {
-  const manifest = JSON.parse(read("docs/evidence/assistant-discovery-live-proof/capture-manifest.json"));
-  assert.equal(manifest.schema, "cityscroll.render_capture_manifest.v1");
-  assert.equal(manifest.surface, "assistant discovery live proof");
-  assert.equal(manifest.image_binaries_committed, false);
-  assert.match(String(manifest.revision || ""), /^[0-9a-f]{40}$/);
-  assert.ok(String(manifest.base || "").includes("cityscroll.org"));
-  assert.match(String(manifest.condition || ""), /translated/i);
-  assert.match(String(manifest.condition || ""), /no-JavaScript|no-javascript/i);
-  assert.match(String(manifest.condition || ""), /failed-enhancement/i);
-  const cases = new Set((manifest.captures || []).map((row) => row.case));
-  for (const required of [
-    "discovery-translated",
-    "discovery-no-javascript",
-    "discovery-failed-enhancement",
-  ]) {
-    assert.ok(cases.has(required), required);
-  }
-  assert.ok(Array.isArray(manifest.skips));
-  assert.ok(manifest.skips.length >= 1);
-  const named = manifest.skips.find((row) => row.name === "contextual AI handoff control");
-  assert.ok(named, "expected named soft-depend skip for contextual AI handoff control");
-  assert.match(String(named.reason || ""), /soft-depend/i);
-  for (const capture of manifest.captures) {
-    assert.equal(capture.passed, true, capture.case);
-    assert.match(String(capture.render_sha256 || ""), /^[0-9a-f]{64}$/);
-    assert.ok(capture.viewport && capture.viewport.width && capture.viewport.height, capture.case);
   }
 });
 

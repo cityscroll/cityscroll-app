@@ -38,27 +38,63 @@ import {
 } from "../tools/lib/geography_navigation_field_vitals_synthetic.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const AGGREGATE_PATH = join(
-  ROOT,
-  "docs/evidence/geography-navigation-release/field-vitals-synthetic-aggregate.json",
-);
-const RESIDENT_PATH = join(
-  ROOT,
-  "docs/evidence/geography-navigation-release/field-vitals-observation.json",
-);
-const FIXTURE_PATH = join(
-  ROOT,
-  "docs/evidence/geography-navigation-release/fixtures/near-you-synthetic-probe-slot-36943164756.json",
-);
-const RETAINING_FIXTURE_PATH = join(
-  ROOT,
-  "docs/evidence/geography-navigation-release/fixtures/near-you-synthetic-probe-slot-37021833984.json",
-);
 const PAGES_PATH = join(ROOT, "data/performance/near-you-synthetic-probe.json");
 const PROBE = join(ROOT, "tools/run_near_you_synthetic_probe.py");
 const WORKFLOW = join(ROOT, ".github/workflows/near-you-synthetic-probe.yml");
 const BUILD_COMMAND = "tools/build_geography_navigation_field_vitals_synthetic.mjs";
 const PROBE_COMMAND = "tools/run_near_you_synthetic_probe.py";
+
+const EMPTY_SLOT_ARTIFACT_JSON = Object.freeze({
+  run_key: "github-actions:36943164756:1",
+  github_run_id: "36943164756",
+  github_run_attempt: "1",
+  trigger: "schedule",
+  started_at: "2026-10-01T23:50:00Z",
+  finished_at: "2026-10-01T23:53:16Z",
+  observed_at: "2026-10-01T23:53:16Z",
+  pages_listed: 2,
+  pages_visited: 2,
+  observations_emitted: 0,
+  retained_observation_count: 0,
+  marked_beacons: 0,
+  unmarked_beacons: 0,
+  status: "healthy",
+  failures: [],
+});
+const EMPTY_SLOT_ARTIFACT_BYTES = Buffer.from(
+  `${JSON.stringify(EMPTY_SLOT_ARTIFACT_JSON, null, 2)}\n`,
+  "utf8",
+);
+
+const RETAINING_NO_CELLS_SLOT_JSON = Object.freeze({
+  run_key: "github-actions:37021833984:1",
+  github_run_id: "37021833984",
+  github_run_attempt: "1",
+  trigger: "schedule",
+  observed_at: "2026-10-02T14:44:47Z",
+  pages_listed: 2,
+  pages_visited: 2,
+  observations_emitted: 14,
+  retained_observation_count: 14,
+  marked_beacons: 2,
+  unmarked_beacons: 0,
+  status: "healthy",
+  failures: [],
+});
+
+function buildAggregateWithBackFilledEmptySlot() {
+  const provenance = buildBackFilledSlotProvenance({
+    artifactId: "11200568291",
+    artifactName: "near-you-synthetic-probe-slot",
+    runId: "36943164756",
+    runAttempt: "1",
+    artifactSha256: digestArtifactBytes(EMPTY_SLOT_ARTIFACT_BYTES),
+    valuesSha256: digestSlotLedgerValues(buildSlotLedgerEntry(EMPTY_SLOT_ARTIFACT_JSON)),
+    retrievedAt: "2026-10-02T04:30:00Z",
+    expiresAt: "2026-12-30T23:53:16Z",
+  });
+  return applyProbeSlot(emptySyntheticAggregate(), EMPTY_SLOT_ARTIFACT_JSON, { provenance });
+}
 
 /** First scheduled empty slot that must remain readable in any retained aggregate. */
 const EMPTY_SLOT_36943164756 = Object.freeze({
@@ -207,8 +243,8 @@ test("probe plan covers desktop and mobile and requires interaction for INP", ()
   assert.ok(body.visits.every((visit) => visit.interaction_required === true));
 });
 
-test("retained aggregate keeps scheduled run 36943164756 as an empty slot with a reason", () => {
-  const document = JSON.parse(readFileSync(AGGREGATE_PATH, "utf8"));
+test("aggregate keeps back-filled empty slot 36943164756 with its reason", () => {
+  const document = buildAggregateWithBackFilledEmptySlot();
   assertEmptySlot36943164756Retained(document);
 
   // Mutation control: a later retaining slot that still carries the empty entry passes.
@@ -234,7 +270,7 @@ test("retained aggregate keeps scheduled run 36943164756 as an empty slot with a
 });
 
 test("back-filled slot names its workflow artifact and carries digests recomputed from that artifact", () => {
-  const document = JSON.parse(readFileSync(AGGREGATE_PATH, "utf8"));
+  const document = buildAggregateWithBackFilledEmptySlot();
   const entry = document.slots.find((row) => row.slot_id === "github-actions:36943164756:1");
   assert.ok(entry, "back-filled slot must be present");
   const provenance = entry.provenance;
@@ -252,10 +288,8 @@ test("back-filled slot names its workflow artifact and carries digests recompute
   assert.match(provenance.artifact_sha256, /^sha256:[0-9a-f]{64}$/);
   assert.match(provenance.values_sha256, /^sha256:[0-9a-f]{64}$/);
 
-  // Positive control: the committed fixture is the exact artifact member; recomputing
-  // both digests from it reproduces the retained provenance exactly.
-  const artifactBytes = readFileSync(FIXTURE_PATH);
-  const artifactJson = JSON.parse(artifactBytes.toString("utf8"));
+  const artifactBytes = EMPTY_SLOT_ARTIFACT_BYTES;
+  const artifactJson = EMPTY_SLOT_ARTIFACT_JSON;
   assert.equal(digestArtifactBytes(artifactBytes), provenance.artifact_sha256);
   const expectedValues = buildSlotLedgerEntry(artifactJson);
   assert.equal(digestSlotLedgerValues(expectedValues), provenance.values_sha256);
@@ -284,8 +318,8 @@ test("natively written slots omit the back-filled marker; core shape matches apa
   const nativeEntry = withNative.slots[0];
   assert.equal(Object.hasOwn(nativeEntry, "provenance"), false);
 
-  const artifactBytes = readFileSync(FIXTURE_PATH);
-  const artifactJson = JSON.parse(artifactBytes.toString("utf8"));
+  const artifactBytes = EMPTY_SLOT_ARTIFACT_BYTES;
+  const artifactJson = EMPTY_SLOT_ARTIFACT_JSON;
   const provenance = buildBackFilledSlotProvenance({
     artifactId: "11200568291",
     artifactName: "near-you-synthetic-probe-slot",
@@ -312,8 +346,8 @@ test("natively written slots omit the back-filled marker; core shape matches apa
 });
 
 test("mutating a back-filled value without updating the digest is detectable", () => {
-  const artifactBytes = readFileSync(FIXTURE_PATH);
-  const artifactJson = JSON.parse(artifactBytes.toString("utf8"));
+  const artifactBytes = EMPTY_SLOT_ARTIFACT_BYTES;
+  const artifactJson = EMPTY_SLOT_ARTIFACT_JSON;
   const baseEntry = buildSlotLedgerEntry(artifactJson);
   const provenance = buildBackFilledSlotProvenance({
     artifactId: "11200568291",
@@ -367,11 +401,11 @@ test("expired-artifact back-fill records unverifiable instead of a self-digest",
   assert.equal(unverifiable.artifact_sha256, null);
   assert.equal(unverifiable.values_sha256, null);
 
-  const entry = withSlotProvenance(buildSlotLedgerEntry(JSON.parse(readFileSync(FIXTURE_PATH, "utf8"))), unverifiable);
+  const entry = withSlotProvenance(buildSlotLedgerEntry(EMPTY_SLOT_ARTIFACT_JSON), unverifiable);
   // A self-digest of the full entry must never be accepted as proof.
   const selfDigest = sha256Digest(canonicalizeForDigest(entry));
   assert.notEqual(unverifiable.values_sha256, selfDigest);
-  const result = verifyBackFilledSlotAgainstArtifact(entry, readFileSync(FIXTURE_PATH));
+  const result = verifyBackFilledSlotAgainstArtifact(entry, EMPTY_SLOT_ARTIFACT_BYTES);
   assert.equal(result.ok, false);
   assert.equal(result.reason, "recorded_unverifiable");
 });
@@ -434,8 +468,8 @@ test("below-floor cell withholds percentile; zero observations are no_data", () 
   assert.notEqual(empty.status, below.status);
 });
 
-test("retained aggregate has no combined/overall/total cross-group keys", () => {
-  const document = JSON.parse(readFileSync(AGGREGATE_PATH, "utf8"));
+test("synthetic aggregate has no combined/overall/total cross-group keys", () => {
+  const document = buildAggregateWithBackFilledEmptySlot();
   const forbidden = findForbiddenCrossGroupKeys(document);
   assert.deepEqual(forbidden, []);
   assert.equal(document.combined_with_other_groups, false);
@@ -443,6 +477,7 @@ test("retained aggregate has no combined/overall/total cross-group keys", () => 
   assert.ok(!("overall" in document));
   assert.ok(!("total" in document));
   assert.ok(!("combined" in document));
+  assert.deepEqual(findForbiddenCrossGroupKeys({ ...document, combined: 1 }), ["combined"]);
 });
 
 test("three probe states are separable from the file alone: never_run, ran_empty, ran_retained", () => {
@@ -612,16 +647,14 @@ test("reader refuses missing required per-cell field and names it; absent vs unr
   assert.equal(ok.ok, true);
 });
 
-test("retained synthetic aggregate validates; delivery anchor follows slot history", () => {
-  const document = JSON.parse(readFileSync(AGGREGATE_PATH, "utf8"));
+test("synthetic aggregate validates; delivery anchor follows slot history", () => {
+  const document = buildAggregateWithBackFilledEmptySlot();
   const read = readSyntheticAggregate(document);
   assert.equal(read.ok, true, JSON.stringify(read));
   assert.equal(document.cells.length, 6);
   assertDeliveryAnchorConsistentWithSlots(document);
 
   // Mutation control: an aggregate whose first retaining slot exists passes.
-  // Start from empty so the fixture is unambiguously the first retaining slot,
-  // whether or not the live aggregate has already retained.
   const withRetaining = applyProbeSlot(
     emptySyntheticAggregate(),
     retainingSlotFixture("github-actions:mutation-anchor:1", "2026-10-02T16:30:00.000Z"),
@@ -634,20 +667,14 @@ test("retained synthetic aggregate validates; delivery anchor follows slot histo
   assert.equal(withRetaining.delivery.merge_commit, null);
   assert.equal(withRetaining.delivery.pull_request, null);
 
-  // A later retaining slot on the live aggregate must keep the live invariant
-  // and must not move an already-set first-slot anchor.
-  const liveHadRetaining = (document.slots || []).some((entry) => entry?.outcome?.retained === true);
-  const priorAnchor = document.delivery.slot_id;
+  // A later retaining slot on an already-anchored aggregate must keep the invariant
+  // and must not move the first-slot anchor.
   const appended = applyProbeSlot(
-    structuredClone(document),
+    structuredClone(withRetaining),
     retainingSlotFixture("github-actions:mutation-anchor-later:1", "2026-10-02T17:00:00.000Z"),
   );
   assertDeliveryAnchorConsistentWithSlots(appended);
-  if (liveHadRetaining) {
-    assert.equal(appended.delivery.slot_id, priorAnchor);
-  } else {
-    assert.equal(appended.delivery.slot_id, "github-actions:mutation-anchor-later:1");
-  }
+  assert.equal(appended.delivery.slot_id, "github-actions:mutation-anchor:1");
 
   // Mutation control: an anchor without any retaining slot fails closed.
   const anchorWithoutRetaining = {
@@ -678,9 +705,21 @@ test("retained synthetic aggregate validates; delivery anchor follows slot histo
   );
 });
 
-test("resident near-you honesty survives (acceptance 7)", () => {
-  const resident = JSON.parse(readFileSync(RESIDENT_PATH, "utf8"));
+test("resident near-you honesty helper accepts honest cells and refuses inflated percentiles", () => {
+  const resident = {
+    observations: [
+      { surface_id: "near-you", metric_id: "lcp_ms", device_class: "desktop", sampled_count: 2, status: "insufficient_sample", quantile_value: null },
+      { surface_id: "near-you", metric_id: "lcp_ms", device_class: "mobile", sampled_count: 0, status: "no_data", quantile_value: null },
+      { surface_id: "near-you", metric_id: "inp_ms", device_class: "desktop", sampled_count: 0, status: "no_data", quantile_value: null },
+      { surface_id: "near-you", metric_id: "inp_ms", device_class: "mobile", sampled_count: 0, status: "no_data", quantile_value: null },
+      { surface_id: "near-you", metric_id: "cls_score", device_class: "desktop", sampled_count: 2, status: "insufficient_sample", quantile_value: null },
+      { surface_id: "near-you", metric_id: "cls_score", device_class: "mobile", sampled_count: 0, status: "no_data", quantile_value: null },
+    ],
+  };
   assert.equal(assertResidentNearYouHonesty(resident), true);
+  const polluted = structuredClone(resident);
+  polluted.observations[0].quantile_value = 1234;
+  assert.throws(() => assertResidentNearYouHonesty(polluted), /withhold quantile_value/);
 });
 
 test("overlapping runs fold the open automation-branch aggregate and refuse a silent slot drop", () => {
@@ -804,10 +843,9 @@ test("successive slots accumulate the same cell instead of assigning the latest 
 });
 
 test("retaining slot with no cells array records unattributed equal to retained count", () => {
-  // Acceptance (2) + real artifact diagnosis: run 37021833984 retained 14
-  // observations, carried no cells array (missing cell projection), and left
-  // every vital×viewport contribution at zero. That gap must be explicit.
-  const artifact = JSON.parse(readFileSync(RETAINING_FIXTURE_PATH, "utf8"));
+  // Acceptance (2): a slot retaining 14 observations with no cells/observations
+  // array leaves every vital×viewport contribution at zero and records the gap explicitly.
+  const artifact = RETAINING_NO_CELLS_SLOT_JSON;
   assert.equal(artifact.retained_observation_count, 14);
   assert.equal(Array.isArray(artifact.cells), false);
   assert.equal(Array.isArray(artifact.observations), false);

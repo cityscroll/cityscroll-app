@@ -22,10 +22,6 @@
       "path": "site/guide_navigation.mjs"
     },
     {
-      "id": "guide-language-coverage",
-      "path": "docs/evidence/guide-language/coverage.json"
-    },
-    {
       "id": "guide-language-browser-checks",
       "path": "tools/capture_guide_languages.py"
     }

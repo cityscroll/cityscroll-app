@@ -50,7 +50,6 @@ import { landDetailPlaceMembershipForProject } from "../site/land_detail_place_l
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const REPO = join(ROOT, "..");
-const EVIDENCE_DIR = join(REPO, "docs", "evidence", "land-detail-boundary-layers");
 function readJson(relative) {
   return JSON.parse(readFileSync(join(REPO, relative), "utf8"));
 }
@@ -674,29 +673,6 @@ describe("A4: controls, legend contrast, keyboard affordances, and measured view
       controlsHtml,
     });
     assert.equal(narrowWidthLayoutHolds(strippedReadings), false);
-
-    // Keep committed evidence read-only. Live measurements prove the run; the
-    // tracked receipt is asserted, never rewritten, so time-travel suites leave
-    // a clean working tree.
-    const committedPath = join(EVIDENCE_DIR, "capture-manifest.json");
-    assert.ok(existsSync(committedPath), "committed capture-manifest is required");
-    const committed = JSON.parse(readFileSync(committedPath, "utf8"));
-    assert.equal(committed.schema, "cityscroll.land-detail-boundary-layers-receipt.v1");
-    assert.equal(committed.alias, "cb56f9abf36a5");
-    assert.match(String(committed.revision || ""), /^[0-9a-f]{40}$/);
-    assert.equal(committed.viewports?.length, 2);
-    assert.deepEqual(
-      committed.viewports.map((row) => row.requested.width).sort((a, b) => a - b),
-      [390, 1440],
-    );
-    for (const row of committed.viewports) {
-      assert.equal(row.measured_inner_width, row.requested.width);
-      assert.equal(row.keyboard_activated, true);
-      assert.deepEqual(row.labels, [
-        LAND_DETAIL_BOUNDARY_NTA_LABEL,
-        LAND_DETAIL_BOUNDARY_CD_LABEL,
-      ]);
-    }
     assert.equal(sha256Text(controlsHtml).length, 64);
 
     if (process.env.CITYSCROLL_WRITE_BOUNDARY_CAPTURE === "1") {

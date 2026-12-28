@@ -7,10 +7,6 @@
       "path": "test/friction_c1_capability.test.mjs"
     },
     {
-      "id": "segmented-meeting-detail-capture-manifest",
-      "path": "docs/evidence/segmented-meeting-detail/capture-manifest.json"
-    },
-    {
       "id": "segmented-meeting-detail-agenda-helpers",
       "path": "site/meeting_agenda_segments.mjs"
     }

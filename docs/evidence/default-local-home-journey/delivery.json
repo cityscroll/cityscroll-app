@@ -1,7 +1,0 @@
-{
-  "schema": "cityscroll.capture_delivery.v1",
-  "public_alias": "c27355579ade0",
-  "landed_commit": "f59d912cebb080458052e156d188beb3ba0fa70c",
-  "surface": "pages",
-  "note": "Production capture requires the landed root selection correction on the served Pages revision."
-}

@@ -17,11 +17,10 @@ import {
   toFiniteKnownLandPoint,
   uniqueKnownBblCentroids,
 } from "../site/land_project_geography.mjs";
+import { buildLandMapabilityCensusFromRepo } from "../tools/build_land_mapability_census.mjs";
 
 const geographySrc = readFileSync(new URL("../site/land_project_geography.mjs", import.meta.url), "utf8");
-const census = JSON.parse(
-  readFileSync(new URL("../docs/evidence/land-map-view-census.json", import.meta.url), "utf8"),
-);
+const census = buildLandMapabilityCensusFromRepo();
 
 const ACCEPTED_METHODS = new Set([
   KNOWN_LAND_POINT_METHODS.PUBLISHER_POINT,

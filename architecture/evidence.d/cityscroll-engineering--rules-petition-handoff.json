@@ -8,10 +8,6 @@
     {
       "id": "rules-petition-handoff",
       "path": "site/rules_petition.mjs"
-    },
-    {
-      "id": "rules-petition-coverage",
-      "path": "docs/evidence/rules-petition-handoff/coverage.json"
     }
   ]
 }

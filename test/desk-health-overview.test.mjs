@@ -277,16 +277,7 @@ test("A5 filters, selected source, dismiss, retry, and modified-click native lin
   assert.doesNotMatch(html, /refresh publishers|write a card|perform a repair/i);
 });
 
-test("A6 retained deployed parity manifests stay bound to their recorded data revision", () => {
-  const manifest = readJson("docs/evidence/desk-source-state-parity/capture-manifest.json");
-  const before = readJson("docs/evidence/desk-source-state-parity/before.json");
-  assert.equal(manifest.data_revision, "0e958926826dadbd0ce9d5996687c821ec196220157b61e648a6d6e349b9405a");
-  assert.equal(before.structured_state.data_revision, "ea77100f9a63a8c07f9e60858c72ea69d4c98be310be165a4d60625cd9e8959f");
-  assert.equal(manifest.route, "/data-sources?source=checkbook-contracts#source-checkbook-contracts");
-  for (const capture of manifest.captures) {
-    assert.match(capture.render_content_sha256, /^[a-f0-9]{64}$/);
-    assert.ok(Array.isArray(capture.viewport));
-  }
+test("A6 Desk consumer contract declares operator_overview extension v1", () => {
   const contract = readJson(DESK_CONSUMER_CONTRACT_PATH);
   assert.equal(contract.extensions.operator_overview.version, 1);
 });

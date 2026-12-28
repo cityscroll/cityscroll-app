@@ -16,14 +16,6 @@
     {
       "id": "home-local-entry-capture-tool",
       "path": "tools/capture_home_local_entry_journey.py"
-    },
-    {
-      "id": "home-local-entry-capture-manifest",
-      "path": "docs/evidence/home-local-entry-journey/capture-manifest.json"
-    },
-    {
-      "id": "home-local-entry-capture-delivery",
-      "path": "docs/evidence/home-local-entry-journey/delivery.json"
     }
   ]
 }

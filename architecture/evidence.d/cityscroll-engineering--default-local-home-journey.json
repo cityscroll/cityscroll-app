@@ -36,10 +36,6 @@
     {
       "id": "default-local-home-capture-tool",
       "path": "tools/capture_default_local_home_journey.py"
-    },
-    {
-      "id": "default-local-home-capture-manifest",
-      "path": "docs/evidence/default-local-home-journey/capture-manifest.json"
     }
   ]
 }

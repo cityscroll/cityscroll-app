@@ -16,18 +16,6 @@
     {
       "id": "place-navigation-release-capture-tool",
       "path": "tools/capture_place_navigation_release.py"
-    },
-    {
-      "id": "place-navigation-release-delivery",
-      "path": "docs/evidence/place-navigation-release/delivery.json"
-    },
-    {
-      "id": "place-navigation-release-capture-manifest",
-      "path": "docs/evidence/place-navigation-release/capture-manifest.json"
-    },
-    {
-      "id": "place-navigation-release-readback",
-      "path": "docs/evidence/place-navigation-release/readback.json"
     }
   ]
 }

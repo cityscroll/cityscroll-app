@@ -14,10 +14,6 @@
       "path": "tools/capture_near_you_subject_property_journey.py"
     },
     {
-      "id": "subject-property-journey-delivery",
-      "path": "docs/evidence/near-you-subject-property-journey/delivery.json"
-    },
-    {
       "id": "deployed-capture-ancestor-helper",
       "path": "tools/deployed_capture_ancestor.py"
     },

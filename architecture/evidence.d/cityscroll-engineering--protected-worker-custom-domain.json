@@ -34,10 +34,6 @@
       "path": "worker/README.md"
     },
     {
-      "id": "serving-claim-to-source-matrix",
-      "path": "docs/evidence/serving-boundary-documentation/claim-to-source-matrix.md"
-    },
-    {
       "id": "release-infrastructure-facts",
       "path": "tools/release_infrastructure_facts.mjs"
     },

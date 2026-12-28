@@ -44,10 +44,6 @@
     {
       "id": "now-inspection-projection-tests",
       "path": "test/now_inspection_projection.test.mjs"
-    },
-    {
-      "id": "now-inspection-projection-acceptance-manifest",
-      "path": "docs/evidence/now-inspection-projection/acceptance-manifest.json"
     }
   ]
 }

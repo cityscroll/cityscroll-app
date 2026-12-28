@@ -30,6 +30,7 @@ import {
   RECEIPT_JSON,
   buildLandProjectMapPointsFromRepo,
 } from "../tools/build_land_project_map_points.mjs";
+import { buildLandMapabilityCensusFromRepo } from "../tools/build_land_mapability_census.mjs";
 import { reconcileDerivedArchitectureEvidence } from "../tools/architecture_evidence_shards.mjs";
 import { landProjectGeometryShardKey } from "../site/land_project_geometry.mjs";
 
@@ -208,7 +209,7 @@ test("committed projection places a single-parcel project exactly and anchors a 
   assert.ok(LAND_PROJECT_MAP_POINT_SPECIMENS.single_bbl, "the snapshot has a single-parcel project");
   assert.ok(LAND_PROJECT_MAP_POINT_SPECIMENS.multi_bbl, "the snapshot has a multi-parcel project");
   const built = buildLandProjectMapPointsFromRepo();
-  const census = requireJson("../docs/evidence/land-map-view-census.json");
+  const census = buildLandMapabilityCensusFromRepo();
   const payload = JSON.parse(readFileSync(new URL(`../${PAYLOAD_JSON}`, import.meta.url), "utf8"));
   const receipt = JSON.parse(readFileSync(new URL(`../${RECEIPT_JSON}`, import.meta.url), "utf8"));
   assert.deepEqual(built.payload, payload);

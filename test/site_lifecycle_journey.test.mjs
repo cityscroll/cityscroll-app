@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
@@ -10,8 +9,6 @@ import {
 } from "../site/site_lifecycle_context.mjs";
 import { withPinnedClock } from "./helpers/test_clock.mjs";
 
-const EVIDENCE_ROOT = new URL("../docs/evidence/site-lifecycle-journey/", import.meta.url);
-const MANIFEST = JSON.parse(readFileSync(new URL("capture-manifest.json", EVIDENCE_ROOT), "utf8"));
 const LAND_SOURCE = readFileSync(new URL("../site/app/land.mjs", import.meta.url), "utf8");
 const LIFECYCLE_SOURCE = readFileSync(new URL("../site/land_site_lifecycle.mjs", import.meta.url), "utf8");
 const TEST_DAY = process.env.CITYSCROLL_TEST_DAY || "2026-09-16";
@@ -52,14 +49,6 @@ const LIFECYCLE = {
   },
 };
 
-function sha256(value) {
-  return createHash("sha256").update(value).digest("hex");
-}
-
-function capture(relativePath) {
-  return readFileSync(new URL(relativePath, EVIDENCE_ROOT), "utf8");
-}
-
 function shell(route, body, { focus = "land-item-card", scrollY = 640 } = {}) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Site history journey</title></head><body data-route="${route.replaceAll("&", "&amp;")}" data-scroll-y="${scrollY}" data-focus="${focus}"><main id="${focus}" tabindex="-1" aria-current="page"><h1>Land record</h1>${body}</main></body></html>`;
 }
@@ -98,42 +87,21 @@ test("A4: focused native journey keeps detail links, evidence, source, Back, foc
   });
 });
 
-test("A5: retained desktop and narrow captures prove keyboard, accessibility and failure evidence", async () => {
+test("A5: rendered journey and load-failure states keep keyboard links and explicit recovery copy", async () => {
   await withPinnedClock(`${TEST_DAY}T12:00:00.000Z`, () => {
-    assert.equal(MANIFEST.image_binaries_committed, false);
-    assert.equal(MANIFEST.capture_policy, "hashes refer only to retained HTML; no image capture was taken");
-    assert.deepEqual(MANIFEST.not_taken, []);
-    const byCase = new Map(MANIFEST.captures.map((entry) => [entry.case, entry]));
-    for (const name of [
-      "land-journey-desktop",
-      "land-journey-narrow",
-      "land-failure-desktop",
-      "land-failure-narrow",
-    ]) assert.ok(byCase.has(name), name);
-    for (const entry of MANIFEST.captures) {
-      assert.ok(entry.viewport.width > 0 && entry.viewport.height > 0, entry.case);
-      assert.ok(entry.assertion.length > 20, entry.case);
-      assert.match(entry.artifact, /^captures\/[a-z-]+\.html$/, entry.case);
-      assert.match(entry.render_sha256, /^[a-f0-9]{64}$/, entry.case);
-      assert.equal(entry.render_sha256, sha256(capture(entry.artifact)), entry.case);
-      assert.equal(entry.accessibility.violations_total, 0, entry.case);
-      assert.equal(entry.accessibility.keyboard_path, "passed", entry.case);
-    }
+    const journey = journeyHtml();
+    assert.match(journey, /href="\/procurements\/procurement%3Acontract%3ACT107120258802303"/);
+    assert.match(journey, /href="https:\/\/www\.pasport\.org\/public-search"/);
+    assert.doesNotMatch(journey, /onclick=|onauxclick=/i);
+    assert.doesNotMatch(journey, /tabindex="[1-9]/);
 
-    const journeyEntries = MANIFEST.captures.filter((entry) => entry.case.includes("journey"));
-    for (const entry of journeyEntries) {
-      const journey = capture(entry.artifact);
-      assert.match(journey, /href="\/procurements\/procurement%3Acontract%3ACT107120258802303"/);
-      assert.match(journey, /href="https:\/\/www\.pasport\.org\/public-search"/);
-      assert.doesNotMatch(journey, /onclick=|onauxclick=/i);
-      assert.doesNotMatch(journey, /tabindex="[1-9]/);
-    }
-    const failureEntries = MANIFEST.captures.filter((entry) => entry.case.includes("failure"));
-    for (const entry of failureEntries) {
-      const failure = capture(entry.artifact);
-      assert.match(failure, /data-site-lifecycle-state="unavailable"/);
-      assert.match(failure, /Reload this page to retry/);
-      assert.doesNotMatch(failure, /no related records|no government activity|none (were )?found/i);
-    }
+    const failure = renderSiteLifecycleContext(siteLifecycleLoadFailure({
+      subjectId: "land:project:2020K0270",
+      reason: "load_failed",
+    }));
+    assert.match(failure, /data-site-lifecycle-state="unavailable"/);
+    assert.match(failure, /Reload this page to retry/);
+    assert.match(failure, /https:\/\/zap\.planning\.nyc\.gov\/projects\/2020K0270/);
+    assert.doesNotMatch(failure, /no related records|no government activity|none (were )?found/i);
   });
 });

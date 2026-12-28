@@ -20,10 +20,6 @@
     {
       "id": "watch-text-query-ui-receipt",
       "path": "test/fixtures/watch_text_query/ui_acceptance.md"
-    },
-    {
-      "id": "watch-text-query-reader-controls-capture",
-      "path": "docs/evidence/watch-text-query-reader-controls/capture-manifest.json"
     }
   ]
 }

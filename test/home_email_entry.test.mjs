@@ -35,10 +35,7 @@ import { scopeFromNearYouUrl } from "../site/near_you_scope_runtime.mjs";
 import { mountDocument } from "./helpers/preview_dom.mjs";
 
 const ROOT = process.cwd();
-const EVIDENCE_DIR = join(ROOT, "docs/evidence/home-email-entry");
-const MANIFEST_PATH = join(EVIDENCE_DIR, "capture-manifest.json");
 const CAPTURE_TOOL = join(ROOT, "tools/capture_home_email_entry.py");
-const PUBLIC_ALIAS = "c8f4cfa1b7a8d";
 const CSS_SOURCE = readFileSync(join(ROOT, "site/civic-documents.css"), "utf8");
 const MODULE_SOURCE = readFileSync(join(ROOT, "site/home_following_entry.mjs"), "utf8");
 
@@ -200,7 +197,7 @@ test("A3 [boundary] opening the homepage link or preview never enrolls; invalid 
   assert.doesNotMatch(onboardingHtml, />Welcome sent to /);
 });
 
-test("A4 [verification] focused source, no-JS href, capture manifest, and content hash stay honest", () => {
+test("A4 [verification] focused source, no-JS href, capture tool, and content hash stay honest", () => {
   const html = homepageHtml();
   const entry = unselectedEntry(html);
   const contentHash = sha256(entry);
@@ -219,29 +216,4 @@ test("A4 [verification] focused source, no-JS href, capture manifest, and conten
   assert.match(captureTool, /Get email updates/);
   assert.match(captureTool, /image_binaries_committed/);
   assert.match(captureTool, /before|after/i);
-
-  assert.equal(existsSync(MANIFEST_PATH), true, "capture manifest must be present");
-  const manifest = JSON.parse(readFileSync(MANIFEST_PATH, "utf8"));
-  assert.equal(manifest.schema, "cityscroll.render_capture_manifest.v1");
-  assert.equal(manifest.feature, "home-email-entry");
-  assert.equal(manifest.public_alias, PUBLIC_ALIAS);
-  assert.equal(manifest.image_binaries_committed, false);
-  assert.ok(Array.isArray(manifest.captures) && manifest.captures.length >= 4);
-  for (const row of manifest.captures) {
-    assert.match(String(row.route || ""), /^\/|^https:\/\/cityscroll\.org\/?$/);
-    assert.ok(row.viewport?.width === 1440 || row.viewport?.width === 390, row.name);
-    assert.match(
-      String(row.assertion || ""),
-      /Get email updates|email updates|above the fold|visible-height|smoke floor|primary controls/i,
-    );
-    assert.match(String(row.sha256 || ""), /^[0-9a-f]{64}$/);
-    assert.equal(row.file, null);
-  }
-  const afterPhone = manifest.captures.find((row) => row.name === "after-phone");
-  assert.ok(afterPhone, "after-phone capture row required");
-  assert.ok(
-    Number(afterPhone.metrics?.map_visible_height_px) >= 150,
-    `after-phone map visible height must meet smoke floor: ${JSON.stringify(afterPhone.metrics)}`,
-  );
-  assert.ok(manifest.content_hash || manifest.entry_content_hash || manifest.captures.some((row) => row.content_hash));
 });

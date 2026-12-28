@@ -1,28 +1,342 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import {
   CLAIMS,
   EXAMPLES,
-  FIXTURE_PATH,
-  PRODUCTION_PATH,
-  PROMOTION_PATH,
   PROMOTION_CLAIM_FAMILIES,
   PROMOTION_EXAMPLE_IDS,
+  PROMOTION_SCHEMA,
   RELEASE_SCHEMA,
   PRODUCTION_SCHEMA,
   assertPromotionReceipt,
   assertReleasePacket,
   assertProductionPacket,
   buildFixturePacket,
+  buildProductionPacket,
+  procurementRoute,
   validatePromotionReceipt,
   validateReleasePacket,
 } from "../tools/capture_procurement_contract_substance.mjs";
 
-const packet = JSON.parse(readFileSync(FIXTURE_PATH, "utf8"));
-const production = JSON.parse(readFileSync(PRODUCTION_PATH, "utf8"));
-const promotion = JSON.parse(readFileSync(PROMOTION_PATH, "utf8"));
+const SYNTHETIC_REVISION = "a".repeat(40);
+const SYNTHETIC_SOURCE_HASH = `sha256:${"b".repeat(64)}`;
+const SYNTHETIC_RENDER_HASH = "c".repeat(64);
+const SYNTHETIC_VINTAGE = "2026-09-20T00:00:00.000Z";
+
+function syntheticPromotionEvidence({
+  route,
+  sourceUrl,
+  documentRole,
+  locator,
+  assertion,
+  identityBasis,
+  evidenceType = "source_document",
+  provenanceClass = "real_source",
+  placeRole = null,
+}) {
+  return {
+    evidence_type: evidenceType,
+    provenance_class: provenanceClass,
+    route,
+    component: route === "real-corpus-harness" ? "real-corpus-harness" : null,
+    served_build_revision: SYNTHETIC_REVISION,
+    data_vintage: SYNTHETIC_VINTAGE,
+    source_url: sourceUrl,
+    source_hash: SYNTHETIC_SOURCE_HASH,
+    source_hash_basis: evidenceType === "source_document"
+      ? "retrieved official document bytes"
+      : "recorded served DOM capture bytes",
+    document_role: documentRole,
+    locator,
+    assertion,
+    identity_basis: identityBasis,
+    viewport: "desktop",
+    place_role: placeRole,
+    render_hash: SYNTHETIC_RENDER_HASH,
+    content_hash: evidenceType === "source_document" ? SYNTHETIC_SOURCE_HASH : null,
+    initialization: evidenceType === "browser_dom" ? "settled" : null,
+  };
+}
+
+function syntheticReadyCell(claimFamily, evidence, assertion = evidence.assertion) {
+  return { claim_family: claimFamily, status: "ready", reason: null, assertion, evidence };
+}
+
+function syntheticNotReadyCell(claimFamily, reason) {
+  return {
+    claim_family: claimFamily,
+    status: "not_ready",
+    reason,
+    assertion: `${claimFamily} remains not ready because ${reason}.`,
+    details: {},
+    evidence: null,
+  };
+}
+
+function buildSyntheticPromotionReceipt() {
+  const vendorPromise = () => syntheticNotReadyCell("vendor_promise", "no_public_executed_agreement_or_sow");
+  const smallContract = (exampleId, label, contractId) => {
+    const route = procurementRoute(contractId);
+    return {
+      example_id: exampleId,
+      label,
+      identity: contractId,
+      canonical_identity_basis: `exact contract id ${contractId}`,
+      route,
+      stories: [`${label} demonstrates below-$100,000 discovery with classified access state.`],
+      cells: [
+        syntheticReadyCell("access", syntheticPromotionEvidence({
+          route,
+          sourceUrl: `https://cityscroll.org${route}`,
+          documentRole: "cityscroll_served_contract_page",
+          locator: "served contract amount and access state",
+          assertion: `${label} served page retains amount and access state`,
+          identityBasis: `exact contract id ${contractId}`,
+          evidenceType: "browser_dom",
+          provenanceClass: "production_browser_dom",
+        })),
+        syntheticNotReadyCell("pricing_role", "account_gated_pricing_source"),
+        syntheticNotReadyCell("obligation_role", "account_gated_executed_source"),
+        syntheticNotReadyCell("performance", "not_located_public_evaluation"),
+        syntheticNotReadyCell("neighborhood", "no_admitted_service_place_evidence"),
+        vendorPromise(),
+      ],
+    };
+  };
+
+  const bhragsRoute = procurementRoute("CT107120258801626");
+  const bhragsEvidence = syntheticPromotionEvidence({
+    route: bhragsRoute,
+    sourceUrl: "https://a856-cityrecord.nyc.gov/RequestDetail/20240829105",
+    documentRole: "award_notice",
+    locator: "notice 20240829105 facility description",
+    assertion: "BHRAGS joins contract and notice to facility address and neighborhood",
+    identityBasis: "exact contract id CT107120258801626 joined to notice 20240829105",
+    placeRole: "facility_site",
+  });
+  const docgoRoute = procurementRoute("CT180620248801671");
+  const docgoEvidence = syntheticPromotionEvidence({
+    route: docgoRoute,
+    sourceUrl: "https://comptroller.nyc.gov/reports/docgo-audit-20248801671",
+    documentRole: "performance_evaluation",
+    locator: "food cost caps section",
+    assertion: "DocGo links canonical contract id to official oversight audit",
+    identityBasis: "exact contract id CT180620248801671 joined to publisher number 20248801671",
+  });
+  const dcasEvidence = syntheticPromotionEvidence({
+    route: "real-corpus-harness",
+    sourceUrl: "https://www.nyc.gov/assets/dcas/downloads/pdf/bid-tab-2000090.pdf",
+    documentRole: "bid_tab",
+    locator: "class awards table",
+    assertion: "DCAS bid tab records offered unit prices with bid-tab role intact",
+    identityBasis: "exact bid number 2000090 (BID2000090)",
+  });
+  const mocsSchedule = syntheticPromotionEvidence({
+    route: "real-corpus-harness",
+    sourceUrl: "https://www.nyc.gov/assets/mocs/downloads/pdf/fcrc-202411.pdf",
+    documentRole: "site_schedule",
+    locator: "page 72 site schedule",
+    assertion: "MOCS FCRC packet is retrievable with proposed role intact",
+    identityBasis: "exact MOCS-FCRC-202411 packet URL",
+  });
+  const mocsPricing = syntheticPromotionEvidence({
+    route: "real-corpus-harness",
+    sourceUrl: "https://www.nyc.gov/assets/mocs/downloads/pdf/fcrc-202411.pdf",
+    documentRole: "template_pricing",
+    locator: "template fee schedule",
+    assertion: "MOCS template pricing remains labeled as template pricing",
+    identityBasis: "exact MOCS-FCRC-202411-CWTP template identity",
+  });
+  const mocsObligation = syntheticPromotionEvidence({
+    route: "real-corpus-harness",
+    sourceUrl: "https://www.nyc.gov/assets/mocs/downloads/pdf/fcrc-202411.pdf",
+    documentRole: "proposed_agreement",
+    locator: "pages 41-43 proposed duties",
+    assertion: "MOCS proposed operational duties remain proposed agreement terms",
+    identityBasis: "exact MOCS-FCRC-202411-GROWNYC proposed identity",
+  });
+
+  const examples = [
+    {
+      example_id: "bhrags-CT107120258801626",
+      label: "BHRAGS",
+      identity: "CT107120258801626",
+      canonical_identity_basis: "exact contract id CT107120258801626 joined to notice 20240829105",
+      route: bhragsRoute,
+      stories: ["BHRAGS proves the joined payment, facility, and neighborhood story."],
+      cells: [
+        syntheticReadyCell("access", bhragsEvidence),
+        syntheticNotReadyCell("pricing_role", "account_gated_pricing_source"),
+        syntheticNotReadyCell("obligation_role", "account_gated_executed_source"),
+        syntheticNotReadyCell("performance", "not_located_public_evaluation"),
+        syntheticReadyCell("neighborhood", bhragsEvidence),
+        vendorPromise(),
+      ],
+    },
+    smallContract("s-p-CT110220271400991", "S&P", "CT110220271400991"),
+    smallContract("aha-CT105720278802113", "AHA", "CT105720278802113"),
+    smallContract("quizizz-CT104020273009333", "Quizizz", "CT104020273009333"),
+    {
+      example_id: "docgo-CT180620248801671",
+      label: "DocGo",
+      identity: "CT180620248801671 / 20248801671",
+      canonical_identity_basis: "exact contract id CT180620248801671 joined to publisher number 20248801671",
+      route: docgoRoute,
+      stories: ["DocGo proves a canonical contract identity joined to official oversight evidence."],
+      cells: [
+        syntheticReadyCell("access", docgoEvidence),
+        syntheticReadyCell("pricing_role", docgoEvidence),
+        syntheticNotReadyCell("obligation_role", "audit_is_not_executed_agreement"),
+        syntheticReadyCell("performance", docgoEvidence),
+        syntheticNotReadyCell("neighborhood", "no_admitted_service_place_evidence"),
+        vendorPromise(),
+      ],
+    },
+    {
+      example_id: "dcas-bid-tab-2000090",
+      label: "DCAS bid tab 2000090",
+      identity: "BID2000090",
+      canonical_identity_basis: "exact public bid number 2000090 in the DCAS bid-tab PDF",
+      route: "real-corpus-harness",
+      stories: ["DCAS proves offered unit prices with the bid-tab role intact."],
+      cells: [
+        syntheticReadyCell("access", dcasEvidence),
+        syntheticReadyCell("pricing_role", dcasEvidence),
+        syntheticNotReadyCell("obligation_role", "bid_is_not_executed_agreement"),
+        syntheticNotReadyCell("performance", "no_admitted_performance_evaluation"),
+        syntheticNotReadyCell("neighborhood", "bid_tab_has_no_service_place"),
+        vendorPromise(),
+      ],
+    },
+    {
+      example_id: "mocs-november-2024-fcrc",
+      label: "MOCS November 2024 FCRC packet",
+      identity: "MOCS-FCRC-202411",
+      canonical_identity_basis: "exact MOCS-FCRC-202411 packet source document",
+      route: "real-corpus-harness",
+      stories: ["MOCS proves proposed duties and template fees with proposed roles intact."],
+      cells: [
+        syntheticReadyCell("access", mocsSchedule),
+        syntheticReadyCell("pricing_role", mocsPricing),
+        syntheticReadyCell("obligation_role", mocsObligation),
+        syntheticNotReadyCell("performance", "no_admitted_performance_evaluation"),
+        syntheticNotReadyCell("neighborhood", "site_schedule_is_not_resolved_neighborhood"),
+        vendorPromise(),
+      ],
+    },
+  ];
+  const readyCount = examples.flatMap((example) => example.cells).filter((cell) => cell.status === "ready").length;
+  return {
+    schema: PROMOTION_SCHEMA,
+    mode: "receipt-matrix",
+    grounded_origin_main: SYNTHETIC_REVISION,
+    capture_manifest: {
+      path: "synthetic/capture-manifest.json",
+      revision: SYNTHETIC_REVISION,
+      assertion: "Synthetic fixture capture manifest for validator coverage.",
+    },
+    assertions: ["A1", "A2", "A3", "A4", "A5", "A6", "A7"].map((id) => ({
+      id,
+      assertion: `Assertion ${id} covered by receipt matrix.`,
+      artifact: `examples[] (${id})`,
+    })),
+    examples,
+    claim_families: [...PROMOTION_CLAIM_FAMILIES],
+    provenance_counts: {
+      real_source_cells: readyCount,
+      synthetic_fixture_cells: 0,
+      mutation_cells: 0,
+    },
+    synthetic_fixture_policy: {
+      synthetic_fixture_cells: 0,
+      mutation_cells: 0,
+      rule: "Synthetic fixtures and mutations cannot satisfy a ready cell.",
+    },
+    boundary: {
+      claim_family: "vendor_promise",
+      status: "not_ready",
+      required_evidence: "a publicly accessible or redistribution-authorized executed agreement or SOW with a served exact passage",
+      rejected_standins: ["fixture", "draft", "bid", "audit quotation", "authenticated screen", "nonofficial repost", "narrative"],
+      assertion: "The vendor-promise family remains red until an admitted executed document is served.",
+    },
+    completion: {
+      status: "complete",
+      publisher_event_required: false,
+      missing_claims_remain_red: true,
+      assertion: "The matrix completes without waiting for a future publication.",
+    },
+    engineering_status: { state: "complete", assertion: "Builder and validator cover all seven examples." },
+    deployment_status: {
+      state: "observed",
+      served_build_revision: SYNTHETIC_REVISION,
+      data_vintage: SYNTHETIC_VINTAGE,
+      assertion: "Production observations remain separate from implementation completion.",
+    },
+    editorial_readiness: {
+      state: "bounded",
+      ready_claim_families: ["access", "pricing_role", "obligation_role", "performance", "neighborhood"],
+      blocked_claim_families: ["vendor_promise"],
+      assertion: "Only role-correct statements are safe to send.",
+    },
+    editor_packet: {
+      safe_to_send_now: [
+        { id: "bhrags-joined-story", claim_family: "access", statement: "BHRAGS joined story." },
+        { id: "small-contract-discovery", claim_family: "access", statement: "Small contract discovery." },
+        { id: "docgo-oversight-join", claim_family: "performance", statement: "DocGo oversight join." },
+        { id: "dcas-offered-pricing", claim_family: "pricing_role", statement: "DCAS offered pricing." },
+        { id: "mocs-proposed-roles", claim_family: "obligation_role", statement: "MOCS proposed roles." },
+      ],
+      blocked_by_contract_document_disclosure: [
+        { id: "vendor-promise", claim_family: "vendor_promise", statement: "Vendor promise remains blocked." },
+      ],
+    },
+  };
+}
+
+async function buildSyntheticProductionPacket() {
+  const bhragsFacts = {
+    contract_id: "CT107120258801626",
+    vendor: "BHRAGS HOME CARE CORP",
+    authorized_total: 10869881,
+    paid_total: 7385672.19,
+    payment_count: 31,
+    notice_id: "20240829105",
+    address: "3218 Emmons Avenue, Brooklyn",
+    units: 60,
+    place_role: "facility_site",
+    neighborhood: "Sheepshead Bay-Manhattan Beach-Gerritsen Beach",
+  };
+  return buildProductionPacket({
+    site: "https://cityscroll.org",
+    now: SYNTHETIC_VINTAGE,
+    groundedOriginMain: SYNTHETIC_REVISION,
+    fetchImpl: async (url) => {
+      const payload = String(url).endsWith("/artifact-manifest.json")
+        ? {
+          source_commit_sha: SYNTHETIC_REVISION,
+          artifact_hash: SYNTHETIC_RENDER_HASH,
+          generated_at: SYNTHETIC_VINTAGE,
+        }
+        : { generated_at: SYNTHETIC_VINTAGE };
+      return { ok: true, status: 200, text: async () => JSON.stringify(payload) };
+    },
+    observations: {
+      observations: ["desktop", "mobile"].map((viewport) => ({
+        viewport,
+        http_status: 200,
+        rendered: true,
+        initialization: "settled",
+        render_hash: SYNTHETIC_RENDER_HASH,
+        facts: bhragsFacts,
+      })),
+    },
+  });
+}
+
+const packet = await buildFixturePacket({ revision: SYNTHETIC_REVISION });
+const production = await buildSyntheticProductionPacket();
+const promotion = buildSyntheticPromotionReceipt();
 
 function clone(value) {
   return structuredClone(value);

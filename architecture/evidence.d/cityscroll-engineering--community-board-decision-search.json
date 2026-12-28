@@ -20,10 +20,6 @@
     {
       "id": "community-board-decision-search-capture",
       "path": "tools/capture_community_board_decision_search.py"
-    },
-    {
-      "id": "community-board-decision-search-evidence",
-      "path": "docs/evidence/community-board-decision-search/capture-manifest.json"
     }
   ]
 }
