@@ -163,6 +163,10 @@ OPTIONAL_REFRESH_UNITS = (
     frozenset({"open-notice-document-listings"}),
     frozenset({"contracts-performance-evidence"}),
 )
+# Datasets this step no longer refreshes, whose last verified generation each
+# slot still carries forward: the fenced procurement publisher reads the
+# documents from the active slot beside the listings, and the worktree has no copy.
+OPTIONAL_REFRESH_RETAINED = ("open-procurement-documents",)
 # Each command's log, and the files of what finished. It sits beside the slots,
 # so neither a killed run nor the next run's rebuilt slot loses it.
 OPTIONAL_REFRESH_PROGRESS = "refresh-progress"
@@ -1832,6 +1836,10 @@ def r2_gap_refresh(context: AssetExecutionContext) -> MaterializeResult:
             raise ValueError("data-store publisher is not configured")
         workspace = resolve_staging_workspace()
         catalog = read_json_if_exists(workspace / R2_CATALOG) or {}
+        retained = [
+            path for row in catalog.get("datasets", []) if row.get("dataset_id") in OPTIONAL_REFRESH_RETAINED
+            for path in row.get("paths", [])
+        ]
         release_ids = set(OPTIONAL_REFRESH_DATASETS.values())
         catalog["datasets"] = _optional_refresh_contracts(workspace)
         missing = release_ids - {row["dataset_id"] for row in catalog["datasets"]}
@@ -1857,12 +1865,12 @@ def r2_gap_refresh(context: AssetExecutionContext) -> MaterializeResult:
         candidate.mkdir(parents=True, exist_ok=True)
         run("prepare workspace", [
             "rsync", "-a", "--delete", "--delete-excluded", "--exclude=/.git",
-            *[f"--exclude=/{path}" for path in paths],
+            *[f"--exclude=/{path}" for path in paths + retained],
             f"{workspace}/", f"{candidate}/",
         ], 10 * 60, workspace, env)
         if prior in (Path("a"), Path("b")):
             verified = scratch / prior
-            prior_paths = [path for path in paths if (verified / path).exists()]
+            prior_paths = [path for path in paths + retained if (verified / path).exists()]
             if prior_paths:
                 run("copy verified inputs", ["rsync", "-aR", *prior_paths, f"{candidate}/"], 5 * 60, verified, env)
 
