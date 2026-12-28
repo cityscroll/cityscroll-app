@@ -302,7 +302,7 @@ export function examPrimaryActionsHtml({ examNumber, applicationURL, noticeURL, 
     attributes: { "data-exam-action": "source" },
     escape,
   });
-  return `<nav class="exam-primary-actions" aria-label="Exam actions" data-export-class="exam_actions">${apply}${email}${notice}</nav>`;
+  return `<nav class="exam-primary-actions exam-actions" aria-label="Exam actions" data-export-class="exam_actions">${apply}${email}${notice}</nav>`;
 }
 
 function listTimingSection(exam) {

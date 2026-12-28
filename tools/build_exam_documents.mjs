@@ -149,6 +149,10 @@ export function refreshRetainedExamReaderChrome(html, { today } = {}) {
       return examPrimaryActionsHtml({ examNumber: id, applicationURL: hrefs[0], noticeURL: hrefs[1] });
     },
   );
+  updated = updated.replace(
+    /<nav class="exam-primary-actions"(?! exam-actions)/g,
+    '<nav class="exam-primary-actions exam-actions"',
+  );
   if (today && !updated.includes('data-exam-lead="1"')) {
     const payload = updated.match(/<script id="exam-payload" type="application\/json">([\s\S]*?)<\/script>/);
     if (payload) {
@@ -162,7 +166,10 @@ export function refreshRetainedExamReaderChrome(html, { today } = {}) {
         });
         if (lead) {
           updated = updated.replace(/<span>Application window: [^<]*<\/span>/, "");
-          updated = updated.replace(/<nav class="exam-primary-actions"/, `${lead}\n  <nav class="exam-primary-actions"`);
+          updated = updated.replace(
+            /<nav class="exam-primary-actions(?: exam-actions)?"/,
+            (nav) => `${lead}\n  ${nav}`,
+          );
         }
       }
     }

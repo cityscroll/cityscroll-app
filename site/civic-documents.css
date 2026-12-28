@@ -809,6 +809,8 @@ select {
   align-items: center;
   gap: var(--space-3) var(--space-5);
   padding-block: var(--space-5);
+  /* The shared .exam-actions rule draws a section rule. Apply stays open. */
+  border-block-end: 0;
 }
 
 .exam-document a.exam-primary-action {
