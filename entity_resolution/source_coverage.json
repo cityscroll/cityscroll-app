@@ -168,7 +168,7 @@
     {
       "id": "checkbook-spending",
       "source_system": "checkbook_spending",
-      "importer": "warehouse/scripts/checkbook_spending.mjs",
+      "importer": "warehouse/lib/checkbook_spending.mjs",
       "identity_entities": [
         "payment",
         "payee",

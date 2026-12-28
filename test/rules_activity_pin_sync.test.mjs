@@ -25,14 +25,7 @@ test("a rules restatement is withheld when the pinned district activity citywide
   assert.equal(rulesRestatementDivergesFromActivity(rules, null), false);
 });
 
-test("the warehouse data pull request publishes district activity with the rules snapshot before the read-model rebuild", () => {
-  const script = readFileSync(join(ROOT, "ops/dagster/warehouse-data-pr.sh"), "utf8");
-  const rulesAt = script.indexOf('refresh "$rules" "$rules_receipt"');
-  const buildAt = script.indexOf("tools/build_district_activity.mjs");
-  const pinAt = script.indexOf("--only district-activity");
-  const rebuildAt = script.indexOf("rebuild-committed-read-models.mjs");
-  assert.ok(rulesAt > 0 && buildAt > rulesAt && pinAt > buildAt && rebuildAt > pinAt);
-  assert.match(script, /selection="[^"]*\$rules/);
+test("the hosted workflow wires district activity rules pin synchronization", () => {
   assert.equal(DISTRICT_ACTIVITY_PIN_DATASET.dataset_id, "district-activity");
   assert.equal(DISTRICT_ACTIVITY_PIN_DATASET.artifact_id, "district-activity");
   assert.equal(DISTRICT_ACTIVITY_PIN_DATASET.vintage_field, "built_at");

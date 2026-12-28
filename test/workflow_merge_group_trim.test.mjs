@@ -47,7 +47,6 @@ const GUARDRAIL_KEEP_JOBS = [
   "procurement-read-model",
   "unit-family",
   "merge-group-preflight",
-  "scheduler-tests",
   "unit",
   "browser-pr-site",
   "required-functional-shard",

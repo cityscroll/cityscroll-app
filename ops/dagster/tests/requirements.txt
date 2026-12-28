@@ -1,3 +1,0 @@
-# Runtime for the scheduler test suite in CI. Keep it equal to the dagster
-# version the scheduler host runs; pyproject.toml only sets a lower bound.
-dagster==1.13.33

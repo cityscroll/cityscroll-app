@@ -158,7 +158,7 @@ test("owners stay put until an explicit transfer, and rollback restores them at 
   assert.equal(old.ok, false);
 });
 
-test("the four entry points call the gate before acquisition and before publication", () => {
+test("the hosted and legacy entry points call the gate before acquisition and before publication", () => {
   const workflow = readFileSync(path.join(REPO, ".github/workflows/first-class-refresh.yml"), "utf8");
   assert.match(workflow, /--entry "\$entry"\s*\\\n\s+--phase acquire/);
   assert.match(workflow, /--phase publish\s*\\\n\s+--ticket-file \.artifacts\/refresh-owner-epoch-ticket\.json/);
@@ -169,26 +169,19 @@ test("the four entry points call the gate before acquisition and before publicat
   const fetchAt = legacy.indexOf("node tools/priority_source_warehouse_acquire.mjs --bounded");
   assert.ok(acquireAt > 0 && acquireAt < fetchAt);
   assert.ok(legacy.indexOf("node tools/refresh_owner_epoch.mjs --entry legacy-hook --phase publish", fetchAt) > fetchAt);
-  const daily = readFileSync(path.join(REPO, "ops/dagster/warehouse-data-pr.sh"), "utf8");
-  assert.match(daily, /--entry warehouse-job --phase acquire/);
-  assert.match(daily, /--entry warehouse-job --phase publish/);
-  const assets = readFileSync(path.join(REPO, "ops/dagster/cityscroll_dagster/assets.py"), "utf8");
-  assert.match(assets, /_require_owner_epoch\(workspace, env, "acquire"\)/);
-  assert.match(assets, /_require_owner_epoch\(workspace, env, "publish"\)/);
-  for (const entry of ENTRY_POINTS) assert.match(`${workflow}\n${legacy}\n${daily}\n${assets}`, new RegExp(entry));
+  for (const entry of ENTRY_POINTS.filter((id) => id !== "warehouse-job")) {
+    assert.match(`${workflow}\n${legacy}`, new RegExp(entry));
+  }
 });
 
-test("the shipped schedules match the hosted cron, the legacy hook and the warehouse jobs", () => {
+test("the shipped schedules match the hosted cron and the legacy hook", () => {
   const workflow = readFileSync(path.join(REPO, ".github/workflows/first-class-refresh.yml"), "utf8");
   const plist = readFileSync(path.join(REPO, "ops/first-class-refresh/com.cityscroll.first-class-refresh.plist"), "utf8");
-  const definitions = readFileSync(path.join(REPO, "ops/dagster/cityscroll_dagster/definitions.py"), "utf8");
   const cron = (id) => shipped.schedules.find((row) => row.id === id);
   const quoted = (value) => new RegExp(String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
   assert.match(workflow, quoted(`cron: "${cron("hosted-all-tier").cron}"`));
   assert.match(plist, new RegExp(`<key>Hour</key>\\s*<integer>${cron("legacy-hook").hour}</integer>`));
   assert.match(plist, new RegExp(`<key>Minute</key>\\s*<integer>${cron("legacy-hook").minute}</integer>`));
-  assert.match(definitions, quoted(`cron_schedule="${cron("dagster/procurement_6h_schedule").cron}"`));
-  assert.match(definitions, quoted(`cron_schedule="${cron("dagster/full_civic_12h_schedule").cron}"`));
 });
 
 test("the command refuses an outage and writes a ticket only when acquisition is admitted", () => {

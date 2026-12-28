@@ -200,26 +200,13 @@ test("the delivery tree adopts the producer's rows only when the producer's pin 
   } finally { producer.done(); delivery.done(); }
 });
 
-test("both producer rails gate promotion on the pin set, and both delivery paths carry the pin", () => {
-  const assets = readFileSync(path.join(REPO, "ops/dagster/cityscroll_dagster/assets.py"), "utf8");
-  const cohort = assets.slice(assets.indexOf("def cohort_procurement"), assets.indexOf("def cohort_contracts_awards"));
-  assert.match(assets, /PROCUREMENT_INPUT_PIN_TOOL = "tools\/refresh_procurement_input_pins\.mjs"/);
-  const order = ['"--stage-group"', 'PROCUREMENT_INPUT_PIN_TOOL, "--propose"', 'PROCUREMENT_INPUT_PIN_TOOL, "--check"', '"--promote-group"']
-    .map((needle) => cohort.indexOf(needle));
-  assert.ok(order.every((at) => at > 0) && order.every((at, index) => index === 0 || order[index - 1] < at), "stage, advance, check, promote");
-
+test("the warehouse runner gates promotion on the pin set and carries the pin", () => {
   const runner = readFileSync(path.join(REPO, "ops/first-class-refresh/run-warehouse-refresh.sh"), "utf8");
   const gate = runner.indexOf("refresh_procurement_input_pins.mjs --check");
   assert.ok(runner.indexOf("--stage-group procurement") < runner.indexOf("refresh_procurement_input_pins.mjs --propose"));
   assert.ok(runner.indexOf("refresh_procurement_input_pins.mjs --propose") < gate && gate < runner.indexOf("--promote-group procurement"));
   assert.match(runner.slice(gate, runner.indexOf("--promote-group procurement")), /&& node tools\/publish_data_release\.mjs/, "a failed check short-circuits the promotion");
   assert.match(runner, /commit_paths\+=\("\$procurement_input_pin"\)/);
-
-  const tail = readFileSync(path.join(REPO, "ops/dagster/warehouse-data-pr.sh"), "utf8");
-  const adopt = tail.indexOf("refresh_procurement_input_pins.mjs\" --adopt");
-  assert.ok(adopt > 0 && adopt < tail.indexOf("tools/hydrate_contracts_awards_release.mjs --disposable-tree"));
-  assert.ok(adopt < tail.indexOf("rebuild-committed-read-models.mjs"), "the pin advances before the read models are rebuilt");
-  assert.match(tail, /git add -u -- "\$procurement_input_pin"/);
 });
 
 // A real promoted group manifest, extracted verbatim from production group

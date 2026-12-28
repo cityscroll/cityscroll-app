@@ -333,13 +333,6 @@ describe("payment population fixture acquisition", () => {
       assert.notEqual(publicResult.status, 0);
       assert.match(publicResult.stderr, /public .* requires live-publisher .* provenance/i);
       assert.equal(readFileSync(publicProjection, "utf8"), lastGoodPublicProjection);
-      const cache = join(stage, "cache");
-      const cacheResult = spawnSync(process.execPath, [
-        "warehouse/scripts/publish_payment_input.mjs", cache, output, receipt,
-      ], { cwd: ROOT, encoding: "utf8" });
-      assert.notEqual(cacheResult.status, 0);
-      assert.match(cacheResult.stderr, /shared .* cache requires live-publisher .* provenance/i);
-      assert.equal(existsSync(join(cache, "checkbook-payment-population", "current.json")), false);
       const projection = join(stage, "projection.json");
       const project = () => spawnSync(process.execPath, [
         "tools/build_analytical_payments.mjs", "--input", output,

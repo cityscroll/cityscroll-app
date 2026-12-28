@@ -50,16 +50,6 @@ function withDuckdbStub(check) {
   });
 }
 
-test("the installed-code sync module exposes its --sync-checkout CLI entry point", () => {
-  const result = spawnSync("python3", ["-m", "cityscroll_dagster.installed_sync", "--help"], {
-    encoding: "utf8",
-    env: { ...process.env, PYTHONPATH: join(ROOT, "ops/dagster"), PYTHONDONTWRITEBYTECODE: "1" },
-  });
-  assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /--sync-checkout/);
-  assert.match(result.stdout, /--workspace/);
-});
-
 test("the warehouse query seam reads rows from the script it starts", () => {
   withDuckdbStub((dir, env) => {
     const program = `

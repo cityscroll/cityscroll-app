@@ -14,10 +14,6 @@
       "path": "warehouse/scripts/checkbook_payment_population.mjs"
     },
     {
-      "id": "existing-input-import",
-      "path": "warehouse/scripts/publish_payment_input.mjs"
-    },
-    {
       "id": "population-materializer",
       "path": "tools/build_analytical_payments.mjs"
     },

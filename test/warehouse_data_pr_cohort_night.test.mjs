@@ -22,7 +22,6 @@ const rebuild = read("first-class-rebuild-receipt.json");
 const sourceContracts = JSON.parse(readFileSync(join(ROOT, "site/data/source_contracts.json"), "utf8"));
 const steps = JSON.parse(readFileSync(join(ROOT, "ops/first-class-refresh/committed-read-models.json"), "utf8"))
   .rebuild_sequence;
-const tail = readFileSync(join(ROOT, "ops/dagster/warehouse-data-pr.sh"), "utf8");
 
 test("the replayed receipts are the frozen inputs", () => {
   for (const input of replay.inputs) {
@@ -93,29 +92,4 @@ test("the failure record handles a rebuild that failed a step and verified nothi
     "Rebuild steps skipped (1), all behind the failed steps",
   ]);
   assert.equal(headline, "1 step(s) failed; 1 step(s) skipped behind the failed steps");
-});
-
-test("the delivery tail restores pinned inputs before Checkbook runs", () => {
-  const agency = tail.indexOf('refresh "$agency" "$agency_receipt"');
-  const hydrate = tail.lastIndexOf("tools/hydrate_r2_inputs.mjs --disposable-tree", agency);
-  const catalogs = tail.indexOf('refresh "$codes,$pin" "$catalogs_receipt"');
-  assert.ok(catalogs > 0 && hydrate > catalogs && hydrate < agency,
-    "the agency history refresh runs only after this night's pinned inputs are restored");
-});
-
-test("the delivery tail keeps the prior pins when the rebuild cannot carry the cohort", () => {
-  const decide = tail.indexOf("tools/first_class_refresh.mjs --cohort-blockers");
-  const rebuildCall = tail.indexOf('"$node" ops/first-class-refresh/rebuild-committed-read-models.mjs');
-  assert.ok(decide > 0 && decide < rebuildCall, "the cohort decision is made before the rebuild");
-  const block = tail.slice(decide, rebuildCall);
-  for (const pin of ["$procurement_input_pin", "$notice_subject_pin", "$pinned_replay_input_pin"]) {
-    assert.ok(block.includes(pin), `${pin} goes back to the committed pin`);
-  }
-  assert.match(block, /hydrate_contracts_awards_release\.mjs --disposable-tree/);
-  assert.match(tail, /cohort_adopted=1/);
-});
-
-test("the delivery tail's failure line carries the rebuild summary", () => {
-  assert.match(tail, /tools\/lib\/rebuild_failure_summary\.mjs "\$\{summary_args\[@\]\}"/);
-  assert.match(tail, /did not verify; refusing to publish this refresh\$\{headline:\+ \(\$headline\)\}\./);
 });

@@ -277,12 +277,4 @@ test("the bucket row has a named owner, and the delivery tail stages the pin tha
     .datasets.find((entry) => entry.dataset_id === DATASET);
   assert.equal(committed.files.length, NOTICE_SUBJECT_BUCKET_COUNT);
   assert.ok(committed.files.every((file) => file.path.startsWith(`${DERIVED_COHORT_DATASET.path}/`)));
-
-  const tail = readFileSync(path.join(REPO, "ops/dagster/warehouse-data-pr.sh"), "utf8");
-  assert.match(tail, new RegExp(`notice_subject_pin=${LOOKUP_TAIL_PIN.replaceAll(".", "\\.")}`));
-  const adopt = tail.indexOf('refresh_procurement_input_pins.mjs" --adopt');
-  const staged = tail.indexOf('git add -u -- "$notice_subject_pin"');
-  assert.ok(adopt > 0 && adopt < staged, "the row is staged after the adoption that writes it");
-  assert.ok(staged < tail.indexOf("rebuild-committed-read-models.mjs"), "and before the read models are rebuilt");
-  assert.match(tail, /git checkout --quiet -- "\$notice_subject_pin"/);
 });

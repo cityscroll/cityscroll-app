@@ -132,36 +132,6 @@ test("a derived lookup refused for drifted pinned inputs says so in the receipt"
   });
 });
 
-test("the warehouse data pull request repeats each recorded publisher failure", () => {
-  withTempDirSync("retained-pin-stderr-shell", (work) => {
-    const script = readFileSync(join(ROOT, "ops/dagster/warehouse-data-pr.sh"), "utf8");
-    const fn = script.match(/^retained_pin_failures\(\) \{\n[\s\S]*?^\}\n/m);
-    assert.ok(fn, "retained_pin_failures is defined");
-    // Both retained pin steps report through it before their refusal.
-    assert.match(script, /retained_pin_failures "\$district_activity_receipt"\n/);
-    assert.match(script, /retained_pin_failures "\$retained_receipt"\n/);
-    const receipt = join(work, "receipt.json");
-    writeFileSync(receipt, JSON.stringify({
-      status: "gap",
-      gaps: [{ dataset_id: "district-activity", reason: "upload_failure" }],
-      publication_failures: [{ dataset_id: "district-activity", exit_status: 1, stderr_tail: PUBLISHER_STDERR }],
-    }));
-    const run = (target) => spawnSync("bash", ["-c", `set -euo pipefail\nnode=${JSON.stringify(process.execPath)}\n${fn[0]}retained_pin_failures ${JSON.stringify(target)}\necho after`], {
-      cwd: ROOT,
-      encoding: "utf8",
-    });
-    const reported = run(receipt);
-    assert.equal(reported.status, 0, reported.stderr);
-    assert.equal(reported.stdout, "after\n");
-    assert.equal(reported.stderr, `Retained pin publication failed: district-activity: ${REFUSAL}\n`);
-    // A missing receipt is reported, never fatal under set -e.
-    const missing = run(join(work, "absent.json"));
-    assert.equal(missing.status, 0, missing.stderr);
-    assert.equal(missing.stdout, "after\n");
-    assert.match(missing.stderr, /no readable retained pin receipt/);
-  });
-});
-
 // A pinned release id is minted by the publisher from the release manifest
 // digest. An id whose suffix is the file's own digest was written by hand and
 // names no stored release, so the gated pin check and every upload that
