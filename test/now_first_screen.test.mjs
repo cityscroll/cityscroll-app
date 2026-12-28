@@ -195,7 +195,25 @@ test("on a phone the first record is on the first screen and the page is a third
   const root = dirname(fileURLToPath(new URL("../site/index.html", import.meta.url)));
   const shell = readFileSync(join(root, "index.html"), "utf8");
   const page = buildNowDocument(shell, frozenSources(), { today: TODAY, strings: STRINGS });
-  const probe = `<script>window.addEventListener("load",()=>{const card=document.querySelector("[data-now-item], [data-now-group]");const top=card?Math.round(card.getBoundingClientRect().top+window.scrollY):null;document.documentElement.setAttribute("data-measure",JSON.stringify({height:document.documentElement.scrollHeight,top}));});</script>`;
+  const probe = `<script>window.addEventListener("load",()=>{
+    const card=document.querySelector("[data-now-item], [data-now-group]");
+    const top=card?Math.round(card.getBoundingClientRect().top+window.scrollY):null;
+    const selector=["a[href]","button:not([disabled])","summary","[tabindex]:not([tabindex='-1'])"].join(",");
+    const rendered=el=>{const style=getComputedStyle(el);const rect=el.getBoundingClientRect();const closed=el.closest("details:not([open])");if(closed&&!closed.querySelector("summary")?.contains(el))return false;return style.display!=="none"&&style.visibility!=="hidden"&&rect.width>0&&rect.height>0;};
+    const hidden=[];
+    for(const el of [...document.querySelectorAll(selector)].filter(rendered)){
+      el.focus({preventScroll:false});
+      let exposed=false;
+      for(const rect of el.getClientRects()){
+        const left=Math.max(0,rect.left),right=Math.min(innerWidth,rect.right),t=Math.max(0,rect.top),bottom=Math.min(innerHeight,rect.bottom);
+        if(right<=left||bottom<=t)continue;
+        const xs=[left+1,(left+right)/2,right-1],ys=[t+1,(t+bottom)/2,bottom-1];
+        if(xs.some(x=>ys.some(y=>{const hit=document.elementFromPoint(x,y);return hit===el||(hit&&el.contains(hit));}))){exposed=true;break;}
+      }
+      if(!exposed)hidden.push((el.innerText||el.getAttribute("aria-label")||el.className||el.tagName).trim().slice(0,60));
+    }
+    document.documentElement.setAttribute("data-measure",JSON.stringify({height:document.documentElement.scrollHeight,top,hidden}));
+  });</script>`;
   const file = join(root, "_now_measure.html");
   writeFileSync(file, page.replace("</body>", `${probe}</body>`));
   const server = await serveSite(root);
@@ -210,6 +228,7 @@ test("on a phone the first record is on the first screen and the page is a third
     const measured = JSON.parse(raw);
     assert.ok(measured.top <= 400, `first record at ${measured.top}px`);
     assert.ok(measured.height <= HEIGHT_LIMIT, `page height ${measured.height}px, limit ${HEIGHT_LIMIT}px, before ${BEFORE_HEIGHT}px`);
+    assert.deepEqual(measured.hidden, [], "every rendered focus target stays exposed");
   } finally {
     server.close();
     rmSync(file, { force: true });
