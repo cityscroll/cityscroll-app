@@ -1,43 +1,14 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { DatabaseSync } from "node:sqlite";
-
 import { handleSearch, workerFederatedSearch } from "../worker/src/search.mjs";
-import { loadManifest, modelEntry } from "../tools/d1_manifest.mjs";
-import { statementsForModel } from "../tools/build_worker_d1_read_models.mjs";
-import { readSourceDocument } from "../tools/build_worker_d1_read_models.mjs";
+import { committedKeywordSearchDb } from "./helpers/keyword_search_d1.mjs";
 
 const PROCUREMENT_ID = "procurement:contract:CT107120258801626";
 const IDENTIFIERS = ["CT107120258801626", "07124E0044001"];
 
-function d1FromSqlite(sqlite) {
-  return {
-    prepare(sql) {
-      const bind = (...params) => ({
-        async all() { return { results: sqlite.prepare(sql).all(...params) }; },
-        async first() { return sqlite.prepare(sql).get(...params) ?? null; },
-      });
-      return { bind, ...bind() };
-    },
-  };
-}
-
-function committedReadModelDb() {
-  const sqlite = new DatabaseSync(":memory:");
-  sqlite.exec(readFileSync(new URL("../worker/migrations/0001_notices.sql", import.meta.url), "utf8"));
-  sqlite.exec(readFileSync(new URL("../worker/migrations/0016_notice_fts.sql", import.meta.url), "utf8"));
-  sqlite.exec(readFileSync(new URL("../worker/migrations/0025_search_and_ocp_read_models.sql", import.meta.url), "utf8"));
-  const manifest = loadManifest();
-  const entry = modelEntry(manifest, "keyword_search");
-  const source = readSourceDocument(entry);
-  sqlite.exec(statementsForModel(entry, source, { mode: "rebuild", allowRebuild: "d1-explicit-rebuild-v1" }).sql);
-  return d1FromSqlite(sqlite);
-}
-
 async function servedSearch(query) {
-  const env = { DB: committedReadModelDb() };
+  const env = { DB: committedKeywordSearchDb() };
   const request = new Request(`https://api.cityscroll.test/search?q=${encodeURIComponent(query)}`);
   const response = await handleSearch(request, env, { federatedProvider: workerFederatedSearch(env) });
   assert.equal(response.status, 200, query);

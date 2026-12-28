@@ -441,16 +441,6 @@
       ]
     },
     {
-      "code": "DYNAMIC_IMPORT_REQUIRES_OBSERVER",
-      "path": "tools/d1_deploy_fingerprint.mjs",
-      "site_sha256": "ade309272c4bb3f8b481eee2ffa321014fc138f4dcac53d8f271de162098bd63",
-      "classification": "computed-repository-module",
-      "reason": "Imports tools/d1_manifest.mjs beneath the repository root argument, which defaults to this checkout, when that file exists.",
-      "targets": [
-        "tools/d1_manifest.mjs"
-      ]
-    },
-    {
       "code": "PYTHON_SUBPROCESS_TARGET_REQUIRES_OBSERVER",
       "path": "tools/deployed_capture_ancestor.py",
       "site_sha256": "ec17116ace14587bca615c20bfdb0503129825d7202baf8659b0af30ac9fe1d6",

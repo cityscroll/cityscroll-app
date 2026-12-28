@@ -48,24 +48,36 @@ test("every .github/workflows file YAML-parses with vendored js-yaml", () => {
   assert.match(result.stdout, /github workflows YAML check passed \(parser=vendored-js-yaml@4\.1\.1\)/);
 });
 
-test("deploy-worker.yml keeps the packed-snapshot chunk fetch inside the run block", () => {
+test("deploy-worker.yml parses cleanly and column-0 heredoc residue fails closed", () => {
   const text = readFileSync(DEPLOY_WORKER, "utf8");
   // Regression: column-0 "$chunk_keys" / "EOF" heredoc broke GitHub's parse
-  // (run 36905784571: workflow path as name, 0 jobs). Prefer an indented
-  // here-string so the run: | block scalar stays intact.
+  // (run 36905784571: workflow path as name, 0 jobs). Ensure deploy-worker.yml
+  // carries no column-0 heredoc terminator and that the guard still rejects one.
   assert.doesNotMatch(text, /^\$chunk_keys$/m);
   assert.doesNotMatch(text, /^EOF$/m);
-  assert.match(text, /done <<< "\$chunk_keys"/);
 
   const docs = parseWorkflowText(text, { filename: "deploy-worker.yml" });
   assert.equal(docs[0].name, "Deploy worker");
   assert.ok(docs[0].jobs?.deploy);
 
   // The broken column-0 heredoc must fail closed (parser + indent guard).
-  const broken = text.replace(
-    '              done <<< "$chunk_keys"\n',
-    '              done <<EOF\n$chunk_keys\nEOF\n',
-  );
+  const broken = [
+    "name: Deploy worker",
+    "on:",
+    "  workflow_dispatch:",
+    "jobs:",
+    "  deploy:",
+    "    runs-on: ubuntu-24.04",
+    "    steps:",
+    "      - name: Example",
+    "        run: |",
+    "          while IFS= read -r item; do",
+    "            echo \"$item\"",
+    "          done <<EOF",
+    "$chunk_keys",
+    "EOF",
+    "",
+  ].join("\n");
   assert.ok(
     checkBlockScalarIndentation("deploy-worker.yml", broken).length >= 1,
     "column-0 heredoc residue must trip the indent guard",

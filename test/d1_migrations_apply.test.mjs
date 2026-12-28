@@ -142,23 +142,13 @@ test("migrations succeed when encumbered_amount already exists outside d1_migrat
   assert.deepEqual(recorded, from0032);
 });
 
-test("deploy workflow applies migrations without snapshot or fence gates", () => {
+test("deploy workflow applies migrations unconditionally without retired D1 publication gates", () => {
   const workflow = readFileSync(join(ROOT, ".github/workflows/deploy-worker.yml"), "utf8");
   const start = workflow.indexOf("- name: Apply D1 migrations");
   assert.ok(start >= 0);
   const end = workflow.indexOf("\n      - name:", start + 1);
   const step = workflow.slice(start, end === -1 ? undefined : end);
   assert.match(step, /d1 migrations apply crol-notices --remote/);
-  assert.doesNotMatch(
-    step,
-    /if:[\s\S]*(d1-publication-gate|d1-prior-snapshot|d1-generation-claim)/,
-  );
-  assert.ok(
-    start < workflow.indexOf("- name: Claim D1 publication generation"),
-    "migrations must run before the generation claim",
-  );
-  assert.ok(
-    start < workflow.indexOf("- name: Read prior published D1 snapshot"),
-    "migrations must run before prior-snapshot reads",
-  );
+  assert.doesNotMatch(step, /\n\s+if:/);
+  assert.doesNotMatch(workflow, /tools\/d1_[\w-]+\.mjs/);
 });

@@ -24,7 +24,6 @@
 /capabilities/
 /cityscroll_browser.py
 /civic-content-gates/
-/data/desk-contract-fixtures/desk-consumer-contract.v1.json
 /docs/action-log.md
 /docs/adr/
 /docs/agency-lobbying-funding.md
@@ -62,7 +61,6 @@
 /docs/content-parity-harness.md
 /docs/contracts-browse-scoped-adapter.md
 /docs/d1-explicit-rebuild-v1.md
-/docs/d1-release-policy-v1.md
 /docs/data-frontiers-2026-08.md
 /docs/data-frontiers/
 /docs/data-sources.md
@@ -142,16 +140,12 @@
 /docs/url-migration-map.csv
 /docs/url-migration-map.md
 /docs/wcag-2.2-aa-audit.md
-/docs/worker-cost-controls.md
 /docs/zap-outcomes.md
 /entity_resolution/README.md
 /entity_resolution/authority_keys/
 /entity_resolution/candidate_generation/
 /entity_resolution/cross_domain/edge_policy.mjs
 /entity_resolution/cross_domain/index.mjs
-/entity_resolution/cross_domain/object_links.mjs
-/entity_resolution/cross_domain/pin_family_mismatch.mjs
-/entity_resolution/cross_domain/procurement_crosswalk.mjs
 /entity_resolution/cross_domain/project_agency_vendor_assertions.mjs
 /entity_resolution/cross_domain/project_agency_vendor_evidence.mjs
 /entity_resolution/cross_domain/property_links.mjs
@@ -1041,7 +1035,6 @@
 /tests/
 /tools/
 /warehouse/datasets.v0.json
-/warehouse/experiments/semantic-layer-trial/build_corpus.mjs
 /warehouse/experiments/semantic-layer-trial/source_passage_map.json
 /warehouse/fixtures/authority-native-procurement/mta-opportunities.v1.json
 /warehouse/fixtures/authority-native-procurement/typed-source-deadlines.v1.json
@@ -1060,19 +1053,14 @@
 /warehouse/lib/city_record_pin_chain_lookup.mjs
 /warehouse/lib/doing_business_lookup.mjs
 /warehouse/lib/e_designation_digest.mjs
-/warehouse/lib/entity_intelligence_index.mjs
 /warehouse/lib/er_batch.mjs
 /warehouse/lib/land_zap_canaries.mjs
 /warehouse/lib/later_housing_activity.mjs
 /warehouse/lib/mta_opportunities.mjs
 /warehouse/lib/non_council_outcomes.mjs
 /warehouse/lib/ocp_lookup.mjs
-/warehouse/lib/offline_embedding_artifact.mjs
 /warehouse/lib/payroll_title_lookup.mjs
 /warehouse/lib/person_hub_source_records.mjs
-/warehouse/lib/procurement_intent_corpus.mjs
-/warehouse/lib/procurement_intent_extractor.mjs
-/warehouse/lib/procurement_intent_realization_matcher.mjs
 /warehouse/lib/query.mjs
 /warehouse/lib/semantic_civic_object_groups.mjs
 /warehouse/lib/serve_publish_contract.mjs
@@ -1104,7 +1092,6 @@
 /worker/d1-release-policy.json
 /worker/e2e/
 /worker/migrations/
-/worker/ops-contract.v1.json
 /worker/package.json
 /worker/pnpm-lock.yaml
 /worker/rust/
@@ -1162,7 +1149,6 @@
 /worker/src/data/performance-coverage-contract.v1.json
 /worker/src/data/performance-operator-labels.v1.json
 /worker/src/data/performance-validation-allowlist.v1.json
-/worker/src/data/pin_family_mismatch_review.json
 /worker/src/data/route_read_model_floor.mjs
 /worker/src/data/subsidy_project_lookup.json
 /worker/src/data/vendor_footprint_coverage.json
