@@ -10,10 +10,6 @@
       "path": "capabilities/procurement_oversight.mjs"
     },
     {
-      "id": "procurement-oversight-engine-projection",
-      "path": "capabilities/procurement_oversight_projection.mjs"
-    },
-    {
       "id": "procurement-oversight-read-model",
       "path": "site/data/procurement_oversight_indicators.json"
     },

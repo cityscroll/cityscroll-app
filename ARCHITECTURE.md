@@ -374,7 +374,7 @@ this repository, and each indicator arrives in its overview form and its detail 
 sentence. It is a 211 KB document of counts, exact decimal strings and short bounded lists of names as the
 public source prints them, with no tax number and no record-level rows, so it stays in Git and the Worker
 bundles it rather than fetching it. The reader
-([`capabilities/procurement_oversight_projection.mjs`](capabilities/procurement_oversight_projection.mjs))
+([`capabilities/procurement_oversight.mjs`](capabilities/procurement_oversight.mjs))
 computes no figure: it accepts the read model only when its shape and indicator ids are the declared ones and
 selects the forms a request asks for, or the capability answers `unavailable`. An indicator is a population
 pattern, not a finding about a party. Each one carries a scope note, a list of what it does not establish, and

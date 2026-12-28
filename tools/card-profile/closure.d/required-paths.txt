@@ -93,7 +93,6 @@ artifacts/capability-spine/cloudflare-os-proof.json
 artifacts/capability-spine/code-mode.json
 artifacts/capability-spine/entity-relationships.json
 artifacts/capability-spine/remote-mcp.json
-capabilities/analytical_projection.mjs
 capabilities/cited_passages.mjs
 capabilities/contracts.mjs
 capabilities/contracts_analysis.mjs
@@ -120,7 +119,6 @@ capabilities/procurement_browse_capability_read.mjs
 capabilities/procurement_detail_index.mjs
 capabilities/procurement_lifecycle_spine_read.mjs
 capabilities/procurement_oversight.mjs
-capabilities/procurement_oversight_projection.mjs
 capabilities/registry.mjs
 capabilities/research_response_limits.mjs
 capabilities/rules.mjs

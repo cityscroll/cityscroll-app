@@ -5,13 +5,13 @@
 import committedReadModel from "../../site/data/procurement_oversight_indicators.json" with { type: "json" };
 import {
   PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE,
+  PROCUREMENT_OVERSIGHT_INDICATORS,
   PROCUREMENT_OVERSIGHT_PROVIDER_ID,
   PROCUREMENT_OVERSIGHT_REPRESENTATIONS,
   executeProcurementOversight,
   formatProcurementOversightText,
   procurementOversightProvider,
 } from "../../capabilities/procurement_oversight.mjs";
-import { PROCUREMENT_OVERSIGHT_INDICATORS } from "../../capabilities/procurement_oversight_projection.mjs";
 
 export const PROCUREMENT_OVERSIGHT_HTTP_ADAPTER = Object.freeze({
   id: "worker-http.procurement-oversight@1",

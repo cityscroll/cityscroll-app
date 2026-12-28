@@ -240,7 +240,7 @@ test("(vi) failure controls are rejected with specific messages", () => {
 
 test("(vii) every consumer path exists in the engine tree", () => {
   const consumers = new Set(register.entries.flatMap((e) => e.consumers));
-  assert.equal(consumers.size, 23);
+  assert.equal(consumers.size, 22);
   for (const path of consumers) assert.ok(existsSync(join(REPO_ROOT, path)), path);
 });
 
