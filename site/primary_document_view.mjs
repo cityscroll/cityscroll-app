@@ -290,7 +290,7 @@ function searchLane(id, title, { description = "", semantic = false, titleKey = 
   const i18nAttribute = titleKey ? ` data-i18n="${esc(titleKey)}"` : "";
   const descriptionHtml = description ? `<p>${esc(description)}</p>` : "";
   return `<section class="topic-search-lane" ${laneAttribute} aria-labelledby="${headingId}">
-    <header class="topic-search-lane-head"><div><h3 id="${headingId}"${i18nAttribute}>${esc(title)}</h3>${descriptionHtml}</div><span class="topic-search-lane-status" data-i18n="topic_search_waiting">Waiting</span></header>
+    <header class="topic-search-lane-head"><div><h2 id="${headingId}"${i18nAttribute}>${esc(title)}</h2>${descriptionHtml}</div><span class="topic-search-lane-status" data-i18n="topic_search_waiting">Waiting</span></header>
     <div class="topic-search-lane-body" role="status" aria-live="polite" data-i18n="topic_search_enter">Enter a topic to search public records.</div>
   </section>`;
 }
