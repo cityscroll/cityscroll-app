@@ -30,6 +30,8 @@ import {
   renderCoverageReaderProjection,
 } from "./cross_source_coverage_ledger.mjs";
 import { renderProcurementProcessEvents } from "./procurement_process_events.mjs";
+import { renderConnectedRecordsSection } from "./connected_records_section.mjs";
+import { renderHowThisComparesSection } from "./how_this_compares.mjs";
 import { resolveNycEdcDevelopmentRoles } from "./civic_institution_development_roles.mjs";
 import {
   INSTITUTION_RECORD_CAPACITIES,
@@ -713,6 +715,8 @@ export function renderProcurementDocument(object = {}, observations = [], {
   externalBridge = null,
   env = null,
   procurementIntentSignals = null,
+  howThisCompares = null,
+  reviewedLinks = null,
 } = {}) {
   const id = clean(object?.procurement_id, 320);
   if (!id.startsWith("procurement:")) return null;
@@ -969,6 +973,12 @@ ${renderNodeSection({
   headingId: "procurement-handoff-access",
   extraClass: "procurement-handoff-access",
   body: handoffCopyHtml,
+})}
+${renderHowThisComparesSection(howThisCompares || object?.how_this_compares || {})}
+${renderConnectedRecordsSection({
+  links: reviewedLinks || object?.reviewed_links || null,
+  subjectRef: id,
+  pagePath: canonical,
 })}
 </main>${renderNodeFooter({})}</body></html>`;
   return gateNodePageRender(html);

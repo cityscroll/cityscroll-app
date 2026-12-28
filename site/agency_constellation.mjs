@@ -33,6 +33,7 @@ import {
   renderMoreToolsRegion,
 } from "./ai_context_handoff.mjs";
 import { renderConnectedRecordsSection } from "./connected_records_section.mjs";
+import { renderHowThisComparesSection } from "./how_this_compares.mjs";
 import {
   asOfFilterCanNarrow,
   asOfHref,
@@ -468,6 +469,7 @@ export function renderAgencyConstellationDocument(view, options = {}) {
     ${petition}
     ${secondaryActions}
     ${agencyAiTools}
+    ${renderHowThisComparesSection(options.howThisCompares || view.how_this_compares || {})}
     ${renderConnectedRecordsSection({
       links: options.reviewedLinks || view.reviewed_links || null,
       subjectRef: view.subject_ref,

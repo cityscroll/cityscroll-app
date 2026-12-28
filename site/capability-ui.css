@@ -515,3 +515,45 @@
   color: var(--cs-white, #ffffff);
   text-decoration: none;
 }
+
+.how-this-compares {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  color: var(--color-ink, #1c1915);
+}
+
+.how-this-compares-sentence,
+.how-this-compares-as-of,
+.how-this-compares-limits-panel p {
+  margin: 0;
+  color: var(--color-ink, #1c1915);
+}
+
+.how-this-compares-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.how-this-compares-group,
+.how-this-compares-limits {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  color: var(--color-action, #0b4f8a);
+  font-weight: 600;
+}
+
+.how-this-compares-group:focus-visible,
+.how-this-compares-limits:focus-visible {
+  outline: 2px solid var(--color-focus, #0b4f8a);
+  outline-offset: 2px;
+}
+
+.how-this-compares-exclusions {
+  margin: 0.35rem 0 0;
+  padding-left: 1.2rem;
+}
