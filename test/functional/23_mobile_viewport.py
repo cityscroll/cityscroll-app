@@ -329,65 +329,77 @@ def run(base: str) -> None:
                 assert not contract["examsGuideVisible"], contract
 
             if name == "near you":
-                # Map enhancement rewrites the Areas directory after data-enhanced
-                # flips. Wait for the page's settle signal before opening it.
-                wait_for_near_you_geography_map(page)
-                contract = page.evaluate(
-                    """() => ({
-                      heading: (document.querySelector('#near-geo-heading')?.textContent || '').trim(),
-                      areaCount: document.querySelectorAll('.near-area-list a[data-geography-key], .near-area-list a[data-map-area]').length,
-                      enhanced: document.querySelector('[data-near-you-root]')?.dataset.enhanced,
-                      surface: document.querySelector('[data-near-you-root]')?.dataset.nearSurface
-                        || document.querySelector('[data-near-you-root]')?.dataset.nearMobileSurface
-                        || null,
-                      mapState: document.querySelector('[data-near-you-root]')?.dataset.nearGeographyMapState || null,
-                      layerCount: Number(document.querySelector('[data-near-you-root]')?.dataset.nearGeographyLayerCount || 0),
-                      mapVisible: getComputedStyle(document.querySelector('[data-near-surface-panel="map"]')||document.body).display !== 'none',
-                      recordsHidden: getComputedStyle(document.querySelector('[data-near-surface-panel="records"]')||document.body).display === 'none',
-                    })"""
-                )
-                assert "near you" in contract["heading"].lower(), contract
-                assert contract["areaCount"] > 0, contract
-                assert contract["enhanced"] == "true", contract
-                # Enhanced mobile defaults to Map; secondary views remain available
-                # through the compact entry disclosure.
-                if contract["enhanced"] == "true":
-                    assert contract["mapVisible"], contract
-                    assert contract["recordsHidden"], contract
-                    open_near_you_directory_list(page)
+                # The address-first page has no map until a place is chosen.
+                # The older shell still settles the geography map first.
+                address_first = page.locator("#near-map-enhanced, [data-near-surface-panel='map']").count() == 0
+                if address_first:
                     wait_for_locator(
-                        page.locator(".near-area-list a").first,
-                        label="Near you map area link",
+                        page.locator("form.near-geo-search"),
+                        label="Near you address search",
                     )
-                    entry_disclosure = page.locator(".near-entry-secondary > summary")
-                    if entry_disclosure.count() > 0:
-                        entry_disclosure.first.click()
-                    records_switch = page.locator("[data-near-surface='records']")
-                    assert records_switch.count() > 0, contract
-                    records_switch.first.click()
-                    wait_for_locator(
-                        page.locator(".near-results[data-results-count], #near-results-heading").first,
-                        label="Near you records surface",
-                    )
-                    assert page.evaluate(
-                        """() => getComputedStyle(document.querySelector('[data-near-surface-panel="records"]')).display !== 'none'"""
-                    )
-                    records = page.evaluate(
+                    assert "near you" in (page.locator("#near-geo-heading").inner_text() or "").lower()
+                    assert page.locator("#near-area-list a").count() == 0
+                    assert page.locator("[data-near-surface='records']").count() == 0
+                else:
+                    # Map enhancement rewrites the Areas directory after data-enhanced
+                    # flips. Wait for the page's settle signal before opening it.
+                    wait_for_near_you_geography_map(page)
+                    contract = page.evaluate(
                         """() => ({
-                          count: Number(document.querySelector('.near-results')?.dataset.resultsCount || 0),
-                          ids: [...document.querySelectorAll('.near-results [data-record-id]')].map(el => el.dataset.recordId),
+                          heading: (document.querySelector('#near-geo-heading')?.textContent || '').trim(),
+                          areaCount: document.querySelectorAll('.near-area-list a[data-geography-key], .near-area-list a[data-map-area]').length,
+                          enhanced: document.querySelector('[data-near-you-root]')?.dataset.enhanced,
+                          surface: document.querySelector('[data-near-you-root]')?.dataset.nearSurface
+                            || document.querySelector('[data-near-you-root]')?.dataset.nearMobileSurface
+                            || null,
+                          mapState: document.querySelector('[data-near-you-root]')?.dataset.nearGeographyMapState || null,
+                          layerCount: Number(document.querySelector('[data-near-you-root]')?.dataset.nearGeographyLayerCount || 0),
+                          mapVisible: getComputedStyle(document.querySelector('[data-near-surface-panel="map"]')||document.body).display !== 'none',
+                          recordsHidden: getComputedStyle(document.querySelector('[data-near-surface-panel="records"]')||document.body).display === 'none',
                         })"""
                     )
-                    assert len(records["ids"]) == len(set(records["ids"])), records
-                    assert len(records["ids"]) <= records["count"], records
-                    if len(records["ids"]) < records["count"]:
-                        assert page.locator(".near-results-more a").count() == 1, records
-                else:
-                    open_near_you_directory_list(page)
-                    wait_for_locator(
-                        page.locator(".near-area-list a").first,
-                        label="Near you area link",
-                    )
+                    assert "near you" in contract["heading"].lower(), contract
+                    assert contract["areaCount"] > 0, contract
+                    assert contract["enhanced"] == "true", contract
+                    # Enhanced mobile defaults to Map; secondary views remain available
+                    # through the compact entry disclosure.
+                    if contract["enhanced"] == "true":
+                        assert contract["mapVisible"], contract
+                        assert contract["recordsHidden"], contract
+                        open_near_you_directory_list(page)
+                        wait_for_locator(
+                            page.locator(".near-area-list a").first,
+                            label="Near you map area link",
+                        )
+                        entry_disclosure = page.locator(".near-entry-secondary > summary")
+                        if entry_disclosure.count() > 0:
+                            entry_disclosure.first.click()
+                        records_switch = page.locator("[data-near-surface='records']")
+                        assert records_switch.count() > 0, contract
+                        records_switch.first.click()
+                        wait_for_locator(
+                            page.locator(".near-results[data-results-count], #near-results-heading").first,
+                            label="Near you records surface",
+                        )
+                        assert page.evaluate(
+                            """() => getComputedStyle(document.querySelector('[data-near-surface-panel="records"]')).display !== 'none'"""
+                        )
+                        records = page.evaluate(
+                            """() => ({
+                              count: Number(document.querySelector('.near-results')?.dataset.resultsCount || 0),
+                              ids: [...document.querySelectorAll('.near-results [data-record-id]')].map(el => el.dataset.recordId),
+                            })"""
+                        )
+                        assert len(records["ids"]) == len(set(records["ids"])), records
+                        assert len(records["ids"]) <= records["count"], records
+                        if len(records["ids"]) < records["count"]:
+                            assert page.locator(".near-results-more a").count() == 1, records
+                    else:
+                        open_near_you_directory_list(page)
+                        wait_for_locator(
+                            page.locator(".near-area-list a").first,
+                            label="Near you area link",
+                        )
 
             if name == "rule detail":
                 phase_buttons = page.locator(".rule-phase-stepper .lc-step")
@@ -429,11 +441,17 @@ def run(base: str) -> None:
         pin_fixture_clock(no_js)
         no_js_page = no_js.new_page()
         no_js_page.goto(f"{base}near-you/", wait_until="domcontentloaded", timeout=30_000)
-        open_near_you_directory_list(no_js_page)
-        wait_for_locator(
-            no_js_page.locator(".near-area-list a").first,
-            label="Near you no-JavaScript area link",
-        )
+        if no_js_page.locator("#near-area-list a").count() == 0:
+            wait_for_locator(
+                no_js_page.locator("form.near-geo-search"),
+                label="Near you no-JavaScript address search",
+            )
+        else:
+            open_near_you_directory_list(no_js_page)
+            wait_for_locator(
+                no_js_page.locator(".near-area-list a").first,
+                label="Near you no-JavaScript area link",
+            )
         assert_mobile_surface(no_js_page, "near you without JavaScript")
         no_js_contract = no_js_page.evaluate(
             """() => ({

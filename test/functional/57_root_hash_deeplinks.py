@@ -206,9 +206,10 @@ def main() -> None:
 
         # The bare root is a Worker-owned Near You shell, but a query-bearing
         # root can fall through to the Pages topic document. A resolved place
-        # must therefore adopt the canonical /near-you/ document explicitly,
-        # preserving Map as the typed-entry surface (Records stays an explicit
-        # switch afterward).
+        # must therefore adopt the canonical /near-you/ document explicitly.
+        # The address-first shell keeps List / Map off the unselected page.
+        # When that switch is on the adopted document, choosing it still
+        # records the place.
         root_place = new_page(browser)
         root_place.goto(base, wait_until="domcontentloaded", timeout=60_000)
         root_place.locator("#near-geo-search-input").fill("Midwood")
@@ -221,19 +222,21 @@ def main() -> None:
         root_place.locator("[data-near-you-root]").wait_for(state="visible", timeout=ROUTE_TIMEOUT_MS)
         assert "Near you" in root_place.title()
         assert "page could not update" not in root_place.locator("[data-map-status]").inner_text()
-        # Explicit Records intent remains available from the fitted Map.
-        records = root_place.locator('[data-near-surface-switch] [data-near-surface="records"]').first
-        records.wait_for(state="visible", timeout=ROUTE_TIMEOUT_MS)
-        records.click()
-        root_place.wait_for_function(
-            """() => {
-              const url = new URL(location.href);
-              return url.pathname.includes('/near-you')
-                && url.searchParams.get('geo') === 'nta2020:BK1403'
-                && url.searchParams.get('surface') === 'records';
-            }""",
-            timeout=ROUTE_TIMEOUT_MS,
-        )
+        records = root_place.locator('[data-near-surface-switch] [data-near-surface="records"]')
+        if records.count() and records.first.is_visible():
+            records.first.click()
+            root_place.wait_for_function(
+                """() => {
+                  const url = new URL(location.href);
+                  return url.pathname.includes('/near-you')
+                    && url.searchParams.get('geo') === 'nta2020:BK1403'
+                    && url.searchParams.get('surface') === 'records';
+                }""",
+                timeout=ROUTE_TIMEOUT_MS,
+            )
+        else:
+            assert root_place.locator("form.near-geo-search").is_visible()
+            assert "nta2020" in root_place.url and "BK1403" in root_place.url
         root_place.close()
 
         # Positive control: the same resolved-place action already works from

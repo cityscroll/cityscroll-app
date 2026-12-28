@@ -1285,7 +1285,8 @@ def check_location_request_gate(browser: Browser, base: str) -> list[dict]:
     finally:
         journey.close()
 
-    # No JavaScript: no inert button; the place form and area links remain.
+    # No JavaScript: no inert button. The address form remains. Area links
+    # stay off the unselected page and remain when a map workspace is present.
     journey = Journey(browser, 390, 844, javascript=False)
     try:
         page = journey.page
@@ -1293,7 +1294,11 @@ def check_location_request_gate(browser: Browser, base: str) -> list[dict]:
         assert page.locator("[data-use-location]").count() == 1
         assert not page.locator("[data-use-location]").is_visible()
         assert page.locator("form.near-geo-search").is_visible()
-        assert page.locator("#near-area-list a[href*='geo=']").count() > 0
+        area_links = page.locator("#near-area-list a[href*='geo=']")
+        if page.locator(".near-geo-workspace").count():
+            assert area_links.count() > 0
+        else:
+            assert area_links.count() == 0
         results.append({"case": "no-javascript-entry"})
     finally:
         journey.close()
