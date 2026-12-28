@@ -45,6 +45,10 @@ test("every rendered borough and community-district polygon has a matching serve
     const view = buildNearYouViewModel(scope, activity, boundaries);
     const html = renderNearYouBody(view);
     assert.ok(view.features.length > 0, `${view.level}:${view.parent || "citywide"} polygons`);
+    if (!view.hasPlace) {
+      assert.equal(html.includes('id="nearMapSvg"'), false, "no map before an address");
+      continue;
+    }
     for (const feature of view.features) {
       assert.match(html, new RegExp(`data-map-id="${feature.id}"`), `${feature.id} polygon`);
       assert.match(html, new RegExp(`data-map-label="${feature.id}"[^>]+data-area-name="${feature.label}"`), `${feature.id} visible label`);

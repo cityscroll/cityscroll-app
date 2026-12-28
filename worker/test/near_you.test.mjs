@@ -667,23 +667,15 @@ function logicalReads(store, manifest) {
 function assertEntryControls(html, label) {
   assert.match(html, /data-geography-search/, label);
   assert.match(html, /data-use-location/, label);
-  assert.match(html, /data-near-collection-entry/, label);
-  assert.match(html, /data-near-surface="records"/, label);
+  assert.doesNotMatch(html, /data-near-collection-entry/, label);
+  assert.doesNotMatch(html, /data-near-place-suggestion/, label);
 }
 
-test("A1/A6: the Worker root suggests from its borough slices, each link lists its neighborhood's IDs, and no read is added", () => withPinnedClock(CITYWIDE_CLOCK, async () => {
+test("A1/A6: the address-first Worker root lists no neighborhood suggestions and adds no neighborhood read", () => withPinnedClock(CITYWIDE_CLOCK, async () => {
   const { response, body, store } = await sectionRequest("", [], { deferred: false, values: placeSuggestions.values });
   assert.equal(response.status, 200);
-  const links = placeSuggestionLinks(body);
-  assert.deepEqual(links.map((link) => `${link.id}:${link.count}`), ["MN0102:26", "MN0402:12", "MN0101:9"]);
-  for (const link of links) {
-    const url = new URL(link.href);
-    assert.equal(url.searchParams.get("surface"), "records");
-    const destination = await sectionRequest(url.search.slice(1), [], { values: placeSuggestions.values });
-    const published = [...new Set(placeSuggestionRows.geography_items.by_key[link.key].meetings.map(String))].sort();
-    assert.match(destination.body.results_html, new RegExp(`data-results-count="${link.count}"`), link.id);
-    assert.deepEqual(recordIds(destination.body.results_html), published, link.id);
-  }
+  assert.deepEqual(placeSuggestionLinks(body), []);
+  assert.match(body, /id="near-geo-search-input"/);
   // The root reads the manifest, the five borough slices and the three
   // special buckets once each, exactly as the citywide-preview root does, and
   // never a neighborhood slice.

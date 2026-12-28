@@ -418,13 +418,11 @@ test("a fresh Near You page lists its places in the rail and carries no placehol
   assert.doesNotMatch(text, /The list shows the same places as the map/);
   assert.doesNotMatch(text, /does not enroll you/);
   assert.doesNotMatch(html, /<p[^>]*data-map-status[^>]*>[^<]*Location permission/);
-  const rail = html.match(/<div class="near-geo-rail-body" data-geography-overlap-empty="true">([\s\S]*?)<\/nav>\s*<\/div>/);
-  assert.ok(rail, "the rail holds a place list");
-  assert.match(rail[1], /<a href="[^"]+"/);
-  // One list: with no counted neighborhoods the rail offers the boroughs, and
-  // the places are never repeated in a second block below the map.
-  assert.equal((html.match(/data-near-borough-choices/g) || []).length, 1);
-  assert.equal((rail[1].match(/data-near-borough-choice="/g) || []).length, 5);
+  assert.match(html, /id="near-geo-search-input"/);
+  assert.match(html, /data-use-location/);
+  // Before an address there is no map rail, borough list, or suggestion row.
+  assert.equal(html.includes("near-geo-rail-body"), false);
+  assert.equal((html.match(/data-near-borough-choices/g) || []).length, 0);
   assert.equal((html.match(/data-near-place-suggestions/g) || []).length, 0);
   assert.equal((html.match(/data-near-entry-recovery-action="enter_address"/g) || []).length, 0);
 });
@@ -1097,14 +1095,15 @@ test("A4: filters carry to the destination, and empty, failed and loading bucket
   assert.doesNotMatch(failed, /<strong>0<\/strong>|No citywide meetings match/);
   assert.ok(viewAllHref(failed));
 
-  // Loading: a deferred host that still carries every collection link.
-  const pending = renderNearYouDocument(citywideView("https://cityscroll.org/near-you/?lens=meetings", rows, { dataState: "pending" }));
+  // Loading: a placed page still hosts the deferred citywide section.
+  const placed = "https://cityscroll.org/near-you/?geo=nta2020:BK1503&lens=meetings";
+  const pending = renderNearYouDocument(citywideView(placed, rows, { dataState: "pending" }));
   const pendingSection = specialSection(pending);
   assert.match(pendingSection, /data-near-deferred="bags" data-near-deferred-state="pending" aria-busy="true"/);
   assert.match(pendingSection, /Loading citywide meetings…/);
   for (const kind of ["citywide", "virtual", "unlocated"]) assert.match(pendingSection, new RegExp(`data-near-special-link="${kind}"`));
   // Loaded content is complete in the document, so a failed deferred read keeps it.
-  assert.match(specialSection(renderNearYouDocument(citywideView("https://cityscroll.org/near-you/?lens=meetings", rows))),
+  assert.match(specialSection(renderNearYouDocument(citywideView(placed, rows))),
     /data-near-deferred="bags" data-near-deferred-state="pending" data-near-deferred-content="complete"/);
 
   // Special scope clearing also drops leftover neighborhood text.
@@ -1127,19 +1126,21 @@ test("A4: a place-role filter is never relaxed to fill the citywide preview; the
   assert.equal(citywideView("https://cityscroll.org/near-you/?geo=nta2020:BK1403&lens=meetings", rows).bags.citywide.count, 20);
 });
 
-test("A6: before a place is chosen, citywide records follow the map in reading order", () => {
+test("A6: before a place is chosen the page is an address search, and a chosen place still previews citywide records after the map", () => {
   const html = renderNearYouDocument(citywideView("https://cityscroll.org/near-you/", citywideRows()));
-  const section = specialSection(html);
-  const at = html.indexOf(section);
-  assert.ok(html.indexOf('class="near-collection-entry"') < at, "after the collection row");
-  assert.ok(at > html.indexOf('class="near-geo-workspace"'), "after the map and area directory");
-  assert.match(section, /data-near-special-records="entry"/);
-  assert.equal(previewIds(html).length, NEAR_YOU_SPECIAL_PREVIEW_LIMIT);
-  // In the document each preview title is the native record link; the deferred
-  // section that replaces it adds the title-sized Inspect control.
+  assert.match(html, /id="near-geo-search-input"/);
+  assert.equal(html.includes("near-geo-workspace"), false, "no map before an address");
+  assert.equal(html.includes("near-special-records"), false, "no citywide preview before an address");
+  assert.equal(html.includes("near-collection-entry"), false);
+  const placed = renderNearYouDocument(citywideView("https://cityscroll.org/near-you/?geo=nta2020:BK1503&lens=meetings", citywideRows()));
+  const section = specialSection(placed);
+  const at = placed.indexOf(section);
+  assert.ok(at > placed.indexOf('class="near-geo-workspace"'), "after the map");
+  assert.match(section, /data-near-special-records="after-results"/);
+  assert.equal(previewIds(placed).length, NEAR_YOU_SPECIAL_PREVIEW_LIMIT);
   assert.equal((section.match(/class="near-record-title-link near-record-title"/g) || []).length, 3);
   assert.doesNotMatch(section, /<button\b/);
-  const deferredSection = specialSection(renderNearYouDeferredParts(citywideView("https://cityscroll.org/near-you/", citywideRows())).bagsHtml);
+  const deferredSection = specialSection(renderNearYouDeferredParts(citywideView("https://cityscroll.org/near-you/?geo=nta2020:BK1503&lens=meetings", citywideRows())).bagsHtml);
   assert.equal((deferredSection.match(/<button class="near-record-inspect near-record-title"/g) || []).length, 3);
   // A category whose special buckets are not published shows no collection, not a zero.
   const floor = citywideRows();

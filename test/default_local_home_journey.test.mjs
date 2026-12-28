@@ -403,7 +403,7 @@ function landedOnCollection(status, body, collection) {
   return status === 200 && body.includes(collection.marker) && !body.includes("data-near-you-root");
 }
 
-test("A1/A5 [outcome] root collection links open each Browse collection through the Pages handler, not the home shell", async () => {
+test("A1/A5 [outcome] the address-first root has no collection row, and each Browse collection still opens through the Pages handler", async () => {
   const collections = canonicalCollections();
   // Shell taxonomy lockstep: Browse groups plus Browse-all and Search links.
   assert.equal(collections.length, BROWSE_GROUPS.length + 2);
@@ -417,11 +417,8 @@ test("A1/A5 [outcome] root collection links open each Browse collection through 
   ];
   for (const [label, html] of roots) {
     assert.match(html, /data-near-you-root/, `${label} is the Near You entry`);
-    assert.deepEqual(
-      entryCollectionLinks(html),
-      collections.map(({ label: name, route }) => ({ label: name, route })),
-      `${label} collection links`,
-    );
+    assert.match(html, /id="near-geo-search-input"/, `${label} starts as an address search`);
+    assert.deepEqual(entryCollectionLinks(html), [], `${label} collection links wait until a place is chosen`);
   }
   for (const collection of collections) {
     const response = await edgeWorker.fetch(

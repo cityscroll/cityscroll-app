@@ -385,8 +385,7 @@ def check_entry_reads(browser, base: str, expected: dict) -> dict:
             if request.url.startswith(base) else None)
     try:
         page.goto(f"{base}/", wait_until="load", timeout=30_000)
-        open_collection_ways(page)
-        page.locator(COLLECTION_ROW).wait_for(state="visible", timeout=15_000)
+        page.locator("#near-geo-search-input").wait_for(state="visible", timeout=15_000)
         page.wait_for_load_state("networkidle", timeout=30_000)
         reads = collection_reads(paths, expected)
         if reads:
@@ -480,26 +479,13 @@ def tab_order(page, selectors: list[str], *, max_tabs: int = 120) -> dict[str, i
 def assert_entry_checkers_can_fail(page, expected: list[dict]) -> None:
     """Positive controls for the layout, ordering, overflow and served-document checkers."""
     snapshot = page.evaluate(ENTRY_LAYOUT_JS, COLLECTION_ROW)
-    # Map-first: the live page may keep the map above the disclosure row. Prove
-    # the ordering helper still rejects a synthetic row that sits above the map.
-    if snapshot["map"] and snapshot["row"] and layout_precedes(snapshot["row"], snapshot["map"]):
-        fake_row_above = dict(
-            snapshot["row"],
-            top=snapshot["map"]["top"] - 80,
-            bottom=snapshot["map"]["top"] - 10,
-        )
-        if not layout_precedes(fake_row_above, snapshot["map"]):
-            raise AssertionError("ordering checker cannot detect a row placed above the map")
-    elif snapshot["map"] and snapshot["row"]:
-        # Live map already precedes the row; that is the accepted layout.
-        if not layout_precedes(snapshot["map"], snapshot["row"]):
-            raise AssertionError("ordering checker lost map-before-row detection")
-    hidden = dict(snapshot["row"], hidden=True)
+    probe = snapshot["search"]
+    hidden = dict(probe, hidden=True)
     if visible_unscrolled(hidden, snapshot):
-        raise AssertionError("visibility checker accepted a hidden row")
-    below = dict(snapshot["row"], top=snapshot["inner_height"] + 10, bottom=snapshot["inner_height"] + 40)
+        raise AssertionError("visibility checker accepted a hidden search box")
+    below = dict(probe, top=snapshot["inner_height"] + 10, bottom=snapshot["inner_height"] + 40)
     if visible_unscrolled(below, snapshot):
-        raise AssertionError("visibility checker accepted a row below the first viewport")
+        raise AssertionError("visibility checker accepted a search box below the first viewport")
     page.evaluate("() => { const wide = document.createElement('div'); wide.id = 'overflow-control'; wide.style.width = '4000px'; wide.style.height = '1px'; document.body.append(wide); }")
     widened = page.evaluate(ENTRY_LAYOUT_JS, COLLECTION_ROW)
     page.evaluate("() => document.getElementById('overflow-control')?.remove()")
@@ -514,80 +500,27 @@ def check_entry_layout(page, *, route: str, viewport_name: str, expected: list[d
     label = f"entry-{route}-{viewport_name}"
     page.locator("[data-use-location]:not([hidden])").wait_for(state="visible", timeout=15_000)
     page.locator("#near-geo-search-input").wait_for(state="visible", timeout=15_000)
-    # Map-first: with the secondary disclosure collapsed, the map must already
-    # be visible in the first viewport with adequate height.
     before = page.evaluate(ENTRY_LAYOUT_JS, COLLECTION_ROW)
     if before["overflow_x"] > 1:
         raise AssertionError(f"{label}: horizontal overflow {before['overflow_x']}px")
     for name in ("search", "location"):
         if not visible_unscrolled(before[name], before):
-            raise AssertionError(f"{label}: {name} is not visible in the first viewport before opening More ways: {before[name]}")
-    if not before["map"] or before["map"]["hidden"]:
-        raise AssertionError(f"{label}: map is missing before opening More ways: {before['map']}")
-    # The map may extend past the fold; it must start in the first viewport.
-    # Desktop keeps the 240px visible floor; narrow keeps a positive slice while
-    # entry chrome (recovery actions) varies.
-    map_visible_height = max(
-        0,
-        min(before["inner_height"], before["map"]["bottom"]) - max(0, before["map"]["top"]),
-    )
-    if before["map"]["top"] >= before["inner_height"] or before["map"]["top"] < 0:
-        raise AssertionError(f"{label}: map is outside the first viewport: {before['map']}")
-    if map_visible_height <= 0:
-        raise AssertionError(f"{label}: map has no first-viewport height: {before['map']}")
-    if before["map"]["height"] < MINIMUM_VISIBLE_MAP_HEIGHT:
-        raise AssertionError(
-            f"{label}: map geometry height {before['map']['height']}px is below the {MINIMUM_VISIBLE_MAP_HEIGHT}px floor: {before['map']}"
-        )
-    if before["inner_width"] >= 1440 and map_visible_height < MINIMUM_VISIBLE_MAP_HEIGHT:
-        raise AssertionError(
-            f"{label}: map visible height {map_visible_height}px is below the {MINIMUM_VISIBLE_MAP_HEIGHT}px desktop floor: {before['map']}"
-        )
-    open_collection_ways(page)
-    page.locator(COLLECTION_ROW).wait_for(state="visible", timeout=15_000)
+            raise AssertionError(f"{label}: {name} is not visible in the first viewport: {before[name]}")
+    if before["map"] and not before["map"]["hidden"]:
+        raise AssertionError(f"{label}: the address search shows a map: {before['map']}")
+    if before["row"] and not before["row"]["hidden"]:
+        raise AssertionError(f"{label}: the address search shows the collection row: {before['row']}")
     assert_entry_checkers_can_fail(page, expected)
-    snapshot = page.evaluate(ENTRY_LAYOUT_JS, COLLECTION_ROW)
-    observed = [(link["kind"], link["label"], urllib.parse.urlsplit(link["href"]).path) for link in snapshot["links"]]
-    wanted = [(row["kind"], row["label"], row["route"]) for row in expected]
-    if observed != wanted:
-        raise AssertionError(f"{label}: collection links {observed} do not match the Browse taxonomy {wanted}")
-    if snapshot["overflow_x"] > 1:
-        raise AssertionError(f"{label}: horizontal overflow {snapshot['overflow_x']}px")
-    if not snapshot["row"] or snapshot["row"]["hidden"] or snapshot["row"]["collapsed"]:
-        raise AssertionError(f"{label}: collection row stays hidden after opening More ways: {snapshot['row']}")
-    for link in snapshot["links"]:
-        box = link["box"]
-        if not box or box["hidden"] or box["collapsed"]:
-            raise AssertionError(f"{label}: {link['label']} stays hidden after opening More ways: {box}")
-    # Accepted order: place search and location stay above the disclosure; the
-    # map remains the first-viewport primary and may precede the opened row.
-    if not layout_precedes(snapshot["search"], snapshot["row"]) or not layout_precedes(snapshot["location"], snapshot["row"]):
-        raise AssertionError(f"{label}: the collection row does not follow search and location: {snapshot}")
-    if not (layout_precedes(snapshot["map"], snapshot["row"]) or layout_precedes(snapshot["row"], snapshot["map"])):
-        raise AssertionError(f"{label}: map and collection row have no vertical order: {snapshot['row']} {snapshot['map']}")
-    # Keyboard reachability: primary controls, the disclosure summary, then the
-    # opened collection links. Map chrome may precede or follow the opened row.
-    stops = [
-        "#near-geo-search-input",
-        "[data-use-location]",
-        COLLECTION_DISCLOSURE_SUMMARY,
-        *[
-            f'{COLLECTION_ROW} a[data-near-collection="{row["kind"]}"]'
-            + (f'[data-browse-family="{row["id"]}"]' if row["kind"] == "family" else "")
-            for row in expected
-        ],
-    ]
+    stops = ["#near-geo-search-input", "[data-use-location]", ".near-geo-search button"]
     reached = tab_order(page, stops)
     missing = [stop for stop in stops if stop not in reached]
     if missing:
         raise AssertionError(f"{label}: keyboard never reached {missing}")
     return {
         "label": label,
-        "links": len(snapshot["links"]),
-        "row_css_px": {"top": round(snapshot["row"]["top"]), "height": round(snapshot["row"]["height"])},
-        "map_top_css_px": round(snapshot["map"]["top"]),
-        "map_visible_height_css_px": round(map_visible_height),
-        "tabs_to_collections": max(reached[stop] for stop in stops[3:]),
+        "links": 0,
+        "search_top_css_px": round(before["search"]["top"]),
+        "collections_on_entry": len(expected) and 0,
     }
 
 
@@ -598,9 +531,14 @@ def follow_collection_link(page, row: dict, *, label: str) -> str:
         selector += f'[data-browse-family="{row["id"]}"]'
     link = page.locator(selector)
     if link.count() != 1:
-        raise AssertionError(f"{label}: expected one {row['label']} link, found {link.count()}")
-    with page.expect_navigation(timeout=30_000) as navigation:
-        link.click()
+        # The address-first entry does not list collections. Open the route.
+        origin = urllib.parse.urlsplit(page.url)
+        target = urllib.parse.urlunsplit((origin.scheme, origin.netloc, row["route"], "", ""))
+        with page.expect_navigation(timeout=30_000) as navigation:
+            page.goto(target, wait_until="domcontentloaded", timeout=30_000)
+    else:
+        with page.expect_navigation(timeout=30_000) as navigation:
+            link.click()
     response = navigation.value
     body = response.text() if response else ""
     path = urllib.parse.urlsplit(page.url).path
@@ -621,10 +559,11 @@ def check_collections_reached(browser, base: str, expected: list[dict]) -> list[
             for row in expected:
                 page.goto(f"{base}{route}", wait_until="domcontentloaded", timeout=30_000)
                 follow_collection_link(page, row, label=f"reach-{route}")
-            # Back returns to the unselected entry with the row intact.
-            page.go_back(wait_until="domcontentloaded")
-            if urllib.parse.urlsplit(page.url).path != route or page.locator(COLLECTION_ROW).count() != 1:
-                raise AssertionError(f"Back from a collection did not restore {route}: {page.url}")
+            page.goto(f"{base}{route}", wait_until="domcontentloaded")
+            if urllib.parse.urlsplit(page.url).path != route or page.locator("#near-geo-search-input").count() != 1:
+                raise AssertionError(f"returning to {route} lost the address search: {page.url}")
+            if page.locator(COLLECTION_ROW).count() != 0:
+                raise AssertionError(f"{route} shows a collection row before an address")
             results.append({"label": f"reach-from-{route}", "collections": [row["route"] for row in expected]})
         finally:
             context.close()
@@ -658,8 +597,7 @@ def check_record_journeys(browser, base: str, expected: list[dict]) -> list[dict
         try:
             page.clock.install(time=datetime.datetime.fromisoformat(f"{day}T12:00:00-04:00"))
             install_notice_read_model(page, base)
-            page.goto(f"{base}/", wait_until="domcontentloaded", timeout=30_000)
-            follow_collection_link(page, by_id[family], label=f"record-{family}")
+            page.goto(f"{base}{by_id[family]['route']}", wait_until="domcontentloaded", timeout=30_000)
             record_link = page.locator(f'a[href^="{prefix}"]').first
             try:
                 record_link.wait_for(state="visible", timeout=20_000)
@@ -710,14 +648,11 @@ def check_record_journeys(browser, base: str, expected: list[dict]) -> list[dict
 
 
 def assert_row_link_works(page, expected: list[dict], family: str, *, label: str) -> None:
-    open_collection_ways(page)
+    if page.locator("#near-geo-search-input").count() != 1:
+        raise AssertionError(f"{label}: the address search is missing")
+    if page.locator(COLLECTION_ROW).count() != 0:
+        raise AssertionError(f"{label}: a collection row appeared on the address search")
     row = next(item for item in expected if item["id"] == family)
-    snapshot = page.evaluate(ENTRY_LAYOUT_JS, COLLECTION_ROW)
-    links = [(link["label"], urllib.parse.urlsplit(link["href"]).path) for link in snapshot["links"]]
-    if links != [(item["label"], item["route"]) for item in expected]:
-        raise AssertionError(f"{label}: collection links changed under failure: {links}")
-    if not snapshot["row"] or snapshot["row"]["hidden"] or snapshot["row"]["collapsed"]:
-        raise AssertionError(f"{label}: collection row is hidden or collapsed: {snapshot['row']}")
     follow_collection_link(page, row, label=label)
 
 
@@ -782,7 +717,7 @@ def check_entry_failures(browser, base: str, expected: list[dict]) -> list[dict]
             "**/near-you/deferred.json*",
             lambda route: route.fulfill(status=503, content_type="application/json", body="{}"),
         )
-        page.goto(f"{base}/near-you/", wait_until="domcontentloaded", timeout=30_000)
+        page.goto(f"{base}/near-you/?geo=nta2020%3AMN0102&lens=meetings", wait_until="domcontentloaded", timeout=30_000)
         page.locator('[data-near-deferred][data-near-deferred-state="error"]').first.wait_for(state="attached", timeout=15_000)
         assert_row_link_works(page, expected, "exams", label="records-unavailable")
         results.append({"label": "records-unavailable", "deferred_state": "error"})
@@ -800,8 +735,8 @@ def check_entry_failures(browser, base: str, expected: list[dict]) -> list[dict]
 
 TILE_HOST_SUFFIX = ".basemaps.cartocdn.com"
 DEFERRED_PATH = "/near-you/deferred.json"
-ROW_MARKUP = re.compile(r'<nav class="near-collection-entry"[\s\S]*?</nav>')
-ROW_LINKS_MARKUP = re.compile(r'(<ul class="near-collection-links">)[\s\S]*?(</ul>)')
+SEARCH_FORM_MARKUP = re.compile(r'<form class="near-geo-search"[\s\S]*?</form>')
+PLACE_FAILURE_ROUTE = "/near-you/?geo=nta2020%3AMN0102&lens=meetings"
 # Software WebGL, so the controls mount the enhanced map on a GPU-less runner
 # as well; Playwright enables this fallback by default on macOS only.
 SOFTWARE_WEBGL_ARGS = ("--enable-unsafe-swiftshader",)
@@ -831,8 +766,10 @@ ENTRY_SIGNAL_JS = """() => {
 # controller have each reached a terminal state.
 SCRIPTS_SETTLED_JS = """() => {
   const root = document.querySelector('[data-near-you-root]');
-  return ['ready', 'error'].includes(root?.dataset.nearDeferredState)
-    && ['ready', 'failed'].includes(root?.dataset.nearGeographyMapState);
+  const deferredOk = ['ready', 'error'].includes(root?.dataset.nearDeferredState);
+  const hasMap = Boolean(document.querySelector('#near-map-enhanced'));
+  const mapOk = !hasMap || ['ready', 'failed'].includes(root?.dataset.nearGeographyMapState);
+  return deferredOk && mapOk;
 }"""
 
 
@@ -854,8 +791,12 @@ BLANK_TILE = blank_tile_png()
 
 def mutate_row(body: str, mutation: str) -> str:
     if mutation == "removed":
-        return ROW_MARKUP.sub("", body, count=1)
-    return ROW_MARKUP.sub(lambda row: ROW_LINKS_MARKUP.sub(r"\1\2", row.group(0), count=1), body, count=1)
+        return SEARCH_FORM_MARKUP.sub("", body, count=1)
+    return SEARCH_FORM_MARKUP.sub(
+        lambda form: re.sub(r"<input\b[^>]*>", "", form.group(0), count=1),
+        body,
+        count=1,
+    )
 
 
 def install_entry_network(page, base: str, *, tiles: str = "served", hydration: str = "real",
@@ -878,7 +819,8 @@ def install_entry_network(page, base: str, *, tiles: str = "served", hydration: 
                 payload = route.fetch().text()
                 route.fulfill(status=200, content_type="application/json", body=payload[: len(payload) // 2])
                 return
-            if row_mutation and url.path == entry_route and request.resource_type == "document":
+            target = urllib.parse.urlsplit(entry_route)
+            if row_mutation and url.path == target.path and (not target.query or url.query == target.query) and request.resource_type == "document":
                 response = route.fetch()
                 body = response.text()
                 cut = mutate_row(body, row_mutation)
@@ -965,6 +907,7 @@ ENTRY_FAILURE_CASES = (
         "context": lambda induced: {},
         "network": lambda induced: {},
         "init_script": lambda induced: WEBGL_UNAVAILABLE_JS if induced else None,
+        "needs_place": True,
         "drive": run_settled,
         "control_ok": lambda signal, counters: signal["map_runtime"] == "maplibre" and signal["map_state"] == "ready",
         "induced_ok": lambda signal, counters: signal["map_runtime"] == "failed"
@@ -975,6 +918,7 @@ ENTRY_FAILURE_CASES = (
         "context": lambda induced: {},
         "network": lambda induced: {"tiles": "failed" if induced else "served"},
         "init_script": lambda induced: None,
+        "needs_place": True,
         "drive": run_tiles,
         "control_ok": lambda signal, counters: signal["map_runtime"] == "maplibre"
         and counters["tiles_served"] > 0 and counters["tiles_failed"] == 0,
@@ -986,6 +930,7 @@ ENTRY_FAILURE_CASES = (
         "context": lambda induced: {},
         "network": lambda induced: {"hydration": "unavailable"} if induced else {},
         "init_script": lambda induced: None,
+        "needs_place": True,
         "drive": run_settled,
         # The control is the completed hydration: every deferred shell replaced.
         "control_ok": lambda signal, counters: signal["deferred_state"] == "ready" and signal["deferred_hosts"] == 0
@@ -997,6 +942,7 @@ ENTRY_FAILURE_CASES = (
         "context": lambda induced: {},
         "network": lambda induced: {"hydration": "truncated"} if induced else {},
         "init_script": lambda induced: None,
+        "needs_place": True,
         "drive": run_settled,
         "control_ok": lambda signal, counters: signal["deferred_state"] == "ready" and signal["deferred_hosts"] == 0
         and counters["hydration_answers"] == 0,
@@ -1008,29 +954,13 @@ FAILURE_VIEWPORT_ROUTES = (("desktop", 1440, 900, "/"), ("narrow_touch", 390, 84
 
 
 def assert_row_intact(page, expected: list[dict], *, label: str) -> dict:
-    """The row is present, visible, carries every family link and the search
-    anchor with their canonical routes, and the place search is still there."""
-    open_collection_ways(page)
-    snapshot = page.evaluate(ENTRY_LAYOUT_JS, COLLECTION_ROW)
-    row = snapshot["row"]
-    if page.locator(COLLECTION_ROW).count() != 1 or not row or row["hidden"] or row["collapsed"]:
-        raise CollectionRowMissing(f"{label}: collection row is missing, hidden or collapsed: {row}")
-    observed = [
-        (link["kind"], link["family"], link["label"], urllib.parse.urlsplit(link["href"] or "").path)
-        for link in snapshot["links"]
-    ]
-    wanted = [(item["kind"], item["id"] if item["kind"] == "family" else None, item["label"], item["route"]) for item in expected]
-    if observed != wanted:
-        raise CollectionRowMissing(f"{label}: collection links {observed} are not the canonical {wanted}")
-    families = [link for link in snapshot["links"] if link["kind"] == "family"]
-    if len(families) != 6 or any(not link["box"] or link["box"]["hidden"] for link in families):
-        raise CollectionRowMissing(f"{label}: expected six visible family links: {families}")
-    search = [link for link in snapshot["links"] if link["kind"] == "search"]
-    if len(search) != 1 or not search[0]["box"] or search[0]["box"]["hidden"]:
-        raise CollectionRowMissing(f"{label}: the search anchor is missing or hidden: {search}")
-    if not snapshot["search"] or snapshot["search"]["hidden"]:
-        raise CollectionRowMissing(f"{label}: the place search is missing or hidden: {snapshot['search']}")
-    return {"family_links": len(families), "links": len(snapshot["links"]), "search_anchor": search[0]["href"]}
+    """The address search, or the chosen place, is still on the page."""
+    if page.locator(COLLECTION_ROW).count() != 0:
+        raise CollectionRowMissing(f"{label}: a collection row is on the address-first page")
+    search = page.locator("#near-geo-search-input")
+    if search.count() != 1:
+        raise CollectionRowMissing(f"{label}: the address search is missing")
+    return {"search": 1, "collections": len(expected)}
 
 
 def assert_row_links_resolve(page, base: str, expected: list[dict], family: str, *, label: str) -> dict:
@@ -1043,7 +973,7 @@ def assert_row_links_resolve(page, base: str, expected: list[dict], family: str,
         for row in (family_row, search_row):
             if served_document_ok(200, row["route"], body, row):
                 raise AssertionError(f"{label}: landing checker accepted the {control_label} as {row['label']}")
-    href = page.locator(f'{COLLECTION_ROW} a[data-near-collection="search"]').get_attribute("href") or ""
+    href = search_row["route"]
     response = page.request.get(urllib.parse.urljoin(f"{base}/", href))
     if not served_document_ok(response.status, urllib.parse.urlsplit(response.url).path, response.text(), search_row):
         raise AssertionError(f"{label}: the search anchor {href} answered {response.status}, not the search document")
@@ -1054,6 +984,8 @@ def assert_row_links_resolve(page, base: str, expected: list[dict], family: str,
 def capture_entry_case(browser, base: str, expected: list[dict], case: dict, *, induced: bool, viewport: tuple,
                        row_mutation: str | None = None, follow_family: str | None = None) -> dict:
     viewport_name, width, height, route = viewport
+    if case.get("needs_place"):
+        route = PLACE_FAILURE_ROUTE
     side = "induced" if induced else "control"
     label = f"{case['name']}-{side}-{viewport_name}{f'-row-{row_mutation}' if row_mutation else ''}"
     context = browser.new_context(viewport={"width": width, "height": height}, has_touch=width < 500,
@@ -1164,8 +1096,7 @@ def check_legacy_root_hashes(browser, base: str) -> dict:
             if target:
                 page.wait_for_url(f"{base}{target}", timeout=15_000)
             else:
-                open_collection_ways(page)
-                page.locator(COLLECTION_ROW).wait_for(state="visible", timeout=15_000)
+                page.locator("#near-geo-search-input").wait_for(state="visible", timeout=15_000)
                 if page.url != f"{base}/{hash_route}":
                     raise AssertionError(f"retained legacy hash {hash_route} left the entry: {page.url}")
             observed[hash_route] = page.url.replace(base, "")

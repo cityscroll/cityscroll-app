@@ -775,8 +775,14 @@ def shell_snapshot(page) -> dict:
     assert snapshot["targets"], snapshot
     assert min(item["width"] for item in snapshot["targets"]) >= TARGET_SIZE_FLOOR_CSS_PX, snapshot
     assert min(item["height"] for item in snapshot["targets"]) >= TARGET_SIZE_FLOOR_CSS_PX, snapshot
-    assert snapshot["drawer_present"]
-    assert snapshot["map_area"]["width"] > 0 and snapshot["map_area"]["height"] > 0
+    # Before an address the page is the search. The map and its drawer appear
+    # only after a place is chosen, so an entry capture has neither.
+    if snapshot["map_area"]["width"] > 0:
+        assert snapshot["drawer_present"]
+        assert snapshot["map_area"]["height"] > 0
+    else:
+        assert snapshot["map_area"]["height"] == 0
+        assert not snapshot["drawer_present"]
     assert snapshot["place_choice_visible"]
     assert not snapshot["control_occlusion"]
     assert snapshot["nta_codes_in_primary_labels"] == 0
@@ -1152,14 +1158,11 @@ def browser_capture(
                 "snapshot": snapshot,
                 "rendered_html": rendered,
             })
-            if dynamic and width in (390, 1440) and not deferred_failure:
-                # Map-first entry: the map starts in the first viewport and keeps
-                # full geometry. Desktop requires the 240px visible floor; narrow
-                # keeps a positive first-viewport slice while entry chrome varies.
-                # Citywide specials and suggestions follow the map (order 8).
+            if dynamic and width in (390, 1440) and not deferred_failure and snapshot.get("map_top") is not None:
+                # A chosen place keeps the map in the first viewport. The address
+                # search that precedes a place has no map to measure.
                 visible_height = snapshot.get("visible_map_height", 0)
                 map_top = snapshot.get("map_top")
-                assert map_top is not None, snapshot
                 assert 0 <= map_top < height, snapshot
                 assert visible_height > 0, snapshot
                 assert snapshot["map_area"]["height"] >= MINIMUM_VISIBLE_MAP_HEIGHT, snapshot
