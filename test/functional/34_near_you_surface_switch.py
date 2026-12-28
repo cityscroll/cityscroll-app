@@ -35,16 +35,38 @@ def map_reached(page: Page, height: int) -> bool:
     return page.evaluate(MAP_REACHED_JS, height)
 
 
-def assert_switches(page: Page, width: int, height: int) -> None:
-    page.set_viewport_size({"width": width, "height": height})
-    page.goto(f"{BASE}/near-you/", wait_until="networkidle")
+# A chosen neighborhood. The unselected page is only a search, so List / Map
+# lives on the place that follows an address.
+SELECTED_MAP = "/near-you/?geo=nta2020%3AMN0102&surface=map&v=0"
 
-    switch = page.locator("[data-near-surface-switch]")
+
+def open_switch(page: Page, width: int, height: int, wait_until: str) -> str:
+    """Open a page that has the List / Map switch.
+
+    The address-first entry hides it. A selected place shows it beside the
+    half-mile summary. An older map shell still has it on the unselected page.
+    """
+    page.set_viewport_size({"width": width, "height": height})
+    page.goto(f"{BASE}/near-you/", wait_until=wait_until)
+    if page.locator("[data-near-surface-switch]").count() == 0:
+        assert page.locator("form.near-geo-search").is_visible()
+        assert page.locator("[data-near-surface-panel='map']").count() == 0
+        page.goto(f"{BASE}{SELECTED_MAP}", wait_until=wait_until)
+        return "selected"
+    return "entry"
+
+
+def assert_switches(page: Page, width: int, height: int) -> None:
+    kind = open_switch(page, width, height, "networkidle")
+    page.locator("[data-near-you-root][data-enhanced='true']").wait_for()
+
+    switch = page.locator("[data-near-surface-switch]").first
     records = switch.locator('[data-near-surface="records"]')
     map_link = switch.locator('[data-near-surface="map"]')
     results = '[data-near-surface-panel="records"]'
     map_panel = '[data-near-surface-panel="map"]'
 
+    switch.scroll_into_view_if_needed()
     assert switch.is_visible(), f"Records/Map switch hidden at {width}px"
     assert page.locator(results).count() == 1
     assert not is_visible(page, results)
@@ -57,7 +79,13 @@ def assert_switches(page: Page, width: int, height: int) -> None:
     assert is_visible(page, map_panel)
     assert not is_visible(page, results)
     assert page.evaluate("document.activeElement?.dataset.nearSurface") == "map"
-    assert map_reached(page, height), f"the map is outside the first viewport at {width}px"
+    # The address-first place names the board and district before the map, so
+    # the map is not required in the first viewport. The older entry still is.
+    if kind == "entry":
+        assert map_reached(page, height), f"the map is outside the first viewport at {width}px"
+    else:
+        page.locator(map_panel).scroll_into_view_if_needed()
+        assert is_visible(page, map_panel)
 
     records.click()
     assert page.locator("[data-near-you-root]").get_attribute("data-near-mobile-surface") == "records"
@@ -159,17 +187,25 @@ def main() -> None:
                 viewport={"width": 1440, "height": 1000},
                 java_script_enabled=False,
             ).new_page()
-            no_script.goto(f"{BASE}/near-you/", wait_until="domcontentloaded")
-            assert no_script.locator("[data-near-surface-switch]").is_visible()
+            kind = open_switch(no_script, 1440, 1000, "domcontentloaded")
+            switch = no_script.locator("[data-near-surface-switch]").first
+            assert switch.is_visible()
             assert no_script.locator('[data-near-surface-panel="records"]').count() == 1
-            assert is_visible(no_script, '[data-near-surface-panel="records"]')
-            assert is_visible(no_script, '[data-near-surface-panel="map"]')
-            map_href = no_script.locator(
-                '[data-near-surface-switch] [data-near-surface="map"]'
-            ).get_attribute("href") or ""
+            assert no_script.locator('[data-near-surface-panel="map"]').count() == 1
+            # Without the enhanced surface attribute, a selected Map document
+            # still shows both panels. The older entry does too.
+            if kind == "entry":
+                assert is_visible(no_script, '[data-near-surface-panel="records"]')
+                assert is_visible(no_script, '[data-near-surface-panel="map"]')
+            map_href = switch.locator('[data-near-surface="map"]').get_attribute("href") or ""
             map_url = urlsplit(map_href)
             assert map_url.path.rstrip("/") == "/near-you"
-            assert dict(parse_qsl(map_url.query)).get("v") == "0"
+            query = dict(parse_qsl(map_url.query))
+            if kind == "entry":
+                assert query.get("v") == "0"
+            else:
+                assert query.get("surface") == "map"
+                assert query.get("geo")
             browser.close()
     finally:
         server.terminate()

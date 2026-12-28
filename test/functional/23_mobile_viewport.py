@@ -465,7 +465,14 @@ def run(base: str) -> None:
         assert len(no_js_contract["ids"]) <= no_js_contract["count"], no_js_contract
         if len(no_js_contract["ids"]) < no_js_contract["count"]:
             assert no_js_page.locator(".near-results-more a").count() == 1, no_js_contract
-        assert no_js_contract["bags"] == ["citywide", "virtual", "unlocated"], no_js_contract
+        # Address-first entry has no citywide, virtual, or unlocated bags.
+        # The older map shell still publishes those three.
+        if no_js_page.locator(".near-special-records [data-bag]").count() == 0:
+            assert no_js_page.locator("form.near-geo-search").is_visible()
+            assert no_js_contract["bags"] == [], no_js_contract
+            assert no_js_contract["ids"] == [], no_js_contract
+        else:
+            assert no_js_contract["bags"] == ["citywide", "virtual", "unlocated"], no_js_contract
         assert no_js_contract["controlsHidden"], no_js_contract
 
         no_js_page.goto(f"{base}following/", wait_until="domcontentloaded", timeout=30_000)

@@ -968,7 +968,7 @@
       "id": "map-exploration-boroughs",
       "url": "near-you/",
       "feature": "map-exploration",
-      "description": "Open the city map to browse civic activity density by borough, then drill into districts.",
+      "description": "Start at Near You with an address search. The map and area list appear after a place is chosen; the next example opens a borough map.",
       "localOnly": true,
       "expectations": {
         "pathname": "/near-you/",
@@ -978,10 +978,7 @@
             "text": "Near you"
           },
           {
-            "selector": "[data-geography-areas], #near-area-list"
-          },
-          {
-            "selector": "#nearMapSvg:not([aria-hidden=\"true\"]), .near-map-enhanced"
+            "selector": "form.near-geo-search"
           }
         ],
         "notVisible": [
