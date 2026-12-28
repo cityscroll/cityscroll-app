@@ -72,12 +72,25 @@ export function vendorMoney(value) {
   }).format(value);
 }
 
-/** `2026-12-02` or a full timestamp as `Dec 2, 2026`; anything else is dropped. */
+/** A published date in words. Unreadable values are dropped, never shown as written. */
 export function vendorDate(value) {
-  const text = clean(value, 40);
-  const match = text.match(/^(\d{4})-(\d{2})-(\d{2})/);
-  if (!match) return "";
-  return formatHumanDate(match[0]);
+  return formatHumanDate(clean(value, 40));
+}
+
+function publishedPurpose(fields) {
+  return clean(fields?.purpose || fields?.contract_purpose || fields?.prime_contract_purpose, 400);
+}
+
+/** Purpose is the title when the source published one. The code stays a label, and is the title only when no purpose was published. */
+function contractTitleParts(fields) {
+  const code = normalizeProcurementTitle(clean(fields?.short_title, 400) || null, {
+    pin: fields?.pin,
+    contract_id: fields?.contract_id,
+    request_id: fields?.request_id,
+  }).display_title || clean(fields?.short_title, 400);
+  const purpose = publishedPurpose(fields);
+  if (purpose && purpose !== code) return { title: purpose, code: code || "" };
+  return { title: purpose || code || "Untitled contract", code: "" };
 }
 
 function stageEntry(stages, stage) {
@@ -98,11 +111,7 @@ function contractRow(result) {
   const award = stageEntry(stages, "award");
   const stage = STAGE_ORDER.find((candidate) => stageEntry(stages, candidate)) || null;
   const lead = registered || award;
-  const title = normalizeProcurementTitle(clean(fields.short_title, 400) || null, {
-    pin: fields.pin,
-    contract_id: fields.contract_id,
-    request_id: fields.request_id,
-  }).display_title || clean(fields.short_title, 400) || "Untitled contract";
+  const titled = contractTitleParts(fields);
   const agencyName = clean(fields.agency_name, 200);
   const agencyRef = agencyName ? entityRouteRef("agency", agencyName) : "";
   const noticeHref = Array.isArray(result?.compatibility?.city_record_notice_hrefs)
@@ -113,7 +122,8 @@ function contractRow(result) {
     contract_id: clean(fields.contract_id, 320) || null,
     href: clean(result?.compatibility?.canonical_href, 600) || `/procurements/${encodeURIComponent(id)}`,
     notice_href: /^\/notices\/[A-Za-z0-9_-]{1,80}$/.test(noticeHref) ? noticeHref : "",
-    title,
+    title: titled.title,
+    code: titled.code,
     vendor_name: clean(fields.vendor_name, 200),
     agency_name: agencyName,
     agency_href: agencyRef ? entityHref({ ref: agencyRef, label: agencyName }) : "",
@@ -343,6 +353,34 @@ function plural(count, one, many = `${one}s`) {
   return `${count.toLocaleString("en-US")} ${count === 1 ? one : many}`;
 }
 
+/**
+ * One contract count for the lede and the registered-total tile.
+ * A shorter list, or rows with no published registered amount, is a clause
+ * on that count rather than a second number.
+ */
+export function vendorContractCountText(view) {
+  const listed = view.rows.length;
+  const matched = Number.isInteger(view.total_matches) && view.total_matches > listed
+    ? view.total_matches
+    : listed;
+  const registered = Number.isInteger(view.registered_count) ? view.registered_count : listed;
+  const clauses = [];
+  if (matched > listed) {
+    const gap = matched - listed;
+    clauses.push(gap === 1
+      ? "1 more matched contract is not listed here"
+      : `${gap.toLocaleString("en-US")} more matched contracts are not listed here`);
+  }
+  if (view.registered_total != null && registered < listed) {
+    const gap = listed - registered;
+    clauses.push(gap === 1
+      ? "1 has no published registered amount"
+      : `${gap.toLocaleString("en-US")} have no published registered amount`);
+  }
+  const base = plural(listed, "contract");
+  return clauses.length ? `${base}, ${clauses.join(", ")}` : base;
+}
+
 function agencyLink(agency) {
   if (!agency.href) return `<span class="vendor-agency-pill">${esc(agency.name)}</span>`;
   return constellationLink({
@@ -355,6 +393,9 @@ function agencyLink(agency) {
 }
 
 function renderContractRow(row) {
+  const code = row.code && row.code !== row.title
+    ? `<span class="vendor-contract-code">${esc(row.code)}</span>`
+    : "";
   const links = [
     constellationLink({
       href: row.href,
@@ -363,6 +404,7 @@ function renderContractRow(row) {
       attributes: { "data-pivot-target-kind": "procurement" },
       escape: esc,
     }),
+    code,
   ].join("");
   const agency = row.agency_name
     ? (row.agency_href
@@ -386,9 +428,7 @@ function kpiTile(label, value, detail = "") {
 }
 
 export function vendorSubtitle(view) {
-  const count = view.truncated
-    ? `Latest ${view.rows.length.toLocaleString("en-US")} of ${view.total_matches.toLocaleString("en-US")} contracts`
-    : plural(view.rows.length, "contract");
+  const count = vendorContractCountText(view);
   if (view.agencies.length === 1) return `${count} with ${view.agencies[0].name}`;
   if (view.agencies.length > 1) return `${count} across ${plural(view.agencies.length, "agency", "agencies")}`;
   return count;
@@ -413,7 +453,7 @@ export function renderVendorHero(view) {
 
 export function renderVendorKpis(view) {
   const tiles = [];
-  if (view.registered_total != null) tiles.push(kpiTile("Registered total", vendorMoney(view.registered_total), plural(view.registered_count, "contract")));
+  if (view.registered_total != null) tiles.push(kpiTile("Registered total", vendorMoney(view.registered_total), vendorContractCountText(view)));
   if (view.award_total != null) tiles.push(kpiTile("Awards total", vendorMoney(view.award_total), plural(view.award_count, "award")));
   if (view.agencies.length) tiles.push(kpiTile("Agencies", view.agencies.length.toLocaleString("en-US")));
   if (!tiles.length) return "";

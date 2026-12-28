@@ -31,6 +31,7 @@ import {
   vendorSubtitle,
 } from "./vendor_document.mjs";
 import { vendorStem } from "./vendor_stem.mjs";
+import { recordCardHTML } from "./record_card.mjs";
 import { readDataPlaneJson } from "../worker/src/lib/data_plane_json.mjs";
 
 export const VENDOR_DIRECTORY_SCHEMA = "cityscroll.vendor_directory.v1";
@@ -390,18 +391,44 @@ function renderSearch(view) {
   const clear = view.query || view.agency
     ? `<a class="vendor-directory-clear" href="/vendors/">Clear filters</a>`
     : "";
-  return `<form class="cap-filter-bar vendor-directory-search" method="get" action="/vendors/" role="search"><label class="vendor-directory-field">Vendor name <input type="search" name="q" value="${esc(view.query)}" maxlength="${QUERY_MAX}" autocomplete="off"></label><label class="vendor-directory-field">Agency <select name="agency">${options}</select></label><button type="submit">Search</button>${clear}</form>`;
+  return `<form class="cap-filter-bar vendor-directory-search" method="get" action="/vendors/" role="search"><label class="vendor-directory-field">Vendor name <input type="search" name="q" value="${esc(view.query)}" maxlength="${QUERY_MAX}" autocomplete="off"></label><label class="vendor-directory-field">Agency <select name="agency">${options}</select></label><button type="submit" class="cap-button">Search</button>${clear}</form>`;
+}
+
+function awardFact(countValue) {
+  if (!countValue) return "";
+  return `${plural(countValue, "award")} we could match to this vendor`;
 }
 
 function renderVendorItem(item) {
-  const awards = item.award_count ? plural(item.award_count, "linked award") : "";
-  const agencies = item.agency_count ? plural(item.agency_count, "agency", "agencies") : "";
-  const meta = [awards, agencies].filter(Boolean).join(" · ");
-  return `<li class="cap-row vendor-directory-row" data-entity-ref="${esc(item.id)}"><div class="cap-row-main"><h3 class="cap-row-title"><a href="${esc(item.href)}">${esc(item.title)}</a></h3>${meta ? `<p class="cap-row-meta">${esc(meta)}</p>` : ""}</div></li>`;
+  const facts = [awardFact(item.award_count), item.agency_count ? plural(item.agency_count, "agency", "agencies") : ""].filter(Boolean);
+  return recordCardHTML({
+    id: item.id,
+    kind: "record",
+    kindLabel: "Vendor",
+    title: item.title,
+    href: item.href,
+    facts,
+  }, {
+    esc,
+    className: "vendor-directory-row",
+    headingClassName: "cap-row-title",
+    attributes: ` data-entity-ref="${esc(item.id)}"`,
+  });
 }
 
 function renderRegisteredItem(item) {
-  return `<li class="cap-row vendor-directory-row"><div class="cap-row-main"><h3 class="cap-row-title"><a href="${esc(item.href)}">${esc(item.title)}</a></h3><p class="cap-row-meta">${esc(plural(item.contract_count, "registered contract"))}</p></div><div class="cap-row-aside"><span class="vendor-directory-value">${esc(vendorMoney(item.value))}</span></div></li>`;
+  return recordCardHTML({
+    id: item.stem,
+    kind: "record",
+    kindLabel: "Vendor",
+    title: item.title,
+    href: item.href,
+    facts: [item.contract_count ? plural(item.contract_count, "registered contract") : "", vendorMoney(item.value)].filter(Boolean),
+  }, {
+    esc,
+    className: "vendor-directory-row vendor-directory-registered",
+    headingClassName: "cap-row-title",
+  });
 }
 
 function renderPagination(view) {
@@ -415,7 +442,7 @@ function renderPagination(view) {
 function directoryLede(view) {
   if (view.state === "unavailable") return "";
   const scope = [view.query ? `matching “${view.query}”` : "", view.agency_label ? `with ${view.agency_label}` : ""].filter(Boolean).join(" ");
-  return `${plural(view.total_count, "vendor")}${scope ? ` ${scope}` : ""}`;
+  return `${plural(view.total_count, "vendor")} with matched award notices${scope ? ` ${scope}` : ""}`;
 }
 
 function directoryBody(view) {
@@ -425,7 +452,7 @@ function directoryBody(view) {
     return `${header}${renderSearch(view)}<p class="vendor-state">The vendor directory could not be read. <a href="/vendors/">Reload this page</a> to try again.</p>`;
   }
   const ranked = view.state === "available"
-    ? `<section class="vendor-directory-section" aria-labelledby="vendor-awards"><h2 id="vendor-awards">${view.query || view.agency ? "Matching vendors" : "Most linked awards"}</h2><ol class="cap-list vendor-directory-list">${view.items.map(renderVendorItem).join("")}</ol>${renderPagination(view)}</section>`
+    ? `<section class="vendor-directory-section" aria-labelledby="vendor-awards"><h2 id="vendor-awards">${view.query || view.agency ? "Matching vendors" : "Most matched awards"}</h2><ol class="cap-list vendor-directory-list">${view.items.map(renderVendorItem).join("")}</ol>${renderPagination(view)}</section>`
     : `<p class="vendor-state">No vendors match these filters. <a href="/vendors/">Clear filters</a> to see every vendor.</p>`;
   const registered = view.registered.length
     ? `<section class="vendor-directory-section" aria-labelledby="vendor-registered"><h2 id="vendor-registered">Largest registered value</h2><ol class="cap-list vendor-directory-list">${view.registered.map(renderRegisteredItem).join("")}</ol></section>`
@@ -444,7 +471,7 @@ export function renderVendorDirectoryPage(view, options = {}) {
   return renderCapabilityPageShell({
     route: "/vendors/",
     title: "Vendors",
-    description: "City vendors by linked awards and registered contract value, with each vendor's contracts and agencies.",
+    description: "Vendors with matched award notices, and the registered value of their contracts.",
     capabilityRef: "organizations.browse@1",
     activeNav: "browse",
     canonicalHref: `https://cityscroll.org${directoryHref(filters)}`,

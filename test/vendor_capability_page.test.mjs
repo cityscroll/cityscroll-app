@@ -48,9 +48,14 @@ test("the directory page leads with a Vendors heading, a search form, an agency 
   assert.match(html, /<form[^>]*method="get"[^>]*action="\/vendors\/"/);
   assert.match(html, /<input type="search" name="q"/);
   assert.match(html, /<select name="agency">/);
-  assert.match(html, /<h2 id="vendor-awards">Most linked awards<\/h2>/);
+  assert.match(html, /<h2 id="vendor-awards">Most matched awards<\/h2>/);
+  assert.match(html, new RegExp(`${view.total_count.toLocaleString("en-US")} vendors with matched award notices`));
+  assert.match(html, /<button type="submit" class="cap-button">Search<\/button>/);
+  assert.doesNotMatch(html, /<button(?![^>]*class=)/);
   assert.match(html, /<h2 id="vendor-registered">Largest registered value<\/h2>/);
-  assert.equal((html.match(/class="cap-row vendor-directory-row"/g) || []).length, VENDOR_DIRECTORY_PAGE_SIZE + view.registered.length);
+  assert.equal((html.match(/data-record-card="record"/g) || []).length, VENDOR_DIRECTORY_PAGE_SIZE + view.registered.length);
+  assert.match(html, /awards we could match to this vendor/);
+  assert.doesNotMatch(html, /linked award/);
   assert.match(html, /href="\/vendors\/[^"]+\/">/);
   assert.match(html, /rel="alternate" type="application\/xml"[^>]*href="\/vendors\/\?format=xml"/);
   assert.ok(Buffer.byteLength(html) <= DIRECTORY_BUDGET, `directory is ${Buffer.byteLength(html)} bytes`);
