@@ -10,6 +10,7 @@
 // the same idempotency key); other non-2xx responses are `rejected`.
 
 import { deliverMail } from "./mail_transport.mjs";
+import { emailPlainText } from "./email_shell.mjs";
 
 /**
  * Send one transactional email through the engine's existing Resend sender.
@@ -19,6 +20,7 @@ import { deliverMail } from "./mail_transport.mjs";
  * @param {string|string[]} message.to - recipient(s).
  * @param {string} message.subject
  * @param {string} message.html
+ * @param {string} [message.text] - plain-text part. Derived from the HTML when omitted.
  * @param {string|null} [message.idempotencyKey] - provider dedupe key (kept ~24h).
  * @param {object} [message.headers] - extra message headers (e.g. List-Unsubscribe).
  * @returns {Promise<object>} the provider response body on acceptance.
@@ -26,13 +28,13 @@ import { deliverMail } from "./mail_transport.mjs";
  */
 export async function sendTransactionalEmail(
   env,
-  { to, subject, html, idempotencyKey = null, headers = undefined } = {},
+  { to, subject, html, text = null, idempotencyKey = null, headers = undefined } = {},
   { kind = "transactional", request } = {},
 ) {
   // The sender is operational configuration (set in wrangler [vars]), never a
   // hardcoded address: ALERTS_FROM is the engine's canonical transactional sender.
   const from = env.ALERTS_FROM || env.ALERTS_REPLY_TO;
-  const body = { from, to, subject, html };
+  const body = { from, to, subject, html, text: text || emailPlainText(html) };
   if (headers) body.headers = headers;
 
   let response;

@@ -152,9 +152,10 @@ for (const fixture of FIXTURES) {
       const lines = linesOf(items[0]);
       assert.ok(lines.length <= 5, `${lang} ${lines.length} lines: ${lines.join(" | ")}`);
       assert.equal(buttonsOf(items[0]).length, 1);
-      // Button plus the official source; only a hearing notice adds its two actions.
+      // Linked title, one button, and at most one source link.
+      // A hearing notice also keeps its calendar and join actions.
       const anchors = items[0].match(/<a /g).length;
-      assert.ok(anchors <= 2 + (fixture.extras?.length || 0), `${anchors} links`);
+      assert.ok(anchors <= 3 + (fixture.extras?.length || 0), `${anchors} links`);
       assert.doesNotMatch(items[0], /mailto:|tel:|81026P0002001|555-0100|Competitive Sealed/);
     }
     const [item] = itemsOf(render(fixture));
@@ -165,10 +166,10 @@ for (const fixture of FIXTURES) {
   });
 }
 
-test("a rezoning item has one link: the button to the ZAP project", () => {
+test("a rezoning item links the title and the button to the ZAP project", () => {
   const [item] = itemsOf(render(FIXTURES.find((f) => f.name === "rezone")));
-  assert.equal(item.match(/<a /g).length, 1);
-  assert.match(item, /href="https:\/\/zap\.planning\.nyc\.gov\/projects\/2026M0001"/);
+  assert.equal(item.match(/<a /g).length, 2);
+  assert.equal(item.match(/href="https:\/\/zap\.planning\.nyc\.gov\/projects\/2026M0001"/g).length, 2);
 });
 
 test("dates read as a weekday and day, with time and days left where known", () => {

@@ -238,7 +238,7 @@ test("digestSendTestForEmail: live sends one rollup without advancing state by d
     assert.equal(await ALERT_STATE.get("stats:alltime:digest"), null, "probe send must not bump all-time digest stats");
     assert.equal(await ALERT_STATE.get(`stats:digest:${today}`), null, "probe send must not bump rolling digest stats");
     assert.equal(await ALERT_STATE.get(`hist:digest:${today}`), null, "probe send must not bump digest history");
-    assert.match(sentEmails[0].html, /Manage alerts/i);
+    assert.match(sentEmails[0].html, /Change or pause/);
   });
 });
 
