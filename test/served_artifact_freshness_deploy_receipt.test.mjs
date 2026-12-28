@@ -139,13 +139,3 @@ test("the watchdog workflow sends the observing run identity with its scheduler 
   assert.match(workflow, /observer_revision=\$GITHUB_SHA/);
   assert.match(workflow, /admin\/reliability\/scheduler\?\$observer/);
 });
-
-test("the independent scheduler trigger supplies the credential its cycle needs", () => {
-  const plist = readFileSync(new URL("../ops/launchd/com.cityscroll.external-schedules.plist.template", import.meta.url), "utf8");
-  // launchd inherits no login shell, which is why the heartbeat write never ran.
-  assert.match(plist, /<key>EnvironmentVariables<\/key>/);
-  assert.match(plist, /CITYSCROLL_ADMIN_KEY_FILE/);
-  assert.match(plist, /CROL_EXTERNAL_SCHEDULE_STATE_DIR/);
-  // The credential is referenced by path, never embedded in the tracked template.
-  assert.doesNotMatch(plist, /<key>CITYSCROLL_ADMIN_KEY<\/key>/);
-});

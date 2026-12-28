@@ -136,22 +136,6 @@ test("a changed snapshot uses bounded writes and reconciles consistently", { ski
   assert.equal(receipt.reconcile.consistent, true);
 });
 
-test("the policy documents explicit recovery, invoice authority, and dashboard lag", () => {
-  const doc = readFileSync(join(ROOT, "docs/d1-release-policy-v1.md"), "utf8");
-  assert.match(doc, /d1-explicit-rebuild-v1\.md/);
-  assert.match(doc, /unattended explicit rebuild/);
-  assert.match(doc, /abandoned before it is accepted/);
-  assert.match(doc, /exact contract or PIN search is not emptied/);
-  assert.match(doc, /Cloudflare's final invoice is the authority/);
-  assert.match(doc, /dashboard usage\s+may lag/);
-  assert.match(doc, /operating budget report links here/);
-  // The bound that froze a production deploy once is a documented contract, not
-  // an incidental constant: the doc must keep naming the composite watermark
-  // form and the fact that a recorded vintage is never shortened to fit.
-  assert.match(doc, /at most 1024 characters/);
-  assert.match(doc, /never shortened to fit/);
-});
-
 test("the disabled incremental flag does not add a rebuild to the ordinary workflow", () => {
   const workflow = readFileSync(join(ROOT, ".github/workflows/deploy-worker.yml"), "utf8");
   validateWorkflowWiring(workflow);

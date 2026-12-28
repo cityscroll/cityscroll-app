@@ -817,11 +817,9 @@ test("no surface a cycle produces carries the key, the assertion, or a minted to
 
 test("the App path is documented as three files, with the read-only checks that prove it", async () => {
   const docs = await readFile(new URL("../docs/external-schedule-outbox.md", import.meta.url), "utf8");
-  const template = await readFile(new URL("../ops/launchd/com.cityscroll.external-schedules.plist.template", import.meta.url), "utf8");
   const installer = await readFile(new URL("../tools/install_external_schedule_launchd.sh", import.meta.url), "utf8");
   for (const variable of Object.values(GITHUB_APP_FILE_VARS)) {
     assert.match(docs, new RegExp(variable), `${variable} is undocumented`);
-    assert.match(template, new RegExp(`<key>${variable}</key>`), `${variable} is missing from the trigger`);
     assert.match(installer, new RegExp(`__${variable}__`), `${variable} is not substituted by the installer`);
   }
   // The verification an operator actually runs before anything is delivered.

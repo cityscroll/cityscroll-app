@@ -68,9 +68,9 @@ export const REPAIR_RESULT_OUTCOMES = Object.freeze(["repaired", "failed", "judg
 // failed fix would queue a repair for its own failure notice.
 export const REPAIR_QUEUE_EXCLUDED_GUARDS = Object.freeze(["ops-repair-judgment", "provider-mail-quota-drill", "provider-mail-quota"]);
 
-// The launchd agent in ops/launchd/com.cityscroll.external-schedules.plist.template
-// runs the cycle on this interval, so this is the queue's real pickup cadence
-// rather than a cadence this module invents. A test pins the two together.
+// tools/install_external_schedule_launchd.sh writes StartInterval 60 for the
+// external-schedules agent, so this is the queue's real pickup cadence rather
+// than a cadence this module invents.
 export const REPAIR_PICKUP_INTERVAL_MS = 60 * 1000;
 // The window schedulerWatchdogSnapshot already treats as live. Past it, the
 // cycle is not demonstrably running and no pickup time can be honestly named.

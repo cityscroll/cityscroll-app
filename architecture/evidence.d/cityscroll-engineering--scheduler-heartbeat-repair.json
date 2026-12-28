@@ -10,10 +10,6 @@
       "path": "worker/src/admin.mjs"
     },
     {
-      "id": "scheduler-heartbeat-trigger",
-      "path": "ops/launchd/com.cityscroll.external-schedules.plist.template"
-    },
-    {
       "id": "served-artifact-freshness-deploy-basis",
       "path": ".github/workflows/served-artifact-freshness.yml"
     }
