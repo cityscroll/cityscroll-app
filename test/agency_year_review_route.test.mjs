@@ -267,8 +267,16 @@ with sync_playwright() as p:
             links = page.locator("article a[href^='#yr-']")
             assert links.count() >= 3
             for index in range(3):
+                # The open counting-rule panel is fixed over the article. On a
+                # narrow viewport it covers the next figure, so Enter never
+                # reaches that link. A reader closes the panel first.
+                open_panel = page.locator(".year-review-panel:target")
+                if open_panel.count():
+                    open_panel.locator("a[href='#main']").click()
+                    open_panel.wait_for(state="hidden")
                 link = links.nth(index)
                 href = link.get_attribute("href")
+                link.scroll_into_view_if_needed()
                 link.focus()
                 link.press("Enter")
                 page.locator(href).wait_for(state="visible")
