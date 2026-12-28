@@ -461,18 +461,14 @@ def run(base: str) -> None:
                 scopeCount: Number(document.querySelector('[data-scope-count]')?.dataset.scopeCount || 0),
                 previewRows: document.querySelectorAll('[data-following-preview-panel] [data-record-id]').length,
                 criteriaMethod: document.querySelector('[data-following-preview-form]')?.method,
-              primaryActionLabel: document.querySelector('[data-following-preview-form] button[type="submit"]')?.textContent?.trim(),
-              quietPrompt: /Follow what you care about/.test(
+              primaryActionLabel: document.querySelector('[data-following-subscribe-submit]')?.textContent?.trim(),
+              quietPrompt: /Get an email when something changes/.test(
                 document.querySelector('[data-following-panel="create"]')?.textContent || ''
               ),
-              noSubscribeForm: !document.querySelector('[data-following-subscribe-form]'),
+              hasSubscribeForm: Boolean(document.querySelector('[data-following-subscribe-form]')),
               journey: document.querySelector('[data-following-root]')?.dataset.followingJourney || '',
-              topicControls: [...document.querySelectorAll(
-                '[data-following-topic-scope] button.ui-filter-chip[data-following-scope-axis="topic"]'
-              )].map(el => ({tag: el.tagName, pressed: el.getAttribute('aria-pressed')})),
-              placeControls: [...document.querySelectorAll(
-                '[data-following-place-scope] button.ui-filter-chip[data-following-scope-axis="place"]'
-              )].map(el => ({tag: el.tagName, pressed: el.getAttribute('aria-pressed')})),
+              topicValues: [...document.querySelectorAll('[data-following-sentence-topic] option')].map(el => el.value),
+              placeValues: [...document.querySelectorAll('[data-following-sentence-place] option')].map(el => el.value),
               lensSelects: document.querySelectorAll('select[name="lens"]').length,
               sectionOrder: [...document.querySelectorAll('#your-following, #create, #packs')]
                 .map(el => el.id),
@@ -480,18 +476,16 @@ def run(base: str) -> None:
             })"""
         )
         assert following_contract["scopeCount"] == following_contract["previewRows"], following_contract
-        assert following_contract["primaryActionLabel"] == "Preview matches", following_contract
+        assert following_contract["primaryActionLabel"] == "Start alert", following_contract
         assert following_contract["criteriaMethod"] == "get", following_contract
         assert following_contract["quietPrompt"], following_contract
-        assert following_contract["noSubscribeForm"], following_contract
+        assert following_contract["hasSubscribeForm"], following_contract
         assert following_contract["journey"] == "choose", following_contract
-        assert len(following_contract["topicControls"]) >= 5, following_contract
-        assert len(following_contract["placeControls"]) >= 5, following_contract
-        for control_group in (following_contract["topicControls"], following_contract["placeControls"]):
-            assert all(
-                control["tag"] == "BUTTON" and control["pressed"] in {"true", "false"}
-                for control in control_group
-            ), following_contract
+        assert len(following_contract["topicValues"]) >= 5, following_contract
+        assert "money" in following_contract["topicValues"], following_contract
+        assert len(following_contract["placeValues"]) >= 5, following_contract
+        assert "" in following_contract["placeValues"], following_contract
+        assert "Queens" in following_contract["placeValues"], following_contract
         assert following_contract["lensSelects"] == 0, following_contract
         # Create leads; saved watches are secondary (not a fixed top invariant).
         assert following_contract["sectionOrder"] == ["create", "your-following", "packs"], following_contract

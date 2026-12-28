@@ -235,6 +235,8 @@ function readRefineFilter() {
   try {
     filter = JSON.parse(form.elements.filter?.value || "{}") || {};
   } catch { filter = {}; }
+  const topic = form.querySelector("[data-following-sentence-topic]");
+  if (topic && form.elements.lens) form.elements.lens.value = topic.value;
   const q = String(form.elements.q?.value || "").trim();
   const lens = form.elements.lens?.value || root?.dataset.followingLens || "money";
   syncAvailabilityControls(form, filter);
@@ -271,10 +273,14 @@ function readRefineFilter() {
   } else {
     delete filter.communityBoard;
   }
-  const boro = String(form.elements.boro?.value || "").trim();
-  if (boro) {
-    const lens = form.elements.lens?.value || "money";
-    if (lens === "land") {
+  const place = form.querySelector("[data-following-sentence-place]");
+  const boro = String((place || form.elements.boro)?.value || "").trim();
+  if (place || form.elements.boro) {
+    const placeLens = form.elements.lens?.value || "money";
+    if (!boro) {
+      delete filter.borough;
+      delete filter.boro;
+    } else if (placeLens === "land") {
       filter.boro = boro;
       delete filter.borough;
     } else {
@@ -283,8 +289,8 @@ function readRefineFilter() {
     }
   }
   syncMoneyLeadTimeControls(form, filter);
-  const freqInput = form.querySelector('input[name="freq"]:checked');
-  const frequency = freqInput?.value === "weekly" ? "weekly" : "daily";
+  const freqField = form.querySelector("[data-following-sentence-freq]") || form.querySelector('input[name="freq"]:checked');
+  const frequency = freqField?.value === "weekly" ? "weekly" : "daily";
   const hiddenFilter = form.elements.filter;
   if (hiddenFilter) hiddenFilter.value = JSON.stringify(filter);
   const subscribeFilter = root?.querySelector("[data-following-subscribe-form] [name=filter]");
@@ -390,6 +396,21 @@ function syncLocationForTab(tab, historyMode = "replace") {
 
 function setTab(tab, { historyMode = "replace" } = {}) {
   if (!root) return;
+  if (root.dataset.followingSentenceForm === "true") {
+    const tabs = root.querySelectorAll("[data-following-tab]");
+    for (const button of tabs) {
+      const on = button.dataset.followingTab === tab;
+      button.setAttribute("aria-selected", on ? "true" : "false");
+      button.classList.toggle("is-selected", on);
+    }
+    const panelId = tab === "watches" ? "your-following" : tab;
+    if (tab === "packs") {
+      root.querySelector("[data-following-packs-disclosure]")?.setAttribute("open", "");
+    }
+    root.querySelector(`#${panelId}`)?.scrollIntoView?.({ block: "start" });
+    syncLocationForTab(tab, historyMode);
+    return;
+  }
   const tabs = root.querySelectorAll("[data-following-tab]");
   for (const button of tabs) {
     const on = button.dataset.followingTab === tab;
@@ -448,6 +469,13 @@ function promotePersonalWhenWatches() {
   const packs = root.querySelector("#packs");
   const tabs = root.querySelector("[data-following-tabs]");
   if (!personal || !create) return;
+
+  if (root.dataset.followingSentenceForm === "true") {
+    personal.dataset.followingPersonalMode = personal.classList.contains("following-personal--demoted")
+      ? "demoted"
+      : "secondary";
+    return;
+  }
 
   if (count < 1) {
     root.dataset.followingLayout = root.dataset.followingLayout === "create-first" ? "create-first" : "browse";

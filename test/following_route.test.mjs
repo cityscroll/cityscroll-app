@@ -86,7 +86,8 @@ test("generic homepage onboarding opens the Following choose step", () => {
   assert.equal(watch.requested, false);
   assert.match(html, /data-following-journey="choose"/);
   assert.match(html, /Choose what to follow/);
-  assert.doesNotMatch(html, /data-following-subscribe-form/);
+  assert.match(html, /data-following-subscribe-form/);
+  assert.match(html, /Start alert/);
 });
 
 test("homepage scoped entry round-trips the canonical Following URL", () => {
@@ -109,7 +110,7 @@ test("invalid homepage context and direct Following entry stay on the canonical 
   assert.equal(homeFollowingEntryHref({ lens: "not-a-lens", filter: { keywords: ["x"] } }), HOME_FOLLOWING_ONBOARDING_HREF);
   const direct = renderFollowingDocument(buildFollowingViewModel({}));
   assert.match(direct, /data-following-journey="choose"/);
-  assert.match(direct, /Follow what you care about/);
+  assert.match(direct, /Get an email when something changes/);
   const unrecognized = renderFollowingDocument(buildFollowingViewModel(
     watchFromFollowingParams(new URLSearchParams("lens=not-a-lens&filter=%7B%7D")),
   ));

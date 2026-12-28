@@ -1,7 +1,7 @@
 /**
  * Track A (Browse / understand) HCI improvements characterization.
  * Covers notice action order, Following labeling, money award clustering,
- * phase history disclosure, Near-you list-first, and Following scope chips.
+ * phase history disclosure, Near-you list-first, and Following sentence choices.
  */
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -73,7 +73,7 @@ test("Exams browser exposes format as the primary rail with More filters", () =>
   assert.match(exams, /updateStaffingMoreFiltersState/);
 });
 
-test("Following handoff renders scope chips and count before the email field", () => {
+test("Following handoff renders the sentence choices, then the email field, then the scope chips and count", () => {
   const view = buildFollowingViewModel({
     lens: "money",
     filter: { keywords: ["housing"], agency: "Parks", borough: "Brooklyn" },
@@ -82,10 +82,10 @@ test("Following handoff renders scope chips and count before the email field", (
     requested: true,
   });
   const body = renderFollowingBody(view);
-  const scope = body.indexOf("data-following-scope-panel");
-  const chips = body.indexOf("following-scope-chips");
+  const sentence = body.indexOf("data-following-sentence");
   const email = body.indexOf('name="email"');
-  assert.ok(scope >= 0 && chips > scope && email > chips);
+  const chips = body.indexOf("following-scope-chips");
+  assert.ok(sentence >= 0 && email > sentence && chips > email);
   assert.match(body, /data-scope-axis="topic"/);
   assert.match(body, /housing/);
   assert.match(body, /Parks/);

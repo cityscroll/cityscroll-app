@@ -195,7 +195,7 @@ def run_journeys(base: str) -> None:
 
         # A3: save, reload, and edit keep the canonical availability expression.
         page.get_by_label("Email address").fill("resident@example.test")
-        page.get_by_role("button", name="Create alert").click()
+        page.get_by_role("button", name="Start alert").click()
         page.get_by_text("You're subscribed — we'll email you.").wait_for(state="visible", timeout=30_000)
         page.reload(wait_until="domcontentloaded", timeout=30_000)
         page.locator("[data-following-availability]").wait_for(state="visible", timeout=30_000)
@@ -236,7 +236,7 @@ def run_journeys(base: str) -> None:
         install_routes(failing)
         open_following(failing, base, "lens=meetings&availability_preset=evenings_weekends")
         failing.route(f"{base}/following**", lambda route: route.fulfill(status=503, body="preview unavailable"))
-        failing.locator("[data-following-preview-form] button[type=submit]").click()
+        failing.locator("[data-following-preview-form]").evaluate("form => form.requestSubmit()")
         failing.get_by_text("The quick preview is not ready.").wait_for(state="visible", timeout=30_000)
         assert failing.get_by_label("Evenings and weekends").is_checked()
         assert failing.locator("[data-following-preview-state='ready']").count() == 0

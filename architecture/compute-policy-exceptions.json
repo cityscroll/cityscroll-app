@@ -3111,7 +3111,7 @@
       },
       "evidence_digest": "02b177c24f2a1bed127fd3d6237ce4c71edb31708a6e7bcd9ef787bb445bacca",
       "expires_at": "2027-12-31",
-      "code_digest": "f5ddf818dd9c1b6446394442dda775dab75fef98a0914c3bfc51757671b3aa02"
+      "code_digest": "585c7b50ebf2fc19f84745b31bdd1179d9d261a5ee255c4dd563e0702221d19f"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -9588,7 +9588,7 @@
       },
       "expires_at": "2027-12-31",
       "evidence_digest": "0d3bc63db42b73fc01cc4896a04a40ad6eabba22fc68ee42b79f55f8ab3179de",
-      "code_digest": "ce7a6d46143df5005f999343c46ac6a7a76d7ab1958e5855c968c30d60708407"
+      "code_digest": "a821831088c1c3e75a389ee7a5aa728e61ef077cb5edf282d8bf1bfa71133d00"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -10636,7 +10636,7 @@
       "rationale": "The reader wording changed inside this existing caller. The timed fixture stays inside the same small budget.",
       "evidence_digest": "5626396e142f73c1dd48af3b220ef93d6616f62bf728fda40015050f869cab7d",
       "expires_at": "2027-12-31",
-      "code_digest": "212294c7bc82d8fa832f85fdb435125a568a71cddde52bbef1fcacf5eeda9e68",
+      "code_digest": "09fb5cee1ded0276454a6a660bcb920a2447bcf47daf74ac4236a216b4f770b1",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "fixture": "20 published rows rendered by the preview, five timed calls after one warm-up",

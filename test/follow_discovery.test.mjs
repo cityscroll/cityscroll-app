@@ -471,7 +471,8 @@ test("A1 Following positive control keeps a single create-watch submit", async (
       matchCount: 1,
     }, {}));
     assert.equal((html.match(/data-following-subscribe-form/g) || []).length, 1);
-    assert.equal((html.match(/>Create alert</g) || []).length, 1);
+    assert.equal((html.match(/data-following-subscribe-submit/g) || []).length, 1);
+    assert.match(html, />Start alert<\/button>/);
     assert.match(html, /City Planning/);
   });
 });

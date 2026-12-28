@@ -138,7 +138,7 @@ test("A2: preview and cancel do not subscribe; save keeps a prepared filter", ()
   assert.match(html, /method="get"/);
   assert.match(html, /data-following-subscribe-form/);
   assert.match(html, /method="post"[^>]+action="https:\/\/api\.cityscroll\.org\/subscribe"/);
-  assert.match(html, /data-following-cancel-edit|Create this alert/);
+  assert.match(html, /data-following-cancel-edit|Start alert/);
   const prepared = prepareWatchFilter("money", { keywords: [], text_query: E2, noticeType: "award" });
   assert.equal(prepared.ok, true);
   assert.deepEqual(prepared.filter.text_query.all, E2.all);
@@ -296,7 +296,7 @@ test("A6: create-preview-save-edit-feed-return journey and translations/escaping
   assert.doesNotMatch(html, /<script>award/);
   assert.match(html, /Software &lt;script&gt;award/);
   assert.match(html, /Matched &lt;b&gt;software/);
-  assert.match(html, /Save changes|Create this alert/);
+  assert.match(html, /Save changes|Start alert/);
 
   const item = followingPreviewItemHtml({
     id: "20260713036",
@@ -353,7 +353,7 @@ test("A6: every precise-matching term input has an id and a wrapping label", () 
       html,
       new RegExp(`<label class="following-precise-term" for="${id}">[\\s\\S]*?<input id="${id}" name="${name}"`),
     );
-    assert.match(html, new RegExp(`<span data-i18n="following_term_label">Word or phrase</span>`));
+    assert.match(html, new RegExp(`<span data-i18n="following_term_label">Word or phrase.</span>`));
     const phraseId = `${id}p`;
     assert.match(html, new RegExp(`<input id="${phraseId}" type="checkbox" name="${name}p"`));
   }

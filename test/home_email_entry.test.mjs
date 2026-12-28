@@ -133,17 +133,12 @@ test("A2 [outcome] homepage → Following chooser → preview reaches email fiel
   const onboardingHtml = renderFollowingDocument(buildFollowingViewModel(onboarding));
   assert.match(onboardingHtml, /data-following-primary-choice="topic"/);
   assert.match(onboardingHtml, /data-following-primary-choice="place"/);
-  assert.match(onboardingHtml, /Preview matches|data-following-primary-choice="preview"/);
-  assert.doesNotMatch(onboardingHtml, /data-following-subscribe-form/);
-  assert.doesNotMatch(onboardingHtml, /name="email"/);
+  assert.match(onboardingHtml, /data-following-subscribe-submit[^>]*>Start alert<\/button>/);
+  assert.match(onboardingHtml, /data-following-subscribe-form/);
+  assert.match(onboardingHtml, /name="email"/);
 
-  const topicHref = onboardingHtml.match(
-    /data-following-scope-value="meetings"[^>]*data-filter-href="([^"]+)"/,
-  )?.[1];
-  assert.ok(topicHref, "Hearings and meetings topic must remain choosable");
-  const topic = watchFromFollowingParams(
-    new URL(topicHref.replaceAll("&amp;", "&"), "https://cityscroll.org").searchParams,
-  );
+  assert.match(onboardingHtml, /<option value="meetings"[^>]*>Hearings and meetings<\/option>/);
+  const topic = watchFromFollowingParams(new URLSearchParams("lens=meetings&freq=daily&step=choose"));
   assert.equal(topic.requested, false);
   assert.equal(topic.lens, "meetings");
 
@@ -171,7 +166,7 @@ test("A2 [outcome] homepage → Following chooser → preview reaches email fiel
   assert.match(previewHtml, /data-following-subscribe-form/);
   assert.match(previewHtml, /name="email"/);
   assert.match(previewHtml, /Email address/);
-  assert.match(previewHtml, /<button[^>]*>Create alert<\/button>/);
+  assert.match(previewHtml, /<button[^>]*>Start alert<\/button>/);
   assert.match(previewHtml, /action="https:\/\/api\.cityscroll\.org\/subscribe"/);
   assert.match(MODULE_SOURCE, /Never collects email|never enrolls|does not enroll/i);
   assert.match(readFileSync(join(ROOT, "site/app/following.mjs"), "utf8"), /signupTurnstileToken|turnstileToken/);
@@ -195,7 +190,7 @@ test("A2 [outcome] stubbed Create watch posts once to subscribe without inventin
   const email = form.querySelector('input[type="email"][name="email"]');
   assert.ok(email, "labeled email field must exist");
   assert.match(previewHtml, /action="https:\/\/api\.cityscroll\.org\/subscribe"/);
-  assert.match(previewHtml, /Create alert/);
+  assert.match(previewHtml, /Start alert/);
 
   // Stubbed enrollment contract: the form is ready, but homepage navigation
   // never posts. Prove the homepage still has no email field or subscribe form.
@@ -226,12 +221,12 @@ test("A3 [boundary] opening the homepage link or preview never enrolls; invalid 
   const onboardingHtml = renderFollowingDocument(buildFollowingViewModel(
     watchFromFollowingParams(new URL(HOME_FOLLOWING_ONBOARDING_HREF, "https://cityscroll.org").searchParams),
   ));
-  assert.doesNotMatch(onboardingHtml, /data-following-subscribe-form/);
+  assert.match(onboardingHtml, /data-following-subscribe-form/);
+  assert.doesNotMatch(onboardingHtml, /data-following-submit-status[^>]*>\s*You're subscribed/);
   // Onboarding may keep submit-ready copy in data-msg attributes for later use;
   // the page itself must not show a completed enrollment state.
   assert.doesNotMatch(onboardingHtml, /data-following-submit-status[^>]*>\s*You're subscribed/);
   assert.doesNotMatch(onboardingHtml, />Welcome sent to /);
-  assert.equal(onboardingHtml.includes('data-following-subscribe-form'), false);
 });
 
 test("A4 [verification] focused source, no-JS href, capture manifest, and content hash stay honest", () => {
