@@ -189,6 +189,33 @@ test("A4 root cause: shell-marker-only adoption leaves resolved Staffing results
   assert.match(root.querySelectorAll(".near-results")[1]?.textContent || "", /Meetings/);
 });
 
+test("address-first adoption does not hoist a nested advanced-filters form", () => {
+  const entry = mountDocument(`
+    <main data-near-you-root data-near-surface="map">
+      <section class="near-geo-entry"><h1>What's near you?</h1></section>
+    </main>`);
+  const selected = mountDocument(`
+    <main data-near-you-root data-near-surface="map">
+      <section class="near-hero"><h1>Tribeca</h1></section>
+      <div class="near-records-surface">
+        <details class="near-advanced"><summary>Advanced filters</summary>
+          <form class="near-form" method="get" action="/near-you/"><button type="submit">Apply filters</button></form>
+        </details>
+      </div>
+      <div class="near-geo-workspace"></div>
+    </main>`);
+  const root = entry.doc.querySelector("[data-near-you-root]");
+  const next = selected.doc.querySelector("[data-near-you-root]");
+  adoptNearYouDocumentScope(root, next, {
+    importNode: (node) => entry.doc.importNode(node, true),
+  });
+  const forms = root.querySelectorAll(".near-form");
+  assert.equal(forms.length, 1);
+  assert.equal(forms[0].parentNode?.matches?.(".near-advanced"), true);
+  assert.equal(forms[0].parentNode?.parentNode?.matches?.(".near-records-surface"), true);
+  assert.equal(root.querySelector(".near-geo-entry"), null);
+});
+
 test("A1: atomic adoption keeps one Meetings result set and preserves K15", () => {
   const { root, next, current } = mountPair();
   const generation = adoptNearYouDocumentScope(root, next, {
@@ -473,10 +500,15 @@ const suggestionLinkIds = (root) => root.querySelectorAll("[data-near-place-sugg
 
 test("adopting a selected place removes the suggestions; adopting a new filter replaces them", async () => {
   assert.ok(NEAR_YOU_SCOPE_REGION_SELECTORS.includes(".near-place-suggestions"));
-  const root = mountSuggestionRegion(await servedSuggestionsPage("lens=meetings"));
+  const entry = await servedSuggestionsPage("lens=meetings");
+  assert.equal(entry.includes("near-place-suggestions"), false, "an address is asked for before neighborhood suggestions");
+  // Older documents can still carry the row. Adoption replaces or removes it.
+  const row = (links) => `<nav class="near-place-suggestions" ${NEAR_YOU_SCOPE_REGION_ATTRIBUTE}="place-suggestions">${links}</nav>`;
+  const link = (id, count) => `<a href="/near-you/?geo=nta2020:${id}" data-near-place-suggestion="${id}" data-count="${count}">n</a>`;
+  const root = mountSuggestionRegion(row(`${link("MN0102", 26)}${link("MN0402", 12)}${link("MN0101", 9)}`));
   assert.deepEqual(suggestionLinkIds(root), ["MN0102:26", "MN0402:12", "MN0101:9"]);
 
-  const filtered = mountSuggestionRegion(await servedSuggestionsPage("lens=meetings&q=landmarks"));
+  const filtered = mountSuggestionRegion(row(`${link("MN0102", 10)}${link("MN0202", 1)}`));
   adoptNearYouDocumentScope(root, filtered);
   assert.deepEqual(suggestionLinkIds(root), ["MN0102:10", "MN0202:1"]);
   assert.equal(root.querySelectorAll(".near-place-suggestions").length, 1);

@@ -11,6 +11,9 @@
 export const NEAR_YOU_SCOPE_REGION_SELECTORS = Object.freeze([
   ".near-hero",
   ".near-geo-entry",
+  ".near-address-board",
+  ".near-address-council",
+  ".near-address-nearby",
   ".near-overview",
   ".near-place-guide",
   ".near-scope",
@@ -131,12 +134,32 @@ function firstUnnamed(node, selector) {
   return Array.from(node.querySelectorAll(selector)).find((match) => !isNamedRegion(match)) || null;
 }
 
+const ADOPTED_ANCESTOR_SELECTOR = NEAR_YOU_SCOPE_REGION_SELECTORS.join(",");
+
+function carriedByAdoptedAncestor(incoming, node) {
+  // A nested match rides along with the parent region this same pass adopts.
+  // Appending it on its own hoists a second copy (the advanced-filters form
+  // leaves its closed disclosure and paints as an 800px block above the map).
+  // Walk parentNode so the hand-rolled test DOM, which has no parentElement, agrees
+  // with the browser. One combined selector keeps this a single walk.
+  let ancestor = node?.parentElement || node?.parentNode;
+  while (ancestor && ancestor !== incoming) {
+    if (ancestor.nodeType === 1 || ancestor.matches) {
+      if (isNamedRegion(ancestor) || ancestor.matches?.(ADOPTED_ANCESTOR_SELECTOR)) return true;
+    }
+    ancestor = ancestor.parentElement || ancestor.parentNode;
+  }
+  return false;
+}
+
 function replaceRegion(root, selector, incoming, clone) {
   const current = firstUnnamed(root, selector);
   const replacement = firstUnnamed(incoming, selector);
   if (current && replacement) current.replaceWith(clone(replacement));
   else if (current && !replacement) current.remove();
-  else if (!current && replacement) root.append(clone(replacement));
+  else if (!current && replacement && !carriedByAdoptedAncestor(incoming, replacement)) {
+    root.append(clone(replacement));
+  }
 }
 
 /**

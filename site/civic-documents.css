@@ -2677,7 +2677,50 @@ select {
 }
 
 .near-location-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-action);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-action);
+  font: 700 0.95rem/1.2 var(--font-interface);
   cursor: pointer;
+}
+.near-address-board,
+.near-address-council,
+.near-address-nearby {
+  padding-block: var(--space-4);
+  border-block-start: 1px solid var(--color-border);
+}
+.near-address-board h2,
+.near-address-council h2,
+.near-address-nearby h2 {
+  margin: 0 0 var(--space-2);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.near-address-board .near-place-actions,
+.near-address-nearby .near-surface-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.near-address-board .near-place-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-action);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-action);
+  font: 700 0.95rem/1.2 var(--font-interface);
+  text-decoration: none;
 }
 
 /* Until the map island binds it, the location button stays out of the page. */
@@ -4397,9 +4440,12 @@ select {
 [data-near-you-root] > .near-hero { order: 1; }
 [data-near-you-root] > .near-geo-entry { order: 1; }
 [data-near-you-root] > .near-place-guide { order: 2; }
-[data-near-you-root] > .near-surface-switch { order: 3; }
-[data-near-you-root] > .near-overview { order: 4; }
-[data-near-you-root] > .near-geo-workspace { order: 5; }
+[data-near-you-root] > .near-address-board { order: 3; }
+[data-near-you-root] > .near-address-council { order: 4; }
+[data-near-you-root] > .near-address-nearby { order: 5; }
+[data-near-you-root] > .near-surface-switch { order: 5; }
+[data-near-you-root] > .near-geo-workspace { order: 6; }
+[data-near-you-root] > .near-overview { order: 8; }
 [data-near-you-root] > .near-selected-context { order: 6; }
 [data-near-you-root] > .near-advanced { order: 6; }
 [data-near-you-root] > .near-records-surface { order: 6; }
@@ -4780,7 +4826,7 @@ select {
   margin-block: var(--space-2);
 }
 [data-geography-shell][data-near-surface="map"] > .near-overview {
-  order: 6;
+  order: 8;
 }
 .near-geo-search {
   display: grid;

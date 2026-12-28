@@ -9588,7 +9588,7 @@
       },
       "expires_at": "2027-12-31",
       "evidence_digest": "0d3bc63db42b73fc01cc4896a04a40ad6eabba22fc68ee42b79f55f8ab3179de",
-      "code_digest": "dcb6d8662b2fb3c0cfd909396f5b90549c90294071ab854d88274852f9ca8c07"
+      "code_digest": "715ec2f1c31e3c8b27040784da83afb70c3375d76ec78c2be9330f58278807c1"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -9837,7 +9837,7 @@
         }
       },
       "expires_at": "2027-12-31",
-      "code_digest": "c6656e1f0e7ab1e0e436953509ed6ea6f8814288c2dcf86cc71de9454a5eb8c8",
+      "code_digest": "33097242af6c6e4779e0dae85ffc7af5bd14d37f4e414be4cef66cea3f17779a",
       "evidence_digest": "12d7d0c4a2030ab8e54248f925aa3a56bdffb8c0ac18ad5dec98337a5bc019a7"
     },
     {
@@ -10713,6 +10713,100 @@
           "median": 0.38237500000002456
         }
       }
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/near_you_view.mjs",
+      "symbol": "buildNearYouAddressAnswer",
+      "owner": "product-desk",
+      "input_scale": {
+        "max_meetings": 50,
+        "unit": "published meetings for one community board"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "After an address, the page sorts that board's published meetings to name the next one. A board page holds a short list of meetings, and the sort runs once while the page is built.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "test/near_you_address_first.test.mjs",
+        "sampling": "One warm-up build, then five timed builds of the selected Near You view for one community district. That build sorts the board's published meetings to pick the next one.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "95b9fe2a7cda8278b4b1168fc9dc8a2c2f13d44c91595b2a9aef60766b1762d1",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 38357,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            1.9650419999999968,
+            1.0572910000000064,
+            0.8853329999999886,
+            1.0676250000000067,
+            0.871333000000007
+          ],
+          "median": 1.0572910000000064
+        }
+      },
+      "evidence_digest": "6d819a381c658d33adaa7cdcb77eceb8c9c96dd320a281ca34baa38b9befa2a5",
+      "expires_at": "2027-12-31",
+      "code_digest": "f0019b4155eec635083dd848b73670c1fe2c27bc8c6eb90a74159bc35c8d6b98"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/near_you_view.mjs",
+      "symbol": "buildNearYouViewModel",
+      "owner": "product-desk",
+      "input_scale": {
+        "max_records": 500,
+        "unit": "records already loaded for one Near You place"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "Building one Near You page walks the records already loaded for that place, then sorts the board's meetings once. It runs once per page, for one district.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "test/near_you_address_first.test.mjs",
+        "sampling": "One warm-up build, then five timed builds of the selected Near You view for one community district, including the board, council, and half-mile summary.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "95b9fe2a7cda8278b4b1168fc9dc8a2c2f13d44c91595b2a9aef60766b1762d1",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 38357,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            1.9650419999999968,
+            1.0572910000000064,
+            0.8853329999999886,
+            1.0676250000000067,
+            0.871333000000007
+          ],
+          "median": 1.0572910000000064
+        }
+      },
+      "evidence_digest": "5a137e9c697ead3342aaabd84a96ae970332b363c93f5fb21a332b9f0dd0ded2",
+      "expires_at": "2027-12-31",
+      "code_digest": "44480c53c81eed3842d97c64d180b32dfaf5adb512d428b29f4c1ed4b4833884"
     }
   ]
 }

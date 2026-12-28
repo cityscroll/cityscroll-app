@@ -59,54 +59,32 @@ function homepageHtml() {
   return renderNearYouDocument(view, { assetPrefix: "/" });
 }
 
-function entryOutsideSecondaryDetails(html) {
+function unselectedEntry(html) {
   const entryMatch = html.match(/<section class="near-geo-entry"[\s\S]*?<\/section>/);
   assert.ok(entryMatch, "Near You entry chrome must render");
   const entry = entryMatch[0];
-  const emailIdx = entry.indexOf('data-home-email-entry');
-  const detailsIdx = entry.indexOf('<details class="near-entry-secondary"');
-  assert.ok(emailIdx > 0, "homepage email entry must be present");
-  assert.ok(detailsIdx > 0, "secondary disclosure must remain");
-  assert.ok(emailIdx < detailsIdx, "email entry must sit above the secondary disclosure");
-  assert.match(
-    entry,
-    /data-home-email-entry-link[^>]*href="\/following\/\?onboarding=1"|href="\/following\/\?onboarding=1"[^>]*data-home-email-entry-link/,
-  );
-  assert.match(entry, new RegExp(HOME_EMAIL_ENTRY_LABEL.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  assert.equal(entry.includes("data-home-email-entry"), false);
+  assert.equal(entry.includes("near-entry-secondary"), false);
+  assert.equal(entry.includes("Local records"), false);
+  assert.match(entry, /Use my location/);
   return entry;
 }
 
-test("A1 [outcome] production homepage chrome exposes Get email updates above the fold", () => {
+test("A1 [outcome] the unselected Near You page does not put email updates under the search box", () => {
   const html = homepageHtml();
-  const entry = entryOutsideSecondaryDetails(html);
-  // The link carries its own label; the page adds no sentence about enrollment.
+  const entry = unselectedEntry(html);
   assert.doesNotMatch(entry, /does not enroll you|Choose a topic and place, preview matches/);
-  assert.match(entry, /<a class="near-home-email-entry-link"[^>]*data-home-email-entry-link/);
+  assert.equal(html.includes('id="nearMapSvg"'), false);
   assert.match(CSS_SOURCE, /\.near-home-email-entry-link\s*\{[^}]*min-height:\s*44px/);
-  assert.match(CSS_SOURCE, /\.near-home-email-entry\s*\{/);
   assert.equal(HOME_EMAIL_ENTRY_LABEL, "Get email updates");
   assert.match(HOME_EMAIL_ENTRY_EXPLAIN, /does not enroll you/);
-  // Keep the handoff in the primary controls row so the phone first-fold map
-  // stays at or above the live smoke's 150px visible-height floor.
-  assert.match(
-    entry,
-    /near-geo-primary-controls[\s\S]*data-home-email-entry[\s\S]*<\/div>/,
-  );
-  assert.match(CSS_SOURCE, /@media \(max-width:\s*480px\)\s*\{[\s\S]*\.near-home-email-entry-explain\s*\{[\s\S]*clip:\s*rect\(0,\s*0,\s*0,\s*0\)/);
-  assert.match(CSS_SOURCE, /\.near-geo-primary-controls\s+\.near-home-email-entry\s*\{/);
-
-  // The unselected Near You shell owns this handoff so near_you_view.mjs can
-  // stay out of discovery-recovery measured inputs.
-  const shell = renderGeographyShellEntry({});
-  entryOutsideSecondaryDetails(`<main>${shell}</main>`);
-  const explicit = renderGeographyShellEntry({
-    emailUpdatesHtml: renderHomeEmailEntryHtml(),
-  });
-  entryOutsideSecondaryDetails(`<main>${explicit}</main>`);
+  unselectedEntry(`<main>${renderGeographyShellEntry({})}</main>`);
+  const component = renderHomeEmailEntryHtml();
+  assert.match(component, /data-home-email-entry-link/);
 });
 
 test("A1 [outcome] the email-updates control is a keyboard-reachable link into Following", () => {
-  const html = homepageHtml();
+  const html = renderHomeEmailEntryHtml();
   const { doc, container } = mountDocument(html);
   const link = container.querySelector("[data-home-email-entry-link]")
     || doc.querySelector("[data-home-email-entry-link]");
@@ -118,12 +96,8 @@ test("A1 [outcome] the email-updates control is a keyboard-reachable link into F
 });
 
 test("A2 [outcome] homepage → Following chooser → preview reaches email field and Create watch", () => {
-  const home = homepageHtml();
-  const href = home.match(
-    /data-home-email-entry-link[^>]*href="([^"]+)"|href="([^"]+)"[^>]*data-home-email-entry-link/,
-  );
-  const resolvedHref = href?.[1] || href?.[2];
-  assert.equal(resolvedHref, HOME_FOLLOWING_ONBOARDING_HREF);
+  const resolvedHref = HOME_FOLLOWING_ONBOARDING_HREF;
+  assert.equal(homeFollowingEntryHref(), resolvedHref);
 
   const onboarding = watchFromFollowingParams(
     new URL(resolvedHref, "https://cityscroll.org").searchParams,
@@ -213,10 +187,7 @@ test("A3 [boundary] opening the homepage link or preview never enrolls; invalid 
   const home = homepageHtml();
   assert.doesNotMatch(home, /data-following-subscribe-form|id="homeCtaForm"|action="https:\/\/api\.cityscroll\.org\/subscribe"/);
   assert.doesNotMatch(home, /name="email"/);
-  assert.match(
-    home,
-    /data-home-email-entry-link[^>]*href="\/following\/\?onboarding=1"|href="\/following\/\?onboarding=1"[^>]*data-home-email-entry-link/,
-  );
+  assert.equal(home.includes("data-home-email-entry"), false);
 
   const onboardingHtml = renderFollowingDocument(buildFollowingViewModel(
     watchFromFollowingParams(new URL(HOME_FOLLOWING_ONBOARDING_HREF, "https://cityscroll.org").searchParams),
@@ -231,12 +202,12 @@ test("A3 [boundary] opening the homepage link or preview never enrolls; invalid 
 
 test("A4 [verification] focused source, no-JS href, capture manifest, and content hash stay honest", () => {
   const html = homepageHtml();
-  const entry = entryOutsideSecondaryDetails(html);
+  const entry = unselectedEntry(html);
   const contentHash = sha256(entry);
   assert.match(contentHash, /^[0-9a-f]{64}$/);
 
   // No-JavaScript: the plain anchor remains the navigation surface.
-  assert.match(html, /href="\/following\/\?onboarding=1"[^>]*data-home-email-entry-link|data-home-email-entry-link[^>]*href="\/following\/\?onboarding=1"/);
+  assert.equal(html.includes("data-home-email-entry-link"), false);
   assert.doesNotMatch(MODULE_SOURCE, /window\.location|document\.write|eval\(/);
 
   assert.equal(existsSync(CAPTURE_TOOL), true, "capture tool must exist");

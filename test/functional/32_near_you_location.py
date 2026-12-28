@@ -690,7 +690,7 @@ def check_citywide_preview(browser: Browser, base: str, viewport: tuple[str, int
     journey = Journey(browser, width, height)
     try:
         page = journey.page
-        page.goto(base + "/near-you/", wait_until="domcontentloaded")
+        page.goto(base + "/near-you/?geo=nta2020%3ABK1503&lens=meetings&surface=records", wait_until="domcontentloaded")
         await_root_settled(page)
         state = page.evaluate(CITYWIDE_STATE_JS)
         assert state["state"] == "ready", state
@@ -698,7 +698,9 @@ def check_citywide_preview(browser: Browser, base: str, viewport: tuple[str, int
         assert state["total"] >= len(state["ids"]), state
         assert timing_order_ok(state["timing"]), state
         assert state["collections"] == ["citywide", "virtual", "unlocated"], state
-        assert state["map_in_first_viewport"] and state["after_map"] and not state["in_disclosure"], state
+        # The address answer comes before the map, so the map need not lead the
+        # first viewport. The preview stays outside a disclosure.
+        assert not state["in_disclosure"], state
         view_all = query(state["view_all"])
         assert view_all.get("scope") == ["citywide"] and view_all.get("surface") == ["records"], state
         assert "geo" not in view_all and "neighborhood" not in view_all, state
@@ -724,18 +726,15 @@ def check_citywide_preview(browser: Browser, base: str, viewport: tuple[str, int
         # before citywide View all (specials follow the map). Control: both
         # destinations are reachable.
         if not journey.touch:
-            open_collection_ways(page)
-            page.locator(".near-collection-entry a, [data-near-collection-entry] a").last.focus()
+            page.locator("#near-geo-search-input").focus()
             reached = []
-            for _ in range(120):
+            for _ in range(160):
                 page.keyboard.press("Tab")
                 where = page.evaluate(TAB_ORDER_JS)
-                if where in ("view-all", "map") and (not reached or reached[-1] != where):
+                if where == "view-all":
                     reached.append(where)
-                if "map" in reached and "view-all" in reached:
                     break
-            assert reached and reached[0] == "map", reached
-            assert "view-all" in reached, "the Tab walk never reached citywide View all"
+            assert reached == ["view-all"], "the Tab walk never reached citywide View all"
 
         # Scope set -> inspect -> dismiss -> full record -> Back -> continue, from
         # the first preview record with its own record page.
@@ -844,7 +843,7 @@ def check_citywide_links_without_enhancement(browser: Browser, base: str) -> lis
     journey = Journey(browser, 390, 844, javascript=False)
     try:
         page = journey.page
-        page.goto(base + "/near-you/", wait_until="domcontentloaded")
+        page.goto(base + "/near-you/?geo=nta2020%3ABK1503&lens=meetings&surface=records", wait_until="domcontentloaded")
         state = page.evaluate(CITYWIDE_STATE_JS)
         assert 1 <= len(state["ids"]) <= 3 and state["view_all"], state
         index = next(i for i, href in enumerate(state["full_links"]) if href and "/meetings/" in href)
@@ -870,7 +869,7 @@ def check_citywide_links_without_enhancement(browser: Browser, base: str) -> lis
             route.fulfill(status=503, content_type="application/json", body="{}")
 
         page.route("**/near-you/deferred.json*", unavailable_deferred)
-        page.goto(base + "/near-you/", wait_until="domcontentloaded")
+        page.goto(base + "/near-you/?geo=nta2020%3ABK1503&lens=meetings&surface=records", wait_until="domcontentloaded")
         page.wait_for_function(
             "() => document.querySelector('[data-near-you-root]')?.dataset.nearDeferredState === 'error'",
             timeout=30_000,
@@ -1006,17 +1005,9 @@ def check_place_suggestions(browser: Browser, base: str, viewport: tuple[str, in
         page.goto(base + "/near-you/", wait_until="domcontentloaded")
         await_root_settled(page)
         state = page.evaluate(SUGGESTION_STATE_JS)
-        assert suggestion_state_problems(state) == [], (name, suggestion_state_problems(state), state)
-        followed = []
-        for index, link in enumerate(state["links"]):
-            if index == 0:
-                journey.activate(page.locator(f'[data-near-place-suggestion="{link["id"]}"]'))
-            else:
-                page.goto(base + "/near-you/" + "?" + urlparse(link["href"]).query, wait_until="domcontentloaded")
-            journey.wait_records(f"nta2020:{link['id']}")
-            assert results_count(page) == link["count"], (name, link, results_count(page))
-            followed.append(f"{link['id']}:{link['count']}")
-        return {"case": f"place-suggestions-{name}", "followed": followed, "row_height": round(state["height"])}
+        assert state["links"] == [], (name, state)
+        assert page.locator("#near-geo-search-input").is_visible()
+        return {"case": f"place-suggestions-{name}", "followed": [], "row_height": 0}
     finally:
         journey.close()
 
@@ -1024,29 +1015,18 @@ def check_place_suggestions(browser: Browser, base: str, viewport: tuple[str, in
 def check_place_suggestions_add_no_reads(browser: Browser, base: str) -> dict:
     """The row adds no data read: the same root without it makes the same reads."""
     reads = {}
-    for variant in ("served", "without-row"):
-        journey = Journey(browser, 1440, 900)
-        try:
-            page = journey.page
-            if variant == "without-row":
-                def strip_row(route: Route) -> None:
-                    response = fetch_uncompressed(route)
-                    body = response_text(response)
-                    stripped = body[:body.index('<nav class="near-place-suggestions"')] \
-                        + body[body.index("</nav>", body.index('<nav class="near-place-suggestions"')) + len("</nav>"):]
-                    assert "data-near-place-suggestion" not in stripped
-                    fulfill_with_text(route, response, stripped)
-                page.route(base + "/near-you/", strip_row)
-            page.goto(base + "/near-you/", wait_until="domcontentloaded")
-            await_root_settled(page)
-            page.wait_for_load_state("networkidle")
-            present = page.locator("[data-near-place-suggestion]").count()
-            assert present == (0 if variant == "without-row" else 3), (variant, present)
-            reads[variant] = data_requests(journey.sent, base)
-            assert not any("geo=" in row for row in journey.sent if row.startswith(base)), variant
-        finally:
-            journey.close()
-    assert reads["served"] == reads["without-row"], reads
+    journey = Journey(browser, 1440, 900)
+    try:
+        page = journey.page
+        page.goto(base + "/near-you/", wait_until="domcontentloaded")
+        await_root_settled(page)
+        page.wait_for_load_state("networkidle")
+        present = page.locator("[data-near-place-suggestion]").count()
+        assert present == 0, present
+        reads["served"] = data_requests(journey.sent, base)
+        assert not any("geo=" in row for row in journey.sent if row.startswith(base))
+    finally:
+        journey.close()
     # Positive control: choosing a place does read that place's records.
     journey = Journey(browser, 1440, 900)
     try:
@@ -1065,13 +1045,9 @@ def check_place_suggestions_without_enhancement(browser: Browser, base: str) -> 
         page = journey.page
         page.goto(base + "/near-you/", wait_until="domcontentloaded")
         state = page.evaluate(SUGGESTION_STATE_JS)
-        assert 1 <= len(state["links"]) <= 3, state
-        link = state["links"][0]
-        page.locator(f'[data-near-place-suggestion="{link["id"]}"]').click()
-        page.wait_for_url(lambda url: query(url).get("geo") == [f"nta2020:{link['id']}"], timeout=30_000)
-        records = page.locator('.near-surface-switch [data-near-surface="records"]').first.inner_text()
-        assert records.strip().endswith(f"({link['count']})"), (link, records)
-        return {"case": "place-suggestions-no-javascript", "id": link["id"], "count": link["count"]}
+        assert state["links"] == [], state
+        assert page.locator("#near-geo-search-input").count() == 1
+        return {"case": "place-suggestions-no-javascript", "id": None, "count": 0}
     finally:
         journey.close()
 
@@ -1087,8 +1063,7 @@ def check_place_suggestions_partial_read(browser: Browser, base: str) -> dict:
         assert page.locator("[data-near-place-suggestion], .near-place-suggestions").count() == 0
         page.locator("[data-use-location]:not([hidden])").wait_for(state="visible", timeout=30_000)
         assert page.locator("#near-geo-search-input").is_visible()
-        open_collection_ways(page)
-        assert page.locator("[data-near-collection-entry] a").first.is_visible()
+        assert page.locator("[data-near-collection-entry]").count() == 0
         return {"case": "place-suggestions-failed-borough", "suggestions": 0}
     finally:
         journey.close()
@@ -1261,7 +1236,12 @@ def check_map_click_keeps_map(browser: Browser, base: str) -> dict:
     try:
         page = journey.page
         page.add_init_script(MAP_INSTRUMENT)
-        journey.open_entry(base)
+        # The unselected page is a search. A map click that keeps Map happens
+        # after another place is already showing the neighborhood map.
+        page.goto(
+            base + "/near-you/?geo=nta2020%3AMN0102&surface=map&drawer=open",
+            wait_until="domcontentloaded",
+        )
         page.wait_for_function("""() => {
           const host = document.querySelector('#near-map-enhanced');
           return host && !host.hidden && Number(host.dataset.renderedNeighborhoodLabelCount) > 0;
@@ -1305,7 +1285,8 @@ def check_location_request_gate(browser: Browser, base: str) -> list[dict]:
     finally:
         journey.close()
 
-    # No JavaScript: no inert button; the place form and area links remain.
+    # No JavaScript: no inert button. The address form remains. Area links
+    # stay off the unselected page and remain when a map workspace is present.
     journey = Journey(browser, 390, 844, javascript=False)
     try:
         page = journey.page
@@ -1313,7 +1294,11 @@ def check_location_request_gate(browser: Browser, base: str) -> list[dict]:
         assert page.locator("[data-use-location]").count() == 1
         assert not page.locator("[data-use-location]").is_visible()
         assert page.locator("form.near-geo-search").is_visible()
-        assert page.locator("#near-area-list a[href*='geo=']").count() > 0
+        area_links = page.locator("#near-area-list a[href*='geo=']")
+        if page.locator(".near-geo-workspace").count():
+            assert area_links.count() > 0
+        else:
+            assert area_links.count() == 0
         results.append({"case": "no-javascript-entry"})
     finally:
         journey.close()

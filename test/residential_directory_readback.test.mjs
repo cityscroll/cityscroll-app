@@ -106,7 +106,7 @@ test("A3 offline fixtures for the seven named places remain in shell and entry s
   }
   assert.match(SHELL_TEST, /A3: directory fixtures and Browse records precede the area-link tab sequence/);
   assert.match(ENTRY_TEST, /A3: directory fixtures resolve through retained labels and aliases/);
-  assert.match(SHELL_TEST, /defaultTabAreaLinks < 262/);
+  assert.match(SHELL_TEST, /no empty map area list before an address/);
 });
 
 test("generator --check agrees with the retained production read-back", () => {

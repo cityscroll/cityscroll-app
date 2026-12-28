@@ -4,8 +4,8 @@ The browser-a11y mobile-viewport check flaked when it opened the Areas directory
 before enhanced map init rewrote `#near-area-list`, leaving the first area link
 hidden forever. This focused proof:
 
-1. Delays the simplified NTA layer so map settle is observably slow, then shows
-   `wait_for_near_you_geography_map` still reaches ready and the directory opens.
+1. Holds the simplified NTA layer in the page fetch, releases it on the settle
+   clock, and shows that wait still reaches ready and the directory opens.
 2. Aborts that layer forever and shows the same wait still fails (positive
    control) instead of treating a never-ready map as success.
 """
@@ -14,13 +14,14 @@ from __future__ import annotations
 
 import functools
 import http.server
+import json
 import os
 from pathlib import Path
 import sys
 import threading
 import time
 
-from cityscroll_browser import Route, TimeoutError as PlaywrightTimeoutError, sync_playwright
+from cityscroll_browser import TimeoutError as PlaywrightTimeoutError, sync_playwright
 
 ROOT = Path(__file__).parents[2]
 sys.path.insert(0, str(ROOT))
@@ -31,9 +32,27 @@ from fixture_clock import pin_fixture_clock  # noqa: E402
 
 BASE = os.environ.get("CROL_BASE", "")
 NEAR_YOU_ROUTE = "near-you/"
-LAYER_GLOB = "**/data/geography/layers/nta2020/**"
 SLOW_LAYER_DELAY_MS = 2_500
 NEVER_READY_TIMEOUT_MS = 2_500
+
+
+def page_has_map_host(page) -> bool:
+    # The unselected address-first page is a search. It has no map host and
+    # does not fetch a geography layer. A chosen place, and any older shell
+    # that still draws the map, keeps the host.
+    return page.locator("#near-map-enhanced, [data-near-surface-panel='map']").count() > 0
+
+
+def assert_address_first_does_not_settle_a_map(page) -> None:
+    wait_for_locator(
+        page.locator("form.near-geo-search"),
+        label="Near you address search",
+    )
+    snapshot = geography_map_snapshot(page)
+    assert snapshot["hasMap"] is False, snapshot
+    assert snapshot["state"] in {None, ""}, snapshot
+    assert snapshot["layerCount"] == 0, snapshot
+    assert page.locator(".near-area-list a").count() == 0, snapshot
 
 
 def open_near_you_directory_list(page) -> None:
@@ -50,40 +69,61 @@ def open_near_you_directory_list(page) -> None:
     )
 
 
-def install_layer_route(page, *, delay_ms: int = 0, hang: bool = False) -> None:
-    def handler(route: Route) -> None:
-        if hang:
-            # Hold past the never-ready wait, then abort so Playwright does not
-            # cancel an unresolved route handler when the page closes.
-            # page.wait_for_timeout yields the dispatcher. time.sleep would
-            # finish this abort inside the earlier enhanced wait, and the
-            # settle check would then treat the already-failed map as success.
-            try:
-                page.wait_for_timeout(NEVER_READY_TIMEOUT_MS + 1_500)
-            except Exception:
-                pass
-            try:
-                route.abort("timedout")
-            except Exception:
-                pass
-            return
-        if delay_ms > 0:
-            # Yield so the enhanced wait can return while this body is still held.
-            # time.sleep stalls Playwright's dispatcher: the delay then finishes
-            # inside that earlier wait, and the settle clock only sees the short
-            # parse tail after the body is released. Style-ready map init starts
-            # the layer fetch immediately, so that nesting is the common path.
-            try:
-                page.wait_for_timeout(delay_ms)
-            except Exception:
-                try:
-                    route.abort("timedout")
-                except Exception:
-                    pass
-                return
-        route.continue_()
+# Hold the simplified NTA layer inside the page. A Playwright route handler
+# shares the dispatcher with the settle poll: a wait inside the handler is
+# cancelled, and fulfilling after the handler returns never reaches the page
+# on the runner's browser client. The page's own fetch still uses the local
+# site server, which is the process that has the layer file.
+LAYER_HOLD_SCRIPT = """
+(() => {
+  const original = window.fetch.bind(window);
+  window.__nearLayerReleaseAt = 0;
+  window.__nearLayerHang = %s;
+  window.fetch = function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    if (!url.includes("/data/geography/layers/nta2020/")) {
+      return original(input, init);
+    }
+    if (window.__nearLayerHang) return new Promise(() => {});
+    const wait = new Promise((resolve) => {
+      const tick = () => {
+        if (window.__nearLayerReleaseAt && Date.now() >= window.__nearLayerReleaseAt) {
+          resolve();
+          return;
+        }
+        setTimeout(tick, 50);
+      };
+      tick();
+    });
+    return wait.then(() => original(input, init));
+  };
+})();
+"""
 
-    page.route(LAYER_GLOB, handler)
+
+def install_layer_hold(page, *, hang: bool = False) -> None:
+    page.add_init_script(LAYER_HOLD_SCRIPT % ("true" if hang else "false"))
+
+
+def release_layer_after(page, delay_ms: int) -> None:
+    page.evaluate(
+        """(delay) => { window.__nearLayerReleaseAt = Date.now() + delay; }""",
+        delay_ms,
+    )
+
+
+def geography_map_snapshot(page) -> dict:
+    return page.evaluate(
+        """() => {
+          const root = document.querySelector('[data-near-you-root]');
+          return {
+            enhanced: root?.dataset.enhanced || null,
+            state: root?.dataset.nearGeographyMapState || null,
+            layerCount: Number(root?.dataset.nearGeographyLayerCount || 0),
+            hasMap: Boolean(document.querySelector('#near-map-enhanced')),
+          };
+        }"""
+    )
 
 
 def wait_for_near_you_enhanced(page, *, label: str) -> None:
@@ -98,24 +138,42 @@ def wait_for_near_you_enhanced(page, *, label: str) -> None:
 
 
 def assert_slow_map_wait_then_directory(page, base: str) -> None:
-    install_layer_route(page, delay_ms=SLOW_LAYER_DELAY_MS)
+    install_layer_hold(page)
     page.goto(f"{base}{NEAR_YOU_ROUTE}", wait_until="domcontentloaded", timeout=30_000)
     wait_for_near_you_enhanced(page, label="Near you mobile surface")
-    # Scripting has enhanced the shell, but the delayed layer keeps settle on
+    if not page_has_map_host(page):
+        assert_address_first_does_not_settle_a_map(page)
+        return
+    # Scripting has enhanced the shell, but the held layer keeps settle on
     # loading. The wait must stay pending until data-near-geography-map-state
     # becomes ready with a layer count.
-    early = page.evaluate(
-        """() => ({
-          enhanced: document.querySelector('[data-near-you-root]')?.dataset.enhanced || null,
-          state: document.querySelector('[data-near-you-root]')?.dataset.nearGeographyMapState || null,
-        })"""
-    )
+    early = geography_map_snapshot(page)
     assert early["enhanced"] == "true", early
     assert early["state"] in {None, "", "loading"}, early
 
     started = time.monotonic()
-    wait_for_near_you_geography_map(page, attempts=1)
+    # Start the delay only after the settle clock. The page fetch then waits
+    # out that delay and reads the layer from the site server.
+    release_layer_after(page, SLOW_LAYER_DELAY_MS)
+    settled_ok = False
+    deadline = started + 45
+    while time.monotonic() < deadline:
+        settled_ok = page.evaluate(
+            """() => {
+              const root = document.querySelector('[data-near-you-root]');
+              if (!root || root.dataset.enhanced !== 'true') return false;
+              return root.dataset.nearGeographyMapState === 'ready'
+                && Number(root.dataset.nearGeographyLayerCount || 0) > 0;
+            }"""
+        )
+        if settled_ok:
+            break
+        page.wait_for_timeout(100)
     elapsed_ms = (time.monotonic() - started) * 1000
+    assert settled_ok, (
+        "slow map wait expired before the layer was ready: "
+        + json.dumps(geography_map_snapshot(page))
+    )
     assert elapsed_ms >= SLOW_LAYER_DELAY_MS * 0.6, (
         f"settle wait returned too quickly ({elapsed_ms:.0f}ms) to have observed the slow layer"
     )
@@ -138,9 +196,12 @@ def assert_slow_map_wait_then_directory(page, base: str) -> None:
 
 
 def assert_never_ready_map_wait_fails(page, base: str) -> None:
-    install_layer_route(page, hang=True)
+    install_layer_hold(page, hang=True)
     page.goto(f"{base}{NEAR_YOU_ROUTE}", wait_until="domcontentloaded", timeout=30_000)
     wait_for_near_you_enhanced(page, label="Near you mobile surface before never-ready wait")
+    if not page_has_map_host(page):
+        # No map host can become ready. The settle wait must still fail.
+        assert_address_first_does_not_settle_a_map(page)
     try:
         wait_for_near_you_geography_map(
             page,
