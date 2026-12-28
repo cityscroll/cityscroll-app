@@ -19,22 +19,19 @@ lives in test/fixtures/land_map_visual_parity_fixtures/manifest.v1.json and is v
 its own, without a browser, in test/land_map_visual_parity_fixtures.test.mjs.
 
 Screenshots are retained owner-side only: they write to the gitignored .artifacts/ tree,
-never to a committed path, and are reproducible on demand from this script. The committed
-proof is the receipt at docs/evidence/land-map-visual-parity-fixtures.json -- route,
-viewport, revision, data vintage, expected/actual ids, counts, and assertions, plus each
-screenshot's byte count and sha256 so a reader can verify a locally regenerated image
-against what this run actually captured without an image binary ever entering history.
+never to a committed path, and are reproducible on demand from this script. The historical
+receipt at docs/evidence/land-map-visual-parity-fixtures.json was retired with the other
+docs/evidence snapshots. Each run still writes that receipt under .artifacts/ and fails
+when a fixture's measured ids, counts, or state disagree with the manifest.
 
-Every run also writes the same receipt to a gitignored run-local path. By default the run
-then COMPARES that fresh receipt against the committed one, ignoring fields that vary run
-to run for reasons that carry no evidentiary weight -- the app_commit this run happened to
-measure at, and each screenshot's byte count/sha256, which change with font hinting and
-timing even when nothing the fixtures assert about changed. A mismatch in anything else
-(a fixture's routes, expectations, or measured ids/counts/state) means the committed
-receipt no longer describes what the app actually does, so the run fails loudly with a
-diff and the one-line command to regenerate it: `--write-evidence`. That flag is also how
-the receipt is meant to be refreshed on purpose, stamping the app_commit that was actually
-captured against -- never a side effect of an unrelated push landing.
+When a committed receipt is present, the run still compares the fresh receipt against it,
+ignoring fields that vary run to run for reasons that carry no evidentiary weight -- the
+app_commit this run happened to measure at, and each screenshot's byte count/sha256, which
+change with font hinting and timing even when nothing the fixtures assert about changed.
+A mismatch in anything else fails loudly with a diff and `--write-evidence`. That flag
+refreshes a committed receipt on purpose, stamping the app_commit that was actually
+captured -- never a side effect of an unrelated push landing. A missing historical receipt
+is not a failure: the live fixture checks are the proof.
 """
 
 from __future__ import annotations
@@ -448,7 +445,11 @@ def main() -> None:
         return
 
     if not RECEIPT.exists():
-        raise AssertionError(f"no committed evidence at {RECEIPT.relative_to(ROOT)} -- run: {REGEN_COMMAND}")
+        print(
+            f"land map visual parity fixtures OK: {len(fixtures)} fixtures, baseline total {baseline_total} "
+            f"(historical docs/evidence receipt retired; live fixture checks passed)"
+        )
+        return
     committed = json.loads(RECEIPT.read_text("utf-8"))
     if normalize_receipt(committed) != normalize_receipt(receipt):
         diff = diff_receipts(
