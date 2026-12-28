@@ -125,6 +125,7 @@ test("contract, vendor, and agency pages show the block only with a passed admis
       path: "/agencies/example-agency/",
       subject_ref: "agency:test",
       summary: { matched_categories: 0, er_match_basis: "name" },
+      categories: [],
     };
     agencyHtml = renderAgencyConstellationDocument(agencyView, { howThisCompares: packet });
     assert.equal(blockCount(renderAgencyConstellationDocument(agencyView, {})), 0);
