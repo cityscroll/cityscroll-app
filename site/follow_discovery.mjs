@@ -302,14 +302,22 @@ export function renderFollowDiscoveryGroup(projection, {
   regionId = "follow-discovery",
   handoffStatus = null,
   recoveryHref = null,
+  part = "all",
 } = {}) {
   if (!projection || !Array.isArray(projection.actions) || projection.actions.length === 0) {
     // Still allow an unsupported-feed note alone only when a primary action exists.
     return "";
   }
 
-  const primary = projection.actions.filter((action) => action.kind !== FOLLOW_DISCOVERY_ACTION_KINDS.feed_reader);
+  let primary = projection.actions.filter((action) => action.kind !== FOLLOW_DISCOVERY_ACTION_KINDS.feed_reader);
   const feedAction = projection.actions.find((action) => action.kind === FOLLOW_DISCOVERY_ACTION_KINDS.feed_reader);
+  if (part === "email") {
+    const email = primary.find((action) => action.kind === FOLLOW_DISCOVERY_ACTION_KINDS.email_follow);
+    return email ? renderPrimaryAction(email, { escape }) : "";
+  }
+  if (part === "notes") {
+    primary = primary.filter((action) => action.kind !== FOLLOW_DISCOVERY_ACTION_KINDS.email_follow);
+  }
   if (!primary.length && !feedAction) return "";
 
   const primaryHtml = primary.map((action) => renderPrimaryAction(action, { escape })).filter(Boolean).join("");
@@ -518,6 +526,7 @@ export function renderFollowDiscoveryForNow(surface, options = {}) {
   return renderFollowDiscoveryGroup(projection, {
     includeGuide: true,
     regionId: options.regionId || "now-follow-discovery",
+    part: options.part || "all",
   });
 }
 

@@ -1223,7 +1223,7 @@ test("Browse landing and every bounded child are exact build outputs with useful
   assert.match(now, /data-build-rendered="now"/);
   assert.match(now, /data-now-item=/);
   assert.match(now, /href="\/notices\/[A-Za-z0-9_-]+"/);
-  assert.match(now, />Browse city topics<\/a>/);
+  assert.match(now, />← Browse CityScroll<\/a>/);
   assert.doesNotMatch(now, /Browse every source/i);
   assert.doesNotMatch(now, /class="browse-child-nav"[^>]*>[\s\S]{0,300}data-tab=/);
   const landing = output("/site/browse/index.html");
