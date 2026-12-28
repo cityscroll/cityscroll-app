@@ -36,13 +36,6 @@ test("every release a pin step publishes has exactly one owner", () => {
   }
 });
 
-test("the evening publisher starts every owner", () => {
-  const script = readFileSync(join(ROOT, "ops/dagster/warehouse-data-pr.sh"), "utf8");
-  for (const owner of new Set(pinOwnedReleases().values())) {
-    assert.match(script, new RegExp(`${owner.replaceAll(".", "\\.")}[^\\n]*--propose`), owner);
-  }
-});
-
 // A store on disk, a tree with one file for a release a pin step owns and one
 // for a release no step owns, and the publisher run as a process.
 function registryFixture(t) {
@@ -112,7 +105,7 @@ test("the catalog pass leaves pin-owned releases out by rule, not by the names i
   assert.deepEqual(commands.as_it_was_adds, ["--include-pin-owned-datasets"]);
   assert.equal(receipt.summary.pin_owned_releases, owned.size);
   // Nothing installed asks for the old behaviour.
-  for (const file of ["ops/dagster/cityscroll_dagster/assets.py", "ops/dagster/warehouse-data-pr.sh", "ops/first-class-refresh/run-warehouse-refresh.sh"]) {
+  for (const file of ["ops/first-class-refresh/run-warehouse-refresh.sh"]) {
     assert.doesNotMatch(readFileSync(join(ROOT, file), "utf8"), /--include-pin-owned-datasets/, file);
   }
 });

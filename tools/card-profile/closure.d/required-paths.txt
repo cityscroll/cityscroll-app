@@ -1894,7 +1894,6 @@ warehouse/manifests/semantic_retrieval_corpus_manifest.json
 warehouse/scripts/abo_awards.mjs
 warehouse/scripts/checkbook_contracts.mjs
 warehouse/scripts/checkbook_payment_population.mjs
-warehouse/scripts/checkbook_spending.mjs
 warehouse/scripts/dcas_vehicle_auctions.mjs
 warehouse/scripts/er_batch.mjs
 warehouse/scripts/ingest.py

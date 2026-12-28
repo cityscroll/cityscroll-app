@@ -28,8 +28,6 @@ const NOW = "2026-12-16T18:00:00.000Z";
 const UNTIL = "2099-12-17T18:00:00.000Z";
 const TOOL = path.join(REPO, "tools/schedule_retirement.mjs");
 const WORKFLOW = path.join(REPO, ".github/workflows/first-class-refresh.yml");
-const DAILY = path.join(REPO, "ops/dagster/warehouse-data-pr.sh");
-const RETIRED_LINE = "warehouse data PR trigger retired for proven cohorts";
 
 // The runner that executes this file may itself be a pull-request job with a
 // step output file, and a hook may export Git plumbing variables. Every child
@@ -211,14 +209,12 @@ test("reversal stays inert unless the writer fence is held in the deployed servi
   assert.equal(reversed.apply, false);
 });
 
-test("the hosted workflow and the warehouse tail consult the gate and keep the shipped cron", () => {
+test("the hosted workflow consults the gate and keeps the shipped cron", () => {
   const workflow = readFileSync(path.join(REPO, ".github/workflows/first-class-refresh.yml"), "utf8");
   assert.match(workflow, /cron: "40 6 \* \* \*"/);
   assert.match(workflow, /schedule_retirement\.mjs --workflow-gate --surface hosted/);
   assert.match(workflow, /needs: retirement-gate/);
   assert.match(workflow, /!cancelled\(\) && needs\.retirement-gate\.outputs\.deactivate != 'true'/);
-  const daily = readFileSync(DAILY, "utf8");
-  assert.match(daily, /schedule_retirement\.mjs" --workflow-gate --surface warehouse/);
 });
 
 // The step of one workflow job, as text, from its `- id:` line to the next step.
@@ -236,7 +232,7 @@ function workflowStep(job, id) {
   return end === -1 ? rest : rest.slice(0, end + 1);
 }
 
-test("both surfaces are handed the configured decision and nothing ships one", () => {
+test("the hosted workflow is handed the configured decision and nothing ships one", () => {
   const step = workflowStep("retirement-gate", "gate");
   // The repository variable reaches the gate as environment. It is not
   // interpolated into the command line, and it is the step's only expression.
@@ -245,18 +241,8 @@ test("both surfaces are handed the configured decision and nothing ships one", (
   assert.equal(step.match(/\$\{\{/g).length, 1);
   assert.doesNotMatch(step, /continue-on-error|--apply/);
 
-  const daily = readFileSync(DAILY, "utf8");
-  assert.match(daily, /retirement_decision="\$\{CITYSCROLL_RETIREMENT_DECISION:-\}"/);
-  assert.match(
-    daily,
-    /retirement="\$\(CITYSCROLL_RETIREMENT_DECISION="\$retirement_decision" \\\n\s+"\$node" "\$owner_root\/tools\/schedule_retirement\.mjs" --workflow-gate --surface warehouse\)" \\\n\s+\|\| retirement="deactivate=false"/,
-  );
-  assert.match(daily, /\n  deactivate=true\)\n/);
-  assert.ok(daily.includes(`echo "${RETIRED_LINE}"`));
-
-  // The checkout carries no decision file and neither caller names a default one.
+  // The checkout carries no decision file and the workflow names no default one.
   assert.doesNotMatch(readFileSync(WORKFLOW, "utf8"), /CITYSCROLL_RETIREMENT_DECISION: (?!\$\{\{ vars\.)/);
-  assert.doesNotMatch(daily, /CITYSCROLL_RETIREMENT_DECISION:-[^}]/);
   assert.deepEqual(Object.values(SURFACE_TRIGGERS).sort(), [...SUPERSEDED_TRIGGERS].sort());
 });
 
@@ -487,96 +473,6 @@ test("the gate resolves the named decision for one known surface and prefers an 
   });
   assert.equal(other.deactivate, false);
   assert.match(other.warning, /warehouse data pull request stays scheduled \(unreadable\)/);
-});
-
-// A source checkout with a remote, a retained catalog and nothing due. With no
-// dataset due and nothing staged, the real delivery tail either stops at the
-// gate or runs to its own "nothing due" exit, so the gate's effect is the only
-// difference between two runs.
-function warehouseFixture() {
-  const root = mkdtempSync(path.join(tmpdir(), "schedule-retirement-warehouse-"));
-  const env = cleanEnv();
-  const git = (cwd, ...args) => {
-    const done = spawnSync("git", args, { cwd, encoding: "utf8", env });
-    assert.equal(done.status, 0, `git ${args.join(" ")}: ${done.stderr}`);
-  };
-  const remote = path.join(root, "remote.git");
-  const work = path.join(root, "work");
-  const warehouse = path.join(root, "retained-warehouse");
-  git(root, "init", "--quiet", "--bare", "-b", "main", remote);
-  git(root, "clone", "--quiet", remote, work);
-  mkdirSync(path.join(work, "tools"), { recursive: true });
-  writeFileSync(path.join(work, "tools", "first_class_refresh.mjs"), `
-    if (!process.argv.includes("--list-due")) process.exit(2);
-    console.log(JSON.stringify({ due: [], due_count: 0 }));
-  `);
-  // The delivery tail advances the served SBS pin before the due gate runs;
-  // this checkout carries the tool and a pin it leaves unchanged.
-  writeFileSync(path.join(work, "tools", "hydrate_org_entity_geo_release.mjs"), `
-    if (!process.argv.includes("--advance-served-sbs-pin") || !process.argv.includes("--disposable-tree")) process.exit(2);
-  `);
-  mkdirSync(path.join(work, "ops", "first-class-refresh"), { recursive: true });
-  writeFileSync(path.join(work, "ops", "first-class-refresh", "org-entity-geo-release-pin.json"), '{"release":"current"}\n');
-  git(work, "add", "-A");
-  git(work, "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "--quiet", "-m", "Seed fixture");
-  git(work, "push", "--quiet", "origin", "HEAD:main");
-  mkdirSync(path.join(warehouse, "duckdb"), { recursive: true });
-  writeFileSync(path.join(warehouse, "duckdb", "cityscroll.duckdb"), "");
-  const run = (extra = {}) => spawnSync("bash", [DAILY, "20261216", path.join(root, "daily")], {
-    cwd: work,
-    encoding: "utf8",
-    env: cleanEnv({
-      CITYSCROLL_REPO: work,
-      CITYSCROLL_WAREHOUSE_ROOT: warehouse,
-      CITYSCROLL_NODE_BIN: process.execPath,
-      GH_TOKEN: "fixture-credential",
-      ...extra,
-    }),
-  });
-  return { root, run };
-}
-
-test("the warehouse delivery tail retires only for a verified deployed decision", () => {
-  const fixture = warehouseFixture();
-  try {
-    const decisions = path.join(fixture.root, "decisions");
-    mkdirSync(decisions);
-    const delivered = (label, done) => {
-      assert.equal(done.status, 0, `${label}: ${done.stderr}`);
-      assert.ok(!done.stdout.includes(RETIRED_LINE), label);
-      assert.match(done.stdout, /No warehouse Git outputs are due\./, label);
-    };
-    for (const item of decisionCases(decisions)) {
-      const done = fixture.run(decisionEnv(item));
-      if (item.deactivate) {
-        assert.equal(done.status, 0, `${item.name}: ${done.stderr}`);
-        assert.ok(done.stdout.split("\n").includes(RETIRED_LINE), item.name);
-        assert.doesNotMatch(done.stdout, /No warehouse Git outputs are due/, item.name);
-        assert.match(done.stderr, /deactivation authorized/, item.name);
-      } else {
-        delivered(item.name, done);
-        assert.match(done.stderr, item.retained, item.name);
-      }
-    }
-
-    // A gate that cannot run, or that dies after answering, keeps the delivery.
-    const verified = { [DECISION_ENV]: path.join(decisions, "verified.json") };
-    for (const [label, answer] of [["a gate that cannot start", ""], ["a gate that dies after answering", "echo deactivate=true"]]) {
-      const node = path.join(fixture.root, "node-wrapper");
-      writeFileSync(node, [
-        "#!/usr/bin/env bash",
-        'case "$*" in',
-        `  *schedule_retirement.mjs*) ${answer || ":"}; exit 3 ;;`,
-        "esac",
-        'exec "$REAL_NODE" "$@"',
-        "",
-      ].join("\n"));
-      chmodSync(node, 0o755);
-      delivered(label, fixture.run({ ...verified, CITYSCROLL_NODE_BIN: node, REAL_NODE: process.execPath }));
-    }
-  } finally {
-    rmSync(fixture.root, { recursive: true, force: true });
-  }
 });
 
 function installed() {

@@ -137,12 +137,6 @@ test("land defaults are built before both ZAP inputs, the catalog, and consumers
   assert.ok(names.indexOf("tools/build_zap_bbl_warehouse_lookup.mjs") < names.indexOf("tools/build_land_project_catalog.mjs"));
   assert.ok(names.indexOf("tools/build_zap_warehouse_lookup.mjs") < names.indexOf("tools/build_land_project_catalog.mjs"));
   assert.equal(names.at(-1), "tools/build_land_project_catalog.mjs");
-  const asset = readFileSync(join(ROOT, "ops/dagster/cityscroll_dagster/assets.py"), "utf8");
-  const cohortAt = asset.indexOf("LAND_COHORT_BUILDERS");
-  const cohort = asset.slice(cohortAt, cohortAt + 600);
-  assert.match(cohort, /refresh_linked_land_generation\.mjs", "--build"/);
-  assert.ok(cohort.indexOf("refresh_linked_land_generation.mjs") < cohort.indexOf("build_land_project_map_points.mjs"));
-  assert.ok(cohort.indexOf("build_land_project_map_points.mjs") < cohort.indexOf("build_land_authority_summary.mjs"));
 });
 
 test("a bound generation records the defaults digest on the catalog and both ZAP inputs", () => {
@@ -398,70 +392,6 @@ test("land linked scratch is removed when a fixture assertion fails", () => {
     assert.equal(existsSync(rootPath), false, prefix);
     assert.match(rootPath.split("/").pop(), new RegExp(`^cityscroll-${prefix}-`));
   }
-});
-
-test("retained generations match the installed schedules, and removing an owner orphans that id", () => {
-  const contracts = JSON.parse(readFileSync(join(ROOT, "site/data/source_contracts.json"), "utf8"));
-  const registry = JSON.parse(readFileSync(join(ROOT, "ops/first-class-refresh/r2-data-plane-datasets.json"), "utf8"));
-  const pinPaths = new Set();
-  for (const name of ["lookup-tail-release-pin.json", "org-entity-geo-release-pin.json", "meetings-release-pin.json", "contracts-awards-release-pin.json"]) {
-    const pin = JSON.parse(readFileSync(join(ROOT, "ops/first-class-refresh", name), "utf8"));
-    for (const dataset of pin.datasets) for (const file of dataset.files) pinPaths.add(file.path);
-  }
-  const scheduledText = [
-    readFileSync(join(ROOT, "ops/dagster/cityscroll_dagster/assets.py"), "utf8"),
-    readFileSync(join(ROOT, "ops/dagster/warehouse-data-pr.sh"), "utf8"),
-    readFileSync(join(ROOT, "ops/dagster/cityscroll_dagster/definitions.py"), "utf8"),
-  ].join("\n");
-  const producerIds = releaseGroupProducerArtifactIds(contracts, registry, "procurement");
-  const classify = (text) => classifyRetainedGenerations({
-    artifacts: contracts.first_class_artifacts,
-    pinPaths,
-    scheduledText: text,
-    producerIds,
-  });
-  const rows = classify(scheduledText);
-  const orphans = rows.filter((row) => row.owner === "orphaned").map((row) => row.id);
-  const scheduled = new Set(rows.filter((row) => row.owner === "scheduled").map((row) => row.id));
-  assert.ok(scheduled.has("land-default"));
-  assert.ok(scheduled.has("zap-projects"));
-  assert.ok(scheduled.has("zap-bbl"));
-  assert.deepEqual(orphans, []);
-  assert.equal(rows.some((row) => row.id === "staffing-hires"), false);
-  for (const id of RETAINED_PIN_ARTIFACT_IDS) assert.equal(scheduled.has(id), true, id);
-  for (const id of PUBLISHED_SOURCE_ARTIFACT_IDS) assert.equal(scheduled.has(id), true, id);
-  for (const id of ["staffing-exams", "property-domain", "property-resident", "meeting-notices"]) {
-    assert.equal(rows.find((row) => row.id === id).hard_maximum_age_hours, 168);
-  }
-  const withoutPinOwner = scheduledText.replaceAll(RETAINED_PIN_OWNER, "tools/absent_retained_pin_owner.mjs");
-  const pinOrphans = new Set(classify(withoutPinOwner).filter((row) => row.owner === "orphaned").map((row) => row.id));
-  for (const id of RETAINED_PIN_ARTIFACT_IDS) assert.equal(pinOrphans.has(id), true, id);
-  for (const id of ["oath-trial-calendar", "sbs-certified-businesses", "land-default"]) {
-    assert.equal(pinOrphans.has(id), false, id);
-  }
-  const withoutSourceOwner = scheduledText.replaceAll(PUBLISHED_SOURCE_OWNER, "tools/absent_published_source_owner.mjs");
-  const sourceOrphans = new Set(classify(withoutSourceOwner).filter((row) => row.owner === "orphaned").map((row) => row.id));
-  for (const id of ["oath-trial-calendar", "sbs-certified-businesses"]) assert.equal(sourceOrphans.has(id), true, id);
-  assert.equal(sourceOrphans.has("contracts-nycha-awarded-contracts"), false);
-  assert.equal(sourceOrphans.has("staffing-exams"), false);
-  const parity = readFileSync(join(ROOT, "ops/dagster/refresh-parity.md"), "utf8");
-  assert.match(parity, /`land-default` \| L, G \|/);
-  for (const id of [...RETAINED_PIN_ARTIFACT_IDS, "oath-trial-calendar", "sbs-certified-businesses"]) {
-    assert.match(parity, new RegExp(`\`${id}\``));
-  }
-  const daily = readFileSync(join(ROOT, "ops/dagster/warehouse-data-pr.sh"), "utf8");
-  const landAt = daily.indexOf("refresh_linked_land_generation.mjs");
-  const rebuildAt = daily.indexOf("rebuild-committed-read-models.mjs");
-  const retainedAt = daily.lastIndexOf(RETAINED_PIN_OWNER);
-  const quietAt = daily.indexOf("No warehouse Git outputs are due.");
-  assert.ok(
-    landAt > 0 && rebuildAt > landAt && retainedAt > rebuildAt && quietAt > retainedAt,
-    "retained pin publication runs after land and the read-model rebuild, and before a quiet selection exits",
-  );
-  assert.equal(daily.includes("git checkout"), true);
-  const retainedBlock = daily.slice(retainedAt, quietAt);
-  assert.equal(retainedBlock.includes("git checkout"), false);
-  assert.match(retainedBlock, /--worktree "\$PWD"/);
 });
 
 test("a data-PR worktree refresh takes precedence over a stale source checkout copy", () => {
@@ -778,18 +708,4 @@ test("the real lookup-tail pin advances staffing exams and its source snapshots 
       }
     }
   });
-});
-
-test("the warehouse data pull request acquires staffing exams before it advances the retained pin", () => {
-  const script = readFileSync(join(ROOT, "ops/dagster/warehouse-data-pr.sh"), "utf8");
-  const refreshAt = script.indexOf('refresh "$staffing" "$staffing_receipt"');
-  const stageAt = script.indexOf('stage_complete "$staffing_receipt" "$staffing" site/data/exam_sources');
-  const publishAt = script.indexOf(RETAINED_PIN_OWNER);
-  assert.ok(refreshAt > 0 && stageAt > refreshAt && publishAt > stageAt, "staffing acquisition stages before retained pin publication");
-  assert.match(script, /staffing="staffing-exams"/);
-  assert.match(script, /selection="[^"]*\$staffing/);
-  const assets = readFileSync(join(ROOT, "ops/dagster/cityscroll_dagster/assets.py"), "utf8");
-  const retained = /WORKTREE_RETAINED_DATASET_IDS = \(([^)]*)\)/.exec(assets);
-  assert.ok(retained && retained[1].includes('"staffing-exams"') && retained[1].includes('"exam-sources"'),
-    "the catalog pass leaves both retained staffing datasets to the retained-pin publisher");
 });

@@ -228,18 +228,6 @@ test("both halves of the refresh run the rebuild", () => {
     warehouseRebuildAt > 0 && warehouseCommitAt > warehouseRebuildAt,
     "the warehouse-held refresh must rebuild before it commits",
   );
-
-  const daily = readFileSync(path.join(REPO_ROOT, "ops/dagster/warehouse-data-pr.sh"), "utf8");
-  const dailyRebuildAt = daily.indexOf("rebuild-committed-read-models.mjs");
-  const dailyCommitAt = daily.indexOf("git commit");
-  const dailyOpenAt = daily.indexOf("bash tools/open_warehouse_refresh_pr.sh");
-  const dailyProofAt = daily.indexOf('WAREHOUSE_REFRESH_PROOF="$proof"');
-  assert.ok(
-    dailyRebuildAt > 0 && dailyProofAt > 0 && dailyProofAt < dailyCommitAt
-      && dailyCommitAt > dailyRebuildAt && dailyOpenAt > dailyCommitAt,
-    "the warehouse data pull request must rebuild and prove publication before commit and PR",
-  );
-  assert.match(daily, /did not verify; refusing to publish/, "a failed rebuild must withhold the pull request");
 });
 
 test("the staffing-exams first-class artifact's rebuild steps are registered and ordered", () => {

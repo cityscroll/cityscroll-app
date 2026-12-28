@@ -5493,54 +5493,6 @@
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
-      "path": "warehouse/scripts/attachment_text.mjs",
-      "symbol": "main",
-      "owner": "cityscroll-engineering",
-      "input_scale": {
-        "max": 2,
-        "unit": "inventory rows with one eligible attachment"
-      },
-      "budget": {
-        "value": 8.5,
-        "unit": "ms"
-      },
-      "rationale": "The offline replay exercises the existing bounded collector with the reader cache warmed and true scan provenance handled separately.",
-      "evidence": {
-        "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "warehouse/fixtures/attachment_metadata.json",
-        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
-        "measurement": {
-          "method": "within_budget",
-          "unit": "ms",
-          "input_digest": "6b0a8ed2aae80ee7bcdfa95d2f24867ab3f90167991b636b47b8cb8299138abb",
-          "revisions": {
-            "base": "9a01bc98ca2d0fc79d20ece5b4d60fc4bd3e62d5",
-            "caller": "5876e47d420c5d5161c7b1bfcefc592005e0bc65852897307551577cec634bb7"
-          },
-          "engine_counts": {
-            "javascript": 1
-          },
-          "errors": 0,
-          "peak_memory": {
-            "value": 60112,
-            "unit": "KiB process high-water RSS"
-          },
-          "samples": [
-            6.478875,
-            7.543917,
-            5.898291,
-            7.355958,
-            5.653417
-          ],
-          "median": 6.478875
-        }
-      },
-      "evidence_digest": "a2a7475597cce71a8d9b7405587cd9a372de4b880d4972cc9faa4e3ae59d17ab",
-      "expires_at": "2027-06-30",
-      "code_digest": "cd510df470ea5564326b9aaa3420219fcaf7147a17203f05ebc94864f0a32e00"
-    },
-    {
-      "schema": "cityscroll.compute-policy-exception.v1",
       "path": "worker/src/attachment_metadata.mjs",
       "symbol": "loadAttachmentMetadata",
       "owner": "cityscroll-engineering",

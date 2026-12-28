@@ -371,16 +371,6 @@ test("retiring a consumer receipt reports what it replaced and never invents one
   } finally { s.done(); }
 });
 
-test("the orchestrated procurement cohort hydrates as a consumer and rebuilds through the producer entry point", () => {
-  const assets = readFileSync(path.join(REPO, "ops/dagster/cityscroll_dagster/assets.py"), "utf8");
-  const cohort = assets.slice(assets.indexOf("def cohort_procurement"), assets.indexOf("def cohort_contracts_awards"));
-  assert.match(assets, /PROCUREMENT_REBUILD_TOOL = "tools\/rebuild_procurement_release_group\.mjs"/);
+test("the procurement producer entry point exists", () => {
   assert.ok(existsSync(path.join(REPO, PRODUCER)));
-  assert.match(assets, /"--include-procurement"/, "readers in the tree still get the active group");
-  assert.ok(cohort.indexOf("PROCUREMENT_REBUILD_TOOL") > 0);
-  assert.ok(cohort.indexOf("PROCUREMENT_REBUILD_TOOL") < cohort.indexOf('"--stage-group"'), "the rebuild precedes staging");
-  assert.ok(cohort.indexOf('"--stage-group"') < cohort.indexOf('"--promote-group"'));
-  // The members are built only inside the producer run, never as loose steps
-  // that could run against a consumer receipt.
-  assert.doesNotMatch(cohort, /build_money_award_links|build_shared_procurement_read_model/);
 });

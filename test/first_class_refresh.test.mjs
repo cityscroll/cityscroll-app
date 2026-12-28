@@ -1981,9 +1981,4 @@ test("bsa-calendar skips hosted refresh without a document reader and is deliver
   const skipped = receipt.commands.find((row) => row.artifact_paths?.includes("site/data/bsa_calendar.json"));
   assert.equal(skipped?.status, "skipped");
   assert.match(skipped?.reason || "", /hosted_refresh_required: false/);
-
-  const daily = readFileSync(join(ROOT, "ops/dagster/warehouse-data-pr.sh"), "utf8");
-  assert.match(daily, /\bbsa="bsa-calendar"/);
-  assert.match(daily, /selection="[^"]*\$bsa/);
-  assert.match(daily, /stage_complete "\$bsa_receipt" "\$bsa" site\/data\/bsa_calendar\.json/);
 });

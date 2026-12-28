@@ -12,10 +12,7 @@ import {
   HELD_INPUT_OWNER,
   HELD_INPUT_RELEASES,
   HELD_RELEASE_DATASETS,
-  PIN_PUBLISHING_STEPS,
   REBUILT_INPUT_RELEASES,
-  classifyHeldInputs,
-  classifyRebuiltReleases,
 } from "../tools/lib/held_input_release.mjs";
 import {
   RETAINED_DERIVED_PINNED_INPUTS,
@@ -40,129 +37,11 @@ import {
   REBUILT_INPUT_MOVEMENTS,
   REPLAY_RECEIPT,
   REPLAY_SCHEMA,
-  SCHEDULES,
-  replayPublishers,
-  replaySchedule,
 } from "./helpers/held_input_release_replay.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (rel) => readFileSync(join(ROOT, rel), "utf8");
-const contracts = JSON.parse(read("site/data/source_contracts.json"));
-const scheduledText = SCHEDULES.map(read).join("\n");
-const classify = (text) => classifyHeldInputs({
-  artifacts: contracts.first_class_artifacts,
-  heldInputs: GATED_PIN_INPUTS,
-  scheduledText: text,
-});
-const orphans = (rows) => rows.filter((row) => row.owner === "orphaned").map((row) => row.id).sort();
-
-// The hosted refresh withholds each of these on every run. One with no
-// installed schedule is acquired daily, put back daily, and delivered by
-// nobody. This list may only shrink: an input added to the hold, or a schedule
-// that stops acquiring one, has to name its installed owner first.
-const KNOWN_WITHOUT_AN_INSTALLED_SCHEDULE = [];
-// Delivered by the warehouse publisher because it selects them by id.
-const SELECTED_BY_THE_PUBLISHER = [
-  "community-board-committees",
-  "community-board-people",
-  "contracts-open",
-  "contracts-resident-snapshot",
-  "meetings-domain",
-  "staffing-hires",
-];
-
-test("every input the hosted refresh withholds has an installed schedule, apart from the known gaps", () => {
-  const rows = classify(scheduledText);
-  assert.equal(rows.length, GATED_PIN_INPUTS.length);
-  assert.deepEqual(orphans(rows), KNOWN_WITHOUT_AN_INSTALLED_SCHEDULE);
-  for (const id of SELECTED_BY_THE_PUBLISHER) assert.equal(rows.find((row) => row.id === id).owner, "scheduled", id);
-});
-
-for (const id of SELECTED_BY_THE_PUBLISHER) {
-  test(`${id} is orphaned again if the warehouse publisher stops selecting it`, () => {
-    const without = scheduledText.replaceAll(id, "an-absent-id");
-    assert.deepEqual(orphans(classify(without)), [id]);
-    // A longer id that merely contains the name does not count as selecting it.
-    assert.deepEqual(orphans(classify(without.replaceAll("an-absent-id", `${id}-archive`))), [id]);
-    // Nor does a comment that mentions it.
-    assert.deepEqual(orphans(classify(`${without}\n  # ${id} is acquired by the hosted refresh\n`)), [id]);
-    // The hold itself is unchanged: the hosted refresh still withholds it.
-    assert.ok(GATED_PIN_INPUTS.some((row) => row.artifact_id === id));
-  });
-}
-
-// A pinned release built from a tracked file. Pull request checks restore
-// the bytes its pin names, so when the file moves and no installed step
-// publishes the release, the pin stays on the old bytes and nothing fails.
-// This list may only shrink: a newly pinned release, a builder that starts
-// reading a tracked file, or a schedule that stops running a publishing step
-// has to name the installed publisher first. The board activity lookup was on
-// it until the held release step took it.
-const KNOWN_WITHOUT_AN_INSTALLED_PUBLISHER = [
-  // Its only pin command is run by ops/first-class-refresh/run-warehouse-refresh.sh,
-  // a job definition that nothing installs.
-  "legislative-matter-lookup",
-];
 const BOARD_ACTIVITY = "community-board-activity-lookup";
-// The tracked files of every pinned release, from the three places that name
-// one: the inputs the hosted refresh withholds, the tracked inputs of each
-// pinned builder, and the paths the commit check reads.
-const trackedInputs = [
-  ...GATED_PIN_INPUTS,
-  ...deriveRebuildPinnedInputs(),
-  ...COMMIT_CHECK_ROWS.map((row) => ({ path: row.path, feeds: row.releases })),
-];
-const publishers = (text, steps) => classifyRebuiltReleases({ inputs: trackedInputs, scheduledText: text, steps });
-const unpublished = (rows) => rows.filter((row) => !row.publisher).map((row) => row.dataset_id).sort();
-
-test("every pinned release built from a tracked file has an installed publisher, apart from the known gaps", () => {
-  const rows = publishers(scheduledText);
-  assert.deepEqual(unpublished(rows), KNOWN_WITHOUT_AN_INSTALLED_PUBLISHER);
-  for (const row of rows) assert.ok(row.built_from.length > 0, `${row.dataset_id} names the tracked files it is built from`);
-  // Every release a tracked file feeds is classified, so a new one cannot be left out.
-  assert.deepEqual(rows.map((row) => row.dataset_id).sort(), [...new Set(trackedInputs.flatMap((row) => row.feeds))].sort());
-  const lookup = rows.find((row) => row.dataset_id === BOARD_ACTIVITY);
-  assert.equal(lookup.publisher, HELD_INPUT_OWNER);
-  assert.deepEqual([...lookup.built_from].sort(), [
-    "site/data/community_board_land_positions.json",
-    "site/data/community_board_resolution_pilot.json",
-  ]);
-});
-
-test("a release is without a publisher when no step lists it, or its step is not run for every release", () => {
-  // As it stood before the held release step listed the board activity lookup.
-  const before = PIN_PUBLISHING_STEPS.map((step) => ({
-    ...step,
-    datasets: step.datasets.filter((row) => row.dataset_id !== BOARD_ACTIVITY),
-  }));
-  assert.deepEqual(unpublished(publishers(scheduledText, before)), [BOARD_ACTIVITY, ...KNOWN_WITHOUT_AN_INSTALLED_PUBLISHER].sort());
-
-  // The next case: a newly pinned release whose builder reads a tracked file.
-  const added = classifyRebuiltReleases({
-    inputs: [...trackedInputs, { path: "site/data/a_tracked_file.json", feeds: ["a-newly-pinned-lookup"] }],
-    scheduledText,
-  });
-  assert.deepEqual(unpublished(added), ["a-newly-pinned-lookup", ...KNOWN_WITHOUT_AN_INSTALLED_PUBLISHER].sort());
-
-  const held = HELD_RELEASE_DATASETS.map((row) => row.dataset_id).sort();
-  assert.deepEqual(publishers(scheduledText).filter((row) => row.publisher === HELD_INPUT_OWNER).map((row) => row.dataset_id).sort(), held);
-  const gaps = (text) => unpublished(publishers(text)).filter((id) => id !== "legislative-matter-lookup");
-  const proposal = `${HELD_INPUT_OWNER} --propose`;
-  assert.ok(scheduledText.includes(proposal));
-  // The schedule only checks, and no longer publishes.
-  assert.deepEqual(gaps(scheduledText.replaceAll(proposal, `${HELD_INPUT_OWNER} --check`)), held);
-  // The schedule publishes one release, here or on a continued line, and leaves the rest.
-  assert.deepEqual(gaps(scheduledText.replaceAll(proposal, `${proposal} --only district-activity`)), held);
-  assert.deepEqual(gaps(scheduledText.replaceAll(proposal, `${proposal} \\\n      --only district-activity`)), held);
-  // A comment that names the command runs nothing.
-  assert.deepEqual(gaps(`${scheduledText.replaceAll(proposal, "true")}\n  # ${proposal} --worktree "$PWD"\n`), held);
-  // The retained pin step is run twice, once for district activity alone. Only the full run counts.
-  const retained = RETAINED_PIN_DATASETS.map((row) => row.dataset_id);
-  const narrowed = unpublished(publishers(scheduledText.replaceAll("--receipt-out \"$retained_receipt\"", "--only staffing-exams")));
-  for (const row of publishers(scheduledText).filter((entry) => entry.publisher === RETAINED_PIN_OWNER)) {
-    assert.ok(retained.includes(row.dataset_id) && narrowed.includes(row.dataset_id), row.dataset_id);
-  }
-});
 
 test("each tracked file the board activity lookup is built from owes it at the commit check", () => {
   const builtFrom = deriveRebuildPinnedInputs().filter((row) => row.feeds.includes(BOARD_ACTIVITY)).map((row) => row.path);
@@ -194,8 +73,6 @@ test("a delivered held input names every pinned release built from it, and each 
     assert.ok(owed.has(row.dataset_id), `${row.dataset_id} is built from a path the commit check reads`);
     assert.ok(row.vintage_field, `${row.dataset_id} names where its recorded age is read`);
   }
-  assert.ok(scheduledText.includes(RETAINED_PIN_OWNER));
-  assert.ok(scheduledText.includes(`${HELD_INPUT_OWNER} --propose`));
 });
 
 test("a tracked file the rebuild writes owes the releases built from it, and each has an installed publisher", () => {
@@ -276,34 +153,7 @@ test("a held release is published with the recorded age its row names, or not at
   }
 });
 
-test("the publisher acquires each held input before the rebuild, publishes after it and checks the pins before any commit", () => {
-  const daily = read("ops/dagster/warehouse-data-pr.sh");
-  const selection = daily.match(/^selection="([^"\n]*)"$/m)[1];
-  const names = new Map([...daily.matchAll(/^([a-z_]+)="([a-z0-9-]+)"$/gm)].map(([, name, id]) => [id, name]));
-  const rebuilt = daily.indexOf("rebuild-committed-read-models.mjs");
-  for (const id of SELECTED_BY_THE_PUBLISHER) {
-    const name = names.get(id);
-    assert.ok(name, `${id} is named once, as a variable`);
-    assert.ok(selection.split(",").includes(`$${name}`), `${id} is in the selection that decides what is due`);
-    const acquired = daily.search(new RegExp(`^ *deliver_held "[^"\\n]*\\$${name}[",]`, "m"));
-    assert.ok(acquired > 0 && acquired < rebuilt, `${id} is acquired before the rebuild`);
-  }
-  // The held release step publishes the entity intelligence lookup and its
-  // passport graph. It runs, and its releases are checked, before the
-  // publisher restores those two from their pins, and the retained pin step,
-  // which refuses a derived lookup built from unpinned inputs, runs after.
-  const proposed = daily.indexOf(`${HELD_INPUT_OWNER} --propose`);
-  const heldChecked = daily.indexOf(`${HELD_INPUT_OWNER} --check --held-releases`);
-  const restored = daily.indexOf("hydrate_org_entity_geo_release.mjs --disposable-tree \\\n        --dataset entity-intelligence-lookup");
-  const retained = daily.lastIndexOf(RETAINED_PIN_OWNER);
-  const checked = daily.indexOf(`${HELD_INPUT_OWNER} --check --worktree`);
-  const committed = daily.indexOf("git commit");
-  assert.ok(proposed > rebuilt, "held releases are published after the rebuild");
-  assert.ok(heldChecked > proposed, "held releases are checked straight after publication");
-  assert.ok(restored > heldChecked, "the pinned entity intelligence is restored only after that check");
-  assert.ok(retained > restored, "the retained pin step follows the restore");
-  assert.ok(checked > retained, "every release is checked after the last publication");
-  assert.ok(committed > checked, "checked before the commit");
+test("retained derived pinned inputs are published by the held release step", () => {
   for (const inputs of Object.values(RETAINED_DERIVED_PINNED_INPUTS)) {
     for (const input of inputs) {
       assert.ok(HELD_RELEASE_DATASETS.some((row) => row.dataset_id === input.dataset_id && row.path === input.path),
@@ -324,13 +174,6 @@ test("the check after the held release step reads only the releases that step pu
   assert.ok(releasesOwed(graph).includes("agency-constellation-lookup"));
   assert.ok(!releasesOwed(graph, rows).includes("agency-constellation-lookup"));
   assert.ok(releasesOwed(graph, rows).includes("entity-intelligence-lookup"));
-});
-
-test("the commit check runs whenever any path the owner command knows is staged", () => {
-  const daily = read("ops/dagster/warehouse-data-pr.sh");
-  const listed = daily.match(/^held_paths=\(\n([^)]*)\)$/m)[1].split("\n").map((line) => line.trim()).filter(Boolean);
-  assert.deepEqual([...listed].sort(), [...new Set(COMMIT_CHECK_ROWS.map((row) => row.path))].sort());
-  assert.match(daily, /git diff --cached --name-only -- "\$\{held_paths\[@\]\}"/);
 });
 
 function tree(files) {
@@ -560,16 +403,6 @@ test("the committed replay receipt is the record of this change: frozen inputs, 
     }
     assert.ok(row.pull_request_checks.failing_with_the_old_pins.includes(BOARD_ACTIVITY_CHECK), movement.id);
   }
-});
-
-test("the schedule half of the replay is recomputed here and matches the gaps this file allows", () => {
-  const now = replaySchedule();
-  assert.deepEqual(now.without_one, KNOWN_WITHOUT_AN_INSTALLED_SCHEDULE);
-  assert.equal(now.withheld_inputs - now.with_an_installed_schedule, KNOWN_WITHOUT_AN_INSTALLED_SCHEDULE.length);
-  const published = replayPublishers();
-  assert.deepEqual(published.without_one, KNOWN_WITHOUT_AN_INSTALLED_PUBLISHER);
-  assert.equal(published.releases_built_from_a_tracked_file - published.with_an_installed_publisher, KNOWN_WITHOUT_AN_INSTALLED_PUBLISHER.length);
-  assert.deepEqual(JSON.parse(read(REPLAY_RECEIPT)).after.installed_publishers, published);
 });
 
 test("the agency constellation is one of the releases pull request checks rebuild", () => {

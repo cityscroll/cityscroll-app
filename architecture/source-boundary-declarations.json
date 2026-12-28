@@ -529,7 +529,6 @@
       "targets": [
         "warehouse/scripts/abo_awards.mjs",
         "warehouse/scripts/attachment_tables.mjs",
-        "warehouse/scripts/attachment_text.mjs",
         "warehouse/scripts/non_council_outcomes.mjs"
       ]
     },
