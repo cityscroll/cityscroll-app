@@ -84,35 +84,10 @@ jobs:
           legistar-api-token: ${{ secrets.LEGISTAR_API_TOKEN }}
           carto-basemap-api-key: ${{ secrets.CARTO_BASEMAP_API_KEY }}
           require-carto-basemap-api-key: "true"
-      - name: Record Desk publication heartbeat
-        id: desk_publication_heartbeat
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        env:
-          CITYSCROLL_ADMIN_KEY: ${{ secrets.ADMIN_KEY }}
-        run: |
-          set -euo pipefail
-          receipt=".artifacts/desk-health-publication-cycle.json"
-          : "${CITYSCROLL_ADMIN_KEY:?CITYSCROLL_ADMIN_KEY is required to record Desk publication}"
-          payload="$(node --input-type=module -e '
-            import { readFileSync } from "node:fs";
-            const cycle = JSON.parse(readFileSync(process.argv[1], "utf8"));
-            process.stdout.write(JSON.stringify({
-              cycle: "desk-publication",
-              workflow: process.env.GITHUB_WORKFLOW,
-              run_id: String(process.env.GITHUB_RUN_ID),
-              source_revision: process.env.GITHUB_SHA,
-              result: "succeeded",
-              destination: "https://desk.cityscroll.org/data-sources",
-              evidence_revision: cycle.evidence_revision || cycle.clocks?.evidence_revision || null,
-              last_successful_observation_at: cycle.clocks?.last_successful_observation?.at || null,
-            }));
-          ' "$receipt")"
-          curl --fail-with-body --retry 2 -X POST \
-            "https://api.cityscroll.org/admin/reliability/scheduler" \
-            -H "authorization: Bearer $CITYSCROLL_ADMIN_KEY" \
-            -H "content-type: application/json" \
-            --data "$payload"
-      - name: Stamp Desk publication clock after accepted heartbeat
+      # The scheduler heartbeat route that used to receive a publication heartbeat
+      # was retired with the reliability watchdog that read it (it answers 410),
+      # so the publication clock is stamped with the heartbeat declared retired.
+      - name: Stamp Desk publication clock
         if: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && success() }}
         run: |
           set -euo pipefail
@@ -120,24 +95,13 @@ jobs:
           node tools/desk_health_publication_cycle.mjs \
             --write .artifacts/desk-health-publication-cycle.json \
             --stamp-publication \
-            --heartbeat-accepted \
+            --heartbeat-retired \
             --publication-at "$PUBLICATION_AT" \
             --now "$PUBLICATION_AT" \
             --event "${GITHUB_EVENT_NAME}" \
             --run-id "${GITHUB_RUN_ID}"
-      - name: Record rejected heartbeat on the publication receipt
-        if: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && failure() && steps.desk_publication_heartbeat.outcome == 'failure' }}
-        run: |
-          set -euo pipefail
-          node tools/desk_health_publication_cycle.mjs \
-            --write .artifacts/desk-health-publication-cycle.json \
-            --stamp-publication \
-            --heartbeat-rejected \
-            --now "$(date -u +%Y-%m-%dT%H:%M:%S.000Z)" \
-            --event "${GITHUB_EVENT_NAME}" \
-            --run-id "${GITHUB_RUN_ID}"
       # One upload of this name. The artifact service rejects a second create in the same run.
-      - name: Retain publication receipt after heartbeat
+      - name: Retain publication receipt
         if: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && !cancelled() }}
         uses: actions/upload-artifact@v4
         with:

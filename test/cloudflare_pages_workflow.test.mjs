@@ -129,7 +129,7 @@ test("public artifact gate rejects repository-only paths", () => {
   }
 });
 
-test("scheduled Pages deploys stage the authenticated graph and record a Desk publication heartbeat", () => {
+test("scheduled Pages deploys stage the authenticated graph and stamp the Desk publication clock", () => {
   const workflow = read(".github/workflows/deploy-cloudflare-pages.yml");
   const action = read(".github/actions/build-site/action.yml");
   const build = read("tools/build_cloudflare_pages.mjs");
@@ -141,27 +141,28 @@ test("scheduled Pages deploys stage the authenticated graph and record a Desk pu
   );
   assert.match(workflow, /name: data-source-graph-\$\{\{ github\.run_id \}\}/);
   assert.match(workflow, /desk-health-publication-cycle\.json/);
-  assert.match(workflow, /cycle: "desk-publication"/);
   assert.match(workflow, /github\.event_name == 'schedule'/);
-  assert.match(workflow, /secrets\.ADMIN_KEY/);
-  assert.match(workflow, /Stamp Desk publication clock after accepted heartbeat/);
+  // The scheduler heartbeat route was retired (410); nothing writes to it.
+  assert.doesNotMatch(workflow, /admin\/reliability\/scheduler/);
+  assert.match(workflow, /Stamp Desk publication clock/);
   assert.match(workflow, /--stamp-publication/);
-  assert.match(workflow, /--heartbeat-accepted/);
+  assert.match(workflow, /--heartbeat-retired/);
+  assert.doesNotMatch(workflow, /--heartbeat-accepted/);
   assert.match(workflow, /--publication-at/);
   assert.match(workflow, /overwrite: true/);
   assert.match(workflow, /retention-days: 90/);
   assert.match(action, /DESK_PUBLICATION_OBSERVATION_AT/);
   assert.match(action, /DESK_PUBLICATION_STARTED_AT/);
   assert.match(build, /GITHUB_EVENT_NAME/);
-  const heartbeat = workflow.indexOf("Record Desk publication heartbeat");
-  const stamp = workflow.indexOf("Stamp Desk publication clock after accepted heartbeat");
-  const retain = workflow.indexOf("Retain publication receipt after heartbeat");
+  const buildStep = workflow.indexOf("Build verified site artifact");
+  const stamp = workflow.indexOf("Stamp Desk publication clock");
+  const retain = workflow.indexOf("Retain publication receipt");
   const budgets = workflow.indexOf("Verify hosting budgets");
-  assert.ok(heartbeat >= 0 && stamp > heartbeat && retain > stamp && budgets > retain);
+  assert.ok(buildStep >= 0 && stamp > buildStep && retain > stamp && budgets > retain);
   assert.equal(
-    workflow.slice(0, heartbeat).includes("name: data-source-graph-${{ github.run_id }}"),
+    workflow.slice(0, stamp).includes("name: data-source-graph-${{ github.run_id }}"),
     false,
-    "nothing uploads the desk graph before the publication heartbeat",
+    "nothing uploads the desk graph before the publication clock is stamped",
   );
   const retainBlock = workflow.slice(retain, budgets);
   assert.match(retainBlock, /name: data-source-graph-\$\{\{ github\.run_id \}\}/);

@@ -299,10 +299,9 @@ test("existing scheduled rails collect, stage, and independently watch the publi
   assert.match(workflow, /cron:\s*"15 10 \* \* \*"/);
   assert.match(workflow, /desk-health-publication-cycle/);
   assert.match(workflow, /data-source-graph-/);
-  assert.match(workflow, /cycle":"desk-publication"|desk-publication/);
   assert.match(workflow, /--stamp-publication/);
-  assert.match(workflow, /--heartbeat-accepted/);
-  assert.match(workflow, /--heartbeat-rejected/);
+  assert.match(workflow, /--heartbeat-retired/);
+  assert.doesNotMatch(workflow, /admin\/reliability\/scheduler/);
   assert.match(workflow, /--publication-at/);
   assert.match(workflow, /--event "\$\{GITHUB_EVENT_NAME\}"/);
   assert.match(workflow, /overwrite: true/);

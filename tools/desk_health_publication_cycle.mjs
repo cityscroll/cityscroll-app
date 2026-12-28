@@ -546,6 +546,7 @@ function parseArgs(argv) {
     publicationAt: null,
     heartbeatAccepted: false,
     heartbeatRejected: false,
+    heartbeatRetired: false,
     observationAt: null,
     monitorAt: null,
   };
@@ -575,6 +576,7 @@ function parseArgs(argv) {
       index += 1;
     } else if (argv[index] === "--heartbeat-accepted") args.heartbeatAccepted = true;
     else if (argv[index] === "--heartbeat-rejected") args.heartbeatRejected = true;
+    else if (argv[index] === "--heartbeat-retired") args.heartbeatRetired = true;
     else if (argv[index] === "--observation-at") {
       args.observationAt = argv[index + 1];
       index += 1;
@@ -586,6 +588,16 @@ function parseArgs(argv) {
   return args;
 }
 
+/**
+ * Whether this run may stamp publication on the heartbeat's account. The
+ * scheduler heartbeat route was retired with the watchdog that read it, so a
+ * run declares --heartbeat-retired instead of claiming an acceptance that no
+ * receiver gave; a rejected heartbeat still wins over either.
+ */
+function heartbeatCleared(args) {
+  return (args.heartbeatAccepted === true || args.heartbeatRetired === true) && args.heartbeatRejected !== true;
+}
+
 function receiptEvent(args) {
   return args.event || process.env.GITHUB_EVENT_NAME || null;
 }
@@ -595,7 +607,7 @@ function receiptExtras(args, cycle) {
     event: receiptEvent(args) || cycle.event || null,
     workflow: process.env.GITHUB_WORKFLOW || "Deploy Cloudflare Pages",
     source_revision: process.env.GITHUB_SHA || null,
-    result: args.stampPublication && args.heartbeatAccepted ? "succeeded" : args.result,
+    result: args.stampPublication && heartbeatCleared(args) ? "succeeded" : args.result,
   };
 }
 
@@ -616,7 +628,7 @@ function cycleFromGraph(path, args, contract, now) {
     },
     publicationCounts: { receipts: 0, artifacts: 0, destinations: 0 },
     publicationAt: args.publicationAt || null,
-    heartbeatAccepted: args.heartbeatAccepted,
+    heartbeatAccepted: heartbeatCleared(args),
     heartbeatRejected: args.heartbeatRejected,
     collectionStatus: args.result,
     evidenceRevision: graph.sources_hash || graph.publication_cycle?.clocks?.evidence_revision || null,
@@ -637,7 +649,7 @@ function main() {
     const existing = readPublicationCycleReceipt(args.write);
     const stamped = stampDeskPublication(existing, {
       publicationAt: args.publicationAt,
-      heartbeatAccepted: args.heartbeatAccepted === true && args.heartbeatRejected !== true,
+      heartbeatAccepted: heartbeatCleared(args),
     });
     writePublicationReceiptFile(args.write, {
       ...stamped,
@@ -665,7 +677,7 @@ function main() {
       monitorAt: args.monitorAt || now,
       observationAt: args.observationAt || now,
       publicationAt: args.publicationAt || null,
-      heartbeatAccepted: args.heartbeatAccepted,
+      heartbeatAccepted: heartbeatCleared(args),
       heartbeatRejected: args.heartbeatRejected,
       collectionStatus: args.result,
       runIdentity: args.runId || process.env.GITHUB_RUN_ID || null,
