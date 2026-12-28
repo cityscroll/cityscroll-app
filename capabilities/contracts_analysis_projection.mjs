@@ -217,6 +217,19 @@ function summaryGroups(selected, input) {
     }
     return vendors;
   }
+  // Agency and fiscal-year scopes publish a population, not a group table.
+  // One agency group is that population; identifier samples still come from rows.
+  if (groupBy === "agency" && selected?.scope?.agency && selected?.population) {
+    const population = selected.population;
+    const current = Number(population.current_registered_value) || 0;
+    const original = Number(population.original_registered_value) || current;
+    return [{
+      label: selected.scope.agency,
+      contract_count: population.contract_count,
+      sum_current_registered_amount: measure === "original" ? 0 : current,
+      sum_original_registered_amount: measure === "original" ? original : 0,
+    }];
+  }
   return [];
 }
 

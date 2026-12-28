@@ -299,6 +299,45 @@ export function buildRegisteredContractAnalyticsReadModel(
 }
 
 
+/** One-agency summary for fixtures that publish rows but not the full read model. */
+export function minimalRegisteredContractAnalyticsSummary({
+  agency = "Agency A",
+  contractId = "CT107120258801626",
+  amount = 120000,
+} = {}) {
+  return {
+    schema: REGISTERED_CONTRACT_ANALYTICS_READ_MODEL_SCHEMA,
+    version: REGISTERED_CONTRACT_ANALYTICS_READ_MODEL_VERSION,
+    population: { contract_count: 1, current_registered_value: amount },
+    groups: {
+      agency: {
+        current: {
+          value_key: "sum_current_registered_amount",
+          group_count: 1,
+          shown_groups: [{
+            label: agency,
+            contract_count: 1,
+            sum_current_registered_amount: amount,
+            sum_original_registered_amount: amount,
+            contract_sample: [contractId],
+          }],
+        },
+      },
+    },
+    city_record_coverage: {
+      all: {
+        eligible_contract_count: 1,
+        matched_contract_count: 1,
+        unmatched_contract_count: 0,
+        missing_pin_contract_count: 0,
+        eligible_registered_value: amount,
+        matched_registered_value: amount,
+        buckets: {},
+      },
+    },
+  };
+}
+
 export function attachRegisteredContractAnalyticsSummary(projection, options = {}) {
   const summary = buildRegisteredContractAnalyticsReadModel(projection, {
     generatedAt: options.generatedAt || projection?.generated_at || "2026-01-01T00:00:00Z",
