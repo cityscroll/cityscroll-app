@@ -69,14 +69,7 @@ export {
   conventionalV2Scorer,
 } from "./scorers/conventional_v2.mjs";
 
-export {
-  POLICIES_VERSION,
-  buildAliasIndex,
-  isAcceptedAliasEntry,
-  lookupAlias,
-  lookupAliasInRegistry,
-  routeDecision,
-} from "./policies/index.mjs";
+export const POLICIES_VERSION = "conservative_v1";
 
 export {
   AUTHORITY_LABEL,

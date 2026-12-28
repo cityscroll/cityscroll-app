@@ -17,11 +17,10 @@ surface. **Not an HTTP microservice.**
 | `candidate_generation/` | Token/stem blocking candidate pairs (`token_v0`) |
 | `features/` | Deterministic family-aware pair features (`pair_features_v2`) |
 | `matchers/` | Backwards-compatible import path for the baseline scorer |
-| `scorers/` | Removable scorer contract plus the `conventional_v2` baseline |
-| `policies/` | Conservative auto-link routing + alias-registry (`conservative_v1`) |
-| `evaluation/` | Re-exports gold, authority metrics, and clerical-audit helpers |
-| `eval/` | Versioned gold, metrics CLIs, authority fixtures, and audit receipts (keep paths stable) |
-| `review/` | Human review queue shaping + reviewed alias registry; LLM alias proposals remain PROPOSED until clerk review |
+| `scorers/` | Baseline `conventional_v2` scorer |
+| `evaluation/` | Authority, shadow-monitoring, and source-coverage honesty helpers |
+| `eval/` | Pure `token_v0` candidate-blocking helper used by `candidate_generation/` |
+| `review/` | Human review queue shaping, assertion evidence, curation verdicts, and reviewed alias registry |
 | `publication/` | Allowlist serializers that enforce the public sensitivity boundary |
 | `provenance_graph.mjs` | Pure versioned assertion/evidence/decision/actor read model over append-only ER records |
 | `index.mjs` | Package root public exports |
@@ -94,7 +93,7 @@ not distributed cosplay for a single-maintainer product.
 - **No destructive merges** from the shadow path; production dual-write flags capture source
   snapshots and exact-stem links without changing publisher records.
 - **No LLM as primary matcher** — only reviewed `ACCEPTED` entries in
-  `review/alias_registry.json` are visible to `policies/`; unreviewed suggestions never auto-link.
+  `review/alias_registry.json` are surfaced for search aliases; unreviewed suggestions never auto-link.
 - **No destructive merge of source rows** — links only (`entity_link` taxonomy).
 - **Not a published npm package** — monorepo path imports; no separate versioned registry
   artifact required for Worker deploy.

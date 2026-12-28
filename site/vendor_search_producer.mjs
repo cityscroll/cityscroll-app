@@ -1,7 +1,6 @@
 /** Canonical Vendor SearchDocuments from the cross-domain entity read model. */
 
 import { vendorStem } from "../entity_resolution/normalizers/vendor_stem.mjs";
-import { isAcceptedAliasEntry } from "../entity_resolution/policies/index.mjs";
 import { rankSearchDocuments, SEARCH_TEXT_MAX_LENGTH } from "./search_document_contract.mjs";
 import {
   admitProjectedSearchDocument,
@@ -24,6 +23,12 @@ function identityFor(refValue, dossier = {}) {
   const expected = stem ? `vendor:stem:${encodeURIComponent(stem)}` : "";
   if (!stem || ref !== expected || root.ref !== ref || root.kind !== "vendor") return null;
   return { ref, stem, href: `/vendors/${encodeURIComponent(stem)}/` };
+}
+
+function isAcceptedAliasEntry(entry) {
+  if (!entry || !entry.left || !entry.right) return false;
+  if (entry.status == null || entry.status === "") return true;
+  return String(entry.status).toUpperCase() === "ACCEPTED";
 }
 
 function reviewedAliases(stem, registry = {}) {

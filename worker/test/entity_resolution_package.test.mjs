@@ -25,13 +25,11 @@ import {
   generateCandidates,
   extractFeatures,
   scorePair,
-  routeDecision,
   buildInvestigationWorkspace,
   toReviewItem,
   CANDIDATE_GENERATION_VERSION,
   FEATURES_VERSION,
   MATCHERS_VERSION,
-  POLICIES_VERSION,
   REVIEW_VERSION,
   INVESTIGATION_WORKSPACE_VERSION,
   serializePublicEntity,
@@ -53,7 +51,6 @@ const REQUIRED_DIRS = [
   "candidate_generation",
   "features",
   "matchers",
-  "policies",
   "evaluation",
   "review",
   "publication",
@@ -101,7 +98,6 @@ test("candidate generation and conventional matcher stay non-linking", () => {
   assert.equal(CANDIDATE_GENERATION_VERSION, "token_v0_v0");
   assert.equal(FEATURES_VERSION, "pair_features_v2");
   assert.equal(MATCHERS_VERSION, "conventional_v2");
-  assert.equal(POLICIES_VERSION, "conservative_v1");
   assert.equal(REVIEW_VERSION, "possibly_same_v1");
   assert.equal(INVESTIGATION_WORKSPACE_VERSION, "private_evidence_workspace_v1");
   assert.equal(PUBLICATION_VERSION, "public_er_v1");
@@ -124,8 +120,6 @@ test("candidate generation and conventional matcher stay non-linking", () => {
   assert.equal(scored.decision, "unresolved");
   assert.equal(typeof scored.confidence, "number");
 
-  const routed = routeDecision(scored);
-  assert.equal(routed.auto_link, false);
   assert.equal(toReviewItem({ id: 1 }, scored), null);
   assert.equal(typeof buildInvestigationWorkspace, "function");
 
