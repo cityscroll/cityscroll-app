@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { DEFAULT_VENDOR_ALIAS_REGISTRY } from "../site/vendor_search_producer.mjs";
 import test from "node:test";
 import { createRequire } from "node:module";
 
@@ -21,10 +21,7 @@ import {
 const require = createRequire(import.meta.url);
 const { parseNL, extractAgency, NL_AGENCY_ALIASES } = require("../site/nl_parse.js");
 
-const ALIAS_REGISTRY = JSON.parse(readFileSync(
-  new URL("../entity_resolution/review/alias_registry.json", import.meta.url),
-  "utf8",
-));
+const ALIAS_REGISTRY = DEFAULT_VENDOR_ALIAS_REGISTRY;
 
 test("dot-style acronyms resolve through reviewed identity, not the NL alias list", () => {
   const hit = interpretEntityPhrase("dot");

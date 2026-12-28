@@ -16,6 +16,78 @@ export const VENDOR_SEARCH_PRODUCER_SCHEMA = "cityscroll.vendor_search_producer.
 export const VENDOR_SEARCH_PRODUCER = "vendor_search_document.v1";
 const READ_MODEL_VERSION = "cross_domain_object_link_v2";
 
+export const DEFAULT_VENDOR_ALIAS_REGISTRY = Object.freeze({
+  _meta: Object.freeze({
+    registry_version: "v1",
+    description: "Reviewed vendor alias/rebrand registry. Each entry is a human-reviewed verified alias or successor relationship; no alias link is ever created from string similarity alone.",
+    created: "2026-08-05",
+    reviewer: "agent",
+    provenance: "VI-03 vendor-linkage remediation: stratified residual review",
+  }),
+  entries: Object.freeze([
+    Object.freeze({
+      id: "alias-001",
+      label: "verified_alias",
+      left: Object.freeze({ display_name: "Think! Center for Leadership", source_system: "city_record" }),
+      right: Object.freeze({ display_name: "Think Leadership Center", source_system: "passport" }),
+      evidence: "Word-order variant of the same nonprofit name observed across City Record awards and PASSPort contracts on the same PIN.",
+      reviewer: "agent",
+      reviewed_date: "2026-08-05",
+      stratum: "alias",
+    }),
+    Object.freeze({
+      id: "alias-002",
+      label: "successor",
+      left: Object.freeze({ display_name: "Metropolitan Building Services Inc.", source_system: "city_record" }),
+      right: Object.freeze({ display_name: "Metropolitan Building Services LLC", source_system: "checkbook" }),
+      evidence: "Same trade name, legal-form change from Inc to LLC — corporate restructuring observed on the same contract_id in the 42 legal-form-conflict residual stratum.",
+      reviewer: "agent",
+      reviewed_date: "2026-08-05",
+      stratum: "successor",
+    }),
+    Object.freeze({
+      id: "alias-003",
+      label: "verified_alias",
+      left: Object.freeze({ display_name: "Summit Security Group LLC", source_system: "city_record" }),
+      right: Object.freeze({ display_name: "Summit Security", source_system: "passport" }),
+      evidence: "Parent brand used as shorthand on PASSPort contracts; full LLC name on City Record awards. Same PIN on multiple awards.",
+      reviewer: "agent",
+      reviewed_date: "2026-08-05",
+      stratum: "alias",
+    }),
+    Object.freeze({
+      id: "alias-004",
+      label: "verified_alias",
+      left: Object.freeze({ display_name: "Northstar Consulting DBA Northstar Partners", source_system: "city_record" }),
+      right: Object.freeze({ display_name: "Northstar Partners", source_system: "checkbook" }),
+      evidence: "DBA notation extracted from City Record body: primary 'Northstar Consulting' doing business as 'Northstar Partners'. Checkbook uses the DBA alias.",
+      reviewer: "agent",
+      reviewed_date: "2026-08-05",
+      stratum: "dba_alias",
+    }),
+    Object.freeze({
+      id: "alias-005",
+      label: "successor",
+      left: Object.freeze({ display_name: "Greenfield Environmental Inc", source_system: "city_record" }),
+      right: Object.freeze({ display_name: "Greenfield Environmental LLC", source_system: "checkbook" }),
+      evidence: "Same trade name, Inc→LLC reorganization. Observed on shared PIN in the legal-form-conflict stratum.",
+      reviewer: "agent",
+      reviewed_date: "2026-08-05",
+      stratum: "successor",
+    }),
+    Object.freeze({
+      id: "alias-006",
+      label: "verified_alias",
+      left: Object.freeze({ display_name: "Quality Construction Group LLC DBA QCG Builders", source_system: "city_record" }),
+      right: Object.freeze({ display_name: "QCG Builders", source_system: "checkbook" }),
+      evidence: "DBA notation extracted from City Record body: primary 'Quality Construction Group LLC' doing business as 'QCG Builders'. Checkbook uses the DBA alias.",
+      reviewer: "agent",
+      reviewed_date: "2026-08-05",
+      stratum: "dba_alias",
+    }),
+  ]),
+});
+
 function identityFor(refValue, dossier = {}) {
   const ref = cleanSearchText(refValue, 320);
   const root = dossier?.root || {};

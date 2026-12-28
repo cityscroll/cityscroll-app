@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { buildAssertionEvidence } from "../entity_resolution/review/assertion_evidence.mjs";
+import { buildAssertionEvidence } from "../entity_resolution/publication/dossier.mjs";
 
 const fixture = JSON.parse(readFileSync(
   new URL("../worker/test/fixtures/assertion_evidence.json", import.meta.url),

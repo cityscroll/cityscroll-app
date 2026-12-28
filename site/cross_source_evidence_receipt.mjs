@@ -7,12 +7,10 @@
  */
 
 import {
-  publicProvenanceProjection,
-} from "../entity_resolution/provenance_graph.mjs";
-import {
   CURATION_PROVISIONAL_STATE,
   projectCurationVerdictState,
-} from "../entity_resolution/review/curation_verdicts.mjs";
+  publicProvenanceProjection,
+} from "../entity_resolution/provenance_graph.mjs";
 import { residentOfficialSource } from "./provenance_disclosure.mjs";
 import { contractIdKey, contractIdKey as lookupContractKey, pinKey } from "./pin_sibling_grouping.mjs";
 

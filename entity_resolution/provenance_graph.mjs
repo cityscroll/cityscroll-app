@@ -1,10 +1,3 @@
-import {
-  CURATION_PROVISIONAL_STATE,
-  CURATION_VERDICT,
-  CURATION_VERDICT_SCHEMA_VERSION,
-  projectCurationVerdictState,
-} from "./review/curation_verdicts.mjs";
-
 /**
  * Evidence-bearing civic graph foundation.
  *
@@ -13,6 +6,55 @@ import {
  * database. Decision receipts and actor records are private graph nodes;
  * public callers must use publicProvenanceProjection's explicit allowlist.
  */
+
+export const CURATION_VERDICT_SCHEMA_VERSION = "cityscroll.curation-verdict.v1";
+export const CURATION_EFFECT_VERSION = "cityscroll.curation-effect.v2";
+export const CURATION_REVIEW_POLICY_VERSION = "curation_review_policy_v1";
+
+export const CURATION_VERDICT = Object.freeze({
+  ACCEPT: "ACCEPT",
+  REJECT: "REJECT",
+  REVIEW: "REVIEW",
+});
+
+export const CURATION_PROVISIONAL_STATE = Object.freeze({
+  GOLD_CANDIDATE: "gold_candidate",
+  ACCEPT_WITHHELD: "accept_withheld",
+  REJECT_WITHHELD: "reject_withheld",
+  REVIEW: "review",
+});
+
+const CURATION_TARGET_TOKEN = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,255}$/;
+
+/** Project the latest honest state for a target without altering its history. */
+export function projectCurationVerdictState(receipts = [], targetId = "") {
+  const token = String(targetId ?? "").replace(/\s+/g, " ").trim();
+  const id = CURATION_TARGET_TOKEN.test(token) ? token : "";
+  let count = 0;
+  let active = null;
+  for (const receipt of Array.isArray(receipts) ? receipts : []) {
+    if (receipt?.schema_version !== CURATION_VERDICT_SCHEMA_VERSION) continue;
+    if (id && receipt?.target?.id !== id) continue;
+    count += 1;
+    if (!active) {
+      active = receipt;
+      continue;
+    }
+    const tsCmp = String(active.timestamp).localeCompare(String(receipt.timestamp));
+    if (tsCmp < 0 || (tsCmp === 0 && String(active.id).localeCompare(String(receipt.id)) < 0)) {
+      active = receipt;
+    }
+  }
+  if (!count) {
+    return { state: "not_yet_observed", receipt_count: 0, active_receipt_id: null, edge: null };
+  }
+  return {
+    state: active.reversible_effect?.provisional_state || "not_exportable",
+    receipt_count: count,
+    active_receipt_id: active.id,
+    edge: null,
+  };
+}
 
 export const PROVENANCE_GRAPH_SCHEMA_VERSION = "cityscroll.provenance-graph.v1";
 export const PROVENANCE_PUBLIC_SCHEMA_VERSION = "cityscroll.provenance-public.v1";

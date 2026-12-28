@@ -48,46 +48,10 @@ export {
 } from "./candidate_generation/index.mjs";
 
 export {
-  FEATURES_VERSION,
-  contractIdValues,
-  extractDba,
-  extractFeatures,
-  normalizeHardIdentifier,
-  pinEpinValues,
-} from "./features/index.mjs";
-
-export {
-  MATCHERS_VERSION,
-  scorePair,
-} from "./matchers/index.mjs";
-
-export {
   sha256Hex as sha256,
 } from "./hash.mjs";
 
-export {
-  conventionalV2Scorer,
-} from "./scorers/conventional_v2.mjs";
-
 export const POLICIES_VERSION = "conservative_v1";
-
-export {
-  AUTHORITY_LABEL,
-  AUTHORITY_VERSION,
-  AUTHORITY_FIXTURE_V0_PATH,
-  buildAuthorityReport,
-  computeAuthorityMetrics,
-  deriveAuthorityCases,
-  latestSourceRecords,
-  loadSourceRecords,
-  predictAuthorityCases,
-  DEFAULT_MONITOR_WINDOW_DAYS,
-  DEFAULT_SOURCE_STALE_AFTER_DAYS,
-  SHADOW_MONITOR_SCHEMA_VERSION,
-  SHADOW_MONITOR_VERSION,
-  buildShadowMonitorReceipt,
-  compareShadowMonitorReceipts,
-} from "./evaluation/index.mjs";
 
 export {
   CURATION_EFFECT_VERSION,
@@ -95,22 +59,12 @@ export {
   CURATION_REVIEW_POLICY_VERSION,
   CURATION_VERDICT,
   CURATION_VERDICT_SCHEMA_VERSION,
-  INVESTIGATION_WORKSPACE_VERSION,
-  REVIEW_VERSION,
-  REVIEW_DECISION,
-  buildCurationVerdictReceipt,
-  buildInvestigationWorkspace,
-  projectCurationVerdictState,
-  toReviewItem,
-  toReviewItems,
-} from "./review/index.mjs";
-
-export {
   PROVENANCE_EDGE_TYPES,
   PROVENANCE_GRAPH_SCHEMA_VERSION,
   PROVENANCE_NODE_TYPES,
   PROVENANCE_PUBLIC_SCHEMA_VERSION,
   buildProvenanceGraph,
+  projectCurationVerdictState,
   provenanceForAssertion,
   publicProvenanceProjection,
   validateProvenanceGraph,
@@ -257,16 +211,3 @@ export {
   lookupByStem,
   lookupByName,
 } from "./registers/index.mjs";
-
-export {
-  ER_WASM_VERSION,
-  VALID_ER_ENGINES,
-  compareSha256WithWasm,
-  compareVendorStemsWithWasm,
-  createErWasmAdapter,
-  loadDefaultErWasm,
-  normalizeErEngine,
-  resolveErEngine,
-  runErEngine,
-  shouldUseNodeFsWasmLoader,
-} from "./er_wasm.mjs";

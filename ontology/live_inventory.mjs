@@ -7,8 +7,6 @@ import {
 } from "../entity_resolution/publication/relationship_graph.mjs";
 import {
   ASSERTION_FACT_DEFINITIONS,
-} from "../entity_resolution/review/assertion_evidence.mjs";
-import {
   PUBLIC_DOSSIER_FACT_DEFINITIONS,
 } from "../entity_resolution/publication/dossier.mjs";
 import { ENTITY_TYPE_FAMILIES } from "../entity_resolution/officials/index.mjs";

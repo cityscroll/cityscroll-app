@@ -4,6 +4,7 @@ import test from "node:test";
 
 import {
   buildVendorSearchDocuments,
+  DEFAULT_VENDOR_ALIAS_REGISTRY,
   projectVendorSearchDocument,
   rankVendorSearchDocuments,
 } from "../site/vendor_search_producer.mjs";
@@ -116,7 +117,7 @@ test("unresolved vendor identities fail closed and coverage is explicit", () => 
 
 test("the committed entity-intelligence read model produces a bounded vendor corpus", () => {
   const source = JSON.parse(readFileSync(new URL("../site/data/entity_intelligence_lookup.json", import.meta.url)));
-  const registry = JSON.parse(readFileSync(new URL("../entity_resolution/review/alias_registry.json", import.meta.url)));
+  const registry = DEFAULT_VENDOR_ALIAS_REGISTRY;
   const corpus = buildVendorSearchDocuments(source, { aliasRegistry: registry });
   const vendorCount = source.entity_index.filter((row) => row.kind === "vendor").length;
   assert.equal(corpus.coverage.total_count, vendorCount);

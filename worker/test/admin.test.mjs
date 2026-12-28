@@ -10,6 +10,7 @@ import {
   checkDigestShadowAuth,
   handleAdminDigestSendTest,
   handleAdminFeedback,
+  handleAdminPossiblySame,
   handleAdminReportAdjudication,
   handleAdminStats,
   renderAdminStatsPage,
@@ -584,4 +585,14 @@ test("handleAdminReportAdjudication records a bounded private verdict and keeps 
   assert.equal(body.items.length, 1);
   assert.equal(JSON.stringify(body).includes("maintainer:desk"), false);
   assert.equal(JSON.stringify(body).includes("correct-as-displayed"), false);
+});
+
+test("handleAdminPossiblySame returns 410 after admin authentication", async () => {
+  assert.equal((await handleAdminPossiblySame(new Request("https://w/admin/possibly-same"), {})).status, 404);
+  assert.equal((await handleAdminPossiblySame(new Request("https://w/admin/possibly-same"), { ADMIN_KEY: "s3cr3t" })).status, 401);
+  const res = await handleAdminPossiblySame(
+    new Request("https://w/admin/possibly-same?key=s3cr3t"),
+    { ADMIN_KEY: "s3cr3t" },
+  );
+  assert.equal(res.status, 410);
 });
