@@ -1,8 +1,9 @@
 // Offline replay: render frozen digest inputs with and without the history line.
-// node tools/digest_context_line_replay.mjs [--write]
+// node tools/digest_context_line_replay.mjs
+// Prints a one-line summary. The full comparison stays with the change that ran it.
 
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { performance } from "node:perf_hooks";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -11,7 +12,6 @@ import { subDigestHtml } from "../worker/src/alerts.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const INPUTS = join(ROOT, "worker/test/fixtures/digest_context_line_inputs.json");
-const RECEIPT = join(ROOT, "docs/evidence/digest-context-line-replay.json");
 const ITEM_MARK = '<li data-digest-item="1"';
 const CONTEXT_MARK = 'data-purchase-context="1"';
 
@@ -145,7 +145,6 @@ function main() {
   const inputBytes = readFileSync(INPUTS);
   const inputs = JSON.parse(inputBytes.toString("utf8"));
   const receipt = replayDigestContextLine(inputs, inputBytes);
-  if (process.argv.includes("--write")) writeFileSync(RECEIPT, `${JSON.stringify(receipt, null, 2)}\n`);
   console.log(JSON.stringify({
     verdict: receipt.verdict,
     compared_items: receipt.compared_items,
