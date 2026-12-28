@@ -24,10 +24,6 @@
     {
       "id": "calendar-event-preview-evidence-capture",
       "path": "tools/capture_calendar_preview_evidence.py"
-    },
-    {
-      "id": "calendar-event-preview-evidence-manifest",
-      "path": "docs/evidence/calendar-event-preview/manifest.json"
     }
   ]
 }

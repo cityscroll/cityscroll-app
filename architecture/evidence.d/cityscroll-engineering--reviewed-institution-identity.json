@@ -30,10 +30,6 @@
       "path": "test/civic_institution_resident_identity.test.mjs"
     },
     {
-      "id": "resident-identity-capture-manifest",
-      "path": "docs/evidence/reviewed-institution-identity/manifest.json"
-    },
-    {
       "id": "resident-identity-capture-tool",
       "path": "tools/capture_reviewed_institution_identity_evidence.py"
     }

@@ -10,10 +10,6 @@
       "path": "docs/evidence/browse-contracts-first-page-read-back/read-back.json"
     },
     {
-      "id": "content-ready-read-back-manifest",
-      "path": "docs/evidence/browse-contracts-first-page-read-back/manifest.json"
-    },
-    {
       "id": "field-rum-readiness-note",
       "path": "data/performance/field-rum-readiness-2026-08-26.md"
     }

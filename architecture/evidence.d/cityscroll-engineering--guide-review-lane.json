@@ -56,22 +56,6 @@
     {
       "id": "scheduler-ownership-audit",
       "path": "tools/audit_scheduler_ownership.mjs"
-    },
-    {
-      "id": "review-cadence-handoff",
-      "path": "docs/evidence/public-user-guide/review-cadence-handoff.md"
-    },
-    {
-      "id": "guide-review-capture",
-      "path": "docs/evidence/public-user-guide/guide-review/capture-manifest.json"
-    },
-    {
-      "id": "guide-review-notice-accessibility",
-      "path": "docs/evidence/public-user-guide/guide-review/notice-block-accessibility.md"
-    },
-    {
-      "id": "guide-review-browser-verification",
-      "path": "docs/evidence/public-user-guide/guide-review/browser-verification.md"
     }
   ]
 }

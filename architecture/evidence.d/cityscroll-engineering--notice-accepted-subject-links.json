@@ -24,10 +24,6 @@
     {
       "id": "notice-subject-projection-tests",
       "path": "test/notice_subject_projection.test.mjs"
-    },
-    {
-      "id": "notice-subject-capture-manifest",
-      "path": "docs/evidence/notice-subject/capture-manifest.json"
     }
   ]
 }

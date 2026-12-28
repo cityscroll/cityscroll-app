@@ -12,10 +12,6 @@
     {
       "id": "land-authority-panel-tests",
       "path": "test/land_authority_panel.test.mjs"
-    },
-    {
-      "id": "land-authority-panel-captures",
-      "path": "docs/screenshots/land-authority-panel"
     }
   ]
 }

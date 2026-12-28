@@ -12,10 +12,6 @@
     {
       "id": "land-project-decision-vocabulary-adr",
       "path": "docs/adr/decides-land-project-vocabulary.md"
-    },
-    {
-      "id": "land-project-decision-audit",
-      "path": "docs/evidence/land-decision-path/decides-land-project-audit.json"
     }
   ]
 }

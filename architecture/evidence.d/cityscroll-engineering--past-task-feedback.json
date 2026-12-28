@@ -12,14 +12,6 @@
     {
       "id": "cx-03-past-task-feedback-contract",
       "path": "test/contextual_ux_feedback_prompt.test.mjs"
-    },
-    {
-      "id": "cx-03-past-task-feedback-captures",
-      "path": "docs/evidence/past-task-feedback/capture-manifest.json"
-    },
-    {
-      "id": "cx-03-past-task-feedback-receipt",
-      "path": "docs/evidence/past-task-feedback.md"
     }
   ]
 }

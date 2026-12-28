@@ -38,20 +38,8 @@
       "path": "test/guide_contextual_access.test.mjs"
     },
     {
-      "id": "article-entry-map",
-      "path": "docs/evidence/public-user-guide/article-entry-map.md"
-    },
-    {
-      "id": "about-readme-migration",
-      "path": "docs/evidence/public-user-guide/about-readme-migration.md"
-    },
-    {
       "id": "guide-product-access-capture",
       "path": "tools/capture_guide_product_access.py"
-    },
-    {
-      "id": "guide-product-access-manifest",
-      "path": "docs/evidence/public-user-guide/guide-product-access/capture-manifest.json"
     }
   ]
 }

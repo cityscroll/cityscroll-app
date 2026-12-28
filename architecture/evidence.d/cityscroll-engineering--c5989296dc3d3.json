@@ -32,10 +32,6 @@
     {
       "id": "operator-overview-browser-evidence",
       "path": "tools/capture_desk_health_overview_evidence.py"
-    },
-    {
-      "id": "operator-overview-render-manifest",
-      "path": "docs/evidence/desk-operator-exception-overview/capture-manifest.json"
     }
   ]
 }

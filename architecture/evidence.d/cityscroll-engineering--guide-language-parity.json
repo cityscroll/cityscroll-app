@@ -26,10 +26,6 @@
       "path": "docs/evidence/guide-language/coverage.json"
     },
     {
-      "id": "guide-language-rendered",
-      "path": "docs/evidence/guide-language/rendered.json"
-    },
-    {
       "id": "guide-language-browser-checks",
       "path": "tools/capture_guide_languages.py"
     }

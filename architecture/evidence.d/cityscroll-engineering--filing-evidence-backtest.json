@@ -28,10 +28,6 @@
     {
       "id": "land-filing-evidence-backtest-adr",
       "path": "docs/adr/land-filing-evidence-backtest.md"
-    },
-    {
-      "id": "land-filing-evidence-backtest-evidence",
-      "path": "docs/evidence/land-filing-evidence-backtest.md"
     }
   ]
 }

@@ -32,10 +32,6 @@
     {
       "id": "guide-authoring",
       "path": "docs/public-guide.md"
-    },
-    {
-      "id": "guide-figure-evidence",
-      "path": "docs/evidence/illustrated-guide/capture-manifest.json"
     }
   ]
 }

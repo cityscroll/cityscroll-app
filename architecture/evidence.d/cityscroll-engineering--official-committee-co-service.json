@@ -16,10 +16,6 @@
     {
       "id": "dated-committee-co-service-capture",
       "path": "tools/capture_official_colleagues.py"
-    },
-    {
-      "id": "dated-committee-co-service-served-evidence",
-      "path": "docs/evidence/official-committee-co-service/README.md"
     }
   ]
 }

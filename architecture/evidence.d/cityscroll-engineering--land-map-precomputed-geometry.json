@@ -38,10 +38,6 @@
       "path": "site/data/land_project_map_points_receipt.json"
     },
     {
-      "id": "land-project-geometry-capture-receipt",
-      "path": "docs/evidence/land-project-geometry.json"
-    },
-    {
       "id": "land-project-geometry-capture",
       "path": "tools/capture_land_project_geometry.py"
     },

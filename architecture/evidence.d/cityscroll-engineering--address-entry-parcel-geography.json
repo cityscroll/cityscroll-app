@@ -14,10 +14,6 @@
       "path": "test/address_entry_parcel_geography.test.mjs"
     },
     {
-      "id": "address-entry-parcel-geography-capture",
-      "path": "docs/evidence/address-entry-parcel-geography/capture-manifest.json"
-    },
-    {
       "id": "address-entry-parcel-geography-capture-tool",
       "path": "tools/capture_address_entry_parcel_geography.py"
     }

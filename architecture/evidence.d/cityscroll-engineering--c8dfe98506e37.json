@@ -36,10 +36,6 @@
     {
       "id": "priority-source-health-closure-browser-evidence",
       "path": "tools/capture_priority_source_health_closure_evidence.py"
-    },
-    {
-      "id": "priority-source-health-closure-render-manifest",
-      "path": "docs/evidence/priority-source-health-closure/capture-manifest.json"
     }
   ]
 }

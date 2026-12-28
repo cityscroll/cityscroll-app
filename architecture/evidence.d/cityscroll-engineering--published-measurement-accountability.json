@@ -44,10 +44,6 @@
     {
       "id": "analytics-event-taxonomy-contract",
       "path": "docs/analytics-event-taxonomy.md"
-    },
-    {
-      "id": "measurement-accountability-evidence",
-      "path": "docs/evidence/measurement-accountability"
     }
   ]
 }

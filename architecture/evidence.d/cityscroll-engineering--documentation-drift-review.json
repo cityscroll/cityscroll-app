@@ -30,14 +30,6 @@
       "path": "docs/evidence/documentation-drift-review/claim-to-source-matrix.md"
     },
     {
-      "id": "documentation-observer-scope",
-      "path": "docs/evidence/documentation-drift-review/observer-scope.md"
-    },
-    {
-      "id": "documentation-consumer-handoff",
-      "path": "docs/evidence/documentation-drift-review/consumer-handoff.md"
-    },
-    {
       "id": "documentation-consumer-rehearsal-receipt",
       "path": "docs/evidence/documentation-drift-review/consumer-rehearsal-receipt.json"
     }

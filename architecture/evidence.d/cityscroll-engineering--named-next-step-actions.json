@@ -44,10 +44,6 @@
     {
       "id": "action-naming-evidence-capture",
       "path": "tools/capture_action_scent_evidence.py"
-    },
-    {
-      "id": "action-naming-evidence-manifest",
-      "path": "docs/evidence/action-naming/manifest.json"
     }
   ]
 }

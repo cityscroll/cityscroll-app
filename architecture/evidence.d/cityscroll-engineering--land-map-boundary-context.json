@@ -12,10 +12,6 @@
     {
       "id": "land-boundary-context-contract",
       "path": "test/land_map_boundary_context.test.mjs"
-    },
-    {
-      "id": "land-boundary-context-evidence",
-      "path": "docs/evidence/land-map-boundary-context.json"
     }
   ]
 }
