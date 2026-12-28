@@ -21,7 +21,7 @@ import { fileURLToPath } from "node:url";
 import {
   NAVIGATOR_DOCUMENT_SCHEMA,
   NAVIGATOR_MANIFEST_SCHEMA,
-} from "../warehouse/lib/navigator_rfx_documents.mjs";
+} from "../warehouse/lib/open_notice_navigator_listing.mjs";
 import {
   WORK_INDEX_RELATIVE_PATH,
   WORK_INDEX_SCHEMA,

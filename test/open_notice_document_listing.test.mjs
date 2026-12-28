@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 
-import { MAX_DOCUMENT_BYTES, OFFLINE_MAX_DOCUMENT_BYTES } from "../warehouse/lib/navigator_rfx_documents.mjs";
+import { MAX_DOCUMENT_BYTES, OFFLINE_MAX_DOCUMENT_BYTES } from "../warehouse/lib/open_notice_navigator_listing.mjs";
 import {
   BASIS,
   LISTING_COVERAGE_SCHEMA,

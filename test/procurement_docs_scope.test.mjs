@@ -39,19 +39,18 @@ function fixture(t) {
   };
 }
 
-test("procurement parser, shard, listing, and test edits qualify for the fast path", (t) => {
+test("procurement listing, publication, reader, and test edits qualify for the fast path", (t) => {
   const { classify } = fixture(t);
   assert.equal(
     classify({
-      "warehouse/lib/navigator_rfx_document_facts.mjs": "export const v = 1;\n",
+      "warehouse/lib/open_notice_navigator_listing.mjs": "export const v = 1;\n",
       "warehouse/lib/document_reader.mjs": "export const ocr = true;\n",
-      "warehouse/lib/tier2_document_facts.mjs": "export const t2 = true;\n",
-      "tools/refresh_open_procurement_documents.mjs": "// refresh\n",
+      "tools/publish_procurement_documents.mjs": "// publish\n",
       "site/data/procurement_documents.json": "{}\n",
       "site/data/procurement_documents/rfx-38911.json": "{}\n",
       "site/data/procurement_documents/cr-20261028017.json": "{}\n",
       "site/data/open_notice_document_listings.json": "{}\n",
-      "test/navigator_rfx_document_facts.test.mjs": "// test\n",
+      "test/open_notice_document_listing.test.mjs": "// test\n",
     }),
     "true",
   );
@@ -68,7 +67,7 @@ test("mixed frontend, worker, workflow, or unrelated data edits require full CI"
     const { classify } = fixture(t);
     assert.equal(
       classify({
-        "warehouse/lib/navigator_rfx_document_facts.mjs": "export const v = 1;\n",
+        "warehouse/lib/open_notice_navigator_listing.mjs": "export const v = 1;\n",
         [extra]: "changed\n",
       }),
       "false",

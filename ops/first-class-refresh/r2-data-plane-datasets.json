@@ -149,8 +149,7 @@
         "tools/classify_procurement_docs.py",
         "tools/lib/open_notice_document_listing.mjs",
         "tools/measure_open_notice_document_listings.mjs",
-        "tools/publish_data_release.mjs",
-        "tools/refresh_open_procurement_documents.mjs"
+        "tools/publish_data_release.mjs"
       ],
       "served_reader_files": [
         "worker/src/lib/data_plane_production_head.mjs"
@@ -170,13 +169,9 @@
         "site/notice_edge_response.mjs",
         "tools/build_procurement_document_section_text.py",
         "tools/classify_procurement_docs.py",
-        "tools/observe_navigator_rfx_documents.mjs",
         "tools/publish_procurement_documents.mjs",
-        "tools/refresh_open_procurement_documents.mjs",
-        "tools/replay_procurement_document_reread.mjs",
-        "warehouse/lib/navigator_rfx_document_facts.mjs",
-        "warehouse/lib/navigator_rfx_documents.mjs",
-        "warehouse/lib/navigator_rfx_work_index.mjs"
+        "warehouse/lib/navigator_rfx_work_index.mjs",
+        "warehouse/lib/open_notice_navigator_listing.mjs"
       ],
       "served_reader_files": [
         "site/pages_edge.mjs",

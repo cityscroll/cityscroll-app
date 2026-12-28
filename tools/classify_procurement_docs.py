@@ -5,25 +5,21 @@ import subprocess
 import sys
 
 ALLOWED_PATH_PATTERNS = (
-    re.compile(r"^warehouse/lib/navigator_rfx_[a-z0-9_]+\.mjs$"),
+    re.compile(r"^warehouse/lib/open_notice_navigator_listing\.mjs$"),
+    re.compile(r"^warehouse/lib/navigator_rfx_work_index\.mjs$"),
     re.compile(r"^warehouse/lib/seqra_document_[a-z0-9_]+\.(?:mjs|py)$"),
     re.compile(r"^warehouse/lib/document_reader\.mjs$"),
-    re.compile(r"^warehouse/lib/tier2_document_facts\.mjs$"),
-    re.compile(r"^tools/refresh_open_procurement_documents\.mjs$"),
     re.compile(r"^tools/publish_procurement_documents\.mjs$"),
     re.compile(r"^tools/measure_open_notice_document_listings\.mjs$"),
     re.compile(r"^tools/lib/open_notice_document_listing\.mjs$"),
     re.compile(r"^site/data/procurement_documents\.json$"),
     re.compile(r"^site/data/procurement_documents/(?:rfx-\d+|cr-\d{11})\.json$"),
     re.compile(r"^site/data/open_notice_document_listings\.json$"),
-    re.compile(r"^test/navigator_rfx_[a-z0-9_]+\.test\.mjs$"),
     re.compile(r"^test/procurement_documents_publication\.test\.mjs$"),
-    re.compile(r"^test/refresh_open_procurement_documents\.test\.mjs$"),
     re.compile(r"^test/open_notice_document_listing\.test\.mjs$"),
     re.compile(r"^test/measure_open_notice_document_listings\.test\.mjs$"),
     re.compile(r"^test/warehouse_seqra_document_extraction\.test\.mjs$"),
     re.compile(r"^test/document_reader\.test\.mjs$"),
-    re.compile(r"^test/tier2_document_facts\.test\.mjs$"),
     re.compile(r"^test/procurement_docs_scope\.test\.mjs$"),
 )
 

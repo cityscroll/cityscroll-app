@@ -1006,7 +1006,7 @@
       "population_state": "unknown",
       "population_count": null,
       "complete_for_empty_claim": false,
-      "owning_builder": "tools/refresh_open_procurement_documents.mjs",
+      "owning_builder": "tools/publish_procurement_documents.mjs",
       "production_evidence_field": "first_class.open_procurement_documents",
       "production_freshness_gate": "report_only",
       "source_health_status": "Delayed",

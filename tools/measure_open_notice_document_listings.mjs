@@ -43,7 +43,7 @@ import { pathToFileURL } from "node:url";
 
 import { PASSPORT_FETCH_HEADERS } from "../worker/src/passport.mjs";
 import { RFX_DATA_URL, parseRfxDump } from "../worker/src/lib/passport_parse.mjs";
-import { OFFLINE_MAX_DOCUMENT_BYTES, navigatorUrlForRfpId } from "../warehouse/lib/navigator_rfx_documents.mjs";
+import { OFFLINE_MAX_DOCUMENT_BYTES, navigatorUrlForRfpId } from "../warehouse/lib/open_notice_navigator_listing.mjs";
 import {
   buildOpenNoticeDocumentListings,
   cityRecordNoticeUrl,

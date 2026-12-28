@@ -16,7 +16,7 @@ import {
   looksLikeLoginHtml,
   navigatorUrlForRfpId,
   parseNavigatorRfxHtml,
-} from "../../warehouse/lib/navigator_rfx_documents.mjs";
+} from "../../warehouse/lib/open_notice_navigator_listing.mjs";
 import { RFX_DATA_URL } from "../../worker/src/lib/passport_parse.mjs";
 import { affordanceActionRole } from "../../site/affordance_grammar.mjs";
 

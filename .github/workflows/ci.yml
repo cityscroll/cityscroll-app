@@ -388,14 +388,11 @@ jobs:
           set -euo pipefail
           tests=()
           for candidate in \
-            test/navigator_rfx_*.test.mjs \
             test/procurement_documents_publication.test.mjs \
-            test/refresh_open_procurement_documents.test.mjs \
             test/open_notice_document_listing.test.mjs \
             test/measure_open_notice_document_listings.test.mjs \
             test/warehouse_seqra_document_extraction.test.mjs \
-            test/selective_ocr.test.mjs \
-            test/tier2_document_facts.test.mjs; do
+            test/selective_ocr.test.mjs; do
             [ -f "$candidate" ] && tests+=("$candidate")
           done
           node --test "${tests[@]}"

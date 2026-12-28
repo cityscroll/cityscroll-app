@@ -68,6 +68,12 @@ def verify_receipt() -> None:
         # The public tree no longer stores this screenshot receipt. The routes-focus
         # shard still runs the live grammar check. A receipt that is present stays
         # fail-closed; do not put a new copy back in the public tree to satisfy this step.
+        leftover = []
+        if OUT.is_dir():
+            for path in OUT.iterdir():
+                if path.suffix.lower() in {".png", ".webp", ".jpg", ".jpeg"}:
+                    leftover.append(path)
+        assert not leftover, f"screenshot bytes must not be committed: {leftover}"
         print(
             "Browse interaction screenshot receipt is not in the public tree; "
             "the live route grammar check covers this shard."
