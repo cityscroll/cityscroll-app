@@ -73,14 +73,20 @@ def install_layer_route(page, *, delay_ms: int = 0, hang: bool = False) -> None:
             # inside that earlier wait, and the settle clock only sees the short
             # parse tail after the body is released. Style-ready map init starts
             # the layer fetch immediately, so that nesting is the common path.
-            try:
-                page.wait_for_timeout(delay_ms)
-            except Exception:
+            # Slice the hold. The settle poll uses page.wait_for_timeout, and one
+            # long timeout in this handler is cancelled by that poll. Aborting
+            # on that cancellation drops the layer, so the map stays on loading
+            # until the accessibility check expires. A cancelled slice falls
+            # back to a plain sleep for that slice only, then the handler still
+            # releases the real response.
+            remaining = delay_ms
+            while remaining > 0:
+                step = min(200, remaining)
                 try:
-                    route.abort("timedout")
+                    page.wait_for_timeout(step)
                 except Exception:
-                    pass
-                return
+                    time.sleep(step / 1000.0)
+                remaining -= step
         route.continue_()
 
     page.route(LAYER_GLOB, handler)
