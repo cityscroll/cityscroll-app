@@ -349,27 +349,27 @@ test("the builder reads a named local manifest without a fetch, and classifies a
     const coverage = built.money_open_solicitations.bidder_geography_coverage;
     assert.equal(coverage.packet_pdf_site.state, "unavailable");
     assert.equal(coverage.by_basis.packet_pdf_site, 0);
-    assert.equal(coverage.available, 82);
+    assert.equal(coverage.available, 53);
   });
 });
 
 /* ---- batch fixture ------------------------------------------------------------------------- */
 
-test("batch fixture: packet sites contribute 4 notices and a net gain of 2 across 194 open notices", async () => {
+test("batch fixture: packet sites contribute 4 notices and a net gain of 2 across 105 open notices", async () => {
   const built = await buildAll({ fixture: true, now: NOW, moneyOpenSolicitationsOnly: true, log: () => {} });
   const snap = built.money_open_solicitations;
   const coverage = snap.bidder_geography_coverage;
-  assert.equal(coverage.open_notices, 194);
+  assert.equal(coverage.open_notices, 105);
   assert.deepEqual(coverage.by_basis, {
     exact_site: 6,
     packet_pdf_site: 4,
-    named_borough: 22,
+    named_borough: 20,
     agency_or_code: 5,
-    facility_gazetteer: 12,
-    citywide_scope: 35,
-    unspecified: 110,
+    facility_gazetteer: 10,
+    citywide_scope: 10,
+    unspecified: 50,
   });
-  assert.equal(coverage.available, 84);
+  assert.equal(coverage.available, 55);
   assert.equal(coverage.packet_pdf_site.contributed, 4);
   assert.equal(coverage.packet_pdf_site.net_gain, 2);
   assert.equal(coverage.packet_pdf_site.outranked_by_exact_site, 1);

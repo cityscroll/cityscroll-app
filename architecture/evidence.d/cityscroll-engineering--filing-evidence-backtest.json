@@ -22,10 +22,6 @@
       "path": "test/land_filing_evidence_backtest.test.mjs"
     },
     {
-      "id": "land-filing-evidence-backtest-receipt",
-      "path": "warehouse/receipts/proof/land_filing_evidence_backtest_latest.json"
-    },
-    {
       "id": "land-filing-evidence-backtest-adr",
       "path": "docs/adr/land-filing-evidence-backtest.md"
     }
