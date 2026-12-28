@@ -1,0 +1,88 @@
+{
+  "schema": "cityscroll.digest_context_line_inputs.v1",
+  "note": "Frozen digest render inputs. This repository has no stored sent-mail archive, so the freeze is the item rows the mail renderer already uses, plus lineage links carried on the row.",
+  "today": "2026-12-25",
+  "since": "2026-12-18",
+  "digests": [
+    {
+      "id": "notice-no-link",
+      "label": "elevator watch",
+      "kind": "rfp",
+      "rows": [
+        {
+          "request_id": "20261201001",
+          "short_title": "Hoist maintenance",
+          "agency_name": "Department of Buildings",
+          "type_of_notice_description": "Solicitation",
+          "due_date": "2026-12-29T00:00:00.000"
+        }
+      ]
+    },
+    {
+      "id": "notice-admitted-link",
+      "label": "elevator watch",
+      "kind": "rfp",
+      "rows": [
+        {
+          "request_id": "20261201008",
+          "short_title": "Hoist maintenance",
+          "agency_name": "Department of Buildings",
+          "type_of_notice_description": "Solicitation",
+          "due_date": "2026-12-29T00:00:00.000",
+          "purchase_lineage": {
+            "admitted": true,
+            "kind": "purchase_lineage",
+            "direction": "in",
+            "review": { "status": "verified", "reviewed_on": "2025-03-01" },
+            "evidence": { "source": "Example purchase register", "locator": "page 4, line 7" },
+            "earlier": { "year": 2021, "vendor": "Acme LLC", "amount": 90000 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "notice-unverified-link",
+      "label": "elevator watch",
+      "kind": "rfp",
+      "rows": [
+        {
+          "request_id": "20261201009",
+          "short_title": "Hoist maintenance",
+          "agency_name": "Department of Buildings",
+          "type_of_notice_description": "Solicitation",
+          "due_date": "2026-12-29T00:00:00.000",
+          "purchase_lineage": {
+            "admitted": false,
+            "kind": "purchase_lineage",
+            "review": { "status": "candidate" },
+            "evidence": { "source": "Example purchase register", "locator": "page 9" },
+            "earlier": { "year": 2019, "vendor": "Other Co", "amount": 1000 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "lookup-admitted",
+      "label": "elevator watch",
+      "kind": "rfp",
+      "lineage_lookup": {
+        "20261201010": {
+          "admitted": true,
+          "kind": "purchase_lineage",
+          "review": { "status": "verified" },
+          "evidence": { "source": "Example purchase register", "locator": "page 2" },
+          "earlier": { "awarded_on": "2018-06-01", "vendor": "North Vendor", "amount": 250000 }
+        }
+      },
+      "rows": [
+        {
+          "request_id": "20261201010",
+          "short_title": "Boiler repair",
+          "agency_name": "NYCHA",
+          "type_of_notice_description": "Solicitation",
+          "due_date": "2026-12-29T00:00:00.000"
+        }
+      ]
+    }
+  ]
+}
