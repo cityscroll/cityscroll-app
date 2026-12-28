@@ -298,7 +298,7 @@ test("live shards aggregate, reconcile, and keep architecture path coverage", ()
     "cityscroll-engineering/architecture-evidence-generated-aggregates",
   ));
   assert.ok(live.receipt.entry_ids.includes(
-    "cityscroll-engineering/procurement-intent-corpus-backtest",
+    "cityscroll-engineering/procurement-intent-public-surfaces",
   ));
   const reconciliation = evaluateCardReconciliation({
     sourceCards: live.sourceCards,

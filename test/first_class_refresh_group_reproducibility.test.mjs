@@ -116,7 +116,6 @@ const DERIVED_ARTIFACTS = [
   { builder: "worker/scripts/build_remote_mcp_evidence.mjs", outputs: ["artifacts/capability-spine/remote-mcp.json"] },
   { builder: "tools/evaluate_comparative_signals.mjs", outputs: ["docs/evidence/comparative-signal-evaluation.json", "docs/evidence/comparative-signal-evaluation.md"] },
   { builder: "tools/build_process_conformance.mjs", outputs: ["site/data/process_conformance.json"] },
-  { builder: "tools/backtest_procurement_intent_radar.mjs", outputs: ["warehouse/fixtures/procurement-intent-radar/corpus_backtest.v1.json", "warehouse/fixtures/procurement-intent-radar/corpus_coverage.v1.json"] },
   { builder: "tools/build_shared_procurement_read_model.mjs", outputs: ["site/data/procurement_browse_rows.json"] },
 ];
 

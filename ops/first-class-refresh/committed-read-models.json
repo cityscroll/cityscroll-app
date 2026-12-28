@@ -633,18 +633,6 @@
       "note": "Regenerates the private worth-a-look page from the story signals comparative-evaluation just wrote. That page is a committed static route, so leaving it behind the refreshed read model fails the byte-current check. Its gate runs in the site-node family, not static-standards, so the builder is declared in additional_gate_builders."
     },
     {
-      "id": "procurement-backtest",
-      "command": [
-        "tools/backtest_procurement_intent_radar.mjs"
-      ],
-      "covers": [
-        "tools/backtest_procurement_intent_radar.mjs"
-      ],
-      "after": [
-        "derived-json-build-boundary"
-      ]
-    },
-    {
       "id": "institution-census-review",
       "command": [
         "ops/first-class-refresh/rebuild-institution-census.mjs"
@@ -868,7 +856,6 @@
   "additional_gate_builders": [
     "ops/first-class-refresh/guard-publication.mjs",
     "ops/first-class-refresh/rebuild-institution-census.mjs",
-    "tools/backtest_procurement_intent_radar.mjs",
     "tools/board_neighborhood_refresh.mjs",
     "tools/build_action_path_generalization_audit.mjs",
     "tools/build_agency_demand_hierarchy.mjs",

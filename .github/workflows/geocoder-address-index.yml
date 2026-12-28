@@ -81,7 +81,7 @@ jobs:
           commit-message: Refresh citywide address index and dependent geography
           title: Refresh citywide address index and dependent geography
           body: |
-            Automated refresh of the NYC Department of City Planning Property Address Directory snapshot and the dependent address-geography membership outputs, including Land place-membership generation when parcel geography changes and the procurement-intent corpus backtest. Meeting geography and the shared meeting read model are served from the data plane and are not committed by this refresh.
+            Automated refresh of the NYC Department of City Planning Property Address Directory snapshot and the dependent address-geography membership outputs, including Land place-membership generation when parcel geography changes. Meeting geography and the shared meeting read model are served from the data plane and are not committed by this refresh.
 
             Validation:
             - `node tools/build_geocoder_address_index.mjs --check`
@@ -89,11 +89,8 @@ jobs:
             - `node tools/address_geography_refresh.mjs --check`
             - `node tools/land_place_refresh.mjs --check`
             - `node tools/build_land_place_membership.mjs --check`
-            - `node tools/backtest_procurement_intent_radar.mjs --check`
           add-paths: |
             site/data/land_place_membership.json
-            warehouse/fixtures/procurement-intent-radar/**
-            docs/evidence/procurement-intent-radar/**
       - name: Run required checks for the refresh pull request
         if: steps.refresh-pr.outputs.pull-request-number != ''
         env:

@@ -185,7 +185,6 @@ site/parcels/1000960001/index.html
 warehouse/derived_json_build_manifest.json
 warehouse/evaluation/small_purchase_coverage.json
 warehouse/experiments/semantic-layer-trial/corpus.json
-warehouse/experiments/semantic-layer-trial/queries.json
 warehouse/experiments/semantic-layer-trial/receipts/retrieval_review.json
 warehouse/experiments/semantic-layer-trial/source_manifest.json
 warehouse/fixtures/abo-awards-residual/labeled_sample.json
@@ -256,11 +255,8 @@ warehouse/receipts/proof/community_board_payroll_identity_latest.json
 warehouse/receipts/proof/dcas_vehicle_auctions_latest.json
 warehouse/receipts/proof/e_designation_project_digest_latest.json
 warehouse/receipts/proof/housing_project_activity_source_latest.json
-warehouse/receipts/proof/land-prediction-baseline-v1.json
 warehouse/receipts/proof/land_upcoming_hearings_latest.json
 warehouse/receipts/proof/later_housing_activity_latest.json
-warehouse/receipts/proof/lup2_c7_stance_backtest_latest.json
-warehouse/receipts/proof/lup2_c9_shadow_latest.json
 warehouse/receipts/proof/neighborhood_search_latest.json
 warehouse/receipts/proof/ocp-recent-contract-awards_bulk_latest.json
 warehouse/receipts/proof/official_cfb_influence_latest.json
@@ -273,7 +269,6 @@ warehouse/receipts/proof/regulatory_agenda_latest.json
 warehouse/receipts/proof/rule_versions_latest.json
 warehouse/receipts/proof/rules_adoption_lag_latest.json
 warehouse/receipts/proof/rules_exception_modes_latest.json
-warehouse/receipts/proof/semantic_retrieval_offline_embedding_latest.json
 warehouse/receipts/proof/tax_lien_sale_calibration_latest.json
 warehouse/receipts/proof/ulurp_recommendation_pdf_source_records_latest.json
 warehouse/receipts/proof/ulurp_recommendation_source_records_latest.json

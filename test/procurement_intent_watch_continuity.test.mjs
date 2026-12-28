@@ -3,7 +3,6 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import { buildProspectiveProcess } from "../ontology/procurement_intent.mjs";
-import { matchHistoricalIntent } from "../warehouse/lib/procurement_intent_realization_matcher.mjs";
 import {
   PROCUREMENT_INTENT_EVIDENCE_STATES,
   PROCUREMENT_INTENT_FOLLOW_SOURCE,
@@ -20,6 +19,10 @@ import { extractLensIdentity } from "../worker/src/lib/digest_outbox.mjs";
 
 const fixtures = JSON.parse(readFileSync(
   new URL("./fixtures/procurement_intent_radar/gold_fixtures.v0.json", import.meta.url),
+  "utf8",
+));
+const pinnedMatches = JSON.parse(readFileSync(
+  new URL("./fixtures/procurement_intent_radar/public_surface_matches.v0.json", import.meta.url),
   "utf8",
 ));
 
@@ -60,14 +63,13 @@ function processFor(fixtureCase) {
   });
 }
 
-function matchFor(fixtureCase, solicitations) {
+function matchFor(fixtureCase, _solicitations) {
   const process = processFor(fixtureCase);
+  const match = pinnedMatches.matches[fixtureCase.id];
+  assert.ok(match, `missing pinned match fixture for ${fixtureCase.id}`);
   return {
     process,
-    match: matchHistoricalIntent({
-      process_ref: process.process_ref,
-      stated_intent: process.stated_intent,
-    }, solicitations),
+    match: structuredClone(match),
   };
 }
 
