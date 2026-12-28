@@ -46,6 +46,8 @@ const EMAIL_STRINGS = {
     digest_add_to_calendar: "Add to calendar",
     digest_join_online:     "Join online",
 
+    email_why:            "You got this email because you subscribed on cityscroll.org.",
+    email_change_or_pause: "Change or pause",
     digest_subscribed:    "You subscribed to this on cityscroll.org.",
     digest_unsubscribe:   "Unsubscribe",
     digest_unsubscribe_all: "Unsubscribe from all alerts",
@@ -139,6 +141,8 @@ const EMAIL_STRINGS = {
     digest_add_to_calendar: "Agregar al calendario",
     digest_join_online:     "Unirse en línea",
 
+    email_why:            "Recibió este correo porque está suscrito en cityscroll.org.",
+    email_change_or_pause: "Cambiar o pausar",
     digest_subscribed:    "Se suscribió a esto en cityscroll.org.",
     digest_unsubscribe:   "Darse de baja",
     digest_unsubscribe_all: "Darse de baja de todas las alertas",

@@ -2,6 +2,7 @@
 // describeFilter() renders a stored lens filter back into plain English. No I/O, so these
 // templates are unit-tested on their own.
 
+import { renderEmailShell } from "./email_shell.mjs";
 import { communityBoardLabel, normalizeCommunityBoardRef } from "../../../site/community_board_watch.mjs";
 import { interpretStoredInstitutionFollow } from "../../../site/institution_follow_scope.mjs";
 import { PLACE_ROLES, PLACE_ROLE_VERB, placeRoleSupportedForDomain } from "../../../site/scope_v0.mjs";
@@ -184,16 +185,18 @@ export function welcomeEmailHtml({ manageUrl, unsubscribeUrl, lens, filter, freq
       ? `Tu alerta está activa: ${describeFilter(lens, filter)} (${freq === "weekly" ? "semanal" : "diaria"}). Incluye nuevos registros públicos que coincidan con este alcance.`
       : `Your alert is active: ${describeFilter(lens, filter)} (${freq === "weekly" ? "weekly" : "daily"}). It contains new public records that match this scope.`);
   const manage = lang === "es" ? "Administrar alertas" : "Manage alerts";
-  const unsubscribe = lang === "es" ? "Darse de baja" : "Unsubscribe";
-  return `<div style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:560px;margin:0 auto;color:#12181f;background:#ffffff">
-    <div style="font:700 12px/1 system-ui;letter-spacing:.16em;text-transform:uppercase;color:#1a44e0;margin:0 0 16px">CityScroll</div>
-    <h1 style="font:600 24px/1.2 system-ui;margin:0 0 12px;color:#12181f">${esc(heading)}</h1>
-    <p style="margin:0 0 20px;color:#37414d;font:16px/1.55 Georgia,serif">${esc(intro)}</p>
+  const bodyHtml = `<h1 style="font:600 24px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;margin:0 0 12px;color:#12181f">${esc(heading)}</h1>
+    <p style="margin:0 0 20px;color:#37414d;font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif">${esc(intro)}</p>
     <p style="margin:0 0 18px">
-      <a href="${esc(manageUrl)}" style="display:inline-block;background:#1a44e0;color:#ffffff;text-decoration:none;font:700 16px/1.2 system-ui;padding:16px 28px;border-radius:8px">${esc(manage)}</a>
-    </p>
-    <p style="margin:16px 0 0;padding-top:12px;border-top:1px solid #dde1e7;color:#5b6470;font:12px/1.5 system-ui"><a href="${esc(unsubscribeUrl)}" style="color:#1a44e0">${esc(unsubscribe)}</a>. ${lang === "es" ? "El cambio es inmediato." : "The change takes effect immediately."}</p>
-  </div>`;
+      <a href="${esc(manageUrl)}" style="display:inline-block;background:#1a44e0;color:#ffffff;text-decoration:none;font:700 16px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;padding:16px 28px;border-radius:8px">${esc(manage)}</a>
+    </p>`;
+  return renderEmailShell({
+    lang,
+    preview: heading,
+    bodyHtml,
+    changeHref: manageUrl,
+    unsubscribeHref: unsubscribeUrl,
+  }).html;
 }
 
 // Minimal styled landing page for the GET confirm / unsubscribe responses. `message` is

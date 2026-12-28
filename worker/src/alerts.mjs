@@ -41,8 +41,6 @@ import { describeFilter } from "./lib/confirm_email.mjs";
 import { emailT } from "./lib/i18n.mjs";
 import { digestDecision, digestCoversBacklogWindow, dedupeFreshByContent, matchEvidence, matchEvidenceFromTextQuery } from "./lib/digest.mjs";
 import {
-  FOOTER_STYLE,
-  actionLine,
   emailDate,
   itemPhase,
   itemWhen,
@@ -51,6 +49,8 @@ import {
   nextDateLine,
   wordDates,
 } from "./lib/digest_email.mjs";
+import { emailPlainText, renderEmailShell } from "./lib/email_shell.mjs";
+import { recordCardData, renderEmailRecordCard } from "./lib/email_record_card.mjs";
 import { emptyFunnel, mergeFunnels, normalizeFunnel } from "./lib/digest_funnel.mjs";
 import { TRANSIENT_UPSTREAM_STATUSES, markUpstreamFailure, upstreamResultFields } from "./lib/upstream_failure.mjs";
 import { buildProcurementAlertAtom, procurementAlertSubject } from "./lib/procurement_alert_atom.mjs";
@@ -2254,12 +2254,15 @@ function awardWatchDigestHtml(candidates, filter, unsubUrl, lang = "en", session
       <span style="font-size:13px">${meta}</span><br>
       <span style="font-size:12px">${esc(emailT(lang, "award_watch_fuzzy_note"))}</span></li>`;
   }).join("");
-  return `<div style="font-family:Georgia,serif;max-width:620px">
-    <h2 style="font-family:system-ui">CityScroll — ${esc(emailT(lang, "award_watch_heading"))}</h2>
+  const heading = `CityScroll — ${emailT(lang, "award_watch_heading")}`;
+  return renderEmailShell({
+    lang,
+    preview: heading,
+    bodyHtml: `<h2 style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif">${esc(heading)}</h2>
     <ul style="list-style:none;padding:0">${items}</ul>
-    <p style="font-size:13px"><a href="${noticeUrl}">${esc(emailT(lang, "award_watch_view_notice"))}</a></p>
-    <p style="${FOOTER_STYLE};margin-top:20px">${esc(emailT(lang, "digest_subscribed"))} <a href="${esc(unsubUrl)}" style="${FOOTER_STYLE}">${esc(emailT(lang, "digest_unsubscribe"))}</a> (one-click).</p>
-  </div>`;
+    <p style="font-size:13px"><a href="${noticeUrl}">${esc(emailT(lang, "award_watch_view_notice"))}</a></p>`,
+    unsubscribeHref: unsubUrl,
+  }).html;
 }
 
 // Queue consumer entry: one job = one account (single sub or rollup).
@@ -3195,12 +3198,14 @@ function digestHtml(w, rows) {
   })).join("");
   const headline = newsHeadline({ count: rows.length, noun: newsNounFor(groups) });
   const next = nextDateLine(groups, { today });
-  return `<div style="font-family:Georgia,serif;max-width:620px">
-    <h2 style="font-family:system-ui;margin:0 0 4px">${esc(headline)}</h2>
+  const bodyHtml = `<h2 style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;margin:0 0 4px">${esc(headline)}</h2>
     <p style="color:#5b6470;font-size:14px">${esc([w.label, next].filter(Boolean).join(" · "))}</p>
-    <ul style="list-style:none;padding:0">${items}</ul>
-    <p style="${FOOTER_STYLE}">You subscribed to this slice on cityscroll.org. <a href="mailto:alerts@cityscroll.org?subject=unsubscribe" style="${FOOTER_STYLE}">Unsubscribe</a>.</p>
-  </div>`;
+    <ul style="list-style:none;padding:0">${items}</ul>`;
+  return renderEmailShell({
+    preview: headline,
+    bodyHtml,
+    unsubscribeHref: "mailto:alerts@cityscroll.org?subject=unsubscribe",
+  }).html;
 }
 
 // Subscriber Reply-To retains its compatibility default independently of the operator
@@ -3210,8 +3215,8 @@ function replyToAddress(env) {
 }
 
 // Build the Resend payload shape used by both live sends and ALERTS_LIVE dry-run logging.
-function emailPayload(env, from, to, subject, html, listUnsub, oneClick) {
-  const body = { from, to, subject, html, reply_to: replyToAddress(env) };
+function emailPayload(env, from, to, subject, html, listUnsub, oneClick, text = null) {
+  const body = { from, to, subject, html, text: text || emailPlainText(html), reply_to: replyToAddress(env) };
   // List-Unsubscribe: clients render a native Unsubscribe button. mailto form (legacy config
   // watches) lands at the reply address; https form + List-Unsubscribe-Post = RFC 8058 one-click.
   if (listUnsub) {
@@ -3519,16 +3524,36 @@ function digestItemHtml(r, {
   noticeHref = null,
 }) {
   const usd = (n) => (n == null || n === "" ? "" : "$" + Number(n).toLocaleString("en-US"));
-  const t = (key) => esc(emailT(lang, key));
   const itemKind = district ? r.district_kind : kind;
   const itemClass = district ? ' class="district-item"' : "";
   const facts = (values) => wordDates(values.filter(Boolean).join(" · "), lang, today);
-  const line = (html, color = "#555") => (html ? `<div style="color:${color};font-size:14px;margin:3px 0">${html}</div>` : "");
-  const when = (rowKind) => line(esc(itemWhen(r, { kind: rowKind, lang, today, intent }).text), "#8a3d12");
-  const block = ({ attrs = "", title, note = "", evidence = "", meta = "", whenHtml = "", primary, source = null, extra = [] }) => (
-    `<li data-digest-item="1"${attrs}${itemClass} style="margin:0 0 18px"><b>${title}</b>${note}${evidence}${meta}${whenHtml}${actionLine(primary, source, extra)}</li>`
-  );
-  const link = (href, key) => ({ href, label: t(key) });
+  const whenText = (rowKind) => itemWhen(r, { kind: rowKind, lang, today, intent }).text;
+  const cardKind = {
+    rfp: "bid", award: "award", meetings: "meeting", exam: "exam", rezone: "land_use",
+    rules: "rule", property: "property",
+  }[itemKind] || "record";
+  const block = ({ attrs = "", title, titlePlain = "", note = "", evidence = "", meta = "", when = "", deadlineHtml = "", primary, source = null, extra = [] }) => {
+    const card = recordCardData({
+      kind: cardKind,
+      title: titlePlain,
+      href: primary?.href || "",
+      facts: meta ? [meta.replace(/<[^>]+>/g, " ")] : [],
+      deadline: when ? { text: when, datetime: "", label: "", relative: "" } : null,
+      primary: primary ? { href: primary.href, label: primary.label } : null,
+      secondary: source ? { href: source.href, label: source.label } : null,
+    });
+    return renderEmailRecordCard(card, {
+      titleHtml: title,
+      noteHtml: note,
+      evidenceHtml: evidence,
+      factsHtml: meta,
+      deadlineHtml,
+      extraLinks: extra,
+      attrs,
+      itemClass,
+    });
+  };
+  const link = (href, key) => ({ href, label: emailT(lang, key) });
 
   if (itemKind === "council-matter" || r.matter_update_key || r.council_matter_watch?.update_key) {
     const href = r.href
@@ -3539,9 +3564,9 @@ function digestItemHtml(r, {
     return block({
       attrs: ` data-matter-update-kind="${esc(updateKind)}"`,
       title: esc(r.short_title || "Council matter update"),
-      meta: line(esc(facts([`Council matter ${r.matter_id || ""}`, updateKind]))),
-      primary: link(esc(href), "digest_button_matter"),
-      source: official ? link(esc(official), "digest_source_official") : null,
+      meta: esc(facts([`Council matter ${r.matter_id || ""}`, updateKind])),
+      primary: link(href, "digest_button_matter"),
+      source: official ? link(official, "digest_source_official") : null,
     });
   }
   if (itemKind === "meetings" && r.meeting_id) {
@@ -3556,24 +3581,24 @@ function digestItemHtml(r, {
       } : null);
     return block({
       title: esc(r.title || "Meeting"),
-      meta: line(esc(facts([
+      meta: esc(facts([
         r.board_name || r.agency || r.agency_name,
         r.committee?.name,
         r.venue?.address || r.venue?.name,
         ...materials,
-      ]))),
-      whenHtml: when("meetings"),
+      ])),
+      when: whenText("meetings"),
       primary: link(`${digestPermalinkUrl("meetings", r.meeting_id)}/`, "digest_button_meeting"),
-      source: official ? { href: esc(official.href), label: esc(official.label || emailT(lang, "digest_source_official")) } : null,
+      source: official?.href ? { href: official.href, label: official.label || emailT(lang, "digest_source_official") } : null,
     });
   }
   if (itemKind === "exam") {
     return block({
       title: esc(r.title || "Civil-service exam"),
-      meta: line(esc(facts([`Exam ${r.exam_number}`, r.open_window_band, r.notice_url ? "NOE posted" : ""]))),
-      whenHtml: when("exam"),
+      meta: esc(facts([r.open_window_band, r.notice_url ? "NOE posted" : ""])),
+      when: whenText("exam"),
       primary: link(`https://cityscroll.org/exams/${encodeURIComponent(r.exam_number)}/`, "digest_button_exam"),
-      source: r.notice_url ? link(esc(r.notice_url), "digest_source_noe") : null,
+      source: r.notice_url ? link(r.notice_url, "digest_source_noe") : null,
     });
   }
   if (itemKind === "obligation") {
@@ -3588,31 +3613,31 @@ function digestItemHtml(r, {
     return block({
       attrs: isPredicted ? ' data-predicted-event="1"' : "",
       title: esc(r.duty_text || r.short_title || "Statutory mandate"),
-      meta: line(esc(facts([
+      meta: esc(facts([
         r.agency_name,
         isPredicted ? r.expected_event_label : "",
         r.deliverable_type,
         isPredicted ? (r.prediction_band_label || r.prediction_band) : "",
         r.recurrence,
         r.citation,
-      ]))),
-      whenHtml: when("obligation"),
+      ])),
+      when: whenText("obligation"),
       primary: link(isPredicted && agencySlug ? `${agencyPath}#mandates-predictions` : agencyPath, "digest_button_mandate"),
-      source: r.legistar_url ? link(esc(r.legistar_url), "digest_source_law") : null,
+      source: r.legistar_url ? link(r.legistar_url, "digest_source_law") : null,
     });
   }
   if (itemKind === "rezone") {
     const projectId = encodeURIComponent(r.project_id);
     return block({
       title: esc(landProjectDisplayTitle(r)),
-      meta: line(esc(facts([
+      meta: esc(facts([
         r.borough,
         r.community_district ? "CD " + r.community_district : "",
         r.public_status,
         r.primary_applicant,
         /^[ty1]/i.test(String(r.mih_flag || "")) ? "affordable housing" : "",
-      ]))),
-      whenHtml: when("rezone"),
+      ])),
+      when: whenText("rezone"),
       primary: link(`https://zap.planning.nyc.gov/projects/${projectId}`, "digest_button_project"),
     });
   }
@@ -3621,13 +3646,13 @@ function digestItemHtml(r, {
     return block({
       attrs: ` data-procurement-id="${esc(r.procurement_id)}"`,
       title: esc(r.short_title || "Contract"),
-      meta: line(esc(facts([
+      meta: esc(facts([
         r.agency_name,
         r.vendor_name,
         usd(r.contract_amount),
         stage ? String(stage).replaceAll("_", " ") : "",
-      ]))),
-      whenHtml: when(itemKind),
+      ])),
+      when: whenText(itemKind),
       primary: link(`https://cityscroll.org/procurements/${encodeURIComponent(r.procurement_id)}`, "digest_button_contract"),
     });
   }
@@ -3674,27 +3699,28 @@ function digestItemHtml(r, {
   const outcomeUrl = outcomeHtml ? outcome.evidence?.[0]?.source_url : null;
   let source = link(`https://a856-cityrecord.nyc.gov/RequestDetail/${encodeURIComponent(r.request_id)}`, "digest_source_city_record");
   if (outcomeUrl) {
-    source = link(esc(outcomeUrl), "digest_source_official");
+    source = link(outcomeUrl, "digest_source_official");
   } else if (itemKind === "rules" && r.action_band?.action_url) {
     const bandAct = r.action_band.band_id === "comment_open"
       ? "Comment on NYC Rules"
       : r.action_band.band_id === "hearing"
         ? "Hearing details"
         : "Official rule page";
-    source = { href: esc(r.action_band.action_url), label: esc(bandAct) };
+    source = { href: r.action_band.action_url, label: bandAct };
   } else if (r.temporal_action?.kind === "rules-comment-open" && r.temporal_action.url) {
-    source = link(esc(r.temporal_action.url), "rules_comment_action");
+    source = link(r.temporal_action.url, "rules_comment_action");
   }
   return block({
     attrs: intent ? ' data-intent-notice="1"' : "",
     title: titleHtml(titleText, ev, esc),
     note: showJudge ? judgeNoteHtml(r, esc) : "",
     evidence: evidenceLineHtml(ev, esc, lang),
-    meta: line([factText, access].filter(Boolean).join(" · ")),
-    whenHtml: outcomeHtml ? line(outcomeHtml) : when(rowKind),
+    meta: [factText, access].filter(Boolean).join(" · "),
+    when: outcomeHtml ? "" : whenText(rowKind),
+    deadlineHtml: outcomeHtml,
     primary: link(noticeLink, meetingNotice ? "digest_button_meeting" : "digest_button_notice"),
     source,
-    extra: digestMeetingActions(r, base).map((action) => ({ href: esc(action.href), label: t(action.key) })),
+    extra: digestMeetingActions(r, base).map((action) => ({ href: action.href, label: emailT(lang, action.key) })),
   });
 }
 
@@ -3753,17 +3779,17 @@ export function subDigestHtml(label, kind, rows, unsubUrl, since, base = "https:
     nextDateLine(groups, { lang, today }),
   ].filter(Boolean).join(" · ");
 
-  const manageLine = manageUrl
-    ? ` · <a href="${esc(manageUrl)}" style="${FOOTER_STYLE}">${esc(emailT(lang, "digest_manage"))}</a>`
-    : "";
-  return `<div style="font-family:Georgia,serif;max-width:620px">
-    <h2 style="font-family:system-ui;margin:0 0 4px">${esc(headline)}</h2>
+  return renderEmailShell({
+    lang,
+    preview: headline,
+    bodyHtml: `<h2 style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;margin:0 0 4px">${esc(headline)}</h2>
     <p data-digest-coverage="${gapFill ? "catch-up" : "current"}" style="color:#5b6470;font-size:14px">${esc(coverage + judgeCoverage(judgeFloor))}</p>
     ${listHtml}
     ${forecastsHtml}
-    ${healthNote}
-    <p style="${FOOTER_STYLE};margin-top:20px">${esc(emailT(lang, "digest_subscribed"))} <a href="${esc(unsubUrl)}" style="${FOOTER_STYLE}">${esc(emailT(lang, "digest_unsubscribe"))}</a> (one-click — ${esc(emailT(lang, "digest_unsub_immediate"))})${manageLine}. ${esc(emailT(lang, "digest_prefs_cutover"))}</p>
-  </div>`;
+    ${healthNote}`,
+    changeHref: manageUrl,
+    unsubscribeHref: unsubUrl,
+  }).html;
 }
 
 // The "no news" email — a weekly check-in or a daily heartbeat. Same house style as the digest so
@@ -3777,16 +3803,16 @@ export function quietHtml(label, action, since, unsubUrl, lang = "en", healthNot
     date: esc(emailDate(since, lang) || emailT(lang, "quiet_last_check_in")),
   });
   const coverage = judgeCoverage(judgeFloor).trim();
-  const manageLine = manageUrl
-    ? ` · <a href="${esc(manageUrl)}" style="${FOOTER_STYLE}">${esc(emailT(lang, "digest_manage"))}</a>`
-    : "";
-  return `<div style="font-family:Georgia,serif;max-width:620px">
-    <h2 style="font-family:system-ui">CityScroll</h2>
+  return renderEmailShell({
+    lang,
+    preview: statement.replace(/<[^>]+>/g, "").split(/You are still subscribed|Sigue suscrito/)[0].replace(/\s+$/, "").replace(/\.$/, ""),
+    bodyHtml: `<h2 style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif">CityScroll</h2>
     <p data-quiet-still-subscribed="1" style="color:#12181f;font-size:15px;margin:10px 0">${statement}</p>
     ${coverage ? `<p style="color:#666;font-size:13px">${esc(coverage)}</p>` : ""}
-    ${healthNote}
-    <p style="${FOOTER_STYLE}">${esc(emailT(lang, "quiet_subscribed"))} <a href="${esc(unsubUrl)}" style="${FOOTER_STYLE}">${esc(emailT(lang, "digest_unsubscribe"))}</a> (one-click — ${esc(emailT(lang, "digest_unsub_immediate"))})${manageLine}. ${esc(emailT(lang, "digest_prefs_cutover"))}</p>
-  </div>`;
+    ${healthNote}`,
+    changeHref: manageUrl,
+    unsubscribeHref: unsubUrl,
+  }).html;
 }
 
 // Rows that are news in a rollup, grouped by kind for the headline and next date.
@@ -3933,21 +3959,17 @@ export function rollupDigestHtml({
     </section>`;
   }).join("");
 
-  const manageLine = manageUrl
-    ? `<a href="${esc(manageUrl)}" style="${FOOTER_STYLE}">${esc(emailT(lang, "digest_manage"))}</a> · `
-    : "";
-  const cutover = emailT(lang, "digest_prefs_cutover") || CUTOVER_COPY;
-  const unsubImmediate = emailT(lang, "digest_unsub_immediate") || UNSUB_IMMEDIATE_COPY;
-  return `<div style="font-family:Georgia,serif;max-width:620px">
-    <h2 style="font-family:system-ui;margin:0 0 4px">${esc(headline)}</h2>
+  return renderEmailShell({
+    lang,
+    preview: headline,
+    bodyHtml: `<h2 style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;margin:0 0 4px">${esc(headline)}</h2>
     <p data-rollup-summary="1" data-digest-coverage="${gapFill ? "catch-up" : "current"}" style="color:#5b6470;font-size:14px">${esc(summaryLine + judgedCoverage)}</p>
     ${tocHtml}
-    ${sectionHtml}
-    <p style="${FOOTER_STYLE};margin-top:20px">
-      ${manageLine}<a href="${esc(unsubAllUrl)}" style="${FOOTER_STYLE}">${esc(emailT(lang, "digest_unsubscribe_all"))}</a> (one-click — ${esc(unsubImmediate)}).
-      ${esc(cutover)}
-    </p>
-  </div>`;
+    ${sectionHtml}`,
+    changeHref: manageUrl,
+    unsubscribeHref: unsubAllUrl,
+    unsubscribeLabel: emailT(lang, "digest_unsubscribe_all"),
+  }).html;
 }
 
 export async function matchForecasts(env, s, today, { previewOnly = false, advanceState = true } = {}) {

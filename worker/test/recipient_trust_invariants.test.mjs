@@ -67,6 +67,8 @@ const LIB_FILES = [
   "operator_quarantine.mjs",
   "welcome_outbox.mjs",
   "transactional_mail.mjs",
+  "email_shell.mjs",
+  "i18n.mjs",
   "mail_transport.mjs",
   "signup_turnstile.mjs",
   "cors.mjs",
