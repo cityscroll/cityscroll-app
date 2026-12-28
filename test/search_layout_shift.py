@@ -113,13 +113,13 @@ def _candidates():
         "corpus": {
             "schema": "cityscroll.semantic_retrieval.corpus_manifest.v1",
             "manifest_version": 1,
-            "manifest_sha256": "236a61160a3d2fd27c4d6010c4ccae824917b65bea27dddf2f8874293158c50f",
+            "manifest_sha256": "a165242ef6be685a00d58a9637bbb17327a3eab14e93ab70efd191ed38997154",
             "content_sha256": "b" * 64,
             "observed_on": "2026-08-04",
         },
         "index": {
             "schema": "cityscroll.semantic_retrieval.source_passage_map.v1",
-            "version": "acf9e6484f95ca814320e2ae8e2480dd9cd684e53d4764f8ce31e9530ef2028e",
+            "version": "2abbd0ed53d0e17fc9e43f616354b40bfb2ff35d4e8d5142d30beaeb558051fa",
             "corpus_sha256": "d" * 64,
             "observed_on": "2026-08-04",
         },

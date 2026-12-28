@@ -432,7 +432,6 @@
 /site/data.html
 /site/data/abo_award_residual_lookup.json
 /site/data/action_link_health.json
-/site/data/city_wording/title_category_model.json
 /site/data/community_board_people.json
 /site/data/community_board_resolution_pilot.json
 /site/data/community_board_resolution_sources/
@@ -1114,6 +1113,8 @@
 /worker/src/data/agency_crosswalk.json
 /worker/src/data/attachment_metadata_lookup.json
 /worker/src/data/attachment_related_notices.json
+/worker/src/data/cited_passage_corpus_manifest.json
+/worker/src/data/cited_passage_source_map.json
 /worker/src/data/city_record_pin_chain_warehouse_lookup.json
 /worker/src/data/community_board_districts.json
 /worker/src/data/community_board_resolution_review_queue.json

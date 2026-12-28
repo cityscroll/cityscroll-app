@@ -11,8 +11,8 @@ import {
 } from "../site/semantic_topic_search.mjs";
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
-const manifest = readJson("../warehouse/manifests/semantic_retrieval_corpus_manifest.json");
-const passageMap = readJson("../warehouse/experiments/semantic-layer-trial/source_passage_map.json");
+const manifest = readJson("../worker/src/data/cited_passage_corpus_manifest.json");
+const passageMap = readJson("../worker/src/data/cited_passage_source_map.json");
 
 function realCandidate(sourceRecordId = "city_record_notice:20260715041") {
   const source = passageMap.sources.find((row) => row.source_record_id === sourceRecordId);
@@ -119,8 +119,27 @@ test("semantic City Record candidates stay clustered by civic object", () => {
     civic_object_family: "rules",
   };
   const meeting = {
-    ...realCandidate("city_record_notice:20260723022"),
+    candidate_id: "city_record_notice:20260723022:p0001",
     civic_object_family: "meetings",
+    source: {
+      id: "city_record_notice:20260723022",
+      family: "city_record_notice",
+      native_id: "20260723022",
+      title: "Public Hearing Notice on Energy Efficiency Standards",
+      url: "https://a856-cityrecord.nyc.gov/RequestDetail/20260723022",
+      canonical_href: "/notices/20260723022",
+    },
+    passage: {
+      id: "city_record_notice:20260723022:p0001",
+      text: "Public Hearing Notice on Energy Efficiency Standards",
+      text_state: "retained",
+      boundary: { unit: "utf16_code_unit", start: 0, end: 52 },
+    },
+    method: SEMANTIC_CANDIDATE_METHOD,
+    matched_terms: ["energy"],
+    hard_scope_state: "matched",
+    coverage_state: "partial",
+    freshness: { state: "observed", observed_on: "2026-08-04", source_published_at: "2026-07-23" },
   };
   const normalized = normalizeSemanticCandidateResponse(response([rule, meeting]), {
     expectedQuery: "energy conservation",

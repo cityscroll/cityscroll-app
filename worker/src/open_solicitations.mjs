@@ -11,7 +11,6 @@ import {
   projectToMoneyRow,
 } from "../../tools/lib/money_open_solicitations_contract.mjs";
 import { attachEstimatedCategoryToNotice } from "../../tools/lib/title_category.mjs";
-import titleCategoryModel from "../../site/data/city_wording/title_category_model.json" with { type: "json" };
 import { readSearchDataJson } from "./lib/search_data_files.mjs";
 
 const STATIC_OPEN_SOLICITATIONS_PATH = "/data/money_open_solicitations.json";
@@ -144,7 +143,7 @@ export function combineMirrorAndStaticRows(mirrorRows, staticSnapshot, now = new
   ));
 }
 
-function noticeFromMirror(row, categoryModel = titleCategoryModel) {
+function noticeFromMirror(row, categoryModel = null) {
   const requestId = typeof row?.request_id === "string" ? row.request_id.trim() : "";
   if (!MONEY_OPEN_SOLICITATION_REQUEST_ID.test(requestId)) return null;
   const pin = typeof row.pin === "string" && row.pin.trim() ? row.pin.trim() : null;
@@ -185,7 +184,7 @@ export function buildOpenSolicitationsDocument(rows, {
   offset = 0,
   maxRows = MONEY_OPEN_SOLICITATIONS_MAX_ROWS,
   maxBytes = MONEY_OPEN_SOLICITATIONS_MAX_BYTES,
-  categoryModel = titleCategoryModel,
+  categoryModel = null,
 } = {}) {
   const openAsOf = nyCalendarDay(now);
   const reasons = [];
@@ -274,11 +273,12 @@ export function buildOpenSolicitationsDocument(rows, {
 export function attachIntentNotices(document, rows, {
   sourceCount,
   maxBytes = MONEY_OPEN_SOLICITATIONS_MAX_BYTES,
+  categoryModel = null,
 } = {}) {
   const rejected = [];
   const intent = [];
   for (const row of Array.isArray(rows) ? rows : []) {
-    const notice = noticeFromMirror(row);
+    const notice = noticeFromMirror(row, categoryModel);
     if (!notice || notice.type_of_notice_description !== "Intent to Award") {
       rejected.push(row);
       continue;

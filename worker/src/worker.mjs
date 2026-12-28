@@ -588,6 +588,14 @@ const worker = {
       if (pathname === "/account" || pathname === "/account/" || pathname === "/account/confirm") {
         return handleAccountPage(request, env, pathname);
       }
+      // Retired static wording-model assets must never fall through to Pages or R2.
+      if (pathname === "/data/city_wording/title_category_model.json"
+          || pathname === "/data/city_wording/title_category_receipt.json") {
+        return new Response("Not found", {
+          status: 404,
+          headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=60" },
+        });
+      }
       // Content-addressed R2 data plane (default off; returns null when disabled
       // or when a /data/... path is not yet migrated so Pages mirror serves it).
       if (pathname.startsWith("/data/") || isAgencyRelationshipsDataPath(pathname)) {
@@ -600,6 +608,13 @@ const worker = {
     // fallback: the Pages edge reads a release here when it is newer than the
     // static copy bundled with its deployment.
     if ((pathname.startsWith("/data/") || isAgencyRelationshipsDataPath(pathname)) && (request.method === "GET" || request.method === "HEAD")) {
+      if (pathname === "/data/city_wording/title_category_model.json"
+          || pathname === "/data/city_wording/title_category_receipt.json") {
+        return new Response("Not found", {
+          status: 404,
+          headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=60" },
+        });
+      }
       const dataPlaneResponse = await handleDataPlaneRequest(request, env);
       return dataPlaneResponse || new Response("Not found", { status: 404, headers: { "Cache-Control": "public, max-age=60" } });
     }

@@ -137,7 +137,7 @@ const CITED_PASSAGES_REQUIRED_TESTS = [
 const CITED_PASSAGES_FIXTURES = Object.freeze({
   attachment_text: {
     query: "forest management",
-    response_sha256: "794eac7cf702f530e83872cded589f970530d051222689416a92d52cc400d6ab",
+    response_sha256: "766ab45547541f427ec38579156de7330042e4d809c50e36f17ca2945d157109",
     citation_ids: [
       "attachment_text:20240515016%23attachment-37470:p0001",
       "attachment_text:20240515016%23attachment-37470:p0002",
@@ -145,12 +145,12 @@ const CITED_PASSAGES_FIXTURES = Object.freeze({
   },
   city_record_notice: {
     query: "energy conservation",
-    response_sha256: "aecc3836d330a30ffdefdbba82237f5e8565fdc687333258036872d96c9eeb90",
+    response_sha256: "47bdc9d7ce0dd8ec9059da4a5b8b1d0d8291d9fe8fc6275d220b62d98b0cbfac",
     citation_ids: ["city_record_notice:20260715041:p0001"],
   },
   community_board_minutes: {
     query: "mountain bike trail",
-    response_sha256: "90605850ab818f020c4cf56d261dfe74b84458843374de276683e426ea905afb",
+    response_sha256: "65342ba60a016de302a8a935c6d9428b6b2e65a39f1b59b7ccfb3da2b11fe188",
     citation_ids: [
       "community_board_minutes:queens-cb-08%3A2026-06-10%3Aminutes:p0003",
       "community_board_minutes:queens-cb-08%3A2026-06-10%3Aminutes:p0002",

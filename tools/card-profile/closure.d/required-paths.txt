@@ -449,7 +449,6 @@ site/cross_source_evidence_receipt.mjs
 site/cross_spine_confidence.mjs
 site/data/abo_award_residual_lookup.json
 site/data/action_link_health.json
-site/data/city_wording/title_category_model.json
 site/data/community_board_people.json
 site/data/community_board_resolution_pilot.json
 site/data/community_board_resolution_sources/board_resolution_pilot_review.v1.json
@@ -1045,6 +1044,8 @@ test/ensure_stable_pages.test.mjs
 test/entity_double_escaping_preview_cards.test.mjs
 test/entity_identity_reporting.test.mjs
 test/entity_pivot_links.test.mjs
+test/entity_pivot_scope.test.mjs
+test/entity_resolution_alias_proposals.test.mjs
 test/entity_resolution_assertion_evidence.test.mjs
 test/evidence_bearing_provenance_graph.test.mjs
 test/evidence_store.test.mjs
@@ -1851,7 +1852,6 @@ tools/worker_deploy_guard.mjs
 tools/worker_startup_budget.mjs
 tools/worker_trigger_coverage.mjs
 warehouse/datasets.v0.json
-warehouse/experiments/semantic-layer-trial/source_passage_map.json
 warehouse/fixtures/authority-native-procurement/mta-opportunities.v1.json
 warehouse/fixtures/authority-native-procurement/typed-source-deadlines.v1.json
 warehouse/fixtures/citywide-payroll/product_seed.json
@@ -1970,6 +1970,8 @@ worker/src/contracts.mjs
 worker/src/data/agency_crosswalk.json
 worker/src/data/attachment_metadata_lookup.json
 worker/src/data/attachment_related_notices.json
+worker/src/data/cited_passage_corpus_manifest.json
+worker/src/data/cited_passage_source_map.json
 worker/src/data/city_record_pin_chain_warehouse_lookup.json
 worker/src/data/community_board_districts.json
 worker/src/data/community_board_resolution_review_queue.json

@@ -1,5 +1,5 @@
 {
-  "actual_semantic_sha256": "82f918c9d6fac9e203c4ab29c3101d860ae3f59349bdc3390386045dc2f921f8",
+  "actual_semantic_sha256": "ec41f6aaab48e8ea57193bee5dda901449c4d1f5056db613b74bab753f5fe6bf",
   "checks": [
     {
       "actual_projection": {
@@ -719,8 +719,8 @@
                 "state": "partial"
               },
               "observed_on": "2026-08-04",
-              "passage_count": 238,
-              "record_count": 122,
+              "passage_count": 5,
+              "record_count": 3,
               "source_families": [
                 {
                   "coverage": {
@@ -735,14 +735,14 @@
                 },
                 {
                   "coverage": {
-                    "boundary": "Coverage is limited to the 120 source records retained for this family. Publication-date bounds do not imply continuous coverage.",
+                    "boundary": "Coverage is limited to the 1 source records retained for this family. Publication-date bounds do not imply continuous coverage.",
                     "state": "partial"
                   },
                   "observed_on": "2026-08-04",
-                  "record_count": 120,
+                  "record_count": 1,
                   "source_family": "city_record_notice",
-                  "source_published_at_max": "2026-07-31T00:00:00.000",
-                  "source_published_at_min": "2015-07-16T00:00:00.000"
+                  "source_published_at_max": "2026-07-23T00:00:00.000",
+                  "source_published_at_min": "2026-07-23T00:00:00.000"
                 },
                 {
                   "coverage": {
@@ -792,24 +792,24 @@
             }
           ],
           "corpus": {
-            "content_sha256": "fc0c29536838a1521f95d55f603bfb2adb7de545db0ea9e9ac4790dad0e7cc81",
-            "manifest_sha256": "236a61160a3d2fd27c4d6010c4ccae824917b65bea27dddf2f8874293158c50f",
+            "content_sha256": "f0efb4dc29768e7e23f18381cdd72e25735bed131b22b8abb07cf4d9c8404338",
+            "manifest_sha256": "a165242ef6be685a00d58a9637bbb17327a3eab14e93ab70efd191ed38997154",
             "manifest_version": 1,
             "observed_on": "2026-08-04",
             "schema": "cityscroll.semantic_retrieval.corpus_manifest.v1"
           },
           "index": {
-            "corpus_sha256": "66c16c80898d20b79f27d376687039efffca1a7335a11f8fb2b69d1db15c1b0a",
+            "corpus_sha256": "c9de37c9156b1480b71a5f329c21c35a6cfb743629f5ff5cad3eddef3a9f2b66",
             "observed_on": "2026-08-04",
             "schema": "cityscroll.semantic_retrieval.source_passage_map.v1",
-            "version": "acf9e6484f95ca814320e2ae8e2480dd9cd684e53d4764f8ce31e9530ef2028e"
+            "version": "2abbd0ed53d0e17fc9e43f616354b40bfb2ff35d4e8d5142d30beaeb558051fa"
           }
         },
         "public_redaction": {
           "forbidden_paths": [],
           "passed": true
         },
-        "semantic_output_sha256": "f603325194a0daf58c3618082e2e1a140fdf4f82f849162a83a149f6d74ecdde"
+        "semantic_output_sha256": "d6b19f86cd5b47d81cb23afd7bc67030d654bcc39474a5dadb04351b6a2f49a3"
       },
       "capability_reference": "cited.passages.retrieve@1",
       "expected_projection": {
@@ -841,8 +841,8 @@
                 "state": "partial"
               },
               "observed_on": "2026-08-04",
-              "passage_count": 238,
-              "record_count": 122,
+              "passage_count": 5,
+              "record_count": 3,
               "source_families": [
                 {
                   "coverage": {
@@ -857,14 +857,14 @@
                 },
                 {
                   "coverage": {
-                    "boundary": "Coverage is limited to the 120 source records retained for this family. Publication-date bounds do not imply continuous coverage.",
+                    "boundary": "Coverage is limited to the 1 source records retained for this family. Publication-date bounds do not imply continuous coverage.",
                     "state": "partial"
                   },
                   "observed_on": "2026-08-04",
-                  "record_count": 120,
+                  "record_count": 1,
                   "source_family": "city_record_notice",
-                  "source_published_at_max": "2026-07-31T00:00:00.000",
-                  "source_published_at_min": "2015-07-16T00:00:00.000"
+                  "source_published_at_max": "2026-07-23T00:00:00.000",
+                  "source_published_at_min": "2026-07-23T00:00:00.000"
                 },
                 {
                   "coverage": {
@@ -914,24 +914,24 @@
             }
           ],
           "corpus": {
-            "content_sha256": "fc0c29536838a1521f95d55f603bfb2adb7de545db0ea9e9ac4790dad0e7cc81",
-            "manifest_sha256": "236a61160a3d2fd27c4d6010c4ccae824917b65bea27dddf2f8874293158c50f",
+            "content_sha256": "f0efb4dc29768e7e23f18381cdd72e25735bed131b22b8abb07cf4d9c8404338",
+            "manifest_sha256": "a165242ef6be685a00d58a9637bbb17327a3eab14e93ab70efd191ed38997154",
             "manifest_version": 1,
             "observed_on": "2026-08-04",
             "schema": "cityscroll.semantic_retrieval.corpus_manifest.v1"
           },
           "index": {
-            "corpus_sha256": "66c16c80898d20b79f27d376687039efffca1a7335a11f8fb2b69d1db15c1b0a",
+            "corpus_sha256": "c9de37c9156b1480b71a5f329c21c35a6cfb743629f5ff5cad3eddef3a9f2b66",
             "observed_on": "2026-08-04",
             "schema": "cityscroll.semantic_retrieval.source_passage_map.v1",
-            "version": "acf9e6484f95ca814320e2ae8e2480dd9cd684e53d4764f8ce31e9530ef2028e"
+            "version": "2abbd0ed53d0e17fc9e43f616354b40bfb2ff35d4e8d5142d30beaeb558051fa"
           }
         },
         "public_redaction": {
           "forbidden_paths": [],
           "passed": true
         },
-        "semantic_output_sha256": "f603325194a0daf58c3618082e2e1a140fdf4f82f849162a83a149f6d74ecdde"
+        "semantic_output_sha256": "d6b19f86cd5b47d81cb23afd7bc67030d654bcc39474a5dadb04351b6a2f49a3"
       },
       "id": "cited-passages-city-record",
       "input": {
@@ -943,17 +943,17 @@
       },
       "provider_id": "worker-semantic.cited-passages",
       "provider_parity": {
-        "static_projection_sha256": "96e8f7b656b90d9bb78e6780a1b383badbc00fe3aa0c8a15661d629bb06ae554",
+        "static_projection_sha256": "8170834e9299bf87e181a21bc39bf1dd636ea95843aed3641138c3150fb76004",
         "status": "pass",
-        "worker_projection_sha256": "96e8f7b656b90d9bb78e6780a1b383badbc00fe3aa0c8a15661d629bb06ae554"
+        "worker_projection_sha256": "8170834e9299bf87e181a21bc39bf1dd636ea95843aed3641138c3150fb76004"
       }
     }
   ],
-  "expected_semantic_sha256": "82f918c9d6fac9e203c4ab29c3101d860ae3f59349bdc3390386045dc2f921f8",
+  "expected_semantic_sha256": "ec41f6aaab48e8ea57193bee5dda901449c4d1f5056db613b74bab753f5fe6bf",
   "fixture": {
     "id": "cs-05-acme-constellation-v1",
     "schema": "cityscroll.capability_semantic_scout_fixture.v1",
-    "sha256": "0d2454834d3b1bfcb9269b557d6012bc5accf37c7087b1c3d8363720353373fd"
+    "sha256": "5afb3a6ce5483dc87975ae6c470cd03ae46dcd8467dd6e847485b7031f4a6ec8"
   },
   "generated_at": "2026-08-19T00:00:00.000Z",
   "registry": [

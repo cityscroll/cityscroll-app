@@ -7,12 +7,31 @@ import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 
 import { MONEY_OPEN_SOLICITATIONS_SCHEMA } from "../../tools/lib/batch_precompute_snapshots.mjs";
+import { TITLE_CATEGORY_MODEL_SCHEMA } from "../../tools/lib/title_category.mjs";
+import worker from "../src/worker.mjs";
 import {
   OPEN_SOLICITATIONS_CACHE_CONTROL,
   buildOpenSolicitationsDocument,
   handleOpenSolicitations,
   nyCalendarDay,
 } from "../src/open_solicitations.mjs";
+
+const SYNTHETIC_CATEGORY_MODEL = Object.freeze({
+  schema: TITLE_CATEGORY_MODEL_SCHEMA,
+  model_version: "synthetic-nb-fixture-v1",
+  alpha: 0.15,
+  log_alpha: Math.round(10_000 * Math.log(0.15)) / 10_000,
+  confidence_threshold: 0.86,
+  categories: [
+    ["116", "Plumbing Services", -0.3466, 3.0],
+    ["351", "IT Consulting", -0.3466, 3.0],
+  ],
+  postings: {
+    plumbing: [0, 12],
+    "plumbing services": [0, 10],
+    general: [0, 4, 1, 4],
+  },
+});
 
 
 const FIXTURE = new URL("../../test/fixtures/batch-precompute/money_open_solicitations_raw.json", import.meta.url);
@@ -263,7 +282,11 @@ test("estimated_commodity_category is attached only when confident and never ove
       pin: "PIN-VAGUE",
     }),
   ];
-  const doc = buildOpenSolicitationsDocument(rows, { now: NOW, sourceCount: rows.length });
+  const doc = buildOpenSolicitationsDocument(rows, {
+    now: NOW,
+    sourceCount: rows.length,
+    categoryModel: SYNTHETIC_CATEGORY_MODEL,
+  });
   const [est, matched, vague] = doc.notices;
   assert.equal(est.estimated_commodity_category?.status, "estimated");
   assert.equal(est.estimated_commodity_category?.label, "Plumbing Services");
@@ -272,6 +295,23 @@ test("estimated_commodity_category is attached only when confident and never ove
   assert.equal(matched.main_commodity_category?.label, "IT Consulting");
   assert.equal(matched.estimated_commodity_category, undefined);
   assert.equal(vague.estimated_commodity_category, undefined);
+
+  // Without an explicit model, estimation degrades gracefully to omitted.
+  const withoutModel = buildOpenSolicitationsDocument(rows, { now: NOW, sourceCount: rows.length });
+  assert.equal(withoutModel.notices[0].estimated_commodity_category, undefined);
+  assert.equal(withoutModel.notices[1].main_commodity_category?.label, "IT Consulting");
+});
+
+test("retired static wording model routes return 404 on both site and api hosts", async () => {
+  for (const url of [
+    "https://cityscroll.org/data/city_wording/title_category_model.json",
+    "https://cityscroll.org/data/city_wording/title_category_receipt.json",
+    "https://api.cityscroll.org/data/city_wording/title_category_model.json",
+    "https://api.cityscroll.org/data/city_wording/title_category_receipt.json",
+  ]) {
+    const res = await worker.fetch(new Request(url), {}, {});
+    assert.equal(res.status, 404, url);
+  }
 });
 
 test("the live list contains every still-open static notice, including standing far-future due dates the mirror never ingested", async () => {

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -15,21 +16,152 @@ import {
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const readJson = (path) => JSON.parse(readFileSync(join(ROOT, path), "utf8"));
+const sha256 = (value) => createHash("sha256").update(value).digest("hex");
 
-const inputs = () => ({
-  corpusManifest: readJson("warehouse/manifests/semantic_retrieval_corpus_manifest.json"),
-  passageMap: readJson("warehouse/experiments/semantic-layer-trial/source_passage_map.json"),
-  retrievalReview: readJson("warehouse/experiments/semantic-layer-trial/receipts/retrieval_review.json"),
-  rulesSnapshot: readJson("site/data/rules_domain_observations.json"),
-});
+function syntheticInputs() {
+  const corpusSha = "a".repeat(64);
+  const shedText = "Final Rule - Amendment of Rules relating to Sidewalk Sheds\nBuildings\nAgency Rules";
+  const subText = "DCWP NOA Cancellation of Subscriptions\nConsumer and Worker Protection\nAgency Rules";
+
+  const corpusManifest = {
+    schema: "cityscroll.semantic_retrieval.corpus_manifest.v1",
+    manifest_version: 1,
+    observed_on: "2026-08-04",
+    authorization: { runtime_semantic_retrieval: false, scope: "offline_candidate_corpus" },
+    input_receipts: { corpus: { path: "synthetic", sha256: corpusSha } },
+    coverage: { state: "partial", boundary: "Synthetic bounded fixture." },
+    manifest_sha256: "b".repeat(64),
+    corpus_sha256: "c".repeat(64),
+    records: [
+      {
+        source_record_id: "city_record_notice:20260707025",
+        source_family: "city_record_notice",
+        source_native_id: "20260707025",
+        source_system: "NYC City Record",
+        source_url: "https://a856-cityrecord.nyc.gov/RequestDetail/20260707025",
+        dates: { published_at: "2026-07-14T00:00:00.000" },
+        coverage_state: "partial",
+        freshness_receipt: { state: "observed", observed_on: "2026-08-04", source_published_at: "2026-07-14T00:00:00.000" },
+      },
+      {
+        source_record_id: "city_record_notice:20260626035",
+        source_family: "city_record_notice",
+        source_native_id: "20260626035",
+        source_system: "NYC City Record",
+        source_url: "https://a856-cityrecord.nyc.gov/RequestDetail/20260626035",
+        dates: { published_at: "2026-07-08T00:00:00.000" },
+        coverage_state: "partial",
+        freshness_receipt: { state: "observed", observed_on: "2026-08-04", source_published_at: "2026-07-08T00:00:00.000" },
+      },
+    ],
+  };
+
+  const passageMap = {
+    schema: "cityscroll.semantic_retrieval.source_passage_map.v1",
+    corpus_sha256: corpusSha,
+    map_sha256: "d".repeat(64),
+    sources: [
+      {
+        source_record_id: "city_record_notice:20260707025",
+        source_system: "NYC City Record",
+        source_url: "https://a856-cityrecord.nyc.gov/RequestDetail/20260707025",
+        title: "Final Rule - Amendment of Rules relating to Sidewalk Sheds",
+        freshness: { state: "observed", observed_on: "2026-08-04", source_published_at: "2026-07-14T00:00:00.000" },
+        coverage: { state: "partial", boundary: "Synthetic bounded fixture." },
+      },
+      {
+        source_record_id: "city_record_notice:20260626035",
+        source_system: "NYC City Record",
+        source_url: "https://a856-cityrecord.nyc.gov/RequestDetail/20260626035",
+        title: "DCWP NOA Cancellation of Subscriptions",
+        freshness: { state: "observed", observed_on: "2026-08-04", source_published_at: "2026-07-08T00:00:00.000" },
+        coverage: { state: "partial", boundary: "Synthetic bounded fixture." },
+      },
+    ],
+    passages: [
+      {
+        passage_id: "city_record_notice:20260707025:p0001",
+        source_record_id: "city_record_notice:20260707025",
+        text_state: "retained",
+        text: shedText,
+        boundary: { unit: "utf16_code_unit", start: 0, end: shedText.length },
+        text_sha256: sha256(shedText),
+      },
+      {
+        passage_id: "city_record_notice:20260626035:p0001",
+        source_record_id: "city_record_notice:20260626035",
+        text_state: "retained",
+        text: subText,
+        boundary: { unit: "utf16_code_unit", start: 0, end: subText.length },
+        text_sha256: sha256(subText),
+      },
+    ],
+  };
+
+  const retrievalReview = {
+    observed_on: "2026-08-04",
+    queries: [
+      {
+        query_id: "q01",
+        query: "rules for keeping pedestrians safe around construction scaffolding",
+        methods: {
+          bm25: [],
+          semantic: [{
+            document_id: "20260707025",
+            kind: "city_record_notice",
+            title: "Final Rule - Amendment of Rules relating to Sidewalk Sheds",
+            relevant: true,
+            honest_label: "retrieval_candidate",
+          }],
+        },
+      },
+      {
+        query_id: "q03",
+        query: "how to end an automatically renewing service",
+        methods: {
+          bm25: [],
+          semantic: [{
+            document_id: "20260626035",
+            kind: "city_record_notice",
+            title: "DCWP NOA Cancellation of Subscriptions",
+            relevant: true,
+            honest_label: "retrieval_candidate",
+          }],
+        },
+      },
+      {
+        query_id: "q20",
+        query: "public hearing notice",
+        methods: {
+          bm25: [],
+          semantic: [{
+            document_id: "20260624036",
+            kind: "city_record_notice",
+            title: "Public Hearing Notice",
+            relevant: true,
+            honest_label: "retrieval_candidate",
+          }],
+        },
+      },
+    ],
+  };
+
+  return {
+    corpusManifest,
+    passageMap,
+    retrievalReview,
+    rulesSnapshot: readJson("site/data/rules_domain_observations.json"),
+  };
+}
 
 test("Rules semantic lane admits only reviewed semantic-only Rules records", () => {
-  const artifact = buildRulesSemanticLane(inputs());
+  const built = syntheticInputs();
+  const artifact = buildRulesSemanticLane(built);
 
   assert.equal(artifact.schema, RULES_SEMANTIC_LANE_SCHEMA);
   assert.equal(artifact.artifact_version, 1);
   assert.equal(artifact.coverage.state, "partial");
-  assert.equal(artifact.corpus_manifest.manifest_sha256, inputs().corpusManifest.manifest_sha256);
+  assert.equal(artifact.corpus_manifest.manifest_sha256, built.corpusManifest.manifest_sha256);
   assert.deepEqual(
     artifact.candidates.map((candidate) => candidate.rule.request_id),
     ["20260707025", "20260626035"],
@@ -44,13 +176,13 @@ test("Rules semantic lane admits only reviewed semantic-only Rules records", () 
     assert.ok(candidate.source_passage.text.includes(candidate.rule.title));
     assert.match(candidate.source_passage.text_sha256, /^[a-f0-9]{64}$/);
     assert.match(candidate.source.source_url, /^https:\/\//);
-    assert.doesNotMatch(JSON.stringify(candidate), /semantic_score|\"score\"/);
+    assert.doesNotMatch(JSON.stringify(candidate), /semantic_score|"score"/);
   }
   assert.equal(validateRulesSemanticLane(artifact), artifact);
 });
 
 test("Rules semantic resolution preserves lexical identity and every hard filter", () => {
-  const artifact = buildRulesSemanticLane(inputs());
+  const artifact = buildRulesSemanticLane(syntheticInputs());
   const query = "rules for keeping pedestrians safe around construction scaffolding";
   const base = {
     query,
@@ -87,7 +219,7 @@ test("Rules semantic resolution preserves lexical identity and every hard filter
 });
 
 test("Rules semantic lane renders a labeled exact passage and canonical rule link", () => {
-  const artifact = buildRulesSemanticLane(inputs());
+  const artifact = buildRulesSemanticLane(syntheticInputs());
   const projection = resolveRulesSemanticLane(artifact, {
     query: "how to end an automatically renewing service",
   });
@@ -124,7 +256,7 @@ test("Rules semantic lane renders a labeled exact passage and canonical rule lin
 });
 
 test("Rules semantic lane vintage tracks the daily rules snapshot, not the bounded research corpus", () => {
-  const built = inputs();
+  const built = syntheticInputs();
   const artifact = buildRulesSemanticLane(built);
 
   assert.equal(artifact.rules_snapshot_observed_at, built.rulesSnapshot.retrieved_at);

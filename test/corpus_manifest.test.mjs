@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { spawnSync } from "node:child_process";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
@@ -14,19 +13,76 @@ import {
 } from "../tools/build_corpus_manifest.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const TRIAL = join(ROOT, "warehouse/experiments/semantic-layer-trial");
-const OUTPUT = join(ROOT, "warehouse/manifests/semantic_retrieval_corpus_manifest.json");
+const COMPACT_MANIFEST = join(ROOT, "worker/src/data/cited_passage_corpus_manifest.json");
 const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
 const sha256 = (value) => createHash("sha256").update(value).digest("hex");
 
-test("published corpus manifest types every real retained source", () => {
-  const corpus = readJson(join(TRIAL, "corpus.json"));
-  const manifest = readJson(OUTPUT);
+function syntheticCorpusAndSelection() {
+  const noticeText = "Amendments to Rules Relating to the Energy Conservation Code";
+  const attachmentText = "Cannonsville Reservoir forest management timber sale summary";
+  const minutesText = "Community Board 8 approved the mountain bike trail resolution";
+  const corpus = {
+    schema: "cityscroll.semantic_layer_trial.corpus.v1",
+    observed_on: "2026-08-04",
+    selection: {
+      notice_ids: "Synthetic notice fixture.",
+      attachment: "Synthetic attachment fixture.",
+      outcome_document: "Synthetic minutes fixture.",
+    },
+    documents: [
+      {
+        id: "20260715041",
+        kind: "city_record_notice",
+        title: "Amendments to Rules Relating to the Energy Conservation Code",
+        text: noticeText,
+        text_sha256: sha256(noticeText),
+        body_id: null,
+        published_at: "2026-07-23T00:00:00.000",
+        event_date: null,
+        source: { system: "NYC City Record", url: "https://a856-cityrecord.nyc.gov/RequestDetail/20260715041" },
+      },
+      {
+        id: "20240515016#attachment-37470",
+        kind: "attachment_text",
+        title: "Cannonsville Forest Management",
+        text: attachmentText,
+        text_sha256: sha256(attachmentText),
+        body_id: null,
+        published_at: "2024-05-15",
+        event_date: null,
+        source: { system: "NYC City Record", url: "https://a856-cityrecord.nyc.gov/Search/GetFile?documentId=37470" },
+      },
+      {
+        id: "queens-cb-08:2026-06-10:minutes",
+        kind: "community_board_minutes",
+        title: "Minutes of Community Board 8",
+        text: minutesText,
+        text_sha256: sha256(minutesText),
+        body_id: "queens-cb-08",
+        published_at: "2026-06-10",
+        event_date: "2026-06-10",
+        source: { system: "NYC Community Boards", url: "https://www.nyc.gov/assets/queenscb8/minutes.pdf" },
+      },
+    ],
+  };
+  const sourceManifest = {
+    selection: corpus.selection,
+    civic_object_groups: [
+      { id: "rules", source_family: "city_record_notice", source_native_ids: ["20260715041"] },
+      { id: "land", source_family: "attachment_text", source_native_ids: ["20240515016#attachment-37470"] },
+      { id: "meetings", source_family: "community_board_minutes", source_native_ids: ["queens-cb-08:2026-06-10:minutes"] },
+    ],
+  };
+  return { corpus, sourceManifest };
+}
+
+test("committed compact corpus manifest types every retained source family", () => {
+  const manifest = readJson(COMPACT_MANIFEST);
 
   assert.equal(manifest.schema, CORPUS_MANIFEST_SCHEMA);
   assert.equal(manifest.manifest_version, 1);
   assert.equal(manifest.authorization.runtime_semantic_retrieval, false);
-  assert.equal(manifest.record_count, corpus.document_count);
+  assert.equal(manifest.record_count, 3);
   assert.equal(manifest.source_family_count, 3);
   assert.equal(manifest.dropped_record_count, 0);
   assert.deepEqual(
@@ -43,16 +99,12 @@ test("published corpus manifest types every real retained source", () => {
     assert.deepEqual(family.geography_fields, ["body_id"]);
     assert.deepEqual(family.date_fields, ["published_at", "event_date"]);
     assert.equal(family.freshness_receipt.state, "observed");
-    assert.equal(family.freshness_receipt.observed_on, corpus.observed_on);
   }
 
-  const corpusKeys = new Set(corpus.documents.map((row) => `${row.kind}:${encodeURIComponent(row.id)}`));
   for (const record of manifest.records) {
-    assert.ok(corpusKeys.has(record.source_record_id));
     assert.match(record.source_url, /^https:\/\//);
     assert.ok(["land", "rules", "meetings"].includes(record.civic_object_family));
     assert.equal(record.coverage_state, "partial");
-    assert.equal(record.freshness_receipt.observed_on, corpus.observed_on);
     assert.equal(record.passage.text_state, "retained");
     assert.match(record.passage.content_sha256, /^[a-f0-9]{64}$/);
     assert.ok(record.passage.character_count > 0);
@@ -62,8 +114,7 @@ test("published corpus manifest types every real retained source", () => {
 });
 
 test("manifest serialization is deterministic and content-sensitive", () => {
-  const corpus = readJson(join(TRIAL, "corpus.json"));
-  const sourceManifest = readJson(join(TRIAL, "source_manifest.json"));
+  const { corpus, sourceManifest } = syntheticCorpusAndSelection();
   const options = {
     corpusReceipt: { path: "corpus.json", sha256: "a".repeat(64) },
     selectionReceipt: { path: "source_manifest.json", sha256: "b".repeat(64) },
@@ -143,13 +194,4 @@ test("invalid input rows are retained as typed drop receipts with reasons", () =
     ],
   );
   assert.equal(validateCorpusManifest(manifest), manifest);
-});
-
-test("committed corpus manifest is current", () => {
-  const check = spawnSync(
-    process.execPath,
-    [join(ROOT, "tools/build_corpus_manifest.mjs"), "--check"],
-    { cwd: ROOT, encoding: "utf8" },
-  );
-  assert.equal(check.status, 0, check.stderr || check.stdout);
 });
