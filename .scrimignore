@@ -20,7 +20,6 @@ docs/evidence/discovery-recovery-journey/local-capture-manifest.json
 architecture/watermark.d/bindings.json
 architecture/watermark.d/observer-coverage.json
 architecture/watermark.d/canary--worker-bindings.json
-architecture/watermark.d/observer-coverage.json
 architecture/watermark.d/performance-observability.json
 architecture/watermark.d/canary--performance-observability-builder.json
 architecture/watermark.d/canary--performance-observability-registry.json
