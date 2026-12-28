@@ -99,7 +99,9 @@ test("the rebuild set covers every reproducibility test that reads refreshed inp
   assert.ok(required.includes("tools/build_council_committee_proceedings.mjs"), "the Council proceedings reproducibility test is discovered");
   assert.ok(required.includes("tools/build_land_authority_summary.mjs"), "the Land authority-summary reproducibility test is discovered");
   assert.ok(required.includes("tools/build_project_agency_vendor_evidence.mjs"), "the project-agency-vendor reproducibility test is discovered");
-  const missing = required.filter((builder) => !rebuilt.has(builder));
+  // A builder whose own input is gone cannot run again; the registry says so.
+  const retired = new Set(registry.not_rebuilt.filter((entry) => entry.disposition === "retired-input").map((entry) => entry.builder));
+  const missing = required.filter((builder) => !rebuilt.has(builder) && !retired.has(builder));
   assert.deepEqual(missing, [], "a reproducibility test reads refreshed inputs but its builder is absent from the refresh rebuild set");
 
   // Positive control: dropping a discovered builder from the registry must be reported.
@@ -539,7 +541,6 @@ test("every rebuild step writes inside a path the refresh commits", () => {
   // sequence is known to write outside site/ and worker/.
   const paths = publishedPaths(readRegistry(REPO_ROOT));
   for (const written of [
-    "docs/evidence/ebcg-er-accuracy/receipt.json",
     "docs/evidence/served-coverage/census.json",
     "docs/evidence/geography-subjects/located-in-audit.json",
     "docs/gap-taxonomy.md",
@@ -856,15 +857,6 @@ test("when every rebuild step fails, nothing is rebuilt and the run reports it r
   } finally {
     rmSync(fixture.root, { recursive: true, force: true });
   }
-});
-
-test("accuracy evidence follows the rebuilt census and is covered for publication", () => {
-  const registry = readRegistry(REPO_ROOT);
-  const census = registry.rebuild_sequence.findIndex((step) => step.id === "cross-spine-census");
-  const accuracy = registry.rebuild_sequence.findIndex((step) => step.command[0] === "tools/build_constellation_er_accuracy_receipt.mjs");
-  assert.ok(census >= 0 && accuracy > census);
-  assert.ok(registry.rebuild_sequence[accuracy].after.includes("cross-spine-census"));
-  assert.ok(coveredByPublishedPaths("docs/evidence/ebcg-er-accuracy/receipt.json", publishedPaths(registry)));
 });
 
 test("refresh restamps land map-point receipts and assistant-setup digests after site rebuild", () => {

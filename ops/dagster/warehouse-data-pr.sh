@@ -835,6 +835,7 @@ if [ "$due_count" != 0 ] || ! git diff --cached --quiet; then
   # was skipped and what blocked it, read from the rebuild's own receipt: the
   # scheduler keeps only the tail of this output.
   headline=""
+  report=""
   rebuild_and_check() {
     local proof rebuild_status verification index
     proof="$(mktemp .artifacts/warehouse-refresh-proof.XXXXXXXX)"
@@ -852,7 +853,8 @@ if [ "$due_count" != 0 ] || ! git diff --cached --quiet; then
     for ((index = 1; index < ${#receipt_args[@]}; index += 2)); do
       summary_args+=(--refresh-receipt "${receipt_args[$index]}")
     done
-    "$node" tools/lib/rebuild_failure_summary.mjs "${summary_args[@]}" >&2 || true
+    report="$("$node" tools/lib/rebuild_failure_summary.mjs "${summary_args[@]}" 2>&1 || true)"
+    printf '%s\n' "$report" >&2
     headline="$("$node" tools/lib/rebuild_failure_summary.mjs --headline "${summary_args[@]}" 2>/dev/null || true)"
     return 1
   }
@@ -875,6 +877,9 @@ if [ "$due_count" != 0 ] || ! git diff --cached --quiet; then
     held_back="$(IFS=,; printf '%s' "${staged_ids[*]}")"
     held_back="${held_back//,/, }"
     held_back_checks="${headline:-the rebuild wrote no receipt}"
+    # The second check prints more than the scheduler keeps, so what failed
+    # with the held inputs is said again after it.
+    held_back_report="$report"
     echo "The committed read-model rebuild did not verify with the held inputs this night acquired ($held_back_checks). Putting back $held_back and checking once more." >&2
     # Kept beside the second pass's receipt, which replaces the first.
     cp .artifacts/first-class-rebuild-receipt.json .artifacts/first-class-rebuild-receipt-with-held-inputs.json 2>/dev/null || true
@@ -908,10 +913,12 @@ if [ "$due_count" != 0 ] || ! git diff --cached --quiet; then
       git checkout --quiet "$acquired_tree" -- "${held_inputs[@]}"
       : > "$night/held_back"
       : > "$night/held_back_checks"
+      printf 'With the held inputs:\n%s\n' "$held_back_report" >&2
       echo "The held inputs are staged again as acquired; with them the checks failed on: $held_back_checks." >&2
       echo "The committed read-model rebuild did not verify with the held inputs put back either; refusing to publish this refresh${headline:+ ($headline)}." >&2
       exit 1
     fi
+    printf 'With the held inputs:\n%s\n' "$held_back_report" >&2
     echo "The checks passed with $held_back put back. Delivering the rest of this night without them." >&2
   fi
   # Read from the record, so a stage that was stopped after the put-back and

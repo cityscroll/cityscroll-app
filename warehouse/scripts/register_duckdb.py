@@ -2,7 +2,12 @@
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
+
+_SCRIPTS_DIR = str(Path(__file__).resolve().parent)
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
 
 from paths import WAREHOUSE_DIR, duckdb_path
 
@@ -84,3 +89,24 @@ def run_sql(sql: str, *, catalog: Path | None = None) -> list[dict]:
         return [dict(zip(cols, row)) for row in rows]
     finally:
         con.close()
+
+
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+    import json
+
+    p = argparse.ArgumentParser(description="Query CityScroll DuckDB warehouse catalog")
+    g = p.add_mutually_exclusive_group(required=True)
+    g.add_argument("--sql", help="SQL string")
+    g.add_argument("--sql-file", type=Path, help="Path to .sql file")
+    p.add_argument("--format", choices=("json",), default="json")
+    args = p.parse_args(argv)
+
+    sql = args.sql if args.sql else args.sql_file.read_text(encoding="utf-8")
+    rows = run_sql(sql)
+    print(json.dumps(rows, indent=2, default=str))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

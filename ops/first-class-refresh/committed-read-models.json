@@ -331,19 +331,6 @@
       "note": "Rebuilds the committed action-path generalization audit from the refreshed meeting-outcomes snapshot and retained fixtures; its site-node reproducibility test compares the committed JSON and Markdown byte-for-byte."
     },
     {
-      "id": "title-code-family-coverage",
-      "command": [
-        "tools/build_title_code_family_coverage.mjs"
-      ],
-      "covers": [
-        "tools/build_title_code_family_coverage.mjs"
-      ],
-      "after": [
-        "derived-json-build-boundary"
-      ],
-      "note": "Rebuilds the committed title-code family coverage measurement from the refreshed staffing-default-hires corpus and retained exam sources."
-    },
-    {
       "id": "agency-entity-records",
       "command": [
         "tools/build_agency_entity_publication.mjs"
@@ -525,19 +512,6 @@
       "after": [
         "derived-json-build-boundary"
       ]
-    },
-    {
-      "id": "constellation-accuracy",
-      "command": [
-        "tools/build_constellation_er_accuracy_receipt.mjs"
-      ],
-      "covers": [
-        "tools/build_constellation_er_accuracy_receipt.mjs"
-      ],
-      "after": [
-        "cross-spine-census"
-      ],
-      "note": "The accuracy receipt includes the current census population; regenerate it after the census and publish it with the refreshed inputs."
     },
     {
       "id": "land-mapability",
@@ -778,6 +752,11 @@
   ],
   "not_rebuilt": [
     {
+      "builder": "tools/build_title_code_family_coverage.mjs",
+      "disposition": "retired-input",
+      "reason": "The reviewed title-code decisions it reads were retired with the offline evaluation data, so the refresh cannot measure it again. The committed measurement stays as the last one and keeps its own date."
+    },
+    {
       "builder": "tools/audit-required-check-parity.mjs",
       "disposition": "validator",
       "reason": "Compares the hosted and local required-check lists and writes no read model, so the refresh has no artifact to regenerate."
@@ -872,7 +851,6 @@
     "tools/build_community_board_graph_census.mjs",
     "tools/build_community_board_land_positions.mjs",
     "tools/build_community_board_payroll_staff_count.mjs",
-    "tools/build_constellation_er_accuracy_receipt.mjs",
     "tools/build_council_committee_proceedings.mjs",
     "tools/build_council_land_bridge.mjs",
     "tools/build_council_land_matter_links.mjs",
@@ -906,7 +884,6 @@
     "tools/build_source_vintage_observations.mjs",
     "tools/build_staffing_exams.mjs",
     "tools/build_story_signal_projection.mjs",
-    "tools/build_title_code_family_coverage.mjs",
     "tools/capture_assistant_setup_evidence.py",
     "tools/capture_board_land_positions_evidence.py",
     "tools/capture_committee_shared_members_evidence.py",

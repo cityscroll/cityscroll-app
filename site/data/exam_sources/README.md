@@ -45,9 +45,10 @@ Sources and refresh rules:
   measurement; unmatched historical rows remain residuals for the
   Fellegi–Sunter candidate scorer and are not public facts.
 
-  Refresh with `node tools/build_title_code_alias_registry.mjs`, then rebuild
-  coverage with `node tools/build_title_code_family_coverage.mjs`. The committed
-  artifact records source row counts, dataset update times, accepted aliases,
+  Refresh with `node tools/build_title_code_alias_registry.mjs`. The coverage
+  measurement, `title_code_family_coverage.json`, is the last one taken: the
+  reviewed decisions it scores are no longer kept here, so it is not rebuilt.
+  The committed artifact records source row counts, dataset update times, accepted aliases,
   canonical identities, and ambiguity counts.
 - `annual_schedule_history.json` — one canonical row per exam from historical
   revisions in that same `4ptz-hmtc` dataset. Exact normalized `exam_number` is

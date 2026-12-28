@@ -315,7 +315,6 @@ and address acquisition remain subject to the first-class due list.
 | `data-health-page` | H | Git |
 | `agency-identity-snapshot` | H, E | Git |
 | `cross-spine-census` | H | Git |
-| `constellation-accuracy` | H | Git |
 | `land-mapability` | H | Git |
 | `land-project-map-points` | H, L | Git |
 | `land-filter-parity` | H | Git |
