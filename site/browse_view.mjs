@@ -38,6 +38,7 @@ import {
 import { rulesCardInteractionProjection } from "./rules_card_interaction.mjs";
 import { formatHumanDate } from "./human_date.mjs";
 import { recordCardData, recordCardDeadline, renderRecordCardHTML } from "./record_card.mjs";
+import { landListFacts } from "./land_stage_phrase.mjs";
 
 const BROWSE_CARD_KIND = Object.freeze({
   contracts: "bid", meetings: "meeting", rules: "rule", zoning: "land_use", property: "property", exams: "exam",
@@ -811,8 +812,8 @@ export function browseActionTime(facet, row) {
         : "Event";
     return { label, date: row.event_date };
   }
-  if (facet === "zoning" && row.current_milestone && isoDay(row.current_milestone_date)) {
-    return { label: `Milestone: ${row.current_milestone}`, date: row.current_milestone_date };
+  if (facet === "zoning" && isoDay(row.current_milestone_date)) {
+    return { label: "Updated", date: row.current_milestone_date };
   }
   return null;
 }
@@ -1786,7 +1787,7 @@ export function renderBrowseView(view) {
     const href = rowHref(view.facet, row);
     const title = rowTitle(view.facet, row) || "Untitled record";
     const headingLabel = headingLabels.get(rowId(view.facet, row)) || title;
-    const agency = rowAgency(view.facet, row);
+    const agency = view.facet === "zoning" ? "" : rowAgency(view.facet, row);
     const actionTime = browseActionTime(view.facet, row);
     const place = view.facet === "people-list" ? "" : rowPlace(view.facet, row);
     const interaction = view.facet === "meetings"
@@ -1936,13 +1937,15 @@ export function renderBrowseView(view) {
       deadline,
       title: headingLabel,
       href,
-      facts: [
-        civicObject && row.show_civic_metadata !== false && row.show_relation_state !== false && row.relation_state
-          ? String(row.relation_state).replaceAll("-", " ")
-          : "",
-        place ? { text: place, className: "browse-place-fact" } : "",
-        sourceMarkup ? { text: meetingOriginLabel(row.meeting_origin), className: "browse-source-fact" } : "",
-      ],
+      facts: view.facet === "zoning"
+        ? landListFacts(row)
+        : [
+          civicObject && row.show_civic_metadata !== false && row.show_relation_state !== false && row.relation_state
+            ? String(row.relation_state).replaceAll("-", " ")
+            : "",
+          place ? { text: place, className: "browse-place-fact" } : "",
+          sourceMarkup ? { text: meetingOriginLabel(row.meeting_origin), className: "browse-source-fact" } : "",
+        ],
       primary: href ? { label: "Open the record", href } : null,
     });
     return renderRecordCardHTML(card, {

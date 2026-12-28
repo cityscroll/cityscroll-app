@@ -11,7 +11,7 @@ import {
   renderObjectCardCopy,
   renderObjectCardTitle,
 } from "../affordance_grammar.mjs";
-import { listEntityMentionHTML } from "../list_entity_pivots.mjs";
+import { landListFacts, landProcedureLabel } from "../land_stage_phrase.mjs";
 import { communityBoardPageHref } from "../community_board_links.mjs";
 import { geocodeAddressText } from "../address_geocoder.mjs";
 import { landPhaseLabelText } from "../land_phase_label.mjs";
@@ -677,13 +677,14 @@ function landRowHTML(r, i, terms, contextTerms){
   const titleHTML=renderObjectCardTitle(interaction,{
     escape:value=>value===title?digTitleHTML(title,ev):escUiHtml(value),
   });
-  const applicantMention=listEntityMentionHTML({kind:"agency",value:r.primary_applicant,escape:escUiHtml,relation:"primary_applicant"});
   const familyChips=landFamilyChipsHTML(r,{t,escape:escUiHtml});
   const regulatoryEffectChip=landRegulatoryEffectChipHTML(r,{t,escape:escUiHtml});
   const procedureKey=landProcedureLabelKey(r);
+  const procedureGloss=landProcedureLabel(r)?.gloss||"";
   const procedureChip=procedureKey
-    ? `<span class="tag land-procedure" data-land-procedure="${escUiHtml(resolveLandProcedure(r)||"")}">${escUiHtml(t(procedureKey))}</span>`
+    ? `<span class="tag land-procedure" data-land-procedure="${escUiHtml(resolveLandProcedure(r)||"")}"${procedureGloss?` title="${escUiHtml(procedureGloss)}"`:""}>${escUiHtml(t(procedureKey))}</span>`
     : "";
+  const lead=landListFacts(r).filter(fact=>typeof fact==="string").map(fact=>escUiHtml(fact)).join(" · ");
   const {observed,bits:observedBits}=landObservedDatesView(r);
   const observedHTML=observedBits.length
     ? `<br><span class="land-observed-dates">${observedBits.join(" · ")}</span>`
@@ -697,8 +698,7 @@ function landRowHTML(r, i, terms, contextTerms){
     : "";
   return `<div class="row" data-i="${i}" tabindex="0" role="group">
     <div class="ui-object-card-primary"><p class="rtitle">${titleHTML||digTitleHTML(title,ev)}</p>${renderObjectCardCopy(interaction,{label:t("copy_link"),escape:escUiHtml})}</div>
-    <p class="rmeta">${familyChips}${regulatoryEffectChip}${procedureChip}${mihOn(r.mih_flag)?`<span class="tag soon">${t("affordable_housing_tag")}</span>`:''}<span class="ragency">${r.borough||""}${r.community_district?" · CD "+r.community_district:""}${r.cc_district?" · "+t("council_district_short",{n:r.cc_district}):""}${applicantMention?` · ${applicantMention}`:""}</span> · ${r.public_status||r.project_status||""}<br>
-      ${r.current_milestone?cleanText(r.current_milestone)+(r.current_milestone_date?" · "+fdate(r.current_milestone_date):""):""}${observedHTML}${nextOpportunity}</p>
+    <p class="rmeta">${familyChips}${regulatoryEffectChip}${procedureChip}${mihOn(r.mih_flag)?`<span class="tag soon">${t("affordable_housing_tag")}</span>`:''}${lead?`<span class="ragency">${lead}</span>`:""}${r.current_milestone_date?`<br>${escUiHtml(t("now_updated",{date:fdate(r.current_milestone_date)}))}`:""}${observedHTML}${nextOpportunity}</p>
     ${digEvidenceHTML(ev)}
   </div>`;
 }

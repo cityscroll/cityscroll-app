@@ -266,8 +266,14 @@ test("private capture redaction keeps the accessibility receipt contract fail-cl
   const capture = read("tools/capture_browse_interaction_grammar.py");
 
   // PR-1498 intentionally removed private screenshot locators from the public tree.
-  // Null is accepted only as that explicit redaction state, while the full capture
+  // The receipt file itself stays out of the public tree. When a receipt is present,
+  // null is accepted only as that explicit redaction state, while the full capture
   // matrix, hydrated phase, and positive dimensions remain required.
+  assert.match(capture, /if not RECEIPT\.is_file\(\):/);
+  assert.equal(
+    fs.existsSync(path.join(ROOT, "docs/screenshots/browse-interaction-grammar/capture-receipt.json")),
+    false,
+  );
   assert.match(capture, /if relative is None:/);
   assert.match(capture, /row\.get\("phase"\) == "hydrated"/);
   assert.match(capture, /redacted capture pixel_size is incomplete/);
