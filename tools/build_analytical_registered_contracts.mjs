@@ -18,7 +18,7 @@ import {
   normalizeAnalyticalContractRow,
   profileDimension,
   registrationTimingSummary,
-} from "../site/analytical_projection.mjs";
+} from "./lib/registered_contract_cohort.mjs";
 import { buildAnalyticalProjectionShardArtifacts } from "../site/analytical_projection_shards.mjs";
 import { shardNamesOnDisk } from "./lib/generated_artifact_check_receipt.mjs";
 import { readAnalyticalProjectionDocument } from "./lib/analytical_projection_io.mjs";

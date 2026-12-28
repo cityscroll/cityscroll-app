@@ -223,9 +223,9 @@
 /site/alerts_rollup_prefs.mjs
 /site/analytical_payment_projection.mjs
 /site/analytical_performance_evidence.mjs
-/site/analytical_projection.mjs
 /site/analytical_projection_contract.mjs
 /site/analytical_projection_shards.mjs
+/site/analytical_query.mjs
 /site/analytics.js
 /site/analytics_surface_taxonomy.mjs
 /site/api.html

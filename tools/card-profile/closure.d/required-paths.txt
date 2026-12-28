@@ -166,9 +166,9 @@ site/affordance_grammar.mjs
 site/agency_identity.mjs
 site/agency_obligations.mjs
 site/analytical_payment_projection.mjs
-site/analytical_projection.mjs
 site/analytical_projection_contract.mjs
 site/analytical_projection_shards.mjs
+site/analytical_query.mjs
 site/analytics_surface_taxonomy.mjs
 site/app/result-match.mjs
 site/ask_cited_synthesis.mjs

@@ -245,7 +245,7 @@ test("A1–A4: retained families travel incomplete spine → merge → builder �
   } = await import("../site/passport_retained_families.mjs");
   const { projectProcurementFacts } = await import("../site/procurement_fact_projection.mjs");
   const { procurementSourceRecordsFromMaterializations } = await import("../tools/build_shared_procurement_read_model.mjs");
-  const { contractAmountBand } = await import("../site/analytical_projection.mjs");
+  const { contractAmountBand } = await import("../site/analytical_query.mjs");
   const { reconcilePassportPopulations } = await import("../worker/src/lib/passport_parse.mjs");
 
   const retained = loadRetainedContractFamilies();

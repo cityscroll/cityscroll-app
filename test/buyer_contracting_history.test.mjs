@@ -16,12 +16,11 @@ import { normalizeCheckbookContractRows } from "../warehouse/lib/checkbook_contr
 import {
   analyticalDrillThroughHref,
   filterAnalyticalContracts,
-  normalizeAnalyticalContractRow,
   preserveAnalyticalProjectionQuery,
   registrationLagDaysBetween,
-  registrationTimingSummary,
   registrationTimingView,
-} from "../site/analytical_projection.mjs";
+} from "../site/analytical_query.mjs";
+import { normalizeAnalyticalContractRow, registrationTimingSummary } from "../tools/lib/registered_contract_cohort.mjs";
 import { resolveAgencyIdentity } from "../site/agency_identity.mjs";
 import {
   BUYER_CONTRACTING_HISTORY_SCHEMA,

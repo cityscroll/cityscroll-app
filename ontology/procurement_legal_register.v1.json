@@ -99,7 +99,7 @@
     "nyc.ppb.3-08.a.small_purchase_limit"
    ],
    "statement": "The coverage threshold includes amount == 100000, but 3-08(a) makes a procurement of not more than $100,000 a small purchase.",
-   "resolution": "carried open: the threshold lives in site/analytical_projection.mjs and site/city_record_coverage_view.mjs, which this slice does not change."
+   "resolution": "carried open: the default $100,000 threshold is read from the precomputed coverage summary; the constant lives in site/analytical_query.mjs and the panel in site/city_record_coverage_view.mjs."
   },
   {
    "id": "kd.policy_registry_category_vocabulary",
@@ -975,7 +975,7 @@
    "consumers": [
     "ontology/registry.v0.json",
     "site/procurement_coverage_labels.mjs",
-    "site/analytical_projection.mjs"
+    "site/analytical_query.mjs"
    ],
    "notes": "The number is read from the policy registry (ordinary_5_plus_10 upper bound, inclusive)."
   },
@@ -1842,7 +1842,7 @@
     "on": null
    },
    "consumers": [
-    "site/analytical_projection.mjs",
+    "site/analytical_query.mjs",
     "site/city_record_coverage_view.mjs"
    ],
    "notes": "Code filters amount >= 100000, which includes an exactly-$100,000 small purchase that needs no public notice. See kd.city_record_coverage_boundary."

@@ -3,7 +3,8 @@ import test from "node:test";
 
 import { renderProcurementDocument } from "../site/procurement_document.mjs";
 import { formatHumanDate } from "../site/human_date.mjs";
-import { contractAmountBand, groupAnalyticalContracts } from "../site/analytical_projection.mjs";
+import { contractAmountBand } from "../site/analytical_query.mjs";
+import { groupAnalyticalContracts } from "../tools/lib/registered_contract_cohort.mjs";
 import { projectProcurementFacts } from "../site/procurement_fact_projection.mjs";
 import { materializeProcurementSearchDocument } from "../site/procurement_search_producer.mjs";
 import { publicProcurementAmount } from "../site/checkbook_passport_corroboration.mjs";

@@ -48,11 +48,11 @@ import {
   analyticalDrillThroughHref,
   filterAnalyticalContracts,
   formatRegisteredValue,
-  groupAnalyticalContracts,
-  populationSummary,
-  vendorConcentration,
-  registrationTimingSummary,
-} from "../analytical_projection.mjs";
+} from "../analytical_query.mjs";
+import {
+  REGISTERED_CONTRACT_ANALYTICS_URL,
+  selectRegisteredContractAnalyticsSummary,
+} from "../registered_contract_analytics_summary.mjs";
 import { loadAnalyticalProjectionDocument } from "../analytical_projection_shards.mjs";
 import { switchAnalyticalFact } from "../analytical_projection_contract.mjs";
 import { openCoverageDestination, renderCityRecordCoverage } from "../city_record_coverage_view.mjs";
@@ -235,7 +235,8 @@ function loadAnalyticalProjection(){
       loadAnalyticalProjectionDocument(ANALYTICAL_PROJECTION_URL,u=>fetch(u).then(r=>r.ok?r.json():null)),
       fetch(PAYMENT_ANALYTICAL_PROJECTION_URL).then(r=>r.ok?r.json():null),
       fetch(PERFORMANCE_EVIDENCE_ANALYTICAL_PROJECTION_URL).then(r=>r.ok?r.json():null),
-    ]).then(([registered_contract, payment, performance_evidence])=>{
+      fetch(REGISTERED_CONTRACT_ANALYTICS_URL).then(r=>r.ok?r.json():null).catch(()=>null),
+    ]).then(([registered_contract, payment, performance_evidence, registered_contract_analytics])=>{
       if(registered_contract && performance_evidence) {
         const byContract=new Map((performance_evidence.rows||[]).map(row=>[row.prime_contract_id,row]));
         registered_contract={
@@ -250,6 +251,7 @@ function loadAnalyticalProjection(){
           }),
         };
       }
+      if(registered_contract && registered_contract_analytics) registered_contract={...registered_contract, registered_contract_analytics};
       return {registered_contract, payment, performance_evidence};
     }).catch(()=>null);
   }
@@ -665,14 +667,20 @@ function formatAnalyticalShare(value){
   return `${(Number(value || 0) * 100).toLocaleString("en-US", { maximumFractionDigits: 1 })}%`;
 }
 
-function renderAnalyticalVendorConcentration(filtered, filters, measure, agency){
+function renderAnalyticalVendorConcentration(summaryDocument, filters, measure, agency){
   const panel=$("#contracts-analytics-concentration");
   if(!panel) return;
   const scopedAgency=!!agency && !filters.prime_vendor;
   panel.hidden=!scopedAgency;
   if(!scopedAgency) return;
   const concentrationMeasure=measure === "original" ? "original" : "current";
-  const concentration=vendorConcentration(filtered,{measure:concentrationMeasure,topN:10});
+  const selected=selectRegisteredContractAnalyticsSummary(summaryDocument,{
+    agency,
+    fiscalYear:filters.registration_fiscal_year||null,
+    measure:concentrationMeasure,
+  });
+  const concentration=selected?.found ? selected.concentration : null;
+  if(!concentration) return;
   const measureLabel=analyticalMeasureLabel(concentrationMeasure);
   const title=$("#contracts-analytics-concentration-heading");
   if(title) title.textContent=t("analytics_concentration_heading");
@@ -929,11 +937,22 @@ async function renderAnalyticalProjection(rows){
     destination_candidates: (currentMoneyLineageRows || currentRows || []).filter((row)=>row?.contract_id || row?.canonical_href),
   },controls,buyerHistoryUi());
   const filtered=filterAnalyticalContracts(projectionRows,filters);
-  const summary=populationSummary(filtered,{snapshot_date:registeredProjection.snapshot_date,population_definition:registeredProjection.population_definition});
-  const timingSummary=registrationTimingSummary(filtered);
   const groupBy=$("#analytics-group")?.value||"agency";
   const measure=$("#analytics-measure")?.value||"current";
-  const groupedLegacy=groupAnalyticalContracts(filtered,{groupBy,measure,topN:10});
+  const selectedSummary=selectRegisteredContractAnalyticsSummary(registeredProjection.registered_contract_analytics || null,{
+    agency:filters.agency||null,
+    fiscalYear:filters.registration_fiscal_year||null,
+    measure,
+    groupBy,
+  });
+  const summary=selectedSummary?.found ? selectedSummary.population : { contract_count: filtered.length, current_registered_value: 0, year_label: "" };
+  const timingSummary=selectedSummary?.found && selectedSummary.registration_timing ? selectedSummary.registration_timing : { eligible_contract_count:0, retroactive_contract_count:0, retroactive_share:null, missing_date_contract_count:0, total_contract_count:0, missing_date_share:null, median_lag_days:null, p75_lag_days:null, p90_lag_days:null };
+  const publishedGroups=selectedSummary?.groups;
+  const groupedLegacy=publishedGroups ? {
+    groups: publishedGroups.shown_groups || [],
+    shown_groups: publishedGroups.shown_groups || [],
+    value_key: publishedGroups.value_key,
+  } : { groups: [], shown_groups: [], value_key: "sum_current_registered_amount" };
   let grouped=groupedLegacy;
   if(!timingView){
     try{
@@ -962,7 +981,7 @@ async function renderAnalyticalProjection(rows){
     }
   }
   const measureLabel=analyticalMeasureLabel(measure);
-  renderAnalyticalVendorConcentration(filtered,filters,measure,urlFilters.agency);
+  renderAnalyticalVendorConcentration(registeredProjection.registered_contract_analytics || null,filters,measure,urlFilters.agency);
   const population=$("#contracts-analytics-population");
   if(population){
     const headline=timingView ? renderRegistrationTimingMetrics(timingSummary, summary, buyerHistoryUi()) : measure==="count"
@@ -996,7 +1015,7 @@ async function renderAnalyticalProjection(rows){
     : remaining>0
       ? t("analytics_rank_note",{n:grouped.shown_groups.length,group:analyticalGroupLabel(groupBy),measure:measureLabel.toLowerCase(),remaining:remaining.toLocaleString("en-US")})
       : t("analytics_group_exact_note");
-  renderCityRecordCoverage(projectionRows, filters, buyerHistoryUi());
+  renderCityRecordCoverage(registeredProjection.registered_contract_analytics || null, filters, buyerHistoryUi());
   renderAnalyticalFactComparison(projection, { agency:filters.agency, prime_vendor:filters.prime_vendor, fiscal_year:filters.registration_fiscal_year });
   renderAnalyticalFactStatus();
 }

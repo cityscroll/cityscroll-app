@@ -7,7 +7,7 @@ import {
   UNKNOWN_DIMENSION_LABEL,
   assertSupportedProjection,
   readerDimensionValue,
-} from "./analytical_projection_contract.mjs";
+} from "../../site/analytical_projection_contract.mjs";
 
 export const ANALYTICAL_PROJECTION_URL = "data/analytics_registered_contracts.json";
 export const ANALYTICAL_GROUPS = Object.freeze({

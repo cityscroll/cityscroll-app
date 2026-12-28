@@ -12,11 +12,9 @@ import {
 import {
   ANALYTICAL_MEASURES,
   analyticalDrillThroughHref,
-  cityRecordCoverage,
   filterAnalyticalContracts,
-  groupAnalyticalContracts,
-  registrationLagStratification,
-} from "../site/analytical_projection.mjs";
+} from "../site/analytical_query.mjs";
+import { selectRegisteredContractAnalyticsSummary } from "../site/registered_contract_analytics_summary.mjs";
 import {
   ANALYTICAL_PROJECTION_SCHEMA,
   REGISTERED_CONTRACT_PROJECTION,
@@ -179,20 +177,52 @@ function groupBrowse(input, groupBy, label) {
     href: `https://api.cityscroll.org/contracts?${new URLSearchParams({ ...args, population: "registered", group_by: groupBy, group_label: label, limit: 50 })}` };
 }
 
+function summaryGroups(selected, input) {
+  const groupBy = input.groupBy || "agency";
+  const measure = input.measure || "current";
+  const bucket = selected?.groups;
+  if (bucket?.shown_groups?.length) return bucket.shown_groups;
+  if (groupBy === "vendor" && selected?.concentration?.vendors?.length) {
+    return selected.concentration.vendors.filter((vendor) => !vendor.unclassified).map((vendor) => ({
+      label: vendor.label,
+      contract_count: vendor.contract_count,
+      sum_current_registered_amount: measure === "original" ? 0 : vendor.registered_value,
+      sum_original_registered_amount: measure === "original" ? vendor.registered_value : 0,
+      contract_sample: Array.isArray(vendor.contract_sample) ? vendor.contract_sample : [],
+    }));
+  }
+  return [];
+}
+
 export function analyzeContractsProjection(projection, input = {}, detailIndex = null) {
-  const rows = Array.isArray(projection?.rows) ? projection.rows : null;
-  if (!rows || !["cityscroll.analytics_registered_contracts.v1", ANALYTICAL_PROJECTION_SCHEMA].includes(projection?.schema)) throw new Error("registered contract analytical projection is unavailable");
+  const summaryDocument = projection?.registered_contract_analytics || null;
+  const rows = Array.isArray(projection?.rows) ? projection.rows : [];
+  const schemaOk = summaryDocument?.schema === "cityscroll.registered_contract_analytics_summaries.v1"
+    || ["cityscroll.analytics_registered_contracts.v1", ANALYTICAL_PROJECTION_SCHEMA].includes(projection?.schema);
+  if (!schemaOk || !summaryDocument) throw new Error("registered contract analytical projection is unavailable");
   const groupBy = input.groupBy || "agency";
   const measure = input.measure || "current";
   const filterDiscovery = analyticalFilterDiscovery(rows, input);
-  const filtered = filterAnalyticalContracts(rows, analyticalFilters(input));
-  const grouped = groupAnalyticalContracts(filtered, { groupBy, measure, topN: input.limit || CONTRACTS_ANALYSIS_LIMITS.defaultGroups });
+  const selected = selectRegisteredContractAnalyticsSummary(summaryDocument, {
+    agency: input.agency ?? null,
+    fiscalYear: input.fiscalYear ?? null,
+    measure,
+    groupBy,
+    coverageAmountBand: input.amountBand ?? null,
+  });
+  if (!selected?.found) throw new Error("registered contract analytical projection is unavailable");
+  const summaryCannotExpress = input.vendor != null || input.minAmount != null || input.maxAmount != null
+    || input.retroactive != null || input.cityRecordMatch != null;
+  const shown = summaryCannotExpress ? [] : summaryGroups(selected, input);
+  const valueKey = measure === "original" ? "sum_original_registered_amount"
+    : measure === "count" ? "contract_count" : "sum_current_registered_amount";
+  const grouped = { groups: shown, shown_groups: shown, value_key: valueKey };
   const view = measureView(measure);
   const offset = input.cursor ? Number(input.cursor.slice(7)) : 0;
   if (input.cursor && offset >= grouped.groups.length) throw new TypeError("invalid group cursor");
   const groups = grouped.groups.slice(offset, offset + (input.limit || CONTRACTS_ANALYSIS_LIMITS.defaultGroups)).map((group) => {
     const value = Number(group[grouped.value_key]) || 0;
-    const ids = [...new Set(group.contract_ids)];
+    const ids = [...new Set(group.contract_ids || group.contract_sample || [])];
     const detail = groupContractDetail(ids, detailIndex);
     return {
       label: group.label,
@@ -209,14 +239,24 @@ export function analyzeContractsProjection(projection, input = {}, detailIndex =
   });
   const retrievableContractCount = groups.reduce((sum, group) => sum + group.contract_retrieval.retrievable_contract_count, 0);
   const notRetrievableContractCount = groups.reduce((sum, group) => sum + group.contract_retrieval.not_retrievable_contract_count, 0);
-  const denominatorValue = grouped.groups.reduce((sum, group) => sum + (Number(group[grouped.value_key]) || 0), 0);
-  const denominatorContractCount = new Set(filtered.map((row) => row.prime_contract_id)).size;
-  const denominatorValueCount = filtered.filter((row) => {
-    const field = measure === "original" ? "original_registered_amount" : "current_registered_amount";
-    return measure === "count" || Number.isFinite(Number(row[field]));
-  }).length;
-  const coverage = cityRecordCoverage(filtered, { min_amount: -Number.MAX_VALUE });
-  const registrationTiming = registrationLagStratification(filtered);
+  const population = selected.population || {};
+  const denominatorContractCount = population.contract_count || 0;
+  const denominatorValue = measure === "count"
+    ? denominatorContractCount
+    : measure === "original"
+      ? shown.reduce((sum, group) => sum + (Number(group.sum_original_registered_amount) || 0), 0)
+      : Number(population.current_registered_value) || 0;
+  const denominatorValueCount = denominatorContractCount;
+  const coverage = selected.city_record_coverage_all || {
+    eligible_contract_count: 0,
+    matched_contract_count: 0,
+    unmatched_contract_count: 0,
+    missing_pin_contract_count: 0,
+    eligible_registered_value: 0,
+    matched_registered_value: 0,
+    buckets: {},
+  };
+  const registrationTiming = selected.registration_lag_stratification || {};
   const selectedDescription = denominatorContractCount
     ? `${denominatorContractCount.toLocaleString("en-US")} exact registered-contract rows after the requested filters`
     : "No exact registered-contract rows after the requested filters";

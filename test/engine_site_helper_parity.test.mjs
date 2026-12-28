@@ -34,7 +34,8 @@ const BROWSER_SAFE_SITE_MODULES = [
   "site/meeting_availability_filter.mjs",
   "site/meetings_attendance.mjs",
   "site/meeting_process_profile.mjs",
-  "site/analytical_projection.mjs",
+  "site/analytical_query.mjs",
+  "site/registered_contract_analytics_summary.mjs",
   "site/procurement_browse_capability_index.mjs",
 ];
 

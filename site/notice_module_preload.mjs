@@ -36,7 +36,7 @@ export const NOTICE_MODULE_PRELOADS = Object.freeze([
   "/agency_connections.mjs",
   "/route_migration.mjs",
   "/traversal_path.mjs",
-  "/analytical_projection.mjs",
+  "/analytical_query.mjs",
   "/walk_entry.mjs",
   "/edge_summary.mjs",
   "/analytical_projection_contract.mjs",

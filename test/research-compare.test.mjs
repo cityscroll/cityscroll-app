@@ -8,7 +8,7 @@ import test from "node:test";
 import {
   ANALYTICAL_PROJECTION_QUERY_KEYS,
   preserveAnalyticalProjectionQuery,
-} from "../site/analytical_projection.mjs";
+} from "../site/analytical_query.mjs";
 import {
   storySignalInvestigationItem,
 } from "../site/investigation_comparative_signal.mjs";
