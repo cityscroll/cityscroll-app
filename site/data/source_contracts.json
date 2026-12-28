@@ -6604,26 +6604,20 @@
       "source_contract_id": "passport-public-rfx",
       "acquisition_command": [
         "node",
-        "tools/refresh_open_procurement_documents.mjs",
-        "--listings",
-        "site/data/open_notice_document_listings.json",
+        "tools/publish_procurement_documents.mjs",
+        "--generated-dir",
+        ".artifacts/open-procurement-documents-staging",
         "--site-data-dir",
-        "site/data",
-        "--summary-out",
-        ".artifacts/open-procurement-documents-summary.json",
-        "--enable-ocr"
+        "site/data"
       ],
-      "owning_builder": "tools/refresh_open_procurement_documents.mjs",
+      "owning_builder": "tools/publish_procurement_documents.mjs",
       "builder_command": [
         "node",
-        "tools/refresh_open_procurement_documents.mjs",
-        "--listings",
-        "site/data/open_notice_document_listings.json",
+        "tools/publish_procurement_documents.mjs",
+        "--generated-dir",
+        ".artifacts/open-procurement-documents-staging",
         "--site-data-dir",
-        "site/data",
-        "--summary-out",
-        ".artifacts/open-procurement-documents-summary.json",
-        "--enable-ocr"
+        "site/data"
       ],
       "dependent_materializers": [
         "tools/build_source_health_observations.mjs"
@@ -6637,8 +6631,8 @@
       "population_fields": [
         "shards"
       ],
-      "last_known_good_behavior": "Retain the last verified procurement document manifest and shards, including pinned historical shards; an individual solicitation whose documents cannot be read is skipped without discarding the valid shards.",
-      "resident_stale_behavior": "Mark document readings past hard maximum age in freshness reporting without substituting unread listings for extracted clauses.",
+      "last_known_good_behavior": "Retain the last verified procurement document manifest and shards. The offline document refresh is retired, so this command only copies an already-built staging directory and leaves the served release in place when that directory is absent.",
+      "resident_stale_behavior": "Mark document readings past hard maximum age in freshness reporting without substituting unread listings for published clauses.",
       "resident_unavailable_behavior": "Show solicitation documents as unread and link directly to the official City Record notice.",
       "production_evidence_field": "first_class.open_procurement_documents",
       "production_freshness_gate": "report_only",

@@ -112,7 +112,6 @@ BROWSER_RUNTIME_PROBE = (
 )
 OPTIONAL_REFRESH_DATASETS = {
     "open-notice-document-listings": "open-notice-document-listings",
-    "open-procurement-documents": "open-procurement-documents",
     "contracts-performance-evidence": "analytics-performance-evidence",
 }
 # The evening data PR publishes these together with the tracked Land defaults.
@@ -158,10 +157,10 @@ PROCUREMENT_DOCUMENTS = "site/data/procurement_documents.json"
 DOCUMENT_REFRESH_SUMMARY = ".artifacts/open-procurement-documents-summary.json"
 # Rows the bid-document refresh left unread that the step's record names one by one.
 DOCUMENT_ROWS_LISTED = 40
-# The bid documents are read from the listings, so the two are one generation.
-# Neither is published while the other is unfinished.
+# The offline bid-document refresh is retired. Listings publish on their own.
+# Performance evidence stays a separate unit.
 OPTIONAL_REFRESH_UNITS = (
-    frozenset({"open-notice-document-listings", "open-procurement-documents"}),
+    frozenset({"open-notice-document-listings"}),
     frozenset({"contracts-performance-evidence"}),
 )
 # Each command's log, and the files of what finished. It sits beside the slots,

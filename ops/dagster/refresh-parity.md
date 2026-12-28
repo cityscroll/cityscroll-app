@@ -18,8 +18,10 @@ Checkbook was read for it.
 
 The two open-document datasets and performance evidence are published to the
 data store. All three set `git_commit: false` in their
-[release entries](../first-class-refresh/r2-data-plane-datasets.json), and
-[scheduled gap refresh](#scheduled-gap-refresh) is their only publisher. Both the
+[release entries](../first-class-refresh/r2-data-plane-datasets.json).
+[Scheduled gap refresh](#scheduled-gap-refresh) publishes the listings and
+performance evidence. Procurement documents stay on the last served release;
+their offline refresh is retired. Both the
 former runner and the [hosted PR script](../../tools/open_first_class_refresh_pr.sh)
 exclude a dataset from Git delivery only when its entry sets `git_commit: false`,
 through [the same exclusions](../first-class-refresh/rebuild-committed-read-models.mjs).
@@ -41,13 +43,13 @@ the input it records. The catalog lists such builders under
 
 ## Scheduled gap refresh
 
-The twice-daily job checks only three due artifact IDs after procurement
-promotion and the existing catalog publish. It uses the first-class runner's
-`--datasets` selector with `--run-due`. The registry declares that open
-procurement documents consume the listings, so when both are due the existing
-graph runs the listings first and blocks the documents if the listing
-acquisition fails. Performance evidence uses its existing Checkbook acquisition
-and builder. The original cadences and hard ages still apply.
+The twice-daily job checks two due artifact IDs after procurement promotion
+and the existing catalog publish: open notice document listings and contract
+performance evidence. It uses the first-class runner's `--datasets` selector
+with `--run-due`. The offline procurement-document refresh is retired, so that
+dataset is not selected here and its last served release stays in place.
+Performance evidence uses its existing Checkbook acquisition and builder. The
+original cadences and hard ages still apply.
 
 The latest safe cutoff is 15 minutes before the next scheduled six-hour
 procurement start, computed from the twice-daily run's original schedule tick.
@@ -66,16 +68,15 @@ A gap leaves the published releases in place and fails this step. No asset
 depends on the step, so the publications before it have finished, the run is
 reported as failed, and the failure sensor notifies the operator.
 
-The step is the only publisher of all three datasets, and each run starts from
-its last verified generation. On a host with no verified generation the
-documents refresh takes the active release as its prior. A dataset Git also
+The step is the only publisher of both datasets, and each run starts from
+its last verified generation. A dataset Git also
 commits would have a second copy, the tracked one in the staging worktree,
 which only a merged pull request advances and which the catalog pass would
 publish back over the release this step verified. The step therefore refuses
-to run, before any command, when the catalog commits one of the three to Git,
+to run, before any command, when the catalog commits one of the two to Git,
 and [a repository test](../../test/procurement_documents_git_retirement.test.mjs)
 fails the same catalog edit in continuous integration. The existing
-publisher receives only the three catalog entries after a successful refresh.
+publisher receives only the two catalog entries after a successful refresh.
 If publication is interrupted, only complete releases whose objects passed the
 publisher's checks can have advanced. The last fully published workspace
 supplies artifact vintages on the next run. The graph's dependent builders can
@@ -129,7 +130,7 @@ claims about the age or success of any deployed release.
   the parcel directory, the worktree-owned `person-votes-lookup`, and registered
   datasets this job does not build (`agency-mwbe-contract-share`, `agency-lobbying-funding`) excluded.
   X builds and verifies the parcel directory, then uses the same publisher for
-  that dataset alone; D uses it for its three catalog entries. **Git**
+  that dataset alone; D uses it for its two catalog entries. **Git**
   means a tracked output delivered by a data PR. A hosted build cannot carry changes from a separate
   warehouse worktree. **Group** includes projections derived at build time
   from the activated procurement model.
@@ -163,7 +164,7 @@ Schedule frequency is the opportunity to run, not a replacement for cadence.
 | `contracts-open` | H (withheld), G | 24 / 36 | Git |
 | `contracts-open-population` | H | 24 / 36 | Git |
 | `open-notice-document-listings` | None → D | 24 / 36 | R2 |
-| `open-procurement-documents` | None → D | 24 / 72 | R2 |
+| `open-procurement-documents` | retired offline refresh; last served release | 24 / 72 | R2 |
 | `contracts-nycha-awarded-contracts` | H, P | 24 / 720 | R2 |
 | `contracts-award-links` | P | 24 / 36 | Group |
 | `contracts-agency-filter` | H | 24 / 36 | Git |

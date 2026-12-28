@@ -75,94 +75,12 @@ manifest (`tools/build_batch_precompute_snapshots.mjs --money-open-solicitations
 and `tools/enrich_vendor_product_space.mjs`) read the release production serves
 and record its release id and manifest SHA-256 in what they write.
 It is registered as `open-procurement-documents` with
-`hosted_refresh_required: false` on the same warehouse-backed rail as
-`open-notice-document-listings` (because downloading public PASSPort PDFs hits
-the same publisher egress block on GitHub-hosted runners). Its builder —
-`tools/refresh_open_procurement_documents.mjs` — reads the corroborated open
-targets from `site/data/open_notice_document_listings.json`, preserves the
-existing pinned reference shards, observes up to 10 corroborated open rounds per
-run into a persistent staging cache, extracts deterministic clause facts via
-`warehouse/lib/navigator_rfx_document_facts.mjs` (template-first, then verbatim
-NYC solicitation clauses), and publishes the merged index and shards atomically
-via `publishProcurementDocuments`.
-
-Scanned pages are read by offline OCR (`pdftoppm` and `tesseract`) on the
-warehouse-backed run, and results are cached per file hash in the staging
-directory. Pages that fail or run past the time or page limit are retried on the
-next run that keeps that directory, and a page that has failed three times is
-given up and stays listed as unread. The scheduled run keeps the directory
-between runs by pointing `CITYSCROLL_PROCUREMENT_DOCUMENTS_STAGING_DIR` outside
-its rebuilt checkout. Drawings, plans, photos, sign-in and attendance sheets,
-survey reports, vendor guides and presentations are deliberately not read. OCR
-text only adds facts, each marked `text_source: "ocr"`; it never changes or
-removes a fact read from the text layer in the same document. Between documents, precedence decides as it does
-for typed text: a scanned addendum that moves a bid date supersedes the
-booklet, and between documents of equal precedence the text-layer value is used.
-
-An optional model pass (`--tier2-ollama-url`) is a review aid for finding
-sentences that a later fixed rule might cover. It never adds facts or dates to
-published bid-document rows, and it is not part of the scheduled command. The
-flag requires `--tier2-leads-out <file>`; without that path the command exits
-with an error and writes nothing. `--tier2-model` names the offline model
-(the default is `qwen2.5:7b`). `--tier2-max-existing-facts` skips a solicitation
-whose rows already contain more than that many facts (the default is 4), and a
-single document that already has four facts is skipped as well. Spreadsheet
-cells are not sent to the model.
-
-The leads file is one JSON object. `documents` lists every file the pass read.
-Each entry has `notice_id`, `label`, `sha256`, and `candidates`. A candidate
-has `kind` (`fact` or `event`), `id` or `type`, `proposed_value` or
-`proposed_date`, `applicability`, `page`, `quote`, and `outcome` (`accepted`,
-or the rejection reason). `context` is present only when the quote occurs on
-that page: about 300 characters of page text on either side of the quote,
-including the quote. `summary` counts `documents_read`, `model_calls`,
-`candidates`, `accepted`, and `rejection_reasons`. Read `outcome` before
-treating a candidate as something a fixed rule should copy.
-
-A failed download keeps the prior publication: the published shard stays as it
-was when one of its documents cannot be fetched, or when the same file comes back
-with more unread pages. The summary counts these as
-`shards_kept_after_fetch_failure` and `shards_kept_after_ocr_regression`. If no
-document can be fetched in the whole run, the command fails and publishes
-nothing.
-
-A notice that has left the open list is no longer observed, and its shard used
-to be published again exactly as it was last read. After observing the open
-notices, the refresh now reads a row of such a shard again when its fact-rules
-version is not the current one, when it still lists pages waiting for OCR, or
-when a Word or spreadsheet row names the PDF text library as its reader. Page
-text comes from the staging cache (`extractions/`, and `extractions-unfinished/`
-for the last read of a file whose scanned pages are still unread). With no
-cached text the file is fetched from the address on the row and used only when
-its SHA-256 is the row's. `--reread-fetch-seconds` (default 900) bounds those
-fetches in one run; the rest are read on later runs. With no cached text, a row
-with pages read by OCR or still waiting for OCR is fetched only while the run
-still has OCR time; otherwise it is left as `ocr_not_run`. The summary reports
-`rows_reread_from_cache`, `rows_reread_from_fetch`, `rows_left_unread` and
-`rows_left_unread_reasons` (`<why it was due>:<why it was left>`, for example
-`rules_version:changed_at_source`), and the summary line carries
-`reread_cache=`, `reread_fetch=` and `left_unread=`. A row whose fetch has
-failed in three runs is left as `given_up` and is not fetched again until the
-rules or the reader change; the counts are in `reread-tries.json` in the
-staging directory. The two reviewed reference shards are not read again.
-
-To replay a published release offline, put its manifest and shards in one
-directory and its files in another, each named by its SHA-256, and run:
-
-```bash
-CITYSCROLL_DOCUMENT_READER=/path/to/reader.mjs node tools/replay_procurement_document_reread.mjs \
-  --release-dir <release> --documents-dir <files> --receipt-out <receipt.json>
-```
-
-It reads every due row from the files, reads them once more from the cache with
-every download refused, and exits non-zero unless both passes publish the same
-reread rows, the cache-only pass fetches nothing, and every row left unread was
-left only because OCR did not run. A row outside the reviewed shards left below
-the current rules, or still naming the PDF text library for a Word or
-spreadsheet file, must be one of those OCR-not-run rows.
-`--ocr-runs N --ocr-run-seconds S` then runs the refresh N more times with OCR
-on, each from the publication the last run left, and records the pages each run
-read and the pages still waiting.
+`hosted_refresh_required: false`. The offline solicitation-document refresh,
+reread, and page-extraction commands are retired. The registered command is
+`tools/publish_procurement_documents.mjs`, which copies an already-built staging
+directory into `site/data` after checking the manifest and every declared shard.
+When that directory is absent the command fails and the last served release stays
+in place. The twice-daily optional refresh no longer selects this dataset.
 
 ## Why the refresh pull request needs its own token
 
