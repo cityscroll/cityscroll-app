@@ -218,7 +218,7 @@ with sync_playwright() as playwright:
         assert AS_OF in page.locator("#nltrans .interpret-preview-asof").inner_text(), (topic, text)
 
         # A4: preview cards agree with the capability envelope, in its order.
-        titles = page.locator("#nltrans .topic-search-result h4").all_inner_texts()
+        titles = page.locator("#nltrans .topic-search-result h3").all_inner_texts()
         assert titles == [f"{shape[4]} {index}" for index, shape in enumerate(DOCUMENT_SHAPES[:3], start=1)], (topic, titles)
 
         # A4: the full-result handoff preserves the query for the visible scope.

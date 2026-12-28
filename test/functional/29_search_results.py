@@ -395,7 +395,7 @@ def main():
             assert term.lower() in text.lower(), (term, text)
             assert "Related because" in text
             assert passage_text.split("\n", 1)[0] in text
-            primary_link = results.first.locator("h4 a[href='/notices/20260715041']")
+            primary_link = results.first.locator("h3 a[href='/notices/20260715041']")
             assert primary_link.count() == 1
             marks = results.first.locator(".topic-search-result-passage mark")
             assert marks.count() >= 1
@@ -444,7 +444,7 @@ def main():
         scope_bar = page.locator("[data-search-scope]")
         assert scope_bar.is_visible()
         assert scope_bar.get_attribute("data-search-scope-id") == "all"
-        assert "All sources" in (scope_bar.text_content() or "")
+        assert "Searching all public records" in (scope_bar.text_content() or "")
         narrow = scope_bar.locator("[data-search-scope-toggle]")
         assert narrow.get_attribute("data-search-scope-toggle") == "contracts"
         assert narrow.get_attribute("href") == "/search/?q=rat&source_scope=contracts"
@@ -459,7 +459,7 @@ def main():
             timeout=30000,
         )
         assert page.locator("[data-search-scope]").get_attribute("data-search-scope-id") == "contracts"
-        assert "Contracts" in (page.locator("[data-search-scope-label]").text_content() or "")
+        assert "Searching city contracts" in (page.locator("[data-search-scope-label]").text_content() or "")
         # An explicit narrowing hides the families it did not request -- it never
         # silently drops them from the coverage receipt as if they had been
         # searched and come back empty.
@@ -474,7 +474,7 @@ def main():
 
         widen = page.locator("[data-search-scope-toggle]")
         assert widen.get_attribute("href") == "/search/?q=rat"
-        assert "All sources" in (widen.text_content() or "")
+        assert "Search all public records" in (widen.text_content() or "")
         widen.click()
         page.wait_for_url(f"{BASE}/search/?q=rat")
         page.wait_for_function(
@@ -507,7 +507,7 @@ def main():
             "object_ref": "procurement:05626S0013001",
             "source_observation_ref": "notice:20260730029",
         }
-        assert proposed.locator("h4 a").get_attribute("href") == handoff_href
+        assert proposed.locator("h3 .topic-search-result-title-link").get_attribute("href") == handoff_href
         handoff.click()
         page.locator("#list .money-row-card").first.wait_for(state="visible", timeout=30000)
         contract_list = page.locator("#list").inner_text()
@@ -523,13 +523,13 @@ def main():
             page.goto(f"{BASE}/search/?q={query}", wait_until="domcontentloaded", timeout=30000)
             page.wait_for_selector("[data-search-result]")
             fallback = page.locator("[data-search-result]").first
-            assert fallback.locator("h4 a[href^='/']").count() == 1
+            assert fallback.locator("h3 .topic-search-result-title-link[href^='/']").count() == 1
             handoff = fallback.locator("[data-search-handoff]")
             assert handoff.count() == 1
             assert expected["title"] in (fallback.text_content() or "")
             assert fallback.locator("mark").count() >= 1
-            assert fallback.locator(".topic-search-result-reason").text_content() == "Title match"
-            assert fallback.locator(".topic-search-result-type").count() == 1
+            assert fallback.locator(".topic-search-result-reason").text_content() == "Found in the title"
+            assert fallback.locator(".record-card-kind").count() == 1
             assert fallback.locator(".topic-search-result-lens").count() == 1
             expected_state = expected["ranking"]["lifecycle_state"]
             assert fallback.get_attribute("data-lifecycle-state") == expected_state

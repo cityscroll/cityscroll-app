@@ -198,7 +198,7 @@ test("A3 negative fixture: Money title rewrite into the Contracts collection is 
 
 test("A3 positive fixture: static title link, title-sized inspect, named full-record link", () => {
   const html = shelterHTML();
-  assert.match(html, new RegExp(`class="${SEARCH_RESULT_TITLE_LINK_CLASS}" href="/procurements/procurement%3A07122P0012063"`));
+  assert.match(html, new RegExp(`class="[^"]*${SEARCH_RESULT_TITLE_LINK_CLASS}[^"]*" href="/procurements/procurement%3A07122P0012063"`));
   assert.match(html, new RegExp(`class="${SEARCH_RESULT_INSPECT_CLASS}"`));
   assert.match(html, new RegExp(`class="${SEARCH_RESULT_FULL_RECORD_CLASS}" href="/procurements/procurement%3A07122P0012063"`));
   assert.match(html, />Open the full record</);
@@ -316,7 +316,7 @@ test("A4: source observation 20260818019 is distinct from procurement identity",
 
 test("A4: no-JavaScript and failed enhancement keep the grounded title link", () => {
   const html = shelterHTML();
-  assert.match(html, /class="topic-search-result-title-link" href="\/procurements\/procurement%3A07122P0012063"/);
+  assert.match(html, /class="[^"]*topic-search-result-title-link[^"]*" href="\/procurements\/procurement%3A07122P0012063"/);
   const { container } = mountDocument(`<div>${html}</div>`);
   assert.equal(titleLink(container).getAttribute("href"), "/procurements/procurement%3A07122P0012063");
 });

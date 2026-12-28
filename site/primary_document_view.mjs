@@ -298,11 +298,11 @@ function searchLane(id, title, { description = "", semantic = false, titleKey = 
 export function renderSearchDocument() {
   return `<div class="topic-search-document" data-search-document>
     <p class="topic-search-kicker" data-i18n="search_label">Search</p>
-    <header class="topic-search-head" style="margin-bottom:10px"><h2 id="search-heading" data-i18n="topic_search_heading" style="margin:0 0 4px;font-size:1.35rem;line-height:1.2">What's happening in your city?</h2><p data-i18n="topic_search_intro">Search public records by topic, place, or agency. Results stay grouped by record type.</p></header>
+    <header class="topic-search-head" style="margin-bottom:10px"><h1 id="search-heading" data-i18n="topic_search_heading" style="margin:0 0 4px;font-size:1.35rem;line-height:1.2">What's happening in your city?</h1><p data-i18n="topic_search_intro">Search public records by topic, place, or agency. Results stay grouped by record type.</p></header>
     <form class="topic-search-form" method="get" action="/search/" data-search-form>
       <label for="search-query" class="sr-only" data-i18n="topic_search_query_label">Search public records</label>
       <div class="topic-search-form-row"><input id="search-query" name="q" type="search" maxlength="240" autocomplete="off" placeholder="Try a topic, place, or agency" data-i18n-placeholder="topic_search_placeholder"><button type="submit" data-i18n="search_label">Search</button></div>
-      <label class="topic-search-archive-toggle"><input type="checkbox" name="archive" value="1" data-search-archive style="flex:0 0 auto;width:1rem;height:1rem;min-height:1rem;margin:0 .4rem 0 0;padding:0;border-radius:2px"><span data-i18n="search_include_historical">Include historical consultations</span></label>
+      <label class="topic-search-archive-toggle"><input type="checkbox" name="archive" value="1" data-search-archive style="flex:0 0 auto;width:1rem;height:1rem;min-height:1rem;margin:0 .4rem 0 0;padding:0;border-radius:2px"><span data-i18n="search_include_historical">Also search past consultations</span></label>
     </form>
     <div class="topic-search-context" data-search-place hidden></div>
     <div class="topic-search-scopebar" data-search-scope hidden></div>
@@ -356,7 +356,19 @@ export function renderSearchDocument() {
       ${searchLane("consultations", "Consultations", { description: "Public consultation rounds, organizers, places, and response dates." })}
     </div>
     <section class="topic-search-history" data-search-history hidden></section>
-  </div>`;
+  </div>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var query = String(params.get("q") || "").replace(/[\\u0000-\\u001f\\u007f]/g, " ").replace(/\\s+/g, " ").trim().slice(0, 240);
+      var heading = document.getElementById("search-heading");
+      if (!heading || !query) return;
+      var template = (window.t && window.t("topic_search_results_for")) || "Results for {query}";
+      if (!template || template === "topic_search_results_for") template = "Results for {query}";
+      heading.removeAttribute("data-i18n");
+      heading.textContent = template.replace("{query}", query);
+    })();
+  </script>`;
 }
 
 export function buildSearchDocument() {

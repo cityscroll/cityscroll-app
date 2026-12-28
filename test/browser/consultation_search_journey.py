@@ -140,7 +140,7 @@ def main() -> int:
             })""")
             assert before["route"] == route, before
             assert before["query"] == "library", before
-            assert before["scope"] == "consultations", before
+            assert before["scope"] == "Searching public consultations", before
             assert before["scrollY"] > 0, before
             assert before["focus"] == SEARCH_RECORD["canonical_href"], before
             result.evaluate("node => node.click()")
