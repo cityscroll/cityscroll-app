@@ -22,10 +22,6 @@
       "path": "docs/evidence/place-navigation-release/delivery.json"
     },
     {
-      "id": "place-navigation-release-evidence-readme",
-      "path": "docs/evidence/place-navigation-release/README.md"
-    },
-    {
       "id": "place-navigation-release-capture-manifest",
       "path": "docs/evidence/place-navigation-release/capture-manifest.json"
     },
