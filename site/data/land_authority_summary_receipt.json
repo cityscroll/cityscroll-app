@@ -284,7 +284,7 @@
       "procedure_resolution": "uniform",
       "current_stage_id": "ulurp_197c.application_certification",
       "observed_status": "draft_only",
-      "published_next_status": "none"
+      "published_next_status": "published"
     },
     {
       "project_id": "2025Q0247",
@@ -439,11 +439,11 @@
     },
     "upcoming_hearings": {
       "path": "site/data/land_upcoming_hearings.json",
-      "count": 15,
+      "count": 17,
       "vintage": {
-        "generated_at": "2026-12-27T14:03:35.874Z"
+        "generated_at": "2026-12-28T19:48:05.861Z"
       },
-      "sha256": "c3970d90406ca74443594b331c6b6bfd9eb3b37ab15e0c204f68109dfb22c0df"
+      "sha256": "9fdeafda48ffe46457c385aca596cb46f1aec94eaf5a2719042b162b756324a0"
     },
     "join_keys": [
       "project_id"
@@ -452,7 +452,7 @@
   "generation": {
     "derivation": "node tools/build_land_authority_summary.mjs",
     "payload_path": "site/data/land_authority_summary.json",
-    "payload_bytes": 86244,
-    "payload_sha256": "0169fa26d5792d6d8df329f5c8c8067eb7b822a193bab2b014febc7b64ca81c7"
+    "payload_bytes": 86547,
+    "payload_sha256": "495b5219a03360ee2c680728e8112a565e53ffceef7b6442c955bd4c40bc7be9"
   }
 }

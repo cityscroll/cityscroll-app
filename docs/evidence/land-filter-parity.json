@@ -209,7 +209,7 @@
         "placeMembership": null,
         "today": "2026-08-31",
         "limit": 40,
-        "action_rows_count": 15
+        "action_rows_count": 17
       },
       "semantic_scope": {
         "status": "all",
@@ -403,7 +403,7 @@
         "placeMembership": null,
         "today": "2026-08-31",
         "limit": 40,
-        "action_rows_count": 15
+        "action_rows_count": 17
       },
       "semantic_scope": {
         "status": "all",
@@ -597,7 +597,7 @@
         "placeMembership": null,
         "today": "2026-08-31",
         "limit": 40,
-        "action_rows_count": 15
+        "action_rows_count": 17
       },
       "semantic_scope": {
         "status": "all",
@@ -678,7 +678,7 @@
         "placeMembership": null,
         "today": "2026-08-31",
         "limit": 40,
-        "action_rows_count": 15
+        "action_rows_count": 17
       },
       "semantic_scope": {
         "status": "all",
@@ -759,7 +759,7 @@
         "placeMembership": null,
         "today": "2026-08-31",
         "limit": 40,
-        "action_rows_count": 15
+        "action_rows_count": 17
       },
       "semantic_scope": {
         "status": "all",
@@ -858,7 +858,7 @@
         "placeMembership": null,
         "today": "2026-08-31",
         "limit": 40,
-        "action_rows_count": 15
+        "action_rows_count": 17
       },
       "semantic_scope": {
         "status": "all",
@@ -938,7 +938,7 @@
         "placeMembership": null,
         "today": "2026-08-31",
         "limit": 40,
-        "action_rows_count": 15
+        "action_rows_count": 17
       },
       "semantic_scope": {
         "status": "all",
@@ -1016,7 +1016,7 @@
         "placeMembership": null,
         "today": "2026-08-31",
         "limit": 40,
-        "action_rows_count": 15
+        "action_rows_count": 17
       },
       "semantic_scope": {
         "status": "all",
@@ -1098,7 +1098,7 @@
         "placeMembership": null,
         "today": "2026-08-31",
         "limit": 40,
-        "action_rows_count": 15
+        "action_rows_count": 17
       },
       "semantic_scope": {
         "status": "all",
@@ -1180,7 +1180,7 @@
         "placeMembership": null,
         "today": "2026-08-31",
         "limit": 40,
-        "action_rows_count": 15
+        "action_rows_count": 17
       },
       "semantic_scope": {
         "status": "all",
@@ -1254,7 +1254,7 @@
         "placeMembership": null,
         "today": "2026-08-31",
         "limit": 39,
-        "action_rows_count": 15
+        "action_rows_count": 17
       },
       "semantic_scope": {
         "status": "all",
@@ -1445,7 +1445,7 @@
         "placeMembership": null,
         "today": "2026-08-31",
         "limit": 40,
-        "action_rows_count": 15
+        "action_rows_count": 17
       },
       "semantic_scope": {
         "status": "all",
@@ -1639,7 +1639,7 @@
         "placeMembership": null,
         "today": "2026-08-31",
         "limit": 45,
-        "action_rows_count": 15
+        "action_rows_count": 17
       },
       "semantic_scope": {
         "status": "all",
@@ -1833,7 +1833,7 @@
         "placeMembership": null,
         "today": "2026-08-31",
         "limit": 40,
-        "action_rows_count": 15
+        "action_rows_count": 17
       },
       "semantic_scope": {
         "status": "all",
@@ -1855,6 +1855,7 @@
         "2022X0393",
         "2024K0196",
         "2025K0284",
+        "2025Q0124",
         "2025Q0247",
         "2022K0430",
         "2024K0240",
@@ -1878,6 +1879,7 @@
         "2022X0393",
         "2024K0196",
         "2025K0284",
+        "2025Q0124",
         "2025Q0247",
         "2022K0430",
         "2024K0240",
@@ -1901,6 +1903,7 @@
         "2022X0393",
         "2024K0196",
         "2025K0284",
+        "2025Q0124",
         "2025Q0247",
         "2022K0430",
         "2024K0240",
@@ -1916,8 +1919,8 @@
       ],
       "unmapped_ids": [],
       "counts": {
-        "total": 21,
-        "mapped": 21,
+        "total": 22,
+        "mapped": 22,
         "unmapped": 0
       },
       "partition": {
@@ -1968,7 +1971,7 @@
         "placeMembership": null,
         "today": "2026-08-31",
         "limit": 40,
-        "action_rows_count": 15
+        "action_rows_count": 17
       },
       "semantic_scope": {
         "status": "all",
