@@ -36,6 +36,9 @@ const HELD_PATHS = HELD_INPUT_RELEASES.map((row) => row.path);
 const NIGHT = ["meetings-domain", "rules-domain", "staffing-hires", "bsa-calendar"];
 const HELD_THIS_NIGHT = "meetings-domain, rules-domain, staffing-hires";
 const lastLine = (text) => text.trim().split("\n").at(-1);
+// What the script says again after the second run of the checks. The scheduler
+// keeps only the end of the output, so the first run's names must be there.
+const saidAgain = (text) => text.slice(text.lastIndexOf("With the held inputs:"));
 
 test("one held input that breaks a check is held back with the others, and the rest is delivered", () => {
   publish({ due: NIGHT, breaks: [HIRES], pinsCurrent: true }, ({ result, rows, branches, pushed }) => {
@@ -65,7 +68,7 @@ test("one held input that breaks a check is held back with the others, and the r
     const line = lastLine(result.stderr);
     assert.ok(line.startsWith(`Held back this night: ${HELD_THIS_NIGHT}.`), line);
     assert.ok(line.includes("gates failed: site"), line);
-    assert.ok(result.stderr.includes(FAILING_CHECK), result.stderr);
+    assert.ok(saidAgain(result.stderr).includes(FAILING_CHECK), result.stderr);
     assert.ok(!result.stderr.includes(REFUSAL), result.stderr);
   });
 });
@@ -82,6 +85,7 @@ test("nothing is delivered when the checks still fail with the held inputs put b
     assert.ok(line.includes("did not verify with the held inputs put back either"), line);
     assert.ok(line.includes(REFUSAL), line);
     assert.ok(line.includes("gates failed: site"), line);
+    assert.ok(saidAgain(result.stderr).includes(FAILING_CHECK), result.stderr);
     // The held inputs were not the cause. The night is left as acquired, so
     // the verify stage started again after a fix checks all of it.
     for (const path of [MEETINGS, RULES, HIRES]) {

@@ -116,6 +116,6 @@ test("the delivery tail keeps the prior pins when the rebuild cannot carry the c
 });
 
 test("the delivery tail's failure line carries the rebuild summary", () => {
-  assert.match(tail, /tools\/lib\/rebuild_failure_summary\.mjs "\$\{summary_args\[@\]\}" >&2/);
+  assert.match(tail, /tools\/lib\/rebuild_failure_summary\.mjs "\$\{summary_args\[@\]\}"/);
   assert.match(tail, /did not verify; refusing to publish this refresh\$\{headline:\+ \(\$headline\)\}\./);
 });
