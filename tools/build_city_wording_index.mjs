@@ -102,7 +102,8 @@ function writeShards(dir, packed, generatedAt) {
 export function buildPublication({ site, rfxText }) {
   const firmsLoaded = loadFirms(site);
   const taxonomy = readJson(join(site, "data/procurement_codes/nyc-commodity-categories.json"));
-  const productSpace = readJson(join(site, "data/vendor_product_space.json"));
+  const productSpacePath = join(site, "data/vendor_product_space.json");
+  const productSpace = existsSync(productSpacePath) ? readJson(productSpacePath) : {};
   const requests = parseRfxDump(rfxText);
   const firmDay = String(firmsLoaded.updatedAt || "").slice(0, 10);
   const built = buildCityWordingIndex({

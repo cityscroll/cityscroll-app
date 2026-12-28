@@ -9,7 +9,7 @@ import { describe, it } from "node:test";
 
 import { readFileSync } from "node:fs";
 
-import { handleEntityIntelligence } from "../src/entity_intelligence.mjs";
+import { attachVendorFootprint, handleEntityIntelligence } from "../src/entity_intelligence.mjs";
 import { lookupEntityIntelligence } from "../../entity_resolution/cross_domain/index.mjs";
 import { resetEntityIntelligenceReadModelCache } from "../src/lib/entity_intelligence_read_model.mjs";
 import { entityIntelligenceD1 } from "./helpers/entity_intelligence_d1.mjs";
@@ -21,6 +21,9 @@ resetEntityIntelligenceReadModelCache();
 
 const FROZEN_HPD_DOC = JSON.parse(
   readFileSync(new URL("../../test/fixtures/entity-intelligence/hpd_connection_view.json", import.meta.url), "utf8"),
+);
+const SYNTHETIC_PASSPORT_GRAPH = JSON.parse(
+  readFileSync(new URL("../../test/fixtures/passport_ei_graph/graph_sample.json", import.meta.url), "utf8"),
 );
 
 function req(path, headers = {}) {
@@ -264,5 +267,38 @@ describe("GET /entity-intelligence", () => {
     const listBody = await listDown.json();
     assert.equal(listBody.serve, "unavailable");
     assert.deepEqual(listBody.entities, []);
+  });
+
+  it("attachVendorFootprint degrades cleanly without a bundled PASSPort graph and accepts an injected graph", () => {
+    const view = {
+      domains: {
+        money: {
+          objects: [
+            { object_kind: "contract", confidence: "strong", subject_ref: "ctr:1" },
+            { object_kind: "contract", confidence: "tentative", subject_ref: "ctr:2" },
+          ],
+        },
+      },
+    };
+    const root = { kind: "vendor", ref: "vendor:stem:DEMO%20SYNTHETIC%20VENDOR", stem: "DEMO SYNTHETIC VENDOR" };
+    const source = {
+      vendor_footprint: {
+        schema_version: 1,
+        status: "measured",
+        qualifier_required: true,
+        sections: ["contracts"],
+        excluded_confidence: ["weak"],
+        census: null,
+        promotion: null,
+        provenance: null,
+      },
+    };
+    const withoutGraph = attachVendorFootprint(view, root, source, { rows: [] });
+    assert.equal(withoutGraph.vendor_footprint.section_counts.contracts.confirmed_count, 1);
+    assert.equal(withoutGraph.vendor_footprint.section_counts.contracts.mention_count, 2);
+
+    const withGraph = attachVendorFootprint(view, root, source, { rows: [] }, SYNTHETIC_PASSPORT_GRAPH);
+    assert.equal(withGraph.vendor_footprint.section_counts.contracts.confirmed_count, 7);
+    assert.equal(withGraph.vendor_footprint.section_counts.contracts.mention_count, 7);
   });
 });

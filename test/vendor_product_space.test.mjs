@@ -222,10 +222,10 @@ test("an audit entry with a drifted label or uncited reason is refused", () => {
   assert.throws(() => buildFixture({ audit: bad }), /precision audit invalid/);
 });
 
-test("the committed artifact is valid canonical JSON registered in source_contracts.json", () => {
-  const text = readFileSync(join(ROOT, ARTIFACT_PATH), "utf8");
-  const doc = JSON.parse(text);
-  assert.equal(text, `${canonicalJson(doc)}\n`, "compact, sorted, newline-terminated");
+test("a built product space is valid canonical JSON registered in source_contracts.json", () => {
+  const doc = buildFixture();
+  const text = `${canonicalJson(doc)}\n`;
+  assert.equal(text, `${canonicalJson(JSON.parse(text))}\n`, "compact, sorted, newline-terminated");
   assert.deepEqual(validateProductSpace(doc), []);
   assert.equal(doc.audit_summary.audit_version, PRECISION_AUDIT.audit_version);
   assert.ok(doc.audit_summary.trades_audited >= 25);
@@ -235,10 +235,16 @@ test("the committed artifact is valid canonical JSON registered in source_contra
     const contract = registry.contracts.find((c) => c.id === id);
     assert.ok(contract, `${id} is a registered source contract`);
     assert.ok(doc.sources.some((s) => s.source_contract_id === id));
-    const refs = contract.code_references.filter((r) => r.path === ARTIFACT_PATH);
-    assert.equal(refs.length, 1, `${id} names ${ARTIFACT_PATH}`);
-    assert.ok(text.includes(refs[0].contains));
+    assert.ok(
+      contract.code_references.some((r) => r.path === "tools/build_vendor_product_space.mjs"),
+      `${id} references the product-space builder`,
+    );
   }
+  const sbs = registry.contracts.find((c) => c.id === SBS_CONTRACT_ID);
+  assert.ok(
+    sbs.derived_artifacts.some((a) => a.path === ARTIFACT_PATH),
+    `sbs contract registers ${ARTIFACT_PATH} as a derived artifact`,
+  );
   assert.equal(doc.sources.find((s) => s.source_contract_id === SBS_CONTRACT_ID).dataset_id, "ci93-uc8s");
 
   // Population properties, not named upstream records: every denied pair is absent from the

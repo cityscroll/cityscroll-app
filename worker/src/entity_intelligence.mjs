@@ -15,7 +15,6 @@
  */
 
 import vendorFootprintCoverage from "./data/vendor_footprint_coverage.json" with { type: "json" };
-import passportGraph from "./data/passport_ei_graph.json" with { type: "json" };
 import {
   CROSS_DOMAIN_OBJECT_LINK_VERSION,
   lookupEntityIntelligence,
@@ -65,6 +64,7 @@ export function attachVendorFootprint(
   root,
   source = null,
   coverageIndex = vendorFootprintCoverage,
+  passportGraph = null,
 ) {
   if (root?.kind !== "vendor") return view;
   const footprint = source?.vendor_footprint;

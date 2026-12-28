@@ -202,19 +202,22 @@ test("a tracked file the rebuild writes owes the releases built from it, and eac
   const retained = new Set(RETAINED_PIN_DATASETS.map((row) => row.dataset_id));
   const held = new Set(HELD_RELEASE_DATASETS.map((row) => row.dataset_id));
   const derived = deriveRebuildPinnedInputs();
+  const retiredStaticGraph = "worker/src/data/passport_ei_graph.json";
   for (const row of REBUILT_INPUT_RELEASES) {
-    assert.ok(existsSync(join(ROOT, row.path)), `${row.path} is a file of this checkout`);
+    if (row.path === retiredStaticGraph) {
+      assert.equal(existsSync(join(ROOT, row.path)), false, `${row.path} is retired from static checkout`);
+    } else {
+      assert.ok(existsSync(join(ROOT, row.path)), `${row.path} is a file of this checkout`);
+    }
     for (const datasetId of row.releases) {
       assert.ok(retained.has(datasetId) || held.has(datasetId), `${datasetId} is published by the retained pin step or the held release step`);
     }
   }
-  // The hosted refresh withholds the passport graph because the agency entity
-  // publication is built from it. The commit check owes at least that.
-  const graph = "worker/src/data/passport_ei_graph.json";
-  const withheld = derived.find((row) => row.path === graph);
-  assert.ok(withheld, "the hosted refresh still withholds the passport graph");
-  const owed = releasesOwed([graph]);
-  for (const datasetId of withheld.feeds) assert.ok(owed.includes(datasetId), `${graph} owes ${datasetId}`);
+  // The static worker copy of the passport graph is retired; agency-entity-publication
+  // reads the pinned shard instead, while the commit-check table still recognizes
+  // the path if a refresh ever stages it.
+  assert.equal(derived.find((row) => row.path === retiredStaticGraph), undefined);
+  assert.ok(releasesOwed([retiredStaticGraph]).includes("agency-entity-publication"));
   // A domain snapshot owes the entity intelligence lookup beside the releases its own row names.
   // and the releases built from that lookup in turn.
   assert.deepEqual(releasesOwed(["site/data/meetings_domain_observations.json"]).sort(), [

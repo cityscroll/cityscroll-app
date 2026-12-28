@@ -239,10 +239,6 @@
         {
           "path": "tools/enrich_vendor_product_space.mjs",
           "contains": "open: \"site/data/money_open_solicitations.json\""
-        },
-        {
-          "path": "site/data/vendor_product_space.json",
-          "contains": "\"open_city_record\":{"
         }
       ],
       "delivery_tier": "live-only",
@@ -623,10 +619,6 @@
         {
           "path": "tools/build_vendor_product_space.mjs",
           "contains": "CHECKBOOK_CONTRACT_ID = \"checkbook-contracts\""
-        },
-        {
-          "path": "site/data/vendor_product_space.json",
-          "contains": "\"source_contract_id\":\"checkbook-contracts\""
         }
       ],
       "delivery_tier": "edge-materialized",
@@ -2788,10 +2780,6 @@
         {
           "path": "ontology/join_gate_policy.mjs",
           "contains": "evaluateRc1PlanPassportGate"
-        },
-        {
-          "path": "site/data/vendor_product_space.json",
-          "contains": "\"state\":\"not_joinable_by_l3\""
         }
       ],
       "delivery_tier": "inline-at-build",
@@ -2863,10 +2851,6 @@
         {
           "path": "ontology/join_gate_policy.mjs",
           "contains": "evaluateRc1PlanPassportGate"
-        },
-        {
-          "path": "site/data/vendor_product_space.json",
-          "contains": "\"state\":\"not_joinable_by_l3\""
         }
       ],
       "delivery_tier": "inline-at-build",
@@ -3771,10 +3755,6 @@
         {
           "path": "tools/enrich_vendor_product_space.mjs",
           "contains": "FISCAL_YEAR_EPIN_DIGITS = \"27\""
-        },
-        {
-          "path": "site/data/vendor_product_space.json",
-          "contains": "\"planned_passport\":{"
         }
       ],
       "delivery_tier": "edge-materialized",
@@ -4302,10 +4282,6 @@
         {
           "path": "tools/build_vendor_product_space.mjs",
           "contains": "SBS_CONTRACT_ID = \"sbs-certified-business-list\""
-        },
-        {
-          "path": "site/data/vendor_product_space.json",
-          "contains": "\"source_contract_id\":\"sbs-certified-business-list\""
         },
         {
           "path": "tools/enrich_vendor_product_space.mjs",
