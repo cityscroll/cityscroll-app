@@ -116,7 +116,7 @@ test("static Following renderer keeps focus, save, and honest unrecognized state
   assert.match(html, /name="notice" value="20260716009"/);
   assert.match(html, /name="from" value="\/notices\/20260716009\//);
   assert.match(html, /data-following-subscribe-form/);
-  assert.match(html, /Create alert/);
+  assert.match(html, /Start alert/);
   assert.doesNotMatch(html, /data-following-suggestions/);
 
   const partial = renderFollowingDocument(buildFollowingViewModel({

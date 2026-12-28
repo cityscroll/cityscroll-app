@@ -232,8 +232,8 @@ test("Following upgrades NYCHA agency alias to canonical entity_refs_all, compil
       returnLabel: "← Return to Partner Tool",
     },
   });
-  assert.match(html, /following-create--compact/);
-  assert.match(html, /data-following-edit-scope/);
+  assert.match(html, /following-create--sentence/);
+  assert.match(html, /data-following-sentence-form="true"/);
   assert.match(html, /← Return to Partner Tool/);
   assert.match(html, /5 matching records/);
 });

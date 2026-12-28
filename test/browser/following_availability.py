@@ -195,7 +195,7 @@ def run_journeys(base: str) -> None:
 
         # A3: save, reload, and edit keep the canonical availability expression.
         page.get_by_label("Email address").fill("resident@example.test")
-        page.get_by_role("button", name="Create alert").click()
+        page.get_by_role("button", name="Start alert").click()
         page.get_by_text("You're subscribed — we'll email you.").wait_for(state="visible", timeout=30_000)
         page.reload(wait_until="domcontentloaded", timeout=30_000)
         page.locator("[data-following-availability]").wait_for(state="visible", timeout=30_000)
