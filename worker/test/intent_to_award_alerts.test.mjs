@@ -365,7 +365,7 @@ test("saved search with no intent match renders unchanged output byte for byte",
     <ul style="list-style:none;padding:0"><li data-digest-item="1" style="margin:0 0 18px"><b><mark style="background:#ffe58a;padding:0 1px">Investigative</mark> Audit Support</b><div style="color:#555;font-size:14px;margin:3px 0">Campaign Finance Board</div><div style="color:#8a3d12;font-size:14px;margin:3px 0">Due Fri, Jan 15, 2027 · 24 days left</div><div style="margin:8px 0 0"><a href="https://api.cityscroll.org/r/rfp/20261220001" style="display:inline-block;background:#1a44e0;color:#ffffff;font:bold 15px system-ui,sans-serif;text-decoration:none;padding:11px 18px;border-radius:8px">Read the notice</a> &nbsp; <a href="https://a856-cityrecord.nyc.gov/RequestDetail/20261220001" style="font-size:14px">City Record</a></div></li></ul>
     
     
-    <p style="color:#5b6470;font-size:13.5px;margin-top:20px">You subscribed to this on cityscroll.org. <a href="https://api.cityscroll.org/unsubscribe?token=fixed" style="color:#5b6470;font-size:13.5px">Unsubscribe</a> (one-click — takes effect immediately) · <a href="https://api.cityscroll.org/following" style="color:#5b6470;font-size:13.5px">Manage watches</a>. Changes apply to the next digest (about 9am Eastern).</p>
+    <p style="color:#5b6470;font-size:13.5px;margin-top:20px">You subscribed to this on cityscroll.org. <a href="https://api.cityscroll.org/unsubscribe?token=fixed" style="color:#5b6470;font-size:13.5px">Unsubscribe</a> (one-click — takes effect immediately) · <a href="https://api.cityscroll.org/following" style="color:#5b6470;font-size:13.5px">Manage alerts</a>. Changes apply to the next digest (about 9am Eastern).</p>
   </div>`;
   assert.equal(directHtml, expectedBaseline);
 });
@@ -444,7 +444,7 @@ test("multi-watch rollup renders matching intent notices in their own section an
       <ul style="list-style:none;padding:0;margin:0"><li data-digest-item="1" style="margin:0 0 18px"><b>Investigative Audit Support</b><div style="color:#555;font-size:14px;margin:3px 0">Campaign Finance Board</div><div style="color:#8a3d12;font-size:14px;margin:3px 0">Due Fri, Jan 15, 2027 · 24 days left</div><div style="margin:8px 0 0"><a href="https://api.cityscroll.org/r/rfp/20261220001" style="display:inline-block;background:#1a44e0;color:#ffffff;font:bold 15px system-ui,sans-serif;text-decoration:none;padding:11px 18px;border-radius:8px">Read the notice</a> &nbsp; <a href="https://a856-cityrecord.nyc.gov/RequestDetail/20261220001" style="font-size:14px">City Record</a></div></li></ul>
     </section>
     <p style="color:#5b6470;font-size:13.5px;margin-top:20px">
-      <a href="https://api.cityscroll.org/following" style="color:#5b6470;font-size:13.5px">Manage watches</a> · <a href="https://api.cityscroll.org/unsubscribe?all=1" style="color:#5b6470;font-size:13.5px">Unsubscribe from all watches</a> (one-click — takes effect immediately).
+      <a href="https://api.cityscroll.org/following" style="color:#5b6470;font-size:13.5px">Manage alerts</a> · <a href="https://api.cityscroll.org/unsubscribe?all=1" style="color:#5b6470;font-size:13.5px">Unsubscribe from all alerts</a> (one-click — takes effect immediately).
       Changes apply to the next digest (about 9am Eastern).
     </p>
   </div>`;

@@ -451,7 +451,7 @@ test("district owed rows from a replaced watch drain in their recorded historica
     assert.equal(result.owed_drain_check.attached_count, 78);
     assert.equal(result.sent, true);
     assert.equal(sent.length, 1);
-    assert.match(sent[0].subject, /2 watches/);
+    assert.match(sent[0].subject, /2 alerts/);
     assert.match(sent[0].html, /Held district land action/);
     assert.match(sent[0].html, /Previously followed: City Council District 3/);
     assert.equal(

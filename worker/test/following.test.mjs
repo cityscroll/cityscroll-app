@@ -97,7 +97,7 @@ test("the edge Following renderer keeps an unrecognized lens from becoming a Con
 
   assert.equal(response.status, 200);
   assert.match(html, /data-following-handoff-status="unrecognized_scope"/);
-  assert.match(html, /This watch link is not recognized/);
+  assert.match(html, /This alert link is not recognized/);
   assert.doesNotMatch(html, /data-following-subscribe-form/);
   assert.doesNotMatch(html, /name="lens"[^>]+value="money"/);
 });

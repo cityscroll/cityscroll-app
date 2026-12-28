@@ -238,7 +238,7 @@ test("digestSendTestForEmail: live sends one rollup without advancing state by d
     assert.equal(await ALERT_STATE.get("stats:alltime:digest"), null, "probe send must not bump all-time digest stats");
     assert.equal(await ALERT_STATE.get(`stats:digest:${today}`), null, "probe send must not bump rolling digest stats");
     assert.equal(await ALERT_STATE.get(`hist:digest:${today}`), null, "probe send must not bump digest history");
-    assert.match(sentEmails[0].html, /Manage watches/i);
+    assert.match(sentEmails[0].html, /Manage alerts/i);
   });
 });
 
@@ -283,7 +283,7 @@ test("queue daylog append is fail-soft and reports success or failure", async ()
   assert.deepEqual(failed, { ok: false, reason: "write-failed" });
 });
 
-test("multi-watch with only one matching section: subject names N watches, body lists all sections", async () => {
+test("multi-watch with only one matching section: subject names N alerts, body lists all sections", async () => {
   const today = FIXTURE_TODAY;
   const subsStore = {
     "sub:one-hit": JSON.stringify({
@@ -323,7 +323,7 @@ test("multi-watch with only one matching section: subject names N watches, body 
     assert.equal(summary.sentThisRun, 1);
     const mail = sentEmails[0];
     // Multi-watch subject even when only one section had content.
-    assert.match(mail.subject, /\d+ new bids? — 3 watches/);
+    assert.match(mail.subject, /\d+ new bids? — 3 alerts/);
     assert.doesNotMatch(mail.subject, /^CityScroll: \d+ new — contract money/);
     assert.match(mail.html, /data-rollup-summary="1"/);
     assert.match(mail.html, /of 3 alerts with updates/i);
