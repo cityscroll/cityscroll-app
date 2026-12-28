@@ -11,6 +11,9 @@ import {
   groupDistrictDigestRows,
 } from "../site/district_weekly_digest.mjs";
 import { buildDistrictWeeklyDigests } from "../tools/lib/district_weekly_digest.mjs";
+import { buildNearYouViewModel, renderNearYouDocument } from "../site/near_you_view.mjs";
+import { scopeFromLensState } from "../site/scope_v0.mjs";
+import { scopeWithPlace } from "../site/near_you_scope_runtime.mjs";
 
 const ROOT = join(fileURLToPath(new URL("..", import.meta.url)));
 const artifact = JSON.parse(readFileSync(join(ROOT, "site/data/district_weekly_digests.json"), "utf8"));
@@ -153,11 +156,22 @@ test("materialized payload stays under its declared transfer ceiling", () => {
 test("unified alerts retain district watches while Near you watches its shared scope", () => {
   const index = readFileSync(join(ROOT, "site/index.html"), "utf8");
   const nearView = readFileSync(join(ROOT, "site/near_you_view.mjs"), "utf8");
-  const nearPage = readFileSync(join(ROOT, "site/near-you/index.html"), "utf8");
   const boot = readFileSync(join(ROOT, "site/app/boot.mjs"), "utf8");
+  const activity = JSON.parse(readFileSync(join(ROOT, "site/data/district_activity.json"), "utf8"));
+  const placed = scopeWithPlace(scopeFromLensState("meetings", {}), { borough: "Brooklyn" });
+  const placedPage = renderNearYouDocument(buildNearYouViewModel(placed, activity, boundaries, {
+    canonicalBase: "https://cityscroll.org/near-you",
+  }));
+  const beforeAddress = renderNearYouDocument(buildNearYouViewModel(
+    scopeFromLensState(null, {}),
+    activity,
+    boundaries,
+  ));
   assert.match(index, /data-w="district"[^>]*>Follow City Council District</);
   assert.match(index, /id="adistrict"/);
   assert.match(boot, /targetLens==="district"/);
   assert.match(nearView, /watchFromScope/);
-  assert.match(nearPage, />Email me these</);
+  assert.match(placedPage, />Email me these</);
+  assert.equal(beforeAddress.includes(">Email me these<"), false);
+  assert.match(beforeAddress, /Address, neighborhood, or board/);
 });
