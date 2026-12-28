@@ -8,8 +8,10 @@ import {
   validateCommunityBoardAdoptedBudget,
 } from "../site/community_board_adopted_budget.mjs";
 
+import { buildCommunityBoardFinancialIdentityReceipt } from "./helpers/community_board_financial_identity_receipt.mjs";
+
 const registry = JSON.parse(readFileSync("site/data/community_board_financial_identity_crosswalk.json", "utf8"));
-const identityReceipt = JSON.parse(readFileSync("warehouse/receipts/proof/community_board_financial_identity_latest.json", "utf8"));
+const identityReceipt = buildCommunityBoardFinancialIdentityReceipt(registry);
 
 const row = (overrides = {}) => ({
   fiscal_year: "2027",

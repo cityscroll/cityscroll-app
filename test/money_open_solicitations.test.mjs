@@ -52,9 +52,9 @@ function jsonResponse(body, status = 200) {
   return { ok: status >= 200 && status < 300, status, json: async () => body };
 }
 
-test("real capture: all 194 open solicitations are published and the count matches the publisher", () => {
-  assert.equal(COUNT, 194);
-  assert.equal(RAW.length, 194);
+test("real capture: all 105 open solicitations in the fixture slice are published and the count matches the publisher", () => {
+  assert.equal(COUNT, 105);
+  assert.equal(RAW.length, 105);
   const snap = buildMoneyOpenSolicitationsSnapshot({ rows: RAW, sourceCount: COUNT }, { now: NOW });
   assert.equal(snap.schema, MONEY_OPEN_SOLICITATIONS_SCHEMA);
   assert.equal(snap.schema_version, 1);
@@ -62,23 +62,23 @@ test("real capture: all 194 open solicitations are published and the count match
   assert.deepEqual(snap.population, {
     state: "complete",
     reasons: [],
-    source_count: 194,
-    published_count: 194,
+    source_count: 105,
+    published_count: 105,
     rejected_rows: 0,
-    distinct_pins: 135,
+    distinct_pins: 93,
     rows_without_pin: 6,
   });
-  assert.equal(snap.count, 194);
+  assert.equal(snap.count, 105);
   assert.deepEqual(snap.bounds, { max_rows: MONEY_OPEN_SOLICITATIONS_MAX_ROWS, max_bytes: MONEY_OPEN_SOLICITATIONS_MAX_BYTES });
   const categories = {};
   for (const row of snap.notices) categories[row.category_description] = (categories[row.category_description] || 0) + 1;
   assert.deepEqual(categories, {
-    "Construction/Construction Services": 82,
+    "Construction/Construction Services": 36,
     "Construction Related Services": 19,
     Goods: 7,
-    "Goods and Services": 24,
-    "Human Services/Client Services": 39,
-    "Services (other than human services)": 23,
+    "Goods and Services": 11,
+    "Human Services/Client Services": 10,
+    "Services (other than human services)": 22,
   });
 });
 
@@ -102,7 +102,7 @@ test("population members: canary and another row past the strip are present; the
   assert.deepEqual(byId.get(UNAFFECTED), strip.notices[0]);
   const humanInStrip = strip.notices.filter((row) => row.category_description.startsWith("Human")).length;
   const humanInPopulation = snap.notices.filter((row) => row.category_description.startsWith("Human")).length;
-  assert.deepEqual([humanInStrip, humanInPopulation], [1, 39]);
+  assert.deepEqual([humanInStrip, humanInPopulation], [1, 10]);
 });
 
 test("rows keep list-card fields only; contact and description fields are not republished", () => {
@@ -125,11 +125,11 @@ test("the query is the strip's predicate and fields, ordered with a tiebreak, on
 });
 
 test("failure: publisher count differs from the rows pulled -> incomplete count_mismatch", () => {
-  const snap = buildMoneyOpenSolicitationsSnapshot({ rows: RAW.slice(0, 190), sourceCount: COUNT }, { now: NOW });
+  const snap = buildMoneyOpenSolicitationsSnapshot({ rows: RAW.slice(0, 101), sourceCount: COUNT }, { now: NOW });
   assert.equal(snap.population.state, "incomplete");
   assert.deepEqual(snap.population.reasons, ["count_mismatch"]);
-  assert.equal(snap.population.source_count, 194);
-  assert.equal(snap.population.published_count, 190);
+  assert.equal(snap.population.source_count, 105);
+  assert.equal(snap.population.published_count, 101);
 });
 
 test("failure: a row missing request_id, or a duplicate, is rejected and the pull is incomplete", () => {
@@ -138,13 +138,13 @@ test("failure: a row missing request_id, or a duplicate, is rejected and the pul
   assert.equal(snap.population.state, "incomplete");
   assert.deepEqual(snap.population.reasons, ["invalid_rows"]);
   assert.equal(snap.population.rejected_rows, 1);
-  assert.equal(snap.count, 193);
+  assert.equal(snap.count, 104);
   assert.ok(!snap.notices.some((row) => row.request_id === undefined));
 
-  const duplicated = [...RAW.slice(0, 193), RAW[0]];
+  const duplicated = [...RAW.slice(0, 104), RAW[0]];
   const dup = buildMoneyOpenSolicitationsSnapshot({ rows: duplicated, sourceCount: COUNT }, { now: NOW });
   assert.deepEqual(dup.population.reasons, ["invalid_rows"]);
-  assert.equal(dup.count, 193);
+  assert.equal(dup.count, 104);
 });
 
 test("failure: a population over the row bound is published capped and marked row_cap, never as complete", () => {
@@ -152,7 +152,7 @@ test("failure: a population over the row bound is published capped and marked ro
   assert.equal(snap.population.state, "incomplete");
   assert.deepEqual(snap.population.reasons, ["row_cap"]);
   assert.equal(snap.count, 100);
-  assert.equal(snap.population.source_count, 194);
+  assert.equal(snap.population.source_count, 105);
   assert.deepEqual(ids(snap), RAW.slice(0, 100).map((row) => row.request_id), "the soonest-due rows are kept");
 });
 
@@ -182,11 +182,11 @@ test("acquisition: count then one bounded page, through the retrying fetch", asy
   const urls = [];
   const fetchImpl = async (url) => {
     urls.push(String(url));
-    return String(url).includes("count") ? jsonResponse([{ n: "194" }]) : jsonResponse(RAW);
+    return String(url).includes("count") ? jsonResponse([{ n: "105" }]) : jsonResponse(RAW);
   };
   const result = await fetchMoneyOpenSolicitations(fetchImpl, NOW, { log: () => {} });
-  assert.equal(result.sourceCount, 194);
-  assert.equal(result.rows.length, 194);
+  assert.equal(result.sourceCount, 105);
+  assert.equal(result.rows.length, 105);
   assert.equal(urls.length, 2);
   const page = new URL(urls[1]);
   assert.equal(page.searchParams.get("$limit"), "501");
@@ -225,7 +225,7 @@ test("builder: the population is its own run; a failed pull throws and the 40-ro
 test("the daily money run also rebuilds the full open list", async () => {
   const built = await buildAll({ fixture: true, now: NOW, moneyOnly: true });
   assert.ok(built.money_default_open.count > 0);
-  assert.equal(built.money_open_solicitations.count, 194);
+  assert.equal(built.money_open_solicitations.count, 105);
   assert.equal(built.money_open_solicitations.generated_at, NOW.toISOString());
 });
 
@@ -248,10 +248,10 @@ test("builder fixture mode builds the committed shape from the retained capture"
   const built = await buildAll({ fixture: true, now: NOW, moneyOpenSolicitationsOnly: true });
   assert.deepEqual(Object.keys(built), ["money_open_solicitations"]);
   assert.equal(built.money_open_solicitations.population.state, "complete");
-  assert.equal(built.money_open_solicitations.count, 194);
+  assert.equal(built.money_open_solicitations.count, 105);
   assert.equal(built.money_open_solicitations.commodity_category_coverage.state, "measured");
   assert.equal(built.money_open_solicitations.commodity_category_coverage.available, 1);
-  assert.equal(built.money_open_solicitations.commodity_category_coverage.missing, 193);
+  assert.equal(built.money_open_solicitations.commodity_category_coverage.missing, 104);
 });
 
 test("commodity category: the joined cohort is marked and everyone else names the gap", () => {
@@ -262,12 +262,12 @@ test("commodity category: the joined cohort is marked and everyone else names th
   );
   assert.equal(snap.population.state, "complete");
   assert.equal(snap.commodity_category_coverage.state, "measured");
-  assert.equal(snap.commodity_category_coverage.open_notices, 194);
+  assert.equal(snap.commodity_category_coverage.open_notices, 105);
   assert.equal(snap.commodity_category_coverage.available, 1);
-  assert.equal(snap.commodity_category_coverage.missing, 193);
+  assert.equal(snap.commodity_category_coverage.missing, 104);
   assert.equal(snap.commodity_category_coverage.by_reason.no_pin, 6);
   assert.equal(snap.commodity_category_coverage.by_reason.joined_l3, 1);
-  assert.equal(snap.commodity_category_coverage.by_reason.pin_not_joined, 187);
+  assert.equal(snap.commodity_category_coverage.by_reason.pin_not_joined, 98);
   assert.match(snap.commodity_category_coverage.join_rule, /category not published/);
 
   const joined = snap.notices.find((row) => row.pin === "34202301_Queens Dial");
@@ -382,7 +382,7 @@ test("commodity category: an unavailable RFx read still publishes the notices an
     { rows: RAW, sourceCount: COUNT, commodity: { unavailable: "rfx-http-503", observedAt: NOW.toISOString() } },
     { now: NOW },
   );
-  assert.equal(snap.count, 194);
+  assert.equal(snap.count, 105);
   assert.equal(snap.commodity_category_coverage.state, "unavailable");
   assert.equal(snap.commodity_category_coverage.unavailable_reason, "rfx-http-503");
   assert.equal(snap.commodity_category_coverage.available, 0);
@@ -409,7 +409,7 @@ test("commodity category: 500 rows that all carry a matched category stay inside
     perRow * MONEY_OPEN_SOLICITATIONS_MAX_ROWS < MONEY_OPEN_SOLICITATIONS_MAX_BYTES,
     `${Math.round(perRow)} bytes per row would not fit 500 rows`,
   );
-  assert.equal(snap.commodity_category_coverage.by_reason.joined_l3, 188);
+  assert.equal(snap.commodity_category_coverage.by_reason.joined_l3, 99);
   assert.equal(snap.commodity_category_coverage.by_reason.no_pin, 6);
 });
 

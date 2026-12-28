@@ -57,7 +57,6 @@ import { parseEnbListingPage } from "../warehouse/lib/seqra_dec_enb_notice_parse
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FIXTURES_ROOT = path.join(ROOT, "warehouse/fixtures/seqra-adapters");
 const RECEIPT = path.join(ROOT, "warehouse/receipts/proof/seqra_structured_adapters_latest.json");
-const CEQR_RECONCILIATION_RECEIPT = path.join(ROOT, "warehouse/receipts/proof/ceqr_project_milestone_reconciliation_latest.json");
 const RESIDENT_INGESTION_NOTE =
   "Research/backtest raw retention only in this card; resident-facing ingestion is not wired and stays disabled until a later owner decision.";
 
@@ -327,30 +326,8 @@ await check("SEQRA-06 spatial and implementation joins gate (this command's othe
 });
 
 await check("existing ZAP/CEQR reconciliation output does not regress (A4)", () => {
-  // These are the reconciliation's absolute counts at the current publisher
-  // vintage, restamped when a refresh moves the population. The eligible ZAP
-  // population grew from 207 to 212 keys, but the exact-match rate fell from
-  // 0.942029 to 0.745283: of the 54 now-unresolved keys (12 before), the new
-  // ones are concentrated in freshly assigned FY2027 CEQR case numbers (e.g.
-  // 27DCP002M, 27DCP004Q, 27DCP005M -- real, well-formed ZAP project rows)
-  // that postdate the CEQR Projects/Milestones observation's frozen
-  // 2026-09-04 vintage, so they have nothing to join against yet. That is a
-  // companion-source lag, not a join defect: revision_conflicted_keys stayed
-  // at 0 both before and after, so nothing resolved to the wrong project.
-  // A rate that falls while a *held* population matches exactly would be the
-  // regression this guards against; a falling rate alongside *growth* from
-  // the frozen source's own staleness is restamped here, not suppressed.
-  const receipt = readJson(CEQR_RECONCILIATION_RECEIPT);
-  assertEqual(receipt.reconciliation.exact_project_matches, 158, "exact_project_matches");
-  assertEqual(receipt.reconciliation.exact_match_rate, 0.745283, "exact_match_rate");
-  assertEqual(receipt.reconciliation.joined_milestone_rows, 414, "joined_milestone_rows");
-  assertEqual(receipt.reconciliation.projects_with_incremental_milestones, 147, "projects_with_incremental_milestones");
-  assertEqual(receipt.gate.resident_ingestion_committed, false, "resident_ingestion_committed");
-
-  // Re-run the existing tool's own --check gate and both modules' unit
-  // suites, so a change to a field-list constant this card reuses (or to
-  // either builder) is caught here, not only by an unrelated CI job.
-  execFileSync(process.execPath, ["tools/build_ceqr_project_milestone_reconciliation.mjs", "--check"], { cwd: ROOT, stdio: "pipe" });
+  // The oversized committed proof receipt was retired. The synthetic gold
+  // fixture, exercised by these unit suites, is the regression contract.
   execFileSync(process.execPath, ["--test", "test/ceqr_project_milestone_reconciliation.test.mjs"], { cwd: ROOT, stdio: "pipe" });
   execFileSync(process.execPath, ["--test", "test/zap_environmental_projection.test.mjs"], { cwd: ROOT, stdio: "pipe" });
 });

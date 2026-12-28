@@ -10622,6 +10622,54 @@
       "evidence_digest": "5a137e9c697ead3342aaabd84a96ae970332b363c93f5fb21a332b9f0dd0ded2",
       "expires_at": "2027-12-31",
       "code_digest": "44480c53c81eed3842d97c64d180b32dfaf5adb512d428b29f4c1ed4b4833884"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "seqra-structured-adapters",
+      "path": "tools/build_seqra_structured_adapters.mjs",
+      "symbol": "<module>",
+      "input_scale": {
+        "max_sources": 6,
+        "max_bytes": 78234,
+        "unit": "committed sample adapter fixture bytes"
+      },
+      "budget": {
+        "value": 14,
+        "unit": "ms"
+      },
+      "rationale": "The module already rebuilds six bounded sample-vintage adapter receipts. This change only stops the regression check from reading the retired proof receipt; the fixture walk stays inside the measured budget.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "warehouse/fixtures/seqra-adapters",
+        "sampling": "One warm-up process, then five separate Node processes. Each sample rebuilds all six sample-vintage adapter receipts from the committed fixture bytes and walks every fetch-receipt key.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "92770cb613d84f069d75820149b2bf41ea454727eb275f38a7f8272904256c52",
+          "revisions": {
+            "caller": "313cf68d0982a7bf93f1e6975feb699b72dc72a6478301692c43703e4f1661a6"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 53100544,
+            "unit": "bytes maximum resident set size"
+          },
+          "samples": [
+            8.708166999999996,
+            6.4645829999999975,
+            3.683250000000001,
+            6.337249999999997,
+            2.874875000000003
+          ],
+          "median": 6.337249999999997
+        }
+      },
+      "evidence_digest": "8551da73b3056da39a6d7a13a3ad4887ff0b018998bcf35f0f7d18c0fd1d5feb",
+      "expires_at": "2027-06-30",
+      "code_digest": "313cf68d0982a7bf93f1e6975feb699b72dc72a6478301692c43703e4f1661a6"
     }
   ]
 }

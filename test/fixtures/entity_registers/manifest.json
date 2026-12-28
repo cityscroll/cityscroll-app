@@ -51,8 +51,8 @@
   },
   {
    "path": "dos_match_sample.json",
-   "bytes": 136308,
-   "sha256": "9c14e200cf3399488b3174e48cc2cf290747b0f7d1f8f217cc23855d74d2f311"
+   "bytes": 34737,
+   "sha256": "1ec4289710ff9ccc2d076b71e84ae5a41cd44eedf37065e783692276c17a4ad2"
   },
   {
    "path": "dos_query_timings.json",

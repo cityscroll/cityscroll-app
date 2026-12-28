@@ -16,10 +16,6 @@
     {
       "id": "seqra-source-inventory-profiler",
       "path": "warehouse/lib/seqra_source_inventory.mjs"
-    },
-    {
-      "id": "seqra-source-inventory-receipt",
-      "path": "warehouse/receipts/proof/seqra_source_inventory_latest.json"
     }
   ]
 }

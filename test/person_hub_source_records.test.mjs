@@ -77,7 +77,8 @@ describe("person-hub source_records retention", () => {
     });
 
     assert.ok(result.counts.council_retained >= 20);
-    assert.ok(result.counts.lobby_retained >= 20);
+    // The lobby fixture is a two-row slice; both rows must still retain.
+    assert.ok(result.counts.lobby_retained >= 2);
     assert.ok(result.counts.cfb_retained >= 20);
     assert.equal(
       result.source_records.length,

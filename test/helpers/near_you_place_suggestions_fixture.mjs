@@ -40,7 +40,8 @@ export const FINANCIAL_DISTRICT = "geography:nta2020:MN0101";
 /** Published limits kept beside the positive population. */
 export const PLACE_SUGGESTION_CONTROL_KEYS = Object.freeze([SHEEPSHEAD_BAY, MOTT_HAVEN]);
 export const PLACE_SUGGESTION_LENSES = Object.freeze(["meetings", "land"]);
-const RECORD_FIELDS = Object.freeze(["id", "title", "agency", "type", "date", "status", "basis", "basis_method", "route"]);
+const RECORD_FIELDS = Object.freeze(["id", "title", "agency", "type", "date", "basis"]);
+const GEO_FIELDS = Object.freeze(["key", "relation", "location_role"]);
 const LAYER_FIELDS = Object.freeze(["key", "type", "id", "label", "subtype"]);
 
 function pick(source, keys) {
@@ -59,7 +60,11 @@ function reduceRecord(record, keys) {
   const out = pick(record, RECORD_FIELDS);
   const geographies = record?.place?.geographies;
   if (Array.isArray(geographies)) {
-    out.place = { geographies: geographies.filter((row) => keys.includes(row?.key)) };
+    out.place = {
+      geographies: geographies
+        .filter((row) => keys.includes(row?.key))
+        .map((row) => pick(row, GEO_FIELDS)),
+    };
   }
   return out;
 }

@@ -36,11 +36,16 @@ import {
 
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 
-const RECEIPT = read("warehouse/receipts/proof/council_land_bridge_latest.json");
 const LOOKUP = read("site/data/council_land_matter_links.json");
 const MATTER_LOOKUP = read("site/data/legislative_matter_lookup.json");
 const SNAPSHOT = read("site/data/meeting_outcomes_snapshot.json");
 const ZAP = read("site/data/zap_projects_warehouse_lookup.json");
+const RECEIPT = measureCouncilLandBridge({
+  rows: flattenCouncilMatterRows(SNAPSHOT),
+  zapRows: ZAP.rows,
+  generatedAt: LOOKUP.generated_at,
+  sourceVintage: LOOKUP.source_vintage,
+});
 
 const receiptEdges = RECEIPT.materialized_edges;
 const receiptMatterIds = new Set(receiptEdges.map((edge) => edge.council_depth.matter.matter_id));

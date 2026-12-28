@@ -12,10 +12,6 @@
     {
       "id": "land-filing-evidence-census-builder",
       "path": "tools/build_land_filing_evidence_census.mjs"
-    },
-    {
-      "id": "land-filing-evidence-census-receipt",
-      "path": "warehouse/receipts/proof/land_filing_evidence_census_latest.json"
     }
   ]
 }

@@ -11,8 +11,10 @@ import {
   validateCommunityBoardFinancialIdentity,
 } from "../site/community_board_financial_identity.mjs";
 
+import { buildCommunityBoardFinancialIdentityReceipt } from "./helpers/community_board_financial_identity_receipt.mjs";
+
 const registry = JSON.parse(readFileSync("site/data/community_board_financial_identity_crosswalk.json", "utf8"));
-const receipt = JSON.parse(readFileSync("warehouse/receipts/proof/community_board_financial_identity_latest.json", "utf8"));
+const receipt = buildCommunityBoardFinancialIdentityReceipt(registry);
 
 test("CB-MONEY-00 reviewed artifact covers the 59 existing Community Board identities", () => {
   const validation = validateCommunityBoardFinancialIdentity(registry, receipt);

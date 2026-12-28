@@ -1,8 +1,6 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
-import { fileURLToPath } from "node:url";
 import {
   CEQR_MILESTONES_DATASET_ID,
   CEQR_NORMALIZATION_VERSION,
@@ -12,7 +10,6 @@ import {
 } from "../warehouse/lib/ceqr_project_milestone_reconciliation.mjs";
 
 const fixture = JSON.parse(readFileSync(new URL("./fixtures/ceqr_project_milestone_reconciliation/gold.v1.json", import.meta.url)));
-const committedReceipt = JSON.parse(readFileSync(new URL("../warehouse/receipts/proof/ceqr_project_milestone_reconciliation_latest.json", import.meta.url)));
 const sources = {
   projects: { dataset_id: CEQR_PROJECTS_DATASET_ID, rows_updated_at: "2026-08-28T14:05:04.000Z" },
   milestones: { dataset_id: CEQR_MILESTONES_DATASET_ID, rows_updated_at: "2026-08-28T14:05:23.000Z" },
@@ -74,54 +71,17 @@ describe("CEQR exact-key reconciliation", () => {
   });
 });
 
-describe("committed bounded CEQR observation", () => {
-  it("pins dataset schema, ids, vintages, exact counts, and the GO rationale", () => {
-    assert.equal(committedReceipt.sources.projects.dataset_id, "gezn-7mgk");
-    assert.equal(committedReceipt.sources.milestones.dataset_id, "8fj8-3sgg");
-    assert.equal(committedReceipt.sources.projects.rows_updated_at, "2026-08-28T14:05:04.000Z");
-    assert.equal(committedReceipt.sources.milestones.rows_updated_at, "2026-08-28T14:05:23.000Z");
-    assert.deepEqual(committedReceipt.source_schema.projects, ["ceqr", "project_name", "project_description", "borough", "lead_agency", "url"]);
-    assert.deepEqual(committedReceipt.source_schema.milestones, ["ceqr", "project_name", "milestone_name", "milestone_date"]);
-    assert.equal(committedReceipt.source_inventory.projects.retained_rows, 15380);
-    assert.equal(committedReceipt.source_inventory.projects.duplicate_keys, 14);
-    assert.equal(committedReceipt.source_inventory.projects.revision_keys, 14);
-    assert.equal(committedReceipt.source_inventory.milestones.retained_rows, 34820);
-    assert.equal(committedReceipt.reconciliation.exact_project_matches, 158);
-    assert.equal(committedReceipt.reconciliation.joined_milestone_rows, 414);
-    assert.equal(committedReceipt.reconciliation.projects_with_incremental_milestones, 147);
-    assert.equal(committedReceipt.gate.result, "GO");
-    assert.match(committedReceipt.gate.rationale, /158 exact project joins.*147 add milestone history/);
-    assert.equal(committedReceipt.gate.resident_ingestion_committed, false);
-  });
-
-  it("retains the exact 26DCP139X join and keeps the unjoined specimen's retained key inspectable", () => {
-    const joined = committedReceipt.joined_projects.find((row) => row.ceqr_key === "26DCP139X");
-    assert.equal(joined.zap_project_id, "2026X0354");
-    assert.equal(joined.project.source_record_id, "row-rxs4~ejga-sk5r");
-    assert.equal(joined.milestones.rows[0].source_record_id, "row-2qpe~vxi6~btfn");
-    assert.equal(joined.milestones.rows[0].milestone_name, "Type II Memo");
-    // project_2026K0123 was EAS-only with no ULURP numbers when this specimen
-    // was first pinned; by this refreshed ZAP vintage it has since been
-    // certified into ULURP (actions carry ZM/ZR, ulurp_numbers is populated),
-    // and it still carries a retained CEQR key the frozen CEQR Projects
-    // extract does not resolve.
-    const eas = committedReceipt.zap_eligibility.specimens.project_2026K0123;
-    assert.equal(eas.ulurp_numbers, "260409ZMK; N260410ZRK");
-    assert.equal(eas.actions, "ZM; ZR");
-    assert.equal(eas.retained_ceqr_key, "27DCP017K");
-    assert.equal(eas.exact_ceqr_project_join, false);
-    assert.equal(eas.inferred_from_eas, false);
-  });
-
-  it("validates the retained receipt in both default and --check modes when the observation fixture is absent", () => {
-    const repoRoot = fileURLToPath(new URL("..", import.meta.url));
-    const receiptPath = fileURLToPath(new URL("../warehouse/receipts/proof/ceqr_project_milestone_reconciliation_latest.json", import.meta.url));
-    const before = readFileSync(receiptPath, "utf8");
-    const defaultOut = execFileSync(process.execPath, ["tools/build_ceqr_project_milestone_reconciliation.mjs"], { cwd: repoRoot, encoding: "utf8" });
-    const checkOut = execFileSync(process.execPath, ["tools/build_ceqr_project_milestone_reconciliation.mjs", "--check"], { cwd: repoRoot, encoding: "utf8" });
-    const after = readFileSync(receiptPath, "utf8");
-    assert.match(defaultOut, /CEQR reconciliation receipt OK \(GO\)/);
-    assert.match(checkOut, /CEQR reconciliation receipt OK \(GO\)/);
-    assert.equal(after, before);
+describe("synthetic bounded CEQR receipt contract", () => {
+  it("pins dataset ids, vintages, exact join metadata, and the GO rationale", () => {
+    const receipt = build();
+    assert.equal(receipt.sources.projects.dataset_id, "gezn-7mgk");
+    assert.equal(receipt.sources.milestones.dataset_id, "8fj8-3sgg");
+    assert.equal(receipt.sources.projects.rows_updated_at, "2026-08-28T14:05:04.000Z");
+    assert.equal(receipt.sources.milestones.rows_updated_at, "2026-08-28T14:05:23.000Z");
+    assert.equal(receipt.reconciliation.exact_project_matches, 1);
+    assert.equal(receipt.reconciliation.projects_with_incremental_milestones, 1);
+    assert.equal(receipt.gate.result, "GO");
+    assert.equal(receipt.gate.resident_ingestion_committed, false);
+    assert.equal(receipt.gate.current_zap_behavior_changed, false);
   });
 });

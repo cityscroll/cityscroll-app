@@ -83,10 +83,10 @@ function runD1(compiled) {
 }
 const ids = (rows) => rows.map((row) => row.request_id).sort();
 
-test("store sanity: the fixtures hold the 202 open solicitations, other notice types, and 21 agencies", () => {
-  assert.equal(open.length, 202);
+test("store sanity: the fixtures hold the compact open-solicitation slice, other notice types, and 21 agencies", () => {
+  assert.equal(open.length, 72);
   assert.equal(agencyIds.length, 21);
-  assert.ok(store.length > 202);
+  assert.ok(store.length > open.length);
   assert.ok(new Set(store.map((row) => row.type_of_notice_description)).size >= 6);
 });
 

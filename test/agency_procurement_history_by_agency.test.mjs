@@ -77,7 +77,7 @@ test('a well-covered agency publishes all three blocks with source and as-of', (
   assert.equal(a.response_window.usable_due_date_share, 1);
   assert.equal(a.response_window.small_sample, false);
   assert.equal(a.registered_contracts.state, 'available');
-  assert.equal(a.registered_contracts.count, 226);
+  assert.equal(a.registered_contracts.count, 10);
   assert.equal(a.registered_contracts.median_original_registered_amount, 127716.62);
   for (const block of [a.solicitations, a.response_window, a.registered_contracts]) {
     assert.ok(block.source.name);
@@ -89,11 +89,11 @@ test('a well-covered agency publishes all three blocks with source and as-of', (
 
 test('rolling placeholders are counted as exclusions and lower the usable share', () => {
   const a = rec('design-and-construction');
-  assert.equal(a.solicitations.notices, 149);
-  assert.equal(a.response_window.eligible_notices, 135);
-  assert.deepEqual(a.response_window.excluded, { rolling_deadline_placeholder: 14 });
+  assert.equal(a.solicitations.notices, 21);
+  assert.equal(a.response_window.eligible_notices, 19);
+  assert.deepEqual(a.response_window.excluded, { rolling_deadline_placeholder: 2 });
   assert.equal(a.response_window.median_calendar_days, 31);
-  assert.equal(a.response_window.usable_due_date_share, 0.906);
+  assert.equal(a.response_window.usable_due_date_share, 0.905);
 });
 
 test('a sparse agency publishes its small counts and says the sample is small', () => {
@@ -137,7 +137,7 @@ test('an unmapped spelling keeps its own id, is marked not reviewed, and is neve
   assert.equal(a.identity, 'not_reviewed');
   assert.equal(a.identity_note, 'identity_not_reviewed');
   assert.deepEqual(a.city_record_spellings, ['Brooklyn Navy Yard Development Corp.']);
-  assert.equal(a.solicitations.notices, 27);
+  assert.equal(a.solicitations.notices, 7);
   assert.equal(a.response_window.median_calendar_days, 36);
   // A Checkbook name the engine has not reviewed likewise stands alone.
   const coib = rec('conflicts-of-interest-board');
@@ -152,14 +152,14 @@ test('reviewed Checkbook spellings join the City Record agency; nothing else is 
   assert.deepEqual(hh.city_record_spellings, ['NYC Health + Hospitals']);
   assert.deepEqual(hh.checkbook_spellings, ['Health and Hospitals Corporation']);
   assert.equal(hh.display_name, 'NYC Health + Hospitals');
-  assert.equal(hh.solicitations.notices, 110);
+  assert.equal(hh.solicitations.notices, 10);
   assert.equal(hh.response_window.median_calendar_days, 37.5);
-  assert.equal(hh.registered_contracts.count, 302);
+  assert.equal(hh.registered_contracts.count, 10);
   assert.equal(hh.registered_contracts.median_original_registered_amount, 299740.4);
   const cuny = rec('city-university');
   assert.deepEqual(cuny.checkbook_spellings, ['City University of New York']);
-  assert.equal(cuny.registered_contracts.count, 84);
-  assert.equal(cuny.solicitations.notices, 66);
+  assert.equal(cuny.registered_contracts.count, 8);
+  assert.equal(cuny.solicitations.notices, 8);
   assert.deepEqual(Object.keys(reducer.CHECKBOOK_SPELLING_REVIEW).sort(), ['City University of New York', 'Health and Hospitals Corporation']);
   assert.ok(Object.values(reducer.CHECKBOOK_SPELLING_REVIEW).every((r) => r.basis.length > 40));
   assert.deepEqual(Object.keys(SNAP.checkbook_spelling_review).sort(), Object.keys(reducer.CHECKBOOK_SPELLING_REVIEW).sort());

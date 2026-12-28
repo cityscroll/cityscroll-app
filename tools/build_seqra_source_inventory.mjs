@@ -398,15 +398,25 @@ function build(observation) {
   });
 }
 
-const args = new Set(process.argv.slice(2));
-const validFlags = new Set(["--refresh", "--check"]);
-for (const arg of args) {
-  if (!validFlags.has(arg)) throw new Error("Usage: node tools/build_seqra_source_inventory.mjs [--refresh|--check]");
+const argv = process.argv.slice(2);
+let refresh = false;
+let check = false;
+let outPath = RECEIPT;
+for (let i = 0; i < argv.length; i += 1) {
+  const arg = argv[i];
+  if (arg === "--refresh") refresh = true;
+  else if (arg === "--check") check = true;
+  else if (arg === "--out" && argv[i + 1]) {
+    outPath = path.resolve(ROOT, argv[i + 1]);
+    i += 1;
+  } else {
+    throw new Error("Usage: node tools/build_seqra_source_inventory.mjs [--refresh|--check] [--out PATH]");
+  }
 }
-if (args.has("--check") && args.has("--refresh")) throw new Error("Choose --refresh or --check, not both");
+if (check && refresh) throw new Error("Choose --refresh or --check, not both");
 
 let observation;
-if (args.has("--refresh")) {
+if (refresh) {
   observation = await refreshObservation();
   mkdirSync(path.dirname(OBSERVATION), { recursive: true });
   writeFileSync(OBSERVATION, stringify(observation));
@@ -416,12 +426,12 @@ if (args.has("--refresh")) {
 }
 
 const next = stringify(build(observation));
-if (args.has("--check")) {
-  const current = readFileSync(RECEIPT, "utf8");
-  if (current !== next) throw new Error(`${path.relative(ROOT, RECEIPT)} is stale; run the builder`);
+if (check) {
+  const current = readFileSync(outPath, "utf8");
+  if (current !== next) throw new Error(`${path.relative(ROOT, outPath)} is stale; run the builder`);
   console.log(`SEQRA source inventory receipt OK (${JSON.parse(next).gate.result})`);
 } else {
-  mkdirSync(path.dirname(RECEIPT), { recursive: true });
-  writeFileSync(RECEIPT, next);
-  console.log(`wrote ${path.relative(ROOT, RECEIPT)}`);
+  mkdirSync(path.dirname(outPath), { recursive: true });
+  writeFileSync(outPath, next);
+  console.log(`wrote ${path.relative(ROOT, outPath)}`);
 }

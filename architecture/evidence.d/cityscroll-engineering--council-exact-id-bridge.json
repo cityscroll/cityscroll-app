@@ -8,10 +8,6 @@
     {
       "id": "council-land-bridge",
       "path": "warehouse/lib/council_land_bridge.mjs"
-    },
-    {
-      "id": "council-land-bridge-receipt",
-      "path": "warehouse/receipts/proof/council_land_bridge_latest.json"
     }
   ]
 }
