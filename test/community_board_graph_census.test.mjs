@@ -1,25 +1,19 @@
 /**
- * Frozen main-vintage census pins (record_count 451, boards_with_records 27, …).
- * Scheduled refresh advances the meeting index to 500/28; keep exact pins via
- * fixtures rather than retargeting counts.
+ * Frozen synthetic census fixtures covering all 59 boards and all Card 1
+ * meeting/source measurement signals without retaining multi-hundred-KB
+ * production snapshots.
  */
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { gunzipSync } from "node:zlib";
 import { test } from "node:test";
 import { buildCommunityBoardGraphCensus } from "../tools/build_community_board_graph_census.mjs";
 
-const read = (path) => {
-  const url = new URL(path, import.meta.url);
-  const text = path.endsWith(".gz") ? gunzipSync(readFileSync(url)).toString("utf8") : readFileSync(url, "utf8");
-  return JSON.parse(text);
-};
+const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 const FIXTURE = "./fixtures/community_board_graph_census";
 const registry = read(`${FIXTURE}/source_registry.json`);
 const inventory = read(`${FIXTURE}/board_source_inventory.json`);
 const committed = read(`${FIXTURE}/community_board_graph_census.json`);
-// Combined main-vintage meeting index (no live shards): refresh rewrites shards to 500/28.
-const meetingIndex = read(`${FIXTURE}/community_board_meeting_index.combined.json.gz`);
+const meetingIndex = read(`${FIXTURE}/community_board_meeting_index.combined.json`);
 
 test("the committed census covers all 59 boards and all Card 1 dimensions", () => {
   assert.equal(committed.schema, "cityscroll.community_board_graph_census.v1");
@@ -73,16 +67,16 @@ test("meeting measurements distinguish title signals from typed committee identi
     records_without_typed_institution_host: committed.meeting_measurements.records_without_typed_institution_host,
     committee_records_with_unresolved_host_body: committed.meeting_measurements.committee_records_with_unresolved_host_body,
   }, {
-    record_count: 451,
-    boards_with_records: 27,
-    records_explicitly_identifying_committee: 182,
-    records_with_structured_committee_field: 55,
+    record_count: 16,
+    boards_with_records: 6,
+    records_explicitly_identifying_committee: 7,
+    records_with_structured_committee_field: 4,
     records_whose_title_exactly_matches_known_local_committee: 0,
-    full_board_records: 85,
-    explicit_public_hearing_records: 10,
-    joint_committee_records: 5,
-    records_without_typed_institution_host: 451,
-    committee_records_with_unresolved_host_body: 182,
+    full_board_records: 4,
+    explicit_public_hearing_records: 2,
+    joint_committee_records: 2,
+    records_without_typed_institution_host: 16,
+    committee_records_with_unresolved_host_body: 7,
   });
 });
 
