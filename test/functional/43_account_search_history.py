@@ -352,7 +352,7 @@ def island(page):
 def rendered_rows(page):
     return page.evaluate(
         """() => [...document.querySelectorAll('[data-search-result]')].map((card) =>
-            (card.querySelector('h4')?.textContent || '').replace(/\\s+/g, ' ').trim())"""
+            (card.querySelector('.topic-search-result-title-link')?.textContent || '').replace(/\\s+/g, ' ').trim())"""
     )
 
 

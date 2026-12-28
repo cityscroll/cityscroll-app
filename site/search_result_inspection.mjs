@@ -134,7 +134,7 @@ export function parseSearchResultInspection(value) {
       }),
       evidence: Object.freeze({
         field: inspectText(parsed.evidence?.field, 80) || "record text",
-        reason: inspectText(parsed.evidence?.reason, 120) || "Keyword evidence unavailable",
+        reason: inspectText(parsed.evidence?.reason, 120) || "The matching words are not shown for this record",
         value: inspectText(parsed.evidence?.value, 2_000) || "",
       }),
       object_ref: inspectText(parsed.object_ref, 320),
@@ -155,10 +155,10 @@ export function renderSearchResultInspectButton(facts, options = {}) {
   const label = `Inspect: ${facts.title}`;
   const payload = esc(serializeSearchResultInspection(facts));
   const inner = typeof options.innerHTML === "string" ? options.innerHTML : esc(facts.title);
-  return `<button class="${SEARCH_RESULT_INSPECT_CLASS}" type="button"` +
+  return `<a class="${SEARCH_RESULT_INSPECT_CLASS}" hidden href="${esc(facts.href)}"` +
     ` ${SEARCH_RESULT_INSPECTION_ATTRIBUTE}="${payload}"` +
     ` data-search-result-inspection-uid="${esc(facts.uid)}"` +
-    ` aria-label="${esc(label)}">${inner}</button>`;
+    ` aria-label="${esc(label)}">${inner}</a>`;
 }
 
 export function renderSearchResultFullRecordLink(facts, options = {}) {
@@ -350,6 +350,7 @@ export function bindSearchResultInspection(root, options = {}) {
     }
     const control = event.target.closest?.(`[${SEARCH_RESULT_INSPECTION_ATTRIBUTE}]`);
     if (!control) return;
+    event.preventDefault();
     if (event.searchResultInspectionHandled) return;
     event.searchResultInspectionHandled = true;
     open(parseSearchResultInspection(control.getAttribute(SEARCH_RESULT_INSPECTION_ATTRIBUTE)), control);

@@ -50,7 +50,7 @@ function defaultEsc(value) {
   }[char]));
 }
 
-const clean = (value, max = 400) => String(value ?? "")
+const cleanRecordCardText = (value, max = 400) => String(value ?? "")
   .replace(/[\u0000-\u001f\u007f]/g, " ")
   .replace(/\s+/g, " ")
   .trim()
@@ -92,7 +92,7 @@ export function recordCardDeadline(value, { now = null, lang = "en", time = fals
   // A caller that has already written the date in words (a meeting whose
   // published start has no exact time, say) passes it as `text`; an ISO value
   // is never accepted as visible text.
-  const supplied = clean(written, 80);
+  const supplied = cleanRecordCardText(written, 80);
   const text = supplied && !ISO_DAY.test(supplied) ? supplied : formatHumanDate(value, { lang, time });
   if (!text || !newYorkDay(value)) return null;
   let relative = "";
@@ -105,9 +105,9 @@ export function recordCardDeadline(value, { now = null, lang = "en", time = fals
     else relative = t(mode === "in" ? "record_card_in_days" : "record_card_days_left", { n: span });
   }
   return Object.freeze({
-    datetime: clean(value, 40),
+    datetime: cleanRecordCardText(value, 40),
     text,
-    label: clean(label, 80),
+    label: cleanRecordCardText(label, 80),
     relative,
     days: span,
   });
@@ -116,12 +116,12 @@ export function recordCardDeadline(value, { now = null, lang = "en", time = fals
 function action(value) {
   if (!value || !value.href || !value.label) return null;
   return Object.freeze({
-    label: clean(value.label, 160),
+    label: cleanRecordCardText(value.label, 160),
     href: String(value.href),
     external: Boolean(value.external),
     attributes: value.attributes || "",
     html: value.html || "",
-    class_name: value.className ? clean(value.className, 120) : "",
+    class_name: value.className ? cleanRecordCardText(value.className, 120) : "",
   });
 }
 
@@ -137,24 +137,24 @@ export function recordCardData(input = {}) {
   // apart so `facts` stays plain text for any other renderer.
   const factParts = (Array.isArray(input.facts) ? input.facts : [])
     .map((fact) => (fact && typeof fact === "object"
-      ? { text: clean(fact.text, 200), class_name: clean(fact.className, 120), attributes: fact.attributes || "" }
-      : { text: clean(fact, 200), class_name: "", attributes: "" }))
+      ? { text: cleanRecordCardText(fact.text, 200), class_name: cleanRecordCardText(fact.className, 120), attributes: fact.attributes || "" }
+      : { text: cleanRecordCardText(fact, 200), class_name: "", attributes: "" }))
     .filter((fact) => fact.text);
   const facts = factParts.map((fact) => fact.text);
   const gaps = (Array.isArray(input.gaps) ? input.gaps : [])
-    .map((gap) => clean(gap, 80))
+    .map((gap) => cleanRecordCardText(gap, 80))
     .filter(Boolean);
   const primary = action(input.primary);
   const secondary = primary ? action(input.secondary) : null;
   return Object.freeze({
     schema: RECORD_CARD_SCHEMA,
-    id: clean(input.id, 240),
+    id: cleanRecordCardText(input.id, 240),
     kind,
-    kind_label: clean(input.kindLabel, 60),
-    agency: clean(input.agency, 200),
+    kind_label: cleanRecordCardText(input.kindLabel, 60),
+    agency: cleanRecordCardText(input.agency, 200),
     agency_href: input.agencyHref ? String(input.agencyHref) : "",
     deadline: input.deadline || null,
-    title: clean(input.title, 400),
+    title: cleanRecordCardText(input.title, 400),
     href: input.href ? String(input.href) : "",
     facts: Object.freeze(facts),
     fact_hooks: Object.freeze(factParts.map((fact) => Object.freeze({ class_name: fact.class_name, attributes: fact.attributes }))),

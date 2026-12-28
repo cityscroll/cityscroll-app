@@ -1195,7 +1195,7 @@ test("Browse landing and every bounded child are exact build outputs with useful
   assert.match(search, /data-semantic-lanes/);
   for (const lane of ["Contracts", "People + organizations", "Land", "Rules", "Meetings", "Exams", "Consultations"]) {
     const escapedLane = lane.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    assert.match(search, new RegExp(`<h3[^>]*>${escapedLane}<\\/h3>`));
+    assert.match(search, new RegExp(`<h2[^>]*>${escapedLane}<\\/h2>`));
   }
   assert.equal((search.match(/data-semantic-family=/g) || []).length, 7);
   assert.doesNotMatch(search, /data-semantic-family="city_record_notice"/);
@@ -1210,7 +1210,7 @@ test("Browse landing and every bounded child are exact build outputs with useful
     "Consultations",
   ]) {
     const escapedLane = lane.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    assert.match(search, new RegExp(`<h3[^>]*>${escapedLane}<\\/h3>`));
+    assert.match(search, new RegExp(`<h2[^>]*>${escapedLane}<\\/h2>`));
   }
   assert.equal((search.match(/data-search-lane=/g) || []).length, 7);
   assert.match(search, /name="q"[^>]+maxlength="240"/);

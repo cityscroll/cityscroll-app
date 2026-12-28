@@ -14,6 +14,7 @@ import {
   searchResultInspectionFacts,
 } from "./search_result_inspection.mjs";
 import { formatHumanDate, formatHumanDateRange } from "./human_date.mjs";
+import { recordCardHTML } from "./record_card.mjs";
 
 export const UNIVERSAL_SEARCH_RELEVANCE_VIEW_SCHEMA =
   "cityscroll.universal_search_relevance_view.v1";
@@ -51,24 +52,66 @@ const LENS_LABELS = Object.freeze({
   parcels: "Properties",
   legal_code: "Legal code",
   consultations: "Consultations",
+  money: "Contracts",
+  contracts: "Contracts",
 });
 
-const FIELD_REASONS = Object.freeze({
-  title: "Title match",
-  display_name: "Name match",
-  name: "Name match",
-  alias: "Alias match",
-  address: "Address match",
-  code: "Official code match",
-  identifier: "Official ID match",
-  exam_number: "Exam number match",
-  bbl: "Property ID match",
-  summary: "Summary match",
-  description: "Record text match",
-  notice_text: "Notice text match",
-  attachment_text: "Attachment text match",
-  search_text: "Record text match",
+/** Where the searched word was found. Values are catalog keys, not the sentence. */
+const MATCH_REASON_KEY = Object.freeze({
+  title: "search_match_found_title",
+  display_name: "search_match_found_name",
+  name: "search_match_found_name",
+  alias: "search_match_found_alias",
+  address: "search_match_found_address",
+  code: "search_match_found_code",
+  identifier: "search_match_found_identifier",
+  exam_number: "search_match_found_exam_number",
+  bbl: "search_match_found_property",
+  summary: "search_match_found_summary",
+  description: "search_match_found_record",
+  notice_text: "search_match_found_notice",
+  attachment_text: "search_match_found_attachment",
+  search_text: "search_match_found_record",
+  unavailable: "search_match_found_unavailable",
 });
+
+const MATCH_REASON_ENGLISH = Object.freeze({
+  search_match_found_title: "Found in the title",
+  search_match_found_name: "Found in the name",
+  search_match_found_alias: "Found in another name",
+  search_match_found_address: "Found in the address",
+  search_match_found_code: "Found in the official code",
+  search_match_found_identifier: "Found in the official identifier",
+  search_match_found_exam_number: "Found in the exam number",
+  search_match_found_property: "Found in the property record",
+  search_match_found_summary: "Found in the summary",
+  search_match_found_record: "Found in the record",
+  search_match_found_notice: "Found in the notice",
+  search_match_found_attachment: "Found in an attachment",
+  search_match_found_unavailable: "The matching words are not shown for this record",
+  search_vendor_contracts: "Vendor with city contracts on record",
+});
+
+const CARD_KIND = Object.freeze({
+  procurement: "bid",
+  rulemaking: "rule",
+  meeting: "meeting",
+  hearing: "hearing",
+  land_use_project: "land_use",
+  civil_service_exam: "exam",
+  consultation: "consultation",
+  parcel: "property",
+});
+
+function translateCopy(key) {
+  const translated = globalThis.t?.(key);
+  if (translated && translated !== key) return translated;
+  return MATCH_REASON_ENGLISH[key] || key;
+}
+
+function matchReason(field) {
+  return translateCopy(MATCH_REASON_KEY[field] || "search_match_found_record");
+}
 
 const ARCHIVE_STATES = new Set(["archived", "closed", "expired", "past"]);
 const ACTIVE_STATES = new Set(["active", "current", "open", "scheduled", "upcoming"]);
@@ -170,9 +213,8 @@ function matchEvidence(record) {
     return Object.freeze({
       field: "unavailable",
       term: "",
-      value: clean(record.keyword_evidence.message, 500)
-        || "Keyword evidence unavailable for this source",
-      reason: "Keyword evidence unavailable",
+      value: translateCopy("search_match_found_unavailable"),
+      reason: translateCopy("search_match_found_unavailable"),
       source_observation_ref: null,
     });
   }
@@ -193,7 +235,7 @@ function matchEvidence(record) {
       field,
       term: clean(offsetEvidence.matched_normalized_term, 240),
       value: passage,
-      reason: FIELD_REASONS[field] || "Record details match",
+      reason: matchReason(field),
       source_observation_ref: clean(offsetEvidence.source_identifier, 240) || null,
       mark_start: markStart,
       mark_end: markEnd,
@@ -212,7 +254,7 @@ function matchEvidence(record) {
     field,
     term,
     value: excerptAround(value, term),
-    reason: FIELD_REASONS[field] || "Record details match",
+    reason: matchReason(field),
     source_observation_ref: clean(match?.source_observation_ref, 240) || null,
   });
 }
@@ -268,6 +310,9 @@ const SEGMENTED_SUMMARY_TYPES = new Set(["civil_service_exam", "community_board_
  */
 function composedSummary(entityType, summary) {
   const stamps = [];
+  if (entityType === "vendor") {
+    return { summary: translateCopy("search_vendor_contracts"), stamps };
+  }
   if (!summary) return { summary, stamps };
   if (entityType === "meeting") {
     const stamp = summary.match(TRAILING_STAMP)?.[1];
@@ -325,6 +370,10 @@ export function buildUniversalSearchResultView(record = {}) {
   const entityType = clean(record.entity_type || record.object_type, 80) || "unclassified";
   const lens = clean(record.lens, 80) || clean(record.domain, 80) || "notices";
   const composed = composedSummary(entityType, clean(record.summary, 1_200) || null);
+  let evidenceView = composedEvidence(evidence, composed);
+  if (entityType === "vendor" && /\bmoney\b|linked public records|public procurement records/i.test(evidenceView.value || "")) {
+    evidenceView = Object.freeze({ ...evidenceView, value: composed.summary, offset_backed: false });
+  }
   return Object.freeze({
     schema: UNIVERSAL_SEARCH_RELEVANCE_VIEW_SCHEMA,
     title: clean(record.title, 500) || "Public record",
@@ -338,7 +387,7 @@ export function buildUniversalSearchResultView(record = {}) {
     lens,
     lens_label: LENS_LABELS[lens] || titleCase(lens) || "Published records",
     lifecycle,
-    evidence: composedEvidence(evidence, composed),
+    evidence: evidenceView,
     edge_provenance: Object.freeze({
       source_observation_ref: evidence.source_observation_ref,
       source_observation_refs: Object.freeze([...(record.source_observation_refs || [])]),
@@ -375,7 +424,7 @@ function highlightEvidenceHtml(evidence) {
   )}</mark>${escapeHtml(evidence.value.slice(evidence.mark_end))}`;
 }
 
-/** Render only escaped values; the sole emitted markup is this fixed template. */
+/** One shared record card for every search result. */
 export function renderUniversalSearchResultHtml(record = {}) {
   const view = buildUniversalSearchResultView(record);
   if (!view) return "";
@@ -383,13 +432,10 @@ export function renderUniversalSearchResultHtml(record = {}) {
   const titleHtml = !view.evidence.offset_backed && ["title", "display_name", "name"].includes(view.evidence.field)
     ? highlightLiteralHtml(view.title, view.evidence.term)
     : escapeHtml(view.title);
-  const summaryHtml = view.summary
+  const summaryHtml = view.summary && view.summary !== view.title
     ? `<p class="topic-search-result-snippet">${escapeHtml(view.summary)}</p>`
     : "";
-  const statusHtml = view.lifecycle.state === "unknown"
-    ? ""
-    : `<span class="topic-search-result-status is-${escapeHtml(view.lifecycle.group)}">${escapeHtml(view.lifecycle.label)}</span>`;
-  const inspectButton = facts
+  const inspectControl = facts
     ? renderSearchResultInspectButton(facts, { innerHTML: titleHtml, escape: escapeHtml })
     : "";
   const fullRecord = facts
@@ -400,12 +446,34 @@ export function renderUniversalSearchResultHtml(record = {}) {
     ? `<p class="topic-search-result-brief"><a href="${escapeHtml(briefHref)}" data-cited-brief>Open the cited brief for ${escapeHtml(clean(record?.cited_brief?.site_code, 60) || "this site")}</a></p>`
     : "";
   const uidAttr = facts ? ` data-search-result-uid="${escapeHtml(facts.uid)}"` : "";
-  return `<article class="topic-search-result is-${escapeHtml(view.lifecycle.group)}" data-search-result data-search-entity-type="${escapeHtml(view.entity_type)}" data-search-lens="${escapeHtml(view.lens)}" data-lifecycle-state="${escapeHtml(view.lifecycle.state)}"${uidAttr}>
-    <h4><a class="${SEARCH_RESULT_TITLE_LINK_CLASS}" href="${escapeHtml(view.href)}">${titleHtml}</a>${inspectButton}</h4>
-    <p class="topic-search-result-meta"><span class="topic-search-result-type">${escapeHtml(view.entity_type_label)}</span><span class="topic-search-result-lens">${escapeHtml(view.lens_label)}</span>${statusHtml}</p>
-    <p class="topic-search-result-evidence" data-match-field="${escapeHtml(view.evidence.field)}"><span class="topic-search-result-reason">${escapeHtml(view.evidence.reason)}</span><span>${highlightEvidenceHtml(view.evidence)}</span></p>
-    ${summaryHtml}
-    ${citedBrief}
-    ${fullRecord ? `<p class="topic-search-result-record-actions">${fullRecord}</p>` : ""}
-  </article>`;
+  const cardFacts = [
+    { text: view.evidence.reason, className: "topic-search-result-reason" },
+  ];
+  if (view.lens_label && view.lens_label !== view.entity_type_label) {
+    cardFacts.push({ text: view.lens_label, className: "topic-search-result-lens" });
+  }
+  if (view.lifecycle.state !== "unknown") {
+    cardFacts.push({
+      text: view.lifecycle.label,
+      className: `topic-search-result-status is-${view.lifecycle.group}`,
+    });
+  }
+  return recordCardHTML({
+    id: facts?.uid || view.href,
+    kind: CARD_KIND[view.entity_type] || "record",
+    kindLabel: view.entity_type_label,
+    title: view.title,
+    href: view.href,
+    facts: cardFacts,
+  }, {
+    tag: "article",
+    heading: "h3",
+    className: `topic-search-result is-${view.lifecycle.group}`,
+    attributes: ` data-search-result data-search-entity-type="${escapeHtml(view.entity_type)}" data-search-lens="${escapeHtml(view.lens)}" data-lifecycle-state="${escapeHtml(view.lifecycle.state)}"${uidAttr}`,
+    slots: {
+      title: `<a class="record-card-title-link ${SEARCH_RESULT_TITLE_LINK_CLASS}" href="${escapeHtml(view.href)}">${titleHtml}</a>${inspectControl}`,
+      afterFacts: `<p class="topic-search-result-evidence" data-match-field="${escapeHtml(view.evidence.field)}"><span>${highlightEvidenceHtml(view.evidence)}</span></p>${summaryHtml}${citedBrief}`,
+      end: fullRecord ? `<p class="topic-search-result-record-actions">${fullRecord}</p>` : "",
+    },
+  });
 }

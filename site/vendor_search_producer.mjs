@@ -94,9 +94,7 @@ export function projectVendorSearchDocument(ref, dossier = {}, options = {}) {
     domain: "contracts",
     canonical_href: identity.href,
     title,
-    summary: matchedDomains.length
-      ? `Vendor with linked public records in ${matchedDomains.join(", ")}.`
-      : "Vendor identified in public procurement records.",
+    summary: "Vendor with city contracts on record",
     search_text: searchText,
     source_family: "cross_domain_entity_intelligence",
     source_observation_refs: refs,

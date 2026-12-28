@@ -49,11 +49,11 @@ test("real typed agency data renders the matched alias, reason, type, lens, and 
   assert.equal(view.entity_type_label, "Agency");
   assert.equal(view.lens_label, "Agencies");
   assert.equal(view.evidence.field, "alias");
-  assert.equal(view.evidence.reason, "Alias match");
+  assert.equal(view.evidence.reason, "Found in another name");
   assert.match(view.evidence.value, /DPR/i);
   assert.equal(view.href, "/agencies/parks-and-recreation/");
   assert.match(html, /data-match-field="alias"/);
-  assert.match(html, /Alias match/);
+  assert.match(html, /Found in another name/);
   assert.match(html, /<mark>DPR<\/mark>/i);
   assert.match(html, />Agency<\/span>/);
   assert.match(html, />Agencies<\/span>/);
@@ -64,10 +64,10 @@ test("real typed agency data renders the matched alias, reason, type, lens, and 
 
 test("name, address, code, and notice-text evidence use the declared machine field", () => {
   const cases = [
-    ["name", "Parks", "Department of Parks and Recreation", "Name match"],
-    ["address", "Centre Street", "One Centre Street, New York, NY", "Address match"],
-    ["code", "0258", "ULURP code 2022M0258", "Official code match"],
-    ["notice_text", "public hearing", "A public hearing will be held next week.", "Notice text match"],
+    ["name", "Parks", "Department of Parks and Recreation", "Found in the name"],
+    ["address", "Centre Street", "One Centre Street, New York, NY", "Found in the address"],
+    ["code", "0258", "ULURP code 2022M0258", "Found in the official code"],
+    ["notice_text", "public hearing", "A public hearing will be held next week.", "Found in the notice"],
   ];
   for (const [field, term, value, reason] of cases) {
     const result = agencyResult({
@@ -100,7 +100,7 @@ test("active and archived source states remain visible and archived evidence sta
   assert.match(active, />Active<\/span>/);
   assert.match(archived, /data-lifecycle-state="archived"/);
   assert.match(archived, />Archived<\/span>/);
-  assert.match(archived, /class="topic-search-result is-archive"/);
+  assert.match(archived, /class="topic-search-result is-archive record-card"/);
   assert.match(archived, /href="\/agencies\/parks-and-recreation\/"/);
 });
 
@@ -160,7 +160,8 @@ test("ranked rows without a literal span say evidence is unavailable", () => {
     },
   }));
 
-  assert.match(html, /Keyword evidence unavailable/);
+  assert.match(html, /The matching words are not shown for this record/);
+  assert.doesNotMatch(html, /Keyword evidence unavailable/);
   assert.doesNotMatch(html, /<mark>/);
 });
 
@@ -168,11 +169,13 @@ test("the compact card keeps grounded title and full-record routes plus visible 
   const html = renderUniversalSearchResultHtml(agencyResult());
   // Static progressive-enhancement markup: title link for no-JS, plus a
   // separately named full-record link revealed only after inspection binds.
-  assert.equal((html.match(/<a /g) || []).length, 2);
+  assert.equal((html.match(/<a /g) || []).length, 3);
+  assert.match(html, /data-record-card=/);
   assert.match(html, /topic-search-result-title-link/);
   assert.match(html, /topic-search-result-full-record/);
   assert.match(html, /topic-search-result-inspect/);
-  assert.match(html, /topic-search-result-meta/);
+  assert.doesNotMatch(html, /<button/);
+  assert.match(html, /record-card-kind/);
   assert.match(html, /topic-search-result-evidence/);
   assert.match(html, /topic-search-result-status/);
   assert.doesNotMatch(html, /tabindex="-1"|aria-hidden="true"/);

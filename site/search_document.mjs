@@ -46,6 +46,7 @@ import {
 import { renderRecentSearches } from "./search_recent_history_view.mjs";
 import { paintConnectedHistoryJourney } from "./connected_history_journeys.mjs";
 import { humanDateText } from "./human_date.mjs";
+import { recordCardHTML } from "./record_card.mjs";
 
 const MAX_QUERY_LENGTH = 240;
 const SEARCH_TIMEOUT_MS = 12000;
@@ -149,9 +150,14 @@ function preserveScopeField(form, scope) {
 function scopeBarHtml(scope) {
   const target = SEARCH_FRONT_DOOR_SCOPES[scope.narrow_target];
   const href = searchFrontDoorHref(target.id, new URLSearchParams(location.search));
+  const sentence = tr(scope.sentence_key, null, {
+    search_scope_all: "Searching all public records",
+    search_scope_contracts: "Searching city contracts",
+    search_scope_consultations: "Searching public consultations",
+  }[scope.sentence_key] || "Searching all public records");
   return `<div class="topic-search-scopebar" data-search-scope data-search-scope-id="${scope.id}">
-    <p class="topic-search-scope-active"><span>${tr("preview_scope_label", null, "Scope")}: </span><strong data-search-scope-label>${tr(scope.label_key, null, scope.id)}</strong></p>
-    <a class="mini topic-search-scope-toggle" data-search-scope-toggle="${target.id}" href="${href}">${tr(scope.narrow_label_key, null, target.id)}</a>
+    <p class="topic-search-scope-active"><strong data-search-scope-label>${sentence}</strong></p>
+    <a class="mini topic-search-scope-toggle" data-search-scope-toggle="${target.id}" href="${href}">${tr(scope.narrow_label_key, null, target.id === "all" ? "Search all public records" : "Contracts only")}</a>
   </div>`;
 }
 
@@ -587,65 +593,60 @@ function sourceDataNode(tag, className, text, matchedTerms = []) {
 }
 
 function renderSemanticCandidate(candidate) {
-  const article = document.createElement("article");
-  article.className = "topic-search-result topic-search-semantic-result";
-  article.dataset.semanticCandidate = candidate.candidate_id;
-
-  const heading = document.createElement("h4");
-  const title = sourceDataNode(
-    "span",
-    "topic-search-result-title",
-    topicCandidateTitle(candidate),
-    candidate.matched_terms,
-  );
-  if (candidate.source.canonical_href) {
-    const primary = document.createElement("a");
-    primary.href = candidate.source.canonical_href;
-    primary.append(title);
-    heading.append(primary);
-  } else {
-    heading.append(title);
-  }
-  article.append(heading);
-
-  const rationale = document.createElement("p");
-  rationale.className = "topic-search-result-reason";
-  rationale.textContent = tr(
+  const title = topicCandidateTitle(candidate);
+  const href = candidate.source?.canonical_href || "";
+  const rationale = tr(
     "topic_search_related_because",
     null,
     "Related because this source passage contains the topic words.",
   );
-  article.append(rationale);
-
-  if (candidate.passage.text) {
-    article.append(sourceDataNode(
-      "blockquote",
-      "topic-search-result-passage",
-      semanticPassageExcerpt(candidate.passage.text, candidate.matched_terms),
-      candidate.matched_terms,
-    ));
-  } else {
-    const limit = document.createElement("p");
-    limit.className = "topic-search-result-limit";
-    limit.textContent = tr(
+  const passage = candidate.passage?.text
+    ? `<blockquote class="topic-search-result-passage" lang="en" dir="ltr"></blockquote>`
+    : `<p class="topic-search-result-limit">${tr(
       "topic_search_evidence_limit",
       null,
       "Source passage text is unavailable for this candidate.",
+    )}</p>`;
+  const article = parseHtmlElement(recordCardHTML({
+    id: candidate.candidate_id || "",
+    kind: "record",
+    title,
+    href,
+    facts: [{ text: rationale, className: "topic-search-result-reason" }],
+  }, {
+    tag: "article",
+    heading: "h3",
+    className: "topic-search-result topic-search-semantic-result",
+    attributes: ` data-semantic-candidate="${String(candidate.candidate_id || "").replace(/[&<>"']/g, "")}"`,
+    slots: { afterFacts: passage },
+  }));
+  if (!article) return document.createElement("article");
+  const quote = article.querySelector(".topic-search-result-passage");
+  if (quote && candidate.passage?.text) {
+    appendHighlightedText(
+      quote,
+      semanticPassageExcerpt(candidate.passage.text, candidate.matched_terms),
+      candidate.matched_terms,
     );
-    article.append(limit);
   }
-
-  const source = document.createElement("a");
-  source.className = "topic-search-result-source";
-  source.href = candidate.source.url;
-  source.target = "_blank";
-  source.rel = "noopener noreferrer";
-  source.append(document.createTextNode(tr("topic_search_official_source", null, "Official source")));
-  const arrow = document.createElement("span");
-  arrow.setAttribute("aria-hidden", "true");
-  arrow.textContent = "↗";
-  source.append(arrow);
-  article.append(source);
+  const titleNode = article.querySelector(".record-card-title-link, .record-card-title");
+  if (titleNode) {
+    titleNode.replaceChildren();
+    appendHighlightedText(titleNode, title, candidate.matched_terms);
+  }
+  if (candidate.source?.url) {
+    const source = document.createElement("a");
+    source.className = "topic-search-result-source";
+    source.href = candidate.source.url;
+    source.target = "_blank";
+    source.rel = "noopener noreferrer";
+    source.append(document.createTextNode(tr("topic_search_official_source", null, "Official source")));
+    const arrow = document.createElement("span");
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = "↗";
+    source.append(arrow);
+    article.append(source);
+  }
   return article;
 }
 
@@ -1124,8 +1125,8 @@ function render() {
   if (query) heading?.removeAttribute("data-i18n");
   const paintHeading = () => {
     if (heading) heading.textContent = query
-      ? tr("topic_search_results_for", { query }, "Results for “{query}”")
-      : tr("topic_search_heading", null, "What are you looking for?");
+      ? tr("topic_search_results_for", { query }, "Results for {query}")
+      : tr("topic_search_heading", null, "What's happening in your city?");
   };
   paintHeading();
   if (input) input.value = query;
