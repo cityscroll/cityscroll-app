@@ -39,7 +39,7 @@ export function queryWarehouse(sql, opts = {}) {
     );
   }
   const python = opts.python || resolvePython();
-  const script = join(WAREHOUSE_DIR, "scripts", "query.py");
+  const script = join(WAREHOUSE_DIR, "scripts", "register_duckdb.py");
   const r = spawnSync(python, [script, "--sql", sql, "--format", "json"], {
     encoding: "utf8",
     maxBuffer: opts.maxBuffer || DEFAULT_QUERY_MAX_BUFFER_BYTES,

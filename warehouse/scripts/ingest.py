@@ -493,7 +493,7 @@ def main(argv: list[str] | None = None) -> int:
             if args.from_fixture:
                 pq_meta = convert_step_simple(csv_path, ds["id"], snap, column_map=column_map)
             else:
-                helper = Path(__file__).resolve().parent / "_convert_main.py"
+                helper = Path(__file__).resolve().parent / "convert_parquet.py"
                 cmd = [
                     sys.executable,
                     str(helper),

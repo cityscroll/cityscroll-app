@@ -124,3 +124,39 @@ def csv_to_parquet(
         "column_map_applied": bool(column_map),
         "column_map_size": len(column_map) if column_map else 0,
     }
+
+
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+    import json
+
+    p = argparse.ArgumentParser()
+    p.add_argument("--csv", required=True)
+    p.add_argument("--parquet", required=True)
+    p.add_argument("--threads", type=int, default=1)
+    p.add_argument("--meta-out", default=None)
+    p.add_argument(
+        "--column-map",
+        default=None,
+        help="JSON file mapping source CSV headers -> target column names",
+    )
+    args = p.parse_args(argv)
+    column_map = None
+    if args.column_map:
+        column_map = json.loads(Path(args.column_map).read_text(encoding="utf-8"))
+    meta = csv_to_parquet(
+        Path(args.csv),
+        Path(args.parquet),
+        threads=args.threads,
+        column_map=column_map,
+    )
+    if args.meta_out:
+        Path(args.meta_out).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.meta_out).write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+    else:
+        print(json.dumps(meta))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
