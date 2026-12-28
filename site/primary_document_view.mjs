@@ -5,18 +5,17 @@ import {
   renderBrowseLanding,
   renderBrowseView,
 } from "./browse_view.mjs";
-import { buildNowSurface, nowDataDay, renderNowHeadHTML } from "./now_surface.mjs";
+import { buildNowSurface, nowDataDay } from "./now_surface.mjs";
 import { migrateLegacyUrl } from "./route_migration.mjs";
 import { BROWSE_CONCEPTS, buildBrowseConceptLanding, renderBrowseConceptLanding } from "./browse_concept_view.mjs";
 import {
   ALL_DOCUMENT_LANGUAGES,
   renderCivicDocumentMast,
   renderDocumentLanguage,
-  renderNodeBack,
 } from "./civic_document_chrome.mjs";
 import { renderCapabilityPageShell } from "./capability_ui_shell.mjs";
 import { renderFollowDiscoveryForNow } from "./follow_discovery.mjs";
-import { renderNowRecordCardHTML } from "./now_record_card.mjs";
+import { renderNowReadingHTML, renderNowRecordCardHTML } from "./now_record_card.mjs";
 
 function esc(value) {
   return String(value == null ? "" : value)
@@ -163,32 +162,24 @@ function staticAction(matter) {
 
 // /now/ is drawn here at build time and again in the browser; both call the
 // one shared card so the words do not change after scripts load.
-function nowCard(item, context) {
-  return renderNowRecordCardHTML({ ...item, route: routeHref(item.route) }, context);
-}
-
-function nowLane(id, title, deck, items, emptyText, context) {
-  return `<section class="now-lane" aria-labelledby="${id}-title">
-    <header class="now-lane-head"><div><h3 id="${id}-title">${esc(title)}</h3><p>${esc(deck)}</p></div><span class="now-count">${items.length} ${items.length === 1 ? "item" : "items"}</span></header>
-    <div class="now-list" data-now-list="${id}" data-now-count="${items.length}">${items.length ? items.map((item) => nowCard(item, context)).join("") : `<div class="empty">${esc(emptyText)}</div>`}</div>
-  </section>`;
-}
-
 export function renderNowBuildView(sources, today, strings) {
-  const t = (key, vars = {}) => esc(Object.entries(vars)
-    .reduce((text, [name, value]) => text.replaceAll(`{${name}}`, value), strings[key]));
-  const surface = buildNowSurface(sources, { today, compileActionRail: staticAction });
   const rawT = (key, vars = {}) => Object.entries(vars)
-    .reduce((text, [name, value]) => text.replaceAll(`{${name}}`, value), strings[key] ?? key);
+    .reduce((text, [name, value]) => String(text ?? key).replaceAll(`{${name}}`, value), strings[key] ?? key);
+  const surface = buildNowSurface(sources, { today, compileActionRail: staticAction });
   const context = { t: rawT, now: surface.generated_for || today || null, lang: "en" };
-  const actions = [...surface.act_by.dated, ...surface.act_by.open_without_date];
-  const followDiscovery = renderFollowDiscoveryForNow(surface, { followLabel: strings.now_email_me });
-  return `<div class="now-surface" data-build-rendered="now" data-generated-for="${esc(surface.generated_for)}">
-    ${renderNodeBack({ href: "/browse/", label: "Browse city topics", extraClass: "now-back" })}
-    ${renderNowHeadHTML({ t, dataDay: nowDataDay(sources) || surface.generated_for })}
-    ${followDiscovery}
-    <div class="now-lanes">${nowLane("act-by", "Act by", "Applications, responses, comments, and objections with a published date.", actions, strings.now_empty_act, context)}${nowLane("happening-soon", "Happening soon", "Hearings, meetings, auctions, effective dates, and decisions.", surface.happening_soon.items, strings.now_empty_events, context)}</div>
-  </div>`;
+  const renderCard = (item) => renderNowRecordCardHTML({ ...item, route: routeHref(item.route) }, context);
+  const follow = { followLabel: strings.now_email_me };
+  return renderNowReadingHTML({
+    t: rawT,
+    surface,
+    dataDay: nowDataDay(sources) || surface.generated_for,
+    lang: "en",
+    renderCard,
+    emailHTML: renderFollowDiscoveryForNow(surface, { ...follow, part: "email" }),
+    notesHTML: renderFollowDiscoveryForNow(surface, { ...follow, part: "notes" }),
+    backLabel: strings.back_browse,
+    build: true,
+  });
 }
 
 export function buildNowDocument(shell, sources, options = {}) {

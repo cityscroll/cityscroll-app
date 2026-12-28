@@ -6,7 +6,6 @@ import { normalizeProcurementTitle } from "./procurement_title_normalizer.mjs";
 import { recordIsCancelled } from "./calendar_occurrence.mjs";
 import { meetingCanonicalHref, meetingEntryKind, meetingStartIsPlaceholder } from "./meeting_object_contract.mjs";
 import { consultationNowItems } from "./consultation_place_time.mjs";
-import { formatHumanDate } from "./human_date.mjs";
 
 import { landProjectHref } from "./land_project_route.mjs";
 export const NOW_SURFACE_SCHEMA_VERSION = 1;
@@ -30,10 +29,13 @@ const SOURCE_META = Object.freeze({
  * The Now page heading, shared by the built document and the client repaint so
  * both show one wording. `t` supplies the strings from `i18n.js`.
  */
-export function renderNowHeadHTML({ t, dataDay, lang = "en" }) {
-  const date = formatHumanDate(isoDay(dataDay), { lang });
-  const updated = date ? `${t("now_updated", { date })} ` : "";
-  return `<header class="now-head"><h2>${t("now_title")}</h2><p>${t("now_deck")}</p><p class="now-bounded-note">${updated}<a href="/about.html">${t("now_about_data")}</a></p></header>`;
+export function renderNowHeadHTML({ t }) {
+  return `<header class="now-head"><h2>${escHead(t("now_title"))}</h2><p>${escHead(t("now_deck"))}</p></header>`;
+}
+
+function escHead(value) {
+  return String(value == null ? "" : value)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
 /** The date the published data carries, not the reader's clock. */

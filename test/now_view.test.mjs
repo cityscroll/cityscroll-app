@@ -309,11 +309,11 @@ test("the built /now/ page and the client repaint share one heading, with no kic
   );
   const head = (html) => html.match(/<header class="now-head">[\s\S]*?<\/header>/)[0];
   assert.equal(head(built), head(box.innerHTML));
-  assert.ok(head(built).includes(`<p>${STRINGS.now_deck}</p>`));
-  assert.match(head(built), /Updated Dec 25, 2026\. <a href="\/about\.html">About the data<\/a>/);
+  assert.equal(head(built), `<header class="now-head"><h2>${STRINGS.now_title}</h2><p>${STRINGS.now_deck}</p></header>`);
   for (const html of [built, box.innerHTML]) {
     assert.doesNotMatch(html, /class="now-kicker"/);
     assert.match(html, /data-follow-discovery-action="email_follow"[^>]*>Email me these<\/a>/);
+    assert.match(html, /<details class="now-about"><summary>About the data<\/summary>[\s\S]*Updated Dec 25, 2026\.[\s\S]*<a href="\/about\.html">About the data<\/a>/);
   }
 });
 

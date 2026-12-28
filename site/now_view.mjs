@@ -1,12 +1,10 @@
-import { buildNowSurface, nowDataDay, renderNowHeadHTML } from "./now_surface.mjs";
+import { buildNowSurface, nowDataDay } from "./now_surface.mjs";
 import { nowItemMatchesScope } from "./scope_now_adapter.mjs";
 import { buildNowCalendarView, stableNowCalendarUid } from "./now_calendar.mjs";
 import { bindCompactMonthCalendar, renderCompactMonth } from "./compact_calendar.mjs";
 import {
   CALENDAR_VIEW_CALENDAR,
   installNowCalendarSwitch,
-  nowCalendarFallbackNote,
-  nowCalendarSwitchHTML,
   nowCalendarViewHref,
   resolveNowCalendarPresentation,
 } from "./now_calendar_switch.mjs";
@@ -15,7 +13,7 @@ import {
   bindNowCardInspection,
   createNowCalendarDetailLoader,
 } from "./now_inspection_projection.mjs";
-import { nowDateLabel as sharedNowDateLabel, renderNowRecordCardHTML } from "./now_record_card.mjs";
+import { nowDateLabel as sharedNowDateLabel, renderNowReadingHTML, renderNowRecordCardHTML } from "./now_record_card.mjs";
 
 let nowSourcesPromise = null;
 export const NOW_SOURCE_TIMEOUT_MS = 12_000;
@@ -80,15 +78,6 @@ function loadNowSources() {
   return nowSourcesPromise;
 }
 
-const DOMAIN_KEYS = Object.freeze({
-  money: "tab_money", staffing: "tab_people", rules: "tab_rules",
-  property: "tab_property", meetings: "tab_meetings", land: "tab_land",
-});
-function nowEsc(value) {
-  return String(value == null ? "" : value)
-    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-}
-
 function nowLang() {
   return globalThis.LANG || "en";
 }
@@ -101,28 +90,6 @@ let nowCardClock = null;
 
 function renderNowCardHTML(item) {
   return renderNowRecordCardHTML(item, { t, now: nowCardClock, lang: nowLang() });
-}
-
-function nowLaneHTML(id, titleKey, deckKey, items, emptyKey, extra = "") {
-  return `<section class="now-lane" aria-labelledby="${id}-title">
-    <header class="now-lane-head">
-      <div><h3 id="${id}-title">${t(titleKey)}</h3><p>${t(deckKey)}</p></div>
-      <span class="now-count">${t("results_count", { n: items.length })}</span>
-    </header>
-    <div class="now-list" data-now-list="${id}" data-now-count="${items.length}">
-      ${items.length ? items.map(renderNowCardHTML).join("") : `<div class="empty">${t(emptyKey)}</div>`}
-    </div>${extra}
-  </section>`;
-}
-
-// The Cards body: the two existing lanes, untouched. This is also what
-// paints when a Calendar request falls back for lack of density (A6): the
-// default, no-JS-safe reading of Now never depends on the switch below.
-function nowCardsBodyHTML(surface, undatedHTML) {
-  return `<div class="now-lanes">
-      ${nowLaneHTML("act-by", "now_act_by_title", "now_act_by_deck", surface.act_by.dated, "now_empty_act", undatedHTML)}
-      ${nowLaneHTML("happening-soon", "now_happening_title", "now_happening_deck", surface.happening_soon.items, "now_empty_events")}
-    </div>`;
 }
 
 // The Calendar body: the same eligible dated identities as the two Cards
@@ -145,41 +112,26 @@ export function renderNowSurface(surface, options = {}) {
   nowCardClock = surface.generated_for || null;
   const calendarView = buildNowCalendarView(surface, { today: surface.generated_for });
   const presentation = resolveNowCalendarPresentation({ requested: options.view, sparse: calendarView.render !== true });
-  const unavailable = surface.coverage.unavailable_sources;
-  const coverage = unavailable.length
-    ? `<div class="note warn" role="status">${t("now_source_unavailable", { sources: unavailable.map((domain) => t(DOMAIN_KEYS[domain])).join(", ") })}</div>` : "";
-  const undated = surface.act_by.open_without_date;
-  const undatedHTML = undated.length
-    ? `<section class="now-undated" aria-labelledby="now-undated-title">
-        <h4 id="now-undated-title">${t("now_open_without_date_title")}</h4>
-        <p>${t("now_open_without_date_note")}</p>
-        <div class="now-list" data-now-list="open-without-date" data-now-count="${undated.length}">${undated.map(renderNowCardHTML).join("")}</div>
-      </section>` : "";
-  const switchHTML = nowCalendarSwitchHTML({ view: presentation.view, currentHash, t, escape: nowEsc });
-  const fallbackNote = nowCalendarFallbackNote({ ...presentation, t });
-  const body = presentation.view === CALENDAR_VIEW_CALENDAR
-    ? nowCalendarBodyHTML(calendarView)
-    : nowCardsBodyHTML(surface, undatedHTML);
-  const followDiscovery = renderFollowDiscoveryForNow(surface, {
+  const followOptions = {
     scope: options.scope || surface.scope || null,
     lens: options.lens || null,
     followLabel: t("now_email_me"),
+  };
+  box.innerHTML = renderNowReadingHTML({
+    t,
+    surface,
+    dataDay: options.dataDay || surface.generated_for,
+    lang: nowLang(),
+    renderCard: renderNowCardHTML,
+    emailHTML: renderFollowDiscoveryForNow(surface, { ...followOptions, part: "email" }),
+    notesHTML: renderFollowDiscoveryForNow(surface, { ...followOptions, part: "notes" }),
+    view: presentation.view,
+    currentHash,
+    fallback: presentation.fallback,
+    fallbackReason: presentation.reason,
+    calendarBody: presentation.view === CALENDAR_VIEW_CALENDAR ? nowCalendarBodyHTML(calendarView) : "",
+    backLabel: t("back_browse"),
   });
-  box.innerHTML = `<div class="now-surface">
-    <p class="now-back"><a href="/browse/">${t("back_browse")}</a></p>
-    ${renderNowHeadHTML({
-      t,
-      dataDay: options.dataDay || surface.generated_for,
-      lang: globalThis.LANG,
-    })}
-    ${followDiscovery}
-    ${coverage}
-    <div class="now-calview-row">
-      <div class="now-calview-switch" id="now-calview-switch" role="group" aria-label="${nowEsc(t("now_calview_switch_label"))}">${switchHTML}</div>
-      ${fallbackNote ? `<p class="now-calview-note" role="status">${nowEsc(fallbackNote)}</p>` : ""}
-    </div>
-    ${body}
-  </div>`;
   installNowCalendarSwitch(globalThis.document, (view) => {
     location.hash = nowCalendarViewHref(view, currentHash);
   });
