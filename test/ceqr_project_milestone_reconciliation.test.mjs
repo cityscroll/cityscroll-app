@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
+import { fileURLToPath } from "node:url";
 import {
   CEQR_MILESTONES_DATASET_ID,
   CEQR_NORMALIZATION_VERSION,
@@ -109,5 +111,17 @@ describe("committed bounded CEQR observation", () => {
     assert.equal(eas.retained_ceqr_key, "27DCP017K");
     assert.equal(eas.exact_ceqr_project_join, false);
     assert.equal(eas.inferred_from_eas, false);
+  });
+
+  it("validates the retained receipt in both default and --check modes when the observation fixture is absent", () => {
+    const repoRoot = fileURLToPath(new URL("..", import.meta.url));
+    const receiptPath = fileURLToPath(new URL("../warehouse/receipts/proof/ceqr_project_milestone_reconciliation_latest.json", import.meta.url));
+    const before = readFileSync(receiptPath, "utf8");
+    const defaultOut = execFileSync(process.execPath, ["tools/build_ceqr_project_milestone_reconciliation.mjs"], { cwd: repoRoot, encoding: "utf8" });
+    const checkOut = execFileSync(process.execPath, ["tools/build_ceqr_project_milestone_reconciliation.mjs", "--check"], { cwd: repoRoot, encoding: "utf8" });
+    const after = readFileSync(receiptPath, "utf8");
+    assert.match(defaultOut, /CEQR reconciliation receipt OK \(GO\)/);
+    assert.match(checkOut, /CEQR reconciliation receipt OK \(GO\)/);
+    assert.equal(after, before);
   });
 });
