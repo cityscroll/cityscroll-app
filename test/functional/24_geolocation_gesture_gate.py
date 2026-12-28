@@ -122,7 +122,16 @@ def main() -> None:
             # The same session does not ask again on a later load.
             page.goto(base + "near-you/", wait_until="networkidle")
             assert page.evaluate("window.__geoCalls") == 0
-            page.locator(".near-entry-secondary > summary").click()
+            # The address-first page puts Use my location on the search.
+            # Older pages keep that button inside the secondary disclosure.
+            summary = page.locator(".near-entry-secondary > summary")
+            if summary.count() > 0:
+                summary.click()
+            wait_for_function(
+                page,
+                "() => { const button = document.querySelector('[data-use-location]'); return Boolean(button) && !button.hidden; }",
+                label="use my location is available",
+            )
             page.locator("[data-use-location]").click()
             assert page.evaluate("window.__geoCalls") == 1
             context.close()
