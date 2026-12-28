@@ -51,7 +51,7 @@ import {
 } from "../analytical_query.mjs";
 import {
   REGISTERED_CONTRACT_ANALYTICS_URL,
-  selectRegisteredContractAnalyticsSummary,
+  publishedAnalyticalGroups,
 } from "../registered_contract_analytics_summary.mjs";
 import { loadAnalyticalProjectionDocument } from "../analytical_projection_shards.mjs";
 import { switchAnalyticalFact } from "../analytical_projection_contract.mjs";
@@ -674,12 +674,11 @@ function renderAnalyticalVendorConcentration(summaryDocument, filters, measure, 
   panel.hidden=!scopedAgency;
   if(!scopedAgency) return;
   const concentrationMeasure=measure === "original" ? "original" : "current";
-  const selected=selectRegisteredContractAnalyticsSummary(summaryDocument,{
+  const concentration=publishedAnalyticalGroups(summaryDocument,{
     agency,
     fiscalYear:filters.registration_fiscal_year||null,
     measure:concentrationMeasure,
-  });
-  const concentration=selected?.found ? selected.concentration : null;
+  }).concentration;
   if(!concentration) return;
   const measureLabel=analyticalMeasureLabel(concentrationMeasure);
   const title=$("#contracts-analytics-concentration-heading");
@@ -922,8 +921,6 @@ async function renderAnalyticalProjection(rows){
   const controls=analyticalControlsFilters();
   if(urlFilters.registration_fiscal_year && [...($("#analytics-fy")?.options || [])].some((option)=>option.value===urlFilters.registration_fiscal_year)) $("#analytics-fy").value=urlFilters.registration_fiscal_year;
   const filters={...controls, agency:urlFilters.agency, prime_vendor:urlFilters.prime_vendor, contract_amount_band:controls.contract_amount_band || urlFilters.contract_amount_band};
-  // A drill-through scope is authoritative for the population shown in the
-  // ordinary list, while the panel still lets the reader change its grouping.
   if(urlFilters.registration_fiscal_year) filters.registration_fiscal_year=urlFilters.registration_fiscal_year;
   if(urlFilters.min_amount) filters.min_amount=urlFilters.min_amount;
   if(urlFilters.max_amount) filters.max_amount=urlFilters.max_amount;
@@ -939,20 +936,15 @@ async function renderAnalyticalProjection(rows){
   const filtered=filterAnalyticalContracts(projectionRows,filters);
   const groupBy=$("#analytics-group")?.value||"agency";
   const measure=$("#analytics-measure")?.value||"current";
-  const selectedSummary=selectRegisteredContractAnalyticsSummary(registeredProjection.registered_contract_analytics || null,{
+  const summaryPanel=publishedAnalyticalGroups(registeredProjection.registered_contract_analytics || null,{
     agency:filters.agency||null,
     fiscalYear:filters.registration_fiscal_year||null,
     measure,
     groupBy,
   });
-  const summary=selectedSummary?.found ? selectedSummary.population : { contract_count: filtered.length, current_registered_value: 0, year_label: "" };
-  const timingSummary=selectedSummary?.found && selectedSummary.registration_timing ? selectedSummary.registration_timing : { eligible_contract_count:0, retroactive_contract_count:0, retroactive_share:null, missing_date_contract_count:0, total_contract_count:0, missing_date_share:null, median_lag_days:null, p75_lag_days:null, p90_lag_days:null };
-  const publishedGroups=selectedSummary?.groups;
-  const groupedLegacy=publishedGroups ? {
-    groups: publishedGroups.shown_groups || [],
-    shown_groups: publishedGroups.shown_groups || [],
-    value_key: publishedGroups.value_key,
-  } : { groups: [], shown_groups: [], value_key: "sum_current_registered_amount" };
+  const summary=summaryPanel.population || { contract_count: filtered.length, current_registered_value: 0, year_label: "" };
+  const timingSummary=summaryPanel.registration_timing;
+  const groupedLegacy=summaryPanel.grouped;
   let grouped=groupedLegacy;
   if(!timingView){
     try{
@@ -971,14 +963,9 @@ async function renderAnalyticalProjection(rows){
       const valueKey=valueKeyForMeasure(measure);
       grouped={
         ...groupedLegacy,
-        // The capability owns the ranked groups and exact drill-through ids;
-        // timing-only metadata stays on the existing timing presentation.
         shown_groups:capability.groups.map(group=>({...group,[valueKey]:group.value})),
       };
-    }catch(_error){
-      // A malformed or unavailable projection keeps the existing local empty
-      // or degraded rendering instead of blanking the Contracts page.
-    }
+    }catch{ /* unavailable projection keeps the prior groups */ }
   }
   const measureLabel=analyticalMeasureLabel(measure);
   renderAnalyticalVendorConcentration(registeredProjection.registered_contract_analytics || null,filters,measure,urlFilters.agency);

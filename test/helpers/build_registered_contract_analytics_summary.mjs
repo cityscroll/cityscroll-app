@@ -57,13 +57,16 @@ function stripGroupedCoverage(grouped) {
   }));
 }
 
-function boundConcentration(concentration, { topN = DEFAULT_TOP_N } = {}) {
+function boundConcentration(concentration, { topN = DEFAULT_TOP_N, sampleLimit = DEFAULT_SAMPLE_LIMIT } = {}) {
   const named = concentration.vendors.filter((vendor) => !vendor.unclassified);
   const unclassified = concentration.vendors.filter((vendor) => vendor.unclassified);
   const boundedVendors = named
     .slice(0, topN)
     .concat(unclassified)
-    .map(({ contract_ids: _ids, ...vendor }) => vendor);
+    .map(({ contract_ids, ...vendor }) => ({
+      ...vendor,
+      contract_sample: Array.isArray(contract_ids) ? [...new Set(contract_ids)].slice(0, sampleLimit) : [],
+    }));
   return {
     measure: concentration.measure,
     value_field: concentration.value_field,
@@ -86,10 +89,10 @@ function boundGroupSummary(grouped, { sampleLimit = DEFAULT_SAMPLE_LIMIT } = {})
   return {
     value_key: grouped.value_key,
     group_count: grouped.groups.length,
-    shown_groups: grouped.shown_groups.map(({ contract_ids, prefilter: _prefilter, ...group }) => ({
+    shown_groups: grouped.groups.map(({ contract_ids, prefilter: _prefilter, ...group }) => ({
       ...group,
       contract_sample: Array.isArray(contract_ids)
-        ? contract_ids.slice(0, sampleLimit)
+        ? [...new Set(contract_ids)].slice(0, sampleLimit)
         : [],
     })),
   };
@@ -220,7 +223,7 @@ export function buildRegisteredContractAnalyticsReadModel(
             concentration: Object.fromEntries(
               CONCENTRATION_MEASURES.map((measure) => [
                 measure,
-                boundConcentration(vendorConcentration(fyRows, { measure, topN }), { topN }),
+                boundConcentration(vendorConcentration(fyRows, { measure, topN }), { topN, sampleLimit }),
               ]),
             ),
             registration_timing: registrationTimingSummary(fyRows),
@@ -244,7 +247,7 @@ export function buildRegisteredContractAnalyticsReadModel(
           concentration: Object.fromEntries(
             CONCENTRATION_MEASURES.map((measure) => [
               measure,
-              boundConcentration(vendorConcentration(agencyRows, { measure, topN }), { topN }),
+              boundConcentration(vendorConcentration(agencyRows, { measure, topN }), { topN, sampleLimit }),
             ]),
           ),
           registration_timing: registrationTimingSummary(agencyRows),

@@ -132,7 +132,7 @@ async function readAnalyticalProjectionJson(path, { signal } = {}) {
   return response.json();
 }
 
-async function readAnalyticalProjection(env, { keepRow, signal } = {}) {
+async function readAnalyticalProjection(env, { keepRow, signal, includeSummary = false } = {}) {
   const injected = env?.ANALYTICAL_PROJECTION
     || env?.ANALYTICAL_REGISTERED_CONTRACTS
     || (env?.schema === ANALYTICAL_PROJECTION_SCHEMA ? env : null);
@@ -142,7 +142,7 @@ async function readAnalyticalProjection(env, { keepRow, signal } = {}) {
       ...injected,
       ...(keepRow ? { rows } : {}),
       registered_contract_analytics: injected.registered_contract_analytics
-        || env?.REGISTERED_CONTRACT_ANALYTICS
+        || (includeSummary ? env?.REGISTERED_CONTRACT_ANALYTICS : null)
         || null,
     };
   }
@@ -155,6 +155,7 @@ async function readAnalyticalProjection(env, { keepRow, signal } = {}) {
     { keepRow },
   );
   if (!projection) throw new Error("registered contract analytical projection is incomplete");
+  if (!includeSummary) return projection;
   let summary = env?.REGISTERED_CONTRACT_ANALYTICS || null;
   if (!summary) {
     try {
@@ -538,7 +539,7 @@ export function workerContractsAnalysis(env) {
     async execute(input) {
       try {
         const detailIndex = await readProcurementDetailIndex(env);
-        return analyzeRegisteredContracts(await readAnalyticalProjection(env), input, detailIndex);
+        return analyzeRegisteredContracts(await readAnalyticalProjection(env, { includeSummary: true }), input, detailIndex);
       } catch (error) {
         console.error("Contracts analysis projection unavailable:", String(error?.message || error));
         return {

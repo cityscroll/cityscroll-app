@@ -261,6 +261,36 @@ export function validateRegisteredContractAnalyticsReadModel(document) {
  * fiscal year, measure, group dimension, and City Record coverage threshold
  * or amount band without performing client-side aggregation.
  */
+const EMPTY_REGISTRATION_TIMING = Object.freeze({
+  eligible_contract_count: 0,
+  retroactive_contract_count: 0,
+  retroactive_share: null,
+  missing_date_contract_count: 0,
+  total_contract_count: 0,
+  missing_date_share: null,
+  median_lag_days: null,
+  p75_lag_days: null,
+  p90_lag_days: null,
+});
+
+/** Panel fields the Contracts page reads from one published summary selection. */
+export function publishedAnalyticalGroups(document, selection = {}) {
+  const selected = selectRegisteredContractAnalyticsSummary(document, selection);
+  const found = Boolean(selected?.found);
+  const shown = selected?.groups?.shown_groups || [];
+  return {
+    found,
+    population: found ? selected.population : null,
+    registration_timing: found && selected.registration_timing ? selected.registration_timing : EMPTY_REGISTRATION_TIMING,
+    concentration: found ? selected.concentration : null,
+    grouped: {
+      groups: shown,
+      shown_groups: shown,
+      value_key: selected?.groups?.value_key || "sum_current_registered_amount",
+    },
+  };
+}
+
 export function selectRegisteredContractAnalyticsSummary(
   document,
   {

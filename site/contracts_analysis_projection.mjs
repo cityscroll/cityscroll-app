@@ -177,19 +177,45 @@ function groupBrowse(input, groupBy, label) {
     href: `https://api.cityscroll.org/contracts?${new URLSearchParams({ ...args, population: "registered", group_by: groupBy, group_label: label, limit: 50 })}` };
 }
 
+function groupMemberIds(group, rows, input, groupBy) {
+  const sampleLimit = input.sampleLimit || CONTRACTS_ANALYSIS_LIMITS.defaultSample;
+  const wantFull = input.identifiers === "full";
+  const stored = [...new Set(group.contract_ids || group.contract_sample || [])];
+  const population = Number.isInteger(group.contract_count) ? group.contract_count : stored.length;
+  if (!wantFull && stored.length >= Math.min(sampleLimit, population)) return stored.slice(0, sampleLimit);
+  const dimension = { agency: "agency", vendor: "prime_vendor", registration_fiscal_year: "registration_fiscal_year", amount_band: "contract_amount_band" }[groupBy];
+  if (!dimension || !Array.isArray(rows) || !rows.length) return wantFull ? stored : stored.slice(0, sampleLimit);
+  const seen = new Set();
+  const matched = [];
+  for (const row of rows) {
+    if (String(readerDimensionValue(row?.[dimension])) !== String(group.label)) continue;
+    const id = String(row?.prime_contract_id || "").trim();
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    matched.push(id);
+    if (!wantFull && matched.length >= sampleLimit) break;
+  }
+  const ids = matched.length ? matched : stored;
+  return wantFull ? ids : ids.slice(0, sampleLimit);
+}
+
 function summaryGroups(selected, input) {
   const groupBy = input.groupBy || "agency";
   const measure = input.measure || "current";
   const bucket = selected?.groups;
   if (bucket?.shown_groups?.length) return bucket.shown_groups;
   if (groupBy === "vendor" && selected?.concentration?.vendors?.length) {
-    return selected.concentration.vendors.filter((vendor) => !vendor.unclassified).map((vendor) => ({
+    const vendors = selected.concentration.vendors.filter((vendor) => !vendor.unclassified).map((vendor) => ({
       label: vendor.label,
       contract_count: vendor.contract_count,
       sum_current_registered_amount: measure === "original" ? 0 : vendor.registered_value,
       sum_original_registered_amount: measure === "original" ? vendor.registered_value : 0,
       contract_sample: Array.isArray(vendor.contract_sample) ? vendor.contract_sample : [],
     }));
+    if (measure === "count") {
+      vendors.sort((left, right) => right.contract_count - left.contract_count || String(left.label).localeCompare(String(right.label)));
+    }
+    return vendors;
   }
   return [];
 }
@@ -210,10 +236,10 @@ export function analyzeContractsProjection(projection, input = {}, detailIndex =
     groupBy,
     coverageAmountBand: input.amountBand ?? null,
   });
-  if (!selected?.found) throw new Error("registered contract analytical projection is unavailable");
+  const scope = selected?.found ? selected : { found: false, population: null, groups: null, concentration: null };
   const summaryCannotExpress = input.vendor != null || input.minAmount != null || input.maxAmount != null
     || input.retroactive != null || input.cityRecordMatch != null;
-  const shown = summaryCannotExpress ? [] : summaryGroups(selected, input);
+  const shown = summaryCannotExpress || !scope.found ? [] : summaryGroups(scope, input);
   const valueKey = measure === "original" ? "sum_original_registered_amount"
     : measure === "count" ? "contract_count" : "sum_current_registered_amount";
   const grouped = { groups: shown, shown_groups: shown, value_key: valueKey };
@@ -222,8 +248,14 @@ export function analyzeContractsProjection(projection, input = {}, detailIndex =
   if (input.cursor && offset >= grouped.groups.length) throw new TypeError("invalid group cursor");
   const groups = grouped.groups.slice(offset, offset + (input.limit || CONTRACTS_ANALYSIS_LIMITS.defaultGroups)).map((group) => {
     const value = Number(group[grouped.value_key]) || 0;
-    const ids = [...new Set(group.contract_ids || group.contract_sample || [])];
+    const ids = groupMemberIds(group, rows, input, groupBy);
     const detail = groupContractDetail(ids, detailIndex);
+    const population = Number.isInteger(group.contract_count) ? group.contract_count : ids.length;
+    const retrieval = ids.length === population ? detail.contract_retrieval : {
+      resolution: detail.contract_retrieval.resolution,
+      retrievable_contract_count: detailIndex ? Math.min(detail.contract_retrieval.retrievable_contract_count, population) : 0,
+      not_retrievable_contract_count: population - (detailIndex ? Math.min(detail.contract_retrieval.retrievable_contract_count, population) : 0),
+    };
     return {
       label: group.label,
       value,
@@ -231,7 +263,7 @@ export function analyzeContractsProjection(projection, input = {}, detailIndex =
       unit: view.unit,
       contract_count: group.contract_count,
       contract_sample: ids.slice(0, input.sampleLimit || CONTRACTS_ANALYSIS_LIMITS.defaultSample).map((id) => registeredContractReference(id, detailIndex)),
-      contract_retrieval: detail.contract_retrieval,
+      contract_retrieval: retrieval,
       ...(input.identifiers === "full" ? { contract_ids: ids, contract_procurement_ids: detail.contract_procurement_ids } : {}),
       browse: groupBrowse(input, groupBy, group.label),
       drill_through: { href: groupHref(input, groupBy, group.label), filters: groupFilters(input, groupBy, group.label) },
@@ -239,7 +271,7 @@ export function analyzeContractsProjection(projection, input = {}, detailIndex =
   });
   const retrievableContractCount = groups.reduce((sum, group) => sum + group.contract_retrieval.retrievable_contract_count, 0);
   const notRetrievableContractCount = groups.reduce((sum, group) => sum + group.contract_retrieval.not_retrievable_contract_count, 0);
-  const population = selected.population || {};
+  const population = scope.population || {};
   const denominatorContractCount = population.contract_count || 0;
   const denominatorValue = measure === "count"
     ? denominatorContractCount
@@ -247,7 +279,7 @@ export function analyzeContractsProjection(projection, input = {}, detailIndex =
       ? shown.reduce((sum, group) => sum + (Number(group.sum_original_registered_amount) || 0), 0)
       : Number(population.current_registered_value) || 0;
   const denominatorValueCount = denominatorContractCount;
-  const coverage = selected.city_record_coverage_all || {
+  const coverage = scope.city_record_coverage_all || {
     eligible_contract_count: 0,
     matched_contract_count: 0,
     unmatched_contract_count: 0,
@@ -256,7 +288,9 @@ export function analyzeContractsProjection(projection, input = {}, detailIndex =
     matched_registered_value: 0,
     buckets: {},
   };
-  const registrationTiming = selected.registration_lag_stratification || {};
+  const registrationTiming = scope.registration_lag_stratification?.all_eligible
+    ? scope.registration_lag_stratification
+    : undefined;
   const selectedDescription = denominatorContractCount
     ? `${denominatorContractCount.toLocaleString("en-US")} exact registered-contract rows after the requested filters`
     : "No exact registered-contract rows after the requested filters";
@@ -285,7 +319,7 @@ export function analyzeContractsProjection(projection, input = {}, detailIndex =
         contract_count: denominatorContractCount,
         source_population: projection.source_population || {},
         snapshot_date: projection.snapshot_date || null,
-        registration_timing: registrationTiming,
+        ...(registrationTiming ? { registration_timing: registrationTiming } : {}),
       },
       coverage: {
         statement: `CityScroll found an exact City Record notice for ${coverage.matched_contract_count.toLocaleString("en-US")} of ${coverage.eligible_contract_count.toLocaleString("en-US")} eligible registered contracts; contracts without a PIN cannot be evaluated and stay a separate count.`,
