@@ -10,13 +10,13 @@ import {
   readAttachmentDocument,
   textLayerLinesFromReading,
 } from "../warehouse/lib/attachment_document_read.mjs";
+import { runExtractor } from "./helpers/attachment_tables_runner.mjs";
 import * as fixtureOfficeReader from "./helpers/fixture_office_reader.mjs";
 import {
   publicAttachmentTextFields,
   stampAttachmentText,
 } from "../warehouse/lib/attachment_text.mjs";
 
-import { runExtractor } from "../warehouse/scripts/attachment_tables.mjs";
 import { stampAttachmentTables } from "../warehouse/lib/attachment_tables.mjs";
 
 const fixtureDocx = new URL(

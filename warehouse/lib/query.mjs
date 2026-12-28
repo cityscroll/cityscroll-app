@@ -26,21 +26,38 @@ function resolvePython() {
   return process.env.WAREHOUSE_PYTHON || "python3";
 }
 
+const DUCKDB_QUERY_PYTHON = [
+  "import json, sys",
+  "try:",
+  "    import duckdb",
+  "except ImportError as exc:",
+  "    raise SystemExit('duckdb Python package required. Use warehouse/.venv/bin/python.') from exc",
+  "con = duckdb.connect(database=sys.argv[1], read_only=True)",
+  "try:",
+  "    con.execute('PRAGMA threads=1')",
+  "    cur = con.execute(sys.argv[2])",
+  "    cols = [d[0] for d in cur.description]",
+  "    rows = [dict(zip(cols, row)) for row in cur.fetchall()]",
+  "finally:",
+  "    con.close()",
+  "print(json.dumps(rows, indent=2, default=str))",
+].join("\n");
+
 /**
  * Run SQL against the warehouse catalog. Returns parsed JSON rows.
  * @param {string} sql
  * @param {{ python?: string, maxBuffer?: number }} [opts]
  */
 export function queryWarehouse(sql, opts = {}) {
+  const catalog = duckdbPath();
   if (!catalogExists()) {
     throw new Error(
-      `DuckDB catalog missing at ${duckdbPath()}. Run warehouse ingest first ` +
+      `DuckDB catalog missing at ${catalog}. Run warehouse ingest first ` +
         `(see warehouse/README.md).`
     );
   }
   const python = opts.python || resolvePython();
-  const script = join(WAREHOUSE_DIR, "scripts", "register_duckdb.py");
-  const r = spawnSync(python, [script, "--sql", sql, "--format", "json"], {
+  const r = spawnSync(python, ["-c", DUCKDB_QUERY_PYTHON, catalog, sql], {
     encoding: "utf8",
     maxBuffer: opts.maxBuffer || DEFAULT_QUERY_MAX_BUFFER_BYTES,
   });

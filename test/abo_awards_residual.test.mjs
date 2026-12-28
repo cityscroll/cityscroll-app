@@ -109,13 +109,7 @@ test("published receipt and payload contract preserve the honest-absent result",
   assert.match(payload.unresolved.semantics, /no speculative/i);
 });
 
-test("collector, warehouse registry, and source contracts expose the infrastructure contract", () => {
-  const collector = readFileSync(join(ROOT, "warehouse/scripts/abo_awards.mjs"), "utf8");
-  assert.match(collector, /CityScrollWarehouse\/0\.3/);
-  assert.match(collector, /checkpoint\.json/);
-  assert.match(collector, /delayMs < 250/);
-  assert.match(collector, /HTTP 403\); stopped without retry/);
-
+test("warehouse registry and source contracts expose the infrastructure contract", () => {
   const datasets = JSON.parse(readFileSync(join(ROOT, "warehouse/datasets.v0.json"), "utf8"));
   for (const id of ["abo-local-authorities", "abo-local-development-corporations", "abo-state-authorities"]) {
     assert.ok(datasets.datasets[id], `${id} is missing from warehouse registry`);

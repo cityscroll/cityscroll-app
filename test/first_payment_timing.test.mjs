@@ -6,6 +6,7 @@ import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
 import { withTempDir } from "../tools/lib/with_temp_dir.mjs";
+import { stagePaymentPopulationFixture } from "./helpers/payment_population_fixture.mjs";
 import {
   FIRST_PAYMENT_TIMING_SCHEMA,
   createFirstPaymentTracker,
@@ -27,12 +28,13 @@ async function withFixturePopulation(fn) {
   await withTempDir("first-payment-timing-test", async (stage) => {
     const receipt = join(stage, "receipt.json");
     const payments = join(stage, "payments.csv");
-    const collected = run([
-      "warehouse/scripts/checkbook_payment_population.mjs", "--from-fixture",
-      "--fixture", join(FIXTURE, "collector.json"), "--fiscal-years", "2026", "--page-size", "1000",
-      "--stage-dir", stage, "--receipt", receipt, "--output", payments,
-    ]);
-    assert.equal(collected.status, 0, collected.stderr || collected.stdout);
+    stagePaymentPopulationFixture({
+      fixturePath: join(FIXTURE, "collector.json"),
+      fiscalYears: [2026],
+      pageSize: 1000,
+      outputPath: payments,
+      receiptPath: receipt,
+    });
     await fn({ stage, receipt, payments });
   });
 }

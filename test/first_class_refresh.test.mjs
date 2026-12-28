@@ -839,7 +839,7 @@ test("hosted resident contract builder consumes a verified awards pin in a cold 
   });
 });
 
-test("scheduled payment acquisition requests a new population instead of reusing the shared cache", () => {
+test("scheduled payment materialization invokes the analytical payments builder", () => {
   const payment = canonical().first_class_artifacts.find((row) => row.id === "contracts-payments");
   const calls = [];
   withTempDirSync("payment-refresh", (root) => {
@@ -852,7 +852,7 @@ test("scheduled payment acquisition requests a new population instead of reusing
       },
     });
     assert.equal(receipt.status, "succeeded");
-    assert.deepEqual(calls[0], [process.execPath, join(root, "warehouse/scripts/checkbook_payment_population.mjs"), "--refresh"]);
+    assert.deepEqual(calls[0], [process.execPath, join(root, "tools/build_analytical_payments.mjs")]);
   });
 });
 

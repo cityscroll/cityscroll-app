@@ -7,8 +7,8 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { assertAttachmentOcrReady, attachmentTablesFromReading, attachmentTextFromReading, readAttachmentDocument } from "../warehouse/lib/attachment_document_read.mjs";
+import { runExtractor } from "../test/helpers/attachment_tables_runner.mjs";
 import { pdfPageExtractorPython } from "../warehouse/lib/seqra_document_extraction.mjs";
-import { runExtractor } from "../warehouse/scripts/attachment_tables.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const incumbent = "a227fd238638ee47b879ea2e5590729f99da7170";

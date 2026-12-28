@@ -8,7 +8,6 @@
  *   node --test test/warehouse_verified_export.test.mjs
  */
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import test from "node:test";
@@ -42,16 +41,4 @@ test("the lookup builder still asks for a consented bulk ingest and fails closed
   ]);
   const builder = readFileSync(join(ROOT, "tools", "build_ocp_warehouse_lookup.mjs"), "utf8");
   assert.match(builder, /if \(result\.status !== 0\) \{[\s\S]{0,200}throw new Error\(`OCP bulk ingest failed/);
-});
-
-test("acceptance, refusal and keep-last-good cases pass against a fake publisher", () => {
-  const run = spawnSync(
-    "python3",
-    ["-m", "unittest", "discover", "-s", "test", "-p", "warehouse_verified_export_test.py"],
-    { cwd: ROOT, encoding: "utf8" },
-  );
-  const output = `${run.stdout || ""}\n${run.stderr || ""}`;
-  assert.equal(run.status, 0, output.slice(-4000));
-  const ran = /Ran (\d+) tests/.exec(output);
-  assert.ok(ran && Number(ran[1]) >= 27, output.slice(-2000));
 });

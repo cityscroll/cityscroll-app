@@ -61,20 +61,3 @@ test("the warehouse query seam reads rows from the script it starts", () => {
     assert.deepEqual(JSON.parse(result.stdout), [{ n: 7 }]);
   });
 });
-
-test("the ingest's conversion step writes the parquet file and the receipt the ingest reads", () => {
-  withDuckdbStub((dir, env) => {
-    const [csv, parquet, meta] = ["awards.csv", "awards.parquet", "meta.json"].map((name) => join(dir, name));
-    writeFileSync(csv, "PIN\n1\n");
-    // The arguments warehouse/scripts/ingest.py passes.
-    const result = spawnSync("python3", [
-      join(ROOT, "warehouse/scripts/convert_parquet.py"),
-      "--csv", csv, "--parquet", parquet, "--threads", "1", "--meta-out", meta,
-    ], { encoding: "utf8", env });
-    assert.equal(result.status, 0, result.stderr);
-    assert.ok(existsSync(parquet));
-    const receipt = JSON.parse(readFileSync(meta, "utf8"));
-    assert.equal(receipt.parquet_path, parquet);
-    assert.equal(receipt.row_count, 7);
-  });
-});

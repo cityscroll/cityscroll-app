@@ -151,35 +151,3 @@ describe("WH-03 committed materialization + speed receipt", () => {
     }
   });
 });
-
-describe("WH-03 DuckDB query seam (when catalog present)", () => {
-  it("looks up fixture rows by request_id without SODA", () => {
-    const py = join(WAREHOUSE_DIR, ".venv", "bin", "python");
-    if (!existsSync(py)) return;
-
-    withScratchWarehouseRoot(() => {
-      spawnSync(
-        py,
-        [
-          join(WAREHOUSE_DIR, "scripts", "ingest.py"),
-          "--dataset",
-          "ocp-recent-contract-awards",
-          "--from-fixture",
-          "--limit",
-          "5",
-          "--force-headroom",
-        ],
-        { cwd: ROOT, encoding: "utf8", env: { ...process.env } }
-      );
-      assert.equal(catalogExists(), true, "fixture ingest should create a scratch catalog");
-
-      assert.match(sqlOcpByRequestId("FIX001"), /request_id/);
-      const r = lookupOcpAwardRowsFromWarehouse({ request_id: "FIX001" });
-      assert.equal(r.ok, true);
-      assert.equal(r.path, "warehouse");
-      assert.ok(r.rows.length >= 1);
-      assert.equal(r.rows[0].request_id, "FIX001");
-      assert.equal(r.rows[0].vendor_name, "FIXTURE VENDOR A");
-    });
-  });
-});

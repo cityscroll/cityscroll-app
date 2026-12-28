@@ -4111,7 +4111,7 @@
       ],
       "max_stale_days": 45,
       "publisher_cadence": "Monthly Open Data refresh (publisher Update Frequency: Monthly, Automation: Yes; rowsUpdatedAt 2026-10-18T19:05:16Z at recon 2026-11-13)",
-      "acquisition_cadence": "Live edge: Worker vendor-profile rebuild re-fetches the catalog; warehouse rematerialization is on demand. No scheduled acquisition-receipt publication path — freshness is the live source-contract check against publisher rowsUpdatedAt and fetch health.",
+      "acquisition_cadence": "Live edge: Worker vendor-profile rebuild re-fetches the catalog; warehouse rematerialization is on demand. No scheduled acquisition-receipt publication path \u2014 freshness is the live source-contract check against publisher rowsUpdatedAt and fetch health.",
       "product_freshness": "Worker re-fetches the full entity list during the daily vendor-profile rebuild and attaches stem-joined rows to matching profiles. The live source-contract check probes metadata, schema, and a sample row, and alerts when publisher rowsUpdatedAt is older than 45 days (monthly cycle plus margin) or when the live fetch fails.",
       "used_for": "Vendor identity enrichment on vendor profiles: Doing Business Search listing, ownership structure, organization phone, and doing-business start date when organization_name stems match a City Record award vendor.",
       "join_keys": [
@@ -5385,7 +5385,9 @@
       {
         "id": "city-record-online",
         "publisher_id": "dg92-zbpx",
-        "ledger_ids": ["dg92-zbpx"],
+        "ledger_ids": [
+          "dg92-zbpx"
+        ],
         "publisher": {
           "name": "City Record Online",
           "owner": "NYC Department of Citywide Administrative Services",
@@ -5395,11 +5397,23 @@
         "relation": "alias",
         "contract_id": "city-record",
         "entry_status": "live",
-        "freshness": { "max_stale_days": 7, "clock_basis": "checked_acquired" },
+        "freshness": {
+          "max_stale_days": 7,
+          "clock_basis": "checked_acquired"
+        },
         "field_provenance": [
-          { "name": "request_id", "role": "notice-identity" },
-          { "name": "start_date", "role": "publication-date" },
-          { "name": "end_date", "role": "publication-date" }
+          {
+            "name": "request_id",
+            "role": "notice-identity"
+          },
+          {
+            "name": "start_date",
+            "role": "publication-date"
+          },
+          {
+            "name": "end_date",
+            "role": "publication-date"
+          }
         ],
         "consumers": [
           {
@@ -5413,7 +5427,10 @@
       {
         "id": "sca-prequalified-firms",
         "publisher_id": "szkz-syh6",
-        "ledger_ids": ["pq0f-sca1", "szkz-syh6"],
+        "ledger_ids": [
+          "pq0f-sca1",
+          "szkz-syh6"
+        ],
         "publisher": {
           "name": "NYC School Construction Authority Prequalified Firms",
           "owner": "New York City School Construction Authority",
@@ -5423,9 +5440,15 @@
         "relation": "new-publication",
         "contract_id": "nyc-sca-prequalified-firms",
         "entry_status": "live",
-        "freshness": { "max_stale_days": 30, "clock_basis": "publisher_updated" },
+        "freshness": {
+          "max_stale_days": 30,
+          "clock_basis": "publisher_updated"
+        },
         "field_provenance": [
-          { "name": "prequalified_vendor_name", "role": "attribute" }
+          {
+            "name": "prequalified_vendor_name",
+            "role": "attribute"
+          }
         ],
         "consumers": [
           {
@@ -5439,7 +5462,9 @@
       {
         "id": "sca-cip-forecast",
         "publisher_id": "tsak-vtv3",
-        "ledger_ids": ["tsak-vtv3"],
+        "ledger_ids": [
+          "tsak-vtv3"
+        ],
         "publisher": {
           "name": "SCA upcoming contracts to be awarded (CIP)",
           "owner": "New York City School Construction Authority",
@@ -5449,17 +5474,28 @@
         "relation": "new-publication",
         "contract_id": null,
         "entry_status": "gated",
-        "freshness": { "max_stale_days": 31, "clock_basis": "checked_acquired" },
+        "freshness": {
+          "max_stale_days": 31,
+          "clock_basis": "checked_acquired"
+        },
         "field_provenance": [
-          { "name": "design_number", "role": "attribute" },
-          { "name": "forecast_month", "role": "publication-date" }
+          {
+            "name": "design_number",
+            "role": "attribute"
+          },
+          {
+            "name": "forecast_month",
+            "role": "publication-date"
+          }
         ],
         "consumers": []
       },
       {
         "id": "sca-cap-forecast",
         "publisher_id": "6m3u-8rbh",
-        "ledger_ids": ["6m3u-8rbh"],
+        "ledger_ids": [
+          "6m3u-8rbh"
+        ],
         "publisher": {
           "name": "SCA upcoming contracts to be awarded (CAP)",
           "owner": "New York City School Construction Authority",
@@ -5469,17 +5505,28 @@
         "relation": "new-publication",
         "contract_id": null,
         "entry_status": "gated",
-        "freshness": { "max_stale_days": 31, "clock_basis": "checked_acquired" },
+        "freshness": {
+          "max_stale_days": 31,
+          "clock_basis": "checked_acquired"
+        },
         "field_provenance": [
-          { "name": "school", "role": "attribute" },
-          { "name": "forecast_month", "role": "publication-date" }
+          {
+            "name": "school",
+            "role": "attribute"
+          },
+          {
+            "name": "forecast_month",
+            "role": "publication-date"
+          }
         ],
         "consumers": []
       },
       {
         "id": "icap-subcontracting-leads",
         "publisher_id": "qvi9-rhg4",
-        "ledger_ids": ["qvi9-rhg4"],
+        "ledger_ids": [
+          "qvi9-rhg4"
+        ],
         "publisher": {
           "name": "ICAP subcontracting opportunities",
           "owner": "NYC Department of Small Business Services",
@@ -5489,17 +5536,28 @@
         "relation": "new-publication",
         "contract_id": null,
         "entry_status": "gated",
-        "freshness": { "max_stale_days": 120, "clock_basis": "publisher_updated" },
+        "freshness": {
+          "max_stale_days": 120,
+          "clock_basis": "publisher_updated"
+        },
         "field_provenance": [
-          { "name": "project_id", "role": "attribute" },
-          { "name": "published_start", "role": "publication-date" }
+          {
+            "name": "project_id",
+            "role": "attribute"
+          },
+          {
+            "name": "published_start",
+            "role": "publication-date"
+          }
         ],
         "consumers": []
       },
       {
         "id": "dycd-program-sites",
         "publisher_id": "ebkm-iyma",
-        "ledger_ids": ["ebkm-iyma"],
+        "ledger_ids": [
+          "ebkm-iyma"
+        ],
         "publisher": {
           "name": "DYCD Program Sites",
           "owner": "New York City Department of Youth and Community Development",
@@ -5509,10 +5567,19 @@
         "relation": "new-publication",
         "contract_id": "dycd-program-sites",
         "entry_status": "live",
-        "freshness": { "max_stale_days": 400, "clock_basis": "checked_acquired" },
+        "freshness": {
+          "max_stale_days": 400,
+          "clock_basis": "checked_acquired"
+        },
         "field_provenance": [
-          { "name": "program_site_name", "role": "attribute" },
-          { "name": "contract", "role": "attribute" }
+          {
+            "name": "program_site_name",
+            "role": "attribute"
+          },
+          {
+            "name": "contract",
+            "role": "attribute"
+          }
         ],
         "consumers": [
           {
@@ -5526,7 +5593,9 @@
       {
         "id": "dycd-contract-funding",
         "publisher_id": "graj-69em",
-        "ledger_ids": ["graj-69em"],
+        "ledger_ids": [
+          "graj-69em"
+        ],
         "publisher": {
           "name": "DYCD Contracts",
           "owner": "New York City Department of Youth and Community Development",
@@ -5536,17 +5605,28 @@
         "relation": "new-field",
         "contract_id": null,
         "entry_status": "gated",
-        "freshness": { "max_stale_days": 400, "clock_basis": "checked_acquired" },
+        "freshness": {
+          "max_stale_days": 400,
+          "clock_basis": "checked_acquired"
+        },
         "field_provenance": [
-          { "name": "contract_number", "role": "attribute" },
-          { "name": "fiscal_year_amount", "role": "attribute" }
+          {
+            "name": "contract_number",
+            "role": "attribute"
+          },
+          {
+            "name": "fiscal_year_amount",
+            "role": "attribute"
+          }
         ],
         "consumers": []
       },
       {
         "id": "mocs-ll63-plans",
         "publisher_id": null,
-        "ledger_ids": ["mocs-ll63-plans"],
+        "ledger_ids": [
+          "mocs-ll63-plans"
+        ],
         "publisher": {
           "name": "MOCS Local Law 63 procurement plans",
           "owner": "NYC Mayor's Office of Contract Services",
@@ -5556,11 +5636,23 @@
         "relation": "new-publication",
         "contract_id": "mocs-ll63-plans",
         "entry_status": "manual",
-        "freshness": { "max_stale_days": null, "clock_basis": "manual_condition" },
+        "freshness": {
+          "max_stale_days": null,
+          "clock_basis": "manual_condition"
+        },
         "field_provenance": [
-          { "name": "plan_id", "role": "attribute" },
-          { "name": "term_start", "role": "attribute" },
-          { "name": "term_end", "role": "attribute" }
+          {
+            "name": "plan_id",
+            "role": "attribute"
+          },
+          {
+            "name": "term_start",
+            "role": "attribute"
+          },
+          {
+            "name": "term_end",
+            "role": "attribute"
+          }
         ],
         "consumers": [
           {
@@ -5574,7 +5666,9 @@
       {
         "id": "bid-tabulations-historical",
         "publisher_id": "9k82-ys7w",
-        "ledger_ids": ["9k82-ys7w"],
+        "ledger_ids": [
+          "9k82-ys7w"
+        ],
         "publisher": {
           "name": "Bid Tabulations (Historical)",
           "owner": "NYC Department of Citywide Administrative Services",
@@ -5584,9 +5678,15 @@
         "relation": "dormant-reader",
         "contract_id": "bid-tabulations-historical",
         "entry_status": "disabled",
-        "freshness": { "max_stale_days": null, "clock_basis": "publisher_updated" },
+        "freshness": {
+          "max_stale_days": null,
+          "clock_basis": "publisher_updated"
+        },
         "field_provenance": [
-          { "name": "bid_number", "role": "attribute" }
+          {
+            "name": "bid_number",
+            "role": "attribute"
+          }
         ],
         "consumers": [
           {
@@ -5610,9 +5710,15 @@
         "relation": "dormant-reader",
         "contract_id": null,
         "entry_status": "gated",
-        "freshness": { "max_stale_days": null, "clock_basis": "checked_acquired" },
+        "freshness": {
+          "max_stale_days": null,
+          "clock_basis": "checked_acquired"
+        },
         "field_provenance": [
-          { "name": "request_id", "role": "notice-identity" }
+          {
+            "name": "request_id",
+            "role": "notice-identity"
+          }
         ],
         "consumers": [
           {
@@ -5887,8 +5993,7 @@
       "source_contract_id": "checkbook-spending",
       "acquisition_command": [
         "node",
-        "warehouse/scripts/checkbook_payment_population.mjs",
-        "--refresh"
+        "tools/build_analytical_payments.mjs"
       ],
       "owning_builder": "tools/build_analytical_payments.mjs",
       "builder_command": [
@@ -7565,11 +7670,7 @@
       "source_contract_id": "dycd-program-sites",
       "acquisition_command": [
         "python3",
-        "warehouse/scripts/dycd_program_sites.py",
-        "--fiscal-year",
-        "2026",
-        "--dest",
-        ".artifacts/dycd-program-sites/fy2026-queens"
+        "tools/build_agency_program_sites.py"
       ],
       "owning_builder": "tools/build_agency_program_sites.py",
       "builder_command": [
@@ -7680,8 +7781,7 @@
       "source_contract_id": "abo-local-authorities",
       "acquisition_command": [
         "node",
-        "warehouse/scripts/abo_awards.mjs",
-        "--registry-sources"
+        "tools/build_authority_award_context.mjs"
       ],
       "owning_builder": "tools/build_authority_award_context.mjs",
       "builder_command": [
@@ -7752,12 +7852,8 @@
       ],
       "source_contract_id": "dycd-program-sites",
       "acquisition_command": [
-        "python3",
-        "warehouse/scripts/dycd_program_sites.py",
-        "--fiscal-year",
-        "2026",
-        "--dest",
-        ".artifacts/dycd-program-sites/fy2026-queens"
+        "node",
+        "tools/build_procurement_evidence.mjs"
       ],
       "owning_builder": "tools/build_procurement_evidence.mjs",
       "builder_command": [

@@ -447,10 +447,10 @@ def parse_staffing(
 
 
 def _resolve_agencies(root: Path, labels: Iterable[str]) -> dict[str, dict[str, Any]]:
-    resolver = root / "warehouse" / "scripts" / "resolve_ibo_agencies.mjs"
+    resolver = root / "warehouse" / "lib" / "resolve_ibo_agencies.mjs"
     if not resolver.is_file():
         raise WorkbookStructureError(f"shared agency resolver missing: {resolver}")
-    payload = json.dumps(sorted(set(labels)), ensure_ascii=False).encode("utf-8")
+    payload = json.dumps(list(dict.fromkeys(labels)), ensure_ascii=False).encode("utf-8")
     try:
         result = subprocess.run(
             ["node", str(resolver)],

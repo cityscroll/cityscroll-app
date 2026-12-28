@@ -51,48 +51,6 @@
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
-      "owner": "community-board-minutes",
-      "path": "warehouse/scripts/non_council_outcomes.mjs",
-      "symbol": "collectLive",
-      "input_scale": {
-        "max_documents": 25,
-        "unit": "documents per run"
-      },
-      "budget": {
-        "value": 20,
-        "unit": "ms"
-      },
-      "rationale": "The collector already walks at most 25 documents. Five samples of assembling 25 document rows, including the OCR figure scan, stayed under 20 ms. Fetch time is network, not this loop.",
-      "expires_at": "2027-06-30",
-      "code_digest": "db0e2079007b03a57419b009d2af339e8b496f373511aae60ac6d20b912606e4",
-      "evidence": {
-        "schema": "cityscroll.compute-policy-evidence.v1",
-        "measurement": {
-          "method": "within_budget",
-          "unit": "ms",
-          "input_digest": "2c6905aa28f269bd7912b7206aec1d18185f8ae2367fa1881d2dc8eb2c173eda",
-          "revisions": {
-            "candidate": "convoy/rm-cb-minutes-resolutions"
-          },
-          "engine_counts": {
-            "javascript": 1
-          },
-          "errors": 0,
-          "peak_memory": 7.03,
-          "samples": [
-            0.7179579999999959,
-            0.794124999999994,
-            0.633749999999992,
-            0.6335419999999914,
-            0.7812919999999934
-          ],
-          "median": 0.7179579999999959
-        }
-      },
-      "evidence_digest": "b2c9461c54ad6da3a7116ccb443b190a74cdb8402a7411eb1d11e712ec2c3b4d"
-    },
-    {
-      "schema": "cityscroll.compute-policy-exception.v1",
       "owner": "data-plane",
       "path": "tools/build_council_expense_funding.mjs",
       "symbol": "publishBuild",
@@ -3443,7 +3401,7 @@
       },
       "path": "tools/build_authority_award_context.mjs",
       "symbol": "main",
-      "code_digest": "522befc99f58709823e08bb98d48426c480446c0c3c35735245450f17a41b3aa"
+      "code_digest": "e99ad30470c37fa16adfda87c1b386ce4b8dc2cbb1510a104c9ed8a62f349c78"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3466,7 +3424,7 @@
       },
       "path": "tools/build_authority_award_context.mjs",
       "symbol": "<module>",
-      "code_digest": "fe2e020a6b69f92da364d95b7fad9f3cd8ccb892d758501b3d0dfb2f7fe97ae4"
+      "code_digest": "27dc61b9b294e2b883a5c3c1c20fb091cfed55616ed56acebaa345f67cbb06d7"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3582,98 +3540,6 @@
       "path": "tools/lib/authority_award_context.mjs",
       "symbol": "buildAuthorityAwardContext",
       "code_digest": "4f1c219de7ea881ea4ac16ff1e5e8468a33b3f8a4639f0f72b9881d2b9293f68"
-    },
-    {
-      "schema": "cityscroll.compute-policy-exception.v1",
-      "owner": "data-plane",
-      "input_scale": {
-        "max_rows": 170000,
-        "unit": "authority report rows across the configured sources"
-      },
-      "budget": {
-        "value": 45000,
-        "unit": "ms"
-      },
-      "rationale": "Decode and normalize each 1,000-row publisher page while keeping the latest checkpoint for the authority.",
-      "evidence_path": "docs/evidence/authority-award-context-compute.json",
-      "evidence_digest": "2a07b870ba675970165d900674e4f631a940f5e47b91b87b155ddc31c31d3da9",
-      "recheck_trigger": {
-        "metric": "source_row_count",
-        "threshold": 170000,
-        "action": "Repeat the offline benchmark if the registry-wide authority report population exceeds 170000 rows."
-      },
-      "path": "warehouse/scripts/abo_awards.mjs",
-      "symbol": "fetchAuthorityRows",
-      "code_digest": "8a4e42478baff5e42e61cc6c154c75bfecbb8d69b82b42f407f36cb3e63e584d"
-    },
-    {
-      "schema": "cityscroll.compute-policy-exception.v1",
-      "owner": "data-plane",
-      "input_scale": {
-        "max_rows": 170000,
-        "unit": "authority report rows across the configured sources"
-      },
-      "budget": {
-        "value": 45000,
-        "unit": "ms"
-      },
-      "rationale": "Iterate the configured authority population once per weekly refresh and record which sources completed.",
-      "evidence_path": "docs/evidence/authority-award-context-compute.json",
-      "evidence_digest": "2a07b870ba675970165d900674e4f631a940f5e47b91b87b155ddc31c31d3da9",
-      "recheck_trigger": {
-        "metric": "source_row_count",
-        "threshold": 170000,
-        "action": "Repeat the offline benchmark if the registry-wide authority report population exceeds 170000 rows."
-      },
-      "path": "warehouse/scripts/abo_awards.mjs",
-      "symbol": "collectRegistrySources",
-      "code_digest": "0775b08dd67099deb43324fe6c9ccc3bbbf3f040a1d02407f6f8ee9f6cabc4bf"
-    },
-    {
-      "schema": "cityscroll.compute-policy-exception.v1",
-      "owner": "data-plane",
-      "input_scale": {
-        "max_rows": 170000,
-        "unit": "authority report rows across the configured sources"
-      },
-      "budget": {
-        "value": 45000,
-        "unit": "ms"
-      },
-      "rationale": "Verify the completed cache for each configured authority before giving the weekly builder its source rows.",
-      "evidence_path": "docs/evidence/authority-award-context-compute.json",
-      "evidence_digest": "2a07b870ba675970165d900674e4f631a940f5e47b91b87b155ddc31c31d3da9",
-      "recheck_trigger": {
-        "metric": "source_row_count",
-        "threshold": 170000,
-        "action": "Repeat the offline benchmark if the registry-wide authority report population exceeds 170000 rows."
-      },
-      "path": "warehouse/scripts/abo_awards.mjs",
-      "symbol": "readCachedRegistrySources",
-      "code_digest": "b580dd894b0aadbc82a0d66849c663d3392b796af3ee1cf6b79289d67f3ecdc2"
-    },
-    {
-      "schema": "cityscroll.compute-policy-exception.v1",
-      "owner": "data-plane",
-      "input_scale": {
-        "max_rows": 170000,
-        "unit": "authority report rows across the configured sources"
-      },
-      "budget": {
-        "value": 45000,
-        "unit": "ms"
-      },
-      "rationale": "Keep dated rows for the fixed residual measurement using a bounded-stack append measured with the warm cache.",
-      "evidence_path": "docs/evidence/authority-award-context-compute.json",
-      "evidence_digest": "2a07b870ba675970165d900674e4f631a940f5e47b91b87b155ddc31c31d3da9",
-      "recheck_trigger": {
-        "metric": "source_row_count",
-        "threshold": 170000,
-        "action": "Repeat the offline benchmark if the registry-wide authority report population exceeds 170000 rows."
-      },
-      "path": "warehouse/scripts/abo_awards.mjs",
-      "symbol": "loadLive",
-      "code_digest": "d111338b76e99f30b1aefb45904e318415b55bebb4230192812747f3fbe2d92b"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -5445,54 +5311,6 @@
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
-      "path": "warehouse/scripts/attachment_tables.mjs",
-      "symbol": "main",
-      "owner": "cityscroll-engineering",
-      "input_scale": {
-        "max": 2,
-        "unit": "inventory rows with one eligible attachment"
-      },
-      "budget": {
-        "value": 5.8,
-        "unit": "ms"
-      },
-      "rationale": "The offline replay exercises the existing bounded collector with the reader cache warmed and the complete table payload retained.",
-      "evidence": {
-        "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "warehouse/fixtures/attachment_metadata.json",
-        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
-        "measurement": {
-          "method": "within_budget",
-          "unit": "ms",
-          "input_digest": "6b0a8ed2aae80ee7bcdfa95d2f24867ab3f90167991b636b47b8cb8299138abb",
-          "revisions": {
-            "base": "a227fd238638ee47b879ea2e5590729f99da7170",
-            "caller": "0e1d30f0a579e680292334c81dd076eeabdbc0a14fe06c2bbd880cde3b110baa"
-          },
-          "engine_counts": {
-            "javascript": 1
-          },
-          "errors": 0,
-          "peak_memory": {
-            "value": 60800,
-            "unit": "KiB process high-water RSS"
-          },
-          "samples": [
-            4.429209,
-            3.5675,
-            7.589625,
-            3.546125,
-            5.40175
-          ],
-          "median": 4.429209
-        }
-      },
-      "evidence_digest": "86fdf0accf355308ced5f19ad2b2aa365e49f62168edaec72a043c4decf8df6f",
-      "expires_at": "2027-06-30",
-      "code_digest": "8a93ead2ac00f496e9d3876b4d03689a68185fd9edba9f65f5f7fd6fc7fda160"
-    },
-    {
-      "schema": "cityscroll.compute-policy-exception.v1",
       "path": "worker/src/attachment_metadata.mjs",
       "symbol": "loadAttachmentMetadata",
       "owner": "cityscroll-engineering",
@@ -6785,7 +6603,7 @@
       },
       "evidence_digest": "4493a585a8e0f8159ed99450886496ff243e5f4df1a8e302915b09dbf4939744",
       "expires_at": "2027-12-31",
-      "code_digest": "0523193e246aa4df9b123c344f9e96a90aba19b18ede5052adf64b9d37cd3852"
+      "code_digest": "726abd20d5b93a2c188a4f298976167fc001c4e8b2571c8e35263ee686df9c5f"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",

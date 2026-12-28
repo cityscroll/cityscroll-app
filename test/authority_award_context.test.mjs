@@ -16,8 +16,8 @@ import {
   parseReportedAmount,
   quartiles,
 } from "../tools/lib/authority_award_context.mjs";
+import { aboSourceFields } from "../tools/lib/abo_award_cache.mjs";
 import { AWARD_SOURCE_REGISTRY, aboSources } from "../worker/src/lib/external_award.mjs";
-import { aboSourceFields } from "../warehouse/scripts/abo_awards.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const fixture = JSON.parse(readFileSync(path.join(ROOT, "test/fixtures/authority-award-context/source_rows.json"), "utf8"));
@@ -194,7 +194,7 @@ test("the file is registered with a source contract and a yearly-publisher fresh
   const entry = contracts.first_class_artifacts.find((row) => row.id === "authority-award-context");
   assert.ok(entry, "authority-award-context is a registered artifact");
   assert.equal(entry.public_artifact_path, "site/data/authority_award_context.json");
-  assert.deepEqual(entry.acquisition_command, ["node", "warehouse/scripts/abo_awards.mjs", "--registry-sources"]);
+  assert.deepEqual(entry.acquisition_command, ["node", "tools/build_authority_award_context.mjs"]);
   assert.deepEqual(entry.builder_command, ["node", "tools/build_authority_award_context.mjs"]);
   assert.equal(entry.normal_refresh_cadence_hours, 168);
   assert.match(entry.cadence_justification, /once a year/);

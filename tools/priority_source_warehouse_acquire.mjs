@@ -28,16 +28,6 @@ export const BOUNDED_ACQUISITIONS = Object.freeze([
     source_contract_id: "nyc-rules-rss",
     command: ["node", "tools/priority_source_observation_producers.mjs", "--bounded", "--source", "nyc-rules-rss"],
   },
-  {
-    family_id: "zap-projects",
-    source_contract_id: "zap-projects",
-    command: ["warehouse/.venv/bin/python", "warehouse/scripts/ingest.py", "--dataset", "zap-projects", "--limit", "50"],
-  },
-  {
-    family_id: "community-board-minutes",
-    source_contract_id: "non-council-board-minutes",
-    command: ["node", "warehouse/scripts/non_council_outcomes.mjs", "--limit", "1", "--max-docs", "1"],
-  },
 ]);
 
 export function assertBoundedCommand(command) {
