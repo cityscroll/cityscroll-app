@@ -126,7 +126,7 @@ test("multi-watch same email: one rollup email, one send unit", async () => {
     assert.equal(summary.sentThisRun, 1, "one send unit");
     const html = sentEmails[0].html;
     assert.match(html, /data-rollup-summary="1"/);
-    assert.match(html, /Manage watches|manage/i);
+    assert.match(html, /Change or pause/);
     assert.match(html, /Unsubscribe from all|unsubscribe/i);
     // Day log marks rollup
     const day = FIXTURE_TODAY;
@@ -396,7 +396,7 @@ test("queue path: multi-watch account enqueues one rollup job and consumeDigestJ
     // bare "N watches" count — the every-watch rollup body is unaffected.
     assert.match(sentEmails[0].subject, /DOE.*School construction services.*\(\+1\)/);
     assert.match(sentEmails[0].html, /data-rollup-summary="1"/);
-    assert.match(sentEmails[0].html, /Manage watches|manage/i);
+    assert.match(sentEmails[0].html, /Change or pause/);
     assert.equal(await ALERT_STATE.get("lastsent:sub:q-a"), today);
     assert.equal(await ALERT_STATE.get("lastsent:sub:q-b"), today);
   });

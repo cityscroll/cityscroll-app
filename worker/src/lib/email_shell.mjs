@@ -12,7 +12,10 @@
 //   brand #b9c7ff on #1c2736 = 9.10:1
 
 import { emailT } from "./i18n.mjs";
-import { FOOTER_STYLE } from "./digest_email.mjs";
+
+// Same footer ink and size as digest_email.mjs FOOTER_STYLE. Kept here so the
+// shell does not import the digest renderer (that file pulls site deadline code).
+const FOOTER_STYLE = "color:#5b6470;font-size:13.5px";
 
 export const EMAIL_SANS = "system-ui,-apple-system,'Segoe UI',sans-serif";
 export const EMAIL_COLUMN_PX = 600;
