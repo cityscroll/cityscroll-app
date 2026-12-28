@@ -1,0 +1,217 @@
+{
+  "assertions": [
+    "canonical internal title with leading diamond",
+    "always-visible Copy link matching the title target",
+    "visible arrow on off-site handoffs",
+    "context-qualified action rails",
+    "WCAG AA text contrast for card buttons"
+  ],
+  "captures": [
+    {
+      "canonical_target": "/notices/20260521015",
+      "cards_inspected": 3,
+      "file": null,
+      "lens": "contracts",
+      "phase": "hydrated",
+      "pixel_size": {
+        "height": 303,
+        "width": 344
+      },
+      "route": "/browse/contracts/",
+      "selector": "#list .money-row-card",
+      "viewport": {
+        "height": 844,
+        "width": 390
+      }
+    },
+    {
+      "canonical_target": "/notices/20260521015",
+      "cards_inspected": 3,
+      "file": null,
+      "lens": "contracts",
+      "phase": "hydrated",
+      "pixel_size": {
+        "height": 280,
+        "width": 378
+      },
+      "route": "/browse/contracts/",
+      "selector": "#list .money-row-card",
+      "viewport": {
+        "height": 1000,
+        "width": 1440
+      }
+    },
+    {
+      "canonical_target": "/officials/425/",
+      "cards_inspected": 3,
+      "file": null,
+      "lens": "people",
+      "phase": "hydrated",
+      "pixel_size": {
+        "height": 109,
+        "width": 308
+      },
+      "route": "/browse/people/",
+      "selector": "[data-people-organizations-list] .people-org-row",
+      "viewport": {
+        "height": 844,
+        "width": 390
+      }
+    },
+    {
+      "canonical_target": "/officials/425/",
+      "cards_inspected": 3,
+      "file": null,
+      "lens": "people",
+      "phase": "hydrated",
+      "pixel_size": {
+        "height": 80,
+        "width": 340
+      },
+      "route": "/browse/people/",
+      "selector": "[data-people-organizations-list] .people-org-row",
+      "viewport": {
+        "height": 1000,
+        "width": 1440
+      }
+    },
+    {
+      "canonical_target": "/browse/zoning/#land/P2026K0001",
+      "cards_inspected": 3,
+      "file": null,
+      "lens": "land",
+      "phase": "hydrated",
+      "pixel_size": {
+        "height": 1571,
+        "width": 346
+      },
+      "route": "/browse/zoning/",
+      "selector": "#land-results-grid",
+      "viewport": {
+        "height": 844,
+        "width": 390
+      }
+    },
+    {
+      "canonical_target": "/browse/zoning/#land/P2026K0001",
+      "cards_inspected": 3,
+      "file": null,
+      "lens": "land",
+      "phase": "hydrated",
+      "pixel_size": {
+        "height": 663,
+        "width": 1076
+      },
+      "route": "/browse/zoning/",
+      "selector": "#land-results-grid",
+      "viewport": {
+        "height": 1000,
+        "width": 1440
+      }
+    },
+    {
+      "canonical_target": "/notices/20260701009",
+      "cards_inspected": 3,
+      "file": null,
+      "lens": "rules",
+      "phase": "hydrated",
+      "pixel_size": {
+        "height": 250,
+        "width": 346
+      },
+      "route": "/browse/rules/",
+      "selector": "#rulesfeed .rules-fcard",
+      "viewport": {
+        "height": 844,
+        "width": 390
+      }
+    },
+    {
+      "canonical_target": "/notices/20260701009",
+      "cards_inspected": 3,
+      "file": null,
+      "lens": "rules",
+      "phase": "hydrated",
+      "pixel_size": {
+        "height": 366,
+        "width": 350
+      },
+      "route": "/browse/rules/",
+      "selector": "#rulesfeed .rules-fcard",
+      "viewport": {
+        "height": 1000,
+        "width": 1440
+      }
+    },
+    {
+      "canonical_target": "/meetings/meeting%3Acity_record%3A20260701005",
+      "cards_inspected": 1,
+      "file": null,
+      "lens": "meetings",
+      "phase": "hydrated",
+      "pixel_size": {
+        "height": 668,
+        "width": 346
+      },
+      "route": "/browse/meetings/",
+      "selector": "#meetingsfeed .meetings-fcard",
+      "viewport": {
+        "height": 844,
+        "width": 390
+      }
+    },
+    {
+      "canonical_target": "/meetings/meeting%3Acity_record%3A20260701005",
+      "cards_inspected": 1,
+      "file": null,
+      "lens": "meetings",
+      "phase": "hydrated",
+      "pixel_size": {
+        "height": 627,
+        "width": 350
+      },
+      "route": "/browse/meetings/",
+      "selector": "#meetingsfeed .meetings-fcard",
+      "viewport": {
+        "height": 1000,
+        "width": 1440
+      }
+    },
+    {
+      "canonical_target": "/exams/7312/",
+      "cards_inspected": 3,
+      "file": null,
+      "lens": "exams",
+      "phase": "hydrated",
+      "pixel_size": {
+        "height": 940,
+        "width": 346
+      },
+      "route": "/browse/exams/",
+      "selector": "#career-results .career-card",
+      "viewport": {
+        "height": 844,
+        "width": 390
+      }
+    },
+    {
+      "canonical_target": "/exams/7312/",
+      "cards_inspected": 3,
+      "file": null,
+      "lens": "exams",
+      "phase": "hydrated",
+      "pixel_size": {
+        "height": 750,
+        "width": 532
+      },
+      "route": "/browse/exams/",
+      "selector": "#career-results .career-card",
+      "viewport": {
+        "height": 1000,
+        "width": 1440
+      }
+    }
+  ],
+  "schema": "cityscroll.browse-interaction-grammar-capture.v1",
+  "source": "Hermetic local browser fixtures"
+}
