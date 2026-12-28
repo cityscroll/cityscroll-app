@@ -181,7 +181,6 @@ warehouse/fixtures/checkbook-payment-population/collector.json
 warehouse/fixtures/checkbook-spending/collector.json
 warehouse/fixtures/checkbook-spending/product_seed.csv
 warehouse/fixtures/city-record-agency-rules/sample.json
-warehouse/fixtures/city-record-agency-rules/agency_rules_history.json
 warehouse/fixtures/community-board-payroll/fy2025_identity_inventory.json
 warehouse/fixtures/community-board-payroll/fy2025_payroll_context.json
 warehouse/fixtures/e-designations/source.v1.json
