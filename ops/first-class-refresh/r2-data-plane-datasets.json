@@ -374,7 +374,6 @@
       "owner_files": [
         "entity_resolution/registers/irs_eo_bmf.mjs",
         "entity_resolution/registers/read_contract.mjs",
-        "ops/first-class-refresh/refresh-warehouse-serve-lookups.mjs",
         "site/organization_index_contract.mjs",
         "site/organization_record.mjs",
         "tools/acquire_irs_eo_bmf.mjs",
@@ -399,7 +398,6 @@
       "owner_files": [
         "entity_resolution/registers/read_contract.mjs",
         "entity_resolution/registers/table_registers.mjs",
-        "ops/first-class-refresh/refresh-warehouse-serve-lookups.mjs",
         "site/organization_index_contract.mjs",
         "site/organization_record.mjs",
         "tools/build_organization_index.mjs",
@@ -600,7 +598,6 @@
         "site/data/ocp_awards_warehouse_lookup.json"
       ],
       "owner_files": [
-        "ops/first-class-refresh/refresh-warehouse-serve-lookups.mjs",
         "site/agency_demand_hierarchy.mjs",
         "site/comparative_award_rank.mjs",
         "site/organization_index_contract.mjs",
@@ -688,7 +685,6 @@
       "owner_files": [
         "entity_resolution/registers/read_contract.mjs",
         "entity_resolution/registers/table_registers.mjs",
-        "ops/first-class-refresh/refresh-warehouse-serve-lookups.mjs",
         "site/organization_index_contract.mjs",
         "site/organization_record.mjs",
         "tools/build_organization_index.mjs",
@@ -1125,7 +1121,6 @@
         "site/data/zap_bbl_warehouse_lookup.json"
       ],
       "owner_files": [
-        "ops/first-class-refresh/refresh-warehouse-serve-lookups.mjs",
         "site/app/land.mjs",
         "site/bbl_mappluto_centroids.mjs",
         "site/land_place_membership.mjs",
@@ -1462,7 +1457,6 @@
         "site/data/doing_business_warehouse_lookup.json"
       ],
       "owner_files": [
-        "ops/first-class-refresh/refresh-warehouse-serve-lookups.mjs",
         "tools/build_doing_business_warehouse_lookup.mjs",
         "tools/lib/organization_index_sources.mjs",
         "tools/lib/warehouse_route_scoped_publication.mjs",
@@ -2081,7 +2075,6 @@
       "owner_files": [
         "ops/dagster/cityscroll_dagster/assets.py",
         "ops/dagster/tests/test_land_publisher.py",
-        "ops/first-class-refresh/refresh-warehouse-serve-lookups.mjs",
         "tools/build_agency_constellation_documents.mjs",
         "tools/build_bbl_mappluto_centroids.mjs",
         "tools/build_board_bp_land_bridge.mjs",

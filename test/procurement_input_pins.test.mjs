@@ -200,15 +200,6 @@ test("the delivery tree adopts the producer's rows only when the producer's pin 
   } finally { producer.done(); delivery.done(); }
 });
 
-test("the warehouse runner gates promotion on the pin set and carries the pin", () => {
-  const runner = readFileSync(path.join(REPO, "ops/first-class-refresh/run-warehouse-refresh.sh"), "utf8");
-  const gate = runner.indexOf("refresh_procurement_input_pins.mjs --check");
-  assert.ok(runner.indexOf("--stage-group procurement") < runner.indexOf("refresh_procurement_input_pins.mjs --propose"));
-  assert.ok(runner.indexOf("refresh_procurement_input_pins.mjs --propose") < gate && gate < runner.indexOf("--promote-group procurement"));
-  assert.match(runner.slice(gate, runner.indexOf("--promote-group procurement")), /&& node tools\/publish_data_release\.mjs/, "a failed check short-circuits the promotion");
-  assert.match(runner, /commit_paths\+=\("\$procurement_input_pin"\)/);
-});
-
 // A real promoted group manifest, extracted verbatim from production group
 // 20261219T115949Z-c911acbf578a: the descriptor and the sealed source cohort of
 // its shared_procurement_read_model.json manifest.

@@ -104,10 +104,6 @@ test("the catalog pass leaves pin-owned releases out by rule, not by the names i
   assert.ok(!commands.command.includes("--include-pin-owned-datasets"));
   assert.deepEqual(commands.as_it_was_adds, ["--include-pin-owned-datasets"]);
   assert.equal(receipt.summary.pin_owned_releases, owned.size);
-  // Nothing installed asks for the old behaviour.
-  for (const file of ["ops/first-class-refresh/run-warehouse-refresh.sh"]) {
-    assert.doesNotMatch(readFileSync(join(ROOT, file), "utf8"), /--include-pin-owned-datasets/, file);
-  }
 });
 
 test("the recorded pins and the recorded channel agree except where the catalog pass published", () => {
