@@ -35,9 +35,7 @@ Worker workflow is not a recovery path: an ordinary merge that touches any path
 in its filter attempts to promote a previously measured version. The manual
 `workflow_dispatch` `stage` mode is the only path that uploads and assigns a
 bounded 5 percent canary; it does not run D1/KV publication or trigger updates.
-The default manual `promote` mode supports a re-run without a new commit and the
-two D1 publication inputs (`force_d1_publication`,
-`disable_incremental_publication`).
+The default manual `promote` mode supports a re-run without a new commit.
 Both stage and promotion re-read provider deployment and version state directly
 before changing traffic and refuse the mutation if candidate or rollback
 identity changed after the initial plan.
@@ -108,10 +106,9 @@ of the `0 10 * * *` and `0 13 * * *` digest windows are not affected by the list
 
 **One D1 read-model publisher.** `publisher.owner` in
 `worker/d1-release-policy.json` is `data`: the data plane publishes
-`keyword_search`, `ocp_awards`, and `entity_intelligence`, so this workflow's
-publication gate records `data_plane_owned` and writes no read-model rows, and
-only `force_d1_publication` overrides it. To return, set the owner to `app` and
-run the explicit rebuild so the snapshot baseline matches the tables again.
+`keyword_search`, `ocp_awards`, and `entity_intelligence` independently of the
+Worker deploy workflow. The deploy workflow applies D1 schema migrations and
+publishes Worker route KV artifacts without running D1 read-model publication.
 
 **UTC is authoritative.** These are the expressions Cloudflare schedules, and
 they do not shift with New York's daylight-saving changes; the local clock a

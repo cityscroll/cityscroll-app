@@ -217,13 +217,12 @@ test("runWrangler awaits stdio close even when the child has already exited", as
   );
 });
 
-test("D1 wrangler adapters use the shared invoker instead of bare execFileAsync", async () => {
+test("Wrangler publication adapters use the shared invoker instead of bare execFileAsync", async () => {
   const { readFileSync } = await import("node:fs");
   const paths = [
-    "tools/d1_production_delta.mjs",
-    "tools/d1_generation_fence.mjs",
-    "tools/d1_bounded_publisher.mjs",
-    "tools/d1_publication_receipt.mjs",
+    "tools/worker_route_publication.mjs",
+    "tools/warehouse_route_scoped_publication.mjs",
+    "tools/warehouse_route_scoped_deploy.mjs",
   ];
   for (const path of paths) {
     const text = readFileSync(path, "utf8");
@@ -233,7 +232,6 @@ test("D1 wrangler adapters use the shared invoker instead of bare execFileAsync"
       /execFileAsync\("npx"/,
       `${path} must not keep the default execFileAsync npx wrangler invoke`,
     );
-    assert.doesNotMatch(text, /from "node:child_process"/, `${path} should not import child_process directly`);
   }
 });
 

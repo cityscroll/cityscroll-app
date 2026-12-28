@@ -1664,7 +1664,6 @@ tools/build_title_code_alias_registry.mjs
 tools/build_title_code_family_coverage.mjs
 tools/build_ulurp_recommendations_lookup.mjs
 tools/build_url_migration_map.mjs
-tools/build_worker_d1_read_models.mjs
 tools/build_worker_route_read_models.mjs
 tools/build_zap_bbl_warehouse_lookup.mjs
 tools/build_zap_warehouse_lookup.mjs

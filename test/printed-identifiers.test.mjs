@@ -2,48 +2,19 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { performance } from "node:perf_hooks";
 import test from "node:test";
-import { DatabaseSync } from "node:sqlite";
 
 import * as capability from "../capabilities/printed_identifiers.mjs";
 import * as adapter from "../site/search_identifier_support.mjs";
 import { executeFederatedSearch } from "../capabilities/federated_search.mjs";
 import { handleSearch, workerFederatedSearch } from "../worker/src/search.mjs";
-import { loadManifest, modelEntry } from "../tools/d1_manifest.mjs";
-import { readSourceDocument, statementsForModel } from "../tools/build_worker_d1_read_models.mjs";
+import { committedKeywordSearchDb } from "./helpers/keyword_search_d1.mjs";
 
 const CASES = JSON.parse(readFileSync(new URL("./fixtures/printed-identifiers/cases.json", import.meta.url), "utf8"));
 const [EMMONS, SECOND] = CASES.accepted;
 
-// One in-memory D1 built from the committed keyword search read model (the
-// same rows the deployed Worker serves), with a prepare() counter so the test
-// can prove the printed form adds no round trip.
-function committedReadModelDb() {
-  const sqlite = new DatabaseSync(":memory:");
-  for (const migration of ["0001_notices.sql", "0016_notice_fts.sql", "0025_search_and_ocp_read_models.sql"]) {
-    sqlite.exec(readFileSync(new URL(`../worker/migrations/${migration}`, import.meta.url), "utf8"));
-  }
-  const entry = modelEntry(loadManifest(), "keyword_search");
-  sqlite.exec(statementsForModel(entry, readSourceDocument(entry), {
-    mode: "rebuild",
-    allowRebuild: "d1-explicit-rebuild-v1",
-  }).sql);
-  const db = {
-    prepared: 0,
-    prepare(sql) {
-      db.prepared += 1;
-      const bind = (...params) => ({
-        async all() { return { results: sqlite.prepare(sql).all(...params) }; },
-        async first() { return sqlite.prepare(sql).get(...params) ?? null; },
-      });
-      return { bind, ...bind() };
-    },
-  };
-  return db;
-}
-
 let sharedDb = null;
 function db() {
-  sharedDb ||= committedReadModelDb();
+  sharedDb ||= committedKeywordSearchDb();
   return sharedDb;
 }
 

@@ -142,8 +142,19 @@ test("canary stage is manual-only and isolated from publication jobs", () => {
   const workflow = parseWorkflowText(read(".github/workflows/deploy-worker.yml"), {
     filename: "deploy-worker.yml",
   })[0];
+  assert.deepEqual(Object.keys(workflow.on.workflow_dispatch.inputs), ["release_mode"]);
   assert.deepEqual(workflow.on.workflow_dispatch.inputs.release_mode.options, ["promote", "stage"]);
   assert.equal(workflow.on.workflow_dispatch.inputs.release_mode.default, "promote");
+  assert.equal(
+    workflow.jobs.deploy.steps.some((step) => /tools\/d1_/.test(step.run || "")),
+    false,
+    "deploy-worker.yml must not invoke retired tools/d1_*.mjs publication scripts",
+  );
+  assert.equal(
+    workflow.jobs.deploy.steps.some((step) => step.name === "Ensure route-scoped warehouse shards"),
+    true,
+    "deploy-worker.yml must retain route-scoped warehouse shard publication",
+  );
   assert.equal(workflow.jobs.stage.if, "${{ github.event_name == 'workflow_dispatch' && inputs.release_mode == 'stage' }}");
   assert.equal(workflow.jobs.deploy.if, "${{ github.event_name != 'workflow_dispatch' || inputs.release_mode != 'stage' }}");
   assert.deepEqual(workflow.jobs.stage.steps.map((step) => step.name || step.uses), [
