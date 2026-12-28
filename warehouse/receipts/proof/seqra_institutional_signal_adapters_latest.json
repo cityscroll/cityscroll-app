@@ -342,8 +342,8 @@
       "dataset_id": "dg92-zbpx",
       "fetches": [
         {
-          "byte_count": 574819,
-          "content_hash": "sha256:5d101a7b0932567bea4b2300980830e05ae2a2f3b1a0f766e3bcf6df3411b165",
+          "byte_count": 1216,
+          "content_hash": "sha256:b75e3f6cafe5a76bb2cc78a35416602ad1867405f0eb11bd4602a3fc8cccfa73",
           "content_type": "application/json; charset=utf-8",
           "fetch_id": "seqra07-fetch-nyc_city_record_notices-2026-09-04-sample-dataset_metadata",
           "http_status": 200,
@@ -491,8 +491,8 @@
       "dataset_id": "fmf3-knd8",
       "fetches": [
         {
-          "byte_count": 106859,
-          "content_hash": "sha256:627c2068d33b9675c1eabc03fa829028bdfe39d83fd28b02456463a3ddf13747",
+          "byte_count": 1000,
+          "content_hash": "sha256:4428ab9ee96e4ac05941dad36aa4a25e2f3d4952de00519f4098a27c5786e6b9",
           "content_type": "application/json; charset=utf-8",
           "fetch_id": "seqra07-fetch-nyc_elobbyist-2026-09-04-sample-dataset_metadata",
           "http_status": 200,

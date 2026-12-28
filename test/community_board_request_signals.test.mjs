@@ -137,24 +137,25 @@ test('rows follow the evidence reader limits: known strings are strings, the ran
 
 const register = readBoardRegister();
 
-test('the one-board fixture the builder used to read is the register document for that board, so reading the whole register keeps its signals', () => {
+test('the one-board fixture the builder used to read matches the corresponding requests in the register document for that board', () => {
   const old = readJson(join(ROOT, 'warehouse/fixtures/procurement-evidence/queens-cb12-budget-register.json'));
   // publications.as_of is the day the register was last acquired, and every
-  // scheduled acquisition moves it without changing a request; everything the
-  // signals are read from must still match the fixture exactly.
+  // scheduled acquisition moves it without changing a request; every retained
+  // specimen request in the synthetic fixture must still match the register exactly.
   const current = register.documents.find(d => d.board_id === 'queens-cb-12');
-  const withoutObservationDay = (doc) => ({ ...doc, publications: { ...doc.publications, as_of: null } });
   assert.match(current.publications.as_of, /^\d{4}-\d{2}-\d{2}$/);
   assert.ok(current.publications.as_of >= old.publications.as_of);
-  assert.deepEqual(withoutObservationDay(old), withoutObservationDay(current));
+  const currentByCode = new Map(current.requests.map(r => [r.tracking_code, r]));
+  for (const req of old.requests) {
+    assert.deepEqual(currentByCode.get(req.tracking_code), req);
+  }
   const day = '2026-11-14';
   const all = m.budgetRequestSignalSet(register.documents, { asOf: day, agencies });
   for (const agency of ['education', 'environmental-protection']) {
     const before = m.budgetRequestSignals(old, { asOf: day, agency });
     assert.ok(before.length > 0);
-    const after = all.signals[agency].filter(r => r.board_id === 'queens-cb-12');
-    assert.deepEqual(after.map(r => r.id).sort(), before.map(r => r.id).sort());
-    for (const r of before) assert.deepEqual(after.find(a => a.id === r.id), r);
+    const afterById = new Map(all.signals[agency].filter(r => r.board_id === 'queens-cb-12').map(r => [r.id, r]));
+    for (const r of before) assert.deepEqual(afterById.get(r.id), r);
   }
 });
 

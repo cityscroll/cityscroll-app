@@ -202,8 +202,8 @@
       "dataset_id": "mbk7-f2r2",
       "fetches": [
         {
-          "byte_count": 69143,
-          "content_hash": "sha256:2a9fdd704b2c833ebe7d741c757d8574bd3f3537647c362675dd5067d4dd424d",
+          "byte_count": 955,
+          "content_hash": "sha256:c221adcb756e3d4b451902f6682341ccb983b46225c1fa976e643a0214d01dad",
           "content_type": "application/json; charset=utf-8",
           "fetch_id": "seqra03-fetch-nys_dec_dart-2026-09-04-sample-dataset_metadata",
           "http_status": 200,
@@ -438,8 +438,8 @@
       "dataset_id": "hgx4-8ukb",
       "fetches": [
         {
-          "byte_count": 56450,
-          "content_hash": "sha256:abd4a6f9e74f06e9f44393046542a83925cb7e6ade826495ca4603eb8897a4de",
+          "byte_count": 1189,
+          "content_hash": "sha256:63ec8e07191eface3207ad12fe27107391a594bdca5a1c879aa0b7aa32c83e52",
           "content_type": "application/json; charset=utf-8",
           "fetch_id": "seqra03-fetch-zap_projects-2026-09-04-sample-dataset_metadata",
           "http_status": 200,

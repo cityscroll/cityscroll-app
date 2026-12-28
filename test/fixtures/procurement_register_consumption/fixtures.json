@@ -1018,7 +1018,6 @@
    "warehouse/fixtures/award-registration-dwell/city_record_hs_awards.json",
    "warehouse/fixtures/procurement-project-context/city-record-ddc-notices.json",
    "warehouse/fixtures/seqra-institutional-signals/nyc_city_record_notices/2026-09-04-sample/raw/dataset_metadata.json",
-   "warehouse/fixtures/seqra-inventory/observation.v1.json",
    "warehouse/receipts/proof/city-record_bulk_latest.json",
    "warehouse/receipts/proof/ocp-recent-contract-awards_bulk_latest.json",
    "warehouse/receipts/proof/seqra_institutional_signal_adapters_latest.json"

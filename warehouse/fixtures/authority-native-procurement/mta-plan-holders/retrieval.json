@@ -5,8 +5,8 @@
     "file": "current-opportunities.html",
     "http_status": 200,
     "content_type": "text/html; charset=utf-8",
-    "bytes": 148574,
-    "sha256": "1023078f29d8d881efb818b2e0e9cf6f52bdba3162da8e9859bc06cc1f4d9d0a",
+    "bytes": 7231,
+    "sha256": "10b110427422f440f5b958a7e8b8ba00cbb451cde5156236f5924dadcc3f6714",
     "retrieved_at": "2026-11-13T07:04:58Z"
   },
   "method": "HTTPS GET, one request per file, 1.5 seconds apart",

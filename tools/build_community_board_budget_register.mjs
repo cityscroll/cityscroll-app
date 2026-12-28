@@ -71,16 +71,17 @@ export function knownAgencyIds({ root = ROOT } = {}) {
     .sort();
 }
 
-export function buildArtifact() {
-  const manifest = readManifest();
-  if (!manifest) throw new Error(`no fixture manifest at ${relative(ROOT, MANIFEST_PATH)}; run tools/acquire_community_board_budget_register.mjs`);
-  const receipt = existsSync(RECEIPT_PATH) ? readJson(RECEIPT_PATH) : null;
+export function buildArtifact(context = undefined) {
+  const manifest = readManifest(context);
+  if (!manifest) throw new Error(`no fixture manifest at ${relative(ROOT, context?.manifestPath || MANIFEST_PATH)}; run tools/acquire_community_board_budget_register.mjs`);
+  const receiptPath = context?.receiptPath || RECEIPT_PATH;
+  const receipt = existsSync(receiptPath) ? readJson(receiptPath) : null;
   if (receipt?.status !== "succeeded") {
     throw new Error("the last register acquisition did not succeed; the retained materialization stands until one does");
   }
   const boards = readJson(BOARDS);
   const publications = manifest.publications.map((entry) => {
-    const rows = readFixture(entry.publication);
+    const rows = readFixture(entry.publication, context);
     if (!rows) throw new Error(`publication ${entry.publication} is named by the manifest but has no retained fixture`);
     if (rows.length !== entry.rows) throw new Error(`publication ${entry.publication} holds ${rows.length} rows, manifest says ${entry.rows}`);
     return {
@@ -113,8 +114,8 @@ const sha256 = (value) => createHash("sha256").update(value).digest("hex");
  * each board document holds only that board's requests and carries no clock, so
  * a refresh that finds no new publication rewrites none of them.
  */
-export function buildDocuments() {
-  const artifact = buildArtifact();
+export function buildDocuments(context = undefined) {
+  const artifact = buildArtifact(context);
   const validation = validateCommunityBoardBudgetRegister(artifact);
   if (!validation.ok) throw new Error(validation.errors.join("; "));
   return shardCommunityBoardBudgetRegister(artifact, {
