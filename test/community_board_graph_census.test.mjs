@@ -4,6 +4,7 @@
  * production snapshots.
  */
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { buildCommunityBoardGraphCensus } from "../tools/build_community_board_graph_census.mjs";
@@ -14,11 +15,14 @@ const registry = read(`${FIXTURE}/source_registry.json`);
 const inventory = read(`${FIXTURE}/board_source_inventory.json`);
 const committed = read(`${FIXTURE}/community_board_graph_census.json`);
 const meetingIndex = read(`${FIXTURE}/community_board_meeting_index.combined.json`);
+const rebuilt = buildCommunityBoardGraphCensus({ registry, inventory, meetingIndex });
 
 test("the committed census covers all 59 boards and all Card 1 dimensions", () => {
   assert.equal(committed.schema, "cityscroll.community_board_graph_census.v1");
-  assert.equal(committed.boards.length, 59);
-  assert.equal(new Set(committed.boards.map((row) => row.board_id)).size, 59);
+  assert.equal(committed.board_count, 59);
+  assert.equal(rebuilt.boards.length, 59);
+  assert.equal(new Set(rebuilt.boards.map((row) => row.board_id)).size, 59);
+  assert.deepEqual(rebuilt.boards.map((row) => row.board_id), committed.board_ids);
   assert.equal(committed.summary.board_dimension_slots, 59 * 11);
   assert.deepEqual(Object.keys(committed.dimension_summary), [
     "official_committee_directory",
@@ -36,17 +40,30 @@ test("the committed census covers all 59 boards and all Card 1 dimensions", () =
 });
 
 test("census is reproducible from the committed inventories and meeting index", () => {
-  const rebuilt = buildCommunityBoardGraphCensus({ registry, inventory, meetingIndex });
-  assert.deepEqual(rebuilt, committed);
+  const rebuiltAgain = buildCommunityBoardGraphCensus({ registry, inventory, meetingIndex });
+  assert.deepEqual(rebuiltAgain, rebuilt);
+  assert.equal(rebuilt.schema, committed.schema);
+  assert.equal(rebuilt.version, committed.version);
+  assert.equal(rebuilt.observed_on, committed.observed_on);
+  assert.deepEqual(rebuilt.policy, committed.policy);
+  assert.deepEqual(rebuilt.summary, committed.summary);
+  assert.deepEqual(rebuilt.dimension_summary, committed.dimension_summary);
+  assert.deepEqual(rebuilt.meeting_measurements, committed.meeting_measurements);
+  const boardsHash = createHash("sha256").update(JSON.stringify(rebuilt.boards)).digest("hex");
+  assert.equal(boardsHash, committed.boards_sha256);
+  const byId = Object.fromEntries(rebuilt.boards.map((row) => [row.board_id, row]));
+  for (const sample of committed.sample_boards) {
+    assert.deepEqual(byId[sample.board_id], sample, sample.board_id);
+  }
 });
 
 test("census preserves explicit unknowns and does not register production CB objects", () => {
-  assert.equal(committed.policy.no_production_inference_rules, true);
-  assert.equal(committed.meeting_measurements.known_local_committee_registry.known_committee_count, 0);
-  assert.equal(committed.meeting_measurements.records_whose_title_exactly_matches_known_local_committee, 0);
-  assert.equal(committed.dimension_summary.official_committee_directory.counts["requires another official source"], 59);
-  assert.equal(committed.dimension_summary.recommendations_resolutions.counts["requires another official source"], 59);
-  for (const board of committed.boards) {
+  assert.equal(rebuilt.policy.no_production_inference_rules, true);
+  assert.equal(rebuilt.meeting_measurements.known_local_committee_registry.known_committee_count, 0);
+  assert.equal(rebuilt.meeting_measurements.records_whose_title_exactly_matches_known_local_committee, 0);
+  assert.equal(rebuilt.dimension_summary.official_committee_directory.counts["requires another official source"], 59);
+  assert.equal(rebuilt.dimension_summary.recommendations_resolutions.counts["requires another official source"], 59);
+  for (const board of rebuilt.boards) {
     assert.equal(board.dimensions.board_roster.status, "requires another official source");
     assert.equal(board.dimensions.officers.status, "requires another official source");
     assert.equal(board.dimensions.district_manager_staff.status, "requires another official source");

@@ -76,7 +76,8 @@ test("the fixed 11-row follow-up has terminal source-backed classifications", ()
 });
 
 test("district activity retains residual accounting while adding ontology-placed board meetings", () => {
-  assert.equal(meetings.row_count, 119);
+  assert.equal(meetings.row_count, 10);
+  assert.equal(meetings.rows.length, meetings.row_count);
   assert.equal(meetings.location_residual.fixed_rows, 24);
   assert.equal(activity.sources.meetings.corpus, "shared_meeting_read_model");
   assert.equal(sharedMeetings.rows.length, sharedMeetings.counts.total);

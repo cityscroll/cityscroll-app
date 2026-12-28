@@ -12,6 +12,7 @@
  * auto-advance.
  */
 
+import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -24,9 +25,46 @@ const FIXTURE_PATH = join(
   "test/fixtures/agency_source_identity_compatibility/snapshot.v1.json",
 );
 
+const sha256 = (value) => createHash("sha256").update(JSON.stringify(value)).digest("hex");
+
+function compactSnapshotReceipt(snapshot) {
+  const { contract, scope_hrefs: scopeHrefs, follow_hrefs: followHrefs } = snapshot;
+  return {
+    schema: snapshot.schema,
+    representation: "compact_digest_receipt.v1",
+    generated_from: snapshot.generated_from,
+    contract_schema: contract.schema,
+    contract_method: contract.method,
+    counts: {
+      routes: contract.routes.count,
+      subject_refs: contract.subject_refs.count,
+      route_alias_of: contract.route_alias_of.length,
+      identity_corrections: contract.identity_corrections.corrections.length,
+      identity_states: contract.identity_states.counts,
+      community_boards: contract.community_boards.count,
+      scope_hrefs: Object.keys(scopeHrefs).length,
+      follow_hrefs: Object.keys(followHrefs).length,
+    },
+    guard_rails: contract.guard_rails,
+    digests: {
+      contract_sha256: sha256(contract),
+      scope_hrefs_sha256: sha256(scopeHrefs),
+      follow_hrefs_sha256: sha256(followHrefs),
+    },
+    specimens: {
+      scope_hrefs: {
+        "agency:id:sanitation": scopeHrefs["agency:id:sanitation"] || null,
+      },
+      follow_hrefs: {
+        "agency:id:sanitation": followHrefs["agency:id:sanitation"] || null,
+      },
+    },
+  };
+}
+
 const mode = process.argv.includes("--check") ? "check" : "write";
 const snapshot = buildAgencySourceIdentitySnapshot({ root: ROOT });
-const serialized = `${JSON.stringify(snapshot, null, 2)}\n`;
+const serialized = `${JSON.stringify(compactSnapshotReceipt(snapshot), null, 2)}\n`;
 
 if (mode === "write") {
   writeFileSync(FIXTURE_PATH, serialized);
