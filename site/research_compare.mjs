@@ -342,6 +342,7 @@ export function comparisonPopulation(input) {
     peers_total: supported && members ? members.filter((member) => member.eligible).length : null,
     peer_set_href: safeHref(input.peer_set_href),
     source_links: sourceLinks,
+    ...(input.reader != null ? { reader: readerFinding(input.reader) } : {}),
   };
 }
 
@@ -413,6 +414,33 @@ const EXCLUSION_LABELS = Object.freeze({
 
 function exclusionLabel(reason) {
   return EXCLUSION_LABELS[reason] || text(reason, 120).replaceAll("_", " ");
+}
+
+const READER_PATTERNS = Object.freeze({
+  registration_lag: "renewals_and_extensions",
+  amount_change: "purchases",
+});
+
+/**
+ * Copy a measured reader finding onto the population. The numbers are already
+ * measured upstream. This does not rank, score, or derive a new figure.
+ * An incomplete finding is omitted rather than stored as zero.
+ */
+function readerFinding(value) {
+  if (!value || typeof value !== "object") return null;
+  const pattern = text(value.pattern, 40);
+  const group = text(value.group, 80);
+  if (READER_PATTERNS[pattern] !== group) return null;
+  if (pattern === "registration_lag") {
+    const subjectDays = nonNegativeInteger(value.subject_days);
+    const middleDays = nonNegativeInteger(value.middle_days);
+    if (subjectDays == null || middleDays == null) return null;
+    return { pattern, group, subject_days: subjectDays, middle_days: middleDays };
+  }
+  const subjectPercent = nonNegativeInteger(value.subject_percent);
+  const middlePercent = nonNegativeInteger(value.middle_percent);
+  if (subjectPercent == null || middlePercent == null) return null;
+  return { pattern, group, subject_percent: subjectPercent, middle_percent: middlePercent };
 }
 
 /**

@@ -16,6 +16,7 @@ import { browseLoadedOrganizations } from "./people_capability_page.mjs";
 import { serializeCapabilityXml, wantsSemanticXml } from "../capabilities/semantic_view_projection.mjs";
 import { renderCapabilityPageShell } from "./capability_ui_shell.mjs";
 import { renderConnectedRecordsSection } from "./connected_records_section.mjs";
+import { renderHowThisComparesSection } from "./how_this_compares.mjs";
 import {
   VENDOR_DOCUMENT_SCHEMA,
   renderVendorContracts,
@@ -492,7 +493,7 @@ export function renderVendorCapabilityPage(view, options = {}) {
     ? `${vendorSubtitle(view)} published under the vendor name ${view.name}.`
     : `Contracts and awards published under the vendor name ${view.name}.`;
   const body = view.state === "available"
-    ? `${renderVendorKpis(view)}${renderVendorCorporateEntity(view)}${renderVendorEvidence(view)}${renderVendorContracts(view)}${renderVendorProvenance(view)}${renderConnectedRecordsSection({
+    ? `${renderVendorKpis(view)}${renderVendorCorporateEntity(view)}${renderVendorEvidence(view)}${renderVendorContracts(view)}${renderVendorProvenance(view)}${renderHowThisComparesSection(options.howThisCompares || view.how_this_compares || {})}${renderConnectedRecordsSection({
       links: options.reviewedLinks || view.reviewed_links || null,
       subjectRef: options.subjectRef || view.subject_ref || null,
       pagePath: view.canonical_href,
