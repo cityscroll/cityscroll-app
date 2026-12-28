@@ -213,8 +213,7 @@ function matchEvidence(record) {
     return Object.freeze({
       field: "unavailable",
       term: "",
-      value: clean(record.keyword_evidence.message, 500)
-        || translateCopy("search_match_found_unavailable"),
+      value: translateCopy("search_match_found_unavailable"),
       reason: translateCopy("search_match_found_unavailable"),
       source_observation_ref: null,
     });
