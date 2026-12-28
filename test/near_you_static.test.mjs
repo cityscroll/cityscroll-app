@@ -15,6 +15,7 @@ import {
   scopeFromNearYouUrl,
   scopeWithPlace,
 } from "../site/near_you_scope_runtime.mjs";
+import { geographyShellCollectionEntryHtml } from "../site/geography_navigation_shell.mjs";
 import {
   buildNearYouViewModel,
   renderNearYouDeferredBody,
@@ -511,20 +512,13 @@ function browserModuleClosure(entry, { without = null, extra = null } = {}) {
   return new Set([...seen].map(relative));
 }
 
-test("A6: the collection entry adds anchors only, no browser module and no data read", (t) => {
+test("A6: the saved root is an address search, and the collection helper is anchors only", () => {
   const root = readFileSync(new URL("../site/near-you/index.html", import.meta.url), "utf8");
-  const row = root.match(/<nav class="near-collection-entry"[\s\S]*?<\/nav>/)?.[0];
-  assert.ok(row, "committed root document carries the collection row");
-  const withoutRow = root.replace(row, "");
-  const gzipDelta = gzipSync(root).length - gzipSync(withoutRow).length;
-  t.diagnostic(`collection entry: ${Buffer.byteLength(row)} bytes raw, ${gzipDelta} bytes gzip of a ${gzipSync(root).length}-byte gzip root document`);
-  assert.ok(gzipDelta > 0);
+  assert.equal(root.includes("data-near-collection-entry"), false, "collection links wait until a place is chosen");
+  const row = geographyShellCollectionEntryHtml();
+  assert.match(row, /<nav class="near-collection-entry"/);
   // Anchors and a heading only: nothing that loads a module, image or data file.
   assert.doesNotMatch(row, /<(?:script|link|img|iframe|object|form|input)\b|data-near-deferred|\.json/);
-  assert.equal(
-    [...root.matchAll(/<script\b[^>]*>/g)].length,
-    [...withoutRow.matchAll(/<script\b[^>]*>/g)].length,
-  );
 
   // The shell's new import is already in the Near You browser graph through
   // another path, so it adds no module the page must fetch.

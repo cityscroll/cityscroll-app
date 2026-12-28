@@ -9,9 +9,9 @@ retained route read models, so a regression fails before it is served.
 
 Each viewport exercises:
 
-* Composition: the unselected entry carries the collection row, the citywide
-  preview and the neighborhood suggestions together, and choosing a place in
-  the page removes all three and keeps the map in view.
+* Composition: the unselected entry is a search, with no collection row,
+  citywide preview, neighborhood suggestions, or map. Choosing a place shows
+  the map in the useful viewport.
 * Deploy skew: the Worker renders Near You documents and deploys ahead of the
   Pages-served client, so a newer document can carry a root region this client
   has never listed. The entry document here carries one such named region,
@@ -134,8 +134,8 @@ def assert_measurement_can_fail(page: Page, label: str) -> None:
 def newer_document(route: Route) -> None:
     response = fetch_uncompressed(route)
     body = response_text(response)
-    marker = '<div class="near-geo-workspace"'
-    assert marker in body, "entry document has no map workspace to precede"
+    marker = '<section class="near-geo-entry"'
+    assert marker in body, "entry document has no address search to precede"
     fulfill_with_text(route, response, body.replace(marker, NEWER_REGION + marker, 1))
 
 
@@ -166,16 +166,16 @@ def check_viewport(browser, base: str, width: int, height: int) -> list[str]:
     results = []
     context = browser.new_context(viewport={"width": width, "height": height})
     try:
-        # Composition: entry still carries collection/citywide/suggestions, then an in-page Map selection.
+        # Composition: the address-first entry has no collection, preview, or suggestions.
         page = context.new_page()
         page.goto(f"{base}/near-you/", wait_until="domcontentloaded")
-        wait_for_map(page)
+        page.locator("#near-geo-search-input").wait_for(state="visible")
         entry = page.evaluate(ENTRY_COMPOSITION_JS)
-        assert entry["collection"] > 0 and entry["citywide"] > 0 and entry["suggestions"] > 0, (name, entry)
+        assert entry["collection"] == 0 and entry["citywide"] == 0 and entry["suggestions"] == 0, (name, entry)
         select_in_page(page)
         position = assert_map_within(page, f"{name} in-page selection")
         left = page.evaluate(ENTRY_COMPOSITION_JS)
-        assert left["citywide"] == 0 and left["suggestions"] == 0, (name, left)
+        assert left["collection"] == 0 and left["citywide"] == 0 and left["suggestions"] == 0, (name, left)
         assert_measurement_can_fail(page, f"{name} in-page selection")
         results.append(f"{name} in-page top={position['top']:.1f} limit={position['limit']}")
         page.close()
@@ -184,7 +184,7 @@ def check_viewport(browser, base: str, width: int, height: int) -> list[str]:
         page = context.new_page()
         page.route(f"{base}/near-you/", newer_document)
         page.goto(f"{base}/near-you/", wait_until="domcontentloaded")
-        wait_for_map(page)
+        page.locator("#near-geo-search-input").wait_for(state="visible")
         assert page.evaluate(ENTRY_COMPOSITION_JS)["newer"] == 1, f"{name}: the newer-document row was not served"
         select_in_page(page)
         assert page.evaluate(ENTRY_COMPOSITION_JS)["newer"] == 0, f"{name}: a newer document's row survived the selection"

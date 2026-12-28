@@ -1236,7 +1236,12 @@ def check_map_click_keeps_map(browser: Browser, base: str) -> dict:
     try:
         page = journey.page
         page.add_init_script(MAP_INSTRUMENT)
-        journey.open_entry(base)
+        # The unselected page is a search. A map click that keeps Map happens
+        # after another place is already showing the neighborhood map.
+        page.goto(
+            base + "/near-you/?geo=nta2020%3AMN0102&surface=map&drawer=open",
+            wait_until="domcontentloaded",
+        )
         page.wait_for_function("""() => {
           const host = document.querySelector('#near-map-enhanced');
           return host && !host.hidden && Number(host.dataset.renderedNeighborhoodLabelCount) > 0;

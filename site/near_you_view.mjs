@@ -1970,7 +1970,7 @@ function renderNearYouAddressAnswer(view) {
     ? `<a href="${esc(board.emailHref)}">Email me its meetings</a>`
     : "";
   const boardHtml = board?.name
-    ? `<section class="near-address-board" aria-labelledby="near-address-board-heading" data-near-address-board>
+    ? `<section class="near-address-board" aria-labelledby="near-address-board-heading" data-near-address-board data-near-scope-region="address-board">
       <h2 id="near-address-board-heading">Your community board</h2>
       <p class="near-address-name">${board.href ? `<a href="${esc(board.href)}">${esc(board.name)}</a>` : esc(board.name)}</p>
       ${meetingLine}
@@ -1979,7 +1979,7 @@ function renderNearYouAddressAnswer(view) {
     : "";
   const council = answer.council;
   const councilHtml = council?.label
-    ? `<section class="near-address-council" aria-labelledby="near-address-council-heading" data-near-address-council>
+    ? `<section class="near-address-council" aria-labelledby="near-address-council-heading" data-near-address-council data-near-scope-region="address-council">
       <h2 id="near-address-council-heading">Your council district</h2>
       <p>${esc(council.label)}${council.member ? `, ${esc(council.member)}` : ""}</p>
     </section>`
@@ -2002,7 +2002,7 @@ function renderNearYouAddressAnswer(view) {
     : listMapRaw;
   return `${boardHtml}
     ${councilHtml}
-    <section class="near-address-nearby" aria-labelledby="near-address-nearby-heading" data-near-address-nearby>
+    <section class="near-address-nearby" aria-labelledby="near-address-nearby-heading" data-near-address-nearby data-near-scope-region="address-nearby">
       <h2 id="near-address-nearby-heading">Within half a mile</h2>
       ${counts}
       ${listMap}

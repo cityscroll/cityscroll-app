@@ -4826,7 +4826,7 @@ select {
   margin-block: var(--space-2);
 }
 [data-geography-shell][data-near-surface="map"] > .near-overview {
-  order: 6;
+  order: 8;
 }
 .near-geo-search {
   display: grid;

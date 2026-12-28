@@ -792,8 +792,15 @@ BLANK_TILE = blank_tile_png()
 def mutate_row(body: str, mutation: str) -> str:
     if mutation == "removed":
         return SEARCH_FORM_MARKUP.sub("", body, count=1)
+    # Drop the address field itself. A hidden filter input can sit first in the
+    # form; removing that one would leave the search and the check would pass.
     return SEARCH_FORM_MARKUP.sub(
-        lambda form: re.sub(r"<input\b[^>]*>", "", form.group(0), count=1),
+        lambda form: re.sub(
+            r'<input\b(?=[^>]*\bid="near-geo-search-input")[^>]*>',
+            "",
+            form.group(0),
+            count=1,
+        ),
         body,
         count=1,
     )

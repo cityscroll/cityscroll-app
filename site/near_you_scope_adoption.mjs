@@ -11,6 +11,9 @@
 export const NEAR_YOU_SCOPE_REGION_SELECTORS = Object.freeze([
   ".near-hero",
   ".near-geo-entry",
+  ".near-address-board",
+  ".near-address-council",
+  ".near-address-nearby",
   ".near-overview",
   ".near-place-guide",
   ".near-scope",
