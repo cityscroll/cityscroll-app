@@ -297,9 +297,25 @@
   font-weight: 400;
 }
 
-.vendor-directory-search button {
-  min-height: 2.5rem;
-  padding: 0.4rem 1rem;
+.vendor-directory-search button,
+.vendor-directory-search .cap-button {
+  min-height: 2.75rem;
+  padding: 0.45rem 1.1rem;
+  border: 1px solid var(--color-action, #1a44e0);
+  border-radius: 8px;
+  background: var(--color-action, #1a44e0);
+  color: var(--cs-white, #ffffff);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vendor-contract-code {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--color-text-soft, #3d4654);
+  font-size: 0.8125rem;
+  font-weight: 600;
 }
 
 .vendor-directory-section {

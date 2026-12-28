@@ -80,7 +80,7 @@ test("the kicker, totals and provenance state facts without narration", () => {
   assert.match(html, /<dt>Registered total<\/dt><dd class="vendor-kpi-value">\$330,787\.46/);
   assert.match(html, /<dt>Agencies<\/dt><dd class="vendor-kpi-value">1/);
   assert.match(html, /Contracts are grouped by the vendor name as published\./);
-  assert.match(html, /As of Dec 2, 2026\./);
+  assert.match(html, /As of Dec 1, 2026\./);
 });
 
 test("a configured external handoff renders the return link and nothing else changes", () => {
@@ -119,7 +119,33 @@ test("a long vendor list caps the inline rows and links to the full set", () => 
   const html = renderVendorCapabilityPage(buildVendorDocumentView("ABM INDUSTRY GROUPS", many));
   assert.equal((html.match(/<li class="node-record vendor-contract"/g) || []).length, VENDOR_DOCUMENT_INLINE_LIMIT);
   assert.match(html, /Browse all 300 matching contracts/);
-  assert.match(html, /Latest 48 of 300 contracts/);
+  assert.match(html, /48 contracts, 252 more matched contracts are not listed here/);
+  assert.ok((html.match(/48 contracts, 252 more matched contracts are not listed here/g) || []).length >= 2);
+});
+
+test("a published purpose is the contract title and the code stays a label", () => {
+  const coded = structuredClone(browse);
+  coded.results[0].fields.short_title = "UPK-BTF";
+  coded.results[0].fields.purpose = "Universal pre-kindergarten seats";
+  coded.results[1].fields.short_title = "3 Bids-Services";
+  delete coded.results[1].fields.purpose;
+  delete coded.results[1].fields.contract_purpose;
+  const html = renderVendorCapabilityPage(buildVendorDocumentView("ABM INDUSTRY GROUPS", coded));
+  assert.match(html, /Universal pre-kindergarten seats/);
+  assert.match(html, /class="vendor-contract-code">UPK-BTF</);
+  assert.match(html, /3 Bids-Services/);
+  assert.doesNotMatch(html, /class="vendor-contract-code">3 Bids-Services</);
+  assert.doesNotMatch(visibleText(html), /\d{4}-\d{2}-\d{2}/);
+});
+
+test("the lede and the registered tile use one contract count when the list is short", () => {
+  const short = structuredClone(browse);
+  short.total_matches = 9;
+  short.pagination = { ...short.pagination, truncated: true };
+  const html = renderVendorCapabilityPage(buildVendorDocumentView("ABM INDUSTRY GROUPS", short));
+  const line = "2 contracts, 7 more matched contracts are not listed here";
+  assert.ok((html.match(new RegExp(line.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g")) || []).length >= 2);
+  assert.doesNotMatch(html, /Latest \d+ of \d+ contracts/);
 });
 
 test("money and dates format without half cents or raw timestamps", () => {
