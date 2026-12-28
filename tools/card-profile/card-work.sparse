@@ -1216,7 +1216,6 @@
 /worker/src/public_relationship_graph.mjs
 /worker/src/recovered_signups.mjs
 /worker/src/redirect.mjs
-/worker/src/reliability_watchdogs.mjs
 /worker/src/rules.mjs
 /worker/src/search.mjs
 /worker/src/search_activity.mjs

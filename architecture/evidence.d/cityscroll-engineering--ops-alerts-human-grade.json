@@ -10,10 +10,6 @@
       "path": "tools/check_release_surface_reconciliation.mjs"
     },
     {
-      "id": "ops-alert-signature-ledger",
-      "path": "worker/src/reliability_watchdogs.mjs"
-    },
-    {
       "id": "external-scheduler-heartbeat",
       "path": "tools/external_schedule_runner.mjs"
     }

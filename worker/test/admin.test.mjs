@@ -150,6 +150,26 @@ test("SHADOW_STATUS_KEY gets 401 from every other registered /admin/* route", as
   }
 });
 
+test("retired private watchdog routes return 410 when authenticated with ADMIN_KEY", async () => {
+  const routes = [
+    ["POST", "/admin/ops-alert"],
+    ["GET", "/admin/reliability/digest"],
+    ["GET", "/admin/reliability/scheduler"],
+    ["GET", "/admin/reliability/ops-health"],
+    ["GET", "/admin/reliability/mail"],
+    ["GET", "/admin/reliability/mail-quota"],
+  ];
+  const env = { ADMIN_KEY: "admin-key" };
+  for (const [method, path] of routes) {
+    const response = await worker.fetch(new Request(`https://w${path}`, {
+      method,
+      headers: { authorization: "Bearer admin-key" },
+    }), env, {});
+    assert.equal(response.status, 410, `${method} ${path}`);
+    assert.deepEqual(await response.json(), { error: "retired" }, `${method} ${path}`);
+  }
+});
+
 test("checkDigestShadowAuth: 401 response shape matches the shared admin gate", async () => {
   const env = { ADMIN_KEY: "admin-key", SHADOW_STATUS_KEY: "shadow-key" };
   const scoped = checkDigestShadowAuth(get("https://w/admin/digest-shadow?key=wrong"), env).res;

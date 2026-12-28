@@ -55,12 +55,8 @@ function checkContract({ rootDir = process.cwd() } = {}) {
   }
   const pagesWorkflow = readFileSync(resolve(rootDir, ".github/workflows/deploy-cloudflare-pages.yml"), "utf8");
   const workerWorkflow = readFileSync(resolve(rootDir, ".github/workflows/deploy-worker.yml"), "utf8");
-  const watchdogWorkflow = readFileSync(resolve(rootDir, ".github/workflows/reliability-watchdogs.yml"), "utf8");
   findings.push(...assertWorkflowEmitsBoundary(pagesWorkflow, "cloudflare-pages"));
   findings.push(...assertWorkflowEmitsBoundary(workerWorkflow, "cloudflare-worker"));
-  if (watchdogWorkflow.includes("check_deployment_health.mjs") || watchdogWorkflow.includes("deployment-health-receipt")) {
-    findings.push("runtime watchdog workflow must not emit deployment-health receipts");
-  }
   if (pagesWorkflow.includes("--boundary cloudflare-worker") || workerWorkflow.includes("--boundary cloudflare-pages")) {
     findings.push("a production pipeline must not emit the sibling boundary receipt");
   }

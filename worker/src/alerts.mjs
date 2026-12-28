@@ -2341,7 +2341,7 @@ export async function consumeDigestJob(env, jobOrKey, options = {}) {
 
   console.log("digest job:", JSON.stringify(maskDigestResultForLog(r)));
   await recordQueueJobOutcome(env, day, r);
-  const { recordDigestQueueOutcome } = await import("./reliability_watchdogs.mjs");
+  const { recordDigestQueueOutcome } = await import("./lib/digest_ops.mjs");
   await recordDigestQueueOutcome(env, r, now);
   const daylogWrite = await appendQueueDayLogEntry(env, day, r);
   await stampQueueDeliveryObservation(env, day, r, daylogWrite);
@@ -3249,7 +3249,7 @@ export async function sendOpsAlert(env, { guard, signature, subject, text, emerg
   if (!opsNotificationDecision({ guard, emergency }, now).email) return { accepted: false, reason: "desk-only" };
   const incidentSignature = typeof signature === "string" ? signature.trim().slice(0, 128) : "";
   if (!incidentSignature) return { accepted: false, reason: "incident-signature-required" };
-  const { recordOutboundOpsSendReceipt } = await import("./reliability_watchdogs.mjs");
+  const { recordOutboundOpsSendReceipt } = await import("./lib/mail_probe_state.mjs");
   if (!isMailConfigured(env)) {
     const result = { accepted: false, reason: "resend-not-configured" };
     await recordOutboundOpsSendReceipt(env, result, new Date(observedAt));

@@ -1,8 +1,4 @@
 import { readMailProbes } from "./lib/mail_probe_state.mjs";
-import { providerDailyQuota, readProviderDailyQuota } from "./lib/provider_quota.mjs";
-import { deliverWelcomeOnce } from "./subscribe.mjs";
-import { OPS_NOTIFICATION_POLICY } from "./lib/ops_notification_policy.mjs";
-import { projectEmergencyAlertHistory } from "./lib/emergency_outbox.mjs";
 // GET /admin/subs?key=… — operator signup-lifecycle roster from the worker's OWN SUBS
 // binding (recovered / pending-enrollment / enrolled / confirmed / test). This answers
 // "what does the worker actually see" independent of any external CLI/dashboard view.
@@ -44,24 +40,6 @@ import {
   previewNextDigestForSubscriber,
   runCatchUpDigests,
 } from "./alerts.mjs";
-import {
-  digestWatchdogSnapshot,
-  emitMailExceptionAlerts,
-  emitRecipientSuppressionFreshnessAlert,
-  emitOpsAlertOnce,
-  EVIDENCE_REQUIRED_GUARDS,
-  opsAlertEvidenceFindings,
-  mailWatchdogHasMailFindings,
-  mailWatchdogSnapshot,
-  recordSchedulerHeartbeat,
-  recordDeskPublicationHeartbeat,
-  schedulerWatchdogSnapshot,
-  applyMonitorFindings,
-  dispatchRepairQueue,
-  reportRepairResults,
-  OPS_ALERT_HISTORY_KEY,
-} from "./reliability_watchdogs.mjs";
-import { readRepairQueue } from "./lib/repair_queue.mjs";
 import {
   INVESTIGATION_WORKSPACE_VERSION,
   buildInvestigationWorkspace,
@@ -196,10 +174,6 @@ async function isAllowedDigestTestRecipient(email) {
   return DIGEST_TEST_SEND_ALLOWLIST.has(digest);
 }
 
-// Routes that serve a raw operational receipt, and so may be cited as the
-// dereferenceable evidence link on an alert.
-const ADMIN_RECEIPT_ROUTES = Object.freeze(["/admin/reliability/scheduler"]);
-
 // Shared auth gate for every /admin/* route: key via ?key= or an Authorization: Bearer header.
 // FAIL CLOSED — 404 (not 401) until ADMIN_KEY is configured, so an unconfigured deploy doesn't
 // even reveal the route exists. Returns { ok:true } or { ok:false, res:<Response to return> }.
@@ -221,273 +195,30 @@ export function checkOperatorProbeKey(req, env) {
   return { ok: true };
 }
 
+function retiredAdminWatchdogRoute(req, env) {
+  const auth = checkAdminKey(req, env);
+  if (!auth.ok) return auth.res;
+  return json({ error: "retired" }, 410);
+}
+
 export async function handleAdminOpsAlert(req, env) {
-  const auth = checkAdminKey(req, env);
-  if (!auth.ok) return auth.res;
-  if (req.method !== "POST") return json({ error: "method" }, 405);
-  let body;
-  try { body = await req.json(); } catch { return json({ error: "invalid-json" }, 400); }
-  const validRunUrl = (value) => {
-    try {
-      const url = new URL(value);
-      return url.protocol === "https:" && url.hostname === "github.com"
-        && /^\/cityscroll\/cityscroll-app\/actions\/runs\/\d+\/?$/.test(url.pathname);
-    } catch { return false; }
-  };
-  const validReceiptUrl = (value) => {
-    try {
-      const url = new URL(value);
-      // Either a retained workflow artifact, or the admin route that serves the
-      // raw receipt itself. Both dereference to the evidence behind the finding.
-      if (url.origin === new URL(req.url).origin && ADMIN_RECEIPT_ROUTES.includes(url.pathname)) return true;
-      return validRunUrl(`${url.origin}${url.pathname}`) && (!url.hash || url.hash === "#artifacts");
-    } catch { return false; }
-  };
-  if (!body?.guard || !body?.stage || !Array.isArray(body?.findings) || !body.findings.length) {
-    return json({ error: "guard-stage-findings-required" }, 400);
-  }
-  // Guards that alarm on release and scheduler state must name the workflow and
-  // source revision behind the finding; the relay refuses an unattributable one.
-  if (EVIDENCE_REQUIRED_GUARDS.includes(body.guard)) {
-    const missing = opsAlertEvidenceFindings(body);
-    if (missing.length) return json({ error: "alert-evidence-required", findings: missing }, 400);
-  }
-  if (!body.first_seen || !body.last_seen || !Number.isFinite(Date.parse(body.first_seen)) || !Number.isFinite(Date.parse(body.last_seen))) {
-    return json({ error: "first-last-seen-required" }, 400);
-  }
-  if (!validRunUrl(body.workflow_run_url) || !validReceiptUrl(body.receipt_url)) {
-    return json({ error: "validated-run-and-receipt-links-required" }, 400);
-  }
-  const alert = await emitOpsAlertOnce(env, body);
-  if (body.guard === "served-artifact-freshness" && env?.ALERT_STATE?.put) {
-    let prior = null;
-    try { prior = JSON.parse(await env.ALERT_STATE.get("ops:freshness:history:v1") || "null"); } catch {}
-    const receipt = {
-      stage: body.stage,
-      status: "FAIL",
-      observed_at: body.last_seen,
-      workflow_run_url: body.workflow_run_url,
-      receipt_url: body.receipt_url,
-      signature: alert.signature,
-    };
-    const receipts = [receipt, ...(Array.isArray(prior?.receipts) ? prior.receipts : [])].slice(0, 30);
-    await env.ALERT_STATE.put("ops:freshness:history:v1", JSON.stringify({
-      schema: "cityscroll.freshness-history.v1", status: "FAIL", observed_at: body.last_seen, receipts,
-    }));
-  }
-  return json({ ok: true, ...alert }, 200);
+  return retiredAdminWatchdogRoute(req, env);
 }
 
-export async function handleAdminDigestWatchdog(req, env, { now = new Date() } = {}) {
-  const auth = checkAdminKey(req, env);
-  if (!auth.ok) return auth.res;
-  if (req.method !== "GET") return json({ error: "method" }, 405);
-  const snapshot = await digestWatchdogSnapshot(env, { now });
-  const repair = await applyMonitorFindings(env, {
-    findings: snapshot.repair_findings,
-    recovered: snapshot.repair_recovered,
-    now,
-  });
-  // A dead mail rail must alarm through HTTP/GitHub-red, not through itself.
-  if (!snapshot.ok && !mailWatchdogHasMailFindings(snapshot.findings)) {
-    await emitOpsAlertOnce(env, {
-      guard: "digest-dead-mans-switch",
-      fingerprint: snapshot.findings.map((finding) =>
-        `${finding.startsWith("shadow ") ? snapshot.shadow_day : snapshot.day}:${finding}`).join("|"),
-      subject: "Digest dead-man switch failed",
-      text: snapshot.findings.join("; "),
-    });
-  }
-  let emergency = null;
-  if (snapshot.emergency) {
-    emergency = await emitOpsAlertOnce(env, {
-      guard: "production-emergency",
-      stage: "recovery-hold",
-      fingerprint: snapshot.repair_findings[0]?.signature || "digest-recovery-hold",
-      subject: "Digest recovery hold stopped subscriber mail",
-      findings: snapshot.repair_findings[0]?.findings || snapshot.findings,
-      emergency: { ...snapshot.emergency, verified_at: now.toISOString() },
-      now,
-    });
-  }
-  return json({ ...snapshot, repair_queue: repair, emergency_alert: emergency }, snapshot.ok ? 200 : 503);
+export async function handleAdminDigestWatchdog(req, env) {
+  return retiredAdminWatchdogRoute(req, env);
 }
 
-// The raw scheduler receipt is readable at this route, so an alert about it can
-// always name somewhere to look. Alerts stay same-origin and admin-authenticated.
-export function schedulerReceiptUrl(req) {
-  return `${new URL(req.url).origin}/admin/reliability/scheduler`;
+export async function handleAdminSchedulerHeartbeat(req, env) {
+  return retiredAdminWatchdogRoute(req, env);
 }
 
-export async function handleAdminSchedulerHeartbeat(req, env, { now = new Date() } = {}) {
-  const auth = checkAdminKey(req, env);
-  if (!auth.ok) return auth.res;
-  if (req.method === "POST") {
-    let body;
-    try { body = await req.json(); } catch { return json({ error: "invalid-json" }, 400); }
-    // Acceptance is explicit in both directions: an unattributable heartbeat is
-    // rejected and never stored, so the watchdog cannot read a false liveness.
-    if (body?.cycle === "desk-publication") {
-      const write = await recordDeskPublicationHeartbeat(env, body, now);
-      if (!write.accepted) {
-        return json({ ok: false, accepted: false, error: "heartbeat-evidence-required", rejected: write.rejected }, 400);
-      }
-      return json({ ok: true, accepted: true, heartbeat: write.heartbeat, cycle: "desk-publication" }, 200);
-    }
-    const write = await recordSchedulerHeartbeat(env, body, now);
-    if (!write.accepted) {
-      return json({ ok: false, accepted: false, error: "heartbeat-evidence-required", rejected: write.rejected }, 400);
-    }
-    // rel-12: the cycle that proves liveness is also the cycle that repairs.
-    // It reports what its last bounded repair task did, then leases the next
-    // items on this same heartbeat — no second endpoint and no second schedule.
-    const reported = await reportRepairResults(env, body.repair_results, { now });
-    // The same cycle also folds in what its monitors just observed. Order
-    // matters: last cycle's outcomes close first, then this cycle's findings
-    // open or advance items, and only then does anything get leased — so a
-    // finding observed in this run is eligible for pickup in this run.
-    const observed = await applyMonitorFindings(env, {
-      findings: body.repair_findings,
-      recovered: body.repair_recovered,
-      now,
-      heartbeat: write.heartbeat,
-    });
-    const dispatch = await dispatchRepairQueue(env, { now, runId: write.heartbeat.run_id });
-    return json({
-      ok: true,
-      accepted: true,
-      heartbeat: write.heartbeat,
-      repair_queue: {
-        reported: reported.applied,
-        queued: observed.queued,
-        // Two different words on purpose. `recovered` is a condition a monitor
-        // no longer sees; `reconciled` is an item rebuilt after a failed queue
-        // write. Folding them together would hide which one happened.
-        recovered: observed.recovered,
-        rejected: observed.rejected,
-        reconciled: dispatch.recovered,
-        items: dispatch.items,
-      },
-    }, 200);
-  }
-  if (req.method !== "GET") return json({ error: "method" }, 405);
-  const snapshot = await schedulerWatchdogSnapshot(env, { now });
-  let alert = null;
-  // rel-09: a dead mail rail alarms through HTTP/GitHub-red, never through
-  // itself. Scheduler findings are now their own leg, so a healthy mail rail
-  // still delivers scheduler alerts and a broken one stays red on the response.
-  const params = new URL(req.url).searchParams;
-  if (!snapshot.publication_ok && snapshot.mail.ok) {
-    alert = await emitOpsAlertOnce(env, {
-      guard: "desk-publication-liveness",
-      stage: snapshot.failing_stage || "frozen-publication",
-      fingerprint: (snapshot.publication_findings || []).join("|") || snapshot.failing_stage || "frozen-publication",
-      subject: "Desk evidence publication cycle missed",
-      findings: snapshot.publication_findings,
-      workflow: params.get("observer_workflow") || snapshot.publication_heartbeat?.workflow || null,
-      workflow_run_url: params.get("observer_run_url") || null,
-      source_revision: params.get("observer_revision") || snapshot.publication_heartbeat?.source_revision || null,
-      receipt_url: schedulerReceiptUrl(req),
-      first_seen: now.toISOString(),
-      last_seen: now.toISOString(),
-      now,
-    });
-  }
-  if (!snapshot.scheduler_ok && snapshot.mail.ok) {
-    alert = await emitOpsAlertOnce(env, {
-      guard: "scheduler-heartbeat",
-      stage: "scheduler",
-      fingerprint: snapshot.scheduler_findings.join("|"),
-      subject: "External scheduler heartbeat failed",
-      findings: snapshot.scheduler_findings,
-      // The observing watchdog run is the concrete run evidence when the
-      // scheduled cycle itself left nothing behind to cite.
-      workflow: params.get("observer_workflow") || snapshot.heartbeat?.workflow || null,
-      workflow_run_url: params.get("observer_run_url") || null,
-      source_revision: params.get("observer_revision") || snapshot.heartbeat?.source_revision || null,
-      receipt_url: schedulerReceiptUrl(req),
-      first_seen: now.toISOString(),
-      last_seen: now.toISOString(),
-      now,
-    });
-  }
-  return json({
-    ...snapshot,
-    alert: alert ? { sent: alert.sent, reason: alert.reason, signature: alert.signature } : null,
-  }, snapshot.ok ? 200 : 503);
+export async function handleAdminOpsHealth(req, env) {
+  return retiredAdminWatchdogRoute(req, env);
 }
 
-export async function handleAdminOpsHealth(req, env, { now = new Date() } = {}) {
-  const auth = checkAdminKey(req, env);
-  if (!auth.ok) return auth.res;
-  if (req.method !== "GET") return json({ error: "method" }, 405);
-  const read = async (key) => {
-    try { return JSON.parse(await env?.ALERT_STATE?.get?.(key) || "null"); } catch { return null; }
-  };
-  const [mail, scheduler, alerts, freshness, repairQueue] = await Promise.all([
-    mailWatchdogSnapshot(env, { now }),
-    schedulerWatchdogSnapshot(env, { now }),
-    read(OPS_ALERT_HISTORY_KEY),
-    read("ops:freshness:history:v1"),
-    readRepairQueue(env, { now }),
-  ]);
-  const projectedAlerts = await projectEmergencyAlertHistory(env?.DB, alerts, { limit: 50 });
-  return privateJson({
-    schema: "cityscroll.ops-health-sanitized.v1",
-    notification_policy: OPS_NOTIFICATION_POLICY,
-    generated_at: now.toISOString(),
-    watchdog: {
-      scheduler: { ok: scheduler.ok, scheduler_ok: scheduler.scheduler_ok, publication_ok: scheduler.publication_ok, findings: scheduler.findings.slice(0, 20), heartbeat: scheduler.heartbeat },
-      mail: { ok: mail.ok, delivery: mail.delivery, findings: mail.findings.slice(0, 20), history: mail.findings_history.slice(0, 30) },
-    },
-    freshness: freshness || { status: "unavailable", receipts: [] },
-    alerts: projectedAlerts,
-    // Queue lifecycle and retries are operator-visible here and nowhere else.
-    // This route is admin-authenticated and private, no-store; no public health
-    // surface carries a repair item.
-    repair_queue: repairQueue,
-  }, 200);
-}
-
-// An authenticated POST is a fixed, desk-only drill. It reads the production
-// hold decision for a reserved identity and never invokes an email transport.
 export async function handleAdminMailQuota(req, env) {
-  const auth = checkAdminKey(req, env);
-  if (!auth.ok) return auth.res;
-  if (!["GET", "POST"].includes(req.method)) return privateJson({ error: "method" }, 405);
-  const drill = req.method === "POST";
-  const now = new Date();
-  let quota;
-  let welcome;
-  if (drill) {
-    let body;
-    try { body = await req.json(); } catch { return privateJson({ error: "invalid-drill" }, 400); }
-    if (body?.recipient !== undefined) {
-      if (typeof body.recipient !== "string" || !body.recipient.endsWith(".invalid")
-          || !isValidEmail(body.recipient)) return privateJson({ error: "reserved-recipient-required" }, 400);
-      welcome = await deliverWelcomeOnce(env, body.recipient, null, { previewOnly: true });
-    }
-    quota = providerDailyQuota({ emails: { daily: {
-      used: 80, limit: 100, resets_at: new Date(Date.UTC(now.getUTCFullYear(),
-        now.getUTCMonth(), now.getUTCDate() + 1)).toISOString(),
-    } } });
-  } else {
-    try { quota = await readProviderDailyQuota(env); }
-    catch { quota = { status: "unavailable" }; }
-  }
-  let alert = null;
-  if (["warning", "exhausted", "unavailable"].includes(quota.status)) {
-    if (!env.ALERT_STATE?.put) return privateJson({ error: "alert-store-unavailable", quota }, 503);
-    const guard = drill ? "provider-mail-quota-drill" : "provider-mail-quota";
-    const finding = quota.status === "unavailable" ? "Resend daily usage could not be read"
-      : `${drill ? "Test notification. " : ""}Resend daily email quota reached ${quota.used} of ${quota.limit}`;
-    const result = await emitOpsAlertOnce(env, { guard, stage: quota.status, now,
-      fingerprint: `${guard}:${quota.status}:${quota.resets_at || now.toISOString().slice(0, 10)}`,
-      findings: [finding] });
-    alert = { signature: result.signature, destination: result.reason };
-  }
-  return privateJson({ quota, drill, alert, ...(welcome ? { welcome } : {}) },
-    quota.status === "unavailable" ? 503 : 200);
+  return retiredAdminWatchdogRoute(req, env);
 }
 
 export async function handleAdminMailProbe(req, env) {
@@ -497,17 +228,8 @@ export async function handleAdminMailProbe(req, env) {
   return privateJson({ messages: await readMailProbes(env) }, 200);
 }
 
-export async function handleAdminMailWatchdog(req, env, { now = new Date() } = {}) {
-  const auth = checkAdminKey(req, env);
-  if (!auth.ok) return auth.res;
-  if (req.method !== "GET") return json({ error: "method" }, 405);
-  let snapshot = await mailWatchdogSnapshot(env, { now });
-  if (!snapshot.ok) await emitMailExceptionAlerts(env, snapshot, { now });
-  snapshot = await mailWatchdogSnapshot(env, { now });
-  // The provider-suppression freshness watchdog shares this operator surface: a
-  // never-run or stale reconciliation is raised through the ops alert routing.
-  const suppressionFreshness = await emitRecipientSuppressionFreshnessAlert(env, { now });
-  return json({ ...snapshot, recipient_suppression_freshness: suppressionFreshness.freshness }, snapshot.ok ? 200 : 503);
+export async function handleAdminMailWatchdog(req, env) {
+  return retiredAdminWatchdogRoute(req, env);
 }
 
 // Extracts the operator key exactly the way the shared gates do: ?key= query param or an
@@ -2922,24 +2644,6 @@ export async function handleAdminRecipientSuppressionsReconcile(req, env, {
   }
   if (receipt.status === "resend-not-configured") return json({ error: "resend-not-configured" }, 503);
   if (receipt.status === "db-unavailable") return json({ error: "no-store" }, 503);
-
-  // A reconciliation that failed to apply (provider error, db write/read failure,
-  // or a rejected authority) is an operational finding — route it through the ops
-  // alert path. An ok receipt raises nothing. Counts only; no recipient named.
-  if (receipt.status !== "ok") {
-    try {
-      await emitOpsAlertOnce(env, {
-        guard: "recipient-suppression-freshness",
-        stage: `reconcile-${receipt.status}`,
-        fingerprint: `recipient-suppression-reconcile:${receipt.status}:${receipt.authority || "none"}`,
-        subject: "CityScroll provider suppression reconciliation failed",
-        findings: [`provider suppression reconciliation returned status ${receipt.status} for authority ${receipt.authority || "none"} in mode ${receipt.mode}`],
-        first_seen: now.toISOString(),
-        last_seen: now.toISOString(),
-        now,
-      });
-    } catch { /* alerting is best-effort; the receipt below is authoritative */ }
-  }
 
   const status = receipt.status === "ok" ? 200
     : receipt.status === "provider-error" || receipt.status === "db-apply-failed" || receipt.status === "db-read-failed"

@@ -539,3 +539,119 @@ export function recountFresh({ rows = [], idField = "request_id", seenIds = [] }
   }
   return { noticeCount: ids.length, noticeIds: ids.slice(0, 100) };
 }
+
+export const DIGEST_DELIVERY_LEDGER_PREFIX = "ops:digest:delivery:";
+
+function deliveryDay(value) {
+  return new Date(value).toISOString().slice(0, 10);
+}
+
+async function readLedgerJson(kv, name) {
+  if (!kv?.get) return null;
+  try { return JSON.parse(await kv.get(name) || "null"); } catch { return null; }
+}
+
+async function putLedgerJson(kv, name, value) {
+  if (!kv?.put) return false;
+  await kv.put(name, JSON.stringify(value));
+  return true;
+}
+
+function digestConsumerTallies(value = {}) {
+  return {
+    sent: Number(value?.sent) || 0,
+    errors: Number(value?.errors) || 0,
+    skipped_weekly: Number(value?.skipped_weekly) || 0,
+    skipped_quiet: Number(value?.skipped_quiet) || 0,
+    skipped_other: Number(value?.skipped_other) || 0,
+  };
+}
+
+function recordDigestConsumerOutcome(tallies, result) {
+  if (result?.error) tallies.errors++;
+  else if (result?.sent) tallies.sent++;
+  else if (result?.skipped === "weekly") tallies.skipped_weekly++;
+  else if (result?.action === "none") tallies.skipped_quiet++;
+  else tallies.skipped_other++;
+}
+
+export async function recordDigestDeliveryStarted(env, now = new Date()) {
+  const name = `${DIGEST_DELIVERY_LEDGER_PREFIX}${deliveryDay(now)}`;
+  const current = await readLedgerJson(env?.ALERT_STATE, name);
+  if (current?.status === "TERMINAL" || current?.status === "FAILED") return current;
+  const at = now.toISOString();
+  const result = {
+    schema: "cityscroll.digest-terminal-delivery-receipt.v1",
+    day: deliveryDay(now),
+    observed_at: at,
+    started_at: current?.started_at || at,
+    status: "STARTED",
+    accepted_sends: Number(current?.accepted_sends) || 0,
+    enqueued: Number(current?.enqueued) || 0,
+    jobs_done: Number(current?.jobs_done) || 0,
+    cron_skipped_reason: current?.cron_skipped_reason || current?.skipped_reason || null,
+    consumer_tallies: digestConsumerTallies(current?.consumer_tallies),
+    skipped_reason: current?.skipped_reason || null,
+    error: null,
+  };
+  await putLedgerJson(env?.ALERT_STATE, name, result);
+  return result;
+}
+
+export async function recordDigestDeliveryReceipt(env, receipt, now = new Date(), error = null) {
+  const name = `${DIGEST_DELIVERY_LEDGER_PREFIX}${deliveryDay(now)}`;
+  const current = await readLedgerJson(env?.ALERT_STATE, name);
+  const enqueued = Math.max(Number(current?.enqueued) || 0, Number(receipt?.enqueued) || 0);
+  const at = now.toISOString();
+  const status = error ? "FAILED" : (receipt?.skipped_reason === "queue_pending" ? "PENDING" : "TERMINAL");
+  const result = {
+    schema: "cityscroll.digest-terminal-delivery-receipt.v1",
+    day: deliveryDay(now),
+    observed_at: at,
+    started_at: current?.started_at || current?.observed_at || at,
+    finalized_at: at,
+    status,
+    accepted_sends: Math.max(Number(current?.accepted_sends) || 0, Number(receipt?.sent) || 0),
+    enqueued,
+    jobs_done: Number(current?.jobs_done) || 0,
+    cron_skipped_reason: receipt?.skipped_reason
+      ?? current?.cron_skipped_reason
+      ?? current?.skipped_reason
+      ?? null,
+    consumer_tallies: digestConsumerTallies(current?.consumer_tallies),
+    skipped_reason: receipt?.skipped_reason || current?.skipped_reason || null,
+    error: error ? String(error?.message || error) : null,
+  };
+  await putLedgerJson(env?.ALERT_STATE, name, result);
+  return result;
+}
+
+export async function recordDigestQueueOutcome(env, result, now = new Date()) {
+  const name = `${DIGEST_DELIVERY_LEDGER_PREFIX}${deliveryDay(now)}`;
+  const current = await readLedgerJson(env?.ALERT_STATE, name) || {
+    schema: "cityscroll.digest-terminal-delivery-receipt.v1",
+    day: deliveryDay(now), observed_at: now.toISOString(), status: "PENDING", accepted_sends: 0, enqueued: 0, jobs_done: 0,
+    cron_skipped_reason: null, consumer_tallies: digestConsumerTallies(), skipped_reason: null,
+  };
+  current.consumer_tallies = digestConsumerTallies(current.consumer_tallies);
+  current.jobs_done = (Number(current.jobs_done) || 0) + 1;
+  current.accepted_sends = (Number(current.accepted_sends) || 0) + (result?.sent ? 1 : 0);
+  recordDigestConsumerOutcome(current.consumer_tallies, result);
+  if (current.enqueued === 0 || current.jobs_done >= current.enqueued) {
+    current.status = "TERMINAL";
+    current.finalized_at = now.toISOString();
+  } else if (current.status === "STARTED") {
+    current.status = "PENDING";
+  }
+  if (!current.started_at) current.started_at = current.observed_at || now.toISOString();
+  current.observed_at = now.toISOString();
+  await putLedgerJson(env?.ALERT_STATE, name, current);
+  return current;
+}
+
+export async function recordDigestQueueFailure(env, now = new Date()) {
+  const name = `digest:dlq:${deliveryDay(now)}`;
+  const current = Number(await env?.ALERT_STATE?.get?.(name)) || 0;
+  await env?.ALERT_STATE?.put?.(name, String(current + 1));
+  return current + 1;
+}

@@ -1011,6 +1011,71 @@ async function updateOwnedShadowSummary(db, summary, invocationId) {
     && stored?.result_revision === summary.result_revision;
 }
 
+export const DIGEST_SHADOW_LEDGER_PREFIX = "ops:digest:shadow:";
+export const DIGEST_SHADOW_REASON_CODE_LIMIT = 3;
+
+function trimmedReceiptText(value, limit = 200) {
+  const text = typeof value === "string" ? value.trim() : "";
+  return text ? text.slice(0, limit) : "";
+}
+
+function shadowReceiptDay(value) {
+  return new Date(value).toISOString().slice(0, 10);
+}
+
+function shadowReceiptOwner(summary) {
+  return summary?.rebuild_finalization_id || summary?.invocation_id || null;
+}
+
+function shadowReceiptRevision(summary) {
+  return summary?.result_revision || shadowReceiptOwner(summary);
+}
+
+export async function recordDigestShadowReceipt(env, summary, now = new Date(), error = null) {
+  const redlines = Array.isArray(summary?.redlines) ? summary.redlines : [];
+  const codes = [...new Set(redlines.map((item) => trimmedReceiptText(item?.code, 60)).filter(Boolean))];
+  const complete = summary?.rebuild_complete !== false;
+  const failed = error != null;
+  const started = !failed && (summary?.status === "STARTED" || summary?.phase === "started");
+  const status = failed
+    ? "FAILED"
+    : started
+      ? "STARTED"
+      : !complete
+        ? "PARTIAL"
+        : (summary?.ok === true && summary?.status !== "DEGRADED_UPSTREAM" ? "READY" : "DEGRADED");
+  const wallClock = new Date().toISOString();
+  const day = shadowReceiptDay(now);
+  const receipt = {
+    schema: "cityscroll.digest-shadow-ready-receipt.v1",
+    day,
+    observed_at: now.toISOString(),
+    ...(failed || started ? {} : { finalized_at: wallClock }),
+    status,
+    complete: failed || started ? false : complete,
+    redlines: redlines.length,
+    redline_codes: codes.slice(0, DIGEST_SHADOW_REASON_CODE_LIMIT),
+    reason: trimmedReceiptText(redlines[0]?.reason, 200)
+      || (failed ? trimmedReceiptText(String(error?.message || error), 200) : null)
+      || (started ? "rehearsal started; final status pending" : null),
+    digest_count: Number(summary?.digest_count) || 0,
+    evaluated_count: Number(summary?.evaluated_count) || 0,
+    total_items: Number(summary?.total_items) || 0,
+    collapse_stage: summary?.collapse_stage || null,
+    selection_funnel: summary?.selection_funnel || null,
+    error: failed ? String(error?.message || error) : null,
+    ...(summary?.rebuild_run_id ? { rebuild_run_id: summary.rebuild_run_id } : {}),
+    ...(shadowReceiptOwner(summary) ? { owner: shadowReceiptOwner(summary) } : {}),
+    ...(shadowReceiptRevision(summary) ? { result_revision: shadowReceiptRevision(summary) } : {}),
+  };
+  const revision = shadowReceiptRevision(summary);
+  if (env?.ALERT_STATE?.put) {
+    if (revision) await env.ALERT_STATE.put(`${DIGEST_SHADOW_LEDGER_PREFIX}${day}:${revision}`, JSON.stringify(receipt));
+    await env.ALERT_STATE.put(`${DIGEST_SHADOW_LEDGER_PREFIX}${day}`, JSON.stringify(receipt));
+  }
+  return receipt;
+}
+
 async function persistShadowState(env, summary, {
   now = new Date(),
   error = null,
@@ -1022,10 +1087,7 @@ async function persistShadowState(env, summary, {
   if (!env?.DB) throw new Error("digest shadow requires DB");
   if (!invocationId) throw new Error("digest shadow invocation id required");
   const at = new Date(now);
-  const [{ recordDigestShadowHoldState }, { recordDigestShadowReceipt }] = await Promise.all([
-    import("./digest_shadow_hold.mjs"),
-    import("./reliability_watchdogs.mjs"),
-  ]);
+  const { recordDigestShadowHoldState } = await import("./digest_shadow_hold.mjs");
   const ownedSummary = {
     ...summary,
     invocation_id: invocationId,

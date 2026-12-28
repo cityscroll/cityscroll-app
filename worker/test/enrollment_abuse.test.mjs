@@ -202,8 +202,6 @@ test("distributed signups past the route ceiling arm temporary containment that 
     assert.ok(containment, "the route is placed under containment");
     assert.equal(containment.reason, "accepted-volume-over-budget");
     assert.ok(Date.parse(containment.expires_at) > Date.now(), "containment has an explicit future expiry");
-    assert.ok([...environment.ALERT_STATE.data.keys()].some((k) => k.startsWith("ops:alert:signature:")),
-      "an ops alert was routed for the volume ceiling");
 
     // A fourth distinct actor is now contained — refused, no welcome.
     const fourth = await signupAs(environment, fixtureRecipient("person4"), "198.51.100.14");
