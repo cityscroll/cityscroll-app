@@ -159,7 +159,7 @@ test("Following names and guards the City Council District control", () => {
   }, templates));
   assert.match(districtHtml, /data-following-council-field>/);
   assert.match(districtHtml, /City Council District \(1–51\)/);
-  assert.match(districtHtml, /Not a Community Board\. Boards are 1–18 in each borough; City Council Districts are 1–51 citywide\./);
+  assert.match(districtHtml, /Not a Community Board\. Boards are 1–18 in each borough\. City Council Districts are 1–51 citywide\./);
   assert.match(districtHtml, /Notify me for City Council District 3, weekly digest\./);
 });
 

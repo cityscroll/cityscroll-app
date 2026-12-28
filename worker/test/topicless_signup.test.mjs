@@ -209,5 +209,5 @@ test("legacy confirmation links are idempotent after immediate enrollment", asyn
   assert.equal(after.length, 1);
   assert.equal(after[0].key, before.key);
   assert.equal(after[0].createdAt, before.createdAt);
-  assert.match(await response.text(), /watch.*active/i);
+  assert.match(await response.text(), /alert.*active/i);
 });

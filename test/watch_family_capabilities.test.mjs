@@ -109,5 +109,5 @@ test("a rezoning suggestion and a Zoning plus Brooklyn plus keyword choice share
     /data-watch-family-id="rezonings-land-use"[\s\S]*?<\/li>/,
   )?.[0] || "";
   assert.doesNotMatch(suggestionItem, /<button[^>]*type="submit"/);
-  assert.match(landing, /It does not make a watch/);
+  assert.match(landing, /It does not make an alert/);
 });

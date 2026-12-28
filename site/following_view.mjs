@@ -1370,7 +1370,7 @@ function familySuggestionsHtml(view) {
   const title = view.onboarding ? "Choose what to follow" : "Explore ways to follow CityScroll";
   const lead = view.onboarding
     ? "Pick a topic. We’ll show the sentence first. You can change it before you save."
-    : "Not sure what to call it? Pick a start. You can change the sentence, check the preview, then make an alert.";
+    : "Not sure what to call it? Pick a start. You can change the sentence. Check the preview, then make an alert.";
   const open = view.onboarding ? " open" : "";
   return `<section class="following-suggestions" data-following-suggestions data-suggestion-kind="watch-family" aria-labelledby="following-suggestions-heading">
     <details class="following-secondary-entry" data-following-suggestions-disclosure${open}>
@@ -1456,7 +1456,7 @@ function controlsHtml(view) {
         <label>Agency<input name="agency" value="${esc(view.filter.agency || "")}" placeholder="Any agency" data-following-refine="agency"></label>
         <div data-following-council-field${councilFieldHidden}>
           <label>City Council District (1–51)<input name="council" value="${esc(view.filter.councilDistrict || "")}" inputmode="numeric" pattern="(?:[1-9]|[1-4][0-9]|5[01])" placeholder="1–51" aria-describedby="following-council-help" data-following-refine="council"></label>
-          <p id="following-council-help">Not a Community Board. Boards are 1–18 in each borough; City Council Districts are 1–51 citywide. <a href="${esc(communityBoardWatchHref(view))}">Choose a Community Board alert</a>.</p>
+          <p id="following-council-help">Not a Community Board. Boards are 1–18 in each borough. City Council Districts are 1–51 citywide. <a href="${esc(communityBoardWatchHref(view))}">Choose a Community Board alert</a>.</p>
         </div>
         <div data-following-community-board-field${boardFieldHidden}>
           <fieldset class="following-community-board-picker">

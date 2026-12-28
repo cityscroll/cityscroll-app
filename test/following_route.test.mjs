@@ -125,7 +125,7 @@ test("district watches make the Community Board picker discoverable", () => {
   }));
 
   assert.match(districtHtml, /Not a Community Board\. Boards are 1–18 in each borough/);
-  assert.match(districtHtml, /<a href="https:\/\/cityscroll\.org\/following\?lens=meetings(?:&amp;|&)filter=%7B%7D(?:&amp;|&)freq=daily">Choose a Community Board watch<\/a>/);
+  assert.match(districtHtml, /<a href="https:\/\/cityscroll\.org\/following\?lens=meetings(?:&amp;|&)filter=%7B%7D(?:&amp;|&)freq=daily">Choose a Community Board alert<\/a>/);
 
   const meetingsHtml = renderFollowingDocument(buildFollowingViewModel({
     lens: "meetings",

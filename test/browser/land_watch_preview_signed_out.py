@@ -238,7 +238,7 @@ def main() -> int:
                 observed = collect_preview(page, empty_base, nta)
                 assert observed["status"] == "complete", observed
                 assert observed["preview_ids"] == [], observed
-                assert "No matches now — still watch for new" in observed["html"]
+                assert "No matches now — still follow for new" in observed["html"]
                 assert_no_per_user_fields(observed["html"])
                 assert_sign_in_affordance(page)
                 context.close()

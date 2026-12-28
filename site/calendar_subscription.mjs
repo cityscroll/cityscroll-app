@@ -157,7 +157,7 @@ export function renderCalendarSubscriptionHandoff({ feedUrl, webcalUrl, scopeLab
       <p class="calendar-subscription-intro">Keep new and rescheduled events from this scope in your calendar automatically.</p>
       <div class="calendar-subscription-actions">
         <a class="calendar-subscription-open" data-calendar-subscription-open href="${escape(webcalUrl)}">${escape(calendarSubscriptionLabel("calendar_open_subscription", "Open calendar subscription"))}</a>
-        <button class="calendar-subscription-copy" type="button" data-calendar-subscription-copy data-copy-url="${escape(feedUrl)}">${escape(calendarSubscriptionLabel("calendar_copy_url", "Copy subscription URL"))}</button>
+        <button class="calendar-subscription-copy" type="button" data-calendar-subscription-copy data-copy-url="${escape(feedUrl)}">${escape(calendarSubscriptionLabel("calendar_copy_url", "Copy calendar link"))}</button>
       </div>
       <p class="calendar-subscription-note">No account is required to get this feed. CityScroll cannot tell whether another calendar kept the subscription.</p>
       ${renderGuideHelpLink("calendar", { extraClass: "calendar-subscription-guide-help" })}
@@ -165,8 +165,8 @@ export function renderCalendarSubscriptionHandoff({ feedUrl, webcalUrl, scopeLab
         <summary>${escape(calendarSubscriptionLabel("calendar_subscribe_how", "How to subscribe"))}</summary>
         <ul>
           <li><strong>Apple Calendar / native calendar:</strong> choose <em>${escape(calendarSubscriptionLabel("calendar_open_subscription", "Open calendar subscription"))}</em> above, then set the subscription’s <em>Auto-refresh</em> frequency. Updates follow that client setting and are not instantaneous.</li>
-          <li><strong>Google Calendar:</strong> choose <em>${escape(calendarSubscriptionLabel("calendar_copy_url", "Copy subscription URL"))}</em>, then use <em>Other calendars → From URL</em> and paste the HTTPS URL. Google says changes to URL-based calendars may take up to 12 hours to appear, so do not rely on a subscribed calendar for last-minute changes.</li>
-          <li><strong>Outlook:</strong> choose <em>${escape(calendarSubscriptionLabel("calendar_copy_url", "Copy subscription URL"))}</em>, then use <em>Add calendar → Subscribe from web</em> and paste the HTTPS URL.</li>
+          <li><strong>Google Calendar:</strong> choose <em>${escape(calendarSubscriptionLabel("calendar_copy_url", "Copy calendar link"))}</em>, then use <em>Other calendars → From URL</em> and paste the HTTPS URL. Google says changes to URL-based calendars may take up to 12 hours to appear, so do not rely on a subscribed calendar for last-minute changes.</li>
+          <li><strong>Outlook:</strong> choose <em>${escape(calendarSubscriptionLabel("calendar_copy_url", "Copy calendar link"))}</em>, then use <em>Add calendar → Subscribe from web</em> and paste the HTTPS URL.</li>
           <li><strong>Other calendars:</strong> look for <em>Subscribe from URL</em>, <em>Internet calendar</em>, or a <code>webcal:</code> link. Importing a downloaded file is a one-time copy, not a subscription.</li>
         </ul>
       </details>

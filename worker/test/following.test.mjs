@@ -572,7 +572,7 @@ test("anonymous Land geography Following preview shows the empty state when memb
   const html = await response.text();
   assert.equal(response.status, 200);
   assert.match(html, /data-following-preview-status="complete"/);
-  assert.match(html, /No matches now — still watch for new/);
+  assert.match(html, /No matches now — still follow for new/);
   assert.doesNotMatch(html, /data-preview-id=/);
   assert.match(html, /data-session-recognized="false"/);
   assert.match(html, /type="email"/);
