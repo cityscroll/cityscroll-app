@@ -26,21 +26,12 @@ def main(argv: list[str] | None = None) -> int:
     g = p.add_mutually_exclusive_group(required=True)
     g.add_argument("--sql", help="SQL string")
     g.add_argument("--sql-file", type=Path, help="Path to .sql file")
-    p.add_argument("--format", choices=("json", "table"), default="json")
+    p.add_argument("--format", choices=("json",), default="json")
     args = p.parse_args(argv)
 
     sql = args.sql if args.sql else args.sql_file.read_text(encoding="utf-8")
     rows = run_sql(sql)
-    if args.format == "json":
-        print(json.dumps(rows, indent=2, default=str))
-    else:
-        if not rows:
-            print("(0 rows)")
-            return 0
-        cols = list(rows[0].keys())
-        print("\t".join(cols))
-        for r in rows:
-            print("\t".join(str(r.get(c, "")) for c in cols))
+    print(json.dumps(rows, indent=2, default=str))
     return 0
 
 
