@@ -108,7 +108,8 @@ of the `0 10 * * *` and `0 13 * * *` digest windows are not affected by the list
 `worker/d1-release-policy.json` is `data`: the data plane publishes
 `keyword_search`, `ocp_awards`, and `entity_intelligence` independently of the
 Worker deploy workflow. The deploy workflow applies D1 schema migrations and
-publishes Worker route KV artifacts without running D1 read-model publication.
+verifies Worker route read-model artifacts without running D1 or route KV
+publication.
 
 **UTC is authoritative.** These are the expressions Cloudflare schedules, and
 they do not shift with New York's daylight-saving changes; the local clock a

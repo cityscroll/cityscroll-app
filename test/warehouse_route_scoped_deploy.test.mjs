@@ -1,8 +1,5 @@
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
@@ -18,7 +15,6 @@ import {
 
 const REVISION = "a".repeat(40);
 const ROLLBACK_REVISION = "b".repeat(40);
-const CLI = fileURLToPath(new URL("../tools/warehouse_route_scoped_deploy.mjs", import.meta.url));
 const DEPLOY_WORKFLOW = fileURLToPath(new URL("../.github/workflows/deploy-worker.yml", import.meta.url));
 
 function tinyMaterializations() {
@@ -48,19 +44,6 @@ function tinyMaterializations() {
       rows: [{ organization_name: "CAMBA INC" }],
     },
   };
-}
-
-function runDeployCli(args, { env = {}, expectStatus = 0 } = {}) {
-  const result = spawnSync(process.execPath, [CLI, ...args], {
-    encoding: "utf8",
-    env: { ...process.env, ...env },
-  });
-  assert.equal(
-    result.status,
-    expectStatus,
-    `expected status ${expectStatus}, got ${result.status}\nstdout: ${result.stdout}\nstderr: ${result.stderr}`,
-  );
-  return result;
 }
 
 test("digest plan enforces 25 MiB KV limit and keys by canonical payload SHA-256 independent of revision", () => {
@@ -261,100 +244,11 @@ test("deploy-cleanup protects active and rollback digests, does 0 writes on unch
   assert.equal(planExactDigestShardClear({ ownedValueSha256: null, liveValue: "x" }).action, "refuse-missing-owned-value");
 });
 
-test("real CLI: deploy-ensure kill switch, publish-then-reuse 0-write path, and deploy-cleanup", () => {
-  const dir = mkdtempSync(join(tmpdir(), "cc06-cli-deploy-ensure-"));
-  const kv = join(dir, "kv");
-  mkdirSync(kv, { recursive: true });
-  try {
-    const ghOutKill = join(dir, "gh-kill.txt");
-    const killRun = runDeployCli([
-      "deploy-ensure", "--revision", REVISION,
-      "--github-output", ghOutKill,
-      "--out", join(dir, "kill-receipt.json"),
-    ], {
-      env: {
-        CC06_OFFLINE_KV_STORE: kv,
-        WAREHOUSE_ROUTE_SCOPED_SHARDS_DISABLED: "true",
-      },
-    });
-    const killReceipt = JSON.parse(killRun.stdout);
-    assert.equal(killReceipt.decision, "disabled-by-kill-switch");
-    assert.equal(killReceipt.enable_flag, false);
-    assert.equal(killReceipt.attempted.kv_reads, 0);
-    assert.match(readFileSync(ghOutKill, "utf8"), /enable_flag=false/);
-
-    const ghOut1 = join(dir, "gh-1.txt");
-    const receiptPath1 = join(dir, "ensure-1.json");
-    runDeployCli([
-      "deploy-ensure", "--revision", REVISION,
-      "--intent", join(dir, "intent.json"),
-      "--ledger", join(dir, "ledger.json"),
-      "--checkpoint-dir", join(dir, "checkpoints"),
-      "--github-output", ghOut1,
-      "--out", receiptPath1,
-    ], { env: { CC06_OFFLINE_KV_STORE: kv } });
-    const ensure1 = JSON.parse(readFileSync(receiptPath1, "utf8"));
-    assert.equal(ensure1.all_confirmed, true);
-    assert.equal(ensure1.enable_flag, true);
-    assert.equal(ensure1.confirmed.shard_puts, 3);
-    const outText1 = readFileSync(ghOut1, "utf8");
-    assert.match(outText1, /enable_flag=true/);
-    assert.match(outText1, /WAREHOUSE_SHARD_SHA256_ZAP_BBL=[a-f0-9]{64}/);
-
-    runDeployCli([
-      "deploy-cleanup", "--ensure-receipt", receiptPath1,
-      "--out", join(dir, "cleanup-1.json"),
-    ], { env: { CC06_OFFLINE_KV_STORE: kv } });
-
-    const receiptPath2 = join(dir, "ensure-2.json");
-    runDeployCli([
-      "deploy-ensure", "--revision", ROLLBACK_REVISION,
-      "--out", receiptPath2,
-    ], { env: { CC06_OFFLINE_KV_STORE: kv } });
-    const ensure2 = JSON.parse(readFileSync(receiptPath2, "utf8"));
-    assert.equal(ensure2.all_confirmed, true);
-    assert.equal(ensure2.attempted.shard_puts, 0);
-
-    const clean2Path = join(dir, "cleanup-2.json");
-    runDeployCli([
-      "deploy-cleanup", "--ensure-receipt", receiptPath2,
-      "--out", clean2Path,
-    ], { env: { CC06_OFFLINE_KV_STORE: kv } });
-    const clean2 = JSON.parse(readFileSync(clean2Path, "utf8"));
-    assert.equal(clean2.decision, "unchanged-noop");
-    assert.equal(clean2.attempted.shard_puts, 0);
-    assert.equal(clean2.attempted.shard_deletes, 0);
-
-    const ghOutFail = join(dir, "gh-fail.txt");
-    const failRun = runDeployCli([
-      "deploy-ensure", "--revision", REVISION,
-      "--github-output", ghOutFail,
-      "--out", join(dir, "fail-receipt.json"),
-    ], {
-      env: {
-        CC06_OFFLINE_KV_STORE: kv,
-        CC06_OFFLINE_KV_FAIL_AT_GET: "1",
-      },
-    });
-    assert.match(failRun.stdout, /::warning /);
-    assert.match(readFileSync(ghOutFail, "utf8"), /enable_flag=false/);
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
-});
-
-test("deploy-worker.yml runs deploy-ensure before deploy, gates --var enablement on confirmation, and runs deploy-cleanup after", () => {
+test("deploy-worker.yml is decoupled from retired route-scoped KV publication CLIs", () => {
   const wf = readFileSync(DEPLOY_WORKFLOW, "utf8");
-  const ensureIdx = wf.indexOf("name: Ensure route-scoped warehouse shards");
-  const deployIdx = wf.indexOf("name: Deploy\n");
-  const cleanupIdx = wf.indexOf("name: Clean up superseded route-scoped warehouse shards");
-  assert.ok(ensureIdx > 0 && deployIdx > ensureIdx, "deploy-ensure must precede Deploy");
-  assert.ok(cleanupIdx > deployIdx, "deploy-cleanup must follow Deploy");
-  assert.match(wf, /WAREHOUSE_ROUTE_SCOPED_SHARDS_DISABLED:\s*\$\{\{\s*vars\.WAREHOUSE_ROUTE_SCOPED_SHARDS_DISABLED\s*\}\}/);
-  assert.match(wf, /--var "WAREHOUSE_ROUTE_SCOPED_SHARDS:enabled"/);
-  assert.match(wf, /--var "WAREHOUSE_ROUTE_SCOPED_SHARDS:disabled"/);
-  assert.match(wf, /--var "WAREHOUSE_SHARD_SHA256_ZAP_BBL:/);
-  assert.match(wf, /--var "WAREHOUSE_SHARD_SHA256_ZAP_PROJECT:/);
-  assert.match(wf, /--var "WAREHOUSE_SHARD_SHA256_DOING_BUSINESS:/);
-  assert.match(wf, /warehouse_route_scoped_deploy\.mjs deploy-cleanup/);
+  assert.doesNotMatch(wf, /warehouse_route_scoped_deploy\.mjs/);
+  assert.doesNotMatch(wf, /worker_route_publication\.mjs/);
+  assert.doesNotMatch(wf, /name: Ensure route-scoped warehouse shards/);
+  assert.doesNotMatch(wf, /name: Clean up superseded route-scoped warehouse shards/);
+  assert.doesNotMatch(wf, /name: Publish Near You and meeting route read models/);
 });
