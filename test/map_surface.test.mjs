@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { test } from "node:test";
 import { SITE_SOURCE } from "./helpers/site_source.mjs";
-import { buildNearYouViewModel, renderNearYouBody } from "../site/near_you_view.mjs";
+import { buildNearYouViewModel, renderNearYouBody, renderNearYouDocument } from "../site/near_you_view.mjs";
 import { scopeFromLensState } from "../site/scope_v0.mjs";
+import { scopeWithPlace } from "../site/near_you_scope_runtime.mjs";
 
 const index = readFileSync(new URL("../site/index.html", import.meta.url), "utf8");
 const i18n = readFileSync(new URL("../site/i18n.js", import.meta.url), "utf8");
@@ -17,15 +18,33 @@ const routing = readFileSync(new URL("../site/app/routing.mjs", import.meta.url)
 const boundaries = JSON.parse(readFileSync(new URL("../site/data/district_boundaries.json", import.meta.url), "utf8"));
 const activity = JSON.parse(readFileSync(new URL("../site/data/district_activity.json", import.meta.url), "utf8"));
 
+function placedMapDocument() {
+  const scope = scopeWithPlace(scopeFromLensState("land", {}), { borough: "Brooklyn" });
+  scope.place.viewport = {
+    level: "community_district", id: null, parent: "Brooklyn", basis: "performance", view_box: null,
+  };
+  const view = buildNearYouViewModel(scope, activity, boundaries, {
+    canonicalBase: "https://cityscroll.org/near-you",
+  });
+  return renderNearYouDocument(view);
+}
+
 test("the map is a route-owned Near-you facet without a proprietary SDK", () => {
+  const placed = placedMapDocument();
+  const beforeAddress = renderNearYouDocument(
+    buildNearYouViewModel(scopeFromLensState(null, {}), activity, boundaries),
+  );
   assert.doesNotMatch(index, /data-tab="map"|id="tab-map"|id="mapSvg"/);
   assert.match(near, /data-near-you-root/);
-  assert.match(near, /id="nearMapSvg"/);
-  assert.match(near, /class="near-area-list"/);
+  assert.match(beforeAddress, /data-near-you-root/);
+  assert.equal(beforeAddress.includes('id="nearMapSvg"'), false, "no map before an address");
+  assert.match(placed, /id="nearMapSvg"/);
+  assert.match(placed, /class="near-area-list"/);
   assert.match(near, /<script type="module" src="\/app\/map\.mjs"/);
+  assert.match(placed, /<script type="module" src="\/app\/map\.mjs"/);
   assert.match(island, /import[^;]+map_exploration\.mjs/);
   assert.match(island, /data\/district_boundaries\.json/);
-  assert.doesNotMatch(`${island}\n${near}`, /mapbox|google\.maps|Mapbox/i);
+  assert.doesNotMatch(`${island}\n${near}\n${placed}`, /mapbox|google\.maps|Mapbox/i);
   assert.match(i18n, /tab_map:\s*"Map"/);
   assert.match(i18n, /map_boundary_vintage/);
   assert.doesNotMatch(readFileSync(new URL("../site/app/main.mjs", import.meta.url), "utf8"), /map\.mjs/);
@@ -79,14 +98,15 @@ test("legacy map hashes forward and no-JavaScript area paths stay keyboard nativ
   );
   forwardLegacyMapToNearYou("map");
   assert.equal(browserLocation.replaced, "/near-you/&lang=es");
-  assert.match(near, /data-map-zoom="in"/);
-  assert.match(near, /data-map-pan="west"/);
-  assert.doesNotMatch(near, /class="map-district"[^>]+tabindex/);
+  const placed = placedMapDocument();
+  assert.match(placed, /data-map-zoom="in"/);
+  assert.match(placed, /data-map-pan="west"/);
+  assert.doesNotMatch(placed, /class="map-district"[^>]+tabindex/);
   assert.match(island, /path\.setAttribute\("role", "link"\)/);
   assert.match(island, /path\.tabIndex = 0/);
   assert.match(island, /svg\.setAttribute\("role", "group"\)/);
-  assert.match(near, /<form class="near-form"[^>]+method="get"/);
-  assert.match(near, /<a data-map-area=/);
+  assert.match(placed, /<form class="near-form"[^>]+method="get"/);
+  assert.match(placed, /<a data-map-area=/);
 });
 
 test("map drill-throughs carry the shared scope into server-owned area documents", () => {
