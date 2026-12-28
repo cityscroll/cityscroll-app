@@ -1,8 +1,7 @@
 // Characterization for deterministic pair features + conventional matcher v2.
 //
 // Uses compact synthetic pair fixtures to verify feature extraction, scoring,
-// policy routing, alias registry lookup, and pipeline metrics without committed
-// offline evaluation corpora.
+// candidate blocking, and matcher metrics without committed offline corpora.
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -16,11 +15,6 @@ import {
   MATCHERS_VERSION,
   scorePair,
 } from "../../entity_resolution/matchers/index.mjs";
-import {
-  POLICIES_VERSION,
-  lookupAlias,
-  routeDecision,
-} from "../../entity_resolution/policies/index.mjs";
 import { isCandidatePair } from "../../entity_resolution/eval/blockers/token_v0.mjs";
 
 const cases = [
@@ -165,7 +159,6 @@ function scoreGold(id) {
 test("feature and matcher versions identify scoped authority-key scoring", () => {
   assert.equal(FEATURES_VERSION, "pair_features_v2");
   assert.equal(MATCHERS_VERSION, "conventional_v2");
-  assert.equal(POLICIES_VERSION, "conservative_v1");
 });
 
 test("HNTB truncation is same through shared PIN hard evidence", () => {
@@ -207,7 +200,7 @@ test("different-entity traps do not auto-same", () => {
   assert.equal(overlapTrap.score.decision, "unresolved");
 });
 
-function evaluateSyntheticCases(rows, { usePolicy = false } = {}) {
+function evaluateSyntheticCases(rows) {
   const candidateIds = new Set(
     rows
       .filter((row) => isCandidatePair(row.left, row.right, row.entity_type))
@@ -229,9 +222,7 @@ function evaluateSyntheticCases(rows, { usePolicy = false } = {}) {
     if (candidateIds.has(row.id)) {
       const features = extractFeatures(row.left, row.right, { entityType: row.entity_type });
       const scored = scorePair(row.left, row.right, features, { entityType: row.entity_type });
-      decision = usePolicy
-        ? routeDecision(scored, { left: row.left, right: row.right, entityType: row.entity_type }).decision
-        : scored.decision;
+      decision = scored.decision;
     }
     if (decision === "unresolved") unresolved += 1;
     if (decision === "same") {
@@ -253,7 +244,7 @@ function evaluateSyntheticCases(rows, { usePolicy = false } = {}) {
 }
 
 test("built-in matcher yields numeric metrics while preserving candidate recall", () => {
-  const metrics = evaluateSyntheticCases(cases, { usePolicy: false });
+  const metrics = evaluateSyntheticCases(cases);
   for (const key of ["precision", "recall", "unresolved_rate", "false_merge", "false_split"]) {
     assert.equal(typeof metrics[key], "number", `${key} must be numeric`);
   }
@@ -262,18 +253,8 @@ test("built-in matcher yields numeric metrics while preserving candidate recall"
   assert.equal(metrics.false_merge, 0);
   assert.equal(metrics.candidate_recall, 1);
   // Matcher-only leaves alias/DBA/successor cases unresolved (false splits).
-  // The pipeline (policy + alias registry) resolves those.
   assert.ok(metrics.false_split > 0, "matcher-only should leave alias cases unresolved");
   assert.ok(metrics.recall < 1, "matcher-only recall should be below 1 for alias strata");
-});
-
-test("pipeline (matcher + policy + alias registry) closes all false splits", () => {
-  const metrics = evaluateSyntheticCases(cases, { usePolicy: true });
-  assert.equal(metrics.precision, 1);
-  assert.equal(metrics.false_merge, 0);
-  assert.equal(metrics.false_split, 0);
-  assert.equal(metrics.recall, 1);
-  assert.equal(metrics.candidate_recall, 1);
 });
 
 test("agency rename pairs resolve same without merging distinct DA offices", () => {
@@ -325,64 +306,4 @@ test("DBA extraction parses DBA/FKA/AKA notation", () => {
 
   const none = extractDba("Plain Vendor Name LLC");
   assert.equal(none, null);
-});
-
-test("alias registry lookup resolves reviewed alias pairs", () => {
-  const entry = lookupAlias("Summit Security Group LLC", "Summit Security");
-  assert.ok(entry, "alias-003 should resolve");
-  assert.equal(entry.label, "verified_alias");
-});
-
-test("alias registry lookup resolves successor pairs across legal-form change", () => {
-  const entry = lookupAlias(
-    "Metropolitan Building Services Inc.",
-    "Metropolitan Building Services LLC",
-  );
-  assert.ok(entry, "alias-002 should resolve");
-  assert.equal(entry.label, "successor");
-});
-
-test("policy routes matcher-same to auto_link", () => {
-  const routed = routeDecision(
-    { decision: "same", confidence: 0.985, method: "vendor_stem_equal_v0" },
-    {},
-  );
-  assert.equal(routed.decision, "same");
-  assert.equal(routed.auto_link, true);
-});
-
-test("policy routes unresolved without registry match to no auto-link", () => {
-  const routed = routeDecision(
-    { decision: "unresolved", confidence: 0.6, method: "vendor_similarity_v0" },
-    { left: { display_name: "Unknown A" }, right: { display_name: "Unknown B" }, entityType: "vendor" },
-  );
-  assert.equal(routed.decision, "unresolved");
-  assert.equal(routed.auto_link, false);
-});
-
-test("policy overrides legal-form-conflict different with alias registry successor", () => {
-  const routed = routeDecision(
-    { decision: "different", confidence: 0.97, method: "vendor_legal_form_conflict_v0" },
-    {
-      left: { display_name: "Metropolitan Building Services Inc." },
-      right: { display_name: "Metropolitan Building Services LLC" },
-      entityType: "vendor",
-    },
-  );
-  assert.equal(routed.decision, "same");
-  assert.equal(routed.auto_link, true);
-  assert.equal(routed.alias_label, "successor");
-});
-
-test("policy never overrides hard-id-conflict different", () => {
-  const routed = routeDecision(
-    { decision: "different", confidence: 0.995, method: "hard_id_conflict_v0" },
-    {
-      left: { display_name: "Some Vendor" },
-      right: { display_name: "Some Vendor" },
-      entityType: "vendor",
-    },
-  );
-  assert.equal(routed.decision, "different");
-  assert.equal(routed.auto_link, false);
 });
