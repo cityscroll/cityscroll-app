@@ -20,10 +20,6 @@
     {
       "id": "contract-comment-notice-gate",
       "path": "test/contract_public_comment_notice.test.mjs"
-    },
-    {
-      "id": "contract-comment-capture-manifest",
-      "path": "docs/evidence/public-input-consequence/contract-public-comment/capture-manifest.json"
     }
   ]
 }

@@ -20,10 +20,6 @@
     {
       "id": "calendar-density-evidence-capture",
       "path": "tools/capture_calendar_density_evidence.py"
-    },
-    {
-      "id": "calendar-density-evidence-manifest",
-      "path": "docs/evidence/calendar-density-disclosure/manifest.json"
     }
   ]
 }

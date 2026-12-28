@@ -32,14 +32,6 @@
     {
       "id": "community-board-stable-decision-destinations-capture",
       "path": "tools/capture_community_board_stable_decision_destinations.py"
-    },
-    {
-      "id": "community-board-decision-pilot-served-evidence",
-      "path": "docs/evidence/community-board-decisions/README.md"
-    },
-    {
-      "id": "community-board-stable-decision-destinations-evidence",
-      "path": "docs/evidence/community-board-stable-decision-destinations/capture-manifest.json"
     }
   ]
 }

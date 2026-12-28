@@ -6,10 +6,6 @@
   "updated_at": "2026-09-02T00:00:00.000Z",
   "projections": [
     {
-      "id": "land-map-marker-selection-receipt",
-      "path": "docs/evidence/land-map-marker-selection.json"
-    },
-    {
       "id": "land-map-marker-selection-capture",
       "path": "tools/capture_land_map_marker_selection.py"
     },

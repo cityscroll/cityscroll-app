@@ -20,10 +20,6 @@
     {
       "id": "land-ai-context-tools",
       "path": "site/land_ai_context_tools.mjs"
-    },
-    {
-      "id": "ai-context-capture-manifest",
-      "path": "docs/evidence/assistant-context/ai-context-capture-manifest.json"
     }
   ]
 }

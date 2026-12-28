@@ -20,10 +20,6 @@
     {
       "id": "committee-shared-membership-capture",
       "path": "tools/capture_committee_shared_members_evidence.py"
-    },
-    {
-      "id": "committee-shared-membership-served-evidence",
-      "path": "docs/evidence/committee-shared-membership/README.md"
     }
   ]
 }

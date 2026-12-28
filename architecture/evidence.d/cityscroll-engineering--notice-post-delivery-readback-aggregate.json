@@ -18,10 +18,6 @@
       "path": "docs/evidence/performance-drift/notice-readback-aggregate.json"
     },
     {
-      "id": "notice-readback-aggregate-readme",
-      "path": "docs/evidence/performance-drift/README.md"
-    },
-    {
       "id": "notice-readback-aggregate-tests",
       "path": "test/notice_readback_aggregate.test.mjs"
     },

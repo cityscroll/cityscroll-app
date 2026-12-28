@@ -12,10 +12,6 @@
     {
       "id": "agency-directory-runtime-tests",
       "path": "test/agency_directory_runtime.test.mjs"
-    },
-    {
-      "id": "agency-directory-navigated-arrival-observation",
-      "path": "docs/evidence/public-body-directory/navigated-arrival-observation.json"
     }
   ]
 }

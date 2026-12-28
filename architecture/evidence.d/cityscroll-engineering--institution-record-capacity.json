@@ -32,10 +32,6 @@
     {
       "id": "record-capacity-tests",
       "path": "test/civic_institution_record_capacity.test.mjs"
-    },
-    {
-      "id": "record-capacity-capture-manifest",
-      "path": "docs/evidence/institution-record-capacity/capture-manifest.json"
     }
   ]
 }

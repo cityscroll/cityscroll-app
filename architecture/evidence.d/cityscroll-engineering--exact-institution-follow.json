@@ -14,10 +14,6 @@
       "path": "test/institution_follow_scope.test.mjs"
     },
     {
-      "id": "exact-institution-follow-capture-manifest",
-      "path": "docs/evidence/exact-institution-follow/manifest.json"
-    },
-    {
       "id": "exact-institution-follow-capture-tool",
       "path": "tools/capture_exact_institution_follow_evidence.py"
     },

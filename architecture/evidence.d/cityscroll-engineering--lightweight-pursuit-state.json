@@ -40,14 +40,6 @@
     {
       "id": "procurement-pursuit-controls-production-readback",
       "path": "docs/evidence/local-pursuit-controls/read-back.json"
-    },
-    {
-      "id": "procurement-pursuit-controls-production-read",
-      "path": "docs/evidence/local-pursuit-controls/production-read.json"
-    },
-    {
-      "id": "procurement-pursuit-controls-capture-manifest",
-      "path": "docs/evidence/local-pursuit-controls/capture-manifest.json"
     }
   ]
 }

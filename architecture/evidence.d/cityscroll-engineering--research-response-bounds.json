@@ -36,10 +36,6 @@
     {
       "id": "corpus-bounds-recording",
       "path": "docs/evidence/research-response-bounds/bounded-identifier-arrays.json"
-    },
-    {
-      "id": "corpus-bounds-recording-notes",
-      "path": "docs/evidence/research-response-bounds/bounded-identifier-arrays.md"
     }
   ]
 }

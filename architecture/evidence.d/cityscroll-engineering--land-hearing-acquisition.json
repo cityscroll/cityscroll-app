@@ -16,10 +16,6 @@
     {
       "id": "authority-availability",
       "path": "site/land_authority_summary.mjs"
-    },
-    {
-      "id": "hearing-acquisition-counterfactual",
-      "path": "docs/evidence/land-hearing-acquisition/counterfactual.json"
     }
   ]
 }

@@ -48,14 +48,6 @@
     {
       "id": "guide-document-contracts",
       "path": "test/guide_documents.test.mjs"
-    },
-    {
-      "id": "guide-ownership-record",
-      "path": "docs/evidence/public-user-guide/ownership-map.md"
-    },
-    {
-      "id": "guide-source-checks",
-      "path": "docs/evidence/public-user-guide/source-checks.md"
     }
   ]
 }

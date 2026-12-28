@@ -28,10 +28,6 @@
     {
       "id": "first-page-trace-capture",
       "path": "tools/capture_browse_contracts_first_page.mjs"
-    },
-    {
-      "id": "first-page-trace-evidence",
-      "path": "docs/evidence/browse-contracts-first-page-read-back/README.md"
     }
   ]
 }

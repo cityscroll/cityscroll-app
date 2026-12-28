@@ -22,10 +22,6 @@
       "path": "tools/capture_land_filter_parity.py"
     },
     {
-      "id": "land-filter-parity-capture-receipt",
-      "path": "docs/evidence/land-filter-parity-capture.json"
-    },
-    {
       "id": "land-filter-parity-contract",
       "path": "test/land_filter_parity.test.mjs"
     },

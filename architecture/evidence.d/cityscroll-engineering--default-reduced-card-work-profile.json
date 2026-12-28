@@ -28,10 +28,6 @@
     {
       "id": "card-profile-routing-evidence-summary",
       "path": "tools/summarize_card_profile_routing_evidence.py"
-    },
-    {
-      "id": "card-profile-routing-evidence",
-      "path": "docs/evidence/default-reduced-profile/README.md"
     }
   ]
 }

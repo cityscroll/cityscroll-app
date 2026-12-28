@@ -24,10 +24,6 @@
     {
       "id": "machine-client-profile-operator-documentation",
       "path": "docs/machine-client-profiles.md"
-    },
-    {
-      "id": "machine-client-profile-a11y-capture-manifest",
-      "path": "docs/evidence/capability-spine/scoped-machine-client-profile/capture-manifest.json"
     }
   ]
 }

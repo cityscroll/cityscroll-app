@@ -28,10 +28,6 @@
     {
       "id": "procurement-project-history-evidence-builder",
       "path": "tools/build_project_history_evidence.py"
-    },
-    {
-      "id": "procurement-project-history-evidence",
-      "path": "docs/evidence/procurement-project-history/verification-manifest.json"
     }
   ]
 }

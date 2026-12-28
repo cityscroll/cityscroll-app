@@ -20,10 +20,6 @@
     {
       "id": "release-infrastructure-facts-tests",
       "path": "test/release_infrastructure_facts.test.mjs"
-    },
-    {
-      "id": "release-claim-to-source-matrix",
-      "path": "docs/evidence/release-and-infrastructure-configuration/claim-to-source-matrix.md"
     }
   ]
 }

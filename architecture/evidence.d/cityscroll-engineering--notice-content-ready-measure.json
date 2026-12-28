@@ -20,10 +20,6 @@
     {
       "id": "notice-primary-readiness-read-back",
       "path": "docs/evidence/notice-primary-readiness/read-back.json"
-    },
-    {
-      "id": "notice-primary-readiness-cold-trace",
-      "path": "docs/evidence/notice-primary-readiness/cold-trace.json"
     }
   ]
 }

@@ -18,10 +18,6 @@
       "path": "test/civic_institution_related_bodies.test.mjs"
     },
     {
-      "id": "related-bodies-capture-manifest",
-      "path": "docs/evidence/related-public-bodies/manifest.json"
-    },
-    {
       "id": "related-bodies-capture-tool",
       "path": "tools/capture_related_public_bodies_evidence.py"
     }

@@ -24,10 +24,6 @@
     {
       "id": "geography-navigation-shell-capture",
       "path": "tools/capture_geography_navigation.py"
-    },
-    {
-      "id": "geography-navigation-overlap-manifest",
-      "path": "docs/evidence/geography-navigation-overlap/capture-manifest.json"
     }
   ]
 }

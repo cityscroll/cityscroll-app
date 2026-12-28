@@ -44,10 +44,6 @@
     {
       "id": "buyer-history-journey",
       "path": "test/functional/30_buyer_contracting_history.py"
-    },
-    {
-      "id": "buyer-history-pursuit-comparison-capture",
-      "path": "docs/evidence/buyer-history-pursuit-comparison/capture-manifest.json"
     }
   ]
 }

@@ -32,10 +32,6 @@
     {
       "id": "reader-typography-browser-case",
       "path": "test/functional/typography_case.py"
-    },
-    {
-      "id": "reader-typography-capture-manifest",
-      "path": "docs/evidence/reader-typography/capture-manifest.json"
     }
   ]
 }

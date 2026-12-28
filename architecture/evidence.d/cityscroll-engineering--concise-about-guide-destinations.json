@@ -16,10 +16,6 @@
     {
       "id": "guide-contextual-access-contracts",
       "path": "test/guide_contextual_access.test.mjs"
-    },
-    {
-      "id": "concise-about-rendered-proof",
-      "path": "docs/evidence/concise-about/capture-manifest.json"
     }
   ]
 }

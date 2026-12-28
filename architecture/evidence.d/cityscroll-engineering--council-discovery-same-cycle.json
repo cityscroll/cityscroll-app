@@ -22,14 +22,6 @@
       "path": "tools/lib/production_provenance.mjs"
     },
     {
-      "id": "launch-readback-schema",
-      "path": "docs/evidence/council-discovery-launch/schema.json"
-    },
-    {
-      "id": "launch-readback-evidence",
-      "path": "docs/evidence/council-discovery-launch/production-readback.json"
-    },
-    {
       "id": "council-discovery-cycle-tests",
       "path": "test/council_discovery_cycle.test.mjs"
     }

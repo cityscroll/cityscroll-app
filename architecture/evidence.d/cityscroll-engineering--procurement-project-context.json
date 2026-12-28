@@ -36,10 +36,6 @@
     {
       "id": "procurement-project-context-retention-browser",
       "path": "test/functional/project_context_retention_case.py"
-    },
-    {
-      "id": "procurement-project-context-retention-evidence",
-      "path": "docs/evidence/notice-project-context-retention/capture-manifest.json"
     }
   ]
 }

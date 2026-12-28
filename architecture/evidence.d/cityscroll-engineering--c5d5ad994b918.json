@@ -16,10 +16,6 @@
     {
       "id": "agency-page-leadership-tests",
       "path": "test/agency_page_leadership.test.mjs"
-    },
-    {
-      "id": "agency-page-leadership-capture-manifest",
-      "path": "docs/evidence/agency-page-leadership/capture-manifest.json"
     }
   ]
 }
