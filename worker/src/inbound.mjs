@@ -70,7 +70,7 @@ export async function handleInboundEmail(message, env) {
   const parsedFilter = await parseLensFilter(env, lens, request);
   if (parsedFilter.degraded) {
     await reply(env, from, subject,
-      "Sorry — we couldn't turn that into a watch. Try describing what you want, e.g.:\n\n" +
+      "Sorry — we couldn't turn that into an alert. Try describing what you want, e.g.:\n\n" +
       '  "construction contract awards over $500k"\n' +
       '  "rezoning notices in Brooklyn"\n' +
       '  "upcoming public hearings about transportation"\n\n' +

@@ -116,7 +116,7 @@ test("static Following renderer keeps focus, save, and honest unrecognized state
   assert.match(html, /name="notice" value="20260716009"/);
   assert.match(html, /name="from" value="\/notices\/20260716009\//);
   assert.match(html, /data-following-subscribe-form/);
-  assert.match(html, /Create watch/);
+  assert.match(html, /Create alert/);
   assert.doesNotMatch(html, /data-following-suggestions/);
 
   const partial = renderFollowingDocument(buildFollowingViewModel({
@@ -128,14 +128,14 @@ test("static Following renderer keeps focus, save, and honest unrecognized state
     previewItems: [],
   }));
   assert.match(partial, /data-following-preview-partial="true"/);
-  assert.match(partial, /No matches now — still watch for new/);
+  assert.match(partial, /No matches now — still follow for new/);
   assert.match(partial, /data-following-subscribe-form/);
 
   const unrecognized = renderFollowingDocument(buildFollowingViewModel({
     ...watchFromFollowingParams(new URLSearchParams("lens=not-a-lens&filter=%7B%7D")),
   }));
   assert.match(unrecognized, /data-following-handoff-status="unrecognized_scope"/);
-  assert.match(unrecognized, /This watch link is not recognized/);
+  assert.match(unrecognized, /This alert link is not recognized/);
   assert.doesNotMatch(unrecognized, /data-following-subscribe-form/);
   assert.doesNotMatch(unrecognized, /name="lens"[^>]+value="money"/);
 });

@@ -8,42 +8,42 @@
       "viewport": "1440x1000",
       "data_vintage": "site build",
       "assertion": "Browse keeps one Subscribe to calendar control and adds Get email updates plus feed-reader disclosure for the exact agency scope",
-      "sha256": "67f18144989e05163347ec27c108029608868dd10c5b746d08e96579fe6fd43d"
+      "sha256": "455818b72eedb09f1de89680d91de9bbceb0edb51a0122265b9ce9cafc58fc87"
     },
     {
       "route": "/browse/meetings/?agency=City%20Planning",
       "viewport": "390x844",
       "data_vintage": "site build",
       "assertion": "Phone Browse keeps the same Subscribe to calendar control with Get email updates and no duplicate calendar subscription",
-      "sha256": "67f18144989e05163347ec27c108029608868dd10c5b746d08e96579fe6fd43d"
+      "sha256": "455818b72eedb09f1de89680d91de9bbceb0edb51a0122265b9ce9cafc58fc87"
     },
     {
       "route": "/now/",
       "viewport": "1440x1000",
       "data_vintage": "site build",
       "assertion": "Build-rendered Now mounts Keep following this selection without creating a subscription on open",
-      "sha256": "721415f574283ec1256c3992c30e914831f6a65c2499e386ce9a1f376e5d049d"
+      "sha256": "4e6c411c14aa980fcb5df7e78b96a047f1105e6ce8a5bbfb8e8727cef534dd78"
     },
     {
       "route": "/now/",
       "viewport": "390x844",
       "data_vintage": "site build",
       "assertion": "Phone Now keeps Keep following this selection beside the primary deadlines reading without a subscription on open",
-      "sha256": "721415f574283ec1256c3992c30e914831f6a65c2499e386ce9a1f376e5d049d"
+      "sha256": "4e6c411c14aa980fcb5df7e78b96a047f1105e6ce8a5bbfb8e8727cef534dd78"
     },
     {
       "route": "/#meetings?agency=Buildings&q=scaffold",
       "viewport": "1440x1000",
       "data_vintage": "site build",
       "assertion": "Search feed-reader disclosure preserves agency and keyword filters exactly",
-      "sha256": "2b5cbe216d030547108f5ca18b0d9a372ca5a8d860bef5d46ab53a6fa9475b97"
+      "sha256": "cad85321e362f368ef5534b794224e683b29284dafde7501772010fb94c0269d"
     },
     {
       "route": "follow-discovery-group",
       "viewport": "1440x1000",
       "data_vintage": "site build",
       "assertion": "Discovery group distinguishes email updates from updating calendar subscription and optional feeds",
-      "sha256": "244ce385552af633c382f0c2e6da22d32fcdd3192da1eaa2b14d938340c5280f"
+      "sha256": "778ccf0d0d3e05d287a049abba7ef72413ed047cbcb24843853d92cdfa653240"
     },
     {
       "route": "/browse/meetings/",

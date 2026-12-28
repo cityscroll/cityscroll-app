@@ -93,7 +93,7 @@ test("rollupDigestHtml: TOC jump links + one-line quiet sections", () => {
   assert.match(html, /data-rollup-toc="1"/);
   assert.match(html, /In this email/);
   assert.match(html, /href="#watch-0-construction"/);
-  assert.match(html, /1 of 3 watches with updates/);
+  assert.match(html, /1 of 3 alerts with updates/);
   assert.match(html, /since Mon, Jul 20/);
   assert.match(html, /data-rollup-quiet="1"/);
   assert.match(html, /Hearings — no new matches/);
@@ -249,5 +249,5 @@ test("rollupDigestHtml catch-up coverage names the last digest date", () => {
   });
   assert.match(html, /data-digest-coverage="catch-up"/);
   assert.match(html, /Catching up: 1 items since your last digest on Wed, Aug 5/);
-  assert.match(html, /1 of 2 watches with updates/);
+  assert.match(html, /1 of 2 alerts with updates/);
 });

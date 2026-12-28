@@ -128,7 +128,7 @@ export function rollupSendDecision(sections = []) {
   const totalNew = list.reduce((n, s) => n + (Number(s.new) || 0), 0);
   const totalForecasts = list.reduce((n, s) => n + (Number(s.forecasts) || 0), 0);
   const labels = wanting
-    .map((s) => s.queryLabel || s.label || s.lens || "watch")
+    .map((s) => s.queryLabel || s.label || s.lens || "alert")
     .filter(Boolean);
   return {
     wantSend: wanting.length > 0,
@@ -153,8 +153,8 @@ export function rollupSubject({ totalNew, totalForecasts, labels = [], quiet = f
   const multiN = (Number.isFinite(nWatches) && nWatches > 1) ? nWatches : (labels.length || 1);
 
   if (quiet || (totalNew === 0 && totalForecasts === 0)) {
-    if (multi) return `CityScroll: still watching — ${multiN} watches`;
-    return `CityScroll: still watching — ${labels[0] || "your watches"}`;
+    if (multi) return `CityScroll: still following — ${multiN} alerts`;
+    return `CityScroll: still following — ${labels[0] || "your alerts"}`;
   }
   // `news` ("3 new bids") names the kind; without it the count stands alone.
   const parts = [];
@@ -165,11 +165,11 @@ export function rollupSubject({ totalNew, totalForecasts, labels = [], quiet = f
   const head = `${counted}${next}`;
   if (catchUp && sinceDate) {
     const range = `catching up — ${counted} since your last digest on ${sinceDate}${next}`;
-    if (multi) return `CityScroll: ${range} — ${multiN} watches`;
+    if (multi) return `CityScroll: ${range} — ${multiN} alerts`;
     if (labels.length === 1) return `CityScroll: ${range} — ${labels[0]}`;
     return `CityScroll: ${range}`;
   }
-  if (multi) return `CityScroll: ${head} — ${multiN} watches`;
+  if (multi) return `CityScroll: ${head} — ${multiN} alerts`;
   if (labels.length === 1) return `CityScroll: ${head} — ${labels[0]}`;
   return `CityScroll: ${head}`;
 }
@@ -256,7 +256,7 @@ export function rollupUpdatedCount(sections = []) {
  */
 export function rollupTocEntries(sections = []) {
   return (Array.isArray(sections) ? sections : []).map((sec, i) => {
-    const label = sec.label || sec.queryLabel || sec.lens || "Watch";
+    const label = sec.label || sec.queryLabel || sec.lens || "Alert";
     const id = rollupSectionAnchorId(label, i);
     if (sec.skipped) {
       if (sec.skipped === "judge-unavailable" || sec.skipped === "judge-changed") {
@@ -292,7 +292,7 @@ export function rollupTocEntries(sections = []) {
  * Full item chrome stays on sections with matches.
  */
 export function quietRollupSectionLine(label, statusLabel = "no new matches") {
-  const name = String(label || "Watch").trim() || "Watch";
+  const name = String(label || "Alert").trim() || "Alert";
   const status = String(statusLabel || "no new matches").trim() || "no new matches";
   return `${name} — ${status}`;
 }
@@ -329,7 +329,7 @@ export function toRollupDayLogEntry(result = {}, { day = null } = {}) {
     kind: "rollup",
     id: result.sub || result.accountId || null,
     lens: "account",
-    query: result.queryLabel || (sections.length ? `${sections.length} watches` : "account rollup"),
+    query: result.queryLabel || (sections.length ? `${sections.length} alerts` : "account rollup"),
     email: result.email || result.emailRedacted || null,
     found: Number.isFinite(result.found) ? Number(result.found) : null,
     noticeCount,

@@ -64,6 +64,6 @@ test("watch sets enumerate linked constituent scopes and entities without openin
 
 test("public Following rendering contains no personal watch records", () => {
   const html = renderFollowingDocument(buildFollowingViewModel({}, templates));
-  assert.match(html, /Open a CityScroll email to see your watches/);
+  assert.match(html, /Open a CityScroll email to see your alerts/);
   assert.doesNotMatch(html, /data-watch-key|data-session-recognized="true"/);
 });

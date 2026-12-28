@@ -242,10 +242,10 @@ export function buildRollupPreviewModel(watches = [], { groupBy = "topic", dest 
       count: totalNew,
       noun: newsNounFor(sections.flatMap((s) => s.rows.map((row) => ({ rows: [row], kind: newsKind(s, row) })))),
     })
-    : "still watching";
+    : "still following";
   const subject = procurementAtoms.length && totalNew > 0
     ? procurementAlertSubject({ atoms: procurementAtoms })
-    : `CityScroll: ${news} — ${multi ? `${watchCount} watches` : sections[0]?.label || "watch"}`;
+    : `CityScroll: ${news} — ${multi ? `${watchCount} alerts` : sections[0]?.label || "alert"}`;
   const toc = sections.map((s, i) => ({
     id: `watch-${i}`,
     label: s.label,
@@ -261,8 +261,8 @@ export function buildRollupPreviewModel(watches = [], { groupBy = "topic", dest 
     totalNew,
     subject,
     summaryLine: multi
-      ? `${totalNew} new · ${wantingCount} of ${watchCount} watches with updates`
-      : `${totalNew} new · ${wantingCount} watch${wantingCount === 1 ? "" : "es"} with updates`,
+      ? `${totalNew} new · ${wantingCount} of ${watchCount} alerts with updates`
+      : `${totalNew} new · ${wantingCount} alert${wantingCount === 1 ? "" : "s"} with updates`,
     toc,
     groupBy: ROLLUP_GROUP_DIMS.includes(groupBy) ? groupBy : "topic",
     groups,

@@ -97,7 +97,7 @@ test("the edge Following renderer keeps an unrecognized lens from becoming a Con
 
   assert.equal(response.status, 200);
   assert.match(html, /data-following-handoff-status="unrecognized_scope"/);
-  assert.match(html, /This watch link is not recognized/);
+  assert.match(html, /This alert link is not recognized/);
   assert.doesNotMatch(html, /data-following-subscribe-form/);
   assert.doesNotMatch(html, /name="lens"[^>]+value="money"/);
 });
@@ -237,7 +237,7 @@ test("the personal island endpoint stays anonymous without a recognized session"
   assert.match(response.headers.get("cache-control") || "", /no-store/);
   assert.match(html, /data-session-recognized="false"/);
   assert.match(html, /data-personal-state="unrecognized"/);
-  assert.match(html, /Open a CityScroll email to see your watches/);
+  assert.match(html, /Open a CityScroll email to see your alerts/);
   assert.match(html, /data-following-create-recovery/);
   assert.doesNotMatch(html, /href="[^"]*prefs/);
   assert.doesNotMatch(html, /data-watch-key=/);
@@ -254,7 +254,7 @@ test("the recognized-session island stays empty without inventing a watch", asyn
 
   assert.match(html, /data-session-recognized="true"/);
   assert.match(html, /data-personal-state="empty"/);
-  assert.match(html, /No saved watches yet/);
+  assert.match(html, /No saved alerts yet/);
   assert.match(html, /data-following-create-recovery/);
   assert.doesNotMatch(html, /data-watch-key=/);
   assert.doesNotMatch(html, /name="action"/);
@@ -341,7 +341,7 @@ test("a form-encoded subscribe request reaches management from the welcome", asy
     assert.equal(managed.status, 200);
     assert.match(managedHtml, /Save/);
     assert.match(managedHtml, /Delete watch/);
-    assert.match(managedHtml, /Unsubscribe all watches/);
+    assert.match(managedHtml, /Unsubscribe all alerts/);
   } finally {
     globalThis.fetch = originalFetch;
   }
@@ -572,7 +572,7 @@ test("anonymous Land geography Following preview shows the empty state when memb
   const html = await response.text();
   assert.equal(response.status, 200);
   assert.match(html, /data-following-preview-status="complete"/);
-  assert.match(html, /No matches now — still watch for new/);
+  assert.match(html, /No matches now — still follow for new/);
   assert.doesNotMatch(html, /data-preview-id=/);
   assert.match(html, /data-session-recognized="false"/);
   assert.match(html, /type="email"/);

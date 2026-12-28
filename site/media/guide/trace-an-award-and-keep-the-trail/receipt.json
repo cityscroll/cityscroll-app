@@ -3,7 +3,7 @@
   "figures": {
     "vendor-connection": {
       "locale": "en",
-      "caption": "1. Select Lantern Community Services under the agency\u2019s Connected records to start a trail.",
+      "caption": "1. Select Lantern Community Services under the agency’s Connected records to start a trail.",
       "alt": "Lantern Community Services vendor connection on the Homeless Services agency page.",
       "mobile": {
         "src": "/media/guide/trace-an-award-and-keep-the-trail/vendor-connection-mobile.png",
@@ -23,7 +23,7 @@
           {
             "number": 1,
             "selector": "a[data-pivot-schema][href=\"/vendors/LANTERN%20COMMUNITY%20SERVICES/\"]",
-            "label": "\u25c6\nLANTERN COMMUNITY SERVICES INC\npublished by agency",
+            "label": "◆\nLANTERN COMMUNITY SERVICES INC\npublished by agency",
             "y": 60
           }
         ],
@@ -62,7 +62,7 @@
           {
             "number": 1,
             "selector": "a[data-pivot-schema][href=\"/vendors/LANTERN%20COMMUNITY%20SERVICES/\"]",
-            "label": "\u25c6\nLANTERN COMMUNITY SERVICES INC\npublished by agency",
+            "label": "◆\nLANTERN COMMUNITY SERVICES INC\npublished by agency",
             "y": 35
           }
         ],
@@ -106,7 +106,7 @@
           {
             "number": 1,
             "selector": ".traversal-path",
-            "label": "\u2039\nDepartment of Homeless Services\npublished by agency \u2192\n\u25c6LANTERN COMMUNITY SERVICES INC published by agency\n\u21ba",
+            "label": "‹\nDepartment of Homeless Services\npublished by agency →\n◆LANTERN COMMUNITY SERVICES INC published by agency\n↺",
             "y": 99
           }
         ],
@@ -145,7 +145,7 @@
           {
             "number": 1,
             "selector": ".traversal-path",
-            "label": "\u2039\nDepartment of Homeless Services\npublished by agency \u2192\n\u25c6LANTERN COMMUNITY SERVICES INC published by agency\n\u21ba",
+            "label": "‹\nDepartment of Homeless Services\npublished by agency →\n◆LANTERN COMMUNITY SERVICES INC published by agency\n↺",
             "y": 46
           }
         ],
@@ -170,7 +170,7 @@
     "award-connection": {
       "locale": "en",
       "caption": "1. Under On the record, open Show all dates and select the award title to continue the trail.",
-      "alt": "The Integrated Commercial Hotels Program award title in the vendor\u2019s dated notice list.",
+      "alt": "The Integrated Commercial Hotels Program award title in the vendor’s dated notice list.",
       "mobile": {
         "src": "/media/guide/trace-an-award-and-keep-the-trail/award-connection-mobile.png",
         "width": 344,
@@ -189,7 +189,7 @@
           {
             "number": 1,
             "selector": "a[data-pivot-target-kind=\"notice\"][href=\"#notice/20260729015\"]:visible",
-            "label": "\u25c6\nIntegrated Commercial Hotels Program",
+            "label": "◆\nIntegrated Commercial Hotels Program",
             "y": 69
           }
         ],
@@ -228,7 +228,7 @@
           {
             "number": 1,
             "selector": "a[data-pivot-target-kind=\"notice\"][href=\"#notice/20260729015\"]:visible",
-            "label": "\u25c6\nIntegrated Commercial Hotels Program",
+            "label": "◆\nIntegrated Commercial Hotels Program",
             "y": 27
           }
         ],
@@ -272,7 +272,7 @@
           {
             "number": 1,
             "selector": ".traversal-path",
-            "label": "\u2039\nDepartment of Homeless Services\npublished by agency \u2192\n\u25c6LANTERN COMMUNITY SERVICES INC published by agency\nAward \u2192\nIntegrated Commercial Hotels Program\n\u21ba",
+            "label": "‹\nDepartment of Homeless Services\npublished by agency →\n◆LANTERN COMMUNITY SERVICES INC published by agency\nAward →\nIntegrated Commercial Hotels Program\n↺",
             "y": 142
           },
           {
@@ -317,7 +317,7 @@
           {
             "number": 1,
             "selector": ".traversal-path",
-            "label": "\u2039\nDepartment of Homeless Services\npublished by agency \u2192\n\u25c6LANTERN COMMUNITY SERVICES INC published by agency\nAward \u2192\nIntegrated Commercial Hotels Program\n\u21ba",
+            "label": "‹\nDepartment of Homeless Services\npublished by agency →\n◆LANTERN COMMUNITY SERVICES INC published by agency\nAward →\nIntegrated Commercial Hotels Program\n↺",
             "y": 46
           },
           {

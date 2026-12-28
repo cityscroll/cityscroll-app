@@ -131,8 +131,8 @@ bad = [
 for value in bad:
     assert any(pattern.search(value) for _, pattern in module.DIDACTIC_COPY_PATTERNS), value
 good = [
-    "Manage your watches",
-    "Watch sets",
+    "Manage your alerts",
+    "Alerts",
     "Pick a topic or place to see matches.",
     "Each email includes a link to stop a watch.",
 ]

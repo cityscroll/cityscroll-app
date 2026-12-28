@@ -23,6 +23,8 @@ and the reasoning, so a later reviewer can revisit it with actual sourcing.
 | Upset price | upset price | precio mínimo | 保留价 | минимальная цена | সর্বনিম্ন মূল্য | pri minimòm | 최저 가격 | prix minimum | cena minimalna | السعر الأدنى | کم از کم قیمت |
 | Borough/place names | Brooklyn, Gowanus, 79 Rivington, … | unchanged (English) | unchanged (English) | unchanged (English) | unchanged (English) | unchanged (English) | unchanged (English) | unchanged (English) | unchanged (English) | unchanged (English) | unchanged (English) |
 | Mandatory Inclusionary Housing | Mandatory Inclusionary Housing | Vivienda Inclusiva Obligatoria (MIH) | 强制性包容性住房 (MIH) | Обязательное инклюзивное жильё (MIH) | বাধ্যতামূলক অন্তর্ভুক্তিমূলক আবাসন (MIH) | Lojman Enklizif Obligatwa (MIH) | 의무 포용주택 (MIH) | Logement inclusif obligatoire (MIH) | Obowiązkowe Mieszkalnictwo Inkluzywne (MIH) | الإسكان الشامل الإلزامي (MIH) | لازمی جامع رہائش (MIH) |
+| Follow | follow | seguir | 关注 | следить | অনুসরণ | swiv | 팔로우 | suivre | śledzić | متابعة | پیروی |
+| Alert | alert | alerta | 提醒 | оповещение | সতর্কতা | alèt | 알림 | alerte | alert | تنبيه | الرٹ |
 
 See `glossary.json` for per-term sourcing and notes (why a term was chosen, and which strings it
 governs). `test/standards/i18n_glossary.py` enforces: (1) every `{placeholder}` and inline HTML

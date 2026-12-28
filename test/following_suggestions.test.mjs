@@ -106,7 +106,7 @@ test("watch-set cards stay a Following suggestion kind and do not subscribe on t
   const html = renderFollowingDocument(buildFollowingViewModel({}, suggested));
   assert.match(html, /data-following-packs-disclosure/);
   assert.match(html, /data-pack-id="live-set"/);
-  assert.match(html, /Each watch is made only after you check and submit/);
+  assert.match(html, /Each alert is made only after you check and submit/);
   assert.doesNotMatch(html.match(/data-pack-id="live-set"[\s\S]*?<\/article>/)?.[0] || "", /data-following-subscribe-form/);
   assert.match(html, /data-pack-id="live-set"[\s\S]*following-pack-link[^>]*href="\/following\/packs\/live-set\/"/);
   const suggestion = watchFromFollowingParams(new URLSearchParams("lens=land&filter=%7B%22keywords%22%3A%5B%22rezoning%22%5D%7D&freq=weekly"));

@@ -232,10 +232,10 @@ test("consequential results stay in the same step as the action", () => {
     assert.ok(step, `${id}: missing action`);
     assert.match(step.text, result, `${id}: missing adjacent result`);
   };
-  check("H2", /press Create watch/, /request succeeds.*no confirmation email/);
-  check("H3", /press Create watch/, /subscription immediately.*subscribed/);
+  check("H2", /press Create alert/, /request succeeds.*no confirmation email/);
+  check("H3", /press Create alert/, /starts the alert immediately/);
   check("H4", /choose Add to calendar/, /one-time copy.*will not update/);
-  check("H4", /Copy subscription URL/, /Check in your calendar app/);
+  check("H4", /Copy calendar link/, /Check in your calendar app/);
   check("H6", /choose Copy link to this connection/, /same record's Connection evidence is expanded/);
   check("H7", /press Apply/, /summary counts records/);
   check("H8", /Share read-only link/, /including notes.*Anyone with the link can read/);
@@ -308,7 +308,7 @@ test("every tutorial and how-to teaches without the words the implementation use
 test("following a search is described as the one-step enrolment it is", () => {
   const text = textOf(howToHtml.get("H2"));
   assert.match(text, /no confirmation email to click/);
-  assert.match(text, /The watch exists as soon as the request succeeds/);
+  assert.match(text, /The alert exists as soon as the request succeeds/);
   // A confirmation step would be a different product. Saying there is one, in any
   // of the ways a writer reaches for, would send a reader waiting for an email
   // that never comes.
@@ -323,7 +323,7 @@ test("following a search is described as the one-step enrolment it is", () => {
 
 test("a preview is never described as a subscription, and no account rules are borrowed", () => {
   const text = textOf(howToHtml.get("H2"));
-  assert.match(text, /preview is not a subscription: nothing is saved and no email is sent/);
+  assert.match(text, /preview is not an alert: nothing is saved and no email is sent/);
   for (const pattern of [
     /preview (is|becomes|counts as|acts as) (a|an|your) (watch|subscription)/i,
     /previewing (creates|starts|saves)/i,
@@ -346,7 +346,7 @@ test("the manage pages are described with the two states a reader actually meets
   assert.match(text, /unrecognized browser asks you to open a CityScroll email/);
   assert.match(text, /invalid or expired/);
   assert.match(text, /Edits apply to the next digest/);
-  assert.match(text, /Unsubscribe all watches stops all updates immediately/);
+  assert.match(text, /Unsubscribe all alerts stops all updates immediately/);
 });
 
 /* ----- H3: a board keeps its identity, and its coverage is stated honestly (A3) */
@@ -388,7 +388,7 @@ test("the board preview is distinct from the wider district view without claimin
 
 test("the calendar guide claims nothing about what an external calendar did", () => {
   const text = textOf(howToHtml.get("H4"));
-  assert.match(text, /CityScroll cannot confirm that a subscription was added or refreshed/);
+  assert.match(text, /CityScroll cannot confirm that the calendar was added or refreshed/);
   for (const pattern of [
     /CityScroll (confirms|has confirmed|will confirm|verifies) (that )?(the|your|a) subscription/i,
     /(you|we) will (see|get) confirmation (from|in) (your|the) calendar/i,
@@ -411,7 +411,7 @@ test("one event and a continuing subscription stay two different things", () => 
   const text = textOf(howToHtml.get("H4"));
   assert.match(text, /one-time copy: it will not update if the event changes/);
   assert.match(text, /Importing a downloaded file is a one-time copy/);
-  assert.match(text, /Only a URL your calendar keeps fetching is a subscription/);
+  assert.match(text, /Only a URL your calendar keeps fetching is an alert/);
 });
 
 /* ----- H5: unknown project facts are stated as unknown (A5) */

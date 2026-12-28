@@ -4,7 +4,7 @@
 <base href="/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Track NYC contract opportunities, rezonings, and public meetings. Search open RFPs, follow vendors, watch rule changes — free email alerts.">
+<meta name="description" content="Track NYC contract opportunities, rezonings, and public meetings. Search open RFPs, follow vendors, alert rule changes — free email alerts.">
 <meta name="robots" content="index,follow">
 <title>CityScroll · track RFPs, rezonings, meetings</title>
 <link rel="canonical" href="https://cityscroll.org/">
@@ -141,7 +141,7 @@
     <nav class="now-entry-row" aria-label="Primary">
       <a class="now-entry" href="/now/"><strong data-i18n="now_title">Now</strong><span data-i18n="now_entry_link">See deadlines and upcoming events</span></a>
       <a class="now-entry" href="/near-you/"><strong data-i18n="near_you_entry_title">Near you</strong><span data-i18n="near_you_entry_desc">Keep these filters. Add a place.</span></a>
-      <a class="now-entry" href="/following/"><strong>Following</strong><span>Open your watches</span></a>
+      <a class="now-entry" href="/following/"><strong>Following</strong><span>Open your alerts</span></a>
       <a class="now-entry" href="/browse/"><strong>Browse</strong><span>Explore city topics</span></a>
       <a class="now-entry" href="/guide/"><strong data-i18n="nav_guide">Guide</strong><span data-i18n="guide_entry_desc">Learn how to read city records</span></a>
     </nav>
@@ -160,7 +160,7 @@
     <div id="langNotice" class="lang-notice" hidden></div>
     <div id="sessionBanner" class="session-banner" role="status" aria-live="polite" data-open="false" hidden>
       <span id="sessionBannerText" dir="auto">Signed in. Your pins stay here.</span>
-      <a id="sessionManage" class="session-manage" href="https://cityscroll.org/prefs" data-i18n="session_manage_watches">Manage watches</a>
+      <a id="sessionManage" class="session-manage" href="https://cityscroll.org/prefs" data-i18n="session_manage_watches">Manage alerts</a>
       <button type="button" id="sessionNotYou" class="session-dismiss" data-i18n="session_not_you">Not you?</button>
       <button type="button" id="sessionDismiss" data-i18n="session_dismiss">Dismiss</button>
     </div>
@@ -414,7 +414,7 @@
               </form>
               <p class="home-cta-msg" id="homeCtaMsg" role="status" aria-live="polite"></p>
               <p class="home-cta-action"><a href="/following/?onboarding=1" id="homeCtaTopics" data-i18n="home_cta_topics">Choose what to follow</a></p>
-              <p class="home-cta-session"><a id="homeCtaManage" href="/following/#your-following" data-i18n="home_cta_open_watches" hidden>Open your watches</a></p>
+              <p class="home-cta-session"><a id="homeCtaManage" href="/following/#your-following" data-i18n="home_cta_open_watches" hidden>Open your alerts</a></p>
             </div>
       <details class="lens-method money-method">
               <summary class="lens-method-summary" data-i18n="property_how_it_works">How this list works</summary>
@@ -836,7 +836,7 @@
             <div class="lens-controls-grid">
               <div class="field"><label for="meetingswhen" data-i18n="date_window_label">Date window</label><select id="meetingswhen"><option value="week" data-i18n="this_week">This week</option><option value="month" data-i18n="next_30_days">Next 30 days</option><option value="upcoming" data-i18n="all_upcoming">All upcoming</option><option value="past" data-i18n="recent_past">Recent past</option></select></div>
               <div class="field"><label for="meetingsboro" data-i18n="affected_area_label">Affected area</label><select id="meetingsboro"><option value="" data-i18n="all_areas">All areas</option><option>Manhattan</option><option>Bronx</option><option>Brooklyn</option><option>Queens</option><option>Staten Island</option><option value="citywide" data-i18n="map_bucket_citywide">Citywide</option><option value="virtual" data-i18n="map_bucket_virtual">Virtual / online only</option><option value="unlocated" data-i18n="map_bucket_unlocated">No place signal</option><option value="citywide-unlocated" data-i18n="citywide_unlocated">Citywide / unlocated</option></select></div>
-              <div class="field"><label for="meetingsattendance" data-i18n="meetings_attendance_label">Attendance</label><select id="meetingsattendance"><option value="" data-i18n="meetings_attendance_any">Any attendance mode</option><option value="in_person" data-i18n="meetings_attendance_in_person">In person</option><option value="remote" data-i18n="meetings_attendance_remote">Remote participation</option><option value="watch_only" data-i18n="meetings_attendance_watch_only">Watch only</option><option value="hybrid" data-i18n="meetings_attendance_hybrid">Hybrid</option><option value="not_stated" data-i18n="meetings_attendance_not_stated">Not stated</option></select></div>
+              <div class="field"><label for="meetingsattendance" data-i18n="meetings_attendance_label">Attendance</label><select id="meetingsattendance"><option value="" data-i18n="meetings_attendance_any">Any attendance mode</option><option value="in_person" data-i18n="meetings_attendance_in_person">In person</option><option value="remote" data-i18n="meetings_attendance_remote">Remote participation</option><option value="watch_only" data-i18n="meetings_attendance_watch_only">View only</option><option value="hybrid" data-i18n="meetings_attendance_hybrid">Hybrid</option><option value="not_stated" data-i18n="meetings_attendance_not_stated">Not stated</option></select></div>
               <fieldset class="field meetings-availability" data-meetings-availability>
                 <legend>When can you attend?</legend>
                 <label><input type="radio" name="meetingsAvailability" value="any" checked> Any time</label>
@@ -1015,14 +1015,14 @@
 
       <!-- Registry-driven ready-made watch sets (data/watch_templates.json). -->
       <div class="watch-tpl-pack" id="watch-templates" data-watch-templates="1">
-        <h3 class="watch-tpl-heading" data-i18n="watch_tpl_heading">Ready-made watch sets</h3>
-        <p class="watch-tpl-lead muted" data-i18n="watch_tpl_lead">One-tap multi-watch bundles for industry associations. Each pack creates separate email watches immediately.</p>
-        <div class="watch-tpl-list" id="watch-template-list" role="group" data-i18n-aria="watch_tpl_heading" aria-label="Ready-made watch sets"></div>
+        <h3 class="watch-tpl-heading" data-i18n="watch_tpl_heading">Ready-made alerts</h3>
+        <p class="watch-tpl-lead muted" data-i18n="watch_tpl_lead">One-tap multi-alert bundles for industry associations. Each pack creates separate email alerts immediately.</p>
+        <div class="watch-tpl-list" id="watch-template-list" role="group" data-i18n-aria="watch_tpl_heading" aria-label="Ready-made alerts"></div>
         <div class="watch-tpl-detail" id="watch-template-detail" hidden></div>
       </div>
 
       <div class="afield" style="margin-top:4px">
-        <label id="quizwhatlbl"><span class="qstep">1</span> <span data-i18n="quiz_step1">What should we watch for you?</span></label>
+        <label id="quizwhatlbl"><span class="qstep">1</span> <span data-i18n="quiz_step1">What should we follow for you?</span></label>
         <div class="chiprow" id="quizwhat" role="group" aria-labelledby="quizwhatlbl" style="margin-top:6px">
           <button type="button" class="chip" data-w="rfpkw" aria-pressed="false" data-i18n="quiz_rfpkw">City contracts and RFPs</button>
           <button type="button" class="chip" data-w="bigaward" aria-pressed="false" data-i18n="quiz_bigaward">Big contract awards</button>
@@ -1102,7 +1102,7 @@
 
       <!-- Progressive disclosure: less-common watch types + examples — not a second subscribe form. -->
       <details id="advopts">
-        <summary data-i18n="build_alert_heading">More ways to watch</summary>
+        <summary data-i18n="build_alert_heading">More ways to follow</summary>
         <div style="padding:12px 14px 14px">
           <div class="afield">
             <label data-i18n="quick_suggestions">Quick suggestions</label>
@@ -1113,7 +1113,7 @@
             </div>
           </div>
           <div class="afield" style="margin-bottom:0">
-            <label for="awatch" data-i18n="watch_for_label">Watch for</label>
+            <label for="awatch" data-i18n="watch_for_label">Follow for</label>
             <select id="awatch">
               <option value="bigaward" data-i18n="watch_bigaward">Contract awards over a threshold</option>
               <option value="rfpkw" data-i18n="watch_rfpkw">Open RFPs matching a keyword</option>
@@ -1157,14 +1157,14 @@
       </div>
       <div id="asubwrap" style="margin-top:12px">
         <div id="asubmsg" class="muted" role="status" style="font:13px/1.5 ui-sans-serif,system-ui,sans-serif"></div>
-        <div class="muted" style="margin-top:6px;font:13px/1.5 ui-sans-serif,system-ui,sans-serif" data-i18n="quiz_no_account">No account — your watch starts immediately. A welcome email includes manage and unsubscribe links.</div>
+        <div class="muted" style="margin-top:6px;font:13px/1.5 ui-sans-serif,system-ui,sans-serif" data-i18n="quiz_no_account">No account — your alert starts immediately. A welcome email includes manage and unsubscribe links.</div>
         <div id="afeeds" class="muted" style="margin-top:12px;font:12.5px/1.6 ui-sans-serif,system-ui,sans-serif"></div>
       </div>
       <div id="asaved"></div>
       </div>
       <div class="panel">
         <h2 data-i18n="preview_panel_heading">Preview</h2>
-        <div class="detail" id="apreviewbox" translate="no"><div class="empty" data-i18n="empty_preview">Pick a topic (or open with a watch link) to preview today's digest.</div></div>
+        <div class="detail" id="apreviewbox" translate="no"><div class="empty" data-i18n="empty_preview">Pick a topic (or open with an alert link) to preview today's digest.</div></div>
       </div>
     </div>
 
@@ -1172,10 +1172,10 @@
     <details class="panel route-item" id="alerts-rollup-prefs" tabindex="-1">
       <summary data-i18n="alerts_rollup_summary">Manage existing alerts</summary>
       <div class="rollup-body">
-        <h2 style="border:0;padding:0 0 4px;font:700 14px/1.3 ui-sans-serif,system-ui,sans-serif" data-i18n="alerts_rollup_heading">How multi-watch digests arrive</h2>
-        <p class="rollup-lead" data-i18n="alerts_rollup_lead">When one email has more than one active watch, CityScroll sends a single daily digest with a section per watch. Group the demo watches below by topic, agency, or geography to see how related alerts cluster.</p>
+        <h2 style="border:0;padding:0 0 4px;font:700 14px/1.3 ui-sans-serif,system-ui,sans-serif" data-i18n="alerts_rollup_heading">How multi-alert digests arrive</h2>
+        <p class="rollup-lead" data-i18n="alerts_rollup_lead">When one email has more than one active alert, CityScroll sends a single daily digest with a section per alert. Group the demo alerts below by topic, agency, or geography to see how related alerts cluster.</p>
         <div class="afield" style="margin-top:4px">
-          <label id="rollupgrouplbl"><span data-i18n="alerts_rollup_group_label">Group related watches by</span></label>
+          <label id="rollupgrouplbl"><span data-i18n="alerts_rollup_group_label">Group related alerts by</span></label>
           <div class="chiprow" id="rollupgroupby" role="group" aria-labelledby="rollupgrouplbl" style="margin-top:6px">
             <button type="button" class="chip on" data-g="topic" aria-pressed="true" data-i18n="alerts_rollup_group_topic">Topic</button>
             <button type="button" class="chip" data-g="agency" aria-pressed="false" data-i18n="alerts_rollup_group_agency">Agency</button>
@@ -1186,10 +1186,10 @@
         <h3 style="margin:8px 0 8px;font:700 14px/1.3 ui-sans-serif,system-ui,sans-serif" data-i18n="alerts_rollup_email_heading">Consolidated digest (demo)</h3>
         <div class="detail" id="alerts-rollup-emailmock" translate="no"></div>
         <div class="rollup-prefs-box" id="alerts-rollup-prefs-box">
-          <p data-i18n="alerts_rollup_prefs_lead">Change frequency, pause a watch, or unsubscribe from the preference center linked in every digest footer.</p>
-          <p><a id="alertsPrefsManage" class="act" href="https://cityscroll.org/prefs" data-i18n="alerts_rollup_manage_btn">Manage watches</a></p>
+          <p data-i18n="alerts_rollup_prefs_lead">Change frequency, pause an alert, or unsubscribe from the preference center linked in every digest footer.</p>
+          <p><a id="alertsPrefsManage" class="act" href="https://cityscroll.org/prefs" data-i18n="alerts_rollup_manage_btn">Manage alerts</a></p>
           <p class="muted" style="font-size:12.5px" data-i18n="alerts_rollup_cutover">Changes apply to the next digest (about 9am Eastern).</p>
-          <p class="muted" style="font-size:12.5px" data-i18n="alerts_heartbeat_help">If a daily watch is quiet for 14 days, we send a still-watching note so silence never looks like an outage.</p>
+          <p class="muted" style="font-size:12.5px" data-i18n="alerts_heartbeat_help">If a daily alert is quiet for 14 days, we send a still-following note so silence never looks like an outage.</p>
           <p class="muted" style="font-size:12.5px" data-i18n="alerts_unsub_immediate">Unsubscribe takes effect immediately.</p>
         </div>
       </div>

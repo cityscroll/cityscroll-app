@@ -332,7 +332,7 @@ trap finish_preflight EXIT
 # ---------------------------------------------------------------------------
 family_static_standards() {
   run_banner "Unit tests (site + worker)" "Syntax + i18n + static lint" \
-    "python3 test/standards/{js_syntax,i18n_keys,i18n_refs,i18n_fallback_sync,es_diacritics,i18n_glossary,attribution,link_text,outline_guard,form_border_contrast,nyc_copy_lint,reader_register,public_surface_vocab,claim_first_prediction,page_metadata,brand_identity,no_official_marks,canonical_domain,link_targets,heading_punctuation,genai_disclosure,nl_input_clarity,demo_links}.py"
+    "python3 test/standards/{js_syntax,i18n_keys,i18n_refs,i18n_fallback_sync,es_diacritics,i18n_glossary,attribution,link_text,outline_guard,form_border_contrast,nyc_copy_lint,reader_register,follow_alert_copy,public_surface_vocab,claim_first_prediction,page_metadata,brand_identity,no_official_marks,canonical_domain,link_targets,heading_punctuation,genai_disclosure,nl_input_clarity,demo_links}.py"
   run_and_fail python3 test/standards/preflight_unit_family_parity.py
   run_and_fail node tools/audit-required-check-parity.mjs --check
   run_node_test test/browse_inspection_conformance.test.mjs
@@ -350,6 +350,7 @@ family_static_standards() {
   run_and_fail python3 test/standards/civic_token_contract.py
   run_and_fail python3 test/standards/nyc_copy_lint.py --gate
   run_and_fail python3 test/standards/reader_register.py
+  run_and_fail python3 test/standards/follow_alert_copy.py
   run_banner "Accessibility + language gate (plain-language copy)" "No-disclaimer-slop check" \
     "python3 test/standards/no_disclaimer_slop.py --mode ${NO_DISCLAIMER_SLOP_MODE:-warn}"
   run_and_fail python3 test/standards/no_disclaimer_slop.py \

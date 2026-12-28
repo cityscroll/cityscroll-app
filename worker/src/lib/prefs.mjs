@@ -419,12 +419,12 @@ export function prefsHtmlResponse(email, watches, token, flash) {
     <form method="POST" action="" style="margin-top:20px;padding-top:16px;border-top:1px solid #dde1e7" onsubmit="return confirm('Unsubscribe ALL watches for this address?');">
       <input type="hidden" name="token" value="${esc(token)}" />
       <input type="hidden" name="action" value="unsub_all" />
-      <button type="submit" style="font:600 14px system-ui;background:transparent;border:1px solid #1a44e0;color:#1a44e0;border-radius:6px;padding:8px 14px;cursor:pointer">Unsubscribe all watches</button>
+      <button type="submit" style="font:600 14px system-ui;background:transparent;border:1px solid #1a44e0;color:#1a44e0;border-radius:6px;padding:8px 14px;cursor:pointer">Unsubscribe all alerts</button>
       <p style="color:#5b6470;font-size:12px;margin:8px 0 0">${esc(UNSUB_IMMEDIATE_COPY)}</p>
     </form>` : ""}
   `;
 
-  return new Response(htmlPage("Manage your watches", body), {
+  return new Response(htmlPage("Manage your alerts", body), {
     status: flash?.error?.startsWith("judge-") ? 400 : 200,
     headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
   });

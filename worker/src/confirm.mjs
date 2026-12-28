@@ -62,18 +62,18 @@ export async function handleConfirm(req, env) {
       });
     }
   } catch {
-    return page("Something went wrong", "We couldn't save your subscription — please try again.", 500);
+    return page("Something went wrong", "We couldn't save your alert — please try again.", 500);
   }
 
   const active = existing || sub;
   const desc = escHtml(describeFilter(active.lens, active.filter));
   const manageUrl = await prefsLink(env, active.email);
   const manage = manageUrl
-    ? `<br><br><a href="${escAttr(manageUrl)}">Manage or unsubscribe from this watch</a>`
+    ? `<br><br><a href="${escAttr(manageUrl)}">Manage or unsubscribe from this alert</a>`
     : "";
   return page(
     "You're subscribed ✅",
-    `Your watch for <b>${desc}</b> is active. Every email has a one-click unsubscribe.${manage}`,
+    `Your alert for <b>${desc}</b> is active. Every email has a one-click unsubscribe.${manage}`,
     200,
   );
 }

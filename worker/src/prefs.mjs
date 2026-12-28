@@ -278,31 +278,31 @@ async function applyPrefsAction(env, email, action, key, patch) {
   const want = normalizeEmail(email);
 
   if (action === "list" || action === "") {
-    return { message: "Your watches." };
+    return { message: "Your alerts." };
   }
 
   if (action === "unsub_all") {
     const deleted = await deleteAllForEmail(env, want);
     return {
       message: deleted
-        ? `Removed ${deleted} watch${deleted === 1 ? "" : "es"}. Unsubscribe took effect immediately — you will get no further digests for this address.`
-        : "No watches found for this address.",
+        ? `Removed ${deleted} alert${deleted === 1 ? "" : "es"}. Unsubscribe took effect immediately — you will get no further digests for this address.`
+        : "No alerts found for this address.",
     };
   }
 
-  if (!key) return { error: "Missing watch key." };
+  if (!key) return { error: "Missing alert key." };
 
   // Ownership: load and verify email match before any mutation.
   let raw;
   try { raw = await env.SUBS.get(key); } catch { raw = null; }
   if (!raw) {
-    if (action === "delete") return { message: "That watch was already removed." };
-    return { error: "Watch not found." };
+    if (action === "delete") return { message: "That alert was already removed." };
+    return { error: "Alert not found." };
   }
   let record;
-  try { record = JSON.parse(raw); } catch { return { error: "Watch record is unreadable." }; }
+  try { record = JSON.parse(raw); } catch { return { error: "Alert record is unreadable." }; }
   if (normalizeEmail(record.email) !== want) {
-    return { error: "That watch does not belong to this address." };
+    return { error: "That alert does not belong to this address." };
   }
   // Backfill before any preference mutation so a legacy record cannot acquire an
   // identity that changes when its mutable filter is edited.
@@ -325,7 +325,7 @@ async function applyPrefsAction(env, email, action, key, patch) {
       action, email: record.email, subKey: key, lens: record.lens,
       label, freq: record.freq, source: "prefs",
     });
-    return { message: `Watch removed. ${UNSUB_IMMEDIATE_COPY}` };
+    return { message: `Alert removed. ${UNSUB_IMMEDIATE_COPY}` };
   }
 
   if (action === "pause") {
@@ -336,7 +336,7 @@ async function applyPrefsAction(env, email, action, key, patch) {
       action, email: record.email, subKey: key, lens: record.lens,
       label: watchLabel(record) || record.label, freq: record.freq, source: "prefs",
     });
-    return { message: `Watch paused. No matches from it until you unpause. ${CUTOVER_COPY}` };
+    return { message: `Alert paused. No matches from it until you unpause. ${CUTOVER_COPY}` };
   }
 
   if (action === "unpause") {
@@ -347,7 +347,7 @@ async function applyPrefsAction(env, email, action, key, patch) {
       action, email: record.email, subKey: key, lens: record.lens,
       label: watchLabel(record) || record.label, freq: record.freq, source: "prefs",
     });
-    return { message: `Watch active again. ${CUTOVER_COPY}` };
+    return { message: `Alert active again. ${CUTOVER_COPY}` };
   }
 
   if (action === "update") {

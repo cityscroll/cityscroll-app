@@ -1952,7 +1952,7 @@ export function renderNearYouBody(view) {
       <span class="near-map-secondary-label">Follow or share</span>
       <nav class="near-actions" aria-label="Map actions">
         <a href="${esc(view.browseHref)}">Open as a list</a>
-        <a href="${esc(view.watchHref)}">Watch these filters</a>
+        <a href="${esc(view.watchHref)}">Email me these</a>
         <a href="${esc(view.shareHref)}">Share this map</a>
       </nav>
       ${renderFollowDiscoveryForNearYou(view)}

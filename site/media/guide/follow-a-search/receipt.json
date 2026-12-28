@@ -3,7 +3,7 @@
   "figures": {
     "choose-scope": {
       "locale": "en",
-      "caption": "1. Choose a topic. 2. Choose a borough or Any place. These choices have not saved a watch.",
+      "caption": "1. Choose a topic. 2. Choose a borough or Any place. These choices have not saved an alert.",
       "alt": "Following topic buttons above the borough choices.",
       "mobile": {
         "src": "/media/guide/follow-a-search/choose-scope-mobile.png",
@@ -80,7 +80,7 @@
       "locales": {
         "es": {
           "locale": "es",
-          "caption": "1. Choose a topic. 2. Choose a borough or Any place. These choices have not saved a watch.",
+          "caption": "1. Choose a topic. 2. Choose a borough or Any place. These choices have not saved an alert.",
           "alt": "Following topic buttons above the borough choices.",
           "mobile": {
             "src": "/media/guide/follow-a-search/es/choose-scope-mobile.png",
@@ -157,7 +157,7 @@
         },
         "zh-Hans": {
           "locale": "zh-Hans",
-          "caption": "1. Choose a topic. 2. Choose a borough or Any place. These choices have not saved a watch.",
+          "caption": "1. Choose a topic. 2. Choose a borough or Any place. These choices have not saved an alert.",
           "alt": "Following topic buttons above the borough choices.",
           "mobile": {
             "src": "/media/guide/follow-a-search/zh-Hans/choose-scope-mobile.png",
@@ -177,7 +177,7 @@
               {
                 "number": 1,
                 "selector": "[data-following-primary-choice=\"topic\"]",
-                "label": "Contracts and RFPs\nZoning\nProperty\nRules\n\u542c\u8bc1\u4f1a\u548c\u4f1a\u8bae",
+                "label": "Contracts and RFPs\nZoning\nProperty\nRules\n听证会和会议",
                 "y": 108
               },
               {
@@ -213,7 +213,7 @@
               {
                 "number": 1,
                 "selector": "[data-following-primary-choice=\"topic\"]",
-                "label": "Contracts and RFPs\nZoning\nProperty\nRules\n\u542c\u8bc1\u4f1a\u548c\u4f1a\u8bae",
+                "label": "Contracts and RFPs\nZoning\nProperty\nRules\n听证会和会议",
                 "y": 83
               },
               {
@@ -234,7 +234,7 @@
         },
         "ar": {
           "locale": "ar",
-          "caption": "1. Choose a topic. 2. Choose a borough or Any place. These choices have not saved a watch.",
+          "caption": "1. Choose a topic. 2. Choose a borough or Any place. These choices have not saved an alert.",
           "alt": "Following topic buttons above the borough choices.",
           "mobile": {
             "src": "/media/guide/follow-a-search/ar/choose-scope-mobile.png",
@@ -254,7 +254,7 @@
               {
                 "number": 1,
                 "selector": "[data-following-primary-choice=\"topic\"]",
-                "label": "Contracts and RFPs\nZoning\nProperty\nRules\n\u062c\u0644\u0633\u0627\u062a \u0627\u0644\u0627\u0633\u062a\u0645\u0627\u0639 \u0648\u0627\u0644\u0627\u062c\u062a\u0645\u0627\u0639\u0627\u062a",
+                "label": "Contracts and RFPs\nZoning\nProperty\nRules\nجلسات الاستماع والاجتماعات",
                 "y": 108
               },
               {
@@ -290,7 +290,7 @@
               {
                 "number": 1,
                 "selector": "[data-following-primary-choice=\"topic\"]",
-                "label": "Contracts and RFPs\nZoning\nProperty\nRules\n\u062c\u0644\u0633\u0627\u062a \u0627\u0644\u0627\u0633\u062a\u0645\u0627\u0639 \u0648\u0627\u0644\u0627\u062c\u062a\u0645\u0627\u0639\u0627\u062a",
+                "label": "Contracts and RFPs\nZoning\nProperty\nRules\nجلسات الاستماع والاجتماعات",
                 "y": 83
               },
               {
@@ -313,8 +313,8 @@
     },
     "create-watch": {
       "locale": "en",
-      "caption": "1. Enter Email address only when ready. 2. Create watch starts email updates when the request succeeds.",
-      "alt": "Create this watch form with an empty Email address and Create watch button.",
+      "caption": "1. Enter Email address only when ready. 2. Create alert starts email updates when the request succeeds.",
+      "alt": "Create this alert form with an empty Email address and Create alert button.",
       "mobile": {
         "src": "/media/guide/follow-a-search/create-watch-mobile.png",
         "width": 356,
@@ -390,8 +390,8 @@
       "locales": {
         "es": {
           "locale": "es",
-          "caption": "1. Enter Email address only when ready. 2. Create watch starts email updates when the request succeeds.",
-          "alt": "Create this watch form with an empty Email address and Create watch button.",
+          "caption": "1. Enter Email address only when ready. 2. Create alert starts email updates when the request succeeds.",
+          "alt": "Create this alert form with an empty Email address and Create alert button.",
           "mobile": {
             "src": "/media/guide/follow-a-search/es/create-watch-mobile.png",
             "width": 356,
@@ -467,8 +467,8 @@
         },
         "zh-Hans": {
           "locale": "zh-Hans",
-          "caption": "1. Enter Email address only when ready. 2. Create watch starts email updates when the request succeeds.",
-          "alt": "Create this watch form with an empty Email address and Create watch button.",
+          "caption": "1. Enter Email address only when ready. 2. Create alert starts email updates when the request succeeds.",
+          "alt": "Create this alert form with an empty Email address and Create alert button.",
           "mobile": {
             "src": "/media/guide/follow-a-search/zh-Hans/create-watch-mobile.png",
             "width": 356,
@@ -493,7 +493,7 @@
               {
                 "number": 2,
                 "selector": "[data-following-subscribe-submit]",
-                "label": "\u521b\u5efa\u5173\u6ce8",
+                "label": "创建关注",
                 "y": 115
               }
             ],
@@ -529,7 +529,7 @@
               {
                 "number": 2,
                 "selector": "[data-following-subscribe-submit]",
-                "label": "\u521b\u5efa\u5173\u6ce8",
+                "label": "创建关注",
                 "y": 116
               }
             ],
@@ -544,8 +544,8 @@
         },
         "ar": {
           "locale": "ar",
-          "caption": "1. Enter Email address only when ready. 2. Create watch starts email updates when the request succeeds.",
-          "alt": "Create this watch form with an empty Email address and Create watch button.",
+          "caption": "1. Enter Email address only when ready. 2. Create alert starts email updates when the request succeeds.",
+          "alt": "Create this alert form with an empty Email address and Create alert button.",
           "mobile": {
             "src": "/media/guide/follow-a-search/ar/create-watch-mobile.png",
             "width": 356,
@@ -570,7 +570,7 @@
               {
                 "number": 2,
                 "selector": "[data-following-subscribe-submit]",
-                "label": "\u0625\u0646\u0634\u0627\u0621 \u0645\u062a\u0627\u0628\u0639\u0629",
+                "label": "إنشاء متابعة",
                 "y": 115
               }
             ],
@@ -606,7 +606,7 @@
               {
                 "number": 2,
                 "selector": "[data-following-subscribe-submit]",
-                "label": "\u0625\u0646\u0634\u0627\u0621 \u0645\u062a\u0627\u0628\u0639\u0629",
+                "label": "إنشاء متابعة",
                 "y": 116
               }
             ],

@@ -756,11 +756,11 @@ export function followingWatchScopeLinksHtml(context, { entityClass = "following
       entity: context.entity,
     })}</li>`
     : "";
-  return `<ul class="following-watch-scope-links" aria-label="Watch links">${scopeLinks}${entityLink}</ul>`;
+  return `<ul class="following-watch-scope-links" aria-label="Alert links">${scopeLinks}${entityLink}</ul>`;
 }
 
 export function followingWatchIdentityHtml(context, {
-  heading = "Watch identity",
+  heading = "Alert identity",
   headingTag = "h2",
   includeActions = true,
   backToEntity = context.backToEntity,
@@ -778,7 +778,7 @@ export function followingWatchIdentityHtml(context, {
     })
     : "";
   const actions = includeActions
-    ? `<nav class="following-identity-actions" aria-label="Watch destinations">
+    ? `<nav class="following-identity-actions" aria-label="Alert destinations">
       ${constellationLink({ href: context.currentMatchesHref, label: "See current matches", className: "following-current-matches", attributes: { "data-following-current-matches": "true" }, escape: esc })}
       ${entityAction}
     </nav>`
@@ -803,7 +803,7 @@ export function followingWatchIdentityHtml(context, {
     }</p>`
     : "";
   return `<section class="following-watch-identity${className ? ` ${esc(className)}` : ""}" data-following-watch-identity${institution?.canonical_id ? ` data-institution-id="${esc(institution.canonical_id)}"` : ""}>
-    <p class="following-kicker" data-i18n="following_watch_summary">Watch summary</p><${headingTag}>${esc(heading)}</${headingTag}>
+    <p class="following-kicker" data-i18n="following_watch_summary">Alert summary</p><${headingTag}>${esc(heading)}</${headingTag}>
     <p class="following-identity-rule" aria-live="polite" role="status" aria-atomic="true" data-following-identity-rule>${escText(context.ruleSentence)}</p>
     ${scope}
     ${correction}
@@ -1179,8 +1179,8 @@ function scopeHtml(view) {
     ? ""
     : `<p class="following-scope-count" data-scope-count="${esc(String(count))}">${esc(String(count))} matching records</p>`;
   return `<section class="following-scope" data-following-scope-panel aria-labelledby="following-scope-heading">
-    <h2 id="following-scope-heading" data-i18n="following_watch_criteria">Watch criteria</h2>
-    <ul class="following-scope-chips" aria-label="Watch criteria">${chips}</ul>
+    <h2 id="following-scope-heading" data-i18n="following_watch_criteria">Alert criteria</h2>
+    <ul class="following-scope-chips" aria-label="Alert criteria">${chips}</ul>
     ${countLine}
   </section>`;
 }
@@ -1235,12 +1235,12 @@ function excludedResultsHtml(view) {
   </details>`;
 }
 
-function previewHtml(view) {
+export function previewHtml(view) {
   if (!view.requested) return "";
   if (view.scopeStatus === "unrecognized_scope") {
     return `<section class="following-preview" data-following-preview-panel data-following-handoff-status="unrecognized_scope" aria-labelledby="following-preview-heading">
-    <p class="following-kicker">Preview</p><h2 id="following-preview-heading">This watch link is not recognized</h2>
-    <p class="following-note" role="status" data-following-handoff-status="unrecognized_scope">This watch link is not recognized. Nothing was saved. Start from a search or a record.</p>
+    <p class="following-kicker">Preview</p><h2 id="following-preview-heading">This alert link is not recognized</h2>
+    <p class="following-note" role="status" data-following-handoff-status="unrecognized_scope">This alert link is not recognized. Nothing was saved. Start from a search or a record.</p>
   </section>`;
   }
   const status = view.previewStatus || (view.previewError ? "unavailable" : "complete");
@@ -1261,7 +1261,7 @@ function previewHtml(view) {
     })).join("")}</ol>`
     : (status === "incomplete"
       ? `<p class="following-note" role="status">This preview is not finished. More records may match.</p>`
-      : `<p class="following-empty">No matches now — still watch for new.</p>`);
+      : `<p class="following-empty">No matches now — still follow for new.</p>`);
   const availabilityCounts = view.filter?.availability && view.availabilityCounts
     ? `<p class="following-availability-result" data-following-availability-result>${view.availabilityCounts.unknown_start || 0} meeting${view.availabilityCounts.unknown_start === 1 ? "" : "s"} without a start time excluded from this constrained result.</p>`
     : "";
@@ -1273,7 +1273,7 @@ function previewHtml(view) {
     ? `<p class="following-preview-vintage">These are published awards in the retained records, not currently open bids.</p>`
     : "";
   const partial = !view.previewError && view.handoff?.focus && !view.previewItems.some((item) => previewItemMatchesFocus(item, view.handoff))
-    ? `<p class="following-note" data-following-preview-partial="true">The record you started from is not in the current matches. The saved watch still uses the criteria above.</p>`
+    ? `<p class="following-note" data-following-preview-partial="true">The record you started from is not in the current matches. The saved alert still uses the criteria above.</p>`
     : "";
   return `<section class="following-preview" data-following-preview-panel data-following-preview-status="${esc(status)}" data-scope-count="${count}"${seqAttr} aria-labelledby="following-preview-heading">
     <p class="following-kicker">Preview</p><h2 id="following-preview-heading">${status === "incomplete" ? `${view.previewItems.length} matching records so far` : `${count} matching records`}</h2>
@@ -1310,8 +1310,8 @@ function cadenceCardsHtml(view, { name = "freq", form = "preview" } = {}) {
 function subscribeHtml(view) {
   if (view.scopeStatus === "unrecognized_scope") {
     return `<section class="following-subscribe" data-following-subscribe-panel data-following-handoff-status="unrecognized_scope">
-    <p class="following-kicker">Delivery</p><h2>Create a watch</h2>
-      <p>This watch link is not recognized, so there is nothing to save.</p>
+    <p class="following-kicker">Delivery</p><h2>Create an alert</h2>
+      <p>This alert link is not recognized, so there is nothing to save.</p>
     </section>`;
   }
   if (!view.requested) return "";
@@ -1326,20 +1326,20 @@ function subscribeHtml(view) {
       <input type="hidden" name="freq" value="${esc(view.frequency)}" data-following-subscribe-freq>
       <button type="submit" data-following-subscribe-submit data-i18n="following_save_changes">Save changes</button>
       <a class="following-cancel-edit" href="/following/#your-following" data-following-cancel-edit data-i18n="following_cancel_edit">Cancel</a>
-      <p id="following-delivery-help" class="following-note">Saving updates this watch. Cancel leaves it unchanged.</p>
+      <p id="following-delivery-help" class="following-note">Saving updates this alert. Cancel leaves it unchanged.</p>
       <p data-following-submit-status role="status" aria-live="polite"></p>
     </form>
   </section>`;
   }
   return `<section class="following-subscribe" data-following-subscribe-panel aria-labelledby="following-subscribe-heading">
-    <p class="following-kicker">Delivery</p><h2 id="following-subscribe-heading" data-i18n="following_create_heading">Create this watch</h2>
+    <p class="following-kicker">Delivery</p><h2 id="following-subscribe-heading" data-i18n="following_create_heading">Create this alert</h2>
     <form method="post" action="${API_BASE}/subscribe" data-following-subscribe-form>
       <input type="hidden" name="lens" value="${esc(view.lens)}">
       <input type="hidden" name="filter" value="${esc(JSON.stringify(view.filter))}">
       <input type="hidden" name="freq" value="${esc(view.frequency)}" data-following-subscribe-freq>
       <input type="hidden" name="lang" value="en">
       <label><span data-i18n="email_label">Email address</span><input type="email" name="email" required autocomplete="email" inputmode="email" aria-describedby="following-delivery-help"></label>
-      <button type="submit" data-following-subscribe-submit data-i18n="following_create_button">Create watch</button>
+      <button type="submit" data-following-subscribe-submit data-i18n="following_create_button">Create alert</button>
       <p id="following-delivery-help" class="following-note" data-following-delivery-help>
         Daily sends when there are matches. Weekly digest sends Monday.
       </p>
@@ -1370,7 +1370,7 @@ function familySuggestionsHtml(view) {
   const title = view.onboarding ? "Choose what to follow" : "Explore ways to follow CityScroll";
   const lead = view.onboarding
     ? "Pick a topic. We’ll show the sentence first. You can change it before you save."
-    : "Not sure what to call it? Pick a start. You can change the sentence, check the preview, then make a watch.";
+    : "Not sure what to call it? Pick a start. You can change the sentence. Check the preview, then make an alert.";
   const open = view.onboarding ? " open" : "";
   return `<section class="following-suggestions" data-following-suggestions data-suggestion-kind="watch-family" aria-labelledby="following-suggestions-heading">
     <details class="following-secondary-entry" data-following-suggestions-disclosure${open}>
@@ -1379,7 +1379,7 @@ function familySuggestionsHtml(view) {
       <h2 id="following-suggestions-heading">${esc(title)}</h2>
       <p>${esc(lead)}</p>
       <ol class="following-suggestion-list">${suggestions.map(familySuggestionHtml).join("")}</ol>
-      <p class="following-suggestion-note" data-following-choice-boundary>Pick a suggestion to open its preview. It does not make a watch. Check the sentence, then submit your email.</p>
+      <p class="following-suggestion-note" data-following-choice-boundary>Pick a suggestion to open its preview. It does not make an alert. Check the sentence, then submit your email.</p>
     </details>
   </section>`;
 }
@@ -1414,7 +1414,7 @@ function templateHtml(template) {
 
 function controlsHtml(view) {
   if (view.scopeStatus === "unrecognized_scope") {
-    return `<p class="following-note" role="status" data-following-handoff-status="unrecognized_scope">This watch link is not recognized. Choose a topic below or start from a search.</p>`;
+    return `<p class="following-note" role="status" data-following-handoff-status="unrecognized_scope">This alert link is not recognized. Choose a topic below or start from a search.</p>`;
   }
   const described = describeTextQuery(view.filter.text_query);
   const query = Array.isArray(view.filter.keywords) && view.filter.keywords.length
@@ -1446,8 +1446,8 @@ function controlsHtml(view) {
     ${view.requested ? "" : `<input type="hidden" name="freq" value="${esc(view.frequency)}" data-following-choose-freq>`}
     ${exactMatter || view.requested ? `<p class="following-next-action" data-following-next-action data-following-choice-boundary>${
       exactMatter
-        ? "This watch is for one Council matter. Review the latest observed action, then enter your email to save it."
-        : "Review the matching records, then enter your email to create this watch."
+        ? "This alert is for one Council matter. Review the latest observed action, then enter your email to save it."
+        : "Review the matching records, then enter your email to create this alert."
     }</p>
     ` : ""}${exactMatter ? "" : `<details class="following-refinements"${refinementsOpen}>
       <summary data-i18n="following_refine">Narrow it down</summary>
@@ -1456,7 +1456,7 @@ function controlsHtml(view) {
         <label>Agency<input name="agency" value="${esc(view.filter.agency || "")}" placeholder="Any agency" data-following-refine="agency"></label>
         <div data-following-council-field${councilFieldHidden}>
           <label>City Council District (1–51)<input name="council" value="${esc(view.filter.councilDistrict || "")}" inputmode="numeric" pattern="(?:[1-9]|[1-4][0-9]|5[01])" placeholder="1–51" aria-describedby="following-council-help" data-following-refine="council"></label>
-          <p id="following-council-help">Not a Community Board. Boards are 1–18 in each borough; City Council Districts are 1–51 citywide. <a href="${esc(communityBoardWatchHref(view))}">Choose a Community Board watch</a>.</p>
+          <p id="following-council-help">Not a Community Board. Boards are 1–18 in each borough. City Council Districts are 1–51 citywide. <a href="${esc(communityBoardWatchHref(view))}">Choose a Community Board alert</a>.</p>
         </div>
         <div data-following-community-board-field${boardFieldHidden}>
           <fieldset class="following-community-board-picker">
@@ -1489,13 +1489,13 @@ function personalSectionHtml(view) {
   if (demoted) {
     return `<section id="your-following" class="following-personal following-personal--demoted" data-following-panel="watches" data-following-personal-mode="demoted" aria-labelledby="following-personal-heading">
       <details class="following-personal-details">
-        <summary><span class="following-kicker">Saved</span> <span id="following-personal-heading">Your watches</span></summary>
+        <summary><span class="following-kicker">Saved</span> <span id="following-personal-heading">Your alerts</span></summary>
         ${list}
       </details>
     </section>`;
   }
   return `<section id="your-following" class="following-personal" data-following-panel="watches" data-following-personal-mode="secondary" aria-labelledby="following-personal-heading">
-    <p class="following-kicker">Saved</p><h2 id="following-personal-heading">Your watches</h2>${list}
+    <p class="following-kicker">Saved</p><h2 id="following-personal-heading">Your alerts</h2>${list}
   </section>`;
 }
 
@@ -1507,7 +1507,7 @@ function createSectionHtml(view) {
     const editScopeOpen = view.lens === "meetings" ? " open" : "";
     return `<section id="create" class="following-create following-create--compact" data-following-panel="create" data-following-journey="${esc(view.createStep || FOLLOWING_CREATE_STEP_PREVIEW)}" aria-labelledby="following-create-heading">
     <details class="following-edit-scope" data-following-edit-scope${editScopeOpen}>
-      <summary><span id="following-create-heading">Edit watch criteria</span></summary>
+      <summary><span id="following-create-heading">Edit alert criteria</span></summary>
       ${controlsHtml(view)}
     </details>
   </section>`;
@@ -1523,9 +1523,9 @@ function createSectionHtml(view) {
 function surfaceTabsHtml() {
   // Client promotes “Your watches” when a recognized session has saved watches.
   return `<nav class="following-surface-tabs" data-following-tabs hidden role="tablist" aria-label="Following sections">
-    <button type="button" class="following-surface-tab" role="tab" id="following-tab-watches" data-following-tab="watches" aria-controls="your-following" aria-selected="false">Your watches</button>
-    <button type="button" class="following-surface-tab" role="tab" id="following-tab-create" data-following-tab="create" aria-controls="create" aria-selected="true">Create a watch</button>
-    <button type="button" class="following-surface-tab" role="tab" id="following-tab-packs" data-following-tab="packs" aria-controls="packs" aria-selected="false">Watch sets</button>
+    <button type="button" class="following-surface-tab" role="tab" id="following-tab-watches" data-following-tab="watches" aria-controls="your-following" aria-selected="false">Your alerts</button>
+    <button type="button" class="following-surface-tab" role="tab" id="following-tab-create" data-following-tab="create" aria-controls="create" aria-selected="true">Create an alert</button>
+    <button type="button" class="following-surface-tab" role="tab" id="following-tab-packs" data-following-tab="packs" aria-controls="packs" aria-selected="false">Alerts</button>
   </nav>`;
 }
 
@@ -1537,24 +1537,24 @@ export function renderFollowingBody(view, options = {}) {
   const matterSummary = view.filter?.matter_ref ? councilMatterWatchSummaryHtml(view) : "";
   const workspace = `<div class="following-workspace" data-following-workspace data-following-panel-workspace>${identity}${matterSummary}${scopeHtml(view)}${previewHtml(view)}${subscribeHtml(view)}</div>`;
   const personal = personalSectionHtml(view);
-  const packs = `<section id="packs" class="following-packs" data-following-panel="packs" aria-labelledby="following-packs-heading"><h2 id="following-packs-heading">Watch sets</h2><details class="following-secondary-entry" data-following-packs-disclosure><summary>Browse watch sets</summary><p class="following-pack-lead" data-following-choice-boundary>These packs are one type of suggestion. Each watch is made only after you check and submit.</p><div>${view.templates.map(templateHtml).join("")}</div></details></section>`;
+  const packs = `<section id="packs" class="following-packs" data-following-panel="packs" aria-labelledby="following-packs-heading"><h2 id="following-packs-heading">Alerts</h2><details class="following-secondary-entry" data-following-packs-disclosure><summary>Browse alerts</summary><p class="following-pack-lead" data-following-choice-boundary>These packs are one type of suggestion. Each alert is made only after you check and submit.</p><div>${view.templates.map(templateHtml).join("")}</div></details></section>`;
   // Create flow leads for first-time / empty sessions; client reorders when
   // a recognized multi-watch account loads.
   return `<main id="main" data-following-root data-personal-url="${API_BASE}/following/personal"
     data-following-layout="${view.requested ? "create-first" : "browse"}"
     data-following-journey="${view.requested ? FOLLOWING_CREATE_STEP_PREVIEW : FOLLOWING_CREATE_STEP_CHOOSE}"
-    data-msg-duplicate="You already follow these filters. Manage the saved watch instead of making a copy."
+    data-msg-duplicate="You already follow these filters. Manage the saved alert instead of making a copy."
     data-msg-preview-loading="Updating the preview…"
     data-msg-preview-ready="Preview updated."
     data-msg-preview-error="The quick preview is not ready. Submit again to open the full preview."
     data-msg-submit-loading="Subscribing…"
     data-msg-submit-ready="You're subscribed — we'll email you. Manage or unsubscribe anytime."
-    data-msg-submit-error="We could not create the watch. The selected institution and your edits are still here. Try again."
-    data-msg-submit-retry="Try creating this watch again"
+    data-msg-submit-error="We could not create the alert. The selected institution and your edits are still here. Try again."
+    data-msg-submit-retry="Try creating this alert again"
     data-msg-personal-saving="Saving…"
     data-msg-personal-saved="Saved."
     data-msg-personal-error="Could not save that change. Try again."
-    data-msg-personal-load-error="Could not load saved watches. Try again."
+    data-msg-personal-load-error="Could not load saved alerts. Try again."
     data-msg-personal-retry="Try again"
     data-following-lens="${esc(view.lens || "")}"
     data-following-filter="${esc(JSON.stringify(view.filter || {}))}"
@@ -1567,7 +1567,7 @@ export function renderFollowingBody(view, options = {}) {
         return originLink ? `<p class="following-return"><a href="${esc(originLink.href)}" data-following-return-origin>${esc(originLink.label)}</a></p>` : "";
       })()}
       <h1 data-i18n="tab_alerts">Following</h1>
-      ${view.requested ? "" : `<p class="following-hero-lead">Choose a topic and a place. Preview matching records, then save that watch with your email.</p>`}
+      ${view.requested ? "" : `<p class="following-hero-lead">Choose a topic and a place. Preview matching records, then save that alert with your email.</p>`}
       ${renderGuideHelpLink("following")}
     </section>
     ${surfaceTabsHtml()}
@@ -1588,7 +1588,7 @@ export function renderFollowingDocument(view, options = {}) {
   const i18nVersion = options.i18nAssetVersion ? `?v=${encodeURIComponent(options.i18nAssetVersion)}` : "";
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Following · CityScroll</title><meta name="description" content="Preview, create, and manage CityScroll watches and City Council District updates.">
+<title>Following · CityScroll</title><meta name="description" content="Preview, create, and manage CityScroll alerts and City Council District updates.">
 <link rel="canonical" href="https://cityscroll.org/following/">${renderCivicDocumentAssets(assetPrefix)}
 <script src="${esc(prefix)}i18n.js${i18nVersion}"></script></head>
 <body><a class="skip" href="#main">Skip to content</a>

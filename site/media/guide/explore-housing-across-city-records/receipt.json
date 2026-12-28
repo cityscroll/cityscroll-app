@@ -133,7 +133,7 @@
     },
     "rule-source": {
       "locale": "en",
-      "caption": "1. Official source beside a quoted passage opens the publisher\u2019s copy. Check its title, agency and stage.",
+      "caption": "1. Official source beside a quoted passage opens the publisher’s copy. Check its title, agency and stage.",
       "alt": "A rule passage in the housing search with its Official source link.",
       "mobile": {
         "src": "/media/guide/explore-housing-across-city-records/rule-source-mobile.png",
@@ -153,7 +153,7 @@
           {
             "number": 1,
             "selector": "[data-guide-crop=\"rule-passage\"] a[href^=\"https:\"]",
-            "label": "Official source\n\u2197",
+            "label": "Official source\n↗",
             "y": 276
           }
         ],
@@ -183,7 +183,7 @@
           {
             "number": 1,
             "selector": "[data-guide-crop=\"rule-passage\"] a[href^=\"https:\"]",
-            "label": "Official source\n\u2197",
+            "label": "Official source\n↗",
             "y": 217
           }
         ],

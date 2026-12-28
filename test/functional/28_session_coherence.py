@@ -37,7 +37,7 @@ def personal_html(recognized: bool) -> str:
     if not recognized:
         return (
             '<div data-session-recognized="false">'
-            "<p>Open a CityScroll email to see your watches.</p>"
+            "<p>Open a CityScroll email to see your alerts.</p>"
             "</div>"
         )
     return """
@@ -75,7 +75,7 @@ def prefs_html(recognized: bool) -> tuple[int, str]:
     if not recognized:
         return 400, "<!doctype html><html><body><main><h1>Link not valid</h1></main></body></html>"
     return 200, """<!doctype html><html><body><main>
-      <h1>Manage your watches</h1>
+      <h1>Manage your alerts</h1>
       <p>Account: re***@example.test</p>
       <label>Frequency<select name="freq"><option>daily</option><option selected>weekly</option></select></label>
       <button>Pause</button><button>Delete watch</button>
@@ -170,16 +170,16 @@ def check_following(browser: Browser, recognized: bool) -> None:
     else:
         assert page.locator("#create").is_visible(), "public creation flow must remain available"
         assert page.locator("[data-watch-action]").count() == 0
-        page.get_by_role("tab", name="Your watches").click()
+        page.get_by_role("tab", name="Your alerts").click()
         assert page.locator("#your-following").is_visible(), "signed-out watches tab did not reveal its access state"
-        assert page.get_by_text("Open a CityScroll email to see your watches.").is_visible()
-        assert page.get_by_role("tab", name="Your watches").get_attribute("aria-selected") == "true"
+        assert page.get_by_text("Open a CityScroll email to see your alerts.").is_visible()
+        assert page.get_by_role("tab", name="Your alerts").get_attribute("aria-selected") == "true"
         assert not page.locator("#create").is_visible()
         assert not page.locator("[data-following-panel-workspace]").is_visible()
 
-        page.get_by_role("tab", name="Watch sets").click()
+        page.get_by_role("tab", name="Alerts").click()
         assert page.locator("#packs").is_visible(), "signed-out watch sets tab did not reveal the public sets"
-        assert page.get_by_role("tab", name="Watch sets").get_attribute("aria-selected") == "true"
+        assert page.get_by_role("tab", name="Alerts").get_attribute("aria-selected") == "true"
         assert not page.locator("#your-following").is_visible()
         assert not page.locator("[data-following-panel-workspace]").is_visible()
 
@@ -197,7 +197,7 @@ def check_prefs(browser: Browser, recognized: bool) -> None:
     assert response is not None
     if recognized:
         assert response.status == 200
-        assert page.get_by_role("heading", name="Manage your watches").is_visible()
+        assert page.get_by_role("heading", name="Manage your alerts").is_visible()
         assert page.locator('select[name="freq"]').is_visible()
         assert "token=" not in page.url
     else:

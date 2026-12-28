@@ -4,7 +4,7 @@ type: how-to
 title: Observe City Government
 page_title: Observe City Government · CityScroll
 url: /guide/how-to/observe-city-government/
-reader_question: What can I watch, and how do I prepare to observe it?
+reader_question: What can I follow, and how do I prepare to observe it?
 purpose: Compare six public government experiences, then follow the official access step for the one you want to see.
 description: Compare six ways to observe New York City government, from public review meetings to a procurement livestream, with preparation and official next steps.
 last_reviewed: 2026-11-25
@@ -25,11 +25,11 @@ sources:
 
 These are six different experiences, not six versions of the same meeting. Read the preparation note before opening a calendar or registration page. A dated CityScroll detail page is a way back to the matching guide section; it does not change the access rules of the official publisher.
 
-## Watch a PDC public review {#pdc}
+## Alert a PDC public review {#pdc}
 
-What you see: A Public Design Commission meeting, usually a morning committee meeting followed by a public meeting with consent items and any public hearings. Watching is separate from speaking.
+What you see: A Public Design Commission meeting, usually a morning committee meeting followed by a public meeting with consent items and any public hearings. Viewing is separate from speaking.
 
-Access: Attend in the Public Design Commission Board Room on the third floor of City Hall, join by Microsoft Teams, or watch the YouTube livestream. You can watch without signing up to testify. The Teams testimony signup, when offered, is a separate action and is not required merely to observe.
+Access: Attend in the Public Design Commission Board Room on the third floor of City Hall, join by Microsoft Teams, or view the YouTube livestream. You can view it without signing up to testify. The Teams testimony signup, when offered, is a separate action and is not required merely to observe.
 
 Prepare: Open the agenda and confirm the date, time, meeting format, and any published materials. Keep the official page open in case the agency changes the details.
 
@@ -39,7 +39,7 @@ Official next step: [Read the Public Design Commission meeting information](http
 
 What you see: A Board of Standards and Appeals executive review of applications and cases. This is listen-only for an observer; the executive review is not a public testimony signup.
 
-Access: Use BSA's upcoming hearing information page. Hearings are also livestreamed on YouTube. No bidder or speaker registration is implied by watching.
+Access: Use BSA's upcoming hearing information page. Hearings are also livestreamed on YouTube. No bidder or speaker registration is implied by viewing.
 
 Prepare: Read the agenda, case numbers, and any attached hearing material. Do not treat a prior case date in a case history as another upcoming session.
 
@@ -49,7 +49,7 @@ Official next step: [Open BSA's upcoming hearing information](https://www.nyc.go
 
 What you see: An administrative trial listed in OATH's current calendar. Some trials are remote and some are in person, and the calendar does not confirm that a trial will proceed.
 
-Access: Ask OATH's calendar unit for observation access. Email `OATHCalUnit@OATH.nyc.gov` with the calendar **index, date, and time**. Copying the generated request is not sending it and does not promise admission.
+Access: Ask OATH's calendar unit for observation access. Write to that unit at the address on its trial calendar, with the calendar **index, date, and time**. Copying the generated request is not sending it and does not promise admission.
 
 Prepare: Select a current row marked for trial, then copy its index, date, and start time exactly. Ask the calendar unit to confirm whether it is proceeding and to provide the location or remote instructions. A conference row is not a trial row.
 
@@ -75,11 +75,11 @@ Prepare: Read the visitation rules, including any notice that visits are postpon
 
 Official next step: [Read Hart Island visitation information](https://www.nyc.gov/site/hartisland/hart-island/visitation.page). The page's registration instructions are the authority for selected dates and capacity.
 
-## Watch a DDC bid opening {#ddc}
+## Alert a DDC bid opening {#ddc}
 
 What you see: A Department of Design and Construction construction bid opening, where submitted prices may become public. A price read at an opening is not a contract award.
 
-Access: Use the official DDC construction contracts page and its live bid-opening or results links. Watching an opening is separate from becoming a bidder and does not require bidder registration.
+Access: Use the official DDC construction contracts page and its live bid-opening or results links. Following an opening is separate from becoming a bidder and does not require bidder registration.
 
 Prepare: Read the agency's instructions and distinguish a live opening from preliminary bid results. This guide does not invent a recurring event, confirmed availability, solicitation identity, or registration requirement.
 

@@ -199,7 +199,7 @@ export async function enrollAndWelcome(env, candidate, { source = "following", r
   try {
     await env.SUBS.put(key, JSON.stringify(record));
   } catch {
-    const error = new Error("subscription save failed");
+    const error = new Error("alert save failed");
     error.code = "save-failed";
     throw error;
   }
@@ -333,23 +333,23 @@ function reply(req, obj, status, cors) {
   if (!wantsHtml) return json(obj, status, cors);
   const copy = {
     origin: ["Request not accepted", "Open the form from cityscroll.org and try again."],
-    method: ["Request not accepted", "Use the Following form to create a watch."],
-    "not-configured": ["Temporarily unavailable", "Watch signup is not available right now. Please try again later."],
+    method: ["Request not accepted", "Use the Following form to create an alert."],
+    "not-configured": ["Temporarily unavailable", "Alert signup is not available right now. Please try again later."],
     "bad-request": ["Check the form", "The saved scope could not be read. Return to Following and preview it again."],
     "bad-email": ["Check the email address", "Enter a complete email address and try again."],
-    "topic-required": ["Choose a topic", "Return to Following, preview a topic, and submit the watch when the sentence looks right."],
+    "topic-required": ["Choose a topic", "Return to Following, preview a topic, and submit the alert when the sentence looks right."],
     "bad-intent": ["Check the form", "That signup source is not recognized."],
     "bad-lens": ["Check the saved scope", "That topic cannot be followed. Return to Following and choose another topic."],
     "unsupported-scope": ["Check the saved scope", "That Administrative Code provision cannot be followed exactly. Return to the provision page and try again."],
-    "channel-unsupported": ["Email only", "CityScroll currently sends watches by email."],
+    "channel-unsupported": ["Email only", "CityScroll currently sends alerts by email."],
     "rate-limited": ["Try again tomorrow", "Too many signup requests were made for this address or network."],
     "contained": ["Try again shortly", "Signups are briefly paused after an unusual volume of requests. Please try again a little later."],
     "bot-check": ["Security check needed", "Enable JavaScript and submit the form again so we can verify this signup."],
     "bot-check-unavailable": ["Security check unavailable", "We couldn't complete the signup security check. Please try again shortly."],
     "send-failed": obj.subscribed
-      ? ["You're subscribed", "Your subscription is active, but the welcome email could not be sent. Try again to receive a manage link."]
+      ? ["You're subscribed", "Your alert is active, but the welcome email could not be sent. Try again to receive a manage link."]
       : ["Welcome not sent", "The welcome email could not be sent. Please try again shortly."],
-    "save-failed": ["Temporarily unavailable", "We couldn't save your subscription. Please try again shortly."],
+    "save-failed": ["Temporarily unavailable", "We couldn't save your alert. Please try again shortly."],
   };
   const topicLink = obj.no_topic
     ? '<br><br>You are subscribed to the weekly NYC contracts digest. <a href="https://cityscroll.org/following/">Manage or choose another topic in Following</a>.'

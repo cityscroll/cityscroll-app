@@ -4,9 +4,9 @@ type: how-to
 title: Follow a Community Board
 page_title: Follow a Community Board · CityScroll
 url: /guide/how-to/follow-a-community-board/
-reader_question: How do I watch what happens at my community board?
-purpose: Create an email watch for one Community Board and keep the link that manages it.
-description: Pick a borough and a board number to watch one Community Board, tell it apart from a City Council District, and read what its matches really cover.
+reader_question: How do I follow what happens at my community board?
+purpose: Create an email follow for one Community Board and keep the link that manages it.
+description: Pick a borough and a board number to follow one Community Board, tell it apart from a City Council District, and read what its matches really cover.
 last_reviewed: 2026-11-25
 return_to_task: Open Following | /following/
 depends_on:
@@ -35,18 +35,18 @@ Use a browser with JavaScript switched on. You need an email address only when s
 In **Community Board**, set **Borough** to **Manhattan** and **Board number** to **7**.
 Both fields are required to identify **Manhattan Community Board 7**.
 
-A Community Board is numbered within its borough. **City Council District 7** is a different area. Its watch is under **More topics → City Council District weekly**, not this picker.
+A Community Board is numbered within its borough. **City Council District 7** is a different area. Its alert is under **More topics → City Council District weekly**, not this picker.
 
 ::: figure board-picker
 
-## Step 3 — Preview the watch
+## Step 3 — Preview the alert
 
-Press **Preview matches** below the choices. Check that **Watch summary** and **Watch criteria**
+Press **Preview matches** below the choices. Check that **Alert summary** and **Alert criteria**
 both name **Manhattan Community Board 7**. Previewing saves nothing and sends no email.
 After changing a choice, press **Update matches** to check it again.
 
 The preview shows matching board meetings. **See current matches** opens a wider district view
-that can include other bodies' meetings. Use the preview to check what the watch would email.
+that can include other bodies' meetings. Use the preview to check what the alert would email.
 An empty preview does not prove the board has no meetings. Check its calendar through
 [Community Boards](/community-boards/) if a meeting you expected is missing.
 
@@ -56,12 +56,12 @@ An empty preview does not prove the board has no meetings. Check its calendar th
 
 ## Step 4 — Save and check the result
 
-Under **Email frequency**, choose **Daily** or **Weekly**. Under **Create this watch**, fill in
-**Email address**, then press **Create watch**. This starts the subscription immediately. There is no activation link to click.
+Under **Email frequency**, choose **Daily** or **Weekly**. Under **Create this alert**, fill in
+**Email address**, then press **Create alert**. This starts the alert immediately. There is no activation link to click.
 
 Wait for **You're subscribed — we'll email you. Manage or unsubscribe anytime.**
-Keep the welcome email: its manage link opens the saved watch, where you can change or stop it.
-A failed submission is not a saved watch. Follow the error's retry instruction.
+Keep the welcome email: its manage link opens the saved alert, where you can change or stop it.
+A failed submission is not a saved alert. Follow the error's retry instruction.
 
 ::: figure watch-confirmation
 

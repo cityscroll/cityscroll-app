@@ -58,7 +58,7 @@ test("A4: OATH and CCRB boundary details are exact and date-list-free", () => {
   const html = readFileSync("site/guide/how-to/request-trial-observation/index.html", "utf8");
   const section = (anchor) => html.match(new RegExp(`<h2 id="${anchor}">[\\s\\S]*?(?=<h2(?: id=|>))`))?.[0] || "";
   assert.match(section("oath"), /<strong>index<\/strong>[\s\S]*<strong>date<\/strong>[\s\S]*<strong>time<\/strong>/);
-  assert.match(section("oath"), /OATHCalUnit@OATH\.nyc\.gov/);
+  assert.match(section("oath"), /address on its trial calendar/);
   assert.doesNotMatch(section("ccrb"), /\b(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, 20\d{2}\b/);
   assert.match(section("ccrb"), /publishes trials four months ahead/);
   assert.match(section("ccrb"), /charges are allegations, not adjudicated findings/);

@@ -40,7 +40,7 @@ event's title, date and time.
 This is a one-time copy: it will not update if the event changes. If only a day is published,
 the control is absent. CityScroll supplies no clock time for a date-only event. For a continuing list, use the next step.
 
-## Step 3 — Open a calendar subscription
+## Step 3 — Open a calendar link
 
 Open [Meetings](/browse/meetings/). Enter a topic in **Search**. Open **More filters** to choose
 **Date window** or **Affected area**. Then choose **Subscribe to calendar** in the toolbar above the records. The control appears only when
@@ -51,19 +51,19 @@ If the filter panel covers the toolbar, close **More filters** and choose **Subs
 
 ::: figure calendar-toolbar
 
-## Step 4 — Add the subscription in your calendar app
+## Step 4 — Add the calendar in your calendar app
 
 In that panel, choose the route your app supports:
 
-- **Open calendar subscription** opens your device's calendar app. Add the subscription there. In Apple Calendar, set its **Auto-refresh** frequency.
-- **Copy subscription URL** copies an address. In Google Calendar, paste it under
+- **Open the calendar link** opens your device's calendar app. Add the calendar there. In Apple Calendar, set its **Auto-refresh** frequency.
+- **Copy calendar link** copies an address. In Google Calendar, paste it under
   **Other calendars → From URL**. In Outlook, use **Add calendar → Subscribe from web**.
 
-Check in your calendar app that it lists a subscribed calendar and displays the expected dates.
-CityScroll cannot confirm that a subscription was added or refreshed. Importing a downloaded file
-is a one-time copy. Only a URL your calendar keeps fetching is a subscription.
+Check in your calendar app that it lists the calendar you added and displays the expected dates.
+CityScroll cannot confirm that the calendar was added or refreshed. Importing a downloaded file
+is a one-time copy. Only a URL your calendar keeps fetching is an alert.
 
-Subscriptions keep date-only deadlines as all-day entries and mark cancelled events as cancelled.
+Alerts keep date-only deadlines as all-day entries and mark cancelled events as cancelled.
 Updates follow your calendar app's refresh schedule. Check the official record for last-minute changes.
 
 ::: figure calendar-options
@@ -71,5 +71,5 @@ Updates follow your calendar app's refresh schedule. Check the official record f
 ## When dates are missing
 
 If Now lists an action with no published closing date, there is no deadline to export.
-Open [Following](/following/) to watch for updates instead.
+Open [Following](/following/) to follow for updates instead.
 If a source **could not be reached**, the answer is unknown: reload before treating the list as empty.

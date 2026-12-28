@@ -90,7 +90,7 @@ test("A2: meeting create-preview-save-edit-feed journey keeps the same groups", 
   }, templates));
   assert.match(html, /data-following-precise/);
   assert.match(html, /data-following-subscribe-form|data-following-edit-form/);
-  assert.match(html, /Save changes|Create this watch/);
+  assert.match(html, /Save changes|Create this alert/);
   assert.match(html, /New Rules Relating to Rat Inspections/);
   assert.match(html, /following-precise-tq-i0/);
 

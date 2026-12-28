@@ -134,7 +134,7 @@ def install_api_routes(page, base: str) -> None:
             headers={"Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store"},
             body=(
                 '<div data-session-recognized="false" data-personal-state="unrecognized">'
-                "<p>Open a CityScroll email to see your watches.</p>"
+                "<p>Open a CityScroll email to see your alerts.</p>"
                 '<p class="following-personal-recovery">'
                 '<a href="#create" data-following-create-recovery>Create a watch</a></p></div>'
             ),
@@ -183,7 +183,7 @@ def assert_sign_in_affordance(page) -> None:
     assert page.locator('[data-following-subscribe-form] input[type="email"]').count() == 1
     # Personal island may be demoted/collapsed on create-first preview layouts; presence is enough.
     assert page.locator('[data-session-recognized="false"]').count() >= 1
-    assert page.locator("text=Open a CityScroll email to see your watches").count() >= 1
+    assert page.locator("text=Open a CityScroll email to see your alerts").count() >= 1
 
 
 def record_parity(preview_ids: list[str], membership_ids: list[str], nta: str) -> dict:
@@ -238,7 +238,7 @@ def main() -> int:
                 observed = collect_preview(page, empty_base, nta)
                 assert observed["status"] == "complete", observed
                 assert observed["preview_ids"] == [], observed
-                assert "No matches now — still watch for new" in observed["html"]
+                assert "No matches now — still follow for new" in observed["html"]
                 assert_no_per_user_fields(observed["html"])
                 assert_sign_in_affordance(page)
                 context.close()

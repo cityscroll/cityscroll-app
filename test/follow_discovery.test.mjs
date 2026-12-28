@@ -376,7 +376,7 @@ test("Browse render path exposes follow and feeds beside the existing calendar c
   });
 });
 
-test("Near You keeps Watch these filters as the positive control and adds calendar or feeds", async () => {
+test("Near You keeps Email me these as the positive control and adds calendar or feeds", async () => {
   await withPinnedClock(PINNED, () => {
     const scope = scopeFromRouteHash("#map?level=community_district&id=M03&parent=Manhattan&lens=meetings");
     const html = renderFollowDiscoveryForNearYou({
@@ -392,7 +392,7 @@ test("Near You keeps Watch these filters as the positive control and adds calend
         }],
       },
     });
-    assert.doesNotMatch(html, /Get email updates|Watch these filters|Feed reader links/);
+    assert.doesNotMatch(html, /Get email updates|Email me these|Feed reader links/);
     assert.doesNotMatch(html, /href="https:\/\/api\.cityscroll\.org/);
     assert.match(html, /Subscribe to calendar/);
     assert.equal(renderFollowDiscoveryForNearYou({ scope, lens: "meetings", isOverview: true }), "");
@@ -471,7 +471,7 @@ test("A1 Following positive control keeps a single create-watch submit", async (
       matchCount: 1,
     }, {}));
     assert.equal((html.match(/data-following-subscribe-form/g) || []).length, 1);
-    assert.equal((html.match(/>Create watch</g) || []).length, 1);
+    assert.equal((html.match(/>Create alert</g) || []).length, 1);
     assert.match(html, /City Planning/);
   });
 });

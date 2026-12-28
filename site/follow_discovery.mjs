@@ -249,11 +249,11 @@ function renderFeedDisclosure(action, notes, { escape = esc } = {}) {
   const feedNote = notes.find((note) => note.kind === "feed_unavailable");
   if (action?.feeds) {
     const ics = action.feeds.ics
-      ? `<li><a href="${escape(action.feeds.ics)}">Calendar feed (ICS)</a> — updating subscription address</li>`
+      ? `<li><a href="${escape(action.feeds.ics)}">Calendar feed (ICS)</a> — updating calendar address</li>`
       : "";
     return `<details class="follow-discovery-feeds" data-follow-discovery-feeds>
       <summary>${escape(LABEL.feed_reader_summary)}</summary>
-      <p>Optional developer-level feed addresses for the same exact filters. These do not enroll email or create a calendar subscription by themselves.</p>
+      <p>Optional developer-level feed addresses for the same exact filters. These do not enroll email or create a calendar link by themselves.</p>
       <ul>
         <li><a href="${escape(action.feeds.atom)}">${escape(LABEL.feed_atom)}</a></li>
         <li><a href="${escape(action.feeds.json)}">${escape(LABEL.feed_json)}</a></li>
@@ -329,9 +329,9 @@ export function renderFollowDiscoveryGroup(projection, {
   const explainEmail = projection.surface !== "now"
     && primary.some((a) => a.kind === FOLLOW_DISCOVERY_ACTION_KINDS.email_follow);
   const semantics = `<ul class="follow-discovery-semantics" data-follow-discovery-semantics>
-    ${explainEmail ? `<li data-semantics="email_updates"><strong>Get email updates</strong> opens Following so you can preview and confirm a watch. Nothing is enrolled until you create the watch.</li>` : ""}
+    ${explainEmail ? `<li data-semantics="email_updates"><strong>Get email updates</strong> opens Following so you can preview and confirm an alert. Nothing is enrolled until you create the alert.</li>` : ""}
     ${primary.some((a) => a.kind === FOLLOW_DISCOVERY_ACTION_KINDS.calendar_subscription) ? `<li data-semantics="updating_calendar_subscription"><strong>Subscribe to calendar</strong> hands an updating feed to your calendar app. Copying the URL does not enroll anyone.</li>` : ""}
-    ${primary.some((a) => a.kind === FOLLOW_DISCOVERY_ACTION_KINDS.single_event_download) ? `<li data-semantics="single_event_download"><strong>Download this event</strong> saves one dated occurrence as a file. It is not a standing subscription.</li>` : ""}
+    ${primary.some((a) => a.kind === FOLLOW_DISCOVERY_ACTION_KINDS.single_event_download) ? `<li data-semantics="single_event_download"><strong>Download this event</strong> saves one dated occurrence as a file. It is not a standing calendar link.</li>` : ""}
     ${primary.some((a) => a.kind === FOLLOW_DISCOVERY_ACTION_KINDS.saved_search) ? `<li data-semantics="local_saved_search"><strong>Save search on this device</strong> keeps filters in this browser only.</li>` : ""}
   </ul>`;
   const failedHtml = handoffStatus === "failed"
@@ -439,7 +439,7 @@ function nearYouCalendarRows(view) {
 export function renderFollowDiscoveryForNearYou(view, options = {}) {
   if (!view?.scope || view.isOverview) return "";
   if (followDiscoveryAlreadyPresent(options.existingHtml || "", options.regionId)) return "";
-  // Near You already exposes "Watch these filters" as a positive control.
+  // Near You already exposes "Email me these" as a positive control.
   // Keep feed-reader addresses off this resident surface: the static Near You
   // contract forbids absolute API hrefs in the document, and RSS/JSON remain
   // optional developer-level choices on search/Browse instead.
@@ -463,7 +463,7 @@ export function renderFollowDiscoveryForNearYou(view, options = {}) {
     lens: view.lens,
     rows: nearYouCalendarRows(view),
     followHref: view.watchHref || null,
-    followLabel: "Watch these filters",
+    followLabel: "Email me these",
     omitKinds: [
       FOLLOW_DISCOVERY_ACTION_KINDS.email_follow,
       FOLLOW_DISCOVERY_ACTION_KINDS.feed_reader,

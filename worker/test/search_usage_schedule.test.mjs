@@ -435,7 +435,7 @@ test("cost probe schedule suppresses edge-cache writes", async () => {
 });
 
 test("digest shadow queue handoff logs stay free of rendered bodies; cost probes suppress the summary", async () => {
-  const privateSubject = "CityScroll: still watching — tenant coalition";
+  const privateSubject = "CityScroll: still following — tenant coalition";
   const overrides = {
     persistDigestShadowStarted: () => ({ status: "STARTED", write_accepted: true }),
     createDigestShadowRebuild: () => ({

@@ -53,7 +53,7 @@ test("interpreted scope remains inert data, not another teaching control", () =>
 });
 
 test("i18n carries watch-preset count wording", () => {
-  assert.match(i18n, /watch_tpl_creates_watches:\s*"Creates \{n\} watches"/);
+  assert.match(i18n, /watch_tpl_creates_watches:\s*"Creates \{n\} alerts"/);
 });
 
 test("watch-preset code and data load only when Alerts is active", () => {

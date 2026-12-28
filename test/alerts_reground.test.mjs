@@ -32,7 +32,7 @@ test("exactly one email field on #alerts (one subscribe machine)", () => {
 test("advanced options are progressive disclosure, not a second form", () => {
   assert.match(html, /id="advopts"/);
   assert.ok(!/id="advopts"[^>]*\sopen/.test(html), "advopts starts closed on bare entry");
-  assert.match(i18n, /build_alert_heading:\s*"More ways to watch"/);
+  assert.match(i18n, /build_alert_heading:\s*"More ways to follow"/);
   // Subscribe + single email live in the main finish path.
   assert.match(html, /id="asubscribe"/);
   assert.match(html, /id="apreview"/);

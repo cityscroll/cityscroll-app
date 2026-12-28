@@ -23,7 +23,7 @@
           {
             "number": 1,
             "selector": "[data-connected-mandate] a[href^=\"/mandates/\"]",
-            "label": "\u25c6\nMandate \u00b7 Regulate the conduct of businesses authorized to collect commercial waste in commercial waste zones and establish and enforce specified standards and requirements.",
+            "label": "◆\nMandate · Regulate the conduct of businesses authorized to collect commercial waste in commercial waste zones and establish and enforce specified standards and requirements.",
             "y": 103
           }
         ],
@@ -53,7 +53,7 @@
           {
             "number": 1,
             "selector": "[data-connected-mandate] a[href^=\"/mandates/\"]",
-            "label": "\u25c6\nMandate \u00b7 Regulate the conduct of businesses authorized to collect commercial waste in commercial waste zones and establish and enforce specified standards and requirements.",
+            "label": "◆\nMandate · Regulate the conduct of businesses authorized to collect commercial waste in commercial waste zones and establish and enforce specified standards and requirements.",
             "y": 63
           }
         ],
@@ -88,7 +88,7 @@
           {
             "number": 1,
             "selector": ".node-source-link",
-            "label": "Source law\n\u2197",
+            "label": "Source law\n↗",
             "y": 420
           }
         ],
@@ -118,7 +118,7 @@
           {
             "number": 1,
             "selector": ".node-source-link",
-            "label": "Source law\n\u2197",
+            "label": "Source law\n↗",
             "y": 400
           }
         ],
@@ -153,7 +153,7 @@
           {
             "number": 1,
             "selector": "[data-mandate-inverse-links] a[href*=\"20260605008\"]",
-            "label": "Notice evidence \u00b7 20260605008",
+            "label": "Notice evidence · 20260605008",
             "y": 110
           }
         ],
@@ -183,7 +183,7 @@
           {
             "number": 1,
             "selector": "[data-mandate-inverse-links] a[href*=\"20260605008\"]",
-            "label": "Notice evidence \u00b7 20260605008",
+            "label": "Notice evidence · 20260605008",
             "y": 122
           }
         ],

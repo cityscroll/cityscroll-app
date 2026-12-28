@@ -36,7 +36,8 @@ PUBLIC_ACTION_OR_REFERENCE_KEYS = {
     # The same "Contract ID" field label on the buyer-history inspector.
     "buyer_history_inspect_contract_id",
     # "join by Microsoft Teams": how to attend a public meeting.
-    "guide_text_f4fd1726678b2abd",
+    # The sentence hash changed when "watch" became "view"; the Teams wording stayed.
+    "guide_text_bd97c85900a75098",
     "api_p_upstream_html",
 }
 

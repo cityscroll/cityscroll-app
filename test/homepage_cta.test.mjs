@@ -107,7 +107,7 @@ test("i18n carries homepage CTA keys in English", () => {
   assert.match(i18n, /home_cta_prompt:\s*"New NYC contracts and RFPs by email every Monday\."/);
   assert.match(i18n, /home_cta_submit:\s*"Get weekly updates"/);
   assert.match(i18n, /home_cta_topics:\s*"Choose what to follow"/);
-  assert.match(i18n, /home_cta_open_watches:\s*"Open your watches"/);
+  assert.match(i18n, /home_cta_open_watches:\s*"Open your alerts"/);
 });
 
 test("homepage Following entry is generic onboarding without an email", () => {

@@ -56,10 +56,10 @@ A compliance finding would also need to establish whether the filing met the dut
 Open another notice with **Connected mandate**, such as [a Homeless Services shelter renewal](/notices/20210727108), then follow
 its duty text and **Source law**. If the block is absent, no supported connection is shown. That does not mean no law applies. Check the notice's own official copy instead.
 
-## Optional — Watch for later filings
+## Optional — Follow for later filings
 
-On a notice with **Connected mandate**, select **Watch this mandate** beside the connection.
-Following opens with the duty selected. Creating the watch needs JavaScript switched on. Check the **Preview** list
+On a notice with **Connected mandate**, select **Follow this mandate** beside the connection.
+Following opens with the duty selected. Creating the alert needs JavaScript switched on. Check the **Preview** list
 there. Previewing does not subscribe you. Choose a frequency, enter **Email address** under
-**Create this watch**, and press **Create watch** only if you want email updates.
+**Create this alert**, and press **Create alert** only if you want email updates.
 The page's subscribed confirmation is the saved result.

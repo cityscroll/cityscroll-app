@@ -622,7 +622,7 @@ export function renderGeographyShellEntry({
   }, { base: canonicalBase });
   const actionLinks = [
     listHref ? `<a href="${esc(listHref)}">Open as a list</a>` : "",
-    watchHref ? `<a href="${esc(watchHref)}">Watch these filters</a>` : "",
+    watchHref ? `<a href="${esc(watchHref)}">Email me these</a>` : "",
     shareHref ? `<a href="${esc(shareHref)}">Share this map</a>` : "",
   ].filter(Boolean).join("\n        ");
   const actions = actionLinks

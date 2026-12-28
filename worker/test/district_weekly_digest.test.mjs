@@ -92,7 +92,7 @@ test("one district preset submit immediately creates exactly one weekly watch re
     assert.equal(record.freq, "weekly");
     assert.deepEqual(record.filter, { councilDistrict: "33" });
     assert.match(welcomeHtml, /City Council District 33 weekly digest \(weekly\)/);
-    assert.match(welcomeHtml, /Manage subscription/);
+    assert.match(welcomeHtml, /Manage alerts/);
     assert.match(welcomeHtml, /Unsubscribe/);
   } finally {
     globalThis.fetch = realFetch;
