@@ -104,8 +104,6 @@ sed -e "s|__CITYSCROLL_ROOT__|$root|g" -e "s|__CROL_EXTERNAL_SCHEDULE_LOG_DIR__|
     <string>__GH_APP_INSTALLATION_ID_FILE__</string>
     <key>GH_APP_PRIVATE_KEY_FILE</key>
     <string>__GH_APP_PRIVATE_KEY_FILE__</string>
-    <key>CITYSCROLL_SCHEDULER_HEARTBEAT_URL</key>
-    <string>https://api.cityscroll.org/admin/reliability/scheduler</string>
     <key>CITYSCROLL_REPAIR_DISPATCH_COMMAND</key>
     <string>__CITYSCROLL_REPAIR_DISPATCH_COMMAND__</string>
   </dict>

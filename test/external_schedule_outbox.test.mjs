@@ -126,7 +126,9 @@ test("checkout refresh evidence survives the heartbeat round trip", async () => 
     };
     const savedKey = process.env.CITYSCROLL_ADMIN_KEY;
     const savedFile = process.env.CITYSCROLL_ADMIN_KEY_FILE;
+    const savedUrl = process.env.CITYSCROLL_SCHEDULER_HEARTBEAT_URL;
     process.env.CITYSCROLL_ADMIN_KEY = "fixture";
+    process.env.CITYSCROLL_SCHEDULER_HEARTBEAT_URL = "https://api.example.test/admin/reliability/scheduler";
     delete process.env.CITYSCROLL_ADMIN_KEY_FILE;
     let posted;
     try {
@@ -148,6 +150,7 @@ test("checkout refresh evidence survives the heartbeat round trip", async () => 
     } finally {
       if (savedKey === undefined) delete process.env.CITYSCROLL_ADMIN_KEY; else process.env.CITYSCROLL_ADMIN_KEY = savedKey;
       if (savedFile === undefined) delete process.env.CITYSCROLL_ADMIN_KEY_FILE; else process.env.CITYSCROLL_ADMIN_KEY_FILE = savedFile;
+      if (savedUrl === undefined) delete process.env.CITYSCROLL_SCHEDULER_HEARTBEAT_URL; else process.env.CITYSCROLL_SCHEDULER_HEARTBEAT_URL = savedUrl;
     }
   });
 });
@@ -157,6 +160,49 @@ test("scheduler run identity names the cycle, host, and process", () => {
     schedulerRunId(new Date("2026-08-31T12:00:00.000Z"), { host: "runner-7", pid: 4821 }),
     RUN_ID,
   );
+});
+
+test("with no heartbeat receiver configured, liveness is the local receipt and the worker is never called", async () => {
+  // The worker's scheduler heartbeat route was retired together with the
+  // watchdog that read it; it answers 410 to every request. A cycle with no
+  // receiver configured records its liveness locally and succeeds, instead of
+  // writing to a retired route and failing every minute.
+  await withTempDir("crol-heartbeat-local", async (stateDir) => {
+    const now = new Date("2026-12-28T21:00:00.000Z");
+    const priorKey = process.env.CITYSCROLL_ADMIN_KEY;
+    const priorUrl = process.env.CITYSCROLL_SCHEDULER_HEARTBEAT_URL;
+    delete process.env.CITYSCROLL_SCHEDULER_HEARTBEAT_URL;
+    delete process.env.CITYSCROLL_ADMIN_KEY;
+    try {
+      let requests = 0;
+      const beat = await publishHeartbeat(stateDir, now, ["controlled-job"], {
+        runId: RUN_ID, sourceRevision: REVISION, repairResults: [], repairDispatch: false,
+        fetchImpl: async () => { requests += 1; return { ok: false, status: 410, json: async () => ({ error: "retired" }) }; },
+      });
+      assert.equal(requests, 0);
+      assert.equal(beat.status, "succeeded");
+      assert.equal(beat.reason, null);
+      assert.equal(beat.published, false);
+      assert.equal(beat.run_id, RUN_ID);
+      assert.deepEqual(beat.due_jobs, ["controlled-job"]);
+      assert.equal(beat.repair_items, undefined);
+      const stored = JSON.parse(await readFile(join(stateDir, "heartbeat", "latest.json"), "utf8"));
+      assert.equal(stored.status, "succeeded");
+      assert.equal(stored.published, false);
+
+      // An unresolved source revision is still a failed cycle.
+      const unresolved = await publishHeartbeat(stateDir, now, [], {
+        runId: RUN_ID, sourceRevision: null, repairResults: [], repairDispatch: false,
+        fetchImpl: async () => { requests += 1; return { ok: true, status: 200 }; },
+      });
+      assert.equal(unresolved.status, "failed");
+      assert.equal(unresolved.reason, "source-revision-unresolved");
+      assert.equal(requests, 0);
+    } finally {
+      if (priorKey == null) delete process.env.CITYSCROLL_ADMIN_KEY; else process.env.CITYSCROLL_ADMIN_KEY = priorKey;
+      if (priorUrl == null) delete process.env.CITYSCROLL_SCHEDULER_HEARTBEAT_URL; else process.env.CITYSCROLL_SCHEDULER_HEARTBEAT_URL = priorUrl;
+    }
+  });
 });
 
 test("scheduler heartbeat distinguishes missing credential, rejection, and verified liveness", async () => {

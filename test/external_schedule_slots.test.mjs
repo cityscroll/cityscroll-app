@@ -187,7 +187,9 @@ test("a runner that throws settles its slot instead of taking the cycle down", a
 test("the heartbeat carries the slots a cycle did not run", async () => {
   await withTempDir("crol-slots", async (stateDir) => {
     const previous = process.env.CITYSCROLL_ADMIN_KEY;
+    const previousUrl = process.env.CITYSCROLL_SCHEDULER_HEARTBEAT_URL;
     process.env.CITYSCROLL_ADMIN_KEY = "secret";
+    process.env.CITYSCROLL_SCHEDULER_HEARTBEAT_URL = "https://api.example.test/admin/reliability/scheduler";
     try {
       const runId = "2026-09-07T10-31:test:1";
       const missedSlots = [{ id: WATCHDOG.id, slot: "2026-09-07T10-30", reason: MISSED_SUPERSEDED }];
@@ -213,6 +215,8 @@ test("the heartbeat carries the slots a cycle did not run", async () => {
     } finally {
       if (previous === undefined) delete process.env.CITYSCROLL_ADMIN_KEY;
       else process.env.CITYSCROLL_ADMIN_KEY = previous;
+      if (previousUrl === undefined) delete process.env.CITYSCROLL_SCHEDULER_HEARTBEAT_URL;
+      else process.env.CITYSCROLL_SCHEDULER_HEARTBEAT_URL = previousUrl;
     }
   });
 });
