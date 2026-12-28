@@ -38,7 +38,6 @@ from repository_revision import resolve_repository_revision
 
 import argparse
 import hashlib
-import gzip
 import json
 import subprocess
 import tempfile
@@ -710,7 +709,8 @@ def self_test() -> int:
 
     def shared(left, right):
         bodies = set(current.get(left) or {}) & set(current.get(right) or {})
-        return sorted(body for body in bodies if not _is_caucus_name(names.get(body)))
+        # Order is irrelevant: the only caller asserts this pair is empty.
+        return [body for body in bodies if not _is_caucus_name(names.get(body))]
 
     # The reproduced incident: every hardcoded fixture broke at once.
     assert shared("7801", "7824") == [], "the captured pair no longer co-serves"
