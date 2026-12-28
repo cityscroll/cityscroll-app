@@ -56,8 +56,16 @@ test("deploy workflow preserves ordinary deploys and gates only activated promot
     filename: "deploy-worker.yml",
   })[0];
   const steps = workflow.jobs.deploy.steps;
-  const publication = steps.find((step) => step.name === "Publish Near You and meeting route read models");
-  assert.equal(publication.run, "node tools/worker_deploy_fence.mjs live-assert\nnode tools/worker_route_publication.mjs publish --route-dir \"$RUNNER_TEMP/cityscroll-worker-route-read-models\"\n");
+  assert.equal(
+    steps.some((step) => /tools\/worker_route_publication\.mjs/.test(step.run || "")),
+    false,
+    "deploy-worker.yml must not invoke retired tools/worker_route_publication.mjs",
+  );
+  assert.equal(
+    steps.some((step) => /tools\/warehouse_route_scoped_deploy\.mjs/.test(step.run || "")),
+    false,
+    "deploy-worker.yml must not invoke retired tools/warehouse_route_scoped_deploy.mjs",
+  );
   const enforcement = steps.find((step) => step.name === "Resolve Worker cost-control enforcement");
   assert.equal(enforcement.env.WORKER_COST_ENFORCEMENT, "${{ vars.WORKER_COST_ENFORCEMENT }}");
   assert.deepEqual(normalizedExecutables(enforcement.run), [[
@@ -152,8 +160,8 @@ test("canary stage is manual-only and isolated from publication jobs", () => {
   );
   assert.equal(
     workflow.jobs.deploy.steps.some((step) => step.name === "Ensure route-scoped warehouse shards"),
-    true,
-    "deploy-worker.yml must retain route-scoped warehouse shard publication",
+    false,
+    "deploy-worker.yml must not run retired route-scoped warehouse shard publication steps",
   );
   assert.equal(workflow.jobs.stage.if, "${{ github.event_name == 'workflow_dispatch' && inputs.release_mode == 'stage' }}");
   assert.equal(workflow.jobs.deploy.if, "${{ github.event_name != 'workflow_dispatch' || inputs.release_mode != 'stage' }}");

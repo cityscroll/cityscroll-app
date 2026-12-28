@@ -220,9 +220,7 @@ test("runWrangler awaits stdio close even when the child has already exited", as
 test("Wrangler publication adapters use the shared invoker instead of bare execFileAsync", async () => {
   const { readFileSync } = await import("node:fs");
   const paths = [
-    "tools/worker_route_publication.mjs",
     "tools/warehouse_route_scoped_publication.mjs",
-    "tools/warehouse_route_scoped_deploy.mjs",
   ];
   for (const path of paths) {
     const text = readFileSync(path, "utf8");
