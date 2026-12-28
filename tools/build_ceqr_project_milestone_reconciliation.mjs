@@ -87,7 +87,7 @@ const args = new Set(process.argv.slice(2));
 if ([...args].some((arg) => !["--check", "--refresh"].includes(arg))) throw new Error("Usage: node tools/build_ceqr_project_milestone_reconciliation.mjs [--refresh|--check]");
 if (args.has("--check") && args.has("--refresh")) throw new Error("Choose --refresh or --check");
 
-if (args.has("--check") && !existsSync(OBSERVATION)) {
+if (!args.has("--refresh") && !existsSync(OBSERVATION)) {
   const current = JSON.parse(readFileSync(RECEIPT, "utf8"));
   if (current?.schema !== "cityscroll.ceqr_project_milestone_reconciliation.v1" || !current?.gate?.result) {
     throw new Error(`${path.relative(ROOT, RECEIPT)} is invalid`);
