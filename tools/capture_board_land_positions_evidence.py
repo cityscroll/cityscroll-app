@@ -112,7 +112,8 @@ def serve(handler):
 
 
 def revision() -> str:
-    return resolve_repository_revision(ROOT)
+    """The commit the captures were taken on, abbreviated to twelve characters."""
+    return resolve_repository_revision(ROOT)[:12]
 
 def sha256_of(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
