@@ -36,6 +36,25 @@ SLOW_LAYER_DELAY_MS = 2_500
 NEVER_READY_TIMEOUT_MS = 2_500
 
 
+def page_has_map_host(page) -> bool:
+    # The unselected address-first page is a search. It has no map host and
+    # does not fetch a geography layer. A chosen place, and any older shell
+    # that still draws the map, keeps the host.
+    return page.locator("#near-map-enhanced, [data-near-surface-panel='map']").count() > 0
+
+
+def assert_address_first_does_not_settle_a_map(page) -> None:
+    wait_for_locator(
+        page.locator("form.near-geo-search"),
+        label="Near you address search",
+    )
+    snapshot = geography_map_snapshot(page)
+    assert snapshot["hasMap"] is False, snapshot
+    assert snapshot["state"] in {None, ""}, snapshot
+    assert snapshot["layerCount"] == 0, snapshot
+    assert page.locator(".near-area-list a").count() == 0, snapshot
+
+
 def open_near_you_directory_list(page) -> None:
     disclosure = page.locator("[data-geography-directory-list] > summary")
     if disclosure.count() == 0:
@@ -122,6 +141,9 @@ def assert_slow_map_wait_then_directory(page, base: str) -> None:
     install_layer_hold(page)
     page.goto(f"{base}{NEAR_YOU_ROUTE}", wait_until="domcontentloaded", timeout=30_000)
     wait_for_near_you_enhanced(page, label="Near you mobile surface")
+    if not page_has_map_host(page):
+        assert_address_first_does_not_settle_a_map(page)
+        return
     # Scripting has enhanced the shell, but the held layer keeps settle on
     # loading. The wait must stay pending until data-near-geography-map-state
     # becomes ready with a layer count.
@@ -177,6 +199,9 @@ def assert_never_ready_map_wait_fails(page, base: str) -> None:
     install_layer_hold(page, hang=True)
     page.goto(f"{base}{NEAR_YOU_ROUTE}", wait_until="domcontentloaded", timeout=30_000)
     wait_for_near_you_enhanced(page, label="Near you mobile surface before never-ready wait")
+    if not page_has_map_host(page):
+        # No map host can become ready. The settle wait must still fail.
+        assert_address_first_does_not_settle_a_map(page)
     try:
         wait_for_near_you_geography_map(
             page,
