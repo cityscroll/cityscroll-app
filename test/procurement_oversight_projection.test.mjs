@@ -3,24 +3,22 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import {
+  PROCUREMENT_OVERSIGHT_CAPABILITY,
+  PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE,
   PROCUREMENT_OVERSIGHT_EVIDENTIARY_STATUSES,
   PROCUREMENT_OVERSIGHT_INDICATORS,
   PROCUREMENT_OVERSIGHT_MATCH_STATUSES,
   PROCUREMENT_OVERSIGHT_SCHEMA,
   PROCUREMENT_OVERSIGHT_URL,
-  procurementOversightHeadline,
-  projectProcurementOversight,
-  projectProcurementOversightIndicator,
-  validateProcurementOversightDocument,
-} from "../capabilities/procurement_oversight_projection.mjs";
-import {
-  PROCUREMENT_OVERSIGHT_CAPABILITY,
-  PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE,
   executeProcurementOversight,
   formatProcurementOversightText,
   normalizeProcurementOversightInput,
   procurementOversightFromModel,
+  procurementOversightHeadline,
   procurementOversightProvider,
+  projectProcurementOversight,
+  projectProcurementOversightIndicator,
+  validateProcurementOversightDocument,
   validateProcurementOversightOutput,
 } from "../capabilities/procurement_oversight.mjs";
 import { RESEARCH_STRUCTURED_MAX_BYTES, researchResponseBytes } from "../capabilities/research_response_limits.mjs";

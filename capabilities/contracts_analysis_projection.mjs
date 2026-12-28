@@ -16,7 +16,7 @@ import {
   filterAnalyticalContracts,
   groupAnalyticalContracts,
   registrationLagStratification,
-} from "./analytical_projection.mjs";
+} from "../site/analytical_projection.mjs";
 import {
   ANALYTICAL_PROJECTION_SCHEMA,
   REGISTERED_CONTRACT_PROJECTION,

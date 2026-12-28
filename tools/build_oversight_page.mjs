@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 import {
   PROCUREMENT_OVERSIGHT_INDICATORS,
   projectProcurementOversightIndicator,
-} from "../capabilities/procurement_oversight_projection.mjs";
+} from "../capabilities/procurement_oversight.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const OVERSIGHT_PAGE_PATH = "site/oversight/index.html";

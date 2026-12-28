@@ -5,11 +5,11 @@ import { test } from "node:test";
 import {
   PROCUREMENT_OVERSIGHT_CAPABILITY,
   PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE,
+  PROCUREMENT_OVERSIGHT_INDICATORS,
   PROCUREMENT_OVERSIGHT_PROVIDER_ID,
   executeProcurementOversight,
   formatProcurementOversightText,
 } from "../../capabilities/procurement_oversight.mjs";
-import { PROCUREMENT_OVERSIGHT_INDICATORS } from "../../capabilities/procurement_oversight_projection.mjs";
 import { MCP_PUBLIC_CAPABILITY_TOOL_BINDINGS, MCP_TOOLS } from "../../capabilities/mcp_tool_declarations.mjs";
 import { RESEARCH_RESPONSE_MAX_BYTES, researchResponseBytes } from "../../capabilities/research_response_limits.mjs";
 import { handleMcp } from "../src/mcp.mjs";

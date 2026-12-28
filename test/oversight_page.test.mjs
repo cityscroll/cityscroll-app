@@ -13,7 +13,7 @@ import {
 import {
   PROCUREMENT_OVERSIGHT_INDICATORS,
   projectProcurementOversightIndicator,
-} from "../capabilities/procurement_oversight_projection.mjs";
+} from "../capabilities/procurement_oversight.mjs";
 
 const root = new URL("../", import.meta.url);
 const indicators = JSON.parse(readFileSync(new URL(OVERSIGHT_PAGE_SOURCE, root), "utf8"));

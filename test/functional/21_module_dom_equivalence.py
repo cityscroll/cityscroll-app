@@ -30,7 +30,6 @@ CAPABILITIES_SITE_DUAL_COPIES = {
     (ROOT / "capabilities" / "meeting_availability.mjs").resolve(): (SITE / "meeting_availability_filter.mjs").resolve(),
     (ROOT / "capabilities" / "meetings_attendance.mjs").resolve(): (SITE / "meetings_attendance.mjs").resolve(),
     (ROOT / "capabilities" / "meeting_process_profile.mjs").resolve(): (SITE / "meeting_process_profile.mjs").resolve(),
-    (ROOT / "capabilities" / "analytical_projection.mjs").resolve(): (SITE / "analytical_projection.mjs").resolve(),
     (ROOT / "capabilities" / "contracts_analysis_projection.mjs").resolve(): (SITE / "contracts_analysis_projection.mjs").resolve(),
     (ROOT / "capabilities" / "procurement_identity_key.mjs").resolve(): (SITE / "procurement_identity_key.mjs").resolve(),
     (ROOT / "capabilities" / "procurement_canonical_href.mjs").resolve(): (SITE / "procurement_route.mjs").resolve(),

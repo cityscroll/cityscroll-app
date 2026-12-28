@@ -18,7 +18,7 @@ import {
 import {
   REGISTRATION_BADGE_MIN_DAYS,
   registrationTimingSummary,
-} from "../capabilities/analytical_projection.mjs";
+} from "../site/analytical_projection.mjs";
 import { lifecycleSpineFromDetail } from "../capabilities/procurement_lifecycle_spine_read.mjs";
 import { formatLifecycleAmount } from "../site/procurement_lifecycle_spine.mjs";
 import edgeWorker from "../site/pages_edge.mjs";

@@ -19,8 +19,6 @@ import * as engineAttendance from "../capabilities/meetings_attendance.mjs";
 import * as siteAttendance from "../site/meetings_attendance.mjs";
 import * as engineProcess from "../capabilities/meeting_process_profile.mjs";
 import * as siteProcess from "../site/meeting_process_profile.mjs";
-import * as engineAnalytical from "../capabilities/analytical_projection.mjs";
-import * as siteAnalytical from "../site/analytical_projection.mjs";
 import * as engineContractsProjection from "../capabilities/contracts_analysis_projection.mjs";
 import * as siteContractsProjection from "../site/contracts_analysis_projection.mjs";
 import * as engineDetailIndex from "../capabilities/procurement_detail_index.mjs";
@@ -269,88 +267,6 @@ test("meeting process profile projections stay aligned", () => {
       `meetingProcessProjection diverged for ${JSON.stringify(record)}`,
     );
   }
-});
-
-test("analytical projection pure helpers stay aligned", () => {
-  assert.deepEqual(engineAnalytical.ANALYTICAL_GROUPS, siteAnalytical.ANALYTICAL_GROUPS);
-  assert.deepEqual(engineAnalytical.ANALYTICAL_MEASURES, siteAnalytical.ANALYTICAL_MEASURES);
-
-  for (const value of ["2025-06-30", "2025-07-01", "not-a-date", null]) {
-    assert.equal(
-      engineAnalytical.registrationFiscalYear(value),
-      siteAnalytical.registrationFiscalYear(value),
-      `registrationFiscalYear diverged for ${JSON.stringify(value)}`,
-    );
-  }
-  for (const value of [0, 99999, 100000, 1000000, null]) {
-    assert.equal(
-      engineAnalytical.contractAmountBand(value),
-      siteAnalytical.contractAmountBand(value),
-      `contractAmountBand diverged for ${JSON.stringify(value)}`,
-    );
-  }
-
-  const row = {
-    prime_contract_id: "CT-1234-AB",
-    agency: "Parks",
-    prime_vendor: "Vendor Co",
-    registration_date: "2025-06-15",
-    start_date: "2025-07-01",
-    current_amount: 250000,
-    original_amount: 200000,
-  };
-  assert.deepEqual(
-    engineAnalytical.normalizeAnalyticalContractRow(row),
-    siteAnalytical.normalizeAnalyticalContractRow(row),
-  );
-  assert.equal(
-    engineAnalytical.registrationLagDaysBetween("2025-06-15", "2025-07-01"),
-    siteAnalytical.registrationLagDaysBetween("2025-06-15", "2025-07-01"),
-  );
-  assert.equal(
-    engineAnalytical.formatRegisteredValue(250000),
-    siteAnalytical.formatRegisteredValue(250000),
-  );
-  assert.equal(
-    engineAnalytical.analyticalReaderLabel("current"),
-    siteAnalytical.analyticalReaderLabel("current"),
-  );
-
-  const drill = {
-    agency: "Parks",
-    prime_vendor: "Vendor Co",
-    registration_fiscal_year: 2025,
-    contract_amount_band: "$100,000–$999,999",
-  };
-  assert.equal(
-    engineAnalytical.analyticalDrillThroughHref(drill),
-    siteAnalytical.analyticalDrillThroughHref(drill),
-  );
-  const stratRows = [
-    { prime_contract_id: "CT-P1", contract_version: "1", award_method: "COMPETITIVE SEALED BIDDING", document_code: "CT1", start_date: "2023-01-01", registration_date: "2025-05-01" },
-    { prime_contract_id: "CT-P2", contract_version: "1", award_method: "BORO NEEDS/DISCRETIONARY FUND", document_code: "CT1", start_date: "2023-07-01", registration_date: "2025-01-01" },
-    { prime_contract_id: "CTA1-P3", contract_version: "1", award_method: "MULTIPLE AWARDS", document_code: "CTA1", start_date: "2025-01-01", registration_date: "2025-06-01" },
-    { prime_contract_id: "CT-P4", contract_version: "1", award_method: "RENEWAL OF CONTRACT", document_code: "CT1", start_date: "2023-07-01", registration_date: "2025-01-01" },
-  ];
-  for (const stratRow of stratRows) {
-    assert.equal(
-      engineAnalytical.classifyRegistrationLagControlStratum(stratRow),
-      siteAnalytical.classifyRegistrationLagControlStratum(stratRow),
-    );
-  }
-  assert.deepEqual(
-    engineAnalytical.registrationLagStratification(stratRows),
-    siteAnalytical.registrationLagStratification(stratRows),
-  );
-  const emergencyRows = [
-    { prime_contract_id: "CT107120250001", agency: "DHS", prime_vendor: "ALPHA SHELTER CORP", award_method: "EMERGENCY", document_code: "CT1", current_registered_amount: 1000 },
-    { prime_contract_id: "CTA180120250001", agency: "SBS", prime_vendor: "ORDER VENDOR LLC", award_method: "EMERGENCY", document_code: "CTA1", current_registered_amount: 500 },
-    { prime_contract_id: "CT180120250009", agency: "SBS", prime_vendor: "NEW YORK CITY ECONOMIC DEVELOPMENT CORPORATION", award_method: "EMERGENCY", document_code: "CT1", current_registered_amount: 900 },
-  ];
-  assert.deepEqual(
-    engineAnalytical.emergencyVendorConcentration(emergencyRows, { payments: [{ contract_id: "CT107120250001", fiscal_year: 2026, actual_payment_amount: 250 }] }),
-    siteAnalytical.emergencyVendorConcentration(emergencyRows, { payments: [{ contract_id: "CT107120250001", fiscal_year: 2026, actual_payment_amount: 250 }] }),
-  );
 });
 
 test("contracts analysis projection filters stay aligned", () => {

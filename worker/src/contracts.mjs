@@ -18,10 +18,7 @@ import {
   ANALYTICAL_MEASURES,
   ANALYTICAL_PROJECTION_URL,
   analyticalDrillThroughHref,
-  cityRecordCoverage,
-  filterAnalyticalContracts,
-  groupAnalyticalContracts,
-} from "../../capabilities/analytical_projection.mjs";
+} from "../../site/analytical_projection.mjs";
 import { ANALYTICAL_PROJECTION_SCHEMA, REGISTERED_CONTRACT_PROJECTION } from "../../site/analytical_projection_contract.mjs";
 import { researchResponseBytes, RESEARCH_STRUCTURED_MAX_BYTES, fitResearchBrowsePage } from "../../capabilities/research_response_limits.mjs";
 import { analyzeContractsProjection, registeredGroupRows, registeredContractReference } from "../../capabilities/contracts_analysis_projection.mjs";

@@ -2379,7 +2379,7 @@
       },
       "evidence_digest": "7a4c556ad9494e0bc4ad5473a27b9ede70de461efd4f8e549a94e57edc1bf42d",
       "expires_at": "2027-12-31",
-      "code_digest": "f84bb8f5a86d7ab4d09e6cfc36d1ca9934e54c89883002d8b23b0857c20ad4a6"
+      "code_digest": "94095ece9ff94fe0dda325f8c33849e769e424365ff74184670fccf2622f2bd3"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2433,61 +2433,7 @@
         "threshold": 30450,
         "action": "Repeat the benchmark when the input exceeds the measured row count."
       },
-      "code_digest": "e4ef074efb1abb44d5cc00e6ca563aca094f3cc6edc553f648fd2dce390c028c"
-    },
-    {
-      "schema": "cityscroll.compute-policy-exception.v1",
-      "path": "site/analytical_projection.mjs",
-      "symbol": "emergencyVendorConcentration",
-      "owner": "procurement-records",
-      "input_scale": {
-        "max_rows": 30450,
-        "unit": "registered-contract rows in the selected Contracts analysis population"
-      },
-      "budget": {
-        "value": 100,
-        "unit": "ms"
-      },
-      "rationale": "Emergency vendor concentration filters the selected population to emergency awards, indexes optional payment rows by contract once, groups private prime emergencies by vendor, and sorts only the distinct named vendors twice (by value and by count). Every pass is linear in the selected rows and payment rows except the vendor sorts. Seven runs over 30450 synthetic rows and 60000 payment rows measured a 17.768 ms median, under a 100 ms budget.",
-      "evidence": {
-        "schema": "cityscroll.compute-policy-evidence.v1",
-        "sampling": "Seven timed runs after one warm-up over 30450 synthetic registered-contract rows (deterministic award methods including emergency variants, document codes CT1/MA1/CTA1/DO1/PO1/MMA1, public and private vendors, blank vendors, missing values) with 60000 synthetic payment rows across four fiscal years.",
-        "measurement": {
-          "method": "within_budget",
-          "unit": "ms",
-          "input_digest": "92cb6b5ee3b3d40c37e44698c97a58144f65bd1b63245005bd53f85b9d367a2b",
-          "revisions": {
-            "base": "0554e5b3f3b018cfa38494788f9fa86b54a09f60",
-            "node": "v26.15.1"
-          },
-          "engine_counts": {
-            "javascript": 1
-          },
-          "errors": 0,
-          "peak_memory": {
-            "value": 17.764,
-            "unit": "MiB heap growth"
-          },
-          "samples": [
-            21.037,
-            18.978,
-            18.163,
-            17.768,
-            17.091,
-            16.848,
-            16.334
-          ],
-          "median": 17.768
-        }
-      },
-      "evidence_digest": "57f070c66ac952bda54498d8ecb31cd65e65c694d74242a1caeb21a6dafa6e6d",
-      "expires_at": "2027-12-31",
-      "recheck_trigger": {
-        "metric": "registered contract input rows",
-        "threshold": 30450,
-        "action": "Repeat the benchmark when the input exceeds the measured row count."
-      },
-      "code_digest": "ec25ed74b715abb2462b14a2f12580162018d37f82ad2cc861b4aca70b4a9134"
+      "code_digest": "0e74c4756f2349773da437460602f0ea7154e487d053e5788659eefa5540b99c"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2541,7 +2487,7 @@
         "threshold": 30450,
         "action": "Repeat the benchmark when the input exceeds the measured row count."
       },
-      "code_digest": "a7e5ef0494c60adcf5d5afbde717fbbecdd13c402889c573ff5b74107176488a"
+      "code_digest": "6a4c7c66f7bff359035bd3fbc1491e43cda5a7fb37c36fc08750c8ffffc2f69c"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2595,7 +2541,7 @@
         "threshold": 30450,
         "action": "Repeat the benchmark when the input exceeds the measured row count."
       },
-      "code_digest": "967dae2849a25df62c0c3b2cfc9f248ab09bb2b0529377b50c216e863a028063"
+      "code_digest": "0e43e3b55d27fb9e9e7bda7aac06899cb2f48a778057a4e1c83e54ddf1f9add6"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2640,7 +2586,7 @@
       },
       "evidence_digest": "8e1d8d091067f86f4ad82b12c734873bea868a1b6660006ff81f28e5c5a39842",
       "expires_at": "2027-12-31",
-      "code_digest": "c052ace0df8f8e8c3eb4063afba2beb4a6eda49317f3c07f55c9eeb4813a9226"
+      "code_digest": "4f0303f804f2cbaab7ccce538a3130b2a0ca699829eedd787448912b2e42e401"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3899,7 +3845,7 @@
         }
       },
       "evidence_digest": "c08d1746e243b75dbd6e106feb3769b9dc636f336d0043e59008294816538dc5",
-      "code_digest": "bcf869e8a81cde2f9e6cc4410da1ac1807de1e088fad26123ba3a042f1f49b38",
+      "code_digest": "653382fdcd55dc25c86ee5bcc0b6b079832ce67d4a3bca3eb74f8d761cdadff3",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
         "threshold": 80,
@@ -4616,7 +4562,7 @@
         "threshold": 30450,
         "action": "Repeat the benchmark when the input exceeds the measured row count."
       },
-      "code_digest": "2e05fd8e601c8f9f2aaebcffe89e0a68f03bb8579f9c1ef834d24365e98c89e5"
+      "code_digest": "aac01a757f26a9598499c3b01fb5e6e172d9b7a4b64ec7980d0c5b946964d3c2"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -7658,7 +7604,7 @@
         }
       },
       "evidence_digest": "b035a77f979f7772b4d9761163d4f5e463745e7ef7d554bbfc450fab3d6d1c6a",
-      "code_digest": "469e4370e379f644cbde8b8b96ce19f0f721cddf344946868e6799d1c96b289d",
+      "code_digest": "9e0a6026ea7c3cc6223b30c9dc9ab165fffb998cb0c4d86f61fd0212ca7dd8b7",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
         "threshold": 80,
@@ -7704,7 +7650,7 @@
         }
       },
       "evidence_digest": "e5513e46807e852471b23dfb80fcdfe5e864269735db5e6069cddf13169e8971",
-      "code_digest": "dc1b81cb2a12a92d8d7522950e58fd52aac5de73e2edf53150b9f9e0889dc3f5",
+      "code_digest": "a5e70447c2612333cb8f8f7a9637094754159b3864d721e1938710676e4e7173",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
         "threshold": 80,
