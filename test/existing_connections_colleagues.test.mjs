@@ -10,7 +10,6 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
-import { gunzipSync } from "node:zlib";
 import test from "node:test";
 
 import {
@@ -24,7 +23,7 @@ import {
 
 // Frozen committee-graph vintage for co-service contract cases. Daily refresh
 // rewrites the live lookup and moves shared-membership counts.
-const graph = JSON.parse(gunzipSync(readFileSync(new URL("./fixtures/committee-co-service/committee_graph_lookup.json.gz", import.meta.url))).toString("utf8"));
+const graph = JSON.parse(readFileSync(new URL("./fixtures/committee-co-service/committee_graph_lookup.json", import.meta.url), "utf8"));
 const people = JSON.parse(readFileSync(new URL("./fixtures/committee-co-service/person_hub_lookup.json", import.meta.url)));
 const entitiesSource = readFileSync(new URL("../site/app/entities.mjs", import.meta.url), "utf8");
 const captureManifest = JSON.parse(readFileSync(
@@ -147,9 +146,9 @@ test("the population the profile counts come from is reproducible from the graph
   // section says so by carrying the represented count rather than implying the
   // roster is complete.
   const allPeople = new Set(graph.public_edges.map((edge) => edge.from));
-  assert.equal(allPeople.size, 30);
-  assert.equal(graph.nodes.length, 96);
-  assert.equal(graph.public_edges.length, 1143);
+  assert.equal(allPeople.size, 25);
+  assert.equal(graph.nodes.length, 54);
+  assert.equal(graph.public_edges.length, 228);
   assert.equal(viewFor(MARTE).represented_official_count, measured.represented_officials);
 });
 

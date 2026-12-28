@@ -22,7 +22,7 @@ const FIXTURE_HTML = readFileSync(
   new URL("./fixtures/community_board_meeting_retention/september-2026-board-meeting.html", import.meta.url),
 );
 const FIXTURE_SHA256 = createHash("sha256").update(FIXTURE_HTML).digest("hex");
-const EXPECTED_HTML_SHA256 = "0fcab5cd4a67004d7e76513a1ac321efc9bae6f7fe6f1e6ace3928529cd7fff5";
+const EXPECTED_HTML_SHA256 = "323cccbcb9d45db1401d0f77baf0f420ecec35a7a2856d0bf6f44b268e9a0c09";
 const SEP14_URL = "https://cb14brooklyn.com/meeting/september-2026-board-meeting/";
 const SEP23_URL = "https://cb14brooklyn.com/meeting/housing-and-land-use-committee-meeting-september-2026/";
 const BOARD_ID = "brooklyn-cb-14";

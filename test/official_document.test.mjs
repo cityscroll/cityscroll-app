@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { gunzipSync } from "node:zlib";
 
 import { detectNodePageCruft } from "../site/civic_document_chrome.mjs";
 import { buildCommunityBoardGeography } from "../site/community_board_geography.mjs";
@@ -27,7 +26,7 @@ const json = (rel) => JSON.parse(read(rel));
 // repository's own snapshots; the committee graph is the retained co-service
 // fixture; the overlay is rebuilt from the committed boundaries.
 const people = json("worker/src/data/person_hub_lookup.json");
-const committeeGraph = JSON.parse(gunzipSync(read("test/fixtures/committee-co-service/committee_graph_lookup.json.gz")));
+const committeeGraph = json("test/fixtures/committee-co-service/committee_graph_lookup.json");
 const personVotes = buildPersonVotesLookup(json("site/data/people_domain_observations.json"));
 const geography = buildCommunityBoardGeography({
   sourceRegistry: json("site/data/non_council_outcome_sources/source_registry.json"),

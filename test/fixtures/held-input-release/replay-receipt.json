@@ -14,8 +14,8 @@
       },
       "site/data/rules_domain_observations.json": {
         "path": "test/fixtures/held-input-release/rules_domain_observations.acquired.json",
-        "sha256": "819090b2e40cd5c16fe8702c8c15c0335f727b5c315a024fb3ff20eb0ba4e107",
-        "bytes": 458359
+        "sha256": "a0996771fc90ac63144b74a7367c33d79bc38ec46c1723859497af41d69f3561",
+        "bytes": 11175
       },
       "site/data/staffing_default_hires.json": {
         "path": "test/fixtures/held-input-release/staffing_default_hires.acquired.json",

@@ -33,7 +33,7 @@ const locationFixture = (name) => readFileSync(
 const CB14_SEPT14_URL = "https://cb14brooklyn.com/meeting/september-2026-board-meeting/";
 const CB14_HOUSING_URL = "https://cb14brooklyn.com/meeting/housing-and-land-use-committee-meeting-september-2026/";
 const OFFICIAL_HTML = retentionFixture("september-2026-board-meeting.html");
-const OFFICIAL_SHA256 = "0fcab5cd4a67004d7e76513a1ac321efc9bae6f7fe6f1e6ace3928529cd7fff5";
+const OFFICIAL_SHA256 = "323cccbcb9d45db1401d0f77baf0f420ecec35a7a2856d0bf6f44b268e9a0c09";
 
 function parseEventDetail(html, url = CB14_SEPT14_URL) {
   return parseHtmlPdfSource(html, {

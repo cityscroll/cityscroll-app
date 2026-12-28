@@ -5,7 +5,6 @@ import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { gunzipSync } from "node:zlib";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const GRAPH = "site/data/committee_graph_lookup.json";
@@ -29,7 +28,7 @@ function disposableRoot() {
   for (const name of ["person_hub_lookup.json", "official_committee_memberships_lookup.json"]) {
     copyFileSync(path.join(fixtures, name), path.join(dir, "site/data", name));
   }
-  writeFileSync(path.join(dir, GRAPH), gunzipSync(readFileSync(path.join(fixtures, "committee_graph_lookup.json.gz"))));
+  copyFileSync(path.join(fixtures, "committee_graph_lookup.json"), path.join(dir, GRAPH));
   mkdirSync(path.dirname(path.join(dir, RECEIPT)), { recursive: true });
   copyFileSync(path.join(ROOT, RECEIPT), path.join(dir, RECEIPT));
   return dir;

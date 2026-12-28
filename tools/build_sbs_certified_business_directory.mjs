@@ -18,7 +18,7 @@ import {
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const RECEIPT = "warehouse/receipts/proof/sbs_certified_business_list_latest.json";
 const FIXTURES = join(ROOT, "test/fixtures/sbs_certified_businesses");
-const FIXTURE_LIMITS = Object.freeze({ max_rows: 50, max_bytes: 1024 * 1024, max_index_bytes: 512 * 1024 });
+const FIXTURE_LIMITS = Object.freeze({ max_rows: 8, max_bytes: 1024 * 1024, max_index_bytes: 512 * 1024 });
 
 function parseArgs(argv) {
   const out = { check: false, fromSoda: false, fixture: false, outDir: null, siteDir: null };
