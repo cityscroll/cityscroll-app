@@ -10,6 +10,7 @@ import io
 import json
 import os
 import shutil
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -406,6 +407,43 @@ class CohortPublishIsolationTest(unittest.TestCase):
                     notify_on_run_failure(sensor_context)
                 notify.assert_called_once()
                 self.assertIn(job.name, notify.call_args.args[0][-1])
+
+    def test_a_gap_refresh_keeps_the_documents_generation_the_procurement_publisher_reads(self) -> None:
+        # The step no longer refreshes procurement documents, but the fenced
+        # procurement publisher still reads them from the active slot beside the
+        # listings. A slot rebuilt from the worktree, which has no copy, must
+        # still carry the last verified documents generation forward.
+        catalog = self.workspace / assets.R2_CATALOG
+        rows = json.loads(catalog.read_text(encoding="utf-8"))["datasets"]
+        rows.append({
+            "dataset_id": "open-procurement-documents",
+            "git_commit": False,
+            "paths": [assets.PROCUREMENT_DOCUMENTS, "site/data/procurement_documents"],
+        })
+        catalog.write_text(json.dumps({"datasets": rows}), encoding="utf-8")
+        scratch = assets._optional_refresh_scratch(self.workspace)
+        manifest = scratch / "a" / assets.PROCUREMENT_DOCUMENTS
+        shard = scratch / "a" / "site/data/procurement_documents/rfx-1.json"
+        for path, body in ((manifest, '{"shards": ["rfx-1"]}\n'), (shard, '{"rows": []}\n')):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(body, encoding="utf-8")
+        (scratch / "active").symlink_to("a")
+
+        class CopyingCommands(FixtureCommands):
+            def __call__(self, command, *, cwd, env=None, timeout_s=0, check=True, kill_process_group=False):
+                if command and command[0] == "rsync":
+                    self.commands.append(list(command))
+                    subprocess.run(list(command), cwd=cwd, check=True, capture_output=True)
+                    return self._result(list(command))
+                return super().__call__(command, cwd=cwd, env=env, timeout_s=timeout_s, check=check,
+                                        kill_process_group=kill_process_group)
+
+        _, result = self._run(CopyingCommands(self.publisher, self.heads))
+
+        self.assertEqual(self._status(result, "r2_gap_refresh"), "published")
+        self.assertEqual((scratch / "active").readlink(), Path("b"))
+        self.assertEqual((scratch / "b" / assets.PROCUREMENT_DOCUMENTS).read_text(encoding="utf-8"), '{"shards": ["rfx-1"]}\n')
+        self.assertTrue((scratch / "b" / "site/data/procurement_documents/rfx-1.json").is_file())
 
 
 if __name__ == "__main__":

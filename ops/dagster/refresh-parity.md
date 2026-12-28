@@ -48,6 +48,9 @@ and the existing catalog publish: open notice document listings and contract
 performance evidence. It uses the first-class runner's `--datasets` selector
 with `--run-due`. The offline procurement-document refresh is retired, so that
 dataset is not selected here and its last served release stays in place.
+Each rebuilt slot still carries the last verified documents generation forward
+from the previous slot, because the fenced procurement publisher reads the
+documents from the active slot beside the listings and the worktree has no copy.
 Performance evidence uses its existing Checkbook acquisition and builder. The
 original cadences and hard ages still apply.
 
