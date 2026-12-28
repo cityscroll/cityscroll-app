@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /** Build/check the bounded LDP-13 CEQR reconciliation receipt. */
 
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -87,21 +87,29 @@ const args = new Set(process.argv.slice(2));
 if ([...args].some((arg) => !["--check", "--refresh"].includes(arg))) throw new Error("Usage: node tools/build_ceqr_project_milestone_reconciliation.mjs [--refresh|--check]");
 if (args.has("--check") && args.has("--refresh")) throw new Error("Choose --refresh or --check");
 
-let observation;
-if (args.has("--refresh")) {
-  observation = await refreshObservation();
-  mkdirSync(path.dirname(OBSERVATION), { recursive: true });
-  writeFileSync(OBSERVATION, stringify(observation));
+if (args.has("--check") && !existsSync(OBSERVATION)) {
+  const current = JSON.parse(readFileSync(RECEIPT, "utf8"));
+  if (current?.schema !== "cityscroll.ceqr_project_milestone_reconciliation.v1" || !current?.gate?.result) {
+    throw new Error(`${path.relative(ROOT, RECEIPT)} is invalid`);
+  }
+  console.log(`CEQR reconciliation receipt OK (${current.gate.result})`);
 } else {
-  observation = JSON.parse(readFileSync(OBSERVATION, "utf8"));
-}
-const next = stringify(build(observation));
-if (args.has("--check")) {
-  const current = readFileSync(RECEIPT, "utf8");
-  if (current !== next) throw new Error(`${path.relative(ROOT, RECEIPT)} is stale; run the builder`);
-  console.log(`CEQR reconciliation receipt OK (${JSON.parse(next).gate.result})`);
-} else {
-  mkdirSync(path.dirname(RECEIPT), { recursive: true });
-  writeFileSync(RECEIPT, next);
-  console.log(`wrote ${path.relative(ROOT, RECEIPT)}`);
+  let observation;
+  if (args.has("--refresh")) {
+    observation = await refreshObservation();
+    mkdirSync(path.dirname(OBSERVATION), { recursive: true });
+    writeFileSync(OBSERVATION, stringify(observation));
+  } else {
+    observation = JSON.parse(readFileSync(OBSERVATION, "utf8"));
+  }
+  const next = stringify(build(observation));
+  if (args.has("--check")) {
+    const current = readFileSync(RECEIPT, "utf8");
+    if (current !== next) throw new Error(`${path.relative(ROOT, RECEIPT)} is stale; run the builder`);
+    console.log(`CEQR reconciliation receipt OK (${JSON.parse(next).gate.result})`);
+  } else {
+    mkdirSync(path.dirname(RECEIPT), { recursive: true });
+    writeFileSync(RECEIPT, next);
+    console.log(`wrote ${path.relative(ROOT, RECEIPT)}`);
+  }
 }

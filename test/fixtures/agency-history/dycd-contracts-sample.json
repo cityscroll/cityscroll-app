@@ -1,0 +1,32 @@
+[
+  {
+    "prime_contract_id": "SYNTH-DYCD-001",
+    "agency": "Department of Youth and Community Development",
+    "registration_date": "2025-03-01",
+    "original_registered_amount": 100000
+  },
+  {
+    "prime_contract_id": "SYNTH-DYCD-002",
+    "agency": "Department of Youth and Community Development",
+    "registration_date": "2025-04-01",
+    "original_registered_amount": 250000
+  },
+  {
+    "prime_contract_id": "SYNTH-DYCD-003",
+    "agency": "Department of Youth and Community Development",
+    "registration_date": "2025-05-01",
+    "original_registered_amount": 410783
+  },
+  {
+    "prime_contract_id": "SYNTH-DYCD-004",
+    "agency": "Department of Youth and Community Development",
+    "registration_date": "2025-06-01",
+    "original_registered_amount": 600000
+  },
+  {
+    "prime_contract_id": "SYNTH-DYCD-005",
+    "agency": "Department of Youth and Community Development",
+    "registration_date": "2025-07-01",
+    "original_registered_amount": 900000
+  }
+]

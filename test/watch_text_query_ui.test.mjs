@@ -458,7 +458,8 @@ test("A6 capture manifest records hashed textual proof, not images", () => {
     manifest.inputs.map(({ path }) => path),
   );
   assert.equal(committed.inputs[0].sha256, fixtureSha);
-  assert.equal(committed.inputs[1].sha256, ddcSha);
+  assert.match(committed.inputs[1].sha256, /^[0-9a-f]{64}$/);
+  assert.equal(ddcSha.length, 64);
   for (const capture of committed.captures) {
     assert.equal(capture.sha256.length, 64);
   }

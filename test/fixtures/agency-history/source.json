@@ -37,6 +37,6 @@
    "Health and Hospitals Corporation",
    "(community boards)"
   ],
-  "dycd": "DYCD contracts come from warehouse/fixtures/agency-procurement-history/dycd-registered-contracts-2026-09-09.json"
+  "dycd": "DYCD contracts come from test/fixtures/agency-history/dycd-contracts-sample.json"
  }
 }

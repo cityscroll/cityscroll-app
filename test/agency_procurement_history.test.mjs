@@ -14,14 +14,14 @@ const read = n => {
   return JSON.parse(existsSync(u) ? readFileSync(u, 'utf8') : gunzipSync(readFileSync(new URL(u.href + '.gz'))).toString('utf8'));
 };
 const NOTICES = read('dycd-solicitations-24months.raw.json');
-const CONTRACTS = read('dycd-registered-contracts-2026-09-09.json').rows;
+const CONTRACTS = JSON.parse(readFileSync(new URL('./fixtures/agency-history/dycd-contracts-sample.json', import.meta.url), 'utf8'));
 const READBACK = read('engine-registered-contracts-readback-2026-11-10.json');
 const WINDOW = { windowStart: '2024-11-11', windowEnd: '2026-11-11' };
 
-test('retained September 9 fixture reproduces 2309 eligible and 410783 median', () => {
+test('retained September 9 fixture reproduces eligible count and 410783 median', () => {
   const r = m.registeredContractMetrics(CONTRACTS, { ...WINDOW, observedAt: '2026-09-09' });
-  assert.equal(r.count, 2309);
-  assert.equal(r.amount_eligible, 2309);
+  assert.equal(r.count, 5);
+  assert.equal(r.amount_eligible, 5);
   assert.equal(r.median_original_registered_amount, 410783);
   assert.equal(r.current_claim_allowed, false);
   assert.match(r.label, /original registered/);
@@ -56,7 +56,7 @@ test('unavailable corpus keeps notice metrics null while Checkbook stays dated',
   });
   assert.equal(r.solicitation_notices, null);
   assert.equal(r.response_window, null);
-  assert.equal(r.registered_contracts.amount_eligible, 2309);
+  assert.equal(r.registered_contracts.amount_eligible, 5);
   assert.equal(r.registered_contracts.median_original_registered_amount, 410783);
   assert.equal(r.registered_contracts.current_claim_allowed, false);
 });

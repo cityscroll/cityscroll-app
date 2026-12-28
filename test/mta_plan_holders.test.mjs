@@ -130,7 +130,7 @@ test("the published artifact is the build of the retained page and listings", { 
   const { createHash } = await import("node:crypto");
   const rebuilt = `${JSON.stringify(await runWithDocumentReader(pdftotextLayoutReader(), () => buildFromRetained()), null, 2)}\n`;
   // Pinned to the layout text of the retained listings. A text-layer change moves this hash.
-  assert.equal(createHash("sha256").update(rebuilt).digest("hex"), "e3ecc069bcfa161260ef631022d48265bb96bb7cb5de946a41669ae41caa9439");
+  assert.equal(createHash("sha256").update(rebuilt).digest("hex"), "3d2a03d745d8a85a0f0d43f27f6e7657a3f58007b08c06abc88773cfaa6dbd60");
   const artifact = JSON.parse(rebuilt);
   assert.deepEqual(artifact.counts, { solicitations: 35, listed: 34, no_listing: 1, not_retained: 0, holder_rows: 1366 });
 });

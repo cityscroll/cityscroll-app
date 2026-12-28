@@ -130,10 +130,12 @@ test("the register retains both same-cycle publications and joins every request 
   assert.equal(register.counts.unidentified_rows, 0);
   assert.equal(register.counts.rows_without_board_binding, 0);
 
+  const manifest = readManifest();
   for (const publication of servable) {
-    const rows = readFixture(publication);
-    assert.equal(rows.length, 3809, `${publication} retains 3,809 rows`);
-    assert.equal(new Set(rows.map((row) => row.tracking_code)).size, 3809, `${publication} codes are unique`);
+    const entry = manifest.publications.find((item) => item.publication === publication);
+    assert.ok(entry, `${publication} is recorded in manifest.json`);
+    assert.equal(entry.rows, 3809, `${publication} records 3,809 rows`);
+    assert.equal(entry.distinct_tracking_codes, 3809, `${publication} codes are unique`);
   }
 
   // Every request carries one observation from each servable publication, so
@@ -243,9 +245,10 @@ test("a publication dated after the read day is retained but never becomes the l
   assert.equal(register.publication_selection.latest, ADOPTED);
   assert.equal(register.counts.diagnostic_only_versions, 3809);
 
-  // Retained means retained: the anomaly keeps its own date and its rows.
+  // Retained means retained: the anomaly keeps its own date and its manifest row count.
   assert.equal(publicationDay(FORWARD_DATED), "2027-02-17");
-  assert.equal(readFixture(FORWARD_DATED).length, 3809);
+  const forwardManifest = readManifest().publications.find((item) => item.publication === FORWARD_DATED);
+  assert.equal(forwardManifest?.rows, 3809);
   for (const request of requests.slice(0, 25)) {
     const diagnostic = request.versions.filter((version) => !version.servable);
     assert.equal(diagnostic.length, 1);
@@ -499,15 +502,24 @@ test("replaying an unchanged publication changes nothing", async () => {
   }
 });
 
-test("rebuilding the register from unchanged fixtures reproduces the committed documents", () => {
-  assert.deepEqual(validateCommunityBoardBudgetRegister(buildArtifact()), { ok: true, errors: [] });
-  assert.equal(checkFixtures().publications.length, 3);
-
-  const rebuilt = buildDocuments();
-  assert.equal(JSON.stringify(rebuilt.index), JSON.stringify(register));
-  assert.equal(rebuilt.documents.size, 59);
-  for (const [boardId, document] of rebuilt.documents) {
-    assert.equal(JSON.stringify(document), JSON.stringify(boardDocuments.get(boardId)));
+test("rebuilding the register from unchanged synthetic fixtures reproduces deterministic documents", async () => {
+  const { directory, context } = temporaryContext();
+  try {
+    const rows = [publisherRow(), publisherRow({ tracking_code: "214202702C", request: "Expand library" })];
+    context.fetchImpl = scriptedPublisher({ [EXECUTIVE]: rows, [ADOPTED]: rows, [FORWARD_DATED]: rows });
+    await acquire({ publications: [EXECUTIVE, ADOPTED, FORWARD_DATED], context });
+    assert.equal(checkFixtures(context).publications.length, 3);
+    const built = buildArtifact(context);
+    assert.deepEqual(validateCommunityBoardBudgetRegister(built), { ok: true, errors: [] });
+    const first = buildDocuments(context);
+    const second = buildDocuments(context);
+    assert.equal(JSON.stringify(first.index), JSON.stringify(second.index));
+    assert.equal(first.documents.size, second.documents.size);
+    for (const [boardId, document] of first.documents) {
+      assert.equal(JSON.stringify(document), JSON.stringify(second.documents.get(boardId)));
+    }
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
   }
 });
 
@@ -570,12 +582,12 @@ test("a scheduled replay keeps every retained publication and picks up new relea
 
 test("the retained fixtures are the only publisher bytes the register reads", () => {
   const names = readdirSync("warehouse/fixtures/community-board-budget-register").sort();
-  assert.deepEqual(names, [
-    "manifest.json",
-    `publication-${EXECUTIVE}.jsonl.gz`,
-    `publication-${ADOPTED}.jsonl.gz`,
-    `publication-${FORWARD_DATED}.jsonl.gz`,
-  ]);
+  assert.deepEqual(names, ["manifest.json"]);
+  const manifest = JSON.parse(readFileSync("warehouse/fixtures/community-board-budget-register/manifest.json", "utf8"));
+  assert.deepEqual(
+    manifest.publications.map((entry) => entry.publication),
+    [EXECUTIVE, ADOPTED, FORWARD_DATED],
+  );
   for (const source of [
     "warehouse/lib/community_board_budget_register.mjs",
     "tools/build_community_board_budget_register.mjs",

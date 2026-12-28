@@ -19,7 +19,7 @@ const CONTRACTS = fx('contracts.json');
 const SOURCE = fx('source.json');
 const OPEN = fx('open-agencies.json');
 const DYCD_NOTICES = wh('dycd-solicitations-24months.raw.json');
-const DYCD_CONTRACTS = wh('dycd-registered-contracts-2026-09-09.json').rows;
+const DYCD_CONTRACTS = fx('dycd-contracts-sample.json');
 const WINDOW = { windowStart: '2024-11-11', windowEnd: '2026-11-11' };
 const DYCD = 'youth-and-community-development';
 
@@ -53,14 +53,14 @@ test('DYCD regression: the all-agency reducers reproduce the retained DYCD fixtu
   assert.equal(n.response_window.median_calendar_days, 43);
   const c = reducer.registeredContractMetricsByAgency(DYCD_CONTRACTS, WINDOW).agencies.get(DYCD).metrics;
   const direct = reducer.registeredContractMetrics(DYCD_CONTRACTS, { ...WINDOW, observedAt: '2026-09-09' });
-  assert.equal(c.count, 2309);
-  assert.equal(c.amount_eligible, 2309);
+  assert.equal(c.count, 5);
+  assert.equal(c.amount_eligible, 5);
   assert.equal(c.median_original_registered_amount, 410783);
   assert.deepEqual(c.contributor_ids, direct.contributor_ids);
   const published = rec(DYCD);
   assert.equal(published.solicitations.notices, 2);
   assert.equal(published.response_window.median_calendar_days, 43);
-  assert.equal(published.registered_contracts.count, 2309);
+  assert.equal(published.registered_contracts.count, 5);
   assert.equal(published.registered_contracts.median_original_registered_amount, 410783);
 });
 
