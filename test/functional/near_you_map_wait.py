@@ -4,8 +4,8 @@ The browser-a11y mobile-viewport check flaked when it opened the Areas directory
 before enhanced map init rewrote `#near-area-list`, leaving the first area link
 hidden forever. This focused proof:
 
-1. Delays the simplified NTA layer so map settle is observably slow, then shows
-   `wait_for_near_you_geography_map` still reaches ready and the directory opens.
+1. Holds the simplified NTA layer in the page fetch, releases it on the settle
+   clock, and shows that wait still reaches ready and the directory opens.
 2. Aborts that layer forever and shows the same wait still fails (positive
    control) instead of treating a never-ready map as success.
 """
@@ -14,14 +14,14 @@ from __future__ import annotations
 
 import functools
 import http.server
+import json
 import os
 from pathlib import Path
 import sys
 import threading
 import time
-from urllib.parse import urlsplit
 
-from cityscroll_browser import Route, TimeoutError as PlaywrightTimeoutError, sync_playwright
+from cityscroll_browser import TimeoutError as PlaywrightTimeoutError, sync_playwright
 
 ROOT = Path(__file__).parents[2]
 sys.path.insert(0, str(ROOT))
@@ -32,7 +32,6 @@ from fixture_clock import pin_fixture_clock  # noqa: E402
 
 BASE = os.environ.get("CROL_BASE", "")
 NEAR_YOU_ROUTE = "near-you/"
-LAYER_GLOB = "**/data/geography/layers/nta2020/**"
 SLOW_LAYER_DELAY_MS = 2_500
 NEVER_READY_TIMEOUT_MS = 2_500
 
@@ -51,78 +50,61 @@ def open_near_you_directory_list(page) -> None:
     )
 
 
-def layer_body(route: Route) -> bytes:
-    """Read the simplified layer the page asked for.
-
-    route.fetch() goes out through the API client. Browser checks point that
-    client at a dead proxy, and the browser's loopback bypass does not apply,
-    so the fetch never returns and the map stays on loading. The page request
-    itself is already held by this route.
-    """
-    path = urlsplit(route.request.url).path
-    prefix = "/data/geography/layers/"
-    if not path.startswith(prefix) or ".." in path:
-        raise AssertionError(f"unexpected geography layer URL: {route.request.url}")
-    file_path = (ROOT / "site" / path.lstrip("/")).resolve()
-    site_root = (ROOT / "site").resolve()
-    if site_root not in file_path.parents:
-        raise AssertionError(f"geography layer path escapes the site tree: {path}")
-    return file_path.read_bytes()
-
-
-class HeldLayer:
-    """Keep a geography layer response off the page until the test releases it.
-
-    Waiting inside the route handler shares Playwright's dispatcher with the
-    settle poll. That poll cancels the handler wait, and the cancelled route
-    never delivers the layer, so the map stays on loading. Reading the body
-    here and fulfilling later leaves the browser request pending without
-    nesting waits.
-    """
-
-    def __init__(self, *, hang: bool = False) -> None:
-        self.hang = hang
-        self.released = False
-        self.pending: list[tuple[Route, bytes | None]] = []
-
-    def fulfill_layer(self, route: Route, body: bytes) -> None:
-        route.fulfill(status=200, content_type="application/json", body=body)
-
-    def handler(self, route: Route) -> None:
-        if self.hang:
-            self.pending.append((route, None))
-            return
-        body = layer_body(route)
-        if self.released:
-            self.fulfill_layer(route, body)
-            return
-        self.pending.append((route, body))
-
-    def release(self) -> None:
-        if self.hang or self.released:
-            return
-        self.released = True
-        pending = self.pending
-        self.pending = []
-        for route, body in pending:
-            if body is None:
-                continue
-            self.fulfill_layer(route, body)
-
-    def abort(self) -> None:
-        pending = self.pending
-        self.pending = []
-        for route, _response in pending:
-            try:
-                route.abort("timedout")
-            except Exception:
-                pass
+# Hold the simplified NTA layer inside the page. A Playwright route handler
+# shares the dispatcher with the settle poll: a wait inside the handler is
+# cancelled, and fulfilling after the handler returns never reaches the page
+# on the runner's browser client. The page's own fetch still uses the local
+# site server, which is the process that has the layer file.
+LAYER_HOLD_SCRIPT = """
+(() => {
+  const original = window.fetch.bind(window);
+  window.__nearLayerReleaseAt = 0;
+  window.__nearLayerHang = %s;
+  window.fetch = function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    if (!url.includes("/data/geography/layers/nta2020/")) {
+      return original(input, init);
+    }
+    if (window.__nearLayerHang) return new Promise(() => {});
+    const wait = new Promise((resolve) => {
+      const tick = () => {
+        if (window.__nearLayerReleaseAt && Date.now() >= window.__nearLayerReleaseAt) {
+          resolve();
+          return;
+        }
+        setTimeout(tick, 50);
+      };
+      tick();
+    });
+    return wait.then(() => original(input, init));
+  };
+})();
+"""
 
 
-def install_layer_route(page, *, hang: bool = False) -> HeldLayer:
-    held = HeldLayer(hang=hang)
-    page.route(LAYER_GLOB, held.handler)
-    return held
+def install_layer_hold(page, *, hang: bool = False) -> None:
+    page.add_init_script(LAYER_HOLD_SCRIPT % ("true" if hang else "false"))
+
+
+def release_layer_after(page, delay_ms: int) -> None:
+    page.evaluate(
+        """(delay) => { window.__nearLayerReleaseAt = Date.now() + delay; }""",
+        delay_ms,
+    )
+
+
+def geography_map_snapshot(page) -> dict:
+    return page.evaluate(
+        """() => {
+          const root = document.querySelector('[data-near-you-root]');
+          return {
+            enhanced: root?.dataset.enhanced || null,
+            state: root?.dataset.nearGeographyMapState || null,
+            layerCount: Number(root?.dataset.nearGeographyLayerCount || 0),
+            hasMap: Boolean(document.querySelector('#near-map-enhanced')),
+          };
+        }"""
+    )
 
 
 def wait_for_near_you_enhanced(page, *, label: str) -> None:
@@ -137,36 +119,23 @@ def wait_for_near_you_enhanced(page, *, label: str) -> None:
 
 
 def assert_slow_map_wait_then_directory(page, base: str) -> None:
-    held = install_layer_route(page)
-    try:
-        _assert_slow_map_wait_then_directory(page, base, held)
-    finally:
-        held.abort()
-
-
-def _assert_slow_map_wait_then_directory(page, base: str, held: HeldLayer) -> None:
+    install_layer_hold(page)
     page.goto(f"{base}{NEAR_YOU_ROUTE}", wait_until="domcontentloaded", timeout=30_000)
     wait_for_near_you_enhanced(page, label="Near you mobile surface")
-    # Scripting has enhanced the shell, but the delayed layer keeps settle on
+    # Scripting has enhanced the shell, but the held layer keeps settle on
     # loading. The wait must stay pending until data-near-geography-map-state
     # becomes ready with a layer count.
-    early = page.evaluate(
-        """() => ({
-          enhanced: document.querySelector('[data-near-you-root]')?.dataset.enhanced || null,
-          state: document.querySelector('[data-near-you-root]')?.dataset.nearGeographyMapState || null,
-        })"""
-    )
+    early = geography_map_snapshot(page)
     assert early["enhanced"] == "true", early
     assert early["state"] in {None, "", "loading"}, early
 
     started = time.monotonic()
-    # Release the layer only after the slow-delay clock starts. Fulfilling from
-    # this poll keeps the response off the dispatcher inside the route handler.
+    # Start the delay only after the settle clock. The page fetch then waits
+    # out that delay and reads the layer from the site server.
+    release_layer_after(page, SLOW_LAYER_DELAY_MS)
     settled_ok = False
     deadline = started + 45
     while time.monotonic() < deadline:
-        if (time.monotonic() - started) * 1000 >= SLOW_LAYER_DELAY_MS:
-            held.release()
         settled_ok = page.evaluate(
             """() => {
               const root = document.querySelector('[data-near-you-root]');
@@ -179,7 +148,10 @@ def _assert_slow_map_wait_then_directory(page, base: str, held: HeldLayer) -> No
             break
         page.wait_for_timeout(100)
     elapsed_ms = (time.monotonic() - started) * 1000
-    assert settled_ok, "slow map wait expired before the layer was ready"
+    assert settled_ok, (
+        "slow map wait expired before the layer was ready: "
+        + json.dumps(geography_map_snapshot(page))
+    )
     assert elapsed_ms >= SLOW_LAYER_DELAY_MS * 0.6, (
         f"settle wait returned too quickly ({elapsed_ms:.0f}ms) to have observed the slow layer"
     )
@@ -202,27 +174,24 @@ def _assert_slow_map_wait_then_directory(page, base: str, held: HeldLayer) -> No
 
 
 def assert_never_ready_map_wait_fails(page, base: str) -> None:
-    held = install_layer_route(page, hang=True)
+    install_layer_hold(page, hang=True)
+    page.goto(f"{base}{NEAR_YOU_ROUTE}", wait_until="domcontentloaded", timeout=30_000)
+    wait_for_near_you_enhanced(page, label="Near you mobile surface before never-ready wait")
     try:
-        page.goto(f"{base}{NEAR_YOU_ROUTE}", wait_until="domcontentloaded", timeout=30_000)
-        wait_for_near_you_enhanced(page, label="Near you mobile surface before never-ready wait")
-        try:
-            wait_for_near_you_geography_map(
-                page,
-                timeout=NEVER_READY_TIMEOUT_MS,
-                attempts=1,
-                label="Near you geography map never ready",
-            )
-        except PlaywrightTimeoutError:
-            state = page.evaluate(
-                """() => document.querySelector('[data-near-you-root]')?.dataset.nearGeographyMapState || null"""
-            )
-            # A hung layer must remain unsettled; ready would weaken the control.
-            assert state != "ready", state
-            return
-        raise AssertionError("never-ready map wait returned success; expected a timeout failure")
-    finally:
-        held.abort()
+        wait_for_near_you_geography_map(
+            page,
+            timeout=NEVER_READY_TIMEOUT_MS,
+            attempts=1,
+            label="Near you geography map never ready",
+        )
+    except PlaywrightTimeoutError:
+        state = page.evaluate(
+            """() => document.querySelector('[data-near-you-root]')?.dataset.nearGeographyMapState || null"""
+        )
+        # A hung layer must remain unsettled; ready would weaken the control.
+        assert state != "ready", state
+        return
+    raise AssertionError("never-ready map wait returned success; expected a timeout failure")
 
 
 def run(base: str) -> None:
