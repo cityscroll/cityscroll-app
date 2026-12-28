@@ -19,7 +19,7 @@ import { buildParcelSearchDocuments } from "../site/parcel_search_producer.mjs";
 import { buildPeopleSearchDocuments } from "../site/people_search_producer.mjs";
 import { buildCommunityBoardPersonSearchDocuments } from "../site/community_board_people_search_producer.mjs";
 import { buildCommunityBoardCommitteeSearchDocuments } from "../site/board_search_producer.mjs";
-import { buildVendorSearchDocuments } from "../site/vendor_search_producer.mjs";
+import { buildVendorSearchDocuments, DEFAULT_VENDOR_ALIAS_REGISTRY } from "../site/vendor_search_producer.mjs";
 import { buildProcurementSearchDocuments } from "../site/procurement_search_producer.mjs";
 import { buildConsultationSearchDocuments } from "../site/consultation_search_producer.mjs";
 import { readSharedProcurementReadModel } from "./lib/procurement_read_model_io.mjs";
@@ -140,7 +140,7 @@ function family(source, asOf, corpora) {
 const people = json("site/data/person_hub_lookup.json");
 const agencies = json("site/data/agency_constellation_lookup.json");
 const vendors = json("site/data/entity_intelligence_lookup.json");
-const vendorAliases = json("entity_resolution/review/alias_registry.json");
+const vendorAliases = DEFAULT_VENDOR_ALIAS_REGISTRY;
 const communityBoards = json("site/data/community_board_constellation_lookup.json");
 const agencyIdentityReport = json("site/data/agency_route_identity_report.json");
 const agencyPublisherCrosswalk = json("worker/src/data/agency_crosswalk.json");
@@ -308,7 +308,7 @@ const output = {
       people: "site/data/person_hub_lookup.json",
       agencies: "site/data/agency_constellation_lookup.json",
       vendors: "site/data/entity_intelligence_lookup.json",
-      vendor_aliases: "entity_resolution/review/alias_registry.json",
+      vendor_aliases: "site/vendor_search_producer.mjs",
       community_boards: "site/data/community_board_constellation_lookup.json",
       community_board_decisions: "site/data/community_board_resolution_pilot.json",
       land: "site/data/zap_projects_warehouse_lookup.json",

@@ -4,7 +4,7 @@
 // observations. It never emits an unlabeled edge, matcher score, desk state, or
 // arbitrary relationship inferred from proximity in a source record.
 
-import { assertionSnapshot } from "../review/assertion_evidence.mjs";
+import { assertionSnapshot } from "./dossier.mjs";
 import { buildPersonLeaderEntity } from "../leaders/index.mjs";
 import { routeCrossSpineEdges } from "../cross_domain/edge_policy.mjs";
 

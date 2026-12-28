@@ -6,8 +6,8 @@
   "representation": "family-sharded-compressed",
   "shard_schema": "cityscroll.keyword_search_index_shard.v1",
   "logical_index": {
-    "sha256": "ee23917ee19603450c3f194dd09b35c7006f85853c0c90ababe92a9eb4a8c917",
-    "bytes": 86750249,
+    "sha256": "93c310d88fbd1563409065535cf808869668735addf0e04d0fe1e7d75111619d",
+    "bytes": 86750236,
     "family_count": 12,
     "document_count": 24050
   },
@@ -16,7 +16,7 @@
       "people": "site/data/person_hub_lookup.json",
       "agencies": "site/data/agency_constellation_lookup.json",
       "vendors": "site/data/entity_intelligence_lookup.json",
-      "vendor_aliases": "entity_resolution/review/alias_registry.json",
+      "vendor_aliases": "site/vendor_search_producer.mjs",
       "community_boards": "site/data/community_board_constellation_lookup.json",
       "community_board_decisions": "site/data/community_board_resolution_pilot.json",
       "land": "site/data/zap_projects_warehouse_lookup.json",

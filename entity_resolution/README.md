@@ -15,14 +15,9 @@ surface. **Not an HTTP microservice.**
 | `referents/` | Exact named, role, and unique opaque referent resolution; ambiguous text stays unlinked |
 | `exam_certifications/` | Publisher-backed `certified_to_agency` exam/list edges with aggregate counts |
 | `candidate_generation/` | Token/stem blocking candidate pairs (`token_v0`) |
-| `features/` | Deterministic family-aware pair features (`pair_features_v2`) |
-| `matchers/` | Backwards-compatible import path for the baseline scorer |
-| `scorers/` | Baseline `conventional_v2` scorer |
-| `evaluation/` | Authority, shadow-monitoring, and source-coverage honesty helpers |
-| `eval/` | Pure `token_v0` candidate-blocking helper used by `candidate_generation/` |
-| `review/` | Human review queue shaping, assertion evidence, curation verdicts, and reviewed alias registry |
-| `publication/` | Allowlist serializers that enforce the public sensitivity boundary |
-| `provenance_graph.mjs` | Pure versioned assertion/evidence/decision/actor read model over append-only ER records |
+| `evaluation/` | Source-coverage honesty helpers |
+| `publication/` | Allowlist serializers and publisher-assertion helpers that enforce the public sensitivity boundary |
+| `provenance_graph.mjs` | Pure versioned assertion/evidence/decision/actor read model and curation verdict state projection |
 | `index.mjs` | Package root public exports |
 
 Worker call sites that historically imported `worker/src/lib/normalize.mjs` keep
@@ -33,7 +28,7 @@ doing so — that file is a thin re-export of `normalizers/`.
 ```js
 import { vendorStem, normalizeEntity } from "../entity_resolution/normalizers/index.mjs";
 // or package root:
-import { vendorStem, generateCandidates, scorePair } from "../entity_resolution/index.mjs";
+import { vendorStem, generateCandidates } from "../entity_resolution/index.mjs";
 ```
 
 From `worker/` tests (path relative to the test file):

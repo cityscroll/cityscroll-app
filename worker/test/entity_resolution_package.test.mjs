@@ -23,15 +23,7 @@ import {
 import {
   vendorStem as packageRootVendorStem,
   generateCandidates,
-  extractFeatures,
-  scorePair,
-  buildInvestigationWorkspace,
-  toReviewItem,
   CANDIDATE_GENERATION_VERSION,
-  FEATURES_VERSION,
-  MATCHERS_VERSION,
-  REVIEW_VERSION,
-  INVESTIGATION_WORKSPACE_VERSION,
   serializePublicEntity,
   serializePublicEntityLink,
   PUBLICATION_VERSION,
@@ -49,10 +41,6 @@ const REQUIRED_DIRS = [
   "authority_keys",
   "officials",
   "candidate_generation",
-  "features",
-  "matchers",
-  "evaluation",
-  "review",
   "publication",
 ];
 
@@ -94,12 +82,8 @@ test("package root re-exports match normalizers and worker shim", () => {
   assert.ok(sameAgency("POLICE DEPARTMENT", "Police Department"));
 });
 
-test("candidate generation and conventional matcher stay non-linking", () => {
+test("candidate generation and public serializers stay non-linking", () => {
   assert.equal(CANDIDATE_GENERATION_VERSION, "token_v0_v0");
-  assert.equal(FEATURES_VERSION, "pair_features_v2");
-  assert.equal(MATCHERS_VERSION, "conventional_v2");
-  assert.equal(REVIEW_VERSION, "possibly_same_v1");
-  assert.equal(INVESTIGATION_WORKSPACE_VERSION, "private_evidence_workspace_v1");
   assert.equal(PUBLICATION_VERSION, "public_er_v1");
 
   const candidates = generateCandidates([
@@ -109,19 +93,6 @@ test("candidate generation and conventional matcher stay non-linking", () => {
   ]);
   assert.equal(candidates.length, 1);
   assert.deepEqual(candidates[0].shared_keys, ["stem:ACME CONSTRUCTION", "tok:ACME", "tok:CONSTRUCTION"]);
-  const features = extractFeatures(
-    { display_name: "Acme Construction LLC" },
-    { display_name: "ACME CONSTRUCTION, INC." },
-  );
-  assert.equal(features.stem_equal, true);
-  assert.equal(features.token_jaccard, 1);
-
-  const scored = scorePair({ name: "A" }, { name: "B" });
-  assert.equal(scored.decision, "unresolved");
-  assert.equal(typeof scored.confidence, "number");
-
-  assert.equal(toReviewItem({ id: 1 }, scored), null);
-  assert.equal(typeof buildInvestigationWorkspace, "function");
 
   assert.deepEqual(
     serializePublicEntity({ id: "vendor:acme", entity_type: "vendor", display_name: "Acme" }),

@@ -1,6 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
+  CURATION_EFFECT_VERSION,
+  CURATION_PROVISIONAL_STATE,
+  CURATION_REVIEW_POLICY_VERSION,
+  CURATION_VERDICT,
+  CURATION_VERDICT_SCHEMA_VERSION,
   PROVENANCE_GRAPH_SCHEMA_VERSION,
   PROVENANCE_PUBLIC_SCHEMA_VERSION,
   buildProvenanceGraph,
@@ -9,10 +14,6 @@ import {
   versionedAssertionId,
   walkProvenance,
 } from "../entity_resolution/provenance_graph.mjs";
-import {
-  CURATION_REVIEW_POLICY_VERSION,
-  buildCurationVerdictReceipt,
-} from "../entity_resolution/review/curation_verdicts.mjs";
 
 const HNTB = {
   id: "act-same-001",
@@ -90,10 +91,42 @@ function sourceEvidence(record) {
   };
 }
 
+function makeVerdictReceipt(input) {
+  const decision = String(input.decision || "").toUpperCase();
+  const policyStatus = input.review_policy?.status || "unsatisfied";
+  const goldLabel = decision === CURATION_VERDICT.ACCEPT
+    ? "same"
+    : decision === CURATION_VERDICT.REJECT
+      ? "different"
+      : null;
+  const satisfied = Boolean(goldLabel) && policyStatus === "satisfied" && Boolean(input.target?.gold_candidate);
+  const provisionalState = satisfied
+    ? CURATION_PROVISIONAL_STATE.GOLD_CANDIDATE
+    : decision === CURATION_VERDICT.REVIEW
+      ? CURATION_PROVISIONAL_STATE.REVIEW
+      : decision === CURATION_VERDICT.REJECT
+        ? CURATION_PROVISIONAL_STATE.REJECT_WITHHELD
+        : CURATION_PROVISIONAL_STATE.ACCEPT_WITHHELD;
+  return {
+    schema_version: CURATION_VERDICT_SCHEMA_VERSION,
+    reverses_receipt_id: null,
+    ...input,
+    decision,
+    reversible_effect: {
+      version: CURATION_EFFECT_VERSION,
+      status: satisfied ? "candidate" : goldLabel ? "withheld" : "applied",
+      operation: satisfied ? "export_gold_candidate" : "retain_provisional",
+      provisional_state: provisionalState,
+      reversible: true,
+      reverses_receipt_id: input.reverses_receipt_id || null,
+    },
+  };
+}
+
 function graphInput({ includeReversal = true, omitEvidenceId = null } = {}) {
-  const accepted = buildCurationVerdictReceipt(receiptInput());
+  const accepted = makeVerdictReceipt(receiptInput());
   accepted.note = "private adjudication note";
-  const reversed = buildCurationVerdictReceipt(receiptInput({
+  const reversed = makeVerdictReceipt(receiptInput({
     id: "verdict-reverse-001",
     decision: "REJECT",
     target: { kind: "entity_pair", id: HNTB.pair_id },

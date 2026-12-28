@@ -20,7 +20,7 @@ import {
 } from "../entity_resolution/publication/relationship_graph.mjs";
 import { EVENT_KIND_REGISTRY } from "../worker/src/lib/civic_time.mjs";
 import { ACTION_TYPES as LOG_ACTIONS, OBJECT_TYPES as LOG_OBJECTS } from "../worker/src/lib/action_log.mjs";
-import { ASSERTION_FACT_DEFINITIONS } from "../entity_resolution/review/assertion_evidence.mjs";
+import { ASSERTION_FACT_DEFINITIONS } from "../entity_resolution/publication/dossier.mjs";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);

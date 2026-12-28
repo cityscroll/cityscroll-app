@@ -11,6 +11,7 @@ import {
 } from "../site/people_search_producer.mjs";
 import {
   buildVendorSearchDocuments,
+  DEFAULT_VENDOR_ALIAS_REGISTRY,
   rankVendorSearchDocuments,
 } from "../site/vendor_search_producer.mjs";
 import {
@@ -38,9 +39,7 @@ const AGENCY_IDENTITIES = JSON.parse(readFileSync(
 const VENDORS = JSON.parse(readFileSync(
   new URL("../site/data/entity_intelligence_lookup.json", import.meta.url),
 ));
-const VENDOR_ALIASES = JSON.parse(readFileSync(
-  new URL("../entity_resolution/review/alias_registry.json", import.meta.url),
-));
+const VENDOR_ALIASES = DEFAULT_VENDOR_ALIAS_REGISTRY;
 
 const GOLD = JSON.parse(readFileSync(
   new URL("./fixtures/universal_search_object_gold.json", import.meta.url),

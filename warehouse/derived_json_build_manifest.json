@@ -388,7 +388,6 @@
         "site/data/community_board_people.json",
         "site/data/non_council_outcome_sources/community_board_committees.json",
         "site/data/shared_procurement_read_model.json",
-        "entity_resolution/review/alias_registry.json",
         "site/agency_search_producer.mjs",
         "site/board_search_producer.mjs",
         "site/committee_search_producer.mjs",

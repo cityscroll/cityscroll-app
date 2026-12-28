@@ -6,9 +6,8 @@ import {
   authorityKeyId,
   authorityKeysForSide,
   parseAuthorityKey,
+  sharedAuthorityKeys,
 } from "../entity_resolution/authority_keys/index.mjs";
-import { extractFeatures } from "../entity_resolution/features/index.mjs";
-import { scorePair } from "../entity_resolution/matchers/index.mjs";
 
 const fixture = {
   version: "authority_key_pin_epin_v1",
@@ -91,7 +90,7 @@ test("PIN and EPIN aliases share a key only under the same issuer and scope", ()
   assert.notEqual(authorityKeyId(pin[0]), authorityKeyId(otherScope[0]));
 });
 
-test("matcher gives scoped PIN/EPIN agreement high weight without cross-scheme joins", () => {
+test("sharedAuthorityKeys matches scoped PIN/EPIN aliases without cross-scheme joins", () => {
   const left = {
     display_name: "Bridge design services",
     attrs: { pin: "84124P0003001" },
@@ -119,13 +118,8 @@ test("matcher gives scoped PIN/EPIN agreement high weight without cross-scheme j
     },
   };
 
-  const matchFeatures = extractFeatures(left, matching, { entityType: "procurement" });
-  assert.equal(matchFeatures.authority_key_equal, true);
-  assert.equal(scorePair(left, matching, matchFeatures).decision, "same");
-
+  assert.equal(sharedAuthorityKeys(left, matching).length, 1);
   for (const right of [wrongScheme, wrongScope]) {
-    const features = extractFeatures(left, right, { entityType: "procurement" });
-    assert.equal(features.authority_key_equal, false);
-    assert.notEqual(scorePair(left, right, features).decision, "same");
+    assert.equal(sharedAuthorityKeys(left, right).length, 0);
   }
 });
