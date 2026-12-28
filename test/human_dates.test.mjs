@@ -191,7 +191,7 @@ test("exam record page", () => {
     phaseView: { phases: [{ id: "application", matched: true, primary: { when: "2026-12-02", when_to: "2027-01-12" } }] },
   });
   const text = assertWordedDates(html);
-  assert.match(text, /Application window: Dec 2, 2026 – Jan 12, 2027/);
+  assert.match(text, /Filing Dec 2, 2026 – Jan 12, 2027 · 18 days left/);
   assert.match(text, /Published Jun 2, 2027\./);
 });
 

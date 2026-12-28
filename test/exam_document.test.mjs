@@ -66,10 +66,13 @@ test("exam documents have typed identity, attached context, and static-first aff
   assert.match(html, new RegExp(`data-subject-ref="exam:${exam.exam_number}"`));
   assert.match(html, /Published by DCAS/);
   assert.match(html, /class="ui-constellation-link exam-publisher-link"/);
-  assert.match(html, /class="ui-official-source-link [^"]*exam-action/);
+  assert.match(html, /class="ui-official-source-link [^"]*exam-primary-action/);
   assert.match(html, new RegExp(`data-exam-watch="${exam.exam_number}"`));
+  assert.match(html, /Email me changes/);
+  assert.doesNotMatch(html, /Watch this exam/);
   assert.match(html, /data-export-class="exam_prediction"/);
-  assert.match(html, /Eligible-list timing benchmark/);
+  assert.match(html, /How long until people are hired from this list\?/);
+  assert.match(html, /data-exam-answer="1"/);
   assert.match(html, /data-staffing-list-benchmark="1"/);
   assert.match(html, /data-benchmark-subject="eligible-list-establishment"/);
   assert.match(html, /data-benchmark-cohort=/);
@@ -111,7 +114,7 @@ test("exam documents expose title-code family navigation as a labeled browse aid
   });
   assert.match(html, /data-title-code-family-surface="navigational"/);
   assert.match(html, /data-consequence-tier="navigational_exploratory"/);
-  assert.match(html, /Explore this title-code family/);
+  assert.match(html, /What other exams fill this job\?/);
   assert.match(html, /Publisher-issued title code.*70210.*civil-service job title these exams fill/);
   assert.doesNotMatch(html, /navigational aid|authoritative determination/i);
   assert.match(html, /class="ui-constellation-link exam-title-family-link"[^>]*href="\/exams\//);
@@ -168,6 +171,65 @@ test("node-page render gate rejects reader-facing cruft", () => {
   );
 });
 
+const OLD_RESEARCH_HEADINGS = [
+  "Explore exam cohorts",
+  "Explore this title-code family",
+  "Eligible-list timing benchmark",
+];
+
+function styledButtonsBeforeFirstSection(html) {
+  const head = html.slice(0, html.indexOf("<section"));
+  return [...head.matchAll(/<(button|a)\b([^>]*)>/gi)].filter((match) => {
+    const classes = (match[2].match(/class="([^"]*)"/) || [])[1] || "";
+    return match[1].toLowerCase() === "button" || /\b(node-action|exam-action|exam-primary-action)\b/.test(classes);
+  });
+}
+
+function assertExamReaderOrder(html, label) {
+  const head = html.slice(0, html.indexOf("<section"));
+  const buttons = styledButtonsBeforeFirstSection(html);
+  assert.ok(buttons.length <= 2, `${label} has ${buttons.length} button-styled controls before the first section`);
+  assert.doesNotMatch(html, /Watch this exam/, label);
+  for (const heading of OLD_RESEARCH_HEADINGS) {
+    assert.equal(html.includes(`>${heading}<`), false, `${label} still uses ${heading}`);
+  }
+  const buttonAt = head.search(/exam-primary-action|node-action|<button\b/);
+  for (const field of ["Starting salary", "Application fee"]) {
+    const amount = html.match(new RegExp(`<dt>${field}</dt><dd>([^<]+)`));
+    if (!amount) continue;
+    const at = head.indexOf(amount[1]);
+    assert.ok(at >= 0 && (buttonAt < 0 || at < buttonAt), `${label} shows ${field} before the first button`);
+  }
+  if (/data-exam-status="(?:open|upcoming)"/.test(head)) {
+    assert.match(head, /days left|closes today|opens today|opens in/, `${label} names the days left in the filing window`);
+  }
+  for (const answer of html.matchAll(/<p class="exam-answer"[^>]*>([^<]+)/g)) {
+    assert.match(answer[1], /\d[\d,]*/, `${label} answer has a count`);
+    assert.match(answer[1], /\b(?:19|20)\d{2}\b/, `${label} answer has a date`);
+  }
+}
+
+test("an open exam leads with the filing window, salary and fee, then two buttons", () => {
+  const today = "2026-12-23";
+  const exam = artifact.exams.find((row) => row.exam_number === "7020");
+  assert.ok(exam);
+  const html = renderExamDocument(exam, {
+    today,
+    status: Staffing.statusFor(exam, today),
+    feeSalary: Staffing.examFeeSalaryView(exam),
+    outcome: Staffing.examOutcomeView(exam),
+    phaseView: buildExamPhaseView(buildExamProcessSpine(exam)),
+  });
+  assertExamReaderOrder(html, "exam 7020");
+  assert.equal(styledButtonsBeforeFirstSection(html).length, 2);
+  assert.match(html, />Apply<span/);
+  assert.match(html, />Email me changes</);
+  assert.match(html, /exam-notice-link[^>]*>Read the notice/);
+  assert.match(html, /Which other exams share this timing, format, pay, or fee\?/);
+  assert.match(html, /Filing closed Dec 22, 2026/);
+  assert.match(html, /About 8 months, across 308 exams since 2018\./);
+});
+
 test("committed exam document pages are reproducible and contain useful no-JavaScript HTML", () => {
   const outputs = examDocumentOutputs();
   assert.ok(outputs.length >= artifact.exams.length, "current and retained exam documents are checked");
@@ -179,6 +241,7 @@ test("committed exam document pages are reproducible and contain useful no-JavaS
     assert.match(html, /<h1>/);
     assert.match(html, /data-exam-document="1"/);
     assert.match(html, /rel="canonical"/);
+    assertExamReaderOrder(html, path);
   }
 });
 
@@ -295,7 +358,9 @@ test("retained cohort-only timing copy is rewritten to the benchmark claim", () 
     "</section></body>",
   ].join("");
   const after = refreshRetainedExamNavigation(before);
-  assert.match(after, /Eligible-list timing benchmark/);
+  assert.match(after, /How long until people are hired from this list\?/);
+  assert.match(after, /data-exam-answer="1"/);
+  assert.match(after, /About 8 months, across 303 exams since 2018\./);
   assert.match(after, /Open-competitive benchmark/);
   assert.match(after, /data-benchmark-n="303"/);
   assert.match(after, /data-benchmark-since-year="2018"/);
