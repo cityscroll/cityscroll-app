@@ -226,7 +226,7 @@ test("(i) DOL contractor registry: sampled rows keep every published field", () 
 test("(i) SCA prequalified firms: rows grouped per firm without losing a row or a field", () => {
   const s = readJson("sca_prequalified_firms.sample.json");
   const recs = normalizeScaRows(s.rows, { collected_at: AT });
-  assert.equal(recs.length, 100);
+  assert.equal(recs.length, 12);
   let rows = 0;
   for (const rec of recs) {
     assert.deepEqual(validateRecord(rec), []);

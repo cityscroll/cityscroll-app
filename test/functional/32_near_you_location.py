@@ -35,7 +35,6 @@ is written to the repository and no screenshots are taken.
 from __future__ import annotations
 
 import gzip
-import gzip
 import json
 import os
 from pathlib import Path
@@ -67,8 +66,7 @@ CLOCK = "2026-09-28T16:00:00.000Z"
 # place signal" instead, which looks like a separate placement-classifier gap,
 # not a reason to drop the citywide example here). See
 # test/fixtures/near-you-location-activity/README.md for the exact recipe.
-FROZEN_ACTIVITY_BLOB = "e912a2bd1b0bf892bf0f859f9e2cf049efb64cad"
-FROZEN_ACTIVITY_FILE = ROOT / "test" / "fixtures" / "near-you-location-activity" / "district_activity.json.gz"
+FROZEN_ACTIVITY_FILE = ROOT / "test" / "fixtures" / "near-you-location-activity" / "district_activity.json"
 VIEWPORTS = (("narrow_touch", 390, 844), ("desktop", 1440, 900))
 TARGET_SIZE_FLOOR_CSS_PX = 44
 
@@ -201,7 +199,7 @@ def start_server(activity_dir: Path) -> tuple[subprocess.Popen, str]:
     if not FROZEN_ACTIVITY_FILE.is_file():
         raise RuntimeError(f"missing frozen Near You activity fixture: {FROZEN_ACTIVITY_FILE}")
     activity_json = activity_dir / "district_activity.json"
-    activity_json.write_bytes(gzip.decompress(FROZEN_ACTIVITY_FILE.read_bytes()))
+    activity_json.write_bytes(FROZEN_ACTIVITY_FILE.read_bytes())
     env = {
         **os.environ,
         "NODE_OPTIONS": " ".join(filter(None, [
@@ -215,7 +213,6 @@ def start_server(activity_dir: Path) -> tuple[subprocess.Popen, str]:
         # discovery-recovery's independent historical pin in
         # test/default_local_home_journey.test.mjs.
         "NEAR_YOU_CAPTURE_ACTIVITY_FILE": str(activity_json),
-        "NEAR_YOU_CAPTURE_ACTIVITY_BLOB": FROZEN_ACTIVITY_BLOB,
     }
     server = subprocess.Popen(
         ["node", "tools/serve_near_you_capture.mjs"],

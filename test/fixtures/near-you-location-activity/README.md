@@ -12,10 +12,8 @@ The functional browser shard uses a shallow checkout that does not carry histori
 git blobs. Serving this committed file keeps citywide / virtual / unlocated bags
 stable across daily first-class refresh without `git cat-file`.
 
-- Base source: `site/data/district_activity.json` as of revision
-  `d886b385d647f4534df985f5922749a9414fab26` (2026-09-26)
-- Git blob id: `e912a2bd1b0bf892bf0f859f9e2cf049efb64cad`
-- Same bytes as `git cat-file blob e912a2bd1b0bf892bf0f859f9e2cf049efb64cad`
+- Base source: compact slice of `site/data/district_activity.json` (2026-09-26 vintage)
+- Stored uncompressed as `district_activity.json`
 
 ## Keeping the one live meeting reference current
 

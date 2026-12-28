@@ -9,8 +9,8 @@
       },
       "site/data/meetings_domain_observations.json": {
         "path": "test/fixtures/held-input-release/meetings_domain_observations.acquired.json",
-        "sha256": "36d83b68fc974fcac1122f9838c045d620a3fa5378b71e3f5428ce9e84b8c6e0",
-        "bytes": 186894
+        "sha256": "a2e56e8e4f42dc9c42d25d0ab4ed33b648af7b89b8bc6f263077ef77fdf519ea",
+        "bytes": 11161
       },
       "site/data/rules_domain_observations.json": {
         "path": "test/fixtures/held-input-release/rules_domain_observations.acquired.json",

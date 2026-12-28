@@ -13,7 +13,6 @@ const MAX_NEW_WAREHOUSE_FIXTURE_BYTES = 50 * 1024;
 // and no unlisted compressed or >50 KiB warehouse fixture may be added.
 const PINNED_COMPRESSED_FIXTURE_ALLOWLIST = Object.freeze([
   "test/fixtures/community_board_graph_census/community_board_meeting_index.combined.json.gz",
-  "test/fixtures/near-you-location-activity/district_activity.json.gz",
   "warehouse/fixtures/agency-procurement-history/dycd-registered-contracts-2026-09-09.json.gz",
   "warehouse/fixtures/community-board-budget-register/publication-20260512.jsonl.gz",
   "warehouse/fixtures/community-board-budget-register/publication-20260630.jsonl.gz",
