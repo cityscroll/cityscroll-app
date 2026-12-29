@@ -35,7 +35,7 @@
   "fixture": {
     "id": "cs-07-acme-entity-research-v1",
     "path": "test/fixtures/cloudflare_os_entity_research.json",
-    "sha256": "2036899500d6641c6627253981def3df57dffc65b91c30652518bb939732aea1"
+    "sha256": "9ae58ee1628b9785ba10dd02123b7e85432a611e21bbe17cda0ab47a75683dce"
   },
   "kill_switch": {
     "active_after": false,
@@ -164,7 +164,7 @@
       ]
     },
     "result_semantic_sha256": {
-      "get_entity_dossier": "1509ef85049d6c0207f14cea32bed835afb61fe62f762d8163fad3511df2ae65",
+      "get_entity_dossier": "1a3c257fdf4e19dbdebf044ff6316146c9fa8f8e4ea519158e73642bfa1f0f82",
       "get_entity_relationships": "9e7afdde1e9eb0da3ac87cb39c4bb80b6d9ee0932c5c37284a171b9617966bb4",
       "retrieve_cited_passages": "d6b19f86cd5b47d81cb23afd7bc67030d654bcc39474a5dadb04351b6a2f49a3",
       "search_notices": "12b26d9f64f34fb3aae1185a1a7adc2ea9e3a633f42d9799a9280ce6bd83fb9a"
@@ -188,6 +188,6 @@
         "returned_nodes": 5
       }
     },
-    "workbook_semantic_sha256": "dba1c822538949ab0d2de7cadcda72d7fb586ba30cfd99ba612242bbd0c9a3bc"
+    "workbook_semantic_sha256": "855870595aec28026457bbb8eeb3291d0dee444c92e0e43b90ff97983bfe1ec6"
   }
 }
