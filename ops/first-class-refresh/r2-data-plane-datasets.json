@@ -1179,7 +1179,6 @@
         "site/data/exam_sources/title_code_alias_registry.json"
       ],
       "owner_files": [
-        "tools/build_published_wall_candidates.mjs",
         "tools/build_title_code_alias_registry.mjs",
         "tools/build_title_code_family_coverage.mjs",
         "tools/lib/linked_release_generation.mjs",

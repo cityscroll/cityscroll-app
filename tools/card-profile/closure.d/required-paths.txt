@@ -120,7 +120,6 @@ docs/repository-governance/agents-router-policy.v1.json
 docs/repository-governance/agents-router-receipt.v1.json
 entity_resolution/README.md
 entity_resolution/authority_keys/index.mjs
-entity_resolution/candidate_generation/boards_wall.mjs
 entity_resolution/candidate_generation/index.mjs
 entity_resolution/candidate_generation/published_walls.mjs
 entity_resolution/cross_domain/edge_policy.mjs
