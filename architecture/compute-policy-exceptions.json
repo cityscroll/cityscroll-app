@@ -63,7 +63,7 @@
         "unit": "ms"
       },
       "rationale": "Verify every staged row shard and summary against the manifest before replacing the published directory.",
-      "evidence_path": "docs/evidence/council-expense-funding-compute.json",
+      "evidence_path": "architecture/compute-evidence/council-expense-funding-compute.json",
       "evidence_digest": "dc5baa3ea1b4f4425c3d3287d1fc6e96be7eccdeb91d055e8c334f444f63e70b",
       "recheck_trigger": {
         "metric": "source_row_count",
@@ -86,7 +86,7 @@
         "unit": "ms"
       },
       "rationale": "Read, check and aggregate each workbook once during the weekly source refresh.",
-      "evidence_path": "docs/evidence/council-expense-funding-compute.json",
+      "evidence_path": "architecture/compute-evidence/council-expense-funding-compute.json",
       "evidence_digest": "dc5baa3ea1b4f4425c3d3287d1fc6e96be7eccdeb91d055e8c334f444f63e70b",
       "recheck_trigger": {
         "metric": "source_row_count",
@@ -109,7 +109,7 @@
         "unit": "ms"
       },
       "rationale": "Verify a local output and all listed workbook years in the offline check command.",
-      "evidence_path": "docs/evidence/council-expense-funding-compute.json",
+      "evidence_path": "architecture/compute-evidence/council-expense-funding-compute.json",
       "evidence_digest": "dc5baa3ea1b4f4425c3d3287d1fc6e96be7eccdeb91d055e8c334f444f63e70b",
       "recheck_trigger": {
         "metric": "source_row_count",
@@ -132,7 +132,7 @@
         "unit": "ms"
       },
       "rationale": "Connect the scheduled acquisition and its offline verification to their measured batch builders.",
-      "evidence_path": "docs/evidence/council-expense-funding-compute.json",
+      "evidence_path": "architecture/compute-evidence/council-expense-funding-compute.json",
       "evidence_digest": "dc5baa3ea1b4f4425c3d3287d1fc6e96be7eccdeb91d055e8c334f444f63e70b",
       "recheck_trigger": {
         "metric": "source_row_count",
@@ -155,7 +155,7 @@
         "unit": "ms"
       },
       "rationale": "Read the verified funding rows alongside the retained engine and register inputs during organization index construction.",
-      "evidence_path": "docs/evidence/council-expense-funding-compute.json",
+      "evidence_path": "architecture/compute-evidence/council-expense-funding-compute.json",
       "evidence_digest": "dc5baa3ea1b4f4425c3d3287d1fc6e96be7eccdeb91d055e8c334f444f63e70b",
       "recheck_trigger": {
         "metric": "organization index contributions",
@@ -178,7 +178,7 @@
         "unit": "ms"
       },
       "rationale": "Build a per-fiscal-year table of exact sponsor labels from overlapping Council terms.",
-      "evidence_path": "docs/evidence/council-expense-funding-compute.json",
+      "evidence_path": "architecture/compute-evidence/council-expense-funding-compute.json",
       "evidence_digest": "dc5baa3ea1b4f4425c3d3287d1fc6e96be7eccdeb91d055e8c334f444f63e70b",
       "recheck_trigger": {
         "metric": "source_row_count",
@@ -201,7 +201,7 @@
         "unit": "ms"
       },
       "rationale": "Sort the amounts with a published value once per agency and fiscal year to find the exact median.",
-      "evidence_path": "docs/evidence/council-expense-funding-compute.json",
+      "evidence_path": "architecture/compute-evidence/council-expense-funding-compute.json",
       "evidence_digest": "dc5baa3ea1b4f4425c3d3287d1fc6e96be7eccdeb91d055e8c334f444f63e70b",
       "recheck_trigger": {
         "metric": "source_row_count",
@@ -224,7 +224,7 @@
         "unit": "ms"
       },
       "rationale": "Keep all award rows in deterministic name-key shards and tally the published dollar amounts and identity gaps.",
-      "evidence_path": "docs/evidence/council-expense-funding-compute.json",
+      "evidence_path": "architecture/compute-evidence/council-expense-funding-compute.json",
       "evidence_digest": "dc5baa3ea1b4f4425c3d3287d1fc6e96be7eccdeb91d055e8c334f444f63e70b",
       "recheck_trigger": {
         "metric": "source_row_count",
@@ -247,7 +247,7 @@
         "unit": "ms"
       },
       "rationale": "Check shard hashes, fiscal totals and worksheet row uniqueness before handing data to the index.",
-      "evidence_path": "docs/evidence/council-expense-funding-compute.json",
+      "evidence_path": "architecture/compute-evidence/council-expense-funding-compute.json",
       "evidence_digest": "dc5baa3ea1b4f4425c3d3287d1fc6e96be7eccdeb91d055e8c334f444f63e70b",
       "recheck_trigger": {
         "metric": "source_row_count",
@@ -270,7 +270,7 @@
         "unit": "ms"
       },
       "rationale": "Add published funding tax IDs to the existing identifier shards during offline index construction.",
-      "evidence_path": "docs/evidence/council-expense-funding-compute.json",
+      "evidence_path": "architecture/compute-evidence/council-expense-funding-compute.json",
       "evidence_digest": "dc5baa3ea1b4f4425c3d3287d1fc6e96be7eccdeb91d055e8c334f444f63e70b",
       "recheck_trigger": {
         "metric": "organization index contributions",
@@ -293,7 +293,7 @@
         "unit": "ms"
       },
       "rationale": "Connect the offline organization index build to its shared entry decoder and identifier lookup contract.",
-      "evidence_path": "docs/evidence/council-expense-funding-compute.json",
+      "evidence_path": "architecture/compute-evidence/council-expense-funding-compute.json",
       "evidence_digest": "dc5baa3ea1b4f4425c3d3287d1fc6e96be7eccdeb91d055e8c334f444f63e70b",
       "recheck_trigger": {
         "metric": "organization index contributions",
@@ -316,7 +316,7 @@
         "unit": "ms"
       },
       "rationale": "Validate each recipient tax identifier as a search key while preserving the source's printed value.",
-      "evidence_path": "docs/evidence/council-expense-funding-compute.json",
+      "evidence_path": "architecture/compute-evidence/council-expense-funding-compute.json",
       "evidence_digest": "dc5baa3ea1b4f4425c3d3287d1fc6e96be7eccdeb91d055e8c334f444f63e70b",
       "recheck_trigger": {
         "metric": "source_row_count",
@@ -3406,7 +3406,7 @@
         "unit": "ms"
       },
       "rationale": "Read back the index, filing shards, and optional vendor links once per weekly build to verify their hashes and filing counts.",
-      "evidence_path": "docs/evidence/lobbying-filings-compute.json",
+      "evidence_path": "architecture/compute-evidence/lobbying-filings-compute.json",
       "evidence_digest": "92186c79b1e2e112519805954d358de27aa2bc8d81de7017fe0428cce9b7f68b",
       "recheck_trigger": {
         "metric": "source_row_count",
@@ -3429,7 +3429,7 @@
         "unit": "ms"
       },
       "rationale": "Check publisher row IDs across pages in one pass before accepting the weekly snapshot.",
-      "evidence_path": "docs/evidence/lobbying-filings-compute.json",
+      "evidence_path": "architecture/compute-evidence/lobbying-filings-compute.json",
       "evidence_digest": "92186c79b1e2e112519805954d358de27aa2bc8d81de7017fe0428cce9b7f68b",
       "recheck_trigger": {
         "metric": "source_row_count",
@@ -3452,7 +3452,7 @@
         "unit": "ms"
       },
       "rationale": "Group registration and period pairs once per snapshot to keep the latest filing and count repeats.",
-      "evidence_path": "docs/evidence/lobbying-filings-compute.json",
+      "evidence_path": "architecture/compute-evidence/lobbying-filings-compute.json",
       "evidence_digest": "92186c79b1e2e112519805954d358de27aa2bc8d81de7017fe0428cce9b7f68b",
       "recheck_trigger": {
         "metric": "source_row_count",
@@ -3475,7 +3475,7 @@
         "unit": "ms"
       },
       "rationale": "Sort the report years for stable serialization of the weekly filing counts.",
-      "evidence_path": "docs/evidence/lobbying-filings-compute.json",
+      "evidence_path": "architecture/compute-evidence/lobbying-filings-compute.json",
       "evidence_digest": "92186c79b1e2e112519805954d358de27aa2bc8d81de7017fe0428cce9b7f68b",
       "recheck_trigger": {
         "metric": "source_row_count",
@@ -3498,7 +3498,7 @@
         "unit": "ms"
       },
       "rationale": "Accumulate filing target counts and distinct subject categories during the weekly build. The offline refresh benchmark includes this pass.",
-      "evidence_path": "docs/evidence/lobbying-filings-compute.json",
+      "evidence_path": "architecture/compute-evidence/lobbying-filings-compute.json",
       "evidence_digest": "92186c79b1e2e112519805954d358de27aa2bc8d81de7017fe0428cce9b7f68b",
       "recheck_trigger": {
         "metric": "source_row_count",
@@ -3521,7 +3521,7 @@
         "unit": "ms"
       },
       "rationale": "Build the client index and organization shards together once per week. The full offline refresh and verification fit the measured budget.",
-      "evidence_path": "docs/evidence/lobbying-filings-compute.json",
+      "evidence_path": "architecture/compute-evidence/lobbying-filings-compute.json",
       "evidence_digest": "92186c79b1e2e112519805954d358de27aa2bc8d81de7017fe0428cce9b7f68b",
       "recheck_trigger": {
         "metric": "source_row_count",
@@ -3592,7 +3592,7 @@
         "unit": "ms"
       },
       "rationale": "Build and serialize the weekly authority summary from the collector cache under the measured offline batch budget.",
-      "evidence_path": "docs/evidence/authority-award-context-compute.json",
+      "evidence_path": "architecture/compute-evidence/authority-award-context-compute.json",
       "evidence_digest": "2a07b870ba675970165d900674e4f631a940f5e47b91b87b155ddc31c31d3da9",
       "recheck_trigger": {
         "metric": "source_row_count",
@@ -3615,7 +3615,7 @@
         "unit": "ms"
       },
       "rationale": "The CLI entry point invokes the measured weekly batch and keeps imported modules free of acquisition side effects.",
-      "evidence_path": "docs/evidence/authority-award-context-compute.json",
+      "evidence_path": "architecture/compute-evidence/authority-award-context-compute.json",
       "evidence_digest": "2a07b870ba675970165d900674e4f631a940f5e47b91b87b155ddc31c31d3da9",
       "recheck_trigger": {
         "metric": "source_row_count",
@@ -3638,7 +3638,7 @@
         "unit": "ms"
       },
       "rationale": "Sort disclosed bid counts once per fiscal year to publish median and quartiles with the published denominator.",
-      "evidence_path": "docs/evidence/authority-award-context-compute.json",
+      "evidence_path": "architecture/compute-evidence/authority-award-context-compute.json",
       "evidence_digest": "2a07b870ba675970165d900674e4f631a940f5e47b91b87b155ddc31c31d3da9",
       "recheck_trigger": {
         "metric": "source_row_count",
@@ -3661,7 +3661,7 @@
         "unit": "ms"
       },
       "rationale": "Count publisher labels and sort distinct labels for stable output in the measured weekly batch.",
-      "evidence_path": "docs/evidence/authority-award-context-compute.json",
+      "evidence_path": "architecture/compute-evidence/authority-award-context-compute.json",
       "evidence_digest": "2a07b870ba675970165d900674e4f631a940f5e47b91b87b155ddc31c31d3da9",
       "recheck_trigger": {
         "metric": "source_row_count",
@@ -3684,7 +3684,7 @@
         "unit": "ms"
       },
       "rationale": "Summarize one authority fiscal year and select its newest 25 awards under the measured offline batch budget.",
-      "evidence_path": "docs/evidence/authority-award-context-compute.json",
+      "evidence_path": "architecture/compute-evidence/authority-award-context-compute.json",
       "evidence_digest": "2a07b870ba675970165d900674e4f631a940f5e47b91b87b155ddc31c31d3da9",
       "recheck_trigger": {
         "metric": "source_row_count",
@@ -3707,7 +3707,7 @@
         "unit": "ms"
       },
       "rationale": "Deduplicate the configured authority aliases before aggregating the weekly award summary.",
-      "evidence_path": "docs/evidence/authority-award-context-compute.json",
+      "evidence_path": "architecture/compute-evidence/authority-award-context-compute.json",
       "evidence_digest": "2a07b870ba675970165d900674e4f631a940f5e47b91b87b155ddc31c31d3da9",
       "recheck_trigger": {
         "metric": "source_row_count",
@@ -3730,7 +3730,7 @@
         "unit": "ms"
       },
       "rationale": "Group the cached rows by authority and fiscal year and reduce the two newest years within the measured offline batch.",
-      "evidence_path": "docs/evidence/authority-award-context-compute.json",
+      "evidence_path": "architecture/compute-evidence/authority-award-context-compute.json",
       "evidence_digest": "2a07b870ba675970165d900674e4f631a940f5e47b91b87b155ddc31c31d3da9",
       "recheck_trigger": {
         "metric": "source_row_count",
@@ -4185,7 +4185,7 @@
         "unit": "ms"
       },
       "rationale": "Use the shared owner contract to validate the shipped manifest and both explicit transfers.",
-      "evidence_path": "docs/evidence/schedule-retirement-compute.json",
+      "evidence_path": "architecture/compute-evidence/schedule-retirement-compute.json",
       "evidence_digest": "608cf6adf7bede12910a368fcd2e9096abdc9b3e8db7030691c82e87e63ae551",
       "expires_at": "2027-12-31",
       "path": "tools/schedule_retirement.mjs",
@@ -4205,7 +4205,7 @@
         "unit": "ms"
       },
       "rationale": "Validate scheduled execution and public cohort fields before projecting them into the decision.",
-      "evidence_path": "docs/evidence/schedule-retirement-compute.json",
+      "evidence_path": "architecture/compute-evidence/schedule-retirement-compute.json",
       "evidence_digest": "608cf6adf7bede12910a368fcd2e9096abdc9b3e8db7030691c82e87e63ae551",
       "expires_at": "2027-12-31",
       "path": "tools/schedule_retirement.mjs",
@@ -4225,7 +4225,7 @@
         "unit": "ms"
       },
       "rationale": "Use the shared production reconciliation contract for the Pages and Worker receipts and verify the same deployed revision.",
-      "evidence_path": "docs/evidence/schedule-retirement-compute.json",
+      "evidence_path": "architecture/compute-evidence/schedule-retirement-compute.json",
       "evidence_digest": "608cf6adf7bede12910a368fcd2e9096abdc9b3e8db7030691c82e87e63ae551",
       "expires_at": "2027-12-31",
       "path": "tools/schedule_retirement.mjs",
@@ -4246,7 +4246,7 @@
         "unit": "ms"
       },
       "rationale": "Index exact names and generate review-only spelling candidates in the offline lobbying artifact build.",
-      "evidence_path": "docs/evidence/lobbying-vendor-links-compute.json",
+      "evidence_path": "architecture/compute-evidence/lobbying-vendor-links-compute.json",
       "evidence_digest": "72ccad037f07c006a65ef8edcd32d5d49a4f3f3d451c5f1e6487df2f85765b97",
       "recheck_trigger": {
         "metric": "award_row_count",
@@ -4269,7 +4269,7 @@
         "unit": "ms"
       },
       "rationale": "Measure award-row coverage over each materialized source from the same accepted vendor stems.",
-      "evidence_path": "docs/evidence/lobbying-vendor-links-compute.json",
+      "evidence_path": "architecture/compute-evidence/lobbying-vendor-links-compute.json",
       "evidence_digest": "72ccad037f07c006a65ef8edcd32d5d49a4f3f3d451c5f1e6487df2f85765b97",
       "recheck_trigger": {
         "metric": "award_row_count",
@@ -4292,7 +4292,7 @@
         "unit": "ms"
       },
       "rationale": "Rank accepted automatic pairs by a fixed seeded digest and select the first 100 for manual review.",
-      "evidence_path": "docs/evidence/lobbying-vendor-links-compute.json",
+      "evidence_path": "architecture/compute-evidence/lobbying-vendor-links-compute.json",
       "evidence_digest": "72ccad037f07c006a65ef8edcd32d5d49a4f3f3d451c5f1e6487df2f85765b97",
       "recheck_trigger": {
         "metric": "award_row_count",
@@ -4315,7 +4315,7 @@
         "unit": "ms"
       },
       "rationale": "Verify row counts and unique publisher row IDs across the scheduled award acquisition pages.",
-      "evidence_path": "docs/evidence/lobbying-vendor-links-compute.json",
+      "evidence_path": "architecture/compute-evidence/lobbying-vendor-links-compute.json",
       "evidence_digest": "72ccad037f07c006a65ef8edcd32d5d49a4f3f3d451c5f1e6487df2f85765b97",
       "recheck_trigger": {
         "metric": "award_row_count",
@@ -4338,7 +4338,7 @@
         "unit": "ms"
       },
       "rationale": "Validate an existing filing generation before atomically replacing it with a linked generation.",
-      "evidence_path": "docs/evidence/lobbying-filings-compute.json",
+      "evidence_path": "architecture/compute-evidence/lobbying-filings-compute.json",
       "evidence_digest": "92186c79b1e2e112519805954d358de27aa2bc8d81de7017fe0428cce9b7f68b",
       "recheck_trigger": {
         "metric": "source_row_count",
