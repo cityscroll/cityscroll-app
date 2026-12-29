@@ -3,6 +3,8 @@
 // provenance, shard pointers). Row pages are opt-in and capped. This module
 // never calls a publisher.
 
+import { readDataPlaneJson } from "./lib/data_plane_json.mjs";
+
 export const PROCUREMENT_PLANS_SCHEMA = "cityscroll.procurement_plans.v1";
 export const PROCUREMENT_PLANS_INDEX_PATH = "/data/procurement_plan_index.json";
 export const PROCUREMENT_PLANS_MAX_ROWS = 40;
@@ -327,12 +329,16 @@ export function buildProcurementPlansPage(index, rows, { filters, limit, offset,
   return payload;
 }
 
-async function defaultReader(env, path) {
-  const assets = env?.ASSETS;
-  if (!assets || typeof assets.fetch !== "function") return null;
-  const response = await assets.fetch(new Request(`https://cityscroll-assets.invalid${path}`));
-  if (!response?.ok) return null;
-  return response.json();
+// The published files: the data store first (it holds the row shards), then the
+// public site (it holds the index). The Worker has no static-asset binding.
+async function publishedReader(env, path) {
+  const url = `https://cityscroll.org${path}`;
+  try {
+    return (await readDataPlaneJson(env, url)).payload;
+  } catch {
+    const response = await fetch(url, { headers: { Accept: "application/json" } });
+    return response.ok ? response.json() : null;
+  }
 }
 
 export async function handleProcurementPlans(request, env, deps = {}) {
@@ -345,7 +351,7 @@ export async function handleProcurementPlans(request, env, deps = {}) {
   const url = new URL(request.url);
   const parsed = parseFilters(url);
   if (parsed.error) return json({ schema: PROCUREMENT_PLANS_SCHEMA, error: parsed.error }, 400, "no-store");
-  const readJson = deps.readJson || ((path) => defaultReader(env, path));
+  const readJson = deps.readJson || ((path) => publishedReader(env, path));
   let index;
   try {
     index = await readJson(PROCUREMENT_PLANS_INDEX_PATH);
