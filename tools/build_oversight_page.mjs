@@ -257,6 +257,7 @@ const MEASURES = [
       ],
     }),
     note: (f) => `Another ${whole(f.schedule.unforecasted_schedule_units)} projects give no forecast completion date and are not counted.`,
+    lookup: ["Look up one project", "/capital-projects/"],
     read: (v, document) => ({ label: "Counted", on: document.generated_at }),
     sources: [["Capital Projects Dashboard, NYC Open Data", "https://data.cityofnewyork.us/d/fb86-vt7u"]],
     measures: "The City publishes a report on its capital projects several times a year. This compares each project's earliest and latest reported budget and completion date.",
@@ -749,6 +750,7 @@ function finding(document, measure, project) {
     limits: typeof measure.limits === "function" ? measure.limits(figures, detail) : measure.limits,
     more: [measure.more, measure.alsoMore].filter(Boolean).map((make) => make(figures, detail)),
     sources: measure.sources,
+    lookup: measure.lookup || null,
   };
 }
 
@@ -853,7 +855,7 @@ function renderFindingPage(item) {
 <p class="oversight-answer">${escapeHtml(item.answer)}</p>${label}
 ${answerTable(item.table)}
 <p>${escapeHtml(item.note)}</p>
-<p class="oversight-links"><a href="${item.href}table.csv" download="cityscroll-${item.slug}.csv">Download the table</a> · <a href="${item.href}#how-it-was-counted">How it was counted</a> · <a href="${item.href}#sources">Sources</a></p>
+<p class="oversight-links">${item.lookup ? `<a href="${item.lookup[1]}">${escapeHtml(item.lookup[0])}</a> · ` : ""}<a href="${item.href}table.csv" download="cityscroll-${item.slug}.csv">Download the table</a> · <a href="${item.href}#how-it-was-counted">How it was counted</a> · <a href="${item.href}#sources">Sources</a></p>
 <h2>Cite it</h2>
 <p class="oversight-cite">CityScroll. "${escapeHtml(item.title)}." ${escapeHtml(readLine(item))} ${escapeHtml(item.url.replace("https://", ""))}</p>
 <section id="how-it-was-counted" class="oversight-measure">
@@ -979,6 +981,7 @@ ${findings.map((item) => `- [${item.title}](${item.url}): ${item.answer}`).join(
 - [Meetings](https://cityscroll.org/browse/meetings/): public meetings and hearings
 - [Rules](https://cityscroll.org/browse/rules/): proposed and adopted City rules
 - [Land use](https://cityscroll.org/browse/zoning/): land-use projects and their next steps
+- [Capital projects](https://cityscroll.org/capital-projects/): every budget and completion date the City has reported for each construction project
 - [Exams](https://cityscroll.org/browse/exams/): civil service exams
 
 ## Reference

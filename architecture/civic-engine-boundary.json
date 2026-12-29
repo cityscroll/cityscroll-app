@@ -48,6 +48,8 @@
       "/browse",
       "/browse/*",
       "/oversight/*",
+      "/capital-projects",
+      "/capital-projects/*",
       "/committees/*",
       "/contracts",
       "/contracts/",

@@ -2,7 +2,7 @@
   "schema": "cityscroll.architecture-evidence-entry.v1",
   "id": "cityscroll-engineering/capital-project-history",
   "status": "implemented",
-  "fingerprint": "capital-project-history.v1-project-address",
+  "fingerprint": "capital-project-history.v2-pages-and-lookup",
   "updated_at": "2026-12-29T00:00:00.000Z",
   "projections": [
     {
@@ -12,6 +12,26 @@
     {
       "id": "project-history-route-regressions",
       "path": "worker/test/capital_project_history_route.test.mjs"
+    },
+    {
+      "id": "capital-projects-capability",
+      "path": "capabilities/capital_projects.mjs"
+    },
+    {
+      "id": "capital-projects-worker-adapter",
+      "path": "worker/src/capital_projects.mjs"
+    },
+    {
+      "id": "capital-project-pages",
+      "path": "site/capital_project_page.mjs"
+    },
+    {
+      "id": "capital-project-page-regressions",
+      "path": "test/capital_project_pages.test.mjs"
+    },
+    {
+      "id": "capital-project-lookup-regressions",
+      "path": "worker/test/capital_project_lookup.test.mjs"
     }
   ]
 }

@@ -3249,7 +3249,7 @@
       },
       "evidence_digest": "f248dd2af3f8a7581b4daae43688a231173bdfc52e0e50cefefecdaf8d405661",
       "expires_at": "2027-12-31",
-      "code_digest": "d1487d38a425cd40543e9d012512fbeb597ec40f1bd2b92710aa0459d5fbd8df"
+      "code_digest": "f42db692fa6c9fb3507670913edf0ec47b6ec6176118635603d1fb1beaae4b7c"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -9507,7 +9507,7 @@
       },
       "evidence_digest": "d139f5457b0153a7317ade149ab8dab4612d44fb5e298a0a9ff37d475c2d9363",
       "expires_at": "2027-06-30",
-      "code_digest": "b12a26ee4daf9d063078fb1746d87b22a3c96e2d22ef93494828e6508ecd4f69"
+      "code_digest": "3fea4dda6ffca47741760db993ffaa11ce51196c8605da07e850c6ce690fba8c"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -11836,7 +11836,7 @@
       },
       "evidence_digest": "a056512b7ecc46274988cd8a3082b9ca02319e63824f461679a071f022219dd0",
       "expires_at": "2027-12-31",
-      "code_digest": "b87d1e954840477ee7e2722f1707fca1ac8c26905a49af443d33cc6d3f76f6ea"
+      "code_digest": "35fa6834bfb412e48cd648760a76edb48c1687f8ad06839ad84897daa9a9e640"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -11885,7 +11885,7 @@
       },
       "evidence_digest": "a056512b7ecc46274988cd8a3082b9ca02319e63824f461679a071f022219dd0",
       "expires_at": "2027-12-31",
-      "code_digest": "e042803411efaa5540eab87e873e54406f99ba2c0e96755503075215834849d5"
+      "code_digest": "e963c7e46786b4ec4ed47d3863188c22a5e56838f2a8a50ec19c617cbb9bbd3b"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -11931,7 +11931,7 @@
       },
       "evidence_digest": "6b3b43811dd03e496a77e50fca5602f2e2ac5de538b81bd76846b638a0954739",
       "expires_at": "2027-12-31",
-      "code_digest": "3bf82aa9c7b009c3bfd78613ce9e89e68b01f1f371c2bfec057ad8c8ccf1d6a2"
+      "code_digest": "229bff3e1a19ad0ae6910be648c72138a090363282586996ebcaad6f1c4073ed"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -11977,7 +11977,7 @@
       },
       "evidence_digest": "6070e488e60f6195aab8ec06f9b9eb38feaacfbcd7e296d26136489fc595d352",
       "expires_at": "2027-12-31",
-      "code_digest": "662607dfe44152139d8b2daec8fdd81decfe0a54db3c1130c1ad38c15132d20a"
+      "code_digest": "c03a8f0b885a7b69c736cb126e1a6b43b27b14faf91793d44d9dc6ccb3c1179a"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12023,7 +12023,7 @@
       },
       "evidence_digest": "896c46b2cd9fe873697959a8d1f2d27a4a4eee04c548ed23093b529d2b7826eb",
       "expires_at": "2027-12-31",
-      "code_digest": "3e4255de472dfb31b457d4a7c27d48f162675af50fced03087529ecc33a88236"
+      "code_digest": "4be078565117af8ef995fc8c525bedfd8561a848703d8d7712d2aa92c06cb111"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12115,7 +12115,7 @@
         }
       },
       "expires_at": "2027-12-31",
-      "code_digest": "33ea3d2bc5009f4e849fb9fb157cef92d2a2e541acfc38638e119fae8bfac80a",
+      "code_digest": "631c652a9ee538106316bd7f58c625abad02e227c7df6d62c8a9718b34071e5a",
       "evidence_digest": "f7224830d3bfc2beaaaabfa039823f0f04c397c5cf153e85c806883561fcd425"
     },
     {
@@ -12162,7 +12162,7 @@
         }
       },
       "expires_at": "2027-12-31",
-      "code_digest": "acc7116cd2f225d799ab45c6c3e71b2de1b7b0bac7ed999696be3c43369650dc",
+      "code_digest": "5f8328a34c6cbfd3f92527eb307b096a7548e5569831713916b657ae16dc614b",
       "evidence_digest": "f7224830d3bfc2beaaaabfa039823f0f04c397c5cf153e85c806883561fcd425"
     },
     {
@@ -12302,8 +12302,148 @@
         }
       },
       "expires_at": "2027-12-31",
-      "code_digest": "c4aa7a2559fccdb5ac62634ab8899ec1c8acadc715db430c3bf15a57eff689ee",
+      "code_digest": "969fad51c6cab02da466598af3de7dbc3468173cf3609df89f62d9cfc7fbeb55",
       "evidence_digest": "7c65f60c215a5a8f19059e82baf2a82b4d47f005d63c41b691e241afaa89b372"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/contracts.mjs",
+      "symbol": "workerContractsBrowse",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_rows": 60000,
+        "unit": "published contract index entries"
+      },
+      "budget": {
+        "value": 1000,
+        "unit": "ms"
+      },
+      "rationale": "Filters the published contract index once per call and returns at most 100 rows; the registered population is sorted for paging as before.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up, then five timed pages of 100 rows from a list of 35,000 synthetic registered contracts held in memory.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "a531254b0dd25fe5a86a0e875b60dffe817294ae1e9a614c419e5e2f7990f4e7",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 108189,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            41.31929200000002,
+            43.640833999999984,
+            45.21837499999998,
+            35.05837500000001,
+            39.188499999999976
+          ],
+          "median": 41.31929200000002
+        }
+      },
+      "evidence_digest": "d31f7c1648b8ef11d8e3dbee13429006e13d05ba3c4126fe201ed84bcc247aad",
+      "expires_at": "2027-12-31",
+      "code_digest": "5b3e5019de548a5d6f3bd65192164b8d6aed4c92747b63a9326e82988d2cc5f5"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "procurement-records",
+      "path": "site/capital_project_page.mjs",
+      "symbol": "handleCapitalProjectPage",
+      "input_scale": {
+        "max_rows": 1000,
+        "unit": "report rows of one project's record"
+      },
+      "budget": {
+        "value": 20,
+        "unit": "ms"
+      },
+      "rationale": "Shapes one project's published record for its page; the record is bounded by the City's three reports a year and the projects under one budget number.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "the largest of 8503 published project records (PO79-ADA2): 11 budget rows, 25 projects, 275 completion rows",
+        "sampling": "One warm-up pass, then five timed passes with performance.now().",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "c9fec8bfa2ccf1c828aafc0944daa435a3468910777da1232b9487621113d03f",
+          "revisions": {
+            "candidate": "capital-project-pages"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 136,
+            "unit": "MiB process rss"
+          },
+          "samples": [
+            0.10941600000023755,
+            0.09025000000019645,
+            0.08595800000057352,
+            0.1129160000000411,
+            0.1064169999999649
+          ],
+          "median": 0.1064169999999649
+        }
+      },
+      "expires_at": "2027-12-31",
+      "code_digest": "282c36f8b53f217bb298fcbb8f2945845505265768589025f4e243bbbf33b452",
+      "evidence_digest": "24c0c38087bb9cd9d0715424701a0ef8b84beee0fe4c38d962dffcb26d1d4b86"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "procurement-records",
+      "path": "site/capital_project_page.mjs",
+      "symbol": "<module>",
+      "input_scale": {
+        "max_rows": 1000,
+        "unit": "report rows of one project's record"
+      },
+      "budget": {
+        "value": 20,
+        "unit": "ms"
+      },
+      "rationale": "The module imports capitalProjectView, whose measured work this is.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "the largest of 8503 published project records (PO79-ADA2): 11 budget rows, 25 projects, 275 completion rows",
+        "sampling": "One warm-up pass, then five timed passes with performance.now().",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "c9fec8bfa2ccf1c828aafc0944daa435a3468910777da1232b9487621113d03f",
+          "revisions": {
+            "candidate": "capital-project-pages"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 136,
+            "unit": "MiB process rss"
+          },
+          "samples": [
+            0.10941600000023755,
+            0.09025000000019645,
+            0.08595800000057352,
+            0.1129160000000411,
+            0.1064169999999649
+          ],
+          "median": 0.1064169999999649
+        }
+      },
+      "expires_at": "2027-12-31",
+      "code_digest": "1cf3fafa4e953a3e4bce4313bb1a97f51b74e5298c2b565132ba15d28fc4ad9f",
+      "evidence_digest": "24c0c38087bb9cd9d0715424701a0ef8b84beee0fe4c38d962dffcb26d1d4b86"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12353,49 +12493,97 @@
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
-      "path": "worker/src/contracts.mjs",
-      "symbol": "workerContractsBrowse",
       "owner": "procurement-records",
+      "path": "worker/src/capital_projects.mjs",
+      "symbol": "readHistory",
       "input_scale": {
-        "max_rows": 60000,
-        "unit": "published contract index entries"
+        "max_rows": 1000,
+        "unit": "report rows of one project's record"
       },
       "budget": {
-        "value": 1000,
+        "value": 20,
         "unit": "ms"
       },
-      "rationale": "Filters the published contract index once per call and returns at most 100 rows; the registered population is sorted for paging as before.",
+      "rationale": "Shapes one project's published record for an answer, at most eight records a call.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "sampling": "One warm-up, then five timed pages of 100 rows from a list of 35,000 synthetic registered contracts held in memory.",
+        "fixture": "the largest of 8503 published project records (PO79-ADA2): 11 budget rows, 25 projects, 275 completion rows",
+        "sampling": "One warm-up pass, then five timed passes with performance.now().",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "a531254b0dd25fe5a86a0e875b60dffe817294ae1e9a614c419e5e2f7990f4e7",
+          "input_digest": "c9fec8bfa2ccf1c828aafc0944daa435a3468910777da1232b9487621113d03f",
           "revisions": {
-            "base": "origin/main"
+            "candidate": "capital-project-pages"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 108189,
-            "unit": "KiB process rss"
+            "value": 136,
+            "unit": "MiB process rss"
           },
           "samples": [
-            41.31929200000002,
-            43.640833999999984,
-            45.21837499999998,
-            35.05837500000001,
-            39.188499999999976
+            0.10941600000023755,
+            0.09025000000019645,
+            0.08595800000057352,
+            0.1129160000000411,
+            0.1064169999999649
           ],
-          "median": 41.31929200000002
+          "median": 0.1064169999999649
         }
       },
-      "evidence_digest": "d31f7c1648b8ef11d8e3dbee13429006e13d05ba3c4126fe201ed84bcc247aad",
       "expires_at": "2027-12-31",
-      "code_digest": "5b3e5019de548a5d6f3bd65192164b8d6aed4c92747b63a9326e82988d2cc5f5"
+      "code_digest": "cd3708a8f32c2b63d0982f45fabd5af500a1cdb13e689a296d367f5052bcb682",
+      "evidence_digest": "24c0c38087bb9cd9d0715424701a0ef8b84beee0fe4c38d962dffcb26d1d4b86"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "procurement-records",
+      "path": "worker/src/capital_projects.mjs",
+      "symbol": "<module>",
+      "input_scale": {
+        "max_rows": 1000,
+        "unit": "report rows of one project's record"
+      },
+      "budget": {
+        "value": 20,
+        "unit": "ms"
+      },
+      "rationale": "The module imports capitalProjectView, whose measured work this is.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "the largest of 8503 published project records (PO79-ADA2): 11 budget rows, 25 projects, 275 completion rows",
+        "sampling": "One warm-up pass, then five timed passes with performance.now().",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "c9fec8bfa2ccf1c828aafc0944daa435a3468910777da1232b9487621113d03f",
+          "revisions": {
+            "candidate": "capital-project-pages"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 136,
+            "unit": "MiB process rss"
+          },
+          "samples": [
+            0.10941600000023755,
+            0.09025000000019645,
+            0.08595800000057352,
+            0.1129160000000411,
+            0.1064169999999649
+          ],
+          "median": 0.1064169999999649
+        }
+      },
+      "expires_at": "2027-12-31",
+      "code_digest": "f26928273db1cffee46d766b842aa18bc4fa11a7461c07ab761e15a7dfa67fe5",
+      "evidence_digest": "24c0c38087bb9cd9d0715424701a0ef8b84beee0fe4c38d962dffcb26d1d4b86"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",

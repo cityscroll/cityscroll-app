@@ -36,6 +36,8 @@
     "/districts/council/*",
     "/browse/*",
     "/oversight/*",
+    "/capital-projects",
+    "/capital-projects/*",
     "/guide/*",
     "/about",
     "/about.html",

@@ -23,7 +23,8 @@
     "exams.browse@1",
     "procurement.oversight.get@1",
     "vendor.payments.get@1",
-    "bid_openings.browse@1"
+    "bid_openings.browse@1",
+    "capital.projects.get@1"
   ],
   "tools": [
     {
@@ -3353,6 +3354,325 @@
           "output": {
             "availability": "several_matches",
             "maximumMatches": 10
+          }
+        }
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "store_access": "provider-only"
+    },
+    {
+      "name": "get_capital_project",
+      "operation_class": "read",
+      "research_response": {
+        "maximum_bytes": 65536,
+        "byte_basis": "UTF-8 JSON tool result, including content and structuredContent",
+        "identifier_default": 10,
+        "identifier_maximum": 50,
+        "continuation": "Analysis: group.browse and filters.pagination. Other identifier arrays: counts and replay arguments in content, with identifier_offset/identifier_limit.",
+        "overflow": "An explicit tool error asks for a smaller page or narrower filters; civic facts are never silently removed."
+      },
+      "authority_class": "public_read",
+      "description": "What is the budget of this City construction or capital project, how has it changed, and when is it due to finish? Give a budget number (FMS id, for example RED-366), a project id, or words from the name, for example Arthur Kill Road. You get every total budget and completion date New York City has reported for the project since May 2023, the change from the first report to the latest, the peak, the other budgets of the same project, the date read, and the source. A name that fits several projects returns each one with its own budget history. Budgets are what the City plans to spend, not payments or contract value.",
+      "schema_reference": "capital.projects.get@1",
+      "capability_reference": "capital.projects.get@1",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Budget number (FMS id), project id, or words from the project's name. Road and Rd, Avenue and Ave count as the same word."
+          },
+          "identifier_path": {
+            "type": "string",
+            "maxLength": 1024,
+            "description": "JSON Pointer to the identifier array named by a continuation."
+          },
+          "identifier_offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Offset for identifier arrays only; use the returned continuation with unchanged result filters."
+          },
+          "identifier_limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10,
+            "description": "Maximum identifiers per array; counts and replay continuations accompany sampled arrays."
+          }
+        },
+        "required": [
+          "project"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "capability_reference",
+          "availability",
+          "project",
+          "matched_by",
+          "history",
+          "matches",
+          "coverage",
+          "freshness",
+          "error"
+        ],
+        "properties": {
+          "capability_reference": {
+            "type": "string",
+            "const": "capital.projects.get@1"
+          },
+          "availability": {
+            "type": "string",
+            "enum": [
+              "available",
+              "several_matches",
+              "not_found",
+              "unavailable"
+            ]
+          },
+          "project": {
+            "type": "string"
+          },
+          "matched_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fms_id",
+              "project_id",
+              "name",
+              null
+            ]
+          },
+          "history": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "fms_id": {
+                "type": "string",
+                "description": "The City's budget number for the project."
+              },
+              "name": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "change": {
+                "type": "object",
+                "description": "First, latest and highest budget, with the report each came from."
+              },
+              "budgets": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "label",
+                    "reports",
+                    "managing_agency",
+                    "total_budget_usd"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "description": "The City reports that gave this figure, in words."
+                    },
+                    "reports": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[0-9]{6}$"
+                      },
+                      "description": "The same reports as year and month: 202609 is the September 2026 report."
+                    },
+                    "managing_agency": {
+                      "type": "string"
+                    },
+                    "total_budget_usd": {
+                      "type": "integer",
+                      "description": "Total budget in whole dollars."
+                    }
+                  }
+                }
+              },
+              "works": {
+                "type": "array",
+                "maxItems": 10,
+                "description": "The projects this budget pays for, each with every completion date the City gave and its other budgets."
+              },
+              "source": {
+                "type": "object"
+              },
+              "record": {
+                "type": "object"
+              }
+            }
+          },
+          "matches": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "maxItems": 8,
+            "items": {
+              "type": "object",
+              "required": [
+                "fms_id",
+                "name",
+                "url",
+                "budgets"
+              ],
+              "properties": {
+                "fms_id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "budgets": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "label",
+                      "reports",
+                      "managing_agency",
+                      "total_budget_usd"
+                    ],
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "description": "The City reports that gave this figure, in words."
+                      },
+                      "reports": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^[0-9]{6}$"
+                        },
+                        "description": "The same reports as year and month: 202609 is the September 2026 report."
+                      },
+                      "managing_agency": {
+                        "type": "string"
+                      },
+                      "total_budget_usd": {
+                        "type": "integer",
+                        "description": "Total budget in whole dollars."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "coverage": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "freshness": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "record_dates": {
+            "type": "array",
+            "description": "When each kind of record behind this answer was last read from the City. state is behind when the copy is older than CityScroll allows; check city_page then.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "label",
+                "last_read_at",
+                "state",
+                "city_page"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "last_read_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "current",
+                    "behind",
+                    "unknown"
+                  ]
+                },
+                "city_page": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "bounds": {
+        "input": {
+          "projectMaximumLength": 200
+        },
+        "output": {
+          "maximumMatches": 8,
+          "maximumWorks": 10,
+          "maximumOtherBudgets": 10,
+          "maximumBytes": 57344
+        }
+      },
+      "examples": [
+        {
+          "input": {
+            "project": "RED-366"
+          },
+          "output": {
+            "availability": "available",
+            "matched_by": "fms_id",
+            "latest_period": "202609",
+            "latest_budget_usd": 38400822,
+            "first_period": "202305",
+            "first_budget_usd": 27895366
+          }
+        },
+        {
+          "input": {
+            "project": "Arthur Kill Road"
+          },
+          "output": {
+            "availability": "several_matches",
+            "maximumMatches": 8
           }
         }
       ],

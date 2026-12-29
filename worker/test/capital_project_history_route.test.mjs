@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import test from "node:test";
 
-import { capitalProjectSlug } from "../src/lib/capital_project_history.mjs";
+import { capitalProjectSlug } from "../../capabilities/capital_projects.mjs";
 import { handleDataPlaneRequest } from "../src/lib/data_plane_origin.mjs";
 
 const COMMIT = "c".repeat(40);

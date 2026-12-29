@@ -80,13 +80,13 @@ export async function handleVendorPaymentRequest(request, env, servedPath, manif
 /**
  * Reads one published address in process, exactly as the public address serves
  * it. Null means the release does not hold it; an unpublished release throws,
- * so "no payments" is never said when the totals could not be read.
+ * so "not found" is never said when the data could not be read.
  */
-async function readPublished(env, path, headers = {}) {
+export async function readPublished(env, path, headers = {}) {
   const { handleDataPlaneRequest } = await import("./data_plane_origin.mjs");
   const response = await handleDataPlaneRequest(new Request(`https://api.cityscroll.org${path}`, { headers }), env);
   if (response?.status === 404) return null;
-  if (!response || (!response.ok && response.status !== 304)) throw new Error(`published payment totals could not be read (${response?.status || "no release"})`);
+  if (!response || (!response.ok && response.status !== 304)) throw new Error(`published data could not be read (${response?.status || "no release"})`);
   return response;
 }
 

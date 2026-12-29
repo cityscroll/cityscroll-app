@@ -42,6 +42,7 @@ export const RECORD_KINDS = Object.freeze({
   mta_awards: kind("MTA contract awards", 7, `${MTA_CONTRACTING}/bid-results`, "Weekly", "mta-bid-results"),
   mta_annual_contracts: kind("MTA yearly contract list", 400, "https://data.ny.gov/d/twsw-2mqa", "Yearly", null),
   bid_openings: kind("Bid openings", 3, "https://www.nyc.gov/site/dcas/business/recent-dcas-bid-tabulations.page", "When an agency opens bids", null),
+  capital_projects: kind("Capital project budgets", 10, "https://data.cityofnewyork.us/d/fb86-vt7u", "Three times a year", null),
   procurement_indicators: kind("Contracting indicators", 45, CHECKBOOK, "As each City source is updated", "checkbook-contracts"),
   organizations: kind("People and organizations", 45, "https://www.nyc.gov/nyc-resources/agencies.page", "As each City source is updated", null),
   council_members: kind("City Council members", 90, COUNCIL_MEMBERS, "When membership changes", "nyc-council-members"),
@@ -203,6 +204,7 @@ const DATED_ANSWERS = Object.freeze({
     const sources = result.coverage?.sources || [];
     return sources.length ? oldestPerKind(sources.map((source) => recordDate("bid_openings", source.read_on, options))) : [];
   },
+  get_capital_project: (result, options) => [recordDate("capital_projects", result.freshness?.as_of, options)],
   analyze_contracts: (result, options) => [recordDate("contract_totals", result.population?.source_population?.observed_at || result.freshness?.as_of, options)],
   get_vendor_payments: (result, options) => (result.coverage?.fiscal_years?.length ? [paymentDate(result.coverage.fiscal_years, options)] : []),
   get_procurement_oversight: (result, options) => [recordDate("procurement_indicators", result.freshness?.as_of, options)],
