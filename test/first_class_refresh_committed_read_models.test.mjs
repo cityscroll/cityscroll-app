@@ -1508,6 +1508,28 @@ test("verification builds the shared procurement model the way pull request CI d
   assert.deepEqual(comparative.prepared_like_pull_request_ci, [entry.id]);
 });
 
+test("every committed artifact derived from the procurement model is rebuilt from the model pull request CI builds", () => {
+  // The nightly refresh of 2026-12-29 hydrated a procurement group whose
+  // Checkbook vintage was newer than the checkout's pin. The keyword index,
+  // the agency constellation documents and the served coverage snapshot were
+  // derived from the group's model, then checked against the model built from
+  // the pin: the keyword index advertised 105 procurements the checked model
+  // did not serve, and all three check gates failed. Each builder that reads
+  // the procurement model must run on the model the checks will read.
+  const registry = readRegistry(REPO_ROOT);
+  const entry = registry.verification_preparation.find((row) => row.ci_action === "./.github/actions/ensure-procurement-read-model");
+  for (const builder of [
+    "tools/evaluate_comparative_signals.mjs",
+    "tools/build_keyword_search_index.mjs",
+    "tools/build_agency_constellation_documents.mjs",
+    "tools/build_served_coverage_snapshot.mjs",
+  ]) {
+    const step = registry.rebuild_sequence.find((row) => (row.covers || []).includes(builder));
+    assert.ok(step, `${builder} is rebuilt by a declared step`);
+    assert.deepEqual(step.prepared_like_pull_request_ci, [entry.id], `${step.id} (${builder}) reads the pull request CI model`);
+  }
+});
+
 function preparedStepFixture() {
   const root = mkdtempSync(path.join(tmpdir(), "first-class-prepared-step-"));
   mkdirSync(path.join(root, "site/data"), { recursive: true });
