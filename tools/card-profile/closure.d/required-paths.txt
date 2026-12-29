@@ -78,6 +78,7 @@ artifacts/capability-spine/cloudflare-os-proof.json
 artifacts/capability-spine/code-mode.json
 artifacts/capability-spine/entity-relationships.json
 artifacts/capability-spine/remote-mcp.json
+capabilities/bid_openings.mjs
 capabilities/cited_passages.mjs
 capabilities/contracts.mjs
 capabilities/contracts_analysis.mjs
@@ -567,6 +568,7 @@ worker/src/agency.mjs
 worker/src/alerts.mjs
 worker/src/attachment_metadata.mjs
 worker/src/batch.mjs
+worker/src/bid_openings.mjs
 worker/src/checkbook.mjs
 worker/src/checkbook_lifecycle.mjs
 worker/src/cited_retrieval.mjs
@@ -886,6 +888,7 @@ worker/src/zap_projects_lookup.mjs
 worker/test/fixtures/admin_performance_available.v1.json
 worker/test/fixtures/admin_performance_states.v1.json
 worker/test/fixtures/agencies.json
+worker/test/fixtures/bid-ledger/release-slice.json
 worker/test/fixtures/city-record-hearing/20260713006.html
 worker/test/fixtures/civic-time/money_award.json
 worker/test/fixtures/claim-layer/ocp_joined_awards.json

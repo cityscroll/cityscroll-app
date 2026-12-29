@@ -64,6 +64,10 @@
         "string",
         "null"
       ]
+    },
+    "bid_openings": {
+      "type": "object",
+      "description": "Present only when nothing matched and a bid opening has the number searched for; names the tool and arguments that read it."
     }
   }
 }

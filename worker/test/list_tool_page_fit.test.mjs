@@ -70,6 +70,7 @@ const CASES = {
   search_federated: { arguments: { query: "housing" }, id: (row) => row.object_ref, every: 100 },
   search_notices: { arguments: {}, id: (row) => row.request_id },
   browse_contracts: { arguments: {}, id: (row) => row.procurement_id },
+  browse_bid_openings: { arguments: {}, id: (row) => row.id, every: 7, maximum: 10 },
   browse_organizations: { arguments: {}, id: (row) => row.id },
   browse_meetings: { arguments: {}, id: (row) => row.meeting_id, every: 60 },
   browse_rules: { arguments: {}, id: (row) => row.title },
@@ -105,7 +106,7 @@ for (const [name, item] of Object.entries(CASES)) {
       let cursor;
       let omitted = 0;
       do {
-        const { structuredContent: page, content } = await call(fixture.env, name, { ...item.arguments, limit: 100, ...(cursor ? { cursor } : {}) });
+        const { structuredContent: page, content } = await call(fixture.env, name, { ...item.arguments, limit: item.maximum ?? 100, ...(cursor ? { cursor } : {}) });
         assert.equal(page.pagination.returned, page.results.length);
         for (const row of page.results) if (row.omitted_fields) {
           omitted += 1;

@@ -81,6 +81,7 @@ site/data/vendor-paths/
 site/data/bid-openings/
 site/data/vendor-payments/
 site/data/capital-project-history/
+site/data/bid-ledger/
 site/data/analytics_registered_contracts.json
 site/data/analytics_registered_contracts/
 site/data/procurement_spine_sources.json
