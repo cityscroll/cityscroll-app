@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { admitSearchDocument, SEARCH_DOCUMENT_DOMAINS, SEARCH_DOCUMENT_OBJECT_TYPES } from "../site/search_document_contract.mjs";
-import { buildConsultationSearchDocuments, projectConsultationSearchDocument } from "../site/consultation_search_producer.mjs";
+import { materializeConsultations } from "../site/consultation_acquisition.mjs";
+import { buildConsultationSearchDocuments, consultationSearchRecords, projectConsultationSearchDocument } from "../site/consultation_search_producer.mjs";
 import { buildSearchRenderPlan } from "../site/search_render_plan.mjs";
 import {
   buildSearchLensHandoffHref,
@@ -16,11 +17,22 @@ import {
 import { withPinnedClock } from "./helpers/test_clock.mjs";
 
 const FIXTURE_CLOCK = "2026-09-15T12:00:00.000Z";
+const SEPTEMBER_ROUNDS = consultationSearchRecords(materializeConsultations({ asOf: "2026-09-14T00:00:00.000Z" }));
+
+test("search dates each round by its own reading and files a passed response date as closed", () => {
+  const at = "2026-12-28T19:41:06.136Z";
+  const { documents } = buildConsultationSearchDocuments(consultationSearchRecords(materializeConsultations({ asOf: at })));
+  const row = (id) => documents.find((document) => document.object_ref === `consultation:${id}`).provenance;
+  assert.equal(row("dot-fast-buses-central-brooklyn").lifecycle.state, "closed");
+  assert.equal(row("dot-secure-bike-parking").lifecycle.state, "current");
+  assert.equal(row("dot-secure-bike-parking").source_freshness.generated_at, at);
+  assert.equal(row("bloomingdale-library-and-housing").source_freshness.generated_at, "2026-09-14");
+});
 
 test("consultation rounds are admitted as a complete canonical search family", () => {
   assert.ok(SEARCH_DOCUMENT_OBJECT_TYPES.includes("consultation"));
   assert.ok(SEARCH_DOCUMENT_DOMAINS.includes("participation"));
-  const corpus = buildConsultationSearchDocuments();
+  const corpus = buildConsultationSearchDocuments(SEPTEMBER_ROUNDS);
   assert.equal(corpus.coverage.state, "matched");
   assert.deepEqual(corpus.documents.map((row) => row.title), [
     "Fast Buses: Central Brooklyn", "Secure Bike Parking",
@@ -38,7 +50,7 @@ test("consultation rounds are admitted as a complete canonical search family", (
 });
 
 test("rendering, safe handoff, archive status, and failed retrieval stay explicit", async () => {
-  const corpus = buildConsultationSearchDocuments();
+  const corpus = buildConsultationSearchDocuments(SEPTEMBER_ROUNDS);
   const keyword = { match_mode: "keyword", results: corpus.documents.map((document) => ({ ...document, entity_type: document.object_type })) };
   const plan = buildSearchRenderPlan({ state: "legacy", payload: keyword, coverage: { lanes: [{ id: "consultations", status: "matched" }] } });
   assert.equal(plan.families.find((family) => family.id === "consultations").items.length, 3, "historical consultations are excluded by default");
@@ -76,7 +88,7 @@ test("rendering, safe handoff, archive status, and failed retrieval stay explici
 });
 
 test("search facets refuse stale corpus vintages while compaction stays independent", () => {
-  const corpus = buildConsultationSearchDocuments();
+  const corpus = buildConsultationSearchDocuments(SEPTEMBER_ROUNDS);
   const record = corpus.documents[1];
   const response = {
     query: "bike parking",
@@ -183,7 +195,7 @@ test("A3 excludes respondent text and inferred project outcomes from search docu
 
 test("A3 keeps consultation keyword results visible beside non-empty semantic families", () => {
   return withPinnedClock(FIXTURE_CLOCK, () => {
-    const corpus = buildConsultationSearchDocuments();
+    const corpus = buildConsultationSearchDocuments(SEPTEMBER_ROUNDS);
     const keyword = {
       match_mode: "keyword",
       schema: "cityscroll.keyword_search_response.v1",

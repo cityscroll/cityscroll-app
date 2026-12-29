@@ -192,7 +192,8 @@ export function consultationConsumerRecords(records = []) {
       id,
       title: record.title || null,
       route: `/consultations/${encodeURIComponent(id)}/`,
-      date: day(record.deadline?.value) || day(record.observed_at) || null,
+      // The day we read an invitation is not a date the City gave it.
+      date: day(record.deadline?.value) || null,
       agency: record.organizer || null,
       type: "Consultation",
       basis: place.basis,

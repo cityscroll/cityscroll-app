@@ -23,6 +23,7 @@ export const RECORD_KINDS = Object.freeze({
   hearings: kind("City Record hearings", 2, CITY_RECORD, "Every weekday", "city-record"),
   community_board_meetings: kind("Community board meetings", 1.5, COMMUNITY_BOARDS, "When a board changes its calendar", "non-council-board-minutes"),
   council_meetings: kind("City Council meetings", 1.5, "https://legistar.council.nyc.gov/Calendar.aspx", "Daily", "nyc-council-legistar"),
+  standards_appeals_hearings: kind("Board of Standards and Appeals hearings", 7, "https://www.nyc.gov/site/bsa/public-hearings/upcoming-hearing-info.page", "Before each monthly hearing", null),
   other_meetings: kind("Other public meetings", 7, "https://www.nyc.gov/events/", "When an agency changes its calendar", "pdc-calendar"),
   rules: kind("City rulemaking notices", 7, "https://rules.cityofnewyork.us/", "Every weekday", "city-record"),
   exams: kind("City exam schedules", 35, "https://www.nyc.gov/site/dcas/employment/exam-schedules-open-competitive-exams.page", "Monthly", null),
@@ -76,6 +77,7 @@ const MEETING_SOURCES = Object.freeze({
   city_record: "hearings",
   community_board: "community_board_meetings",
   nyc_legistar_events: "council_meetings",
+  bsa_calendar: "standards_appeals_hearings",
 });
 
 const ORGANIZATION_INPUTS = Object.freeze({

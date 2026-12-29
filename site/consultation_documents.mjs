@@ -1,5 +1,5 @@
 import { renderCivicDocumentMast, renderNodeFooter } from "./civic_document_chrome.mjs";
-import { materializeConsultations } from "./consultation_acquisition.mjs";
+import dailyReading from "./data/consultations.json" with { type: "json" };
 import { consultationMatchesScope } from "./consultation_place_time.mjs";
 import { humanDateText } from "./human_date.mjs";
 
@@ -55,7 +55,12 @@ function consultationLabel(kind, value, locale = "en") {
   return table[kind]?.[value] || table.channel.feedback_page;
 }
 
-const PILOT_EXTENSIONS = Object.freeze([
+/**
+ * Two invitations the daily refresh does not read: one closed on September 4,
+ * and the other's page refuses automated readers. They keep the day they were read.
+ */
+export const RETAINED_CONSULTATIONS_READ_ON = "2026-09-14";
+const RETAINED_CONSULTATIONS = Object.freeze([
   {
     id: "cb14-community-budget-fy2028", title: "Brooklyn CB14 district needs, FY2028", category: "Community budget", organizer: "Brooklyn Community Board 14",
     purpose: "Share district needs and budget recommendations for the next fiscal year.", place: "Community Board 14",
@@ -74,13 +79,19 @@ const PILOT_EXTENSIONS = Object.freeze([
   },
 ]);
 
-function sourceMaterialization() {
-  const base = materializeConsultations();
-  return { ...base, consultations: [...base.consultations, ...PILOT_EXTENSIONS] };
+/** The latest daily reading, with the invitations it does not cover. Each row carries its own read date. */
+export function currentConsultations(reading = dailyReading) {
+  return {
+    ...reading,
+    consultations: [
+      ...reading.consultations.map((record) => ({ ...record, observed_at: reading.observed_at })),
+      ...RETAINED_CONSULTATIONS.map((record) => ({ ...record, observed_at: RETAINED_CONSULTATIONS_READ_ON })),
+    ],
+  };
 }
 
 /** Canonical consultation rows shared by static documents, edge handlers, and activity merge. */
-export function consultationMaterializationRecords(materialization = sourceMaterialization()) {
+export function consultationMaterializationRecords(materialization = currentConsultations()) {
   return [...(materialization?.consultations || [])];
 }
 
@@ -132,7 +143,7 @@ function normalizeRecord(record) {
   };
 }
 
-export function buildConsultationCollection({ materialization = sourceMaterialization(), query = new URLSearchParams() } = {}) {
+export function buildConsultationCollection({ materialization = currentConsultations(), query = new URLSearchParams() } = {}) {
   const rawRecords = consultationMaterializationRecords(materialization);
   const category = clean(query.get?.("category"));
   const place = clean(query.get?.("place"));
@@ -154,7 +165,7 @@ export function buildConsultationCollection({ materialization = sourceMaterializ
   return { schema: CONSULTATION_DOCUMENT_SCHEMA, records: filtered, total: rawRecords.length, query: String(query.toString?.() || "") };
 }
 
-export function buildConsultationDetail(id, { materialization = sourceMaterialization(), query = "" } = {}) {
+export function buildConsultationDetail(id, { materialization = currentConsultations(), query = "" } = {}) {
   const record = (materialization.consultations || []).map(normalizeRecord).find((item) => item.id === id);
   return record ? { ...record, schema: CONSULTATION_DOCUMENT_SCHEMA, backHref: `${CONSULTATIONS_ROUTE}${query ? `?${String(query).replace(/^\?/, "")}` : ""}` } : null;
 }
@@ -172,12 +183,12 @@ export function renderConsultationCollectionDocument(view) {
   const query = new URLSearchParams(view.query || "");
   const categories = [...new Set(view.records.map((record) => record.category).filter(Boolean))].sort();
   const options = (name, values, selected) => `<label>${name}<select name="${name.toLowerCase()}"><option value="">Any</option>${values.map((value) => `<option value="${esc(value)}"${value === selected ? " selected" : ""}>${esc(value)}</option>`).join("")}</select></label>`;
-  const rows = view.records.map((record) => `<article class="consultation-row" data-consultation-id="${esc(record.id)}"><div><p class="consultation-kicker">${esc(record.category || "Public invitation")}</p><h2><a href="${esc(consultationHref(record.id, view.query))}">${esc(record.title)}</a></h2><p>${esc(record.organizer)}${record.geography ? ` · ${esc(record.geography)}` : ""}</p><p>${record.deadlineLabel ? `<time datetime="${esc(record.deadline.value)}">Response date: ${esc(record.deadlineLabel)}</time>` : "No response date published"}</p></div><p class="consultation-row-actions"><a class="consultation-inspect" href="#inspect-${esc(record.id)}">Inspect</a> <a href="${esc(consultationHref(record.id, view.query))}">Open details</a></p><details id="inspect-${esc(record.id)}"><summary>Inspect context</summary><p>${esc(record.purpose || "Publisher context is available on the detail document.")}</p><p><a href="${esc(consultationHref(record.id, view.query))}">Open the canonical detail</a></p></details></article>`).join("");
+  const rows = view.records.map((record) => `<article class="consultation-row" data-consultation-id="${esc(record.id)}"><div><p class="consultation-kicker">${esc(record.category || "Public invitation")}</p><h2><a href="${esc(consultationHref(record.id, view.query))}">${esc(record.title)}</a></h2><p>${esc(record.organizer)}${record.geography ? ` · ${esc(record.geography)}` : ""}</p><p>${record.deadlineLabel ? `<time datetime="${esc(record.deadline.value)}">${record.lifecycleLabel === "Deadline passed" ? "Response date (passed)" : "Response date"}: ${esc(record.deadlineLabel)}</time>` : "No response date published"}</p></div><p class="consultation-row-actions"><a class="consultation-inspect" href="#inspect-${esc(record.id)}">Inspect</a> <a href="${esc(consultationHref(record.id, view.query))}">Open details</a></p><details id="inspect-${esc(record.id)}"><summary>Inspect context</summary><p>${esc(record.purpose || "Publisher context is available on the detail document.")}</p><p><a href="${esc(consultationHref(record.id, view.query))}">Open the canonical detail</a></p></details></article>`).join("");
   return chrome("Consultations", "Browse public consultations and inspect their response channels.", `<p class="node-back"><a href="/browse/">Back to Browse</a></p><header><p class="ftype">Resident participation</p><h1>Consultations</h1><p>Public invitations to share feedback, ideas, and priorities. Inspect the context before visiting a provider.</p></header><form method="get" class="consultation-filters" aria-label="Filter consultations">${options("Category", categories, query.get("category"))}<label>Place<input name="place" value="${esc(query.get("place") || "")}"></label><label>Lifecycle<select name="lifecycle"><option value="">Any</option><option value="dated"${query.get("lifecycle") === "dated" ? " selected" : ""}>Dated</option><option value="undated"${query.get("lifecycle") === "undated" ? " selected" : ""}>No date published</option><option value="closed"${query.get("lifecycle") === "closed" ? " selected" : ""}>Deadline passed</option></select></label><button type="submit">Apply filters</button></form><p data-consultation-count="${view.records.length}">${view.records.length} of ${view.total} consultations</p><section class="consultation-list" aria-label="Consultation results">${rows || "<p>No consultations match this scope.</p>"}</section>`, CONSULTATIONS_ROUTE);
 }
 
 export function renderConsultationDetailDocument(record, { locale = "en" } = {}) {
   const sourceDetails = record.sources.length ? `<details><summary>Source details</summary><ul>${record.sources.map((source) => `<li><a href="${esc(source.url)}" rel="noopener noreferrer">${esc(consultationLabel("source", source.role, locale))}</a></li>`).join("")}</ul></details>` : "";
-  const dateSection = record.deadlineLabel ? `<p><strong>${record.deadline.historical ? "Published response date (passed)" : "Response date"}:</strong> <time datetime="${esc(record.deadline.value)}">${esc(record.deadlineLabel)}</time></p>` : "";
-  return chrome(record.title, `${record.title} consultation details.`, `<p class="node-back"><a href="${esc(record.backHref)}" data-return-focus="consultation-${esc(record.id)}">Back to consultations</a></p><header><p class="ftype">${esc(record.category || "Consultation")}</p><h1>${esc(record.title)}</h1><p class="document-lede">${esc(record.organizer)}${record.geography ? ` · ${esc(record.geography)}` : ""}</p></header><section aria-labelledby="about"><h2 id="about">About this invitation</h2>${record.purpose ? `<p>${esc(record.purpose)}</p>` : ""}${dateSection}<p><strong>Status:</strong> ${esc(record.lifecycleLabel)}</p></section><section aria-labelledby="respond"><h2 id="respond">How to respond</h2>${actionHTML(record, locale)}</section>${sourceDetails}` , consultationHref(record.id));
+  const dateSection = record.deadlineLabel ? `<p><strong>${record.lifecycleLabel === "Deadline passed" ? "Published response date (passed)" : "Response date"}:</strong> <time datetime="${esc(record.deadline.value)}">${esc(record.deadlineLabel)}</time></p>` : "";
+  return chrome(record.title, `${record.title} consultation details.`, `<p class="node-back"><a href="${esc(record.backHref)}" data-return-focus="consultation-${esc(record.id)}">Back to consultations</a></p><header><p class="ftype">${esc(record.category || "Consultation")}</p><h1>${esc(record.title)}</h1><p class="document-lede">${esc(record.organizer)}${record.geography ? ` · ${esc(record.geography)}` : ""}</p></header><section aria-labelledby="about"><h2 id="about">About this invitation</h2>${record.purpose ? `<p>${esc(record.purpose)}</p>` : ""}${dateSection}<p><strong>Status:</strong> ${esc(record.lifecycleLabel)}</p>${record.observed_at ? `<p>We last read this invitation on <time datetime="${esc(record.observed_at)}">${esc(humanDateText(record.observed_at))}</time>.</p>` : ""}</section><section aria-labelledby="respond"><h2 id="respond">How to respond</h2>${actionHTML(record, locale)}</section>${sourceDetails}` , consultationHref(record.id));
 }

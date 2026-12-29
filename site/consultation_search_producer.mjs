@@ -1,5 +1,5 @@
 /** Canonical SearchDocuments for retained public consultation rounds. */
-import { materializeConsultations } from "./consultation_acquisition.mjs";
+import { RETAINED_CONSULTATIONS_READ_ON, currentConsultations } from "./consultation_documents.mjs";
 import { CONSULTATION_PILOT_SEEDS } from "./consultation_publisher_adapters.mjs";
 import { admitProjectedSearchDocument, cleanSearchText, freezeSearchValue, searchProducerCorpus, unavailableSearchProducerCorpus, uniqueSearchText } from "./search_producer_support.mjs";
 
@@ -23,7 +23,7 @@ export function projectConsultationSearchDocument(record = {}) {
   if (!refs.length) return { outcome: "not_indexed", document: null, reason: "missing_consultation_source_observation" };
   const geography = record.geography?.labels || [record.place];
   const deadline = record.deadline?.value ? `deadline ${record.deadline.value}` : "no response date published";
-  const lifecycle = record.deadline?.historical ? "closed" : "current";
+  const lifecycle = record.deadline?.historical || record.lifecycle?.current === "deadline_passed" ? "closed" : "current";
   const fields = uniqueSearchText([title, record.category, record.organizer, record.purpose, ...geography, deadline]);
   return admitProjectedSearchDocument({
     object_ref: `consultation:${id}`, object_type: CONSULTATION_SEARCH_OBJECT_TYPE, domain: CONSULTATION_SEARCH_DOMAIN,
@@ -39,10 +39,14 @@ export function projectConsultationSearchDocument(record = {}) {
   }, "retained_consultation_round");
 }
 
-const DEFAULT_CONSULTATIONS = Object.freeze([
-  ...materializeConsultations().consultations,
-  ...CONSULTATION_PILOT_SEEDS.filter((record) => ["cb14-community-budget-fy2028", "bloomingdale-library-and-housing"].includes(record.id)),
-]);
+/** The rounds of one daily reading, with the two invitations it does not cover. */
+export function consultationSearchRecords(reading) {
+  return [
+    ...currentConsultations(reading).consultations.filter((record) => record.id.startsWith("dot-")),
+    ...CONSULTATION_PILOT_SEEDS.filter((record) => ["cb14-community-budget-fy2028", "bloomingdale-library-and-housing"].includes(record.id))
+      .map((record) => ({ ...record, observed_at: RETAINED_CONSULTATIONS_READ_ON })),
+  ];
+}
 
 const INDEXED_CONSULTATION_IDS = new Set([
   "dot-fast-buses-central-brooklyn",
@@ -66,7 +70,7 @@ function mergeFirstWinsConsultationOutcome(kept, incoming) {
   });
 }
 
-export function buildConsultationSearchDocuments(records = DEFAULT_CONSULTATIONS) {
+export function buildConsultationSearchDocuments(records = consultationSearchRecords()) {
   const rows = Array.isArray(records) ? records : [];
   if (!rows.length) return unavailableSearchProducerCorpus({ schema: CONSULTATION_SEARCH_PRODUCER_SCHEMA, producer: CONSULTATION_SEARCH_PRODUCER, objectType: CONSULTATION_SEARCH_OBJECT_TYPE, domain: CONSULTATION_SEARCH_DOMAIN, reason: "consultation_materialization_empty" });
   // First outcome for an identity wins its public fields; later duplicate rows

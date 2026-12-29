@@ -52,28 +52,68 @@ test("a page with neither an agenda nor a statement that one is coming is still 
   assert.throws(() => upcomingAgenda("<html><body>Service unavailable</body></html>"), /did not publish an agenda PDF/);
 });
 
-test("between hearings the refresh keeps the retained calendar and reads no document", async () => {
+const READ_AT = "2026-12-29T12:00:00.000Z";
+const lastAgenda = {
+  schema: "cityscroll.bsa_calendar_materialization.v1",
+  generated_at: "2026-12-16T06:27:52.000Z",
+  rows: [{ meeting_id: "meeting:bsa_calendar:bsa-2026-12-14", event_date: "2026-12-14T10:00:00", agenda_items: [{ case_id: "2026-1-BZ" }] }],
+};
+
+async function refreshBetweenHearings(page, retained, times = 1) {
   const root = mkdtempSync(path.join(tmpdir(), "bsa-between-hearings-"));
   try {
     const out = path.join(root, "bsa_calendar.json");
-    const retained = `${JSON.stringify({ schema: "cityscroll.bsa_calendar_materialization.v1", rows: [{ event_date: "2026-12-14T10:00:00" }] })}\n`;
-    writeFileSync(out, retained);
+    writeFileSync(out, `${JSON.stringify(retained)}\n`);
     const fetched = [];
-    const outcome = await refreshBsaCalendar({
-      out,
-      assertReaderReady: async () => {},
-      fetchResponse: async (url) => {
-        fetched.push(url);
-        return response(betweenHearings);
-      },
-      readPdf: async () => assert.fail("no agenda is published, so no document may be read"),
-    });
-    assert.deepEqual(outcome, { state: "awaiting_agenda", statement: STATEMENT });
-    assert.deepEqual(fetched, [PAGE_URL]);
-    assert.equal(readFileSync(out, "utf8"), retained);
+    let outcome;
+    for (let i = 0; i < times; i += 1) {
+      outcome = await refreshBsaCalendar({
+        out,
+        now: () => new Date(READ_AT),
+        assertReaderReady: async () => {},
+        fetchResponse: async (url) => { fetched.push(url); return response(page); },
+        readPdf: async () => assert.fail("no agenda is published, so no document may be read"),
+      });
+    }
+    return { outcome, fetched, written: JSON.parse(readFileSync(out, "utf8")) };
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
+}
+
+test("between hearings the calendar lists the hearings the page announces and is dated by this read", async () => {
+  const { outcome, fetched, written } = await refreshBetweenHearings(betweenHearings, lastAgenda);
+  assert.deepEqual(outcome, { state: "awaiting_agenda", statement: STATEMENT, rows: 3 });
+  assert.deepEqual(fetched, [PAGE_URL]);
+  assert.equal(written.generated_at, READ_AT);
+  assert.deepEqual(written.rows.map((row) => row.event_date), ["2026-12-14T10:00:00", "2027-01-11T10:00:00", "2027-01-12T10:00:00"]);
+  assert.deepEqual(written.rows[0], lastAgenda.rows[0]);
+});
+
+test("an announced hearing claims nothing the announcement leaves out", async () => {
+  const { written } = await refreshBetweenHearings(betweenHearings, lastAgenda);
+  assert.equal(written.rows.length, 3);
+  for (const row of written.rows.slice(1)) {
+    assert.deepEqual(row.agenda_items, []);
+    assert.equal(row.agenda_url, null);
+    assert.equal(row.publication_date, null);
+    assert.equal(row.source_url, PAGE_URL);
+    assert.doesNotMatch(JSON.stringify(row), /Reade Street|Spector/);
+  }
+});
+
+test("reading the same announcement again does not list a hearing twice", async () => {
+  const { written } = await refreshBetweenHearings(betweenHearings, lastAgenda, 2);
+  assert.equal(written.rows.length, 3);
+});
+
+test("an announcement with no dated hearing leaves the calendar and its date alone", async () => {
+  const undated = betweenHearings.replace(/(<h3>Upcoming Agenda<\/h3>\s*)<p>[\s\S]*?<\/p>/, "$1<p>The next Public Hearing Agenda will be released the week prior to the hearing</p>");
+  assert.notEqual(undated, betweenHearings);
+  const { outcome, written } = await refreshBetweenHearings(undated, lastAgenda);
+  assert.equal(outcome.state, "awaiting_agenda");
+  assert.equal(outcome.rows, 0);
+  assert.deepEqual(written, lastAgenda);
 });
 
 test("a published agenda is still fetched, read and written", async () => {

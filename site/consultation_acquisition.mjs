@@ -161,6 +161,12 @@ export function materializeConsultations({ observations = [], asOf = "2026-09-14
   };
 }
 
+/** Whether the page's own heading names this consultation. */
+function pageNames(bytes, title) {
+  const words = (value) => value.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim().toLowerCase();
+  return [...new TextDecoder().decode(bytes).matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].some(([, heading]) => words(heading).includes(words(title)));
+}
+
 export async function acquireConsultationSources({ fetchImpl = globalThis.fetch, asOf = new Date().toISOString(), previous = null, transportOptions = {} } = {}) {
   const config = { ...CONSULTATION_TRANSPORT_DEFAULTS, ...transportOptions };
   const request = createBoundedCommunityBoardTransport(fetchImpl, config);
@@ -168,6 +174,10 @@ export async function acquireConsultationSources({ fetchImpl = globalThis.fetch,
   for (const record of DOT_PILOT_SEEDS) for (const item of record.sources) {
     const response = await request(item.url, { method: "GET" }, { maxBytes: Math.min(item.max_bytes || config.responseCapBytes, config.responseCapBytes) });
     const bytes = response.bytes || new Uint8Array();
+    // The invitation text is ours, taken from the organizer's page. It can only
+    // carry the day of this read if the page still names the consultation.
+    const named = item.role !== "organizer_invitation" || !response.ok || pageNames(bytes, record.title);
+    const ok = response.ok && named;
     observations.push({
       observation_id: `${record.id}:${item.id}`,
       consultation_id: record.id,
@@ -175,12 +185,12 @@ export async function acquireConsultationSources({ fetchImpl = globalThis.fetch,
       source_role: item.role,
       url: item.url,
       observed_at: asOf,
-      ok: response.ok,
+      ok,
       status: response.status,
       source_hash: response.ok ? `sha256:${await sha256(bytes)}` : null,
       receipt: response.receipt,
-      failure: response.ok ? null : response.receipt.reason,
-      blocks_refresh: response.ok ? false : consultationSourceFailureBlocksRefresh(item.role),
+      failure: ok ? null : named ? response.receipt.reason : "consultation_not_named_on_page",
+      blocks_refresh: ok ? false : consultationSourceFailureBlocksRefresh(item.role),
     });
   }
   const failures = observations.filter((item) => !item.ok);

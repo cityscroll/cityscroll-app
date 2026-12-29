@@ -9,7 +9,7 @@ const MATCHES_NOTHING = "zzqx zzqx";
 
 export const RECORD_DATE_READINGS = Object.freeze([
   reading("notices", "search_notices", { limit: 1 }, ["notices"]),
-  reading("meetings", "browse_meetings", { limit: 1 }, ["community_board_meetings", "council_meetings", "hearings"]),
+  reading("meetings", "browse_meetings", { limit: 1 }, ["community_board_meetings", "council_meetings", "hearings", "standards_appeals_hearings"]),
   reading("rules", "browse_rules", { limit: 1 }, ["rules"]),
   reading("exams", "browse_exams", { limit: 1 }, ["exams"]),
   reading("land", "browse_land_projects", { limit: 1 }, ["rezonings", "completed_land_projects"]),

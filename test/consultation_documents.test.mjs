@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { CONSULTATION_STRINGS, buildConsultationCollection, buildConsultationDetail, renderConsultationCollectionDocument, renderConsultationDetailDocument } from "../site/consultation_documents.mjs";
+import { materializeConsultations } from "../site/consultation_acquisition.mjs";
+import { CONSULTATION_STRINGS, currentConsultations, buildConsultationCollection, buildConsultationDetail, renderConsultationCollectionDocument, renderConsultationDetailDocument } from "../site/consultation_documents.mjs";
+
+const reading = (observedAt) => currentConsultations({ observed_at: observedAt, consultations: materializeConsultations({ asOf: observedAt }).consultations });
 
 test("collection and safe detail documents expose resident-facing consultation facts", () => {
   const view = buildConsultationCollection();
@@ -58,17 +62,43 @@ test("filters preserve a return scope and omit empty optional sections", () => {
 });
 
 test("place and lifecycle filters narrow the materialized collection", () => {
-  const place = buildConsultationCollection({ query: new URLSearchParams("place=Coney+Island") });
+  const place = buildConsultationCollection({ materialization: reading("2026-09-14T00:00:00.000Z"), query: new URLSearchParams("place=Coney+Island") });
   assert.deepEqual(place.records.map((record) => record.id), ["dot-coney-island-transportation-study"]);
 
-  const dated = buildConsultationCollection({ query: new URLSearchParams("lifecycle=dated") });
+  const dated = buildConsultationCollection({ materialization: reading("2026-09-14T00:00:00.000Z"), query: new URLSearchParams("lifecycle=dated") });
   assert.equal(dated.records.length, 2);
   assert.ok(dated.records.every((record) => record.deadline));
 
-  const undated = buildConsultationCollection({ query: new URLSearchParams("lifecycle=undated") });
+  const undated = buildConsultationCollection({ materialization: reading("2026-09-14T00:00:00.000Z"), query: new URLSearchParams("lifecycle=undated") });
   assert.equal(undated.records.length, 4);
   assert.ok(undated.records.every((record) => !record.deadline));
 
-  const closed = buildConsultationCollection({ query: new URLSearchParams("lifecycle=closed") });
+  const closed = buildConsultationCollection({ materialization: reading("2026-09-14T00:00:00.000Z"), query: new URLSearchParams("lifecycle=closed") });
   assert.deepEqual(closed.records.map((record) => record.id), ["cb14-community-budget-fy2028"]);
+});
+
+
+test("pages use the latest reading, so a response date that has passed is shown as passed", () => {
+  const before = buildConsultationDetail("dot-fast-buses-central-brooklyn", { materialization: reading("2026-10-31T12:00:00.000Z") });
+  assert.equal(before.lifecycleLabel, "Response date published");
+  const after = buildConsultationDetail("dot-fast-buses-central-brooklyn", { materialization: reading("2026-12-28T19:41:06.136Z") });
+  assert.equal(after.lifecycleLabel, "Deadline passed");
+  const html = renderConsultationDetailDocument(after);
+  assert.match(html, /Published response date \(passed\)/);
+  assert.match(html, /We last read this invitation on <time datetime="2026-12-28T19:41:06\.136Z">Dec 28, 2026<\/time>/);
+  assert.doesNotMatch(html, /<ul class="consultation-actions">/);
+  const list = (at) => renderConsultationCollectionDocument(buildConsultationCollection({ materialization: reading(at) }));
+  assert.match(list("2026-12-28T19:41:06.136Z"), /Response date \(passed\): Oct 31, 2026/);
+  assert.match(list("2026-10-31T12:00:00.000Z"), /Response date: Oct 31, 2026/);
+});
+
+test("the default reading is the one the daily refresh wrote", () => {
+  const committed = JSON.parse(readFileSync(new URL("../site/data/consultations.json", import.meta.url), "utf8"));
+  assert.equal(currentConsultations().observed_at, committed.observed_at);
+  assert.equal(buildConsultationDetail("dot-secure-bike-parking").observed_at, committed.observed_at);
+});
+
+test("an invitation the daily refresh does not read keeps the day it was read", () => {
+  const bloomingdale = buildConsultationDetail("bloomingdale-library-and-housing", { materialization: reading("2026-12-28T19:41:06.136Z") });
+  assert.match(renderConsultationDetailDocument(bloomingdale), /We last read this invitation on <time datetime="2026-09-14">Sep 14, 2026<\/time>/);
 });

@@ -117,6 +117,18 @@ test("a rebuilt contracts model keeps the day each source was read", () => {
   } } } }), [["passport_contracts", "2026-08-06", "behind"], ["registered_contracts", "2026-12-29T05:58:57.699Z", "current"]]);
 });
 
+test("payments on contract records are dated by the payments file they are looked up in", () => {
+  const spine = { sources: { checkbook_spending: { pulled_at: "2026-08-11T00:00:00.000Z" } } };
+  const read = procurementSourceReadDates({ spine, analyticsPayments: { snapshot_date: "2026-12-10T11:18:47.150Z", generated_at: "2026-12-29T05:00:00.000Z" } });
+  assert.equal(read.checkbook_spending.generated_at, "2026-12-10T11:18:47.150Z");
+});
+
+test("Board of Standards and Appeals hearings carry the day their calendar was read", () => {
+  const at = (generatedAt) => dates("browse_meetings", { coverage: { sources: { bsa_calendar: { available: true, generated_at: generatedAt } } } });
+  assert.deepEqual(at("2026-12-16T03:06:15.842Z"), [["standards_appeals_hearings", "2026-12-16T03:06:15.842Z", "behind"]]);
+  assert.deepEqual(at("2026-12-28T06:00:00.000Z"), [["standards_appeals_hearings", "2026-12-28T06:00:00.000Z", "current"]]);
+});
+
 test("a date that is not a date is unknown, not current", () => {
   assert.equal(recordDate("agencies", "12796|2026-08-06T00:00:00Z", { nowMs: NOW }).state, "unknown");
 });

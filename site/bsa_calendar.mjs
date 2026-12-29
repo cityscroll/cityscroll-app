@@ -168,12 +168,48 @@ export function parseBsaAgendaPages({ pages = [], notice = {}, publication_date 
   });
 }
 
+/**
+ * The hearings the Board announces before their agenda is out, such as
+ * "Monday, January 11, 2027 & Tuesday January 12, 2027, Public Hearing Agenda
+ * begins at 10:00 a.m." Each date is one session at the stated time. The
+ * announcement gives no cases, agenda, venue or publication date, so the
+ * session carries none.
+ */
+export function parseBsaAnnouncedSessions({ statement, source_url } = {}) {
+  const text = clean(statement);
+  const clock = text.match(new RegExp(CLOCK_TIME, "i"))?.[0] || null;
+  const dates = new Map();
+  for (const match of text.matchAll(new RegExp(MONTH_DAY_YEAR, "gi"))) {
+    const date = dateFromHeading(match[0]);
+    if (date && !dates.has(date)) dates.set(date, match);
+  }
+  return [...dates].sort(([a], [b]) => a.localeCompare(b)).map(([date, match], sequence) => ({
+    ...buildBsaSession({
+      session_id: `bsa-${date}`,
+      date,
+      date_phrase: match[0],
+      start_time: clock,
+      time_phrase: clock,
+      source_url,
+      remote_registration_url: null,
+      source_span: { page: null, start: match.index, end: match.index + match[0].length },
+      sequence,
+      venue: null,
+      parser: "bsa_hearing_announcement_v1",
+      basis: "explicit_dated_hearing_announcement",
+    }),
+    agenda_url: null,
+  }));
+}
+
 function pageRegistration(pages, date) {
   const page = pages.find((candidate) => candidate?.date === date);
   return page?.remote_registration_url || null;
 }
 
-export function buildBsaSession({ session_id, date, date_phrase = null, start_time = null, time_phrase = null, source_url, remote_registration_url, notice = {}, items = [], source_span = null, publication_date = null, sequence = null } = {}) {
+const HEARING_ROOM = Object.freeze({ name: "Spector Hall", address: "22 Reade Street, New York, NY 10007", role: "venue" });
+
+export function buildBsaSession({ session_id, date, date_phrase = null, start_time = null, time_phrase = null, source_url, remote_registration_url, notice = {}, items = [], source_span = null, publication_date = null, sequence = null, venue = HEARING_ROOM, parser = "bsa_agenda_sections_v1", basis = "explicit_dated_agenda_section" } = {}) {
   const phases = [
     { id: `${session_id}:executive-review`, kind: "executive_review", state: "observation", access: "watch" },
     { id: `${session_id}:public-hearing`, kind: "public_hearing", state: "applicant_response_and_public_testimony", access: "register_to_testify" },
@@ -192,7 +228,7 @@ export function buildBsaSession({ session_id, date, date_phrase = null, start_ti
     title: `Board of Standards and Appeals hearing — ${date}`,
     source_url,
     agenda_url: source_url,
-    venue: { name: "Spector Hall", address: "22 Reade Street, New York, NY 10007", role: "venue" },
+    ...(venue ? { venue } : {}),
     activity: "observe",
     observer_access: { watch_url: "https://www.youtube.com/@NYCBSA", remote_join_url: remote_registration_url },
     participation: { links: [{ label: "BSA attendance procedures", url: "https://www.nyc.gov/site/bsa/public-hearings/procedures-for-attendance.page" }] },
@@ -200,8 +236,8 @@ export function buildBsaSession({ session_id, date, date_phrase = null, start_ti
     agenda_items: items,
     phases,
     source_record_id: session_id,
-    source_receipt: { schema: "cityscroll.document_processing_receipt.v1", status: "ok", parser: "bsa_agenda_sections_v1", publication_date, source_url },
-    provenance: { basis: "explicit_dated_agenda_section", source_span },
+    source_receipt: { schema: "cityscroll.document_processing_receipt.v1", status: "ok", parser, publication_date, source_url },
+    provenance: { basis, source_span },
   });
   return { ...row, schema: BSA_CALENDAR_SCHEMA, sequence, source_span, publication_date, agenda_items: items, phases, notice_id: notice.request_id || null, source_url, remote_registration_url, ...(timeEvidence ? { source_entry_evidence: timeEvidence } : {}) };
 }
