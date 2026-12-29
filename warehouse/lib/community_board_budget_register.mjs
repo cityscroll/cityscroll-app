@@ -22,6 +22,13 @@
  * only those two boilerplate differences removed — instead of collapsing to a
  * single "changed" flag a reader would have to trust.
  *
+ * A third thing happens between publications that is neither of those: the
+ * later publication prints the wrapper sentence and stops, with no position
+ * after it. The words differ, and they still differ once the boilerplate is
+ * removed, but there is no second position to set the first one against. Every
+ * comparison says when that happened, on either side, so a position that went
+ * unprinted is never read as a position that changed.
+ *
  * Identity
  * --------
  * The publisher's full tracking code identifies a request inside one fiscal
@@ -246,6 +253,25 @@ export function boilerplateNormalizedResponseText(value) {
     .replace(/\badopted\b/g, "")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+/**
+ * What is left of an answer when the publisher printed its wrapper sentence
+ * and no position after it: "OMB supports the agency's position."
+ */
+const WRAPPER_WITHOUT_A_POSITION = /^omb supports the agency.s position[.:]?$/;
+
+/**
+ * Whether a published answer prints a position at all.
+ *
+ * An answer prints none when nothing is left once the boilerplate is removed,
+ * or when all that is left is the wrapper sentence with nothing after it. Such
+ * an answer says a position exists and does not say what it is, so it cannot be
+ * compared with the answer before it: the position may be the same one.
+ */
+export function responsePrintsPosition(value) {
+  const remainder = boilerplateNormalizedResponseText(value);
+  return remainder !== "" && !WRAPPER_WITHOUT_A_POSITION.test(remainder);
 }
 
 /**
@@ -479,6 +505,9 @@ export function buildCommunityBoardBudgetRegister({
 
   let sourceTextDiffers = 0;
   let normalizedDiffers = 0;
+  let laterPositionNotPrinted = 0;
+  let earlierPositionNotPrinted = 0;
+  let positionPrintedInBoth = 0;
   let comparablePairs = 0;
   let derivedTitles = 0;
   let diagnosticVersions = 0;
@@ -500,14 +529,24 @@ export function buildCommunityBoardBudgetRegister({
       const after = comparable[index];
       const rawDiffers = comparableResponseText(before.response) !== comparableResponseText(after.response);
       const strippedDiffers = boilerplateNormalizedResponseText(before.response) !== boilerplateNormalizedResponseText(after.response);
+      // A side that prints no position has nothing to compare, so a remaining
+      // difference is only called a difference between two positions when
+      // both publications printed one.
+      const laterNotPrinted = strippedDiffers && !responsePrintsPosition(after.response);
+      const earlierNotPrinted = strippedDiffers && !responsePrintsPosition(before.response);
       comparablePairs += 1;
       if (rawDiffers) sourceTextDiffers += 1;
       if (strippedDiffers) normalizedDiffers += 1;
+      if (laterNotPrinted) laterPositionNotPrinted += 1;
+      if (earlierNotPrinted) earlierPositionNotPrinted += 1;
+      if (strippedDiffers && !laterNotPrinted && !earlierNotPrinted) positionPrintedInBoth += 1;
       comparisons.push({
         from_publication: before.publication,
         to_publication: after.publication,
         source_text_differs: rawDiffers,
         differs_after_boilerplate_removed: strippedDiffers,
+        earlier_position_not_printed: earlierNotPrinted,
+        later_position_not_printed: laterNotPrinted,
       });
     }
     rows.push({ ...request, response_comparisons: comparisons });
@@ -539,6 +578,7 @@ export function buildCommunityBoardBudgetRegister({
     comparison_semantics: {
       source_text: "Whitespace and letter case neutralized; every other character difference counts.",
       boilerplate_removed: "Also removes the publisher's wrapper sentence and the round label that names the publication.",
+      position_not_printed: "The texts differ after boilerplate removal, and that publication prints the wrapper sentence or nothing where the position would be. A position that is not printed is not a changed answer.",
       what_a_difference_means: "The written answer reads differently. It does not establish funding, a commitment, or delivery.",
     },
     publications: publicationLineage,
@@ -562,6 +602,9 @@ export function buildCommunityBoardBudgetRegister({
       comparable_version_pairs: comparablePairs,
       responses_differing_in_source_text: sourceTextDiffers,
       responses_differing_after_boilerplate_removed: normalizedDiffers,
+      responses_with_later_position_not_printed: laterPositionNotPrinted,
+      responses_with_earlier_position_not_printed: earlierPositionNotPrinted,
+      responses_differing_with_position_printed_in_both: positionPrintedInBoth,
     },
     agency_bindings: [...agencyLabels.entries()]
       .sort(([a], [b]) => a.localeCompare(b))

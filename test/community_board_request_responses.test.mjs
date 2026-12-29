@@ -22,6 +22,8 @@
  *     forward-dated release reaches no reader and no comparison
  *   - an answer that reads differently and an answer whose publisher wrapper
  *     moved are two findings, and the second is not a civic outcome
+ *   - an answer whose later publication prints no position is a third finding:
+ *     nothing was printed to compare, so it is never counted as a changed answer
  *   - a priority number is scoped to one agency and one budget type, and is
  *     never presented as a place in a citywide queue
  *   - the board list and the agency list are the same population, request for
@@ -114,6 +116,11 @@ const NEWKIRK_PLAZA_TRANSIT = "214202735E";
 const WRAPPER_ONLY = "214202727E";
 // Shore Boulevard Promenade: supported by the agency, without capital funding.
 const SHORE_BOULEVARD = "215202712C";
+// The Bronx CB3 internet access request. The earlier publication prints the
+// agency's position; the later one prints the publisher's wrapper sentence and
+// no position after it.
+const BRONX_CB3 = "bronx-cb-03";
+const POSITION_NOT_PRINTED = "103202720C";
 
 const NAMED_AGENCIES = ["environmental-protection", "transportation", "parks-and-recreation"];
 
@@ -158,6 +165,40 @@ function independentRegister() {
 }
 
 const INDEPENDENT = independentRegister();
+
+/**
+ * What happened to one answer between two publications, classified without the
+ * module under test: the same text, only the publisher's wrapper moved, the
+ * later publication prints no position, or two printed positions that differ.
+ */
+function independentAnswerState(earlier, later) {
+  const plain = (value) => String(value ?? "").replace(/\s+/g, " ").trim().toLowerCase();
+  const stripped = (value) => plain(value)
+    .replace(/^omb supports the agency.s position as follows:\s*/, "")
+    .replace(/\b(?:executive|adopted)\b/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  const printsPosition = (value) => {
+    const rest = stripped(value);
+    return rest !== "" && !/^omb supports the agency.s position[.:]?$/.test(rest);
+  };
+  if (plain(earlier) === plain(later)) return "same";
+  if (stripped(earlier) === stripped(later)) return "wrapper_only";
+  if (!printsPosition(later)) return "position_not_printed";
+  if (!printsPosition(earlier)) return "earlier_position_not_printed";
+  return "changed";
+}
+
+/** The states of every compared answer on one board, counted independently. */
+function independentAnswerStates(boardId) {
+  const counts = { same: 0, wrapper_only: 0, position_not_printed: 0, earlier_position_not_printed: 0, changed: 0 };
+  for (const row of INDEPENDENT.get(boardId).values()) {
+    for (let index = 1; index < row.responses.length; index += 1) {
+      counts[independentAnswerState(row.responses[index - 1], row.responses[index])] += 1;
+    }
+  }
+  return counts;
+}
 
 function boardView(bodyId, { register = REGISTER, document: doc } = {}) {
   const source = doc !== undefined ? doc : DOCUMENTS.find((row) => row.board_id === bodyId);
@@ -414,12 +455,183 @@ test("a moved publisher wrapper is reported as a moved wrapper, never as a new a
   ));
 });
 
+test("an answer whose later publication prints no position is not a changed answer", () => {
+  const request = requestOf(BRONX_CB3, POSITION_NOT_PRINTED);
+  const [first, later] = request.answers;
+  // The published text is kept whole on both sides, exactly as it was printed.
+  assert.match(first.response, /^OMB supports the agency's position as follows: Agency does not support/);
+  assert.equal(later.response, "OMB supports the agency’s position.");
+  assert.equal(later.position_not_printed, true);
+  assert.equal(later.changed, false, "a position that was not printed is not a changed answer");
+  assert.equal(later.wrapper_only, false, "the earlier position is gone, so the answer does not read the same");
+  assert.equal(first.position_not_printed, null, "the first published answer has nothing before it");
+  assert.equal(request.changed_answer, false);
+  assert.equal(request.position_not_printed_answer, true);
+
+  const rendered = boardSection(BRONX_CB3);
+  const row = rendered.match(/<li class="node-record board-budget-request" id="budget-request-103202720c"[\s\S]*?<\/ol>/);
+  assert.ok(row, "the request row is rendered");
+  assert.match(row[0], /data-changed-answer="0"/);
+  assert.match(row[0], /data-publication="20260630" data-answer-state="position_not_printed"/);
+  const text = textOf(row[0]);
+  assert.ok(text.includes("OMB supports the agency’s position."));
+  assert.ok(text.includes(
+    "This publication does not print the agency's position. "
+    + "That is not a change from the answer published May 12, 2026.",
+  ));
+  assert.ok(!text.includes("This answer reads differently"));
+
+  // The agency's own page carries the same note on the one answer it shows.
+  const compact = agencySection(request.agency.agency_id);
+  const compactRow = compact.match(/<li class="node-record board-budget-request" id="budget-request-103202720c"[\s\S]*?<\/ol>/);
+  if (compactRow) {
+    assert.match(compactRow[0], /data-answer-state="position_not_printed"/);
+    assert.ok(textOf(compactRow[0]).includes("This publication does not print the agency's position."));
+  }
+});
+
+test("every compared answer is in exactly one of three reported states, on every board", () => {
+  const totals = { changed: 0, wrapper_only: 0, position_not_printed: 0 };
+  for (const document of DOCUMENTS) {
+    const view = boardView(document.board_id);
+    const expected = independentAnswerStates(document.board_id);
+    const seen = { changed: 0, wrapper_only: 0, position_not_printed: 0 };
+    for (const request of view.groups.flatMap((group) => group.requests)) {
+      for (const answer of request.answers) {
+        const flags = [answer.changed, answer.wrapper_only, answer.position_not_printed];
+        if (answer.previous_publication_date === null) {
+          assert.deepEqual(flags, [null, null, null]);
+          continue;
+        }
+        assert.ok(flags.filter((flag) => flag === true).length <= 1, `${request.tracking_code} reports two states at once`);
+        if (answer.changed) seen.changed += 1;
+        if (answer.wrapper_only) seen.wrapper_only += 1;
+        if (answer.position_not_printed) seen.position_not_printed += 1;
+      }
+    }
+    assert.equal(seen.changed, expected.changed, `${document.board_id} changed answers`);
+    assert.equal(seen.wrapper_only, expected.wrapper_only, `${document.board_id} moved wrappers`);
+    assert.equal(seen.position_not_printed, expected.position_not_printed, `${document.board_id} unprinted positions`);
+    // No retained answer prints a position where the earlier publication
+    // printed none. If one appears, it must not be folded into a reported state.
+    assert.equal(expected.earlier_position_not_printed, 0, `${document.board_id} earlier unprinted positions`);
+    assert.equal(view.changed_answer_count, expected.changed);
+    assert.equal(view.position_not_printed_answer_count, expected.position_not_printed);
+    for (const key of Object.keys(totals)) totals[key] += seen[key];
+  }
+  // The three states are a partition of the answers whose text differs at all,
+  // and the unprinted positions are a part of what used to be called changed.
+  assert.equal(
+    totals.changed + totals.wrapper_only + totals.position_not_printed,
+    REGISTER.counts.responses_differing_in_source_text,
+  );
+  assert.equal(
+    totals.changed + totals.position_not_printed,
+    REGISTER.counts.responses_differing_after_boilerplate_removed,
+  );
+  assert.ok(totals.position_not_printed > 0, "the retained publications hold unprinted positions");
+  assert.ok(totals.changed > 0);
+});
+
+test("the section header counts unprinted positions apart from changed answers", () => {
+  const view = boardView(BRONX_CB3);
+  const expected = independentAnswerStates(BRONX_CB3);
+  assert.ok(expected.position_not_printed > 1, "the named board holds several");
+  const rendered = boardSection(BRONX_CB3);
+  assert.match(rendered, new RegExp(`data-position-not-printed-count="${expected.position_not_printed}"`));
+  assert.match(rendered, new RegExp(`data-changed-answer-count="${expected.changed}"`));
+  assert.ok(textOf(rendered).includes(
+    `${expected.position_not_printed} requests carry a later answer that does not print the agency's position. `
+    + "Those are not counted as changed answers.",
+  ));
+  // A board with none says nothing about them.
+  const without = DOCUMENTS.map((document) => document.board_id)
+    .find((boardId) => independentAnswerStates(boardId).position_not_printed === 0);
+  assert.ok(without, "some board holds none");
+  assert.equal(boardView(without).position_not_printed_answer_count, 0);
+  assert.ok(!boardSection(without).includes("data-position-not-printed-count"));
+  assert.ok(!textOf(boardSection(without)).includes("does not print the agency's position"));
+  // The count is the same population from the agency's side.
+  const agency = agencyView(requestOf(BRONX_CB3, POSITION_NOT_PRINTED).agency.agency_id);
+  assert.equal(
+    agency.position_not_printed_answer_count,
+    agency.boards.reduce((total, board) => total + board.position_not_printed_answer_count, 0),
+  );
+  assert.ok(agency.position_not_printed_answer_count >= expected.position_not_printed);
+  assert.match(agencySection(agency.agency_id), /data-position-not-printed-count="\d+"/);
+});
+
+test("a register that states the unprinted position itself is read the same way", () => {
+  // The materialized register carries the state on each comparison. A register
+  // materialized before it did is read from the two published texts, and the
+  // two readings never disagree.
+  const document = DOCUMENTS.find((row) => row.board_id === BRONX_CB3);
+  const stated = {
+    ...document,
+    requests: document.requests.map((request) => ({
+      ...request,
+      response_comparisons: request.response_comparisons.map((comparison) => {
+        const served = request.versions.filter((version) => version.servable);
+        const before = served.find((version) => version.publication === comparison.from_publication);
+        const after = served.find((version) => version.publication === comparison.to_publication);
+        const state = independentAnswerState(before.response, after.response);
+        return {
+          ...comparison,
+          earlier_position_not_printed: state === "earlier_position_not_printed",
+          later_position_not_printed: state === "position_not_printed",
+        };
+      }),
+    })),
+  };
+  const derived = boardView(BRONX_CB3, { document });
+  const read = boardView(BRONX_CB3, { document: stated });
+  assert.deepEqual(JSON.parse(JSON.stringify(read)), JSON.parse(JSON.stringify(derived)));
+
+  // And the stated flag is what decides, when it is there.
+  const flipped = {
+    ...stated,
+    requests: stated.requests.map((request) => (request.tracking_code === POSITION_NOT_PRINTED
+      ? { ...request, response_comparisons: request.response_comparisons.map((row) => ({ ...row, later_position_not_printed: false })) }
+      : request)),
+  };
+  const later = boardView(BRONX_CB3, { document: flipped }).groups
+    .flatMap((group) => group.requests)
+    .find((row) => row.tracking_code === POSITION_NOT_PRINTED).answers[1];
+  assert.equal(later.position_not_printed, false);
+  assert.equal(later.changed, true);
+});
+
+test("a position printed where the earlier publication printed none is given no borrowed sentence", () => {
+  // No retained publication holds this case. It is built here so the reading
+  // is settled before the publisher produces one: with nothing printed before
+  // it, the later answer is not called changed, and not called the same.
+  const document = DOCUMENTS.find((row) => row.board_id === BRONX_CB3);
+  const reversed = {
+    ...document,
+    requests: document.requests.map((request) => {
+      if (request.tracking_code !== POSITION_NOT_PRINTED) return request;
+      const [first, later, ...rest] = request.versions;
+      return { ...request, versions: [{ ...first, response: later.response }, { ...later, response: first.response }, ...rest] };
+    }),
+  };
+  const view = boardView(BRONX_CB3, { document: reversed });
+  const request = view.groups.flatMap((group) => group.requests).find((row) => row.tracking_code === POSITION_NOT_PRINTED);
+  const later = request.answers[1];
+  assert.equal(later.earlier_position_not_printed, true);
+  assert.equal(later.changed, false);
+  assert.equal(later.position_not_printed, false);
+  assert.equal(later.wrapper_only, false);
+  assert.equal(request.changed_answer, false);
+  const rendered = renderCommunityBoardBudgetRequestsSection(view);
+  const row = rendered.match(/<li class="node-record board-budget-request" id="budget-request-103202720c"[\s\S]*?<\/ol>/);
+  assert.match(row[0], /data-publication="20260630" data-answer-state="earlier_position_not_printed"/);
+  assert.ok(!row[0].includes("board-budget-request-answer-note"));
+});
+
 test("the changed-answer count is the register's own measure, on both surfaces", () => {
   const view = boardView(BROOKLYN_CB14);
-  let expected = 0;
-  for (const request of DOCUMENTS.find((row) => row.board_id === BROOKLYN_CB14).requests) {
-    if ((request.response_comparisons || []).some((row) => row.differs_after_boilerplate_removed)) expected += 1;
-  }
+  const expected = independentAnswerStates(BROOKLYN_CB14).changed;
+  assert.ok(expected > 1, "the named board holds several changed answers");
   assert.equal(view.changed_answer_count, expected);
   const rendered = textOf(boardSection(BROOKLYN_CB14));
   assert.ok(rendered.includes(`${expected} requests carry an answer that reads differently in the later publication.`));
@@ -443,10 +655,11 @@ test("nothing on either surface scores how an agency answered", () => {
   }
   const view = agencyView("parks-and-recreation");
   // The only aggregates either surface publishes are the register's own counts:
-  // how many requests, how many boards, and how many answers read differently.
+  // how many requests, how many boards, how many answers read differently, and
+  // how many later answers print no position.
   assert.deepEqual(
     Object.keys(view).filter((key) => key.endsWith("_count")).sort(),
-    ["board_count", "changed_answer_count", "request_count"],
+    ["board_count", "changed_answer_count", "position_not_printed_answer_count", "request_count"],
   );
   const rendered = agencySection("parks-and-recreation");
   assert.equal(/data-[a-z-]*(rate|score|percent)/.exec(rendered), null);

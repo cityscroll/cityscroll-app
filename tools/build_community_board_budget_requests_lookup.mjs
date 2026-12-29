@@ -69,6 +69,30 @@ function previewRow(row) {
   };
 }
 
+/**
+ * How many of a board's requests carry an answer whose text differs once the
+ * publisher's boilerplate is removed. This is the register's own measure.
+ *
+ * The lookup was first published with this figure under the key
+ * `changed_answer_count`, before the board page told a changed answer apart
+ * from a later answer that prints no position. The key and the figure stay as
+ * published, so the pinned lookup does not move. The lookup's reader does not
+ * present the figure as a count of changed answers; that reading lives on the
+ * board page, which reads the register itself.
+ */
+function differingAnswerRequestCount(view) {
+  let count = 0;
+  for (const group of view.groups || []) {
+    for (const row of group.requests) {
+      const differs = row.answers.some((answer) => answer.changed === true
+        || answer.position_not_printed === true
+        || answer.earlier_position_not_printed === true);
+      if (differs) count += 1;
+    }
+  }
+  return count;
+}
+
 export function buildCommunityBoardBudgetRequestsLookup(inputs = {}) {
   const geography = inputs.geography || readJson("site/data/community_board_geography_lookup.json");
   const registerIndex = inputs.registerIndex || readJson("site/data/community_board_budget_register.json");
@@ -91,7 +115,7 @@ export function buildCommunityBoardBudgetRequestsLookup(inputs = {}) {
       state: view.state,
       request_count: view.request_count,
       agency_count: view.agency_count,
-      changed_answer_count: view.changed_answer_count,
+      changed_answer_count: differingAnswerRequestCount(view),
       fiscal_years: view.fiscal_years,
       ...(view.state === BUDGET_REQUEST_STATES.UNAVAILABLE
         ? { unavailable_reason: document?.unavailable_reason || registerIndex?.unavailable_reason || "budget register read failed" }
