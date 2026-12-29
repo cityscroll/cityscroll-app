@@ -609,6 +609,7 @@
 /site/land_project_geometry.mjs
 /site/land_project_map_points.mjs
 /site/land_project_route.mjs
+/site/land_project_step.mjs
 /site/land_projects_attach.mjs
 /site/land_projects_presentation.mjs
 /site/land_record_links.mjs
@@ -1164,6 +1165,7 @@
 /worker/src/ingest.mjs
 /worker/src/inv.mjs
 /worker/src/land_projects.mjs
+/worker/src/land_steps.mjs
 /worker/src/land_upcoming_hearings.mjs
 /worker/src/lib/
 /worker/src/mail_probe.mjs

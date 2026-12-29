@@ -95,13 +95,26 @@ export function landHref(state, { set = {}, drop = [] } = {}) {
   return `${LAND_PAGE_ROUTE}${query ? `?${query}` : ""}`;
 }
 
-export async function loadLandPage(state, { readAsset } = {}) {
+/** The step from the latest stored read replaces the one in the committed list. */
+function withLatestStep(project, steps) {
+  const latest = steps?.[clean(project?.project_id, 40)];
+  if (!latest) return project;
+  return {
+    ...project,
+    public_status: latest.public_status || project.public_status,
+    current_milestone: latest.state === "completed" ? `${latest.title} completed` : latest.title,
+    current_milestone_date: latest.day || null,
+  };
+}
+
+export async function loadLandPage(state, { readAsset, readSteps = async () => null } = {}) {
   let projects = [];
   let generatedAt = null;
   try {
-    const [catRes, defRes] = await Promise.all([
+    const [catRes, defRes, latest] = await Promise.all([
       readAsset(LAND_CATALOG_PATH).catch(() => null),
       readAsset(LAND_DEFAULT_PATH).catch(() => null),
+      readSteps().catch(() => null),
     ]);
     const cat = catRes?.ok ? await catRes.json() : null;
     const def = defRes?.ok ? await defRes.json() : null;
@@ -112,7 +125,7 @@ export async function loadLandPage(state, { readAsset } = {}) {
       const id = clean(p?.project_id, 40);
       if (!id || seen.has(id)) continue;
       seen.add(id);
-      merged.push(p);
+      merged.push(withLatestStep(p, latest?.steps));
     }
     projects = merged.sort((a, b) =>
       String(b?.current_milestone_date || b?.noticed_date || "").localeCompare(

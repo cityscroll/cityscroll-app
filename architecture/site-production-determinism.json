@@ -431,6 +431,7 @@
     "site/land_project_geometry.mjs",
     "site/land_project_map_points.mjs",
     "site/land_project_route.mjs",
+    "site/land_project_step.mjs",
     "site/land_projects_attach.mjs",
     "site/land_projects_presentation.mjs",
     "site/land_record_links.mjs",

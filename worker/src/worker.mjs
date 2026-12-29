@@ -156,6 +156,7 @@ import { handleCapitalProjects } from "./capital_projects.mjs";
 import { handleRecordDates } from "./record_dates.mjs";
 import "../../site/land_projects_attach.mjs";
 import { handleLandDecisionPath, handleLandProject, handleLandProjectsBrowse } from "./land_projects.mjs";
+import { handleLandSteps, refreshLandSteps } from "./land_steps.mjs";
 import { startMorningZapOutcomes, withWorkerAcquisitionReceipt } from "./lib/worker_acquisition_runtime.mjs";
 import {
   beginCostControlProbe,
@@ -650,6 +651,7 @@ const worker = {
     if (pathname === "/capital-projects") return handleCapitalProjects(request, env);
     if (pathname === "/land-project") return handleLandProject(request, env);
     if (pathname === "/land-decision-path") return handleLandDecisionPath(request, env);
+    if (pathname === "/land-steps") return handleLandSteps(request, env);
     if (pathname === "/land-projects") return handleLandProjectsBrowse(request, env);
     if (pathname === "/people-organizations") return handlePeopleOrganizations(request, env);
     if (pathname === "/search") return handleSearch(request, env, { ctx });
@@ -921,6 +923,8 @@ const worker = {
         }),
       });
       await morningZap;
+      const landSteps = await runScheduledStep("land steps", () => refreshLandSteps(env), { timeoutMs: scheduledStepDeadlineMs(env) });
+      console.log("land steps:", JSON.stringify(landSteps?.value ?? { status: "failed", reason: String(landSteps?.error?.message || "") }));
       if (workerAcquires(env, "land-upcoming-hearings")) await runAcquisitionStep({
         env, sourceContractId: "city-record", runId,
         label: "land upcoming hearings", logLabel: "land upcoming hearings",

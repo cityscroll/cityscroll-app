@@ -164,6 +164,7 @@ const CITY_RECORD_SODA = "https://data.cityofnewyork.us/resource/dg92-zbpx.json"
 const NOTICE_READ_MODEL = "https://api.cityscroll.org/notice";
 const RULES_READ_MODEL = "https://api.cityscroll.org/rules";
 const LAND_PROJECT_READ_MODEL = "https://api.cityscroll.org/land-project";
+const LAND_STEPS_READ_MODEL = "https://api.cityscroll.org/land-steps";
 // The Worker serves the content-addressed R2 data plane on its API host. A release
 // published there can be newer than the static copy this Pages deployment ships.
 const SHARED_MEETING_DATA_ORIGIN = "https://api.cityscroll.org";
@@ -2125,6 +2126,7 @@ async function handleLandPage(request, env, url) {
   const parsed = parseLandQuery(url.searchParams);
   const { state, result, statusCounts } = await loadLandPage(parsed, {
     readAsset: (path) => staticAsset(env, request, path),
+    readSteps: () => storedLandAnswer(LAND_STEPS_READ_MODEL, 900),
   });
   return capabilityDocumentResponse(request, url, result, {
     html: ({ externalReturn, externalBridge }) => renderLandCapabilityPage(result, {
@@ -2510,21 +2512,25 @@ function landProjectUnavailableResponse() {
   });
 }
 
-/** The stored latest read of one project. Null sends the page to its committed list. */
-async function latestLandProjectRead(id) {
+/** Our own stored land answers. Null sends a page to its committed list. */
+async function storedLandAnswer(readModel, cacheTtl) {
   try {
-    const readModel = new URL(LAND_PROJECT_READ_MODEL);
-    readModel.searchParams.set("id", id);
     const response = await fetch(readModel, {
       headers: { Accept: "application/json" },
       signal: AbortSignal.timeout(4_000),
-      cf: { cacheTtl: 300, cacheEverything: true },
+      cf: { cacheTtl, cacheEverything: true },
     });
-    const answer = response.ok ? await response.json() : null;
-    return answer?.availability === "available" ? answer.project : null;
+    return response.ok ? await response.json() : null;
   } catch {
     return null;
   }
+}
+
+async function latestLandProjectRead(id) {
+  const readModel = new URL(LAND_PROJECT_READ_MODEL);
+  readModel.searchParams.set("id", id);
+  const answer = await storedLandAnswer(readModel, 300);
+  return answer?.availability === "available" ? answer.project : null;
 }
 
 async function handleLandProject(request, env, id) {

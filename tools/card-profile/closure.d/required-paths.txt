@@ -297,6 +297,7 @@ site/keyword_search_index_shards.mjs
 site/land_action_procedure_resolution.mjs
 site/land_affected_review_body.mjs
 site/land_authority_summary.mjs
+site/land_capability_page.mjs
 site/land_catalog_generation.mjs
 site/land_filing_evidence_facet.mjs
 site/land_filter_parity.mjs
@@ -307,6 +308,7 @@ site/land_phase_spine.mjs
 site/land_procedure_facet.mjs
 site/land_project_catalog.mjs
 site/land_project_route.mjs
+site/land_project_step.mjs
 site/land_projects_attach.mjs
 site/land_regulatory_effect.mjs
 site/land_status_facets.mjs
@@ -439,6 +441,7 @@ test/fixtures/rules_stage/20260728026.json
 test/fixtures/source_contracts/mocs-field-case.json
 test/fixtures/watch_text_query/procurement_titles_snapshot.json
 test/fixtures/zap_outcomes/joined_timbale_terrace.json
+test/fixtures/zap_outcomes/scheduled_review_meeting_2025X0283.json
 test/helpers/attach_land_projects_presentation.mjs
 test/helpers/near_you_local_escape_fixture.mjs
 test/helpers/near_you_place_suggestions_fixture.mjs
@@ -641,6 +644,7 @@ worker/src/inbound.mjs
 worker/src/ingest.mjs
 worker/src/inv.mjs
 worker/src/land_projects.mjs
+worker/src/land_steps.mjs
 worker/src/land_upcoming_hearings.mjs
 worker/src/lib/account.mjs
 worker/src/lib/action_log.mjs
