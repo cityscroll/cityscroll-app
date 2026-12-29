@@ -65,6 +65,7 @@ export const ROUTE_INVENTORY = Object.freeze([
   { path: "/oversight/one-bidder/", id: "oversight-one-bidder", kind: "html", marker: CONTENT_MARKER },
   { path: "/oversight/leased-property-owners/", id: "oversight-leased-property-owners", kind: "html", marker: CONTENT_MARKER },
   { path: "/oversight/vendor-connections/", id: "oversight-vendor-connections", kind: "html", marker: CONTENT_MARKER },
+  { path: "/oversight/retroactive-registration/", id: "oversight-retroactive-registration", kind: "html", marker: CONTENT_MARKER },
   { path: "/capital-projects/", id: "capital-projects", kind: "html", marker: CONTENT_MARKER },
   { path: "/investigate/", id: "investigate", kind: "html", marker: CONTENT_MARKER },
   { path: "/about.html", id: "about", kind: "html", marker: CONTENT_MARKER, externalSameOrigin: true },

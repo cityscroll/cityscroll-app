@@ -686,6 +686,68 @@ const MEASURES = [
     ],
     dated: (v) => `Doing Business filings as of ${longDate(v.doing_business_snapshot_date)}; vendor pairs as of ${longDate(v.leads_as_of)}.`,
   },
+  {
+    id: "registration_retroactivity",
+    anchor: "retroactive-registration",
+    title: () => "Contracts registered after work began",
+    drill: "/browse/contracts/?retroactive=true",
+    lookup: ["See the contracts", "/browse/contracts/?retroactive=true"],
+    answer: (f) => `${whole(f.registered_more_than_30_days_after_start)} prime contracts outside master-agreement pools were registered more than 30 days after the start date, and ${whole(f.registered_after_end_date)} were registered after the end date.`,
+    table: (f) => ({
+      caption: "Prime contracts by registration group",
+      head: ["Group", "Contracts"],
+      rows: [
+        ["Ordinary contracts", count(f.standard_stratum_contracts)],
+        ["Council or borough discretionary", count(f.council_or_borough_discretionary_contracts)],
+        ["Master agreements", count(f.master_agreement_pool_contracts)],
+        ["Public utilities", count(f.public_entity_or_utility_contracts)],
+        ["Required or exempt purchases", count(f.statutory_mandate_or_exempt_contracts)],
+        ["Purchases from other governments", count(f.intergovernmental_contracts)],
+        ["All prime contracts", count(f.prime_contracts)],
+      ],
+    }),
+    note: (f) => `${whole(f.june_registrations)} registrations (${percent(f.june_registration_share)}) fall in June, ${Number(f.june_surge_against_a_uniform_month).toFixed(1)} times an even month's share, and ${whole(f.june_surge_agencies_flagged)} agencies show that June surge. ${whole(f.registered_more_than_365_days_clean_standard)} ordinary contracts, worth ${dollars(f.registered_more_than_365_days_current_usd)}, were registered more than a year after the start date.`,
+    read: (v, document) => ({ label: "Counted", on: document.generated_at }),
+    sources: [["Checkbook NYC", "https://www.checkbooknyc.com/"]],
+    measures: "Checkbook NYC prints a start date, an end date and a registration date on each prime contract. This counts contracts registered after the start date, contracts registered after the end date, and how many of those registrations fall in June. Ordinary contracts are counted beside Council and borough discretionary awards, master agreements, public utilities, required or exempt purchases, and purchases from other governments, because those groups follow different registration calendars.",
+    figures: (f) => [
+      ["Prime contracts", whole(f.prime_contracts)],
+      ["Ordinary contracts", whole(f.standard_stratum_contracts)],
+      ["Structural controls", whole(f.structural_control_contracts)],
+      ["Council or borough discretionary", whole(f.council_or_borough_discretionary_contracts)],
+      ["Master agreements", whole(f.master_agreement_pool_contracts)],
+      ["Public utilities", whole(f.public_entity_or_utility_contracts)],
+      ["Required or exempt purchases", whole(f.statutory_mandate_or_exempt_contracts)],
+      ["Purchases from other governments", whole(f.intergovernmental_contracts)],
+      ["Registered more than 30 days after the start date, outside master-agreement pools", whole(f.registered_more_than_30_days_after_start)],
+      ["Registered more than 90 days after the start date", whole(f.registered_more_than_90_days_after_start)],
+      ["Registered more than a year after the start date", whole(f.registered_more_than_365_days_after_start)],
+      ["Of those year-late contracts, ordinary ones outside discretionary and required purchases", `${whole(f.registered_more_than_365_days_clean_standard)}, worth ${dollars(f.registered_more_than_365_days_current_usd)}`],
+      ["Registered after the end date", `${whole(f.registered_after_end_date)}, worth ${dollars(f.registered_after_end_date_current_usd)}`],
+      ["June registrations", `${whole(f.june_registrations)} (${percent(f.june_registration_share)})`],
+      ["Agencies with a June surge", whole(f.june_surge_agencies_flagged)],
+    ],
+    limits: [
+      "That work began before the City approved it. A late registration can follow review by several City offices, a budget clearance, or an amendment, as well as a late submission.",
+      "That a contract registered after its end date was unauthorized work. Registration notes, renewal records and emergency waivers can explain the date.",
+      "That master agreements, Council and borough discretionary awards, public utilities, required purchases and purchases from other governments are free of the pattern. They are counted beside ordinary contracts and shown with them.",
+      "That a payment dated before registration, or before the start date, was improper. It can be a carryover, an authorized advance or a posting adjustment. Payments here are for one fiscal year only.",
+      "That the printed start date is the day work began. A date entered with the wrong century, or a lease that began long before it was registered, is still counted in the band those printed dates give.",
+      "That an ordinary contract is with a private vendor, or that the agency chose the award method freely. Public bodies are set aside by a short list of names, and a public body that is not on it stays in the ordinary group.",
+      "Anything about contracts that are not registered expense contracts in Checkbook NYC, or about a contract after the day these records were counted.",
+    ],
+    dated: (v) => `Fiscal year ${v.spending_window.fiscal_years.join(", ")}.`,
+    more: (f, d) => ({
+      summary: "Agencies registering late",
+      caption: "Agencies with the most contracts registered after the end date",
+      head: ["Agency", "More than a year after the start", "Registered after the end date"],
+      rows: d.top_agencies_by_post_end_then_year_late.map((row) => [
+        { text: row.agency, href: `/browse/contracts/?retroactive=true&ap_agency=${encodeURIComponent(row.agency)}` },
+        whole(row.retro_gt_365d),
+        whole(row.post_end_registrations),
+      ]),
+    }),
+  },
 ];
 
 function figureList(rows) {
@@ -705,9 +767,12 @@ function namedTable(table) {
   const tag = table.status
     ? ` <span class="oversight-status oversight-status-${table.status}">${escapeHtml(STATUS_LABELS[table.status])}</span>`
     : "";
+  const linked = (value) => (value && typeof value === "object" && value.href
+    ? `<a href="${escapeHtml(value.href)}">${escapeHtml(value.text)}</a>`
+    : escapeHtml(value));
   const head = table.head.map((cell) => `<th scope="col">${escapeHtml(cell)}</th>`).join("");
   const body = table.rows
-    .map((row) => `<tr>${row.map((cell, index) => (index === 0 ? `<th scope="row">${escapeHtml(cell)}</th>` : `<td>${escapeHtml(cell)}</td>`)).join("")}</tr>`)
+    .map((row) => `<tr>${row.map((cell, index) => (index === 0 ? `<th scope="row">${linked(cell)}</th>` : `<td>${linked(cell)}</td>`)).join("")}</tr>`)
     .join("\n");
   return `<details class="oversight-more"><summary>${escapeHtml(table.summary)}</summary>
 <div class="oversight-scroll"><table><caption>${escapeHtml(table.caption)}${tag}</caption><thead><tr>${head}</tr></thead><tbody>
@@ -745,6 +810,7 @@ function finding(document, measure, project) {
     more: [measure.more, measure.alsoMore].filter(Boolean).map((make) => make(figures, detail)),
     sources: measure.sources,
     lookup: measure.lookup || null,
+    drill: measure.drill || null,
   };
 }
 
@@ -927,7 +993,7 @@ function renderOversightList(document, findings) {
   if (!countWord) throw new Error(`no word for ${findings.length} measures`);
   const description = `${countWord} findings about New York City contracting, counted from records that City, State and federal agencies publish, each with its table, its sources and a line to cite.`;
   const items = findings.map((item) => `<li id="${item.anchor}"><h2><a href="${item.href}">${escapeHtml(item.title)}</a></h2>
-<p>${escapeHtml(item.answer)}${item.status ? ` <span class="oversight-status oversight-status-${item.status}">${escapeHtml(STATUS_LABELS[item.status])}</span>` : ""}</p></li>`);
+<p>${escapeHtml(item.answer)}${item.status ? ` <span class="oversight-status oversight-status-${item.status}">${escapeHtml(STATUS_LABELS[item.status])}</span>` : ""}</p>${item.drill ? `\n<p><a href="${escapeHtml(item.drill)}">See the contracts registered after the start date</a></p>` : ""}</li>`);
   return `${pageHead({ title: "Contracting oversight measures", description, url: "https://cityscroll.org/oversight/" })}
 <main id="main" tabindex="-1" data-oversight-measures="${findings.length}">
 <p class="node-kicker">City contracting</p>

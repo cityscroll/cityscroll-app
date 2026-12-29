@@ -2140,11 +2140,11 @@
       "bounds": {
         "input": {
           "indicatorMaximumLength": 64,
-          "maximumIndicators": 11,
+          "maximumIndicators": 12,
           "maximumResponseBytes": 57344
         },
         "output": {
-          "maximumIndicators": 11,
+          "maximumIndicators": 12,
           "maximumBytes": 57344
         }
       },
@@ -2155,7 +2155,7 @@
             "availability": "complete",
             "indicator": null,
             "coverage": {
-              "returned": 11,
+              "returned": 12,
               "population_basis": "full_population_receipt"
             }
           }
@@ -2195,7 +2195,7 @@
         "readModel": "site/data/procurement_oversight_indicators.json",
         "identity": "indicator.id",
         "sourceObservation": "indicator.source.receipts, the schema and content digest of every full-population receipt the summary was read from; receipt_schema and receipt_sha256 repeat the first of them",
-        "coverage": "eleven declared indicators, reconciled and shaped where the read model is built; the reader accepts it only when its shape and indicator ids are the declared ones"
+        "coverage": "twelve declared indicators, reconciled and shaped where the read model is built; the reader accepts it only when its shape and indicator ids are the declared ones"
       },
       "freshness": {
         "owner": "committed procurement oversight read model",
@@ -3316,11 +3316,11 @@
         "bounds": {
           "input": {
             "indicatorMaximumLength": 64,
-            "maximumIndicators": 11,
+            "maximumIndicators": 12,
             "maximumResponseBytes": 57344
           },
           "output": {
-            "maximumIndicators": 11,
+            "maximumIndicators": 12,
             "maximumBytes": 57344
           }
         },
@@ -3331,7 +3331,7 @@
               "availability": "complete",
               "indicator": null,
               "coverage": {
-                "returned": 11,
+                "returned": 12,
                 "population_basis": "full_population_receipt"
               }
             }

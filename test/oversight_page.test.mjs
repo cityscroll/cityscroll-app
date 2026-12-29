@@ -127,7 +127,7 @@ test("a figure whose candidate status has been stripped stops the build", () => 
 
 test("a control that opens a table is a short label with no status in it", () => {
   const summaries = [...[...pages.values()].join("").matchAll(/<summary>([\s\S]*?)<\/summary>/g)].map((match) => match[1]);
-  assert.equal(summaries.length, 5);
+  assert.equal(summaries.length, 6);
   for (const summary of summaries) {
     assert.doesNotMatch(summary, /</);
     assert.ok(summary.trim().split(/\s+/).length <= 4, summary);
@@ -148,7 +148,15 @@ test("names are printed as the public source prints them, and no tax number is p
 test("the page is a CityScroll document with one canonical address and a way onward", () => {
   assert.match(committed, /<link rel="canonical" href="https:\/\/cityscroll\.org\/oversight\/">/);
   assert.match(committed, /<link rel="stylesheet" href="\/brand\.css">/);
-  assert.match(committed, /<main id="main" tabindex="-1" data-oversight-measures="11">/);
+  assert.match(committed, /<main id="main" tabindex="-1" data-oversight-measures="12">/);
+  assert.match(committed, /id="retroactive-registration"/);
+  assert.match(committed, /Contracts registered after work began/);
+  assert.match(committed, /href="\/browse\/contracts\/\?retroactive=true">See the contracts registered after the start date/);
+  const retroactive = pages.get("registration_retroactivity");
+  assert.match(retroactive, /href="\/browse\/contracts\/\?retroactive=true"/);
+  assert.match(retroactive, /ap_agency=/);
+  assert.match(retroactive, /What this does not prove/);
+  assert.match(retroactive, /<summary>Agencies registering late<\/summary>/);
   assert.match(committed, /href="\/use-with-ai\/"/);
   assert.match(committed, /href="\/api\.html"/);
   assert.doesNotMatch(committed, /<script/);

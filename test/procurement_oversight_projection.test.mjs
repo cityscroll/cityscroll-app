@@ -41,13 +41,13 @@ test("the committed read model is whole, canonical, small and declares the indic
   assert.equal(TEXT, `${JSON.stringify(MODEL, null, 2)}\n`);
   assert.ok(Buffer.byteLength(TEXT) <= READ_MODEL_MAX_BYTES);
   assert.equal(MODEL.schema, PROCUREMENT_OVERSIGHT_SCHEMA);
-  assert.equal(PROCUREMENT_OVERSIGHT_INDICATORS.length, 11);
+  assert.equal(PROCUREMENT_OVERSIGHT_INDICATORS.length, 12);
   assert.deepEqual(MODEL.indicator_ids, [...PROCUREMENT_OVERSIGHT_INDICATORS]);
   assert.deepEqual(Object.keys(MODEL.indicators), [...PROCUREMENT_OVERSIGHT_INDICATORS]);
   assert.deepEqual(MODEL.evidentiary_statuses, [...PROCUREMENT_OVERSIGHT_EVIDENTIARY_STATUSES]);
   assert.deepEqual(MODEL.match_statuses, [...PROCUREMENT_OVERSIGHT_MATCH_STATUSES]);
   const digests = PROCUREMENT_OVERSIGHT_INDICATORS.flatMap((id) => MODEL.indicators[id].overview.source.receipts.map(({ sha256 }) => sha256));
-  assert.equal(digests.length, 18);
+  assert.equal(digests.length, 19);
   assert.equal(new Set(digests).size, digests.length, "no receipt is pinned twice");
 });
 
@@ -57,8 +57,8 @@ test("the headline answer selects every overview form, inside the research budge
   assert.deepEqual(result.indicators, PROCUREMENT_OVERSIGHT_INDICATORS.map((id) => ({ ...MODEL.indicators[id].overview, page_url: procurementOversightPageUrl(id) })));
   assert.deepEqual(result.coverage, {
     state: "observed",
-    indicator_count: 11,
-    returned: 11,
+    indicator_count: 12,
+    returned: 12,
     population_basis: "full_population_receipt",
     statement: MODEL.coverage_statement,
   });
@@ -70,7 +70,8 @@ test("the headline answer selects every overview form, inside the research budge
     assert.ok(procurementOversightHeadline(indicator).length > 40);
     assert.doesNotMatch(procurementOversightHeadline(indicator), /undefined|NaN/);
   }
-  assert.ok(researchResponseBytes(result) < RESEARCH_STRUCTURED_MAX_BYTES * 0.6);
+  // Twelve overview forms are 37,653 bytes, about two-thirds of the 56 KiB research budget.
+  assert.ok(researchResponseBytes(result) < RESEARCH_STRUCTURED_MAX_BYTES * 0.7);
   for (const id of PROCUREMENT_OVERSIGHT_INDICATORS) {
     const one = projectProcurementOversight(MODEL, { indicator: id });
     assert.equal(one.coverage.returned, 1);
@@ -115,7 +116,7 @@ test("the capability answers through its registered provider and refuses anythin
   assert.deepEqual(Object.keys(all), PROCUREMENT_OVERSIGHT_CAPABILITY.output.fields);
   assert.equal(all.capability_reference, PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE);
   assert.equal(all.availability, "complete");
-  assert.equal(all.indicators.length, 11);
+  assert.equal(all.indicators.length, 12);
   assert.equal(all.error, null);
   const one = await executeProcurementOversight(provider, { indicator: "renewal_chains" });
   assert.deepEqual(one.indicators.map(({ id }) => id), ["renewal_chains"]);
@@ -171,10 +172,11 @@ test("the output contract rejects an answer that drops its status, scope note, h
 test("the text summary gives one headline and scope note per indicator", () => {
   const text = formatProcurementOversightText(procurementOversightFromModel(MODEL));
   const lines = text.split("\n").filter((line) => /^\d+\. /.test(line));
-  assert.equal(lines.length, 11);
-  assert.equal(text.split("\n").filter((line) => line.startsWith("   Scope: ")).length, 11);
+  assert.equal(lines.length, 12);
+  assert.equal(text.split("\n").filter((line) => line.startsWith("   Scope: ")).length, 12);
   assert.match(lines[9], /parcel_ownership_and_city_leases; candidate/);
   assert.match(lines[10], /8,728 accepted, 8,056 candidate, 472 contradicted/);
+  assert.match(lines[11], /registration_retroactivity; screening indicator/);
   assert.doesNotMatch(text, /undefined|NaN|\[object/);
   assert.match(text, /Name one indicator for its detail\./);
   assert.match(lines[4], /vendor_exclusion_overlaps; candidate/);
@@ -187,7 +189,7 @@ test("match counts keep their published status, and no answer carries a private 
   assert.equal(registry.figures.doing_business.one_name_on_more_than_one_person.evidentiary_status, "homonym");
   const all = procurementOversightFromModel(MODEL);
   assert.equal(validateProcurementOversightOutput(all, {}), all);
-  assert.equal(all.indicators.flatMap(({ source }) => source.receipts).length, 18);
+  assert.equal(all.indicators.flatMap(({ source }) => source.receipts).length, 19);
   // The read model holds counts, public names and public addresses: no file path, command line or held-file name.
   assert.doesNotMatch(TEXT, /"command"|"held_files"|pinned-replay|\.jsonl|operations\/|"rss_bytes"|"file":|"summaries"/);
   assert.doesNotMatch(JSON.stringify(projectProcurementOversightIndicator(MODEL, "bid_competition")), /"tax_numbers?":\s*("|\[)/);

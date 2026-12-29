@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.procurement_oversight_indicators.v3",
   "version": 3,
-  "generated_at": "2026-12-28",
+  "generated_at": "2026-12-29",
   "indicator_ids": [
     "purchase_order_threshold_bunching",
     "sub_vendor_reporting",
@@ -13,7 +13,8 @@
     "solicitation_changes_and_mwbe_goals",
     "bid_competition",
     "parcel_ownership_and_city_leases",
-    "vendor_registry_connections"
+    "vendor_registry_connections",
+    "registration_retroactivity"
   ],
   "evidentiary_statuses": [
     "screening_indicator",
@@ -5286,6 +5287,516 @@
           ]
         },
         "headline": "17,256 links between 14,131 City vendor names and 4 registers: 8,728 accepted, 8,056 candidate, 472 contradicted. No vendor row carries an identifier, so every link rests on a name. Doing Business filings hold 58,614 roles; 5,441 rows are held back because one name is carried by more than one person. 10,032 pairs of vendors share a published value and stay candidates; one reader judged 60 of them."
+      }
+    },
+    "registration_retroactivity": {
+      "overview": {
+        "id": "registration_retroactivity",
+        "title": "Contract registration after the start or end date",
+        "evidence": {
+          "basis": "full_population_receipt",
+          "classification": "measured",
+          "evidentiary_status": "screening_indicator",
+          "scope_note": "Counts Checkbook NYC prime contracts registered after the stated start date or after the stated end date, and fiscal year 2026 disbursements dated before registration or before the start date. Master-agreement pools, Council and borough discretionary awards, public entities and utilities, statutory mandates, and intergovernmental purchases are structural controls counted beside the standard stratum."
+        },
+        "vintage": {
+          "spending_window": {
+            "fiscal_years": [
+              2026
+            ],
+            "start": "2025-07-01",
+            "end": "2026-06-30"
+          }
+        },
+        "figures": {
+          "prime_contracts": 224807,
+          "standard_stratum_contracts": 147513,
+          "structural_control_contracts": 77294,
+          "master_agreement_pool_contracts": 13686,
+          "primes_outside_pools": 211121,
+          "discretionary_or_mandated_controls": 31833,
+          "strata": [
+            {
+              "stratum": "master_agreement_or_delivery_order_pool",
+              "contracts": 13686
+            },
+            {
+              "stratum": "public_entity_or_utility",
+              "contracts": 7656
+            },
+            {
+              "stratum": "statutory_mandate_or_exempt",
+              "contracts": 10212
+            },
+            {
+              "stratum": "intergovernmental_procurement",
+              "contracts": 11507
+            },
+            {
+              "stratum": "council_or_borough_discretionary",
+              "contracts": 34233
+            },
+            {
+              "stratum": "standard",
+              "contracts": 147513
+            }
+          ],
+          "registered_more_than_30_days_after_start": 94463,
+          "registered_more_than_90_days_after_start": 70421,
+          "registered_more_than_365_days_after_start": 21017,
+          "registered_more_than_365_days_clean_standard": 13098,
+          "registered_more_than_365_days_current_usd": "23639994738.59",
+          "registered_after_end_date": 17197,
+          "registered_after_end_date_current_usd": "3856845351.39",
+          "june_registrations": 22751,
+          "june_registration_share": 0.107763,
+          "june_surge_against_a_uniform_month": 1.293,
+          "june_surge_agencies_flagged": 33,
+          "fiscal_year": 2026,
+          "pre_registration_disbursement_lines": 2,
+          "pre_start_disbursement_lines": 199,
+          "contracts_with_an_early_disbursement": 59,
+          "early_disbursement_usd": "6103696.96",
+          "agency_with_the_most_post_end_registrations": "Department of Youth and Community Development",
+          "council_or_borough_discretionary_contracts": 34233,
+          "public_entity_or_utility_contracts": 7656,
+          "statutory_mandate_or_exempt_contracts": 10212,
+          "intergovernmental_contracts": 11507
+        },
+        "source": {
+          "publisher": "Checkbook NYC contracts and fiscal-year spending",
+          "summary_schema": "cityscroll.procurement_oversight.registration_retroactivity.v1",
+          "receipt_schema": "cityscroll.checkbook_forensics_population_receipt.v1",
+          "receipt_sha256": "259e250eb5b280e10ffe5cf2145d2d10c5af7862584b6cdcff9eb94356c5b66f",
+          "receipts": [
+            {
+              "schema": "cityscroll.checkbook_forensics_population_receipt.v1",
+              "sha256": "259e250eb5b280e10ffe5cf2145d2d10c5af7862584b6cdcff9eb94356c5b66f"
+            }
+          ]
+        },
+        "headline": "Of 224,807 prime contracts, 147,513 are in the standard stratum and 77,294 are structural controls (master-agreement pools 13,686, Council or borough discretionary 34,233, public entity or utility 7,656, statutory mandate 10,212, intergovernmental 11,507). Outside the pools, 94,463 were registered more than 30 days after the start date, 70,421 more than 90 days, and 21,017 more than a year (13,098 of the year-late count are outside discretionary and mandated controls, $23.64B current value). 17,197 were registered after the stated end date. June accounts for 22,751 registrations (10.8%), and 33 agencies are flagged for a June surge. In fiscal year 2026, 2 disbursement lines fall before registration and 199 before the start date, across 59 contracts. Department of Youth and Community Development has the most registrations after the end date."
+      },
+      "detail": {
+        "id": "registration_retroactivity",
+        "title": "Contract registration after the start or end date",
+        "evidence": {
+          "basis": "full_population_receipt",
+          "classification": "measured",
+          "evidentiary_status": "screening_indicator",
+          "scope_note": "Counts Checkbook NYC prime contracts registered after the stated start date or after the stated end date, and fiscal year 2026 disbursements dated before registration or before the start date. Master-agreement pools, Council and borough discretionary awards, public entities and utilities, statutory mandates, and intergovernmental purchases are structural controls counted beside the standard stratum.",
+          "does_not_establish": [
+            "Retroactive registration lags reflect multi-stage MOCS, Law Department, OMB, and Comptroller review queues, human-services fiscal-year budget clearances, and retroactive amendment registrations as well as agency submission delays.",
+            "A contract registered after its stated end date does not establish unauthorized work without inspecting Comptroller registration memos, retroactive renewal records, or emergency authorization waivers under NYC Charter §328 and PPB rules.",
+            "Master-agreement pool ceilings (MA1/MMA1/MAC1/DO1) and City Council discretionary/mandated appropriations are separated as structural controls because their registration cycles differ systematically from competitive standard primes.",
+            "Pre-start or pre-registration spending flags require checking whether disbursement dates reflect parent-contract carryovers, advance payments authorized under human-services rules, or FMS posting adjustments.",
+            "Anything about payments outside the pinned spending window. Payments are read for one fiscal year only, so a payment before or after that year is not seen, and a contract with no payment in the window is not thereby unpaid.",
+            "Anything about payments to sub vendors, purchase orders, delivery orders or capital contracts. Only prime vendor spending lines whose contract id is a registered expense contract in the pinned contract capture are joined; every other line is counted by document family and left out.",
+            "That a start date is the date work began. A start date keyed with the wrong century, or a lease that began long before it was registered as an expense contract, gives a lag of many years; such contracts are counted in the over 365 days band as printed.",
+            "That a contract in the standard stratum is with a private vendor, or that its award method was the agency's free choice. The strata read the printed document code, vendor name and award method only. Public bodies are moved by a short, exact list of names; a public authority or utility that is not on it, and holds a contract by another method, is counted as standard.",
+            "That a contract in a control stratum is free of the pattern. Control strata are counted and shown beside the standard stratum, never dropped, so a reader can see how much of each list they hold.",
+            "Anything about contracts that are not registered expense contracts in Checkbook NYC, or about the state of a contract after the day of capture. The publisher lists each contract once, in the fiscal year it was registered, at its latest version."
+          ]
+        },
+        "vintage": {
+          "spending_window": {
+            "fiscal_years": [
+              2026
+            ],
+            "start": "2025-07-01",
+            "end": "2026-06-30"
+          }
+        },
+        "figures": {
+          "prime_contracts": 224807,
+          "standard_stratum_contracts": 147513,
+          "structural_control_contracts": 77294,
+          "master_agreement_pool_contracts": 13686,
+          "primes_outside_pools": 211121,
+          "discretionary_or_mandated_controls": 31833,
+          "strata": [
+            {
+              "stratum": "master_agreement_or_delivery_order_pool",
+              "contracts": 13686
+            },
+            {
+              "stratum": "public_entity_or_utility",
+              "contracts": 7656
+            },
+            {
+              "stratum": "statutory_mandate_or_exempt",
+              "contracts": 10212
+            },
+            {
+              "stratum": "intergovernmental_procurement",
+              "contracts": 11507
+            },
+            {
+              "stratum": "council_or_borough_discretionary",
+              "contracts": 34233
+            },
+            {
+              "stratum": "standard",
+              "contracts": 147513
+            }
+          ],
+          "registered_more_than_30_days_after_start": 94463,
+          "registered_more_than_90_days_after_start": 70421,
+          "registered_more_than_365_days_after_start": 21017,
+          "registered_more_than_365_days_clean_standard": 13098,
+          "registered_more_than_365_days_current_usd": "23639994738.59",
+          "registered_after_end_date": 17197,
+          "registered_after_end_date_current_usd": "3856845351.39",
+          "june_registrations": 22751,
+          "june_registration_share": 0.107763,
+          "june_surge_against_a_uniform_month": 1.293,
+          "june_surge_agencies_flagged": 33,
+          "fiscal_year": 2026,
+          "pre_registration_disbursement_lines": 2,
+          "pre_start_disbursement_lines": 199,
+          "contracts_with_an_early_disbursement": 59,
+          "early_disbursement_usd": "6103696.96",
+          "agency_with_the_most_post_end_registrations": "Department of Youth and Community Development",
+          "council_or_borough_discretionary_contracts": 34233,
+          "public_entity_or_utility_contracts": 7656,
+          "statutory_mandate_or_exempt_contracts": 10212,
+          "intergovernmental_contracts": 11507
+        },
+        "detail": {
+          "lag_bands": [
+            {
+              "label": "on_time_or_advance",
+              "contracts": 88823,
+              "standard_stratum": 78106,
+              "by_stratum": [
+                {
+                  "stratum": "master_agreement_or_delivery_order_pool",
+                  "contracts": 4542
+                },
+                {
+                  "stratum": "public_entity_or_utility",
+                  "contracts": 1489
+                },
+                {
+                  "stratum": "statutory_mandate_or_exempt",
+                  "contracts": 1737
+                },
+                {
+                  "stratum": "intergovernmental_procurement",
+                  "contracts": 2672
+                },
+                {
+                  "stratum": "council_or_borough_discretionary",
+                  "contracts": 277
+                },
+                {
+                  "stratum": "standard",
+                  "contracts": 78106
+                }
+              ]
+            },
+            {
+              "label": "lag_1_to_30d",
+              "contracts": 35505,
+              "standard_stratum": 26460,
+              "by_stratum": [
+                {
+                  "stratum": "master_agreement_or_delivery_order_pool",
+                  "contracts": 3128
+                },
+                {
+                  "stratum": "public_entity_or_utility",
+                  "contracts": 938
+                },
+                {
+                  "stratum": "statutory_mandate_or_exempt",
+                  "contracts": 1483
+                },
+                {
+                  "stratum": "intergovernmental_procurement",
+                  "contracts": 3269
+                },
+                {
+                  "stratum": "council_or_borough_discretionary",
+                  "contracts": 227
+                },
+                {
+                  "stratum": "standard",
+                  "contracts": 26460
+                }
+              ]
+            },
+            {
+              "label": "lag_31_to_90d",
+              "contracts": 26408,
+              "standard_stratum": 18489,
+              "by_stratum": [
+                {
+                  "stratum": "master_agreement_or_delivery_order_pool",
+                  "contracts": 2366
+                },
+                {
+                  "stratum": "public_entity_or_utility",
+                  "contracts": 905
+                },
+                {
+                  "stratum": "statutory_mandate_or_exempt",
+                  "contracts": 1726
+                },
+                {
+                  "stratum": "intergovernmental_procurement",
+                  "contracts": 2456
+                },
+                {
+                  "stratum": "council_or_borough_discretionary",
+                  "contracts": 466
+                },
+                {
+                  "stratum": "standard",
+                  "contracts": 18489
+                }
+              ]
+            },
+            {
+              "label": "lag_91_to_365d",
+              "contracts": 52233,
+              "standard_stratum": 20787,
+              "by_stratum": [
+                {
+                  "stratum": "master_agreement_or_delivery_order_pool",
+                  "contracts": 2829
+                },
+                {
+                  "stratum": "public_entity_or_utility",
+                  "contracts": 1670
+                },
+                {
+                  "stratum": "statutory_mandate_or_exempt",
+                  "contracts": 4477
+                },
+                {
+                  "stratum": "intergovernmental_procurement",
+                  "contracts": 2348
+                },
+                {
+                  "stratum": "council_or_borough_discretionary",
+                  "contracts": 20122
+                },
+                {
+                  "stratum": "standard",
+                  "contracts": 20787
+                }
+              ]
+            },
+            {
+              "label": "lag_gt_365d",
+              "contracts": 21838,
+              "standard_stratum": 3671,
+              "by_stratum": [
+                {
+                  "stratum": "master_agreement_or_delivery_order_pool",
+                  "contracts": 821
+                },
+                {
+                  "stratum": "public_entity_or_utility",
+                  "contracts": 2654
+                },
+                {
+                  "stratum": "statutory_mandate_or_exempt",
+                  "contracts": 789
+                },
+                {
+                  "stratum": "intergovernmental_procurement",
+                  "contracts": 762
+                },
+                {
+                  "stratum": "council_or_borough_discretionary",
+                  "contracts": 13141
+                },
+                {
+                  "stratum": "standard",
+                  "contracts": 3671
+                }
+              ]
+            },
+            {
+              "label": "unknown",
+              "contracts": 0,
+              "standard_stratum": 0,
+              "by_stratum": [
+                {
+                  "stratum": "master_agreement_or_delivery_order_pool",
+                  "contracts": 0
+                },
+                {
+                  "stratum": "public_entity_or_utility",
+                  "contracts": 0
+                },
+                {
+                  "stratum": "statutory_mandate_or_exempt",
+                  "contracts": 0
+                },
+                {
+                  "stratum": "intergovernmental_procurement",
+                  "contracts": 0
+                },
+                {
+                  "stratum": "council_or_borough_discretionary",
+                  "contracts": 0
+                },
+                {
+                  "stratum": "standard",
+                  "contracts": 0
+                }
+              ]
+            }
+          ],
+          "post_expiration_by_stratum": [
+            {
+              "stratum": "master_agreement_or_delivery_order_pool",
+              "contracts": 0
+            },
+            {
+              "stratum": "public_entity_or_utility",
+              "contracts": 653
+            },
+            {
+              "stratum": "statutory_mandate_or_exempt",
+              "contracts": 507
+            },
+            {
+              "stratum": "intergovernmental_procurement",
+              "contracts": 334
+            },
+            {
+              "stratum": "council_or_borough_discretionary",
+              "contracts": 11872
+            },
+            {
+              "stratum": "standard",
+              "contracts": 3831
+            }
+          ],
+          "june_surge_agencies": [
+            {
+              "agency": "Borough President - Queens",
+              "standard_primes": 1208,
+              "dated_registrations": 1208,
+              "june_registrations": 659,
+              "june_share": 0.54553,
+              "june_surge_vs_uniform_12th": 6.546,
+              "retro_gt_30d": 1190,
+              "retro_gt_90d": 1179,
+              "retro_gt_365d": 12,
+              "post_end_registrations": 12
+            },
+            {
+              "agency": "Borough President - Staten Island",
+              "standard_primes": 38,
+              "dated_registrations": 38,
+              "june_registrations": 16,
+              "june_share": 0.421053,
+              "june_surge_vs_uniform_12th": 5.053,
+              "retro_gt_30d": 23,
+              "retro_gt_90d": 7,
+              "retro_gt_365d": 1,
+              "post_end_registrations": 5
+            },
+            {
+              "agency": "Conflicts of Interest Board",
+              "standard_primes": 37,
+              "dated_registrations": 37,
+              "june_registrations": 12,
+              "june_share": 0.324324,
+              "june_surge_vs_uniform_12th": 3.892,
+              "retro_gt_30d": 11,
+              "retro_gt_90d": 0,
+              "retro_gt_365d": 0,
+              "post_end_registrations": 2
+            },
+            {
+              "agency": "OFFICE OF CRIMINAL JUSTICE",
+              "standard_primes": 187,
+              "dated_registrations": 187,
+              "june_registrations": 53,
+              "june_share": 0.283422,
+              "june_surge_vs_uniform_12th": 3.401,
+              "retro_gt_30d": 89,
+              "retro_gt_90d": 57,
+              "retro_gt_365d": 22,
+              "post_end_registrations": 2
+            }
+          ],
+          "top_agencies_by_post_end_then_year_late": [
+            {
+              "agency": "Department of Youth and Community Development",
+              "standard_primes": 28525,
+              "dated_registrations": 28525,
+              "june_registrations": 3568,
+              "june_share": 0.125083,
+              "june_surge_vs_uniform_12th": 1.501,
+              "retro_gt_30d": 23671,
+              "retro_gt_90d": 20820,
+              "retro_gt_365d": 8141,
+              "post_end_registrations": 7568
+            },
+            {
+              "agency": "Department for the Aging",
+              "standard_primes": 8892,
+              "dated_registrations": 8892,
+              "june_registrations": 1737,
+              "june_share": 0.195344,
+              "june_surge_vs_uniform_12th": 2.344,
+              "retro_gt_30d": 5867,
+              "retro_gt_90d": 5366,
+              "retro_gt_365d": 1597,
+              "post_end_registrations": 1515
+            },
+            {
+              "agency": "Department of Education",
+              "standard_primes": 52458,
+              "dated_registrations": 52458,
+              "june_registrations": 1151,
+              "june_share": 0.021941,
+              "june_surge_vs_uniform_12th": 0.263,
+              "retro_gt_30d": 8239,
+              "retro_gt_90d": 6099,
+              "retro_gt_365d": 1603,
+              "post_end_registrations": 1088
+            },
+            {
+              "agency": "Department of Health and Mental Hygiene",
+              "standard_primes": 13526,
+              "dated_registrations": 13526,
+              "june_registrations": 2277,
+              "june_share": 0.168342,
+              "june_surge_vs_uniform_12th": 2.02,
+              "retro_gt_30d": 8141,
+              "retro_gt_90d": 5384,
+              "retro_gt_365d": 1180,
+              "post_end_registrations": 1050
+            }
+          ],
+          "top_agency_order": "most registrations after the end date first, then most over 365 days late, then agency",
+          "agencies_rolled_up": 133,
+          "thresholds": {
+            "min_june_agency_contracts": 10,
+            "june_surge_ratio_threshold": 1.5
+          }
+        },
+        "source": {
+          "publisher": "Checkbook NYC contracts and fiscal-year spending",
+          "summary_schema": "cityscroll.procurement_oversight.registration_retroactivity.v1",
+          "receipt_schema": "cityscroll.checkbook_forensics_population_receipt.v1",
+          "receipt_sha256": "259e250eb5b280e10ffe5cf2145d2d10c5af7862584b6cdcff9eb94356c5b66f",
+          "receipts": [
+            {
+              "schema": "cityscroll.checkbook_forensics_population_receipt.v1",
+              "sha256": "259e250eb5b280e10ffe5cf2145d2d10c5af7862584b6cdcff9eb94356c5b66f"
+            }
+          ]
+        },
+        "headline": "Of 224,807 prime contracts, 147,513 are in the standard stratum and 77,294 are structural controls (master-agreement pools 13,686, Council or borough discretionary 34,233, public entity or utility 7,656, statutory mandate 10,212, intergovernmental 11,507). Outside the pools, 94,463 were registered more than 30 days after the start date, 70,421 more than 90 days, and 21,017 more than a year (13,098 of the year-late count are outside discretionary and mandated controls, $23.64B current value). 17,197 were registered after the stated end date. June accounts for 22,751 registrations (10.8%), and 33 agencies are flagged for a June surge. In fiscal year 2026, 2 disbursement lines fall before registration and 199 before the start date, across 59 contracts. Department of Youth and Community Development has the most registrations after the end date."
       }
     }
   }

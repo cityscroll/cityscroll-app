@@ -66,6 +66,8 @@ test("GET /procurement/oversight answers every indicator from the committed read
   assert.deepEqual(body, await executeProcurementOversight(workerProcurementOversight({}), {}));
   assert.deepEqual(body.indicators.map(({ id }) => id), [...PROCUREMENT_OVERSIGHT_INDICATORS]);
   assert.equal(body.freshness.as_of, COMMITTED.generated_at);
+  assert.equal(body.indicators.at(-1).id, "registration_retroactivity");
+  assert.equal(body.indicators.at(-1).page_url, "https://cityscroll.org/oversight/retroactive-registration/");
   for (const indicator of body.indicators) {
     const { page_url: pageUrl, ...published } = indicator;
     assert.deepEqual(published, COMMITTED.indicators[indicator.id].overview);

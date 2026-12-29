@@ -15,9 +15,10 @@
         "solicitation_changes_and_mwbe_goals",
         "bid_competition",
         "parcel_ownership_and_city_leases",
-        "vendor_registry_connections"
+        "vendor_registry_connections",
+        "registration_retroactivity"
       ],
-      "description": "One indicator id, returned with its detail. Omit for the headline figures of all eleven."
+      "description": "One indicator id, returned with its detail. Omit for the headline figures of all twelve."
     },
     "identifier_path": {
       "type": "string",

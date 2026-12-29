@@ -9604,7 +9604,7 @@
       },
       "evidence_digest": "8216b22a76f93bce9cabb4a477ea9672e1dc5b39a7a7c37012b1c5447b77210b",
       "expires_at": "2027-12-31",
-      "code_digest": "924f1cb4927d09e517d35f490b41872ed56c856e717160ec657642eb5d2c78d6"
+      "code_digest": "55acc2c6dcd21fa5f4760b1e6b63c8123413667cfc353874387138a1ef7c2b38"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12073,7 +12073,7 @@
       "symbol": "answerTable",
       "owner": "procurement-records",
       "input_scale": {
-        "max_items": 11,
+        "max_items": 12,
         "unit": "findings per response"
       },
       "budget": {
@@ -12114,7 +12114,7 @@
       },
       "evidence_digest": "cc43e58cb9c22ebb18da25c51fc6d6bfbe294e431b6f50a28e2e5d003f861551",
       "expires_at": "2027-12-31",
-      "code_digest": "6ae832909236931266f02fe97354c6ac8c108c48954cb1c23dfe599ceb334571"
+      "code_digest": "390bca2376797aa04274b82ee073accac889e28ab73da364924cf5fa78e4e7ec"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12122,7 +12122,7 @@
       "symbol": "<module>",
       "owner": "procurement-records",
       "input_scale": {
-        "max_items": 11,
+        "max_items": 12,
         "unit": "findings per response"
       },
       "budget": {
@@ -12163,7 +12163,7 @@
       },
       "evidence_digest": "cc43e58cb9c22ebb18da25c51fc6d6bfbe294e431b6f50a28e2e5d003f861551",
       "expires_at": "2027-12-31",
-      "code_digest": "84e43a0da69a678ec15af3232b9ef3820fbc96ff949968fc9e40a35faa3503e0"
+      "code_digest": "06c5656126d4d6ffcb956d7aca47fe542c2713c2eae47c29949e67fa0d237551"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12580,7 +12580,7 @@
       },
       "evidence_digest": "f7d46d8d5c4251c9715e1d77848226106d62710fe73805be6e29e6ce3afe6b48",
       "expires_at": "2027-12-31",
-      "code_digest": "ad87928ac521f9b76e53e14761dc48fd925bedaabf652d08ecd556508b4fd544"
+      "code_digest": "41cfa8df5ceab7a45f03fb452d943096a70a1ffc1ad1c1749e87c11c4925e2c6"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",

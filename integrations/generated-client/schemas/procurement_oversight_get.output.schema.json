@@ -39,6 +39,7 @@
         "bid_competition",
         "parcel_ownership_and_city_leases",
         "vendor_registry_connections",
+        "registration_retroactivity",
         null
       ]
     },
@@ -47,7 +48,7 @@
         "array",
         "null"
       ],
-      "maxItems": 11,
+      "maxItems": 12,
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -75,7 +76,8 @@
               "solicitation_changes_and_mwbe_goals",
               "bid_competition",
               "parcel_ownership_and_city_leases",
-              "vendor_registry_connections"
+              "vendor_registry_connections",
+              "registration_retroactivity"
             ]
           },
           "page_url": {
