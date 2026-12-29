@@ -4,7 +4,7 @@ import { mkdtemp, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, normalize, relative } from "node:path";
 import { pathToFileURL } from "node:url";
-import { hydrateApplicationRuntimeRelease, RUNTIME_PREFIX } from "./hydrate_application_runtime_release.mjs";
+import { RUNTIME_PREFIX } from "./hydrate_application_runtime_release.mjs";
 import { handleNearYou } from "../worker/src/near_you.mjs";
 import { buildNearYou, residentialPlacesFromNtaLayer } from "./build_worker_route_read_models.mjs";
 import { primaryDocumentOutputs } from "./build_primary_documents.mjs";
@@ -135,12 +135,14 @@ let compiledRuntimeDir = null;
 function compiledRuntimeOverlay() {
   compiledRuntimeDir ??= (async () => {
     const dir = await mkdtemp(join(tmpdir(), "cityscroll-application-runtime-"));
-    await hydrateApplicationRuntimeRelease({
-      root: process.cwd(),
-      disposableTree: true,
-      overlaySiteDir: dir,
-      receiptOut: join(dir, "application-runtime-release-receipt.json"),
-    });
+    // Shell out to the measured hydrator. Importing it would make this
+    // request server a heavy compute caller.
+    execFileSync(process.execPath, [
+      "tools/hydrate_application_runtime_release.mjs",
+      "--disposable-tree",
+      "--overlay-site-dir", dir,
+      "--receipt-out", join(dir, "application-runtime-release-receipt.json"),
+    ], { cwd: process.cwd(), stdio: "pipe" });
     return dir;
   })();
   return compiledRuntimeDir;

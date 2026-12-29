@@ -127,7 +127,8 @@ test("browser builds and offline CI hydrate the compiled runtime after the pin c
   assert.ok(build.indexOf("hydrate_application_runtime_release.mjs") < build.indexOf("check_client_module_assets.mjs"));
   assert.match(prep, /hydrate_application_runtime_release\.mjs --disposable-tree --overlay-site-dir _site/);
   assert.match(seed, /hydrate_application_runtime_release\.mjs/);
-  assert.match(capture, /hydrateApplicationRuntimeRelease/);
+  assert.match(capture, /tools\/hydrate_application_runtime_release\.mjs/);
+  assert.match(capture, /--disposable-tree/);
   assert.match(capture, /RUNTIME_PREFIX/);
   assert.match(ci, /ensure-application-runtime-release/);
   const restore = ci.indexOf("actions/cache/restore@v4");
