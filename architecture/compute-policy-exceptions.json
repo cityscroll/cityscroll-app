@@ -7866,7 +7866,7 @@
       },
       "evidence_digest": "4feeb7172f175f46cbf2cefe9c57dfe9aa4f7a032d2af832cbcbd85f316db274",
       "expires_at": "2027-12-31",
-      "code_digest": "705527748aa2e080189d5c7b4fa07253d695d6e0f6a6dcaed2e15845c9c5edac"
+      "code_digest": "c232262ddb0a41d958b48c5af425808f900c239da63d026e9e7b194b9c53dd19"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -7913,7 +7913,7 @@
       },
       "evidence_digest": "4466e8a43e520a1dfb44ba0959d27517794e5ea3af0e85fd77e7bcc86b8d22f6",
       "expires_at": "2027-12-31",
-      "code_digest": "71636e08b58a24621be1bf5081283bf369926829387d16983a4e3c1cea76080c"
+      "code_digest": "57c497aab0b31d01ae07764ed4f69ce7fadfaaa24905201801b20f1f22a4a629"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -7961,7 +7961,7 @@
       },
       "evidence_digest": "90caf2b529664143777205a2c39bd00cbd5c8a3a8a84b982670be15c672ed793",
       "expires_at": "2027-12-31",
-      "code_digest": "2a35625b50adfb023a2c01933aeadbee7a9375c446e549c7d57a3ba00923cd73"
+      "code_digest": "04569d3ba4321641e5b7df10e42b747f8a119679087afcb05fc45359c8e5dfca"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8008,7 +8008,7 @@
       },
       "evidence_digest": "f3621a9e8027e25ba03e30de3fc9b76bc034e038512a12af39a408dfeb80e15c",
       "expires_at": "2027-12-31",
-      "code_digest": "4b4405f82f849cca4e112ad7677ac24f66dcad5ce583c3ab3d370945b4a3609b"
+      "code_digest": "158c2502ebc7022bf47026f1661dfd8c69c7b026bd4e12f429ced119e059ec37"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8056,7 +8056,7 @@
       },
       "evidence_digest": "93b92a9cd43989268c065b27175d4c82ae69e396da62cf626c0e02166b4c77cc",
       "expires_at": "2027-12-31",
-      "code_digest": "e3526bd49711be20e6bc97d1712e583b39cf214641d9e7641763d090760f933e"
+      "code_digest": "ba769bbb7e34df5fdb69e6abab566c22feefe983f39c72a683058a4d00353958"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",

@@ -17,6 +17,7 @@ import {
   filteredExportIsComplete,
   finishFilteredExport,
   flattenMatches,
+  mountDocumentCorpus,
   pageCitationId,
   pagePermalink,
   pageReportTarget,
@@ -247,7 +248,8 @@ test("failure control: a count that differs from the search is never called comp
 test("failure controls: no release, a refused search, an index behind its release and a withdrawn document are each stated", async () => {
   const empty = createCorpusFixture();
   const emptyIo = createCorpusIo({ fetchImpl: empty.fetch, runtime: {} });
-  await assert.rejects(emptyIo.status(), (error) => error.status === 404);
+  assert.equal((await emptyIo.status()).state, "no_release");
+  await assert.rejects(emptyIo.history(), (error) => error.status === 404);
 
   const { fixture, io } = served();
   await assert.rejects(io.search(parseCorpusState("?q=%22%22"), {}), (error) => error.reason === "unbounded_scan" && error.status === 400);
@@ -307,4 +309,27 @@ test("the Documents route is a Data Hub document that works before script runs",
   // Nothing is promised before a release is read: no counts, files or matches are pre-rendered.
   assert.doesNotMatch(landing, /data-corpus-count=|data-corpus-file=|data-corpus-group=/);
   assert.doesNotMatch(landing, /verified|\/Users\/|localhost/i);
+});
+
+test("before any release is published, the page's reads all answer and it says nothing is served", async () => {
+  const fixture = createCorpusFixture();
+  const answered = [];
+  const fetchImpl = async (input, init) => {
+    const response = await fixture.fetch(input, init);
+    answered.push([String(input), response.status]);
+    return response;
+  };
+  const elements = new Map();
+  const element = () => ({ innerHTML: "", value: "", hidden: true, dataset: {}, elements: new Proxy({}, { get: (all, name) => (all[name] ??= { value: "" }) }) });
+  const root = {
+    ownerDocument: {},
+    dataset: {},
+    addEventListener() {},
+    querySelector: (selector) => elements.get(selector) ?? elements.set(selector, element()).get(selector),
+  };
+  const runtime = { location: { search: "" }, addEventListener() {} };
+  await mountDocumentCorpus(root, { runtime, io: createCorpusIo({ fetchImpl, runtime }) }).start();
+
+  assert.deepEqual(answered, [["/data/documents/status.json", 200]]);
+  assert.match(root.querySelector("[data-corpus-status]").innerHTML, /data-corpus-state="no_release"/);
 });

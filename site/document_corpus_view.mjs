@@ -795,6 +795,8 @@ export function mountDocumentCorpus(root, { runtime = globalThis, io = createCor
     return `<button type="button" data-corpus-retry="${esc(action)}">Try again</button>`;
   }
 
+  const noRelease = '<p data-corpus-state="no_release">No Documents release is being served yet, so there is nothing to search or download here.</p><p><a href="/browse/">Browse other record types</a></p>';
+
   async function loadRelease() {
     setStatus('<p class="doc-corpus-note" data-corpus-state="loading">Checking which Documents release is being served.</p>');
     try {
@@ -803,8 +805,13 @@ export function mountDocumentCorpus(root, { runtime = globalThis, io = createCor
       view.status = null;
       const none = error.status === 404;
       setStatus(none
-        ? '<p data-corpus-state="no_release">No Documents release is being served yet, so there is nothing to search or download here.</p><p><a href="/browse/">Browse other record types</a></p>'
+        ? noRelease
         : `<p data-corpus-state="unavailable">The Documents release could not be read just now.</p><p>${retryButton("release")}</p>`);
+      return false;
+    }
+    if (view.status.state === "no_release") {
+      view.status = null;
+      setStatus(noRelease);
       return false;
     }
     const releaseId = view.status.release_id;
