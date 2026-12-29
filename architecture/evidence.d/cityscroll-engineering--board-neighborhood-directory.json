@@ -23,7 +23,7 @@
     },
     {
       "id": "community-board-scorecard-app",
-      "path": "site/app/community-board-scorecard.mjs"
+      "path": "ops/first-class-refresh/application-runtime-release-pin.json#community-board-scorecard"
     },
     {
       "id": "community-board-scorecard-builder",

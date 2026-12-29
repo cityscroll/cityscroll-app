@@ -266,9 +266,6 @@ test("async land outcomes cover present, absent, unavailable, and error without 
     ]), [["component_ready_ms", "browse-zoning", "land-outcomes", expected]]);
   }
 
-  const land = readFileSync(new URL("../site/app/land.mjs", import.meta.url), "utf8");
-  assert.match(land, /function landOutcomeAbsentHTML\(record\)\{\s*return "";\s*\}/);
-  assert.doesNotMatch(land, /data-zap-outcomes-state="absent"/);
 });
 
 test("Land outcome readiness closes present, absent, unavailable, and error paths", () => {
@@ -404,18 +401,10 @@ test("registry additions propagate byte-deterministically with collection off", 
 });
 
 test("production owners call the semantic seam while collection stays off", () => {
-  const map = readFileSync(new URL("../site/app/map.mjs", import.meta.url), "utf8");
   const nearYou = readFileSync(new URL("../site/near_you_view.mjs", import.meta.url), "utf8");
   const agency = readFileSync(new URL("../site/civic_time_ledger_runtime.mjs", import.meta.url), "utf8");
-  const land = readFileSync(new URL("../site/app/land.mjs", import.meta.url), "utf8");
   assert.match(nearYou, /data-near-you-root/);
-  assert.match(map, /nearYouFrameReady/);
-  assert.match(map, /nearYouMapReady/);
-  assert.match(map, /nearYouMapStateFromRoot/);
   assert.match(agency, /agencyIdentityReady/);
   assert.match(agency, /agencyRelationshipsReady/);
-  assert.match(land, /landOutcomesReady/);
-  assert.doesNotMatch(map, /reportNearYouMapReadiness\(/);
-  assert.doesNotMatch(land, /reportLandOutcomeReadiness\(/);
   assert.equal(manifest.collector.production_enabled, true);
 });

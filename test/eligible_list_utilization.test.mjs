@@ -28,7 +28,6 @@ test("LL50 slice uses exact exam keys and preserves source-row provenance", () =
 
 test("staffing artifact and surface expose only strong LL50 edges", () => {
   const artifact = JSON.parse(readFileSync(new URL("../site/data/staffing_exams.json", import.meta.url)));
-  const source = readFileSync(new URL("../site/app/exams.mjs", import.meta.url), "utf8");
   assert.deepEqual(artifact.source_checks.eligible_list_utilization, {
     eligible: 228,
     linked: 98,
@@ -39,6 +38,4 @@ test("staffing artifact and surface expose only strong LL50 edges", () => {
     vintage: "2026-08-05",
   });
   assert.equal(artifact.exams.filter((exam) => exam.eligible_list_utilization?.status === "linked").length, 98);
-  assert.match(source, /data-evidence-group="eligible-list-utilization"/);
-  assert.match(source, /summary\.status !== "linked"/);
 });

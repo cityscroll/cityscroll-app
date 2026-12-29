@@ -11,7 +11,7 @@
     },
     {
       "id": "procurement-program-journey-boot",
-      "path": "site/app/program-history.mjs"
+      "path": "ops/first-class-refresh/application-runtime-release-pin.json#program-history"
     },
     {
       "id": "procurement-program-journey-tests",

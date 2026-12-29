@@ -1,4 +1,3 @@
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 // Homepage noise-reduction + Following entry (site owner priority change).
 // Masthead → Following entry → category tabs → content. No edition strip, no scenario grid.
 import test from "node:test";
@@ -11,6 +10,7 @@ import {
   homeFollowingEntryHref,
 } from "../site/home_following_entry.mjs";
 import { canonicalFollowingScope, watchFromFollowingParams } from "../site/following_view.mjs";
+import { SITE_SOURCE } from "./helpers/site_source.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const index = SITE_SOURCE;
@@ -71,12 +71,6 @@ test("Contracts intro CTA discloses the exact weekly default before asking for a
   // Secondary link stays a plain Following handoff — the default form never overwrites it.
   assert.match(index, /href="\/following\/\?onboarding=1"[^>]*id="homeCtaTopics"/);
   assert.match(index, /data-i18n="home_cta_topics"/);
-  // What the enhanced submit posts and reports is covered behaviourally in
-  // test/home_default_watch_submit.test.mjs, which runs site/home_default_watch.mjs itself.
-  const boot = readFileSync(join(ROOT, "site/app/boot.mjs"), "utf8");
-  assert.match(boot, /homeFollowingEntryHref/);
-  assert.match(boot, /\/following\/\?onboarding=1/);
-  assert.doesNotMatch(boot, /homeCtaEmail|homeCtaForm|homeCtaSubmit/);
   assert.match(index, /id="homeCtaManage"[^>]*data-i18n="home_cta_open_watches"[^>]*hidden/);
   assert.match(index, /sessionShowBanner[\s\S]*homeCtaManage/);
 });

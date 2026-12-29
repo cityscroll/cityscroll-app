@@ -471,15 +471,10 @@ describe("land NTA geography filter parity", () => {
   });
 
   it("A3 empty geography-filtered results expose a clear-area control in the Land empty state", () => {
-    const landSource = readFileSync(join(ROOT, "site/app/land.mjs"), "utf8");
     const runtimeSource = readFileSync(join(ROOT, "site/land_nta_geography_runtime.mjs"), "utf8");
     assert.match(runtimeSource, /data-land-clear-area/);
     assert.match(runtimeSource, /land_clear_area/);
-    assert.match(landSource, /clearLandAreaFilter/);
-    assert.match(landSource, /landGeo\.broaden/);
-    assert.match(landSource, /landNearby/);
     assert.match(runtimeSource, /landShouldBroadenDistrict/);
-    assert.match(landSource, /import \{ landGeo \} from "\.\.\/land_nta_geography_runtime\.mjs"/);
   });
 
   it("A4 invalid geography keys stay invalid and never widen to all-city", () => {
@@ -521,12 +516,10 @@ describe("land NTA geography filter parity", () => {
     });
     assert.deepEqual(landCanonicalIds(rows), []);
 
-    const landSource = readFileSync(join(ROOT, "site/app/land.mjs"), "utf8");
     const runtimeSource = readFileSync(join(ROOT, "site/land_nta_geography_runtime.mjs"), "utf8");
     assert.match(runtimeSource, /land_place_index_unavailable/);
     assert.match(runtimeSource, /data-land-retry-place/);
     assert.match(runtimeSource, /constraint\.status === "unavailable"/);
-    assert.match(landSource, /landGeo\.showUnavailable/);
   });
 
   it("A4 checker reports coherent constraints and a positive-control corruption", () => {

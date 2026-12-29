@@ -19,3 +19,16 @@ for (const cohort of ["meetings", "contracts-awards", "org-entity-geo", "lookup-
   }
   console.log(`${cohort} complete. Verified ${checked} files so far, downloaded ${downloads}.`);
 }
+
+{
+  const { readPinnedFile } = await import("./hydrate_application_runtime_release.mjs");
+  const pin = JSON.parse(readFileSync("ops/first-class-refresh/application-runtime-release-pin.json", "utf8"));
+  for (const file of pin.files) {
+    await pinnedObject(file, async () => {
+      downloads++;
+      return readPinnedFile(fetch, "https://cityscroll.org", null, file);
+    }, { mode: "seed" });
+    checked++;
+  }
+  console.log(`application-runtime complete. Verified ${checked} files so far, downloaded ${downloads}.`);
+}

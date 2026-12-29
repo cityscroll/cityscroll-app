@@ -135,18 +135,11 @@ test("the committed appointment census preserves every person while reducing rep
   );
 });
 
-test("the People renderer uses the shared grouping utility and keeps exports on raw rows", () => {
-  const people = readFileSync(new URL("../site/app/staffing.mjs", import.meta.url), "utf8");
+test("the shared grouping utility keeps members and raw-row exports distinct", () => {
   const consolidation = readFileSync(new URL("../site/same_consolidation.mjs", import.meta.url), "utf8");
-  const exports = readFileSync(new URL("../site/app/search-share.mjs", import.meta.url), "utf8");
-
-  assert.match(people, /SameConsolidation\.group\(items/);
-  assert.match(people, /function loadSameConsolidation/);
-  assert.doesNotMatch(people, /^const sameConsolidationReady=import/m);
   assert.match(consolidation, /members = \[\.\.\.entry\.members\]\.sort/);
   assert.match(consolidation, /createStaffingConsolidationUI/);
   assert.match(consolidation, /staffingAppointmentGroupHTML/);
-  assert.match(exports, /if\(lens==="people"\) return withEnrichedExportSpec\(lens,\{rows:staffingVisibleItems\(\)/);
   assert.deepEqual(auditUnconsolidatedRepeatedRows(), []);
 });
 

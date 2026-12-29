@@ -1,0 +1,401 @@
+{
+  "schema": "cityscroll.application_runtime_release_pin.v1",
+  "origin": "https://cityscroll.org",
+  "public_asset_prefix": "/wincitywork/assets/application-runtime",
+  "bundle_sha256": "98c63ff284814360a966ec353a62df02ad3958d7f71d7543601f47e201edf6ab",
+  "source_inventory_sha256": "e37153ee148de63532246262ec514d534182ffba96b24ee8223cceede7537fdf",
+  "entrypoint_count": 12,
+  "chunk_count": 35,
+  "entrypoints": {
+    "authority-award": {
+      "legacy_url": "/app/authority-award.mjs",
+      "bundle_url": "/wincitywork/assets/application-runtime/chunks/authority-award-TQBO3X4S.mjs",
+      "sha256": "9cf22a0bbaa4a45ad4deda8aea61f88a135ef34341113108b5273059165778ca",
+      "bytes": 1896
+    },
+    "capability-compare": {
+      "legacy_url": "/app/capability-compare.mjs",
+      "bundle_url": "/wincitywork/assets/application-runtime/chunks/capability-compare-JQMKZKDJ.mjs",
+      "sha256": "75b9c41a5a075334b0fa73171c863359610e827f7bfbe77195f25bfae82c4d46",
+      "bytes": 3160
+    },
+    "community-board-scorecard": {
+      "legacy_url": "/app/community-board-scorecard.mjs",
+      "bundle_url": "/wincitywork/assets/application-runtime/chunks/community-board-scorecard-YTADDN5O.mjs",
+      "sha256": "37b7dceda1fef1df45468f428b1a08cb9ff1c91dd7977dfebdcb44036a307731",
+      "bytes": 8111
+    },
+    "following": {
+      "legacy_url": "/app/following.mjs",
+      "bundle_url": "/wincitywork/assets/application-runtime/chunks/following-PTVQFSS7.mjs",
+      "sha256": "86f5bcd948c2f411f1662270fee063f2c637e4fc2674bc4dd36ec330faa30244",
+      "bytes": 21183
+    },
+    "main": {
+      "legacy_url": "/app/main.mjs",
+      "bundle_url": "/wincitywork/assets/application-runtime/chunks/main-IYHQ6FW4.mjs",
+      "sha256": "f8cdbca69f2c9800e25533f4cb43640b5b321ecddcd32a3ce6091a79f1065f54",
+      "bytes": 4940
+    },
+    "map": {
+      "legacy_url": "/app/map.mjs",
+      "bundle_url": "/wincitywork/assets/application-runtime/chunks/map-UZJPLYZR.mjs",
+      "sha256": "cbeb2c3a0c632da97dfea6bd526db2104f7d4cb92fba967120c55cae97d3935a",
+      "bytes": 31270
+    },
+    "place-context": {
+      "legacy_url": "/app/place-context.mjs",
+      "bundle_url": "/wincitywork/assets/application-runtime/chunks/place-context-DHJL3W7F.mjs",
+      "sha256": "7a5e3c455b537136b092e6119370323ce5fcae065d5414b73c0d2df730504a1d",
+      "bytes": 4060
+    },
+    "program-history": {
+      "legacy_url": "/app/program-history.mjs",
+      "bundle_url": "/wincitywork/assets/application-runtime/chunks/program-history-42YQA2XY.mjs",
+      "sha256": "787e2fe26ddbf9aaaabfd1cf9f0a971b350d0dda4a83b047060f26891945d726",
+      "bytes": 3166
+    },
+    "search-share": {
+      "legacy_url": "/app/search-share.mjs",
+      "bundle_url": "/wincitywork/assets/application-runtime/chunks/search-share-HES2CS4Q.mjs",
+      "sha256": "2301065013c8cc3616e6b63ae4674d913076c0b94636dc50c96220b986df2e1a",
+      "bytes": 60385
+    },
+    "traversal": {
+      "legacy_url": "/app/traversal.mjs",
+      "bundle_url": "/wincitywork/assets/application-runtime/chunks/traversal-V4QW6545.mjs",
+      "sha256": "598b4efa35758e73e8f9b9622cc361e0210a7c336b4e559ce210c3fdba987197",
+      "bytes": 4339
+    },
+    "walk-entry": {
+      "legacy_url": "/app/walk-entry.mjs",
+      "bundle_url": "/wincitywork/assets/application-runtime/chunks/walk-entry-TZIZJDPC.mjs",
+      "sha256": "e5ecd9e4bf86566124faa96f02e97793ea0e6f2df41258c547688f94ff280ee3",
+      "bytes": 1668
+    },
+    "workspace": {
+      "legacy_url": "/app/workspace.mjs",
+      "bundle_url": "/wincitywork/assets/application-runtime/chunks/workspace-PBPHJBWH.mjs",
+      "sha256": "ed64da13a332225d7c113f59b0726b3ce6e3149358d39e92201dd7a0a1777561",
+      "bytes": 32021
+    }
+  },
+  "boot_chains": {
+    "notice": [
+      "/wincitywork/assets/application-runtime/chunks/main-IYHQ6FW4.mjs",
+      "/home_default_watch.mjs",
+      "/notice_document_composition.mjs",
+      "/wincitywork/assets/application-runtime/chunks/chunk-core-F7PVLZ5J.mjs",
+      "/wincitywork/assets/application-runtime/chunks/chunk-notice-context-DSE47U3L.mjs",
+      "/scope_v0.mjs",
+      "/entity_pivot.mjs",
+      "/report_issue.mjs",
+      "/agency_connections.mjs",
+      "/route_migration.mjs",
+      "/wincitywork/assets/application-runtime/chunks/traversal-V4QW6545.mjs",
+      "/wincitywork/assets/application-runtime/chunks/chunk-contracts-rum-EQX7SJ7U.mjs",
+      "/wincitywork/assets/application-runtime/chunks/search-share-HES2CS4Q.mjs",
+      "/wincitywork/assets/application-runtime/chunks/chunk-feed-actions-J5KTRXNH.mjs",
+      "/wincitywork/assets/application-runtime/chunks/chunk-result-match-M4RA7I35.mjs",
+      "/wincitywork/assets/application-runtime/chunks/chunk-rules-3T7F3WI4.mjs",
+      "/wincitywork/assets/application-runtime/chunks/chunk-property-RKHHCDVO.mjs",
+      "/wincitywork/assets/application-runtime/chunks/chunk-procurement-lifecycle-VTOPAJUG.mjs",
+      "/wincitywork/assets/application-runtime/chunks/chunk-procurement-phase-X2TBWZBR.mjs",
+      "/wincitywork/assets/application-runtime/chunks/chunk-subsidy-UCQKV3WZ.mjs",
+      "/wincitywork/assets/application-runtime/chunks/authority-award-TQBO3X4S.mjs",
+      "/wincitywork/assets/application-runtime/chunks/chunk-entities-TY7CS4Q6.mjs",
+      "/wincitywork/assets/application-runtime/chunks/chunk-entity_identity_report-B4W3U3UF.mjs",
+      "/wincitywork/assets/application-runtime/chunks/workspace-PBPHJBWH.mjs",
+      "/wincitywork/assets/application-runtime/chunks/chunk-now-TK6H3VWR.mjs",
+      "/wincitywork/assets/application-runtime/chunks/chunk-routing-XX2XLZGG.mjs",
+      "/wincitywork/assets/application-runtime/chunks/chunk-boot-6CC274AV.mjs"
+    ],
+    "other": [
+      "/wincitywork/assets/application-runtime/chunks/main-IYHQ6FW4.mjs",
+      "/home_default_watch.mjs",
+      "/wincitywork/assets/application-runtime/chunks/chunk-core-F7PVLZ5J.mjs",
+      "/scope_v0.mjs",
+      "/entity_pivot.mjs",
+      "/report_issue.mjs",
+      "/agency_connections.mjs",
+      "/route_migration.mjs",
+      "/wincitywork/assets/application-runtime/chunks/traversal-V4QW6545.mjs",
+      "/wincitywork/assets/application-runtime/chunks/chunk-contracts-rum-EQX7SJ7U.mjs",
+      "/wincitywork/assets/application-runtime/chunks/chunk-money-list-MT5PBWE3.mjs",
+      "/wincitywork/assets/application-runtime/chunks/search-share-HES2CS4Q.mjs",
+      "/wincitywork/assets/application-runtime/chunks/chunk-exams-DYJFQVIA.mjs",
+      "/wincitywork/assets/application-runtime/chunks/chunk-staffing-WE7OJ34U.mjs",
+      "/wincitywork/assets/application-runtime/chunks/chunk-land-XO56JHKY.mjs",
+      "/wincitywork/assets/application-runtime/chunks/chunk-feed-actions-J5KTRXNH.mjs",
+      "/wincitywork/assets/application-runtime/chunks/chunk-result-match-M4RA7I35.mjs",
+      "/wincitywork/assets/application-runtime/chunks/chunk-procurement-lifecycle-VTOPAJUG.mjs",
+      "/wincitywork/assets/application-runtime/chunks/chunk-procurement-phase-X2TBWZBR.mjs",
+      "/wincitywork/assets/application-runtime/chunks/chunk-subsidy-UCQKV3WZ.mjs",
+      "/wincitywork/assets/application-runtime/chunks/chunk-meetings-AHH5GNGQ.mjs",
+      "/wincitywork/assets/application-runtime/chunks/chunk-entities-TY7CS4Q6.mjs",
+      "/wincitywork/assets/application-runtime/chunks/chunk-entity_identity_report-B4W3U3UF.mjs",
+      "/wincitywork/assets/application-runtime/chunks/workspace-PBPHJBWH.mjs",
+      "/wincitywork/assets/application-runtime/chunks/chunk-now-TK6H3VWR.mjs",
+      "/wincitywork/assets/application-runtime/chunks/chunk-routing-XX2XLZGG.mjs",
+      "/wincitywork/assets/application-runtime/chunks/chunk-boot-6CC274AV.mjs"
+    ],
+    "home": [
+      "/wincitywork/assets/application-runtime/chunks/main-IYHQ6FW4.mjs",
+      "/home_default_watch.mjs",
+      "/home_entry.mjs"
+    ]
+  },
+  "files": [
+    {
+      "path": "wincitywork/assets/application-runtime/manifest.json",
+      "url": "/wincitywork/assets/application-runtime/manifest.json",
+      "sha256": "6bc242c6cd55f54f4f5ebdc30a93f4a7c59bce68533f59eeb0bf21e67a62aaff",
+      "bytes": 32161
+    },
+    {
+      "path": "wincitywork/assets/application-runtime/chunks/authority-award-TQBO3X4S.mjs",
+      "url": "/wincitywork/assets/application-runtime/chunks/authority-award-TQBO3X4S.mjs",
+      "sha256": "9cf22a0bbaa4a45ad4deda8aea61f88a135ef34341113108b5273059165778ca",
+      "bytes": 1896,
+      "static_imports": []
+    },
+    {
+      "path": "wincitywork/assets/application-runtime/chunks/capability-compare-JQMKZKDJ.mjs",
+      "url": "/wincitywork/assets/application-runtime/chunks/capability-compare-JQMKZKDJ.mjs",
+      "sha256": "75b9c41a5a075334b0fa73171c863359610e827f7bfbe77195f25bfae82c4d46",
+      "bytes": 3160,
+      "static_imports": []
+    },
+    {
+      "path": "wincitywork/assets/application-runtime/chunks/chunk-boot-6CC274AV.mjs",
+      "url": "/wincitywork/assets/application-runtime/chunks/chunk-boot-6CC274AV.mjs",
+      "sha256": "a08fbf9c0e003da3dda85b813e63d748b6e0fac071253adb9ed9d9e291a0ca1a",
+      "bytes": 26917,
+      "static_imports": []
+    },
+    {
+      "path": "wincitywork/assets/application-runtime/chunks/chunk-contracts-rum-EQX7SJ7U.mjs",
+      "url": "/wincitywork/assets/application-runtime/chunks/chunk-contracts-rum-EQX7SJ7U.mjs",
+      "sha256": "3ff73938c18aa753bbcd2bdb5ee184ee16b03abd204e8c7b78715d4d9b49bc20",
+      "bytes": 437,
+      "static_imports": []
+    },
+    {
+      "path": "wincitywork/assets/application-runtime/chunks/chunk-core-F7PVLZ5J.mjs",
+      "url": "/wincitywork/assets/application-runtime/chunks/chunk-core-F7PVLZ5J.mjs",
+      "sha256": "db0b1d3342b2f67fd14da858115e9125ba2e796a581c329b140d862544adb9bf",
+      "bytes": 12897,
+      "static_imports": []
+    },
+    {
+      "path": "wincitywork/assets/application-runtime/chunks/chunk-entities-TY7CS4Q6.mjs",
+      "url": "/wincitywork/assets/application-runtime/chunks/chunk-entities-TY7CS4Q6.mjs",
+      "sha256": "15220af032ebee10a000b667af1397e6249cde2b3590990f7f01825de1121e95",
+      "bytes": 47655,
+      "static_imports": []
+    },
+    {
+      "path": "wincitywork/assets/application-runtime/chunks/chunk-entity_identity_report-B4W3U3UF.mjs",
+      "url": "/wincitywork/assets/application-runtime/chunks/chunk-entity_identity_report-B4W3U3UF.mjs",
+      "sha256": "93664fc1c0f40dc63b84741f373c52af785b0d32969fb3f56efce51090be97aa",
+      "bytes": 1484,
+      "static_imports": []
+    },
+    {
+      "path": "wincitywork/assets/application-runtime/chunks/chunk-exams-DYJFQVIA.mjs",
+      "url": "/wincitywork/assets/application-runtime/chunks/chunk-exams-DYJFQVIA.mjs",
+      "sha256": "e0eef68773409c378c743f4be415579c8d49d79edd207c4518df0c5534bcb5fa",
+      "bytes": 39207,
+      "static_imports": []
+    },
+    {
+      "path": "wincitywork/assets/application-runtime/chunks/chunk-feed-actions-J5KTRXNH.mjs",
+      "url": "/wincitywork/assets/application-runtime/chunks/chunk-feed-actions-J5KTRXNH.mjs",
+      "sha256": "e057eb4d73e245a1e6a6d2399f416be5b8fb2ef73d80c170b4e4e20eaa943c48",
+      "bytes": 61514,
+      "static_imports": []
+    },
+    {
+      "path": "wincitywork/assets/application-runtime/chunks/chunk-land_filing_report_runtime-5XBCKG2W.mjs",
+      "url": "/wincitywork/assets/application-runtime/chunks/chunk-land_filing_report_runtime-5XBCKG2W.mjs",
+      "sha256": "78add4e969b5a34f9bbe733794a548a7c11de1b4229f163504e818878891d0c4",
+      "bytes": 5351,
+      "static_imports": []
+    },
+    {
+      "path": "wincitywork/assets/application-runtime/chunks/chunk-land-XO56JHKY.mjs",
+      "url": "/wincitywork/assets/application-runtime/chunks/chunk-land-XO56JHKY.mjs",
+      "sha256": "c1a072bc5e4d045cb742f47509c054ac59bf290c4c2c03c79f98e7075e52cf95",
+      "bytes": 58752,
+      "static_imports": []
+    },
+    {
+      "path": "wincitywork/assets/application-runtime/chunks/chunk-map_runtime-CKHRC3UQ.mjs",
+      "url": "/wincitywork/assets/application-runtime/chunks/chunk-map_runtime-CKHRC3UQ.mjs",
+      "sha256": "346245275487fd8602d2235d69b2432d012d070f238e9b0f258de1fbb2086f17",
+      "bytes": 23790,
+      "static_imports": []
+    },
+    {
+      "path": "wincitywork/assets/application-runtime/chunks/chunk-meetings-AHH5GNGQ.mjs",
+      "url": "/wincitywork/assets/application-runtime/chunks/chunk-meetings-AHH5GNGQ.mjs",
+      "sha256": "33e4edafd382f23089ad79f46e42f02752e9ce2a3109692960ef62dd64289b58",
+      "bytes": 23456,
+      "static_imports": []
+    },
+    {
+      "path": "wincitywork/assets/application-runtime/chunks/chunk-money-history-NSWTESCU.mjs",
+      "url": "/wincitywork/assets/application-runtime/chunks/chunk-money-history-NSWTESCU.mjs",
+      "sha256": "c830ab4ba42397fd55f739a233df89298de41db73b35463a6c5803d552e2dea7",
+      "bytes": 42222,
+      "static_imports": []
+    },
+    {
+      "path": "wincitywork/assets/application-runtime/chunks/chunk-money-list-MT5PBWE3.mjs",
+      "url": "/wincitywork/assets/application-runtime/chunks/chunk-money-list-MT5PBWE3.mjs",
+      "sha256": "d95373e4b2c5964ab0a2db200cfba0e6a0f2417c183f87707bc5c03218e73149",
+      "bytes": 58744,
+      "static_imports": []
+    },
+    {
+      "path": "wincitywork/assets/application-runtime/chunks/chunk-notice-context-DSE47U3L.mjs",
+      "url": "/wincitywork/assets/application-runtime/chunks/chunk-notice-context-DSE47U3L.mjs",
+      "sha256": "8ee49b585dd3518af1512aaa8d877d07c8ca41f736d828820a9f618a75d81734",
+      "bytes": 10858,
+      "static_imports": []
+    },
+    {
+      "path": "wincitywork/assets/application-runtime/chunks/chunk-now-TK6H3VWR.mjs",
+      "url": "/wincitywork/assets/application-runtime/chunks/chunk-now-TK6H3VWR.mjs",
+      "sha256": "73d562ec28b11c095ca3d911d8bc04b3825e2f9e9e0423b1da313d9d1488afdd",
+      "bytes": 138,
+      "static_imports": []
+    },
+    {
+      "path": "wincitywork/assets/application-runtime/chunks/chunk-procurement-lifecycle-VTOPAJUG.mjs",
+      "url": "/wincitywork/assets/application-runtime/chunks/chunk-procurement-lifecycle-VTOPAJUG.mjs",
+      "sha256": "64c25140eb6c8b9c97302ee5dba48fa24cbed04ae829ad9a6240029cadbf90d0",
+      "bytes": 16581,
+      "static_imports": []
+    },
+    {
+      "path": "wincitywork/assets/application-runtime/chunks/chunk-procurement-phase-X2TBWZBR.mjs",
+      "url": "/wincitywork/assets/application-runtime/chunks/chunk-procurement-phase-X2TBWZBR.mjs",
+      "sha256": "1a13ff294b8942df58ea59a5fc1427a477a883a92c2d7500b98b31bc7d0161f4",
+      "bytes": 17015,
+      "static_imports": []
+    },
+    {
+      "path": "wincitywork/assets/application-runtime/chunks/chunk-property-RKHHCDVO.mjs",
+      "url": "/wincitywork/assets/application-runtime/chunks/chunk-property-RKHHCDVO.mjs",
+      "sha256": "54e71ef3f0a9095ce668554012b2929ece012ae82927ba2fb1dd252d8457bab2",
+      "bytes": 61211,
+      "static_imports": []
+    },
+    {
+      "path": "wincitywork/assets/application-runtime/chunks/chunk-result-match-M4RA7I35.mjs",
+      "url": "/wincitywork/assets/application-runtime/chunks/chunk-result-match-M4RA7I35.mjs",
+      "sha256": "c48552b29038404a2cabead9a28ac809e9dacf5cc8c17574bb7470ff9ae7a484",
+      "bytes": 7365,
+      "static_imports": []
+    },
+    {
+      "path": "wincitywork/assets/application-runtime/chunks/chunk-routing-XX2XLZGG.mjs",
+      "url": "/wincitywork/assets/application-runtime/chunks/chunk-routing-XX2XLZGG.mjs",
+      "sha256": "0adf725270a9ec14cbd68a9c9661ac74b7bce1bcc687531619a49917f3888a4a",
+      "bytes": 41973,
+      "static_imports": []
+    },
+    {
+      "path": "wincitywork/assets/application-runtime/chunks/chunk-rules-3T7F3WI4.mjs",
+      "url": "/wincitywork/assets/application-runtime/chunks/chunk-rules-3T7F3WI4.mjs",
+      "sha256": "074a15263b53efe0fbc7bbe87d68fbf31a60192da71ed7745520387a77dd6062",
+      "bytes": 39688,
+      "static_imports": []
+    },
+    {
+      "path": "wincitywork/assets/application-runtime/chunks/chunk-staffing-WE7OJ34U.mjs",
+      "url": "/wincitywork/assets/application-runtime/chunks/chunk-staffing-WE7OJ34U.mjs",
+      "sha256": "d1b7117dc7e646afbd192037507fc662b51837e771db2ee4861ad389ec7bceef",
+      "bytes": 13364,
+      "static_imports": []
+    },
+    {
+      "path": "wincitywork/assets/application-runtime/chunks/chunk-subsidy-UCQKV3WZ.mjs",
+      "url": "/wincitywork/assets/application-runtime/chunks/chunk-subsidy-UCQKV3WZ.mjs",
+      "sha256": "84e1e44c434e988ee824fc684dbcb303482ebba5947075c33a1b4853ac1df3b3",
+      "bytes": 13019,
+      "static_imports": []
+    },
+    {
+      "path": "wincitywork/assets/application-runtime/chunks/community-board-scorecard-YTADDN5O.mjs",
+      "url": "/wincitywork/assets/application-runtime/chunks/community-board-scorecard-YTADDN5O.mjs",
+      "sha256": "37b7dceda1fef1df45468f428b1a08cb9ff1c91dd7977dfebdcb44036a307731",
+      "bytes": 8111,
+      "static_imports": []
+    },
+    {
+      "path": "wincitywork/assets/application-runtime/chunks/following-PTVQFSS7.mjs",
+      "url": "/wincitywork/assets/application-runtime/chunks/following-PTVQFSS7.mjs",
+      "sha256": "86f5bcd948c2f411f1662270fee063f2c637e4fc2674bc4dd36ec330faa30244",
+      "bytes": 21183,
+      "static_imports": []
+    },
+    {
+      "path": "wincitywork/assets/application-runtime/chunks/main-IYHQ6FW4.mjs",
+      "url": "/wincitywork/assets/application-runtime/chunks/main-IYHQ6FW4.mjs",
+      "sha256": "f8cdbca69f2c9800e25533f4cb43640b5b321ecddcd32a3ce6091a79f1065f54",
+      "bytes": 4940,
+      "static_imports": []
+    },
+    {
+      "path": "wincitywork/assets/application-runtime/chunks/map-UZJPLYZR.mjs",
+      "url": "/wincitywork/assets/application-runtime/chunks/map-UZJPLYZR.mjs",
+      "sha256": "cbeb2c3a0c632da97dfea6bd526db2104f7d4cb92fba967120c55cae97d3935a",
+      "bytes": 31270,
+      "static_imports": []
+    },
+    {
+      "path": "wincitywork/assets/application-runtime/chunks/place-context-DHJL3W7F.mjs",
+      "url": "/wincitywork/assets/application-runtime/chunks/place-context-DHJL3W7F.mjs",
+      "sha256": "7a5e3c455b537136b092e6119370323ce5fcae065d5414b73c0d2df730504a1d",
+      "bytes": 4060,
+      "static_imports": []
+    },
+    {
+      "path": "wincitywork/assets/application-runtime/chunks/program-history-42YQA2XY.mjs",
+      "url": "/wincitywork/assets/application-runtime/chunks/program-history-42YQA2XY.mjs",
+      "sha256": "787e2fe26ddbf9aaaabfd1cf9f0a971b350d0dda4a83b047060f26891945d726",
+      "bytes": 3166,
+      "static_imports": []
+    },
+    {
+      "path": "wincitywork/assets/application-runtime/chunks/search-share-HES2CS4Q.mjs",
+      "url": "/wincitywork/assets/application-runtime/chunks/search-share-HES2CS4Q.mjs",
+      "sha256": "2301065013c8cc3616e6b63ae4674d913076c0b94636dc50c96220b986df2e1a",
+      "bytes": 60385,
+      "static_imports": []
+    },
+    {
+      "path": "wincitywork/assets/application-runtime/chunks/traversal-V4QW6545.mjs",
+      "url": "/wincitywork/assets/application-runtime/chunks/traversal-V4QW6545.mjs",
+      "sha256": "598b4efa35758e73e8f9b9622cc361e0210a7c336b4e559ce210c3fdba987197",
+      "bytes": 4339,
+      "static_imports": []
+    },
+    {
+      "path": "wincitywork/assets/application-runtime/chunks/walk-entry-TZIZJDPC.mjs",
+      "url": "/wincitywork/assets/application-runtime/chunks/walk-entry-TZIZJDPC.mjs",
+      "sha256": "e5ecd9e4bf86566124faa96f02e97793ea0e6f2df41258c547688f94ff280ee3",
+      "bytes": 1668,
+      "static_imports": []
+    },
+    {
+      "path": "wincitywork/assets/application-runtime/chunks/workspace-PBPHJBWH.mjs",
+      "url": "/wincitywork/assets/application-runtime/chunks/workspace-PBPHJBWH.mjs",
+      "sha256": "ed64da13a332225d7c113f59b0726b3ce6e3149358d39e92201dd7a0a1777561",
+      "bytes": 32021,
+      "static_imports": []
+    }
+  ]
+}

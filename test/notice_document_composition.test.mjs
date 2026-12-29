@@ -158,12 +158,6 @@ test("notice route composition uses the shared mast and removes homepage promoti
   });
 });
 
-test("the client route exposes one main notice heading while keeping the language binding movable", () => {
-  const core = readFileSync(new URL("../site/app/core.mjs", import.meta.url), "utf8");
-  assert.match(core, /applyNoticeRouteState\?\.\(name === "notice"\)/);
-  assert.match(readFileSync(new URL("../site/index.html", import.meta.url), "utf8"), /id="langSwitcher"/);
-  assert.match(readFileSync(new URL("../site/index.html", import.meta.url), "utf8"), /id="notice-route-chrome"/);
-});
 
 test("A6: notice response budgets and primary-readiness semantics remain satisfied", async () => {
   const terminals = await measureNoticeEdgeTerminals();

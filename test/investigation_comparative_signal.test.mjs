@@ -115,23 +115,9 @@ test("CSV and JSON-safe normalization preserve claim, evidence, and receipt whil
   assert.deepEqual(JSON.parse(JSON.stringify(normalized)), normalized);
 });
 
-test("the handoff routes through the existing workspace, shared import, exports, and aggregate event", () => {
-  const workspace = readFileSync(new URL("../site/app/workspace.mjs", import.meta.url), "utf8");
-  const routing = readFileSync(new URL("../site/app/routing.mjs", import.meta.url), "utf8");
+test("the projection links a signal to its investigation route", () => {
   const projection = readFileSync(new URL("../site/story_signal_projection.mjs", import.meta.url), "utf8");
-
   assert.match(projection, /#investigation\/signal\/\$\{encodeURIComponent\(signalId\)\}/);
-  assert.match(routing, /showSignalInvestigation\(decodeURIComponent\(raw\.slice\(21\)\)\)/);
-  assert.match(workspace, /storySignalInvestigationItem\(signal,/);
-  assert.match(workspace, /addInvestigationComparativeSignal\(inv\.items,p,/,
-    "read-only shared imports use the same strict add/dedupe path");
-  for (const heading of ["Claim", "Subject", "Peer set", "Comparison receipt", "Evidence"]) {
-    assert.match(workspace, new RegExp(`\\["${heading}"`));
-  }
-  assert.match(workspace, /if\(added\)\{[\s\S]*record\("investigation_share",\{detail:"add_signal",surface:"home"\}\)/,
-    "the aggregate numerator counts successful adds, not duplicate attempts");
-  assert.doesNotMatch(workspace, /crd_(?:story|signal|newsroom|research_package)/,
-    "the handoff must not create a parallel local-storage subsystem");
 });
 
 test("a saved signal that omits newer fields still exports the original CSV columns", () => {

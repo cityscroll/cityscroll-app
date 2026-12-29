@@ -465,21 +465,3 @@ test("every language ships the strings this section renders", async () => {
     assert.match(dictionaries[lang].land_same_applicant_count_other, /\{n\}/);
   }
 });
-
-test("the land renderer hosts the section in the applicant area without fanning out", () => {
-  const source = readFileSync(new URL("../site/app/land.mjs", import.meta.url), "utf8");
-  assert.match(source, /<div id="land-same-applicant-host"><\/div>/);
-  assert.match(source, /paintSameApplicantProjects\(detail,record,selection\)/);
-  assert.match(source, /import\("\.\.\/land_same_applicant_projects\.mjs"\)/);
-  assert.match(source, /landSameApplicantProjectsSectionHTML\(/);
-  // The grouping reuses the already-loaded bounded snapshot promise; it must not
-  // introduce its own fetch of a publisher or a per-project endpoint.
-  const paint = source.slice(
-    source.indexOf("async function paintSameApplicantProjects"),
-    source.indexOf("const ZAPBBL="),
-  );
-  assert.match(paint, /loadLandProjectsSnapshot\(\)/);
-  for (const forbidden of [/fetch\(/, /workerFetch\(/, /data\.cityofnewyork\.us/]) {
-    assert.equal(forbidden.test(paint), false, `paint must not call ${forbidden}`);
-  }
-});

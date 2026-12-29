@@ -4,8 +4,6 @@ import test from "node:test";
 import { buildNoticeContextLookup } from "../tools/build_notice_context_lookup.mjs";
 
 const lookup = JSON.parse(readFileSync(new URL("../site/data/notice_context_lookup.json", import.meta.url)));
-const noticeContextSource = readFileSync(new URL("../site/app/notice-context.mjs", import.meta.url), "utf8");
-const applicationSource = readFileSync(new URL("../site/app/main.mjs", import.meta.url), "utf8");
 
 test("Notice context lookup is a source-vintaged resident projection", () => {
   assert.equal(lookup.schema_version, 1);
@@ -20,17 +18,7 @@ test("Notice context lookup is a source-vintaged resident projection", () => {
   }
 });
 
-test("Notice context reads the compact lookup instead of the full resident snapshot", () => {
-  assert.match(noticeContextSource, /notice_context_lookup\.json/);
-  assert.doesNotMatch(noticeContextSource, /residentMoneyRows|money_resident_snapshot/);
-});
 
-test("Notice route starts context import early and keeps import marks bounded", () => {
-  assert.match(applicationSource, /const NOTICE_ROUTE =/);
-  assert.match(applicationSource, /NOTICE_ROUTE \? import\(NOTICE_CONTEXT_MODULE_PATH\) : null/);
-  assert.match(applicationSource, /cityscroll\.app-import\.\$\{phase\}/);
-  assert.doesNotMatch(applicationSource, /performance\.mark\(.*request_id/);
-});
 
 test("lookup preserves Notice context aggregate semantics", () => {
   const snapshot = {

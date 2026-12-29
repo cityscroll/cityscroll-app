@@ -3,16 +3,6 @@ import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
 
 const ROOT = new URL("../", import.meta.url);
-const rendererFiles = [
-  "site/app/procurement-phase.mjs",
-  "site/app/procurement-lifecycle.mjs",
-  "site/app/money-history.mjs",
-  "site/app/rules.mjs",
-  "site/app/land.mjs",
-  "site/app/property.mjs",
-  "site/app/subsidy.mjs",
-  "site/app/workspace.mjs",
-];
 
 const removedKeys = [
   "lifecycle_no_pin_note_html",
@@ -70,19 +60,6 @@ const removedKeys = [
 function read(path) {
   return readFileSync(new URL(path, ROOT), "utf8");
 }
-
-test("notice detail renderers omit unpopulated domain slots", () => {
-  const source = rendererFiles.map(read).join("\n");
-  for (const key of removedKeys) {
-    assert.doesNotMatch(source, new RegExp(`t\\([\\"']${key}[\\"']`), key);
-  }
-
-  assert.match(read("site/app/rules.mjs"), /if\(!event\)\s*return "";/);
-  assert.match(read("site/app/procurement-lifecycle.mjs"), /if\(docsStatus!=="matched"\)\s*return "";/);
-  assert.match(read("site/app/land.mjs"), /if\(!itemRows&&!docs\)\s*return "";/);
-  assert.match(read("site/app/property.mjs"), /if\(!view\?\.ok\)\s*return "";/);
-  assert.match(read("site/app/subsidy.mjs"), /if\(!entry\|\|entry\.status!=="matched"\)\s*return "";/);
-});
 
 test("removed notice absence slots have no locale catalog entries", () => {
   const catalogs = [

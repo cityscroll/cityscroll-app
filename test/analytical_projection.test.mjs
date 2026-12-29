@@ -447,10 +447,6 @@ describe("registered contract analytical projection contract", () => {
       migrateLegacyUrl(`/${raw}`).target,
       "/browse/contracts/?mode=award&ap_agency=Department+of+Design+and+Construction&ap_vendor=Vendor+A&ap_fy=2026&ap_amount_band=%24100%2C000%E2%80%93999%2C999&ap_min=1000&ap_max=2000",
     );
-
-    const routingSource = readFileSync(new URL("../site/app/routing.mjs", import.meta.url), "utf8");
-    assert.match(routingSource, /preserveAnalyticalProjectionQuery\("#"\+raw/);
-    assert.match(routingSource, /ANALYTICAL_PROJECTION_QUERY_KEYS/);
   });
 });
 

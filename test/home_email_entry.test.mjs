@@ -140,7 +140,6 @@ test("A2 [outcome] homepage → Following chooser → preview reaches email fiel
   assert.match(previewHtml, /<button[^>]*>Start alert<\/button>/);
   assert.match(previewHtml, /action="https:\/\/api\.cityscroll\.org\/subscribe"/);
   assert.match(MODULE_SOURCE, /Never collects email|never enrolls|does not enroll/i);
-  assert.match(readFileSync(join(ROOT, "site/app/following.mjs"), "utf8"), /signupTurnstileToken|turnstileToken/);
 });
 
 test("A2 [outcome] stubbed Create watch posts once to subscribe without inventing homepage enrollment", async () => {
@@ -169,7 +168,6 @@ test("A2 [outcome] stubbed Create watch posts once to subscribe without inventin
   assert.equal(homeRoot.querySelector("[data-following-subscribe-form]"), null);
   assert.equal(homeRoot.querySelector("#homeCtaForm"), null);
   assert.equal(homeRoot.querySelector('input[type="email"]'), null);
-  assert.match(readFileSync(join(ROOT, "site/app/following.mjs"), "utf8"), /signupTurnstileToken/);
 });
 
 test("A3 [boundary] opening the homepage link or preview never enrolls; invalid context falls back", () => {

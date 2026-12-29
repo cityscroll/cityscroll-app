@@ -275,7 +275,7 @@ def assert_failed_optional_load(page, base: str, *, viewport: dict) -> dict[str,
     # Abort the optional client materialization import path and the app entry so
     # the already-served edge section must remain the source of truth.
     page.route("**/data/procurement_project_context.json*", lambda route: route.abort())
-    page.route("**/app/main.mjs", lambda route: route.abort())
+    page.route("**/wincitywork/assets/application-runtime/chunks/main-*.mjs", lambda route: route.abort())
     response = page.goto(f"{base}{MUSEUM_ROUTE.lstrip('/')}", wait_until="domcontentloaded")
     assert response and response.status == 200, "failed-enhancement notice did not return 200"
     text = assert_museum_section(page, label="failed-optional-load")

@@ -11,7 +11,7 @@
     },
     {
       "id": "notice-context-owner",
-      "path": "site/app/notice-context.mjs"
+      "path": "ops/first-class-refresh/application-runtime-release-pin.json#notice-context"
     }
   ]
 }

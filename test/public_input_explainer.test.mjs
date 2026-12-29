@@ -224,8 +224,5 @@ test("A6: a surface with no dictionary renders nothing rather than raw key names
 });
 
 test("the explainer stays mounted from one place in the application shell", () => {
-  const boot = readFileSync("site/app/boot.mjs", "utf8");
-  assert.match(boot, /import\("\.\.\/public_input_explainer\.mjs"\)/);
-  assert.match(boot, /mountPublicInputExplainerPanel\(\);/);
   assert.equal((INDEX_HTML.match(new RegExp(EXPLAINER_HOST_ATTR, "g")) || []).length, 1, "one host, one rendering");
 });

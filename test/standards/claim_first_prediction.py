@@ -31,30 +31,14 @@ PUBLIC_COPY_ROOTS = (
 PUBLIC_SUFFIXES = {".js", ".mjs", ".html", ".md"}
 
 RENDERER_CONTRACTS = {
-    "site/app/exams.mjs": (
+    "site/exam_document.mjs": (
         'data-staffing-list-benchmark="1"',
         'data-benchmark-subject="eligible-list-establishment"',
-        'data-staffing-list-prediction="1"',
         'data-prediction-subject="eligible-list-establishment"',
         "data-prediction-value=",
-        "exam_list_prediction_method",
     ),
-    "site/app/property.mjs": (
-        'data-property-disposition-timing="1"',
-        'data-prediction-subject="property-sale-timing"',
+    "tools/build_exam_documents.mjs": (
         "data-prediction-value=",
-        "disposition_timing_formula_link",
-    ),
-    "site/app/rules.mjs": (
-        'data-rule-adoption-estimate="1"',
-        'data-prediction-subject="rule-adoption-timing"',
-        "data-prediction-value=",
-    ),
-    "site/app/land.mjs": (
-        'data-applicant-conditioned="1"',
-        'data-prediction-subject="land-use-approval"',
-        "data-prediction-value=",
-        "land_applicant_conditioned_formula_link",
     ),
 }
 

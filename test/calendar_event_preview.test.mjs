@@ -603,16 +603,13 @@ test("A6: every audited host reaches the one shared behaviour", async () => {
   const hosts = [
     // Browser-painted surfaces call the binder directly.
     ["site/now_view.mjs", /bindCompactMonthCalendar\(/],
-    ["site/app/property.mjs", /bindCompactMonthCalendar\(/],
-    ["site/app/land.mjs", /bindCompactMonthCalendar\(/],
-    ["site/app/rules.mjs", /bindCompactMonthCalendar\(/],
     ["site/exam_document.mjs", /bindCompactMonthCalendar\(/],
     // Documents rendered ahead of the reader load the shared boot module.
     ["site/community_board_constellation.mjs", /renderCalendarEventPreviewScript\(/],
     ["site/legislative_matter_document.mjs", /renderCalendarEventPreviewScript\(/],
     ["site/procurement_document.mjs", /renderCalendarEventPreviewScript\(/],
   ];
-  assert.equal(hosts.length, 8);
+  assert.equal(hosts.length, 5);
   for (const [path, pattern] of hosts) {
     assert.match(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"), pattern, `${path} mounts the preview`);
   }

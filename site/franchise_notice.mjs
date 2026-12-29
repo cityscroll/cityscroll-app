@@ -1,6 +1,6 @@
 // Route-independent franchise classification used by the home Money action rail and the
 // route-lazy Property renderer. Keep this narrow: rendering and lifecycle fetches stay in
-// app/property.mjs.
+// /wincitywork/assets/application-runtime/chunks/chunk-property-RKHHCDVO.mjs.
 function cleanNoticeText(value){
   return String(value||"")
     .replace(/<br\s*\/?>|<\/p\s*>/gi," ")

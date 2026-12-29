@@ -13,14 +13,6 @@ import {
 } from "../site/procurement_browse_read_path.mjs";
 import { readProcurementBrowsePopulation } from "../tools/lib/procurement_browse_population_io.mjs";
 
-const moneyListSource = readFileSync(new URL("../site/app/money-list.mjs", import.meta.url), "utf8");
-
-test("search() wires the bounded read-path decision into the compact-first-page branch", () => {
-  assert.match(moneyListSource, /from "\.\.\/procurement_browse_read_path\.mjs"/);
-  assert.match(moneyListSource, /eligible:compactFirstPage.*=moneyBrowseReadPath\(/);
-  assert.match(moneyListSource, /loadMoneyProcurementSnapshot\({\.\.\.common,method:methodSel},\[\]\)/);
-});
-
 test("Award and Archive route around the full snapshot for any facet the compact rows carry", () => {
   const base = { mode: "award", needsSearch: false, analyticalScopeActive: false, entityRefs: [], contractIdentity: null };
   assert.equal(moneyBoundedAwardArchiveEligible(base), true);

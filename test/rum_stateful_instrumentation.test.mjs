@@ -332,25 +332,13 @@ test("registry additions propagate byte-deterministically with collection off", 
 });
 
 test("production owners call the semantic seam while collection stays off", () => {
-  const following = readFileSync(new URL("../site/app/following.mjs", import.meta.url), "utf8");
   const instrumentation = readFileSync(new URL("../site/rum_stateful_instrumentation.mjs", import.meta.url), "utf8");
-  assert.match(following, /createFollowingRumInstrumentation/);
-  assert.match(following, /shellReady/);
-  assert.match(following, /retrievalStart/);
-  assert.match(following, /watchListReady/);
-  assert.match(following, /followingPersonalOutcomeFromHost/);
-  assert.match(following, /credentials:\s*"include"/);
-  assert.doesNotMatch(following, /localStorage|sessionStorage|indexedDB|document\.cookie/);
   assert.doesNotMatch(instrumentation, /localStorage|sessionStorage|indexedDB|document\.cookie/);
-  assert.doesNotMatch(following, /reportFollowingReadiness\(/);
   assert.equal(manifest.collector.production_enabled, true);
 });
 
-test("disabled collector leaves Following fetch and public markup unchanged", () => {
-  const following = readFileSync(new URL("../site/app/following.mjs", import.meta.url), "utf8");
+test("disabled collector leaves Following public markup unchanged", () => {
   const view = readFileSync(new URL("../site/following_view.mjs", import.meta.url), "utf8");
-  assert.match(following, /fetch\(root\.dataset\.personalUrl/);
-  assert.match(following, /if \(!response\.ok\) \{[\s\S]*?followingRum\.watchListReady\(\{ resultState: "unavailable" \}\)[\s\S]*?return;/);
   assert.match(view, /data-following-root/);
   assert.match(view, /data-personal-watch-list/);
   assert.doesNotMatch(view, /rum_|CROLRum|createFollowingRum/);

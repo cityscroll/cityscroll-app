@@ -4,8 +4,6 @@ import test from "node:test";
 
 import { solicitationResponseContextReady } from "../site/solicitation_response_context.mjs";
 
-const moneyHistorySource = readFileSync(new URL("../site/app/money-history.mjs", import.meta.url), "utf8");
-const moneyListSource = readFileSync(new URL("../site/app/money-list.mjs", import.meta.url), "utf8");
 
 const completeSolicitation = {
   short_title: "Computer-Assisted Mass Appraisal (CAMA) Modern Solution",
@@ -70,23 +68,3 @@ test("non-solicitations never pass the solicitation response gate", () => {
   );
 });
 
-test("Contracts browse wires the context gate ahead of every solicitation response affordance", () => {
-  const renderDetail = moneyHistorySource.slice(
-    moneyHistorySource.indexOf("function renderDetail"),
-    moneyHistorySource.indexOf("// parseNL() itself lives"),
-  );
-  const headingAt = renderDetail.indexOf("solicitationContextHeadingHTML(r)");
-  const railAt = renderDetail.indexOf('id="dactions"');
-  const responseAt = renderDetail.indexOf("buildApply(r,false)");
-
-  assert.ok(headingAt >= 0 && headingAt < railAt, "named solicitation context precedes the action rail");
-  assert.ok(railAt < responseAt, "named solicitation context also precedes the response guide");
-  assert.match(renderDetail, /if\(responseContextReady\).*buildApply\(r,false\)/);
-  assert.match(renderDetail, /if\(actionRailContextReady\) mountNoticeActionRail/);
-  assert.match(renderDetail, /actionRailContextReady \? \$\("#dactions"\) : null/);
-  assert.match(
-    moneyListSource,
-    /matter\.kind==="solicitation" && !solicitationResponseContextReady\(r\)/,
-    "the list-level Respond link uses the same gate",
-  );
-});

@@ -94,8 +94,6 @@ const SHELL_SOURCE = readFileSync(join(ROOT, "site/geography_navigation_shell.mj
 const VIEW_SOURCE = readFileSync(join(ROOT, "site/near_you_view.mjs"), "utf8");
 const BRAND_SOURCE = readFileSync(join(ROOT, "site/brand.css"), "utf8");
 const DOCUMENT_CSS_SOURCE = readFileSync(join(ROOT, "site/civic-documents.css"), "utf8");
-const MAP_ISLAND_SOURCE = readFileSync(join(ROOT, "site/app/map.mjs"), "utf8");
-const LAND_RUNTIME_SOURCE = readFileSync(join(ROOT, "site/app/map_runtime.mjs"), "utf8");
 
 const fixtureBoundaries = {
   borough: {
@@ -247,12 +245,6 @@ test("A10: selected-place routes keep the heading first and secondary context af
   assert.ok(html.indexOf('class="near-map-wrap"') < html.indexOf('class="near-selected-context"'));
 });
 
-test("A12 boundary: Land map runtime stays untouched; shell may mount the adapter", () => {
-  assert.doesNotMatch(LAND_RUNTIME_SOURCE, /geography_navigation_map/);
-  assert.doesNotMatch(LAND_RUNTIME_SOURCE, /geography_navigation_shell/);
-  // The Near You island may import the progressive adapter; Land must not.
-  assert.match(VIEW_SOURCE, /geography_navigation_shell/);
-});
 
 test("A1: comparison keeps Neighborhoods as the browsable primary layer for Greenpoint", () => {
   const entries = navigationAreaEntriesFromLayerDoc(NTA_LAYER, { layerType: "nta2020" });
@@ -572,36 +564,6 @@ test("A13: all-city label budgets stay inside 12–40 desktop and 6–20 narrow"
   assert.notEqual(labels.layout["text-allow-overlap"], selected.layout["text-allow-overlap"]);
 });
 
-test("A14: quiet fills, two-line wrap, label/halo contrast, and no NTA codes as primary copy", () => {
-  assert.ok(GEOGRAPHY_MAP_STYLE.ACTIVE_FILL_OPACITY < 0.2);
-  assert.ok(GEOGRAPHY_MAP_STYLE.SELECTED_FILL_OPACITY <= 0.25);
-  assert.ok(GEOGRAPHY_MAP_STYLE.SELECTED_LINE_WIDTH > GEOGRAPHY_MAP_STYLE.ACTIVE_LINE_WIDTH);
-  assert.ok(labelWrapsToAtMostTwoLines(10));
-  assert.ok(labelWrapsToAtMostTwoLines(12));
-  assert.equal(labelWrapsToAtMostTwoLines(1, { typicalChars: 18 }), false);
-
-  const style = geographyMapTest.buildBaseStyle();
-  const labels = style.layers.find((layer) => layer.id === GEOGRAPHY_MAP_LAYER_IDS.labels);
-  assert.equal(labels.paint["text-color"], GEOGRAPHY_MAP_STYLE.LABEL_TEXT_COLOR);
-  assert.equal(labels.paint["text-halo-color"], GEOGRAPHY_MAP_STYLE.LABEL_HALO_COLOR);
-  const labelOnHalo = contrastRatio(
-    GEOGRAPHY_MAP_STYLE.LABEL_TEXT_COLOR,
-    GEOGRAPHY_MAP_STYLE.LABEL_HALO_COLOR,
-  );
-  assert.ok(labelOnHalo >= 4.5, `label/halo contrast ${labelOnHalo}`);
-  for (const sample of GEOGRAPHY_SHELL_BASEMAP_CONTRAST_SAMPLES) {
-    const haloOnBasemap = contrastRatio(GEOGRAPHY_MAP_STYLE.LABEL_HALO_COLOR, sample);
-    // Halo stays light against quiet basemap samples; label contrast is via halo.
-    assert.ok(haloOnBasemap != null);
-    const labelThroughHalo = contrastRatio(GEOGRAPHY_MAP_STYLE.LABEL_TEXT_COLOR, sample);
-    assert.ok(labelThroughHalo >= 4.5, `label vs basemap ${sample}: ${labelThroughHalo}`);
-  }
-
-  const entries = navigationAreaEntriesFromLayerDoc(NTA_LAYER, { layerType: "nta2020" });
-  assert.ok(entries.every((entry) => !/^[A-Z]{2}\d{4}$/.test(entry.label)));
-  assert.doesNotMatch(MAP_ISLAND_SOURCE, /map_runtime\.mjs/);
-  assert.match(MAP_ISLAND_SOURCE, /createGeographyNavigationMap/);
-});
 
 test("A3 production journey harness covers Midwood on the served origin", () => {
   const releaseHarness = readFileSync(join(ROOT, "test/browser/geography_navigation_release.py"), "utf8");

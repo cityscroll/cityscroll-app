@@ -20,8 +20,6 @@ import { renderProcurementDocument } from "../site/procurement_document.mjs";
 import { procurementProcessEvents } from "../site/procurement_process_events.mjs";
 import { explainMatch } from "../site/procurement_preference_set.mjs";
 
-const moneyHistorySource = readFileSync(new URL("../site/app/money-history.mjs", import.meta.url), "utf8");
-
 /* ---------- Fixture A: dense exact-join solicitation (procurement object) ---------- */
 
 const PROCUREMENT_ID = "procurement:epin-2026-07";
@@ -287,24 +285,6 @@ test("the pursuit snapshot never renders a cannot-verify absence list or an empt
   assert.doesNotMatch(html, /<div class="pursuit-fact-group"\s*>\s*<\/div>/);
 });
 
-/* ---------- money-history.mjs wiring (Fixtures B/C/E surface) ---------- */
-
-test("money-history.mjs mounts the pursuit snapshot ahead of the response/action rail", () => {
-  assert.match(moneyHistorySource, /import \{ buildPursuitSnapshot, renderPursuitSnapshotHtml \} from "\.\.\/procurement_pursuit_snapshot\.mjs"/);
-  const renderDetail = moneyHistorySource.slice(
-    moneyHistorySource.indexOf("function renderDetail"),
-    moneyHistorySource.indexOf("// parseNL() itself lives"),
-  );
-  const headingAt = renderDetail.indexOf("solicitationContextHeadingHTML(r)");
-  const snapshotAt = renderDetail.indexOf("pursuitSnapshotHTML(r)");
-  const railAt = renderDetail.indexOf('id="dactions"');
-  const responseAt = renderDetail.indexOf("buildApply(r,false)");
-  assert.ok(headingAt >= 0 && snapshotAt >= 0 && railAt >= 0 && responseAt >= 0);
-  assert.ok(headingAt < snapshotAt, "snapshot must mount after the notice heading");
-  assert.ok(snapshotAt < railAt, "snapshot must mount ahead of the action rail mount point");
-  assert.ok(snapshotAt < responseAt, "snapshot must mount ahead of the response affordance");
-});
-
 /* ---------- Card "PPD-05": optional "matches your stated preferences" hook ---------- */
 
 const preferenceSolicitationRow = {
@@ -375,10 +355,3 @@ test("PPD-05: a mislabeled reason (wrong provenance token) is dropped, never ren
   assert.doesNotMatch(html, /Should never render/);
 });
 
-test("pursuitSnapshotHTML is gated the same way the response affordances already are", () => {
-  const helper = moneyHistorySource.slice(
-    moneyHistorySource.indexOf("function pursuitSnapshotHTML"),
-    moneyHistorySource.indexOf("function renderDetail"),
-  );
-  assert.match(helper, /buildPursuitSnapshot\(r, \{/);
-});

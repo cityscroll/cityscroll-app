@@ -41,7 +41,6 @@ import {
   landFilingEvidenceSummaryHTML,
   landFilingHistoryHTML,
 } from "../site/land_filing_evidence_view.mjs";
-import { landFilingReportDetailHTML } from "../site/app/land_filing_report_runtime.mjs";
 import { filterLandSnapshot } from "../site/resident_snapshot_queries.mjs";
 
 const i18nSource = readFileSync(new URL("../site/i18n.js", import.meta.url), "utf8");
@@ -220,29 +219,6 @@ test("A4 the structured report detail carries no environmental/authority/outcome
 
 /* ===== A1: project -> obligation -> typed report -> a cited field and page -> the original source ===== */
 
-test("A1 the positive specimen supports navigation from obligation to a cited field and page to the original source", () => {
-  const obligation = buildObligation({
-    fulfillment: { state: "document_observed", document_refs: [buildDocument().document_id] },
-  });
-  const document = buildDocument();
-  const envelope = buildEnvelope(document);
-  let summary = buildLandFilingEvidenceSummary({ obligation, documents: [document], materializedAt: NOW });
-  summary = withLandFilingEvidenceReport(summary, { obligation, documents: [document], rerEnvelope: envelope });
-  assert.equal(summary.report.document_ref, document.document_id);
-  assert.equal(summary.report.original_document.canonical_public_url, document.canonical_public_url);
-  assert.equal(summary.report.extraction_quality, "high");
-
-  const detail = buildLandFilingEvidenceReportDetail({ document, rerEnvelope: envelope });
-  const cited = detail.application_scope.project_name;
-  assert.equal(cited.evidence.page_number, 4);
-  assert.equal(cited.raw_value, "example");
-  assert.equal(detail.original_document.canonical_public_url, document.canonical_public_url);
-
-  // The rendered HTML actually carries the citation and the source link through to the DOM.
-  const html = landFilingReportDetailHTML(detail, { t, escape: esc });
-  assert.match(html, /land_filing_page_citation|page 4|4/);
-  assert.match(html, new RegExp(document.canonical_public_url.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
-});
 
 /* ===== A2 / G1: an active-required, unobserved project never says "not filed", "blocked", or "failed" ===== */
 
@@ -306,20 +282,6 @@ test("A9 a summary with no matched document still renders (report stays null, no
 
 /* ===== Negative rule: the displacement index is context, never a project prediction ===== */
 
-test("negative rule: the displacement-index note is rendered wherever a displacement_risk section exists, and never elsewhere", () => {
-  const document = buildDocument();
-  const withRisk = buildEnvelope(document);
-  const detailWithRisk = buildLandFilingEvidenceReportDetail({ document, rerEnvelope: withRisk });
-  const htmlWithRisk = landFilingReportDetailHTML(detailWithRisk, { t, escape: esc });
-  assert.match(htmlWithRisk, /land_filing_dri_note|does not predict/);
-  assert.match(t("land_filing_displacement_index_note"), /neighbourhood context/i);
-  assert.match(t("land_filing_displacement_index_note"), /does not predict/i);
-
-  const withoutRisk = buildEnvelope(document, { displacement_risk: null });
-  const detailWithoutRisk = buildLandFilingEvidenceReportDetail({ document, rerEnvelope: withoutRisk });
-  const htmlWithoutRisk = landFilingReportDetailHTML(detailWithoutRisk, { t, escape: esc });
-  assert.doesNotMatch(htmlWithoutRisk, /land-filing-dri-note/);
-});
 
 /* ===== Filing history stays a neutral, bounded digest of LDP-26's own sequence ===== */
 

@@ -158,8 +158,6 @@ test("notice chrome exposes progressive attachment table disclosure", () => {
   assert.match(tablesUi, /attachment-table/);
   assert.match(tablesUi, /notice_attachment_tables_summary/);
   assert.match(tablesUi, /export function bindAttachmentTableSort/);
-  assert.match(SITE_SOURCE, /attachment-tables-host|attachmentTablesHTMLFor/);
-  assert.match(SITE_SOURCE, /import\("\.\.\/attachment_tables_ui\.mjs"\)/);
   const cannonsville = lookup.notices["20240515016"][0];
   assert.equal(cannonsville.tables_status, "ok");
   assert.equal(cannonsville.tables_count, 2);

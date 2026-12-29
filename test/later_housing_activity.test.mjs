@@ -186,14 +186,10 @@ test("committed receipts are source-qualified, bounded, and scheduled", () => {
 test("resident modules read only the retained digest and never call the Housing publisher", () => {
   const view = readFileSync(new URL("../site/later_housing_activity_view.mjs", import.meta.url), "utf8");
   const composed = readFileSync(new URL("../site/land_lot_source_digests.mjs", import.meta.url), "utf8");
-  const app = readFileSync(new URL("../site/app/land.mjs", import.meta.url), "utf8");
   assert.match(view, /data\/later_housing_activity\.json/);
   assert.doesNotMatch(view, /br6q-ssj3|data\.cityofnewyork\.us/);
   assert.doesNotMatch(composed, /br6q-ssj3|data\.cityofnewyork\.us/);
-  assert.doesNotMatch(app, /br6q-ssj3/);
-  // Route-lazy: the digest loads with the Land route snapshot, not from a first-paint document.
   assert.match(composed, /loadLaterHousingActivity\(\)/);
-  assert.match(app, /loadLandLotSourceDigests\(\)/);
   assert.doesNotMatch(readFileSync(new URL("../site/index.html", import.meta.url), "utf8"), /later_housing_activity/);
 });
 

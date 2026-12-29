@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { test } from "node:test";
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 import { buildNearYouViewModel, renderNearYouBody, renderNearYouDocument } from "../site/near_you_view.mjs";
 import { scopeFromLensState } from "../site/scope_v0.mjs";
 import { scopeWithPlace } from "../site/near_you_scope_runtime.mjs";
@@ -11,10 +10,7 @@ const i18n = readFileSync(new URL("../site/i18n.js", import.meta.url), "utf8");
 const demo = JSON.parse(
   readFileSync(new URL("../site/demo/demo-links.json", import.meta.url), "utf8"),
 );
-const source = SITE_SOURCE;
 const near = readFileSync(new URL("../site/near-you/index.html", import.meta.url), "utf8");
-const island = readFileSync(new URL("../site/app/map.mjs", import.meta.url), "utf8");
-const routing = readFileSync(new URL("../site/app/routing.mjs", import.meta.url), "utf8");
 const boundaries = JSON.parse(readFileSync(new URL("../site/data/district_boundaries.json", import.meta.url), "utf8"));
 const activity = JSON.parse(readFileSync(new URL("../site/data/district_activity.json", import.meta.url), "utf8"));
 
@@ -29,26 +25,6 @@ function placedMapDocument() {
   return renderNearYouDocument(view);
 }
 
-test("the map is a route-owned Near-you facet without a proprietary SDK", () => {
-  const placed = placedMapDocument();
-  const beforeAddress = renderNearYouDocument(
-    buildNearYouViewModel(scopeFromLensState(null, {}), activity, boundaries),
-  );
-  assert.doesNotMatch(index, /data-tab="map"|id="tab-map"|id="mapSvg"/);
-  assert.match(near, /data-near-you-root/);
-  assert.match(beforeAddress, /data-near-you-root/);
-  assert.equal(beforeAddress.includes('id="nearMapSvg"'), false, "no map before an address");
-  assert.match(placed, /id="nearMapSvg"/);
-  assert.match(placed, /class="near-area-list"/);
-  assert.match(near, /<script type="module" src="\/app\/map\.mjs"/);
-  assert.match(placed, /<script type="module" src="\/app\/map\.mjs"/);
-  assert.match(island, /import[^;]+map_exploration\.mjs/);
-  assert.match(island, /data\/district_boundaries\.json/);
-  assert.doesNotMatch(`${island}\n${near}\n${placed}`, /mapbox|google\.maps|Mapbox/i);
-  assert.match(i18n, /tab_map:\s*"Map"/);
-  assert.match(i18n, /map_boundary_vintage/);
-  assert.doesNotMatch(readFileSync(new URL("../site/app/main.mjs", import.meta.url), "utf8"), /map\.mjs/);
-});
 
 test("every rendered borough and community-district polygon has a matching server label and area-list name", () => {
   const boroughs = ["Manhattan", "Bronx", "Brooklyn", "Queens", "Staten Island"];
@@ -76,70 +52,8 @@ test("every rendered borough and community-district polygon has a matching serve
   }
 });
 
-test("legacy map hashes forward and no-JavaScript area paths stay keyboard native", () => {
-  assert.match(routing, /raw==="map"\|\|raw\.startsWith\("map" \+ "\?"\)/);
-  const functionStart = routing.indexOf("function forwardLegacyMapToNearYou");
-  const functionEnd = routing.indexOf("\n}\n\nfunction forwardLegacyAlertsToFollowing", functionStart) + 2;
-  assert.ok(functionStart >= 0 && functionEnd > functionStart, "legacy map forwarder must be present");
-  const browserLocation = { replaced: "", replace(value) { this.replaced = value; } };
-  const forwardLegacyMapToNearYou = new Function(
-    "CrolScope",
-    "nearYouHref",
-    "currentLanguageURL",
-    "location",
-    "window",
-    `${routing.slice(functionStart, functionEnd)}; return forwardLegacyMapToNearYou;`,
-  )(
-    { scopeFromRouteHash: () => ({}) },
-    () => "/near-you/",
-    (target) => `${target}&lang=es`,
-    browserLocation,
-    { LANG: "es" },
-  );
-  forwardLegacyMapToNearYou("map");
-  assert.equal(browserLocation.replaced, "/near-you/&lang=es");
-  const placed = placedMapDocument();
-  assert.match(placed, /data-map-zoom="in"/);
-  assert.match(placed, /data-map-pan="west"/);
-  assert.doesNotMatch(placed, /class="map-district"[^>]+tabindex/);
-  assert.match(island, /path\.setAttribute\("role", "link"\)/);
-  assert.match(island, /path\.tabIndex = 0/);
-  assert.match(island, /svg\.setAttribute\("role", "group"\)/);
-  assert.match(placed, /<form class="near-form"[^>]+method="get"/);
-  assert.match(placed, /<a data-map-area=/);
-});
 
-test("map drill-throughs carry the shared scope into server-owned area documents", () => {
-  for (const lens of ["land", "property"]) {
-    assert.match(index, new RegExp(`data-near-you-link[^>]+data-lens="${lens}"|data-lens="${lens}"[^>]+data-near-you-link`));
-  }
-  for (const lens of ["money", "people", "rules", "meetings"]) {
-    assert.doesNotMatch(index, new RegExp(`data-near-you-link[^>]+data-lens="${lens}"|data-lens="${lens}"[^>]+data-near-you-link`));
-  }
-  assert.match(island, /fetch\(href, \{ headers: \{ Accept: "text\/html" \} \}\)/);
-  assert.match(island, /adoptNearYouDocumentScope/);
-  assert.match(
-    readFileSync(new URL("../site/near_you_scope_adoption.mjs", import.meta.url), "utf8"),
-    /current\.replaceWith\(clone\(replacement\)\)/,
-  );
-  assert.doesNotMatch(island, /root\.(?:innerHTML|replaceChildren)/);
-  const pure = readFileSync(new URL("../site/map_exploration.mjs", import.meta.url), "utf8");
-  assert.match(pure, /export function mapDrillListHash/);
-  assert.match(pure, /export function bucketFeedLinks/);
-  assert.match(pure, /export function districtBagItemIds/);
-  assert.match(pure, /export function materializeDistrictBagRows/);
-  assert.match(pure, /export async function materializeDistrictBagRowsFromFiles/);
-  assert.match(pure, /scope=virtual|locationScope === "virtual"/);
-});
 
-test("location matching resolves one exact target before adopting page state", () => {
-  assert.match(island, /async function locationTargetHref\(preferred, fallback\)/);
-  assert.match(island, /const boroughDocument = await fetchNearYouDocument\(boroughHref\)/);
-  assert.doesNotMatch(island, /await adoptDocument\(boroughLink\.href\)/);
-  assert.match(island, /messageLocationMatched/);
-  assert.match(island, /messageLocationUpdateFailed/);
-  assert.match(near, /data-message-location-update-failed="Location matched \{district\}, but the page could not update\./);
-});
 
 test("contract response geography is visibly distinct from performance geography", () => {
   const activity = JSON.parse(readFileSync(new URL("../site/data/district_activity.json", import.meta.url), "utf8"));

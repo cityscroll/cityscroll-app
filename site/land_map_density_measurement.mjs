@@ -12,7 +12,7 @@
  *
  * Marker positions and the shared render radius are supplied by the caller
  * from the exact projection the SVG canvas paints with
- * (site/app/map_runtime.mjs#landMapMarkerPositions), so this module never
+ * (site/land_map_marker_positions.mjs#landMapMarkerPositions), so this module never
  * re-derives — and can never drift from — that projection. It has no notion
  * of geography, lon/lat, or the NYC extent: it only measures distance
  * between already-projected points.

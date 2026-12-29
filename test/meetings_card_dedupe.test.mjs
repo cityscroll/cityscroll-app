@@ -76,11 +76,3 @@ test("a keyword blob standing in for a description is not printed as a summary",
   }
 });
 
-test("the Meetings card consumes the repeat plan for the agency tag and the venue fact", () => {
-  const source = readFileSync(new URL("../site/app/feed-actions.mjs", import.meta.url), "utf8");
-  assert.match(source, /const repeats=meetingCardRepeats\(record,\{title,agency,guideHTML:cardAttendPack\}\)/);
-  assert.match(source, /agency&&!repeats\.agencyRepeatsTitle/);
-  assert.match(source, /venueText&&!repeats\.guideStatesVenue/);
-  assert.match(source, /record\.description&&!repeats\.descriptionIsSearchText/);
-  assert.ok(source.indexOf("const repeats=") < source.indexOf("const processLine="), "the plan is read before the tag line is written");
-});

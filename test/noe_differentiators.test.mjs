@@ -8,7 +8,6 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 import {
   parseNoeDifferentiators,
   classifyCorpusBoilerplate,
@@ -277,37 +276,6 @@ test("applyNoeDifferentiatorRecord is fill-only for fee/salary", () => {
   assert.ok(merged.sources.includes("dcas-noe-differentiators"));
 });
 
-test("UI: differentiator filters and card lead surface exist", () => {
-  assert.match(SITE_SOURCE, /data-career-facets="interest"/);
-  assert.match(SITE_SOURCE, /id="career-interest-facets"[^>]*role="group"/);
-  assert.match(SITE_SOURCE, /aria-labelledby="career-interest-facets-label"/);
-  assert.doesNotMatch(SITE_SOURCE, /<select[^>]*id="career-interest"/);
-  assert.match(SITE_SOURCE, /id="career-query" type="text"/);
-  assert.match(SITE_SOURCE, /data-career-facets="window"/);
-  assert.match(SITE_SOURCE, /data-career-facets="format"/);
-  assert.match(SITE_SOURCE, /data-career-facets="salary"/);
-  assert.match(SITE_SOURCE, /data-career-facets="fee"/);
-  assert.match(SITE_SOURCE, /data-career-facets="experience"/);
-  assert.doesNotMatch(SITE_SOURCE, /id="career-format"[^>]*>/);
-  assert.doesNotMatch(SITE_SOURCE, /id="career-salary-band"[^>]*>/);
-  assert.doesNotMatch(SITE_SOURCE, /id="career-fee-level"[^>]*>/);
-  assert.doesNotMatch(SITE_SOURCE, /id="career-no-experience"[^>]*>/);
-  assert.doesNotMatch(SITE_SOURCE, /<label[^>]*data-i18n="career_(?:window|format|salary_band|fee_level|no_experience)_label"/);
-  for (const facet of ["interest", "eligibility", "window", "format", "salary-band", "fee-level", "no-experience"]) {
-    assert.match(SITE_SOURCE, new RegExp(`id="career-${facet}-facets"[^>]*role="group"`));
-    assert.match(SITE_SOURCE, new RegExp(`aria-labelledby="career-${facet}-facets-label"`));
-  }
-  assert.match(SITE_SOURCE, /data-scope-edge/);
-  assert.match(SITE_SOURCE, /function careerDiffLeadsHTML/);
-  assert.match(SITE_SOURCE, /career-diff-leads/);
-  assert.match(SITE_SOURCE, /career-diff-chip/);
-  // Collapsed cards show salary + differentiators, not only fee + apply.
-  const start = SITE_SOURCE.indexOf("function careerCardHTML(exam)");
-  const end = SITE_SOURCE.indexOf("function careerFilters()", start);
-  const card = SITE_SOURCE.slice(start, end);
-  assert.match(card, /careerDiffLeadsHTML/);
-  assert.match(card, /career_starting_salary/);
-});
 
 test("receipt captures three exemplar classes", () => {
   assert.ok(receipt.exemplars["7013"]);

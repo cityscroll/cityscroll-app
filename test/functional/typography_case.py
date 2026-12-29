@@ -645,7 +645,7 @@ def run_typography_case(base: str | None = None, *, write_manifest: bool = False
                 })
 
                 # Failed enhancement: abort a progressive script on home/notice/contract.
-                abort_scripts = ("**/report_issue.mjs", "**/app/main.mjs")
+                abort_scripts = ("**/report_issue.mjs", "**/wincitywork/assets/application-runtime/chunks/main-*.mjs")
                 home_failed = measure(HOME_ROUTE, "home failed", abort=abort_scripts)
                 notice_failed = measure(NOTICE_ROUTE, "notice failed", abort=abort_scripts)
                 contract_failed = measure(CONTRACT_ROUTE, "contract failed", abort=abort_scripts)

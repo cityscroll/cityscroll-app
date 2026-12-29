@@ -15,7 +15,7 @@
     },
     {
       "id": "near-you-map-island",
-      "path": "site/app/map.mjs"
+      "path": "ops/first-class-refresh/application-runtime-release-pin.json#map"
     },
     {
       "id": "near-you-view-renderer",

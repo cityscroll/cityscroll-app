@@ -99,12 +99,3 @@ test("English catalog ships the new zapact_ strings", () => {
   assert.doesNotMatch(i18n, /zapact_cm:/);
 });
 
-test("land detail uses the shared action-label helper", () => {
-  const landSrc = readFileSync(join(ROOT, "site/app/land.mjs"), "utf8");
-  assert.match(landSrc, /zapActionDisplayLabels/);
-  assert.doesNotMatch(
-    landSrc,
-    /const ZAPACT_KEY=\{ZM:"zapact_zm"/,
-    "partial inline ZAPACT_KEY must not remain in landSelect",
-  );
-});

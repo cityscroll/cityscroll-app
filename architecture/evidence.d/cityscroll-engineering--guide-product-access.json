@@ -27,7 +27,7 @@
     },
     {
       "id": "empty-collection-guide-help",
-      "path": "site/app/workspace.mjs"
+      "path": "ops/first-class-refresh/application-runtime-release-pin.json#workspace"
     },
     {
       "id": "readme-entry",

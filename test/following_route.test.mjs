@@ -61,22 +61,8 @@ test("Following topic+place watch combines subject and place in a scannable sent
   assert.match(html, /<dt>Agency<\/dt>.*Housing Preservation and Development/s);
 });
 
-test("Following preview enhancement keeps refined criteria in the shareable URL", () => {
-  const following = readFileSync(new URL("../site/app/following.mjs", import.meta.url), "utf8");
-  assert.match(following, /history\.replaceState\(\{\}, \"\", `\$\{url\.pathname\}\$\{url\.search\}`\)/);
-  assert.match(following, /data-following-preview-status.*msg\("msgPreviewReady"\)|replaceChildren\(msg\("msgPreviewReady"\)\)/);
-  assert.match(following, /addEventListener\("popstate"/);
-  assert.match(following, /restoreFromLocation/);
-});
-
 test("manage-watches recovery stays on the canonical Following route", () => {
   assert.equal(followingManagementUrl({ pathname: "/following/", search: "" }), "/following/#your-following");
-  const following = readFileSync(new URL("../site/app/following.mjs", import.meta.url), "utf8");
-  assert.match(following, /popstate/);
-  assert.match(following, /markManagementDestination/);
-  assert.match(following, /data-personal-retry/);
-  assert.match(following, /keepExisting: true/);
-  assert.doesNotMatch(following, /\/prefs\/new|\/alerts\/manage/);
 });
 
 test("generic homepage onboarding opens the Following choose step", () => {

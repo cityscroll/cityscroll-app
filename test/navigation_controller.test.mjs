@@ -7,9 +7,6 @@ import {
   replayNavigationWithUrlWrites,
 } from "../site/navigation_controller.mjs";
 
-const routing = readFileSync(new URL("../site/app/routing.mjs", import.meta.url), "utf8");
-const staffing = readFileSync(new URL("../site/app/staffing.mjs", import.meta.url), "utf8");
-const boot = readFileSync(new URL("../site/app/boot.mjs", import.meta.url), "utf8");
 
 test("of three quick navigations A, B, A only the last is applied", () => {
   const got = replayNavigationWithUrlWrites([
@@ -103,40 +100,5 @@ test("navigation still applies while URL writes are suppressed", () => {
   assert.deepEqual(got.urlWrites, ["#money?agency=DOT"]);
 });
 
-test("Staffing suppresses URL writes across its default example await instead of holding the route lock", () => {
-  assert.match(staffing, /suppressUrlWrites/);
-  assert.doesNotMatch(staffing, /hashLock\s*=/);
-  assert.match(
-    staffing,
-    /const releaseUrlWrites = globalThis\.routeNavigator\?\.suppressUrlWrites\?\.\(\);\s*try\{\s*await pSearch\(\);\s*\}\s*finally \{\s*releaseUrlWrites\?\.\(\);\s*\}/,
-  );
-});
 
-test("hashchange begins a navigation and no longer skips applyHash while a lock is held", () => {
-  const start = boot.indexOf('window.addEventListener("hashchange"');
-  assert.ok(start >= 0);
-  const end = boot.indexOf("});", start) + 3;
-  const handler = boot.slice(start, end);
-  assert.match(handler, /routeNavigator/);
-  assert.match(handler, /\.begin\?\.\(targetHash\)|\.begin\(targetHash\)/);
-  assert.match(handler, /\.advance\(/);
-  assert.doesNotMatch(handler, /hashLock/);
-  assert.doesNotMatch(handler, /location\.hash!==targetHash/);
-  assert.match(handler, /if\(!applyHash\(\)\)/);
-});
 
-test("router owns applying inside applyHash; hashLock is a read-only derived view", () => {
-  assert.match(routing, /let applying = false/);
-  assert.match(routing, /applying = true/);
-  assert.match(routing, /finally \{ applying = false; \}/);
-  assert.doesNotMatch(routing, /let hashLock/);
-  const hashLockProp = routing.indexOf('Object.defineProperty(globalThis, "hashLock"');
-  assert.ok(hashLockProp >= 0);
-  const hashLockEnd = routing.indexOf("});", hashLockProp) + 3;
-  const hashLockBlock = routing.slice(hashLockProp, hashLockEnd);
-  assert.doesNotMatch(hashLockBlock, /\bset\s*:/);
-  assert.match(hashLockBlock, /get:\s*\(\)\s*=>/);
-  assert.match(routing, /routeUrlWritesBlocked/);
-  assert.match(routing, /createNavigator/);
-  assert.match(routing, /globalThis\.routeNavigator = routeNavigator/);
-});

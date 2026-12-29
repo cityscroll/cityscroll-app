@@ -285,18 +285,3 @@ test("live materialization from sources stays public-only", () => {
   assert.ok(known.mandate_id, "public contract edge must carry a canonical mandate id");
 });
 
-test("notice-context wires mandate backlinks into fillContext without a profile-blocking path", () => {
-  const source = readFileSync(join(ROOT, "site/app/notice-context.mjs"), "utf8");
-  assert.match(source, /notice_mandate_backlinks\.mjs/);
-  assert.match(source, /mandateBacklinksHTMLFor/);
-  assert.match(source, /data-connected-mandate/);
-  assert.match(source, /fillContext/);
-  // Empty-safe: no fetch when request_id is missing; skip when edge already stamped.
-  assert.match(source, /if\(!r\|\|!r\.request_id\)return ""/);
-  assert.match(source, /data-connected-mandate='1'/);
-  // SPA-safe: browser module must not import bridge index builders or ER packages.
-  const browserModule = readFileSync(join(ROOT, "site/notice_mandate_backlinks.mjs"), "utf8");
-  assert.doesNotMatch(browserModule, /from ["'].*entity_resolution/);
-  assert.doesNotMatch(browserModule, /from ["'].*mandate_contracts_bridge/);
-  assert.doesNotMatch(browserModule, /from ["'].*notice_mandate_backlinks_index/);
-});

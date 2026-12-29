@@ -1627,6 +1627,11 @@ jobs:
         uses: ./.github/actions/ensure-lookup-tail-release
         with:
           overlay-site-dir: _site
+      - name: Overlay the pinned application runtime onto the browser site
+        if: success() && steps.scope.outputs.run == 'true' && needs.browser-pr-site.result == 'success'
+        uses: ./.github/actions/ensure-application-runtime-release
+        with:
+          overlay-site-dir: _site
       - uses: ./.github/actions/setup-playwright
         if: success() && steps.scope.outputs.run == 'true' && needs.browser-pr-site.result == 'success'
       - name: Run required functional shard
@@ -1715,6 +1720,11 @@ jobs:
         uses: ./.github/actions/ensure-lookup-tail-release
         with:
           overlay-site-dir: _site
+      - name: Overlay the pinned application runtime onto the browser site
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success' && matrix.shard == 'browser-a11y'
+        uses: ./.github/actions/ensure-application-runtime-release
+        with:
+          overlay-site-dir: _site
       - uses: ./.github/actions/setup-playwright
         if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
       - name: Run isolated accessibility shard
@@ -1782,6 +1792,11 @@ jobs:
         # this cohort, so both locations get the same pinned bytes.
         if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
         uses: ./.github/actions/ensure-lookup-tail-release
+        with:
+          overlay-site-dir: _site
+      - name: Overlay the pinned application runtime onto the browser site
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        uses: ./.github/actions/ensure-application-runtime-release
         with:
           overlay-site-dir: _site
       - uses: ./.github/actions/setup-playwright
@@ -1852,6 +1867,10 @@ jobs:
           artifact-name: browser-pr-site-${{ github.run_id }}
       - name: Restore the pinned lookup tail release
         uses: ./.github/actions/ensure-lookup-tail-release
+        with:
+          overlay-site-dir: _site
+      - name: Overlay the pinned application runtime onto the browser site
+        uses: ./.github/actions/ensure-application-runtime-release
         with:
           overlay-site-dir: _site
       - uses: ./.github/actions/setup-playwright
@@ -1929,6 +1948,11 @@ jobs:
         uses: ./.github/actions/ensure-lookup-tail-release
         with:
           overlay-site-dir: _site
+      - name: Overlay the pinned application runtime onto the browser site
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        uses: ./.github/actions/ensure-application-runtime-release
+        with:
+          overlay-site-dir: _site
       - uses: ./.github/actions/setup-playwright
         if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
       - name: Run routes-focus primary
@@ -1980,6 +2004,10 @@ jobs:
           overlay-site-dir: _site
       - name: Overlay the pinned lookup tail release onto the browser site
         uses: ./.github/actions/ensure-lookup-tail-release
+        with:
+          overlay-site-dir: _site
+      - name: Overlay the pinned application runtime onto the browser site
+        uses: ./.github/actions/ensure-application-runtime-release
         with:
           overlay-site-dir: _site
       - uses: ./.github/actions/setup-playwright

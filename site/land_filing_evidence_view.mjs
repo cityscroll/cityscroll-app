@@ -9,7 +9,7 @@
  *
  * The full structured report (every RER section with page citations) is
  * deliberately not built here -- it stays behind `ensureLandFilingReportRuntime()`
- * (`app/land_filing_report_runtime.mjs`), fetched only when a reader asks to
+ * (`/wincitywork/assets/application-runtime/chunks/chunk-land_filing_report_runtime-5XBCKG2W.mjs`), fetched only when a reader asks to
  * see it, so a full report never enters the first-paint payload (A6, A7).
  */
 import { officialSourceLink } from "./affordance_grammar.mjs";

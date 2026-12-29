@@ -560,16 +560,10 @@ test("legacy scopes and URLs without a place role keep today's exact broader beh
 
 test("runtime boundaries all invoke the scope adapter", () => {
   const files = {
-    main: readFileSync(new URL("../site/app/main.mjs", import.meta.url), "utf8"),
-    routing: readFileSync(new URL("../site/app/routing.mjs", import.meta.url), "utf8"),
-    search: readFileSync(new URL("../site/app/search-share.mjs", import.meta.url), "utf8"),
     now: readFileSync(new URL("../site/now_view.mjs", import.meta.url), "utf8"),
     carry: readFileSync(new URL("../site/alerts_context_carry.mjs", import.meta.url), "utf8"),
     templates: readFileSync(new URL("../site/watch_templates.mjs", import.meta.url), "utf8"),
   };
-  assert.match(files.main, /scope_v0\.mjs/);
-  assert.match(files.routing, /scopeFromRouteHash|scopeFromMapState/);
-  assert.match(files.search, /scopeHash/);
   assert.match(files.now, /nowItemMatchesScope/);
   assert.match(files.carry, /watchFromScope/);
   assert.match(files.templates, /scopeFromWatch|watchFromScope/);

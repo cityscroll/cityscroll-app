@@ -20,7 +20,6 @@ import {
   validateLandViewportFeasibilityReceipt,
 } from "../site/land_viewport_feasibility_gate.mjs";
 import { LAND_PRESENTATION_STATE_KEYS } from "../site/land_view_state.mjs";
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 
 const LOADED = {
   totalIds: ["A1", "A2", "A3", "A4"],
@@ -45,19 +44,7 @@ test("canonical filter keys are exactly filterLandSnapshot's own parameter names
   }
 });
 
-test("land.mjs defines exactly one landSearch function", () => {
-  assert.equal((SITE_SOURCE.match(/\basync function landSearch\(/g) || []).length, 1);
-});
 
-test("the project-detail pan-control installer issues no request of any kind", () => {
-  const start = SITE_SOURCE.indexOf("function wireLandPanControls(");
-  assert.ok(start >= 0, "wireLandPanControls must exist in the shipped site bundle");
-  const body = SITE_SOURCE.slice(start, SITE_SOURCE.indexOf("\n}", start));
-  for (const forbidden of ["fetch(", "landSearch(", "geocode", "XMLHttpRequest", "filterLandSnapshot("]) {
-    assert.ok(!body.includes(forbidden), `wireLandPanControls must not reference ${forbidden}`);
-  }
-  assert.match(body, /\.panBy\(/, "pan stays a Leaflet viewport move, not a data operation");
-});
 
 test("loaded rows ship without any new request", () => {
   const decision = evaluateLandViewportFeasibility({

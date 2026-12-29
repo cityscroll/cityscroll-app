@@ -80,11 +80,11 @@ test("A1 the committed inventory covers every JavaScript module site/ ships", ()
   for (const module of discoverSiteModules({ root: ROOT })) {
     assert.ok(declared.has(module), `${module} ships from site/ but is not inventoried`);
   }
-  // The two surfaces the card names explicitly: app controllers and the
-  // site-owned helpers they import.
-  assert.ok(inventory.modules.includes("site/app/core.mjs"));
-  assert.ok(inventory.modules.includes("site/app/money-list.mjs"));
+  // The compiled application runtime replaces raw site/app controllers.
+  // Public site modules stay in the inventory.
+  assert.ok(inventory.modules.includes("site/civic_day.mjs"));
   assert.ok(inventory.modules.includes("site/pages_edge.mjs"));
+  assert.equal(inventory.modules.some((module) => module.startsWith("site/app/")), false);
   assert.ok(inventory.modules.length > 400, `only ${inventory.modules.length} modules inventoried`);
   // Anything held outside the scan is named one path at a time, with a reason.
   for (const entry of inventory.third_party) {
@@ -323,8 +323,8 @@ test("A2 the browser-harness day pin is not production clock injection", () => {
   assert.deepEqual(findings(source).map((finding) => [finding.category, finding.line]), [["clock", 2]]);
 
   // The seam as it actually landed still carries its own reasoned declaration.
-  const core = readFileSync(path.join(ROOT, "site/app/core.mjs"), "utf8");
-  assert.match(core, /globalThis\.CROL_PINNED_TODAY/, "core.mjs no longer reads the harness pin");
+  const core = readFileSync(path.join(ROOT, "site/civic_day.mjs"), "utf8");
+  assert.match(core, /globalThis\.CROL_PINNED_TODAY/, "civic_day.mjs no longer reads the harness pin");
   assert.match(core, /determinism-lint: allow clock this is the civic day itself/);
   assert.doesNotMatch(core, /CROL_PINNED_TODAY\s*=/, "a shipped module must never set the harness pin");
 });

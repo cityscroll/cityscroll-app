@@ -59,7 +59,7 @@ export async function previousCode(env = process.env, get = fetch) {
   // Pre-versioning Pages serves the HTML shell for unknown paths.
   if (response.headers.get("content-type")?.startsWith("text/html")) {
     const shell = await response.text();
-    if (!shell.includes("app/main.mjs") || shell.includes(codePrefix)) throw new Error("Missing published code archive");
+    if (!shell.includes("/wincitywork/assets/application-runtime/chunks/main-") || shell.includes(codePrefix)) throw new Error("Missing published code archive");
     return null;
   }
   return Buffer.from(await response.arrayBuffer());

@@ -11,7 +11,6 @@ import {
   landMapBoundaryEvidenceHTML,
   loadLandMapBoundaryContext,
 } from "../site/land_map_boundary_context.mjs";
-import { landMapPanelHTML } from "../site/app/map_runtime.mjs";
 
 const COPY = (key, values = {}) => Object.entries(values)
   .reduce((result, [name, value]) => result.replaceAll(`{${name}}`, String(value)), key);
@@ -149,15 +148,3 @@ test("scope links change only geographic keys and preserve the canonical Land fi
   }
 });
 
-test("adding boundary context does not change the project model or create a choropleth", async () => {
-  const context = await loadLandMapBoundaryContext(validFetch());
-  const rows = [{ project_id: "2025K0305", project_name: "Brooklyn specimen" }];
-  const pointLookup = { points: { "2025K0305": { lat: 40.62, lon: -73.98, method: "publisher_point", precision: "exact" } } };
-  const without = buildLandMapModel({ rows, pointLookup });
-  const withContext = landMapPanelHTML(without, { boundaryContext: context, t: COPY });
-  assert.deepEqual(without.counts, { total: 1, mapped: 1, unmapped: 0 });
-  assert.match(withContext, /Brooklyn/);
-  assert.match(withContext, /land-map-boundary-evidence/);
-  assert.equal((withContext.match(/class="land-map-marker"/g) || []).length, 1);
-  assert.doesNotMatch(withContext, /land-map-choropleth|fill-density|data-land-map-value/);
-});

@@ -14,7 +14,6 @@ import { SITE_SOURCE } from "./helpers/site_source.mjs";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const html = readFileSync(join(ROOT, "site/index.html"), "utf8");
 const i18n = readFileSync(join(ROOT, "site/i18n.js"), "utf8");
-const workspace = readFileSync(join(ROOT, "site/app/workspace.mjs"), "utf8");
 
 test("exactly one email field on #alerts (one subscribe machine)", () => {
   const tab = html.slice(html.indexOf('id="tab-alerts"'), html.indexOf('id="tab-notice"'));
@@ -52,13 +51,9 @@ test("multi-watch rollup is demoted behind disclosure", () => {
   assert.match(html, /<details[^>]*id="alerts-rollup-prefs"/);
   assert.ok(!/id="alerts-rollup-prefs"[^>]*\sopen/.test(html), "rollup starts closed");
   assert.match(i18n, /alerts_rollup_summary:\s*"Manage existing alerts"/);
-  assert.match(SITE_SOURCE, /panel\.open\s*=\s*true/);
 });
 
 test("agency follow opens Following with the same entity scope", () => {
-  assert.match(workspace, /alerts_context_carry\.mjs/);
-  assert.match(workspace, /location\.assign/);
-  assert.match(workspace, /lens:\s*"entity"/);
   const href = alertsHref({
     lens: "entity",
     filter: { kind: "agency", name: "Design and Construction" },

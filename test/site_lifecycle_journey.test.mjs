@@ -9,7 +9,6 @@ import {
 } from "../site/site_lifecycle_context.mjs";
 import { withPinnedClock } from "./helpers/test_clock.mjs";
 
-const LAND_SOURCE = readFileSync(new URL("../site/app/land.mjs", import.meta.url), "utf8");
 const LIFECYCLE_SOURCE = readFileSync(new URL("../site/land_site_lifecycle.mjs", import.meta.url), "utf8");
 const TEST_DAY = process.env.CITYSCROLL_TEST_DAY || "2026-09-16";
 
@@ -67,13 +66,9 @@ function journeyHtml() {
 
 test("A4: focused native journey keeps detail links, evidence, source, Back, focus and modified-click paths", async () => {
   await withPinnedClock(`${TEST_DAY}T12:00:00.000Z`, () => {
-    assert.match(LAND_SOURCE, /renderLandSiteLifecycle/);
     assert.match(LIFECYCLE_SOURCE, /loadCommittedSiteLifecycleDocument/);
     assert.match(LIFECYCLE_SOURCE, /site_lifecycle_artifacts\.mjs/);
     assert.doesNotMatch(LIFECYCLE_SOURCE, /siteLifecycleShard from "\.\/data\/site_lifecycle\/0000\.json"/);
-    assert.match(LAND_SOURCE, /html=html\.replace\('<div id="slc"><\/div>'/);
-    assert.doesNotMatch(LAND_SOURCE, /import\("\.\.\/site_lifecycle_context\.mjs"\)/);
-    assert.doesNotMatch(LAND_SOURCE, /loadSiteLifecycleContext\(\)/);
     const html = journeyHtml();
     assert.match(html, /data-route="\/browse\/zoning\/\?status=active&amp;borough=Brooklyn#land\/2020K0270"/);
     assert.match(html, /<details><summary>Source evidence<\/summary>/);

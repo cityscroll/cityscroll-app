@@ -16,7 +16,6 @@ import {
   solicitationMethodChips,
 } from "../site/mwbe_goal_surface.mjs";
 import { buildAwardPrimeGoal } from "../worker/src/lib/award_prime_goal.mjs";
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 
 const solFixture = JSON.parse(
   readFileSync(
@@ -184,16 +183,6 @@ test("sub-outreach never fabricates remaining_percent from absent goals", () => 
   assert.equal(view.subcontract_goal.goal_percent, null);
 });
 
-test("site modules mount solicitation and sub-outreach slots", () => {
-  assert.match(SITE_SOURCE, /id="nmwbe"/);
-  assert.match(SITE_SOURCE, /id="nsuboutreach"|id="nsubreach"/);
-  assert.match(SITE_SOURCE, /id="dmwbe"/);
-  assert.match(SITE_SOURCE, /id="dsuboutreach"|id="dsubreach"/);
-  assert.match(SITE_SOURCE, /loadSolicitationMwbe/);
-  assert.match(SITE_SOURCE, /data-mwbe-sub-outreach|sub-outreach-detail|sub_outreach/);
-  assert.match(SITE_SOURCE, /mwbe_goal_surface\.mjs/);
-  assert.match(SITE_SOURCE, /mwbe_sol_heading|mwbe_chip_goal_percent|loadSolicitationMwbe/);
-});
 
 test("i18n English dictionary carries surface keys", () => {
   const i18n = readFileSync(new URL("../site/i18n.js", import.meta.url), "utf8");

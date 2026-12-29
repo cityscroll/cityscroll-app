@@ -24,7 +24,6 @@ import {
   landProjectGeometryShardPath,
   shapeFromGeometryShard,
 } from "../site/land_project_geometry.mjs";
-import { pointLookupWithSelectedShape } from "../site/app/map_runtime.mjs";
 import { filterLandSnapshot } from "../site/resident_snapshot_queries.mjs";
 import {
   LAND_FAMILY_OPTIONS,
@@ -476,24 +475,6 @@ test("A3 every existing Land filter dimension preserves List/Map id equality", (
   }
 });
 
-test("LM-17 a single-BBL exact marker carries its committed parcel shape", () => {
-  const rows = filterLandSnapshot(landDefault.projects, { limit: 40, status: "all", stage: "any" });
-  const selectedId = LAND_PROJECT_MAP_POINT_SPECIMENS.single_bbl;
-  const shape = committedGeometryShape(selectedId);
-  const model = buildLandMapModel({
-    rows,
-    pointLookup: pointLookupWithSelectedShape(pointArtifact, selectedId, shape),
-    selectedProjectId: selectedId,
-  });
-  const marker = model.markers.find((item) => item.projectId === selectedId);
-  assert.ok(marker, "single-BBL specimen must still be a marker");
-  assert.ok(marker.geometry, "single-BBL specimen should carry the inspection-loaded shape");
-  assert.equal(marker.geometry.method, "single_bbl_parcel_polygon");
-  assert.equal(marker.geometry.precision, "tax_lot_boundary");
-  assert.ok(Array.isArray(marker.geometry.rings?.[0]));
-  // Compact activation payload itself never embeds rings.
-  assert.equal(Object.prototype.hasOwnProperty.call(pointArtifact.points[selectedId], "shape"), false);
-});
 
 test("LM-17 a multi-BBL anchor marker never carries a shape", () => {
   const rows = filterLandSnapshot(landDefault.projects, { limit: 40, status: "all", stage: "any" });

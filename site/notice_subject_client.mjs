@@ -1,6 +1,6 @@
 /**
  * Client-side notice document route and subject-link projection.
- * Kept outside app/routing.mjs so the route module stays under the short-context
+ * Kept outside /wincitywork/assets/application-runtime/chunks/chunk-routing-XX2XLZGG.mjs so the route module stays under the short-context
  * working bar while still projecting accepted procurement subjects.
  */
 
@@ -278,10 +278,10 @@ export async function showNotice(id, watch){
   // Action-row helpers are published by their owning app modules. Ensure they are
   // present before composing More tools so a cold notice boot cannot throw.
   if (typeof globalThis.qrButtonHTML !== "function") {
-    await import("./app/search-share.mjs");
+    await import("/wincitywork/assets/application-runtime/chunks/search-share-HES2CS4Q.mjs");
   }
   if (typeof globalThis.pinBtn !== "function") {
-    await import("./app/workspace.mjs");
+    await import("/wincitywork/assets/application-runtime/chunks/workspace-PBPHJBWH.mjs");
   }
   const link = noticeLink(r.request_id);
   const scope = cleanText(r.additional_description_1);
@@ -427,7 +427,7 @@ export async function showNotice(id, watch){
     loadAwardRegistrationDwell(r, $("#nregdwell"));
   }
   loadSubsidyLifecycle(r, $("#nsubsidy"));
-  import("./app/authority-award.mjs").then(()=>loadAboAuthorityAward(r,$("#naboaward"))).then((released)=>{
+  import("/wincitywork/assets/application-runtime/chunks/authority-award-TQBO3X4S.mjs").then(()=>loadAboAuthorityAward(r,$("#naboaward"))).then((released)=>{
     if(!released) externalAwardForNotice(r, $("#nexternal"));
   }).catch(()=>externalAwardForNotice(r, $("#nexternal")));
   Promise.allSettled([

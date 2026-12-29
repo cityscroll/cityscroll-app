@@ -2721,7 +2721,7 @@
       "aliases": [],
       "supersedes": [],
       "introduced_version": "1.0.0",
-      "owner_source_path": "site/app/feed-actions.mjs",
+      "owner_source_path": "ops/first-class-refresh/application-runtime-release-pin.json",
       "projections": [
         "browser",
         "worker",
@@ -2748,7 +2748,7 @@
       "aliases": [],
       "supersedes": [],
       "introduced_version": "1.0.0",
-      "owner_source_path": "site/app/money-list.mjs",
+      "owner_source_path": "ops/first-class-refresh/application-runtime-release-pin.json",
       "projections": [
         "browser",
         "worker",
@@ -2777,7 +2777,7 @@
       "aliases": [],
       "supersedes": [],
       "introduced_version": "1.0.0",
-      "owner_source_path": "site/app/money-list.mjs",
+      "owner_source_path": "ops/first-class-refresh/application-runtime-release-pin.json",
       "projections": [
         "browser",
         "worker",
@@ -2860,7 +2860,7 @@
       "aliases": [],
       "supersedes": [],
       "introduced_version": "1.0.0",
-      "owner_source_path": "site/app/notice-context.mjs",
+      "owner_source_path": "ops/first-class-refresh/application-runtime-release-pin.json",
       "projections": [
         "browser",
         "worker",
@@ -2887,7 +2887,7 @@
       "aliases": [],
       "supersedes": [],
       "introduced_version": "1.0.0",
-      "owner_source_path": "site/app/map.mjs",
+      "owner_source_path": "ops/first-class-refresh/application-runtime-release-pin.json",
       "projections": [
         "browser",
         "worker",
@@ -2968,7 +2968,7 @@
       "aliases": [],
       "supersedes": [],
       "introduced_version": "1.0.0",
-      "owner_source_path": "site/app/land.mjs",
+      "owner_source_path": "ops/first-class-refresh/application-runtime-release-pin.json",
       "projections": [
         "browser",
         "worker",

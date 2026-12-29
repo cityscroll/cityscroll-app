@@ -2,7 +2,7 @@
 
 `i18n.js` restores the saved language and flips `html[lang]` while parsing `<head>`, but on
 index.html's hash-route topic SPA the `#langSelect` change handler used to bind only once
-`app/boot.mjs` -- the last module `app/main.mjs` imports -- finished running. A selection made
+the compiled boot chunk -- the last module the application entry imports -- finished running. A selection made
 in the gap between the control existing and that import completing hit no listener, and boot
 then reset the control back to the saved language, silently dropping the resident's pick
 (observed resetting to `es`). `test/functional/12_language.py` (PR #2431) fixed the flaky
@@ -13,7 +13,7 @@ validation used: an artificial delay before `import("./boot.mjs")` widens the ga
 early selection deterministically lands inside it instead of depending on runner speed.
 
 Serves a scratch clone of the already-built `_site` artifact (never the tracked `site/`
-source) with that delay injected into the clone's own `app/main.mjs`, so no tracked file is
+source) with that delay injected into the clone's compiled application entry, so no tracked file is
 touched and the clone is removed when the test exits.
 """
 
@@ -36,7 +36,7 @@ from ci_waits import wait_for_app_ready, wait_for_locator  # noqa: E402
 
 SOURCE_SITE = pathlib.Path(os.environ.get("CROL_PAGES_SITE_DIR", str(ROOT / "_site")))
 BOOT_DELAY_MS = 1500
-IMPORT_MARKER = 'await import("./boot.mjs");'
+IMPORT_MARKER = 'await import("./chunk-boot-6CC274AV.mjs")'
 DELAYED_IMPORT = (
     "await new Promise(function(resolve){ setTimeout(resolve, "
     + str(BOOT_DELAY_MS)
@@ -58,9 +58,12 @@ def build_slow_boot_clone(destination: pathlib.Path) -> None:
     clone = destination / "site"
     shutil.copytree(SOURCE_SITE, clone)
     # Delay the entry the SPA actually loads, including its versioned copy.
-    html = (clone / "app" / "index.html").read_text(encoding="utf-8")
-    entry = re.search(r'src="((?:/browse/_code/[0-9a-f]{64}/|/)?app/main\.mjs)"', html)
-    assert entry, "missing SPA module entry"
+    candidates = [clone / "index.html", clone / "app" / "index.html"]
+    html_path = next((path for path in candidates if path.is_file()), None)
+    assert html_path, "missing built index"
+    html = html_path.read_text(encoding="utf-8")
+    entry = re.search(r'src="(/wincitywork/assets/application-runtime/chunks/main-[A-Z0-9]{8}\.mjs)"', html)
+    assert entry, "missing compiled application entry"
     main_mjs = clone / entry.group(1).lstrip("/")
     original = main_mjs.read_text(encoding="utf-8")
     occurrences = original.count(IMPORT_MARKER)

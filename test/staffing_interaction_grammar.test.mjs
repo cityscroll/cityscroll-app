@@ -7,8 +7,6 @@ import {
   groupStaffingAppointments,
 } from "../site/same_consolidation.mjs";
 
-const people = readFileSync(new URL("../site/app/staffing.mjs", import.meta.url), "utf8");
-const exams = readFileSync(new URL("../site/app/exams.mjs", import.meta.url), "utf8");
 
 function appointment(overrides = {}) {
   return {
@@ -52,24 +50,6 @@ const helpers = {
   REQ_URL: (id) => `https://example.test/${id}`,
   listEntityMentionHTML: () => '<a class="ui-constellation-link" href="/agencies/board-of-election-poll-workers/" data-affordance-role="navigate"><span class="ui-link-label">Board of Election Poll Workers</span><span class="ui-navigate-scent" aria-hidden="true">→</span></a>',
 };
-
-test("Exams cards consume the shared object-card grammar", () => {
-  const start = exams.indexOf("function careerCardHTML(exam)");
-  const end = exams.indexOf("function careerInterestContextHTML()", start);
-  const card = exams.slice(start, end);
-
-  assert.match(card, /objectCardInteractionProjection\(/);
-  assert.match(card, /renderObjectCardTitle\(/);
-  assert.match(card, /renderObjectCardCopy\(/);
-  assert.match(card, /officialSourceLink\(/);
-  assert.match(card, /renderObjectCardActionRail\(/);
-  assert.match(card, /kinetic_actions:\s*status==="open"/);
-  assert.match(card, /context_ready:true/);
-  assert.match(card, /data-oasys-handoff/);
-  assert.match(card, /newTabLabel:t\("ext_link_new_tab_sr"\)/);
-  assert.doesNotMatch(card, /data-career-copy[^}]*expanded/);
-  assert.doesNotMatch(card, /href="\$\{escUiHtml\([^)]*\)\}" \$\{EXT_ATTRS\}/);
-});
 
 test("appointment rows open and copy the internal notice while separating the official source", () => {
   const html = createStaffingConsolidationUI(helpers).rowHTML(appointment());

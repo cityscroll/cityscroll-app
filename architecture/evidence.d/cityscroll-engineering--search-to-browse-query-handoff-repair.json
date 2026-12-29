@@ -15,7 +15,7 @@
     },
     {
       "id": "walk-entry-hydration",
-      "path": "site/app/walk-entry.mjs"
+      "path": "ops/first-class-refresh/application-runtime-release-pin.json#walk-entry"
     },
     {
       "id": "legacy-browse-search-canonicalization",

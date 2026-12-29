@@ -162,7 +162,7 @@ export function buildDocumentCorpusDocument(shell) {
   const surface = BROWSE_OBJECTS.documents;
   const emptyDirectory = renderBrowseLanding(buildBrowseLanding({}, {}));
   const base = buildBrowseLandingDocument(shell, {}, {});
-  const appEntry = '<script type="module" src="app/main.mjs"></script>';
+  const appEntry = '<script type="module" src="/wincitywork/assets/application-runtime/chunks/main-IYHQ6FW4.mjs"></script>';
   const tab = `<a class="tabbtn" href="${surface.route}" data-tab="documents">`;
   const canonical = '<link rel="canonical" href="https://cityscroll.org/browse/">';
   for (const required of [emptyDirectory, appEntry, tab, canonical, "<title>"]) {

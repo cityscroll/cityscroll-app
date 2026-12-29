@@ -1264,7 +1264,7 @@ def check_location_request_gate(browser: Browser, base: str) -> list[dict]:
     try:
         page = journey.page
         held: list[Route] = []
-        page.route("**/app/map.mjs", lambda route: held.append(route))
+        page.route("**/wincitywork/assets/application-runtime/chunks/map-*.mjs", lambda route: held.append(route))
         # Module scripts run before DOMContentLoaded, so wait only for parsing.
         page.goto(base + "/near-you/", wait_until="commit")
         page.wait_for_function("() => document.readyState === 'interactive'")

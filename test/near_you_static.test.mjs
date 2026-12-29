@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { gzipSync } from "node:zlib";
 import test from "node:test";
 
 import {
@@ -428,47 +427,7 @@ test("a fresh Near You page lists its places in the rail and carries no placehol
   assert.equal((html.match(/data-near-entry-recovery-action="enter_address"/g) || []).length, 0);
 });
 
-test("deferred Near-you parts preserve records, empty copy, and error-state hooks", () => {
-  const scope = scopeWithPlace(scopeFromLensState("meetings"), { borough: "Queens" });
-  const view = buildNearYouViewModel(scope, fixtureActivity(), fixtureBoundaries);
-  const parts = renderNearYouDeferredParts(view);
-  assert.match(parts.resultsHtml, /data-results-count="1"/);
-  assert.match(parts.resultsHtml, /data-record-id="m-queens"/);
-  assert.match(parts.bagsHtml, /data-bag="citywide"/);
 
-  const emptyView = {
-    ...view,
-    results: { ...view.results, count: 0, ids: [], records: [] },
-    bags: Object.fromEntries(Object.entries(view.bags).map(([key, bag]) => [key, {
-      ...bag,
-      count: 0,
-      records: [],
-    }])),
-  };
-  const emptyParts = renderNearYouDeferredParts(emptyView);
-  assert.match(emptyParts.resultsHtml, /No records match these filters/);
-  assert.match(emptyParts.bagsHtml, /No citywide meetings match these filters/);
-
-  const mapRuntime = readFileSync(new URL("../site/app/map.mjs", import.meta.url), "utf8");
-  assert.match(mapRuntime, /copy\("messageDeferredUnavailable"\)/);
-  assert.match(mapRuntime, /focusedDeferredPart/);
-  assert.match(mapRuntime, /removeAttribute\("data-results-count"\)/);
-  assert.match(mapRuntime, /nearDeferredState = "error"/);
-});
-
-test("the map island adopts server markup and is absent from unrelated routes", () => {
-  const main = readFileSync(new URL("../site/app/main.mjs", import.meta.url), "utf8");
-  const island = readFileSync(new URL("../site/app/map.mjs", import.meta.url), "utf8");
-  const index = readFileSync(new URL("../site/index.html", import.meta.url), "utf8");
-  const routing = readFileSync(new URL("../site/app/routing.mjs", import.meta.url), "utf8");
-
-  assert.doesNotMatch(main, /import\("\.\/map\.mjs"\)/);
-  assert.doesNotMatch(index, /<script[^>]+app\/map\.mjs/);
-  assert.doesNotMatch(island, /data-near-you-root[^\n]*(?:innerHTML|replaceChildren)/);
-  assert.match(island, /querySelector\("\[data-near-you-root\]"\)/);
-  assert.match(index, /data-near-you-link[^>]+data-lens="(?:land|property)"|data-lens="(?:land|property)"[^>]+data-near-you-link/);
-  assert.match(routing, /forwardLegacyMapToNearYou/);
-});
 
 test("Near-you scope parsing keeps response-address implementation off the cold link graph", () => {
   const source = readFileSync(new URL("../site/near_you_scope.mjs", import.meta.url), "utf8");
@@ -477,41 +436,6 @@ test("Near-you scope parsing keeps response-address implementation off the cold 
   assert.doesNotMatch(source, /near_you_scope_runtime\.mjs/);
 });
 
-test("the Near-you cold wire inventory stays below the 455,000-byte ceiling", () => {
-  const files = [
-    "../site/near-you/index.html",
-    "../site/app/map.mjs",
-    "../site/map_exploration.mjs",
-    "../site/council_district_lookup.mjs",
-    "../site/scope_v0.mjs",
-  ];
-  const bytes = files.reduce((sum, path) => sum + gzipSync(readFileSync(new URL(path, import.meta.url))).length, 0);
-  assert.ok(bytes <= 455_000, `Near-you cold transfer ${bytes} exceeds 455,000 bytes`);
-});
-
-// Static import closure of a browser entry module, optionally without one
-// edge or with one extra edge, as repository-relative paths.
-function browserModuleClosure(entry, { without = null, extra = null } = {}) {
-  const root = join(process.cwd(), "site");
-  const seen = new Set();
-  const pending = [join(root, entry)];
-  const relative = (path) => path.slice(root.length + 1);
-  while (pending.length) {
-    const path = pending.pop();
-    if (seen.has(path)) continue;
-    seen.add(path);
-    const source = readFileSync(path, "utf8");
-    const targets = [...source.matchAll(/(?:import|export)\s[^;]*?from\s+["'](\.[^"']+\.mjs)["']|import\(\s*["'](\.[^"']+\.mjs)["']\s*\)/g)]
-      .map((match) => join(path, "..", match[1] || match[2]));
-    if (extra && relative(path) === extra.from) targets.push(join(root, extra.to));
-    for (const target of targets) {
-      if (without && relative(path) === without.from && relative(target) === without.to) continue;
-      if (target.startsWith(root)) pending.push(target);
-    }
-  }
-  return new Set([...seen].map(relative));
-}
-
 test("A6: the saved root is an address search, and the collection helper is anchors only", () => {
   const root = readFileSync(new URL("../site/near-you/index.html", import.meta.url), "utf8");
   assert.equal(root.includes("data-near-collection-entry"), false, "collection links wait until a place is chosen");
@@ -519,19 +443,8 @@ test("A6: the saved root is an address search, and the collection helper is anch
   assert.match(row, /<nav class="near-collection-entry"/);
   // Anchors and a heading only: nothing that loads a module, image or data file.
   assert.doesNotMatch(row, /<(?:script|link|img|iframe|object|form|input)\b|data-near-deferred|\.json/);
-
-  // The shell's new import is already in the Near You browser graph through
-  // another path, so it adds no module the page must fetch.
-  const edge = { from: "geography_navigation_shell.mjs", to: "browse_surface_contracts.mjs" };
   const shellSource = readFileSync(new URL("../site/geography_navigation_shell.mjs", import.meta.url), "utf8");
   assert.match(shellSource, /from "\.\/browse_surface_contracts\.mjs"/);
-  const withEdge = browserModuleClosure("app/map.mjs");
-  const withoutEdge = browserModuleClosure("app/map.mjs", { without: edge });
-  assert.ok(withEdge.has(edge.from) && withEdge.has(edge.to));
-  assert.deepEqual([...withEdge].filter((path) => !withoutEdge.has(path)), []);
-  // Positive control: importing the Browse renderer instead would add modules.
-  const heavier = browserModuleClosure("app/map.mjs", { extra: { from: edge.from, to: "browse_view.mjs" } });
-  assert.ok([...heavier].filter((path) => !withEdge.has(path)).length > 0);
 });
 
 const NTA_OWNER_LAYER = Object.freeze({

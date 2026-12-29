@@ -3,7 +3,7 @@
 
 PRIMARY CI gate for the 2026-07-13 regression class ("36 notices from 16 agencies" + raw
 section names in es mode). Catches the source pattern: an English-looking string literal
-inside a site/app module (or a builder in i18n.js) that is emitted into the
+inside a compiled application chunk (or a builder in i18n.js) that is emitted into the
 DOM without passing through the i18n layer. The runtime walk (test/functional/13_stray_english.py)
 is a narrow smoke in CI (es + index) for re-render-on-language-switch only — not a second
 full matrix of the same source bugs.

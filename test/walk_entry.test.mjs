@@ -263,11 +263,3 @@ test("family coverage states stay honest when a family has no measured count", (
   assert.doesNotMatch(html, /Records not shown|0 records in this family|Update date unavailable/);
 });
 
-test("an explicit traversal arrival opens the connections disclosure it lands in", () => {
-  // The static landing keeps the walk folded; hydration runs only for an arrival
-  // that already names its traversal context, and opens that context with it.
-  const hydration = read("site/app/walk-entry.mjs");
-  assert.match(hydration, /const disclosure = root\.closest\("details"\);/);
-  assert.match(hydration, /if \(disclosure\) disclosure\.open = true;/);
-  assert.match(hydration, /if \(!\["search", "near_you", "object"\]\.includes\(source\)\) return;/);
-});

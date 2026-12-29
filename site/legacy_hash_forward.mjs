@@ -14,9 +14,9 @@ if (
   (globalThis.location?.search || globalThis.location?.hash?.includes("?"))
   && !isRootIngressPath(globalThis.location?.pathname)
 ) {
-  import("./app/place-context.mjs");
+  import("/wincitywork/assets/application-runtime/chunks/place-context-DHJL3W7F.mjs");
 }
-if (globalThis.location?.hash || globalThis.location?.pathname?.startsWith("/browse/")) import("./app/traversal.mjs");
+if (globalThis.location?.hash || globalThis.location?.pathname?.startsWith("/browse/")) import("/wincitywork/assets/application-runtime/chunks/traversal-V4QW6545.mjs");
 
 export function legacyForwardTarget(value) {
   const mapped = migrateLegacyUrl(value);

@@ -162,11 +162,8 @@ test("browser influence UI module stays inside the site document root", async ()
   const path = await import("node:path");
   const root = path.dirname(fileURLToPath(import.meta.url));
   const ui = readFileSync(path.join(root, "../site/official_influence_ui.mjs"), "utf8");
-  const entities = readFileSync(path.join(root, "../site/app/entities.mjs"), "utf8");
   assert.doesNotMatch(ui, /from\s+["'][^"']*entity_resolution/);
   assert.doesNotMatch(ui, /import\s*\(\s*["'][^"']*entity_resolution/);
-  assert.match(entities, /official_influence_ui\.mjs/);
-  assert.doesNotMatch(entities, /import\(["']\.\.\/official_influence\.mjs["']\)/);
 });
 
 test("influence panels omit empty bags and avoid methodology cruft", () => {

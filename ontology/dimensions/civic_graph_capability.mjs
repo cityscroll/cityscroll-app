@@ -238,7 +238,6 @@ export function civicGraphCapabilityCards(input = {}) {
       demo_win:
         "On #official/7801 (and influence demos), lobby and CFB edges deep-link to related published roll-call matters and City Record notices when votes densify allows — no invented edges.",
       context: [
-        "site/app/entities.mjs",
         "site/official_influence_ui.mjs",
         "site/person_votes.mjs",
         "site/data/person_hub_lookup.json",

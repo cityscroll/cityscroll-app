@@ -4,10 +4,9 @@
  * reports itself ready, and generate the preload manifest the edge-rendered
  * Notice document announces.
  *
- * The cold chain is read out of `site/app/main.mjs` rather than restated here:
- * the loader's own awaited sequence, its route-module gate, and its notice
- * branch decide which modules a route boots, so a change to the loader changes
- * this measurement without anyone editing the tool.
+ * The cold chain is read out of the pinned compiled application runtime:
+ * its recorded boot chains and each chunk's static imports, plus the public
+ * modules those chunks still request from this repository.
  *
  *   node tools/notice_cold_path.mjs                 # report every route
  *   node tools/notice_cold_path.mjs --json          # machine-readable report
@@ -20,7 +19,10 @@ import { dirname, join, posix, resolve } from "node:path";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE_ROOT = join(ROOT, "site");
-const MAIN_URL_PATH = "/app/main.mjs";
+const PIN_PATH = join(ROOT, "ops/first-class-refresh/application-runtime-release-pin.json");
+const PIN = JSON.parse(readFileSync(PIN_PATH, "utf8"));
+const PIN_FILES = new Map((PIN.files || []).map((file) => [`/${file.path}`, file]));
+export const MAIN_URL_PATH = PIN.entrypoints.main.bundle_url;
 const MANIFEST_PATH = join(SITE_ROOT, "notice_module_preload.mjs");
 const BUDGET_PATH = join(ROOT, "architecture", "notice-cold-path-budget.json");
 
@@ -39,88 +41,53 @@ export function resolveModuleUrl(importerUrlPath, specifier) {
   return posix.normalize(base.startsWith("/") ? base : `/${base}`);
 }
 
+function hasModule(urlPath) {
+  if (PIN_FILES.has(urlPath)) return true;
+  return sourcePathFor(urlPath) !== null;
+}
+
 function sourcePathFor(urlPath) {
+  if (!urlPath.startsWith("/") || urlPath.includes("..")) return null;
   const candidate = resolve(SITE_ROOT, `.${urlPath}`);
   if (candidate !== SITE_ROOT && !candidate.startsWith(`${SITE_ROOT}/`)) return null;
   return existsSync(candidate) && statSync(candidate).isFile() ? candidate : null;
 }
 
-function readModule(urlPath) {
-  const source = sourcePathFor(urlPath);
-  return source ? readFileSync(source, "utf8") : null;
-}
-
 /** The modules one module statically imports, as URL paths. */
 export function staticImports(urlPath) {
-  const source = readModule(urlPath);
-  if (source === null) return [];
+  const pinned = PIN_FILES.get(urlPath);
+  const declared = Array.isArray(pinned?.static_imports) ? pinned.static_imports : null;
+  if (declared) return declared.filter((item) => hasModule(item));
+  const sourcePath = sourcePathFor(urlPath);
+  if (!sourcePath) return [];
+  const source = readFileSync(sourcePath, "utf8").replace(/import\s*\(/g, "dynamic(");
   const out = [];
   for (const match of source.matchAll(STATIC_IMPORT_RE)) {
     const resolved = resolveModuleUrl(urlPath, match[1]);
-    if (resolved && sourcePathFor(resolved)) out.push(resolved);
+    if (resolved && hasModule(resolved)) out.push(resolved);
   }
   return [...new Set(out)];
 }
 
 function moduleBytes(urlPath) {
+  const pinned = PIN_FILES.get(urlPath);
+  if (pinned && Number.isInteger(pinned.bytes)) return pinned.bytes;
   const source = sourcePathFor(urlPath);
   return source ? statSync(source).size : 0;
 }
 
 /**
- * Read the loader's awaited boot sequence for one route.
+ * The awaited boot sequence recorded from the compiled loader.
  *
- * `route` is "notice" or "other": the loader gates the five lens groups on the
- * Notice route only, so the same source yields two different chains.
+ * `route` is "notice", "other", or "home". The notice chain omits the five
+ * lens groups; the other chain includes them.
  */
 export function bootChain(route) {
-  const source = readModule(MAIN_URL_PATH);
-  if (source === null) throw new Error(`missing ${MAIN_URL_PATH}`);
-  const loaders = new Map();
-  const loaderBlock = source.match(/const routeModuleLoaders\s*=\s*Object\.freeze\(\{([\s\S]*?)\}\);/);
-  if (!loaderBlock) throw new Error("routeModuleLoaders literal not found in main.mjs");
-  for (const entry of loaderBlock[1].matchAll(/(\w+)\s*:\s*\(\)\s*=>\s*import\(\s*["']([^"']+)["']\s*\)/g)) {
-    loaders.set(entry[1], resolveModuleUrl(MAIN_URL_PATH, entry[2]));
+  const chain = PIN.boot_chains?.[route];
+  if (!Array.isArray(chain) || chain.length === 0) {
+    throw new Error(`application runtime pin has no ${route} boot chain`);
   }
-
-  const body = source.slice(source.indexOf("async function loadApplication()"));
-  const chain = [MAIN_URL_PATH];
-  const push = (urlPath) => { if (urlPath && !chain.includes(urlPath)) chain.push(urlPath); };
-  // The shell-wide enhancement runs before the loader branches on the route.
-  push(resolveModuleUrl(MAIN_URL_PATH, "../home_default_watch.mjs"));
-
-  const STATEMENT_RE = new RegExp([
-    /await import\(\s*(?:"([^"]+)"|'([^']+)'|NOTICE_CONTEXT_MODULE_PATH)\s*\)/,
-    /|await ensureLensModule\(\s*"(\w+)"\s*\)/,
-    /|await ensureRouteModulesForHash\(/,
-    /|await globalThis\.ensureNoticeContext\(\)/,
-  ].map((part) => part.source).join(""), "g");
-
-  for (const match of body.matchAll(STATEMENT_RE)) {
-    const [text, doubleQuoted, singleQuoted, lensName] = match;
-    if (doubleQuoted || singleQuoted) {
-      push(resolveModuleUrl(MAIN_URL_PATH, doubleQuoted || singleQuoted));
-      continue;
-    }
-    if (text.includes("NOTICE_CONTEXT_MODULE_PATH") || text.includes("ensureNoticeContext")) {
-      // The notice-context island is started early and awaited in the notice branch.
-      if (route === "notice") push(resolveModuleUrl(MAIN_URL_PATH, "./notice-context.mjs"));
-      continue;
-    }
-    if (lensName) {
-      if (route !== "notice") push(loaders.get(lensName));
-      continue;
-    }
-    // ensureRouteModulesForHash(): the Notice route resolves to the property gate,
-    // which chains the rules gate ahead of itself.
-    if (route === "notice") { push(loaders.get("rules")); push(loaders.get("property")); }
-  }
-  // The notice branch's terminal import only runs on a Notice route.
-  if (route !== "notice") {
-    const index = chain.indexOf(resolveModuleUrl(MAIN_URL_PATH, "./authority-award.mjs"));
-    if (index >= 0) chain.splice(index, 1);
-  }
-  return chain;
+  return [...chain];
 }
 
 /**
@@ -135,7 +102,7 @@ export function measureChain(chain) {
   const ordered = [];
   let serialRequestStages = 0;
   for (const entry of chain) {
-    if (!sourcePathFor(entry)) continue;
+    if (!hasModule(entry)) continue;
     let frontier = discovered.has(entry) ? [] : [entry];
     let depth = 0;
     while (frontier.length) {
@@ -157,7 +124,7 @@ export function measureChain(chain) {
     modules: ordered,
     moduleCount: ordered.length,
     bytes: ordered.reduce((total, urlPath) => total + moduleBytes(urlPath), 0),
-    awaitedStages: chain.filter((entry) => sourcePathFor(entry)).length,
+    awaitedStages: chain.filter((entry) => hasModule(entry)).length,
     serialRequestStages,
   };
 }
@@ -174,7 +141,7 @@ export function measureLensRouteColdPath() {
 
 /** The Home route paints from its own entry, not the application loader. */
 export function measureHomeColdPath() {
-  return measureChain([MAIN_URL_PATH, "/home_default_watch.mjs", "/home_entry.mjs"]);
+  return measureChain(bootChain("home"));
 }
 
 const MANIFEST_HEADER = `// Generated by tools/notice_cold_path.mjs — do not edit by hand.

@@ -283,15 +283,3 @@ test("test method prefers localized exam_format under lang=fr", () => {
   assert.equal(copy.text, FR.career_diff_format_eee);
   assert.equal(/Education and experience exam/i.test(copy.text), false);
 });
-
-test("exams browse renderer imports the shared reader-copy projection", () => {
-  const source = readFileSync(new URL("../site/app/exams.mjs", import.meta.url), "utf8");
-  assert.match(source, /exam_reader_copy\.mjs/);
-  assert.match(source, /examQualificationLineHTML|examQualificationCopy/);
-  assert.match(source, /examFeeWaiverCopy/);
-  // Must not keep the hybrid raw-English pattern under the translated label.
-  assert.equal(
-    /career-diff-quals" lang="en"[^>]*>\$\{t\("career_diff_quals"\)\}[^<]*\$\{escUiHtml\(exam\.qualifications\)\}/.test(source),
-    false,
-  );
-});

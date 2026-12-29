@@ -480,9 +480,6 @@ test("primary navigation is four real document links on every promoted shell", (
   assert.match(root, /name="q"[^>]+maxlength="240"/);
   assert.match(root, /What's happening in your city\?/);
   assert.doesNotMatch(root, /<section id="tab-money" class="tabpane active"/);
-  const loader = read("../site/app/main.mjs");
-  assert.match(loader, /isNeutralHome/);
-  assert.match(loader, /import\("\.\.\/home_entry\.mjs"\)/);
   const routes = [
     ["contracts", "/browse/contracts/", "money"],
     ["people", "/browse/people/", "people"],
@@ -1841,29 +1838,6 @@ test("Stats document and API keep their exact public endpoints with the served-c
     assert.equal(Object.hasOwn(body, privateField), false, `${privateField} stays behind the desk`);
   }
 });
-
-test("client island recognizes promoted document routes without converting entity or matter pages", () => {
-  const routing = read("../site/app/routing.mjs");
-  const main = read("../site/app/main.mjs");
-  assert.match(routing, /function documentRouteRaw\(\)/);
-  assert.match(routing, /\^\\\/notices\\\//);
-  assert.match(routing, /\^\\\/browse/);
-  assert.match(main, /CrolRouteMigration = await import/);
-  assert.doesNotMatch(routing, /pathname.*(?:entity|matter)/);
-});
-
-test("client island preserves independently owned Browse documents", () => {
-  const routing = read("../site/app/routing.mjs");
-  const core = read("../site/app/core.mjs");
-  assert.match(routing, /DOCUMENT_CONCEPT_ROUTES/);
-  assert.doesNotMatch(routing, /BROWSE_DOCUMENT_CONCEPT_ROUTE_ENTRIES_COMPAT|canonicalInputRoute/);
-  assert.match(routing, /browse-concept\//);
-  assert.match(routing, /if\(raw\.startsWith\("browse-concept\/"\)\) return true/);
-  assert.match(core, /OWNED_BROWSE_DOCUMENT_PATHS/);
-  assert.match(core, /if\(isOwnedBrowseDocumentLink\(b\.href\)\) return/);
-  assert.match(core, /if\(!document\.getElementById\(`tab-\$\{b\.dataset\.tab\}`\)\) return;/);
-});
-
 
 test("the historical Bronx CB6 meeting still resolves through its exact canonical route in a frozen fixture", async () => {
   const fixture = JSON.parse(read("./fixtures/first-class-refresh/historical.json"));

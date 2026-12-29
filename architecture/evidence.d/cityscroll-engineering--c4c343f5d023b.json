@@ -23,7 +23,7 @@
     },
     {
       "id": "notice-primary-readiness-owner",
-      "path": "site/app/routing.mjs"
+      "path": "ops/first-class-refresh/application-runtime-release-pin.json#routing"
     },
     {
       "id": "reader-typography-roles-tests",

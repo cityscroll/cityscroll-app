@@ -1,4 +1,3 @@
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
@@ -8,7 +7,6 @@ import { dirname, join } from "node:path";
 
 const require = createRequire(import.meta.url);
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const indexSource = SITE_SOURCE;
 const { parseNL } = require("../site/nl_parse.js");
 const {
   buildMoneyDeepLink,
@@ -58,27 +56,4 @@ test("saved presets are validated, deduplicated by hash, and removable", () => {
   assert.deepEqual(parsePresetStore(JSON.stringify([{ label: "", hash: "#money" }, { label: "Bad", hash: "#land" }])), []);
 });
 
-test("the Money UI wires resolved links, complete replay filters, and local presets", () => {
-  assert.match(indexSource, /<script src="nl_deeplink\.js"><\/script>/);
-  assert.match(indexSource, /const deepLink=buildMoneyDeepLink\(p\)/);
-  assert.match(indexSource, /bindNLQResolvedActions\(state\.text, state\.deepLink\)/);
-  assert.match(indexSource, /filterMoneySnapshot\(snapshotRows/);
-  assert.match(indexSource, /maxAmount,category,months/);
-  // The scope facet travels as one object: its entity refs and the connection
-  // relation that qualifies them are two axes of one question, and separating
-  // them is how a party-scoped replay loses the relation that gives it meaning.
-  assert.match(indexSource, /excludeSpecial,facetValues:activeFacetValues,/);
-  assert.match(indexSource, /contractObjectRef:contractIdentity\?\.object_ref\|\|"",sort,today:todayISO\(\)/);
-  assert.match(indexSource, /monthEnd:months\?addMonthsISO\(todayISO\(\),months\):null/);
-  assert.match(indexSource, /const NLQ_PRESET_KEY = "crd_nlq_presets_v1"/);
-  assert.match(indexSource, /renderNLQPresets\(\)/);
-});
 
-test("the hash router restores Money filters directly without resolving natural language", () => {
-  const start = indexSource.indexOf("function applyHash()");
-  const end = indexSource.indexOf("const NOTICE_SELECT", start);
-  const applyHashSource = indexSource.slice(start, end);
-  assert.match(applyHashSource, /moneyNlResolved = \{/);
-  assert.match(applyHashSource, /showTab\("money"\); search\(\)/);
-  assert.doesNotMatch(applyHashSource, /nlResolve|workerFetch|\/nl/);
-});

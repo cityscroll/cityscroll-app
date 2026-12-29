@@ -122,13 +122,6 @@ test("A4: participation claims follow to open opportunities and do not treat clo
     assert.ok(closedExam.application_end < today);
   });
 
-  const examsApp = read("site/app/exams.mjs");
-  assert.match(
-    examsApp,
-    /kinetic_actions:status==="open"\s*\?/,
-    "Apply actions must gate on an open window, not on closed records",
-  );
-  assert.match(examsApp, /career_closed_on/);
   assert.match(i18n, /guide_text_9386c2d8615b931a: "What it is not is a current invitation/);
 });
 

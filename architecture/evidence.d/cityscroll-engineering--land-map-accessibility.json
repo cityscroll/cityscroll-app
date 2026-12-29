@@ -7,7 +7,7 @@
   "projections": [
     {
       "id": "land-map-runtime",
-      "path": "site/app/map_runtime.mjs"
+      "path": "ops/first-class-refresh/application-runtime-release-pin.json#map_runtime"
     },
     {
       "id": "land-map-accessibility-proof",

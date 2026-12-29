@@ -16,7 +16,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-import { landMapMarkerPositions } from "../site/app/map_runtime.mjs";
+import { landMapMarkerPositions } from "../site/land_map_marker_positions.mjs";
 import {
   buildLandMapDensityReceipt,
   computeMarkerOverlap,
@@ -50,7 +50,7 @@ export function build() {
   });
 
   // Same projection and radius the SVG canvas paints markers with
-  // (site/app/map_runtime.mjs#landMapMarkerPositions) — never re-derived here.
+  // (site/land_map_marker_positions.mjs#landMapMarkerPositions) — never re-derived here.
   const { positions, radius } = landMapMarkerPositions(model);
   const overlap = computeMarkerOverlap(positions, radius);
 

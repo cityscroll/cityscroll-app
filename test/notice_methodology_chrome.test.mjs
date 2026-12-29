@@ -3,14 +3,6 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 
 const NOTICE_DETAIL_RENDERERS = [
-  "site/app/notice-context.mjs",
-  "site/app/procurement-phase.mjs",
-  "site/app/subsidy.mjs",
-  "site/app/rules.mjs",
-  "site/app/meetings.mjs",
-  "site/app/land.mjs",
-  "site/app/property.mjs",
-  "site/app/money-history.mjs",
   "site/property_commercial_ui.mjs",
   "site/sub_outreach.mjs",
   "site/subsidy_project_panel.mjs",

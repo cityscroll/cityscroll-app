@@ -4,7 +4,7 @@
  * Included in <head> before analytics.js so legacy
  * capability_keywords / jet_vac_truck / landscaping never remain in
  * location.href when those collectors first read the URL. The module boot in
- * app/capability-compare.mjs still scrubs as a backup.
+ * /wincitywork/assets/application-runtime/chunks/capability-compare-JQMKZKDJ.mjs still scrubs as a backup.
  */
 (function () {
   "use strict";

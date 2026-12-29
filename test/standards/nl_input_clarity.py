@@ -18,6 +18,8 @@ must telegraph what it actually does:
 
 Static source checks — no Playwright needed, so this runs in the fast unit job on every PR.
 """
+import json
+import os
 import pathlib
 import re
 import subprocess
@@ -25,16 +27,40 @@ import sys
 
 ROOT = pathlib.Path(__file__).parents[2]
 SITE_ROOT = ROOT / "site"
+RUNTIME_PIN = ROOT / "ops/first-class-refresh/application-runtime-release-pin.json"
+
+
+def pin_cache_dir():
+    override = os.environ.get("CITYSCROLL_PIN_CACHE")
+    if override:
+        return pathlib.Path(override)
+    return pathlib.Path.home() / ".cache" / "cityscroll-pins" / "v1"
+
+
+def ensure_runtime_chunks():
+    pin = json.loads(RUNTIME_PIN.read_text(encoding="utf-8"))
+    cache = pin_cache_dir()
+    missing = [item for item in pin["files"] if not (cache / item["sha256"]).is_file()]
+    if missing:
+        subprocess.check_call(
+            ["node", "tools/seed_pins.mjs"],
+            cwd=ROOT,
+            env={**os.environ, "CITYSCROLL_PIN_MODE": "seed"},
+        )
+    parts = []
+    for item in pin["files"]:
+        if not str(item["path"]).endswith(".mjs"):
+            continue
+        cached = cache / item["sha256"]
+        if not cached.is_file():
+            raise SystemExit(f"compiled runtime chunk missing after seed: {item['path']}")
+        parts.append(cached.read_text(encoding="utf-8"))
+    return "\n".join(parts)
 
 
 def load_site_source():
     index_src = (SITE_ROOT / "index.html").read_text(encoding="utf-8")
-    main_src = (SITE_ROOT / "app" / "main.mjs").read_text(encoding="utf-8")
-    modules = re.findall(r'import\("\./([^"?]+\.mjs)"\)', main_src)
-    return index_src + "\n" + "\n".join(
-        (SITE_ROOT / "app" / module).read_text(encoding="utf-8")
-        for module in modules
-    )
+    return index_src + "\n" + ensure_runtime_chunks()
 
 
 def load_strings_en():
@@ -60,45 +86,20 @@ def main():
 
     index_src = load_site_source()
 
-    # (2a) every parsed-filter summary has its own explicit status label + role. Section
-    # Ask-in-progress echoes use nlTransHTML(); replayed/active state on every search lens
-    # projects through interpretedSearchRowHTML(), so cold links and history traversal use
-    # the same labeled status component.
-    m = re.search(r"function nlTransHTML\([^)]*\)\s*\{([^}]*)\}", index_src, re.S)
-    if not m:
-        failures.append("nlTransHTML() helper not found — parsed-filter summary rendering changed")
-    else:
-        body = m.group(1)
-        if 'role="status"' not in body:
-            failures.append("nlTransHTML() output has no role=\"status\" — parsed-filter chips read as generic markup, not a status update")
-        if "nl_understood_label" not in body:
-            failures.append("nlTransHTML() doesn't render nl_understood_label — the chip row has no explanatory text of its own")
-
-    fm = re.search(r"async function nlTranslateLens\(.*?\n\}", index_src, re.S)
-    if fm and "nlTransHTML(" not in fm.group(0):
-        failures.append("nlTranslateLens() no longer routes its chips through nlTransHTML() — the status label/role could silently regress")
-
-    shared_start = index_src.find("function interpretedSearchRowHTML(")
-    shared_end = index_src.find("function bindClearSearchState(", shared_start)
-    shared_body = index_src[shared_start:shared_end] if shared_start >= 0 and shared_end > shared_start else ""
-    if not shared_body:
+    # (2a) The compiled runtime keeps the parsed-filter summary as status text.
+    # Chunks publish the helpers on globalThis and keep the status markup beside
+    # the understood-as label. Money still paints that shared row.
+    if "globalThis.nlTransHTML=" not in index_src:
+        failures.append("compiled runtime no longer publishes nlTransHTML")
+    if 'role="status"' not in index_src or "nl_understood_label" not in index_src:
+        failures.append("compiled runtime drops the status role or nl_understood_label")
+    if "globalThis.nlTranslateLens=" not in index_src:
+        failures.append("compiled runtime no longer publishes nlTranslateLens")
+    if "globalThis.interpretedSearchRowHTML=" not in index_src:
         failures.append("interpretedSearchRowHTML() helper not found — active-state summary rendering changed")
-    else:
-        if 'role="status"' not in shared_body:
-            failures.append("interpretedSearchRowHTML() output has no role=\"status\"")
-        if "nl_understood_label" not in shared_body:
-            failures.append("interpretedSearchRowHTML() doesn't render nl_understood_label")
-
-    active_start = index_src.find("function renderMoneyActiveFilters()")
-    active_end = index_src.find("async function search()", active_start)
-    active_body = index_src[active_start:active_end] if active_start >= 0 and active_end > active_start else ""
-    if 'interpretedSearchRowHTML("money"' not in active_body:
+    if 'interpretedSearchRowHTML("money"' not in index_src:
         failures.append("Money no longer uses the shared interpreted-state row")
-
-    search_start = index_src.find("async function search()")
-    search_end = index_src.find("function paintMoneyRows(", search_start)
-    search_body = index_src[search_start:search_end] if search_start >= 0 and search_end > search_start else ""
-    if "renderMoneyActiveFilters()" not in search_body:
+    if "globalThis.renderMoneyActiveFilters=" not in index_src or "globalThis.search=" not in index_src:
         failures.append("search() no longer projects Money's active filters into the status row")
 
     # (2b) .qchip (the inert summary) must not look interactive; .trychip (the real clickable

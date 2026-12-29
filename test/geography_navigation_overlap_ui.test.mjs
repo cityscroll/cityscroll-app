@@ -44,7 +44,6 @@ import { scopeFromLensState, scopeWithGeographies } from "../site/scope_v0.mjs";
 const ROOT = process.cwd();
 const OVERLAP_SOURCE = readFileSync(join(ROOT, "site/geography_navigation_overlap_ui.mjs"), "utf8");
 const VIEW_SOURCE = readFileSync(join(ROOT, "site/near_you_view.mjs"), "utf8");
-const MAP_SOURCE = readFileSync(join(ROOT, "site/app/map.mjs"), "utf8");
 
 function readJson(relative) {
   return JSON.parse(readFileSync(join(ROOT, relative), "utf8"));
@@ -299,12 +298,6 @@ test("A9: drawer markup order is shared; focus restore returns to invoker", () =
   const closedWorkspace = renderGeographyOverlapWorkspaceChrome(model, { drawerState: "closed" });
   assert.match(closedWorkspace, /data-geography-drawer-state="closed"/);
   assert.match(closedWorkspace, /data-geography-drawer-toggle[^>]+aria-expanded="false"/);
-  assert.match(MAP_SOURCE, /toggle\.addEventListener\("click"/);
-  assert.match(MAP_SOURCE, /workspace\.dataset\.geographyDrawerState = next/);
-  assert.match(
-    MAP_SOURCE,
-    /if \(next === GEOGRAPHY_NAVIGATION_DRAWER_CLOSED\)[\s\S]*restoreOverlapInvokerFocus\(token, \{ root \}\)/,
-  );
 });
 
 test("A10: keyboard/hover/tap expose equivalent names; Escape keeps selection", () => {
@@ -344,8 +337,6 @@ test("City Hall point bundle keeps independent containment language", () => {
 test("near_you_view and map island adopt the overlap drawer module", () => {
   assert.match(VIEW_SOURCE, /geography_navigation_overlap_ui/);
   assert.match(VIEW_SOURCE, /renderSelectedGeographyOverlapDrawerHtml|renderGeographyOverlapWorkspaceChrome|buildSelectedGeographyOverlapViewModel/);
-  assert.match(MAP_SOURCE, /geography_navigation_overlap_ui/);
-  assert.match(MAP_SOURCE, /setComparisonLayer|loadCrosswalkRowsForSelection|restoreOverlapInvokerFocus/);
 });
 
 test("selected Near You document renders overlap drawer for BK1503 council compare", () => {
@@ -504,10 +495,6 @@ test("A2: map island keeps primary layer independent of compare", () => {
     VIEW_SOURCE,
     /activeGeographyLayer = options\.navigationLayerType\s*\|\|\s*geographyState\?\.compare/,
   );
-  assert.match(MAP_SOURCE, /selected\?\.type/);
-  assert.doesNotMatch(MAP_SOURCE, /initialType = selected\?\.compare/);
-  assert.match(MAP_SOURCE, /refreshGeographyAreasList\(primaryType, primaryDoc\)/);
-  assert.match(MAP_SOURCE, /setActiveLayerButtons\(primaryType\)/);
   // Ordering / stale-response evidence lives in the executed handler tests below;
   // a source-line grep is not evidence that the guard runs.
 });

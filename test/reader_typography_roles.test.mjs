@@ -117,13 +117,6 @@ test("civic documents inherit control fonts from the reading body role", () => {
   assert.match(brand, /\.document-nav\s*\{[^}]*var\(--font-label\)/s);
 });
 
-test("client route-back links use the shared interface role instead of inline system fonts", () => {
-  const routing = read("site/app/routing.mjs");
-  assert.match(routing, /route-back-link/);
-  assert.doesNotMatch(routing, /ui-sans-serif,system-ui,sans-serif/);
-  assert.doesNotMatch(routing, /style="font:600 13px\/1/);
-});
-
 test("i18n never writes inherit into the language font stack", () => {
   const i18n = read("site/i18n.js");
   assert.match(i18n, /removeProperty\("--lang-font-stack"\)/);

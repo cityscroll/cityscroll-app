@@ -11,7 +11,7 @@
     },
     {
       "id": "rules-browse-lifecycle-report-action",
-      "path": "site/app/rules.mjs"
+      "path": "ops/first-class-refresh/application-runtime-release-pin.json#rules"
     },
     {
       "id": "rule-comment-consequence-gate",

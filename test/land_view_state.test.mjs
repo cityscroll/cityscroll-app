@@ -34,7 +34,6 @@ import {
   watchFromScope,
 } from "../site/scope_v0.mjs";
 import { LEGACY_ROUTE_PARAMETERS, migrateLegacyUrl } from "../site/route_migration.mjs";
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 
 const SPECIMEN = "#land?boro=Queens&stage=public_review&view=map";
 const SEMANTIC = "#land?boro=Queens&stage=public_review";
@@ -246,30 +245,6 @@ test("A4 the Land document route forwards presentation state instead of rejectin
   assert.equal(url.searchParams.has("legacy"), false);
 });
 
-test("A4 the route wires presentation state through history without rebuilding results", () => {
-  // serializeState re-applies the presentation key after the scope round trip.
-  assert.match(SITE_SOURCE, /routeHashWithLandView\(canonicalHash,landView\)/);
-  // applyHash canonicalization keeps the requested view instead of stripping it.
-  assert.match(SITE_SOURCE, /routeHashWithLandView\(rebuilt,landViewFromRouteHash\("#"\+raw\)\)/);
-  // An incoming route seeds the presentation state.
-  assert.match(SITE_SOURCE, /landView=landViewFromSearchParams\(q\)/);
-  // The switch pushes a history entry (Back returns to the previous view) and repaints only
-  // presentation; it never calls landSearch().
-  const setLandView = SITE_SOURCE.slice(SITE_SOURCE.indexOf("function setLandView("));
-  const body = setLandView.slice(0, setLandView.indexOf("\n}"));
-  assert.match(body, /pushHash\(\)/);
-  assert.doesNotMatch(body, /landSearch\(/);
-  // Both the replaced and the pushed Land entry repaint presentation, so Back and Forward
-  // land on the renderer their history entry names.
-  assert.equal((SITE_SOURCE.match(/if\(h\.startsWith\("#land"\)\) applyLandPresentation\(h\);/g) || []).length, 2);
-  // Back/Forward on the canonical Land document route arrives as popstate, not hashchange,
-  // so the restored entry's view is re-read there too.
-  const popstate = SITE_SOURCE.slice(SITE_SOURCE.indexOf('addEventListener("popstate",()=>{\n  const raw='));
-  const restore = popstate.slice(0, popstate.indexOf("\n});"));
-  assert.match(restore, /raw\.split\("\?",1\)\[0\]!=="land"/);
-  assert.match(restore, /landView=restored/);
-  assert.match(restore, /applyLandPresentation\(`#\$\{raw\}`\)/);
-});
 
 test("A4 the parity-era default question stays open and reviewable", () => {
   assert.equal(LAND_VIEW_DEFAULT_QUESTION.status, "open");

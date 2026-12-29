@@ -29,8 +29,6 @@ import {
 
 const ROOT = process.cwd();
 const BUDGETS_PATH = join(ROOT, "performance-budgets.json");
-const MAP_SOURCE = readFileSync(join(ROOT, "site/app/map.mjs"), "utf8");
-const LAND_SOURCE = readFileSync(join(ROOT, "site/app/land.mjs"), "utf8");
 const RELEASE_BROWSER_SOURCE = readFileSync(join(ROOT, "test/browser/geography_navigation_release.py"), "utf8");
 
 const BK1503 = "geography:nta2020:BK1503";
@@ -200,16 +198,6 @@ test("A7: field-vital budgets stay explicit in performance-budgets.json", () => 
   assert.equal(budgets.fieldVitals.quantile, 0.75);
 });
 
-test("A8: unrelated routes omit the navigator runtime and the map requests simplified geometry only", () => {
-  const sourceProbe = readFileSync(join(ROOT, "site/index.html"), "utf8");
-  assert.doesNotMatch(sourceProbe, /geography_navigation_(?:map|shell)/);
-  assert.doesNotMatch(LAND_SOURCE, /geography_navigation_(?:map|shell)/);
-  assert.match(MAP_SOURCE, /loadSimplifiedNavigationLayer|simplifiedLayerSiteUrl/);
-  assert.doesNotMatch(MAP_SOURCE, /artifacts\.full/);
-  assert.match(RELEASE_BROWSER_SOURCE, /--capture-unrelated-routes/);
-  assert.match(RELEASE_BROWSER_SOURCE, /UNRELATED_ROUTES/);
-  assert.match(RELEASE_BROWSER_SOURCE, /derive_geography_navigation_artifact_requests/);
-});
 
 test("A8 positive control: an unrelated row that requests a navigator artifact is refused by name", () => {
   const manifest = syntheticUnrelatedManifest();
