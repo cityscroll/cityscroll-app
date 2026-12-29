@@ -704,6 +704,7 @@
     "site/record_location_memberships.mjs",
     "site/regulatory_agenda_document.mjs",
     "site/regulatory_agenda.mjs",
+    "site/relations_reads.mjs",
     "site/rendered_copy_lint.mjs",
     "site/report_issue.mjs",
     "site/report_target.mjs",

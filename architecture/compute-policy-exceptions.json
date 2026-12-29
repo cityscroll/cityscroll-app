@@ -12391,22 +12391,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 141,
+            "value": 136,
             "unit": "MiB process rss"
           },
           "samples": [
-            0.06575000000020736,
-            0.0507089999996424,
-            0.045125000000098225,
-            0.0644999999999527,
-            0.04954200000020137
+            0.10941600000023755,
+            0.09025000000019645,
+            0.08595800000057352,
+            0.1129160000000411,
+            0.1064169999999649
           ],
-          "median": 0.0507089999996424
+          "median": 0.1064169999999649
         }
       },
       "expires_at": "2027-12-31",
       "code_digest": "282c36f8b53f217bb298fcbb8f2945845505265768589025f4e243bbbf33b452",
-      "evidence_digest": "a8e7ca94fc1f2f0d56f81a2469781a11f57810d71ab08c65c25090cb5cad39b6"
+      "evidence_digest": "24c0c38087bb9cd9d0715424701a0ef8b84beee0fe4c38d962dffcb26d1d4b86"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12438,22 +12438,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 141,
+            "value": 136,
             "unit": "MiB process rss"
           },
           "samples": [
-            0.06575000000020736,
-            0.0507089999996424,
-            0.045125000000098225,
-            0.0644999999999527,
-            0.04954200000020137
+            0.10941600000023755,
+            0.09025000000019645,
+            0.08595800000057352,
+            0.1129160000000411,
+            0.1064169999999649
           ],
-          "median": 0.0507089999996424
+          "median": 0.1064169999999649
         }
       },
       "expires_at": "2027-12-31",
       "code_digest": "1cf3fafa4e953a3e4bce4313bb1a97f51b74e5298c2b565132ba15d28fc4ad9f",
-      "evidence_digest": "a8e7ca94fc1f2f0d56f81a2469781a11f57810d71ab08c65c25090cb5cad39b6"
+      "evidence_digest": "24c0c38087bb9cd9d0715424701a0ef8b84beee0fe4c38d962dffcb26d1d4b86"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12485,22 +12485,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 141,
+            "value": 136,
             "unit": "MiB process rss"
           },
           "samples": [
-            0.06575000000020736,
-            0.0507089999996424,
-            0.045125000000098225,
-            0.0644999999999527,
-            0.04954200000020137
+            0.10941600000023755,
+            0.09025000000019645,
+            0.08595800000057352,
+            0.1129160000000411,
+            0.1064169999999649
           ],
-          "median": 0.0507089999996424
+          "median": 0.1064169999999649
         }
       },
       "expires_at": "2027-12-31",
       "code_digest": "cd3708a8f32c2b63d0982f45fabd5af500a1cdb13e689a296d367f5052bcb682",
-      "evidence_digest": "a8e7ca94fc1f2f0d56f81a2469781a11f57810d71ab08c65c25090cb5cad39b6"
+      "evidence_digest": "24c0c38087bb9cd9d0715424701a0ef8b84beee0fe4c38d962dffcb26d1d4b86"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12532,22 +12532,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 141,
+            "value": 136,
             "unit": "MiB process rss"
           },
           "samples": [
-            0.06575000000020736,
-            0.0507089999996424,
-            0.045125000000098225,
-            0.0644999999999527,
-            0.04954200000020137
+            0.10941600000023755,
+            0.09025000000019645,
+            0.08595800000057352,
+            0.1129160000000411,
+            0.1064169999999649
           ],
-          "median": 0.0507089999996424
+          "median": 0.1064169999999649
         }
       },
       "expires_at": "2027-12-31",
       "code_digest": "f26928273db1cffee46d766b842aa18bc4fa11a7461c07ab761e15a7dfa67fe5",
-      "evidence_digest": "a8e7ca94fc1f2f0d56f81a2469781a11f57810d71ab08c65c25090cb5cad39b6"
+      "evidence_digest": "24c0c38087bb9cd9d0715424701a0ef8b84beee0fe4c38d962dffcb26d1d4b86"
     }
   ]
 }
