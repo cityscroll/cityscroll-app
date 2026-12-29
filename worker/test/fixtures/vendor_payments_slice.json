@@ -2,7 +2,7 @@
  "from": "Checkbook NYC spending, fiscal 2026, read 2026-12-26",
  "index": {
   "schema": "cityscroll.vendor_payments_index.v1",
-  "build_commit": "0000000000000000000000000000000000000000",
+  "build_commit": "fixture",
   "measure": "money_paid",
   "source": {
    "name": "Checkbook NYC",
@@ -30,7 +30,7 @@
  },
  "names": {
   "schema": "cityscroll.vendor_payment_names.v1",
-  "build_commit": "0000000000000000000000000000000000000000",
+  "build_commit": "fixture",
   "measure": "money_paid",
   "source": {
    "name": "Checkbook NYC",

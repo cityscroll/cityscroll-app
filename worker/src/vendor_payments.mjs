@@ -8,7 +8,9 @@ import {
   VENDOR_PAYMENTS_PROVIDER_ID,
   VENDOR_PAYMENTS_REPRESENTATIONS,
   executeVendorPayments,
+  finishedYearsFirst,
   formatVendorPaymentsText,
+  newestPaymentRead,
   normalizeVendorPaymentsInput,
   vendorPaymentsAnswer,
   vendorPaymentsView,
@@ -99,7 +101,8 @@ export function workerVendorPayments(env) {
           if (matches.length > 1) {
             return vendorPaymentsAnswer(company, {
               availability: "several_matches",
-              matches: matches.slice(0, VENDOR_PAYMENTS_LIMITS.maximumMatches).map(payee),
+              matches: matches.slice(0, VENDOR_PAYMENTS_LIMITS.maximumMatches).map(payee)
+                .map((match) => ({ ...match, by_year: finishedYearsFirst(match.by_year) })),
               coverage,
               freshness: { as_of: years[0].read_at },
             });
@@ -115,7 +118,7 @@ export function workerVendorPayments(env) {
             matching_payees: 1,
             fiscal_years: payments.by_year.map(({ fiscal_year, complete, read_at }) => ({ fiscal_year, complete, read_at })),
           },
-          freshness: { as_of: payments.by_year[0].read_at },
+          freshness: { as_of: newestPaymentRead(payments.by_year) },
         });
       } catch (error) {
         console.error("vendor payment totals unavailable:", String(error?.message || error));

@@ -20,7 +20,7 @@ import {
   agencyPublicationCoverage,
   readPublishedAgency,
 } from "./lib/published_agency_entity.mjs";
-import { MONEY_PAID } from "../../capabilities/vendor_payments.mjs";
+import { MONEY_PAID, newestPaymentRead } from "../../capabilities/vendor_payments.mjs";
 import { isDataPlaneEnabled } from "./lib/data_plane_origin.mjs";
 import { vendorDossierPayments } from "./vendor_payments.mjs";
 
@@ -215,7 +215,7 @@ function paymentsHtml(payments) {
   const lead = payments.by_year.find((year) => year.fiscal_year === payments.lead_year.fiscal_year);
   const others = lead.other_agencies ? row(`${lead.other_agencies.agency_count} other agencies`, lead.other_agencies) : "";
   const related = payments.related_payees.length
-    ? `<h3>Related payees</h3><p class="source">${escapeHtml(payments.related_payees_note)}</p><ul>${payments.related_payees.map((payee) => row(`${payee.name}, fiscal ${payee.by_year[0].fiscal_year}`, payee.by_year[0])).join("")}</ul>`
+    ? `<h3>Related payees</h3><p class="source">${escapeHtml(payments.related_payees_note)}</p><ul>${payments.related_payees.map((payee) => row(`${payee.name}, fiscal ${payee.by_year[0].fiscal_year}${payee.by_year[0].complete ? "" : " so far"}`, payee.by_year[0])).join("")}</ul>`
     : "";
   return `<section class="leadership" data-vendor-payments="${escapeHtml(payments.slug)}">
     <div class="fact-head"><h2>What the City paid</h2><span class="status">Money paid</span></div>
@@ -322,14 +322,13 @@ export async function readEntityDossier(db, canonicalEntityId, publication = AGE
 
 /** A vendor with no linked notice still has a dossier when the City has paid it: the payments are the record. */
 function paymentsOnlyDossier(entityId, payments) {
-  // Years are newest first, and each is read again only while it is the newest.
   return {
     version: PUBLIC_DOSSIER_VERSION,
     entity: { id: entityId, type: "vendor", name: payments.name },
     scope: {
       sources: ["checkbook_nyc"],
-      observed_from: payments.by_year.at(-1).read_at,
-      observed_through: payments.by_year[0].read_at,
+      observed_from: payments.lead_year.read_at,
+      observed_through: newestPaymentRead(payments.by_year),
       completeness: "linked_records_only",
       record_limit: DOSSIER_RECORD_LIMIT,
       truncated: false,

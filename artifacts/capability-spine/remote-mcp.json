@@ -272,7 +272,7 @@
     },
     {
       "adapter_id": "mcp.get_vendor_payments@1",
-      "adapter_semantic_sha256": "77dac9fb76ecee764a5e90732781c605a18110c74220aa36ad86f1092553b149",
+      "adapter_semantic_sha256": "127286509dd949334725a71a3b83f893e1665ecb51a0f84133ff9474d241f5dd",
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -290,7 +290,7 @@
       },
       "calls": 1,
       "capability_reference": "vendor.payments.get@1",
-      "direct_semantic_sha256": "77dac9fb76ecee764a5e90732781c605a18110c74220aa36ad86f1092553b149",
+      "direct_semantic_sha256": "127286509dd949334725a71a3b83f893e1665ecb51a0f84133ff9474d241f5dd",
       "name": "get_vendor_payments",
       "operation_class": "read",
       "parity": "pass",

@@ -66,9 +66,14 @@ const figures = ({ fiscal_year: fiscalYear, payments, amount_usd: amountUsd }) =
   { fiscal_year: fiscalYear, payments, amount_usd: amountUsd }
 );
 
-/** The year a reader is told first: the newest one the City has finished, or the newest held. */
-export function leadingPaymentYear(byYear) {
-  return byYear.find((year) => year.complete) || byYear[0] || null;
+/** Finished years newest first, then the year still running, so a part year never reads as the latest total. */
+export function finishedYearsFirst(byYear) {
+  return [...byYear.filter((year) => year.complete), ...byYear.filter((year) => !year.complete)];
+}
+
+/** When the newest payments among these years were read. */
+export function newestPaymentRead(byYear) {
+  return byYear.reduce((newest, year) => (year.read_at > newest ? year.read_at : newest), "");
 }
 
 /**
@@ -82,7 +87,7 @@ export function vendorPaymentsView(document, {
   if (document?.schema !== VENDOR_PAYMENTS_RECORD_SCHEMA || document.measure !== MONEY_PAID.id || !Array.isArray(document.by_year) || !document.by_year.length) {
     throw new TypeError("payment record has an unexpected shape");
   }
-  const byYear = document.by_year.slice(0, VENDOR_PAYMENTS_LIMITS.maximumYears).map((year) => {
+  const byYear = finishedYearsFirst(document.by_year.slice(0, VENDOR_PAYMENTS_LIMITS.maximumYears).map((year) => {
     const rest = year.by_agency.slice(agencies);
     return {
       ...figures(year),
@@ -94,18 +99,26 @@ export function vendorPaymentsView(document, {
       by_agency: year.by_agency.slice(0, agencies),
       other_agencies: rest.length ? { agency_count: rest.length, ...addPayments(rest) } : null,
     };
+  }));
+  const [lead] = byYear;
+  const unfinished = byYear.find((year) => !year.complete);
+  // A payee's record marks its own years. A related payee's years are read from the
+  // same captures, so the same year is finished or running for both.
+  const newestFinished = byYear.find((year) => year.complete)?.fiscal_year ?? -Infinity;
+  const relatedYear = (year) => ({
+    ...figures(year),
+    complete: unfinished ? year.fiscal_year < unfinished.fiscal_year : year.fiscal_year <= newestFinished,
   });
-  const lead = leadingPaymentYear(byYear);
   return {
     measure: MONEY_PAID.id,
     name: document.name,
     slug: document.slug,
     printed_names: document.names,
     lead_year: { ...figures(lead), complete: lead.complete, agency_count: lead.agency_count, read_at: lead.read_at },
-    total: { fiscal_years: byYear.map((year) => year.fiscal_year), ...addPayments(byYear) },
+    total: { fiscal_years: byYear.map((year) => year.fiscal_year), includes_unfinished_year: Boolean(unfinished), ...addPayments(byYear) },
     by_year: byYear,
     related_payees: (document.related || []).slice(0, VENDOR_PAYMENTS_LIMITS.maximumRelatedPayees)
-      .map(({ slug, name, kind, by_year: years }) => ({ slug, name, kind, by_year: years.map(figures) })),
+      .map(({ slug, name, kind, by_year: years }) => ({ slug, name, kind, by_year: finishedYearsFirst(years.map(relatedYear)) })),
     related_payees_note: document.related?.length ? RELATED_PAYEES_NOTE : null,
     source: document.source,
     record,
@@ -290,7 +303,10 @@ export function formatVendorPaymentsBlock(payments) {
     ...year.by_agency.map((row) => `- ${row.agency}: ${usd(row.amount_usd)} in ${many(row.payments, "payment")}`),
   ];
   if (year.other_agencies) lines.push(`- ${many(year.other_agencies.agency_count, "other agency", "other agencies")}: ${usd(year.other_agencies.amount_usd)} in ${many(year.other_agencies.payments, "payment")}`);
-  if (payments.by_year.length > 1) lines.push("By fiscal year:", ...payments.by_year.map((row) => `- ${yearLine(row)}`));
+  const finished = payments.by_year.filter((row) => row.complete);
+  if (finished.length > 1) lines.push("By finished fiscal year:", ...finished.map((row) => `- ${yearLine(row)}`));
+  const running = payments.by_year.find((row) => !row.complete);
+  if (running && finished.length) lines.push(`The current year is not finished. ${yearLine(running)}, read ${day(running.read_at)}.`);
   if (payments.related_payees.length) {
     lines.push("Related payees, paid separately and not counted above. A shared name does not prove shared ownership:");
     lines.push(...payments.related_payees.map((payee) => `- ${payee.name}${payee.kind === "joint_venture" ? " (joint venture)" : ""}: ${payee.by_year.map(yearLine).join("; ")}`));

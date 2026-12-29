@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import test from "node:test";
 
-import { VENDOR_PAYMENTS_CAPABILITY, VENDOR_PAYMENTS_PROVIDER_ID } from "../../capabilities/vendor_payments.mjs";
+import { formatVendorPaymentsBlock, vendorPaymentsView, VENDOR_PAYMENTS_CAPABILITY, VENDOR_PAYMENTS_PROVIDER_ID } from "../../capabilities/vendor_payments.mjs";
 import { MCP_PUBLIC_CAPABILITY_TOOL_BINDINGS } from "../../capabilities/mcp_tool_declarations.mjs";
 import { handleMcp } from "../src/mcp.mjs";
 import { handleVendorPayments, VENDOR_PAYMENTS_HTTP_ADAPTER, workerVendorPayments } from "../src/vendor_payments.mjs";
@@ -134,4 +134,23 @@ test("the HTTP route and the tool give the same answer", async () => {
   assert.deepEqual(await response.json(), (await call("get_vendor_payments", { company: "AECOM USA Inc" }, env)).structuredContent);
   assert.match(await (await ask("?company=AECOM&format=text")).text(), /money paid, not contract value/);
   assert.deepEqual([(await ask("")).status, (await ask("?company=no%20such%20firm")).status], [400, 404]);
+});
+
+test("the latest finished year leads and the running year is set apart as so far, for the company and its related payees", () => {
+  const year = (fiscalYear, complete, amount) => ({
+    fiscal_year: fiscalYear, complete, payments: 1, amount_usd: amount, first_issue_date: null, last_issue_date: null,
+    read_at: complete ? "2026-12-26T00:00:00Z" : "2026-12-29T00:00:00Z", by_agency: [{ agency: "Parks", payments: 1, amount_usd: amount }],
+  });
+  const view = vendorPaymentsView({
+    schema: "cityscroll.vendor_payments.v1", measure: "money_paid", slug: "a", name: "A INC", names: [], source: { name: "Checkbook NYC" },
+    by_year: [year(2027, false, "4.00"), year(2026, true, "9.00")],
+    related: [{ slug: "a-b-jv", name: "A-B JV", kind: "joint_venture", by_year: [{ fiscal_year: 2027, payments: 1, amount_usd: "2.00" }, { fiscal_year: 2026, payments: 1, amount_usd: "3.00" }] }],
+  }, { record: { url: "u", sha256: "0".repeat(64) } });
+  assert.deepEqual([view.lead_year.fiscal_year, view.lead_year.amount_usd, view.total.includes_unfinished_year], [2026, "9.00", true]);
+  assert.deepEqual(view.by_year.map((row) => row.fiscal_year), [2026, 2027]);
+  assert.deepEqual(view.related_payees[0].by_year.map((row) => [row.fiscal_year, row.complete]), [[2026, true], [2027, false]]);
+  const text = formatVendorPaymentsBlock(view);
+  assert.match(text.split("\n")[0], /\$9\.00 in fiscal year 2026, /);
+  assert.match(text, /The current year is not finished\. Fiscal 2027 so far: \$4\.00/);
+  assert.match(text, /A-B JV \(joint venture\): Fiscal 2026: \$3\.00 in 1 payment; Fiscal 2027 so far: \$2\.00/);
 });
