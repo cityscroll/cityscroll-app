@@ -29,8 +29,9 @@ import {
   researchPackageJson,
   researchPackageRequestFromInvestigation,
 } from "../site/research_package.mjs";
-import { researchRowDigestLine } from "../site/research_reads.mjs";
+import { RESEARCH_READ_LIMITS, researchRowDigestLine } from "../site/research_reads.mjs";
 import {
+  RESEARCH_REPLAY_LIMITS,
   replayResearchQuery,
   researchReplayPartitionLine,
   researchReplayQueryFromSearch,
@@ -410,6 +411,17 @@ test("A2: a record is read past one page, up to the reader's bound", () => {
   const { receipt } = replayed(state, entry, queryOf(entry, "ri_purchase", { filters: [...filters, { field: "endpoint_id", op: "eq", value: "sol77" }] }));
   assert.deepEqual([receipt.members.count, receipt.denominator.count, receipt.exclusions, receipt.citations.length, receipt.excluded_citations.length],
     [62, 120, [{ reason: "superseded", count: 58 }], 62, 62]);
+});
+
+test("A2: a release as large as the reader admits can be replayed", () => {
+  const pair = purchaseRelease();
+  // 2,600 more relations take the release past 5,000 rows.
+  for (let index = 0; index < 2600; index += 1) relate(pair, `wide.${index}`, "documented_predecessor", `solw${index}`, `awdw${index}`);
+  const { state, entry } = scene(seal(pair));
+  assert.equal(pair.release.rows.length > 5000, true);
+  const { receipt } = replayed(state, entry, queryOf(entry, "ri_purchase", { filters: [{ field: "entity_id", op: "eq", value: "sol7" }] }));
+  assert.deepEqual([receipt.members.count, receipt.denominator.count], [2, 2]);
+  assert.equal(RESEARCH_REPLAY_LIMITS.maxPartitionRows, RESEARCH_READ_LIMITS.maxReleaseRows);
 });
 
 test("A2: withdrawn evidence is refused, also after a rollback", () => {
