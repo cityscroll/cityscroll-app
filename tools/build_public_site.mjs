@@ -60,8 +60,11 @@ function publishClientCapabilityModules(sourceDir, siteSource, siteDir) {
     rootDir: siteSource,
     sourceRoots: [siteSource, sourceDir],
   });
-  if (graph.missing.length) {
-    throw new Error(`Client module graph has missing source modules: ${graph.missing.join(", ")}`);
+  // Compiled runtime chunks are not source. The pages build overlays the pinned
+  // release after this copy; other missing modules are still a broken graph.
+  const missingSource = graph.missing.filter((urlPath) => !urlPath.startsWith("/wincitywork/assets/application-runtime/"));
+  if (missingSource.length) {
+    throw new Error(`Client module graph has missing source modules: ${missingSource.join(", ")}`);
   }
 
   for (const [urlPath, { sourcePath }] of graph.modules.entries()) {
@@ -91,6 +94,17 @@ if (siteDir === sourceDir || siteDir === siteSource || siteDir.startsWith(`${sou
 }
 
 copyTree(siteSource, siteDir);
+// Pages and browser checks read the compiled runtime from the built site.
+// The pin is absent for tiny fixtures that do not ship the public shell.
+const runtimePin = join(sourceDir, "ops/application-runtime-release-pin.json");
+if (existsSync(runtimePin)) {
+  execFileSync(process.execPath, [
+    join(scriptRoot, "hydrate_application_runtime_release.mjs"),
+    "--source-dir", sourceDir,
+    "--disposable-tree",
+    "--overlay-site-dir", siteDir,
+  ], { cwd: sourceDir, stdio: "inherit" });
+}
 // The refresh capture server has no Worker. Mirror only the two Worker data
 // routes the official and committee pages read, using the same inputs the
 // capture scripts use to select examples. Pages continues to exclude them.

@@ -324,7 +324,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ~/.cache/cityscroll-pins/v1
-          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json') }}
+          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json', 'ops/application-runtime-release-pin.json') }}
           restore-keys: cityscroll-pins-v1-
       - name: Acquire missing release objects once before offline checks
         if: steps.pins.outputs.cache-hit != 'true'
@@ -334,7 +334,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: ~/.cache/cityscroll-pins/v1
-          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json') }}
+          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json', 'ops/application-runtime-release-pin.json') }}
       - name: Restore tracked data for focused procurement checks
         if: steps.path_class.outputs.procurement_docs_only == 'true'
         run: git restore --ignore-skip-worktree-bits --worktree -- site/data/
@@ -440,7 +440,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ~/.cache/cityscroll-pins/v1
-          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json') }}
+          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json', 'ops/application-runtime-release-pin.json') }}
       - uses: ./.github/actions/ensure-contracts-awards-release
       - uses: ./.github/actions/ensure-org-entity-geo-release
       - uses: ./.github/actions/ensure-lookup-tail-release
@@ -615,7 +615,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ~/.cache/cityscroll-pins/v1
-          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json') }}
+          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json', 'ops/application-runtime-release-pin.json') }}
       - uses: ./.github/actions/ensure-contracts-awards-release
         if: matrix.family != 'contract'
       - uses: ./.github/actions/ensure-org-entity-geo-release
@@ -1126,7 +1126,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ~/.cache/cityscroll-pins/v1
-          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json') }}
+          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json', 'ops/application-runtime-release-pin.json') }}
       - name: Run the pinned real-data replay
         run: node tools/pinned_replay.mjs --receipt-out pinned-replay-receipt.json
       - name: Upload the replay receipt
@@ -1271,7 +1271,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ~/.cache/cityscroll-pins/v1
-          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json') }}
+          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json', 'ops/application-runtime-release-pin.json') }}
       - name: Restore and verify exact-input site artifact
         if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.perf == 'true' && needs.browser-pr-site.result == 'success'
         uses: ./.github/actions/use-site-artifact
@@ -1381,10 +1381,14 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ~/.cache/cityscroll-pins/v1
-          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json') }}
+          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json', 'ops/application-runtime-release-pin.json') }}
       - uses: ./.github/actions/ensure-contracts-awards-release
       - uses: ./.github/actions/ensure-org-entity-geo-release
       - uses: ./.github/actions/ensure-lookup-tail-release
+      - name: Overlay the pinned application runtime onto the source tree
+        uses: ./.github/actions/ensure-application-runtime-release
+        with:
+          overlay-site-dir: site
       - uses: ./.github/actions/ensure-procurement-read-model
       - uses: ./.github/actions/ensure-meetings-release
       - name: Derive Near You board activity with current land positions
@@ -1498,7 +1502,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ~/.cache/cityscroll-pins/v1
-          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json') }}
+          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json', 'ops/application-runtime-release-pin.json') }}
       - name: Build verified site artifact
         if: success() && needs.changes.outputs.unit_full == 'true' && (needs.changes.outputs.frontend == 'true' || needs.changes.outputs.perf == 'true') && steps.cached-site.outputs.ready != 'true'
         uses: ./.github/actions/build-site
@@ -1597,7 +1601,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ~/.cache/cityscroll-pins/v1
-          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json') }}
+          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json', 'ops/application-runtime-release-pin.json') }}
       - uses: ./.github/actions/ensure-meetings-release
         if: success() && steps.scope.outputs.run == 'true' && needs.browser-pr-site.result == 'success'
       - name: Restore and verify exact-input site artifact
@@ -1701,7 +1705,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ~/.cache/cityscroll-pins/v1
-          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json') }}
+          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json', 'ops/application-runtime-release-pin.json') }}
       - name: Restore and verify exact-input site artifact
         if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
         uses: ./.github/actions/use-site-artifact
@@ -1780,7 +1784,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ~/.cache/cityscroll-pins/v1
-          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json') }}
+          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json', 'ops/application-runtime-release-pin.json') }}
       - name: Restore and verify exact-input site artifact
         if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
         uses: ./.github/actions/use-site-artifact
@@ -1860,7 +1864,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ~/.cache/cityscroll-pins/v1
-          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json') }}
+          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json', 'ops/application-runtime-release-pin.json') }}
       - name: Restore and verify exact-input site artifact
         uses: ./.github/actions/use-site-artifact
         with:
@@ -1922,7 +1926,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ~/.cache/cityscroll-pins/v1
-          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json') }}
+          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json', 'ops/application-runtime-release-pin.json') }}
       - name: Restore and verify exact-input site artifact
         if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
         uses: ./.github/actions/use-site-artifact
@@ -1985,7 +1989,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ~/.cache/cityscroll-pins/v1
-          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json') }}
+          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json', 'ops/application-runtime-release-pin.json') }}
       - name: Restore and verify exact-input site artifact
         uses: ./.github/actions/use-site-artifact
         with:
@@ -2139,6 +2143,6 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ~/.cache/cityscroll-pins/v1
-          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json') }}
+          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json', 'ops/application-runtime-release-pin.json') }}
       - name: Run functional suite
         run: bash test/functional/run.sh
