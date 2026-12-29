@@ -95,10 +95,6 @@ contracts. Do not turn it into a delivery log, roadmap, module inventory, or car
   canary) must be excluded from the `test/*.test.mjs` sweep and run from its own deploy workflow step
   instead — see [`test/live_mcp_canary.test.mjs`](test/live_mcp_canary.test.mjs)'s exclusion in
   `ci.yml`, `preflight-required-checks.sh`, and `measure_card_profile_routing_evidence.sh`.
-- Try the tool endpoint by hand on `node tools/serve_local_mcp.mjs`: it runs the real handler over this
-  checkout with no daily limit and no network. Call the deployed endpoint only for a question about the
-  deployed system, and then with `node tools/mcp_developer_call.mjs`, never as an anonymous caller. See
-  [internal testing](docs/machine-client-profiles.md#internal-testing).
 - Run focused tests first. Before opening or handing off a pull request, run `make prepush` (the
   equivalent entry point is `./tools/preflight-required-checks.sh`). Use `make a11y` after
   `make setup-a11y` when the change requires the full browser/accessibility gate.
