@@ -3100,7 +3100,7 @@
       },
       "evidence_digest": "f248dd2af3f8a7581b4daae43688a231173bdfc52e0e50cefefecdaf8d405661",
       "expires_at": "2027-12-31",
-      "code_digest": "6439bc4e7b5abab0377730c2559c52064fc7b9138f982dac06135c18b164a6c7"
+      "code_digest": "d1487d38a425cd40543e9d012512fbeb597ec40f1bd2b92710aa0459d5fbd8df"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -11861,7 +11861,7 @@
         }
       },
       "expires_at": "2027-12-31",
-      "code_digest": "63ad45007aef1bfafd90ebb467ab65bd0ba804839461c3859fcdbdcf1452ae9c",
+      "code_digest": "3a8f13b86e3c8797575f1f720880eef5908511b476874be91fb1497b57d58da6",
       "evidence_digest": "c64d40e83140f766032435fc855e8b6064b81b925984d3f1fc7e2d5c1529ad79"
     },
     {
@@ -12002,8 +12002,149 @@
         }
       },
       "expires_at": "2027-12-31",
-      "code_digest": "6de0dd1d1afae26d06f0e205a2e3f9b0bffba16a850ea294d6620635d6b10640",
+      "code_digest": "cfd739081928f14063eaf515d571042f2f724322cfaaa7e9688aa7339a5b1423",
       "evidence_digest": "2aa9985bdbe3e9acafcb30a8a7a6e4957d7858f64bd803c26a58a8c54b532230"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "procurement-records",
+      "path": "site/vendor_document.mjs",
+      "symbol": "buildVendorDocumentView",
+      "input_scale": {
+        "max_rows": 500,
+        "unit": "contract rows one vendor page reads"
+      },
+      "budget": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "rationale": "Keeps, groups and orders at most the 500 contract rows one vendor page reads.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "one published contract record repeated under 500 ids",
+        "sampling": "One warm-up pass, then five timed passes with performance.now().",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "287ee425cb67cedd8563edc767d07fbea5b18ca51c4e7cbd582aefd885c8ca4a",
+          "revisions": {
+            "candidate": "vendor-page-payments"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 258,
+            "unit": "MiB process rss"
+          },
+          "samples": [
+            4.0916670000000295,
+            3.1214160000000106,
+            3.246541000000036,
+            2.6267500000000155,
+            2.5685829999999896
+          ],
+          "median": 3.1214160000000106
+        }
+      },
+      "expires_at": "2027-12-31",
+      "code_digest": "1a7ba804ae3952191e3c5bbbb986b5f6c423071bf7cc84e82ba19b61d96843b2",
+      "evidence_digest": "058f10644c7d0fceb1efdc658bb39d58cf182adbc26769b4983c68fef860b952"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "procurement-records",
+      "path": "site/pages_edge.mjs",
+      "symbol": "isMeetingDocumentHtml",
+      "input_scale": {
+        "max_rows": 500,
+        "unit": "contract rows one vendor page reads"
+      },
+      "budget": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "rationale": "The function tests one string. The check reaches it through the module's import of buildVendorDocumentView, whose measured work this is.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "one published contract record repeated under 500 ids",
+        "sampling": "One warm-up pass, then five timed passes with performance.now().",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "287ee425cb67cedd8563edc767d07fbea5b18ca51c4e7cbd582aefd885c8ca4a",
+          "revisions": {
+            "candidate": "vendor-page-payments"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 258,
+            "unit": "MiB process rss"
+          },
+          "samples": [
+            4.0916670000000295,
+            3.1214160000000106,
+            3.246541000000036,
+            2.6267500000000155,
+            2.5685829999999896
+          ],
+          "median": 3.1214160000000106
+        }
+      },
+      "expires_at": "2027-12-31",
+      "code_digest": "75ae1cd73c3fbd41f22a83c5d915a1a0f0e39d1d19a80985a4e9c1023a1eabe4",
+      "evidence_digest": "058f10644c7d0fceb1efdc658bb39d58cf182adbc26769b4983c68fef860b952"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "procurement-records",
+      "path": "worker/src/contracts.mjs",
+      "symbol": "workerContractsBrowse",
+      "input_scale": {
+        "max_rows": 60000,
+        "unit": "published contract index entries"
+      },
+      "budget": {
+        "value": 1000,
+        "unit": "ms"
+      },
+      "rationale": "Filters the published contract index once per call and returns at most 100 rows; the registered population is sorted for paging as before.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "19027 published index entries held in memory, filtered to one vendor",
+        "sampling": "One warm-up pass, then five timed passes with performance.now().",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "689216ca28eb6d9a20e17d440485539ecebbb1d7573fc264c72238dc209e83d7",
+          "revisions": {
+            "candidate": "vendor-page-payments"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 258,
+            "unit": "MiB process rss"
+          },
+          "samples": [
+            26.674207999999965,
+            23.475791999999956,
+            24.001207999999906,
+            22.60408300000006,
+            21.81666699999994
+          ],
+          "median": 23.475791999999956
+        }
+      },
+      "expires_at": "2027-12-31",
+      "code_digest": "6e2c76032bded8d4d86e666edaf150eccf50d9c2f2dd18d75a33b3c2f7ae1376",
+      "evidence_digest": "edb7c244409febd78ad25e5ce8d42e5d269ee4ab5fb6e2778a162b45f1f937cc"
     }
   ]
 }
