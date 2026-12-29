@@ -4,8 +4,13 @@
 // GET /staffing-exams and people/guide digest replay read that key; missing,
 // empty, unparseable, or failed KV uses the committed JSON so Staffing never
 // goes blank. Exam HTML under site/exams/** stays committed.
+//
+// The annual schedule table can trail DCAS's current open-competitive schedule
+// by months, so a filing window DCAS has amended is taken from the committed
+// current schedule unless the annual snapshot is the newer of the two.
 
 import staffingExamsFloor from "../../../site/data/staffing_exams.json" with { type: "json" };
+import currentExamSchedule from "../../../site/data/exam_sources/dcas_open_competitive.json" with { type: "json" };
 import { listAggregateBelongsToExamCycle } from "../../../site/exam_process_spine.mjs";
 import {
   buildListAggregateIndex,
@@ -45,6 +50,10 @@ const PII_FIELD = /first_name|last_name|middle_name|ssn|address|phone|email|list
 
 export function committedStaffingExamsFloor() {
   return staffingExamsFloor;
+}
+
+export function committedCurrentExamSchedule() {
+  return currentExamSchedule;
 }
 
 function isoDate(value) {
@@ -125,8 +134,44 @@ export function parseStaffingExamsRecord(raw) {
   return parsed;
 }
 
-export async function loadStaffingExams(env) {
-  const floor = committedStaffingExamsFloor();
+/**
+ * Set each exam on DCAS's current schedule to the window and status stated
+ * there. Skipped when the record already holds a newer check of that schedule,
+ * or a newer annual snapshot. Returns the record itself when nothing differs.
+ */
+export function applyCurrentExamSchedule(record, schedule = committedCurrentExamSchedule()) {
+  const checkedOn = isoDate(schedule?.source?.verified_at);
+  if (!checkedOn || !Array.isArray(record?.exams)) return record;
+  const recordCheckedOn = isoDate(
+    record.sources?.find((source) => source?.id === schedule.source.id)?.verified_at,
+  );
+  if (recordCheckedOn && recordCheckedOn > checkedOn) return record;
+  const annualAsOf = isoDate(record.annual_schedule_current_as_of);
+  if (annualAsOf && annualAsOf > checkedOn) return record;
+
+  const rows = new Map((schedule.records || []).map((row) => [examNumber(row?.exam_number), row]));
+  let changed = false;
+  const exams = record.exams.map((exam) => {
+    const row = rows.get(examNumber(exam?.exam_number));
+    if (!row) return exam;
+    // A canceled or postponed row prints prose in place of its dates. The dates
+    // already published stand, so readers still see when the exam was to be held.
+    const current = {
+      application_start: isoDate(row.application_start) || exam.application_start || null,
+      application_end: isoDate(row.application_end) || exam.application_end || null,
+      schedule_status: scheduleStatus(row),
+    };
+    if (Object.entries(current).every(([field, value]) => exam[field] === value)) return exam;
+    changed = true;
+    return { ...exam, ...current };
+  });
+  return changed ? { ...record, exams } : record;
+}
+
+export async function loadStaffingExams(env, {
+  currentSchedule = committedCurrentExamSchedule(),
+} = {}) {
+  const floor = applyCurrentExamSchedule(committedStaffingExamsFloor(), currentSchedule);
   const kv = env?.ALERT_STATE;
   if (!kv || typeof kv.get !== "function") {
     return { source: "committed_floor", record: floor };
@@ -135,7 +180,8 @@ export async function loadStaffingExams(env) {
     const parsed = parseStaffingExamsRecord(
       await readKvValue(kv, STAFFING_EXAMS_KV_KEY),
     );
-    if (parsed) return { source: "kv", record: parsed };
+    // A record stored by an earlier release can hold a window DCAS has since amended.
+    if (parsed) return { source: "kv", record: applyCurrentExamSchedule(parsed, currentSchedule) };
   } catch {
     // Failed KV reads must not blank Staffing / exam digests.
   }
@@ -360,6 +406,7 @@ export async function refreshStaffingExams(env, {
   fetchImpl = fetch,
   now = new Date(),
   floor = committedStaffingExamsFloor(),
+  currentSchedule = committedCurrentExamSchedule(),
 } = {}) {
   if (!env?.ALERT_STATE || typeof env.ALERT_STATE.put !== "function") {
     return { status: "skipped", reason: "no-kv" };
@@ -369,12 +416,12 @@ export async function refreshStaffingExams(env, {
     fetchCivilServiceListAggregateRecords(fetchImpl),
     fetchOasysActiveExams(fetchImpl).catch(() => null),
   ]);
-  const doc = overlayStaffingExams(floor, {
+  const doc = applyCurrentExamSchedule(overlayStaffingExams(floor, {
     annualRows,
     listRecords,
     oasysPayload,
     now,
-  });
+  }), currentSchedule);
   if (!staffingExamsKvAcceptable(doc)) {
     return {
       status: "skipped",

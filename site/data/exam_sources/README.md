@@ -59,6 +59,8 @@ Sources and refresh rules:
   Notices of Examination (NOEs). Check daily while applications are open because
   an amended NOE can extend or cancel a window before the structured dataset
   catches up.
+  For exams listed here, the Worker serves this window over the annual schedule's
+  unless the annual snapshot is newer than this file's `verified_at`.
 - `noe_fee_salary_densify.json` — body-parsed APPLICATION FEE / minimum salary from
   public NOE PDFs for exams the open-competitive snapshot does not yet cover
   (including multi-exam NOEs such as Police Officer 7311–7322). Never invents
