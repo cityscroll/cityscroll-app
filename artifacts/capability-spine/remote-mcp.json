@@ -1,645 +1,645 @@
 {
+  "schema": "cityscroll.remote_mcp_public_adapter_receipt.v1",
   "card": "remote-mcp-public-adapter",
+  "evidence_class": "local_protocol_interop",
+  "execution_environment": "node-intercepted-transport-fixture",
+  "evidence_notes": "Exercises the current MCP SDK client against handleMcp() with the client transport's fetch overridden to dispatch in-process. It proves protocol and semantic parity, not that a deployed https://api.cityscroll.org/mcp endpoint is reachable.",
+  "observed_at": "2026-08-19T00:00:00.000Z",
+  "fixture_sha256": "9265c20dd6f84fa38ddea0463872af6fd16d9098109dfe783b31a3867b638648",
+  "protocol": {
+    "transport": "Streamable HTTP",
+    "negotiated_version": "2025-06-18",
+    "endpoint": "POST /mcp",
+    "stateless": true,
+    "authentication": "optional bearer; public-read proof uses none"
+  },
   "client": {
     "package": "@modelcontextprotocol/sdk",
-    "transport": "StreamableHTTPClientTransport",
-    "version": "1.30.0"
-  },
-  "evidence_class": "local_protocol_interop",
-  "evidence_notes": "Exercises the current MCP SDK client against handleMcp() with the client transport's fetch overridden to dispatch in-process. It proves protocol and semantic parity, not that a deployed https://api.cityscroll.org/mcp endpoint is reachable.",
-  "execution_environment": "node-intercepted-transport-fixture",
-  "fixture_sha256": "9265c20dd6f84fa38ddea0463872af6fd16d9098109dfe783b31a3867b638648",
-  "layers": {
-    "adapter_policy": "worker/src/mcp.mjs plus capabilities/mcp_tool_declarations.mjs",
-    "cloudflare_os_runtime": "downstream and not built by cs-06",
-    "semantic_core": "capabilities/*.mjs plus explicit providers; transport-neutral"
-  },
-  "observed_at": "2026-08-19T00:00:00.000Z",
-  "policy_boundary": {
-    "mutation_capabilities": 0,
-    "raw_store_bindings_exposed": 0,
-    "registered_public_tools": 22,
-    "unregistered_public_tools": 0
-  },
-  "protocol": {
-    "authentication": "optional bearer; public-read proof uses none",
-    "endpoint": "POST /mcp",
-    "negotiated_version": "2025-06-18",
-    "stateless": true,
-    "transport": "Streamable HTTP"
+    "version": "1.30.0",
+    "transport": "StreamableHTTPClientTransport"
   },
   "public_tool_inventory": [
     {
-      "adapter_id": "mcp.search_federated@1",
-      "adapter_semantic_sha256": "a334f6fc44f19125335fb1ad944f4db09aedebec972b18c7bb25ee606a898adc",
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true
-      },
-      "authority_class": "public_read",
-      "bounds": {
-        "defaultResults": 40,
-        "maximumCards": 8,
-        "maximumResults": 100,
-        "queryMaximumLength": 240
-      },
-      "calls": 1,
-      "capability_reference": "search.federated@1",
-      "direct_semantic_sha256": "a334f6fc44f19125335fb1ad944f4db09aedebec972b18c7bb25ee606a898adc",
       "name": "search_federated",
-      "operation_class": "read",
-      "parity": "pass",
+      "capability_reference": "search.federated@1",
+      "adapter_id": "mcp.search_federated@1",
       "provider_id": "worker-federated-search",
-      "store_access": "provider-only",
-      "store_read_operations": 0,
-      "store_rows_read": 0
-    },
-    {
-      "adapter_id": "mcp.search_notices@1",
-      "adapter_semantic_sha256": "12b26d9f64f34fb3aae1185a1a7adc2ea9e3a633f42d9799a9280ce6bd83fb9a",
+      "authority_class": "public_read",
+      "operation_class": "read",
       "annotations": {
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true
+        "openWorldHint": false
       },
-      "authority_class": "public_read",
       "bounds": {
-        "maximum": 100,
-        "minimum": 1
+        "queryMaximumLength": 240,
+        "defaultResults": 40,
+        "maximumResults": 100,
+        "maximumCards": 8
       },
+      "store_access": "provider-only",
       "calls": 1,
-      "capability_reference": "notice.search@1",
-      "direct_semantic_sha256": "12b26d9f64f34fb3aae1185a1a7adc2ea9e3a633f42d9799a9280ce6bd83fb9a",
+      "store_read_operations": 0,
+      "store_rows_read": 0,
+      "direct_semantic_sha256": "a334f6fc44f19125335fb1ad944f4db09aedebec972b18c7bb25ee606a898adc",
+      "adapter_semantic_sha256": "a334f6fc44f19125335fb1ad944f4db09aedebec972b18c7bb25ee606a898adc",
+      "parity": "pass"
+    },
+    {
       "name": "search_notices",
-      "operation_class": "read",
-      "parity": "pass",
+      "capability_reference": "notice.search@1",
+      "adapter_id": "mcp.search_notices@1",
       "provider_id": "worker-d1.notice-search",
-      "store_access": "provider-only",
-      "store_read_operations": 3,
-      "store_rows_read": 5
-    },
-    {
-      "adapter_id": "mcp.get_notice@1",
-      "adapter_semantic_sha256": "1ca1de17a7701ae0ea448a21f1c569cbc6ef02ed81d57f8164dff2aff1976b84",
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true
-      },
       "authority_class": "public_read",
-      "bounds": {
-        "maximum": 1,
-        "requestIdMaximumLength": 80
-      },
-      "calls": 1,
-      "capability_reference": "notice.get@1",
-      "direct_semantic_sha256": "1ca1de17a7701ae0ea448a21f1c569cbc6ef02ed81d57f8164dff2aff1976b84",
-      "name": "get_notice",
       "operation_class": "read",
-      "parity": "pass",
-      "provider_id": "worker-notices.notice-get",
-      "store_access": "provider-only",
-      "store_read_operations": 2,
-      "store_rows_read": 2
-    },
-    {
-      "adapter_id": "mcp.get_entity_dossier@1",
-      "adapter_semantic_sha256": "1a3c257fdf4e19dbdebf044ff6316146c9fa8f8e4ea519158e73642bfa1f0f82",
       "annotations": {
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true
+        "openWorldHint": false
       },
-      "authority_class": "public_read",
       "bounds": {
-        "entityIdMaximumLength": 300,
-        "recordLimit": 250
-      },
-      "calls": 1,
-      "capability_reference": "entity.dossier.get@1",
-      "direct_semantic_sha256": "1a3c257fdf4e19dbdebf044ff6316146c9fa8f8e4ea519158e73642bfa1f0f82",
-      "name": "get_entity_dossier",
-      "operation_class": "read",
-      "parity": "pass",
-      "provider_id": "worker-d1.entity-dossier",
-      "store_access": "provider-only",
-      "store_read_operations": 1,
-      "store_rows_read": 2
-    },
-    {
-      "adapter_id": "mcp.get_entity_relationships@1",
-      "adapter_semantic_sha256": "9e7afdde1e9eb0da3ac87cb39c4bb80b6d9ee0932c5c37284a171b9617966bb4",
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true
-      },
-      "authority_class": "public_read",
-      "bounds": {
-        "defaultDepth": 2,
-        "defaultFanOut": 12,
-        "entityIdMaximumLength": 300,
-        "maximumDepth": 2,
-        "maximumFanOut": 25,
-        "recordLimit": 250
-      },
-      "calls": 1,
-      "capability_reference": "entity.relationships.get@1",
-      "direct_semantic_sha256": "9e7afdde1e9eb0da3ac87cb39c4bb80b6d9ee0932c5c37284a171b9617966bb4",
-      "name": "get_entity_relationships",
-      "operation_class": "read",
-      "parity": "pass",
-      "provider_id": "worker-d1.entity-relationships",
-      "store_access": "provider-only",
-      "store_read_operations": 1,
-      "store_rows_read": 3
-    },
-    {
-      "adapter_id": "mcp.get_contract@1",
-      "adapter_semantic_sha256": "36865786036adedc76c21ff4785f281617feba157d95a73c443ac92d2b41400e",
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true
-      },
-      "authority_class": "public_read",
-      "bounds": {
-        "maximum": 1,
-        "procurementIdMaximumLength": 320
-      },
-      "calls": 1,
-      "capability_reference": "contract.get@1",
-      "direct_semantic_sha256": "36865786036adedc76c21ff4785f281617feba157d95a73c443ac92d2b41400e",
-      "name": "get_contract",
-      "operation_class": "read",
-      "parity": "pass",
-      "provider_id": "worker-static.procurement-contract.get",
-      "store_access": "provider-only",
-      "store_read_operations": 0,
-      "store_rows_read": 0
-    },
-    {
-      "adapter_id": "mcp.browse_contracts@1",
-      "adapter_semantic_sha256": "0fa1655b4676d0132079f82049789fcb3e54f7766eac50790286c2ae897b63c0",
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true
-      },
-      "authority_class": "public_read",
-      "bounds": {
-        "cursorMaximumLength": 320,
-        "default": 25,
-        "filterMaximumLength": 240,
-        "maximum": 100,
-        "minimum": 1
-      },
-      "calls": 1,
-      "capability_reference": "contracts.browse@1",
-      "direct_semantic_sha256": "0fa1655b4676d0132079f82049789fcb3e54f7766eac50790286c2ae897b63c0",
-      "name": "browse_contracts",
-      "operation_class": "read",
-      "parity": "pass",
-      "provider_id": "worker-static.procurement-contracts.browse",
-      "store_access": "provider-only",
-      "store_read_operations": 0,
-      "store_rows_read": 0
-    },
-    {
-      "adapter_id": "mcp.browse_bid_openings@1",
-      "adapter_semantic_sha256": "c8bf5bdb06349093f22911a14b0e69da8bb75268529cfbc91b5b921846efd0a9",
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true
-      },
-      "authority_class": "public_read",
-      "bounds": {
-        "companyRecords": 5,
-        "cursorMaximumLength": 512,
-        "default": 10,
-        "filterMaximumLength": 240,
-        "maximum": 10,
         "minimum": 1,
+        "maximum": 100
+      },
+      "store_access": "provider-only",
+      "calls": 1,
+      "store_read_operations": 3,
+      "store_rows_read": 5,
+      "direct_semantic_sha256": "12b26d9f64f34fb3aae1185a1a7adc2ea9e3a633f42d9799a9280ce6bd83fb9a",
+      "adapter_semantic_sha256": "12b26d9f64f34fb3aae1185a1a7adc2ea9e3a633f42d9799a9280ce6bd83fb9a",
+      "parity": "pass"
+    },
+    {
+      "name": "get_notice",
+      "capability_reference": "notice.get@1",
+      "adapter_id": "mcp.get_notice@1",
+      "provider_id": "worker-notices.notice-get",
+      "authority_class": "public_read",
+      "operation_class": "read",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "bounds": {
+        "requestIdMaximumLength": 80,
+        "maximum": 1
+      },
+      "store_access": "provider-only",
+      "calls": 1,
+      "store_read_operations": 2,
+      "store_rows_read": 2,
+      "direct_semantic_sha256": "1ca1de17a7701ae0ea448a21f1c569cbc6ef02ed81d57f8164dff2aff1976b84",
+      "adapter_semantic_sha256": "1ca1de17a7701ae0ea448a21f1c569cbc6ef02ed81d57f8164dff2aff1976b84",
+      "parity": "pass"
+    },
+    {
+      "name": "get_entity_dossier",
+      "capability_reference": "entity.dossier.get@1",
+      "adapter_id": "mcp.get_entity_dossier@1",
+      "provider_id": "worker-d1.entity-dossier",
+      "authority_class": "public_read",
+      "operation_class": "read",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "bounds": {
+        "entityIdMaximumLength": 300,
+        "recordLimit": 250
+      },
+      "store_access": "provider-only",
+      "calls": 1,
+      "store_read_operations": 1,
+      "store_rows_read": 2,
+      "direct_semantic_sha256": "1a3c257fdf4e19dbdebf044ff6316146c9fa8f8e4ea519158e73642bfa1f0f82",
+      "adapter_semantic_sha256": "1a3c257fdf4e19dbdebf044ff6316146c9fa8f8e4ea519158e73642bfa1f0f82",
+      "parity": "pass"
+    },
+    {
+      "name": "get_entity_relationships",
+      "capability_reference": "entity.relationships.get@1",
+      "adapter_id": "mcp.get_entity_relationships@1",
+      "provider_id": "worker-d1.entity-relationships",
+      "authority_class": "public_read",
+      "operation_class": "read",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "bounds": {
+        "entityIdMaximumLength": 300,
+        "recordLimit": 250,
+        "defaultDepth": 2,
+        "maximumDepth": 2,
+        "defaultFanOut": 12,
+        "maximumFanOut": 25
+      },
+      "store_access": "provider-only",
+      "calls": 1,
+      "store_read_operations": 1,
+      "store_rows_read": 3,
+      "direct_semantic_sha256": "9e7afdde1e9eb0da3ac87cb39c4bb80b6d9ee0932c5c37284a171b9617966bb4",
+      "adapter_semantic_sha256": "9e7afdde1e9eb0da3ac87cb39c4bb80b6d9ee0932c5c37284a171b9617966bb4",
+      "parity": "pass"
+    },
+    {
+      "name": "get_contract",
+      "capability_reference": "contract.get@1",
+      "adapter_id": "mcp.get_contract@1",
+      "provider_id": "worker-static.procurement-contract.get",
+      "authority_class": "public_read",
+      "operation_class": "read",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "bounds": {
+        "procurementIdMaximumLength": 320,
+        "maximum": 1
+      },
+      "store_access": "provider-only",
+      "calls": 1,
+      "store_read_operations": 0,
+      "store_rows_read": 0,
+      "direct_semantic_sha256": "36865786036adedc76c21ff4785f281617feba157d95a73c443ac92d2b41400e",
+      "adapter_semantic_sha256": "36865786036adedc76c21ff4785f281617feba157d95a73c443ac92d2b41400e",
+      "parity": "pass"
+    },
+    {
+      "name": "browse_contracts",
+      "capability_reference": "contracts.browse@1",
+      "adapter_id": "mcp.browse_contracts@1",
+      "provider_id": "worker-static.procurement-contracts.browse",
+      "authority_class": "public_read",
+      "operation_class": "read",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "bounds": {
+        "filterMaximumLength": 240,
+        "cursorMaximumLength": 320,
+        "minimum": 1,
+        "maximum": 100,
+        "default": 25
+      },
+      "store_access": "provider-only",
+      "calls": 1,
+      "store_read_operations": 0,
+      "store_rows_read": 0,
+      "direct_semantic_sha256": "0fa1655b4676d0132079f82049789fcb3e54f7766eac50790286c2ae897b63c0",
+      "adapter_semantic_sha256": "0fa1655b4676d0132079f82049789fcb3e54f7766eac50790286c2ae897b63c0",
+      "parity": "pass"
+    },
+    {
+      "name": "browse_bid_openings",
+      "capability_reference": "bid_openings.browse@1",
+      "adapter_id": "mcp.browse_bid_openings@1",
+      "provider_id": "worker-r2.bid-ledger.browse",
+      "authority_class": "public_read",
+      "operation_class": "read",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "bounds": {
+        "filterMaximumLength": 240,
+        "cursorMaximumLength": 512,
+        "minimum": 1,
+        "maximum": 10,
+        "default": 10,
+        "companyRecords": 5,
         "rivalsPerCompany": 10
       },
-      "calls": 1,
-      "capability_reference": "bid_openings.browse@1",
-      "direct_semantic_sha256": "c8bf5bdb06349093f22911a14b0e69da8bb75268529cfbc91b5b921846efd0a9",
-      "name": "browse_bid_openings",
-      "operation_class": "read",
-      "parity": "pass",
-      "provider_id": "worker-r2.bid-ledger.browse",
       "store_access": "provider-only",
+      "calls": 1,
       "store_read_operations": 0,
-      "store_rows_read": 0
+      "store_rows_read": 0,
+      "direct_semantic_sha256": "c8bf5bdb06349093f22911a14b0e69da8bb75268529cfbc91b5b921846efd0a9",
+      "adapter_semantic_sha256": "c8bf5bdb06349093f22911a14b0e69da8bb75268529cfbc91b5b921846efd0a9",
+      "parity": "pass"
     },
     {
+      "name": "analyze_contracts",
+      "capability_reference": "contracts.analysis@1",
       "adapter_id": "mcp.analyze_contracts@1",
-      "adapter_semantic_sha256": "3f05f3a68469ec1678935924d9b6f950d549d23ed1f8d789d54cb381caace10e",
+      "provider_id": "worker-static.procurement-contracts.analysis",
+      "authority_class": "public_read",
+      "operation_class": "read",
       "annotations": {
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true
+        "openWorldHint": false
       },
-      "authority_class": "public_read",
       "bounds": {
+        "filterMaximumLength": 240,
+        "minimumGroups": 1,
+        "maximumGroups": 100,
         "defaultGroups": 10,
         "defaultSample": 10,
-        "filterMaximumLength": 240,
-        "maximumGroups": 100,
-        "maximumResponseBytes": 57344,
         "maximumSample": 50,
-        "minimumGroups": 1
+        "maximumResponseBytes": 57344
       },
-      "calls": 1,
-      "capability_reference": "contracts.analysis@1",
-      "direct_semantic_sha256": "3f05f3a68469ec1678935924d9b6f950d549d23ed1f8d789d54cb381caace10e",
-      "name": "analyze_contracts",
-      "operation_class": "read",
-      "parity": "pass",
-      "provider_id": "worker-static.procurement-contracts.analysis",
       "store_access": "provider-only",
+      "calls": 1,
       "store_read_operations": 0,
-      "store_rows_read": 0
+      "store_rows_read": 0,
+      "direct_semantic_sha256": "3f05f3a68469ec1678935924d9b6f950d549d23ed1f8d789d54cb381caace10e",
+      "adapter_semantic_sha256": "3f05f3a68469ec1678935924d9b6f950d549d23ed1f8d789d54cb381caace10e",
+      "parity": "pass"
     },
     {
+      "name": "get_vendor_payments",
+      "capability_reference": "vendor.payments.get@1",
       "adapter_id": "mcp.get_vendor_payments@1",
-      "adapter_semantic_sha256": "127286509dd949334725a71a3b83f893e1665ecb51a0f84133ff9474d241f5dd",
+      "provider_id": "worker-r2.vendor-payments.get",
+      "authority_class": "public_read",
+      "operation_class": "read",
       "annotations": {
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true
+        "openWorldHint": false
       },
-      "authority_class": "public_read",
       "bounds": {
         "companyMaximumLength": 240,
         "maximumAgenciesPerYear": 25,
-        "maximumMatches": 10,
+        "maximumYears": 12,
         "maximumRelatedPayees": 12,
-        "maximumResponseBytes": 57344,
-        "maximumYears": 12
+        "maximumMatches": 10,
+        "maximumResponseBytes": 57344
       },
+      "store_access": "provider-only",
       "calls": 1,
-      "capability_reference": "vendor.payments.get@1",
+      "store_read_operations": 0,
+      "store_rows_read": 0,
       "direct_semantic_sha256": "127286509dd949334725a71a3b83f893e1665ecb51a0f84133ff9474d241f5dd",
-      "name": "get_vendor_payments",
-      "operation_class": "read",
-      "parity": "pass",
-      "provider_id": "worker-r2.vendor-payments.get",
-      "store_access": "provider-only",
-      "store_read_operations": 0,
-      "store_rows_read": 0
+      "adapter_semantic_sha256": "127286509dd949334725a71a3b83f893e1665ecb51a0f84133ff9474d241f5dd",
+      "parity": "pass"
     },
     {
-      "adapter_id": "mcp.get_capital_project@1",
-      "adapter_semantic_sha256": "385bb374c1ef5465d4e280359c715ac68881388743db406e90d6bbc9ba607e4f",
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true
-      },
-      "authority_class": "public_read",
-      "bounds": {
-        "maximumMatches": 8,
-        "maximumOtherBudgets": 10,
-        "maximumResponseBytes": 57344,
-        "maximumWorks": 10,
-        "projectMaximumLength": 200
-      },
-      "calls": 1,
-      "capability_reference": "capital.projects.get@1",
-      "direct_semantic_sha256": "385bb374c1ef5465d4e280359c715ac68881388743db406e90d6bbc9ba607e4f",
-      "name": "get_capital_project",
-      "operation_class": "read",
-      "parity": "pass",
-      "provider_id": "worker-r2.capital-projects.get",
-      "store_access": "provider-only",
-      "store_read_operations": 0,
-      "store_rows_read": 0
-    },
-    {
+      "name": "get_mta_contracts",
+      "capability_reference": "mta.contracts.get@1",
       "adapter_id": "mcp.get_mta_contracts@1",
-      "adapter_semantic_sha256": "04020451f5a24d067f79f8aa8b89ddd857f49dd34348ab42e345124975355589",
+      "provider_id": "worker-r2.mta-contracts.get",
+      "authority_class": "public_read",
+      "operation_class": "read",
       "annotations": {
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true
+        "openWorldHint": false
       },
-      "authority_class": "public_read",
       "bounds": {
+        "textMaximumLength": 200,
         "maximumCompanies": 5,
+        "maximumResults": 10,
         "maximumLines": 40,
         "maximumLinked": 10,
-        "maximumResponseBytes": 57344,
-        "maximumResults": 10,
-        "textMaximumLength": 200
+        "maximumResponseBytes": 57344
       },
-      "calls": 1,
-      "capability_reference": "mta.contracts.get@1",
-      "direct_semantic_sha256": "04020451f5a24d067f79f8aa8b89ddd857f49dd34348ab42e345124975355589",
-      "name": "get_mta_contracts",
-      "operation_class": "read",
-      "parity": "pass",
-      "provider_id": "worker-r2.mta-contracts.get",
       "store_access": "provider-only",
+      "calls": 1,
       "store_read_operations": 0,
-      "store_rows_read": 0
+      "store_rows_read": 0,
+      "direct_semantic_sha256": "04020451f5a24d067f79f8aa8b89ddd857f49dd34348ab42e345124975355589",
+      "adapter_semantic_sha256": "04020451f5a24d067f79f8aa8b89ddd857f49dd34348ab42e345124975355589",
+      "parity": "pass"
     },
     {
-      "adapter_id": "mcp.get_procurement_oversight@1",
-      "adapter_semantic_sha256": "b73d8cb0d4791ff88a6388ab8b5712afc1776ca7a67a42725a927b34f967bbd7",
+      "name": "get_capital_project",
+      "capability_reference": "capital.projects.get@1",
+      "adapter_id": "mcp.get_capital_project@1",
+      "provider_id": "worker-r2.capital-projects.get",
+      "authority_class": "public_read",
+      "operation_class": "read",
       "annotations": {
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true
+        "openWorldHint": false
       },
+      "bounds": {
+        "projectMaximumLength": 200,
+        "maximumMatches": 8,
+        "maximumWorks": 10,
+        "maximumOtherBudgets": 10,
+        "maximumResponseBytes": 57344
+      },
+      "store_access": "provider-only",
+      "calls": 1,
+      "store_read_operations": 0,
+      "store_rows_read": 0,
+      "direct_semantic_sha256": "385bb374c1ef5465d4e280359c715ac68881388743db406e90d6bbc9ba607e4f",
+      "adapter_semantic_sha256": "385bb374c1ef5465d4e280359c715ac68881388743db406e90d6bbc9ba607e4f",
+      "parity": "pass"
+    },
+    {
+      "name": "get_procurement_oversight",
+      "capability_reference": "procurement.oversight.get@1",
+      "adapter_id": "mcp.get_procurement_oversight@1",
+      "provider_id": "worker-static.procurement-oversight.get",
       "authority_class": "public_read",
+      "operation_class": "read",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "bounds": {
         "indicatorMaximumLength": 64,
         "maximumIndicators": 12,
         "maximumOffset": 15,
         "maximumResponseBytes": 57344
       },
-      "calls": 1,
-      "capability_reference": "procurement.oversight.get@1",
-      "direct_semantic_sha256": "b73d8cb0d4791ff88a6388ab8b5712afc1776ca7a67a42725a927b34f967bbd7",
-      "name": "get_procurement_oversight",
-      "operation_class": "read",
-      "parity": "pass",
-      "provider_id": "worker-static.procurement-oversight.get",
       "store_access": "provider-only",
+      "calls": 1,
       "store_read_operations": 0,
-      "store_rows_read": 0
+      "store_rows_read": 0,
+      "direct_semantic_sha256": "b73d8cb0d4791ff88a6388ab8b5712afc1776ca7a67a42725a927b34f967bbd7",
+      "adapter_semantic_sha256": "b73d8cb0d4791ff88a6388ab8b5712afc1776ca7a67a42725a927b34f967bbd7",
+      "parity": "pass"
     },
     {
+      "name": "get_person_or_organization",
+      "capability_reference": "people.get@1",
       "adapter_id": "mcp.get_person_or_organization@1",
-      "adapter_semantic_sha256": "3cbc5795f41e65ed587b9a3c30461881df273545b6fee7d1ba489f80d14440a5",
+      "provider_id": "worker-static.people-organizations.get",
+      "authority_class": "public_read",
+      "operation_class": "read",
       "annotations": {
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true
+        "openWorldHint": false
       },
-      "authority_class": "public_read",
       "bounds": {
         "entityIdMaximumLength": 320,
         "maximum": 1
       },
+      "store_access": "provider-only",
       "calls": 1,
-      "capability_reference": "people.get@1",
+      "store_read_operations": 0,
+      "store_rows_read": 0,
       "direct_semantic_sha256": "3cbc5795f41e65ed587b9a3c30461881df273545b6fee7d1ba489f80d14440a5",
-      "name": "get_person_or_organization",
-      "operation_class": "read",
-      "parity": "pass",
-      "provider_id": "worker-static.people-organizations.get",
-      "store_access": "provider-only",
-      "store_read_operations": 0,
-      "store_rows_read": 0
+      "adapter_semantic_sha256": "3cbc5795f41e65ed587b9a3c30461881df273545b6fee7d1ba489f80d14440a5",
+      "parity": "pass"
     },
     {
-      "adapter_id": "mcp.browse_organizations@1",
-      "adapter_semantic_sha256": "3a9bdcd8a3384215bba878668c72c30436d59f8b895a8a5df446728d3c089db0",
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true
-      },
-      "authority_class": "public_read",
-      "bounds": {
-        "cursorMaximumLength": 320,
-        "default": 25,
-        "kindMaximumLength": 80,
-        "maximum": 100,
-        "minimum": 1,
-        "queryMaximumLength": 240
-      },
-      "calls": 1,
-      "capability_reference": "organizations.browse@1",
-      "direct_semantic_sha256": "3a9bdcd8a3384215bba878668c72c30436d59f8b895a8a5df446728d3c089db0",
       "name": "browse_organizations",
-      "operation_class": "read",
-      "parity": "pass",
+      "capability_reference": "organizations.browse@1",
+      "adapter_id": "mcp.browse_organizations@1",
       "provider_id": "worker-static.people-organizations.browse",
-      "store_access": "provider-only",
-      "store_read_operations": 0,
-      "store_rows_read": 0
-    },
-    {
-      "adapter_id": "mcp.get_meeting@1",
-      "adapter_semantic_sha256": "4ad3ea9e93c8749c3b9f4a9582d031b6bf9d9b74c5610fb8afc99c979fd8ae08",
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true
-      },
       "authority_class": "public_read",
-      "bounds": {
-        "maximum": 1,
-        "meetingIdMaximumLength": 320
-      },
-      "calls": 1,
-      "capability_reference": "meeting.get@1",
-      "direct_semantic_sha256": "4ad3ea9e93c8749c3b9f4a9582d031b6bf9d9b74c5610fb8afc99c979fd8ae08",
-      "name": "get_meeting",
       "operation_class": "read",
-      "parity": "pass",
-      "provider_id": "worker-static.shared-meeting.get",
-      "store_access": "provider-only",
-      "store_read_operations": 0,
-      "store_rows_read": 0
-    },
-    {
-      "adapter_id": "mcp.browse_meetings@1",
-      "adapter_semantic_sha256": "a9aef746e31257ca855bf589f27de3d6e6592402705872c59c4630c0a473de30",
       "annotations": {
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true
+        "openWorldHint": false
       },
-      "authority_class": "public_read",
       "bounds": {
-        "cursorMaximumLength": 512,
-        "default": 25,
-        "filterMaximumLength": 240,
-        "maximum": 100,
-        "minimum": 1
-      },
-      "calls": 1,
-      "capability_reference": "meetings.browse@1",
-      "direct_semantic_sha256": "a9aef746e31257ca855bf589f27de3d6e6592402705872c59c4630c0a473de30",
-      "name": "browse_meetings",
-      "operation_class": "read",
-      "parity": "pass",
-      "provider_id": "worker-static.shared-meetings.browse",
-      "store_access": "provider-only",
-      "store_read_operations": 0,
-      "store_rows_read": 0
-    },
-    {
-      "adapter_id": "mcp.browse_rules@1",
-      "adapter_semantic_sha256": "c7c762438922b9f2275e5e2533259722c7d1875e5350425a65bb47498e8609d1",
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true
-      },
-      "authority_class": "public_read",
-      "bounds": {
-        "cursorMaximumLength": 512,
-        "default": 25,
-        "filterMaximumLength": 240,
-        "maximum": 25,
-        "minimum": 1
-      },
-      "calls": 1,
-      "capability_reference": "rules.browse@1",
-      "direct_semantic_sha256": "c7c762438922b9f2275e5e2533259722c7d1875e5350425a65bb47498e8609d1",
-      "name": "browse_rules",
-      "operation_class": "read",
-      "parity": "pass",
-      "provider_id": "worker-static.rules-observations.browse",
-      "store_access": "provider-only",
-      "store_read_operations": 0,
-      "store_rows_read": 0
-    },
-    {
-      "adapter_id": "mcp.browse_exams@1",
-      "adapter_semantic_sha256": "61addefa547e2c89e32198a096300dc6ec0d784d62dfb5ec66566c0d722ee5e0",
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true
-      },
-      "authority_class": "public_read",
-      "bounds": {
-        "cursorMaximumLength": 512,
-        "default": 25,
-        "filterMaximumLength": 240,
-        "maximum": 25,
-        "minimum": 1
-      },
-      "calls": 1,
-      "capability_reference": "exams.browse@1",
-      "direct_semantic_sha256": "61addefa547e2c89e32198a096300dc6ec0d784d62dfb5ec66566c0d722ee5e0",
-      "name": "browse_exams",
-      "operation_class": "read",
-      "parity": "pass",
-      "provider_id": "worker-static.staffing-exams.browse",
-      "store_access": "provider-only",
-      "store_read_operations": 0,
-      "store_rows_read": 0
-    },
-    {
-      "adapter_id": "mcp.get_land_project@1",
-      "adapter_semantic_sha256": "78dc43d2b2cb61dfe3a7a8be676e52d83d1b78dbdb00080e8c7fa1228706e7e5",
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true
-      },
-      "authority_class": "public_read",
-      "bounds": {
-        "maximum": 1,
-        "projectIdMaximumLength": 32
-      },
-      "calls": 1,
-      "capability_reference": "land.project.get@1",
-      "direct_semantic_sha256": "78dc43d2b2cb61dfe3a7a8be676e52d83d1b78dbdb00080e8c7fa1228706e7e5",
-      "name": "get_land_project",
-      "operation_class": "read",
-      "parity": "pass",
-      "provider_id": "worker-static.land-project.get",
-      "store_access": "provider-only",
-      "store_read_operations": 0,
-      "store_rows_read": 0
-    },
-    {
-      "adapter_id": "mcp.browse_land_projects@1",
-      "adapter_semantic_sha256": "c3a81879e4ea50392c23bd1f3b665376cfac3b99facd01056cfa8a791df887b6",
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true
-      },
-      "authority_class": "public_read",
-      "bounds": {
+        "queryMaximumLength": 240,
+        "kindMaximumLength": 80,
         "cursorMaximumLength": 320,
-        "default": 25,
-        "filterMaximumLength": 240,
+        "minimum": 1,
         "maximum": 100,
-        "minimum": 1
+        "default": 25
       },
-      "calls": 1,
-      "capability_reference": "land.projects.browse@1",
-      "direct_semantic_sha256": "c3a81879e4ea50392c23bd1f3b665376cfac3b99facd01056cfa8a791df887b6",
-      "name": "browse_land_projects",
-      "operation_class": "read",
-      "parity": "pass",
-      "provider_id": "worker-static.land-projects.browse",
       "store_access": "provider-only",
+      "calls": 1,
       "store_read_operations": 0,
-      "store_rows_read": 0
+      "store_rows_read": 0,
+      "direct_semantic_sha256": "3a9bdcd8a3384215bba878668c72c30436d59f8b895a8a5df446728d3c089db0",
+      "adapter_semantic_sha256": "3a9bdcd8a3384215bba878668c72c30436d59f8b895a8a5df446728d3c089db0",
+      "parity": "pass"
     },
     {
-      "adapter_id": "mcp.get_land_decision_path@1",
-      "adapter_semantic_sha256": "3b1bd55fb6cfa0f1f6cca1de62dbba7b2245c8d3687c9884e367e972ae9219a1",
+      "name": "get_meeting",
+      "capability_reference": "meeting.get@1",
+      "adapter_id": "mcp.get_meeting@1",
+      "provider_id": "worker-static.shared-meeting.get",
+      "authority_class": "public_read",
+      "operation_class": "read",
       "annotations": {
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true
+        "openWorldHint": false
       },
-      "authority_class": "public_read",
       "bounds": {
-        "maximum": 1,
-        "projectIdMaximumLength": 32
+        "meetingIdMaximumLength": 320,
+        "maximum": 1
       },
-      "calls": 1,
-      "capability_reference": "land.decision_path.get@1",
-      "direct_semantic_sha256": "3b1bd55fb6cfa0f1f6cca1de62dbba7b2245c8d3687c9884e367e972ae9219a1",
-      "name": "get_land_decision_path",
-      "operation_class": "read",
-      "parity": "pass",
-      "provider_id": "worker-static.land-decision-path.get",
       "store_access": "provider-only",
+      "calls": 1,
       "store_read_operations": 0,
-      "store_rows_read": 0
+      "store_rows_read": 0,
+      "direct_semantic_sha256": "4ad3ea9e93c8749c3b9f4a9582d031b6bf9d9b74c5610fb8afc99c979fd8ae08",
+      "adapter_semantic_sha256": "4ad3ea9e93c8749c3b9f4a9582d031b6bf9d9b74c5610fb8afc99c979fd8ae08",
+      "parity": "pass"
+    },
+    {
+      "name": "browse_meetings",
+      "capability_reference": "meetings.browse@1",
+      "adapter_id": "mcp.browse_meetings@1",
+      "provider_id": "worker-static.shared-meetings.browse",
+      "authority_class": "public_read",
+      "operation_class": "read",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "bounds": {
+        "filterMaximumLength": 240,
+        "cursorMaximumLength": 512,
+        "minimum": 1,
+        "maximum": 100,
+        "default": 25
+      },
+      "store_access": "provider-only",
+      "calls": 1,
+      "store_read_operations": 0,
+      "store_rows_read": 0,
+      "direct_semantic_sha256": "a9aef746e31257ca855bf589f27de3d6e6592402705872c59c4630c0a473de30",
+      "adapter_semantic_sha256": "a9aef746e31257ca855bf589f27de3d6e6592402705872c59c4630c0a473de30",
+      "parity": "pass"
+    },
+    {
+      "name": "browse_rules",
+      "capability_reference": "rules.browse@1",
+      "adapter_id": "mcp.browse_rules@1",
+      "provider_id": "worker-static.rules-observations.browse",
+      "authority_class": "public_read",
+      "operation_class": "read",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "bounds": {
+        "filterMaximumLength": 240,
+        "cursorMaximumLength": 512,
+        "minimum": 1,
+        "maximum": 25,
+        "default": 25
+      },
+      "store_access": "provider-only",
+      "calls": 1,
+      "store_read_operations": 0,
+      "store_rows_read": 0,
+      "direct_semantic_sha256": "c7c762438922b9f2275e5e2533259722c7d1875e5350425a65bb47498e8609d1",
+      "adapter_semantic_sha256": "c7c762438922b9f2275e5e2533259722c7d1875e5350425a65bb47498e8609d1",
+      "parity": "pass"
+    },
+    {
+      "name": "browse_exams",
+      "capability_reference": "exams.browse@1",
+      "adapter_id": "mcp.browse_exams@1",
+      "provider_id": "worker-static.staffing-exams.browse",
+      "authority_class": "public_read",
+      "operation_class": "read",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "bounds": {
+        "filterMaximumLength": 240,
+        "cursorMaximumLength": 512,
+        "minimum": 1,
+        "maximum": 25,
+        "default": 25
+      },
+      "store_access": "provider-only",
+      "calls": 1,
+      "store_read_operations": 0,
+      "store_rows_read": 0,
+      "direct_semantic_sha256": "61addefa547e2c89e32198a096300dc6ec0d784d62dfb5ec66566c0d722ee5e0",
+      "adapter_semantic_sha256": "61addefa547e2c89e32198a096300dc6ec0d784d62dfb5ec66566c0d722ee5e0",
+      "parity": "pass"
+    },
+    {
+      "name": "get_land_project",
+      "capability_reference": "land.project.get@1",
+      "adapter_id": "mcp.get_land_project@1",
+      "provider_id": "worker-static.land-project.get",
+      "authority_class": "public_read",
+      "operation_class": "read",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "bounds": {
+        "projectIdMaximumLength": 32,
+        "maximum": 1
+      },
+      "store_access": "provider-only",
+      "calls": 1,
+      "store_read_operations": 0,
+      "store_rows_read": 0,
+      "direct_semantic_sha256": "78dc43d2b2cb61dfe3a7a8be676e52d83d1b78dbdb00080e8c7fa1228706e7e5",
+      "adapter_semantic_sha256": "78dc43d2b2cb61dfe3a7a8be676e52d83d1b78dbdb00080e8c7fa1228706e7e5",
+      "parity": "pass"
+    },
+    {
+      "name": "browse_land_projects",
+      "capability_reference": "land.projects.browse@1",
+      "adapter_id": "mcp.browse_land_projects@1",
+      "provider_id": "worker-static.land-projects.browse",
+      "authority_class": "public_read",
+      "operation_class": "read",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "bounds": {
+        "filterMaximumLength": 240,
+        "cursorMaximumLength": 320,
+        "minimum": 1,
+        "maximum": 100,
+        "default": 25
+      },
+      "store_access": "provider-only",
+      "calls": 1,
+      "store_read_operations": 0,
+      "store_rows_read": 0,
+      "direct_semantic_sha256": "c3a81879e4ea50392c23bd1f3b665376cfac3b99facd01056cfa8a791df887b6",
+      "adapter_semantic_sha256": "c3a81879e4ea50392c23bd1f3b665376cfac3b99facd01056cfa8a791df887b6",
+      "parity": "pass"
+    },
+    {
+      "name": "get_land_decision_path",
+      "capability_reference": "land.decision_path.get@1",
+      "adapter_id": "mcp.get_land_decision_path@1",
+      "provider_id": "worker-static.land-decision-path.get",
+      "authority_class": "public_read",
+      "operation_class": "read",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "bounds": {
+        "projectIdMaximumLength": 32,
+        "maximum": 1
+      },
+      "store_access": "provider-only",
+      "calls": 1,
+      "store_read_operations": 0,
+      "store_rows_read": 0,
+      "direct_semantic_sha256": "3b1bd55fb6cfa0f1f6cca1de62dbba7b2245c8d3687c9884e367e972ae9219a1",
+      "adapter_semantic_sha256": "3b1bd55fb6cfa0f1f6cca1de62dbba7b2245c8d3687c9884e367e972ae9219a1",
+      "parity": "pass"
     }
   ],
   "request_counts": {
-    "capability_calls": 22,
     "initialize": 1,
     "list_tools": 1,
-    "optional_get_probe": 1,
-    "post_requests": 25
+    "capability_calls": 22,
+    "post_requests": 25,
+    "optional_get_probe": 1
   },
-  "schema": "cityscroll.remote_mcp_public_adapter_receipt.v1",
+  "policy_boundary": {
+    "registered_public_tools": 22,
+    "mutation_capabilities": 0,
+    "raw_store_bindings_exposed": 0,
+    "unregistered_public_tools": 0
+  },
+  "layers": {
+    "semantic_core": "capabilities/*.mjs plus explicit providers; transport-neutral",
+    "adapter_policy": "worker/src/mcp.mjs plus capabilities/mcp_tool_declarations.mjs",
+    "cloudflare_os_runtime": "downstream and not built by cs-06"
+  },
   "source_scan": {
-    "adapter_cloudflare_os_imports": 0,
+    "core_transport_imports": 0,
     "core_cloudflare_agents_imports": 0,
-    "core_transport_imports": 0
+    "adapter_cloudflare_os_imports": 0
   },
   "status": "pass"
 }
