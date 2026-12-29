@@ -69,6 +69,7 @@ include:
   - _worker.js
 
 exclude:
+  - app
   - .agents
   - .claude
   - .github

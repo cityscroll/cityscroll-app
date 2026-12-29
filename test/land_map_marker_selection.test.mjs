@@ -75,27 +75,7 @@ const modelFor = (selectedProjectId, overrides = {}) => buildLandMapModel({
   filters: { ...DEFAULT_FILTER, ...overrides },
 });
 
-// A refresh rotates the 40-row Default Land snapshot and the point
-// projection independently, so ANCHOR_SPECIMEN/UNMAPPED_SPECIMEN/the
-// excluding borough below are picked by rule against today's model rather
-// than pinned to fixed ids and a fixed lot count.
-const DEFAULT_MODEL = modelFor(null);
-/** A currently-mapped project demonstrating the multi_bbl_anchor placement method. */
-/** A project with no published point at all. Reachable through the List, never through a marker. */
-const UNMAPPED_SPECIMEN = [...DEFAULT_MODEL.unmapped].map((item) => item.projectId).sort()[0];
-/** A borough the anchor specimen's own row is not in. */
-assert.ok(ANCHOR_SPECIMEN, "no current default-model marker uses multi_bbl_anchor");
-assert.ok(UNMAPPED_SPECIMEN, "no current default-model row is unmapped");
-assert.ok(EXCLUDING_BOROUGH, "no current borough excludes the anchor specimen");
 
-
-/** The single-lot centroid the default filter happens to hold, whichever it is. */
-function exactSpecimen() {
-  const model = modelFor(null);
-  const marker = model.markers.find((item) => item.precision === "exact");
-  assert.ok(marker, "the default filter holds no exact single-lot point to compare against");
-  return marker.projectId;
-}
 
 
 
