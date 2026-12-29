@@ -204,8 +204,11 @@ test("a contract milestone rail lists only dated stages", () => {
     },
   }, { pin: "84626P0001", registration_date: "2026-12-01" });
   assert.deepEqual(milestones.map((item) => item.id), ["comptroller_pending", "registered"]);
-  const html = contractMilestoneRailHtml(milestones);
-  assert.match(html, /<time datetime="2026-11-02">/);
+  const html = contractMilestoneRailHtml(milestones, {
+    title: "Dates on record",
+    note: "Stages without a date on this record are left off. That does not mean they did not happen.",
+  });
+  assert.match(html, /<time datetime="2026-11-02">2026-11-02</);
   assert.match(html, /Comptroller pending receipt/);
   assert.match(html, /Registered/);
   assert.match(html, /does not mean they did not happen/);

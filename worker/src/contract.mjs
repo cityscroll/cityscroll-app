@@ -121,4 +121,5 @@ export function milestonesForContract(document, query = {}) {
   return MILESTONES.map((milestone) => byId.get(milestone.id)).filter(Boolean);
 }
 
+export const CONTRACT_MILESTONE_TITLE = "Dates on record";
 export const CONTRACT_MILESTONE_NOTE = "Stages without a date on this record are left off. That does not mean they did not happen.";

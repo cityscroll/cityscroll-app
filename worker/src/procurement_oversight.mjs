@@ -16,7 +16,7 @@ import {
 } from "../../capabilities/procurement_oversight.mjs";
 import { publishedBidCompetition } from "./bid_openings.mjs";
 import { readDataPlaneJson } from "./lib/data_plane_json.mjs";
-import { CONTRACT_MILESTONE_NOTE, milestonesForContract } from "./contract.mjs";
+import { CONTRACT_MILESTONE_NOTE, CONTRACT_MILESTONE_TITLE, milestonesForContract } from "./contract.mjs";
 
 export const PROPOSED_RETROACTIVE_SCHEMA = "cityscroll.retroactive_proposed_contracts.v1";
 export const PROPOSED_RETROACTIVE_PATH = "data/retroactive-proposed-contracts/live.json";
@@ -312,6 +312,7 @@ export async function handleContractClock(request, env) {
         schema: CONTRACT_CLOCK_SCHEMA,
         asOf: projected.asOf,
         milestones,
+        title: milestones.length ? CONTRACT_MILESTONE_TITLE : null,
         note: milestones.length ? CONTRACT_MILESTONE_NOTE : null,
       }, 200, CONTRACT_CLOCK_CACHE);
     }

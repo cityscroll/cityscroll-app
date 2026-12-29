@@ -1,34 +1,28 @@
 // Concise dated milestone rail for a contract that has linked lifecycle dates.
 // Stages without a date are omitted. The note says omission is not a denial.
 
-const CONTRACT_MILESTONE_NOTE = "Stages without a date on this record are left off. That does not mean they did not happen.";
-
 const API = () => String(globalThis.CROL_API_ORIGIN || "https://api.cityscroll.org").replace(/\/$/, "");
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
 }
 
-function dayLabel(iso) {
-  const parts = String(iso || "").split("-");
-  if (parts.length !== 3) return "";
-  const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  const month = months[Number(parts[1]) - 1];
-  if (!month) return "";
-  return `${month} ${Number(parts[2])}, ${parts[0]}`;
+function dayStamp(iso) {
+  return /^(\d{4})-(\d{2})-(\d{2})$/.test(String(iso || "")) ? String(iso) : "";
 }
 
-export function contractMilestoneRailHtml(milestones, { note = CONTRACT_MILESTONE_NOTE } = {}) {
-  const dated = (Array.isArray(milestones) ? milestones : []).filter((item) => item && item.label && item.date && dayLabel(item.date));
-  if (!dated.length) return "";
+export function contractMilestoneRailHtml(milestones, { note = "", title = "" } = {}) {
+  const dated = (Array.isArray(milestones) ? milestones : []).filter((item) => item && item.label && dayStamp(item.date));
+  if (!dated.length || !title) return "";
   const items = dated.map((item) => {
-    const when = dayLabel(item.date);
-    return `<li><time datetime="${escapeHtml(item.date)}">${escapeHtml(when)}</time> ${escapeHtml(item.label)}</li>`;
+    const when = dayStamp(item.date);
+    return `<li><time datetime="${escapeHtml(when)}">${escapeHtml(when)}</time> ${escapeHtml(item.label)}</li>`;
   }).join("");
+  const caveat = note ? `<p>${escapeHtml(note)}</p>` : "";
   return `<section class="contract-clock-rail" aria-labelledby="contract-clock-rail-title">` +
-    `<h3 id="contract-clock-rail-title" class="chain-h">Dates on record</h3>` +
+    `<h3 id="contract-clock-rail-title" class="chain-h">${escapeHtml(title)}</h3>` +
     `<ol>${items}</ol>` +
-    `<p>${escapeHtml(note)}</p>` +
+    caveat +
     `</section>`;
 }
 
@@ -49,7 +43,7 @@ export async function mountContractClockRail(host, record) {
     return;
   }
   if (!host.isConnected) return;
-  const html = contractMilestoneRailHtml(payload?.milestones, { note: payload?.note || CONTRACT_MILESTONE_NOTE });
+  const html = contractMilestoneRailHtml(payload?.milestones, { note: payload?.note || "", title: payload?.title || "" });
   host.querySelector("[data-contract-clock-rail]")?.remove();
   if (!html) return;
   const mount = document.createElement("div");
