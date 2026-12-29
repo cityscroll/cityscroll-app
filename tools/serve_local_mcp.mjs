@@ -54,6 +54,7 @@ export const LOCAL_TOOLS = Object.freeze({
   analyze_contracts: { local: true },
   get_vendor_payments: { needs: DATA_STORE },
   get_capital_project: { needs: DATA_STORE },
+  get_mta_contracts: { needs: DATA_STORE },
   get_procurement_oversight: { local: true },
   get_person_or_organization: { local: true },
   browse_organizations: { local: true },
@@ -74,6 +75,7 @@ const STORE_TOOLS = Object.freeze({
   browse_bid_openings: { dataset: "bid-ledger", files: ["index.json", "bidders.json"], folders: ["openings"] },
   get_vendor_payments: { dataset: "vendor-payments", files: ["index.json", "names.json"], folders: ["shards", "stems"] },
   get_capital_project: { dataset: "capital-project-history", files: ["index.json", "names.json"], folders: ["shards"] },
+  get_mta_contracts: { dataset: "mta-yearly-contracts", files: ["index.json", "companies.json", "list.json"], folders: ["shards"] },
 });
 
 /** What a data store directory lacks for each tool, and how many files stand in each folder. */

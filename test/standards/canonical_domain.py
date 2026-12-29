@@ -63,6 +63,7 @@ PROMOTED_DOCUMENTS = [
     "https://cityscroll.org/oversight/vendor-connections/",
     "https://cityscroll.org/oversight/retroactive-registration/",
     "https://cityscroll.org/capital-projects/",
+    "https://cityscroll.org/mta-contracts/",
     "https://cityscroll.org/investigate/",
     "https://cityscroll.org/data-health/",
 ]

@@ -41,6 +41,8 @@ import schema19Input from "./schemas/bid_openings_browse.input.schema.json" with
 import schema19Output from "./schemas/bid_openings_browse.output.schema.json" with { type: "json" };
 import schema20Input from "./schemas/capital_projects_get.input.schema.json" with { type: "json" };
 import schema20Output from "./schemas/capital_projects_get.output.schema.json" with { type: "json" };
+import schema21Input from "./schemas/mta_contracts_get.input.schema.json" with { type: "json" };
+import schema21Output from "./schemas/mta_contracts_get.output.schema.json" with { type: "json" };
 import manifest from "./manifest.json" with { type: "json" };
 
 const SCHEMAS = new Map([
@@ -65,6 +67,7 @@ const SCHEMAS = new Map([
   ["vendor.payments.get@1", { input: schema18Input, output: schema18Output }],
   ["bid_openings.browse@1", { input: schema19Input, output: schema19Output }],
   ["capital.projects.get@1", { input: schema20Input, output: schema20Output }],
+  ["mta.contracts.get@1", { input: schema21Input, output: schema21Output }],
 ]);
 const OPERATIONS = new Map(manifest.capabilities.map((operation) => [operation.reference, operation]));
 
@@ -231,6 +234,10 @@ export class IntegrationClient {
 
   async capitalProjectsGet(input) {
     return this.#invoke("capital.projects.get@1", input);
+  }
+
+  async mtaContractsGet(input) {
+    return this.#invoke("mta.contracts.get@1", input);
   }
 
   async #invoke(reference, input) {

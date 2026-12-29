@@ -30,6 +30,9 @@ import { vendorPaymentsDataPlane } from "./vendor_payments_fixture.mjs";
 import { executeCapitalProject } from "../../capabilities/capital_projects.mjs";
 import { mcpCapitalProjectInput, workerCapitalProjects } from "../src/capital_projects.mjs";
 import { capitalProjectFiles } from "./capital_projects_fixture.mjs";
+import { executeMtaContracts } from "../../capabilities/mta_contracts.mjs";
+import { mcpMtaContractsInput, workerMtaContracts } from "../src/mta_contracts.mjs";
+import { mtaContractFiles } from "./mta_contracts_fixture.mjs";
 import { workerNoticeGet } from "../src/notice.mjs";
 import { workerD1EntityRelationships } from "../src/public_relationship_graph.mjs";
 import { executeFederatedSearchPage, workerFederatedSearch } from "../src/search.mjs";
@@ -107,6 +110,12 @@ export const CAPABILITY_TOOL_CASES = Object.freeze([
     capabilityReference: "capital.projects.get@1",
     name: "get_capital_project",
     arguments: Object.freeze({ project: "RED-366" }),
+  }),
+  // Answered from a published slice of the State's yearly list of MTA contracts.
+  Object.freeze({
+    capabilityReference: "mta.contracts.get@1",
+    name: "get_mta_contracts",
+    arguments: Object.freeze({ contract: "C3PSC-96-2439" }),
   }),
   // Answered from the committed oversight read model the Worker bundles, so the
   // receipt's hash is the hash of the published answer.
@@ -387,7 +396,7 @@ export function createRemoteMcpFixtureEnv() {
   return {
     env: {
       ...vendorPaymentsDataPlane({
-        files: capitalProjectFiles(),
+        files: { ...capitalProjectFiles(), ...mtaContractFiles() },
         heads: {
           meetings: {
             group_name: "meetings",
@@ -522,6 +531,10 @@ export async function directCapabilityResults(env) {
   results.set("get_capital_project", await executeCapitalProject(
     workerCapitalProjects(env),
     mcpCapitalProjectInput(argsFor("get_capital_project")),
+  ));
+  results.set("get_mta_contracts", await executeMtaContracts(
+    workerMtaContracts(env),
+    mcpMtaContractsInput(argsFor("get_mta_contracts")),
   ));
   results.set("get_procurement_oversight", await executeProcurementOversight(
     workerProcurementOversight(env),

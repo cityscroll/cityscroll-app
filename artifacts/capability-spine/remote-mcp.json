@@ -18,7 +18,7 @@
   "policy_boundary": {
     "mutation_capabilities": 0,
     "raw_store_bindings_exposed": 0,
-    "registered_public_tools": 21,
+    "registered_public_tools": 22,
     "unregistered_public_tools": 0
   },
   "protocol": {
@@ -331,6 +331,35 @@
       "store_rows_read": 0
     },
     {
+      "adapter_id": "mcp.get_mta_contracts@1",
+      "adapter_semantic_sha256": "04020451f5a24d067f79f8aa8b89ddd857f49dd34348ab42e345124975355589",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "authority_class": "public_read",
+      "bounds": {
+        "maximumCompanies": 5,
+        "maximumLines": 40,
+        "maximumLinked": 10,
+        "maximumResponseBytes": 57344,
+        "maximumResults": 10,
+        "textMaximumLength": 200
+      },
+      "calls": 1,
+      "capability_reference": "mta.contracts.get@1",
+      "direct_semantic_sha256": "04020451f5a24d067f79f8aa8b89ddd857f49dd34348ab42e345124975355589",
+      "name": "get_mta_contracts",
+      "operation_class": "read",
+      "parity": "pass",
+      "provider_id": "worker-r2.mta-contracts.get",
+      "store_access": "provider-only",
+      "store_read_operations": 0,
+      "store_rows_read": 0
+    },
+    {
       "adapter_id": "mcp.get_procurement_oversight@1",
       "adapter_semantic_sha256": "7dfff2c0571ad79febb0ec4ba5a9cc522937938c025559c26a14cd9724674637",
       "annotations": {
@@ -599,11 +628,11 @@
     }
   ],
   "request_counts": {
-    "capability_calls": 21,
+    "capability_calls": 22,
     "initialize": 1,
     "list_tools": 1,
     "optional_get_probe": 1,
-    "post_requests": 24
+    "post_requests": 25
   },
   "schema": "cityscroll.remote_mcp_public_adapter_receipt.v1",
   "source_scan": {

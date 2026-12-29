@@ -43,6 +43,7 @@ export const RECORD_DATE_READINGS = Object.freeze([
   reading("payments", "get_vendor_payments", { company: "construction" }, ["payments"]),
   reading("bids", "browse_bid_openings", { agency: "DOT", limit: 1 }, ["bid_openings"]),
   reading("capital-projects", "get_capital_project", { project: "RED-366" }, ["capital_projects"]),
+  reading("mta-contracts", "get_mta_contracts", { contract: "C3PSC-96-2439" }, ["mta_annual_contracts"]),
   reading("oversight", "get_procurement_oversight", {}, ["procurement_indicators"]),
   reading("organizations", "browse_organizations", { kind: "agency", limit: 1 }, ["organizations"]),
   groupReading("civic-filings", "civic", {

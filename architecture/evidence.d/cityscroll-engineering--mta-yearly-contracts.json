@@ -1,0 +1,33 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/mta-yearly-contracts",
+  "status": "implemented",
+  "fingerprint": "mta-yearly-contracts.v1-pages-and-lookup",
+  "updated_at": "2026-12-29T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "mta-contracts-capability",
+      "path": "capabilities/mta_contracts.mjs"
+    },
+    {
+      "id": "mta-contracts-route-owner",
+      "path": "worker/src/lib/mta_contracts.mjs"
+    },
+    {
+      "id": "mta-contracts-worker-adapter",
+      "path": "worker/src/mta_contracts.mjs"
+    },
+    {
+      "id": "mta-contract-pages",
+      "path": "site/mta_contract_page.mjs"
+    },
+    {
+      "id": "mta-contract-page-regressions",
+      "path": "test/mta_contract_pages.test.mjs"
+    },
+    {
+      "id": "mta-contract-lookup-regressions",
+      "path": "worker/test/mta_contracts_lookup.test.mjs"
+    }
+  ]
+}

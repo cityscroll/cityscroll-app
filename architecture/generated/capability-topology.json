@@ -2479,6 +2479,120 @@
           ]
         }
       ]
+    },
+    {
+      "reference": "mta.contracts.get@1",
+      "id": "mta.contracts.get",
+      "version": "1.0.0",
+      "owner": "procurement",
+      "operation": "read",
+      "authority": {
+        "class": "public-read",
+        "sideEffect": "none",
+        "approval": "none"
+      },
+      "cost": {
+        "class": "bounded-object-read",
+        "machineFanOut": "low"
+      },
+      "input_schema": "cityscroll.capability.mta_contracts_get.input.v1",
+      "output_schema": "cityscroll.capability.mta_contracts_get.output.v1",
+      "bounds": {
+        "input": {
+          "textMaximumLength": 200
+        },
+        "output": {
+          "maximumCompanies": 5,
+          "maximumResults": 10,
+          "maximumLines": 40,
+          "maximumBytes": 57344
+        }
+      },
+      "examples": [
+        {
+          "input": {
+            "contract": "C3PSC-96-2439"
+          },
+          "output": {
+            "availability": "available",
+            "company": "NYC FIRE DEPT",
+            "latest_fiscal_year": 2025,
+            "spent_in_year_usd": 7029.12
+          }
+        },
+        {
+          "input": {
+            "words": "locomotive spare parts"
+          },
+          "output": {
+            "availability": "available",
+            "maximumResults": 10
+          }
+        }
+      ],
+      "availability": [
+        "available",
+        "not_found",
+        "unavailable"
+      ],
+      "provenance": {
+        "readModel": "mta-yearly-contracts release in the data store",
+        "identity": "entry.id, made from the State's contract number, or from the row when there is none",
+        "sourceObservation": "entry.record.url and entry.record.sha256, the published record the answer was read from",
+        "coverage": "every row of MTA Procurements: Beginning 2018 on New York State Open Data"
+      },
+      "freshness": {
+        "owner": "mta-yearly-contracts release",
+        "projection": "freshness.as_of is when the State's list was read; freshness.latest_fiscal_year is the newest year in it"
+      },
+      "provider": {
+        "id": "worker-r2.mta-contracts.get",
+        "module": "worker/src/mta_contracts.mjs",
+        "export": "workerMtaContracts",
+        "store": "published MTA contract list in the data store",
+        "readModel": "cityscroll.mta_yearly_contract.v1"
+      },
+      "adapters": [
+        {
+          "id": "worker-http.mta-contracts@1",
+          "module": "worker/src/mta_contracts.mjs",
+          "kind": "http-route",
+          "route": "GET /mta-contracts",
+          "surface": "MTA contracts since 2018",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "MTA contracts, yearly records and spending from the State's yearly list"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "the same in sentences, with the source"
+            }
+          ]
+        },
+        {
+          "id": "mcp.get_mta_contracts@1",
+          "module": "worker/src/mcp.mjs",
+          "kind": "mcp-tool",
+          "tool": "get_mta_contracts",
+          "route": "POST /mcp",
+          "surface": "MCP",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "MTA contracts, yearly records and spending from the State's yearly list"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "the same in sentences, with the source"
+            }
+          ]
+        }
+      ]
     }
   ],
   "mcp": {
@@ -3065,6 +3179,56 @@
             "output": {
               "availability": "several_matches",
               "maximumMatches": 10
+            }
+          }
+        ],
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "store_access": "provider-only"
+      },
+      {
+        "name": "get_mta_contracts",
+        "operation_class": "read",
+        "authority_class": "public_read",
+        "schema_reference": "mta.contracts.get@1",
+        "capability_reference": "mta.contracts.get@1",
+        "adapter_id": "mcp.get_mta_contracts@1",
+        "contract_reference": null,
+        "pilot_exception": null,
+        "bounds": {
+          "input": {
+            "textMaximumLength": 200
+          },
+          "output": {
+            "maximumCompanies": 5,
+            "maximumResults": 10,
+            "maximumLines": 40,
+            "maximumBytes": 57344
+          }
+        },
+        "examples": [
+          {
+            "input": {
+              "contract": "C3PSC-96-2439"
+            },
+            "output": {
+              "availability": "available",
+              "company": "NYC FIRE DEPT",
+              "latest_fiscal_year": 2025,
+              "spent_in_year_usd": 7029.12
+            }
+          },
+          {
+            "input": {
+              "words": "locomotive spare parts"
+            },
+            "output": {
+              "availability": "available",
+              "maximumResults": 10
             }
           }
         ],
@@ -4036,6 +4200,20 @@
         "route_family": "information-capital-projects",
         "disposition": "standalone_link",
         "render_owner": "site/capital_project_page.mjs",
+        "ai_entry": "body"
+      },
+      {
+        "surface_id": "mta-contract",
+        "route_family": "record-mta-contract",
+        "disposition": "standalone_link",
+        "render_owner": "site/mta_contract_page.mjs",
+        "ai_entry": "body"
+      },
+      {
+        "surface_id": "mta-contracts",
+        "route_family": "information-mta-contracts",
+        "disposition": "standalone_link",
+        "render_owner": "site/mta_contract_page.mjs",
         "ai_entry": "body"
       },
       {

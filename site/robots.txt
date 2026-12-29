@@ -3,3 +3,4 @@ Allow: /
 
 Sitemap: https://cityscroll.org/sitemap.xml
 Sitemap: https://cityscroll.org/capital-projects/sitemap.xml
+Sitemap: https://cityscroll.org/mta-contracts/sitemap.xml

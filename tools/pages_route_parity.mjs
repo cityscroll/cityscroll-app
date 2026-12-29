@@ -67,6 +67,7 @@ export const ROUTE_INVENTORY = Object.freeze([
   { path: "/oversight/vendor-connections/", id: "oversight-vendor-connections", kind: "html", marker: CONTENT_MARKER },
   { path: "/oversight/retroactive-registration/", id: "oversight-retroactive-registration", kind: "html", marker: CONTENT_MARKER },
   { path: "/capital-projects/", id: "capital-projects", kind: "html", marker: CONTENT_MARKER },
+  { path: "/mta-contracts/", id: "mta-contracts", kind: "html", marker: CONTENT_MARKER },
   { path: "/investigate/", id: "investigate", kind: "html", marker: CONTENT_MARKER },
   { path: "/about.html", id: "about", kind: "html", marker: CONTENT_MARKER, externalSameOrigin: true },
   { path: "/data-health/", id: "data-health", kind: "html", marker: CONTENT_MARKER },
@@ -85,7 +86,7 @@ export const DEFAULT_CANDIDATE_ORIGIN = "https://cityscroll.pages.dev";
 
 // One full attempt probes the inventory on both origins. Deploy pipelines run a
 // 720s timeout with a 20s interval, so at most floor(720000 / 20000) + 1 = 37
-// attempts can run (t = 0s through t = 720s). 37 * 114 = 4218 external requests;
+// attempts can run (t = 0s through t = 720s). 37 * 116 = 4292 external requests;
 // tools/test_network.json budgets 4350 for the retry window plus redirect headroom.
 export const REQUESTS_PER_ATTEMPT = ROUTE_INVENTORY.length * 2;
 

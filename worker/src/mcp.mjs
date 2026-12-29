@@ -75,6 +75,8 @@ import { mcpVendorPaymentsInput, workerVendorPayments } from "./vendor_payments.
 import { bidOpeningsBesideContracts, executeBidOpeningsBrowse, formatBidOpeningsText, mcpBidOpeningsBrowse, mcpBidOpeningsBrowseInput } from "./bid_openings.mjs";
 import { executeCapitalProject, formatCapitalProjectText } from "../../capabilities/capital_projects.mjs";
 import { mcpCapitalProjectInput, workerCapitalProjects } from "./capital_projects.mjs";
+import { executeMtaContracts, formatMtaContractsText } from "../../capabilities/mta_contracts.mjs";
+import { mcpMtaContractsInput, workerMtaContracts } from "./mta_contracts.mjs";
 import { executeRulesBrowse, rulesBrowseProvider, RULES_BROWSE_LIMITS } from "../../capabilities/rules.mjs";
 import { executeExamsBrowse, examsBrowseProvider, EXAMS_BROWSE_LIMITS } from "../../capabilities/exams.mjs";
 import {
@@ -648,6 +650,14 @@ async function answerTool(env, req, name, args, { federatedProvider, dated }) {
         return structuredResult(result, formatVendorPaymentsText(result));
       } catch (error) {
         return toolError(error?.message || "Vendor payment request is invalid.");
+      }
+    }
+    case "get_mta_contracts": {
+      try {
+        const result = await executeMtaContracts(workerMtaContracts(env), mcpMtaContractsInput(args));
+        return structuredResult(result, formatMtaContractsText(result));
+      } catch (error) {
+        return toolError(error?.message || "MTA contract request is invalid.");
       }
     }
     case "get_capital_project": {

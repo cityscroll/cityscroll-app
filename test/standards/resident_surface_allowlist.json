@@ -44,6 +44,7 @@
         "get_procurement_oversight",
         "get_vendor_payments",
         "get_capital_project",
+        "get_mta_contracts",
         "list_capability_gaps",
         "max_amount",
         "min_amount",

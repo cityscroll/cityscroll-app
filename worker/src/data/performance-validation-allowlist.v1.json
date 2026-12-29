@@ -2,7 +2,7 @@
   "schema": "cityscroll.performance.worker_allowlist.v1",
   "manifest_version": "rum-surfaces-v1",
   "registry_version": "1.0.0",
-  "registry_hash": "9d86cde8c319a67ef451c6828bede2ab4d0ee1d06b16e1986542994ac865c679",
+  "registry_hash": "431b9326484028c91fb83e54147a1818d978339c5e80409b1d74edae91912407",
   "collector": {
     "collector_version": "rum-browser-v1",
     "library_name": "web-vitals",
@@ -173,6 +173,8 @@
     "investigate",
     "mandate",
     "meeting",
+    "mta-contract",
+    "mta-contracts",
     "near-you",
     "notice",
     "now",
@@ -249,6 +251,8 @@
     "mandate",
     "map",
     "meeting",
+    "mta-contract",
+    "mta-contracts",
     "near-you",
     "notice",
     "now",
@@ -798,6 +802,34 @@
       "lifecycle_state": "planned"
     },
     "meeting": {
+      "parent": null,
+      "delivery_class": "pages_edge",
+      "applicable_metric_ids": [
+        "cls_score",
+        "content_ready_ms",
+        "fcp_ms",
+        "inp_ms",
+        "lcp_ms",
+        "ttfb_ms"
+      ],
+      "allowed_component_ids": [],
+      "lifecycle_state": "planned"
+    },
+    "mta-contract": {
+      "parent": null,
+      "delivery_class": "pages_edge",
+      "applicable_metric_ids": [
+        "cls_score",
+        "content_ready_ms",
+        "fcp_ms",
+        "inp_ms",
+        "lcp_ms",
+        "ttfb_ms"
+      ],
+      "allowed_component_ids": [],
+      "lifecycle_state": "planned"
+    },
+    "mta-contracts": {
       "parent": null,
       "delivery_class": "pages_edge",
       "applicable_metric_ids": [

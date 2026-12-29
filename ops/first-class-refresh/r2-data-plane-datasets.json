@@ -2208,6 +2208,26 @@
       ]
     },
     {
+      "dataset_id": "mta-yearly-contracts",
+      "tier": "wave3",
+      "git_commit": false,
+      "paths": [
+        "site/data/mta-yearly-contracts"
+      ],
+      "owner_files": [
+        "ops/dagster/cityscroll_dagster/assets.py"
+      ],
+      "served_reader_files": [
+        "capabilities/mta_contracts.mjs",
+        "site/mta_contract_page.mjs",
+        "site/pages_edge.mjs",
+        "tools/serve_local_mcp.mjs",
+        "worker/src/lib/mta_contracts.mjs",
+        "worker/src/mta_contracts.mjs",
+        "worker/src/worker.mjs"
+      ]
+    },
+    {
       "dataset_id": "bid-ledger",
       "tier": "wave3",
       "git_commit": false,

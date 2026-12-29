@@ -118,6 +118,7 @@
     "site/capability_ui_shell.mjs",
     "site/capability-profile-scrub.js",
     "site/capital_project_page.mjs",
+    "site/mta_contract_page.mjs",
     "site/cardinality_adaptive_facets.mjs",
     "site/carto_basemap.mjs",
     "site/ccrb_board_calendar.mjs",

@@ -1,0 +1,246 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "capability_reference",
+    "availability",
+    "asked",
+    "entry",
+    "companies",
+    "results",
+    "coverage",
+    "freshness",
+    "error"
+  ],
+  "properties": {
+    "capability_reference": {
+      "type": "string",
+      "const": "mta.contracts.get@1"
+    },
+    "availability": {
+      "type": "string",
+      "enum": [
+        "available",
+        "not_found",
+        "unavailable"
+      ]
+    },
+    "asked": {
+      "type": "object"
+    },
+    "entry": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "numbered",
+            "number_not_intact",
+            "several_orders",
+            "label_only"
+          ]
+        },
+        "number": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The contract number as the State printed it."
+        },
+        "company": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Why a yearly record has no usable contract number."
+        },
+        "lines": {
+          "type": "array",
+          "maxItems": 40,
+          "items": {
+            "type": "object"
+          },
+          "description": "One line for each year the State listed it, newest first. dates_read_as is our reading of a date printed with a year such as 0017."
+        },
+        "same_number": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "description": "Contracts of other companies under the same number."
+        },
+        "other_years": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "description": "Records of other years that may be the same contract. A lead, never counted."
+        },
+        "source": {
+          "type": "object"
+        },
+        "record": {
+          "type": "object"
+        }
+      }
+    },
+    "companies": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "matching": {
+          "type": "integer"
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "url",
+              "contracts",
+              "records_without_number",
+              "by_year"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "contracts": {
+                "type": "integer"
+              },
+              "records_without_number": {
+                "type": "integer"
+              },
+              "by_year": {
+                "type": "array",
+                "description": "What the MTA reported spending with the company in each year, over every row of that year.",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "fiscal_year",
+                    "spent_usd",
+                    "rows"
+                  ],
+                  "properties": {
+                    "fiscal_year": {
+                      "type": "integer"
+                    },
+                    "spent_usd": {
+                      "type": "number"
+                    },
+                    "rows": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "results": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "contracts": {
+          "type": "integer",
+          "description": "Contracts with a number that match."
+        },
+        "records_without_number": {
+          "type": "integer",
+          "description": "Yearly records without one that match. Not contracts, so never add the two."
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "coverage": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "freshness": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "error": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "record_dates": {
+      "type": "array",
+      "description": "When each kind of record behind this answer was last read from the City. state is behind when the copy is older than CityScroll allows; check city_page then.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "label",
+          "last_read_at",
+          "state",
+          "city_page"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "last_read_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "current",
+              "behind",
+              "unknown"
+            ]
+          },
+          "city_page": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
