@@ -646,6 +646,9 @@ export function validateRelationEvidence(projection, release, contract) {
   if (projection.schema !== EVIDENCE_PROJECTION_SCHEMA) return evidenceRefusal("wrong_schema", { schema: projection.schema ?? null });
   if (extraKey(projection, contract.projectionFields)) return evidenceRefusal("projection_field_not_published", { field: extraKey(projection, contract.projectionFields) });
   if (!isPlainObject(release) || release.schema !== contract.releaseSchema || !Array.isArray(release.rows)) return evidenceRefusal("release_absent");
+  if (release.rows.length > contract.limits.maxReleaseRows) {
+    return evidenceRefusal("resource_limit", { resource: "release_rows", limit: contract.limits.maxReleaseRows, required: release.rows.length });
+  }
   if (projection.release_id !== release.release_id) return evidenceRefusal("mixed_generations");
   if (projection.release_content_sha256 !== release.verification?.content_sha256) return evidenceRefusal("release_digest_mismatch");
   if (projection.method_version !== contract.methodVersion) return evidenceRefusal("method_version_mismatch");
