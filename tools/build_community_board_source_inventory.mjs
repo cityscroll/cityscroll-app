@@ -57,6 +57,8 @@ function roleRecord(board, role, raw, registryRole) {
   const url = source.url || source.source_url || null;
   const origin = sourceOrigin(url);
   const observed = Boolean(url);
+  // A source read again after the August pass carries the day it was rechecked.
+  const seenOn = source.rechecked_on || OBSERVED_ON;
   const stableKey = role === "upcoming_meetings"
     ? "publisher_event_id|start_at"
     : "publisher_document_id|document_url";
@@ -66,13 +68,14 @@ function roleRecord(board, role, raw, registryRole) {
   return {
     source_type: role,
     ...(source.adapter ? { adapter: source.adapter } : {}),
+    ...(source.rechecked_on ? { rechecked_on: source.rechecked_on } : {}),
     publisher: publisherFor(board, origin),
     publisher_kind: origin,
     url: isUrl(url) ? url : null,
     format: source.format || null,
     fetch_mode: source.fetch_mode || null,
     access_constraint: source.access_constraint || null,
-    seen_on: OBSERVED_ON,
+    seen_on: seenOn,
     archive_depth: archiveDepth,
     stable_key: observed ? stableKey : null,
     stable_event_key: role === "upcoming_meetings" && observed ? stableKey : null,
@@ -80,7 +83,7 @@ function roleRecord(board, role, raw, registryRole) {
     status: observed ? "verified" : "absent_in_pass",
     verification: {
       status: observed ? "observed" : "not_observed",
-      seen_on: OBSERVED_ON,
+      seen_on: seenOn,
       fetchability: observed ? fetchability(source.fetch_mode) : "unknown",
       access_note: source.verification?.access_note === "browser_required"
         ? "browser_protected"

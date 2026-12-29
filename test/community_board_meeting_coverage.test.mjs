@@ -66,6 +66,10 @@ function responseFor(url, { duplicate = false } = {}) {
     const bytes = new TextEncoder().encode(ics);
     return { ok: true, status: 200, headers: { get: () => "text/calendar" }, arrayBuffer: async () => bytes.buffer };
   }
+  if (/\/data\/meetings\.json$/.test(url)) {
+    const bytes = new TextEncoder().encode(JSON.stringify({ records: [{ id: "E1", name: "Board meeting", startTime: "2026-09-10T22:00:00.000Z" }] }));
+    return { ok: true, status: 200, headers: { get: () => "application/json" }, arrayBuffer: async () => bytes.buffer };
+  }
   const duplicateDocuments = duplicate
     ? `<a data-record-id="${id}" data-date="2026-09-11" href="${url}#minutes-1.pdf">Minutes one</a><a data-record-id="${id}" data-date="2026-09-12" href="${url}#minutes-2.pdf">Minutes two</a>`
     : `<a data-record-id="${duplicate ? id : `${url}#document`}" data-date="2026-09-11" href="${url}#minutes.pdf">Minutes</a>`;
@@ -101,7 +105,7 @@ test("the coverage builder accounts for both roles across all 59 boards", async 
       counts[row.state] = (counts[row.state] || 0) + 1;
       return counts;
     }, {}),
-    { indexed: 47, "checked-empty": 49, unavailable: 7, "not-yet-checked": 15 },
+    { indexed: 49, "checked-empty": 49, unavailable: 5, "not-yet-checked": 15 },
   );
   // A role covered by a retained snapshot is read from that snapshot. The build
   // must not reach for the publisher page the snapshot exists because of.

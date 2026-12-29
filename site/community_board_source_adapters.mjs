@@ -45,7 +45,7 @@ export const COMMUNITY_BOARD_SOURCE_ADAPTER_CONTRACTS = Object.freeze({
     id: "google_calendar_v1",
     formats: Object.freeze(["ics", "google_calendar"]),
     record_kinds: Object.freeze(["event"]),
-    max_bytes: 1_000_000,
+    max_bytes: 4_000_000,
     contract: "explicit iCalendar feed or a public Google Calendar embed whose calendar id yields /public/basic.ics; UID, DTSTART, and board evidence are required for a usable event",
   }),
   pdf_calendar_v1: Object.freeze({
@@ -61,6 +61,13 @@ export const COMMUNITY_BOARD_SOURCE_ADAPTER_CONTRACTS = Object.freeze({
     record_kinds: Object.freeze(["document", "event"]),
     max_bytes: 5_000_000,
     contract: "explicit JSON records and field map, or a public shared-view embed whose signed readSharedViewData payload maps date/title/record fields; Airtable API tokens are never invented",
+  }),
+  meeting_data_json_v1: Object.freeze({
+    id: "meeting_data_json_v1",
+    formats: Object.freeze(["json"]),
+    record_kinds: Object.freeze(["event"]),
+    max_bytes: 2_000_000,
+    contract: "the public /data/meetings.json file a board's own meetings page loads; each event requires the publisher's id and start time",
   }),
   video_record_v1: Object.freeze({
     id: "video_record_v1",
@@ -80,9 +87,14 @@ export const COMMUNITY_BOARD_TRANSPORT_DEFAULTS = Object.freeze({
 /** Identifying User-Agent for board-owned hosts that refuse empty or generic browser UAs. */
 export const COMMUNITY_BOARD_ACQUISITION_USER_AGENT = "cityscroll-community-board-acquisition/1.0";
 
+/** Words a wall shows a reader in place of the page. */
+const CHALLENGE_WORDS = /\b(?:verifying your browser before|checking your browser before|verify (?:that )?you are (?:a )?human|complete the (?:re)?captcha|request unsuccessful\. incapsula)/i;
+
 /**
  * Challenge / access-denied HTML is a transport failure, not ordinary page copy.
  * A bare "challenge" match rejects publisher prose such as "identify challenges".
+ * A captcha on a page's own contact or sign-up form is not a wall either: the
+ * page is there. A captcha counts only when little else came with it.
  */
 export function looksLikeChallengeHtml(text, contentType = "text/html") {
   if (!/html/i.test(String(contentType || ""))) return false;
@@ -92,8 +104,10 @@ export function looksLikeChallengeHtml(text, contentType = "text/html") {
   if (/just a moment/i.test(body) && /(?:cdn-cgi|cf-browser-verification|challenge-platform|cf-challenge)/i.test(body)) {
     return true;
   }
-  if (/\bcaptcha\b/i.test(body) && /(?:cdn-cgi|cf-|challenge-platform|recaptcha)/i.test(body)) return true;
-  return false;
+  const shown = body.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, " ").replace(/<!--[\s\S]*?-->/g, " ");
+  if (CHALLENGE_WORDS.test(shown.replace(/<[^>]+>/g, " ").replace(/\s+/g, " "))) return true;
+  return /\bcaptcha\b/i.test(body) && /(?:cdn-cgi|cf-|challenge-platform|recaptcha)/i.test(body)
+    && (shown.match(/<a\s[^>]*href=/gi) || []).length < 5;
 }
 
 /**
@@ -1233,6 +1247,9 @@ function upcomingCalendarFloor(source, options = {}) {
   return floor.toISOString().slice(0, 10);
 }
 
+/** Holidays boards mark on their calendars as whole days. */
+const CALENDAR_HOLIDAY = /^(?:new year['’]?s (?:day|eve)|martin luther king|mlk day|presidents['’]? day|memorial day|juneteenth(?: (?:holiday|day))?$|independence day|labor day|columbus day|indigenous peoples|election day|veterans['’]? day|thanksgiving|black friday|christmas (?:day|eve))/i;
+
 export function parseGoogleCalendarSource(ics, source = {}, options = {}) {
   const descriptor = { ...source, committee_registry: options.committeeRegistry || source.committee_registry };
   const receipt = normalizeObservedReceipt(options.receipt || source.observed_receipt || {}, descriptor, { parser: "google_calendar_v1", observed_at: options.observedAt });
@@ -1248,6 +1265,7 @@ export function parseGoogleCalendarSource(ics, source = {}, options = {}) {
     const date = startAt?.slice(0, 10) || publishedDate;
     if (!uid || !date || !instanceId) return [];
     if (floor && date < floor) return [];
+    if (!startAt && CALENDAR_HOLIDAY.test(icsField(block, "SUMMARY") || "")) return [];
     if (seen.has(instanceId)) return [];
     seen.add(instanceId);
     const bodyId = icsField(block, "X-BOARD-ID") || icsField(block, "X-BODY-ID") || source.board_id || source.body_id;
@@ -1907,6 +1925,60 @@ export function parseAirtableSource(payload, source = {}, options = {}) {
   });
 }
 
+/** The data file a board's meetings page loads, on the page's own host. */
+function meetingDataUrl(url) {
+  return new URL("/data/meetings.json", url).href;
+}
+
+export function parseMeetingDataSource(payload, source = {}, options = {}) {
+  const descriptor = { ...source, committee_registry: options.committeeRegistry || source.committee_registry };
+  const receipt = normalizeObservedReceipt(options.receipt || source.observed_receipt || {}, descriptor, { parser: "meeting_data_json_v1", observed_at: options.observedAt });
+  const input = jsonInput(payload);
+  if (!Array.isArray(input?.records)) {
+    throw Object.assign(new Error("the meeting data file holds no list of meetings"), { name: "malformed_meeting_data" });
+  }
+  const floor = upcomingCalendarFloor(descriptor, { ...options, receipt });
+  const page = explicitUrl(source);
+  const modes = { virtual: "virtual", hybrid: "hybrid", "in person": "in-person", "in-person": "in-person" };
+  return input.records.flatMap((entry) => {
+    const id = clean(entry?.id, 240);
+    const instant = clean(entry?.startTime, 80);
+    if (!id || !/^\d{4}-\d{2}-\d{2}T[\d:.]+Z$/.test(instant)) return [];
+    // The file gives UTC times. An evening meeting falls on the New York day.
+    const startAt = newYorkStartAt(instant);
+    const date = startAt.slice(0, 10);
+    if (floor && date < floor) return [];
+    const bodyId = clean(source.board_id || source.body_id, 100) || null;
+    const name = clean(entry.name, 480);
+    const venue = clean(entry.location, 300) || null;
+    const address = String(entry.address || "").split("\n").map((line) => clean(line, 300))
+      .filter((line) => line && line !== venue).join(", ") || null;
+    const committee = (Array.isArray(entry.committees) ? entry.committees : [])
+      .map((value) => clean(value, 300)).find((value) => value && !/^full board$/i.test(value));
+    const registerUrl = safeUrl(entry.registrationLink);
+    return [record(descriptor, {
+      record_kind: "event",
+      record_id: id,
+      board_id: bodyId,
+      body_evidence: bodyId ? { board_id: bodyId, basis: "explicit_source_descriptor" } : null,
+      date,
+      start_at: startAt,
+      end_at: /Z$/.test(String(entry.endTime || "")) ? newYorkStartAt(entry.endTime) : null,
+      title: entry.canceled === true && !/^cancel/i.test(name) ? `CANCELED: ${name}` : name,
+      venue_name: venue,
+      address,
+      mode: modes[clean(entry.mode, 40).toLowerCase()] || "not-stated",
+      description: entry.agenda,
+      ...(committee ? { committee: { name: committee } } : {}),
+      format: "json",
+      publisher_identifier: id,
+      publisher_event_id: id,
+      record_url: page ? `${page.replace(/\/$/, "")}/${encodeURIComponent(id)}` : null,
+      participation: registerUrl ? { links: [{ label: "Register to attend", url: registerUrl }], remote_join_url: null } : undefined,
+    }, receipt)];
+  });
+}
+
 export function parseVideoRecordSource(payload, source = {}, options = {}) {
   const descriptor = { ...source, committee_registry: options.committeeRegistry || source.committee_registry };
   const receipt = normalizeObservedReceipt(options.receipt || source.observed_receipt || {}, descriptor, { parser: "video_record_v1", observed_at: options.observedAt });
@@ -1945,6 +2017,7 @@ export function parseCommunityBoardSource(payload, source = {}, options = {}) {
   if (adapter === "google_calendar_v1") return parseGoogleCalendarSource(payload, source, options);
   if (adapter === "pdf_calendar_v1") return parsePdfCalendarSource(payload, source, options);
   if (adapter === "airtable_v1") return parseAirtableSource(payload, source, options);
+  if (adapter === "meeting_data_json_v1") return parseMeetingDataSource(payload, source, options);
   if (adapter === "video_record_v1") return parseVideoRecordSource(payload, source, options);
   return [];
 }
@@ -2040,7 +2113,7 @@ export async function fetchCommunityBoardSource(source = {}, { fetchImpl = globa
   if (!contract || !url || typeof fetchImpl !== "function") {
     return { records: [], receipt: normalizeObservedReceipt({ ...baseReceipt, reason: "source_contract_unavailable" }, source) };
   }
-  const fetchUrls = [url];
+  const fetchUrls = [adapterId(source) === "meeting_data_json_v1" ? meetingDataUrl(url) : url];
   if ((adapterId(source) === "nyc_official_calendar_v1" || adapterId(source) === "pdf_calendar_v1") && /^https:\/\/www\.nyc\.gov\//i.test(url)) {
     fetchUrls.push(url.replace(/^https:\/\/www\.nyc\.gov\//i, "https://www1.nyc.gov/"));
   }

@@ -5939,13 +5939,15 @@
       "source_roles": {
         "upcoming_meetings": {
           "source_type": "upcoming_meetings",
+          "adapter": "meeting_data_json_v1",
+          "rechecked_on": "2026-12-29",
           "publisher": "Manhattan Community Board 8",
           "publisher_kind": "board_owned_official",
-          "url": "https://www.cb8m.com/calendar/",
-          "format": "explicit board calendar",
-          "fetch_mode": "browser-required",
-          "access_constraint": "browser_required",
-          "seen_on": "2026-08-13",
+          "url": "https://cb8m.com/meetings",
+          "format": "board-owned meeting data file",
+          "fetch_mode": "machine-fetchable",
+          "access_constraint": null,
+          "seen_on": "2026-12-29",
           "archive_depth": {
             "status": "unknown",
             "earliest_year": null,
@@ -5957,9 +5959,9 @@
           "status": "verified",
           "verification": {
             "status": "observed",
-            "seen_on": "2026-08-13",
-            "fetchability": "browser_required",
-            "access_note": "browser_protected",
+            "seen_on": "2026-12-29",
+            "fetchability": "machine_fetchable",
+            "access_note": null,
             "receipt_ref": "site/data/non_council_outcome_sources/verification_receipts/community_board_sources_2026-08-13.json",
             "reason": null
           }
@@ -6097,13 +6099,15 @@
       "source_roles": {
         "upcoming_meetings": {
           "source_type": "upcoming_meetings",
+          "adapter": "google_calendar_v1",
+          "rechecked_on": "2026-12-29",
           "publisher": "Manhattan Community Board 9",
           "publisher_kind": "board_owned_official",
           "url": "https://www.cb9m.org/cal_events",
-          "format": "explicit board calendar",
+          "format": "board page with a public Google Calendar",
           "fetch_mode": "machine-fetchable",
           "access_constraint": null,
-          "seen_on": "2026-08-13",
+          "seen_on": "2026-12-29",
           "archive_depth": {
             "status": "unknown",
             "earliest_year": null,
@@ -6115,7 +6119,7 @@
           "status": "verified",
           "verification": {
             "status": "observed",
-            "seen_on": "2026-08-13",
+            "seen_on": "2026-12-29",
             "fetchability": "machine_fetchable",
             "access_note": null,
             "receipt_ref": "site/data/non_council_outcome_sources/verification_receipts/community_board_sources_2026-08-13.json",
@@ -7048,13 +7052,14 @@
       "source_roles": {
         "upcoming_meetings": {
           "source_type": "upcoming_meetings",
+          "rechecked_on": "2026-12-29",
           "publisher": "Queens Community Board 3",
           "publisher_kind": "board_owned_official",
-          "url": "https://queenscb3.cityofnewyork.us/calendar/",
-          "format": "board-owned WordPress HTML",
-          "fetch_mode": "browser/API required",
-          "access_constraint": "browser_required",
-          "seen_on": "2026-08-13",
+          "url": "https://queenscb3.cityofnewyork.us/events/list/",
+          "format": "board-owned WordPress HTML/event calendar",
+          "fetch_mode": "machine-fetchable",
+          "access_constraint": null,
+          "seen_on": "2026-12-29",
           "archive_depth": {
             "status": "unknown",
             "earliest_year": null,
@@ -7066,9 +7071,9 @@
           "status": "verified",
           "verification": {
             "status": "observed",
-            "seen_on": "2026-08-13",
-            "fetchability": "browser_required",
-            "access_note": "browser_protected",
+            "seen_on": "2026-12-29",
+            "fetchability": "machine_fetchable",
+            "access_note": null,
             "receipt_ref": "site/data/non_council_outcome_sources/verification_receipts/community_board_sources_2026-08-13.json",
             "reason": null
           }

@@ -1,0 +1,85 @@
+{
+ "syncedAt": "2026-12-29T16:45:45.110513+00:00",
+ "records": [
+  {
+   "id": "E336",
+   "name": "Voting Reform and Charter Revision Task Force - January 2027",
+   "startTime": "2027-01-12T23:30:00.000Z",
+   "endTime": "2027-01-13T01:30:00.000Z",
+   "meetingLengthHours": 2,
+   "committees": [
+    "Voting Reform and Charter Revision Task Force"
+   ],
+   "agenda": "1. Presentation by guest speaker, Richard Briffault, the Joseph Chamberlain Professor of Legislation at Columbia Law School, on Charter Revision Politics and the Charter Revision Process. \n2. Discussion and Q & A\n3. Old Business\n4. New Business\n",
+   "registrationLink": "https://cb8m.fillout.com/attend?Meeting=recb4DNg46ea35U3r",
+   "attachments": [],
+   "materialsLink": null,
+   "minutesLink": null,
+   "youtubeLink": null,
+   "location": null,
+   "address": null,
+   "mode": "Virtual",
+   "canceled": false
+  },
+  {
+   "id": "E160",
+   "name": "Land Use Committee - January 2027",
+   "startTime": "2027-01-13T23:30:00.000Z",
+   "endTime": "2027-01-14T01:30:00.000Z",
+   "meetingLengthHours": 2,
+   "committees": [
+    "Land Use Committee"
+   ],
+   "agenda": "1. **PUBLIC HEARING: 655 Madison Avenue (Between East 60th Street and East 61st Street). **Two zoning authorizations for a transit improvement bonus and to modify bulk regulations are sought to facilitate a proposed 74-story, 1,162-foot tall mixed-use building by the private applicant, 655 Madison LLC (Extell Development).\n    1. [Zoning Application Portal Information](https://zap.planning.nyc.gov/projects/2025M0265)\n    2. The applicant's presentation will be available prior to the meeting.\n2. Old business\n3. New business\n",
+   "registrationLink": "https://cb8m.fillout.com/attend?Meeting=rec3jsFOaMtaCeZsp",
+   "attachments": [],
+   "materialsLink": null,
+   "minutesLink": null,
+   "youtubeLink": null,
+   "location": "The Mezzanine, Northeastern University",
+   "address": "The Mezzanine, Northeastern University\n221 East 71st Street (between Third and Second Avenues)\nNew York, NY",
+   "mode": "Hybrid",
+   "canceled": false
+  },
+  {
+   "id": "E127",
+   "name": "Zoning, Development, and Housing Committee - October 2026",
+   "startTime": "2026-10-27T22:30:00.000Z",
+   "endTime": "2026-10-28T00:30:00.000Z",
+   "meetingLengthHours": 2,
+   "committees": [
+    "Zoning, Development, and Housing Committee"
+   ],
+   "agenda": "1. TBA\n2. Old business\n3. New business\n",
+   "registrationLink": null,
+   "attachments": [],
+   "materialsLink": null,
+   "minutesLink": null,
+   "youtubeLink": null,
+   "location": null,
+   "address": null,
+   "mode": "Virtual",
+   "canceled": true
+  },
+  {
+   "id": "E1",
+   "name": "Transportation Committee - December 2025",
+   "startTime": "2025-12-03T23:30:00.000Z",
+   "endTime": "2025-12-04T01:30:00.000Z",
+   "meetingLengthHours": 2,
+   "committees": [
+    "Transportation Committee"
+   ],
+   "agenda": "1. PUBLIC HEARING: A New DOT Revocable Consent Application to install a stoop and fenced-in area, including steps and trash enclosures at 350 East 69th Street (Between Second and First Avenues)\n    1. [350 East 69th Street Materials](https://www.cb8m.com/wp-content/uploads/2024/12/Caroline-Hrincar-and-Vladimir-Hrincar_Signed-Plans.pdf)\n    2. **RESOLUTION:** [Revocable Consent Request – 350 East 69th Street Resolution](https://www.cb8m.com/wp-content/uploads/2024/12/1225-Revocable-Consent-Request-%E2%80%93-350-East-69th-Street-Resolution.pdf)\n2. A request to change parking regulations on the south side of East 62nd Street between the Queensboro Bridge exit and 1st Avenue from \"No Standing 7AM to Midnight Except Sunday\" to \"No Standing Anytime\"\n    1. [East 62nd Street No Standing Presentation](https://www.cb8m.com/wp-content/uploads/2024/12/East-62nd-Street-No-Standing-Presentation.pdf)\n    2. [East 62nd Street No Standing Video Resource](https://drive.google.com/file/d/1UeJbrBhEf04P9_iWcGNqZRZuZzzzqi2L/view?usp=drive_link)\n3. Discussion regarding helicopter noise and calls to ban non-essential helicopter flights\n4. Updates from the NYC Department of Transportation\n5. Old Business\n6. New Business\n",
+   "registrationLink": null,
+   "attachments": [],
+   "materialsLink": null,
+   "minutesLink": "https://www.cb8m.com/wp-content/uploads/2024/12/1225-December-2025-Transportation-Committee-Minutes.pdf",
+   "youtubeLink": "https://www.youtube.com/watch?v=_QLLWJoTwb8",
+   "location": null,
+   "address": null,
+   "mode": "Virtual",
+   "canceled": false
+  }
+ ]
+}
