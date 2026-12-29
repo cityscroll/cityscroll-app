@@ -59,7 +59,8 @@
 # while the local functional test site copies them without a Worker.
 #
 # relations_reads.mjs is a build and server module that loads its contract and
-# validator from outside site/. No browser module imports it.
+# validator from outside site/. relations_replay.mjs builds on it. No browser
+# module imports either.
 #
 # The list below is parsed as consecutive "  - value" lines. A comment inside
 # either list ends it, so keep prose here.
@@ -207,6 +208,7 @@ exclude:
   - internal
   - node_modules
   - relations_reads.mjs
+  - relations_replay.mjs
   - relationships-data.json
   - tasks
   - test
