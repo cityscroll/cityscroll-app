@@ -343,14 +343,25 @@ export function procurementSourceReadDates({ spine, awards, mta, nativeFixtures,
     passport_public_contracts: spineSources.passport_contracts?.population?.pulled_on,
     passport_public_rfx: spineSources.passport_rfx?.population?.pulled_on || spineSources.passport_contracts?.population?.pulled_on,
     city_record: awards?.source_snapshot?.snapshot_date || awards?.materialized_at,
-    mta_annual_contracts: mta?.retrieval?.annual_contracts || mta?.generated_at,
-    mta_cd_awards: mta?.retrieval?.cd_awards || mta?.generated_at,
+    mta_annual_contracts: mta?.retrieval?.annual_contracts,
+    mta_cd_awards: spineSources.mta_cd_awards?.retrieved_at || mta?.retrieval?.cd_awards,
     nys_contract_reporter: native("nys_contract_reporter"),
     mta_current_opportunities: native("mta_current_opportunities"),
     mta_bid_results: native("mta_bid_results"),
   };
   return Object.fromEntries(Object.entries(readAt).filter(([, at]) => at)
     .map(([source, at]) => [source, { status: "available", generated_at: at }]));
+}
+
+/**
+ * The awards each refresh reads from the MTA's page, kept with the other
+ * refreshed rows, then any award in the tracked file that they do not hold.
+ */
+function withRefreshedMtaAwards(mta, spine) {
+  const read = spine?.rows?.mta_cd_awards;
+  if (!read?.length) return mta;
+  const held = new Set(read.map((row) => row.source_record_id));
+  return { ...mta, cd_awards: [...read, ...(mta?.cd_awards || []).filter((row) => !held.has(row.source_record_id))] };
 }
 
 export function buildProcurementArtifacts(spine, awards, options = {}) {
@@ -373,7 +384,7 @@ export function buildProcurementArtifacts(spine, awards, options = {}) {
     materializationSpine,
     awards,
     nativeFixtures,
-    options.mtaSources,
+    withRefreshedMtaAwards(options.mtaSources, spine),
     { retainedFamilies: null },
   );
   const publication = describeCrolAwardPublication({

@@ -11,7 +11,7 @@ import {
   normalizeMtaAnnualContractRow,
   parseMtaCdRecentAwardsHtml,
 } from "../worker/src/lib/mta_procurement_source_records.mjs";
-import { buildProcurementArtifacts } from "../tools/build_shared_procurement_read_model.mjs";
+import { buildProcurementArtifacts, procurementSourceReadDates } from "../tools/build_shared_procurement_read_model.mjs";
 import { renderProcurementDocument } from "../site/procurement_document.mjs";
 import { buildAgencyConstellationView } from "../site/agency_constellation_model.mjs";
 import { agencyRouteAliasTarget, resolveAgencyIdentity } from "../site/agency_identity.mjs";
@@ -68,6 +68,29 @@ test("C&D parser admits A37703 with the official award fields", () => {
   assert.equal(award.award_date, "July 20, 2026");
   assert.equal(award.award_amount, 10713000);
   assert.deepEqual(award.snapshot_metadata, fixture.cd_awards_snapshot_metadata);
+});
+
+test("awards read by the refresh join the tracked ones and carry the date of their own read", () => {
+  const readAt = "2026-12-29T19:01:44.000Z";
+  const held = fixture.cd_awards[0];
+  const read = (id, extra = {}) => ({
+    ...held, source_record_id: id, retrieved_at: readAt,
+    normalized_snapshot: { ...held.normalized_snapshot, source_record_id: id, contract_number: id, contract_id: id, ...extra },
+  });
+  const spine = {
+    ...emptySpine(),
+    rows: { ...emptySpine().rows, mta_cd_awards: [read("D81763", { award_amount: 20790410.46, contract_amount: 20790410.46 }), read("A37703", { vendor_name: "Renamed Group, Inc." })] },
+    sources: { mta_cd_awards: { retrieved_at: readAt } },
+  };
+  const { model, browse } = buildProcurementArtifacts(spine, { rows: [] }, { mtaSources: fixture });
+  assert.deepEqual(model.rows.map((row) => row.identity_keys.contract_ids[0]).sort(), ["8000000863", "A37703", "D81763"]);
+  assert.equal(browse.rows.find((row) => row.contract_id === "A37703").vendor_name, "Renamed Group, Inc.");
+  assert.equal(model.sources.mta_cd_awards.generated_at, readAt);
+  assert.equal(model.sources.mta_annual_contracts.generated_at, fixture.retrieval.annual_contracts);
+  // The date a file was written is not the date its records were read.
+  const undated = procurementSourceReadDates({ spine: emptySpine(), mta: { generated_at: readAt } });
+  assert.equal(undated.mta_cd_awards, undefined);
+  assert.equal(undated.mta_annual_contracts, undefined);
 });
 
 test("MTA fixtures reach canonical detail and retain independent receipts", () => {
