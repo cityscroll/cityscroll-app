@@ -177,3 +177,46 @@ test("solicitation notices populate provenance.lifecycle open/closed from due_da
   }, { ruleIndex: RULE_INDEX, nowMs });
   assert.equal(rollingDoc.provenance.lifecycle, undefined);
 });
+
+test("a solicitation due time with no zone is read as New York wall-clock time", () => {
+  const lifecycleAt = (dueDate, now) => materializeCityRecordSearchDocument({
+    request_id: "20261101001",
+    title: "Street Tree Pruning Services",
+    section: "Procurement",
+    notice_type: "Solicitation",
+    due_date: dueDate,
+  }, { ruleIndex: RULE_INDEX, nowMs: Date.parse(now) }).provenance.lifecycle;
+
+  // The search worker runs in UTC, so pin that zone here: the answer must not
+  // depend on the zone of the machine that runs the test.
+  const runnerZone = process.env.TZ;
+  process.env.TZ = "UTC";
+  try {
+    // Standard time: 14:00 in New York is 19:00 UTC.
+    const winterDue = "2026-11-19 14:00:00";
+    assert.deepEqual(lifecycleAt(winterDue, "2026-11-19T16:00:00.000Z"), {
+      state: "open",
+      due_date: winterDue,
+    });
+    assert.deepEqual(lifecycleAt(winterDue, "2026-11-19T19:30:00.000Z"), {
+      state: "closed",
+      due_date: winterDue,
+    });
+
+    // Daylight time: 14:00 in New York is 18:00 UTC.
+    const summerDue = "2026-07-15 14:00:00";
+    assert.equal(lifecycleAt(summerDue, "2026-07-15T17:30:00.000Z").state, "open");
+    assert.equal(lifecycleAt(summerDue, "2026-07-15T18:30:00.000Z").state, "closed");
+
+    // The same wall-clock reading applies to the "T" spelling.
+    assert.equal(lifecycleAt("2026-11-19T14:00:00", "2026-11-19T16:00:00.000Z").state, "open");
+
+    // A due date that names its own zone is honoured as written.
+    assert.equal(lifecycleAt("2026-11-19T14:00:00.000Z", "2026-11-19T16:00:00.000Z").state, "closed");
+    assert.equal(lifecycleAt("2026-11-19T14:00:00-05:00", "2026-11-19T16:00:00.000Z").state, "open");
+    assert.equal(lifecycleAt("2026-11-19T14:00:00-05:00", "2026-11-19T19:30:00.000Z").state, "closed");
+  } finally {
+    if (runnerZone === undefined) delete process.env.TZ;
+    else process.env.TZ = runnerZone;
+  }
+});
