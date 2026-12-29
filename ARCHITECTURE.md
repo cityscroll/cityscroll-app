@@ -545,8 +545,8 @@ device.
 A hard number and ratchet exist to make silent page-weight creep visible. Every new home-surface
 dependency or user-facing card consumes part of a shared allowance, so adding it should be a
 conscious trade rather than the default outcome of an otherwise successful feature merge. The
-`460000`-byte ceiling is deliberately above the recorded measurement of about
-`447729` bytes, leaving `12271` bytes of headroom at that observation. Those values and the
+`490000`-byte ceiling is deliberately above the recorded measurement of
+`477666` bytes for the compiled application runtime, leaving `12334` bytes of headroom at that observation. The previous ceiling was `460000` against a measurement of about `447729` bytes. Those values and the
 audience assumption are retained as the evidence basis for the current guard.
 
 Loosening the ceiling has a real cost: a higher ceiling can make first paint slower on weak

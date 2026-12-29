@@ -1,8 +1,10 @@
 import { execFileSync } from "node:child_process";
 import http from "node:http";
-import { readFile } from "node:fs/promises";
+import { mkdtemp, readFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { join, normalize, relative } from "node:path";
 import { pathToFileURL } from "node:url";
+import { hydrateApplicationRuntimeRelease, RUNTIME_PREFIX } from "./hydrate_application_runtime_release.mjs";
 import { handleNearYou } from "../worker/src/near_you.mjs";
 import { buildNearYou, residentialPlacesFromNtaLayer } from "./build_worker_route_read_models.mjs";
 import { primaryDocumentOutputs } from "./build_primary_documents.mjs";
@@ -126,6 +128,36 @@ function browseDocuments() {
   return builtDocuments;
 }
 
+// The compiled runtime is not part of the source tree. Browser checks read the
+// same pinned chunks the public site overlays, from the built site when that
+// overlay already exists and from a disposable restore otherwise.
+let compiledRuntimeDir = null;
+function compiledRuntimeOverlay() {
+  compiledRuntimeDir ??= (async () => {
+    const dir = await mkdtemp(join(tmpdir(), "cityscroll-application-runtime-"));
+    await hydrateApplicationRuntimeRelease({
+      root: process.cwd(),
+      disposableTree: true,
+      overlaySiteDir: dir,
+      receiptOut: join(dir, "application-runtime-release-receipt.json"),
+    });
+    return dir;
+  })();
+  return compiledRuntimeDir;
+}
+
+async function compiledRuntimeBytes(relativePath) {
+  if (!relativePath.startsWith(RUNTIME_PREFIX)) return null;
+  for (const base of [join(process.cwd(), "_site"), root]) {
+    try {
+      return await readFile(join(base, relativePath));
+    } catch {
+      // The built overlay or the source tree may not hold this chunk.
+    }
+  }
+  return readFile(join(await compiledRuntimeOverlay(), relativePath));
+}
+
 async function readGeographyFixture(relativePath) {
   for (const folder of ["address-index", "parcel-geography"]) {
     const prefix = `data/${folder}/`;
@@ -161,6 +193,14 @@ async function assetBody(pathname) {
   }
   const fixtureBody = await readGeographyFixture(relativePath);
   if (fixtureBody) return { body: fixtureBody, path: relativePath };
+  if (relativePath.startsWith(RUNTIME_PREFIX)) {
+    try {
+      const runtimeBody = await compiledRuntimeBytes(relativePath);
+      if (runtimeBody) return { body: runtimeBody, path: relativePath };
+    } catch {
+      return null;
+    }
+  }
   return null;
 }
 
@@ -228,7 +268,9 @@ const server = http.createServer(async (request, response) => {
   try {
     body = await readFile(join(root, relativePath === "/" ? "index.html" : relativePath));
   } catch {
-    body = await readGeographyFixture(relativePath);
+    body = relativePath.startsWith(RUNTIME_PREFIX)
+      ? await compiledRuntimeBytes(relativePath).catch(() => null)
+      : await readGeographyFixture(relativePath);
   }
   if (body !== null) {
     const contentType = /\.(mjs|js)$/.test(url.pathname)

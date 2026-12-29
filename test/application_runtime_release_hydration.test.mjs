@@ -122,10 +122,13 @@ test("browser builds and offline CI hydrate the compiled runtime after the pin c
   const build = readFileSync(new URL("../tools/build_cloudflare_pages.mjs", import.meta.url), "utf8");
   const prep = readFileSync(new URL("../tools/prepare_functional_site.sh", import.meta.url), "utf8");
   const seed = readFileSync(new URL("../tools/seed_pins.mjs", import.meta.url), "utf8");
+  const capture = readFileSync(new URL("../tools/serve_near_you_capture.mjs", import.meta.url), "utf8");
   assert.match(build, /hydrate_application_runtime_release\.mjs/);
   assert.ok(build.indexOf("hydrate_application_runtime_release.mjs") < build.indexOf("check_client_module_assets.mjs"));
   assert.match(prep, /hydrate_application_runtime_release\.mjs --disposable-tree --overlay-site-dir _site/);
   assert.match(seed, /hydrate_application_runtime_release\.mjs/);
+  assert.match(capture, /hydrateApplicationRuntimeRelease/);
+  assert.match(capture, /RUNTIME_PREFIX/);
   assert.match(ci, /ensure-application-runtime-release/);
   const restore = ci.indexOf("actions/cache/restore@v4");
   const overlay = ci.indexOf("ensure-application-runtime-release");

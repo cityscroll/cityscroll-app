@@ -303,7 +303,7 @@ def check_map_failure_never_drops_focus_to_body(browser) -> None:
     # removed the focused control, then repaints after the first restores focus to Retry.
     attempts = page.evaluate(
         """async () => {
-          const {mountLandBrowseMap} = await import('/app/map_runtime.mjs');
+          const {mountLandBrowseMap} = await globalThis.ensureLandMapRuntime();
           const host = document.getElementById('land-results-grid');
           const rows = globalThis.lRows || [];
           const results = await Promise.allSettled([
