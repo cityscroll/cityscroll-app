@@ -2184,7 +2184,7 @@
           "unit": "ms",
           "input_digest": "3ae116efb27aa9fdea0cd2b80049b734bb9688ad01146deaf06bfda3b9ba4676",
           "revisions": {
-            "incumbent": "origin/main@bcc5754b0b3b1be510cab28a28dee0d6a6e1da34",
+            "incumbent": "origin/main@bcc5754b0b3b",
             "candidate": "convoy/reconcile-lags"
           },
           "engine_counts": {
@@ -2204,7 +2204,7 @@
           "median": 3.000124999999997
         }
       },
-      "evidence_digest": "7a4c556ad9494e0bc4ad5473a27b9ede70de461efd4f8e549a94e57edc1bf42d",
+      "evidence_digest": "1bd84a8a3fde6fb0432f4988157d995ff9c065678ce34149df9c593e0f3bad8d",
       "expires_at": "2027-12-31",
       "code_digest": "94095ece9ff94fe0dda325f8c33849e769e424365ff74184670fccf2622f2bd3"
     },
@@ -2230,7 +2230,7 @@
           "unit": "ms",
           "input_digest": "d9dec48a69e86a96734b8bdf7dc7d7da72a3c0144bcdfab4be18a22f6e363860",
           "revisions": {
-            "base": "339f36d0dffceef09ae6e00313fd5ed583f882b8",
+            "base": "339f36d0dffc",
             "node": "v26.15.1"
           },
           "engine_counts": {
@@ -2253,7 +2253,7 @@
           "median": 41.152
         }
       },
-      "evidence_digest": "b750a2496ce99802dce658053dab0d3c3c8601f49e71118384c6f586035f6020",
+      "evidence_digest": "78599574f28d3aa96a3a0a801e9e3e1ffd6affb498dc9b5ceed213f24d04da97",
       "expires_at": "2027-12-31",
       "recheck_trigger": {
         "metric": "registered contract input rows",
@@ -2284,7 +2284,7 @@
           "unit": "ms",
           "input_digest": "d9dec48a69e86a96734b8bdf7dc7d7da72a3c0144bcdfab4be18a22f6e363860",
           "revisions": {
-            "base": "339f36d0dffceef09ae6e00313fd5ed583f882b8",
+            "base": "339f36d0dffc",
             "node": "v26.15.1"
           },
           "engine_counts": {
@@ -2307,7 +2307,7 @@
           "median": 85.301
         }
       },
-      "evidence_digest": "e3ce57dcdf97c2161cfd8b9f0cc984d6aadeec8429f677d86847dc55cadf21e7",
+      "evidence_digest": "3542e1b7777a41f8bd4fcd2f826f3d8f751311f9c0e7824648eaa16c2f55aa35",
       "expires_at": "2027-12-31",
       "recheck_trigger": {
         "metric": "registered contract input rows",
@@ -2338,7 +2338,7 @@
           "unit": "ms",
           "input_digest": "d9dec48a69e86a96734b8bdf7dc7d7da72a3c0144bcdfab4be18a22f6e363860",
           "revisions": {
-            "base": "339f36d0dffceef09ae6e00313fd5ed583f882b8",
+            "base": "339f36d0dffc",
             "node": "v26.15.1"
           },
           "engine_counts": {
@@ -2361,7 +2361,7 @@
           "median": 85.301
         }
       },
-      "evidence_digest": "e3ce57dcdf97c2161cfd8b9f0cc984d6aadeec8429f677d86847dc55cadf21e7",
+      "evidence_digest": "3542e1b7777a41f8bd4fcd2f826f3d8f751311f9c0e7824648eaa16c2f55aa35",
       "expires_at": "2027-12-31",
       "recheck_trigger": {
         "metric": "registered contract input rows",
@@ -2391,7 +2391,7 @@
           "unit": "ms",
           "input_digest": "3ae116efb27aa9fdea0cd2b80049b734bb9688ad01146deaf06bfda3b9ba4676",
           "revisions": {
-            "incumbent": "origin/main@bcc5754b0b3b1be510cab28a28dee0d6a6e1da34",
+            "incumbent": "origin/main@bcc5754b0b3b",
             "candidate": "convoy/reconcile-lags"
           },
           "engine_counts": {
@@ -2411,7 +2411,7 @@
           "median": 0.1822920000000181
         }
       },
-      "evidence_digest": "8e1d8d091067f86f4ad82b12c734873bea868a1b6660006ff81f28e5c5a39842",
+      "evidence_digest": "80ca0a7a9d262d1edbe1daa4fdd058ae90f0c6bf3be51bebc5ac7270dabe7f2c",
       "expires_at": "2027-12-31",
       "code_digest": "4f0303f804f2cbaab7ccce538a3130b2a0ca699829eedd787448912b2e42e401"
     },

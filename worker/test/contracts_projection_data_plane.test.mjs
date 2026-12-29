@@ -81,7 +81,7 @@ const publicProjectionReads = (fetchMock) => fetchMock.mock.calls
   .map(({ arguments: [input] }) => new URL(input?.url || input).pathname)
   .filter((path) => path.startsWith("/data/analytics_registered_contracts"));
 
-test("contracts analysis answers from the whole population in the data store", async (t) => {
+test("contracts analysis covers the whole population held in R2", async (t) => {
   assert.ok(shards.length > 1, "the fixture must span more than one shard");
   const fetchMock = pagesFallback(t);
   for (const input of [{}, { groupBy: "agency", measure: "current" }, { groupBy: "vendor" }]) {
@@ -96,7 +96,7 @@ test("contracts analysis answers from the whole population in the data store", a
   assert.deepEqual(publicProjectionReads(fetchMock), []);
 });
 
-test("registered contracts browse reads the same population from the data store", async (t) => {
+test("registered contracts browse covers the same population held in R2", async (t) => {
   const fetchMock = pagesFallback(t);
   const { env } = dataPlane();
   const result = await executeContractsBrowse(workerContractsBrowse(env), { population: "registered", limit: 2 });
@@ -105,7 +105,7 @@ test("registered contracts browse reads the same population from the data store"
   assert.deepEqual(publicProjectionReads(fetchMock), []);
 });
 
-test("a shard missing from the data store is unavailable, never a partial answer", async (t) => {
+test("a missing shard makes the answer unavailable, never a partial answer", async (t) => {
   pagesFallback(t);
   const { env } = dataPlane({ missingShard: 1 });
   const result = await executeContractsAnalysis(workerContractsAnalysis(env), {});
