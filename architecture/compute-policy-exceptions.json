@@ -4946,10 +4946,11 @@
       "rationale": "The meeting-index file is one compute unit to the policy scanner because a brace in a regular expression extends the unit. The callable title parser was measured over 2,000 titles. It runs only while building the meeting index.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up pass, then five timed passes over 2,000 titles cycled from the committee-title cases in the named test.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "5725dbf10c3a92db181adf89ddd663924dfd1c5fbbf1aff7545cf2c962946e83",
+          "input_digest": "5ef74b4f34bd8e4416d18d625e5fd8b894f82cb280a73580f3f32e1aa5bca851",
           "revisions": {
             "base": "origin/main"
           },
@@ -4958,24 +4959,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 64800,
+            "value": 36293,
             "unit": "KiB process rss"
           },
           "samples": [
-            1.1655000000000015,
-            0.9135419999999996,
-            0.8205419999999961,
-            0.8177500000000038,
-            0.8018749999999955
+            0.736542,
+            0.8889999999999958,
+            0.7435410000000076,
+            0.7725829999999974,
+            0.7522919999999971
           ],
-          "median": 0.8205419999999961
-        },
-        "fixture": "test/community_board_signal_harvest.test.mjs",
-        "sampling": "One warm-up pass, then five timed passes over 2,000 titles cycled from the committee-title cases in the named test."
+          "median": 0.7522919999999971
+        }
       },
-      "evidence_digest": "214c85c532e43713a4822092e87d03e0304d3fb3ac21a82d535c4127e4bee68f",
+      "evidence_digest": "c19d48a26d0fb9856535f28b6f392e88a599b3470e8940627c2392aef90e2db1",
       "expires_at": "2027-12-31",
-      "code_digest": "01d7f65e59cf324f67dd1d6876afd47d2e205b14cdf6a372d8bc1455a536b2e3"
+      "code_digest": "9122f15dd963fba5b412f41ae656bfc237109132718d8f15b585feedc843ad11"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4990,37 +4989,38 @@
         "value": 15,
         "unit": "ms"
       },
-      "rationale": "The source-adapter file is one compute unit to the policy scanner because a brace in a regular expression extends the unit. The public page fetch that contains the calendar harvest was measured on one small HTML page with no PDF body. It runs during the offline board refresh, not on a resident read.",
+      "rationale": "The source-adapter file is one compute unit to the policy scanner because a brace in a regular expression extends the unit. The public page fetch that contains the calendar harvest was measured on one board page and the month calendar it links to. It runs during the offline board refresh, not on a resident read.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up read, then five timed reads of one board page and its linked month calendar, five meetings, with the pause between two requests left out.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "39eae795182d87daf84ae6d1c83097378fe7522add6e99ef9eaf31f78243eba9",
+          "input_digest": "84b7d5d154be9119b886b6f666d05c83f3c24e4e83fe6bfe493f69c15a596f53",
           "revisions": {
-            "candidate": "convoy/rm-cb-calendars uncommitted, bound by code_digest"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 34771600,
-            "unit": "bytes rss"
+            "value": 35348,
+            "unit": "KiB process rss"
           },
           "samples": [
-            1.956124999999986,
-            6.456874999999968,
-            9.635333000000003,
-            6.8865410000000224,
-            4.5618330000000356
+            1.8309169999999995,
+            1.4571669999999983,
+            1.4264590000000013,
+            1.3526670000000038,
+            1.3461670000000012
           ],
-          "median": 6.456874999999968
+          "median": 1.4264590000000013
         }
       },
-      "evidence_digest": "1b5d5aa5264ecfac61a0d6d58743a4a9d037189901573f30414104e4378b9f09",
+      "evidence_digest": "c2faee8214110148a200900605ee9fc67b881045d6201d9fabf4c440d95b086d",
       "expires_at": "2027-12-31",
-      "code_digest": "68615706f16561bbb9a1ed7dc2cbcbd5d842933d8ed36776a70c4f23572744d9"
+      "code_digest": "7ad9940fdd60a8d113acb4122e7e6924d29c984e39dc65cd3d3e485d22ad2238"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
