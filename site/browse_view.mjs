@@ -78,6 +78,7 @@ import {
   renderConnectionTrace,
   renderRecurringLanguage,
 } from "./research_connections.mjs";
+import { inspectRelations, relationsIn, renderRelationInspection } from "./relations_inspection.mjs";
 
 import { landProjectHref } from "./land_project_route.mjs";
 export const BROWSE_FACETS = Object.freeze({
@@ -1272,6 +1273,61 @@ function renderBrowseConnections(connections) {
   return `${entrances}${trace}`;
 }
 
+/**
+ * Documented relations whose cited evidence came with the payload as its
+ * research extension (tools/build_relations_reads.mjs). A record in the scope
+ * or on the page gets an entrance; the selected record gets the comparison,
+ * under the same query, direction and return address as the connections above.
+ * With no verified evidence the result is null and nothing is rendered.
+ */
+export function browseRelations(facet, search, refs = [], rows = [], research = null) {
+  const relations = relationsIn(research);
+  if (!relations.length) return null;
+  const params = new URLSearchParams(search);
+  const selection = connectionsFromSearch(params);
+  CONNECTIONS_QUERY_KEYS.forEach((key) => params.delete(key));
+  const { route } = BROWSE_FACETS[facet];
+  const scopeHref = `${route}${params.size ? `?${params}` : ""}`;
+  const labels = new Map(rows.map((row) => [String(rowId(facet, row)), rowTitle(facet, row)]));
+  const scoped = new Set(refs.map((item) => item.ref));
+  const named = new Map(relations
+    .filter((relation) => labels.has(relation.id) || scoped.has(relation.ref))
+    .map((relation) => [relation.ref, relation.id]));
+  const asked = selection.from && !selection.invalid.length && !selection.kind;
+  const inspection = asked ? inspectRelations(research, selection) : null;
+  const entrances = [...named].filter(([ref]) => ref !== selection.from).map(([ref, id]) => ({
+    ref,
+    label: labels.get(id) || id,
+    href: connectionHref(scopeHref, { from: ref, return_to: scopeHref }),
+  })).filter((entrance) => entrance.href);
+  if (!entrances.length && !inspection) return null;
+  return { entrances, inspection, labels, scopeHref, returnHref: selection.return_to || scopeHref };
+}
+
+function renderBrowseRelations(relations, { anchored = false } = {}) {
+  if (!relations) return "";
+  const { inspection, labels, scopeHref, returnHref } = relations;
+  const entrances = renderMoreToolsRegion({
+    id: "browse-relation-tools",
+    content: relations.entrances.map((entrance) => (
+      `<a class="act research-tool-link" data-research-tool="relations" href="${esc(entrance.href)}">`
+      + `<span data-i18n="relation_entrance">Compare the sources for</span> <bdi lang="en">${esc(entrance.label)}</bdi></a>`
+    )).join(""),
+  });
+  const hrefFor = (ref, direction) => connectionHref(scopeHref, { from: ref, direction, return_to: returnHref });
+  const shown = inspection
+    ? `<div${anchored ? "" : ' id="research-connections"'} class="browse-relations-inspection">`
+      + `${renderRelationInspection(inspection, { hrefFor, labels, return_href: returnHref })}</div>`
+    : "";
+  return `${entrances}${shown}`;
+}
+
+/** A selected record whose relations are shown is not also reported as having no link. */
+function connectionsBesideRelations(connections, relations) {
+  if (!relations?.inspection || connections?.trace?.state === "followed") return connections;
+  return connections && { ...connections, trace: null };
+}
+
 /** Adapt Browse's bounded, already-materialized intersections to the shared rail. */
 export function buildBrowseEdgeSummary(view) {
   const refs = view?.scope?.refs || [];
@@ -1457,6 +1513,7 @@ export function buildBrowseView(facet, payload = {}, params = new URLSearchParam
     resultCount: matched.length,
     ...edgeInventory,
   });
+  const relations = browseRelations(facet, search, scopeState.refs, visibleRows, payload.research);
   return {
     facet,
     config,
@@ -1479,7 +1536,11 @@ export function buildBrowseView(facet, payload = {}, params = new URLSearchParam
     communityBoardGroups: visibleBoardRanking?.groups || [],
     edgeInventory: edgeInventory.edgeInventory,
     edgePairs: edgeInventory.edgePairs,
-    connections: browseConnections(config.route, search, scopeState.refs, options.connections ?? payload.connections ?? null),
+    connections: connectionsBesideRelations(
+      browseConnections(config.route, search, scopeState.refs, options.connections ?? payload.connections ?? null),
+      relations,
+    ),
+    relations,
     // A query receipt for this exact population, when the caller holds one
     // (site/research_replay.mjs). Without it the list offers no download.
     queryReceipt: options.queryReceipt || null,
@@ -2007,7 +2068,7 @@ export function renderBrowseView(view) {
     ? `<details class="browse-edge-disclosure" data-browse-edge-disclosure><summary>Related agencies</summary>${edgeRail}</details>`
     : "";
   const citeRow = renderBrowseCiteRow(view);
-  return `<div class="browse-build-view" data-build-rendered="browse" data-browse-facet="${esc(view.facet)}">${traversal}${summary}${contractsDiscoveryHtml(view)}${contractsFreshnessNoticeHtml(view)}${procurementCoverage}${asOfMismatch}${scopeChip}${calendarSubscription}${leadFollow}${boardInstitutionPivot}${boardDisambiguation}${leadRail}${contextualSuggestions}${renderBrowseConnections(view.connections)}${disclosure}${semanticLane}${cards}${trailRail}${citeRow}</div>`;
+  return `<div class="browse-build-view" data-build-rendered="browse" data-browse-facet="${esc(view.facet)}">${traversal}${summary}${contractsDiscoveryHtml(view)}${contractsFreshnessNoticeHtml(view)}${procurementCoverage}${asOfMismatch}${scopeChip}${calendarSubscription}${leadFollow}${boardInstitutionPivot}${boardDisambiguation}${leadRail}${contextualSuggestions}${renderBrowseConnections(view.connections)}${renderBrowseRelations(view.relations, { anchored: Boolean(view.connections?.trace) })}${disclosure}${semanticLane}${cards}${trailRail}${citeRow}</div>`;
 }
 
 /**

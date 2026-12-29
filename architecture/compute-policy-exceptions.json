@@ -538,7 +538,7 @@
       },
       "evidence_digest": "1e53726b32a4db31dabf84a36eca3e3d10b1c9b62fa42e3fc20082a4cac84ed7",
       "expires_at": "2027-12-31",
-      "code_digest": "8f30a5efcb68668672280c7fd97b8b5202e2cda6be02a32fbe4c697cd9fe84bb"
+      "code_digest": "5bed7e4fa4f120543b641a4db21573897d0a505ed30b6b8529ab0f1e28a67c8f"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3033,7 +3033,7 @@
       },
       "evidence_digest": "02b177c24f2a1bed127fd3d6237ce4c71edb31708a6e7bcd9ef787bb445bacca",
       "expires_at": "2027-12-31",
-      "code_digest": "95fd3c4dcef2d0cded9c1fd3d29a615c7593d344f0833f2ad79b20492147e015"
+      "code_digest": "bcf4bc32dbe1b00a712b4779f73562324b7e2f6617d20e2cae2caeb5327ce90d"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3729,7 +3729,7 @@
         }
       },
       "evidence_digest": "c08d1746e243b75dbd6e106feb3769b9dc636f336d0043e59008294816538dc5",
-      "code_digest": "e514a0695e7d861e79b8f31177479195af93726f5e80d1580f72ee63b4f5b38c",
+      "code_digest": "30849d545f4b903bc52db67930ae1a6e7d4dbdbab8f82d71d54355f6485e34c3",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
         "threshold": 80,
@@ -6026,7 +6026,7 @@
       },
       "evidence_digest": "4e922539f2b7e871b1c6211527611e08fe0d6f384e325f3b55b71545260ee318",
       "expires_at": "2027-06-30",
-      "code_digest": "280fd7e2ca172a0e5fd247c3479a60c815d3c099d9dc812bdd3e618111a8fe1c"
+      "code_digest": "06e3f8cae7c1e3ce47eec69dbe80a4c17dd5caad0eb778813f00213306b470dd"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -7387,7 +7387,7 @@
         }
       },
       "evidence_digest": "b035a77f979f7772b4d9761163d4f5e463745e7ef7d554bbfc450fab3d6d1c6a",
-      "code_digest": "6a93f57130ab353fd08f87aed53b321164efe4c74079ba2e6d5e7e908fa84aab",
+      "code_digest": "6c78a6ba8331039bbb24f627787b609ec742b1600f629a4311215ae00b5ceb41",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
         "threshold": 80,
@@ -7433,7 +7433,7 @@
         }
       },
       "evidence_digest": "e5513e46807e852471b23dfb80fcdfe5e864269735db5e6069cddf13169e8971",
-      "code_digest": "91b7d283c31454ed420e5af1d91dcf2e6b8ffdcc804273a79a0702fff5bcf1f4",
+      "code_digest": "fe85044cd67dcbc5836ca7770b684d6d8ca1a2b10837a632cbae9f6d20ab5d4a",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
         "threshold": 80,
@@ -7721,7 +7721,7 @@
       },
       "evidence_digest": "a27fbe24e453a6cf4b1c6ffcbbe54fba54ba46569b878472696a9d0d526ed571",
       "expires_at": "2027-12-31",
-      "code_digest": "af78ce511cfb6c38cb784059ea5883ee402db1acdf92fc14f17836befaa88cf1"
+      "code_digest": "59f73f925a4679c762da95ed1d7013cb6d39bed80aa02a0c8b574e70590ff77a"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -7958,7 +7958,7 @@
       },
       "evidence_digest": "1e3bb19ddea18dabede1d6f2deca61d3467dc2c63098d741826e04919b685d85",
       "expires_at": "2027-12-31",
-      "code_digest": "d3e11e0287f6211711a7bdaf0d025dff8286ee9dc77d972cf2e8745a7f19f9c5"
+      "code_digest": "4fc277b94961fdc69afe53cd7c20d0f738263db5bc4fdacc9472836de07f4071"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8005,7 +8005,7 @@
       },
       "evidence_digest": "51669b33c2284a92c557d0739d14157412b833a11ef92cada3e2f7c4ac2116d8",
       "expires_at": "2027-12-31",
-      "code_digest": "bb218a397d66526cd9ffb710ad3947e6054fd9556f45cd61deeba350992a7d3b"
+      "code_digest": "aaa227015a1da0057db5a2191752a47ae0dafcfef7b728db036f74bd988c3e99"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8051,7 +8051,7 @@
       },
       "evidence_digest": "bd25af3cf696f5582c26c9c7797ed77644b2e1491c2df2e7c954a6f7a768b633",
       "expires_at": "2027-12-31",
-      "code_digest": "212dfec7b462b2d97a8b0189abe301a14a34ba38cbe5ed44950cbdaf1c64433f"
+      "code_digest": "b96aa4b3581af9b90f859ef4a1c3d8de20d32c67c287f22e324592ccfd5dc505"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12301,7 +12301,7 @@
       },
       "evidence_digest": "c9b08af502899dfe9285f5428d9fead9bdbb17b01b2db5db5a547f4b58c0741f",
       "expires_at": "2027-12-31",
-      "code_digest": "384f86ee451427cbf2fae9e46a3c5ec3c109c247ecc7ef8bdd8ee44ac67d770f"
+      "code_digest": "00c99c9097b2bfa04f43e64e5be07626d88177a959a9e7208b617e14f1709554"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
