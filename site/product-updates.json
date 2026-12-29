@@ -1,8 +1,8 @@
 {
   "schema": "cityscroll.product_updates.v1",
   "method": "product_updates_source_v1",
-  "as_of": "2026-12-28T23:55:15-05:00",
-  "observed_commit": "89e8780f16",
+  "as_of": "2026-12-29T01:33:11-05:00",
+  "observed_commit": "ac854951cf",
   "source_inputs": [
     {
       "id": "changelog",
@@ -31,16 +31,16 @@
         "schema": "cityscroll.architecture.reconciliation.v1",
         "status": "checked",
         "baseline": "architecture/watermark.d",
-        "observed_commit": "89e8780f16",
-        "as_of": "2026-12-28T23:55:15-05:00"
+        "observed_commit": "ac854951cf",
+        "as_of": "2026-12-29T01:33:11-05:00"
       },
       "capability": {
         "reference": "notice.get@1",
         "id": "notice.get",
         "version": "1.1.0"
       },
-      "observed_commit": "89e8780f16",
-      "as_of": "2026-12-28T23:55:15-05:00",
+      "observed_commit": "ac854951cf",
+      "as_of": "2026-12-29T01:33:11-05:00",
       "claim": "A rule notice pivots to the law that required it, its agency, and a mandate watch; publication evidence becomes a traversable civic object.",
       "demo": {
         "id": "notice-sanitation-connected-mandate",
@@ -84,16 +84,16 @@
         "schema": "cityscroll.architecture.reconciliation.v1",
         "status": "checked",
         "baseline": "architecture/watermark.d",
-        "observed_commit": "89e8780f16",
-        "as_of": "2026-12-28T23:55:15-05:00"
+        "observed_commit": "ac854951cf",
+        "as_of": "2026-12-29T01:33:11-05:00"
       },
       "capability": {
         "reference": "search.federated@1",
         "id": "search.federated",
         "version": "1.2.0"
       },
-      "observed_commit": "89e8780f16",
-      "as_of": "2026-12-28T23:55:15-05:00",
+      "observed_commit": "ac854951cf",
+      "as_of": "2026-12-29T01:33:11-05:00",
       "claim": "One concept query returns cited passages across Rules and Meetings while preserving six typed lanes instead of flattening civic objects.",
       "demo": {
         "id": "semantic-search-housing",
@@ -134,5 +134,5 @@
     "search.federated@1::semantic-search-housing"
   ],
   "ineligible_ids": [],
-  "content_hash": "de075b5e2b93d3d78b5ca1124dfad9ee30289e04f319f4625b9823bd25099150"
+  "content_hash": "f7ce970b83e6e6b9b86031597e3a279da2db8ca49b90a80cef63306234ea1b0c"
 }
