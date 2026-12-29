@@ -1,6 +1,7 @@
-// GET /record-dates?of=<reading>: when the records behind one connector tool were
-// last read from the City. The answer is the tool's own `record_dates`.
+// GET /record-dates?of=<reading>: when the records behind one connector tool
+// or live fenced release group were last read from the City.
 
+import { recordDate } from "../../capabilities/record_dates.mjs";
 import { RECORD_DATE_READINGS } from "../../capabilities/record_date_readings.mjs";
 import { callTool } from "./mcp.mjs";
 
@@ -12,17 +13,45 @@ const json = (body, status, cacheControl) => new Response(JSON.stringify(body), 
   headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": cacheControl, "Access-Control-Allow-Origin": "*" },
 });
 
-export async function handleRecordDates(request, env, { call = callTool } = {}) {
+async function readGroupHead(env, group) {
+  const bucket = env?.DATA_PLANE;
+  if (!bucket || typeof bucket.get !== "function") return null;
+  const channel = String(env?.DATA_PLANE_CHANNEL || "production").trim() || "production";
+  const obj = await bucket.get(`${channel}/heads/${group}.json`);
+  if (!obj) return null;
+  const parsed = typeof obj.json === "function" ? await obj.json() : JSON.parse(await obj.text());
+  return parsed && typeof parsed === "object" ? parsed : null;
+}
+
+function releaseIdTimestamp(releaseId) {
+  const raw = String(releaseId || "").trim();
+  const compact = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z\b/.exec(raw);
+  if (compact) {
+    const [, y, m, d, H, M, S] = compact;
+    return `${y}-${m}-${d}T${H}:${M}:${S}Z`;
+  }
+  return raw || null;
+}
+
+export async function handleRecordDates(request, env, { call = callTool, readHead = readGroupHead, nowMs = Date.now() } = {}) {
   if (request.method !== "GET" && request.method !== "HEAD") return json({ error: "Method not allowed" }, 405, "no-store");
   const id = new URL(request.url).searchParams.get("of");
   const reading = RECORD_DATE_READINGS.find((candidate) => candidate.id === id);
   if (!reading) return json({ error: "unknown reading", readings: RECORD_DATE_READINGS.map((candidate) => candidate.id) }, 404, "no-store");
   try {
+    if (reading.group) {
+      const head = await readHead(env, reading.group);
+      const members = head?.members && typeof head.members === "object" ? head.members : null;
+      if (!members) throw new Error(`${reading.group} release head unavailable`);
+      const dates = Object.entries(reading.members).map(([member, kind]) => recordDate(kind, releaseIdTimestamp(members[member]), { nowMs }));
+      if (!dates.length) throw new Error(`${reading.group} gave no dates`);
+      return json({ schema: RECORD_DATES_SCHEMA, reading: id, group: reading.group, record_dates: dates }, 200, CACHE_CONTROL);
+    }
     const dates = (await call(env, request, reading.tool, { ...reading.arguments }))?.structuredContent?.record_dates;
     if (!dates?.length) throw new Error(`${reading.tool} gave no dates`);
     return json({ schema: RECORD_DATES_SCHEMA, reading: id, tool: reading.tool, record_dates: dates }, 200, CACHE_CONTROL);
   } catch (error) {
     console.error("record dates unavailable:", String(error?.message || error));
-    return json({ schema: RECORD_DATES_SCHEMA, reading: id, tool: reading.tool, record_dates: null, error: "unavailable" }, 503, "no-store");
+    return json({ schema: RECORD_DATES_SCHEMA, reading: id, ...(reading.group ? { group: reading.group } : { tool: reading.tool }), record_dates: null, error: "unavailable" }, 503, "no-store");
   }
 }

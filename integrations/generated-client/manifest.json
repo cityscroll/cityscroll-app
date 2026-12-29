@@ -130,37 +130,6 @@
       "canonical_link_policy": "Validated responses are returned without projection; canonical links remain in their public response fields."
     },
     {
-      "reference": "cited.passages.retrieve@1",
-      "id": "cited.passages.retrieve",
-      "version": "1.1.0",
-      "family": "semantic-retrieval",
-      "method": "citedPassagesRetrieve",
-      "tool": "retrieve_cited_passages",
-      "input_schema_file": "schemas/cited_passages_retrieve.input.schema.json",
-      "output_schema_file": "schemas/cited_passages_retrieve.output.schema.json",
-      "bounds": {
-        "input": {
-          "queryMaximumLength": 240,
-          "bodyIdMaximumLength": 120,
-          "defaultResults": 10,
-          "maximumResults": 20
-        },
-        "output": {
-          "maximumCitations": 20
-        }
-      },
-      "availability": [
-        "partial",
-        "complete",
-        "unknown"
-      ],
-      "canonical_link_fields": [
-        "citations[].source.canonical_href",
-        "citations[].source.url"
-      ],
-      "canonical_link_policy": "Validated responses are returned without projection; canonical links remain in their public response fields."
-    },
-    {
       "reference": "search.federated@1",
       "id": "search.federated",
       "version": "1.2.0",

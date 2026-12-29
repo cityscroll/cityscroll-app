@@ -33,9 +33,9 @@ export const CARD = "code-mode-measurement";
 export const RECEIPT_SCHEMA = "cityscroll.code_mode_measurement_receipt.v1";
 export const FROZEN_MODEL_ID = "cs-08-frozen-plan-v1";
 export const INJECTED_FAILURE = Object.freeze({
-  tool: "retrieve_cited_passages",
+  tool: "browse_contracts",
   failure_class: "capability_unavailable",
-  message: "cited passages provider refused the bounded retrieve",
+  message: "contracts browse provider refused the bounded read",
 });
 export const SYSTEM_PROMPT = [
   "Compose one public entity-research workbook.",
@@ -130,8 +130,8 @@ export function userPromptFromFixture(fixture) {
   return [
     `Entity: ${fixture.entity_id}.`,
     `Notice query: ${fixture.notice_query}.`,
-    `Cited query: ${fixture.cited_query}.`,
-    "Keep notice limit 10, cited-passage limit 10, relationship depth 2, and fan-out 12.",
+    `Contract vendor: ${fixture.contract_vendor}.`,
+    "Keep notice limit 10, contract limit 10, relationship depth 2, and fan-out 12.",
   ].join(" ");
 }
 
@@ -249,7 +249,7 @@ function workbookParity(workbook, fixture) {
     const result = workbook.groups[
       name === "get_entity_dossier" ? "entity"
         : name === "get_entity_relationships" ? "relationships"
-          : name === "search_notices" ? "notices" : "cited_evidence"
+          : name === "search_notices" ? "notices" : "contracts"
     ];
     hashes[name] = semanticHash(result);
   }
@@ -258,10 +258,10 @@ function workbookParity(workbook, fixture) {
   );
   const noticeIds = workbook.groups.notices.results.map(({ request_id: id }) => id).sort();
   const relationshipIds = workbook.groups.relationships.graph.nodes.map(({ id }) => id).sort();
-  const citationIds = workbook.groups.cited_evidence.citations.map(({ citation_id: id }) => id);
+  const contractIds = workbook.groups.contracts.results.map(({ procurement_id: id }) => id);
   const provenancePass = JSON.stringify(noticeIds) === JSON.stringify(fixture.expected.notice_request_ids)
     && JSON.stringify(relationshipIds) === JSON.stringify(fixture.expected.relationship_node_ids)
-    && JSON.stringify(citationIds) === JSON.stringify(fixture.expected.citation_ids);
+    && JSON.stringify(contractIds) === JSON.stringify(fixture.expected.contract_procurement_ids);
   return {
     result_semantic_sha256: hashes,
     workbook_semantic_sha256: stableSemanticHash(workbook),
@@ -283,7 +283,7 @@ async function liveArm({ arm, protocol, injectFailure = false }) {
           callTool: gated,
           entityId: fixture.entity_id,
           noticeQuery: fixture.notice_query,
-          citedQuery: fixture.cited_query,
+          contractVendor: fixture.contract_vendor,
         });
         records = executed.records;
         workbook = renderEvidenceWorkbook(records);
@@ -292,7 +292,7 @@ async function liveArm({ arm, protocol, injectFailure = false }) {
           callTool: gated,
           entityId: fixture.entity_id,
           noticeQuery: fixture.notice_query,
-          citedQuery: fixture.cited_query,
+          contractVendor: fixture.contract_vendor,
         });
         records = workbook.calls.map((call) => ({
           tool: call.tool,
@@ -300,7 +300,7 @@ async function liveArm({ arm, protocol, injectFailure = false }) {
           structured_content: workbook.groups[
             call.tool === "get_entity_dossier" ? "entity"
               : call.tool === "get_entity_relationships" ? "relationships"
-                : call.tool === "search_notices" ? "notices" : "cited_evidence"
+                : call.tool === "search_notices" ? "notices" : "contracts"
           ],
         }));
       }
@@ -522,7 +522,7 @@ export async function runCodeModeMeasurement({
     blocked.push("cs-07 proof has raw-store bindings");
   }
   if (cs07Proof && JSON.stringify(cs07Proof.tool_grant?.capability_versions) !== JSON.stringify([
-    "cited.passages.retrieve@1",
+    "contracts.browse@1",
     "entity.dossier.get@1",
     "entity.relationships.get@1",
     "notice.search@1",

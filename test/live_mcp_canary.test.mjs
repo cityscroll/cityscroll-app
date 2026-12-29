@@ -144,7 +144,7 @@ test("A4: live claims cannot replace fetch with a local handler (local half)", (
 test("A4: discovery reads target registered public read tools with a closed availability vocabulary (local half)", () => {
   const catalog = JSON.parse(readFileSync(resolve(ROOT, "site/data/mcp_tool_catalog.json"), "utf8"));
   const byName = new Map(catalog.tools.map((tool) => [tool.name, tool]));
-  for (const tool of ["get_contract", "get_land_project", "retrieve_cited_passages"]) {
+  for (const tool of ["get_contract", "get_land_project"]) {
     const registered = byName.get(tool);
     assert.ok(registered, `${tool} must stay registered in the generated catalog`);
     assert.equal(registered.operation_class, "read", `${tool} must stay a read-only tool`);
@@ -358,29 +358,20 @@ if (process.env.CS10_SKIP_LIVE_CANARY || process.env.CITYSCROLL_LIVE_CHECK !== "
     assert.ok(EXECUTION_ENVIRONMENTS.includes(receipt.execution_environment));
   });
 
-  test("A11: discovery reads exercise unauthenticated contract, land, and cited tools with cited links", () => {
-    assert.equal(receipt.discovery_reads.length, 3);
+  test("A11: discovery reads exercise unauthenticated contract and land tools", () => {
+    assert.equal(receipt.discovery_reads.length, 2);
     const contract = receipt.discovery_reads.find((read) => read.role === "contract_read");
     const land = receipt.discovery_reads.find((read) => read.role === "land_read");
-    const cited = receipt.discovery_reads.find((read) => read.role === "cited_read");
     assert.ok(contract);
     assert.ok(land);
-    assert.ok(cited);
     assert.equal(contract.tool, "get_contract");
     assert.equal(land.tool, "get_land_project");
-    assert.equal(cited.tool, "retrieve_cited_passages");
     assert.equal(contract.envelope_well_formed, true, JSON.stringify(contract));
     assert.equal(land.envelope_well_formed, true, JSON.stringify(land));
-    assert.equal(cited.envelope_well_formed, true, JSON.stringify(cited));
     assert.equal(contract.is_error, false);
     assert.equal(land.is_error, false);
-    assert.equal(cited.is_error, false);
     assert.ok(CONTRACT_AVAILABILITY.includes(contract.availability));
     assert.ok(LAND_PROJECT_AVAILABILITY.includes(land.availability));
-    assert.ok(Array.isArray(cited.cited_links));
-    for (const link of cited.cited_links) {
-      assert.match(link, /^https?:\/\//i);
-    }
   });
 
   test("A13: the payment lookup answers three companies with the figures on the public record", async (t) => {

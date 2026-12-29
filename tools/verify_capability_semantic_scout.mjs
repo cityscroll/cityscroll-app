@@ -14,7 +14,6 @@ const REQUIRED_REFERENCES = [
   "notice.search@1",
   "entity.dossier.get@1",
   "entity.relationships.get@1",
-  "cited.passages.retrieve@1",
 ];
 
 function display(value) {

@@ -77,10 +77,6 @@ const LAND_READ = {
   tool: "get_land_project",
   arguments: { project_id: "2024Q0356" },
 };
-const CITED_READ = {
-  tool: "retrieve_cited_passages",
-  arguments: { query: "public hearing", limit: 3 },
-};
 
 function readJson(path) {
   return JSON.parse(readFileSync(path, "utf8"));
@@ -315,9 +311,6 @@ export async function runLiveMcpCanary({
     const landCall = await safeTimedCall(`tools/call:${LAND_READ.tool}`, () => (
       client.callTool({ name: LAND_READ.tool, arguments: LAND_READ.arguments })
     ));
-    const citedCall = await safeTimedCall(`tools/call:${CITED_READ.tool}`, () => (
-      client.callTool({ name: CITED_READ.tool, arguments: CITED_READ.arguments })
-    ));
     const invalidCall = await safeTimedCall("tools/call:invalid", () => (
       client.callTool({ name: INVALID_TOOL_NAME, arguments: {} })
     ));
@@ -329,14 +322,7 @@ export async function runLiveMcpCanary({
     const missingNoticeEnvelope = missingNoticeCall.ok ? missingNoticeCall.result.structuredContent : null;
     const contractEnvelope = contractCall.ok ? contractCall.result.structuredContent : null;
     const landEnvelope = landCall.ok ? landCall.result.structuredContent : null;
-    const citedEnvelope = citedCall.ok ? citedCall.result.structuredContent : null;
     const invalidText = invalidCall.ok ? (invalidCall.result.content || []).map((block) => block.text || "").join(" ") : invalidCall.error.message;
-
-    const citedLinks = Array.isArray(citedEnvelope?.citations)
-      ? citedEnvelope.citations
-        .map((citation) => citation?.source?.url || citation?.source_url || null)
-        .filter((url) => typeof url === "string" && /^https?:\/\//i.test(url))
-      : [];
 
     const receipt = {
       schema: "cityscroll.live_remote_mcp_canary_receipt.v1",
@@ -462,16 +448,6 @@ export async function runLiveMcpCanary({
           is_error: landCall.ok ? Boolean(landCall.result.isError) : true,
           rpc_error: landCall.ok ? null : landCall.error,
           deep_link: landEnvelope?.project?.deep_link || landEnvelope?.deep_link || null,
-        },
-        {
-          role: "cited_read",
-          tool: CITED_READ.tool,
-          capability_reference: catalogByName.get(CITED_READ.tool)?.capability_reference ?? null,
-          envelope_well_formed: citedCall.ok && envelopeIsWellFormed(citedEnvelope, ["schema", "contract_version", "citations"]),
-          is_error: citedCall.ok ? Boolean(citedCall.result.isError) : true,
-          rpc_error: citedCall.ok ? null : citedCall.error,
-          cited_link_count: citedLinks.length,
-          cited_links: citedLinks.slice(0, 5),
         },
       ],
       invalid_call: {

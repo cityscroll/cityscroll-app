@@ -15,7 +15,6 @@ import {
   validateCapabilityRegistry,
 } from "../capabilities/registry.mjs";
 import {
-  MCP_CITED_PASSAGES_ADAPTER,
   MCP_CONTRACT_GET_ADAPTER,
   MCP_CONTRACTS_ANALYSIS_ADAPTER,
   MCP_CONTRACTS_BROWSE_ADAPTER,
@@ -35,7 +34,6 @@ import { SEARCH_FEDERATED_ADAPTER, SEARCH_NOTICE_ADAPTER } from "../worker/src/s
 import { ENTITY_DOSSIER_HTTP_ADAPTER } from "../worker/src/entity_dossier.mjs";
 import { ENTITY_RELATIONSHIPS_HTTP_ADAPTER } from "../worker/src/public_relationship_graph.mjs";
 import { NOTICE_GET_HTTP_ADAPTER } from "../worker/src/notice.mjs";
-import { HTTP_CITED_PASSAGES_ADAPTER } from "../worker/src/cited_retrieval.mjs";
 import { CONTRACT_GET_HTTP_ADAPTER, CONTRACTS_ANALYSIS_HTTP_ADAPTER, CONTRACTS_BROWSE_HTTP_ADAPTER } from "../worker/src/contracts.mjs";
 import { PEOPLE_GET_HTTP_ADAPTER, ORGANIZATIONS_BROWSE_HTTP_ADAPTER } from "../worker/src/people_organizations.mjs";
 import { MEETING_GET_HTTP_ADAPTER, MEETINGS_BROWSE_HTTP_ADAPTER } from "../worker/src/hearings.mjs";
@@ -88,9 +86,7 @@ export function validateRuntimeTopology() {
     ENTITY_DOSSIER_HTTP_ADAPTER,
     MCP_ENTITY_DOSSIER_ADAPTER,
     ENTITY_RELATIONSHIPS_HTTP_ADAPTER,
-    HTTP_CITED_PASSAGES_ADAPTER,
     MCP_ENTITY_RELATIONSHIPS_ADAPTER,
-    MCP_CITED_PASSAGES_ADAPTER,
     CONTRACT_GET_HTTP_ADAPTER,
     CONTRACTS_BROWSE_HTTP_ADAPTER,
     CONTRACTS_ANALYSIS_HTTP_ADAPTER,
@@ -342,7 +338,6 @@ export function buildCapabilityTopology() {
 const MCP_READER_DESCRIPTIONS = Object.freeze({
   browse_contracts: "List contracts in bounded pages. Each row keeps its exact identity, even when records share a PIN. Follow an analysis group to page through every registration, including those with no individual detail record.",
   get_entity_relationships: "Explore the public links for one exact CityScroll entity. Agency leaders link to the same person's published leadership record when held. The result states if a separate dossier exists, gives the source date and confidence, and explains the source's limits.",
-  retrieve_cited_passages: "Find source passages with stable citations and exact source links. Results include the corpus date, source types, counts, and date bounds, even with no hits. The search returns source text and its scope. It does not write an answer or infer civic links.",
   analyze_contracts: "Rank agencies, vendors, fiscal years, or amount bands by registered contract value or count. Each group links to its contracts when held. Start with no agency filter to get the accepted labels. An unknown label gets suggestions. The fiscal year uses the registration date, from July 1 through June 30. These totals do not measure payments or spending.",
   get_vendor_payments: "See how much the City paid one company. Give the company's name in any spelling. You get the total for the latest finished fiscal year, each year held, the split by agency, the number of payments, and the date we read them. Joint ventures and similar names are listed on their own, with their own totals. These figures are money paid. They are not contract value.",
   browse_bid_openings: "See who bid on a City solicitation and what each bidder asked, from the bid sheets DOT, DEP and DCAS publish. Search by contract number, PIN or e-PIN, by company, by agency, or by opening date. A company search also gives its record: how many openings it was in, how often it was lowest, and how many of the sheets were read only in part. Each opening links to the agency's own file. The lowest bid is not an award.",

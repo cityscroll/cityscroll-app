@@ -3,7 +3,7 @@
     "ambient_network_calls": 0,
     "credentials": 0,
     "forbidden_imports": 0,
-    "gadget_source_sha256": "12c48a851a7ae0a465f6616e63b84d3e435b027bc4fe4fca42aab1eb02575c30",
+    "gadget_source_sha256": "46864d8f342d9990b909b2e3701d045e5434945f1e9874f332ff28664a9fdfcd",
     "model_calls": 0,
     "raw_store_bindings": 0,
     "semantic_reimplementation": 0,
@@ -35,7 +35,7 @@
   "fixture": {
     "id": "cs-07-acme-entity-research-v1",
     "path": "test/fixtures/cloudflare_os_entity_research.json",
-    "sha256": "9ae58ee1628b9785ba10dd02123b7e85432a611e21bbe17cda0ab47a75683dce"
+    "sha256": "a3e489d18f71ff2adcd9d554c7efb99f7c97663b21418b119d0a42232f74dd82"
   },
   "kill_switch": {
     "active_after": false,
@@ -63,20 +63,20 @@
   },
   "schema": "cityscroll.cloudflare_os_composition_proof_receipt.v1",
   "source": {
-    "deployment_sha256": "3db3107d6c4ebe3b565b0f8f31fe3156b49c1f40af07c09a6c2f17f8fb1defaa",
-    "gadget_sha256": "12c48a851a7ae0a465f6616e63b84d3e435b027bc4fe4fca42aab1eb02575c30",
+    "deployment_sha256": "6fbc701d0d66ca2366afa3f15390277505bc24910427b0fa462d07bcca5bac83",
+    "gadget_sha256": "46864d8f342d9990b909b2e3701d045e5434945f1e9874f332ff28664a9fdfcd",
     "path": "integrations/cloudflare-os-entity-research"
   },
   "status": "pass",
   "tool_grant": {
     "capability_versions": [
-      "cited.passages.retrieve@1",
+      "contracts.browse@1",
       "entity.dossier.get@1",
       "entity.relationships.get@1",
       "notice.search@1"
     ],
     "exact_capability_references": [
-      "cited.passages.retrieve@1",
+      "contracts.browse@1",
       "entity.dossier.get@1",
       "entity.relationships.get@1",
       "notice.search@1"
@@ -85,7 +85,7 @@
       "get_entity_dossier",
       "get_entity_relationships",
       "search_notices",
-      "retrieve_cited_passages"
+      "browse_contracts"
     ],
     "mutation_tools_granted": 0,
     "raw_store_bindings_granted": 0,
@@ -98,7 +98,7 @@
   },
   "workflow": {
     "bounds": {
-      "cited_passage_limit": 10,
+      "contract_limit": 10,
       "notice_limit": 10,
       "relationship_depth": 2,
       "relationship_fan_out": 12
@@ -108,14 +108,16 @@
       "get_entity_dossier",
       "get_entity_relationships",
       "search_notices",
-      "retrieve_cited_passages"
+      "browse_contracts"
     ],
     "model_enabled": false,
     "provenance": {
-      "cited_sources": [
+      "contract_sources": [
         {
-          "id": "city_record_notice:20260715041",
-          "url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260715041"
+          "id": "procurement:contract:CTREMOTE",
+          "source_observations": [
+            "passport_public_contracts:contract:REMOTE:CTR-REMOTE"
+          ]
         }
       ],
       "dossier_sources": [
@@ -148,8 +150,8 @@
       ]
     },
     "result_ids": {
-      "citation_ids": [
-        "city_record_notice:20260715041:p0001"
+      "contract_procurement_ids": [
+        "procurement:contract:CTREMOTE"
       ],
       "notice_request_ids": [
         "20260730001",
@@ -164,15 +166,15 @@
       ]
     },
     "result_semantic_sha256": {
+      "browse_contracts": "fb7e804d96b76782817020a2a1a37378aa1f9ab5cfa1612d851370af6571bb40",
       "get_entity_dossier": "1a3c257fdf4e19dbdebf044ff6316146c9fa8f8e4ea519158e73642bfa1f0f82",
       "get_entity_relationships": "9e7afdde1e9eb0da3ac87cb39c4bb80b6d9ee0932c5c37284a171b9617966bb4",
-      "retrieve_cited_passages": "d6b19f86cd5b47d81cb23afd7bc67030d654bcc39474a5dadb04351b6a2f49a3",
       "search_notices": "12b26d9f64f34fb3aae1185a1a7adc2ea9e3a633f42d9799a9280ce6bd83fb9a"
     },
     "row_bounds": {
-      "cited_passages": {
-        "maximum_results": 20,
-        "returned_citations": 1
+      "contracts": {
+        "maximum_results": 50,
+        "returned_contracts": 1
       },
       "dossier": {
         "maximum_records": 250,
@@ -188,6 +190,6 @@
         "returned_nodes": 5
       }
     },
-    "workbook_semantic_sha256": "b11901a743461897069186df752c9c361984823ba7d400765faeffbfb2a42bc5"
+    "workbook_semantic_sha256": "98f339b1990eed22a8ce0681f4594aa649f8e9e740009d4eb48aa06ef111ac6c"
   }
 }

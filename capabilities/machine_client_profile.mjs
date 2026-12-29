@@ -122,7 +122,6 @@ export const MACHINE_CLIENT_PROFILES = Object.freeze([
       "get_notice",
       "get_entity_dossier",
       "get_entity_relationships",
-      "retrieve_cited_passages",
       "get_contract",
       "browse_contracts",
       "browse_bid_openings",

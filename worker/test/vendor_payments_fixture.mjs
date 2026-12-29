@@ -10,7 +10,7 @@ const sha = (value) => createHash("sha256").update(value).digest("hex");
 let channels = 0;
 
 /** Worker settings for a data store that holds the slice as a published release, with any other `data/` files named. */
-export function vendorPaymentsDataPlane({ payments = true, files = {} } = {}) {
+export function vendorPaymentsDataPlane({ payments = true, files = {}, heads = {} } = {}) {
   const objects = new Map();
   const routes = {};
   const put = (path, dataset, document) => {
@@ -33,9 +33,12 @@ export function vendorPaymentsDataPlane({ payments = true, files = {} } = {}) {
   }
   const channel = `vendor-payments-fixture-${channels += 1}`;
   objects.set(`channels/${channel}.json`, JSON.stringify({ schema: CHANNEL_SCHEMA, channel, routes }));
+  for (const [group, head] of Object.entries(heads)) {
+    objects.set(`${channel}/heads/${group}.json`, JSON.stringify(head));
+  }
   return {
     DATA_PLANE_ENABLED: "true",
     DATA_PLANE_CHANNEL: channel,
-    DATA_PLANE: { get: async (key) => (objects.has(key) ? { body: objects.get(key), json: async () => JSON.parse(objects.get(key)) } : null) },
+    DATA_PLANE: { get: async (key) => (objects.has(key) ? { body: objects.get(key), text: async () => objects.get(key), json: async () => JSON.parse(objects.get(key)) } : null) },
   };
 }
