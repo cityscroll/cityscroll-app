@@ -226,6 +226,9 @@ test("the negative vector and every boundary change are refused with a named rea
     ["method_version_mismatch", (v) => { v.projection.method_version = 2; }],
     ["evidence_count_mismatch", (v) => { v.projection.verification.evidence_count = 2; }],
     ["wrong_schema", (v) => { v.projection.schema = "cityscroll.relation_evidence.v2"; }],
+    ["evidence_kind_not_allowed", (v) => { v.projection.evidence[0].kind = [v.projection.evidence[0].kind]; }],
+    ["citation_date_invalid", (v) => { v.projection.evidence[0].citations[0].published_on = "2026-02-31"; }],
+    ["row_not_in_evidence", (v) => { v.release.rows.push({ ...v.release.rows[0], row_id: "ev1.x", entity_id: "other1" }); }],
     ["row_without_evidence", (v) => { v.release.rows.push({ ...v.release.rows[0], row_id: "ev9.in", value: "ev9" }); }],
   ];
   const counts = {};

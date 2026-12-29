@@ -58,6 +58,9 @@
 # data/shared_procurement_read_model and data/organization_index stay included
 # while the local functional test site copies them without a Worker.
 #
+# relations_reads.mjs is a build and server module that loads its contract and
+# validator from outside site/. No browser module imports it.
+#
 # The list below is parsed as consecutive "  - value" lines. A comment inside
 # either list ends it, so keep prose here.
 include:
@@ -203,6 +206,7 @@ exclude:
   - experimental
   - internal
   - node_modules
+  - relations_reads.mjs
   - relationships-data.json
   - tasks
   - test
