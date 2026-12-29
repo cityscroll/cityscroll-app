@@ -28,7 +28,6 @@ import { catalogExists, WAREHOUSE_DIR, REPO_ROOT, warehouseScriptEnv, warehouseS
 import {
   assertDoingBusinessServeGate,
   buildMaterializationDoc,
-  DOING_BUSINESS_PUBLISHER_ROW_COUNT,
   doingBusinessServeGateFindings,
   exportDoingBusinessRowsFromWarehouse,
   isDoingBusinessFullCatalog,
@@ -139,18 +138,22 @@ function dedupeRows(rows) {
   return out;
 }
 
+/**
+ * The City's own row count, read in the same run as the rows. Without it the
+ * rows cannot be shown to be complete, so the refresh stops and the last
+ * published copy stays in place.
+ */
 async function fetchPublisherRowCount(fetchImpl = fetch) {
-  try {
-    const res = await fetchImpl(
-      `${DOING_BUSINESS_SODA}?$select=${encodeURIComponent("count(*)")}`,
-    );
-    if (!res.ok) return DOING_BUSINESS_PUBLISHER_ROW_COUNT;
-    const body = await res.json();
-    const n = Number(body?.[0]?.count ?? body?.[0]?.count_star);
-    return Number.isFinite(n) && n > 0 ? n : DOING_BUSINESS_PUBLISHER_ROW_COUNT;
-  } catch {
-    return DOING_BUSINESS_PUBLISHER_ROW_COUNT;
+  const res = await fetchImpl(
+    `${DOING_BUSINESS_SODA}?$select=${encodeURIComponent("count(*)")}`,
+  );
+  if (!res.ok) throw new Error(`Doing Business row count unavailable (${res.status}); keeping the published copy`);
+  const body = await res.json();
+  const n = Number(body?.[0]?.count ?? body?.[0]?.count_star);
+  if (!Number.isInteger(n) || n <= 0) {
+    throw new Error("Doing Business row count unreadable; keeping the published copy");
   }
+  return n;
 }
 
 /** Build-time SODA paging for the refresh→publish loop (not a resident hot path). */
