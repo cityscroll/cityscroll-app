@@ -28,7 +28,7 @@
   ],
   "map_aggregates": {
     "schema": "cityscroll.district_activity.v1",
-    "boundary_vintage": "2026-11-02",
+    "boundary_vintage": "2026-12-28",
     "built_at": "2026-12-15T05:04:03.059Z",
     "path": "site/data/district_activity.json",
     "sources": {
@@ -196,16 +196,16 @@
       "layer_class": "administrative",
       "source_contract_id": "community-district-boundaries",
       "dataset_id": "5crt-au7u",
-      "boundary_vintage": "2026-11-02",
-      "vintage_at": "2026-11-02T19:40:00.000Z",
+      "boundary_vintage": "2026-12-28",
+      "vintage_at": "2026-12-28T22:39:07.000Z",
       "max_stale_days": 730,
       "status": "contracted",
       "coverage_status": "complete",
       "feature_count": 5,
       "expected_feature_count": 5,
       "coverage_comparison": "exact",
-      "layer_path": "site/data/geography/layers/borough/2026-11-02.json",
-      "full_layer_path": "data/geography/layers/borough/2026-11-02.full.json"
+      "layer_path": "site/data/geography/layers/borough/2026-12-28.json",
+      "full_layer_path": "data/geography/layers/borough/2026-12-28.full.json"
     },
     {
       "id": "geography-layer-business-improvement-district",
@@ -230,16 +230,16 @@
       "layer_class": "community_administrative",
       "source_contract_id": "community-district-boundaries",
       "dataset_id": "5crt-au7u",
-      "boundary_vintage": "2026-11-02",
-      "vintage_at": "2026-11-02T19:40:00.000Z",
+      "boundary_vintage": "2026-12-28",
+      "vintage_at": "2026-12-28T22:39:07.000Z",
       "max_stale_days": 730,
       "status": "contracted",
       "coverage_status": "complete",
       "feature_count": 71,
       "expected_feature_count": 59,
       "coverage_comparison": "at_least",
-      "layer_path": "site/data/geography/layers/community_district/2026-11-02.json",
-      "full_layer_path": "data/geography/layers/community_district/2026-11-02.full.json"
+      "layer_path": "site/data/geography/layers/community_district/2026-12-28.json",
+      "full_layer_path": "data/geography/layers/community_district/2026-12-28.full.json"
     },
     {
       "id": "geography-layer-council-district",
@@ -247,16 +247,16 @@
       "layer_class": "political",
       "source_contract_id": "city-council-district-boundaries",
       "dataset_id": "872g-cjhh",
-      "boundary_vintage": "2026-11-02",
-      "vintage_at": "2026-11-02T19:34:16.000Z",
+      "boundary_vintage": "2026-12-28",
+      "vintage_at": "2026-12-28T22:34:23.000Z",
       "max_stale_days": 730,
       "status": "contracted",
       "coverage_status": "complete",
       "feature_count": 51,
       "expected_feature_count": 51,
       "coverage_comparison": "exact",
-      "layer_path": "site/data/geography/layers/council_district/2026-11-02.json",
-      "full_layer_path": "data/geography/layers/council_district/2026-11-02.full.json"
+      "layer_path": "site/data/geography/layers/council_district/2026-12-28.json",
+      "full_layer_path": "data/geography/layers/council_district/2026-12-28.full.json"
     },
     {
       "id": "geography-layer-nta2020",

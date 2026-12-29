@@ -48,7 +48,7 @@ import { withTempDir } from "../tools/lib/with_temp_dir.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CROSSWALK = path.join(
   ROOT,
-  "site/data/geography/crosswalks/nta2020__community_district/26B__2026-11-02.json",
+  "site/data/geography/crosswalks/nta2020__community_district/26B__2026-12-28.json",
 );
 const ONTOLOGY = path.join(ROOT, "site/data/community_board_geography_lookup.json");
 const LABELS = path.join(ROOT, "site/data/geography/layers/nta2020/26B.json");
@@ -195,7 +195,7 @@ test("A2 [outcome] covers/crosswalk changes rebuild; calendar-only and unchanged
       crosswalkBytes: readFileSync(paths.crosswalkPath),
       ontologyBytes: readFileSync(paths.ontologyPath),
       labelBytes: readFileSync(paths.labelsPath),
-      boundaryGeneration: { nta2020: "26B", community_district: "2026-11-02" },
+      boundaryGeneration: { nta2020: "26B", community_district: "2026-12-28" },
     });
     const plan = planBoardNeighborhoodRefresh({
       previousHashes: hashes,

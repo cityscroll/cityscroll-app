@@ -9,7 +9,7 @@
   },
   "to": {
     "type": "community_district",
-    "boundary_vintage": "2026-05-26",
+    "boundary_vintage": "2026-12-28",
     "regular_feature_count": 59
   },
   "mapping": "districtcode borough digit + district number to CityScroll M/X/K/Q/R Community District id",
@@ -31,13 +31,13 @@
     {
       "sanitation_district": "101",
       "community_district": "M01",
-      "pct_from": 99.699965,
+      "pct_from": 99.699966,
       "pct_to": 97.342284
     },
     {
       "sanitation_district": "202",
       "community_district": "X02",
-      "pct_from": 99.912003,
+      "pct_from": 99.912002,
       "pct_to": 98.502778
     }
   ]

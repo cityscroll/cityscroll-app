@@ -7,7 +7,7 @@
   },
   "source_vintages": {
     "from": "26B",
-    "to": "2026-11-02"
+    "to": "2026-12-28"
   },
   "source_artifacts": {
     "from": {
@@ -16,8 +16,8 @@
       "geometry_fidelity": "full"
     },
     "to": {
-      "path": "data/geography/layers/council_district/2026-11-02.full.json",
-      "sha256": "a31b40f34b50f7848846894517394118c0062e7cd9e0b770850146d358dd70ad",
+      "path": "data/geography/layers/council_district/2026-12-28.full.json",
+      "sha256": "5cf4acb7536873bf506f08b8115baf1be6db32ccdc376106d02d113c1d49af51",
       "geometry_fidelity": "full"
     }
   },
@@ -63,7 +63,7 @@
       "pct_to": 32.05202,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -86,7 +86,7 @@
       "pct_to": 0.000392,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -109,7 +109,7 @@
       "pct_to": 0.000001,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -132,7 +132,7 @@
       "pct_to": 14.902879,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -155,7 +155,7 @@
       "pct_to": 11.958082,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -178,7 +178,7 @@
       "pct_to": 11.444255,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -201,7 +201,7 @@
       "pct_to": 2.468965,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -224,7 +224,7 @@
       "pct_to": 0.000846,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -247,7 +247,7 @@
       "pct_to": 49.214871,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -270,7 +270,7 @@
       "pct_to": 0.455482,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -293,7 +293,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -316,7 +316,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -339,7 +339,7 @@
       "pct_to": 9.057892,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -362,7 +362,7 @@
       "pct_to": 0.000323,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -385,7 +385,7 @@
       "pct_to": 18.762038,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -408,7 +408,7 @@
       "pct_to": 3.35033,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -431,7 +431,7 @@
       "pct_to": 0.333339,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -454,7 +454,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -477,7 +477,7 @@
       "pct_to": 21.62219,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -500,7 +500,7 @@
       "pct_to": 0.323672,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -523,7 +523,7 @@
       "pct_to": 0.000019,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -546,7 +546,7 @@
       "pct_to": 16.961032,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -569,7 +569,7 @@
       "pct_to": 0.991367,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -592,7 +592,7 @@
       "pct_to": 0.000059,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -615,7 +615,7 @@
       "pct_to": 9.169675,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -638,7 +638,7 @@
       "pct_to": 0.000999,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -661,7 +661,7 @@
       "pct_to": 39.012352,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -684,7 +684,7 @@
       "pct_to": 5.779831,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -707,7 +707,7 @@
       "pct_to": 1.007427,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -730,7 +730,7 @@
       "pct_to": 39.538746,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -753,7 +753,7 @@
       "pct_to": 14.067247,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -776,7 +776,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -799,7 +799,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -822,7 +822,7 @@
       "pct_to": 14.265244,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -845,7 +845,7 @@
       "pct_to": 8.046223,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -868,7 +868,7 @@
       "pct_to": 0.000988,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -891,7 +891,7 @@
       "pct_to": 0.000018,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -914,7 +914,7 @@
       "pct_to": 26.97925,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -937,7 +937,7 @@
       "pct_to": 0.642058,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -960,7 +960,7 @@
       "pct_to": 0.001182,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -983,7 +983,7 @@
       "pct_to": 0.000008,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1001,12 +1001,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 5585365.804,
-      "pct_from": 99.999192,
+      "intersection_area_sqft": 5585365.824,
+      "pct_from": 99.999193,
       "pct_to": 5.528331,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1024,12 +1024,12 @@
       "to_type": "council_district",
       "relation": "below_threshold",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 45.122,
-      "pct_from": 0.000808,
+      "intersection_area_sqft": 45.101,
+      "pct_from": 0.000807,
       "pct_to": 0.000013,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1052,7 +1052,7 @@
       "pct_to": 24.129899,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1075,7 +1075,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1098,7 +1098,7 @@
       "pct_to": 8.32326,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1121,7 +1121,7 @@
       "pct_to": 11.035556,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1139,12 +1139,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 46457136.11,
+      "intersection_area_sqft": 46457136.109,
       "pct_from": 99.999634,
       "pct_to": 23.074803,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1167,7 +1167,7 @@
       "pct_to": 0.000061,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1185,12 +1185,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 27084807.46,
+      "intersection_area_sqft": 27084807.459,
       "pct_from": 99.994633,
       "pct_to": 13.452758,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1213,7 +1213,7 @@
       "pct_to": 0.000024,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1231,12 +1231,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 23846312.134,
+      "intersection_area_sqft": 23846312.069,
       "pct_from": 75.632909,
       "pct_to": 11.844229,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1259,7 +1259,7 @@
       "pct_to": 7.603731,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1277,12 +1277,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 481.675,
+      "intersection_area_sqft": 481.74,
       "pct_from": 0.001528,
       "pct_to": 0.000134,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1300,12 +1300,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 8100897.446,
+      "intersection_area_sqft": 8100897.469,
       "pct_from": 99.99986,
       "pct_to": 8.018176,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1323,12 +1323,12 @@
       "to_type": "council_district",
       "relation": "below_threshold",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 11.353,
+      "intersection_area_sqft": 11.329,
       "pct_from": 0.00014,
       "pct_to": 0.000003,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1351,7 +1351,7 @@
       "pct_to": 28.23056,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1374,7 +1374,7 @@
       "pct_to": 18.062743,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1397,7 +1397,7 @@
       "pct_to": 0.000077,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1420,7 +1420,7 @@
       "pct_to": 0.000051,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1443,7 +1443,7 @@
       "pct_to": 20.316839,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1466,7 +1466,7 @@
       "pct_to": 0.817555,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1489,7 +1489,7 @@
       "pct_to": 0.70134,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1512,7 +1512,7 @@
       "pct_to": 11.844357,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1535,7 +1535,7 @@
       "pct_to": 1.148857,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1558,7 +1558,7 @@
       "pct_to": 0.299612,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1581,7 +1581,7 @@
       "pct_to": 31.045619,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1604,7 +1604,7 @@
       "pct_to": 2.337216,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1627,7 +1627,7 @@
       "pct_to": 0.334653,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1650,7 +1650,7 @@
       "pct_to": 8.248865,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1673,7 +1673,7 @@
       "pct_to": 8.260461,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1696,7 +1696,7 @@
       "pct_to": 13.882084,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1719,7 +1719,7 @@
       "pct_to": 0.027412,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1742,7 +1742,7 @@
       "pct_to": 12.213459,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1765,7 +1765,7 @@
       "pct_to": 0.512588,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1788,7 +1788,7 @@
       "pct_to": 21.447009,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1811,7 +1811,7 @@
       "pct_to": 17.220029,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1834,7 +1834,7 @@
       "pct_to": 6.797571,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1857,7 +1857,7 @@
       "pct_to": 1.53221,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1880,7 +1880,7 @@
       "pct_to": 22.111326,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1903,7 +1903,7 @@
       "pct_to": 2.512101,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1926,7 +1926,7 @@
       "pct_to": 0.674488,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1949,7 +1949,7 @@
       "pct_to": 29.016383,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1972,7 +1972,7 @@
       "pct_to": 3.034274,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1995,7 +1995,7 @@
       "pct_to": 0.324646,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2018,7 +2018,7 @@
       "pct_to": 0.000052,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2041,7 +2041,7 @@
       "pct_to": 38.971495,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2064,7 +2064,7 @@
       "pct_to": 0.459883,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2087,7 +2087,7 @@
       "pct_to": 0.712528,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2110,7 +2110,7 @@
       "pct_to": 12.158322,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2133,7 +2133,7 @@
       "pct_to": 7.464455,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2156,7 +2156,7 @@
       "pct_to": 1.726144,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2179,7 +2179,7 @@
       "pct_to": 0.373653,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2202,7 +2202,7 @@
       "pct_to": 1.200767,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2225,7 +2225,7 @@
       "pct_to": 0.323169,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2248,7 +2248,7 @@
       "pct_to": 1.501659,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2271,7 +2271,7 @@
       "pct_to": 44.002654,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2294,7 +2294,7 @@
       "pct_to": 8.208355,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2317,7 +2317,7 @@
       "pct_to": 2.375654,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2340,7 +2340,7 @@
       "pct_to": 0.412238,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2363,7 +2363,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2386,7 +2386,7 @@
       "pct_to": 7.078632,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2409,7 +2409,7 @@
       "pct_to": 0.954226,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2432,7 +2432,7 @@
       "pct_to": 1.725374,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2455,7 +2455,7 @@
       "pct_to": 1.51969,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2478,7 +2478,7 @@
       "pct_to": 28.250091,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2501,7 +2501,7 @@
       "pct_to": 4.264592,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2524,7 +2524,7 @@
       "pct_to": 6.271195,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2547,7 +2547,7 @@
       "pct_to": 4.835805,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2570,7 +2570,7 @@
       "pct_to": 5.525231,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2593,7 +2593,7 @@
       "pct_to": 0.241241,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2616,7 +2616,7 @@
       "pct_to": 0.000101,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2639,7 +2639,7 @@
       "pct_to": 31.046473,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2662,7 +2662,7 @@
       "pct_to": 5.769971,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2685,7 +2685,7 @@
       "pct_to": 3.05058,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2708,7 +2708,7 @@
       "pct_to": 0.755569,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2731,7 +2731,7 @@
       "pct_to": 0.000015,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2754,7 +2754,7 @@
       "pct_to": 11.527993,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2777,7 +2777,7 @@
       "pct_to": 5.204887,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2800,7 +2800,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2823,7 +2823,7 @@
       "pct_to": 29.679082,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2846,7 +2846,7 @@
       "pct_to": 1.053451,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2869,7 +2869,7 @@
       "pct_to": 0.810529,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2892,7 +2892,7 @@
       "pct_to": 0.084666,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2915,7 +2915,7 @@
       "pct_to": 15.059689,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2938,7 +2938,7 @@
       "pct_to": 3.294431,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2961,7 +2961,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2984,7 +2984,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3007,7 +3007,7 @@
       "pct_to": 27.999957,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3030,7 +3030,7 @@
       "pct_to": 5.717714,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3053,7 +3053,7 @@
       "pct_to": 12.351322,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3076,7 +3076,7 @@
       "pct_to": 0.000211,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3099,7 +3099,7 @@
       "pct_to": 2.861765,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3122,7 +3122,7 @@
       "pct_to": 16.516079,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3145,7 +3145,7 @@
       "pct_to": 10.056672,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3168,7 +3168,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3191,7 +3191,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3214,7 +3214,7 @@
       "pct_to": 19.561317,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3237,7 +3237,7 @@
       "pct_to": 6.613884,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3260,7 +3260,7 @@
       "pct_to": 0.588391,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3283,7 +3283,7 @@
       "pct_to": 0.00036,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3306,7 +3306,7 @@
       "pct_to": 12.576521,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3329,7 +3329,7 @@
       "pct_to": 10.320178,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3352,7 +3352,7 @@
       "pct_to": 6.898055,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3375,7 +3375,7 @@
       "pct_to": 0.000016,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3398,7 +3398,7 @@
       "pct_to": 17.809473,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3421,7 +3421,7 @@
       "pct_to": 13.609341,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3444,7 +3444,7 @@
       "pct_to": 0.966582,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3467,7 +3467,7 @@
       "pct_to": 1.116309,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3490,7 +3490,7 @@
       "pct_to": 18.317964,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3510,10 +3510,10 @@
       "method": "polygon_intersection_epsg2263",
       "intersection_area_sqft": 7263165.023,
       "pct_from": 26.528166,
-      "pct_to": 2.615275,
+      "pct_to": 2.615248,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3536,7 +3536,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3559,7 +3559,7 @@
       "pct_to": 39.809759,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3577,12 +3577,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 19649941.303,
-      "pct_from": 31.008101,
-      "pct_to": 7.075428,
+      "intersection_area_sqft": 19649256.66,
+      "pct_from": 31.00702,
+      "pct_to": 7.075108,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3605,7 +3605,7 @@
       "pct_to": 17.569712,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3628,7 +3628,7 @@
       "pct_to": 6.098835,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3651,7 +3651,7 @@
       "pct_to": 28.275707,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3674,7 +3674,7 @@
       "pct_to": 2.87526,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3697,7 +3697,7 @@
       "pct_to": 2.555948,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3720,7 +3720,7 @@
       "pct_to": 19.154597,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3743,7 +3743,7 @@
       "pct_to": 4.800818,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3766,7 +3766,7 @@
       "pct_to": 20.458729,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3789,7 +3789,7 @@
       "pct_to": 10.318735,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3812,7 +3812,7 @@
       "pct_to": 12.913761,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3835,7 +3835,7 @@
       "pct_to": 5.349615,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3853,12 +3853,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 860957.093,
+      "intersection_area_sqft": 860957.092,
       "pct_from": 3.16469,
       "pct_to": 0.427629,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3881,7 +3881,7 @@
       "pct_to": 13.296216,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3904,7 +3904,7 @@
       "pct_to": 3.899226,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3927,7 +3927,7 @@
       "pct_to": 0.000051,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3950,7 +3950,7 @@
       "pct_to": 3.627131,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3973,7 +3973,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3996,7 +3996,7 @@
       "pct_to": 29.206267,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4016,10 +4016,10 @@
       "method": "polygon_intersection_epsg2263",
       "intersection_area_sqft": 19901414.379,
       "pct_from": 36.625902,
-      "pct_to": 7.165977,
+      "pct_to": 7.165903,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4039,10 +4039,10 @@
       "method": "polygon_intersection_epsg2263",
       "intersection_area_sqft": 56100092.007,
       "pct_from": 95.292892,
-      "pct_to": 20.20017,
+      "pct_to": 20.199961,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4065,7 +4065,7 @@
       "pct_to": 2.348416,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4088,7 +4088,7 @@
       "pct_to": 0.000113,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4108,10 +4108,10 @@
       "method": "polygon_intersection_epsg2263",
       "intersection_area_sqft": 54474074.702,
       "pct_from": 77.231758,
-      "pct_to": 19.614684,
+      "pct_to": 19.614481,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4134,7 +4134,7 @@
       "pct_to": 7.275736,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4157,7 +4157,7 @@
       "pct_to": 1.195665,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4177,10 +4177,10 @@
       "method": "polygon_intersection_epsg2263",
       "intersection_area_sqft": 43505360.094,
       "pct_from": 99.990609,
-      "pct_to": 15.665138,
+      "pct_to": 15.664976,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4203,7 +4203,7 @@
       "pct_to": 0.00005,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4223,10 +4223,10 @@
       "method": "polygon_intersection_epsg2263",
       "intersection_area_sqft": 10588484.28,
       "pct_from": 99.989923,
-      "pct_to": 3.812635,
+      "pct_to": 3.812596,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4246,10 +4246,10 @@
       "method": "polygon_intersection_epsg2263",
       "intersection_area_sqft": 11550905.852,
       "pct_from": 99.990036,
-      "pct_to": 4.159178,
+      "pct_to": 4.159135,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4272,7 +4272,7 @@
       "pct_to": 18.510499,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4295,7 +4295,7 @@
       "pct_to": 4.487221,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4318,7 +4318,7 @@
       "pct_to": 2.533542,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4338,10 +4338,10 @@
       "method": "polygon_intersection_epsg2263",
       "intersection_area_sqft": 54675663.627,
       "pct_from": 99.998744,
-      "pct_to": 19.687271,
+      "pct_to": 19.687067,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4359,12 +4359,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 39744018.723,
+      "intersection_area_sqft": 39744018.677,
       "pct_from": 99.977473,
       "pct_to": 19.740464,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4382,12 +4382,12 @@
       "to_type": "council_district",
       "relation": "below_threshold",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 41.134,
-      "pct_from": 0.000103,
+      "intersection_area_sqft": 41.181,
+      "pct_from": 0.000104,
       "pct_to": 0.000011,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4410,7 +4410,7 @@
       "pct_to": 9.080957,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4428,12 +4428,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 40129436.932,
-      "pct_from": 97.936184,
+      "intersection_area_sqft": 40129437.246,
+      "pct_from": 97.936185,
       "pct_to": 37.504757,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4451,12 +4451,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 843827.263,
-      "pct_from": 2.059367,
+      "intersection_area_sqft": 843827.001,
+      "pct_from": 2.059366,
       "pct_to": 0.733088,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4474,12 +4474,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 13501196.936,
-      "pct_from": 78.169115,
+      "intersection_area_sqft": 13501196.963,
+      "pct_from": 78.169116,
       "pct_to": 11.729381,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4497,12 +4497,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 3770582.167,
-      "pct_from": 21.830885,
+      "intersection_area_sqft": 3770582.14,
+      "pct_from": 21.830884,
       "pct_to": 3.523966,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4520,12 +4520,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 45033955.278,
+      "intersection_area_sqft": 45033955.272,
       "pct_from": 99.992305,
       "pct_to": 39.123971,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4548,7 +4548,7 @@
       "pct_to": 0.00089,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4566,12 +4566,12 @@
       "to_type": "council_district",
       "relation": "below_threshold",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 1.16,
+      "intersection_area_sqft": 1.166,
       "pct_from": 0.000003,
       "pct_to": 0.000001,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4594,7 +4594,7 @@
       "pct_to": 13.370987,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4617,7 +4617,7 @@
       "pct_to": 0.000049,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4635,12 +4635,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 930098.121,
-      "pct_from": 99.940707,
+      "intersection_area_sqft": 930098.111,
+      "pct_from": 99.940706,
       "pct_to": 0.808038,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4663,7 +4663,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4686,7 +4686,7 @@
       "pct_to": 9.352776,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4709,7 +4709,7 @@
       "pct_to": 4.123762,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4732,7 +4732,7 @@
       "pct_to": 0.473746,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4755,7 +4755,7 @@
       "pct_to": 9.174647,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4778,7 +4778,7 @@
       "pct_to": 4.197483,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4801,7 +4801,7 @@
       "pct_to": 0.000196,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4824,7 +4824,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4847,7 +4847,7 @@
       "pct_to": 12.817507,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4870,7 +4870,7 @@
       "pct_to": 1.190417,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4893,7 +4893,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4916,7 +4916,7 @@
       "pct_to": 6.185338,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4934,12 +4934,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 19572322.096,
+      "intersection_area_sqft": 19572321.941,
       "pct_from": 73.849449,
       "pct_to": 31.526282,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4957,12 +4957,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 5874454.451,
-      "pct_from": 22.16524,
+      "intersection_area_sqft": 5874454.61,
+      "pct_from": 22.165241,
       "pct_to": 5.490234,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4980,12 +4980,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 1056217.878,
+      "intersection_area_sqft": 1056217.874,
       "pct_from": 3.985276,
       "pct_to": 0.917606,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5003,12 +5003,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 13048880.897,
+      "intersection_area_sqft": 13048880.903,
       "pct_from": 99.999121,
       "pct_to": 21.018594,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5026,12 +5026,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 114.76,
+      "intersection_area_sqft": 114.755,
       "pct_from": 0.000879,
       "pct_to": 0.000107,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5054,7 +5054,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5077,7 +5077,7 @@
       "pct_to": 19.515186,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5100,7 +5100,7 @@
       "pct_to": 1.455597,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5123,7 +5123,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5141,12 +5141,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 2811014.989,
+      "intersection_area_sqft": 2811014.985,
       "pct_from": 99.998574,
       "pct_to": 4.527866,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5164,12 +5164,12 @@
       "to_type": "council_district",
       "relation": "below_threshold",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 40.093,
+      "intersection_area_sqft": 40.098,
       "pct_from": 0.001426,
       "pct_to": 0.000037,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5192,7 +5192,7 @@
       "pct_to": 2.953968,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5215,7 +5215,7 @@
       "pct_to": 0.027533,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5238,7 +5238,7 @@
       "pct_to": 30.430314,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5261,7 +5261,7 @@
       "pct_to": 5.856157,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5284,7 +5284,7 @@
       "pct_to": 12.07891,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5307,7 +5307,7 @@
       "pct_to": 6.175763,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5330,7 +5330,7 @@
       "pct_to": 0.000264,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5353,7 +5353,7 @@
       "pct_to": 7.060575,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5376,7 +5376,7 @@
       "pct_to": 3.576957,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5399,7 +5399,7 @@
       "pct_to": 8.762603,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5422,7 +5422,7 @@
       "pct_to": 1.357154,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5445,7 +5445,7 @@
       "pct_to": 0.352564,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5468,7 +5468,7 @@
       "pct_to": 15.443765,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5491,7 +5491,7 @@
       "pct_to": 15.99469,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5514,7 +5514,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5537,7 +5537,7 @@
       "pct_to": 30.183756,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5560,7 +5560,7 @@
       "pct_to": 1.598132,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5583,7 +5583,7 @@
       "pct_to": 1.30069,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5606,7 +5606,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5624,12 +5624,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 16339934.105,
+      "intersection_area_sqft": 16339934.136,
       "pct_from": 66.547711,
       "pct_to": 7.530384,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5647,12 +5647,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 4733339.116,
+      "intersection_area_sqft": 4733339.085,
       "pct_from": 19.277488,
       "pct_to": 4.618057,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5675,7 +5675,7 @@
       "pct_to": 6.618707,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5693,12 +5693,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 15720850.892,
-      "pct_from": 99.998606,
+      "intersection_area_sqft": 15720850.833,
+      "pct_from": 99.998605,
       "pct_to": 7.245075,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5716,12 +5716,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 219.209,
-      "pct_from": 0.001394,
+      "intersection_area_sqft": 219.269,
+      "pct_from": 0.001395,
       "pct_to": 0.000214,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5744,7 +5744,7 @@
       "pct_to": 12.42782,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5767,7 +5767,7 @@
       "pct_to": 2.04385,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5785,12 +5785,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 8399869.819,
-      "pct_from": 68.222356,
+      "intersection_area_sqft": 8399869.789,
+      "pct_from": 68.222355,
       "pct_to": 3.871145,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5808,12 +5808,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 3281830.504,
-      "pct_from": 26.654485,
+      "intersection_area_sqft": 3281830.566,
+      "pct_from": 26.654486,
       "pct_to": 4.262229,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5836,7 +5836,7 @@
       "pct_to": 1.199062,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5854,12 +5854,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 62982608.848,
+      "intersection_area_sqft": 62982608.841,
       "pct_from": 99.998932,
       "pct_to": 29.026019,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5877,12 +5877,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 309.874,
+      "intersection_area_sqft": 309.903,
       "pct_from": 0.000492,
       "pct_to": 0.000402,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5905,7 +5905,7 @@
       "pct_to": 18.574287,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5928,7 +5928,7 @@
       "pct_to": 9.787866,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5951,7 +5951,7 @@
       "pct_to": 0.116414,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5974,7 +5974,7 @@
       "pct_to": 0.015345,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5997,7 +5997,7 @@
       "pct_to": 27.415124,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6020,7 +6020,7 @@
       "pct_to": 25.413032,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6043,7 +6043,7 @@
       "pct_to": 1.45914,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6066,7 +6066,7 @@
       "pct_to": 8.303975,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6089,7 +6089,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6112,7 +6112,7 @@
       "pct_to": 7.046251,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6135,7 +6135,7 @@
       "pct_to": 0.000222,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6158,7 +6158,7 @@
       "pct_to": 13.2293,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6181,7 +6181,7 @@
       "pct_to": 0.228279,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6204,7 +6204,7 @@
       "pct_to": 20.243306,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6227,7 +6227,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6250,7 +6250,7 @@
       "pct_to": 10.750843,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6273,7 +6273,7 @@
       "pct_to": 22.11535,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6296,7 +6296,7 @@
       "pct_to": 0.022547,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6319,7 +6319,7 @@
       "pct_to": 1.493477,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6342,7 +6342,7 @@
       "pct_to": 6.621569,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6365,7 +6365,7 @@
       "pct_to": 4.722548,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6383,12 +6383,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 80218.857,
+      "intersection_area_sqft": 80218.856,
       "pct_from": 0.514608,
       "pct_to": 0.078265,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6411,7 +6411,7 @@
       "pct_to": 0.000712,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6434,7 +6434,7 @@
       "pct_to": 0.000097,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6457,7 +6457,7 @@
       "pct_to": 8.476169,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6480,7 +6480,7 @@
       "pct_to": 0.00037,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6503,7 +6503,7 @@
       "pct_to": 7.080236,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6526,7 +6526,7 @@
       "pct_to": 5.200264,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6549,7 +6549,7 @@
       "pct_to": 2.774195,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6572,7 +6572,7 @@
       "pct_to": 3.226673,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6595,7 +6595,7 @@
       "pct_to": 2.357544,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6618,7 +6618,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6641,7 +6641,7 @@
       "pct_to": 3.704749,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6664,7 +6664,7 @@
       "pct_to": 0.014685,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6682,12 +6682,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 31430435.63,
+      "intersection_area_sqft": 31430435.737,
       "pct_from": 86.723104,
       "pct_to": 23.985652,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6705,12 +6705,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 4811850.597,
+      "intersection_area_sqft": 4811850.49,
       "pct_from": 13.276896,
       "pct_to": 2.217578,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6728,12 +6728,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 50443309.705,
+      "intersection_area_sqft": 50443309.685,
       "pct_from": 89.445559,
       "pct_to": 38.495033,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6751,12 +6751,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 5840983.072,
+      "intersection_area_sqft": 5840983.092,
       "pct_from": 10.357171,
       "pct_to": 1.778804,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6779,7 +6779,7 @@
       "pct_to": 0.051236,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6797,12 +6797,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 30719542.831,
+      "intersection_area_sqft": 30719542.818,
       "pct_from": 77.483011,
       "pct_to": 14.157337,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6825,7 +6825,7 @@
       "pct_to": 6.812459,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6843,12 +6843,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 17886209.202,
+      "intersection_area_sqft": 17886209.201,
       "pct_from": 100,
       "pct_to": 8.242997,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6871,7 +6871,7 @@
       "pct_to": 23.346433,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6889,12 +6889,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 28543747.623,
+      "intersection_area_sqft": 28543747.585,
       "pct_from": 85.304992,
       "pct_to": 27.848553,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6912,12 +6912,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 4916606.79,
+      "intersection_area_sqft": 4916606.741,
       "pct_from": 14.693624,
       "pct_to": 2.265856,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6940,7 +6940,7 @@
       "pct_to": 0.000103,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6958,12 +6958,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 124.268,
-      "pct_from": 0.000371,
+      "intersection_area_sqft": 124.354,
+      "pct_from": 0.000372,
       "pct_to": 0.000095,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6986,7 +6986,7 @@
       "pct_to": 30.169027,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7009,7 +7009,7 @@
       "pct_to": 0.163817,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7032,7 +7032,7 @@
       "pct_to": 24.612617,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7055,7 +7055,7 @@
       "pct_to": 0.000216,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7078,7 +7078,7 @@
       "pct_to": 17.383132,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7101,7 +7101,7 @@
       "pct_to": 14.090348,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7124,7 +7124,7 @@
       "pct_to": 0.000102,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7147,7 +7147,7 @@
       "pct_to": 0.000106,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7170,7 +7170,7 @@
       "pct_to": 0.000029,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7193,7 +7193,7 @@
       "pct_to": 13.455797,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7216,7 +7216,7 @@
       "pct_to": 3.15305,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7239,7 +7239,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7262,7 +7262,7 @@
       "pct_to": 21.937237,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7285,7 +7285,7 @@
       "pct_to": 0.000555,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7303,12 +7303,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 14415633.598,
+      "intersection_area_sqft": 14415633.616,
       "pct_from": 99.991753,
       "pct_to": 18.889441,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7331,7 +7331,7 @@
       "pct_to": 0.001085,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7354,7 +7354,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7377,7 +7377,7 @@
       "pct_to": 14.774857,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7400,7 +7400,7 @@
       "pct_to": 15.676825,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7423,7 +7423,7 @@
       "pct_to": 8.750926,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7446,7 +7446,7 @@
       "pct_to": 0.000006,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7469,7 +7469,7 @@
       "pct_to": 39.269449,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7492,7 +7492,7 @@
       "pct_to": 0.000422,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7515,7 +7515,7 @@
       "pct_to": 0.000019,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7538,7 +7538,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7561,7 +7561,7 @@
       "pct_to": 38.878529,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7584,7 +7584,7 @@
       "pct_to": 0.00009,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7607,7 +7607,7 @@
       "pct_to": 19.093333,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7630,7 +7630,7 @@
       "pct_to": 4.608632,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7653,7 +7653,7 @@
       "pct_to": 12.364701,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7676,7 +7676,7 @@
       "pct_to": 7.368221,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7699,7 +7699,7 @@
       "pct_to": 2.816677,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7722,7 +7722,7 @@
       "pct_to": 24.411251,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7745,7 +7745,7 @@
       "pct_to": 7.61463,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7768,7 +7768,7 @@
       "pct_to": 2.944074,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7791,7 +7791,7 @@
       "pct_to": 8.345273,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7814,7 +7814,7 @@
       "pct_to": 0.001078,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7837,7 +7837,7 @@
       "pct_to": 0.000005,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7860,7 +7860,7 @@
       "pct_to": 15.570976,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7883,7 +7883,7 @@
       "pct_to": 0.000579,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7906,7 +7906,7 @@
       "pct_to": 18.482877,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7929,7 +7929,7 @@
       "pct_to": 7.082146,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7952,7 +7952,7 @@
       "pct_to": 0.000003,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7975,7 +7975,7 @@
       "pct_to": 0.000001,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7998,7 +7998,7 @@
       "pct_to": 18.727633,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8021,7 +8021,7 @@
       "pct_to": 1.661956,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8044,7 +8044,7 @@
       "pct_to": 1.620751,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8067,7 +8067,7 @@
       "pct_to": 0.021755,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8090,7 +8090,7 @@
       "pct_to": 19.108045,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8113,7 +8113,7 @@
       "pct_to": 26.995457,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8136,7 +8136,7 @@
       "pct_to": 5.603992,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8154,12 +8154,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 13199860.058,
+      "intersection_area_sqft": 13199860.054,
       "pct_from": 99.995437,
       "pct_to": 23.918759,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8177,12 +8177,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 602.336,
+      "intersection_area_sqft": 602.34,
       "pct_from": 0.004563,
       "pct_to": 0.000729,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8205,7 +8205,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8228,7 +8228,7 @@
       "pct_to": 56.9452,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8251,7 +8251,7 @@
       "pct_to": 0.000057,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8274,7 +8274,7 @@
       "pct_to": 0.000001,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8297,7 +8297,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8320,7 +8320,7 @@
       "pct_to": 25.591684,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8338,12 +8338,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 2825181.264,
+      "intersection_area_sqft": 2825181.309,
       "pct_from": 14.079878,
-      "pct_to": 7.483494,
+      "pct_to": 7.483495,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8361,12 +8361,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 144187.844,
+      "intersection_area_sqft": 144187.799,
       "pct_from": 0.71859,
       "pct_to": 0.134757,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8384,12 +8384,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 12790701.982,
-      "pct_from": 93.739254,
+      "intersection_area_sqft": 12790702.087,
+      "pct_from": 93.739255,
       "pct_to": 33.88071,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8407,12 +8407,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 853480.642,
-      "pct_from": 6.254906,
+      "intersection_area_sqft": 853480.537,
+      "pct_from": 6.254905,
       "pct_to": 0.797658,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8430,12 +8430,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 15551868.154,
-      "pct_from": 97.670333,
+      "intersection_area_sqft": 15551868.124,
+      "pct_from": 97.670332,
       "pct_to": 28.180707,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8453,12 +8453,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 370948.683,
-      "pct_from": 2.329667,
+      "intersection_area_sqft": 370948.714,
+      "pct_from": 2.329668,
       "pct_to": 0.659304,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8481,7 +8481,7 @@
       "pct_to": 12.300415,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8504,7 +8504,7 @@
       "pct_to": 7.014342,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8527,7 +8527,7 @@
       "pct_to": 22.233409,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8550,7 +8550,7 @@
       "pct_to": 6.600738,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8573,7 +8573,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8591,12 +8591,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 14425763.302,
+      "intersection_area_sqft": 14425763.272,
       "pct_from": 99.995644,
       "pct_to": 25.639552,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8614,12 +8614,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 406.198,
+      "intersection_area_sqft": 406.206,
       "pct_from": 0.002816,
       "pct_to": 0.000491,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8642,7 +8642,7 @@
       "pct_to": 0.000147,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8660,12 +8660,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 65.079,
+      "intersection_area_sqft": 65.102,
       "pct_from": 0.000451,
       "pct_to": 0.000118,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8688,7 +8688,7 @@
       "pct_to": 42.287636,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8711,7 +8711,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8729,12 +8729,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 15837112.37,
+      "intersection_area_sqft": 15837112.326,
       "pct_from": 95.095209,
       "pct_to": 14.80128,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8752,12 +8752,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 815837.338,
-      "pct_from": 4.898761,
+      "intersection_area_sqft": 815837.321,
+      "pct_from": 4.89876,
       "pct_to": 1.450024,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8775,12 +8775,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 253.004,
-      "pct_from": 0.001519,
+      "intersection_area_sqft": 253.066,
+      "pct_from": 0.00152,
       "pct_to": 0.00067,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8798,12 +8798,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 16920885.415,
+      "intersection_area_sqft": 16920885.389,
       "pct_from": 64.782976,
       "pct_to": 15.814169,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8821,12 +8821,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 9197553.494,
+      "intersection_area_sqft": 9197553.52,
       "pct_from": 35.213576,
       "pct_to": 16.347222,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8849,7 +8849,7 @@
       "pct_to": 21.929981,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8872,7 +8872,7 @@
       "pct_to": 21.749004,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8895,7 +8895,7 @@
       "pct_to": 7.75796,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8918,7 +8918,7 @@
       "pct_to": 0.000075,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8936,12 +8936,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 24771299.422,
+      "intersection_area_sqft": 24771299.423,
       "pct_from": 99.999706,
       "pct_to": 32.17136,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8959,12 +8959,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 14435876.13,
+      "intersection_area_sqft": 14435876.129,
       "pct_from": 99.992281,
       "pct_to": 18.748381,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8982,12 +8982,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 7752073.401,
-      "pct_from": 99.982123,
+      "intersection_area_sqft": 7752073.325,
+      "pct_from": 99.982122,
       "pct_to": 10.067891,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9005,12 +9005,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 408.295,
+      "intersection_area_sqft": 408.327,
       "pct_from": 0.005266,
       "pct_to": 0.000726,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9028,12 +9028,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 10007450.742,
+      "intersection_area_sqft": 10007450.743,
       "pct_from": 99.997944,
       "pct_to": 12.997029,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9056,7 +9056,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9074,12 +9074,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 38310183.116,
+      "intersection_area_sqft": 38310183.187,
       "pct_from": 99.994105,
       "pct_to": 46.339616,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9102,7 +9102,7 @@
       "pct_to": 0.002354,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9120,12 +9120,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 445.905,
+      "intersection_area_sqft": 445.822,
       "pct_from": 0.001164,
       "pct_to": 0.000417,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9143,12 +9143,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 161.047,
+      "intersection_area_sqft": 161.059,
       "pct_from": 0.00042,
       "pct_to": 0.000286,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9171,7 +9171,7 @@
       "pct_to": 0.000209,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9189,12 +9189,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 58190367.54,
+      "intersection_area_sqft": 58190367.536,
       "pct_from": 99.807954,
       "pct_to": 38.691509,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9212,12 +9212,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 110538.505,
+      "intersection_area_sqft": 110538.509,
       "pct_from": 0.189595,
       "pct_to": 0.084437,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9235,12 +9235,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 11090890.453,
+      "intersection_area_sqft": 11090890.459,
       "pct_from": 99.99832,
       "pct_to": 7.374473,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9263,7 +9263,7 @@
       "pct_to": 0.000006,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9286,7 +9286,7 @@
       "pct_to": 12.990699,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9309,7 +9309,7 @@
       "pct_to": 0.920073,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9327,12 +9327,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 19255423.161,
+      "intersection_area_sqft": 19255423.163,
       "pct_from": 73.939746,
       "pct_to": 12.803174,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9350,12 +9350,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 3569270.15,
-      "pct_from": 13.705797,
+      "intersection_area_sqft": 3569270.222,
+      "pct_from": 13.705798,
       "pct_to": 5.58909,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9373,12 +9373,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 3217353.324,
-      "pct_from": 12.354457,
+      "intersection_area_sqft": 3217353.25,
+      "pct_from": 12.354456,
       "pct_to": 1.913031,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9401,7 +9401,7 @@
       "pct_to": 12.188688,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9424,7 +9424,7 @@
       "pct_to": 4.802337,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9447,7 +9447,7 @@
       "pct_to": 12.076311,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9465,12 +9465,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 4500285.458,
+      "intersection_area_sqft": 4500285.459,
       "pct_from": 100,
       "pct_to": 2.675859,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9493,7 +9493,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9516,7 +9516,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9539,7 +9539,7 @@
       "pct_to": 2.918087,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9557,12 +9557,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 2674948.585,
+      "intersection_area_sqft": 2674948.584,
       "pct_from": 100,
       "pct_to": 1.778607,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9585,7 +9585,7 @@
       "pct_to": 16.406721,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9608,7 +9608,7 @@
       "pct_to": 28.362652,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9626,12 +9626,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 30471440.028,
+      "intersection_area_sqft": 30471440.002,
       "pct_from": 92.478061,
       "pct_to": 18.118247,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9649,12 +9649,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 1963859.988,
+      "intersection_area_sqft": 1963860.014,
       "pct_from": 5.960137,
       "pct_to": 3.075192,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9677,7 +9677,7 @@
       "pct_to": 0.304984,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9695,12 +9695,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 8783499.104,
+      "intersection_area_sqft": 8783499.103,
       "pct_from": 100,
       "pct_to": 5.222648,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9723,7 +9723,7 @@
       "pct_to": 8.497536,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9746,7 +9746,7 @@
       "pct_to": 0.00029,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9764,12 +9764,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 31423348.995,
-      "pct_from": 79.924676,
+      "intersection_area_sqft": 31423348.759,
+      "pct_from": 79.924675,
       "pct_to": 49.205553,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9787,12 +9787,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 4090776.502,
-      "pct_from": 10.40481,
-      "pct_to": 3.124827,
+      "intersection_area_sqft": 4090776.738,
+      "pct_from": 10.404811,
+      "pct_to": 3.124828,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9815,7 +9815,7 @@
       "pct_to": 2.456545,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9838,7 +9838,7 @@
       "pct_to": 0.063944,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9856,12 +9856,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 22596165.854,
+      "intersection_area_sqft": 22596165.895,
       "pct_from": 78.557523,
       "pct_to": 17.260566,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9879,12 +9879,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 6166845.941,
+      "intersection_area_sqft": 6166845.897,
       "pct_from": 21.439573,
       "pct_to": 4.100414,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9902,12 +9902,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 835.256,
+      "intersection_area_sqft": 835.259,
       "pct_from": 0.002904,
       "pct_to": 0.001308,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9930,7 +9930,7 @@
       "pct_to": 10.664676,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9953,7 +9953,7 @@
       "pct_to": 0.000105,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9976,7 +9976,7 @@
       "pct_to": 40.465192,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9999,7 +9999,7 @@
       "pct_to": 7.466387,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10022,7 +10022,7 @@
       "pct_to": 2.413311,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10045,7 +10045,7 @@
       "pct_to": 0.298642,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10068,7 +10068,7 @@
       "pct_to": 0.000143,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10086,12 +10086,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 22962527.592,
-      "pct_from": 95.574956,
+      "intersection_area_sqft": 22962527.779,
+      "pct_from": 95.574957,
       "pct_to": 17.540419,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10109,12 +10109,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 1062369.48,
+      "intersection_area_sqft": 1062369.318,
       "pct_from": 4.421809,
       "pct_to": 1.663555,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10132,12 +10132,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 777.193,
+      "intersection_area_sqft": 777.168,
       "pct_from": 0.003235,
       "pct_to": 0.000416,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10160,7 +10160,7 @@
       "pct_to": 29.246438,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10183,7 +10183,7 @@
       "pct_to": 5.32999,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10206,7 +10206,7 @@
       "pct_to": 0.000841,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10224,12 +10224,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 23085654.612,
+      "intersection_area_sqft": 23085654.595,
       "pct_from": 54.256678,
       "pct_to": 13.681677,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10252,7 +10252,7 @@
       "pct_to": 18.503397,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10275,7 +10275,7 @@
       "pct_to": 0.001217,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10293,12 +10293,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 165.016,
+      "intersection_area_sqft": 165.033,
       "pct_from": 0.000388,
       "pct_to": 0.000046,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10316,12 +10316,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 20630886.669,
+      "intersection_area_sqft": 20630886.688,
       "pct_from": 68.755089,
       "pct_to": 5.752066,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10339,12 +10339,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 9375454.633,
+      "intersection_area_sqft": 9375454.614,
       "pct_from": 31.244911,
       "pct_to": 5.556348,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10367,7 +10367,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10385,12 +10385,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 34942223.145,
+      "intersection_area_sqft": 34942223.138,
       "pct_from": 99.997745,
       "pct_to": 20.708453,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10408,12 +10408,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 787.944,
+      "intersection_area_sqft": 787.952,
       "pct_from": 0.002255,
       "pct_to": 0.00022,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10436,7 +10436,7 @@
       "pct_to": 4.531844,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10454,12 +10454,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 5511148.852,
+      "intersection_area_sqft": 5511148.853,
       "pct_from": 99.994142,
       "pct_to": 3.266174,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10477,12 +10477,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 322.871,
+      "intersection_area_sqft": 322.87,
       "pct_from": 0.005858,
       "pct_to": 0.00009,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10500,12 +10500,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 8753419.064,
+      "intersection_area_sqft": 8753419.082,
       "pct_from": 99.99233,
       "pct_to": 5.1877,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10523,12 +10523,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 671.418,
+      "intersection_area_sqft": 671.4,
       "pct_from": 0.00767,
       "pct_to": 0.000187,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10546,12 +10546,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 31224429.868,
+      "intersection_area_sqft": 31224429.824,
       "pct_from": 99.992104,
       "pct_to": 8.705636,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10569,12 +10569,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 2105.467,
+      "intersection_area_sqft": 2105.446,
       "pct_from": 0.006742,
       "pct_to": 0.002084,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10592,12 +10592,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 349.705,
+      "intersection_area_sqft": 349.77,
       "pct_from": 0.00112,
       "pct_to": 0.000207,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10620,7 +10620,7 @@
       "pct_to": 0.00001,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10638,12 +10638,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 15791477.753,
+      "intersection_area_sqft": 15791477.723,
       "pct_from": 78.201613,
       "pct_to": 9.358794,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10666,7 +10666,7 @@
       "pct_to": 2.020222,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10689,7 +10689,7 @@
       "pct_to": 0.429238,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10707,12 +10707,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 78575.964,
+      "intersection_area_sqft": 78575.967,
       "pct_from": 0.389119,
       "pct_to": 0.060022,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10730,12 +10730,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 176.992,
-      "pct_from": 0.000876,
+      "intersection_area_sqft": 177.021,
+      "pct_from": 0.000877,
       "pct_to": 0.000049,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10753,12 +10753,12 @@
       "to_type": "council_district",
       "relation": "below_threshold",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 3.842,
+      "intersection_area_sqft": 3.839,
       "pct_from": 0.000019,
       "pct_to": 0.000006,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10776,12 +10776,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 49897395.891,
+      "intersection_area_sqft": 49897396.006,
       "pct_from": 86.097671,
       "pct_to": 39.028323,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10804,7 +10804,7 @@
       "pct_to": 3.52718,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10827,7 +10827,7 @@
       "pct_to": 0.69054,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10845,12 +10845,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 302187.572,
+      "intersection_area_sqft": 302187.457,
       "pct_from": 0.521423,
       "pct_to": 0.084252,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10873,7 +10873,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10891,12 +10891,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 66705470.22,
+      "intersection_area_sqft": 66705470.174,
       "pct_from": 99.994311,
       "pct_to": 19.927663,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10914,12 +10914,12 @@
       "to_type": "council_district",
       "relation": "below_threshold",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 18.144,
+      "intersection_area_sqft": 18.151,
       "pct_from": 0.000027,
       "pct_to": 0.000013,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10937,12 +10937,12 @@
       "to_type": "council_district",
       "relation": "below_threshold",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 10.745,
+      "intersection_area_sqft": 10.741,
       "pct_from": 0.000016,
       "pct_to": 0.000008,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10965,7 +10965,7 @@
       "pct_to": 15.724912,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10988,7 +10988,7 @@
       "pct_to": 11.746389,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11011,7 +11011,7 @@
       "pct_to": 11.782617,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11034,7 +11034,7 @@
       "pct_to": 11.745749,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11052,12 +11052,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 28659463.717,
+      "intersection_area_sqft": 28659463.716,
       "pct_from": 90.522716,
       "pct_to": 19.78789,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11080,7 +11080,7 @@
       "pct_to": 0.896374,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11103,7 +11103,7 @@
       "pct_to": 18.24579,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11126,7 +11126,7 @@
       "pct_to": 0.000881,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11144,12 +11144,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 33320794.879,
+      "intersection_area_sqft": 33320794.918,
       "pct_from": 86.470575,
       "pct_to": 23.0063,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11167,12 +11167,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 4978589.444,
-      "pct_from": 12.919905,
+      "intersection_area_sqft": 4978589.404,
+      "pct_from": 12.919904,
       "pct_to": 3.803002,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11195,7 +11195,7 @@
       "pct_to": 0.070158,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11218,7 +11218,7 @@
       "pct_to": 2.078189,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11241,7 +11241,7 @@
       "pct_to": 7.606083,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11264,7 +11264,7 @@
       "pct_to": 18.361713,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11287,7 +11287,7 @@
       "pct_to": 0.000004,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11310,7 +11310,7 @@
       "pct_to": 19.6145,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11333,7 +11333,7 @@
       "pct_to": 0.227361,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11356,7 +11356,7 @@
       "pct_to": 5.226097,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11379,7 +11379,7 @@
       "pct_to": 8.670625,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11402,7 +11402,7 @@
       "pct_to": 0.49485,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11425,7 +11425,7 @@
       "pct_to": 12.061506,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11448,7 +11448,7 @@
       "pct_to": 5.41732,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11471,7 +11471,7 @@
       "pct_to": 0.000266,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11489,12 +11489,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 27401456.478,
+      "intersection_area_sqft": 27401456.454,
       "pct_from": 99.118463,
       "pct_to": 14.666922,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11517,7 +11517,7 @@
       "pct_to": 0.190527,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11535,12 +11535,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 114.618,
+      "intersection_area_sqft": 114.642,
       "pct_from": 0.000415,
       "pct_to": 0.000054,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11563,7 +11563,7 @@
       "pct_to": 4.92914,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11586,7 +11586,7 @@
       "pct_to": 0.000014,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11609,7 +11609,7 @@
       "pct_to": 6.826529,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11632,7 +11632,7 @@
       "pct_to": 0.026723,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11655,7 +11655,7 @@
       "pct_to": 0.000042,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11673,12 +11673,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 20284303.532,
+      "intersection_area_sqft": 20284303.536,
       "pct_from": 99.997289,
       "pct_to": 15.865805,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11696,12 +11696,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 549.874,
+      "intersection_area_sqft": 549.869,
       "pct_from": 0.002711,
       "pct_to": 0.000153,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11719,12 +11719,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 30269194.576,
-      "pct_from": 99.998414,
+      "intersection_area_sqft": 30269194.323,
+      "pct_from": 99.998413,
       "pct_to": 23.675702,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11742,12 +11742,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 480.112,
-      "pct_from": 0.001586,
+      "intersection_area_sqft": 480.364,
+      "pct_from": 0.001587,
       "pct_to": 0.000134,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11765,12 +11765,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 15848908.051,
+      "intersection_area_sqft": 15848908.066,
       "pct_from": 99.998798,
       "pct_to": 12.396565,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11788,12 +11788,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 190.446,
+      "intersection_area_sqft": 190.431,
       "pct_from": 0.001202,
       "pct_to": 0.000109,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11811,12 +11811,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 13306622.828,
+      "intersection_area_sqft": 13306622.831,
       "pct_from": 73.569063,
       "pct_to": 3.709999,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11834,12 +11834,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 4780195.355,
+      "intersection_area_sqft": 4780195.3,
       "pct_from": 26.428531,
       "pct_to": 3.738933,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11857,12 +11857,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 235.149,
-      "pct_from": 0.0013,
+      "intersection_area_sqft": 235.237,
+      "pct_from": 0.001301,
       "pct_to": 0.000233,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11880,12 +11880,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 199.955,
-      "pct_from": 0.001106,
+      "intersection_area_sqft": 199.919,
+      "pct_from": 0.001105,
       "pct_to": 0.000114,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11903,12 +11903,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 23727140.709,
-      "pct_from": 99.998779,
+      "intersection_area_sqft": 23727140.581,
+      "pct_from": 99.998778,
       "pct_to": 6.615328,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11926,12 +11926,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 267.878,
-      "pct_from": 0.001129,
+      "intersection_area_sqft": 268.012,
+      "pct_from": 0.00113,
       "pct_to": 0.000265,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11949,12 +11949,12 @@
       "to_type": "council_district",
       "relation": "below_threshold",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 21.881,
+      "intersection_area_sqft": 21.875,
       "pct_from": 0.000092,
       "pct_to": 0.000017,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11972,12 +11972,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 76613303.953,
-      "pct_from": 93.617648,
-      "pct_to": 43.745147,
+      "intersection_area_sqft": 76600791.093,
+      "pct_from": 93.602358,
+      "pct_to": 43.741127,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11995,12 +11995,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 4397487.573,
+      "intersection_area_sqft": 4397487.823,
       "pct_from": 5.373511,
       "pct_to": 3.43959,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12018,12 +12018,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 824803.488,
-      "pct_from": 1.007869,
-      "pct_to": 0.162473,
+      "intersection_area_sqft": 837315.803,
+      "pct_from": 1.023158,
+      "pct_to": 0.164934,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12041,12 +12041,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 795.309,
+      "intersection_area_sqft": 795.603,
       "pct_from": 0.000972,
       "pct_to": 0.000222,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12064,12 +12064,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 25107507.862,
-      "pct_from": 99.999221,
+      "intersection_area_sqft": 25107507.754,
+      "pct_from": 99.99922,
       "pct_to": 7.000186,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12087,12 +12087,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 186.63,
-      "pct_from": 0.000743,
+      "intersection_area_sqft": 186.732,
+      "pct_from": 0.000744,
       "pct_to": 0.000185,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12110,12 +12110,12 @@
       "to_type": "council_district",
       "relation": "below_threshold",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 9.062,
+      "intersection_area_sqft": 9.068,
       "pct_from": 0.000036,
       "pct_to": 0.000005,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12133,12 +12133,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 52601141.9,
-      "pct_from": 99.993145,
-      "pct_to": 14.665644,
+      "intersection_area_sqft": 52601142.314,
+      "pct_from": 99.993146,
+      "pct_to": 14.665645,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12156,12 +12156,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 677.766,
+      "intersection_area_sqft": 677.33,
       "pct_from": 0.001288,
-      "pct_to": 0.000337,
+      "pct_to": 0.000336,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12179,12 +12179,12 @@
       "to_type": "council_district",
       "relation": "below_threshold",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 29.459,
+      "intersection_area_sqft": 29.482,
       "pct_from": 0.000056,
       "pct_to": 0.000029,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12202,12 +12202,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 11846113.02,
+      "intersection_area_sqft": 11846113.044,
       "pct_from": 99.982035,
       "pct_to": 3.302797,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12225,12 +12225,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 278.952,
+      "intersection_area_sqft": 278.928,
       "pct_from": 0.002354,
       "pct_to": 0.000139,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12253,7 +12253,7 @@
       "pct_to": 8.885923,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12273,10 +12273,10 @@
       "method": "polygon_intersection_epsg2263",
       "intersection_area_sqft": 25620345.769,
       "pct_from": 46.192789,
-      "pct_to": 17.689535,
+      "pct_to": 17.689534,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12299,7 +12299,7 @@
       "pct_to": 0.031793,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12322,7 +12322,7 @@
       "pct_to": 13.600817,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12345,7 +12345,7 @@
       "pct_to": 7.987475,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12368,7 +12368,7 @@
       "pct_to": 0.000165,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12391,7 +12391,7 @@
       "pct_to": 12.517941,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12414,7 +12414,7 @@
       "pct_to": 8.425083,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12437,7 +12437,7 @@
       "pct_to": 12.722992,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12460,7 +12460,7 @@
       "pct_to": 5.418327,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12483,7 +12483,7 @@
       "pct_to": 2.764009,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12501,12 +12501,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 31547902.608,
+      "intersection_area_sqft": 31547902.679,
       "pct_from": 67.368687,
-      "pct_to": 14.964942,
+      "pct_to": 14.965009,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12524,12 +12524,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 6411743.848,
+      "intersection_area_sqft": 6411743.863,
       "pct_from": 13.691901,
       "pct_to": 3.431954,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12547,12 +12547,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 4717404.522,
+      "intersection_area_sqft": 4717404.566,
       "pct_from": 10.073739,
       "pct_to": 1.514315,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12570,12 +12570,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 3948570.664,
+      "intersection_area_sqft": 3948570.534,
       "pct_from": 8.43194,
-      "pct_to": 2.25458,
+      "pct_to": 2.254741,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12598,7 +12598,7 @@
       "pct_to": 0.158868,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12616,12 +12616,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 22183948.703,
+      "intersection_area_sqft": 22183948.78,
       "pct_from": 58.585244,
-      "pct_to": 12.666731,
+      "pct_to": 12.667636,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12639,12 +12639,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 15682153.976,
+      "intersection_area_sqft": 15682153.899,
       "pct_from": 41.414756,
-      "pct_to": 7.438926,
+      "pct_to": 7.438959,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12667,7 +12667,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12685,12 +12685,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 47948333.424,
+      "intersection_area_sqft": 47948333.516,
       "pct_from": 99.999385,
-      "pct_to": 27.377841,
+      "pct_to": 27.379797,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12708,12 +12708,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 294.976,
+      "intersection_area_sqft": 294.882,
       "pct_from": 0.000615,
       "pct_to": 0.00014,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12731,12 +12731,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 22378599.38,
+      "intersection_area_sqft": 22378599.353,
       "pct_from": 64.932889,
-      "pct_to": 12.777874,
+      "pct_to": 12.778787,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12754,12 +12754,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 6706851.879,
+      "intersection_area_sqft": 6706851.886,
       "pct_from": 19.460345,
-      "pct_to": 3.181436,
+      "pct_to": 3.181451,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12777,12 +12777,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 5378746.654,
+      "intersection_area_sqft": 5378746.674,
       "pct_from": 15.606766,
-      "pct_to": 1.059529,
+      "pct_to": 1.059501,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12800,12 +12800,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 73302561.415,
-      "pct_from": 98.688521,
-      "pct_to": 34.771521,
+      "intersection_area_sqft": 73301617.539,
+      "pct_from": 98.68725,
+      "pct_to": 34.771229,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12823,12 +12823,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 973315.122,
-      "pct_from": 1.310391,
-      "pct_to": 0.191728,
+      "intersection_area_sqft": 974258.833,
+      "pct_from": 1.311662,
+      "pct_to": 0.191909,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12846,12 +12846,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 808.096,
+      "intersection_area_sqft": 808.259,
       "pct_from": 0.001088,
-      "pct_to": 0.000461,
+      "pct_to": 0.000462,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12869,12 +12869,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 13640092.028,
+      "intersection_area_sqft": 13640092.062,
       "pct_from": 55.744029,
-      "pct_to": 6.470262,
+      "pct_to": 6.470291,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12892,12 +12892,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 10829061.553,
+      "intersection_area_sqft": 10829061.518,
       "pct_from": 44.255971,
       "pct_to": 3.476193,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12920,7 +12920,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12943,7 +12943,7 @@
       "pct_to": 14.580432,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12966,7 +12966,7 @@
       "pct_to": 17.758261,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12984,12 +12984,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 36589315.809,
+      "intersection_area_sqft": 36589315.864,
       "pct_from": 52.528816,
-      "pct_to": 17.356367,
+      "pct_to": 17.356445,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13007,12 +13007,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 33066229.455,
+      "intersection_area_sqft": 33066229.4,
       "pct_from": 47.470958,
       "pct_to": 10.614455,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13030,12 +13030,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 32657285.171,
+      "intersection_area_sqft": 32657285.217,
       "pct_from": 98.742134,
-      "pct_to": 15.491184,
+      "pct_to": 15.491254,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13053,12 +13053,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 416017.874,
+      "intersection_area_sqft": 416017.828,
       "pct_from": 1.257866,
-      "pct_to": 0.081949,
+      "pct_to": 0.081947,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13076,12 +13076,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 39157007.654,
+      "intersection_area_sqft": 39157007.667,
       "pct_from": 98.284111,
-      "pct_to": 7.713319,
+      "pct_to": 7.713115,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13099,12 +13099,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 683621.143,
+      "intersection_area_sqft": 683621.13,
       "pct_from": 1.715889,
-      "pct_to": 0.32428,
+      "pct_to": 0.324281,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13122,12 +13122,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 55375207.013,
+      "intersection_area_sqft": 55375206.991,
       "pct_from": 96.410684,
-      "pct_to": 10.908051,
+      "pct_to": 10.907763,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13145,12 +13145,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 2061588.348,
+      "intersection_area_sqft": 2061588.371,
       "pct_from": 3.589316,
-      "pct_to": 1.177139,
+      "pct_to": 1.177223,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13168,12 +13168,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 47231985.832,
-      "pct_from": 99.99343,
-      "pct_to": 9.303964,
+      "intersection_area_sqft": 47231977.284,
+      "pct_from": 99.993412,
+      "pct_to": 9.303716,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13193,10 +13193,10 @@
       "method": "polygon_intersection_epsg2263",
       "intersection_area_sqft": 5322030.816,
       "pct_from": 100,
-      "pct_to": 1.048357,
+      "pct_to": 1.048329,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13219,7 +13219,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13237,12 +13237,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 60470774.649,
+      "intersection_area_sqft": 60470774.664,
       "pct_from": 99.993294,
-      "pct_to": 11.911799,
+      "pct_to": 11.911484,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13260,12 +13260,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 38016805.487,
+      "intersection_area_sqft": 38016805.54,
       "pct_from": 75.276416,
-      "pct_to": 7.488717,
+      "pct_to": 7.488519,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13283,12 +13283,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 12481054.091,
+      "intersection_area_sqft": 12481054.029,
       "pct_from": 24.713518,
       "pct_to": 3.479824,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13306,12 +13306,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 68224017.171,
+      "intersection_area_sqft": 68224016.965,
       "pct_from": 98.542153,
       "pct_to": 19.021435,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13329,12 +13329,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 1004929.715,
-      "pct_from": 1.451511,
-      "pct_to": 0.197955,
+      "intersection_area_sqft": 1004929.922,
+      "pct_from": 1.451512,
+      "pct_to": 0.19795,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13354,10 +13354,10 @@
       "method": "polygon_intersection_epsg2263",
       "intersection_area_sqft": 8928729.82,
       "pct_from": 99.989061,
-      "pct_to": 1.75882,
+      "pct_to": 1.758774,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13375,12 +13375,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 30585321.674,
+      "intersection_area_sqft": 30585321.806,
       "pct_from": 99.980869,
       "pct_to": 23.363254,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13398,12 +13398,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 4482.113,
+      "intersection_area_sqft": 4482.114,
       "pct_from": 0.014652,
       "pct_to": 0.00298,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13426,7 +13426,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13444,12 +13444,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 28383359.369,
+      "intersection_area_sqft": 28383359.095,
       "pct_from": 51.412029,
-      "pct_to": 21.681238,
+      "pct_to": 21.681237,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13467,12 +13467,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 23754324.475,
-      "pct_from": 43.027254,
+      "intersection_area_sqft": 23754324.514,
+      "pct_from": 43.027255,
       "pct_to": 12.714756,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13490,12 +13490,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 1693863.561,
+      "intersection_area_sqft": 1693863.796,
       "pct_from": 3.06817,
       "pct_to": 1.169526,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13518,7 +13518,7 @@
       "pct_to": 1.075801,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13536,12 +13536,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 24008895.736,
+      "intersection_area_sqft": 24008895.768,
       "pct_from": 99.996484,
       "pct_to": 6.693884,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13559,12 +13559,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 807.099,
-      "pct_from": 0.003362,
+      "intersection_area_sqft": 807.039,
+      "pct_from": 0.003361,
       "pct_to": 0.000631,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13582,12 +13582,12 @@
       "to_type": "council_district",
       "relation": "below_threshold",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 37.022,
+      "intersection_area_sqft": 37.049,
       "pct_from": 0.000154,
       "pct_to": 0.000037,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13605,12 +13605,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 197180188.765,
+      "intersection_area_sqft": 197180188.951,
       "pct_from": 99.995346,
-      "pct_to": 38.841419,
+      "pct_to": 38.840392,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13628,12 +13628,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 789.369,
+      "intersection_area_sqft": 789.21,
       "pct_from": 0.0004,
       "pct_to": 0.00022,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13656,7 +13656,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13674,12 +13674,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 47350492.921,
-      "pct_from": 67.720749,
-      "pct_to": 9.327308,
+      "intersection_area_sqft": 47350493.96,
+      "pct_from": 67.72075,
+      "pct_to": 9.327062,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13697,12 +13697,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 22558918.097,
-      "pct_from": 32.2638,
+      "intersection_area_sqft": 22558917.573,
+      "pct_from": 32.263799,
       "pct_to": 6.289618,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13720,12 +13720,12 @@
       "to_type": "council_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 193.835,
+      "intersection_area_sqft": 193.622,
       "pct_from": 0.000277,
       "pct_to": 0.000096,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13748,7 +13748,7 @@
       "pct_to": 14.674351,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13771,7 +13771,7 @@
       "pct_to": 8.025641,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13794,7 +13794,7 @@
       "pct_to": 7.339199,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13817,7 +13817,7 @@
       "pct_to": 10.472489,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13840,7 +13840,7 @@
       "pct_to": 0.099307,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13863,7 +13863,7 @@
       "pct_to": 25.788599,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13886,7 +13886,7 @@
       "pct_to": 0.026969,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13909,7 +13909,7 @@
       "pct_to": 8.501865,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13932,7 +13932,7 @@
       "pct_to": 6.047521,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13955,7 +13955,7 @@
       "pct_to": 10.970871,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13978,7 +13978,7 @@
       "pct_to": 0.00004,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14001,7 +14001,7 @@
       "pct_to": 26.972827,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14024,7 +14024,7 @@
       "pct_to": 0.044837,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14047,7 +14047,7 @@
       "pct_to": 1.140893,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14070,7 +14070,7 @@
       "pct_to": 12.043433,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14093,7 +14093,7 @@
       "pct_to": 9.347483,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14116,7 +14116,7 @@
       "pct_to": 22.772569,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14139,7 +14139,7 @@
       "pct_to": 4.303126,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14162,7 +14162,7 @@
       "pct_to": 1.972229,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14185,7 +14185,7 @@
       "pct_to": 25.364905,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14208,7 +14208,7 @@
       "pct_to": 6.179287,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14231,7 +14231,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14254,7 +14254,7 @@
       "pct_to": 5.338985,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14277,7 +14277,7 @@
       "pct_to": 4.964104,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14300,7 +14300,7 @@
       "pct_to": 7.387943,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14323,7 +14323,7 @@
       "pct_to": 1.032356,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14346,7 +14346,7 @@
       "pct_to": 15.806293,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14369,7 +14369,7 @@
       "pct_to": 1.915463,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14392,7 +14392,7 @@
       "pct_to": 10.300174,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14415,7 +14415,7 @@
       "pct_to": 27.420932,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14438,7 +14438,7 @@
       "pct_to": 19.266089,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14461,7 +14461,7 @@
       "pct_to": 7.202803,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14484,7 +14484,7 @@
       "pct_to": 0.054736,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14507,7 +14507,7 @@
       "pct_to": 0.853375,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14530,7 +14530,7 @@
       "pct_to": 1.268694,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14553,7 +14553,7 @@
       "pct_to": 0.095543,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14576,7 +14576,7 @@
       "pct_to": 1.633608,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14599,7 +14599,7 @@
       "pct_to": 3.523973,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14622,7 +14622,7 @@
       "pct_to": 0.028561,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50

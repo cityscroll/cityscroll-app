@@ -32,7 +32,7 @@ const DEFAULT_PUBLIC_DIR = path.join(ROOT, BOARD_NEIGHBORHOOD_PUBLIC_DIR);
 const DEFAULT_ACTIVE_INDEX = path.join(ROOT, BOARD_NEIGHBORHOOD_INDEX_PATH);
 const DEFAULT_CROSSWALK = path.join(
   ROOT,
-  "site/data/geography/crosswalks/nta2020__community_district/26B__2026-11-02.json",
+  "site/data/geography/crosswalks/nta2020__community_district/26B__2026-12-28.json",
 );
 const DEFAULT_ONTOLOGY = path.join(ROOT, "site/data/community_board_geography_lookup.json");
 const DEFAULT_LABELS = path.join(ROOT, "site/data/geography/layers/nta2020/26B.json");

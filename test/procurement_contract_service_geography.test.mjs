@@ -53,7 +53,7 @@ const ROLE_PASSAGES = JSON.parse(readFileSync(
   "utf8",
 ));
 const CROSSWALK_CD = JSON.parse(readFileSync(
-  join(ROOT, "site/data/geography/crosswalks/nta2020__community_district/26B__2026-11-02.json"),
+  join(ROOT, "site/data/geography/crosswalks/nta2020__community_district/26B__2026-12-28.json"),
   "utf8",
 ));
 

@@ -97,7 +97,7 @@ test("A1/A3/A4: committed shards carry provenance-complete BK1503 pins and mater
   ));
   assert.equal(
     bk1503Council.find((row) => row.to_key === "geography:council_district:46").pct_from,
-    31.008101,
+    31.00702,
   );
   assert.equal(
     bk1503Council.find((row) => row.to_key === "geography:council_district:48").pct_from,
@@ -207,7 +207,7 @@ test("A5: partition totals fail closed on unexplained excess instead of renormal
   }), /unexplained gap|refusing silent renormalization/);
 
   assert.doesNotThrow(() => assertPartitionCoverage([
-    { pct_from: 31.008101 },
+    { pct_from: 31.00702 },
     { pct_from: 68.986772 },
   ], {
     fromKey: "geography:nta2020:BK1503",

@@ -230,7 +230,7 @@ test("A7: details disclose sources, vintages, ids, exact pct, and method without
   assert.match(html, /NYC Department of City Planning/);
   assert.match(html, /Direct polygon intersection/);
   assert.match(html, /68\.986772%/);
-  assert.match(html, /31\.008101%/);
+  assert.match(html, /31\.007020%/);
   assert.doesNotMatch(html, /"pct_from"\s*:/);
   assert.doesNotMatch(html, /\[object Object\]/);
 });
@@ -321,10 +321,10 @@ test("A10: keyboard/hover/tap expose equivalent names; Escape keeps selection", 
 
 test("formatting and sorting helpers match commission pins", () => {
   assert.equal(formatOverlapDisplayPercent(68.986772), "69.0%");
-  assert.equal(formatOverlapDisplayPercent(31.008101), "31.0%");
-  assert.equal(formatOverlapDisplayPercent(99.994497), "~100%");
+  assert.equal(formatOverlapDisplayPercent(31.00702), "31.0%");
+  assert.equal(formatOverlapDisplayPercent(99.993417), "~100%");
   const sorted = sortOverlapRows([
-    { id: "46", pct_from: 31.008101 },
+    { id: "46", pct_from: 31.00702 },
     { id: "48", pct_from: 68.986772 },
   ]);
   assert.deepEqual(sorted.map((row) => row.id), ["48", "46"]);
