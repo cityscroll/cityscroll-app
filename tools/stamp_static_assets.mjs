@@ -5,6 +5,7 @@ import { gzipSync, gunzipSync } from "node:zlib";
 import { hasConfiguredCartoBasemapKey } from "../site/carto_basemap.mjs";
 import { codePrefix, stampDocument } from "../site/pages_edge.mjs";
 import { PAGES_FILE_COUNT_HEADROOM } from "./check_pages_bundle_sizes.mjs";
+import { minifyCss } from "./lib/minify_css.mjs";
 
 const marker = "__STATIC_CODE_ROOT__";
 const archive = "static-code-history.bin";
@@ -81,7 +82,10 @@ export function stampStaticAssets(
   const blobs = new Map();
   const manifest = {};
   for (const path of paths) {
-    const body = template(path, readFileSync(join(root, path), "utf8"), paths, cartoKey);
+    let body = template(path, readFileSync(join(root, path), "utf8"), paths, cartoKey);
+    if (path.endsWith(".css") && !path.startsWith("vendor/")) {
+      body = minifyCss(body);
+    }
     manifest[path] = digest(body);
     blobs.set(manifest[path], body);
   }
