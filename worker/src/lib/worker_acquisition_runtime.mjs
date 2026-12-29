@@ -32,6 +32,8 @@ export async function withWorkerAcquisitionReceipt(env, sourceContractId, runId,
         computed: result.computed,
         skipped: result.skipped,
         failed: result.failed,
+        ...(Number.isFinite(result.deferred) ? { deferred: result.deferred } : {}),
+        ...(result.public_review ? { public_review: result.public_review } : {}),
       } : {}),
     };
     try {
@@ -64,7 +66,9 @@ export async function withWorkerAcquisitionReceipt(env, sourceContractId, runId,
 }
 
 export function startMorningZapOutcomes(ctx, env, runId, refreshZapOutcomes, logger = console, refreshLookup = null, refreshOptions = {}) {
-  const { stepRunner = null, ...outcomeOptions } = refreshOptions || {};
+  // `outcomesBudget()` is read when the outcomes step starts, so it reflects the
+  // time the steps before it used.
+  const { stepRunner = null, outcomesBudget = null, ...outcomeOptions } = refreshOptions || {};
   const runStep = stepRunner || (async (_label, work) => {
     try {
       return { ok: true, value: await work() };
@@ -84,12 +88,14 @@ export function startMorningZapOutcomes(ctx, env, runId, refreshZapOutcomes, log
         logger.error("land zap lookup refresh failed:", String(error?.message || error));
       }
     }
+    const budget = outcomesBudget?.() || {};
     const outcomes = await runStep("zap outcomes", (signal) => withWorkerAcquisitionReceipt(env, "zap-api-outcomes", runId, () => refreshZapOutcomes(env, {
         ...outcomeOptions,
         ...(lookupDoc ? { lookupDoc } : {}),
+        ...(Number.isFinite(budget.stopAtMs) ? { stopAtMs: budget.stopAtMs } : {}),
         force: true,
         signal,
-      }), { signal }));
+      }), { signal }), budget);
     if (outcomes?.ok) {
       const result = outcomes.value;
       logger.log("zap outcomes prewarm:", JSON.stringify(result));

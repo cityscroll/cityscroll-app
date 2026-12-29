@@ -85,7 +85,9 @@ function markSourceAcquisition(value, status, observedAt = null) {
 
 async function writeZapOutcomeAttempt(env, projectId, payload) {
   try {
-    await env.ALERT_STATE.put(`${kvKey(projectId)}:attempt`, JSON.stringify(payload));
+    await env.ALERT_STATE.put(`${kvKey(projectId)}:attempt`, JSON.stringify(payload), {
+      metadata: { observed_at: payload.observed_at },
+    });
     return { status: "written" };
   } catch (error) {
     return { status: "failed", reason: String(error?.message || error) };
@@ -311,6 +313,8 @@ export const ZAP_PREWARM_STATUSES = Object.freeze([
   "Active",
   "Filed",
 ]);
+/** The status whose projects must each be read every day: a decision is pending. */
+export const ZAP_DAILY_STATUS = "In Public Review";
 /** Always pin the demo-frame project so #land/2022M0258 never cold-misses. */
 export const ZAP_PREWARM_DEMO_IDS = Object.freeze(["2022M0258"]);
 /** Cap per cron/admin run. Sell-facing Open Data is ~235 ids; stay under the hard 500. */
@@ -390,6 +394,7 @@ async function listPrewarmProjectRoster({
 } = {}) {
   const cap = Math.max(1, Math.min(Number(max) || ZAP_PREWARM_MAX, 500));
   const ordered = [];
+  const dailyIds = [];
   const seen = new Set();
   const failures = [];
   let succeeded = 0;
@@ -432,6 +437,7 @@ async function listPrewarmProjectRoster({
       for (const row of rows || []) {
         if (ordered.length >= cap) break;
         pushId(row?.project_id);
+        if (status === ZAP_DAILY_STATUS) dailyIds.push(String(row?.project_id || "").trim());
       }
     } catch (error) {
       failures.push({ status, reason: String(error?.message || error) });
@@ -441,8 +447,44 @@ async function listPrewarmProjectRoster({
   }
   return {
     projectIds: ordered.slice(0, cap),
+    dailyIds,
     listing: { requested: statusList.length, succeeded, failed: failures.length, failures },
   };
+}
+
+/**
+ * When each project was last tried, from the attempt receipts' metadata, so one
+ * list call answers for the whole roster. Attempts, not successes: a project the
+ * publisher keeps refusing must not hold the front of the queue. An unreadable
+ * list leaves the roster in its listed order.
+ */
+async function readZapOutcomeAttemptTimes(env) {
+  const times = new Map();
+  if (typeof env?.ALERT_STATE?.list !== "function") return times;
+  try {
+    let cursor;
+    do {
+      const page = await env.ALERT_STATE.list({ prefix: ZAP_OUTCOMES_KV_PREFIX, ...(cursor ? { cursor } : {}) });
+      for (const key of page?.keys || []) {
+        const at = Date.parse(key?.metadata?.observed_at || "");
+        if (Number.isFinite(at) && key.name.endsWith(":attempt")) {
+          times.set(key.name.slice(ZAP_OUTCOMES_KV_PREFIX.length, -":attempt".length), at);
+        }
+      }
+      cursor = page?.list_complete === false ? page.cursor : null;
+    } while (cursor);
+  } catch (error) {
+    console.error("zap outcome attempt times unavailable:", String(error?.message || error));
+  }
+  return times;
+}
+
+/** Projects in public review first, then the rest; within each, longest unread first. */
+export function orderZapPrewarmRoster(projectIds, dailyIds, attemptTimes) {
+  const daily = new Set((dailyIds || []).map(normProjectId));
+  const rank = (id) => (daily.has(normProjectId(id)) ? 0 : 1);
+  const triedAt = (id) => attemptTimes.get(normProjectId(id)) ?? 0;
+  return [...projectIds].sort((a, b) => rank(a) - rank(b) || triedAt(a) - triedAt(b));
 }
 
 export async function listPrewarmProjectIds(options = {}) {
@@ -544,6 +586,10 @@ export async function prewarmZapOutcomes(env, projectIds, {
   force = false,
   nowMs = Date.now(),
   max = ZAP_PREWARM_MAX,
+  dailyIds = [],
+  signal = null,
+  stopAtMs = null,
+  clock = Date.now,
 } = {}) {
   const cap = Math.max(1, Math.min(Number(max) || ZAP_PREWARM_MAX, 500));
   const ids = Array.isArray(projectIds)
@@ -557,13 +603,20 @@ export async function prewarmZapOutcomes(env, projectIds, {
   const failureReasons = new Set();
   const dualWrite = { written: 0, failed: 0, rejected: 0 };
   const wave = Math.max(1, Math.min(Number(concurrency) || ZAP_PREWARM_CONCURRENCY, 8));
+  const daily = new Set(dailyIds.map(normProjectId));
+  const publicReview = { listed: ids.filter((id) => daily.has(normProjectId(id))).length, current: 0 };
+  let attempted = 0;
 
   for (let i = 0; i < ids.length; i += wave) {
+    // Stop between waves, while there is still time to report what was read.
+    if (signal?.aborted || (stopAtMs !== null && clock() >= stopAtMs)) break;
     const chunk = ids.slice(i, i + wave);
     const results = await Promise.all(
       chunk.map((id) => prewarmOneZapOutcome(env, id, { build, nowMs, force })),
     );
+    attempted += chunk.length;
     for (const r of results) {
+      if (r.status !== "failed" && daily.has(normProjectId(r.project_id))) publicReview.current++;
       if (r.status === "computed") computed++;
       else if (r.status === "skipped") skipped++;
       else {
@@ -584,6 +637,8 @@ export async function prewarmZapOutcomes(env, projectIds, {
     computed,
     skipped,
     failed,
+    deferred: ids.length - attempted,
+    public_review: publicReview,
     partial,
     failure_reasons: [...failureReasons].sort(),
     attempt_receipt_failed: attemptReceiptFailed,
@@ -604,6 +659,7 @@ export async function refreshZapOutcomes(env, opts = {}) {
   let projectIds = Array.isArray(opts.projectIds) ? opts.projectIds : null;
   let listed = 0;
   let listing = { requested: 0, succeeded: 0, failed: 0, failures: [] };
+  let dailyIds = [];
   if (!projectIds) {
     const roster = await listPrewarmProjectRoster({
       max,
@@ -611,7 +667,8 @@ export async function refreshZapOutcomes(env, opts = {}) {
       demoIds: opts.demoIds || ZAP_PREWARM_DEMO_IDS,
       fetchImpl: opts.fetchImpl || fetch,
     });
-    projectIds = roster.projectIds;
+    dailyIds = roster.dailyIds;
+    projectIds = orderZapPrewarmRoster(roster.projectIds, dailyIds, await readZapOutcomeAttemptTimes(env));
     listing = roster.listing;
     listed = projectIds.length;
   } else {
@@ -629,18 +686,26 @@ export async function refreshZapOutcomes(env, opts = {}) {
     force,
     nowMs: opts.nowMs || Date.now(),
     max,
+    dailyIds,
+    signal: opts.signal,
+    stopAtMs: opts.stopAtMs ?? null,
+    ...(opts.clock ? { clock: opts.clock } : {}),
   });
+  // The rest of the roster rotates across days. A public-review project left
+  // unread is a shortfall and must show as one.
+  const dailyUnread = summary.public_review.listed - summary.public_review.current;
   const failed = summary.failed + listing.failed;
   const succeeded = summary.computed + summary.skipped;
   const reason = listing.failed && !listing.succeeded ? "roster-unavailable"
     : listing.failed ? "roster-partial"
+      : dailyUnread && summary.deferred ? "public-review-unread"
       : summary.partial ? "source-partial"
         : summary.failure_reasons.includes("no-kv") ? "no-kv"
         : !summary.requested ? "empty-roster"
           : !summary.failed && !summary.computed ? "already-fresh" : null;
   return {
     status: failed ? (succeeded ? "partial" : "failed")
-      : summary.partial ? "partial" : summary.computed ? "ok" : "skipped",
+      : dailyUnread || summary.partial ? "partial" : summary.computed ? "ok" : "skipped",
     ...(reason ? { reason } : {}),
     listed,
     listing,

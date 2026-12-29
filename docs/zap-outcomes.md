@@ -46,7 +46,13 @@ public read access.
 Outcome acquisition starts independently in the existing 08:00 UTC morning
 window, so digest delivery and unrelated advisory jobs cannot prevent it from
 starting. The authenticated admin refresh uses the same acquisition function;
-public reads remain read-only. See [release configuration](release/cloudflare-native-builds.md).
+public reads remain read-only. It runs after the short morning refreshes and may
+use most of the 15-minute invocation, two projects at a time. Every project in
+public review is read first, then the rest of the roster takes turns across days,
+longest since its last attempt first. The run stops between projects while there is
+still time to write its receipt. The receipt counts how many public-review projects
+were listed and how many are current; any shortfall makes the run `partial` with
+reason `public-review-unread`. See [release configuration](release/cloudflare-native-builds.md).
 
 ## Stage evidence
 
@@ -61,5 +67,6 @@ older or thinner API payload cannot erase richer retained evidence. Failure of t
 optional project-connections section does not discard otherwise usable outcome data.
 
 Regression coverage: [refresh-to-render recovery](../test/land_outcome_recovery.test.mjs),
-[cache prewarming](../worker/test/zap_outcomes_prewarm.test.mjs), and
+[cache prewarming](../worker/test/zap_outcomes_prewarm.test.mjs),
+[daily public-review coverage](../worker/test/public_review_daily_refresh.test.mjs), and
 [stage selection](../test/land_phase_spine.test.mjs).

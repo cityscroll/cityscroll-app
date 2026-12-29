@@ -175,6 +175,21 @@ const MAX_CONFIGURED_SCHEDULED_STEP_DEADLINE_MS = 10 * 60_000;
 // record is written. Keep the scheduled morning wave below the isolate peak;
 // the admin path retains its independently bounded default.
 const SCHEDULED_ZAP_PREWARM_CONCURRENCY = 2;
+// At that concurrency one project takes about 6.5 seconds, so the 68 projects in
+// public review (December 2026) need about seven and a half minutes. A cron
+// invocation may run for 15: the Land step stops starting projects at 11 and is
+// cut off at 12, which leaves the steps after it their own time.
+const SCHEDULED_ZAP_STOP_AFTER_MS = 11 * 60_000;
+const SCHEDULED_ZAP_CUTOFF_AFTER_MS = 12 * 60_000;
+
+function scheduledZapOutcomesBudget(env, invocationStartedAtMs, nowMs = Date.now()) {
+  const remainingMs = Math.max(1, invocationStartedAtMs + SCHEDULED_ZAP_CUTOFF_AFTER_MS - nowMs);
+  const configured = Number(env?.SCHEDULED_STEP_DEADLINE_MS);
+  return {
+    stopAtMs: invocationStartedAtMs + SCHEDULED_ZAP_STOP_AFTER_MS,
+    timeoutMs: Number.isFinite(configured) && configured > 0 ? Math.min(configured, remainingMs) : remainingMs,
+  };
+}
 
 function scheduledStepDeadlineMs(env, fallback = SCHEDULED_STEP_DEADLINE_MS) {
   const configured = Number(env?.SCHEDULED_STEP_DEADLINE_MS);
@@ -774,6 +789,7 @@ const worker = {
   },
 
   async runScheduled(event, env, ctx) {
+    const invocationStartedAtMs = Date.now();
     const runId = `worker:${event.cron}:${new Date().toISOString()}`;
     // The 08:00, 10:00, and 13:00 windows refresh the receipt-only public summary
     // independently. The 12:00 PASSPort window returns before that refresh. The
@@ -859,7 +875,7 @@ const worker = {
       if (event.cron === "0 8 * * *") {
       logAcquisitionOwnership(env, event.cron);
       // Publish Council outcomes before the Land prewarm. The Land step is
-      // deadline-bounded, but publisher work that does not observe its abort can
+      // time-bounded, but publisher work that does not observe its abort can
       // remain live after the deadline; starting Council acquisition afterward
       // would put both large materializations back in the same isolate peak.
       if (workerAcquires(env, "council-calendar")) await runAcquisitionStep({
@@ -867,6 +883,20 @@ const worker = {
         label: "meeting outcomes", logLabel: "meeting outcomes",
         work: (signal) => signal ? refreshMeetingOutcomes(env, fetchWithSignal(signal)) : refreshMeetingOutcomes(env),
       });
+      await runAcquisitionStep({
+        env, sourceContractId: "city-record", runId,
+        label: "hearings", logLabel: "hearings",
+        work: (signal) => signal
+          ? refreshHearings(env, fetchWithSignal(signal), undefined, { includeCommunityBoard: true })
+          : refreshHearings(env, undefined, undefined, { includeCommunityBoard: true }),
+      });
+      if (workerAcquires(env, "staffing-exams")) await runAcquisitionStep({
+        env, sourceContractId: "dcas-exam-notices", runId,
+        label: "staffing exams", logLabel: "staffing exams",
+        work: (signal) => signal ? refreshStaffingExams(env, { fetchImpl: fetchWithSignal(signal) }) : refreshStaffingExams(env),
+      });
+      // The Land step takes minutes, so every short refresh above runs first. Land
+      // hearings read the outcomes it writes and follow it.
       // Without the lookup step the outcomes prewarm reads the lookup already published.
       const morningZap = startMorningZapOutcomes(ctx, env, runId, refreshZapOutcomes, console, !workerAcquires(env, "zap-lookup") ? null : async (lookupOptions) => {
         const { signal, ...options } = lookupOptions || {};
@@ -877,18 +907,12 @@ const worker = {
         console.log("land zap lookup:", JSON.stringify(r));
       }, {
         concurrency: SCHEDULED_ZAP_PREWARM_CONCURRENCY,
-        stepRunner: (label, work) => runScheduledStep(label, work, {
-          timeoutMs: scheduledStepDeadlineMs(env),
+        outcomesBudget: () => scheduledZapOutcomesBudget(env, invocationStartedAtMs),
+        stepRunner: (label, work, { timeoutMs } = {}) => runScheduledStep(label, work, {
+          timeoutMs: timeoutMs ?? scheduledStepDeadlineMs(env),
         }),
       });
       await morningZap;
-      await runAcquisitionStep({
-        env, sourceContractId: "city-record", runId,
-        label: "hearings", logLabel: "hearings",
-        work: (signal) => signal
-          ? refreshHearings(env, fetchWithSignal(signal), undefined, { includeCommunityBoard: true })
-          : refreshHearings(env, undefined, undefined, { includeCommunityBoard: true }),
-      });
       if (workerAcquires(env, "land-upcoming-hearings")) await runAcquisitionStep({
         env, sourceContractId: "city-record", runId,
         label: "land upcoming hearings", logLabel: "land upcoming hearings",
@@ -897,11 +921,6 @@ const worker = {
             ? refreshLandUpcomingHearings(env, { fetchImpl: fetchWithSignal(signal) })
             : refreshLandUpcomingHearings(env)
         ),
-      });
-      if (workerAcquires(env, "staffing-exams")) await runAcquisitionStep({
-        env, sourceContractId: "dcas-exam-notices", runId,
-        label: "staffing exams", logLabel: "staffing exams",
-        work: (signal) => signal ? refreshStaffingExams(env, { fetchImpl: fetchWithSignal(signal) }) : refreshStaffingExams(env),
       });
         return;
       }
