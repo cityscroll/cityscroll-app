@@ -25,7 +25,6 @@ import {
   workerProcurementContracts,
 } from "../src/contracts.mjs";
 import { buildSharedProcurementReadModelShardArtifacts } from "../../site/procurement_read_model_shards.mjs";
-import { attachRegisteredContractAnalyticsSummary } from "../../test/helpers/build_registered_contract_analytics_summary.mjs";
 
 function sourceRecord(sourceSystem, sourceSystemId, snapshot) {
   return {
@@ -57,7 +56,7 @@ const readModel = buildSharedProcurementReadModel({
   now: "2026-08-18T20:01:00Z",
 });
 
-const projection = attachRegisteredContractAnalyticsSummary({
+const projection = {
   schema: "cityscroll.analytical_projection.v1",
   generated_at: "2026-08-18T20:00:00Z",
   snapshot_date: "2026-08-18",
@@ -68,7 +67,7 @@ const projection = attachRegisteredContractAnalyticsSummary({
     { prime_contract_id: "CT-DETAIL-TWO", agency: "Agency A", prime_vendor: "Vendor Two", registration_fiscal_year: 2027, contract_amount_band: "$100,000–$999,999", current_registered_amount: 240000, original_registered_amount: 240000, city_record_match: "none" },
     { prime_contract_id: "CT-NO-DETAIL", agency: "Agency A", prime_vendor: "Vendor Three", registration_fiscal_year: 2027, contract_amount_band: "Under $100,000", current_registered_amount: 60000, original_registered_amount: 60000, city_record_match: "cannot_evaluate_missing_pin" },
   ],
-}, { sampleLimit: 10 });
+};
 
 const env = { ANALYTICAL_PROJECTION: projection, PROCUREMENT_READ_MODEL: readModel, buildProcurementBrowseCapabilityIndex };
 const input = { groupBy: "agency", measure: "current", agency: "Agency A", limit: 10 };

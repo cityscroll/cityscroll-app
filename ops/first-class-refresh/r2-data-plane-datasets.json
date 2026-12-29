@@ -207,7 +207,7 @@
         "capabilities/contracts_analysis.mjs",
         "capabilities/contracts_analysis_projection.mjs",
         "ops/dagster/cityscroll_dagster/assets.py",
-        "site/analytical_query.mjs",
+        "site/analytical_projection.mjs",
         "site/analytical_projection_shards.mjs",
         "site/app/money-list.mjs",
         "site/contracts_analysis_projection.mjs",
@@ -236,7 +236,7 @@
       ],
       "served_reader_files": [
         "capabilities/analytical_projection.mjs",
-        "site/analytical_query.mjs",
+        "site/analytical_projection.mjs",
         "site/analytical_projection_shards.mjs",
         "site/app/money-list.mjs",
         "worker/src/contracts.mjs"

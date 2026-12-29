@@ -166,9 +166,9 @@ site/affordance_grammar.mjs
 site/agency_identity.mjs
 site/agency_obligations.mjs
 site/analytical_payment_projection.mjs
+site/analytical_projection.mjs
 site/analytical_projection_contract.mjs
 site/analytical_projection_shards.mjs
-site/analytical_query.mjs
 site/analytics_surface_taxonomy.mjs
 site/app/result-match.mjs
 site/ask_cited_synthesis.mjs
@@ -370,7 +370,6 @@ site/property_timed_events.mjs
 site/provenance_disclosure.mjs
 site/reader_surface_labels.mjs
 site/record_card.mjs
-site/registered_contract_analytics_summary.mjs
 site/report_issue.mjs
 site/report_target.mjs
 site/report_verdict_public.mjs
@@ -515,12 +514,6 @@ warehouse/lib/zap_lookup.mjs
 warehouse/lib/zap_project_source_records.mjs
 warehouse/manifests/semantic_retrieval_corpus_manifest.json
 warehouse/scripts/checkbook_contracts.mjs
-warehouse/scripts/checkbook_payment_population.mjs
-warehouse/scripts/dcas_vehicle_auctions.mjs
-warehouse/scripts/er_batch.mjs
-warehouse/scripts/ingest.py
-warehouse/scripts/non_council_outcomes.mjs
-warehouse/scripts/checkbook_spending.mjs
 worker/alerts.config.json
 worker/migrations/0001_notices.sql
 worker/migrations/0007_passport_public.sql

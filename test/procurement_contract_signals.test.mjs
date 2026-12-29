@@ -17,8 +17,8 @@ import {
 } from "../capabilities/procurement_contract_signals.mjs";
 import {
   REGISTRATION_BADGE_MIN_DAYS,
-} from "../site/analytical_query.mjs";
-import { registrationTimingSummary } from "../tools/lib/registered_contract_cohort.mjs";
+  registrationTimingSummary,
+} from "../site/analytical_projection.mjs";
 import { lifecycleSpineFromDetail } from "../capabilities/procurement_lifecycle_spine_read.mjs";
 import { formatLifecycleAmount } from "../site/procurement_lifecycle_spine.mjs";
 import edgeWorker from "../site/pages_edge.mjs";

@@ -34,7 +34,7 @@ import {
   landMapRenderer,
   paintLandViewPresentation,
 } from "../land_view_switch.mjs";
-import { ANALYTICAL_PROJECTION_QUERY_KEYS, preserveAnalyticalProjectionQuery } from "../analytical_query.mjs";
+import { ANALYTICAL_PROJECTION_QUERY_KEYS, preserveAnalyticalProjectionQuery } from "../analytical_projection.mjs";
 import {
   EXAMS_SURFACE,
   STAFFING_SURFACE,

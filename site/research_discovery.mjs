@@ -8,7 +8,7 @@
  */
 
 import { GUIDE_HELP, renderGuideHelpLink } from "./guide_contextual_links.mjs";
-import { analyticalDrillThroughHref } from "./analytical_query.mjs";
+import { analyticalDrillThroughHref } from "./analytical_projection.mjs";
 import { asOfHref } from "./civic_time_ledger.mjs";
 import { AFFORDANCE_ACTION_ROLES, affordanceActionRole } from "./affordance_grammar.mjs";
 

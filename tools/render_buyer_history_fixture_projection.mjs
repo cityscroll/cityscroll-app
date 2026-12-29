@@ -20,7 +20,7 @@ import { ANALYTICAL_PROJECTION_SCHEMA } from "../site/analytical_projection_cont
 import {
   normalizeAnalyticalContractRow,
   registrationTimingSummary,
-} from "./lib/registered_contract_cohort.mjs";
+} from "../site/analytical_projection.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SLICES = join(ROOT, "test/fixtures/buyer_contracting_history_fy2026_slices.json");

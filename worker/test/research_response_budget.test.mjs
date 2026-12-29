@@ -6,7 +6,6 @@ import { MACHINE_CLIENT_PROFILES } from "../../capabilities/machine_client_profi
 import { buildMcpToolCatalog } from "../../tools/build_capability_topology.mjs";
 import { boundResearchToolResult, researchResponseBytes, RESEARCH_RESPONSE_MAX_BYTES } from "../../capabilities/research_response_limits.mjs";
 import { analyzeContractsProjection } from "../../site/contracts_analysis_projection.mjs";
-import { attachRegisteredContractAnalyticsSummary } from "../../test/helpers/build_registered_contract_analytics_summary.mjs";
 import { executeContractsAnalysis } from "../../capabilities/contracts_analysis.mjs";
 import { executeContractsBrowse } from "../../capabilities/contracts.mjs";
 import { workerContractsAnalysis, workerContractsBrowse, mcpContractsBrowseInput, handleContractsAnalysis } from "../src/contracts.mjs";
@@ -47,7 +46,6 @@ const projection = {
     contract_amount_band: "Under $100,000", registration_timing: index % 2 ? "retroactive" : "early_on_time", city_record_match: index % 2 ? "exact" : "none",
   }))).flat(),
 };
-Object.assign(projection, { registered_contract_analytics: attachRegisteredContractAnalyticsSummary(projection).registered_contract_analytics });
 
 for (const sampleLimit of [10, 50]) test(`all-years agency analysis, limit 100 and sample ${sampleLimit}: byte paging preserves every group`, async () => {
   const fixture = createRemoteMcpFixtureEnv();

@@ -95,7 +95,7 @@ function projectionFetch(sourceRoot, seen) {
     const url = new URL(typeof input === "string" ? input : input.url);
     seen.push(`${url.origin}${url.pathname}`);
     const relative = url.pathname.replace(/^\/+/, "");
-    if (url.origin === "https://cityscroll.org" && (relative.startsWith("data/analytics_registered_contracts") || relative === "data/registered_contract_analytics_summaries.json")) {
+    if (url.origin === "https://cityscroll.org" && relative.startsWith("data/analytics_registered_contracts")) {
       const file = path.join(sourceRoot, "site", relative);
       if (existsSync(file)) {
         return new Response(readFileSync(file), { status: 200, headers: { "content-type": "application/json" } });
@@ -248,7 +248,7 @@ export async function rehearseProcurementRelease({
   const productionAfter = await productionPointerSha();
   assertCondition(productionBefore === productionAfter, "the production channel pointer changed during the rehearsal");
   assertCondition(assetsServed.length === 0, "a committed copy was consulted while a group answered");
-  const publisherCalls = fetchSeen.filter((entry) => !/\/data\/analytics_registered_contracts/.test(entry) && !/\/data\/registered_contract_analytics_summaries\.json/.test(entry));
+  const publisherCalls = fetchSeen.filter((entry) => !/\/data\/analytics_registered_contracts/.test(entry));
   assertCondition(publisherCalls.length === 0, `unexpected network reads: ${publisherCalls.join(", ")}`);
 
   return {
