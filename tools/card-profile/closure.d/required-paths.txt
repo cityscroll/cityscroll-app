@@ -580,6 +580,7 @@ worker/src/checkbook.mjs
 worker/src/checkbook_lifecycle.mjs
 worker/src/cited_retrieval.mjs
 worker/src/confirm.mjs
+worker/src/contract.mjs
 worker/src/contracts.mjs
 worker/src/data/agency_crosswalk.json
 worker/src/data/attachment_metadata_lookup.json
