@@ -7722,6 +7722,10 @@ select {
   margin-block-start: var(--space-5);
 }
 
+.vendor-contracts .vendor-summary {
+  margin-block: var(--space-3) var(--space-4);
+}
+
 .vendor-paid-table {
   width: 100%;
   border-collapse: collapse;
