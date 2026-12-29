@@ -3218,38 +3218,38 @@
         "value": 10000,
         "unit": "ms"
       },
-      "rationale": "The stamp runs once per Pages build. It rewrites each script and style file once, then writes one copy for the current code version and for each version kept inside the 26-hour window, capped at 8 generations and trimmed further when the site would exceed 18,000 files. Five earlier samples of the same stamp on 22 versions (1,284 script and style files) had a median of 4.9 s, under the 10 s budget; the smaller cap stays inside that measurement.",
+      "rationale": "The stamp runs once per Pages build. It rewrites each script and style file once, then writes one copy for the current code version and for each version kept inside the 26-hour window, capped at 8 generations and trimmed further when the site would exceed 18,000 files.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "Eight builds to fill the retained versions, then five timed builds of 1295 script, style and page files with eight versions kept.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "85dc0834857b53b70f69bd773e82f83dace3489bd86fae5c71f3f5b94317e8ed",
+          "input_digest": "9f732bf78cf4fbd13111febf67d4cf1c68cbaab4844f494052ae9d118660762d",
           "revisions": {
-            "base": "origin/main@4142b16054d960204919ab4ab04d4156608cab6c",
-            "candidate": "convoy/fpl-app-versioned-static-files"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 457.328125,
-            "unit": "MiB"
+            "value": 548666,
+            "unit": "KiB process rss"
           },
           "samples": [
-            4133.4349999999995,
-            4866.541959,
-            4517.563583,
-            5478.167082999999,
-            4927.5380000000005
+            1117.1956250000003,
+            1077.4144589999996,
+            1062.2864159999954,
+            1023.3994170000005,
+            1071.3262909999976
           ],
-          "median": 4866.541959
+          "median": 1071.3262909999976
         }
       },
-      "evidence_digest": "f248dd2af3f8a7581b4daae43688a231173bdfc52e0e50cefefecdaf8d405661",
+      "evidence_digest": "b226fbb619b630634c80b6dd9ca0e775262f800f4aee6b0addff6c9c8744da0f",
       "expires_at": "2027-12-31",
-      "code_digest": "f42db692fa6c9fb3507670913edf0ec47b6ec6176118635603d1fb1beaae4b7c"
+      "code_digest": "ae1766f33c7465d3ce888b9e77b35feb0bfd51b74122dc270d14a90c36cf566a"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -9478,7 +9478,6 @@
       "rationale": "Render each hand-written guide page once per language at build time. The loops visit pages and languages, and no reader request runs them.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "test/guide_documents.test.mjs",
         "sampling": "One warm-up build, then five timed builds of every guide document in every language, 242 documents.",
         "measurement": {
           "method": "within_budget",
@@ -9492,22 +9491,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 427618,
+            "value": 248744,
             "unit": "KiB process rss"
           },
           "samples": [
-            4551.221624999991,
-            4776.675458000012,
-            4510.369792000012,
-            5353.076916000005,
-            4580.622042000003
+            3437.259542,
+            3490.9905419999996,
+            3541.3132079999996,
+            3718.504499999999,
+            3784.6221669999977
           ],
-          "median": 4580.622042000003
+          "median": 3541.3132079999996
         }
       },
-      "evidence_digest": "d139f5457b0153a7317ade149ab8dab4612d44fb5e298a0a9ff37d475c2d9363",
-      "expires_at": "2027-06-30",
-      "code_digest": "3fea4dda6ffca47741760db993ffaa11ce51196c8605da07e850c6ce690fba8c"
+      "evidence_digest": "8216b22a76f93bce9cabb4a477ea9672e1dc5b39a7a7c37012b1c5447b77210b",
+      "expires_at": "2027-12-31",
+      "code_digest": "924f1cb4927d09e517d35f490b41872ed56c856e717160ec657642eb5d2c78d6"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12260,9 +12259,9 @@
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
-      "owner": "procurement-records",
       "path": "site/pages_edge.mjs",
       "symbol": "isMeetingDocumentHtml",
+      "owner": "procurement-records",
       "input_scale": {
         "max_rows": 500,
         "unit": "contract rows one vendor page reads"
@@ -12274,36 +12273,35 @@
       "rationale": "The function tests one string. The check reaches it through the module's import of buildVendorDocumentView, whose measured work this is.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "one published contract record repeated under 500 ids",
-        "sampling": "One warm-up pass, then five timed passes with performance.now().",
+        "sampling": "One warm-up pass, then five timed passes over one published contract record repeated under 500 ids.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
           "input_digest": "287ee425cb67cedd8563edc767d07fbea5b18ca51c4e7cbd582aefd885c8ca4a",
           "revisions": {
-            "candidate": "vendor-page-payments"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 260,
-            "unit": "MiB process rss"
+            "value": 55511,
+            "unit": "KiB process rss"
           },
           "samples": [
-            9.916124999999994,
-            5.080957999999981,
-            5.072000000000003,
-            4.9920840000000055,
-            5.76124999999999
+            3.7463750000000005,
+            3.165959000000001,
+            3.0612079999999935,
+            2.9820419999999928,
+            3.012375000000006
           ],
-          "median": 5.080957999999981
+          "median": 3.0612079999999935
         }
       },
+      "evidence_digest": "b5eafb72a8a5073b631f6591edbd5778c9db34e1b758585e106a816928b49a0e",
       "expires_at": "2027-12-31",
-      "code_digest": "969fad51c6cab02da466598af3de7dbc3468173cf3609df89f62d9cfc7fbeb55",
-      "evidence_digest": "7c65f60c215a5a8f19059e82baf2a82b4d47f005d63c41b691e241afaa89b372"
+      "code_digest": "53cc764206ba74db06bc3487117a6650ee8180b7bfebb2a83ee6787112395f3c"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",

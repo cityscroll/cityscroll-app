@@ -1,4 +1,4 @@
-"""Public Stats and home navigation stay off Data health while the gate is off."""
+"""Stats and the home footer link to Data health."""
 import os
 from cityscroll_browser import sync_playwright
 
@@ -13,12 +13,12 @@ with sync_playwright() as pw:
     page.goto(BASE + "stats.html", timeout=30000)
     page.wait_for_selector("#msg", timeout=15000)
     health = page.locator('a[href$="data-health/"], a[href="/data-health/"], a[href="data-health/"]')
-    assert health.count() == 0
-    print("OK stats page does not link to Data health while gated")
+    assert health.count() == 1
+    print("OK stats page links to Data health")
 
-    page.goto(BASE, timeout=30000)
+    page.goto(BASE + "index.html", timeout=30000)
     home_health = page.locator('a[href$="data-health/"], a[href="/data-health/"], a[href="data-health/"]')
-    assert home_health.count() == 0
-    print("OK home footer does not link to Data health while gated")
+    assert home_health.count() == 1
+    print("OK home footer links to Data health")
 
     browser.close()

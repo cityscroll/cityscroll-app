@@ -124,14 +124,6 @@ class QuietHandler(SimpleHTTPRequestHandler):
             return False
         return 'data-civic-object-kind="agency-constellation"' in probe
 
-    def _data_health_public(self) -> bool:
-        nav = Path(self.directory) / "data_health_navigation.mjs"
-        try:
-            text = nav.read_text(encoding="utf-8")
-        except OSError:
-            return False
-        return bool(re.search(r"^export const DATA_HEALTH_PUBLIC = true;", text, re.M))
-
     def _is_data_health_route(self, route: str) -> bool:
         stripped = (route or "").rstrip("/")
         return stripped == "/data-health" or stripped.startswith("/data-health/")
@@ -196,7 +188,8 @@ class QuietHandler(SimpleHTTPRequestHandler):
             return
         path_only, _, query = raw.partition("?")
         route = path_only.rstrip("/")
-        if self._is_data_health_route(route) and not self._data_health_public():
+        # The edge renders this address; the committed file under it is a build record.
+        if self._is_data_health_route(route):
             self.send_error(404, "Not Found")
             return
         if self._r2_retired_geography_fixture(path_only, head_only=False):
@@ -249,7 +242,8 @@ class QuietHandler(SimpleHTTPRequestHandler):
         raw = self.path
         path_only, _, query = raw.partition("?")
         route = path_only.rstrip("/")
-        if self._is_data_health_route(route) and not self._data_health_public():
+        # The edge renders this address; the committed file under it is a build record.
+        if self._is_data_health_route(route):
             self.send_error(404, "Not Found")
             return
         if self._r2_retired_geography_fixture(path_only, head_only=True):

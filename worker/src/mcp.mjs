@@ -522,7 +522,7 @@ function previewText(p) {
 /** Tools whose rows come from the City Record copy, dated by its last complete read. */
 const NOTICE_DATED_TOOLS = new Set(["search_notices", "get_notice", "search_federated", "get_entity_dossier", "get_entity_relationships"]);
 
-async function callTool(env, req, name, args, { federatedProvider = null } = {}) {
+export async function callTool(env, req, name, args, { federatedProvider = null } = {}) {
   const dates = {
     nowMs: Date.now(),
     noticesReadAt: NOTICE_DATED_TOOLS.has(name) ? await noticeMirrorAsOf(env.DB) : null,

@@ -557,3 +557,69 @@
   margin: 0.35rem 0 0;
   padding-left: 1.2rem;
 }
+
+.record-dates-eyebrow {
+  margin: 0 0 0.35rem;
+  color: var(--color-action, #0b4f8a);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.record-dates {
+  width: 100%;
+  margin: 1.25rem 0;
+  border-collapse: collapse;
+  background: var(--color-surface, #fff);
+}
+
+.record-dates th,
+.record-dates td {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--color-border, #dde1e7);
+  text-align: start;
+  vertical-align: top;
+}
+
+.record-dates thead th {
+  border-bottom-width: 2px;
+  font-size: 0.85rem;
+}
+
+.record-dates td a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -0.7rem;
+}
+
+@media (max-width: 680px) {
+  .record-dates,
+  .record-dates tbody,
+  .record-dates tr,
+  .record-dates th,
+  .record-dates td {
+    display: block;
+  }
+
+  .record-dates thead {
+    display: none;
+  }
+
+  .record-dates tr {
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--color-border, #dde1e7);
+  }
+
+  .record-dates tbody th,
+  .record-dates td {
+    padding: 0.2rem 0;
+    border: 0;
+  }
+
+  .record-dates td::before {
+    content: attr(data-label) ": ";
+    color: var(--color-text-soft, #37414d);
+  }
+}
