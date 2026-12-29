@@ -14,6 +14,7 @@ import {
 } from "../site/person_hub.mjs";
 import { personNameKeys, resolvePersonName, buildPersonNameIndex } from "../entity_resolution/officials/person_name.mjs";
 import { parseLobbyTargets, isPersonShapedLobbyTarget } from "../entity_resolution/officials/lobby_targets.mjs";
+import { distinctRows } from "../tools/build_person_hub.mjs";
 import { orgKey, consolidateOrgKeys } from "../entity_resolution/officials/org_resolve.mjs";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
@@ -71,6 +72,12 @@ test("buildPersonHubLookup stamps Marte/Louis PersonIds and districts", () => {
   assert.equal(marte.official_id, "official:7801");
   assert.equal(hub.gate.demo_person_id_pass, true);
   assert.equal(hub.gate.promoted, true);
+});
+
+test("a term the City lists twice is kept once", () => {
+  const row = { name: "Ada Example", council_member_id: "42", term_start: "2026-01-01T00:00:00.000", term_end: "2029-12-31T00:00:00.000", district: "7", office_id: "9001" };
+  const hub = buildPersonHubLookup(distinctRows([row, { ...row }, { ...row, term_start: "2024-01-01T00:00:00.000", term_end: "2025-12-31T00:00:00.000", office_id: "8001" }]), { retrievedAt: "fixture" });
+  assert.deepEqual(personHubForId(hub, "42").terms.map((term) => term.office_id), ["9001", "8001"]);
 });
 
 test("name index resolves lobby-style targets uniquely", () => {
