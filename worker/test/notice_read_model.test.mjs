@@ -113,7 +113,9 @@ test("notice.get HTTP and MCP adapters preserve one direct provider result", asy
     NL_METER: new MockKV(),
   });
   const mcpBody = await mcpResponse.json();
-  assert.deepEqual(mcpBody.result.structuredContent, direct);
+  const { extracted, ...published } = mcpBody.result.structuredContent;
+  assert.deepEqual(published, direct);
+  assert.deepEqual(extracted, (await executeNoticeGet(workerNoticeGet(env, { includeExtracted: true }), input)).extracted);
 
   const httpResponse = await handleNotice(
     new Request(`https://api.cityscroll.org/notice?id=${notice.request_id}`, {

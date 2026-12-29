@@ -3,7 +3,7 @@
 // the public row projection; adapters own status codes and presentation.
 
 export const NOTICE_GET_CAPABILITY_ID = "notice.get";
-export const NOTICE_GET_CAPABILITY_VERSION = "1.0.0";
+export const NOTICE_GET_CAPABILITY_VERSION = "1.1.0";
 export const NOTICE_GET_CAPABILITY_REFERENCE = "notice.get@1";
 export const NOTICE_GET_PROVIDER_ID = "worker-notices.notice-get";
 export const NOTICE_GET_CITATION_SCHEMA = "cityscroll.notice_get.citation.v1";
@@ -79,7 +79,8 @@ export const NOTICE_GET_CAPABILITY = deepFreeze({
   },
   output: {
     schema: "cityscroll.capability.notice_get.output.v1",
-    fields: ["capability_reference", "availability", "notice", "source", "generated_at", "stale", "citation", "error"],
+    fields: ["capability_reference", "availability", "notice", "source", "generated_at", "stale", "citation", "extracted", "error"],
+    extracted: "attachments, attachment text and extracted facts of a materialized notice, when the adapter asks for them; truncated_fields names text cut to fit",
     availability: NOTICE_GET_AVAILABILITY,
     representations: NOTICE_GET_REPRESENTATIONS,
   },

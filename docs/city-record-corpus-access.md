@@ -19,7 +19,8 @@ contract, with domain-specific extraction performed after acquisition.
 | `https://cityscroll.org/#notice/<request_id>` | One row | Human-readable full text | No | No | Reading and citation |
 
 The MCP tool names `search_notices` and `get_notice` can sound broader than their
-storage contract. They return the daily-refreshed recent mirror. Search results carry
+storage contract. They return the daily-refreshed recent mirror, and a search says which
+publication dates it covers next to its total. Search results carry
 snippets, and `get_notice` returns CityScroll's display record rather than the raw
 publisher row. They must not be used as a corpus export or change feed.
 

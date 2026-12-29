@@ -72,6 +72,8 @@ test("current Streamable HTTP client initializes, discovers, and calls all publi
       "notice.search@1",
       "notice.get@1",
       "notice.search@1",
+      "notice.search@1",
+      "notice.get@1",
       "notice.get@1",
       "entity.dossier.get@1",
       "entity.relationships.get@1",

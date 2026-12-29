@@ -103,11 +103,17 @@ test("initialize + tools/list expose retrieval and action tools", async () => {
       query: { type: "string", description: "Keyword terms, space-separated (e.g. 'affordable housing')." },
       section: { type: "string", description: "Exact section, e.g. 'Procurement', 'Public Hearings and Meetings', 'Agency Rules'." },
       agency: { type: "string", description: "Agency name substring." },
+      notice_type: { type: "string", description: "Exact notice type: 'Award', 'Intent to Award', 'Meeting', 'Notice', 'Public Comment', 'Public Hearings', 'Sale', 'Solicitation', 'Vendor List'." },
+      category: { type: "string", description: "Exact category, e.g. 'Goods', 'Human Services/Client Services', 'Construction/Construction Services'." },
+      published_from: { type: "string", format: "date", description: "First publication date to include, YYYY-MM-DD." },
+      published_to: { type: "string", format: "date", description: "Last publication date to include, YYYY-MM-DD." },
       min_amount: { type: "number", description: "Minimum contract amount in dollars (Award notices only carry amounts)." },
       max_amount: { type: "number", description: "Maximum contract amount in dollars." },
       open_only: { type: "boolean", description: "Only notices whose due date hasn't passed." },
       exclude_rolling: { type: "boolean", description: "Drop pre-qualified-list placeholders (year-2090 'deadlines')." },
-      limit: { type: "number", description: "Max results (default 15, cap 100)." },
+      count_by: { type: "string", enum: ["month", "agency", "type"], description: "Return counts by month, agency or type, with the total, and no rows." },
+      limit: { type: "integer", minimum: 1, maximum: 100, default: 15, description: "Most rows to return; a page may hold fewer." },
+      cursor: { type: "string", maxLength: 32, description: "pagination.next_cursor from the previous page; repeat the same filters." },
     },
   });
   assert.equal(

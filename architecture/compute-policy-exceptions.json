@@ -1980,7 +1980,7 @@
       },
       "evidence_digest": "05b24ade10161baa830724f71168a3c2d8deab7261aa32918443f870ed6c28e8",
       "expires_at": "2027-12-31",
-      "code_digest": "a7728bd0f8eb5ef7c10cfa9937e23127f8e65602f56777c56dcd2745208474d9"
+      "code_digest": "60c8c851267ab5643e1c16dffe8b6bc2d67aefe1409bd8c0a4d320d050ffcedd"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2118,7 +2118,7 @@
       },
       "evidence_digest": "fd73b52b738b63fc3b6d2388ca59f6a0cf01244e564dc7a3952453e530ae5920",
       "expires_at": "2027-12-31",
-      "code_digest": "4c3d5dcba46528a57f1d711abcece3603950aa715641003ddbba2c29e7c3f620"
+      "code_digest": "a3375a1489486fcb402d1d74139aceda30c44f118b57d177b2f1f94848e4a2c0"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2314,7 +2314,7 @@
         "threshold": 30450,
         "action": "Repeat the benchmark when the input exceeds the measured row count."
       },
-      "code_digest": "6a4c7c66f7bff359035bd3fbc1491e43cda5a7fb37c36fc08750c8ffffc2f69c"
+      "code_digest": "61829d4129e104e8ae36503247f2d0cd818d9e46a2d744adccb7d2f9d2c88d48"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2368,7 +2368,7 @@
         "threshold": 30450,
         "action": "Repeat the benchmark when the input exceeds the measured row count."
       },
-      "code_digest": "0e43e3b55d27fb9e9e7bda7aac06899cb2f48a778057a4e1c83e54ddf1f9add6"
+      "code_digest": "c232544510117f5823337a7f32708d8a7c2d1e0fe897d7a917cae80b8ce5a255"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2787,7 +2787,7 @@
         }
       },
       "evidence_digest": "34efdce90cdeacf0d42dff48b88b4c46b3fc027aa3b36ca86cad81c301d85c7d",
-      "code_digest": "ad4cb6113740a71dc59c6b72231a8c7c88ead269ee8bfe86c6ef8a779dddac5c"
+      "code_digest": "22401cbc3406d658f5f41ebdfe9124143f74179e6b266b4c745bf00d7d5992be"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2837,7 +2837,7 @@
         }
       },
       "evidence_digest": "5a8642cf4ff187492fa81070e63274bb69fb89abc413b477d0aa4db6f6293212",
-      "code_digest": "7e8077b84be187c0c34a6e5c7a87bb4c0325e79724301112f5855e6fc7b7cdcb"
+      "code_digest": "3ea6ba8052c4bf03475f5edbc7864c7288c70ea229ed8c68a4d75868e59f5406"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4603,7 +4603,7 @@
       },
       "evidence_digest": "737238adba947657827d6f03e16237ef96aff6404703935401a37a4090e30b41",
       "expires_at": "2027-12-31",
-      "code_digest": "1755a90a0fa7bc86548319097c915352c813fdc5f46303b0e21d4a2f0abac04d"
+      "code_digest": "5775ced681fce6aa662d4d2e0935451a0e8bd20ee2449bfc42ff9126b5b6ceb3"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4651,7 +4651,7 @@
       },
       "evidence_digest": "019ece7b32d699ab1c52351e3d097bc731d81dd0ba32025b4aca1b8e98624956",
       "expires_at": "2027-12-31",
-      "code_digest": "196cff826e5b6e87f910dd6f919f6b6b07f1c554f942d4535d60e696379a5b15"
+      "code_digest": "eaf2b815ccf8695faa5201633e4b9ec4a2f73ad065bed41f8b11a2dd1f3686c4"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -7061,7 +7061,7 @@
       },
       "evidence_digest": "ead2b769d9086c8f758bec705599d41a9ddcaee01f3d9ce682deb58ddf8ab787",
       "expires_at": "2027-12-31",
-      "code_digest": "ca5b7e502a362f7879e6df82aeb42243d2625a008856cc94f2e4aeed1a93e661"
+      "code_digest": "5a416acf7849232a47ad03ca8e88346b31d3fa31f7b2b71f55f6c56802b22599"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8645,7 +8645,7 @@
       },
       "evidence_digest": "3f419a661967f546e5d07b2cb34bf97d9e1f16cb7e45c6c7c148f043c4e16b71",
       "expires_at": "2027-12-31",
-      "code_digest": "247f9443c84767e40fd46f222238739df5c4a3277f6e3be452ea89866ec43caf"
+      "code_digest": "016eff28a1521bdd8cc5ada25576957d17eee07cc51d405ed3e65ff9a2a017d3"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8694,7 +8694,7 @@
       },
       "evidence_digest": "80006f9783a4a6ba4bd949bc28d1d794d243ceafac6d45cf6e031138fdcc919a",
       "expires_at": "2027-12-31",
-      "code_digest": "bbd06da9e6c846550c1f36d3ed5f9a69f1c7ce336173df0e053cc1ed8171d2b6"
+      "code_digest": "aabc6efe0f7b86541dde3ab3dc01479c768a49202d40d2121d1f596bd9fc1be0"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8742,7 +8742,7 @@
       },
       "evidence_digest": "b71944f0dce07f217c0cc9e77ee61b08a1bf632f81656d14622f5d2a003817c2",
       "expires_at": "2027-12-31",
-      "code_digest": "f1cc1eaa69ee9f2757e580e30affe28d8b43acc4ea3c9c3fcd1926b6264a8cbe"
+      "code_digest": "f0343983b77e2aaa8e563bb9400876100c07efbc79bb1c18aadce4166db78067"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8790,7 +8790,7 @@
       },
       "evidence_digest": "6830af50cea786ecb5fdd5e6db996f89e901e58f2e06fa03338758deb3b670a3",
       "expires_at": "2027-12-31",
-      "code_digest": "81dcf792eb456a92321cb81d087cd70feb30baecbc8f177b38887d8b9c0dc6b8"
+      "code_digest": "314bee6af8d3470c7dd983fb8be62cd3f6ba931a9833b0cba48a3d4989c4b2ad"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8838,7 +8838,7 @@
       },
       "evidence_digest": "e4f28fce99c080e9d32680223182ebc77b0656a7ef6b46842745b361c72935ef",
       "expires_at": "2027-12-31",
-      "code_digest": "133e3742d000b3a49a1ce79aca9299e7a0d752e5e071fdadcf6c8f7c8d1a42ef"
+      "code_digest": "94eb4da1647f6549220fe14a7d32c7c28d9b3266b8854d2c6013e4c1e616282d"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8886,7 +8886,7 @@
       },
       "evidence_digest": "f2adce97162972cb6d690bd60bdf6bdd4dc6b2a5f4485554f821174052589ac5",
       "expires_at": "2027-12-31",
-      "code_digest": "8b368c589772a9ae877df20fbcb3cc04489623a934a1dfa81e04126969c22a83"
+      "code_digest": "8af8687ce39f74ff9e15f0dc249207e19f04b8a2d3ea5e8e44333d6030990046"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -10268,7 +10268,7 @@
       "rationale": "The reader wording changed inside this existing caller. The timed fixture stays inside the same small budget.",
       "evidence_digest": "5a4221bd1ea54711ec5bad94c5f821229bb83b34ad011c7854c314afc1bf8b91",
       "expires_at": "2027-12-31",
-      "code_digest": "be3e6ce5f5361ce48a4e7bce95ae888cacc92c610e7dcd6c497277b2eb226e54",
+      "code_digest": "44e83cbda219781dbac26964ea5a3683b65a3b84342c6ccdbb217d35fe48581c",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "fixture": "8 stored alerts, none selected, five timed calls",
@@ -11333,6 +11333,158 @@
       "evidence_digest": "747dda2044db0aeda550940027f803e6454b6a166442cc64273dcbb855ae0ed1",
       "expires_at": "2027-12-31",
       "code_digest": "ab721fb05838f76c25a00c0df24419200bfba6cc52385c1a1e841e7f544dffc8"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/hearings.mjs",
+      "symbol": "workerMeetingsBrowse",
+      "owner": "cityscroll-engineering",
+      "input_scale": {
+        "max_rows": 5000,
+        "unit": "meeting rows in the stored read model"
+      },
+      "budget": {
+        "value": 250,
+        "unit": "ms"
+      },
+      "rationale": "One browse request parses the stored meeting read model, filters and sorts its rows once and keeps one page. This change only passes the page-size callback through. Seven calls at that scale measured a 35.042 ms median, under a 250 ms budget.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "Seven timed runs of the whole call after one warm-up, over synthetic input at the stated scale.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "31a99b1512204d98d845bf8cacfa090dbdb0327060ca4e62e5228622d5ab522b",
+          "revisions": {
+            "incumbent": "main",
+            "candidate": "notice-type-and-date-filters"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 245,
+            "unit": "MB RSS of the benchmark process"
+          },
+          "samples": [
+            38.392,
+            30.809,
+            35.042,
+            39.594,
+            31.928,
+            35.589,
+            32.253
+          ],
+          "median": 35.042
+        }
+      },
+      "evidence_digest": "639784ddf7f91106fa6c9b2581cb6f5ba5caf15cdcae07017d6ea5fc6b223511",
+      "expires_at": "2027-12-31",
+      "recheck_trigger": {
+        "metric": "meeting read model rows",
+        "threshold": 5000,
+        "action": "Repeat the benchmark when the read model exceeds the measured row count."
+      },
+      "code_digest": "18bd086826c8f3c26de03f34888b50b36c3e37ab43abd1fabdbd83ac4899d4e7"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/lib/notices.mjs",
+      "symbol": "buildStructuredFilters",
+      "owner": "universal-search",
+      "input_scale": {
+        "max_items": 500,
+        "unit": "requested notice ids in one query"
+      },
+      "budget": {
+        "value": 5,
+        "unit": "ms"
+      },
+      "rationale": "It writes the SQL filters for one notice query and checks the shape of each requested id once. The rows are matched by the database, not here. Seven calls at that scale measured a 0.083 ms median, under a 5 ms budget.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "Seven timed runs of the whole call after one warm-up, over synthetic input at the stated scale.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "b1c4b13039b2e3941989a14e01bfcb4994ab3aa616c5a4b684ddebb68c8d22a0",
+          "revisions": {
+            "incumbent": "main",
+            "candidate": "notice-type-and-date-filters"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 245,
+            "unit": "MB RSS of the benchmark process"
+          },
+          "samples": [
+            0.171,
+            0.125,
+            0.083,
+            0.078,
+            0.086,
+            0.083,
+            0.083
+          ],
+          "median": 0.083
+        }
+      },
+      "evidence_digest": "37a7f5c8f43041b92ae40177dffbe916da02e910dd949b37decc804579092c6c",
+      "expires_at": "2027-12-31",
+      "code_digest": "1731d7b3061c339e742fcc11f8901065d177726c0908db1fe5a89c6bbe36bf89"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/notice.mjs",
+      "symbol": "readExtracted",
+      "owner": "universal-search",
+      "input_scale": {
+        "max_items": 10,
+        "unit": "attachments of one notice, 210,000 characters each"
+      },
+      "budget": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "rationale": "It reads the attachments of one notice and cuts their text to what one response can hold. The attachment reader indexes that one notice's rows. Seven calls at that scale measured a 45.879 ms median, under a 100 ms budget.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "Seven timed runs of the whole call after one warm-up, over synthetic input at the stated scale.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "7f3aa1edf211633f2c335a4d4e84e137e57a488457ea52271a2db4f34fe61180",
+          "revisions": {
+            "incumbent": "main",
+            "candidate": "notice-type-and-date-filters"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 255,
+            "unit": "MB RSS of the benchmark process"
+          },
+          "samples": [
+            50.798,
+            48.846,
+            44.858,
+            44.421,
+            42.874,
+            53.555,
+            45.879
+          ],
+          "median": 45.879
+        }
+      },
+      "evidence_digest": "198321f725b209e044b18a592b40637c4e33107f52513550dd96cd6757f8fcb1",
+      "expires_at": "2027-12-31",
+      "code_digest": "a2b40ac4c4cbfc6fbb1889b9905795196b6f5610615297d93e3add1809b17f8d"
     }
   ]
 }

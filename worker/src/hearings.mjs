@@ -113,7 +113,7 @@ export function workerMeetingGet(env, modelOverride = null) {
 }
 
 /** Explicit provider for the bounded, pageable shared meeting browse capability. */
-export function workerMeetingsBrowse(env, modelOverride = null) {
+export function workerMeetingsBrowse(env, modelOverride = null, { fitPage = null } = {}) {
   return Object.freeze({
     capabilityReference: MEETINGS_BROWSE_CAPABILITY_REFERENCE,
     providerId: MEETINGS_BROWSE_PROVIDER_ID,
@@ -127,7 +127,7 @@ export function workerMeetingsBrowse(env, modelOverride = null) {
           model = null;
         }
       }
-      return meetingsBrowseFromModel(model, input);
+      return meetingsBrowseFromModel(model, input, { fitPage });
     },
   });
 }

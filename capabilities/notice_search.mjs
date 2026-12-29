@@ -3,7 +3,7 @@
 // ranking, fallback, and record serialization.
 
 export const NOTICE_SEARCH_CAPABILITY_ID = "notice.search";
-export const NOTICE_SEARCH_CAPABILITY_VERSION = "1.0.0";
+export const NOTICE_SEARCH_CAPABILITY_VERSION = "1.1.0";
 export const NOTICE_SEARCH_CAPABILITY_REFERENCE = "notice.search@1";
 export const NOTICE_SEARCH_PROVIDER_ID = "worker-d1.notice-search";
 export const NOTICE_SEARCH_LIMITS = Object.freeze({
@@ -14,7 +14,25 @@ export const NOTICE_SEARCH_INPUT_BOUNDS = Object.freeze({
   maximumTermGroups: 64,
   maximumTermsPerGroup: 64,
   maximumTermLength: 500,
+  maximumOffset: 100_000,
+  maximumCountGroups: 200,
 });
+/** What a count can be grouped by. */
+export const NOTICE_SEARCH_COUNT_GROUPS = Object.freeze(["month", "agency", "type"]);
+/** `record` carries attachment text and extracted facts; `list` leaves them to notice.get. */
+export const NOTICE_SEARCH_REPRESENTATIONS = Object.freeze(["record", "list"]);
+/** Notice types the City Record publishes, for reading a caller's spelling. */
+export const NOTICE_SEARCH_TYPES = Object.freeze([
+  "Award",
+  "Intent to Award",
+  "Meeting",
+  "Notice",
+  "Public Comment",
+  "Public Hearings",
+  "Sale",
+  "Solicitation",
+  "Vendor List",
+]);
 export const NOTICE_SEARCH_ORDERINGS = Object.freeze([
   "start_date",
   "contract_amount",
@@ -40,10 +58,18 @@ const INPUT_FIELDS = new Set([
   "openOnly",
   "dueBefore",
   "sinceDate",
+  "untilDate",
   "today",
   "orderBy",
   "limit",
+  "offset",
+  "countBy",
+  "includeTotal",
+  "representation",
 ]);
+// How much of an answer to return, as against which notices it is about.
+const PAGE_FIELDS = new Set(["limit", "offset", "representation", "includeTotal"]);
+const CURSOR_FIELDS = Object.freeze([...INPUT_FIELDS].filter((field) => !PAGE_FIELDS.has(field)));
 
 function deepFreeze(value) {
   if (!value || typeof value !== "object" || Object.isFrozen(value)) return value;
@@ -76,11 +102,15 @@ export const NOTICE_SEARCH_CAPABILITY = deepFreeze({
     limits: NOTICE_SEARCH_LIMITS,
     termBounds: NOTICE_SEARCH_INPUT_BOUNDS,
     orderings: NOTICE_SEARCH_ORDERINGS,
+    publicationDates: "inclusive sinceDate and untilDate",
+    countGroups: NOTICE_SEARCH_COUNT_GROUPS,
+    representations: NOTICE_SEARCH_REPRESENTATIONS,
     adapterDefaults: true,
   },
   output: {
     schema: "cityscroll.capability.notice_search.output.v1",
-    fields: ["terms_used", "total_matches", "retrieval", "results"],
+    fields: ["terms_used", "total_matches", "counts", "coverage", "pagination", "retrieval", "results"],
+    totalMatches: "every notice matching the filters, whatever the page holds; null only when includeTotal is false",
     availability: NOTICE_SEARCH_AVAILABILITY,
     privateFieldsForbidden: ["_haystack"],
   },
@@ -101,6 +131,10 @@ export const NOTICE_SEARCH_CAPABILITY = deepFreeze({
     {
       input: { termGroups: [], openOnly: true, limit: 1 },
       output: { availability: "empty", maximumResults: 1 },
+    },
+    {
+      input: { agency: "Environmental Protection", noticeType: "Award", sinceDate: "2026-11-01", untilDate: "2026-11-30", countBy: "type" },
+      output: { availability: "complete", results: 0, counts: "one row for each notice type" },
     },
   ],
   provider: {
@@ -176,12 +210,25 @@ export function validateNoticeSearchInput(input) {
       throw new TypeError(`${field} must be a finite number or null`);
     }
   }
-  for (const field of ["excludeSpecialCase", "excludeRollingDeadlines", "openOnly"]) {
+  for (const field of ["excludeSpecialCase", "excludeRollingDeadlines", "openOnly", "includeTotal"]) {
     if (input[field] !== undefined && typeof input[field] !== "boolean") {
       throw new TypeError(`${field} must be a boolean`);
     }
   }
-  for (const field of ["dueBefore", "sinceDate", "today"]) assertNullableDate(input[field], field);
+  for (const field of ["dueBefore", "sinceDate", "untilDate", "today"]) assertNullableDate(input[field], field);
+  if (input.sinceDate && input.untilDate && input.sinceDate > input.untilDate) {
+    throw new TypeError("sinceDate must not be after untilDate");
+  }
+  if (input.countBy !== undefined && input.countBy !== null && !NOTICE_SEARCH_COUNT_GROUPS.includes(input.countBy)) {
+    throw new TypeError(`countBy must be one of: ${NOTICE_SEARCH_COUNT_GROUPS.join(", ")}`);
+  }
+  if (input.representation !== undefined && !NOTICE_SEARCH_REPRESENTATIONS.includes(input.representation)) {
+    throw new TypeError(`representation must be one of: ${NOTICE_SEARCH_REPRESENTATIONS.join(", ")}`);
+  }
+  if (input.offset !== undefined
+      && (!Number.isInteger(input.offset) || input.offset < 0 || input.offset > NOTICE_SEARCH_INPUT_BOUNDS.maximumOffset)) {
+    throw new TypeError(`offset must be an integer from 0 through ${NOTICE_SEARCH_INPUT_BOUNDS.maximumOffset}`);
+  }
   if (input.orderBy !== undefined && input.orderBy !== null && !NOTICE_SEARCH_ORDERINGS.includes(input.orderBy)) {
     throw new TypeError("orderBy is not a supported notice.search ordering");
   }
@@ -196,6 +243,20 @@ export function validateNoticeSearchInput(input) {
   return input;
 }
 
+function validateNoticeCounts(result) {
+  const { counts } = result;
+  if (!NOTICE_SEARCH_COUNT_GROUPS.includes(counts.by) || !Array.isArray(counts.groups)
+      || counts.groups.length > NOTICE_SEARCH_INPUT_BOUNDS.maximumCountGroups
+      || !Number.isInteger(counts.groups_total) || counts.groups_total < counts.groups.length
+      || !counts.groups.every((group) => typeof group?.label === "string" && Number.isInteger(group.count) && group.count > 0)) {
+    throw new TypeError("notice.search counts are invalid");
+  }
+  const counted = counts.groups.reduce((total, group) => total + group.count, 0);
+  if (counts.groups_total === counts.groups.length ? counted !== result.total_matches : counted > result.total_matches) {
+    throw new TypeError("notice.search counts must add up to total_matches");
+  }
+}
+
 /** Validate the existing provider result without cloning or widening it. */
 export function validateNoticeSearchOutput(result) {
   if (!result || typeof result !== "object" || Array.isArray(result)) {
@@ -207,8 +268,17 @@ export function validateNoticeSearchOutput(result) {
   if (!Array.isArray(result.results) || result.results.length > NOTICE_SEARCH_LIMITS.maximum) {
     throw new TypeError("notice.search results exceed the declared bound");
   }
-  if (!Number.isInteger(result.total_matches) || result.total_matches !== result.results.length) {
-    throw new TypeError("notice.search total_matches must equal the bounded result count");
+  if (result.total_matches !== null
+      && (!Number.isInteger(result.total_matches) || result.total_matches < result.results.length)) {
+    throw new TypeError("notice.search total_matches must count every match, or be null when no total was asked for");
+  }
+  if (result.counts != null) validateNoticeCounts(result);
+  const page = result.pagination;
+  if (page != null && (!Number.isInteger(page.limit) || !Number.isInteger(page.offset) || page.offset < 0
+      || page.returned !== result.results.length || typeof page.truncated !== "boolean"
+      || (page.next_cursor !== null && typeof page.next_cursor !== "string")
+      || page.truncated !== (page.next_cursor !== null))) {
+    throw new TypeError("notice.search pagination is invalid");
   }
   const retrieval = result.retrieval;
   if (!retrieval || typeof retrieval !== "object") throw new TypeError("notice.search retrieval is required");
@@ -236,7 +306,15 @@ export function validateNoticeSearchOutput(result) {
 /** Complete and empty are provider results; unavailable remains an adapter-level state. */
 export function noticeSearchAvailability(result) {
   validateNoticeSearchOutput(result);
-  return result.results.length ? "complete" : "empty";
+  return result.results.length || result.total_matches > 0 ? "complete" : "empty";
+}
+
+/**
+ * The filters a cursor belongs to: everything that decides which notices match
+ * and in what order, and nothing about the page itself.
+ */
+export function noticeSearchCursorScope(input) {
+  return CURSOR_FIELDS.map((field) => input[field] ?? null);
 }
 
 /** Execute one explicit provider. This is deliberately not a service locator. */

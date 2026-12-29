@@ -4,10 +4,10 @@ import test from "node:test";
 import {
   FEDERATED_SEARCH_CAPABILITY,
   FEDERATED_SEARCH_CAPABILITY_REFERENCE,
-  executeFederatedSearch,
 } from "../../capabilities/federated_search.mjs";
 import { federateUniversalSearch } from "../../site/universal_search_federator.mjs";
 import { handleMcp } from "../src/mcp.mjs";
+import { executeFederatedSearchPage } from "../src/search.mjs";
 
 function document() {
   return {
@@ -75,7 +75,7 @@ function mcpPost(body) {
 
 test("MCP adapter delegates to the same capability provider result", async () => {
   const explicit = provider();
-  const direct = await executeFederatedSearch(explicit, { query: "parks", limit: 10 });
+  const direct = await executeFederatedSearchPage(explicit, { query: "parks", limit: 10 });
   const mcp = await handleMcp(
     mcpPost({
       jsonrpc: "2.0",
@@ -92,7 +92,7 @@ test("MCP adapter delegates to the same capability provider result", async () =>
 
 test("MCP adapter preserves scoped federation through the same capability envelope", async () => {
   const explicit = provider();
-  const direct = await executeFederatedSearch(explicit, {
+  const direct = await executeFederatedSearchPage(explicit, {
     query: "parks",
     limit: 10,
     scope: { lenses: ["agencies"] },

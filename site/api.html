@@ -142,9 +142,9 @@ rate-limited and cached, and none touches a paid service. Base URL: <code>https:
     {
       "reference": "notice.search@1",
       "id": "notice.search",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "title": "Notice Search",
-      "description": "Search NYC City Record notices (the daily-refreshed mirror). Keyword terms are OR-matched; add structured filters to narrow. Amounts are validity-filtered (data-entry errors excluded); rolling placeholder deadlines are labeled, never shown as dates.",
+      "description": "Search, list or count NYC City Record notices (the daily-refreshed mirror). Every answer states the exact number of notices matching the filters, whatever the page size, and the first and last publication dates searched. To list awards or solicitations, filter by notice type, not by a query word. Ask for counts to get totals by month, agency or type instead of rows. Keyword terms are OR-matched; add structured filters to narrow. A page holds as many rows as fit in one response; repeat the same filters with the returned cursor for the rest. Rows carry a short snippet; get_notice returns the full text and attachments. Amounts are validity-filtered (data-entry errors excluded); rolling placeholder deadlines are labeled, never shown as dates.",
       "owner": "notices",
       "operation": "read",
       "authority": {
@@ -167,12 +167,24 @@ rate-limited and cached, and none touches a paid service. Base URL: <code>https:
         "termBounds": {
           "maximumTermGroups": 64,
           "maximumTermsPerGroup": 64,
-          "maximumTermLength": 500
+          "maximumTermLength": 500,
+          "maximumOffset": 100000,
+          "maximumCountGroups": 200
         },
         "orderings": [
           "start_date",
           "contract_amount",
           "score"
+        ],
+        "publicationDates": "inclusive sinceDate and untilDate",
+        "countGroups": [
+          "month",
+          "agency",
+          "type"
+        ],
+        "representations": [
+          "record",
+          "list"
         ],
         "adapterDefaults": true
       },
@@ -182,9 +194,13 @@ rate-limited and cached, and none touches a paid service. Base URL: <code>https:
         "fields": [
           "terms_used",
           "total_matches",
+          "counts",
+          "coverage",
+          "pagination",
           "retrieval",
           "results"
         ],
+        "totalMatches": "every notice matching the filters, whatever the page holds; null only when includeTotal is false",
         "availability": [
           "complete",
           "empty",
@@ -199,6 +215,8 @@ rate-limited and cached, and none touches a paid service. Base URL: <code>https:
           "maximumTermGroups": 64,
           "maximumTermsPerGroup": 64,
           "maximumTermLength": 500,
+          "maximumOffset": 100000,
+          "maximumCountGroups": 200,
           "minimum": 1,
           "maximum": 100
         },
@@ -231,6 +249,20 @@ rate-limited and cached, and none touches a paid service. Base URL: <code>https:
           "output": {
             "availability": "empty",
             "maximumResults": 1
+          }
+        },
+        {
+          "input": {
+            "agency": "Environmental Protection",
+            "noticeType": "Award",
+            "sinceDate": "2026-11-01",
+            "untilDate": "2026-11-30",
+            "countBy": "type"
+          },
+          "output": {
+            "availability": "complete",
+            "results": 0,
+            "counts": "one row for each notice type"
           }
         }
       ],
@@ -271,7 +303,7 @@ rate-limited and cached, and none touches a paid service. Base URL: <code>https:
     {
       "reference": "notice.get@1",
       "id": "notice.get",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "title": "Notice Get",
       "description": "Get one public City Record notice by its exact RequestID. The result preserves retrieval freshness and, when available, includes citation-ready publisher and record links; missing and unavailable reads remain explicit.",
       "owner": "notices",
@@ -305,8 +337,10 @@ rate-limited and cached, and none touches a paid service. Base URL: <code>https:
           "generated_at",
           "stale",
           "citation",
+          "extracted",
           "error"
         ],
+        "extracted": "attachments, attachment text and extracted facts of a materialized notice, when the adapter asks for them; truncated_fields names text cut to fit",
         "availability": [
           "available",
           "not_yet_public",
@@ -935,7 +969,7 @@ rate-limited and cached, and none touches a paid service. Base URL: <code>https:
     {
       "reference": "search.federated@1",
       "id": "search.federated",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "title": "Search Federated",
       "description": "Search the registered public CityScroll lenses in one bounded result set. Optional scope selects only allowlisted registered lenses. Preserves per-lens coverage, source observations, exact object routes, and federated ranking; it does not expose a raw store or arbitrary query language.",
       "owner": "universal-search",
@@ -1004,8 +1038,10 @@ rate-limited and cached, and none touches a paid service. Base URL: <code>https:
           "ranking_policy",
           "results",
           "coverage",
-          "requested_scope"
+          "requested_scope",
+          "pagination"
         ],
+        "pagination": "present when an adapter pages; a cursor walks the first 100 ranked results",
         "coverageStates": [
           "matched",
           "empty",
@@ -2668,7 +2704,7 @@ rate-limited and cached, and none touches a paid service. Base URL: <code>https:
     {
       "reference": "meetings.browse@1",
       "id": "meetings.browse",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "title": "Meetings Browse",
       "description": "Browse the typed shared meeting read model with bounded dates, resident-time availability, attendance and source filters. Returns structured rows, applied filters, stable pages, per-source coverage, freshness, and explicit unknown-start exclusions.",
       "owner": "meetings",
@@ -3468,7 +3504,7 @@ Per-IP and daily model-call ceilings apply. Machine-readable catalog: <code>JSON
 <p><strong>Available tools</strong> (generated from the runtime declarations):</p>
 <ul>
   <li><code>search_federated</code> <span aria-hidden="true">·</span> read — Search the registered public CityScroll lenses in one bounded result set. Optional scope selects only allowlisted registered lenses. Preserves per-lens coverage, source observations, exact object routes, and federated ranking. It does not expose a raw store or arbitrary query language.</li>
-  <li><code>search_notices</code> <span aria-hidden="true">·</span> read — Search NYC City Record notices (the daily-refreshed mirror). Keyword terms are OR-matched. Add structured filters to narrow. Amounts are validity-filtered (data-entry errors excluded). Rolling placeholder deadlines are labeled, never shown as dates.</li>
+  <li><code>search_notices</code> <span aria-hidden="true">·</span> read — Search, list or count NYC City Record notices (the daily-refreshed mirror). Every answer states the exact number of notices matching the filters, whatever the page size, and the first and last publication dates searched. To list awards or solicitations, filter by notice type, not by a query word. Ask for counts to get totals by month, agency or type instead of rows. Keyword terms are OR-matched. Add structured filters to narrow. A page holds as many rows as fit in one response. Repeat the same filters with the returned cursor for the rest. Rows carry a short snippet. Get_notice returns the full text and attachments. Amounts are validity-filtered (data-entry errors excluded). Rolling placeholder deadlines are labeled, never shown as dates.</li>
   <li><code>get_notice</code> <span aria-hidden="true">·</span> read — Get one public City Record notice by its exact RequestID. The result preserves retrieval freshness and, when available, includes citation-ready publisher and record links. Missing and unavailable reads remain explicit.</li>
   <li><code>get_entity_dossier</code> <span aria-hidden="true">·</span> read — Get the bounded public dossier for one exact canonical CityScroll entity. Preserves attributed disagreements, availability, provenance, and public redaction.</li>
   <li><code>get_entity_relationships</code> <span aria-hidden="true">·</span> read — Explore the public links for one exact CityScroll entity. Agency leaders link to the same person's published leadership record when held. The result states if a separate dossier exists, gives the source date and confidence, and explains the source's limits.</li>

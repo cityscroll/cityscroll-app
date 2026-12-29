@@ -22,8 +22,11 @@ import {
 } from "./attachment_tables.mjs";
 import {
   NOTICE_SEARCH_CAPABILITY_REFERENCE,
+  NOTICE_SEARCH_INPUT_BOUNDS,
   NOTICE_SEARCH_PROVIDER_ID,
+  noticeSearchCursorScope,
 } from "../../../capabilities/notice_search.mjs";
+import { encodeOffsetCursor } from "../../../capabilities/research_response_limits.mjs";
 
 const ROLLING_YEAR = 2090;
 const FTS_UNAVAILABLE = [
@@ -53,7 +56,7 @@ export function snippet(text, n = 240) {
 
 // opts: { termGroups?: string[][], section?, agency?, category?, noticeType?,
 //         minAmount?, maxAmount?, excludeSpecialCase?, excludeRollingDeadlines?,
-//         openOnly?, dueBefore?, sinceDate?, limit?, today?,
+//         openOnly?, dueBefore?, sinceDate?, untilDate?, limit?, offset?, today?,
 //         orderBy?: "start_date" | "contract_amount" | "score" }
 // termGroups is AND-of-ORs: every group must match via at least one of its terms.
 //
@@ -103,23 +106,22 @@ function buildStructuredFilters(opts = {}, alias = "") {
   if (opts.openOnly) { where.push(`${col("due_date")} >= ?`); params.push(today); }
   if (opts.dueBefore) { where.push(`${col("due_date")} <= ?`); params.push(opts.dueBefore); }
   if (opts.sinceDate) { where.push(`${col("start_date")} >= ?`); params.push(opts.sinceDate); }
+  if (opts.untilDate) { where.push(`${col("start_date")} <= ?`); params.push(opts.untilDate); }
   return { where, params, hasAmount };
 }
 
-export function buildNoticesQuery(opts = {}) {
+/** The filters and terms of the unranked query, shared by its page and its count. */
+function buildUnrankedPredicate(opts) {
   const { where, params, hasAmount } = buildStructuredFilters(opts);
+  const groups = (opts.termGroups || []).filter((group) => group.length);
+  const allTerms = groups.flat().map((term) => String(term).toLowerCase());
+  params.push(...allTerms.map((term) => `%${term}%`));
+  where.push(...groups.map((group) => `(${group.map(() => "haystack LIKE ?").join(" OR ")})`));
+  return { whereSql: where.length ? "WHERE " + where.join(" AND ") : "", params, hasAmount, allTerms };
+}
 
-  const groups = opts.termGroups || [];
-  const allTerms = [];
-  for (const g of groups) {
-    const ors = [];
-    for (const t of g) {
-      ors.push("haystack LIKE ?");
-      params.push("%" + String(t).toLowerCase() + "%");
-      allTerms.push(String(t).toLowerCase());
-    }
-    if (ors.length) where.push("(" + ors.join(" OR ") + ")");
-  }
+export function buildNoticesQuery(opts = {}) {
+  const { whereSql, params, hasAmount, allTerms } = buildUnrankedPredicate(opts);
   // Relevance score: count of matching terms. Terms are inline-escaped (parameter
   // ordering would break otherwise); they are already lowercased above.
   const scoreParts = allTerms.map((t) => `(haystack LIKE '%${t.replace(/'/g, "''")}%')`);
@@ -136,8 +138,8 @@ export function buildNoticesQuery(opts = {}) {
   else if (hasAmount) orderBy = "contract_amount DESC, start_date DESC";
   else if (allTerms.length) orderBy = "_score DESC, start_date DESC";
   else orderBy = opts.stablePaging ? "start_date DESC, request_id ASC" : "start_date DESC";
+  if (opts.stablePaging && !orderBy.endsWith("request_id ASC")) orderBy += ", request_id ASC";
 
-  const whereSql = where.length ? "WHERE " + where.join(" AND ") : "";
   const limit = Math.max(1, Math.min(opts.limit ?? 15, 100));
   const offset = Number.isInteger(opts.offset) && opts.offset > 0 ? Math.min(opts.offset, 100000) : 0;
   const sql = `SELECT *, (${scoreExpr}) AS _score FROM notices ${whereSql} ORDER BY ${orderBy} LIMIT ${limit}${offset ? ` OFFSET ${offset}` : ""}`;
@@ -175,19 +177,48 @@ export function buildFtsMatch(termGroups = []) {
   return { match: expressions.join(" AND "), terms: [...new Set(terms)] };
 }
 
-/** Ranked query for the first production route. All structured predicates precede rank/limit. */
-export function buildRankedNoticesQuery(opts = {}) {
+function buildRankedPredicate(opts) {
   const { match, terms } = buildFtsMatch(opts.termGroups || []);
   if (!match) return null;
   const { where, params } = buildStructuredFilters(opts, "n.");
   where.push("notices_fts MATCH ?");
   params.push(match);
+  return { where, params, terms };
+}
+
+/** Ranked query for the first production route. All structured predicates precede rank/limit. */
+export function buildRankedNoticesQuery(opts = {}) {
+  const predicate = buildRankedPredicate(opts);
+  if (!predicate) return null;
+  const { where, params, terms } = predicate;
   const limit = Math.max(1, Math.min(opts.limit ?? 15, 100));
+  const offset = Number.isInteger(opts.offset) && opts.offset > 0 ? opts.offset : 0;
   const sql = `SELECT n.*, bm25(notices_fts) AS _score
     FROM notices_fts JOIN notices AS n ON n.rowid = notices_fts.rowid
     WHERE ${where.join(" AND ")}
-    ORDER BY _score ASC, n.start_date DESC, n.request_id ASC LIMIT ${limit}`;
+    ORDER BY _score ASC, n.start_date DESC, n.request_id ASC LIMIT ${limit}${offset ? ` OFFSET ${offset}` : ""}`;
   return { sql, params, terms };
+}
+
+const COUNT_GROUP_SQL = Object.freeze({
+  month: { column: "start_date", label: (column) => `substr(${column}, 1, 7)`, order: "label ASC" },
+  agency: { column: "agency", label: (column) => column, order: "count DESC, label ASC" },
+  type: { column: "type_of_notice", label: (column) => column, order: "count DESC, label ASC" },
+});
+
+/** Count what the same filters match, in total or by one group, without reading a page. */
+export function buildNoticesCountQuery(opts = {}, { ranked = false } = {}) {
+  const predicate = ranked ? buildRankedPredicate(opts) : null;
+  const alias = predicate ? "n." : "";
+  const unranked = predicate ? null : buildUnrankedPredicate(opts);
+  const from = predicate
+    ? `FROM notices_fts JOIN notices AS n ON n.rowid = notices_fts.rowid WHERE ${predicate.where.join(" AND ")}`
+    : `FROM notices ${unranked.whereSql}`;
+  const { params } = predicate || unranked;
+  const group = opts.countBy ? COUNT_GROUP_SQL[opts.countBy] : null;
+  if (!group) return { sql: `SELECT COUNT(*) AS count ${from}`, params };
+  const label = `COALESCE(NULLIF(${group.label(`${alias}${group.column}`)}, ''), 'Not published')`;
+  return { sql: `SELECT ${label} AS label, COUNT(*) AS count ${from} GROUP BY label ORDER BY ${group.order}`, params };
 }
 
 export function isFtsUnavailable(error) {
@@ -236,6 +267,15 @@ export function toRecord(r, attachmentMetadata = []) {
   };
 }
 
+/** Long text and extracted facts stay with the single-notice read. */
+const LIST_OMITTED_FIELDS = Object.freeze(["attachments", "attachment_text", "attachment_tables_text", "structured_facts"]);
+
+function toListRecord(record) {
+  const row = { ...record };
+  for (const field of LIST_OMITTED_FIELDS) delete row[field];
+  return row;
+}
+
 /** Label search hits that matched via attachment text or tables. */
 export function annotateSearchMatchProvenance(record, terms = []) {
   if (!record || !terms?.length) return record;
@@ -274,44 +314,102 @@ export function annotateSearchMatchProvenance(record, terms = []) {
   return { ...record, match_provenance: "other" };
 }
 
+/** The publication dates the mirror holds, so a total can be read against them. */
+async function noticeCoverage(db) {
+  const { results } = await db.prepare(
+    "SELECT (SELECT MIN(start_date) FROM notices) AS published_from, (SELECT MAX(start_date) FROM notices) AS published_to",
+  ).bind().all();
+  const row = results?.[0] || {};
+  return { published_from: row.published_from || null, published_to: row.published_to || null };
+}
+
 export async function searchNotices(db, opts = {}) {
-  const ranked = (opts.orderBy == null || opts.orderBy === "score")
-    ? buildRankedNoticesQuery(opts)
-    : null;
-  let query = ranked || buildNoticesQuery(opts);
-  let retrievalMethod = ranked ? "fts5_bm25" : "legacy_like";
+  const rankable = opts.orderBy == null || opts.orderBy === "score";
+  let ranked = rankable && Boolean(buildFtsMatch(opts.termGroups || []).match);
   let fallbackReason = null;
   const started = performance.now();
-  let response;
-  try {
-    response = await db.prepare(query.sql).bind(...query.params).all();
-  } catch (error) {
-    if (!ranked || !isFtsUnavailable(error)) throw error;
-    query = buildNoticesQuery(opts);
-    retrievalMethod = "legacy_like_fallback";
-    fallbackReason = "fts_index_unavailable";
-    response = await db.prepare(query.sql).bind(...query.params).all();
+  // Every statement of one search reads through the same index, so its total
+  // and its page can never describe two different matches.
+  const run = async (build) => {
+    const query = build(ranked);
+    try {
+      return { query, response: await db.prepare(query.sql).bind(...query.params).all() };
+    } catch (error) {
+      if (!ranked || !isFtsUnavailable(error)) throw error;
+      ranked = false;
+      fallbackReason = "fts_index_unavailable";
+      const fallback = build(false);
+      return { query: fallback, response: await db.prepare(fallback.sql).bind(...fallback.params).all() };
+    }
+  };
+
+  const offset = opts.offset || 0;
+  const limit = Math.max(1, Math.min(opts.limit ?? 15, 100));
+  const wantsTotal = opts.includeTotal !== false;
+  let rowsRead = 0;
+  const addRead = (meta) => { rowsRead = rowsRead === null || !Number.isFinite(meta?.rows_read) ? null : rowsRead + meta.rows_read; };
+
+  let rows = [];
+  let terms = [];
+  let counts = null;
+  let total = null;
+  if (opts.countBy) {
+    const { response } = await run((useIndex) => buildNoticesCountQuery(opts, { ranked: useIndex }));
+    addRead(response.meta);
+    const groups = (response.results ?? []).map((row) => ({ label: String(row.label), count: row.count }));
+    total = groups.reduce((sum, group) => sum + group.count, 0);
+    counts = { by: opts.countBy, groups: groups.slice(0, NOTICE_SEARCH_INPUT_BOUNDS.maximumCountGroups), groups_total: groups.length };
+    terms = ranked ? buildFtsMatch(opts.termGroups || []).terms : (opts.termGroups || []).flat().map((term) => String(term).toLowerCase());
+  } else {
+    // A page that can be continued needs one order for every row, ties included.
+    const pageOpts = wantsTotal ? { ...opts, stablePaging: true } : opts;
+    const { query, response } = await run((useIndex) => (useIndex ? buildRankedNoticesQuery(pageOpts) : buildNoticesQuery(pageOpts)));
+    addRead(response.meta);
+    rows = response.results ?? [];
+    terms = query.terms;
+    if (wantsTotal) {
+      if (rows.length < limit && (rows.length || !offset)) total = offset + rows.length;
+      else {
+        const counted = await run((useIndex) => buildNoticesCountQuery(opts, { ranked: useIndex }));
+        addRead(counted.response.meta);
+        total = Number(counted.response.results?.[0]?.count) || 0;
+      }
+    }
   }
-  const { results, meta } = response;
-  const rows = results ?? [];
+
   const attachments = await loadAttachmentMetadata(db, rows.map((row) => row.request_id));
+  const nextOffset = offset + rows.length;
+  const truncated = total !== null && !counts && rows.length > 0 && nextOffset < total;
+  const list = opts.representation === "list";
+  const coverage = list ? await noticeCoverage(db) : null;
   return {
-    terms_used: query.terms,
-    total_matches: rows.length,
+    terms_used: terms,
+    total_matches: total,
+    ...(counts ? { counts } : {}),
+    ...(coverage ? { coverage } : {}),
+    ...(wantsTotal ? {
+      pagination: {
+        limit,
+        offset,
+        returned: rows.length,
+        truncated,
+        next_cursor: truncated ? encodeOffsetCursor(noticeSearchCursorScope(opts), nextOffset) : null,
+      },
+    } : {}),
     retrieval: {
-      method: retrievalMethod,
+      method: fallbackReason ? "legacy_like_fallback" : ranked ? "fts5_bm25" : "legacy_like",
       fallback_reason: fallbackReason,
       duration_ms: Number((performance.now() - started).toFixed(3)),
-      rows_read: Number.isFinite(meta?.rows_read) ? meta.rows_read : null,
+      rows_read: rowsRead,
       result_count: rows.length,
     },
     results: rows.map((row) => {
       const record = toRecord(row, attachments.get(String(row.request_id)) || []);
       // Carry haystack only for provenance annotation, never to public clients.
       record._haystack = row.haystack || "";
-      const annotated = annotateSearchMatchProvenance(record, query.terms);
+      const annotated = annotateSearchMatchProvenance(record, terms);
       delete annotated._haystack;
-      return annotated;
+      return list ? toListRecord(annotated) : annotated;
     }),
   };
 }

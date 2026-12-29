@@ -8,7 +8,6 @@ import { executeNoticeGet } from "../../capabilities/notice_get.mjs";
 import { executeEntityDossier } from "../../capabilities/entity_dossier.mjs";
 import { executeEntityRelationships } from "../../capabilities/entity_relationships.mjs";
 import { executeNoticeSearch } from "../../capabilities/notice_search.mjs";
-import { executeFederatedSearch } from "../../capabilities/federated_search.mjs";
 import { executeContractGet, executeContractsBrowse } from "../../capabilities/contracts.mjs";
 import { executeContractsAnalysis } from "../../capabilities/contracts_analysis.mjs";
 import { executeMeetingGet, executeMeetingsBrowse } from "../../capabilities/meetings.mjs";
@@ -27,7 +26,7 @@ import { executeProcurementOversight } from "../../capabilities/procurement_over
 import { mcpProcurementOversightInput, workerProcurementOversight } from "../src/procurement_oversight.mjs";
 import { workerNoticeGet } from "../src/notice.mjs";
 import { workerD1EntityRelationships } from "../src/public_relationship_graph.mjs";
-import { workerFederatedSearch } from "../src/search.mjs";
+import { executeFederatedSearchPage, workerFederatedSearch } from "../src/search.mjs";
 import { workerContractsAnalysis, workerProcurementContracts } from "../src/contracts.mjs";
 import { workerPeopleOrganizations } from "../src/people_organizations.mjs";
 import { workerMeetingGet, workerMeetingsBrowse } from "../src/hearings.mjs";
@@ -389,7 +388,7 @@ export async function directCapabilityResults(env) {
   const results = new Map();
   const argsFor = (name) => CAPABILITY_TOOL_CASES.find((toolCase) => toolCase.name === name).arguments;
   const federatedArgs = argsFor("search_federated");
-  results.set("search_federated", await executeFederatedSearch(
+  results.set("search_federated", await executeFederatedSearchPage(
     workerFederatedSearch(env),
     mcpFederatedSearchInput(federatedArgs),
   ));
@@ -400,7 +399,7 @@ export async function directCapabilityResults(env) {
   ));
   const noticeGetArgs = argsFor("get_notice");
   results.set("get_notice", await executeNoticeGet(
-    workerNoticeGet(env, { nowMs: Date.parse("2026-08-04T00:00:00.000Z") }),
+    workerNoticeGet(env, { nowMs: Date.parse("2026-08-04T00:00:00.000Z"), includeExtracted: true }),
     mcpNoticeGetInput(noticeGetArgs),
   ));
   const dossierArgs = argsFor("get_entity_dossier");

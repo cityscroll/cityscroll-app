@@ -95,6 +95,10 @@
         }
       }
     },
+    "extracted": {
+      "type": "object",
+      "description": "Attachments, attachment text and extracted facts. truncated_fields names any text cut to fit."
+    },
     "error": {
       "type": [
         "string",

@@ -67,6 +67,10 @@ test("MCP structured results preserve direct-provider semantics and declared bou
       "notice.search@1",
       "notice.get@1",
       "notice.search@1",
+      // The publication dates the search covers.
+      "notice.search@1",
+      "notice.get@1",
+      // Attachment text and extracted facts for the one notice.
       "notice.get@1",
       "entity.dossier.get@1",
       "entity.relationships.get@1",

@@ -1,5 +1,5 @@
 import { isMailConfigured } from "./lib/mail_transport.mjs";
-import { boundResearchToolResult } from "../../capabilities/research_response_limits.mjs";
+import { boundResearchToolResult, decodeOffsetCursor, encodeOffsetCursor, fitResearchToolPage } from "../../capabilities/research_response_limits.mjs";
 // POST /mcp — stateless remote MCP server (Streamable HTTP, single JSON-RPC response
 // per POST; spec-valid for tools-only servers). Adapted from Dev Doshi's crol-alert.
 //
@@ -27,13 +27,15 @@ import { boundResearchToolResult } from "../../capabilities/research_response_li
 
 import { noticeSearchTerms, workerD1NoticeSearch } from "./lib/notices.mjs";
 import {
-  executeFederatedSearch,
   FEDERATED_SEARCH_INPUT_FIELDS,
   FEDERATED_SEARCH_LIMITS,
 } from "../../capabilities/federated_search.mjs";
 import {
   executeNoticeSearch,
+  noticeSearchCursorScope,
+  NOTICE_SEARCH_COUNT_GROUPS,
   NOTICE_SEARCH_LIMITS,
+  NOTICE_SEARCH_TYPES,
 } from "../../capabilities/notice_search.mjs";
 import {
   executeNoticeGet,
@@ -142,17 +144,19 @@ import { workerCitedPassages, formatCitedPassagesText } from "./cited_retrieval.
 import { workerD1EntityDossier } from "./entity_dossier.mjs";
 import { workerD1EntityRelationships } from "./public_relationship_graph.mjs";
 import { workerNoticeGet } from "./notice.mjs";
-import { workerFederatedSearch } from "./search.mjs";
-import { formatContractsAnalysisText, formatContractsBrowseText, formatContractText, mcpContractGetInput, mcpContractsAnalysisInput, mcpContractsBrowseInput, workerProcurementContracts } from "./contracts.mjs";
-import { formatLandDecisionPathText, formatLandProjectText, formatLandProjectsBrowseText, mcpLandDecisionPathGetInput, mcpLandProjectGetInput, mcpLandProjectsBrowseInput, workerLandDecisionPathGet, workerLandProjectGet, workerLandProjectsBrowse } from "./land_projects.mjs";
-import { formatPeopleGetText, formatOrganizationsBrowseText, mcpPeopleGetInput, mcpOrganizationsBrowseInput, workerPeopleOrganizations } from "./people_organizations.mjs";
+import { executeFederatedSearchPage, federatedSearchCursorScope, workerFederatedSearch } from "./search.mjs";
+import { contractsBrowseCursor, formatContractsAnalysisText, formatContractsBrowseText, formatContractText, mcpContractGetInput, mcpContractsAnalysisInput, mcpContractsBrowseInput, workerProcurementContracts } from "./contracts.mjs";
+import { landProjectsBrowseCursor, formatLandDecisionPathText, formatLandProjectText, formatLandProjectsBrowseText, mcpLandDecisionPathGetInput, mcpLandProjectGetInput, mcpLandProjectsBrowseInput, workerLandDecisionPathGet, workerLandProjectGet, workerLandProjectsBrowse } from "./land_projects.mjs";
+import { organizationsBrowseCursor, formatPeopleGetText, formatOrganizationsBrowseText, mcpPeopleGetInput, mcpOrganizationsBrowseInput, workerPeopleOrganizations } from "./people_organizations.mjs";
 import { workerMeetingGet, workerMeetingsBrowse } from "./hearings.mjs";
 
 const PROTOCOL_VERSION = "2025-06-18";
 export const MCP_DEFAULT_LLM_CALLS_PER_DAY = 200;
 export const MCP_DEFAULT_PER_IP_DAY = 300;
-const FEDERATED_SEARCH_MCP_INPUT_FIELDS = new Set(FEDERATED_SEARCH_INPUT_FIELDS);
 const SUBSCRIBABLE = new Set(["money", "people", "land", "property", "rules", "meetings"]);
+// Every public read accepts these three: the continuation of a sampled identifier array.
+const IDENTIFIER_FIELDS = Object.freeze(["identifier_path", "identifier_offset", "identifier_limit"]);
+const FEDERATED_SEARCH_MCP_INPUT_FIELDS = new Set([...FEDERATED_SEARCH_INPUT_FIELDS, "cursor", ...IDENTIFIER_FIELDS]);
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 function validIsoDate(value) {
@@ -179,19 +183,49 @@ function fmtRecord(r, i) {
   return lines.join("\n");
 }
 
+const NOTICE_SEARCH_MCP_FIELDS = new Set([
+  "query", "section", "agency", "notice_type", "category", "published_from", "published_to",
+  "min_amount", "max_amount", "open_only", "exclude_rolling", "count_by", "limit", "cursor",
+  ...IDENTIFIER_FIELDS,
+]);
+
 export function mcpNoticeSearchInput(args = {}) {
+  for (const field of Object.keys(args || {})) {
+    if (!NOTICE_SEARCH_MCP_FIELDS.has(field)) throw new TypeError(`search_notices does not accept field: ${field}`);
+  }
   const terms = noticeSearchTerms(args.query);
-  const requestedLimit = typeof args.limit === "number" ? args.limit : MCP_NOTICE_SEARCH_DEFAULT_LIMIT;
-  return {
+  const requestedLimit = typeof args.limit === "number" ? Math.trunc(args.limit) : MCP_NOTICE_SEARCH_DEFAULT_LIMIT;
+  const date = (field) => {
+    const value = String(args[field] ?? "").trim();
+    if (!value) return null;
+    if (!validIsoDate(value)) throw new TypeError(`${field} must be a date written as YYYY-MM-DD.`);
+    return value;
+  };
+  const sinceDate = date("published_from");
+  const untilDate = date("published_to");
+  if (sinceDate && untilDate && sinceDate > untilDate) throw new TypeError("published_from must not be after published_to.");
+  const countBy = args.count_by || null;
+  if (countBy && !NOTICE_SEARCH_COUNT_GROUPS.includes(countBy)) {
+    throw new TypeError(`count_by must be one of: ${NOTICE_SEARCH_COUNT_GROUPS.join(", ")}.`);
+  }
+  const requestedType = String(args.notice_type ?? "").trim();
+  const input = {
     termGroups: terms.length ? [terms] : [],
     section: args.section || null,
     agency: args.agency || null,
+    noticeType: NOTICE_SEARCH_TYPES.find((type) => type.toLowerCase() === requestedType.toLowerCase()) || requestedType || null,
+    category: args.category || null,
+    sinceDate,
+    untilDate,
     minAmount: typeof args.min_amount === "number" ? args.min_amount : null,
     maxAmount: typeof args.max_amount === "number" ? args.max_amount : null,
     openOnly: !!args.open_only,
     excludeRollingDeadlines: !!args.exclude_rolling,
+    countBy,
+    representation: "list",
     limit: Math.max(NOTICE_SEARCH_LIMITS.minimum, Math.min(requestedLimit, NOTICE_SEARCH_LIMITS.maximum)),
   };
+  return args.cursor ? { ...input, offset: decodeOffsetCursor(args.cursor, noticeSearchCursorScope(input)) } : input;
 }
 
 export function mcpFederatedSearchInput(args = {}) {
@@ -206,6 +240,7 @@ export function mcpFederatedSearchInput(args = {}) {
     query,
     limit,
     ...(Object.hasOwn(args || {}, "scope") ? { scope: args.scope } : {}),
+    ...(args?.cursor ? { cursor: String(args.cursor) } : {}),
   };
 }
 
@@ -213,11 +248,29 @@ export function mcpNoticeGetInput(args = {}) {
   return { requestId: String(args.request_id || "").trim() };
 }
 
+function noticeCoverageText(coverage) {
+  return coverage?.published_from && coverage?.published_to
+    ? ` Counted over City Record notices published ${coverage.published_from} to ${coverage.published_to}.`
+    : "";
+}
+
 export function formatMcpNoticeSearchResult(result) {
-  if (!result.results.length) {
-    return "No matches in the mirror (it holds recent notices; the site searches the full record).";
+  const total = result.total_matches;
+  const matches = Number.isInteger(total) ? `${total.toLocaleString("en-US")} notice${total === 1 ? " matches" : "s match"}.` : "";
+  if (result.counts && total > 0) {
+    const { groups, groups_total: groupsTotal } = result.counts;
+    const rest = groupsTotal > groups.length ? `\nAnother ${groupsTotal - groups.length} are not listed.` : "";
+    return `${matches}${noticeCoverageText(result.coverage)}\n\n${groups.map(({ label, count }) => `${label}: ${count.toLocaleString("en-US")}`).join("\n")}${rest}`;
   }
-  return result.results.map(fmtRecord).join("\n\n");
+  if (!result.results.length) {
+    return `No matches in the mirror (it holds recent notices; the site searches the full record).${noticeCoverageText(result.coverage)}`;
+  }
+  const rows = result.results.map(fmtRecord).join("\n\n");
+  if (!matches) return rows;
+  const page = result.pagination;
+  const position = page ? ` This page has ${page.offset + 1} to ${page.offset + page.returned}.` : "";
+  const more = page?.next_cursor ? `\n\nFor the next page, repeat the same filters with cursor ${page.next_cursor}.` : "";
+  return `${matches}${position}${noticeCoverageText(result.coverage)}\n\n${rows}${more}`;
 }
 
 export function mcpCitedPassagesInput(args = {}) {
@@ -367,6 +420,20 @@ function structuredResult(result, summary) {
   };
 }
 
+/** A list page's text and rows, with any fields one oversized record had to leave out named. */
+function presentList(format) {
+  return (page) => {
+    const omitted = Array.isArray(page?.results) && page.results.find((row) => row?.omitted_fields)?.omitted_fields;
+    return structuredResult(page, `${format(page)}${omitted ? `\n\nThis record is too long for one response. Left out: ${omitted.join(", ")}.` : ""}`);
+  };
+}
+
+/** One page of a list tool: as many whole rows as a response can hold, and a cursor for the rest. */
+function listResult(tool, args, result, format, cursorFor) {
+  const present = presentList(format);
+  return present(fitResearchToolPage(result, { present, cursorFor, tool, arguments: args }));
+}
+
 async function fetchSodaRows(url, params) {
   const r = await fetch(`${url}?${new URLSearchParams(params).toString()}`);
   if (!r.ok) throw new Error(`open-data ${r.status}`);
@@ -458,24 +525,29 @@ async function callTool(env, req, name, args, { federatedProvider = null } = {})
           || input.limit > FEDERATED_SEARCH_LIMITS.maximumResults) {
         return toolError("limit must be a whole number from 1 through 100.");
       }
-      const result = await executeFederatedSearch(
-        federatedProvider || workerFederatedSearch(env),
-        input,
-      );
-      return structuredResult(
-        result,
-        `Returned ${result.results.length} federated public search result${result.results.length === 1 ? "" : "s"}. Use the structured result for per-lens coverage, source observations, and exact object routes.`,
-      );
+      let result;
+      try {
+        result = await executeFederatedSearchPage(federatedProvider || workerFederatedSearch(env), input);
+      } catch (error) {
+        if (input.cursor && /cursor/.test(String(error?.message))) return toolError(error.message);
+        throw error;
+      }
+      const fitted = listResult(name, args, result, (page) => (
+        `Returned ${page.results.length} federated public search result${page.results.length === 1 ? "" : "s"}. Use the structured result for per-lens coverage, source observations, and exact object routes.${page.pagination.next_cursor ? ` For the next page, repeat the same query with cursor ${page.pagination.next_cursor}.` : ""}`
+      ), (_row, returned) => encodeOffsetCursor(federatedSearchCursorScope(input), result.pagination.offset + returned));
+      const { structuredContent } = fitted;
+      return { ...fitted, structuredContent: { ...structuredContent, coverage: { ...structuredContent.coverage, returned_count: structuredContent.results.length } } };
     }
     case "search_notices": {
       if (!env.DB) return toolError("The notices mirror is unavailable right now.");
-      const res = await executeNoticeSearch(
-        workerD1NoticeSearch(env.DB),
-        mcpNoticeSearchInput(args),
-      );
+      let input;
+      try { input = mcpNoticeSearchInput(args); } catch (error) { return toolError(error.message); }
+      const res = await executeNoticeSearch(workerD1NoticeSearch(env.DB), input);
       // Bounded operational telemetry only: no query text, IP, or notice identifiers.
       console.log("notice-search:", JSON.stringify({ route: "mcp.search_notices", ...res.retrieval }));
-      return structuredResult(res, formatMcpNoticeSearchResult(res));
+      return listResult(name, args, res, formatMcpNoticeSearchResult, (_row, returned) => (
+        encodeOffsetCursor(noticeSearchCursorScope(input), (input.offset || 0) + returned)
+      ));
     }
     case "get_notice": {
       const input = mcpNoticeGetInput(args);
@@ -483,7 +555,7 @@ async function callTool(env, req, name, args, { federatedProvider = null } = {})
       if (!NOTICE_GET_REQUEST_ID_PATTERN.test(input.requestId)) {
         return toolError("request_id must be a non-empty City Record identifier.");
       }
-      const result = await executeNoticeGet(workerNoticeGet(env), input);
+      const result = await executeNoticeGet(workerNoticeGet(env, { includeExtracted: true }), input);
       const summary = result.availability === "available"
         ? `Returned the public notice ${result.notice.request_id}. Use the structured result for source and freshness details.`
         : `Notice is ${result.availability.replaceAll("_", " ")} (${result.error}).`;
@@ -525,7 +597,7 @@ async function callTool(env, req, name, args, { federatedProvider = null } = {})
         return toolError(`limit must be a whole number from ${CONTRACTS_BROWSE_LIMITS.minimum} through ${CONTRACTS_BROWSE_LIMITS.maximum}.`);
       }
       const result = await executeContractsBrowse(workerProcurementContracts(env).browse, input);
-      return structuredResult(result, formatContractsBrowseText(result));
+      return listResult(name, args, result, formatContractsBrowseText, (row) => contractsBrowseCursor(row, input));
     }
     case "analyze_contracts": {
       const input = mcpContractsAnalysisInput(args);
@@ -554,7 +626,7 @@ async function callTool(env, req, name, args, { federatedProvider = null } = {})
       const input = mcpOrganizationsBrowseInput(args);
       if (input.limit != null && (input.limit < ORGANIZATIONS_BROWSE_LIMITS.minimum || input.limit > ORGANIZATIONS_BROWSE_LIMITS.maximum)) return toolError(`limit must be a whole number from ${ORGANIZATIONS_BROWSE_LIMITS.minimum} through ${ORGANIZATIONS_BROWSE_LIMITS.maximum}.`);
       const result = await executeOrganizationsBrowse(workerPeopleOrganizations(env).browse, input);
-      return structuredResult(result, formatOrganizationsBrowseText(result));
+      return listResult(name, args, result, formatOrganizationsBrowseText, organizationsBrowseCursor);
     }
     case "get_meeting": {
       const input = mcpMeetingGetInput(args);
@@ -569,8 +641,11 @@ async function callTool(env, req, name, args, { federatedProvider = null } = {})
         if (input.limit != null && (input.limit < MEETINGS_BROWSE_LIMITS.minimum || input.limit > MEETINGS_BROWSE_LIMITS.maximum)) {
           return toolError(`limit must be a whole number from ${MEETINGS_BROWSE_LIMITS.minimum} through ${MEETINGS_BROWSE_LIMITS.maximum}.`);
         }
-        const result = await executeMeetingsBrowse(workerMeetingsBrowse(env), input);
-        return structuredResult(result, formatMeetingsBrowseText(result));
+        const present = presentList(formatMeetingsBrowseText);
+        const fitPage = (page, cursorAfter) => fitResearchToolPage(page, {
+          present, tool: name, arguments: args, cursorFor: (_row, returned) => cursorAfter(returned),
+        });
+        return present(await executeMeetingsBrowse(workerMeetingsBrowse(env, null, { fitPage }), input));
       } catch (error) {
         return toolError(error?.message || "Meeting browse request is invalid.");
       }
@@ -614,7 +689,7 @@ async function callTool(env, req, name, args, { federatedProvider = null } = {})
         return toolError(`limit must be a whole number from ${LAND_PROJECTS_BROWSE_LIMITS.minimum} through ${LAND_PROJECTS_BROWSE_LIMITS.maximum}.`);
       }
       const result = await executeLandProjectsBrowse(workerLandProjectsBrowse(env), input);
-      return structuredResult(result, formatLandProjectsBrowseText(result));
+      return listResult(name, args, result, formatLandProjectsBrowseText, landProjectsBrowseCursor);
     }
     case "get_land_decision_path": {
       const input = mcpLandDecisionPathGetInput(args);

@@ -3,7 +3,7 @@
 // admission, ranking, deduplication, and coverage semantics.
 
 export const FEDERATED_SEARCH_CAPABILITY_ID = "search.federated";
-export const FEDERATED_SEARCH_CAPABILITY_VERSION = "1.1.0";
+export const FEDERATED_SEARCH_CAPABILITY_VERSION = "1.2.0";
 export const FEDERATED_SEARCH_CAPABILITY_REFERENCE = "search.federated@1";
 export const FEDERATED_SEARCH_PROVIDER_ID = "worker-federated-search";
 export const FEDERATED_SEARCH_SCHEMA = "cityscroll.universal_search_federator.v1";
@@ -125,6 +125,18 @@ export const FEDERATED_SEARCH_OUTPUT_SCHEMA = Object.freeze({
     results: { type: "array", maxItems: FEDERATED_SEARCH_LIMITS.maximumResults, items: { type: "object" } },
     coverage: { type: "object" },
     requested_scope: { type: "object" },
+    pagination: {
+      type: "object",
+      additionalProperties: false,
+      required: ["limit", "offset", "returned", "truncated", "next_cursor"],
+      properties: {
+        limit: { type: "integer", minimum: 1 },
+        offset: { type: "integer", minimum: 0 },
+        returned: { type: "integer", minimum: 0 },
+        truncated: { type: "boolean" },
+        next_cursor: { type: ["string", "null"] },
+      },
+    },
   },
 });
 
@@ -181,7 +193,8 @@ export const FEDERATED_SEARCH_CAPABILITY = deepFreeze({
     resultSchema: FEDERATED_SEARCH_RESULT_SCHEMA,
     coverageSchema: FEDERATED_SEARCH_COVERAGE_SCHEMA,
     requestedScopeSchema: FEDERATED_SEARCH_REQUESTED_SCOPE_SCHEMA,
-    fields: ["schema", "query", "ranking_policy", "results", "coverage", "requested_scope"],
+    fields: ["schema", "query", "ranking_policy", "results", "coverage", "requested_scope", "pagination"],
+    pagination: "present when an adapter pages; a cursor walks the first 100 ranked results",
     coverageStates: FEDERATED_SEARCH_COVERAGE_STATES,
     requestedCoverageStates: FEDERATED_SEARCH_REQUESTED_COVERAGE_STATES,
     availability: FEDERATED_SEARCH_COVERAGE_STATES,

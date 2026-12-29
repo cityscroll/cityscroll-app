@@ -101,7 +101,10 @@ test("the adapter seams do not reconstruct federation semantics", () => {
   const mcpAdapter = mcpSource.slice(mcpSource.indexOf("async function callTool"));
   assert.match(httpAdapter, /executeFederatedSearch\(/);
   assert.doesNotMatch(httpAdapter, /federateUniversalSearch\(/);
-  assert.match(mcpAdapter, /executeFederatedSearch\(/);
+  // A connector page is cut from the capability's own ranked answer.
+  assert.match(mcpAdapter, /executeFederatedSearchPage\(/);
+  const page = httpSource.slice(httpSource.indexOf("export async function executeFederatedSearchPage"), httpSource.indexOf("function landFederatedProvider"));
+  assert.match(page, /await executeFederatedSearch\(provider/);
   assert.doesNotMatch(mcpAdapter, /federateUniversalSearch\(/);
 });
 

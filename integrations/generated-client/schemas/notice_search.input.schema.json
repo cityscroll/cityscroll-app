@@ -14,6 +14,24 @@
       "type": "string",
       "description": "Agency name substring."
     },
+    "notice_type": {
+      "type": "string",
+      "description": "Exact notice type: 'Award', 'Intent to Award', 'Meeting', 'Notice', 'Public Comment', 'Public Hearings', 'Sale', 'Solicitation', 'Vendor List'."
+    },
+    "category": {
+      "type": "string",
+      "description": "Exact category, e.g. 'Goods', 'Human Services/Client Services', 'Construction/Construction Services'."
+    },
+    "published_from": {
+      "type": "string",
+      "format": "date",
+      "description": "First publication date to include, YYYY-MM-DD."
+    },
+    "published_to": {
+      "type": "string",
+      "format": "date",
+      "description": "Last publication date to include, YYYY-MM-DD."
+    },
     "min_amount": {
       "type": "number",
       "description": "Minimum contract amount in dollars (Award notices only carry amounts)."
@@ -30,9 +48,26 @@
       "type": "boolean",
       "description": "Drop pre-qualified-list placeholders (year-2090 'deadlines')."
     },
+    "count_by": {
+      "type": "string",
+      "enum": [
+        "month",
+        "agency",
+        "type"
+      ],
+      "description": "Return counts by month, agency or type, with the total, and no rows."
+    },
     "limit": {
-      "type": "number",
-      "description": "Max results (default 15, cap 100)."
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 15,
+      "description": "Most rows to return; a page may hold fewer."
+    },
+    "cursor": {
+      "type": "string",
+      "maxLength": 32,
+      "description": "pagination.next_cursor from the previous page; repeat the same filters."
     },
     "identifier_path": {
       "type": "string",
