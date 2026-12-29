@@ -326,6 +326,11 @@ jobs:
           path: ~/.cache/cityscroll-pins/v1
           key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json', 'ops/application-runtime-release-pin.json') }}
           restore-keys: cityscroll-pins-v1-
+      # Read past the release cache: a warm cache would hide a script the live
+      # site has dropped, and the public pages load these scripts by name.
+      - name: Check the live site still serves every pinned app script
+        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+        run: node tools/hydrate_application_runtime_release.mjs --check-served
       - name: Acquire missing release objects once before offline checks
         if: steps.pins.outputs.cache-hit != 'true'
         run: node tools/seed_pins.mjs

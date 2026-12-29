@@ -373,7 +373,7 @@
       "symbol": "hydrateApplicationRuntimeRelease",
       "owner": "data-plane",
       "input_scale": {
-        "max_files": 36,
+        "max_files": 35,
         "max_megabytes": 2,
         "unit": "pinned compiled runtime files"
       },
@@ -384,34 +384,35 @@
       "rationale": "Copy the verified compiled runtime into a disposable site directory from the local pin cache. Five warm runs reused cached bytes and checked each digest.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "Five warm runs into fresh directories after one seeding run.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
+          "input_digest": "1803b651d7dd16274fa289d3c22d25991ee810183e50b76a5cd1146693d42212",
           "revisions": {
-            "candidate": "99c0e5213b6c7a216b19915a454a6dd4c8e66ce69b45b6928fb7fdd3a19de667"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "samples": [
-            3.134,
-            2.376,
-            2.389,
-            5.534,
-            8.5
-          ],
-          "median": 3.134,
           "peak_memory": {
-            "value": 162754,
+            "value": 20610,
             "unit": "KiB process rss"
           },
-          "input_digest": "ae573db6a1f32c8a47f6b227631b95ee525edde968147e5b7e8b56ce1c2edcad"
+          "samples": [
+            4.077,
+            3.748,
+            3.731,
+            3.604,
+            4.426
+          ],
+          "median": 3.748
         }
       },
-      "evidence_digest": "87e3d1658384ee64829f99184056c5065f5528752bf737fedebf475fcdc3fccc",
+      "evidence_digest": "c2be9cd3f8b6bb52284241f1d492cf5398ea486dabfb9e32c454ca42e11078d5",
       "expires_at": "2027-12-31",
-      "code_digest": "121ca6b90824ecb7f0a7d53c9897461e076f39b6e3e0fb7b3600c02ac0b40273"
+      "code_digest": "4aad91071323c44879fefabbae313a6dfdd7ead4ec9650c1b6b4f9e7aeafb452"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",

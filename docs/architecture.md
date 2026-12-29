@@ -338,6 +338,31 @@ Bottom-up, the way it's built: public Socrata feeds and Checkbook are the ground
   two attempts in a row ends the retry window early, and a spent request budget reports the
   failures observed before it ran out rather than the budget message alone.
 
+### Changing the app's scripts
+
+The public pages load the app's compiled scripts from
+`/wincitywork/assets/application-runtime/chunks/`. A separate build publishes them. Each file name
+carries a hash of its contents, so a name always means the same bytes. The pages name the entry
+scripts directly, and `ops/application-runtime-release-pin.json` records all 35 scripts by name, size
+and digest. The build also writes a `manifest.json` that lists its current files. Every newer build
+rewrites it, so the pin does not cover it.
+
+A change to the scripts goes live in this order:
+
+1. The script build deploys. It adds the new files and keeps serving the earlier ones. The public
+   pages still name the earlier files, so they keep working. Checks on open pull requests keep
+   passing, because every pinned file is still served.
+2. One pull request here moves the pin and every entry script name in the pages to the new files.
+   Its checks read each new file from the live site, so it cannot merge before step 1 is done.
+3. That pull request merges and the site deploys. New page loads use the new files. Pages already
+   open, or held in a cache, still name the earlier files, so the script build must go on serving
+   those for a while.
+
+The pages work at every step only while the earlier files stay up. If a script build drops a file the
+pin names, the app stops starting. `node tools/hydrate_application_runtime_release.mjs --check-served`
+reads every pinned file from the live site and names each one that is missing or different. CI runs it
+on every pull request and in the merge queue, even when it holds a cached copy of the files.
+
 ## Surface
 
 - **Seven lenses:** Money (RFP→Award pipeline + forecast timeline), Staffing (plain-language civil-service guide + open/upcoming exam explorer + title decoder/payroll), Land (rezonings + map), Property (asset lifecycle), Rules, Meetings, Alerts (subscriptions + watchlist).
