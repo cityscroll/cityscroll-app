@@ -487,9 +487,10 @@ function checksumsView(manifest) {
 }
 
 /**
- * Answer a `data/documents/...` GET or HEAD. Returns null only while no
- * release has passed its prerequisites, so the caller keeps its existing
- * routes; after that every path in the namespace is answered here.
+ * Answer a `data/documents/...` GET or HEAD. While no release has passed its
+ * prerequisites, only the status read is answered (there is none to serve);
+ * every other path returns null so the caller keeps its existing routes. After
+ * that every path in the namespace is answered here.
  */
 export async function handleDocumentCorpusRequest(request, env, servedPath, { reader = defaultReader } = {}) {
   if (!isDocumentCorpusPath(servedPath)) return null;
@@ -497,7 +498,12 @@ export async function handleDocumentCorpusRequest(request, env, servedPath, { re
   const state = await reader.resolveState(bucket);
   if (!state.active) {
     // A head that was servable and can no longer be read is an outage, not a reason to serve another origin.
-    return state.was_active ? errorResponse(503, "documents_unavailable") : null;
+    if (state.was_active) return errorResponse(503, "documents_unavailable");
+    if (state.unreadable || servedPath !== `${DOCUMENT_CORPUS_NAMESPACE}status.json`) return null;
+    return Response.json(
+      { schema: "cityscroll.document_corpus_status.v1", state: "no_release" },
+      { headers: publicHeaders({ "cache-control": "no-store" }) },
+    );
   }
   const { head } = state;
   let tail = servedPath.slice(DOCUMENT_CORPUS_NAMESPACE.length);
