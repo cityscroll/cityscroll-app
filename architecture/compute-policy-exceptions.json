@@ -3249,7 +3249,7 @@
       },
       "evidence_digest": "b226fbb619b630634c80b6dd9ca0e775262f800f4aee6b0addff6c9c8744da0f",
       "expires_at": "2027-12-31",
-      "code_digest": "ae1766f33c7465d3ce888b9e77b35feb0bfd51b74122dc270d14a90c36cf566a"
+      "code_digest": "2ae62a954a777e3d79ed77220d64832160bfe664f219c2b61220a44c53fad4a2"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -11790,101 +11790,101 @@
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
-      "path": "tools/build_oversight_page.mjs",
+      "path": "site/oversight_pages.mjs",
       "symbol": "answerTable",
       "owner": "procurement-records",
       "input_scale": {
         "max_items": 11,
-        "unit": "findings per build"
+        "unit": "findings per response"
       },
       "budget": {
         "value": 100,
         "unit": "ms"
       },
-      "rationale": "It prints one finding's table, of at most seven rows and six columns. The measurement is the whole build that calls it. It runs offline, never on a visitor's request. Seven builds measured a 2.862 ms median, under a 100 ms budget.",
+      "rationale": "It prints one finding's table, of at most seven rows and six columns. The measurement is one rendering of the bid finding, the list and llms.txt, which is more than any one response needs. Seven renderings measured a 0.649 ms median, under a 100 ms budget.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "sampling": "Seven timed builds of all pages after one warm-up, from the committed figures.",
+        "sampling": "Seven timed renderings after one warm-up, from the committed figures.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "ef19b402f597cb5be0030de99240f8604f09a4f8b447e1ff4415563bc1ebcdf3",
+          "input_digest": "4d8f31a7377deeda1868aac4e6406ed531c859e69dd3863f83185a77609d6883",
           "revisions": {
             "incumbent": "main",
-            "candidate": "oversight-answer-pages"
+            "candidate": "oversight-reads-bid-records"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 22,
+            "value": 21,
             "unit": "MB RSS of the benchmark process"
           },
           "samples": [
-            6.81,
-            2.484,
-            2.862,
-            3.35,
-            2.067,
-            46.602,
-            2.611
+            0.865,
+            0.681,
+            0.649,
+            0.729,
+            0.577,
+            0.616,
+            0.628
           ],
-          "median": 2.862
+          "median": 0.649
         }
       },
-      "evidence_digest": "a056512b7ecc46274988cd8a3082b9ca02319e63824f461679a071f022219dd0",
+      "evidence_digest": "cc43e58cb9c22ebb18da25c51fc6d6bfbe294e431b6f50a28e2e5d003f861551",
       "expires_at": "2027-12-31",
-      "code_digest": "35fa6834bfb412e48cd648760a76edb48c1687f8ad06839ad84897daa9a9e640"
+      "code_digest": "6ae832909236931266f02fe97354c6ac8c108c48954cb1c23dfe599ceb334571"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
-      "path": "tools/build_oversight_page.mjs",
+      "path": "site/oversight_pages.mjs",
       "symbol": "<module>",
       "owner": "procurement-records",
       "input_scale": {
         "max_items": 11,
-        "unit": "findings per build"
+        "unit": "findings per response"
       },
       "budget": {
         "value": 100,
         "unit": "ms"
       },
-      "rationale": "One finding sorts its three agencies by share. The measurement is the whole build that calls it. It runs offline, never on a visitor's request. Seven builds measured a 2.862 ms median, under a 100 ms budget.",
+      "rationale": "One finding sorts its three agencies by share. The measurement is one rendering of the bid finding, the list and llms.txt, which is more than any one response needs. Seven renderings measured a 0.649 ms median, under a 100 ms budget.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "sampling": "Seven timed builds of all pages after one warm-up, from the committed figures.",
+        "sampling": "Seven timed renderings after one warm-up, from the committed figures.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "ef19b402f597cb5be0030de99240f8604f09a4f8b447e1ff4415563bc1ebcdf3",
+          "input_digest": "4d8f31a7377deeda1868aac4e6406ed531c859e69dd3863f83185a77609d6883",
           "revisions": {
             "incumbent": "main",
-            "candidate": "oversight-answer-pages"
+            "candidate": "oversight-reads-bid-records"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 22,
+            "value": 21,
             "unit": "MB RSS of the benchmark process"
           },
           "samples": [
-            6.81,
-            2.484,
-            2.862,
-            3.35,
-            2.067,
-            46.602,
-            2.611
+            0.865,
+            0.681,
+            0.649,
+            0.729,
+            0.577,
+            0.616,
+            0.628
           ],
-          "median": 2.862
+          "median": 0.649
         }
       },
-      "evidence_digest": "a056512b7ecc46274988cd8a3082b9ca02319e63824f461679a071f022219dd0",
+      "evidence_digest": "cc43e58cb9c22ebb18da25c51fc6d6bfbe294e431b6f50a28e2e5d003f861551",
       "expires_at": "2027-12-31",
-      "code_digest": "e963c7e46786b4ec4ed47d3863188c22a5e56838f2a8a50ec19c617cbb9bbd3b"
+      "code_digest": "84e43a0da69a678ec15af3232b9ef3820fbc96ff949968fc9e40a35faa3503e0"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12301,7 +12301,7 @@
       },
       "evidence_digest": "b5eafb72a8a5073b631f6591edbd5778c9db34e1b758585e106a816928b49a0e",
       "expires_at": "2027-12-31",
-      "code_digest": "53cc764206ba74db06bc3487117a6650ee8180b7bfebb2a83ee6787112395f3c"
+      "code_digest": "32c4d8f424b348ac4bf82a45cf6748c7d01391d4968b450b1bb351dd05e4ac7d"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
