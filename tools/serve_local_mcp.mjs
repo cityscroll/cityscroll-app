@@ -5,13 +5,19 @@
 // is refused, there is no daily request limit, and no usage is recorded.
 //
 //   make prepare-offline
-//   node tools/serve_local_mcp.mjs [--port 8791]
+//   node tools/serve_local_mcp.mjs [--port 8791] [--data-plane-dir <dir>]
+//
+// --data-plane-dir names a copy of the published data store files, by their public path
+// (<dir>/data/bid-ledger/index.json) or as the bucket keeps them
+// (<dir>/channels/production.json with <dir>/objects/<sha256>).
 
-import { existsSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, readdirSync, statSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import http from "node:http";
 import { join, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { parseArgs } from "node:util";
 
 const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
 export const DEFAULT_PORT = 8791;
@@ -64,9 +70,35 @@ export const LOCAL_TOOLS = Object.freeze({
   list_capability_gaps: { local: true },
 });
 
-export function availabilityLine(toolNames) {
-  const local = toolNames.filter((name) => LOCAL_TOOLS[name]?.local);
-  const unavailable = toolNames.filter((name) => LOCAL_TOOLS[name]?.needs).map((name) => `${name} (needs ${LOCAL_TOOLS[name].needs})`);
+/** The files each data store tool reads, under data/<dataset>/. A `folders` entry holds one file per record or shard. */
+const STORE_TOOLS = Object.freeze({
+  browse_bid_openings: { dataset: "bid-ledger", files: ["index.json", "bidders.json"], folders: ["openings"] },
+  get_vendor_payments: { dataset: "vendor-payments", files: ["index.json", "names.json"], folders: ["shards", "stems"] },
+  get_capital_project: { dataset: "capital-project-history", files: ["index.json", "names.json"], folders: ["shards"] },
+});
+
+/** What a data store directory lacks for each tool, and how many files stand in each folder. */
+function storeStates(routes) {
+  const paths = Object.keys(routes);
+  return Object.fromEntries(Object.entries(STORE_TOOLS).map(([tool, { dataset, files, folders }]) => {
+    const prefix = `data/${dataset}/`;
+    const counts = folders.map((folder) => [folder, paths.filter((path) => path.startsWith(`${prefix}${folder}/`)).length]);
+    return [tool, {
+      missing: [
+        ...files.filter((name) => !routes[prefix + name]).map((name) => prefix + name),
+        ...counts.filter(([, count]) => !count).map(([folder]) => `${prefix}${folder}/`),
+      ],
+      counts: counts.map(([folder, count]) => `${count} in ${folder}/`).join(", "),
+    }];
+  }));
+}
+
+export function availabilityLine(toolNames, stores = {}) {
+  const isLocal = (name) => LOCAL_TOOLS[name]?.local || stores[name]?.missing.length === 0;
+  // The count is printed because a record in an absent shard reads as "not found".
+  const local = toolNames.filter(isLocal).map((name) => (stores[name] ? `${name} (files present: ${stores[name].counts})` : name));
+  const unavailable = toolNames.filter((name) => LOCAL_TOOLS[name]?.needs && !isLocal(name))
+    .map((name) => `${name} (needs ${LOCAL_TOOLS[name].needs}${stores[name] ? `; the directory lacks ${stores[name].missing.join(", ")}` : ""})`);
   const unchecked = toolNames.filter((name) => !LOCAL_TOOLS[name]);
   return [
     `Answers from local data: ${local.join(", ") || "none"}.`,
@@ -116,6 +148,65 @@ function memoryStore(entries = []) {
   };
 }
 
+const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
+let stores = 0;
+
+/**
+ * A DATA_PLANE binding over a directory. The Worker asks a bucket for a channel manifest,
+ * which maps public paths to objects/<sha256>, and then for those objects. A copy that
+ * holds only the public files gets the same manifest, made here. Only the datasets the
+ * three store tools read are mapped, so every other tool answers as it does without it.
+ */
+export async function localDataPlane(directory) {
+  const base = resolve(directory);
+  if (!statSync(base, { throwIfNoEntry: false })?.isDirectory()) throw new Error(`--data-plane-dir is not a directory: ${base}`);
+  const datasets = Object.values(STORE_TOOLS).map(({ dataset }) => dataset);
+  const held = new Map();
+  const routes = {};
+  const manifest = join(base, "channels/production.json");
+  if (existsSync(manifest)) {
+    for (const [path, route] of Object.entries(JSON.parse(await readFile(manifest, "utf8")).routes || {})) {
+      const ours = datasets.includes(route.dataset_id) && /^objects\/[a-f0-9]{64}$/.test(route.object_key);
+      if (!ours || !existsSync(join(base, route.object_key))) continue;
+      routes[path] = route;
+      held.set(route.object_key, join(base, route.object_key));
+    }
+  }
+  for (const dataset of datasets) {
+    const folder = join(base, "data", dataset);
+    if (!existsSync(folder)) continue;
+    for (const name of readdirSync(folder, { recursive: true }).filter((file) => file.endsWith(".json"))) {
+      const path = `data/${dataset}/${name.split(sep).join("/")}`;
+      if (routes[path]) continue;
+      const bytes = await readFile(join(folder, name));
+      const digest = sha256(bytes);
+      held.set(`objects/${digest}`, join(folder, name));
+      routes[path] = {
+        dataset_id: dataset, release_id: "local", object_key: `objects/${digest}`, sha256: digest,
+        bytes: bytes.length, content_type: "application/json; charset=utf-8",
+      };
+    }
+  }
+  // The Worker keeps a manifest by channel name, so each directory gets its own.
+  const channel = `local-${stores += 1}`;
+  const { CHANNEL_SCHEMA, channelKeyFor } = await import("../worker/src/lib/data_plane_manifest.mjs");
+  const channelText = JSON.stringify({ schema: CHANNEL_SCHEMA, channel, routes });
+  return {
+    states: storeStates(routes),
+    env: {
+      DATA_PLANE_ENABLED: "true",
+      DATA_PLANE_CHANNEL: channel,
+      DATA_PLANE: {
+        async get(key) {
+          if (key !== channelKeyFor(channel) && !held.has(key)) return null;
+          const body = held.has(key) ? await readFile(held.get(key)) : channelText;
+          return { body, json: async () => JSON.parse(body), text: async () => String(body) };
+        },
+      },
+    },
+  };
+}
+
 /** The Worker bindings this machine can stand in for. An absent one is a binding it cannot. */
 async function localEnv(root) {
   const [{ buildMeetings }, { readSharedMeetingReadModelDocument }, { HEARINGS_KV_KEY }, { MEETING_MANIFEST_KEY }] = await Promise.all([
@@ -154,7 +245,7 @@ async function readBody(request) {
  * Start the server. While it runs, `fetch` in this process is the local one above;
  * `close` puts the original back.
  */
-export async function startLocalMcp({ port = DEFAULT_PORT, log = console.error } = {}) {
+export async function startLocalMcp({ port = DEFAULT_PORT, dataPlaneDir = null, log = console.error } = {}) {
   assertLocalData();
   let handleMcp;
   let toolNames;
@@ -169,7 +260,8 @@ export async function startLocalMcp({ port = DEFAULT_PORT, log = console.error }
       `The Worker cannot be loaded: ${error.message}. Run \`make prepare-offline\`, and \`pnpm install\` in worker/, first.`,
     );
   }
-  const env = await localEnv(ROOT);
+  const store = dataPlaneDir ? await localDataPlane(dataPlaneDir) : null;
+  const env = { ...await localEnv(ROOT), ...store?.env };
   const originalFetch = globalThis.fetch;
   globalThis.fetch = localFetch(ROOT, log);
 
@@ -213,23 +305,23 @@ export async function startLocalMcp({ port = DEFAULT_PORT, log = console.error }
     globalThis.fetch = originalFetch;
     throw error;
   }
-  return { url: `http://127.0.0.1:${server.address().port}/mcp`, toolNames, close };
+  return { url: `http://127.0.0.1:${server.address().port}/mcp`, toolNames, stores: store?.states, close };
 }
 
-function portFrom(args) {
-  if (!args.length) return DEFAULT_PORT;
-  const port = Number(args[1]);
-  if (args.length !== 2 || args[0] !== "--port" || !args[1] || !Number.isInteger(port) || port < 0 || port > 65535) {
-    throw new Error("Usage: node tools/serve_local_mcp.mjs [--port <0-65535>]");
+function optionsFrom(args) {
+  const { values } = parseArgs({ args, options: { port: { type: "string", default: String(DEFAULT_PORT) }, "data-plane-dir": { type: "string" } } });
+  const port = Number(values.port);
+  if (!values.port || !Number.isInteger(port) || port < 0 || port > 65535 || values["data-plane-dir"] === "") {
+    throw new Error("Usage: node tools/serve_local_mcp.mjs [--port <0-65535>] [--data-plane-dir <dir>]");
   }
-  return port;
+  return { port, dataPlaneDir: values["data-plane-dir"] };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
-    const { url, toolNames } = await startLocalMcp({ port: portFrom(process.argv.slice(2)) });
+    const { url, toolNames, stores: states } = await startLocalMcp(optionsFrom(process.argv.slice(2)));
     console.log(url);
-    console.log(availabilityLine(toolNames));
+    console.log(availabilityLine(toolNames, states));
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;
