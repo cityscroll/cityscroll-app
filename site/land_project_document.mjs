@@ -101,6 +101,15 @@ export function landProjectStanding(answer) {
   };
 }
 
+const OPEN_STATUS_HOLDS_MS = 7 * 24 * 60 * 60 * 1000;
+
+/** The day of a read too old to speak for today. A completed project stays completed. */
+function oldReadDay(answer, nowMs) {
+  const at = clean(answer?.freshness?.as_of, 40);
+  if (!/^\d{4}-/.test(at) || /^completed$/i.test(answer.statuses?.public_status || "")) return null;
+  return nowMs - Date.parse(at) > OPEN_STATUS_HOLDS_MS ? landDateText(at) : null;
+}
+
 /** The committed list's step, labelled with the day that list was read. */
 function committedStanding(project) {
   const milestone = clean(project.current_milestone, 200);
@@ -222,6 +231,7 @@ export function buildLandProjectDocumentView(projectId, {
   crossDomain = null,
   upcomingHearings = null,
   latestRead = null,
+  nowMs = Date.now(),
 } = {}) {
   const id = normalizeLandProjectId(projectId);
   if (!id) return null;
@@ -230,6 +240,8 @@ export function buildLandProjectDocumentView(projectId, {
     || projectRecordFromAnswer(answer)
     || projectRecordFromParcelLinks(id, crossDomain);
   if (!project) return null;
+  const oldRead = answer && oldReadDay(answer, nowMs);
+  const standing = answer ? landProjectStanding(answer) : committedStanding(project);
   const projectRows = [
     ...(Array.isArray(catalog?.projects) ? catalog.projects : []),
     ...(Array.isArray(defaultUlurp?.projects) ? defaultUlurp.projects : []),
@@ -275,7 +287,8 @@ export function buildLandProjectDocumentView(projectId, {
     map_href: `/browse/zoning/?view=map#land/${encodeURIComponent(id)}`,
     procedure: clean(project.ulurp_non, 40) || null,
     public_status: clean(answer?.statuses?.public_status || project.public_status, 80) || null,
-    standing: answer ? landProjectStanding(answer) : committedStanding(project),
+    status_label: oldRead ? `Status on ${oldRead}` : "Status",
+    standing: oldRead && standing?.label === "Current step" ? { ...standing, label: `Step on ${oldRead}` } : standing,
     last_read: landDateText(/^\d{4}-/.test(answer?.freshness?.as_of || "") ? answer.freshness.as_of : null),
     filed_date: landDateText(project.app_filed_date),
     approval_date: landDateText(project.approval_date),
@@ -354,7 +367,7 @@ export function renderLandProjectDocument(view, { currentHref = "", assetPrefix 
 
   // 1. Where it stands and what you can do now.
   const standingFacts = factList([
-    view.public_status ? ["Status", esc(view.public_status)] : null,
+    view.public_status ? [esc(view.status_label), esc(view.public_status)] : null,
     view.standing ? [esc(view.standing.label), esc(view.standing.text)] : null,
     view.completed_date ? ["Completed", esc(view.completed_date)] : null,
     !view.completed_date && view.approval_date ? ["Approved", esc(view.approval_date)] : null,

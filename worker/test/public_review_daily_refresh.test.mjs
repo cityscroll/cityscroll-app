@@ -12,6 +12,8 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import vm from "node:vm";
 
+import "../../site/land_projects_attach.mjs";
+import { landProjectsLeftOpenList } from "../src/land_steps.mjs";
 import { startMorningZapOutcomes, withWorkerAcquisitionReceipt } from "../src/lib/worker_acquisition_runtime.mjs";
 import { kvKey, refreshZapOutcomes } from "../src/zap_outcomes.mjs";
 
@@ -85,6 +87,7 @@ function morning(kv, { startMs = START_MS, projectMs = PROJECT_MS, refuses = new
     return { project_id: id, join: { matched: true }, generated_at: new Date(time.now()).toISOString() };
   };
   const overrides = {
+    landProjectsLeftOpenList,
     startMorningZapOutcomes,
     withWorkerAcquisitionReceipt,
     workerAcquires: (_env, source) => source === "staffing-exams",

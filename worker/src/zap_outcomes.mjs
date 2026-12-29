@@ -479,10 +479,14 @@ async function readZapOutcomeAttemptTimes(env) {
   return times;
 }
 
-/** Projects in public review first, then the rest; within each, longest unread first. */
-export function orderZapPrewarmRoster(projectIds, dailyIds, attemptTimes) {
+/**
+ * Projects in public review first, then those that have left the City's list of
+ * open projects, then the rest; within each, longest unread first.
+ */
+export function orderZapPrewarmRoster(projectIds, dailyIds, attemptTimes, leftIds = []) {
   const daily = new Set((dailyIds || []).map(normProjectId));
-  const rank = (id) => (daily.has(normProjectId(id)) ? 0 : 1);
+  const left = new Set(leftIds.map(normProjectId));
+  const rank = (id) => (daily.has(normProjectId(id)) ? 0 : left.has(normProjectId(id)) ? 1 : 2);
   const triedAt = (id) => attemptTimes.get(normProjectId(id)) ?? 0;
   return [...projectIds].sort((a, b) => rank(a) - rank(b) || triedAt(a) - triedAt(b));
 }
@@ -668,8 +672,11 @@ export async function refreshZapOutcomes(env, opts = {}) {
       fetchImpl: opts.fetchImpl || fetch,
     });
     dailyIds = roster.dailyIds;
-    projectIds = orderZapPrewarmRoster(roster.projectIds, dailyIds, await readZapOutcomeAttemptTimes(env));
     listing = roster.listing;
+    // Only a list read whole can show that a project has left it.
+    const whole = listing.failed === 0 && roster.projectIds.length < max;
+    const leftIds = opts.leftOpenList && whole ? await opts.leftOpenList(env, roster.projectIds) : [];
+    projectIds = orderZapPrewarmRoster([...roster.projectIds, ...leftIds], dailyIds, await readZapOutcomeAttemptTimes(env), leftIds);
     listed = projectIds.length;
   } else {
     projectIds = projectIds.slice(0, max);
