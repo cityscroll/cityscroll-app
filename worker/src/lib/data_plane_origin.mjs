@@ -19,6 +19,7 @@ import {
   handleProductionHeadDataRequest,
   handlePublicGroupReleaseRead,
 } from "./data_plane_production_head.mjs";
+import { handleVendorPaymentRequest } from "./vendor_payments.mjs";
 
 const DEFAULT_CHANNEL_CACHE_TTL_MS = 30_000;
 
@@ -124,7 +125,7 @@ export async function handleDataPlaneRequest(request, env, {
   if (!manifest) return null;
 
   const route = manifest.routes[servedPath];
-  if (!route) return null;
+  if (!route) return handleVendorPaymentRequest(request, env, servedPath, manifest);
 
   const etag = `"${route.sha256}"`;
   const headers = new Headers({

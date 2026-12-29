@@ -811,6 +811,7 @@ worker/src/lib/upcoming_council_meetings.mjs
 worker/src/lib/upstream_failure.mjs
 worker/src/lib/usage.mjs
 worker/src/lib/vendor_document_evidence.mjs
+worker/src/lib/vendor_payments.mjs
 worker/src/lib/warehouse_route_scoped_shards.mjs
 worker/src/lib/watch_query_revision.mjs
 worker/src/lib/watch_row_judge.mjs

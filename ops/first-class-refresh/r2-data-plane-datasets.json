@@ -2155,6 +2155,17 @@
       "owner_files": [
         "ops/dagster/cityscroll_dagster/assets.py"
       ]
+    },
+    {
+      "dataset_id": "vendor-payments",
+      "tier": "wave3",
+      "git_commit": false,
+      "paths": [
+        "site/data/vendor-payments"
+      ],
+      "owner_files": [
+        "ops/dagster/cityscroll_dagster/assets.py"
+      ]
     }
   ]
 }

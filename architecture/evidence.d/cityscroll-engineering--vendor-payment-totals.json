@@ -1,0 +1,17 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/vendor-payment-totals",
+  "status": "implemented",
+  "fingerprint": "vendor-payment-totals.v1-payee-address",
+  "updated_at": "2026-12-28T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "payee-payment-record",
+      "path": "worker/src/lib/vendor_payments.mjs"
+    },
+    {
+      "id": "payee-payment-route-regressions",
+      "path": "worker/test/vendor_payments_route.test.mjs"
+    }
+  ]
+}
