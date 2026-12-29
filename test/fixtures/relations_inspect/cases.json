@@ -1,0 +1,461 @@
+{
+  "note": "Synthetic. The hosts, ids, agencies and words are invented and name no record.",
+  "payload": {
+    "generated_at": "2026-07-01T00:00:00Z",
+    "notices": [
+      {
+        "request_id": "req1",
+        "short_title": "Resurface the avenue between the two squares",
+        "agency_name": "Example Streets Agency",
+        "due_date": "2026-08-01",
+        "start_date": "2026-01-05",
+        "section_name": "Procurement",
+        "type_of_notice_description": "Solicitation"
+      },
+      {
+        "request_id": "sol1",
+        "short_title": "Repair of garden benches",
+        "agency_name": "Example Parks Agency",
+        "due_date": "2026-08-02",
+        "start_date": "2026-01-05",
+        "section_name": "Procurement",
+        "type_of_notice_description": "Solicitation"
+      },
+      {
+        "request_id": "sol2",
+        "short_title": "Repair of garden paths",
+        "agency_name": "Example Parks Agency",
+        "due_date": "2026-08-03",
+        "start_date": "2026-01-05",
+        "section_name": "Procurement",
+        "type_of_notice_description": "Solicitation"
+      },
+      {
+        "request_id": "awd1",
+        "short_title": "Garden repairs",
+        "agency_name": "Example Parks Agency",
+        "due_date": "2026-08-04",
+        "start_date": "2026-01-05",
+        "section_name": "Procurement",
+        "type_of_notice_description": "Solicitation"
+      },
+      {
+        "request_id": "cls1",
+        "short_title": "Supply of park signs, section 4",
+        "agency_name": "Example Parks Agency",
+        "due_date": "2026-08-05",
+        "start_date": "2026-01-05",
+        "section_name": "Procurement",
+        "type_of_notice_description": "Solicitation"
+      },
+      {
+        "request_id": "plain1",
+        "short_title": "Painting of a footbridge",
+        "agency_name": "Example Bridges Agency",
+        "due_date": "2026-08-06",
+        "start_date": "2026-01-05",
+        "section_name": "Procurement",
+        "type_of_notice_description": "Solicitation"
+      }
+    ]
+  },
+  "release": {
+    "schema": "cityscroll.research_release.v1",
+    "schema_major": 1,
+    "release_id": "20260701T000000Z-5a1b2c3d4e5f",
+    "owner": "data",
+    "access": "public",
+    "history": {
+      "composed_graph_snapshots": false
+    },
+    "vintage": {
+      "produced_at": "2026-07-01T00:00:00Z",
+      "knowledge_from": "2026-01-05",
+      "knowledge_through": "2026-06-30"
+    },
+    "families": [
+      {
+        "id": "ri_clause",
+        "relation": "replaces",
+        "directions": [
+          "out",
+          "in"
+        ],
+        "coverage": {
+          "status": "partial",
+          "effective_from": "2026-01-05",
+          "effective_to": null
+        },
+        "row_count": 2
+      },
+      {
+        "id": "ri_purchase",
+        "relation": "follows",
+        "directions": [
+          "out",
+          "in"
+        ],
+        "coverage": {
+          "status": "partial",
+          "effective_from": "2026-01-05",
+          "effective_to": null
+        },
+        "row_count": 4
+      },
+      {
+        "id": "ri_response",
+        "relation": "answers",
+        "directions": [
+          "out",
+          "in"
+        ],
+        "coverage": {
+          "status": "partial",
+          "effective_from": "2026-05-12",
+          "effective_to": null
+        },
+        "row_count": 4
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "content_sha256": "783e619ae7f0a7c81b836574060ba38c1d15b3af22ba0ea1d3a1302c425948ee",
+      "row_count": 10
+    },
+    "rows": [
+      {
+        "row_id": "ev5.in",
+        "release_id": "20260701T000000Z-5a1b2c3d4e5f",
+        "family": "ri_clause",
+        "direction": "in",
+        "entity_id": "cls2",
+        "counterpart_id": "cls1",
+        "effective_from": "2026-02-02",
+        "effective_to": null,
+        "known_from": "2026-02-03",
+        "known_to": null,
+        "version": 1,
+        "source_id": "src-ev5",
+        "root_id": "root-ev5",
+        "value": "ev5"
+      },
+      {
+        "row_id": "ev5.out",
+        "release_id": "20260701T000000Z-5a1b2c3d4e5f",
+        "family": "ri_clause",
+        "direction": "out",
+        "entity_id": "cls1",
+        "counterpart_id": "cls2",
+        "effective_from": "2026-02-02",
+        "effective_to": null,
+        "known_from": "2026-02-03",
+        "known_to": null,
+        "version": 1,
+        "source_id": "src-ev5",
+        "root_id": "root-ev5",
+        "value": "ev5"
+      },
+      {
+        "row_id": "ev3.in",
+        "release_id": "20260701T000000Z-5a1b2c3d4e5f",
+        "family": "ri_purchase",
+        "direction": "in",
+        "entity_id": "awd1",
+        "counterpart_id": "sol1",
+        "effective_from": "2026-01-05",
+        "effective_to": null,
+        "known_from": "2026-04-20",
+        "known_to": null,
+        "version": 1,
+        "source_id": "src-ev3",
+        "root_id": "root-ev3",
+        "value": "ev3"
+      },
+      {
+        "row_id": "ev4.in",
+        "release_id": "20260701T000000Z-5a1b2c3d4e5f",
+        "family": "ri_purchase",
+        "direction": "in",
+        "entity_id": "awd1",
+        "counterpart_id": "sol2",
+        "effective_from": "2026-01-12",
+        "effective_to": null,
+        "known_from": "2026-04-20",
+        "known_to": null,
+        "version": 1,
+        "source_id": "src-ev4",
+        "root_id": "root-ev4",
+        "value": "ev4"
+      },
+      {
+        "row_id": "ev3.out",
+        "release_id": "20260701T000000Z-5a1b2c3d4e5f",
+        "family": "ri_purchase",
+        "direction": "out",
+        "entity_id": "sol1",
+        "counterpart_id": "awd1",
+        "effective_from": "2026-01-05",
+        "effective_to": null,
+        "known_from": "2026-04-20",
+        "known_to": null,
+        "version": 1,
+        "source_id": "src-ev3",
+        "root_id": "root-ev3",
+        "value": "ev3"
+      },
+      {
+        "row_id": "ev4.out",
+        "release_id": "20260701T000000Z-5a1b2c3d4e5f",
+        "family": "ri_purchase",
+        "direction": "out",
+        "entity_id": "sol2",
+        "counterpart_id": "awd1",
+        "effective_from": "2026-01-12",
+        "effective_to": null,
+        "known_from": "2026-04-20",
+        "known_to": null,
+        "version": 1,
+        "source_id": "src-ev4",
+        "root_id": "root-ev4",
+        "value": "ev4"
+      },
+      {
+        "row_id": "ev1.in",
+        "release_id": "20260701T000000Z-5a1b2c3d4e5f",
+        "family": "ri_response",
+        "direction": "in",
+        "entity_id": "ans1",
+        "counterpart_id": "req1",
+        "effective_from": "2026-05-12",
+        "effective_to": null,
+        "known_from": "2026-06-30",
+        "known_to": null,
+        "version": 1,
+        "source_id": "src-ev1",
+        "root_id": "root-ev1",
+        "value": "ev1"
+      },
+      {
+        "row_id": "ev2.in",
+        "release_id": "20260701T000000Z-5a1b2c3d4e5f",
+        "family": "ri_response",
+        "direction": "in",
+        "entity_id": "ans1",
+        "counterpart_id": "req1",
+        "effective_from": "2026-05-12",
+        "effective_to": null,
+        "known_from": "2026-06-30",
+        "known_to": null,
+        "version": 1,
+        "source_id": "src-ev2",
+        "root_id": "root-ev2",
+        "value": "ev2"
+      },
+      {
+        "row_id": "ev1.out",
+        "release_id": "20260701T000000Z-5a1b2c3d4e5f",
+        "family": "ri_response",
+        "direction": "out",
+        "entity_id": "req1",
+        "counterpart_id": "ans1",
+        "effective_from": "2026-05-12",
+        "effective_to": null,
+        "known_from": "2026-06-30",
+        "known_to": null,
+        "version": 1,
+        "source_id": "src-ev1",
+        "root_id": "root-ev1",
+        "value": "ev1"
+      },
+      {
+        "row_id": "ev2.out",
+        "release_id": "20260701T000000Z-5a1b2c3d4e5f",
+        "family": "ri_response",
+        "direction": "out",
+        "entity_id": "req1",
+        "counterpart_id": "ans1",
+        "effective_from": "2026-05-12",
+        "effective_to": null,
+        "known_from": "2026-06-30",
+        "known_to": null,
+        "version": 1,
+        "source_id": "src-ev2",
+        "root_id": "root-ev2",
+        "value": "ev2"
+      }
+    ]
+  },
+  "projection": {
+    "schema": "cityscroll.relation_evidence.v1",
+    "release_id": "20260701T000000Z-5a1b2c3d4e5f",
+    "release_content_sha256": "783e619ae7f0a7c81b836574060ba38c1d15b3af22ba0ea1d3a1302c425948ee",
+    "method_version": 1,
+    "verification": {
+      "status": "verified",
+      "content_sha256": "3c55c9ba66c24a9aec9fde8519ae62835cc129c3659411ccc8ff4c388ff3d332",
+      "evidence_count": 5
+    },
+    "evidence": [
+      {
+        "token": "ev1",
+        "kind": "answers_part",
+        "family": "ri_response",
+        "out_id": "req1",
+        "in_id": "ans1",
+        "row_ids": [
+          "ev1.out",
+          "ev1.in"
+        ],
+        "scope": "The answer addresses the resurfacing part of the request. The lighting part has no answer.",
+        "coverage": "partial",
+        "method_version": 1,
+        "citations": [
+          {
+            "endpoint": "out",
+            "source_url": "https://records.example.org/req1",
+            "page": 3,
+            "published_on": "2026-05-12",
+            "excerpt": "Resurface the avenue between the two squares and repair the street lighting.",
+            "content_sha256": "ef485944dcb844658b59b928c91963dd4686c1968ecba9e97c1dff331ebc9925"
+          },
+          {
+            "endpoint": "in",
+            "source_url": "https://records.example.org/ans1",
+            "row": 12,
+            "published_on": "2026-06-30",
+            "excerpt": "El organismo responde que la repavimentación de la avenida entre las dos plazas figura en el calendario impreso para el verano, y que el alumbrado, los bancos y los árboles no figuran en esta respuesta. Referencia ORG-2026-REPAVIMENTACION-AVENIDA-EJEMPLO-0000000000000123456789.",
+            "content_sha256": "cacd023e48d3ce464a620cd876cee8827630297ce04420bba3dd9c593c67b38d"
+          }
+        ]
+      },
+      {
+        "token": "ev2",
+        "kind": "answers_scope",
+        "family": "ri_response",
+        "out_id": "req1",
+        "in_id": "ans1",
+        "row_ids": [
+          "ev2.out",
+          "ev2.in"
+        ],
+        "scope": "The answer names every place the request names.",
+        "coverage": "complete",
+        "method_version": 1,
+        "citations": [
+          {
+            "endpoint": "out",
+            "source_url": "https://records.example.org/req1",
+            "page": 4,
+            "published_on": "2026-05-12",
+            "excerpt": "The avenue between the two squares.",
+            "content_sha256": "0d6ffe44c3d4b255c8eef564f5b64babdf9e7e1149b3b41937e4bcd91eee49d6"
+          },
+          {
+            "endpoint": "in",
+            "source_url": "https://records.example.org/ans1",
+            "row": 13,
+            "published_on": "2026-06-30",
+            "excerpt": "The avenue between the two squares is listed.",
+            "content_sha256": "7f26ca7a8676c0e72bb03e6933cecc7d5d62438e7dd9145797c162eec545d40c"
+          }
+        ]
+      },
+      {
+        "token": "ev3",
+        "kind": "documented_bundle",
+        "family": "ri_purchase",
+        "out_id": "sol1",
+        "in_id": "awd1",
+        "row_ids": [
+          "ev3.out",
+          "ev3.in"
+        ],
+        "scope": "The award prints the numbers of both solicitations.",
+        "coverage": "partial",
+        "method_version": 1,
+        "citations": [
+          {
+            "endpoint": "out",
+            "source_url": "https://records.example.org/sol1",
+            "page": 1,
+            "published_on": "2026-01-05",
+            "excerpt": "P-7 Repair of garden benches",
+            "content_sha256": "038858a5e226d36a5dc3e53db7a97a3988ae38681baa1120051729d28ce176a5"
+          },
+          {
+            "endpoint": "in",
+            "source_url": "https://records.example.org/awd1",
+            "page": 2,
+            "published_on": "2026-04-20",
+            "excerpt": "Award for P-7 and P-8, garden repairs",
+            "content_sha256": "27da4fd472342675561b05ff10a11f061a7733b5a56d0c092be9a0d787782d0e"
+          }
+        ]
+      },
+      {
+        "token": "ev4",
+        "kind": "documented_bundle",
+        "family": "ri_purchase",
+        "out_id": "sol2",
+        "in_id": "awd1",
+        "row_ids": [
+          "ev4.out",
+          "ev4.in"
+        ],
+        "scope": "The award prints the numbers of both solicitations.",
+        "coverage": "partial",
+        "method_version": 1,
+        "citations": [
+          {
+            "endpoint": "out",
+            "source_url": "https://records.example.org/sol2",
+            "page": 1,
+            "published_on": "2026-01-12",
+            "excerpt": "P-8 Repair of garden paths",
+            "content_sha256": "e9ce921e44477fff81c91535c65c0ecc87cbb2a5b39ab883ed537c47ee25e858"
+          },
+          {
+            "endpoint": "in",
+            "source_url": "https://records.example.org/awd1",
+            "page": 2,
+            "published_on": "2026-04-20",
+            "excerpt": "Award for P-7 and P-8, garden repairs",
+            "content_sha256": "27da4fd472342675561b05ff10a11f061a7733b5a56d0c092be9a0d787782d0e"
+          }
+        ]
+      },
+      {
+        "token": "ev5",
+        "kind": "supersedes_clause",
+        "family": "ri_clause",
+        "out_id": "cls1",
+        "in_id": "cls2",
+        "row_ids": [
+          "ev5.out",
+          "ev5.in"
+        ],
+        "scope": "The addendum names section 4 of the first notice.",
+        "coverage": "complete",
+        "method_version": 1,
+        "citations": [
+          {
+            "endpoint": "out",
+            "source_url": "https://records.example.org/cls1",
+            "page": 9,
+            "published_on": "2026-01-05",
+            "excerpt": "4. Bids are due in thirty days.",
+            "content_sha256": "305c29bc7b27d8608764dffb0be0cb7a60cc4bf9849e6c59f8aea78e29c3ba08"
+          },
+          {
+            "endpoint": "in",
+            "source_url": "https://records.example.org/cls2",
+            "page": 1,
+            "published_on": "2026-02-02",
+            "excerpt": "Section 4 is replaced: bids are due in sixty days.",
+            "content_sha256": "b5e5b60a4eaa2fb2532ecc15c1e9365116084552f21fec39ff76777481016dc2"
+          }
+        ]
+      }
+    ]
+  }
+}

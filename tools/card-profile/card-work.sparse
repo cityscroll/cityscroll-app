@@ -904,6 +904,7 @@
 /site/record_location_memberships.mjs
 /site/regulatory_agenda.mjs
 /site/regulatory_agenda_document.mjs
+/site/relations_inspection.mjs
 /site/relations_reads.mjs
 /site/relations_replay.mjs
 /site/rendered_copy_lint.mjs
