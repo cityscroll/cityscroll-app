@@ -100,10 +100,6 @@ function admitCompanion(release, projection) {
   const checked = validateRelationEvidence(projection, release, CONTRACT);
   if (!checked.ok) return checked;
   const rows = release.rows.filter((row) => isRelationFamily(row.family));
-  // Each record names its own two rows, so any further row borrows a citation.
-  if (rows.length !== projection.evidence.length * 2) {
-    return refuse("row_not_in_evidence", { required: projection.evidence.length * 2, rows: rows.length });
-  }
   const rowsById = new Map(rows.map((row) => [row.row_id, row]));
   const differences = projection.evidence.map((item) => pairDifference(item, rowsById));
   const unpaired = differences.findIndex((difference) => difference !== null);
