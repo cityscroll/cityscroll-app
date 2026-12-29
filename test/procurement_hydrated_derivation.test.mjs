@@ -354,6 +354,28 @@ test("pinned Browse inputs are derived from the hydrated group, and the populati
   }
 });
 
+test("the Browse query rows are written without indentation, at the size the query manifest records", () => {
+  // The query rows are one published file read whole by JSON.parse. Indented
+  // two spaces, the nightly refresh's 21,963 rows were 18.97 MiB, past the
+  // 18 MiB headroom under the 24 MiB Pages file guard; written compact they
+  // are 15.22 MiB. Nothing reads the indentation, so it must not be published.
+  const { root } = hydratedCohortTree();
+  try {
+    derivePinnedInputsFromHydratedGroup(root);
+    const rowsPath = path.join(root, "site/data/procurement_browse_query_rows.json");
+    const written = readFileSync(rowsPath, "utf8");
+    const artifact = JSON.parse(written);
+    assert.ok(artifact.query_rows.length > 0);
+    assert.equal(written, `${JSON.stringify(artifact)}\n`, "the query rows are written compact");
+    const manifest = JSON.parse(readFileSync(path.join(root, "site/data/procurement_browse_query.json"), "utf8"));
+    assert.equal(manifest.query_rows_bytes, Buffer.byteLength(written), "the manifest records the bytes it serves");
+    const check = runDerived(root, ["--check"]);
+    assert.equal(check.status, 0, check.stderr);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test("notice-subject pin digests require a hydrated procurement group", () => {
   const root = mkdtempSync(path.join(os.tmpdir(), "cityscroll-derived-unhydrated-"));
   try {
