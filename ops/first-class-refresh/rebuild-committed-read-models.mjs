@@ -187,6 +187,8 @@ export function retiredPathViolations(changedPaths, r2Registry) {
 // compares bytes only when the checkout holds the manifest the output names.
 // `served_reader_files` lists reviewed callers that read the published release
 // over HTTP without consuming the checkout copy or writing tracked outputs.
+// The local tool server (`tools/serve_local_mcp.mjs`) is listed with them: it
+// answers requests from whatever copy the checkout holds and writes no file.
 // `release_recording_reader_files` lists reviewed builders that do write a tracked
 // output from the dataset. Each reads one published release, never a checkout
 // copy, and writes that release's id and the SHA-256 of the bytes it read into
