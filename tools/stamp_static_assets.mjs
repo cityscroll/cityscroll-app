@@ -14,11 +14,23 @@ const archive = "static-code-history.bin";
 export const MAX_RETAINED_CODE_GENERATIONS = 8;
 export const DEFAULT_MAX_PAGES_FILES = PAGES_FILE_COUNT_HEADROOM;
 const digest = value => createHash("sha256").update(value).digest("hex");
+// JSON modules the application boots with that are written into the code
+// importing them. Any other JSON module resolves to the published data tree,
+// where a release-group head may answer it; a stalled read there would hold
+// every route of the application. Each entry is a registry that changes with
+// the code, so the deploy's copy is the one to serve. See
+// test/app_boot_data_plane.test.mjs.
+export const EMBEDDED_JSON_MODULES = Object.freeze(["data/land_procedure_profiles.json"]);
+const jsonModuleImport = new RegExp(
+  String.raw`\bimport\s+([A-Za-z_$][\w$]*)\s+from\s+(["'])(\.{1,2}\/[\w./-]+\.json)\2` +
+    String.raw`\s+with\s*\x7b\s*type\s*:\s*(["'])json\4\s*\x7d\s*;?`,
+  "g",
+);
 const codePath = /^(?!data\/|wincitywork\/|_worker\.js$|pages_edge\.mjs$)(?:[\w.-]+\/)*[\w.-]+\.(?:m?js|css)$/i;
 
 // Relative imports inherit the version directory. Resolve root imports and
 // imports that climb above the original root against the unprefixed layout.
-function template(path, source, paths, cartoKey) {
+function template(path, source, paths, cartoKey, embedJson = () => null) {
   if (cartoKey && /(^|\/)carto_basemap\.mjs$/.test(path)) {
     if (!hasConfiguredCartoBasemapKey(cartoKey)) throw new Error("Invalid public basemap key");
     const declaration = 'export const CARTO_BASEMAP_API_KEY = "";';
@@ -30,6 +42,10 @@ function template(path, source, paths, cartoKey) {
     return source.replace('const assetPath = "/" + path.replace', `const assetPath = "${marker}/" + path.replace`);
   }
   if (path.startsWith("i18n/")) return source;
+  source = source.replace(jsonModuleImport, (whole, name, _quote, url) => {
+    const value = embedJson(posix.resolve("/", dirname(path), url).slice(1));
+    return value === null ? whole : `const ${name} = ${value};`;
+  });
   // JSON module specifiers resolve against the importing script, unlike
   // document-relative fetch calls. Keep the original published data paths.
   source = source.replace(/(\b(?:from\s+|import\s*(?:\(\s*)?))(["'])(\.{1,2}\/[\w./-]+\.json)\2/g,
@@ -71,6 +87,7 @@ export function stampStaticAssets(
     previous,
     now = 0,
     cartoKey,
+    embeddedJson = EMBEDDED_JSON_MODULES,
     maxGenerations = MAX_RETAINED_CODE_GENERATIONS,
     maxFiles = DEFAULT_MAX_PAGES_FILES,
   } = {},
@@ -81,8 +98,14 @@ export function stampStaticAssets(
   const paths = new Set(files.filter(path => codePath.test(path) && !path.includes("..")));
   const blobs = new Map();
   const manifest = {};
+  const embedded = new Set(embeddedJson);
+  // A missing or malformed registry stops the build instead of shipping code
+  // that would fall back to a live read.
+  const embedJson = target => embedded.has(target)
+    ? JSON.stringify(JSON.parse(readFileSync(join(root, target), "utf8")))
+    : null;
   for (const path of paths) {
-    let body = template(path, readFileSync(join(root, path), "utf8"), paths, cartoKey);
+    let body = template(path, readFileSync(join(root, path), "utf8"), paths, cartoKey, embedJson);
     if (path.endsWith(".css") && !path.startsWith("vendor/")) {
       body = minifyCss(body);
     }

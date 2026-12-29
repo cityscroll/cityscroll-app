@@ -5,10 +5,11 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 
-from cityscroll_browser import sync_playwright
+from cityscroll_browser import TimeoutError as PlaywrightTimeout, sync_playwright
 
-from land_network import live_land_page
+from land_network import LoadRecorder, live_land_page
 
 
 BASE = os.environ.get("CROL_BASE", "https://cityscroll.org/").rstrip("/") + "/"
@@ -54,9 +55,15 @@ def main() -> None:
                 f"window.CROL_API_ORIGIN = {json.dumps(api_origin)}; "
                 f"window.CROL_API_FALLBACK_ORIGIN = {json.dumps(api_origin)};"
             )
+        load = LoadRecorder(page)
         # Root hash forwarding has its own coverage. Load the topic app once.
         page.goto(f"{BASE}app/#land/{PROJECT_ID}", wait_until="domcontentloaded", timeout=60_000)
-        page.wait_for_selector("#project-connections", state="attached", timeout=60_000)
+        try:
+            page.wait_for_selector("#project-connections", state="attached", timeout=60_000)
+        except PlaywrightTimeout:
+            # The section is written only after the application finishes booting.
+            print(f"#project-connections never attached; the load was waiting on:\n{load.report()}", file=sys.stderr)
+            raise
         page.wait_for_timeout(2_000)
         available = page.locator(f'.project-connections[data-project-ref="project:{PROJECT_ID}"]')
         host = page.locator("#project-connections")

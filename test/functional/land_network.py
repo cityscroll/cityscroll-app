@@ -1,5 +1,6 @@
 """Network policy for Land browser checks. Page-specific fixtures take precedence."""
 
+import time
 from urllib.parse import parse_qs, urlsplit
 
 
@@ -38,3 +39,55 @@ def live_land_page(browser, purpose, *, project_id=None, **options):
 
     page.context.route("**/zap-outcomes*", restrict_outcomes)
     return page
+
+
+class LoadRecorder:
+    """What one page load asked for, so a failed wait can say what it waited on.
+
+    The application boots through a chain of awaited imports. When a check times
+    out on an element that boot writes, the report names the requests still open
+    (oldest first), the requests that failed and the page's console errors.
+    """
+
+    def __init__(self, page, clock=time.monotonic):
+        self.clock = clock
+        self.issued = 0
+        self.finished = 0
+        self.pending = {}
+        self.failed = []
+        self.errors = []
+        page.on("request", self._request)
+        page.on("requestfinished", self._finished)
+        page.on("requestfailed", self._failed)
+        page.on("console", self._console)
+        page.on("pageerror", lambda error: self.errors.append(f"pageerror: {error}"))
+
+    def _request(self, request):
+        self.issued += 1
+        self.pending[request] = (request.url, self.clock())
+
+    def _finished(self, request):
+        if self.pending.pop(request, None):
+            self.finished += 1
+
+    def _failed(self, request):
+        if self.pending.pop(request, None):
+            self.failed.append((request.url, request.failure))
+
+    def _console(self, message):
+        if message.type in ("error", "warning"):
+            self.errors.append(f"console.{message.type}: {message.text}")
+
+    def report(self, limit=20):
+        now = self.clock()
+        oldest = sorted(self.pending.values(), key=lambda entry: entry[1])
+        lines = [
+            f"{self.issued} requests issued, {self.finished} finished, "
+            f"{len(self.failed)} failed, {len(self.pending)} pending"
+        ]
+        lines += [f"  pending {now - started:.1f}s {url}" for url, started in oldest[:limit]]
+        if len(oldest) > limit:
+            lines.append(f"  {len(oldest) - limit} more pending")
+        lines += [f"  failed {failure} {url}" for url, failure in self.failed[:limit]]
+        lines += [f"  {error}" for error in self.errors[:limit]]
+        return "\n".join(lines)
