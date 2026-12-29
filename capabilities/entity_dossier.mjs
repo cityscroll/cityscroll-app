@@ -3,7 +3,7 @@
 // delivery adapters own HTTP status, cache headers, and representation bytes.
 
 export const ENTITY_DOSSIER_CAPABILITY_ID = "entity.dossier.get";
-export const ENTITY_DOSSIER_CAPABILITY_VERSION = "1.0.0";
+export const ENTITY_DOSSIER_CAPABILITY_VERSION = "1.1.0";
 export const ENTITY_DOSSIER_CAPABILITY_REFERENCE = "entity.dossier.get@1";
 export const ENTITY_DOSSIER_PROVIDER_ID = "worker-d1.entity-dossier";
 export const ENTITY_DOSSIER_PUBLIC_SCHEMA_VERSION = "public_entity_dossier_v1";
@@ -85,6 +85,7 @@ export const ENTITY_DOSSIER_CAPABILITY = deepFreeze({
     sourceIdentity: "linked_records[].source + assertions[].provenance.source",
     observationClock: "scope.observed_from + scope.observed_through",
     disagreementsPreserved: true,
+    vendorPayments: "dossier.payments is money the City paid a vendor, from the published payment totals, never contract value; dossier.payments_status is available, none_held or unavailable",
   },
   freshness: {
     owner: "D1 entity-resolution read model",
@@ -105,7 +106,7 @@ export const ENTITY_DOSSIER_CAPABILITY = deepFreeze({
     module: "worker/src/entity_dossier.mjs",
     export: "workerD1EntityDossier",
     store: "Cloudflare D1",
-    readModel: "canonical entities plus accepted source-record links",
+    readModel: "canonical entities plus accepted source-record links, with published payment totals for a vendor",
   },
   adapters: [
     {

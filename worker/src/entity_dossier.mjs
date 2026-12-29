@@ -20,6 +20,9 @@ import {
   agencyPublicationCoverage,
   readPublishedAgency,
 } from "./lib/published_agency_entity.mjs";
+import { MONEY_PAID } from "../../capabilities/vendor_payments.mjs";
+import { isDataPlaneEnabled } from "./lib/data_plane_origin.mjs";
+import { vendorDossierPayments } from "./vendor_payments.mjs";
 
 const DOSSIER_CACHE = "public, max-age=300";
 export const DOSSIER_RECORD_LIMIT = 250;
@@ -203,6 +206,28 @@ function leadershipHtml(leadership) {
   </section>`;
 }
 
+const paidText = (amount) => `$${Number(amount).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+/** What the City paid this vendor, first in the document because it is the question most often asked of a company. */
+function paymentsHtml(payments) {
+  if (!payments) return "";
+  const row = (label, figures) => `<li><p class="value">${escapeHtml(label)} · ${escapeHtml(paidText(figures.amount_usd))}</p><p class="source">${escapeHtml(formattedValue(figures.payments))} payments</p></li>`;
+  const lead = payments.by_year.find((year) => year.fiscal_year === payments.lead_year.fiscal_year);
+  const others = lead.other_agencies ? row(`${lead.other_agencies.agency_count} other agencies`, lead.other_agencies) : "";
+  const related = payments.related_payees.length
+    ? `<h3>Related payees</h3><p class="source">${escapeHtml(payments.related_payees_note)}</p><ul>${payments.related_payees.map((payee) => row(`${payee.name}, fiscal ${payee.by_year[0].fiscal_year}`, payee.by_year[0])).join("")}</ul>`
+    : "";
+  return `<section class="leadership" data-vendor-payments="${escapeHtml(payments.slug)}">
+    <div class="fact-head"><h2>What the City paid</h2><span class="status">Money paid</span></div>
+    <p class="value">${escapeHtml(paidText(lead.amount_usd))} in fiscal ${escapeHtml(lead.fiscal_year)}${lead.complete ? "" : " so far"}, in ${escapeHtml(formattedValue(lead.payments))} payments</p>
+    <p>Paid to ${escapeHtml(payments.name)}. ${escapeHtml(MONEY_PAID.definition)}</p>
+    <h3>By fiscal year</h3><ul>${payments.by_year.map((year) => row(`Fiscal ${year.fiscal_year}${year.complete ? "" : " so far"}`, year)).join("")}</ul>
+    <h3>By agency, fiscal ${escapeHtml(lead.fiscal_year)}</h3><ul>${lead.by_agency.map((agency) => row(agency.agency, agency)).join("")}${others}</ul>
+    ${related}
+    <p class="source">${sourceLink({ system: payments.source.name, id: `read ${observedTime(lead.read_at)}`, url: payments.source.url })}</p>
+  </section>`;
+}
+
 export function renderEntityDossierPage(dossier) {
   const records = dossier.linked_records.map((record) => `<li>
       <div class="record-main">${sourceLink(record.source)}${linkConfidenceBadge(record.link_confidence)}</div>
@@ -230,6 +255,7 @@ export function renderEntityDossierPage(dossier) {
       <div><dt>Observation period</dt><dd>${escapeHtml(dossier.scope.observed_from ? observedTime(dossier.scope.observed_from) : "Not observed")} – ${escapeHtml(dossier.scope.observed_through ? observedTime(dossier.scope.observed_through) : "Not observed")}</dd></div>
       <div><dt>Link strength</dt><dd>${escapeHtml(`${Number(summary.strong) || 0} strong · ${Number(summary.tentative) || 0} tentative · ${Number(summary.not_scored) || 0} not scored`)}</dd></div>
       </dl></section><section class="records"><h2>Linked source records</h2>${linkConfidenceSummaryHtml(summary)}<ul>${records || "<li>No linked source records.</li>"}</ul></section></div>
+      ${paymentsHtml(dossier.payments)}
       ${leadershipHtml(dossier.leadership)}
       ${derived}<div class="facts">${facts}</div>
       <footer>Dossier contract ${escapeHtml(dossier.version)} · Missing fields mean only that they were not observed in these linked records. Link strength bands are CityScroll match assessments, not publisher scores.</footer>
@@ -294,60 +320,117 @@ export async function readEntityDossier(db, canonicalEntityId, publication = AGE
   });
 }
 
+/** A vendor with no linked notice still has a dossier when the City has paid it: the payments are the record. */
+function paymentsOnlyDossier(entityId, payments) {
+  // Years are newest first, and each is read again only while it is the newest.
+  return {
+    version: PUBLIC_DOSSIER_VERSION,
+    entity: { id: entityId, type: "vendor", name: payments.name },
+    scope: {
+      sources: ["checkbook_nyc"],
+      observed_from: payments.by_year.at(-1).read_at,
+      observed_through: payments.by_year[0].read_at,
+      completeness: "linked_records_only",
+      record_limit: DOSSIER_RECORD_LIMIT,
+      truncated: false,
+      note: "This dossier holds the City's payments to this vendor. No City Record notice is linked to it, which does not mean that none exists.",
+    },
+    linked_records: [],
+    link_confidence_summary: { strong: 0, tentative: 0, not_scored: 0, total: 0 },
+    assertions: [],
+    derived_assertions: [],
+  };
+}
+
+/** The payment reader a deployment with a data store gives the dossier. */
+export function vendorPaymentReader(env) {
+  return isDataPlaneEnabled(env) ? (entityId) => vendorDossierPayments(env, entityId) : null;
+}
+
+/**
+ * The dossier as linked records tell it, with what the City paid a vendor
+ * added. A failed payment read leaves the linked records standing and says so.
+ */
+async function withPayments(result, entityId, readPayments) {
+  if (!readPayments || !String(entityId).startsWith("vendor:stem:")) return result;
+  let payments = null;
+  let status = "unavailable";
+  try {
+    payments = await readPayments(entityId);
+    status = payments ? "available" : "none_held";
+  } catch (error) {
+    console.error("vendor payment totals unavailable for dossier:", String(error?.message || error));
+  }
+  const dossier = result.dossier
+    || (payments && result.availability === "not_yet_public" ? paymentsOnlyDossier(entityId, payments) : null);
+  if (!dossier) return result;
+  return {
+    capability_reference: ENTITY_DOSSIER_CAPABILITY_REFERENCE,
+    availability: "available",
+    dossier: { ...dossier, payments_status: status, payments },
+    error: null,
+  };
+}
+
 /** Explicit D1 provider for the transport-neutral entity.dossier.get@1 contract. */
-export function workerD1EntityDossier(db, { publication = AGENCY_ENTITY_PUBLICATION } = {}) {
+export function workerD1EntityDossier(db, { publication = AGENCY_ENTITY_PUBLICATION, readPayments = null } = {}) {
+  const linked = linkedRecordDossier(db, publication);
   return Object.freeze({
     capabilityReference: ENTITY_DOSSIER_CAPABILITY_REFERENCE,
     providerId: ENTITY_DOSSIER_PROVIDER_ID,
-    async execute({ entityId }) {
-      const published = publishedAgencyDossier(entityId, publication);
-      if (published?.status === "published") {
-        return {
-          capability_reference: ENTITY_DOSSIER_CAPABILITY_REFERENCE,
-          availability: "available",
-          dossier: published.dossier,
-          error: null,
-        };
-      }
-      if (published?.status === "unreadable") {
-        return {
-          capability_reference: ENTITY_DOSSIER_CAPABILITY_REFERENCE,
-          availability: "unavailable",
-          dossier: null,
-          error: "record-unreadable",
-        };
-      }
-      if (!db) {
-        return {
-          capability_reference: ENTITY_DOSSIER_CAPABILITY_REFERENCE,
-          availability: "unavailable",
-          dossier: null,
-          error: "no-store",
-        };
-      }
-      try {
-        const dossier = await readEntityDossier(db, entityId, publication);
-        return dossier ? {
-          capability_reference: ENTITY_DOSSIER_CAPABILITY_REFERENCE,
-          availability: "available",
-          dossier,
-          error: null,
-        } : {
-          capability_reference: ENTITY_DOSSIER_CAPABILITY_REFERENCE,
-          availability: "not_yet_public",
-          dossier: null,
-          error: "not-found",
-        };
-      } catch {
-        return {
-          capability_reference: ENTITY_DOSSIER_CAPABILITY_REFERENCE,
-          availability: "unavailable",
-          dossier: null,
-          error: "dossier-unavailable",
-        };
-      }
-    },
+    execute: async ({ entityId }) => withPayments(await linked({ entityId }), entityId, readPayments),
   });
+}
+
+function linkedRecordDossier(db, publication) {
+  return async ({ entityId }) => {
+    const published = publishedAgencyDossier(entityId, publication);
+    if (published?.status === "published") {
+      return {
+        capability_reference: ENTITY_DOSSIER_CAPABILITY_REFERENCE,
+        availability: "available",
+        dossier: published.dossier,
+        error: null,
+      };
+    }
+    if (published?.status === "unreadable") {
+      return {
+        capability_reference: ENTITY_DOSSIER_CAPABILITY_REFERENCE,
+        availability: "unavailable",
+        dossier: null,
+        error: "record-unreadable",
+      };
+    }
+    if (!db) {
+      return {
+        capability_reference: ENTITY_DOSSIER_CAPABILITY_REFERENCE,
+        availability: "unavailable",
+        dossier: null,
+        error: "no-store",
+      };
+    }
+    try {
+      const dossier = await readEntityDossier(db, entityId, publication);
+      return dossier ? {
+        capability_reference: ENTITY_DOSSIER_CAPABILITY_REFERENCE,
+        availability: "available",
+        dossier,
+        error: null,
+      } : {
+        capability_reference: ENTITY_DOSSIER_CAPABILITY_REFERENCE,
+        availability: "not_yet_public",
+        dossier: null,
+        error: "not-found",
+      };
+    } catch {
+      return {
+        capability_reference: ENTITY_DOSSIER_CAPABILITY_REFERENCE,
+        availability: "unavailable",
+        dossier: null,
+        error: "dossier-unavailable",
+      };
+    }
+  };
 }
 
 export async function handleEntityDossier(request, env) {
@@ -363,7 +446,7 @@ export async function handleEntityDossier(request, env) {
   let result;
   try {
     result = await executeEntityDossier(
-      workerD1EntityDossier(env?.DB),
+      workerD1EntityDossier(env?.DB, { readPayments: vendorPaymentReader(env) }),
       { entityId },
     );
   } catch {

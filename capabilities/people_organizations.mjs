@@ -9,7 +9,7 @@ export const PEOPLE_GET_PROVIDER_ID = "worker-static.people-organizations.get";
 export const PEOPLE_GET_LIMITS = Object.freeze({ entityIdMaximumLength: 320, maximum: 1 });
 
 export const ORGANIZATIONS_BROWSE_CAPABILITY_ID = "organizations.browse";
-export const ORGANIZATIONS_BROWSE_CAPABILITY_VERSION = "1.1.0";
+export const ORGANIZATIONS_BROWSE_CAPABILITY_VERSION = "1.2.0";
 export const ORGANIZATIONS_BROWSE_CAPABILITY_REFERENCE = "organizations.browse@1";
 export const ORGANIZATIONS_BROWSE_PROVIDER_ID = "worker-static.people-organizations.browse";
 export const ORGANIZATIONS_BROWSE_LIMITS = Object.freeze({
@@ -95,7 +95,7 @@ export const ORGANIZATIONS_BROWSE_CAPABILITY = deepFreeze({
   input: {
     schema: "cityscroll.capability.organizations_browse.input.v1",
     filters: { query: "case-insensitive token match over the existing read-model search_text projection", kind: "exact row kind from the closed vocabulary" },
-    ordering: "row kind order, then label, then exact row id (the existing read-model order)",
+    ordering: "row kind order, then label, then exact row id (the existing read-model order); companies known only from payments or contract records follow, by dollars paid in the newest year held and then by name",
     pagination: "opaque cursor after the last exact row id",
     limits: ORGANIZATIONS_BROWSE_LIMITS,
   },
@@ -104,7 +104,7 @@ export const ORGANIZATIONS_BROWSE_CAPABILITY = deepFreeze({
     { input: { kind: "agency", limit: 10 }, output: { availability: "complete", maximumResults: 10, oneRowPer: "exact read-model row id" } },
     { input: { query: "community board", limit: 25 }, output: { availability: "complete", pagination: "cursor when more rows remain" } },
   ],
-  provider: { id: ORGANIZATIONS_BROWSE_PROVIDER_ID, module: "worker/src/people_organizations.mjs", export: "workerPeopleOrganizations", store: "precomputed people and organizations read model", readModel: "typed People + organizations rows" },
+  provider: { id: ORGANIZATIONS_BROWSE_PROVIDER_ID, module: "worker/src/people_organizations.mjs", export: "workerPeopleOrganizations", store: "precomputed people and organizations read model, published payment totals and contract index", readModel: "typed People + organizations rows" },
   adapters: [
     { id: "worker-http.organizations-browse@1", module: "worker/src/people_organizations.mjs", kind: "http-route", route: "GET /people-organizations", surface: "People and organizations browse", representations: PEOPLE_REPRESENTATIONS },
     { id: "mcp.browse_organizations@1", module: "worker/src/mcp.mjs", kind: "mcp-tool", tool: "browse_organizations", route: "POST /mcp", surface: "MCP", representations: PEOPLE_REPRESENTATIONS },

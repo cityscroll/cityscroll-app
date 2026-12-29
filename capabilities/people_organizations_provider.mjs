@@ -70,15 +70,22 @@ function searchValue(row) {
 
 export { BROWSE_ABSENCE_NOTE };
 
+/** Whether searchable text holds every word of the query, as typed or without its punctuation ("Inc." also finds "Inc"). */
+export function matchesOrganizationQuery(searchText, query) {
+  return clean(query).toLocaleLowerCase().split(" ").every((term) => {
+    const bare = term.replace(/[^\p{L}\p{N}]+/gu, "");
+    return searchText.includes(term) || (bare !== "" && searchText.includes(bare));
+  });
+}
+
 /** Execute the organizations.browse@1 provider against an already loaded model. */
 export function organizationsBrowseFromModel(model, input) {
   const rows = modelRows(model);
   const cursorId = decodeCursor(input.cursor);
   if (input.cursor && !cursorId) throw new Error("invalid cursor");
-  const query = clean(input.query).toLocaleLowerCase();
   const matches = rows.filter((row) => (
     (!input.kind || row.kind === input.kind)
-    && (!query || query.split(/\s+/).every((term) => searchValue(row).includes(term)))
+    && matchesOrganizationQuery(searchValue(row), input.query)
   ));
   const start = cursorId ? matches.findIndex((row) => row.id === cursorId) + 1 : 0;
   if (cursorId && start === 0) throw new Error("invalid cursor");

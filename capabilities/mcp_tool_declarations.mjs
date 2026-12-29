@@ -69,6 +69,14 @@ import {
   PROCUREMENT_OVERSIGHT_REPRESENTATIONS,
 } from "./procurement_oversight.mjs";
 import {
+  VENDOR_PAYMENTS_AVAILABILITY,
+  VENDOR_PAYMENTS_CAPABILITY_REFERENCE,
+  VENDOR_PAYMENTS_LIMITS,
+  VENDOR_PAYMENTS_MATCHES,
+  VENDOR_PAYMENTS_PROVIDER_ID,
+  VENDOR_PAYMENTS_REPRESENTATIONS,
+} from "./vendor_payments.mjs";
+import {
   PEOPLE_GET_CAPABILITY_REFERENCE,
   PEOPLE_GET_LIMITS,
   PEOPLE_GET_PROVIDER_ID,
@@ -232,6 +240,7 @@ export const MCP_CONTRACTS_ANALYSIS_ADAPTER = Object.freeze({
   surface: "MCP",
 });
 
+export const MCP_VENDOR_PAYMENTS_ADAPTER = Object.freeze({ id: "mcp.get_vendor_payments@1", capabilityReference: VENDOR_PAYMENTS_CAPABILITY_REFERENCE, providerId: VENDOR_PAYMENTS_PROVIDER_ID, route: "POST /mcp", tool: "get_vendor_payments", surface: "MCP", representations: VENDOR_PAYMENTS_REPRESENTATIONS });
 export const MCP_PROCUREMENT_OVERSIGHT_ADAPTER = Object.freeze({ id: "mcp.get_procurement_oversight@1", capabilityReference: PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE, providerId: PROCUREMENT_OVERSIGHT_PROVIDER_ID, route: "POST /mcp", tool: "get_procurement_oversight", surface: "MCP", representations: PROCUREMENT_OVERSIGHT_REPRESENTATIONS });
 export const MCP_PEOPLE_GET_ADAPTER = Object.freeze({ id: "mcp.get_person_or_organization@1", capabilityReference: PEOPLE_GET_CAPABILITY_REFERENCE, providerId: PEOPLE_GET_PROVIDER_ID, route: "POST /mcp", tool: "get_person_or_organization", surface: "MCP" });
 export const MCP_ORGANIZATIONS_BROWSE_ADAPTER = Object.freeze({ id: "mcp.browse_organizations@1", capabilityReference: ORGANIZATIONS_BROWSE_CAPABILITY_REFERENCE, providerId: ORGANIZATIONS_BROWSE_PROVIDER_ID, route: "POST /mcp", tool: "browse_organizations", surface: "MCP" });
@@ -431,6 +440,50 @@ const EXAMS_BROWSE_OUTPUT_SCHEMA = Object.freeze({
     pagination: { type: ["object", "null"] },
     filters: { type: ["object", "null"] },
     source_check: { type: ["object", "null"] },
+    coverage: { type: ["object", "null"] },
+    freshness: { type: ["object", "null"] },
+    error: { type: ["string", "null"] },
+  },
+});
+const VENDOR_PAYMENT_YEARS_SCHEMA = Object.freeze({
+  type: "array",
+  items: {
+    type: "object", required: ["fiscal_year", "payments", "amount_usd"],
+    properties: {
+      fiscal_year: { type: "integer", description: "The year it ends: fiscal 2026 ran July 1, 2025 through June 30, 2026." },
+      complete: { type: "boolean", description: "False while the City is still paying in that year." },
+      payments: { type: "integer", description: "How many payments." },
+      amount_usd: { type: "string", description: "Dollars paid, exact, with two decimals." },
+    },
+  },
+});
+const VENDOR_PAYMENTS_OUTPUT_SCHEMA = Object.freeze({
+  type: "object", additionalProperties: false,
+  required: ["capability_reference", "availability", "company", "measure", "matched_by", "payments", "matches", "coverage", "freshness", "error"],
+  properties: {
+    capability_reference: { type: "string", const: VENDOR_PAYMENTS_CAPABILITY_REFERENCE },
+    availability: { type: "string", enum: [...VENDOR_PAYMENTS_AVAILABILITY] },
+    company: { type: "string" },
+    measure: {
+      type: "object", required: ["id", "label", "definition"],
+      properties: { id: { type: "string", const: "money_paid" }, label: { type: "string" }, definition: { type: "string" } },
+    },
+    matched_by: { type: ["string", "null"], enum: [...VENDOR_PAYMENTS_MATCHES, null] },
+    payments: {
+      type: ["object", "null"],
+      properties: {
+        name: { type: "string" }, slug: { type: "string" }, printed_names: { type: "array" },
+        lead_year: { type: "object" }, total: { type: "object" },
+        by_year: VENDOR_PAYMENT_YEARS_SCHEMA,
+        related_payees: { type: "array", maxItems: VENDOR_PAYMENTS_LIMITS.maximumRelatedPayees },
+        related_payees_note: { type: ["string", "null"] },
+        record: { type: "object" },
+      },
+    },
+    matches: {
+      type: ["array", "null"], maxItems: VENDOR_PAYMENTS_LIMITS.maximumMatches,
+      items: { type: "object", required: ["name", "slug", "by_year"], properties: { name: { type: "string" }, slug: { type: "string" }, by_year: VENDOR_PAYMENT_YEARS_SCHEMA } },
+    },
     coverage: { type: ["object", "null"] },
     freshness: { type: ["object", "null"] },
     error: { type: ["string", "null"] },
@@ -641,7 +694,7 @@ const MCP_REGISTERED_AND_PILOT_TOOLS = [
   },
   {
     name: "get_entity_dossier",
-    description: "Get the bounded public dossier for one exact canonical CityScroll entity. Preserves attributed disagreements, availability, provenance, and public redaction.",
+    description: "Get the bounded public dossier for one exact canonical CityScroll entity. Preserves attributed disagreements, availability, provenance, and public redaction. A vendor dossier also carries payments: the money the City paid it by fiscal year and agency, which is not contract value, with related payees listed separately. To start from a company name, use get_vendor_payments.",
     inputSchema: {
       type: "object", additionalProperties: false,
       properties: {
@@ -764,7 +817,7 @@ const MCP_REGISTERED_AND_PILOT_TOOLS = [
   },
   {
     name: "analyze_contracts",
-    description: "Rank groups by agency, vendor, fiscal year, or amount band. Uses the registered-contract population. Reports registered value or contract count, a scope denominator, and coverage. Each group gives contract_count, contract_sample (default 10, maximum 50; id, procurement_id, canonical href), and an exact browse_contracts continuation. Null procurement_id/href means no individual detail record is published. Groups are paginated in filters.pagination to keep research responses below 64 KiB; repeat the same filters with next_cursor. Does not report payments or spending. Omit agency to discover filters.discovery.agency.accepted_labels; retry an unrecognized label using a suggested exact label. fiscal_year is derived from registration date, July 1 through June 30.",
+    description: "Rank groups by agency, vendor, fiscal year, or amount band. Uses the registered-contract population. Reports registered value or contract count, a scope denominator, and coverage. Each group gives contract_count, contract_sample (default 10, maximum 50; id, procurement_id, canonical href), and an exact browse_contracts continuation. Null procurement_id/href means no individual detail record is published. Groups are paginated in filters.pagination to keep research responses below 64 KiB; repeat the same filters with next_cursor. Does not report payments or spending: get_vendor_payments does, for one company. Omit agency to discover filters.discovery.agency.accepted_labels; retry an unrecognized label using a suggested exact label. fiscal_year is derived from registration date, July 1 through June 30.",
     inputSchema: {
       type: "object", additionalProperties: false,
       properties: {
@@ -784,6 +837,22 @@ const MCP_REGISTERED_AND_PILOT_TOOLS = [
       },
     },
     outputSchema: CONTRACTS_ANALYSIS_OUTPUT_SCHEMA,
+    annotations: MCP_PUBLIC_READ_ANNOTATIONS,
+  },
+  {
+    name: "get_vendor_payments",
+    description: "How much did the City pay this company? Give a company name in any spelling and get the money New York City paid it: the total for the latest finished fiscal year, each fiscal year held, the split by agency, the number of payments, the date read, and related payees such as joint ventures listed separately with their own totals. Figures are money paid, added up from every Checkbook NYC payment to the company as main contractor. They are not contract value: for that use browse_contracts or analyze_contracts. If several payees match the name, it lists them with their totals and adds nothing up.",
+    inputSchema: {
+      type: "object", additionalProperties: false,
+      properties: {
+        company: {
+          type: "string", minLength: 1, maxLength: VENDOR_PAYMENTS_LIMITS.companyMaximumLength,
+          description: "Company name, for example AECOM USA Inc. Capitals, spacing and punctuation do not matter. A vendor id from browse_organizations also works.",
+        },
+      },
+      required: ["company"],
+    },
+    outputSchema: VENDOR_PAYMENTS_OUTPUT_SCHEMA,
     annotations: MCP_PUBLIC_READ_ANNOTATIONS,
   },
   {
@@ -807,7 +876,7 @@ const MCP_REGISTERED_AND_PILOT_TOOLS = [
   },
   {
     name: "browse_organizations",
-    description: "Browse the bounded typed People and organizations snapshot with exact row-kind and token filters. Results retain published, empty, or unknown relation states and read-model freshness.",
+    description: "Browse the bounded typed People and organizations snapshot with exact row-kind and token filters. Results retain published, empty, or unknown relation states and read-model freshness. Vendor rows cover every company the City has paid in the fiscal years held or that is named on a contract record. payments on a row is money the City paid, not contract value, and contract_record_count counts records, not dollars.",
     inputSchema: { type: "object", additionalProperties: false, properties: { query: { type: "string", maxLength: ORGANIZATIONS_BROWSE_LIMITS.queryMaximumLength }, kind: { type: "string", enum: [...PEOPLE_ORGANIZATION_ROW_KINDS] }, limit: { type: "integer", minimum: 1, maximum: ORGANIZATIONS_BROWSE_LIMITS.maximum, default: ORGANIZATIONS_BROWSE_LIMITS.default }, cursor: { type: "string", maxLength: ORGANIZATIONS_BROWSE_LIMITS.cursorMaximumLength } } },
     outputSchema: ORGANIZATIONS_BROWSE_OUTPUT_SCHEMA,
     annotations: MCP_PUBLIC_READ_ANNOTATIONS,
@@ -1085,6 +1154,7 @@ const MCP_REGISTERED_AND_PILOT_TOOL_BINDINGS = Object.freeze([
     bounds: CONTRACTS_ANALYSIS_LIMITS,
     annotations: MCP_PUBLIC_READ_ANNOTATIONS,
   }),
+  Object.freeze({ name: "get_vendor_payments", operationClass: "read", schemaReference: VENDOR_PAYMENTS_CAPABILITY_REFERENCE, capabilityReference: VENDOR_PAYMENTS_CAPABILITY_REFERENCE, adapterId: MCP_VENDOR_PAYMENTS_ADAPTER.id, authorityClass: "public_read", storeAccess: "provider-only", bounds: VENDOR_PAYMENTS_LIMITS, annotations: MCP_PUBLIC_READ_ANNOTATIONS }),
   Object.freeze({ name: "get_procurement_oversight", operationClass: "read", schemaReference: PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE, capabilityReference: PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE, adapterId: MCP_PROCUREMENT_OVERSIGHT_ADAPTER.id, authorityClass: "public_read", storeAccess: "provider-only", bounds: PROCUREMENT_OVERSIGHT_LIMITS, annotations: MCP_PUBLIC_READ_ANNOTATIONS }),
   Object.freeze({ name: "get_person_or_organization", operationClass: "read", schemaReference: PEOPLE_GET_CAPABILITY_REFERENCE, capabilityReference: PEOPLE_GET_CAPABILITY_REFERENCE, adapterId: MCP_PEOPLE_GET_ADAPTER.id, authorityClass: "public_read", storeAccess: "provider-only", bounds: PEOPLE_GET_LIMITS, annotations: MCP_PUBLIC_READ_ANNOTATIONS }),
   Object.freeze({ name: "browse_organizations", operationClass: "read", schemaReference: ORGANIZATIONS_BROWSE_CAPABILITY_REFERENCE, capabilityReference: ORGANIZATIONS_BROWSE_CAPABILITY_REFERENCE, adapterId: MCP_ORGANIZATIONS_BROWSE_ADAPTER.id, authorityClass: "public_read", storeAccess: "provider-only", bounds: ORGANIZATIONS_BROWSE_LIMITS, annotations: MCP_PUBLIC_READ_ANNOTATIONS }),

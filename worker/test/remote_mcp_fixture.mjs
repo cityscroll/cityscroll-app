@@ -18,12 +18,15 @@ import { executeExamsBrowse } from "../../capabilities/exams.mjs";
 import { executeLandDecisionPathGet } from "../../capabilities/land_decision_path.mjs";
 import { buildSharedProcurementReadModel } from "../../site/shared_procurement_read_model.mjs";
 import { workerCitedPassages } from "../src/cited_retrieval.mjs";
-import { workerD1EntityDossier } from "../src/entity_dossier.mjs";
+import { vendorPaymentReader, workerD1EntityDossier } from "../src/entity_dossier.mjs";
 import { workerD1NoticeSearch } from "../src/lib/notices.mjs";
 import { mcpCitedPassagesInput, mcpExamsBrowseInput, mcpFederatedSearchInput, mcpMeetingsBrowseInput, mcpNoticeGetInput, mcpNoticeSearchInput, mcpRulesBrowseInput, workerExamsBrowse, workerRulesBrowse } from "../src/mcp.mjs";
 import { mcpContractsAnalysisInput } from "../src/contracts.mjs";
 import { executeProcurementOversight } from "../../capabilities/procurement_oversight.mjs";
 import { mcpProcurementOversightInput, workerProcurementOversight } from "../src/procurement_oversight.mjs";
+import { executeVendorPayments } from "../../capabilities/vendor_payments.mjs";
+import { mcpVendorPaymentsInput, workerVendorPayments } from "../src/vendor_payments.mjs";
+import { vendorPaymentsDataPlane } from "./vendor_payments_fixture.mjs";
 import { workerNoticeGet } from "../src/notice.mjs";
 import { workerD1EntityRelationships } from "../src/public_relationship_graph.mjs";
 import { executeFederatedSearchPage, workerFederatedSearch } from "../src/search.mjs";
@@ -90,6 +93,12 @@ export const CAPABILITY_TOOL_CASES = Object.freeze([
     capabilityReference: "contracts.analysis@1",
     name: "analyze_contracts",
     arguments: Object.freeze({ group_by: "agency", measure: "count", limit: 10 }),
+  }),
+  // Answered from a published slice of the payment totals.
+  Object.freeze({
+    capabilityReference: "vendor.payments.get@1",
+    name: "get_vendor_payments",
+    arguments: Object.freeze({ company: "AECOM USA Inc" }),
   }),
   // Answered from the committed oversight read model the Worker bundles, so the
   // receipt's hash is the hash of the published answer.
@@ -358,6 +367,7 @@ export function createRemoteMcpFixtureEnv() {
 
   return {
     env: {
+      ...vendorPaymentsDataPlane(),
       DB,
       SUBS: new MockKV(),
       NL_METER: new MockKV(),
@@ -404,7 +414,7 @@ export async function directCapabilityResults(env) {
   ));
   const dossierArgs = argsFor("get_entity_dossier");
   results.set("get_entity_dossier", await executeEntityDossier(
-    workerD1EntityDossier(env.DB),
+    workerD1EntityDossier(env.DB, { readPayments: vendorPaymentReader(env) }),
     { entityId: dossierArgs.entity_id },
   ));
   const relationshipsArgs = argsFor("get_entity_relationships");
@@ -435,6 +445,10 @@ export async function directCapabilityResults(env) {
   results.set("analyze_contracts", await executeContractsAnalysis(
     workerContractsAnalysis(env),
     mcpContractsAnalysisInput(analysisArgs),
+  ));
+  results.set("get_vendor_payments", await executeVendorPayments(
+    workerVendorPayments(env),
+    mcpVendorPaymentsInput(argsFor("get_vendor_payments")),
   ));
   results.set("get_procurement_oversight", await executeProcurementOversight(
     workerProcurementOversight(env),
