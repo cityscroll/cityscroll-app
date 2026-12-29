@@ -10,9 +10,161 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { oversightOutputs } from "../site/oversight_pages.mjs";
+import { OVERSIGHT_PAGE_PATH, oversightOutputs as oversightPageOutputs } from "../site/oversight_pages.mjs";
 
-export { LLMS_TEXT_PATH, OVERSIGHT_FINDING_PAGES_PATH, OVERSIGHT_PAGE_PATH, oversightOutputs } from "../site/oversight_pages.mjs";
+export { LLMS_TEXT_PATH, OVERSIGHT_FINDING_PAGES_PATH, OVERSIGHT_PAGE_PATH } from "../site/oversight_pages.mjs";
+
+const RETROACTIVE_LINK = `<p><a href="/browse/contracts/?retroactive=true">See the contracts registered after the start date</a></p></li>`;
+const PROPOSED_RETROACTIVE_ENDPOINT = "https://api.cityscroll.org/procurement/oversight/proposed-retroactive";
+
+export const PROPOSED_RETROACTIVE_CLIENT = `
+(function () {
+  var root = document.getElementById("proposed-contracts-already-started");
+  if (!root) return;
+  var endpoint = root.getAttribute("data-endpoint");
+  var filter = "all";
+
+  function money(value) {
+    if (value == null || value !== value) return "—";
+    var rounded = Math.round(value);
+    var sign = rounded < 0 ? "-" : "";
+    var digits = String(Math.abs(rounded));
+    var grouped = "";
+    while (digits.length > 3) {
+      grouped = "," + digits.slice(-3) + grouped;
+      digits = digits.slice(0, -3);
+    }
+    return sign + "$" + digits + grouped;
+  }
+
+  function text(value) {
+    return String(value == null ? "" : value).replace(/[&<>"]/g, function (ch) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch];
+    });
+  }
+
+  function dayLabel(iso) {
+    var parts = String(iso || "").split("-");
+    if (parts.length !== 3) return "—";
+    var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    var month = months[Number(parts[1]) - 1];
+    if (!month) return "—";
+    return month + " " + Number(parts[2]) + ", " + parts[0];
+  }
+
+  function openRows(payload) {
+    var today = payload && payload.asOf;
+    var rows = (payload && payload.contracts) || [];
+    return rows.filter(function (row) {
+      if (!row || !row.proposedStart || !row.commentCloses || !row.requestId) return false;
+      if (row.commentCloses < today) return false;
+      if (!(row.proposedStart < today)) return false;
+      return true;
+    });
+  }
+
+  function counts(rows) {
+    var standard = 0;
+    var discretionary = 0;
+    var agencies = {};
+    rows.forEach(function (row) {
+      var discretionaryRow = row.procurementClass === "council_discretionary";
+      if (discretionaryRow) discretionary += 1;
+      else standard += 1;
+      var name = row.agency || "Agency not named";
+      var bucket = agencies[name] || { agency: name, standard: 0, councilDiscretionary: 0 };
+      if (discretionaryRow) bucket.councilDiscretionary += 1;
+      else bucket.standard += 1;
+      agencies[name] = bucket;
+    });
+    var agencyRows = Object.keys(agencies).map(function (name) { return agencies[name]; });
+    agencyRows.sort(function (a, b) {
+      return (b.standard + b.councilDiscretionary) - (a.standard + a.councilDiscretionary) || a.agency.localeCompare(b.agency);
+    });
+    return { open: rows.length, standard: standard, councilDiscretionary: discretionary, agencies: agencyRows };
+  }
+
+  function shown(rows) {
+    if (filter === "standard") return rows.filter(function (row) { return row.procurementClass !== "council_discretionary"; });
+    if (filter === "council_discretionary") return rows.filter(function (row) { return row.procurementClass === "council_discretionary"; });
+    return rows;
+  }
+
+  function button(id, label, pressed) {
+    return '<button type="button" data-filter="' + id + '" aria-pressed="' + (pressed ? "true" : "false") + '">' + label + "</button>";
+  }
+
+  function paint(payload) {
+    var live = root.querySelector("[data-proposed-retroactive-live]");
+    var note = root.querySelector("[data-proposed-retroactive-status]");
+    if (!live || !note) return;
+    if (!payload || payload.ok === false) {
+      note.hidden = false;
+      note.textContent = "The current list is not available right now.";
+      live.hidden = true;
+      live.innerHTML = "";
+      return;
+    }
+    var rows = openRows(payload);
+    var summary = counts(rows);
+    var visible = shown(rows);
+    note.hidden = true;
+    live.hidden = false;
+    var agencyBody = summary.agencies.map(function (row) {
+      return "<tr><th scope=\\"row\\">" + text(row.agency) + "</th><td class=\\"num\\">" + row.standard + "</td><td class=\\"num\\">" + row.councilDiscretionary + "</td><td class=\\"num\\">" + (row.standard + row.councilDiscretionary) + "</td></tr>";
+    }).reduce(function (html, row) { return html + row; }, "");
+    if (!agencyBody) agencyBody = '<tr><td colspan="4">No agency has an open comment window on a contract whose start date has passed.</td></tr>';
+    var body = visible.map(function (row) {
+      var kind = row.procurementClass === "council_discretionary" ? "Council discretionary" : "Standard procurement";
+      var purpose = text(row.purpose || "Purpose not stated");
+      if (row.epin) purpose += "<br><span>E-PIN " + text(row.epin) + "</span>";
+      return "<tr data-procurement-class=\\"" + text(row.procurementClass || "standard") + "\\"><td>" + text(row.agency) + "<br><span>" + kind + "</span></td><td>" + text(row.contractor) + "</td><td>" + purpose + "</td><td class=\\"num\\">" + money(row.maxValue) + "</td><td>" + dayLabel(row.proposedStart) + "</td><td>" + dayLabel(row.commentCloses) + "</td><td class=\\"num\\">" + row.daysRetroactive + "</td><td><a href=\\"" + text(row.noticePath || ("/notices/" + encodeURIComponent(row.requestId) + "/")) + "\\">Notice</a></td></tr>";
+    }).reduce(function (html, row) { return html + row; }, "");
+    if (!body) body = '<tr><td colspan="8">No proposed contract with a start date already past is still open for comment.</td></tr>';
+    live.innerHTML = ''
+      + '<div class="oversight-figures" aria-label="Citywide counts"><div><dt>Open for comment</dt><dd>' + summary.open + '</dd></div><div><dt>Standard procurements</dt><dd>' + summary.standard + '</dd></div><div><dt>Council discretionary</dt><dd>' + summary.councilDiscretionary + '</dd></div></div>'
+      + '<div class="oversight-scroll"><table class="oversight-table"><caption>Open comment windows by agency. Standard procurements are counted apart from Council and borough discretionary line-item appropriations.</caption><thead><tr><th scope="col">Agency</th><th scope="col">Standard procurements</th><th scope="col">Council discretionary</th><th scope="col">Open</th></tr></thead><tbody>' + agencyBody + '</tbody></table></div>'
+      + '<div class="proposed-retro-filters" role="group" aria-label="Which contracts to list">' + button("all", "All", filter === "all") + button("standard", "Standard procurements only", filter === "standard") + button("council_discretionary", "Council discretionary", filter === "council_discretionary") + "</div>"
+      + '<div class="oversight-scroll"><table class="oversight-table"><caption>Proposed contracts whose start date has passed and whose comment period is still open.</caption><thead><tr><th scope="col">Agency</th><th scope="col">Contractor</th><th scope="col">Purpose and E-PIN</th><th scope="col">Max value</th><th scope="col">Proposed start</th><th scope="col">Comment closes</th><th scope="col">Days retroactive</th><th scope="col">Notice</th></tr></thead><tbody>' + body + '</tbody></table></div>';
+    live.querySelectorAll("button[data-filter]").forEach(function (control) {
+      control.addEventListener("click", function () {
+        filter = control.getAttribute("data-filter") || "all";
+        paint(payload);
+      });
+    });
+  }
+
+  root.paintProposedRetroactive = paint;
+  fetch(endpoint, { headers: { Accept: "application/json" } }).then(function (response) {
+    if (!response.ok) throw new Error("unavailable");
+    return response.json();
+  }).then(paint).catch(function () { paint({ ok: false }); });
+})();
+`;
+
+export function injectProposedRetroactive(html) {
+  if (!html.includes(RETROACTIVE_LINK) || html.includes('id="proposed-contracts-already-started"')) return html;
+  const linked = html.replace(
+    RETROACTIVE_LINK,
+    `<p><a href="/browse/contracts/?retroactive=true">See the contracts registered after the start date</a></p><p><a href="#proposed-contracts-already-started">Proposed contracts already started</a></p></li>`,
+  );
+  const section = `
+<section class="oversight-measure" id="proposed-contracts-already-started" data-endpoint="${PROPOSED_RETROACTIVE_ENDPOINT}" aria-labelledby="proposed-contracts-already-started-title">
+<h2 id="proposed-contracts-already-started-title">Proposed contracts already started</h2>
+<p>Contracts proposed in the City Record whose start date has already passed, while written comments are still open. Standard procurements are listed apart from Council and borough discretionary line-item appropriations.</p>
+<p data-proposed-retroactive-status="1">The current list is not available right now.</p>
+<div data-proposed-retroactive-live="1" hidden></div>
+</section>
+<script>${PROPOSED_RETROACTIVE_CLIENT}</script>`;
+  return linked.replace("</ol>", `</ol>${section}`);
+}
+
+export function oversightOutputs(document, options) {
+  const outputs = oversightPageOutputs(document, options);
+  const page = outputs.get(OVERSIGHT_PAGE_PATH);
+  if (typeof page === "string") outputs.set(OVERSIGHT_PAGE_PATH, injectProposedRetroactive(page));
+  return outputs;
+}
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const OVERSIGHT_PAGE_SOURCE = "site/data/procurement_oversight_indicators.json";
