@@ -7,6 +7,7 @@ import committedReadModel from "../../site/data/procurement_oversight_indicators
 import {
   PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE,
   PROCUREMENT_OVERSIGHT_INDICATORS,
+  PROCUREMENT_OVERSIGHT_LIMITS,
   PROCUREMENT_OVERSIGHT_PROVIDER_ID,
   PROCUREMENT_OVERSIGHT_REPRESENTATIONS,
   executeProcurementOversight,
@@ -258,7 +259,7 @@ export const PROCUREMENT_OVERSIGHT_HTTP_ADAPTER = Object.freeze({
 
 // The bid figures change twice a day.
 const CACHE_CONTROL = "public, max-age=300, stale-while-revalidate=600";
-const MCP_INPUT_FIELDS = new Set(["indicator", "identifier_path", "identifier_offset", "identifier_limit"]);
+const MCP_INPUT_FIELDS = new Set(["indicator", "offset", "identifier_path", "identifier_offset", "identifier_limit"]);
 
 /**
  * Explicit provider for the oversight indicators over the committed read model
@@ -283,7 +284,10 @@ export function mcpProcurementOversightInput(args = {}) {
   for (const field of Object.keys(args || {})) {
     if (!MCP_INPUT_FIELDS.has(field)) throw new TypeError(`get_procurement_oversight does not accept field: ${field}`);
   }
-  return args?.indicator == null ? {} : { indicator: String(args.indicator).trim() };
+  return {
+    ...(args?.indicator == null ? {} : { indicator: String(args.indicator).trim() }),
+    ...(args?.offset == null ? {} : { offset: args.offset }),
+  };
 }
 
 function corsHeaders() {
@@ -315,8 +319,13 @@ export async function handleProcurementOversight(request, env) {
   if (indicator && !PROCUREMENT_OVERSIGHT_INDICATORS.includes(indicator)) {
     return json({ ok: false, reason: "invalid-request", field: "indicator", accepted: PROCUREMENT_OVERSIGHT_INDICATORS }, 400);
   }
+  const offset = (url.searchParams.get("offset") || "").trim();
+  const { maximumOffset } = PROCUREMENT_OVERSIGHT_LIMITS;
+  if (offset && (indicator || !/^\d+$/.test(offset) || Number(offset) > maximumOffset)) {
+    return json({ ok: false, reason: "invalid-request", field: "offset", accepted: { minimum: 0, maximum: maximumOffset, with_indicator: false } }, 400);
+  }
   try {
-    const result = await executeProcurementOversight(workerProcurementOversight(env), indicator ? { indicator } : {});
+    const result = await executeProcurementOversight(workerProcurementOversight(env), indicator ? { indicator } : offset ? { offset: Number(offset) } : {});
     if (result.availability === "unavailable") return json(result, 503);
     if (!wantsText) return json(result, 200, CACHE_CONTROL);
     return new Response(formatProcurementOversightText(result), {

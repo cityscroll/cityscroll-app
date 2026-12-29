@@ -108,7 +108,7 @@ test("a figure whose candidate status has been stripped stops the build", () => 
       Object.values(value).forEach(strip);
     }
   };
-  for (const id of ["vendor_exclusion_overlaps", "parcel_ownership_and_city_leases", "vendor_registry_connections"]) {
+  for (const id of ["vendor_exclusion_overlaps", "parcel_ownership_and_city_leases", "vendor_registry_connections", "lobbying_and_awards"]) {
     // The indicator keeps its own label; only the counts inside lose theirs.
     const project = (document, wanted) => {
       const indicator = structuredClone(projectProcurementOversightIndicator(document, wanted));
@@ -129,9 +129,38 @@ test("a figure whose candidate status has been stripped stops the build", () => 
   assert.throws(() => oversightOutputs(indicators, { project: relabelled }), /must stay labelled candidate/);
 });
 
+test("the lobbying page keeps every match under its label and names nobody", () => {
+  const html = pages.get("lobbying_and_awards");
+  const { figures, evidence } = projectProcurementOversightIndicator(indicators, "lobbying_and_awards");
+  assert.match(html, /<p class="oversight-kind">Possible matches\. /);
+  assert.match(html, /<table class="oversight-table"><caption>[^<]+ <span class="oversight-status oversight-status-candidate">/);
+  const pairs = figures.client_and_agency_pairs.with_an_award_by_that_agency;
+  assert.equal(pairs.by_status.reduce((sum, row) => sum + row.pairs, 0), pairs.total);
+  assert.equal([...html.matchAll(/<dd>[^<]+ <span class="oversight-status /g)].length, 8);
+  assert.match(html, /does not show that lobbying led to the award/);
+  // The page states the reporting years in its own words.
+  assert.match(evidence.scope_note, /lobbying reports from 2021 to 2026/);
+  assert.match(visibleText(html), /in reports from 2021 to 2026/);
+});
+
+test("the newest measures explain their terms and accuse nobody", () => {
+  const added = ["award_method_drift", "market_concentration", "lobbying_and_awards", "nonprofit_funding_dependence"];
+  for (const id of added) {
+    assert.doesNotMatch(visibleText(pages.get(id)), /suspicious|collusion|favou?ritism|violat|steer|rigg/i, id);
+  }
+  const markets = visibleText(pages.get("market_concentration"));
+  assert.match(markets, /Economists call it the Herfindahl-Hirschman Index, or HHI\./);
+  assert.equal(markets.indexOf("HHI"), markets.indexOf("HHI."), "the initials first appear where they are explained");
+  const vendors = projectProcurementOversightIndicator(indicators, "market_concentration").detail.vendors_with_the_most_value_among_those_at_many_agencies.listed;
+  for (const { vendor } of vendors) {
+    assert.ok(markets.includes(vendor), vendor);
+    for (const id of added.filter((other) => other !== "market_concentration")) assert.ok(!visibleText(pages.get(id)).includes(vendor), `${id} names ${vendor}`);
+  }
+});
+
 test("a control that opens a table is a short label with no status in it", () => {
   const summaries = [...[...pages.values()].join("").matchAll(/<summary>([\s\S]*?)<\/summary>/g)].map((match) => match[1]);
-  assert.equal(summaries.length, 6);
+  assert.equal(summaries.length, 10);
   for (const summary of summaries) {
     assert.doesNotMatch(summary, /</);
     assert.ok(summary.trim().split(/\s+/).length <= 4, summary);
@@ -152,7 +181,7 @@ test("names are printed as the public source prints them, and no tax number is p
 test("the page is a CityScroll document with one canonical address and a way onward", () => {
   assert.match(committed, /<link rel="canonical" href="https:\/\/cityscroll\.org\/oversight\/">/);
   assert.match(committed, /<link rel="stylesheet" href="\/brand\.css">/);
-  assert.match(committed, /<main id="main" tabindex="-1" data-oversight-measures="12">/);
+  assert.match(committed, /<main id="main" tabindex="-1" data-oversight-measures="16">/);
   assert.match(committed, /id="retroactive-registration"/);
   assert.match(committed, /Contracts registered after work began/);
   assert.match(committed, /href="\/browse\/contracts\/\?retroactive=true">See the contracts registered after the start date/);

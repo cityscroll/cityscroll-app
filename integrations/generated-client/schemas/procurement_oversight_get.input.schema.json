@@ -16,9 +16,20 @@
         "bid_competition",
         "parcel_ownership_and_city_leases",
         "vendor_registry_connections",
-        "registration_retroactivity"
+        "registration_retroactivity",
+        "award_method_drift",
+        "market_concentration",
+        "lobbying_and_awards",
+        "nonprofit_funding_dependence"
       ],
-      "description": "One indicator id, returned with its detail. Omit for the headline figures of all twelve."
+      "description": "One indicator id, returned with its detail. Omit for headline figures, twelve indicators at a time."
+    },
+    "offset": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 15,
+      "default": 0,
+      "description": "Where in the indicator order the headline figures start. Use coverage.next_offset. Not accepted with indicator."
     },
     "identifier_path": {
       "type": "string",

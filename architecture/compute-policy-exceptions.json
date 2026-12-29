@@ -9657,7 +9657,7 @@
       },
       "evidence_digest": "8216b22a76f93bce9cabb4a477ea9672e1dc5b39a7a7c37012b1c5447b77210b",
       "expires_at": "2027-12-31",
-      "code_digest": "40c6cb5353f9ee54857db0e09bd52d6fb13f970a6373dfbea396c2cf27ca7e24"
+      "code_digest": "cab39610564f9f992784068e8cc86c9a06dd5d77a12b8776c5f559a9506706f3"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12174,14 +12174,14 @@
       "symbol": "answerTable",
       "owner": "procurement-records",
       "input_scale": {
-        "max_items": 12,
+        "max_items": 16,
         "unit": "findings per response"
       },
       "budget": {
         "value": 100,
         "unit": "ms"
       },
-      "rationale": "It prints one finding's table, of at most seven rows and six columns. The measurement is one rendering of the bid finding, the list and llms.txt, which is more than any one response needs. Seven renderings measured a 0.649 ms median, under a 100 ms budget.",
+      "rationale": "It prints one finding's table, of at most thirteen rows and six columns. The measurement is one rendering of the bid finding, the list and llms.txt, which is more than any one response needs. Seven renderings measured a 0.649 ms median, under a 100 ms budget.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "sampling": "Seven timed renderings after one warm-up, from the committed figures.",
@@ -12215,7 +12215,7 @@
       },
       "evidence_digest": "cc43e58cb9c22ebb18da25c51fc6d6bfbe294e431b6f50a28e2e5d003f861551",
       "expires_at": "2027-12-31",
-      "code_digest": "8c6d24bd3f04fcae82265991a600ff9b9c4c8d5622a264100238ae1f37ce5463"
+      "code_digest": "bdaa095cc4e5721918314376d626d24a564f52a06eaf40bf4377fe799983bc45"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12223,7 +12223,7 @@
       "symbol": "<module>",
       "owner": "procurement-records",
       "input_scale": {
-        "max_items": 12,
+        "max_items": 16,
         "unit": "findings per response"
       },
       "budget": {
@@ -12264,7 +12264,7 @@
       },
       "evidence_digest": "cc43e58cb9c22ebb18da25c51fc6d6bfbe294e431b6f50a28e2e5d003f861551",
       "expires_at": "2027-12-31",
-      "code_digest": "6bde23afe5da51d3d42ab5cd5325cab4e707f0f99d98cf2f646d9b74baee32e6"
+      "code_digest": "084876fa7a83969b3b6ece259474e83a6e2e9142f24cfab8f50373faad46e85d"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12681,7 +12681,7 @@
       },
       "evidence_digest": "d47fb222a00c04c124e616be4da4c56f4c53358c9ab07d9773babdb4ee77ca41",
       "expires_at": "2027-12-31",
-      "code_digest": "30a69bb41244ba3083dcff66aae0f0e5f83e7da9bcb2021e842bb6a0321e657f"
+      "code_digest": "05ef7fe897a1d533116ff5219ab91d86b9b6ddbfba970c4f3e5804ed980a1714"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",

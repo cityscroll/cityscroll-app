@@ -396,19 +396,23 @@ Procurement oversight indicators are one registered read over one small committe
 page built from it.
 `procurement.oversight.get@1` ([`capabilities/procurement_oversight.mjs`](capabilities/procurement_oversight.mjs))
 answers `GET /procurement/oversight` and the public read-only MCP tool `get_procurement_oversight`, which
-is served by `POST /mcp`. It publishes eleven indicators, each measured over a whole published
+is served by `POST /mcp`. It publishes sixteen indicators, each measured over a whole published
 population: purchase orders clustered at the $20,000 and $35,000 micropurchase ceilings against the `PON`
 control, sub-vendor reporting gaps and pass-through, multi-year renewal chains, capital project budget growth
 and schedule slippage, City vendor names on five exclusion and debarment registers, Comptroller audit
 recommendations left unresolved, City Record notice deadlines and special-case purchases, solicitation
 addenda with M/WBE goal tables and their printed arithmetic, bid competition at DOT, DEP and DCAS, owners of
-lots the City leases or does not own, and vendor names on corporate registers and Doing Business filings with
-the pairs of vendors that share a published fact.
+lots the City leases or does not own, vendor names on corporate registers and Doing Business filings with
+the pairs of vendors that share a published fact, contracts registered after their work began, the share of
+contracts awarded without sealed competition by fiscal year, the concentration of contract value in each
+agency's markets, lobbying clients whose name matches a vendor of the agency they lobbied, and government
+grants in the revenue of nonprofit vendors. A request without an indicator gets the overview forms twelve at
+a time, in the declared order from `offset`, and its coverage names every indicator the answer leaves out.
 [`site/data/procurement_oversight_indicators.json`](site/data/procurement_oversight_indicators.json)
 is a published read model: the summaries are pinned to the SHA-256 of every full-population receipt they were
-read from (one to five per indicator, eighteen in all), reconciled and shaped where the model is built, outside
+read from (one to five per indicator, twenty-four in all), reconciled and shaped where the model is built, outside
 this repository, and each indicator arrives in its overview form and its detail form with one headline
-sentence. It is a 211 KB document of counts, exact decimal strings and short bounded lists of names as the
+sentence. It is a 315 KB document of counts, exact decimal strings and short bounded lists of names as the
 public source prints them, with no tax number and no record-level rows, so it stays in Git and the Worker
 bundles it rather than fetching it. The bid competition indicator is the exception: every refresh of the bid
 records publishes it again, counted from the bids it has just read, as `data/bid-ledger/competition.json` in the
