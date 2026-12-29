@@ -903,10 +903,17 @@ const MEASURES = [
     id: "lobbying_and_awards",
     anchor: "lobbying-and-awards",
     status: CANDIDATE,
-    title: (f) => `${whole(f.client_and_agency_pairs.with_an_award_by_that_agency.total)} name matches between lobbying clients and vendors of the agency they lobbied`,
+    // A shared name is set apart on every page, so the title counts only the
+    // accepted and candidate matches and the answer says how many were set apart.
+    title: (f) => {
+      const matched = f.client_and_agency_pairs.with_an_award_by_that_agency.by_status;
+      const kept = statusCount(matched, "accepted", "pairs", "client and agency pairs") + statusCount(matched, "candidate", "pairs", "client and agency pairs");
+      return `In ${whole(kept)} cases a lobbying client has the same name as a vendor of the agency it lobbied`;
+    },
     answer: (f) => {
-      const pairs = f.client_and_agency_pairs;
-      return `In ${of(pairs.with_an_award_by_that_agency.total, pairs.lobbied)} pairs of a lobbying client and an agency it lobbied, the client's name matches a vendor that received a contract award from that agency.`;
+      const matched = f.client_and_agency_pairs.with_an_award_by_that_agency.by_status;
+      const pairs = (status) => whole(statusCount(matched, status, "pairs", "client and agency pairs"));
+      return `Among ${whole(f.contract_awards_read)} contract awards in one release, a lobbying client's name matches a vendor that the lobbied agency gave an award in ${pairs("accepted")} accepted cases and ${pairs("candidate")} candidate ones. In ${pairs("homonym")} more the name belongs to more than one company, and those are set apart.`;
     },
     table: (f) => {
       const matched = f.client_and_agency_pairs.with_an_award_by_that_agency;
@@ -921,7 +928,7 @@ const MEASURES = [
         rows: [row("accepted"), row("candidate"), row("homonym"), ["All pairs with a matching name", count(matched.total), share(matched.total, matched.total)]],
       };
     },
-    note: (f) => `In ${whole(f.client_and_agency_pairs.with_an_award_on_or_after_first_lobbying.total)} of these pairs an award is dated on or after the first lobbying report. The order of the dates does not show that lobbying led to the award.`,
+    note: (f) => `In ${of(f.client_and_agency_pairs.with_an_award_on_or_after_first_lobbying.total, f.client_and_agency_pairs.with_an_award_by_that_agency.total)} pairs, whatever the label, an award is dated on or after the first lobbying report. The order of the dates does not show that lobbying led to the award.`,
     read: (v) => ({ label: "Contract awards read", on: v.contract_release_observed_on }),
     sources: [
       ["Lobbying reports, City Clerk, NYC Open Data", "https://data.cityofnewyork.us/d/fmf3-knd8"],
@@ -961,7 +968,7 @@ const MEASURES = [
   {
     id: "nonprofit_funding_dependence",
     anchor: "nonprofit-government-grants",
-    title: (f) => `One nonprofit vendor in ${oneIn(f.government_grants.over_80_percent_of_revenue / f.government_grants.organizations_measured)} gets over 80% of its revenue from government grants`,
+    title: (f) => `${of(f.government_grants.over_80_percent_of_revenue, f.government_grants.organizations_measured)} nonprofit vendors get over 80% of their revenue from government grants`,
     answer: (f) => {
       const grants = f.government_grants;
       return `${of(grants.over_80_percent_of_revenue, grants.organizations_measured)} nonprofit City vendors whose tax returns list government grants separately get more than 80% of their revenue from those grants, and ${whole(grants.over_95_percent_of_revenue)} of them get more than 95%.`;

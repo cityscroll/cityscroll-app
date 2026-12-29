@@ -477,6 +477,6 @@ export function formatProcurementOversightText(result) {
   ));
   const more = result.indicator === null
     ? "Name one indicator for its detail."
-    : "Omit indicator for the headline figures of every indicator.";
+    : "Omit indicator for headline figures, twelve indicators at a time.";
   return `${result.coverage.statement} Pinned ${result.freshness.as_of}. ${more}\n\n${lines.join("\n")}${notReturnedText(result.coverage)}`;
 }

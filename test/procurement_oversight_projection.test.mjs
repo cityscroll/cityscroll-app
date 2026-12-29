@@ -254,7 +254,7 @@ test("the text summary gives one headline and scope note per indicator", () => {
   assert.match(formatProcurementOversightText(procurementOversightFromModel(MODEL, { offset: 2 })), /Call again with offset 0 and offset 14 for/);
   assert.doesNotMatch(formatProcurementOversightText(procurementOversightFromModel(MODEL, { indicator: "renewal_chains" })), /Not in this answer/);
   assert.match(lines[4], /vendor_exclusion_overlaps; candidate/);
-  assert.match(formatProcurementOversightText(procurementOversightFromModel(MODEL, { indicator: "sub_vendor_reporting" })), /Omit indicator for the headline figures/);
+  assert.match(formatProcurementOversightText(procurementOversightFromModel(MODEL, { indicator: "sub_vendor_reporting" })), /Omit indicator for headline figures, twelve indicators at a time/);
 });
 
 test("match counts keep their published status, and no answer carries a private reference", () => {
