@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { resolve, sep } from "node:path";
-import test from "node:test";
+import test, { mock } from "node:test";
 import { fileURLToPath } from "node:url";
 
 import { detectNodePageCruft } from "../site/civic_document_chrome.mjs";
@@ -130,8 +130,9 @@ test("Pages resolves catalog-only projects and exact parcel links from published
 // and still had each project at an earlier step.
 const LIVE_STEPS = JSON.parse(readFileSync(resolve(ROOT, "test/fixtures/land_project_current_step/answers_2026-12-29.json"), "utf8")).projects;
 
-async function projectPage(id, answer) {
+async function projectPage(id, answer, now = "2026-12-29T15:00:00Z") {
   const asked = [];
+  mock.timers.enable({ apis: ["Date"], now: Date.parse(now) });
   const realFetch = globalThis.fetch;
   globalThis.fetch = async (input) => {
     asked.push(String(input?.url || input));
@@ -144,6 +145,7 @@ async function projectPage(id, answer) {
     return { status: response.status, facts, asked: asked.filter((url) => url.includes("/land-project")) };
   } finally {
     globalThis.fetch = realFetch;
+    mock.timers.reset();
   }
 }
 const readToday = (id) => () => Response.json({ availability: "available", project: LIVE_STEPS[id] });
@@ -181,6 +183,14 @@ test("when the latest read cannot be reached, the page says how old its step is"
     assert.equal(facts["Current step"], undefined);
     assert.equal(facts["Step on Dec 10, 2026"], "EAS - Community Board Referral · Oct 2, 2026");
   }
+});
+
+test("a status from an old read is given with its day, not as today's", async () => {
+  const { facts } = await projectPage("2025X0283", readToday("2025X0283"), "2027-01-20T15:00:00Z");
+  assert.equal(facts.Status, undefined);
+  assert.equal(facts["Status on Dec 29, 2026"], "In Public Review");
+  assert.equal(facts["Current step"], undefined);
+  assert.equal(facts["Step on Dec 29, 2026"], "Review Session - Pre-Hearing Review / Post Referral · since Dec 21, 2026");
 });
 
 test("traversal paths accept canonical /projects/<id>/ routes", () => {

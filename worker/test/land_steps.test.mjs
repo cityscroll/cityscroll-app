@@ -5,7 +5,8 @@ import test from "node:test";
 import { loadLandPage, landRecordCard, parseLandQuery } from "../../site/land_capability_page.mjs";
 import { buildLandEventSpine, parseZapApiProject } from "../src/lib/zap_outcomes.mjs";
 import "../../site/land_projects_attach.mjs";
-import { handleLandSteps, LAND_STEPS_KV_KEY, refreshLandSteps } from "../src/land_steps.mjs";
+import { handleLandSteps, LAND_STEPS_KV_KEY, landProjectsLeftOpenList, refreshLandSteps } from "../src/land_steps.mjs";
+import { refreshZapOutcomes } from "../src/zap_outcomes.mjs";
 
 const NOW = Date.parse("2026-12-29T09:00:00Z");
 const request = new Request("https://api.cityscroll.org/land-steps");
@@ -81,4 +82,31 @@ test("the project list shows the step from the latest read, and a finished step 
   });
   // Without the stored steps the committed list still serves.
   assert.equal((await facts(async () => { throw new Error("down"); }))["2022K0416"][1], "2026-10-06");
+});
+
+test("a project that has left the City's list of open projects is read once more, after the daily ones", async () => {
+  // 862-868 Kent Avenue was last read October 16, in public review. The City has since marked it
+  // completed, and the morning run read only the projects the City still lists as open.
+  const step = (public_status) => ({ state: "completed", title: "Mayoral Review", day: "2026-09-29", public_status, read_at: "2026-10-17T03:08:23.289Z" });
+  const run = async (failing) => {
+    const kv = withFordham();
+    kv.values.set(LAND_STEPS_KV_KEY, JSON.stringify({
+      generated_at: new Date().toISOString(),
+      steps: { "2019K0190": step("In Public Review"), "2025X0283": step("In Public Review"), "2020M0001": step("Completed") },
+    }));
+    const read = [];
+    await refreshZapOutcomes({ ALERT_STATE: kv }, {
+      demoIds: [], concurrency: 1, force: true, leftOpenList: landProjectsLeftOpenList,
+      fetchImpl: async (url) => {
+        const status = /public_status='([^']+)'/.exec(decodeURIComponent(url))[1];
+        if (status === failing) return new Response(null, { status: 500 });
+        return Response.json({ "In Public Review": [{ project_id: "2025X0283" }], Filed: [{ project_id: "2026Q0001" }] }[status] || []);
+      },
+      build: async (id) => { read.push(id); throw new Error("not needed here"); },
+    });
+    return read;
+  };
+  assert.deepEqual(await run(), ["2025X0283", "2019K0190", "2026Q0001"]);
+  // A list read in part cannot show that a project has left it.
+  assert.deepEqual(await run("Noticed"), ["2025X0283", "2026Q0001"]);
 });

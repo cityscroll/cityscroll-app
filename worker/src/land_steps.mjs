@@ -4,7 +4,8 @@
 
 import { landProjectStep } from "../../site/land_project_step.mjs";
 import { projectLandProject } from "./land_projects.mjs";
-import { readZapOutcomeRecord } from "./zap_outcomes.mjs";
+import { normProjectId } from "./lib/zap_outcomes.mjs";
+import { readZapOutcomeRecord, ZAP_PREWARM_STATUSES } from "./zap_outcomes.mjs";
 
 export const LAND_STEPS_KV_KEY = "land:steps:v1";
 export const LAND_STEPS_MAX_AGE_MS = 36 * 60 * 60 * 1000;
@@ -54,6 +55,24 @@ async function storedLandSteps(env, nowMs) {
   const raw = await env.ALERT_STATE.get(LAND_STEPS_KV_KEY);
   const record = raw ? JSON.parse(raw) : null;
   return record && nowMs - Date.parse(record.generated_at) < LAND_STEPS_MAX_AGE_MS ? record : null;
+}
+
+/**
+ * Stored projects that still carry an open status but are no longer in the City's
+ * list of open projects. The morning run reads each once more; its new status
+ * then keeps it out of the next run. An unreadable store must not stop the run.
+ */
+export async function landProjectsLeftOpenList(env, openIds, { nowMs = Date.now() } = {}) {
+  try {
+    const open = new Set(openIds.map(normProjectId));
+    const { steps } = await storedLandSteps(env, nowMs) || await buildLandSteps(env, { nowMs });
+    return Object.entries(steps)
+      .filter(([id, step]) => ZAP_PREWARM_STATUSES.includes(step.public_status) && !open.has(normProjectId(id)))
+      .map(([id]) => id);
+  } catch (error) {
+    console.error("land projects that left the open list unavailable:", String(error?.message || error));
+    return [];
+  }
 }
 
 export async function handleLandSteps(request, env, { nowMs = Date.now() } = {}) {

@@ -156,7 +156,7 @@ import { handleCapitalProjects } from "./capital_projects.mjs";
 import { handleRecordDates } from "./record_dates.mjs";
 import "../../site/land_projects_attach.mjs";
 import { handleLandDecisionPath, handleLandProject, handleLandProjectsBrowse } from "./land_projects.mjs";
-import { handleLandSteps, refreshLandSteps } from "./land_steps.mjs";
+import { handleLandSteps, landProjectsLeftOpenList, refreshLandSteps } from "./land_steps.mjs";
 import { startMorningZapOutcomes, withWorkerAcquisitionReceipt } from "./lib/worker_acquisition_runtime.mjs";
 import {
   beginCostControlProbe,
@@ -917,6 +917,7 @@ const worker = {
         console.log("land zap lookup:", JSON.stringify(r));
       }, {
         concurrency: SCHEDULED_ZAP_PREWARM_CONCURRENCY,
+        leftOpenList: landProjectsLeftOpenList,
         outcomesBudget: () => scheduledZapOutcomesBudget(env, invocationStartedAtMs),
         stepRunner: (label, work, { timeoutMs } = {}) => runScheduledStep(label, work, {
           timeoutMs: timeoutMs ?? scheduledStepDeadlineMs(env),

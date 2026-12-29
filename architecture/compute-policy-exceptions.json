@@ -11299,7 +11299,7 @@
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "c8e585d58f9597a8767da296dd2efca366e755963c9961ed6450be7fca76ce00",
+          "input_digest": "370eab098bc4f6744f17584de11a747fbb763b563c6dcc6b4614858df577e9d8",
           "revisions": {
             "base": "origin/main"
           },
@@ -11308,22 +11308,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 98954,
+            "value": 98394,
             "unit": "KiB process rss"
           },
           "samples": [
-            2.485540999999998,
-            4.900915999999995,
-            1.576750000000004,
-            1.4608329999999938,
-            1.5085830000000016
+            2.3320839999999947,
+            1.3071659999999952,
+            3.2009589999999974,
+            0.8692089999999979,
+            0.7640830000000136
           ],
-          "median": 1.576750000000004
+          "median": 1.3071659999999952
         }
       },
-      "evidence_digest": "cfc59a93f0658d5900c00dc8f2a7d1db83083ee99c58420e2d340cffb4f28647",
+      "evidence_digest": "ff6f56efd2cfdbb569cb5223c5c88b40fa38a0a346032e4edf8e2c26fda318f1",
       "expires_at": "2027-12-31",
-      "code_digest": "ab92ef892b541d39727d0d300cbf5cb4ebcdeade374d7730ca695591d6801c88"
+      "code_digest": "ebb5de068f17a3a49cbd6dc4f4769b5f11ca159a0e3b17d3eaac6fdf9e0ee6de"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -11345,7 +11345,7 @@
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "c8e585d58f9597a8767da296dd2efca366e755963c9961ed6450be7fca76ce00",
+          "input_digest": "370eab098bc4f6744f17584de11a747fbb763b563c6dcc6b4614858df577e9d8",
           "revisions": {
             "base": "origin/main"
           },
@@ -11354,22 +11354,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 98954,
+            "value": 98394,
             "unit": "KiB process rss"
           },
           "samples": [
-            2.485540999999998,
-            4.900915999999995,
-            1.576750000000004,
-            1.4608329999999938,
-            1.5085830000000016
+            2.3320839999999947,
+            1.3071659999999952,
+            3.2009589999999974,
+            0.8692089999999979,
+            0.7640830000000136
           ],
-          "median": 1.576750000000004
+          "median": 1.3071659999999952
         }
       },
-      "evidence_digest": "cfc59a93f0658d5900c00dc8f2a7d1db83083ee99c58420e2d340cffb4f28647",
+      "evidence_digest": "ff6f56efd2cfdbb569cb5223c5c88b40fa38a0a346032e4edf8e2c26fda318f1",
       "expires_at": "2027-12-31",
-      "code_digest": "62ca392da6fac1f7cec360898c0826ff9fd5922d6ef4133a7ad6074f1d2b4ef9"
+      "code_digest": "841104e6a39b00d4fbb0d73859eefe44f7b1851aee56c28c680812f536af4efe"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -11391,7 +11391,7 @@
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "c8e585d58f9597a8767da296dd2efca366e755963c9961ed6450be7fca76ce00",
+          "input_digest": "370eab098bc4f6744f17584de11a747fbb763b563c6dcc6b4614858df577e9d8",
           "revisions": {
             "base": "origin/main"
           },
@@ -11400,22 +11400,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 98954,
+            "value": 98394,
             "unit": "KiB process rss"
           },
           "samples": [
-            2.485540999999998,
-            4.900915999999995,
-            1.576750000000004,
-            1.4608329999999938,
-            1.5085830000000016
+            2.3320839999999947,
+            1.3071659999999952,
+            3.2009589999999974,
+            0.8692089999999979,
+            0.7640830000000136
           ],
-          "median": 1.576750000000004
+          "median": 1.3071659999999952
         }
       },
-      "evidence_digest": "cfc59a93f0658d5900c00dc8f2a7d1db83083ee99c58420e2d340cffb4f28647",
+      "evidence_digest": "ff6f56efd2cfdbb569cb5223c5c88b40fa38a0a346032e4edf8e2c26fda318f1",
       "expires_at": "2027-12-31",
-      "code_digest": "124ab3231cd0c9c1c60ea3d737018c0c2aaec49611c81951ddaecb102487717c"
+      "code_digest": "7897fa3466693917524d786b7dd6923749a6137a3c17ac9ba3d2e5cc7316c042"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -11437,7 +11437,7 @@
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "c8e585d58f9597a8767da296dd2efca366e755963c9961ed6450be7fca76ce00",
+          "input_digest": "370eab098bc4f6744f17584de11a747fbb763b563c6dcc6b4614858df577e9d8",
           "revisions": {
             "base": "origin/main"
           },
@@ -11446,22 +11446,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 98954,
+            "value": 98394,
             "unit": "KiB process rss"
           },
           "samples": [
-            2.485540999999998,
-            4.900915999999995,
-            1.576750000000004,
-            1.4608329999999938,
-            1.5085830000000016
+            2.3320839999999947,
+            1.3071659999999952,
+            3.2009589999999974,
+            0.8692089999999979,
+            0.7640830000000136
           ],
-          "median": 1.576750000000004
+          "median": 1.3071659999999952
         }
       },
-      "evidence_digest": "cfc59a93f0658d5900c00dc8f2a7d1db83083ee99c58420e2d340cffb4f28647",
+      "evidence_digest": "ff6f56efd2cfdbb569cb5223c5c88b40fa38a0a346032e4edf8e2c26fda318f1",
       "expires_at": "2027-12-31",
-      "code_digest": "1cbba8ff2f585338eaeb1b5d26b50b803dd45d519609862ac6f5f61df58f7520"
+      "code_digest": "8a0c788c4f29c9bb78a53c4869a2073f6f823e28e35245c900b93cca7e50c908"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12286,22 +12286,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 75130,
+            "value": 55671,
             "unit": "KiB process rss"
           },
           "samples": [
-            3.563916999999975,
-            3.4375419999999792,
-            3.553167000000002,
-            3.258375000000001,
-            3.5478749999999764
+            3.6889170000000036,
+            3.2554159999999968,
+            3.237415999999996,
+            3.0936669999999964,
+            2.9952909999999946
           ],
-          "median": 3.5478749999999764
+          "median": 3.237415999999996
         }
       },
-      "evidence_digest": "c9b08af502899dfe9285f5428d9fead9bdbb17b01b2db5db5a547f4b58c0741f",
+      "evidence_digest": "8f9faf15a330ffefca4df8ad3e153acb0593ddf32d5e76660595ea60b3260eb8",
       "expires_at": "2027-12-31",
-      "code_digest": "00c99c9097b2bfa04f43e64e5be07626d88177a959a9e7208b617e14f1709554"
+      "code_digest": "ba5ac89c28d5dd158c7d165604c70b8f54588aad9f8365b5344175af9410b69e"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12750,22 +12750,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 150337,
+            "value": 153121,
             "unit": "KiB process rss"
           },
           "samples": [
-            42.187292000000014,
-            41.284458,
-            44.20470800000001,
-            41.451791999999955,
-            40.65920799999998
+            42.645290999999986,
+            43.571167,
+            45.04004200000003,
+            43.23425000000003,
+            41.56495799999999
           ],
-          "median": 41.451791999999955
+          "median": 43.23425000000003
         }
       },
-      "evidence_digest": "36669788d5e2189e166559ee5d65bdbddd41e2fd8a9f1b4811686717cfb55d0e",
+      "evidence_digest": "79255e4c28d9c472b77b291287f4f6c95d10d19ac79b5ea0e5e85687af60d2af",
       "expires_at": "2027-12-31",
-      "code_digest": "074517d2eef3464fd529c483ad72320895a93d04644c15b8a3b421280d2e958f"
+      "code_digest": "5445ad4fcf4b8d915b0346c07c5046c15ec71c699cb1be779df6d06829a45dbb"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12796,22 +12796,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 150337,
+            "value": 153121,
             "unit": "KiB process rss"
           },
           "samples": [
-            42.187292000000014,
-            41.284458,
-            44.20470800000001,
-            41.451791999999955,
-            40.65920799999998
+            42.645290999999986,
+            43.571167,
+            45.04004200000003,
+            43.23425000000003,
+            41.56495799999999
           ],
-          "median": 41.451791999999955
+          "median": 43.23425000000003
         }
       },
-      "evidence_digest": "36669788d5e2189e166559ee5d65bdbddd41e2fd8a9f1b4811686717cfb55d0e",
+      "evidence_digest": "79255e4c28d9c472b77b291287f4f6c95d10d19ac79b5ea0e5e85687af60d2af",
       "expires_at": "2027-12-31",
-      "code_digest": "3797561c9dbdc02b16a603c08606bf0450e23ecda82a80ba6eceadb621594d60"
+      "code_digest": "50f0d2e454292ba9bebdcf45d325d42c6f60c47f38949ee38a865fd252103ed8"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
