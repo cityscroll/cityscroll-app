@@ -16,6 +16,8 @@ import { handleMcp } from "../src/mcp.mjs";
 import {
   PROCUREMENT_OVERSIGHT_HTTP_ADAPTER,
   handleProcurementOversight,
+  handleProposedRetroactive,
+  selectOpenProposedRetroactive,
   mcpProcurementOversightInput,
   workerProcurementOversight,
 } from "../src/procurement_oversight.mjs";
@@ -202,4 +204,82 @@ test("the published bid figures are read from the data store under their own sch
   assert.deepEqual(await createBidLedgerStore({}, { read: read(document) }).competition(), document);
   assert.deepEqual(asked, ["/data/bid-ledger/competition.json"]);
   await assert.rejects(createBidLedgerStore({}, { read: read({ schema: "cityscroll.bid_ledger.v1" }) }).competition(), /unknown shape in competition\.json/);
+});
+
+const LIVE = {
+  schema: "cityscroll.retroactive_proposed_contracts.v1",
+  contracts: [
+    {
+      request_id: "open-standard",
+      agency_name: "Department of Parks and Recreation",
+      vendor_name: "North Lawn Care",
+      purpose: "Tree pruning",
+      epin: "84626P0001",
+      max_value: 250000,
+      proposed_start_date: "2026-11-01",
+      comment_close_date: "2026-12-31",
+      procurement_class: "standard",
+    },
+    {
+      request_id: "open-discretionary",
+      agency: "Department of Youth and Community Development",
+      contractor: "Block Association",
+      purpose: "After-school program",
+      pin: "260001",
+      proposed_maximum: "40000",
+      proposed_start_date: "2026-12-01",
+      comment_close_date: "2027-01-15",
+      council_discretionary: true,
+    },
+    {
+      request_id: "comment-closed",
+      agency_name: "Department of Sanitation",
+      vendor_name: "Closed Vendor",
+      purpose: "Expired window",
+      proposed_start_date: "2026-10-01",
+      comment_close_date: "2026-12-20",
+    },
+    {
+      request_id: "start-ahead",
+      agency_name: "Department of Transportation",
+      vendor_name: "Future Vendor",
+      purpose: "Start still ahead",
+      proposed_start_date: "2027-02-01",
+      comment_close_date: "2027-01-20",
+    },
+    {
+      request_id: "closes-today",
+      agency_name: "Department of Parks and Recreation",
+      vendor_name: "Same Day Vendor",
+      purpose: "Window closes today",
+      proposed_start_date: "2026-12-15",
+      comment_close_date: "2026-12-29",
+    },
+  ],
+};
+
+test("GET /procurement/oversight/proposed-retroactive keeps open windows and drops closed ones", async () => {
+  const response = await handleProposedRetroactive(get("/procurement/oversight/proposed-retroactive"), {
+    PROPOSED_RETROACTIVE_LIVE: LIVE,
+    PROPOSED_RETROACTIVE_AS_OF: "2026-12-29",
+  });
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("cache-control"), /public/);
+  const body = await response.json();
+  assert.deepEqual(body.contracts.map((row) => row.requestId), ["open-standard", "open-discretionary", "closes-today"]);
+  assert.equal(body.contracts[0].daysRetroactive, 58);
+  assert.equal(body.contracts[0].noticePath, "/notices/open-standard/");
+  assert.deepEqual(body.citywide, { open: 3, standard: 2, councilDiscretionary: 1 });
+  assert.equal(body.agencies[0].agency, "Department of Parks and Recreation");
+  assert.equal(body.agencies[0].standard, 2);
+  const selected = selectOpenProposedRetroactive(LIVE, "2026-12-29");
+  assert.equal(selected.contracts.some((row) => row.requestId === "comment-closed"), false);
+  const missing = await quietly(() => handleProposedRetroactive(get("/procurement/oversight/proposed-retroactive"), {}));
+  assert.equal(missing.status, 503);
+  assert.deepEqual(await missing.json(), { ok: false, reason: "unavailable" });
+  const route = await worker.fetch(get("/procurement/oversight/proposed-retroactive"), {
+    PROPOSED_RETROACTIVE_LIVE: LIVE,
+    PROPOSED_RETROACTIVE_AS_OF: "2026-12-29",
+  }, { waitUntil() {} });
+  assert.equal(route.status, 200);
 });

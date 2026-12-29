@@ -216,6 +216,8 @@ import { buyerHistoryComparisonFromSolicitation } from "../buyer_history_pursuit
 import { pinBase } from "../procurement_pin.mjs";
 import { resolveAgencyIdentity } from "../agency_identity.mjs";
 import { agencyEvidencePath, renderEligibleRecordTools } from "../research_discovery.mjs";
+import { proposedStartCommentChipHtml } from "../../capabilities/procurement_contract_signals.mjs";
+import { pinnedTodayISO } from "../civic_day.mjs";
 
 // Every note naming an external source carries a working, scoped link to it
 // — a note that only SAYS the answer lives elsewhere, with no way to go look, isn't an
@@ -561,6 +563,18 @@ function glanceFor(r, actionCoverage){
   if(where) act.push(where);
   const body = row(t("glance_who"), who) + row(t("glance_what"), what) + row(t("glance_when"), when) + row(t("glance_act"), act.join(" · "));
   return body ? `<div class="glance">${body}</div>` : "";
+}
+function easternCivilDay(now){
+  try {
+    return new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+  } catch {
+    return null;
+  }
+}
+function proposedRetroactiveStartChip(r){
+  // determinism-lint: allow clock the notice chip compares the proposed start with the current New York day.
+  const today = pinnedTodayISO() || easternCivilDay(new Date());
+  return proposedStartCommentChipHtml(r, today);
 }
 function mailtoFor(r){
   const subj = `Intent to respond: ${cleanText(r.short_title)}${usablePin(r.pin)?` (PIN ${r.pin})`:""}`;
@@ -1096,6 +1110,7 @@ function renderDetail(r, chain, stats, loadContext = true){
   // context; primary CTAs stay on the action rail. Awards keep the glance strip first.
   if(responseContextReady) html += `<div data-export-class="actions">${buildApply(r,false)}</div>`;
   else html += `<div data-export-class="notice_context">${glanceFor(r, actionRailGuideCoverage(initialActionsForGlance))}</div>`;
+  html += proposedRetroactiveStartChip(r);
   // M/WBE solicitation chips + prime sub-outreach (award_prime_goal) mount points.
   html += `<div id="dmwbe" data-export-class="mwbe_context"></div><div id="drules" data-export-class="rule_lifecycle"></div><div id="dlifecycle" data-export-class="procurement_lifecycle"></div><div id="dsuboutreach" data-export-class="sub_outreach"></div><div id="ddollars" data-export-class="dollars"></div><div id="dsubsidy" data-export-class="subsidy"></div><div id="dmeet" data-export-class="meeting_outcomes"></div>`;
 
