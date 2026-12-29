@@ -278,6 +278,9 @@
         "property-cohort",
         "council-committee-proceedings",
         "project-agency-vendor-evidence"
+      ],
+      "prepared_like_pull_request_ci": [
+        "procurement-read-model"
       ]
     },
     {
@@ -436,6 +439,9 @@
       "note": "Counts the served populations the refresh has just rebuilt, so it runs after the derived-JSON boundary and the source-contract projections have settled. It reads only committed artifacts and contacts no publisher.",
       "after": [
         "data-source-graph"
+      ],
+      "prepared_like_pull_request_ci": [
+        "procurement-read-model"
       ]
     },
     {
