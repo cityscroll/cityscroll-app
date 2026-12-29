@@ -37,7 +37,7 @@ import {
   registrationTimingView,
   registrationFiscalYear,
   vendorConcentration,
-} from "../tools/lib/registered_contract_cohort.mjs";
+} from "../site/analytical_projection.mjs";
 import { classifyCheckbookCityRecordMatches, normalizeCheckbookContractRows } from "../warehouse/lib/checkbook_contracts.mjs";
 import { readAnalyticalProjectionDocument } from "../tools/lib/analytical_projection_io.mjs";
 import { migrateLegacyUrl } from "../site/route_migration.mjs";

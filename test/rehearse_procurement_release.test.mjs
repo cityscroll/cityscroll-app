@@ -13,7 +13,6 @@ import test from "node:test";
 
 import { createLocalObjectStore } from "../tools/publish_data_release.mjs";
 import { rehearseProcurementRelease } from "../tools/rehearse_procurement_release.mjs";
-import { minimalRegisteredContractAnalyticsSummary } from "./helpers/build_registered_contract_analytics_summary.mjs";
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const NOW = new Date();
@@ -58,10 +57,6 @@ function writeSourceRoot(root) {
       contract_amount_band: "$100,000–$999,999", current_registered_amount: 120000, original_registered_amount: 120000, city_record_match: "exact",
     }],
   }));
-  writeFileSync(
-    path.join(root, "site/data/registered_contract_analytics_summaries.json"),
-    JSON.stringify(minimalRegisteredContractAnalyticsSummary()),
-  );
 }
 
 test("two groups promote, read back and roll back with every surface naming the same group id", async () => {

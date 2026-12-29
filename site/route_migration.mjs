@@ -1,7 +1,7 @@
 import { entityHref, entityRouteRef } from "./entity_pivot.mjs";
 import { landProjectPath, legacyLandProjectHashId } from "./land_project_route.mjs";
 import { decodeTraversalPath, TRAVERSAL_QUERY_KEY } from "./traversal_path.mjs";
-import { ANALYTICAL_PROJECTION_QUERY_KEYS } from "./analytical_query.mjs";
+import { ANALYTICAL_PROJECTION_QUERY_KEYS } from "./analytical_projection.mjs";
 import {
   EXAMS_SURFACE,
   PEOPLE_ORGANIZATIONS_SURFACE,

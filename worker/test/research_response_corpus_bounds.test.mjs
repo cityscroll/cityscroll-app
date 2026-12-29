@@ -22,7 +22,6 @@ import {
 } from "../../capabilities/research_response_limits.mjs";
 import { executeContractsAnalysis } from "../../capabilities/contracts_analysis.mjs";
 import { readAnalyticalProjectionDocument } from "../../tools/lib/analytical_projection_io.mjs";
-import { attachRegisteredContractAnalyticsSummary } from "../../test/helpers/build_registered_contract_analytics_summary.mjs";
 import { todayISO, withPinnedClock } from "../../test/helpers/test_clock.mjs";
 import {
   formatContractsAnalysisText,
@@ -42,7 +41,7 @@ const MIN_PROJECTION_ROWS = 1_000;
 // identifiers=full page, not merely under the absolute budget.
 const BOUNDED_TO_UNBOUNDED_MAX_RATIO = 0.25;
 
-const projection = attachRegisteredContractAnalyticsSummary(readAnalyticalProjectionDocument(join(ROOT, PROJECTION_PATH)), { sampleLimit: 50 });
+const projection = readAnalyticalProjectionDocument(join(ROOT, PROJECTION_PATH));
 const env = { ANALYTICAL_PROJECTION: projection };
 
 function mcpToolResult(body) {

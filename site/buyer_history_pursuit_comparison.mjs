@@ -14,7 +14,7 @@
  */
 
 import { resolveAgencyIdentity } from "./agency_identity.mjs";
-import { analyticalDrillThroughHref, contractAmountBand } from "./analytical_query.mjs";
+import { analyticalDrillThroughHref, contractAmountBand } from "./analytical_projection.mjs";
 import {
   buyerContractingHistory,
   buyerContractingHistoryFailure,

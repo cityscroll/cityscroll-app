@@ -41,7 +41,6 @@ import {
   validateReleaseManifest,
 } from "../worker/src/lib/data_plane_manifest.mjs";
 import { handleContractsAnalysis } from "../worker/src/contracts.mjs";
-import { minimalRegisteredContractAnalyticsSummary } from "./helpers/build_registered_contract_analytics_summary.mjs";
 import { createLocalObjectStore } from "../tools/publish_data_release.mjs";
 import {
   AWARDS_SOURCE_PATH,
@@ -654,11 +653,7 @@ test("the Pages procurement document and the contracts API read the same publish
         population_definition: "fixture", source_population: { normalized_unique_contracts: 1, source_tag: "fixture" },
         rows: [{ prime_contract_id: "CT107120258801626", agency: "Agency A", prime_vendor: "Vendor", registration_fiscal_year: 2027, contract_amount_band: "$100,000–$999,999", current_registered_amount: 120000, original_registered_amount: 120000, city_record_match: "exact" }] };
       globalThis.fetch = async (url) => {
-        const href = String(url);
-        if (href.includes("shared_procurement_read_model")) throw new Error("the contracts API must read the manifest from the group");
-        if (href.includes("registered_contract_analytics_summaries")) {
-          return new Response(JSON.stringify(minimalRegisteredContractAnalyticsSummary()), { status: 200, headers: { "content-type": "application/json" } });
-        }
+        if (String(url).includes("shared_procurement_read_model")) throw new Error("the contracts API must read the manifest from the group");
         return new Response(JSON.stringify(projection), { status: 200, headers: { "content-type": "application/json" } });
       };
       const api = await handleContractsAnalysis(new Request("https://api.cityscroll.org/contracts/analysis?group_by=agency&limit=5"), apiEnv);

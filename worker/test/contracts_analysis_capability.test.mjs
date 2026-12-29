@@ -13,7 +13,6 @@ import {
   workerContractsAnalysis,
 } from "../src/contracts.mjs";
 import { handleMcp } from "../src/mcp.mjs";
-import { attachRegisteredContractAnalyticsSummary } from "../../test/helpers/build_registered_contract_analytics_summary.mjs";
 
 const projection = {
   schema: "cityscroll.analytical_projection.v1",
@@ -27,7 +26,7 @@ const projection = {
     { prime_contract_id: "CT-C", agency: "Agency B", prime_vendor: null, registration_fiscal_year: 2026, contract_amount_band: "$100,000–$999,999", current_registered_amount: 300, original_registered_amount: 270, city_record_match: "cannot_evaluate_missing_pin" },
   ],
 };
-const env = { ANALYTICAL_PROJECTION: attachRegisteredContractAnalyticsSummary(projection) };
+const env = { ANALYTICAL_PROJECTION: projection };
 
 function post(body) {
   return new Request("https://api.cityscroll.org/mcp", {

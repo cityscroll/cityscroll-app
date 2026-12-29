@@ -18,8 +18,7 @@ import {
   ANALYTICAL_MEASURES,
   ANALYTICAL_PROJECTION_URL,
   analyticalDrillThroughHref,
-} from "../../site/analytical_query.mjs";
-import { REGISTERED_CONTRACT_ANALYTICS_URL } from "../../site/registered_contract_analytics_summary.mjs";
+} from "../../site/analytical_projection.mjs";
 import { ANALYTICAL_PROJECTION_SCHEMA, REGISTERED_CONTRACT_PROJECTION } from "../../site/analytical_projection_contract.mjs";
 import { researchResponseBytes, RESEARCH_STRUCTURED_MAX_BYTES, fitResearchBrowsePage } from "../../capabilities/research_response_limits.mjs";
 import { analyzeContractsProjection, registeredGroupRows, registeredContractReference } from "../../capabilities/contracts_analysis_projection.mjs";
@@ -122,49 +121,42 @@ async function readStaticJson(path) {
   return response.json();
 }
 
-async function readAnalyticalProjectionJson(path, { signal } = {}) {
-  const response = await fetch(`${ANALYTICAL_PROJECTION_ORIGIN}/${path}`, {
-    headers: { Accept: "application/json" },
-    signal,
-    cf: { cacheTtl: 300, cacheEverything: true },
-  });
-  if (!response.ok) throw new Error(`registered contract analytical projection ${response.status}`);
+/**
+ * Read one published dataset for the contracts views. The data store is asked
+ * first, in process: a Worker's fetch to its own zone is not routed back
+ * through the Worker, so for a dataset Pages no longer uploads the public
+ * address answers 200 with an HTML page. Only a path the data store does not
+ * hold is read from Pages, and a store failure is never retried there.
+ */
+async function readAnalyticalProjectionJson(env, path, { signal } = {}) {
+  const url = `${ANALYTICAL_PROJECTION_ORIGIN}/${path}`;
+  const headers = { Accept: "application/json" };
+  const held = await handleDataPlaneRequest(new Request(url, { headers }), env);
+  signal?.throwIfAborted();
+  const response = held || await fetch(url, { headers, signal, cf: { cacheTtl: 300, cacheEverything: true } });
+  if (!response.ok) throw new Error(`registered contract analytical projection ${response.status} for ${path}`);
   return response.json();
 }
 
-async function readAnalyticalProjection(env, { keepRow, signal, includeSummary = false } = {}) {
+async function readAnalyticalProjection(env, { keepRow, signal } = {}) {
   const injected = env?.ANALYTICAL_PROJECTION
     || env?.ANALYTICAL_REGISTERED_CONTRACTS
     || (env?.schema === ANALYTICAL_PROJECTION_SCHEMA ? env : null);
-  if (injected && typeof injected === "object") {
-    const rows = keepRow ? injected.rows.filter(keepRow) : injected.rows;
-    return {
-      ...injected,
-      ...(keepRow ? { rows } : {}),
-      registered_contract_analytics: injected.registered_contract_analytics
-        || (includeSummary ? env?.REGISTERED_CONTRACT_ANALYTICS : null)
-        || null,
-    };
-  }
+  if (injected && typeof injected === "object") return keepRow
+    ? { ...injected, rows: injected.rows.filter(keepRow) }
+    : injected;
   // The published document is the index; the population it names lives in
   // bounded shards beside it. A shard that cannot be read fails the request
-  // rather than answering from a partial population.
+  // rather than answering from a partial population. Naming a row filter makes
+  // the loader take one shard at a time, so at most one shard's text is held
+  // beside the parsed rows. The text is about twice the size of those rows.
   const projection = await loadAnalyticalProjectionDocument(
     ANALYTICAL_PROJECTION_URL,
-    (path) => readAnalyticalProjectionJson(path, { signal }),
-    { keepRow },
+    (path) => readAnalyticalProjectionJson(env, path, { signal }),
+    { keepRow: keepRow || (() => true) },
   );
   if (!projection) throw new Error("registered contract analytical projection is incomplete");
-  if (!includeSummary) return projection;
-  let summary = env?.REGISTERED_CONTRACT_ANALYTICS || null;
-  if (!summary) {
-    try {
-      summary = await readAnalyticalProjectionJson(REGISTERED_CONTRACT_ANALYTICS_URL, { signal });
-    } catch {
-      summary = null;
-    }
-  }
-  return summary ? { ...projection, registered_contract_analytics: summary } : projection;
+  return projection;
 }
 
 /**
@@ -539,7 +531,7 @@ export function workerContractsAnalysis(env) {
     async execute(input) {
       try {
         const detailIndex = await readProcurementDetailIndex(env);
-        return analyzeRegisteredContracts(await readAnalyticalProjection(env, { includeSummary: true }), input, detailIndex);
+        return analyzeRegisteredContracts(await readAnalyticalProjection(env), input, detailIndex);
       } catch (error) {
         console.error("Contracts analysis projection unavailable:", String(error?.message || error));
         return {
@@ -708,7 +700,7 @@ async function withVendorDocument(result, env, stem) {
   const detail = result.results.filter((row) => vendorStem(row?.fields?.vendor_name) === stem);
   const registered = result.results.length ? null : await vendorRegisteredFallback(env, stem).catch(() => null);
   const signal = AbortSignal.timeout(2000);
-  const readFile = env?.VENDOR_EVIDENCE_READER || ((path) => readAnalyticalProjectionJson(path, { signal }));
+  const readFile = env?.VENDOR_EVIDENCE_READER || ((path) => readAnalyticalProjectionJson(env, path, { signal }));
   const vendorEvidence = await readVendorEvidence(readFile, stem, {
     contractIds: new Set([
       ...detail.map((row) => row.fields.contract_id),
