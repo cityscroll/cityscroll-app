@@ -6,9 +6,10 @@ import "../tools/test_network.cjs";
 import assert from "node:assert/strict";
 import { execFile, execFileSync } from "node:child_process";
 import { once } from "node:events";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
-import { resolve } from "node:path";
+import { tmpdir } from "node:os";
+import { delimiter, join, resolve } from "node:path";
 import { test } from "node:test";
 import { promisify } from "node:util";
 
@@ -335,7 +336,15 @@ test("a Pages manifest that still names the previous build is waited out until i
 test("a served build of a later commit counts only when descendants are allowed and it contains the deployed commit", async () => {
   const later = () => virtualManifest(() => LATER_COMMIT);
   const contains = (expected, served) => expected === HEAD_COMMIT && served === LATER_COMMIT;
-  const base = { expectedCommit: HEAD_COMMIT, commitField: "source_commit_sha", timeoutMs: 720_000, intervalMs: 10_000 };
+  const base = {
+    expectedCommit: HEAD_COMMIT,
+    commitField: "source_commit_sha",
+    timeoutMs: 720_000,
+    intervalMs: 10_000,
+    // The later commit counts as already known, so no case asks the remote for history.
+    commitExists: () => true,
+    refreshHistory: () => assert.fail("a known commit needs no history from the remote"),
+  };
 
   const strict = later();
   await assert.rejects(
@@ -387,7 +396,19 @@ test("commit inclusion is answered from this checkout's history", () => {
 
 test("the command reads a named manifest field", async () => {
   const run = promisify(execFile);
-  const env = { ...process.env, GITHUB_SHA: "" };
+  // The first answer names a commit no history contains, so the command asks
+  // git to fetch main. This git records that request and refuses it: a slow
+  // remote must not be able to use up the command's 20 seconds.
+  const bin = mkdtempSync(join(tmpdir(), "deployed-commit-git-"));
+  const fetches = join(bin, "fetches.log");
+  writeFileSync(fetches, "");
+  writeFileSync(join(bin, "git"), [
+    "#!/bin/sh",
+    'if [ "$1" = "fetch" ]; then echo "$*" >> "$GIT_FETCH_LOG"; exit 1; fi',
+    'PATH="${PATH#*:}" exec git "$@"',
+    "",
+  ].join("\n"), { mode: 0o755 });
+  const env = { ...process.env, GITHUB_SHA: "", GIT_FETCH_LOG: fetches, PATH: `${bin}${delimiter}${process.env.PATH}` };
   const manifest = await stubHealthEndpoint([{ body: { source_commit_sha: PREVIOUS_COMMIT } }, { body: { source_commit_sha: HEAD_COMMIT } }]);
   try {
     const passed = await run(process.execPath, [
@@ -395,8 +416,12 @@ test("the command reads a named manifest field", async () => {
       "--accept-descendant", "--interval-seconds", "0.02", "--timeout-seconds", "20",
     ], { env });
     assert.match(passed.stdout, new RegExp(`^live endpoint serves deployed commit ${HEAD_COMMIT} after 4 probes`));
+    const asked = readFileSync(fetches, "utf8").trim().split("\n");
+    assert.equal(asked.length, 1, "an unknown served commit is looked up once");
+    assert.match(asked[0], /origin main$/);
   } finally {
     await manifest.close();
+    rmSync(bin, { recursive: true, force: true });
   }
 });
 
