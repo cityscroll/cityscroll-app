@@ -392,6 +392,7 @@ export async function buildCapabilitySemanticScoutReceipt(fixture, options = {})
     throw new TypeError("semantic scout fixture must contain the registered capabilities in order");
   }
   const cases = await executeFixtureCases(fixture);
+  const providerIds = new Map(CAPABILITY_REGISTRY.map((entry) => [entry.reference, entry.provider.id]));
   const receipt = {
     schema: "cityscroll.capability_semantic_scout_receipt.v1",
     generated_at: options.generatedAt || fixture.generated_at,
@@ -416,7 +417,7 @@ export async function buildCapabilitySemanticScoutReceipt(fixture, options = {})
       return {
         id: fixtureCase.id,
         capability_reference: fixtureCase.capability_reference,
-        provider_id: CAPABILITY_REGISTRY.find(({ reference }) => reference === fixtureCase.capability_reference)?.provider.id,
+        provider_id: providerIds.get(fixtureCase.capability_reference),
         input: fixtureCase.input,
         expected_projection: expected,
         actual_projection: actual,

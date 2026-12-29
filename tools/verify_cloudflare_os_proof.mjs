@@ -106,18 +106,15 @@ function scanSource(sourcePath) {
   const paths = sourceFiles(sourcePath);
   const source = readFileSync(paths.gadget, "utf8");
   const oldRepositoryName = new RegExp(["crol", "[-_]?", "list"].join(""), "i");
-  const forbidden = [
-    /(?:^|[^\w])(?:D1|KV|R2)(?:[^\w]|$)/i,
-    /(?:@cloudflare|cloudflare:|wrangler)/i,
-    /(?:process\.env|secret|password|bearer|api[_-]?key|token)/i,
-    /(?:fetch\s*\(|https?:\/\/|WebSocket|XMLHttpRequest)/i,
-    /(?:\bllm\b|openai|anthropic|ai_gateway)/i,
-    /(?:entity_resolution|public_relationship_graph|source_records|worker\/src|capabilities\/)/i,
-    /(?:site\/|\/Users\/|resident_path)/i,
-    oldRepositoryName,
-    /(?:create_watch|preview_watch|get_notice)/i,
-  ];
-  for (const pattern of forbidden) assert(!pattern.test(source), `Gadget source matches forbidden pattern ${pattern}`);
+  assert(!/(?:^|[^\w])(?:D1|KV|R2)(?:[^\w]|$)/i.test(source), "Gadget source names a Cloudflare store binding");
+  assert(!/(?:@cloudflare|cloudflare:|wrangler)/i.test(source), "Gadget source imports a Cloudflare package");
+  assert(!/(?:process\.env|secret|password|bearer|api[_-]?key|token)/i.test(source), "Gadget source names a credential");
+  assert(!/(?:fetch\s*\(|https?:\/\/|WebSocket|XMLHttpRequest)/i.test(source), "Gadget source performs ambient network IO");
+  assert(!/(?:\bllm\b|openai|anthropic|ai_gateway)/i.test(source), "Gadget source invokes a model");
+  assert(!/(?:entity_resolution|public_relationship_graph|source_records|worker\/src|capabilities\/)/i.test(source), "Gadget source imports internal semantic modules");
+  assert(!/(?:site\/|\/Users\/|resident_path)/i.test(source), "Gadget source references local or resident paths");
+  assert(!oldRepositoryName.test(source), "Gadget source references legacy repository name");
+  assert(!/(?:create_watch|preview_watch|get_notice)/i.test(source), "Gadget source references ungranted tools");
   assert(!/from\s+["']/.test(source), "Gadget source must not import a runtime or semantic module");
   assert(!/\b(?:DB|SUBS|ALERT_STATE|BUCKET|R2_BUCKET)\b/.test(source), "Gadget source names a store binding");
   assert(source.includes("callTool"), "Gadget does not call the Gatekeeper surface");
@@ -203,6 +200,20 @@ async function exerciseMcpGatekeeper() {
   }
 }
 
+function assertSameIdSet(actualIds, expectedIds, message) {
+  const actualSet = new Set(actualIds);
+  const expectedSet = new Set(expectedIds);
+  assert(actualIds.length === expectedIds.length && actualSet.size === expectedSet.size, message);
+  for (const id of expectedSet) assert(actualSet.has(id), message);
+}
+
+function contractSourceProvenance({ procurement_id: id, provenance }) {
+  return {
+    id,
+    source_observations: (provenance?.source_observations || []).map(({ source_observation_ref: ref }) => ref),
+  };
+}
+
 function verifyWorkbook(workbook, calls, fixture) {
   assert(workbook?.schema === "cloudflare_os.entity_research_workbook.v1", "workbook schema drifted");
   assert(workbook.model_enabled === false, "workbook requires a model");
@@ -213,22 +224,20 @@ function verifyWorkbook(workbook, calls, fixture) {
   assert(workbook.groups.relationships?.capability_reference === "entity.relationships.get@1", "relationship group is not relationship output");
   assert(workbook.groups.notices?.results, "notice group is missing results");
   assert(workbook.groups.contracts?.results, "contracts group is missing results");
-  const hashes = {};
-  for (const { name } of calls) {
-    const record = workbook.calls.find(({ tool }) => tool === name);
-    const result = workbook.groups[
-      name === "get_entity_dossier" ? "entity"
-        : name === "get_entity_relationships" ? "relationships"
-          : name === "search_notices" ? "notices" : "contracts"
-    ];
-    hashes[name] = semanticHash(result);
-    assert(hashes[name] === fixture.expected.result_semantic_sha256[name], `semantic result hash drifted for ${name}`);
-    assert(record.arguments, `missing arguments for ${name}`);
-  }
-  assertEqual(workbook.groups.notices.results.map(({ request_id: id }) => id).sort(), fixture.expected.notice_request_ids, "notice result identity drifted");
-  assertEqual(workbook.groups.relationships.graph.nodes.map(({ id }) => id).sort(), fixture.expected.relationship_node_ids, "relationship node identity drifted");
-  assertEqual(workbook.groups.contracts.results.map(({ procurement_id: id }) => id), fixture.expected.contract_procurement_ids, "contract procurement identity drifted");
   const args = new Map(workbook.calls.map(({ tool, arguments: argumentsValue }) => [tool, argumentsValue]));
+  const hashes = {
+    get_entity_dossier: semanticHash(workbook.groups.entity),
+    get_entity_relationships: semanticHash(workbook.groups.relationships),
+    search_notices: semanticHash(workbook.groups.notices),
+    browse_contracts: semanticHash(workbook.groups.contracts),
+  };
+  for (const name of ["get_entity_dossier", "get_entity_relationships", "search_notices", "browse_contracts"]) {
+    assert(hashes[name] === fixture.expected.result_semantic_sha256[name], `semantic result hash drifted for ${name}`);
+    assert(args.get(name), `missing arguments for ${name}`);
+  }
+  assertSameIdSet(workbook.groups.notices.results.map(({ request_id: id }) => id), fixture.expected.notice_request_ids, "notice result identity drifted");
+  assertSameIdSet(workbook.groups.relationships.graph.nodes.map(({ id }) => id), fixture.expected.relationship_node_ids, "relationship node identity drifted");
+  assertEqual(workbook.groups.contracts.results.map(({ procurement_id: id }) => id), fixture.expected.contract_procurement_ids, "contract procurement identity drifted");
   assert(args.get("search_notices").limit === fixture.expected.bounds.notice_limit, "notice limit drifted");
   assert(args.get("browse_contracts").limit === fixture.expected.bounds.contract_limit, "contract limit drifted");
   assert(args.get("get_entity_relationships").depth === fixture.expected.bounds.relationship_depth, "relationship depth drifted");
@@ -275,10 +284,7 @@ function verifyWorkbook(workbook, calls, fixture) {
           provenance.source,
         ])).values()],
       notice_source_ids: workbook.groups.notices.results.map(({ request_id: id }) => `city_record:${id}`),
-      contract_sources: workbook.groups.contracts.results.map(({ procurement_id: id, provenance }) => ({
-        id,
-        source_observations: (provenance?.source_observations || []).map(({ source_observation_ref: ref }) => ref),
-      })),
+      contract_sources: workbook.groups.contracts.results.map(contractSourceProvenance),
     },
     model_enabled: workbook.model_enabled,
     workbook_semantic_sha256: stableSemanticHash(workbook),
