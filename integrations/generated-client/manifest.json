@@ -621,6 +621,38 @@
       ],
       "canonical_link_fields": [],
       "canonical_link_policy": "Validated responses are returned without projection; canonical links remain in their public response fields."
+    },
+    {
+      "reference": "capital.projects.get@1",
+      "id": "capital.projects.get",
+      "version": "1.0.0",
+      "family": "procurement",
+      "method": "capitalProjectsGet",
+      "tool": "get_capital_project",
+      "input_schema_file": "schemas/capital_projects_get.input.schema.json",
+      "output_schema_file": "schemas/capital_projects_get.output.schema.json",
+      "bounds": {
+        "input": {
+          "projectMaximumLength": 200
+        },
+        "output": {
+          "maximumMatches": 8,
+          "maximumWorks": 10,
+          "maximumOtherBudgets": 10,
+          "maximumBytes": 57344
+        }
+      },
+      "availability": [
+        "available",
+        "several_matches",
+        "not_found",
+        "unavailable"
+      ],
+      "canonical_link_fields": [
+        "history.url",
+        "matches[].url"
+      ],
+      "canonical_link_policy": "Validated responses are returned without projection; canonical links remain in their public response fields."
     }
   ]
 }

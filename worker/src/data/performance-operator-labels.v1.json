@@ -2,7 +2,7 @@
   "schema": "cityscroll.performance.operator_inventory.v1",
   "manifest_version": "rum-surfaces-v1",
   "registry_version": "1.0.0",
-  "registry_hash": "524966db7d61edd9445ff364857c9432cd449f009051183da1e4e7f23829ac1d",
+  "registry_hash": "6a9207344d119b8ab298d4d217d1e73e21707fde1b9f82af4fc709218df80107",
   "surfaces": [
     {
       "surface_id": "about",
@@ -549,6 +549,72 @@
       "supersedes": [],
       "introduced_version": "1.0.0",
       "owner_source_path": "site/contracts-capability-compare.html"
+    },
+    {
+      "surface_id": "capital-project",
+      "operator_label": "Capital project page",
+      "kind": "surface",
+      "parent": null,
+      "route_family": "record-capital-project",
+      "architecture_container_ref": "browser_site",
+      "delivery_class": "pages_edge",
+      "applicable_metric_ids": [
+        "cls_score",
+        "content_ready_ms",
+        "fcp_ms",
+        "inp_ms",
+        "lcp_ms",
+        "ttfb_ms"
+      ],
+      "semantic_readiness": {
+        "contract_id": "page-content-ready-v1",
+        "metric_id": "content_ready_ms",
+        "terminal_result_states": [
+          "content",
+          "empty",
+          "unavailable",
+          "error"
+        ],
+        "definition": "The surface has meaningful primary content or an honest empty, unavailable, or error state. DOM presence and spinner removal alone are insufficient."
+      },
+      "lifecycle_state": "planned",
+      "aliases": [],
+      "supersedes": [],
+      "introduced_version": "1.0.0",
+      "owner_source_path": "site/capital_project_page.mjs"
+    },
+    {
+      "surface_id": "capital-projects",
+      "operator_label": "Capital project search",
+      "kind": "surface",
+      "parent": null,
+      "route_family": "information-capital-projects",
+      "architecture_container_ref": "browser_site",
+      "delivery_class": "pages_edge",
+      "applicable_metric_ids": [
+        "cls_score",
+        "content_ready_ms",
+        "fcp_ms",
+        "inp_ms",
+        "lcp_ms",
+        "ttfb_ms"
+      ],
+      "semantic_readiness": {
+        "contract_id": "page-content-ready-v1",
+        "metric_id": "content_ready_ms",
+        "terminal_result_states": [
+          "content",
+          "empty",
+          "unavailable",
+          "error"
+        ],
+        "definition": "The surface has meaningful primary content or an honest empty, unavailable, or error state. DOM presence and spinner removal alone are insufficient."
+      },
+      "lifecycle_state": "planned",
+      "aliases": [],
+      "supersedes": [],
+      "introduced_version": "1.0.0",
+      "owner_source_path": "site/capital_project_page.mjs"
     },
     {
       "surface_id": "changelog",

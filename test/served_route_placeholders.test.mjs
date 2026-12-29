@@ -9,6 +9,9 @@ import test from "node:test";
 import { primaryDocumentOutputs } from "../tools/build_primary_documents.mjs";
 import { OVERSIGHT_FINDING_PAGES_PATH } from "../tools/build_oversight_page.mjs";
 import { ROUTE_INVENTORY } from "../tools/pages_route_parity.mjs";
+import { capitalProjectIndex } from "../capabilities/capital_projects.mjs";
+import { renderCapitalProjectSearch } from "../site/capital_project_page.mjs";
+import { capitalProjectFiles } from "../worker/test/capital_projects_fixture.mjs";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const PLACEHOLDER = /__[A-Za-z0-9_]+__/;
@@ -25,6 +28,8 @@ test("every HTML route is placeholder-free after the production asset stamping s
   for (const [slug, page] of Object.entries(findings)) {
     generated.set(join(ROOT, `site/oversight/${slug}/index.html`), page.html);
   }
+  // The edge makes the capital project search from the published list of names.
+  generated.set(join(ROOT, "site/capital-projects/index.html"), renderCapitalProjectSearch(capitalProjectIndex(capitalProjectFiles()["capital-project-history/names.json"])));
   // Organization pages served outside this repository stay in the inventory so
   // production can still be checked, but this build does not contain their files.
   for (const route of ROUTE_INVENTORY.filter((entry) => entry.kind === "html" && entry.externalSameOrigin !== true)) {

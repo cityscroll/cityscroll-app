@@ -18,6 +18,7 @@ import { EXAMS_BROWSE_CAPABILITY } from "./exams.mjs";
 import { PROCUREMENT_OVERSIGHT_CAPABILITY } from "./procurement_oversight.mjs";
 import { VENDOR_PAYMENTS_CAPABILITY } from "./vendor_payments.mjs";
 import { BID_OPENINGS_BROWSE_CAPABILITY } from "./bid_openings.mjs";
+import { CAPITAL_PROJECT_CAPABILITY } from "./capital_projects.mjs";
 
 const SEMVER = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 
@@ -90,6 +91,7 @@ export const CAPABILITY_REGISTRY = deepFreeze([
   PROCUREMENT_OVERSIGHT_CAPABILITY,
   VENDOR_PAYMENTS_CAPABILITY,
   BID_OPENINGS_BROWSE_CAPABILITY,
+  CAPITAL_PROJECT_CAPABILITY,
 ]);
 
 validateCapabilityRegistry(CAPABILITY_REGISTRY);

@@ -1,0 +1,189 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "capability_reference",
+    "availability",
+    "project",
+    "matched_by",
+    "history",
+    "matches",
+    "coverage",
+    "freshness",
+    "error"
+  ],
+  "properties": {
+    "capability_reference": {
+      "type": "string",
+      "const": "capital.projects.get@1"
+    },
+    "availability": {
+      "type": "string",
+      "enum": [
+        "available",
+        "several_matches",
+        "not_found",
+        "unavailable"
+      ]
+    },
+    "project": {
+      "type": "string"
+    },
+    "matched_by": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "fms_id",
+        "project_id",
+        "name",
+        null
+      ]
+    },
+    "history": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "fms_id": {
+          "type": "string",
+          "description": "The City's budget number for the project."
+        },
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "change": {
+          "type": "object",
+          "description": "First, latest and highest budget, with the report each came from."
+        },
+        "budgets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "reports",
+              "managing_agency",
+              "total_budget_usd"
+            ],
+            "properties": {
+              "label": {
+                "type": "string",
+                "description": "The City reports that gave this figure, in words."
+              },
+              "reports": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[0-9]{6}$"
+                },
+                "description": "The same reports as year and month: 202609 is the September 2026 report."
+              },
+              "managing_agency": {
+                "type": "string"
+              },
+              "total_budget_usd": {
+                "type": "integer",
+                "description": "Total budget in whole dollars."
+              }
+            }
+          }
+        },
+        "works": {
+          "type": "array",
+          "maxItems": 10,
+          "description": "The projects this budget pays for, each with every completion date the City gave and its other budgets."
+        },
+        "source": {
+          "type": "object"
+        },
+        "record": {
+          "type": "object"
+        }
+      }
+    },
+    "matches": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": [
+          "fms_id",
+          "name",
+          "url",
+          "budgets"
+        ],
+        "properties": {
+          "fms_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "budgets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "label",
+                "reports",
+                "managing_agency",
+                "total_budget_usd"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "description": "The City reports that gave this figure, in words."
+                },
+                "reports": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[0-9]{6}$"
+                  },
+                  "description": "The same reports as year and month: 202609 is the September 2026 report."
+                },
+                "managing_agency": {
+                  "type": "string"
+                },
+                "total_budget_usd": {
+                  "type": "integer",
+                  "description": "Total budget in whole dollars."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "coverage": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "freshness": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "error": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

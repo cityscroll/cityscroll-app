@@ -854,6 +854,37 @@
       "canonical_link_fields": [],
       "canonical_link_policy": "Validated responses are returned without projection; canonical links remain in their public response fields.",
       "evidence_class": "local_contract"
+    },
+    {
+      "schema": "cityscroll.integration_recipe.v1",
+      "id": "procurement.capability-recipe",
+      "family": "procurement",
+      "capability_reference": "capital.projects.get@1",
+      "method": "capitalProjectsGet",
+      "input": {
+        "project": "RED-366"
+      },
+      "bounded_output": {
+        "availability": "available",
+        "matched_by": "fms_id",
+        "latest_period": "202609",
+        "latest_budget_usd": 38400822,
+        "first_period": "202305",
+        "first_budget_usd": 27895366
+      },
+      "output_schema": "schemas/capital_projects_get.output.schema.json",
+      "availability": [
+        "available",
+        "several_matches",
+        "not_found",
+        "unavailable"
+      ],
+      "canonical_link_fields": [
+        "history.url",
+        "matches[].url"
+      ],
+      "canonical_link_policy": "Validated responses are returned without projection; canonical links remain in their public response fields.",
+      "evidence_class": "local_contract"
     }
   ],
   "unsupported_question": {
