@@ -51,6 +51,7 @@ export const LOCAL_TOOLS = Object.freeze({
   get_contract: { local: true },
   browse_contracts: { local: true },
   browse_bid_openings: { needs: DATA_STORE },
+  browse_contracts_ending: { needs: DATA_STORE },
   analyze_contracts: { local: true },
   get_vendor_payments: { needs: DATA_STORE },
   get_capital_project: { needs: DATA_STORE },
@@ -73,6 +74,7 @@ export const LOCAL_TOOLS = Object.freeze({
 /** The files each data store tool reads, under data/<dataset>/. A `folders` entry holds one file per record or shard. */
 const STORE_TOOLS = Object.freeze({
   browse_bid_openings: { dataset: "bid-ledger", files: ["index.json", "bidders.json"], folders: ["openings"] },
+  browse_contracts_ending: { dataset: "contracts-ending", files: ["index.json"], folders: ["months", "agencies", "industries"] },
   get_vendor_payments: { dataset: "vendor-payments", files: ["index.json", "names.json"], folders: ["shards", "stems"] },
   get_capital_project: { dataset: "capital-project-history", files: ["index.json", "names.json"], folders: ["shards"] },
   get_mta_contracts: { dataset: "mta-yearly-contracts", files: ["index.json", "companies.json", "list.json"], folders: ["shards"] },

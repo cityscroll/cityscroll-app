@@ -1,0 +1,55 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "months": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12,
+      "default": 3,
+      "description": "Contracts that end within this many months of the day of the list."
+    },
+    "agency": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "description": "Slug, for example department-of-parks-and-recreation, or the whole name as printed."
+    },
+    "industry": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "description": "Slug, for example construction, or the whole name as printed."
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "default": 20
+    },
+    "offset": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000,
+      "default": 0,
+      "description": "next_offset from the previous page; repeat the same filters."
+    },
+    "identifier_path": {
+      "type": "string",
+      "maxLength": 1024,
+      "description": "JSON Pointer to the identifier array named by a continuation."
+    },
+    "identifier_offset": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Offset for identifier arrays only; use the returned continuation with unchanged result filters."
+    },
+    "identifier_limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "default": 10,
+      "description": "Maximum identifiers per array; counts and replay continuations accompany sampled arrays."
+    }
+  }
+}

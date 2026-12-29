@@ -216,6 +216,8 @@ const DATED_ANSWERS = Object.freeze({
     const sources = result.coverage?.sources || [];
     return sources.length ? oldestPerKind(sources.map((source) => recordDate("bid_openings", source.read_on, options))) : [];
   },
+  // The list is one daily read of PASSPort's contracts file.
+  browse_contracts_ending: (result, options) => [recordDate("passport_contracts", result.freshness?.read_on, options)],
   get_capital_project: (result, options) => [recordDate("capital_projects", result.freshness?.as_of, options)],
   analyze_contracts: (result, options) => [recordDate("contract_totals", result.population?.source_population?.observed_at || result.freshness?.as_of, options)],
   get_vendor_payments: (result, options) => (result.coverage?.fiscal_years?.length ? [paymentDate(result.coverage.fiscal_years, options)] : []),

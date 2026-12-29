@@ -1,0 +1,21 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/contracts-ending-lookup",
+  "status": "implemented",
+  "fingerprint": "contracts-ending-lookup.v1",
+  "updated_at": "2026-12-29T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "contracts-ending-capability",
+      "path": "capabilities/contracts_ending.mjs"
+    },
+    {
+      "id": "contracts-ending-worker-adapter",
+      "path": "worker/src/contracts_ending.mjs"
+    },
+    {
+      "id": "contracts-ending-regressions",
+      "path": "worker/test/contracts_ending_route.test.mjs"
+    }
+  ]
+}

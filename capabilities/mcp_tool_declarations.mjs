@@ -87,6 +87,13 @@ import {
   CAPITAL_PROJECT_REPRESENTATIONS,
 } from "./capital_projects.mjs";
 import {
+  CONTRACTS_ENDING_AVAILABILITY,
+  CONTRACTS_ENDING_BROWSE_CAPABILITY_REFERENCE,
+  CONTRACTS_ENDING_BROWSE_LIMITS,
+  CONTRACTS_ENDING_BROWSE_PROVIDER_ID,
+  CONTRACTS_ENDING_BROWSE_REPRESENTATIONS,
+} from "./contracts_ending.mjs";
+import {
   MTA_CONTRACTS_AVAILABILITY,
   MTA_CONTRACTS_CAPABILITY_REFERENCE,
   MTA_CONTRACTS_LIMITS,
@@ -250,6 +257,7 @@ export const MCP_CONTRACTS_ANALYSIS_ADAPTER = Object.freeze({
 
 export const MCP_VENDOR_PAYMENTS_ADAPTER = Object.freeze({ id: "mcp.get_vendor_payments@1", capabilityReference: VENDOR_PAYMENTS_CAPABILITY_REFERENCE, providerId: VENDOR_PAYMENTS_PROVIDER_ID, route: "POST /mcp", tool: "get_vendor_payments", surface: "MCP", representations: VENDOR_PAYMENTS_REPRESENTATIONS });
 export const MCP_BID_OPENINGS_BROWSE_ADAPTER = Object.freeze({ id: "mcp.browse_bid_openings@1", capabilityReference: BID_OPENINGS_BROWSE_CAPABILITY_REFERENCE, providerId: BID_OPENINGS_BROWSE_PROVIDER_ID, route: "POST /mcp", tool: "browse_bid_openings", surface: "MCP", representations: BID_OPENINGS_BROWSE_REPRESENTATIONS });
+export const MCP_CONTRACTS_ENDING_BROWSE_ADAPTER = Object.freeze({ id: "mcp.browse_contracts_ending@1", capabilityReference: CONTRACTS_ENDING_BROWSE_CAPABILITY_REFERENCE, providerId: CONTRACTS_ENDING_BROWSE_PROVIDER_ID, route: "POST /mcp", tool: "browse_contracts_ending", surface: "MCP", representations: CONTRACTS_ENDING_BROWSE_REPRESENTATIONS });
 export const MCP_CAPITAL_PROJECT_ADAPTER = Object.freeze({ id: "mcp.get_capital_project@1", capabilityReference: CAPITAL_PROJECT_CAPABILITY_REFERENCE, providerId: CAPITAL_PROJECT_PROVIDER_ID, route: "POST /mcp", tool: "get_capital_project", surface: "MCP", representations: CAPITAL_PROJECT_REPRESENTATIONS });
 export const MCP_MTA_CONTRACTS_ADAPTER = Object.freeze({ id: "mcp.get_mta_contracts@1", capabilityReference: MTA_CONTRACTS_CAPABILITY_REFERENCE, providerId: MTA_CONTRACTS_PROVIDER_ID, route: "POST /mcp", tool: "get_mta_contracts", surface: "MCP", representations: MTA_CONTRACTS_REPRESENTATIONS });
 export const MCP_PROCUREMENT_OVERSIGHT_ADAPTER = Object.freeze({ id: "mcp.get_procurement_oversight@1", capabilityReference: PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE, providerId: PROCUREMENT_OVERSIGHT_PROVIDER_ID, route: "POST /mcp", tool: "get_procurement_oversight", surface: "MCP", representations: PROCUREMENT_OVERSIGHT_REPRESENTATIONS });
@@ -513,6 +521,53 @@ const BID_OPENINGS_BROWSE_OUTPUT_SCHEMA = Object.freeze({
     pagination: { type: ["object", "null"] },
     filters: { type: ["object", "null"] },
     coverage: { type: ["object", "null"] },
+    freshness: { type: ["object", "null"] },
+    error: { type: ["string", "null"] },
+  },
+});
+const CONTRACTS_ENDING_FIGURES = Object.freeze({ entries: { type: "integer" }, contract_amount: { type: "string" }, entries_without_a_contract_amount: { type: "integer" } });
+const CONTRACTS_ENDING_BROWSE_OUTPUT_SCHEMA = Object.freeze({
+  type: "object", additionalProperties: false,
+  required: ["capability_reference", "availability", "request", "contracts", "matched", "matched_note", "next_offset", "summary", "coverage", "source", "freshness", "error"],
+  properties: {
+    capability_reference: { type: "string", const: CONTRACTS_ENDING_BROWSE_CAPABILITY_REFERENCE },
+    availability: { type: "string", enum: [...CONTRACTS_ENDING_AVAILABILITY] },
+    request: { type: "object" },
+    contracts: {
+      type: ["array", "null"], maxItems: CONTRACTS_ENDING_BROWSE_LIMITS.maximum,
+      items: {
+        type: "object",
+        required: ["contract_id", "agency", "vendor", "end_date", "contract_amount", "source_url"],
+        properties: {
+          contract_id: { type: "string" }, epin: { type: ["string", "null"] }, title: { type: ["string", "null"] },
+          agency: { type: "string" }, vendor: { type: ["string", "null"] }, industry: { type: ["string", "null"] },
+          end_date: { type: "string", description: "The latest registered end date." },
+          end_date_source: { type: "string", enum: ["contract", "revision"] },
+          contract_amount: { type: ["string", "null"], description: "Exact dollars. Null when the file holds only changes to the contract." },
+          latest_action_amount: { type: ["string", "null"], description: "The amount of the latest action alone, not of the contract." },
+          months_until_end: { type: "integer", minimum: 1, maximum: 12 },
+          registered_as_renewal: { type: ["boolean", "null"], description: "Whether the contract's own row prints the method Renewal. Null when that row is not in the file." },
+          holder_contracts_with_agency: { type: ["integer", "null"], description: "Registered contracts in the whole file with this vendor and agency as printed, this one included." },
+          source_url: { type: "string" },
+        },
+      },
+    },
+    matched: { type: ["integer", "null"], minimum: 0 },
+    matched_note: { type: ["string", "null"], description: "Why matched is null." },
+    next_offset: { type: ["integer", "null"], minimum: 1 },
+    summary: {
+      type: ["object", "null"], description: "Only without an agency or industry, at offset 0. Its figures are for all twelve months.",
+      properties: {
+        figures_are_for: { type: "string" },
+        totals: { type: "object", properties: CONTRACTS_ENDING_FIGURES },
+        by_months_until_end: { type: "array", items: { type: "object", properties: CONTRACTS_ENDING_FIGURES } },
+        agencies_with_the_most_contracts: { type: "array", maxItems: CONTRACTS_ENDING_BROWSE_LIMITS.summaryAgencies, items: { type: "object", properties: CONTRACTS_ENDING_FIGURES } },
+        agencies_in_all: { type: "integer" },
+        industries: { type: "array", items: { type: "object", properties: CONTRACTS_ENDING_FIGURES } },
+      },
+    },
+    coverage: { type: ["object", "null"] },
+    source: { type: ["object", "null"] },
     freshness: { type: ["object", "null"] },
     error: { type: ["string", "null"] },
   },
@@ -940,6 +995,22 @@ const MCP_REGISTERED_AND_PILOT_TOOLS = [
     annotations: MCP_PUBLIC_READ_ANNOTATIONS,
   },
   {
+    name: "browse_contracts_ending",
+    description: "List registered City contracts by their registered end date: which end in the next 1 to 12 months, at which agency, in which industry, and which vendor holds each. Give months (default 3), and agency or industry by slug or whole printed name to narrow the list. A name that is not listed is refused, with the slugs that are. Each contract has its end date, vendor, title, contract amount, contract id, whether it was registered as a renewal, and how many registered contracts the vendor has with that agency. The rows come from PASSPort Public, which lists contracts from about late 2020 on. An end date is not a bid opportunity, and it does not say whether the City will renew, extend or bid the work again. An amount that is not in the file is null. For the next page, repeat the request with next_offset as offset.",
+    inputSchema: {
+      type: "object", additionalProperties: false,
+      properties: {
+        months: { type: "integer", minimum: CONTRACTS_ENDING_BROWSE_LIMITS.monthsMinimum, maximum: CONTRACTS_ENDING_BROWSE_LIMITS.monthsMaximum, default: CONTRACTS_ENDING_BROWSE_LIMITS.monthsDefault, description: "Contracts that end within this many months of the day of the list." },
+        agency: { type: "string", minLength: 1, maxLength: CONTRACTS_ENDING_BROWSE_LIMITS.filterMaximumLength, description: "Slug, for example department-of-parks-and-recreation, or the whole name as printed." },
+        industry: { type: "string", minLength: 1, maxLength: CONTRACTS_ENDING_BROWSE_LIMITS.filterMaximumLength, description: "Slug, for example construction, or the whole name as printed." },
+        limit: { type: "integer", minimum: CONTRACTS_ENDING_BROWSE_LIMITS.minimum, maximum: CONTRACTS_ENDING_BROWSE_LIMITS.maximum, default: CONTRACTS_ENDING_BROWSE_LIMITS.default },
+        offset: { type: "integer", minimum: 0, maximum: CONTRACTS_ENDING_BROWSE_LIMITS.offsetMaximum, default: 0, description: "next_offset from the previous page; repeat the same filters." },
+      },
+    },
+    outputSchema: CONTRACTS_ENDING_BROWSE_OUTPUT_SCHEMA,
+    annotations: MCP_PUBLIC_READ_ANNOTATIONS,
+  },
+  {
     name: "analyze_contracts",
     description: "Rank groups by agency, vendor, fiscal year, or amount band. Uses the registered-contract population. Reports registered value or contract count, a scope denominator, and coverage. Each group gives contract_count, contract_sample (default 10, maximum 50; id, procurement_id, canonical href), and an exact browse_contracts continuation. Null procurement_id/href means no individual detail record is published. Groups are paginated in filters.pagination to keep research responses below 64 KiB; repeat the same filters with next_cursor. Does not report payments or spending: get_vendor_payments does, for one company. Omit agency to discover filters.discovery.agency.accepted_labels; retry an unrecognized label using a suggested exact label. fiscal_year is derived from registration date, July 1 through June 30.",
     inputSchema: {
@@ -1288,6 +1359,7 @@ const MCP_REGISTERED_AND_PILOT_TOOL_BINDINGS = Object.freeze([
     annotations: MCP_PUBLIC_READ_ANNOTATIONS,
   }),
   Object.freeze({ name: "browse_bid_openings", operationClass: "read", schemaReference: BID_OPENINGS_BROWSE_CAPABILITY_REFERENCE, capabilityReference: BID_OPENINGS_BROWSE_CAPABILITY_REFERENCE, adapterId: MCP_BID_OPENINGS_BROWSE_ADAPTER.id, authorityClass: "public_read", storeAccess: "provider-only", bounds: BID_OPENINGS_BROWSE_LIMITS, annotations: MCP_PUBLIC_READ_ANNOTATIONS }),
+  Object.freeze({ name: "browse_contracts_ending", operationClass: "read", schemaReference: CONTRACTS_ENDING_BROWSE_CAPABILITY_REFERENCE, capabilityReference: CONTRACTS_ENDING_BROWSE_CAPABILITY_REFERENCE, adapterId: MCP_CONTRACTS_ENDING_BROWSE_ADAPTER.id, authorityClass: "public_read", storeAccess: "provider-only", bounds: CONTRACTS_ENDING_BROWSE_LIMITS, annotations: MCP_PUBLIC_READ_ANNOTATIONS }),
   Object.freeze({
     name: "analyze_contracts",
     operationClass: "read",

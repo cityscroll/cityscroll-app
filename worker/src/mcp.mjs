@@ -9,6 +9,7 @@ import { boundResearchToolResult, decodeOffsetCursor, encodeOffsetCursor, fitRes
 //   get_entity_relationships     — one bounded, evidence-bearing public graph
 //   get_contract / browse_contracts — canonical Contracts objects from the shared read model
 //   browse_bid_openings          — who bid and what they asked, from the published bid records
+//   browse_contracts_ending      — registered contracts by end date, from the published list
 //   preview_watch                — plain English → lens filter → live results (LLM, metered)
 //   create_watch                 — named clients only during the browser signup abuse hold
 // No list/delete tools: watch management stays behind the emailed unsubscribe links,
@@ -77,6 +78,8 @@ import { executeCapitalProject, formatCapitalProjectText } from "../../capabilit
 import { mcpCapitalProjectInput, workerCapitalProjects } from "./capital_projects.mjs";
 import { executeMtaContracts, formatMtaContractsText } from "../../capabilities/mta_contracts.mjs";
 import { mcpMtaContractsInput, workerMtaContracts } from "./mta_contracts.mjs";
+import { executeContractsEndingBrowse, formatContractsEndingText } from "../../capabilities/contracts_ending.mjs";
+import { workerContractsEndingBrowse } from "./contracts_ending.mjs";
 import { executeRulesBrowse, rulesBrowseProvider, RULES_BROWSE_LIMITS } from "../../capabilities/rules.mjs";
 import { executeExamsBrowse, examsBrowseProvider, EXAMS_BROWSE_LIMITS } from "../../capabilities/exams.mjs";
 import {
@@ -634,6 +637,14 @@ async function answerTool(env, req, name, args, { federatedProvider, dated }) {
         return structuredResult(result, formatBidOpeningsText(result));
       } catch (error) {
         return toolError(error?.message || "Bid openings request is invalid.");
+      }
+    }
+    case "browse_contracts_ending": {
+      try {
+        const result = await executeContractsEndingBrowse(workerContractsEndingBrowse(env), args ?? {});
+        return structuredResult(result, formatContractsEndingText(result));
+      } catch (error) {
+        return toolError(error?.message || "Contracts by end date request is invalid.");
       }
     }
     case "analyze_contracts": {

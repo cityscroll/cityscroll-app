@@ -33,6 +33,8 @@ import { capitalProjectFiles } from "./capital_projects_fixture.mjs";
 import { executeMtaContracts } from "../../capabilities/mta_contracts.mjs";
 import { mcpMtaContractsInput, workerMtaContracts } from "../src/mta_contracts.mjs";
 import { mtaContractFiles } from "./mta_contracts_fixture.mjs";
+import { executeContractsEndingBrowse } from "../../capabilities/contracts_ending.mjs";
+import { workerContractsEndingBrowse } from "../src/contracts_ending.mjs";
 import { workerNoticeGet } from "../src/notice.mjs";
 import { workerD1EntityRelationships } from "../src/public_relationship_graph.mjs";
 import { executeFederatedSearchPage, workerFederatedSearch } from "../src/search.mjs";
@@ -44,6 +46,10 @@ import { buildProcurementBrowseCapabilityIndex } from "../../site/procurement_br
 
 // Published bid records, cut to a few openings.
 const BID_LEDGER_SLICE = JSON.parse(readFileSync(new URL("./fixtures/bid-ledger/release-slice.json", import.meta.url), "utf8"));
+
+// A published list of contracts by end date, made from invented rows.
+const CONTRACTS_ENDING_SLICE = JSON.parse(readFileSync(new URL("./fixtures/contracts-ending/release-slice.json", import.meta.url), "utf8"));
+const contractsEndingFiles = () => Object.fromEntries(Object.entries(CONTRACTS_ENDING_SLICE).map(([name, document]) => [`contracts-ending/${name}`, document]));
 
 export const CAPABILITY_TOOL_CASES = Object.freeze([
   Object.freeze({
@@ -93,6 +99,11 @@ export const CAPABILITY_TOOL_CASES = Object.freeze([
     capabilityReference: "bid_openings.browse@1",
     name: "browse_bid_openings",
     arguments: Object.freeze({ number: "82626B0055" }),
+  }),
+  Object.freeze({
+    capabilityReference: "contracts.ending.browse@1",
+    name: "browse_contracts_ending",
+    arguments: Object.freeze({ months: 12, agency: "department-of-example-parks" }),
   }),
   Object.freeze({
     capabilityReference: "contracts.analysis@1",
@@ -396,7 +407,7 @@ export function createRemoteMcpFixtureEnv() {
   return {
     env: {
       ...vendorPaymentsDataPlane({
-        files: { ...capitalProjectFiles(), ...mtaContractFiles() },
+        files: { ...capitalProjectFiles(), ...mtaContractFiles(), ...contractsEndingFiles() },
         heads: {
           meetings: {
             group_name: "meetings",
@@ -531,6 +542,10 @@ export async function directCapabilityResults(env) {
   results.set("get_capital_project", await executeCapitalProject(
     workerCapitalProjects(env),
     mcpCapitalProjectInput(argsFor("get_capital_project")),
+  ));
+  results.set("browse_contracts_ending", await executeContractsEndingBrowse(
+    workerContractsEndingBrowse(env),
+    argsFor("browse_contracts_ending"),
   ));
   results.set("get_mta_contracts", await executeMtaContracts(
     workerMtaContracts(env),

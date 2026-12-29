@@ -74,6 +74,7 @@ test("initialize + tools/list expose retrieval and action tools", async () => {
     "get_contract",
     "browse_contracts",
     "browse_bid_openings",
+    "browse_contracts_ending",
     "analyze_contracts",
     "get_vendor_payments",
     "get_mta_contracts",
