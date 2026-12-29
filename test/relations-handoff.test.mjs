@@ -219,6 +219,8 @@ test("the negative vector and every boundary change are refused with a named rea
     ["citation_after_knowledge_date", (v) => { first(v).citations[1].published_on = "2026-07-01"; }],
     ["citation_digest_mismatch", (v) => { first(v).citations[1].excerpt = "The avenue will be resurfaced."; }],
     ["citation_excerpt_invalid", (v) => { first(v).citations[1].excerpt = "x".repeat(281); }],
+    ["citation_excerpt_invalid", (v) => { first(v).citations[1].excerpt = `on ${String.fromCharCode(26)}as needed${String.fromCharCode(26)} basis`; }],
+    ["citation_excerpt_invalid", (v) => { first(v).citations[1].excerpt = "see <b>this</b>"; }],
     ["mixed_generations", (v) => { v.projection.release_id = "20260701T000000Z-0123456789ab"; }],
     ["release_digest_mismatch", (v) => { v.projection.release_content_sha256 = "0".repeat(64); }],
     ["method_version_mismatch", (v) => { v.projection.method_version = 2; }],

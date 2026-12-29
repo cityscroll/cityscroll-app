@@ -61,6 +61,7 @@
     "Each release row of these families carries an evidence token as its value. The token names one evidence record.",
     "An evidence record names two public endpoints and the out row and the in row that carry its token.",
     "It has one citation for the out endpoint and then one for the in endpoint. Each has a public https source, a page or a row, a day, a short excerpt and the SHA-256 of that excerpt.",
+    "An excerpt and a scope are plain text as the source printed it: not blank, within the length limit, and with no angle bracket and no control character. A record whose words do not meet this is left out by the producer; the words are never altered to fit.",
     "No citation is dated after the day the rows became known.",
     "A field this contract does not list is refused at any depth.",
     "A record states what a source documents. It carries no score and no inference.",
