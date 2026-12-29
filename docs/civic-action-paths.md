@@ -16,8 +16,7 @@ broad fallback.
 Current-main characterization of rails, calendar, Following, Council joins,
 and board surfaces lives in
 [`docs/evidence/civic-action-paths/before/characterization-receipt.md`](evidence/civic-action-paths/before/characterization-receipt.md).
-The machine generalization audit is
-[`docs/evidence/civic-action-paths/generalization-audit.json`](evidence/civic-action-paths/generalization-audit.json).
+The committed generalization audit snapshot was retired with its rebuild step.
 Grounded coverage ratios and diagnostic classes are
 [`docs/evidence/civic-action-paths/action-path-coverage.json`](evidence/civic-action-paths/action-path-coverage.json).
 The closing documentation receipt is
