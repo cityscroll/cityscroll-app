@@ -754,6 +754,38 @@ test("PDF calendar fetch follows official calendar PDFs and keeps PDF links as d
   assert.equal(result.receipt.status, "ok");
 });
 
+test("a PDF calendar cell stamped CANCELED is read as a canceled meeting", () => {
+  const rows = parsePdfCalendarSource(pdfFixture("staten-island-cb-03-january-2027.txt"), pdfSource(
+    "staten-island-cb-03",
+    "https://www.nyc.gov/site/statenislandcb3/meetings/meetings.page",
+  ), { receipt: { status: "ok", observed_at: "2026-12-29T06:38:33Z" }, observedAt: "2026-12-29T06:38:33Z" });
+  // The board stamped January 5 and 12 CANCELED, at a slant across the cell.
+  assert.deepEqual(rows.map((row) => [row.date, row.title]), [
+    ["2027-01-05", "Canceled: Public Hearing"],
+    ["2027-01-06", "Public Hearing"],
+    ["2027-01-12", "Canceled: Public Hearing"],
+    ["2027-01-13", "Public Hearing"],
+    ["2027-01-26", "General Board"],
+  ]);
+  assert.equal(rows[0].record_id, "pdf-calendar:staten-island-cb-03:2027-01-05:public-hearing", "a cancellation keeps the meeting's address");
+  assert.deepEqual(rows.map((row) => row.address), [null, null, null, null, null], "a piece of the committee's name is not a place");
+});
+
+test("an evening meeting published in UTC keeps its New York day and time", () => {
+  // Queens Community Board 6 meets January 13 at 7 p.m. Its calendar says midnight UTC on the 14th.
+  const event = (uid, start) => `BEGIN:VEVENT\r\nUID:${uid}@google.com\r\nDTSTART:${start}\r\nSUMMARY:Community Board 6 Meeting\r\nEND:VEVENT\r\n`;
+  const rows = parseGoogleCalendarSource(
+    `BEGIN:VCALENDAR\r\n${event("3jleqbobl4t7vnl4tqcnerr79q", "20270114T000000Z")}${event("4hm1k17935p22oumg40a1taqbf", "20270414T230000Z")}END:VCALENDAR`,
+    { adapter: "google_calendar_v1", board_id: "queens-cb-06", url: "https://www.nyc.gov/site/queenscb6/calendar/calendar.page", role: "upcoming_meetings" },
+    { observedAt: "2026-12-29T06:38:33Z", receipt: { status: "ok", observed_at: "2026-12-29T06:38:33Z" } },
+  );
+  assert.deepEqual(rows.map((row) => [row.date, row.start_at]), [
+    ["2027-01-13", "2027-01-13T19:00:00-05:00"],
+    ["2027-04-14", "2027-04-14T19:00:00-04:00"],
+  ]);
+  assert.equal(rows[0].record_id, "3jleqbobl4t7vnl4tqcnerr79q@google.com::2027-01-14", "the meeting's address does not change");
+});
+
 // --- cef222171a737 acquisition invariants ---
 
 test("challenge HTML detection rejects access walls without matching ordinary prose", () => {

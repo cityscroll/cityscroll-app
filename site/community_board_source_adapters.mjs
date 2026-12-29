@@ -1102,12 +1102,21 @@ function icsDate(value) {
   return match ? iso(`${match[1]}-${match[2]}-${match[3]}`) : null;
 }
 
+/** The New York day, clock and offset of a moment a calendar gives in UTC. */
+function newYorkStartAt(utc) {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/New_York", timeZoneName: "longOffset", hourCycle: "h23",
+    year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit",
+  }).formatToParts(new Date(utc)).map((part) => [part.type, part.value]));
+  return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}:${parts.second}${parts.timeZoneName.replace("GMT", "")}`;
+}
+
 function icsStartAt(value) {
   const match = icsDateParts(value);
   if (!match || !match[4]) return null;
   const date = iso(`${match[1]}-${match[2]}-${match[3]}`);
   const clock = `${match[4]}:${match[5]}:${match[6]}`;
-  if (match[7]) return `${date}T${clock}Z`;
+  if (match[7]) return date && newYorkStartAt(`${date}T${clock}Z`);
   const zone = new Intl.DateTimeFormat("en-US", {
     timeZone: "America/New_York",
     timeZoneName: "longOffset",
@@ -1232,8 +1241,11 @@ export function parseGoogleCalendarSource(ics, source = {}, options = {}) {
   return unfoldIcs(ics).split(/BEGIN:VEVENT/i).slice(1).flatMap((chunk) => {
     const block = chunk.split(/END:VEVENT/i)[0];
     const uid = icsField(block, "UID");
-    const date = icsDate(icsField(block, "DTSTART"));
-    const instanceId = icsInstanceId(uid, date);
+    const startAt = icsStartAt(icsField(block, "DTSTART"));
+    const publishedDate = icsDate(icsField(block, "DTSTART"));
+    // The id keeps the date as the calendar gives it. The meeting is on the New York day.
+    const instanceId = icsInstanceId(uid, publishedDate);
+    const date = startAt?.slice(0, 10) || publishedDate;
     if (!uid || !date || !instanceId) return [];
     if (floor && date < floor) return [];
     if (seen.has(instanceId)) return [];
@@ -1261,7 +1273,7 @@ export function parseGoogleCalendarSource(ics, source = {}, options = {}) {
       board_id: bodyId,
       body_evidence: bodyId ? { board_id: bodyId, basis: icsField(block, "X-BOARD-ID") || icsField(block, "X-BODY-ID") ? "publisher_record" : "explicit_source_descriptor" } : null,
       date,
-      start_at: icsStartAt(icsField(block, "DTSTART")),
+      start_at: startAt,
       category: icsField(block, "CATEGORIES"),
       title: icsField(block, "SUMMARY"),
       // Keep the full LOCATION string for repair; structured components ride
@@ -1301,6 +1313,8 @@ const PDF_WEEKDAYS = Object.freeze(["sunday", "monday", "tuesday", "wednesday", 
 const PDF_MEETING_IDENTITY = /\b(?:full board|general board|public hearing|executive board|executive committee|board meeting)\b/i;
 const PDF_TIME_QUALIFIER = /\b(?:usually|generally|typically|unless otherwise|if necessary)\b/i;
 const PDF_NON_MEETING = /\b(?:office closed|labor day|columbus day|election day|veterans['’]? day|thanksgiving|yom kippur|rosh hashanah|nypd|precinct council|book exchange|pantry)\b/i;
+const PDF_LOOSE_CAPITALS = /(?<=^|\s)(?!(?:AM|PM)\b)[A-Z]{1,3}(?=\s|$)/g;
+const PDF_VENUE = /\d|\b(?:hall|center|centre|school|library|room|church|office|auditorium|zoom|online|virtual)\b/i;
 const MAX_PDF_CALENDARS = 8;
 
 function pdfNewYorkDate(value) {
@@ -1447,6 +1461,26 @@ function pdfColumnBounds(cols, width) {
   });
 }
 
+/**
+ * Where each column after the first begins in one week. Day names are often
+ * centered over cells that are set to the left, so a day number that stands
+ * left of its name marks the column better than the space between two names.
+ */
+function pdfWeekEdges(dayCells, bounds) {
+  return bounds.slice(1).map((col, index) => {
+    const at = col.start + dayCells[index + 1].search(/\d/);
+    return at > col.start && at < col.index ? at : col.start;
+  });
+}
+
+/** The break between words nearest a column's edge, so a word stays in the column that holds most of it. */
+function pdfWordBreak(line, edge) {
+  if (!/\S/.test(line[edge - 1] || " ") || !/\S/.test(line[edge] || " ")) return edge;
+  const start = line.slice(0, edge).search(/\S+$/);
+  const end = edge + line.slice(edge).search(/\s|$/);
+  return edge - start >= end - edge ? end : start;
+}
+
 function pdfDayNumberLine(cells) {
   const days = cells.filter((cell) => /^\s*(?:[1-9]|[12]\d|3[01])\s*$/.test(cell) || /^\s*(?:[1-9]|[12]\d|3[01])\b/.test(cell));
   const times = cells.filter((cell) => /\b\d{1,2}:\d{2}\b|\b\d{1,2}\s*[ap]\.?m\.?\b/i.test(cell));
@@ -1458,10 +1492,27 @@ function pdfCellDay(cell) {
   return match ? Number(match[1]) : null;
 }
 
+/**
+ * A calendar cell, and whether the board stamped it canceled. A stamp set at a
+ * slant comes out as loose capitals, a few to a line, from the last to the
+ * first: "ED", "CEL", "C AN".
+ */
+function pdfCalendarCell(body) {
+  let stamp = "";
+  const rest = body.split(/\n/).map((line) => {
+    const letters = line.match(PDF_LOOSE_CAPITALS) || [];
+    stamp = letters.join("") + stamp;
+    return line.replace(PDF_LOOSE_CAPITALS, " ");
+  });
+  const stamped = /CANCELL?ED/.test(stamp);
+  return { body: stamped ? rest.join("\n") : body, canceled: stamped || /\bcancell?ed\b/i.test(body) };
+}
+
 function pdfGridMeetings(text, monthYear) {
   if (!monthYear?.month || !monthYear?.year) return [];
   const lines = String(text || "").split(/\n/);
   let bounds = null;
+  let edges = null;
   const weeks = [];
   let current = null;
   const flush = () => {
@@ -1472,13 +1523,21 @@ function pdfGridMeetings(text, monthYear) {
     const cols = pdfWeekdayColumns(line);
     if (cols) {
       flush();
+      edges = null;
       bounds = pdfColumnBounds(cols, Math.max(line.length, 120));
       continue;
     }
     if (!bounds) continue;
     const padded = line.padEnd(bounds[bounds.length - 1].end, " ");
-    const cells = bounds.map((col) => padded.slice(col.start, col.end));
-    if (pdfDayNumberLine(cells)) {
+    const cut = (edges) => {
+      const cuts = edges.map((edge) => pdfWordBreak(padded, edge));
+      return bounds.map((col, index) => padded.slice(index ? cuts[index - 1] : col.start, cuts[index] ?? col.end));
+    };
+    const plain = cut(bounds.slice(1).map((col) => col.start));
+    const isDayLine = pdfDayNumberLine(plain);
+    if (isDayLine) edges = pdfWeekEdges(plain, bounds);
+    const cells = isDayLine ? plain : cut(edges || bounds.slice(1).map((col) => col.start));
+    if (isDayLine) {
       flush();
       current = cells.map((cell, index) => ({ weekday: index, parts: [cell] }));
       continue;
@@ -1489,14 +1548,16 @@ function pdfGridMeetings(text, monthYear) {
   const found = [];
   for (const week of weeks) {
     for (const column of week) {
-      const body = column.parts.join("\n");
+      const { body, canceled } = pdfCalendarCell(column.parts.join("\n"));
       const day = pdfCellDay(column.parts[0]) || pdfCellDay(body);
       const date = pdfIsoDate(monthYear.year, monthYear.month, day);
       if (!date || pdfCivilWeekday(date) !== column.weekday) continue;
       const title = pdfMeetingTitle(body);
       const startAt = calendarStartAt(date, body);
       if (!title || !startAt || PDF_TIME_QUALIFIER.test(body)) continue;
-      found.push({ date, startAt, title, address: calendarVenue(body.split(/\n/).map((line) => clean(line, 200)).filter(Boolean)) });
+      const venue = calendarVenue(body.split(/\n/).map((line) => clean(line, 200)).filter(Boolean));
+      // The line under the day is often the rest of the meeting's name.
+      found.push({ date, startAt, title, canceled, address: PDF_VENUE.test(venue || "") && !PDF_MEETING_IDENTITY.test(venue) ? venue : null });
     }
   }
   return found;
@@ -1559,7 +1620,7 @@ export function parsePdfCalendarSource(text, source = {}, options = {}) {
       date: candidate.date,
       start_at: candidate.startAt,
       category: descriptor.role || descriptor.source_role || "upcoming_meetings",
-      title: candidate.title,
+      title: candidate.canceled ? `Canceled: ${candidate.title}` : candidate.title,
       address: candidate.address,
       format: "pdf",
       publisher_identifier: recordId,
