@@ -137,8 +137,9 @@ carry the same id as `source_contract_id` in `warehouse/datasets.v0.json`.
 A missing `source_contract_id` is not proof the source was never acquired when
 the receipt names the contract another honest way.
 
-The resident `/data-health/` page lists every source CityScroll serves or
-copies. A served source is never omitted because clocks are still UNKNOWN.
+The committed source page (`site/data-health/index.html`) lists every source
+CityScroll serves or copies. The resident `/data-health/` address shows the
+dates the connector tools return instead, one row for each kind of record. A served source is never omitted because clocks are still UNKNOWN.
 Runtime caches participate through dated acquisition receipts at the collector
 boundary. PASSPort clocks come from Worker/D1 `passport_ingest_meta`, never from
 a CI publisher fetch. Worker scheduled refreshes (City Record, Legistar, Rules
@@ -237,7 +238,7 @@ UNKNOWN.
 inputs are current, degraded, or coverage-limited. Do not collapse either
 into an "all operational" roll-up.
 
-The resident `/data-health/` page further selects from the public artifact:
+The committed source page further selects from the public artifact:
 it renders only sources with acquisition or serve evidence. Declared-only
 contracts that have never been acquired stay in
 `site/data/source_contracts.json` and in the public artifact; they do not

@@ -153,6 +153,7 @@ import { handleProcurementOversight } from "./procurement_oversight.mjs";
 import { handleVendorPayments } from "./vendor_payments.mjs";
 import { handleBidOpenings } from "./bid_openings.mjs";
 import { handleCapitalProjects } from "./capital_projects.mjs";
+import { handleRecordDates } from "./record_dates.mjs";
 import "../../site/land_projects_attach.mjs";
 import { handleLandDecisionPath, handleLandProject, handleLandProjectsBrowse } from "./land_projects.mjs";
 import { startMorningZapOutcomes, withWorkerAcquisitionReceipt } from "./lib/worker_acquisition_runtime.mjs";
@@ -713,6 +714,7 @@ const worker = {
     if (pathname === "/following" || pathname === "/following/" || pathname === "/following/personal") return handleFollowing(request, env, ctx);
     if (pathname === "/stats") return handleStats(request, env, ctx);
     if (pathname === "/source-health") return handleSourceHealth(request);
+    if (pathname === "/record-dates") return handleRecordDates(request, env);
     if (pathname === "/events") return handleEvent(request, env);
     if (pathname === "/search-activity") return handleSearchActivity(request, env);
     if (pathname === "/search-history") return handleSearchHistory(request, env);

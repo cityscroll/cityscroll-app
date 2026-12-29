@@ -106,6 +106,7 @@ capabilities/procurement_browse_capability_read.mjs
 capabilities/procurement_detail_index.mjs
 capabilities/procurement_lifecycle_spine_read.mjs
 capabilities/procurement_oversight.mjs
+capabilities/record_date_readings.mjs
 capabilities/record_dates.mjs
 capabilities/registry.mjs
 capabilities/research_response_limits.mjs
@@ -376,6 +377,7 @@ site/property_timed_events.mjs
 site/provenance_disclosure.mjs
 site/reader_surface_labels.mjs
 site/record_card.mjs
+site/record_dates_page.mjs
 site/report_issue.mjs
 site/report_target.mjs
 site/report_verdict_public.mjs
@@ -867,6 +869,7 @@ worker/src/procurement_plans.mjs
 worker/src/project_connections.mjs
 worker/src/property.mjs
 worker/src/public_relationship_graph.mjs
+worker/src/record_dates.mjs
 worker/src/recovered_signups.mjs
 worker/src/redirect.mjs
 worker/src/rules.mjs

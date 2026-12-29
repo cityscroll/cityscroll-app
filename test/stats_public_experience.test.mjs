@@ -181,9 +181,9 @@ test("a period whose last day is still running says so, from the response's own 
   assert.equal(/Date\.now\(\)|new Date\(\)(?!\s*\))/.test(script), false, "the page reads a clock");
 });
 
-test("the Stats document keeps its public endpoints and its gated crosslink boundary", () => {
+test("the Stats document keeps its public endpoints and its Data health link", () => {
   assert.match(PAGE, /<link rel="canonical" href="https:\/\/cityscroll\.org\/stats\.html">/);
   assert.match(PAGE, /<meta property="og:url" content="https:\/\/cityscroll\.org\/stats\.html">/);
-  assert.doesNotMatch(PAGE, /href="(?:\/)?data-health\//);
+  assert.match(PAGE, /href="data-health\/"/);
   assert.match(PAGE, /https:\/\/api\.cityscroll\.org\/stats/);
 });

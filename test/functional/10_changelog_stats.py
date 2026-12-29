@@ -20,8 +20,8 @@ with sync_playwright() as pw:
     page.wait_for_selector("#msg", timeout=15000)
     assert page.locator("h1").count() == 1
     health = page.locator('a[href$="data-health/"], a[href="/data-health/"], a[href="data-health/"]')
-    assert health.count() == 0
-    print("OK stats page remains available without a Data health link")
+    assert health.count() == 1
+    print("OK stats page links to Data health")
 
     # The reader meets four sections in one order: what is here, how it is used, what it is
     # for, and what the numbers mean.

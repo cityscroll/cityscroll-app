@@ -147,11 +147,8 @@ import {
   hydratePublicAssertionInspector,
   renderAssertionInspectorDocument,
 } from "./assertion_inspector.mjs";
-import {
-  DATA_HEALTH_PUBLIC,
-  isDataHealthPath,
-  renderDataHealthUnavailableDocument,
-} from "./data_health_navigation.mjs";
+import { DATA_HEALTH_PATH, isDataHealthPath } from "./data_health_navigation.mjs";
+import { handleRecordDatesPage } from "./record_dates_page.mjs";
 import {
   ADMIN_CODE_MANIFEST,
   lookupAdminCodeCitation,
@@ -2561,23 +2558,13 @@ async function handleLandProject(request, env, id) {
     : new Response(html, { status: 200, headers });
 }
 
-function handleDataHealth(request, env) {
-  if (!DATA_HEALTH_PUBLIC) {
-    const headers = {
-      "Content-Type": "text/html; charset=utf-8",
-      "Cache-Control": "public, max-age=60, s-maxage=60",
-      "X-Content-Type-Options": "nosniff",
-    };
-    return request.method === "HEAD"
-      ? new Response(null, { status: 404, headers })
-      : new Response(renderDataHealthUnavailableDocument(), { status: 404, headers });
-  }
+async function handleDataHealth(request) {
   const url = new URL(request.url);
-  if (url.pathname === "/data-health") {
-    url.pathname = "/data-health/";
+  if (url.pathname !== DATA_HEALTH_PATH) {
+    url.pathname = DATA_HEALTH_PATH;
     return Response.redirect(url, 308);
   }
-  return env.ASSETS.fetch(request);
+  return handleRecordDatesPage(request);
 }
 
 /**
@@ -2999,7 +2986,7 @@ const routes = {
     if (yearReview) return handleAgencyYearReview(request, env, yearReview);
     const entity = entityDocument(url.pathname);
     if (entity) return handleEntity(request, env, entity);
-    if (isDataHealthPath(url.pathname)) return handleDataHealth(request, env);
+    if (isDataHealthPath(url.pathname)) return handleDataHealth(request);
     const bareRedirect = bareLegacyCollectionRedirect(url);
     if (bareRedirect) return bareRedirect;
     const retired = retiredFallbackResponse(request, url);

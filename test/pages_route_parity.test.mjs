@@ -37,7 +37,7 @@ test("route inventory covers every sitemap page plus robots and sitemap", () => 
   assert.ok(ROUTE_INVENTORY.some((r) => r.path === "/standards.html" && r.externalSameOrigin));
   assert.ok(ROUTE_INVENTORY.some((r) => r.path === "/data.html" && r.retired));
   assert.doesNotMatch(sitemap, /\/(?:changelog|data)\.html/);
-  assert.doesNotMatch(sitemap, /data-health/);
+  assert.match(sitemap, /https:\/\/cityscroll\.org\/data-health\//);
 });
 
 test("targetsForOrigin joins without double slashes", () => {
