@@ -2,8 +2,8 @@
   "schema": "cityscroll.architecture.watermark-shard.v1",
   "id": "canary:performance-observability-builder",
   "owner": "canary:performance-observability-builder",
-  "updated_at": "2026-12-29T01:33:11-05:00",
-  "commit": "ac854951cf",
+  "updated_at": "2026-12-29T02:24:00-05:00",
+  "commit": "04e39f806c",
   "value": {
     "path": "tools/build_performance_observability.mjs",
     "count": 3,
