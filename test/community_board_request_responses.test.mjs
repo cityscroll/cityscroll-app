@@ -1180,7 +1180,7 @@ test("the guide teaches the reading with these records, not with an invented one
     new URL("../site/guide/_articles/read-a-budget-request-and-the-answer.md", import.meta.url),
     "utf8",
   ).replace(/\s+/g, " ");
-  for (const code of [BUS_STOP_MAINTENANCE, WRAPPER_ONLY, NEWKIRK_PLAZA_DOT, NEWKIRK_PLAZA_TRANSIT]) {
+  for (const code of [BUS_STOP_MAINTENANCE, WRAPPER_ONLY, POSITION_NOT_PRINTED, NEWKIRK_PLAZA_DOT, NEWKIRK_PLAZA_TRANSIT]) {
     assert.ok(article.includes(code), `the guide never reaches ${code}`);
   }
   // Every quoted label is a string the surface actually renders.
@@ -1194,9 +1194,41 @@ test("the guide teaches the reading with these records, not with an invented one
     assert.ok(article.includes(quoted), `the guide does not teach: ${quoted}`);
     assert.ok(rendered.includes(quoted), `the guide quotes copy the page does not render: ${quoted}`);
   }
+  // The third state is taught with the record that shows it: the later answer
+  // quoted as it was published, and the note the page puts under it.
+  const unprinted = requestOf(BRONX_CB3, POSITION_NOT_PRINTED);
+  const unprintedRendered = textOf(boardSection(BRONX_CB3));
+  for (const quoted of [
+    unprinted.answers[1].response,
+    "This publication does not print the agency's position. "
+    + "That is not a change from the answer published May 12, 2026.",
+  ]) {
+    assert.ok(article.includes(quoted), `the guide does not teach: ${quoted}`);
+    assert.ok(unprintedRendered.includes(quoted), `the guide quotes copy the page does not render: ${quoted}`);
+  }
   assert.ok(article.includes(REGISTER.source.source_url), "the guide does not name where the records come from");
   // The three boundaries the reading exists to hold open are all taught.
   assert.ok(/not funding, not a commitment, and not delivery/.test(article));
   assert.ok(/There is no score/.test(article));
   assert.ok(/not a citywide rank/.test(article));
+});
+
+test("every language of the guide words the unprinted position the way the page does", () => {
+  const published = requestOf(BRONX_CB3, POSITION_NOT_PRINTED).answers[1].response;
+  for (const lang of ["en", ...SHIPPING_LANGS]) {
+    const page = textOf(readFileSync(
+      new URL(
+        `../site/guide/${lang === "en" ? "" : `${lang}/`}how-to/read-a-budget-request-and-the-answer/index.html`,
+        import.meta.url,
+      ),
+      "utf8",
+    ));
+    assert.ok(page.includes(POSITION_NOT_PRINTED), `${lang} guide never reaches ${POSITION_NOT_PRINTED}`);
+    assert.ok(page.includes(published), `${lang} guide does not quote the answer as it was published`);
+    // The note is the page's own sentence around a date each language writes
+    // its own way, so it is compared on both sides of the date.
+    for (const part of BUDGET_REQUEST_STRINGS[lang].cbbr_answer_position_not_printed.split("{date}")) {
+      assert.ok(page.includes(part.trim()), `${lang} guide words the note differently from the page: ${part.trim()}`);
+    }
+  }
 });

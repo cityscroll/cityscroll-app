@@ -110,7 +110,21 @@ from one publication to the next. It changes on its own schedule and it is not a
 is the distinction to carry away from this page: **the text changed** and **the answer changed** are
 two different findings, and only the second one is news.
 
-> Checkpoint: you can point at one request whose answer changed and one whose label changed, and say which is which.
+A third note can look like a change and is not one. Open
+[Bronx Community Board 3](/community-boards/bronx-cb-03/), choose **Economic Development
+Corporation**, and find [request 103202720C](/community-boards/bronx-cb-03/#budget-request-103202720c),
+about public Wi-Fi. In May the agency said it does not support the request. The June answer is the
+publisher's wrapper sentence and nothing else: "OMB supports the agency’s position." No position is
+printed after it. The note underneath reads:
+
+> This publication does not print the agency's position. That is not a change from the answer published May 12, 2026.
+
+The June publication left the agency's position out. It did not print a new one, so there is nothing
+to compare, and the page does not count this as a changed answer. The last position printed for this
+request is the one from May. Above the list of agencies, the page counts requests like this one in a
+sentence of their own, apart from the changed answers.
+
+> Checkpoint: you can point at one request whose answer changed, one whose label changed and one whose later answer prints no position, and say which is which.
 
 ## Step 6 — Look at the same request from the agency's side
 
@@ -170,5 +184,5 @@ links to it with **Open the published register**.
 Open your own board from [the community board list](/community-boards/), find its budget requests,
 and for one of them say four things out loud: what the board asked for in its own words, which
 agency has to answer it, what that agency's priority number does and does not rank it against, and
-what the most recent published answer says. If a change note appears, say whether the answer changed
-or only the label around it did. That is the whole skill, and it works on any of the 59 districts.
+what the most recent published answer says. If a change note appears, say whether the answer changed,
+only the label around it did, or the later publication prints no position. That is the whole skill, and it works on any of the 59 districts.
