@@ -242,3 +242,8 @@ test("A4: seventy-two-hour freshness is pinned on both sides of its edge", async
     assert.equal(item.source?.domain, "consultations");
   });
 });
+
+test("a consultation with no response date shows none, not the day we read it", () => {
+  const record = { ...base, id: "undated", deadline: null, observed_at: "2026-12-28T19:41:06.136Z" };
+  assert.equal(consultationConsumerRecords([record]).records.undated.date, null);
+});

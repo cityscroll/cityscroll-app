@@ -4,6 +4,7 @@ import {
   acquireConsultationSources,
   CONSULTATION_TRANSPORT_DEFAULTS,
   consultationSourceFailureBlocksRefresh,
+  DOT_PILOT_SEEDS,
 } from "../site/consultation_acquisition.mjs";
 import { withPinnedClock } from "./helpers/test_clock.mjs";
 
@@ -12,7 +13,7 @@ const response = (status, body, extra = {}) => {
   const bytes = new TextEncoder().encode(body);
   return { status, headers: headers({ "content-type": "text/html", ...extra }), body: new ReadableStream({ start(controller) { controller.enqueue(bytes); controller.close(); } }) };
 };
-const okFetch = async () => response(200, "<html>organizer evidence</html>");
+const okFetch = async () => response(200, DOT_PILOT_SEEDS.map((record) => `<h1>${record.title}</h1>`).join(""));
 
 test("acquisition uses the exact bounded transport envelope", () => {
   assert.deepEqual({

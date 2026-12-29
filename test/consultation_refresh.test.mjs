@@ -17,7 +17,10 @@ const DAY_ONE = "2026-09-14T00:00:00.000Z";
 const DAY_TWO = "2026-09-15T00:00:00.000Z";
 const TRANSPORT = { minOriginIntervalMs: 0, maxRetries: 0 };
 
-const response = (status, body = "ok") => ({
+// Every organizer page heads with its consultation's own title.
+const ORGANIZER_PAGE = DOT_PILOT_SEEDS.map((record) => `<h1>${record.title}</h1>`).join("\n");
+
+const response = (status, body = ORGANIZER_PAGE) => ({
   status,
   headers: { get: (name) => (name === "content-type" ? "text/html" : null) },
   body: new ReadableStream({
@@ -305,4 +308,30 @@ test("A4 the production freshness gate refuses the expired 2026-09-22 vintage an
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
+});
+
+const SHELL_PAGE = "<h1>Page not found</h1>";
+const pageFor = (url) => {
+  const round = DOT_PILOT_SEEDS.find((record) => record.sources.some((item) => item.url === url));
+  return `<h1>${round.title.replace("&", "&amp;")} Program</h1>`;
+};
+
+test("an organizer page that no longer names its consultation does not count as a read", async () => {
+  await withPinnedClock(DAY_TWO, async () => {
+    const previous = await goodMaterialization(DAY_ONE);
+    const gone = DOT_PILOT_SEEDS[2].sources.find((item) => item.role === "organizer_invitation").url;
+    const result = await acquireConsultationSources({
+      previous,
+      fetchImpl: async (url) => response(200, url === gone ? SHELL_PAGE : pageFor(url)),
+      asOf: DAY_TWO,
+      transportOptions: TRANSPORT,
+    });
+    const row = result.observations.find((item) => item.url === gone);
+    assert.equal(row.failure, "consultation_not_named_on_page");
+    assert.equal(row.blocks_refresh, true);
+    assert.equal(result.materialization.observed_at, DAY_ONE);
+    const read = await acquireConsultationSources({ previous, fetchImpl: async (url) => response(200, pageFor(url)), asOf: DAY_TWO, transportOptions: TRANSPORT });
+    assert.equal(read.receipt.failures, 0);
+    assert.equal(read.materialization.observed_at, DAY_TWO);
+  });
 });

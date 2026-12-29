@@ -6,7 +6,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-import { parseBsaAgendaPages } from "../site/bsa_calendar.mjs";
+import { parseBsaAgendaPages, parseBsaAnnouncedSessions } from "../site/bsa_calendar.mjs";
 import { assertCalendarReaderReady, readCalendarPdf } from "./lib/pdf_calendar_text.mjs";
 
 const ROOT = join(fileURLToPath(new URL("..", import.meta.url)));
@@ -121,13 +121,37 @@ async function refresh({ fetchPage = fetchResponse, readPdf = readCalendarPdf, a
 }
 
 /**
- * Read the official page and write the calendar it publishes. When the Board
- * has not released the next agenda, nothing is written: the retained calendar
- * keeps its own date, so its age is still reported for what it is.
+ * The calendar between agendas: the hearings the Board has announced, without
+ * their agendas, and the sessions already read from the last agenda. The page
+ * was read and this is what it says, so the calendar carries the day of this
+ * read. An announcement that names no dated hearing leaves the file as it was.
  */
-export async function refreshBsaCalendar({ out = OUT, fetchResponse: fetchPage, readPdf, assertReaderReady } = {}) {
+function announcedCalendar(statement, retained, readAt) {
+  const announced = parseBsaAnnouncedSessions({ statement, source_url: UPCOMING_URL });
+  if (!announced.length) return null;
+  const dates = new Set(announced.map((session) => session.event_date.slice(0, 10)));
+  const kept = (retained?.rows || []).filter((row) => row.agenda_items?.length && !dates.has(String(row.event_date).slice(0, 10)));
+  return {
+    schema: "cityscroll.bsa_calendar_materialization.v1",
+    generated_at: readAt,
+    source: { system: "bsa_calendar", url: UPCOMING_URL, agenda_url: null, announcement: statement },
+    rows: [...kept, ...announced],
+  };
+}
+
+/**
+ * Read the official page and write the calendar it publishes: the sessions of
+ * the agenda it links, or the hearings it announces while the agenda is not out.
+ */
+export async function refreshBsaCalendar({ out = OUT, fetchResponse: fetchPage, readPdf, assertReaderReady, now = () => new Date() } = {}) {
   const outcome = await refresh({ fetchPage, readPdf, assertReaderReady });
-  if (outcome.state !== "published") return outcome;
+  if (outcome.state !== "published") {
+    const retained = existsSync(out) ? JSON.parse(readFileSync(out, "utf8")) : null;
+    const calendar = announcedCalendar(outcome.statement, retained, now().toISOString());
+    if (!calendar) return { ...outcome, rows: 0 };
+    writeFileSync(out, `${JSON.stringify(calendar, null, 2)}\n`);
+    return { ...outcome, rows: calendar.rows.length };
+  }
   writeFileSync(out, `${JSON.stringify(outcome.calendar, null, 2)}\n`);
   return { state: "published", agenda_url: outcome.calendar.source.agenda_url, rows: outcome.calendar.rows.length };
 }
@@ -150,8 +174,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const outcome = await refreshBsaCalendar();
     if (outcome.state === "published") {
       console.log(`wrote ${OUT}`);
+    } else if (outcome.rows) {
+      console.log(`BSA has not released its next agenda: "${outcome.statement}". Wrote the hearings it announces.`);
     } else {
-      console.log(`BSA has not released its next agenda: "${outcome.statement}". The retained calendar is unchanged.`);
+      console.log(`BSA has not released its next agenda: "${outcome.statement}". It names no dated hearing, so the retained calendar is unchanged.`);
     }
   }
 }

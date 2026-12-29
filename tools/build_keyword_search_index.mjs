@@ -21,6 +21,7 @@ import { buildCommunityBoardPersonSearchDocuments } from "../site/community_boar
 import { buildCommunityBoardCommitteeSearchDocuments } from "../site/board_search_producer.mjs";
 import { buildVendorSearchDocuments, DEFAULT_VENDOR_ALIAS_REGISTRY } from "../site/vendor_search_producer.mjs";
 import { buildProcurementSearchDocuments } from "../site/procurement_search_producer.mjs";
+import { currentConsultations } from "../site/consultation_documents.mjs";
 import { buildConsultationSearchDocuments } from "../site/consultation_search_producer.mjs";
 import { readSharedProcurementReadModel } from "./lib/procurement_read_model_io.mjs";
 import { readSharedMeetingReadModelDocument } from "./lib/shared_meeting_read_model_io.mjs";
@@ -299,7 +300,7 @@ const output = {
     ),
     consultations: family(
       "Retained organizer-linked public consultation rounds",
-      "2026-09-14T00:00:00.000Z",
+      currentConsultations().observed_at,
       [buildConsultationSearchDocuments()],
     ),
   },
@@ -326,7 +327,7 @@ const output = {
       community_board_people: "site/data/community_board_people.json",
       community_board_committees: "site/data/non_council_outcome_sources/community_board_committees.json",
       procurements: "site/data/shared_procurement_read_model.json",
-      consultations: "site/consultation_acquisition.mjs and site/consultation_publisher_adapters.mjs",
+      consultations: "site/data/consultations.json and site/consultation_publisher_adapters.mjs",
     },
     excluded_artifacts: ["worker/src/data/ocp_awards_warehouse_lookup.json"],
     excluded_vendor_roots: excludedVendorRoots,

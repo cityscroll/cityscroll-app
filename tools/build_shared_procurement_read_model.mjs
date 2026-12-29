@@ -327,14 +327,16 @@ export function procurementSourceRecordsFromMaterializations(spine, awards, nati
  * When each source was last read. The model is rebuilt far more often than some of its
  * sources are read, so the build time is not the date of the records.
  */
-export function procurementSourceReadDates({ spine, awards, mta, nativeFixtures } = {}) {
+export function procurementSourceReadDates({ spine, awards, mta, nativeFixtures, analyticsPayments } = {}) {
   const spineSources = spine?.sources || {};
   const native = (system) => (nativeFixtures?.fixtures || [])
     .filter((row) => row?.source_system === system).map((row) => row.retrieved_at)
     .reduce((oldest, at) => (at && (!oldest || at < oldest) ? at : oldest), null);
   const readAt = {
     checkbook_contracts: spineSources.checkbook_contracts?.pulled_at,
-    checkbook_spending: spineSources.checkbook_spending?.pulled_at,
+    // The payments shown on a contract are looked up in the payments file, not in
+    // the spine's own sample of payment rows.
+    checkbook_spending: analyticsPayments?.snapshot_date || analyticsPayments?.generated_at || spineSources.checkbook_spending?.pulled_at,
     checkbook_nycha_contracts: spineSources.checkbook_nycha_contracts?.retrieved_at,
     passport_public_contracts: spineSources.passport_contracts?.population?.pulled_on,
     passport_public_rfx: spineSources.passport_rfx?.population?.pulled_on || spineSources.passport_contracts?.population?.pulled_on,
@@ -389,7 +391,7 @@ export function buildProcurementArtifacts(spine, awards, options = {}) {
   const unsigned = {
     ...buildSharedProcurementReadModel({
       sourceRecords,
-      sourceStatus: procurementSourceReadDates({ spine, awards, mta: options.mtaSources, nativeFixtures }),
+      sourceStatus: procurementSourceReadDates({ spine, awards, mta: options.mtaSources, nativeFixtures, analyticsPayments: options.analyticsPayments }),
       checkbookLookupRows,
       generatedAt: spine?.generated_at || null,
       now: spine?.generated_at || null,
