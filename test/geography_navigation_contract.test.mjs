@@ -186,10 +186,10 @@ test("A6: seeded Sheepshead Bay and City Hall bundles, vintages, layer order, an
   assert.equal(sheepshead.membership.nta2020.subtype, "residential");
   assert.equal(sheepshead.membership.community_district.id, "K15");
   assert.equal(sheepshead.membership.community_district.label, "Brooklyn Community District 15");
-  assert.equal(sheepshead.membership.community_district.boundary_vintage, "2026-11-02");
+  assert.equal(sheepshead.membership.community_district.boundary_vintage, "2026-12-28");
   assert.equal(sheepshead.membership.council_district.id, "48");
   assert.equal(sheepshead.membership.council_district.label, "City Council District 48");
-  assert.equal(sheepshead.membership.council_district.boundary_vintage, "2026-11-02");
+  assert.equal(sheepshead.membership.council_district.boundary_vintage, "2026-12-28");
   assert.equal(sheepshead.membership.police_precinct.id, "61");
   assert.equal(sheepshead.membership.police_precinct.label, "Police Precinct 61");
   assert.equal(sheepshead.membership.police_precinct.boundary_vintage, "26B");
@@ -217,7 +217,7 @@ test("A6: seeded Sheepshead Bay and City Hall bundles, vintages, layer order, an
   const byKey = Object.fromEntries(
     overlap.relations.map((row) => [`${row.type}:${row.id}`, row]),
   );
-  assert.equal(byKey["council_district:46"].pct_from, 31.008101);
+  assert.equal(byKey["council_district:46"].pct_from, 31.00702);
   assert.equal(byKey["council_district:46"].display_pct, "31.0%");
   assert.equal(byKey["council_district:48"].pct_from, 68.986772);
   assert.equal(byKey["council_district:48"].display_pct, "69.0%");

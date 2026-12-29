@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.geography_layer_registry.v1",
-  "generated_at": "2026-12-16T03:18:55.451Z",
+  "generated_at": "2026-12-29T06:31:25.907Z",
   "layers": [
     {
       "type": "borough",
@@ -20,10 +20,10 @@
         "dataset_id": "5crt-au7u",
         "dataset_name": "Community Districts",
         "url": "https://data.cityofnewyork.us/d/5crt-au7u",
-        "updated_at": "2026-11-02T19:40:00.000Z",
+        "updated_at": "2026-12-28T22:39:07.000Z",
         "derivation": "borough_code_partition_from_community_district_boundaries"
       },
-      "boundary_vintage": "2026-11-02",
+      "boundary_vintage": "2026-12-28",
       "cardinality": "exactly_one_on_covered_land",
       "coverage": {
         "status": "complete",
@@ -45,15 +45,15 @@
       ],
       "artifacts": {
         "full": {
-          "path": "data/geography/layers/borough/2026-11-02.full.json",
-          "sha256": "7e8815738d9f6f920aa2328dc00f45cf157b1c673689185b285430297a6727cb",
-          "bytes": 3782477,
+          "path": "data/geography/layers/borough/2026-12-28.full.json",
+          "sha256": "89be3823664d998891e071bb2bfb3ff2a11b0cc3e7c6e8479215f68095285d50",
+          "bytes": 3782597,
           "geometry_fidelity": "full"
         },
         "simplified": {
-          "site_path": "site/data/geography/layers/borough/2026-11-02.json",
-          "worker_path": "worker/src/data/geography/layers/borough/2026-11-02.json",
-          "sha256": "9d7abe460b4802a76147bad3ac24af254fc706dae32232315f6ad991dbf24b2e",
+          "site_path": "site/data/geography/layers/borough/2026-12-28.json",
+          "worker_path": "worker/src/data/geography/layers/borough/2026-12-28.json",
+          "sha256": "7f431758a0acae98e557509b6e47a15274973770786f77a4edada7cfbe87281e",
           "bytes": 98593,
           "geometry_fidelity": "simplified"
         }
@@ -77,9 +77,9 @@
         "dataset_id": "5crt-au7u",
         "dataset_name": "Community Districts",
         "url": "https://data.cityofnewyork.us/d/5crt-au7u",
-        "updated_at": "2026-11-02T19:40:00.000Z"
+        "updated_at": "2026-12-28T22:39:07.000Z"
       },
-      "boundary_vintage": "2026-11-02",
+      "boundary_vintage": "2026-12-28",
       "cardinality": "exactly_one_regular_or_special_area_on_covered_land",
       "coverage": {
         "status": "complete",
@@ -102,15 +102,15 @@
       ],
       "artifacts": {
         "full": {
-          "path": "data/geography/layers/community_district/2026-11-02.full.json",
-          "sha256": "848973dc14ee851a21da5392826f12abd54e443254fa3635b21738c0749de31e",
-          "bytes": 3803510,
+          "path": "data/geography/layers/community_district/2026-12-28.full.json",
+          "sha256": "d5317041d57674ea2ee966793073c08f1779dea99808ff9fd7d0c8cdd22ea1d3",
+          "bytes": 3803629,
           "geometry_fidelity": "full"
         },
         "simplified": {
-          "site_path": "site/data/geography/layers/community_district/2026-11-02.json",
-          "worker_path": "worker/src/data/geography/layers/community_district/2026-11-02.json",
-          "sha256": "2a941995619bcb1d29919d1fcdf053dd7a5632e748e936107d61776b2b7265bd",
+          "site_path": "site/data/geography/layers/community_district/2026-12-28.json",
+          "worker_path": "worker/src/data/geography/layers/community_district/2026-12-28.json",
+          "sha256": "0fbb15fdfaa8e31c4c640500ff74ca7d53bb1405af46367469f82705daad3dd5",
           "bytes": 117204,
           "geometry_fidelity": "simplified"
         }
@@ -134,9 +134,9 @@
         "dataset_id": "872g-cjhh",
         "dataset_name": "City Council Districts",
         "url": "https://data.cityofnewyork.us/d/872g-cjhh",
-        "updated_at": "2026-11-02T19:34:16.000Z"
+        "updated_at": "2026-12-28T22:34:23.000Z"
       },
-      "boundary_vintage": "2026-11-02",
+      "boundary_vintage": "2026-12-28",
       "cardinality": "exactly_one_on_covered_land",
       "coverage": {
         "status": "complete",
@@ -159,15 +159,15 @@
       ],
       "artifacts": {
         "full": {
-          "path": "data/geography/layers/council_district/2026-11-02.full.json",
-          "sha256": "a31b40f34b50f7848846894517394118c0062e7cd9e0b770850146d358dd70ad",
-          "bytes": 3830237,
+          "path": "data/geography/layers/council_district/2026-12-28.full.json",
+          "sha256": "5cf4acb7536873bf506f08b8115baf1be6db32ccdc376106d02d113c1d49af51",
+          "bytes": 3830704,
           "geometry_fidelity": "full"
         },
         "simplified": {
-          "site_path": "site/data/geography/layers/council_district/2026-11-02.json",
-          "worker_path": "worker/src/data/geography/layers/council_district/2026-11-02.json",
-          "sha256": "66acb8d2e2fb9a9c11a729a1c2556f7d76af4a2e1b1ee559e9fec07fb517bd07",
+          "site_path": "site/data/geography/layers/council_district/2026-12-28.json",
+          "worker_path": "worker/src/data/geography/layers/council_district/2026-12-28.json",
+          "sha256": "8e59e2abdc3f82303a8f325daa37006ebbb8e0b8d5dc15c4ba8b713bd2827d86",
           "bytes": 114990,
           "geometry_fidelity": "simplified"
         }

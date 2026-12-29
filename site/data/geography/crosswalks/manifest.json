@@ -44,15 +44,15 @@
       "geometry_fidelity": "full"
     },
     "community_district": {
-      "boundary_vintage": "2026-11-02",
-      "full_path": "data/geography/layers/community_district/2026-11-02.full.json",
-      "full_sha256": "848973dc14ee851a21da5392826f12abd54e443254fa3635b21738c0749de31e",
+      "boundary_vintage": "2026-12-28",
+      "full_path": "data/geography/layers/community_district/2026-12-28.full.json",
+      "full_sha256": "d5317041d57674ea2ee966793073c08f1779dea99808ff9fd7d0c8cdd22ea1d3",
       "geometry_fidelity": "full"
     },
     "council_district": {
-      "boundary_vintage": "2026-11-02",
-      "full_path": "data/geography/layers/council_district/2026-11-02.full.json",
-      "full_sha256": "a31b40f34b50f7848846894517394118c0062e7cd9e0b770850146d358dd70ad",
+      "boundary_vintage": "2026-12-28",
+      "full_path": "data/geography/layers/council_district/2026-12-28.full.json",
+      "full_sha256": "5cf4acb7536873bf506f08b8115baf1be6db32ccdc376106d02d113c1d49af51",
       "geometry_fidelity": "full"
     },
     "police_precinct": {
@@ -64,13 +64,13 @@
   },
   "shards": [
     {
-      "path": "site/data/geography/crosswalks/nta2020__community_district/26B__2026-11-02.json",
+      "path": "site/data/geography/crosswalks/nta2020__community_district/26B__2026-12-28.json",
       "pair_id": "nta2020__community_district",
       "from_type": "nta2020",
       "to_type": "community_district",
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "source_artifacts": {
         "from": {
@@ -79,23 +79,23 @@
           "geometry_fidelity": "full"
         },
         "to": {
-          "path": "data/geography/layers/community_district/2026-11-02.full.json",
-          "sha256": "848973dc14ee851a21da5392826f12abd54e443254fa3635b21738c0749de31e",
+          "path": "data/geography/layers/community_district/2026-12-28.full.json",
+          "sha256": "d5317041d57674ea2ee966793073c08f1779dea99808ff9fd7d0c8cdd22ea1d3",
           "geometry_fidelity": "full"
         }
       },
       "row_count": 719,
       "material_row_count": 450,
-      "sha256": "ab57c1de020aeed7c3682f9fe59b8d0a9dd5e0a906d72c532135bd6f11addb3e"
+      "sha256": "736e69f9e7bcb63f75048937f72643adb9aea3fd54c28992d3cbd252ab248056"
     },
     {
-      "path": "site/data/geography/crosswalks/nta2020__council_district/26B__2026-11-02.json",
+      "path": "site/data/geography/crosswalks/nta2020__council_district/26B__2026-12-28.json",
       "pair_id": "nta2020__council_district",
       "from_type": "nta2020",
       "to_type": "council_district",
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "source_artifacts": {
         "from": {
@@ -104,14 +104,14 @@
           "geometry_fidelity": "full"
         },
         "to": {
-          "path": "data/geography/layers/council_district/2026-11-02.full.json",
-          "sha256": "a31b40f34b50f7848846894517394118c0062e7cd9e0b770850146d358dd70ad",
+          "path": "data/geography/layers/council_district/2026-12-28.full.json",
+          "sha256": "5cf4acb7536873bf506f08b8115baf1be6db32ccdc376106d02d113c1d49af51",
           "geometry_fidelity": "full"
         }
       },
       "row_count": 634,
       "material_row_count": 473,
-      "sha256": "f06cf3d11c9c7a2cbe9df08b7082939e87a99dc9e0711dd06b0afa3681c9cbec"
+      "sha256": "7dbc80ae104cddf8a87e5755e36d96ee5a9d705c9fa727c21a259ad67c4586cf"
     },
     {
       "path": "site/data/geography/crosswalks/nta2020__police_precinct/26B__26B.json",

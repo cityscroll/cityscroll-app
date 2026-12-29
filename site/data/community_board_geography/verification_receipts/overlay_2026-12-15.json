@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.community_board_geography.v1",
   "generated_at": "2026-12-15T04:53:48.612Z",
-  "boundary_vintage": "2026-11-02",
+  "boundary_vintage": "2026-12-28",
   "inventory": {
     "boards_inventoried": 59,
     "collectable_boards": 17,

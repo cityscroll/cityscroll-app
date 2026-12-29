@@ -214,7 +214,7 @@
       "id": "board-neighborhood-refresh",
       "generator": "tools/board_neighborhood_refresh.mjs",
       "source_paths": [
-        "site/data/geography/crosswalks/nta2020__community_district/26B__2026-11-02.json",
+        "site/data/geography/crosswalks/nta2020__community_district/26B__2026-12-28.json",
         "site/data/community_board_geography_lookup.json",
         "site/data/geography/layers/nta2020/26B.json"
       ],

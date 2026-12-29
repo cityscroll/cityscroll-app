@@ -433,9 +433,9 @@
     "geography": {
       "path": "site/data/community_board_geography_lookup.json",
       "vintage": {
-        "boundary_vintage": "2026-11-02"
+        "boundary_vintage": "2026-12-28"
       },
-      "sha256": "be94b21e0135e02755d1bbfa93b44ae39ef211bf45937e13cf2325073d86facc"
+      "sha256": "bc3fbc88a1cf9c64451054790f2722e5d4d4a004860972d48c20717c6bb5290e"
     },
     "upcoming_hearings": {
       "path": "site/data/land_upcoming_hearings.json",
@@ -453,6 +453,6 @@
     "derivation": "node tools/build_land_authority_summary.mjs",
     "payload_path": "site/data/land_authority_summary.json",
     "payload_bytes": 86913,
-    "payload_sha256": "be874eebd294fb1d28d667f164f2c8b1670d6fa015058e13e299c486eb37cf66"
+    "payload_sha256": "2b3e9590a0c8003a4b6cdff32beed34b0b4d8e7a5da468363cacd666739cf225"
   }
 }

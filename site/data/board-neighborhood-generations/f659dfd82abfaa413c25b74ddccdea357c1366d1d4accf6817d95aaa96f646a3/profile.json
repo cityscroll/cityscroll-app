@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.board_neighborhood_consumer.v1",
   "consumer": "profile",
-  "generation_id": "00be669a13f2411d8557186d007f531e7278a5287b9832b512e2e25342a537c4",
+  "generation_id": "f659dfd82abfaa413c25b74ddccdea357c1366d1d4accf6817d95aaa96f646a3",
   "inventory": {
     "board_identity_count": 59,
     "board_associated_row_count": 411
@@ -464,7 +464,7 @@
         "nta_id": "QN0574",
         "district_id": "Q05",
         "board_id": "queens-cb-05",
-        "pct_from": 99.993257,
+        "pct_from": 99.993258,
         "pct_to": 14.841101,
         "subtype": "cemetery"
       },
@@ -523,7 +523,7 @@
         "district_id": "Q07",
         "board_id": "queens-cb-07",
         "pct_from": 99.973583,
-        "pct_to": 20.31525,
+        "pct_to": 20.315271,
         "subtype": "residential"
       },
       {
@@ -531,7 +531,7 @@
         "district_id": "Q07",
         "board_id": "queens-cb-07",
         "pct_from": 98.501565,
-        "pct_to": 16.938631,
+        "pct_to": 16.938649,
         "subtype": "residential"
       },
       {
@@ -539,15 +539,15 @@
         "district_id": "Q07",
         "board_id": "queens-cb-07",
         "pct_from": 99.999363,
-        "pct_to": 16.03408,
+        "pct_to": 16.034097,
         "subtype": "residential"
       },
       {
         "nta_id": "QN0707",
         "district_id": "Q07",
         "board_id": "queens-cb-07",
-        "pct_from": 96.986082,
-        "pct_to": 11.384322,
+        "pct_from": 96.985178,
+        "pct_to": 11.384228,
         "subtype": "residential"
       },
       {
@@ -555,7 +555,7 @@
         "district_id": "Q07",
         "board_id": "queens-cb-07",
         "pct_from": 94.730958,
-        "pct_to": 11.346322,
+        "pct_to": 11.346334,
         "subtype": "residential"
       },
       {
@@ -563,7 +563,7 @@
         "district_id": "Q07",
         "board_id": "queens-cb-07",
         "pct_from": 100,
-        "pct_to": 9.644089,
+        "pct_to": 9.6441,
         "subtype": "residential"
       },
       {
@@ -571,7 +571,7 @@
         "district_id": "Q07",
         "board_id": "queens-cb-07",
         "pct_from": 93.962251,
-        "pct_to": 7.56419,
+        "pct_to": 7.564198,
         "subtype": "residential"
       },
       {
@@ -579,7 +579,7 @@
         "district_id": "Q07",
         "board_id": "queens-cb-07",
         "pct_from": 99.998708,
-        "pct_to": 3.355636,
+        "pct_to": 3.355639,
         "subtype": "park"
       },
       {
@@ -587,15 +587,15 @@
         "district_id": "Q07",
         "board_id": "queens-cb-07",
         "pct_from": 99.98899,
-        "pct_to": 2.119049,
+        "pct_to": 2.119051,
         "subtype": "special_use"
       },
       {
         "nta_id": "QN1101",
         "district_id": "Q07",
         "board_id": "queens-cb-07",
-        "pct_from": 4.425115,
-        "pct_to": 0.747629,
+        "pct_from": 4.425116,
+        "pct_to": 0.74763,
         "subtype": "residential"
       },
       {
@@ -956,8 +956,8 @@
         "nta_id": "BX0303",
         "district_id": "X03",
         "board_id": "bronx-cb-03",
-        "pct_from": 81.960925,
-        "pct_to": 29.22567,
+        "pct_from": 81.960926,
+        "pct_to": 29.225671,
         "subtype": "residential"
       },
       {
@@ -1080,7 +1080,7 @@
         "nta_id": "BX0901",
         "district_id": "X09",
         "board_id": "bronx-cb-09",
-        "pct_from": 99.936091,
+        "pct_from": 99.936092,
         "pct_to": 28.163736,
         "subtype": "residential"
       },
@@ -1120,8 +1120,8 @@
         "nta_id": "BX1001",
         "district_id": "X09",
         "board_id": "bronx-cb-09",
-        "pct_from": 27.000209,
-        "pct_to": 3.633969,
+        "pct_from": 27.000206,
+        "pct_to": 3.633968,
         "subtype": "residential"
       },
       {
@@ -1162,7 +1162,7 @@
         "nta_id": "QN1101",
         "district_id": "Q11",
         "board_id": "queens-cb-11",
-        "pct_from": 95.574885,
+        "pct_from": 95.574884,
         "pct_to": 20.360013,
         "subtype": "residential"
       },
@@ -1308,7 +1308,7 @@
         "nta_id": "QN0706",
         "district_id": "Q08",
         "board_id": "queens-cb-08",
-        "pct_from": 6.037544,
+        "pct_from": 6.037545,
         "pct_to": 0.768746,
         "subtype": "residential"
       },
@@ -1684,8 +1684,8 @@
         "nta_id": "BK1001",
         "district_id": "K10",
         "board_id": "brooklyn-cb-10",
-        "pct_from": 99.755619,
-        "pct_to": 55.221023,
+        "pct_from": 99.755612,
+        "pct_to": 55.221021,
         "subtype": "residential"
       },
       {
@@ -1693,7 +1693,7 @@
         "district_id": "K10",
         "board_id": "brooklyn-cb-10",
         "pct_from": 99.188125,
-        "pct_to": 25.940022,
+        "pct_to": 25.940023,
         "subtype": "residential"
       },
       {
@@ -1751,7 +1751,7 @@
         "district_id": "X11",
         "board_id": "bronx-cb-11",
         "pct_from": 99.998531,
-        "pct_to": 27.74556,
+        "pct_to": 27.745559,
         "subtype": "residential"
       },
       {
@@ -1774,7 +1774,7 @@
         "nta_id": "BX1161",
         "district_id": "X11",
         "board_id": "bronx-cb-11",
-        "pct_from": 92.281886,
+        "pct_from": 92.281887,
         "pct_to": 11.205948,
         "subtype": "special_use"
       },
@@ -2008,7 +2008,7 @@
         "nta_id": "BX0601",
         "district_id": "X06",
         "board_id": "bronx-cb-06",
-        "pct_from": 78.872755,
+        "pct_from": 78.872756,
         "pct_to": 21.632802,
         "subtype": "residential"
       },
@@ -2051,23 +2051,23 @@
         "district_id": "M02",
         "board_id": "manhattan-cb-02",
         "pct_from": 99.995391,
-        "pct_to": 38.212301,
+        "pct_to": 38.212299,
         "subtype": "residential"
       },
       {
         "nta_id": "MN0201",
         "district_id": "M02",
         "board_id": "manhattan-cb-02",
-        "pct_from": 98.365669,
-        "pct_to": 33.678251,
+        "pct_from": 98.36567,
+        "pct_to": 33.678249,
         "subtype": "residential"
       },
       {
         "nta_id": "MN0202",
         "district_id": "M02",
         "board_id": "manhattan-cb-02",
-        "pct_from": 99.996549,
-        "pct_to": 28.103659,
+        "pct_from": 99.99655,
+        "pct_to": 28.103657,
         "subtype": "residential"
       }
     ],
@@ -2085,7 +2085,7 @@
         "district_id": "K04",
         "board_id": "brooklyn-cb-04",
         "pct_from": 99.996367,
-        "pct_to": 40.826298,
+        "pct_to": 40.826299,
         "subtype": "residential"
       },
       {
@@ -2152,7 +2152,7 @@
         "nta_id": "MN0701",
         "district_id": "M07",
         "board_id": "manhattan-cb-07",
-        "pct_from": 92.042198,
+        "pct_from": 92.042197,
         "pct_to": 27.355682,
         "subtype": "residential"
       },
@@ -2270,7 +2270,7 @@
         "nta_id": "BX1001",
         "district_id": "X10",
         "board_id": "bronx-cb-10",
-        "pct_from": 68.123985,
+        "pct_from": 68.123988,
         "pct_to": 5.855326,
         "subtype": "residential"
       },
@@ -2302,83 +2302,9 @@
         "nta_id": "BX1161",
         "district_id": "X10",
         "board_id": "bronx-cb-10",
-        "pct_from": 7.718114,
+        "pct_from": 7.718113,
         "pct_to": 0.525352,
         "subtype": "special_use"
-      }
-    ],
-    "brooklyn-cb-15": [
-      {
-        "nta_id": "BK1503",
-        "district_id": "K15",
-        "board_id": "brooklyn-cb-15",
-        "pct_from": 99.994497,
-        "pct_to": 48.133217,
-        "subtype": "residential"
-      },
-      {
-        "nta_id": "BK1501",
-        "district_id": "K15",
-        "board_id": "brooklyn-cb-15",
-        "pct_from": 97.801814,
-        "pct_to": 25.912136,
-        "subtype": "residential"
-      },
-      {
-        "nta_id": "BK1502",
-        "district_id": "K15",
-        "board_id": "brooklyn-cb-15",
-        "pct_from": 97.650112,
-        "pct_to": 20.308326,
-        "subtype": "residential"
-      },
-      {
-        "nta_id": "BK1301",
-        "district_id": "K15",
-        "board_id": "brooklyn-cb-15",
-        "pct_from": 11.571908,
-        "pct_to": 2.27095,
-        "subtype": "residential"
-      },
-      {
-        "nta_id": "BK1891",
-        "district_id": "K15",
-        "board_id": "brooklyn-cb-15",
-        "pct_from": 4.497297,
-        "pct_to": 1.486339,
-        "subtype": "park"
-      },
-      {
-        "nta_id": "BK1303",
-        "district_id": "K15",
-        "board_id": "brooklyn-cb-15",
-        "pct_from": 8.055509,
-        "pct_to": 0.82998,
-        "subtype": "residential"
-      },
-      {
-        "nta_id": "BK1103",
-        "district_id": "K15",
-        "board_id": "brooklyn-cb-15",
-        "pct_from": 2.274654,
-        "pct_to": 0.584608,
-        "subtype": "residential"
-      },
-      {
-        "nta_id": "BK1802",
-        "district_id": "K15",
-        "board_id": "brooklyn-cb-15",
-        "pct_from": 0.880489,
-        "pct_to": 0.39374,
-        "subtype": "residential"
-      },
-      {
-        "nta_id": "BK1403",
-        "district_id": "K15",
-        "board_id": "brooklyn-cb-15",
-        "pct_from": 0.319722,
-        "pct_to": 0.078245,
-        "subtype": "residential"
       }
     ],
     "bronx-cb-02": [
@@ -2387,7 +2313,7 @@
         "district_id": "X02",
         "board_id": "bronx-cb-02",
         "pct_from": 99.994491,
-        "pct_to": 72.861856,
+        "pct_to": 72.861857,
         "subtype": "residential"
       },
       {
@@ -2402,8 +2328,8 @@
         "nta_id": "BX0303",
         "district_id": "X02",
         "board_id": "bronx-cb-02",
-        "pct_from": 8.213923,
-        "pct_to": 2.122806,
+        "pct_from": 8.213922,
+        "pct_to": 2.122805,
         "subtype": "residential"
       },
       {
@@ -2515,6 +2441,80 @@
         "subtype": "residential"
       }
     ],
+    "brooklyn-cb-15": [
+      {
+        "nta_id": "BK1503",
+        "district_id": "K15",
+        "board_id": "brooklyn-cb-15",
+        "pct_from": 99.993417,
+        "pct_to": 48.131643,
+        "subtype": "residential"
+      },
+      {
+        "nta_id": "BK1501",
+        "district_id": "K15",
+        "board_id": "brooklyn-cb-15",
+        "pct_from": 97.801814,
+        "pct_to": 25.911569,
+        "subtype": "residential"
+      },
+      {
+        "nta_id": "BK1502",
+        "district_id": "K15",
+        "board_id": "brooklyn-cb-15",
+        "pct_from": 97.650112,
+        "pct_to": 20.307882,
+        "subtype": "residential"
+      },
+      {
+        "nta_id": "BK1301",
+        "district_id": "K15",
+        "board_id": "brooklyn-cb-15",
+        "pct_from": 11.571908,
+        "pct_to": 2.2709,
+        "subtype": "residential"
+      },
+      {
+        "nta_id": "BK1891",
+        "district_id": "K15",
+        "board_id": "brooklyn-cb-15",
+        "pct_from": 4.497297,
+        "pct_to": 1.486306,
+        "subtype": "park"
+      },
+      {
+        "nta_id": "BK1303",
+        "district_id": "K15",
+        "board_id": "brooklyn-cb-15",
+        "pct_from": 8.055509,
+        "pct_to": 0.829962,
+        "subtype": "residential"
+      },
+      {
+        "nta_id": "BK1103",
+        "district_id": "K15",
+        "board_id": "brooklyn-cb-15",
+        "pct_from": 2.274654,
+        "pct_to": 0.584595,
+        "subtype": "residential"
+      },
+      {
+        "nta_id": "BK1802",
+        "district_id": "K15",
+        "board_id": "brooklyn-cb-15",
+        "pct_from": 0.880489,
+        "pct_to": 0.393732,
+        "subtype": "residential"
+      },
+      {
+        "nta_id": "BK1403",
+        "district_id": "K15",
+        "board_id": "brooklyn-cb-15",
+        "pct_from": 0.319722,
+        "pct_to": 0.078244,
+        "subtype": "residential"
+      }
+    ],
     "queens-cb-14": [
       {
         "nta_id": "QN1403",
@@ -2589,7 +2589,7 @@
         "district_id": "Q03",
         "board_id": "queens-cb-03",
         "pct_from": 98.973139,
-        "pct_to": 46.615903,
+        "pct_to": 46.615902,
         "subtype": "residential"
       },
       {
@@ -2662,7 +2662,7 @@
         "nta_id": "QN0905",
         "district_id": "Q09",
         "board_id": "queens-cb-09",
-        "pct_from": 99.966936,
+        "pct_from": 99.966937,
         "pct_to": 22.089676,
         "subtype": "residential"
       },
@@ -2678,7 +2678,7 @@
         "nta_id": "QN0904",
         "district_id": "Q09",
         "board_id": "queens-cb-09",
-        "pct_from": 95.449964,
+        "pct_from": 95.449965,
         "pct_to": 16.077949,
         "subtype": "residential"
       },
@@ -2686,7 +2686,7 @@
         "nta_id": "QN0903",
         "district_id": "Q09",
         "board_id": "queens-cb-09",
-        "pct_from": 99.99059,
+        "pct_from": 99.990593,
         "pct_to": 14.758627,
         "subtype": "residential"
       },
@@ -2728,8 +2728,8 @@
         "nta_id": "MN0401",
         "district_id": "M04",
         "board_id": "manhattan-cb-04",
-        "pct_from": 99.990832,
-        "pct_to": 60.168437,
+        "pct_from": 99.990824,
+        "pct_to": 60.168435,
         "subtype": "residential"
       },
       {
@@ -2737,15 +2737,15 @@
         "district_id": "M04",
         "board_id": "manhattan-cb-04",
         "pct_from": 99.989803,
-        "pct_to": 37.27539,
+        "pct_to": 37.275392,
         "subtype": "residential"
       },
       {
         "nta_id": "MN0701",
         "district_id": "M04",
         "board_id": "manhattan-cb-04",
-        "pct_from": 7.9518,
-        "pct_to": 2.547516,
+        "pct_from": 7.951801,
+        "pct_to": 2.547517,
         "subtype": "residential"
       }
     ],
@@ -2870,32 +2870,32 @@
         "nta_id": "MN0603",
         "district_id": "M06",
         "board_id": "manhattan-cb-06",
-        "pct_from": 93.178264,
-        "pct_to": 37.942263,
+        "pct_from": 93.177956,
+        "pct_to": 37.942234,
         "subtype": "residential"
       },
       {
         "nta_id": "MN0604",
         "district_id": "M06",
         "board_id": "manhattan-cb-06",
-        "pct_from": 80.603555,
-        "pct_to": 27.343217,
+        "pct_from": 80.603181,
+        "pct_to": 27.343159,
         "subtype": "residential"
       },
       {
         "nta_id": "MN0602",
         "district_id": "M06",
         "board_id": "manhattan-cb-06",
-        "pct_from": 79.471249,
-        "pct_to": 15.44256,
+        "pct_from": 79.471252,
+        "pct_to": 15.442599,
         "subtype": "residential"
       },
       {
         "nta_id": "MN0601",
         "district_id": "M06",
         "board_id": "manhattan-cb-06",
-        "pct_from": 99.88388,
-        "pct_to": 14.379015,
+        "pct_from": 99.883879,
+        "pct_to": 14.379051,
         "subtype": "residential"
       },
       {
@@ -2903,7 +2903,7 @@
         "district_id": "M06",
         "board_id": "manhattan-cb-06",
         "pct_from": 99.970217,
-        "pct_to": 2.816701,
+        "pct_to": 2.816708,
         "subtype": "special_use"
       },
       {
@@ -2911,7 +2911,7 @@
         "district_id": "M06",
         "board_id": "manhattan-cb-06",
         "pct_from": 2.688635,
-        "pct_to": 1.704415,
+        "pct_to": 1.704419,
         "subtype": "residential"
       },
       {
@@ -2919,7 +2919,7 @@
         "district_id": "M06",
         "board_id": "manhattan-cb-06",
         "pct_from": 0.960727,
-        "pct_to": 0.369079,
+        "pct_to": 0.36908,
         "subtype": "residential"
       }
     ],
@@ -2929,15 +2929,15 @@
         "district_id": "M03",
         "board_id": "manhattan-cb-03",
         "pct_from": 99.795018,
-        "pct_to": 40.406876,
+        "pct_to": 40.399112,
         "subtype": "residential"
       },
       {
         "nta_id": "MN0302",
         "district_id": "M03",
         "board_id": "manhattan-cb-03",
-        "pct_from": 99.89755,
-        "pct_to": 35.110215,
+        "pct_from": 99.898434,
+        "pct_to": 35.10378,
         "subtype": "residential"
       },
       {
@@ -2945,7 +2945,7 @@
         "district_id": "M03",
         "board_id": "manhattan-cb-03",
         "pct_from": 99.235787,
-        "pct_to": 24.432834,
+        "pct_to": 24.428139,
         "subtype": "residential"
       },
       {
@@ -2953,7 +2953,7 @@
         "district_id": "M03",
         "board_id": "manhattan-cb-03",
         "pct_from": 0.112162,
-        "pct_to": 0.046004,
+        "pct_to": 0.045996,
         "subtype": "residential"
       }
     ],
@@ -3137,7 +3137,7 @@
         "district_id": "Q10",
         "board_id": "queens-cb-10",
         "pct_from": 99.291328,
-        "pct_to": 47.220797,
+        "pct_to": 47.220798,
         "subtype": "residential"
       },
       {
@@ -3152,7 +3152,7 @@
         "nta_id": "QN1002",
         "district_id": "Q10",
         "board_id": "queens-cb-10",
-        "pct_from": 97.049765,
+        "pct_from": 97.049764,
         "pct_to": 14.160449,
         "subtype": "residential"
       },
@@ -3176,7 +3176,7 @@
         "nta_id": "QN0904",
         "district_id": "Q10",
         "board_id": "queens-cb-10",
-        "pct_from": 4.548736,
+        "pct_from": 4.548735,
         "pct_to": 0.478122,
         "subtype": "residential"
       },
@@ -3309,39 +3309,39 @@
         "district_id": "M05",
         "board_id": "manhattan-cb-05",
         "pct_from": 97.311365,
-        "pct_to": 54.561296,
+        "pct_to": 54.561174,
         "subtype": "residential"
       },
       {
         "nta_id": "MN0501",
         "district_id": "M05",
         "board_id": "manhattan-cb-05",
-        "pct_from": 99.035474,
-        "pct_to": 33.650235,
+        "pct_from": 99.035473,
+        "pct_to": 33.650159,
         "subtype": "residential"
       },
       {
         "nta_id": "MN0604",
         "district_id": "M05",
         "board_id": "manhattan-cb-05",
-        "pct_from": 19.334227,
-        "pct_to": 5.800962,
+        "pct_from": 19.334602,
+        "pct_to": 5.801061,
         "subtype": "residential"
       },
       {
         "nta_id": "MN0602",
         "district_id": "M05",
         "board_id": "manhattan-cb-05",
-        "pct_from": 20.524262,
-        "pct_to": 3.527399,
+        "pct_from": 20.524259,
+        "pct_to": 3.52739,
         "subtype": "residential"
       },
       {
         "nta_id": "MN0603",
         "district_id": "M05",
         "board_id": "manhattan-cb-05",
-        "pct_from": 6.814612,
-        "pct_to": 2.454299,
+        "pct_from": 6.81492,
+        "pct_to": 2.454405,
         "subtype": "residential"
       }
     ],
@@ -3414,5 +3414,5 @@
       }
     ]
   },
-  "content_sha256": "d1fa1ac8285c8d6a6ab3b348d72f9f4355b4698378be292518c6975c92df0771"
+  "content_sha256": "8c923bb288aedcda5149ec998a6ee11b5d135b59ffef2725a8fb3922b20763f8"
 }

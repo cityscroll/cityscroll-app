@@ -17296,13 +17296,13 @@
       "path": "site/data/parcel-geography/manifest.json",
       "coordinate_vintage": "pluto_25v4",
       "boundary_vintages": {
-        "borough": "2026-11-02",
-        "community_district": "2026-11-02",
-        "council_district": "2026-11-02",
+        "borough": "2026-12-28",
+        "community_district": "2026-12-28",
+        "council_district": "2026-12-28",
         "nta2020": "26B",
         "police_precinct": "26B"
       },
-      "sha256": "fe03a6130a2cc546f5491e90ab50f00399b7803ed256f4616540ad0e1268f2ab"
+      "sha256": "15ae5ece12ebb397d45bde0e59abcac5b6258fda5465d0fbce9eefec1c1cc39a"
     }
   },
   "source_dates": {
@@ -17312,17 +17312,17 @@
     "bbl_materialized_at": "2026-12-10T23:16:33.373Z",
     "parcel_coordinate_vintage": "pluto_25v4",
     "boundary_vintages": {
-      "borough": "2026-11-02",
-      "community_district": "2026-11-02",
-      "council_district": "2026-11-02",
+      "borough": "2026-12-28",
+      "community_district": "2026-12-28",
+      "council_district": "2026-12-28",
       "nta2020": "26B",
       "police_precinct": "26B"
     }
   },
   "generation": {
     "derivation": "node tools/build_land_place_membership.mjs",
-    "content_id": "fnv1a32:11392779:243",
-    "id": "bd2911847c5fe074f46a93b6fbba68d0b2b61c1e2d695a71ee2b144196e0ed9c",
+    "content_id": "fnv1a32:6978e47e:243",
+    "id": "46990033748c888cec602e2d7169da4991f843e99ce842a9a6c39817eb0d77e2",
     "built_at": "2026-12-10T23:16:39.443Z"
   }
 }

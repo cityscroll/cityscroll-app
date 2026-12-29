@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.board_neighborhood_generation_manifest.v1",
-  "active_generation": "be07b8cf3d741592ccf0a8ebd5bd77ab92184975e530b474cb3d5946d08c6eea",
+  "active_generation": "f659dfd82abfaa413c25b74ddccdea357c1366d1d4accf6817d95aaa96f646a3",
   "activated_at": "2026-12-15T04:53:48.612Z",
-  "previous_generation": "00be669a13f2411d8557186d007f531e7278a5287b9832b512e2e25342a537c4"
+  "previous_generation": "be07b8cf3d741592ccf0a8ebd5bd77ab92184975e530b474cb3d5946d08c6eea"
 }

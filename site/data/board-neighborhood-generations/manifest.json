@@ -1,22 +1,22 @@
 {
   "schema": "cityscroll.board_neighborhood_generation_manifest.v1",
-  "generation_id": "be07b8cf3d741592ccf0a8ebd5bd77ab92184975e530b474cb3d5946d08c6eea",
+  "generation_id": "f659dfd82abfaa413c25b74ddccdea357c1366d1d4accf6817d95aaa96f646a3",
   "built_at": "2026-12-15T04:53:48.612Z",
   "input_hashes": {
-    "crosswalk": "ab57c1de020aeed7c3682f9fe59b8d0a9dd5e0a906d72c532135bd6f11addb3e",
-    "ontology": "be94b21e0135e02755d1bbfa93b44ae39ef211bf45937e13cf2325073d86facc",
+    "crosswalk": "736e69f9e7bcb63f75048937f72643adb9aea3fd54c28992d3cbd252ab248056",
+    "ontology": "bc3fbc88a1cf9c64451054790f2722e5d4d4a004860972d48c20717c6bb5290e",
     "labels": "d83096150f7f841de21cef87a4e19839ca57b70fcab10faa05487ba0af685075",
     "boundary_generation": {
-      "board_geography_boundary": "2026-11-02",
-      "community_district": "2026-11-02",
+      "board_geography_boundary": "2026-12-28",
+      "community_district": "2026-12-28",
       "nta2020": "26B"
     },
-    "aggregate": "ae85daf8d92c6dad8848c26cd790b0120bf205cae599c25aad13a48e509abec5"
+    "aggregate": "4f79faf73f578e605b8473f9e7be29c8f24eb708e9cb6d4e99c700301553d0c7"
   },
   "vintages": {
     "nta2020": "26B",
-    "community_district": "2026-11-02",
-    "board_geography_boundary": "2026-11-02"
+    "community_district": "2026-12-28",
+    "board_geography_boundary": "2026-12-28"
   },
   "inventory": {
     "material_row_count": 450,
@@ -27,17 +27,17 @@
   },
   "consumers": {
     "index": {
-      "generation_id": "be07b8cf3d741592ccf0a8ebd5bd77ab92184975e530b474cb3d5946d08c6eea",
-      "content_sha256": "be07b8cf3d741592ccf0a8ebd5bd77ab92184975e530b474cb3d5946d08c6eea"
+      "generation_id": "f659dfd82abfaa413c25b74ddccdea357c1366d1d4accf6817d95aaa96f646a3",
+      "content_sha256": "f659dfd82abfaa413c25b74ddccdea357c1366d1d4accf6817d95aaa96f646a3"
     },
     "directory": {
-      "generation_id": "be07b8cf3d741592ccf0a8ebd5bd77ab92184975e530b474cb3d5946d08c6eea",
-      "content_sha256": "6a0bccc7505c13689d83f235bfbfca0f742ad86596a5187847e49ee9331f86cb"
+      "generation_id": "f659dfd82abfaa413c25b74ddccdea357c1366d1d4accf6817d95aaa96f646a3",
+      "content_sha256": "285c82386fb7a16ac4efc47d82080d3a99ab936e869e17669a4ec013cc7040df"
     },
     "profile": {
-      "generation_id": "be07b8cf3d741592ccf0a8ebd5bd77ab92184975e530b474cb3d5946d08c6eea",
-      "content_sha256": "8f46b3653aa50d4764fcf6bda666ba71c81ce261e6b1c585146cb67da26bfbba"
+      "generation_id": "f659dfd82abfaa413c25b74ddccdea357c1366d1d4accf6817d95aaa96f646a3",
+      "content_sha256": "8c923bb288aedcda5149ec998a6ee11b5d135b59ffef2725a8fb3922b20763f8"
     }
   },
-  "active_generation": "be07b8cf3d741592ccf0a8ebd5bd77ab92184975e530b474cb3d5946d08c6eea"
+  "active_generation": "f659dfd82abfaa413c25b74ddccdea357c1366d1d4accf6817d95aaa96f646a3"
 }

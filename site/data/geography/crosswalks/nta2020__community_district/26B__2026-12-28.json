@@ -7,7 +7,7 @@
   },
   "source_vintages": {
     "from": "26B",
-    "to": "2026-11-02"
+    "to": "2026-12-28"
   },
   "source_artifacts": {
     "from": {
@@ -16,8 +16,8 @@
       "geometry_fidelity": "full"
     },
     "to": {
-      "path": "data/geography/layers/community_district/2026-11-02.full.json",
-      "sha256": "848973dc14ee851a21da5392826f12abd54e443254fa3635b21738c0749de31e",
+      "path": "data/geography/layers/community_district/2026-12-28.full.json",
+      "sha256": "d5317041d57674ea2ee966793073c08f1779dea99808ff9fd7d0c8cdd22ea1d3",
       "geometry_fidelity": "full"
     }
   },
@@ -58,12 +58,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 35321263.178,
+      "intersection_area_sqft": 35321263.224,
       "pct_from": 99.998993,
       "pct_to": 26.820414,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -81,12 +81,12 @@
       "to_type": "community_district",
       "relation": "below_threshold",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 0.762,
+      "intersection_area_sqft": 0.76,
       "pct_from": 0.000002,
       "pct_to": 0.000002,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -104,12 +104,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 28852465.388,
+      "intersection_area_sqft": 28852465.387,
       "pct_from": 99.999197,
       "pct_to": 21.908477,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -132,7 +132,7 @@
       "pct_to": 0.000056,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -155,7 +155,7 @@
       "pct_to": 11.547472,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -178,7 +178,7 @@
       "pct_to": 0.001397,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -201,7 +201,7 @@
       "pct_to": 0.000382,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -224,7 +224,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -247,7 +247,7 @@
       "pct_to": 39.686202,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -270,7 +270,7 @@
       "pct_to": 0.002204,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -293,7 +293,7 @@
       "pct_to": 0.000038,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -316,7 +316,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -339,7 +339,7 @@
       "pct_to": 12.584087,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -362,7 +362,7 @@
       "pct_to": 0.000394,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -385,7 +385,7 @@
       "pct_to": 29.918128,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -408,7 +408,7 @@
       "pct_to": 0.00031,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -431,7 +431,7 @@
       "pct_to": 22.104903,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -454,7 +454,7 @@
       "pct_to": 17.412796,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -477,7 +477,7 @@
       "pct_to": 0.949421,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -500,7 +500,7 @@
       "pct_to": 0.000637,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -523,7 +523,7 @@
       "pct_to": 12.74026,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -546,7 +546,7 @@
       "pct_to": 0.000042,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -569,7 +569,7 @@
       "pct_to": 45.438652,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -592,7 +592,7 @@
       "pct_to": 1.008456,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -615,7 +615,7 @@
       "pct_to": 0.000638,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -638,7 +638,7 @@
       "pct_to": 51.961574,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -661,7 +661,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -684,7 +684,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -707,7 +707,7 @@
       "pct_to": 40.826299,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -730,7 +730,7 @@
       "pct_to": 0.000965,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -753,7 +753,7 @@
       "pct_to": 0.000035,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -776,7 +776,7 @@
       "pct_to": 49.295377,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -799,7 +799,7 @@
       "pct_to": 0.001609,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -822,7 +822,7 @@
       "pct_to": 0.000697,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -845,7 +845,7 @@
       "pct_to": 0.000096,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -868,7 +868,7 @@
       "pct_to": 0.000052,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -891,7 +891,7 @@
       "pct_to": 9.856561,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -914,7 +914,7 @@
       "pct_to": 0.000225,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -937,7 +937,7 @@
       "pct_to": 0.000021,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -960,7 +960,7 @@
       "pct_to": 15.672999,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -983,7 +983,7 @@
       "pct_to": 0.01626,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1006,7 +1006,7 @@
       "pct_to": 0.000066,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1029,7 +1029,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1052,7 +1052,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1075,7 +1075,7 @@
       "pct_to": 17.94781,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1098,7 +1098,7 @@
       "pct_to": 0.000405,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1121,7 +1121,7 @@
       "pct_to": 24.732331,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1144,7 +1144,7 @@
       "pct_to": 2.572427,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1167,7 +1167,7 @@
       "pct_to": 3.465573,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1190,7 +1190,7 @@
       "pct_to": 0.154819,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1213,7 +1213,7 @@
       "pct_to": 15.79136,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1236,7 +1236,7 @@
       "pct_to": 1.000918,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1259,7 +1259,7 @@
       "pct_to": 0.13248,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1282,7 +1282,7 @@
       "pct_to": 20.277153,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1305,7 +1305,7 @@
       "pct_to": 0.00028,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1328,7 +1328,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1351,7 +1351,7 @@
       "pct_to": 5.209991,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1374,7 +1374,7 @@
       "pct_to": 0.000011,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1397,7 +1397,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1420,7 +1420,7 @@
       "pct_to": 69.150302,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1443,7 +1443,7 @@
       "pct_to": 1.39895,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1466,7 +1466,7 @@
       "pct_to": 0.552207,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1489,7 +1489,7 @@
       "pct_to": 28.777658,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1512,7 +1512,7 @@
       "pct_to": 2.491163,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1535,7 +1535,7 @@
       "pct_to": 0.533655,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1558,7 +1558,7 @@
       "pct_to": 0.331679,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1581,7 +1581,7 @@
       "pct_to": 0.000429,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1604,7 +1604,7 @@
       "pct_to": 14.705075,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1627,7 +1627,7 @@
       "pct_to": 0.000341,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1650,7 +1650,7 @@
       "pct_to": 0.00001,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1673,7 +1673,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1696,7 +1696,7 @@
       "pct_to": 47.689888,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1719,7 +1719,7 @@
       "pct_to": 0.617339,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1742,7 +1742,7 @@
       "pct_to": 0.037303,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1765,7 +1765,7 @@
       "pct_to": 16.612442,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1788,7 +1788,7 @@
       "pct_to": 0.827705,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1811,7 +1811,7 @@
       "pct_to": 0.537266,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1834,7 +1834,7 @@
       "pct_to": 20.264763,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1857,7 +1857,7 @@
       "pct_to": 0.000565,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1880,7 +1880,7 @@
       "pct_to": 19.928467,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1903,7 +1903,7 @@
       "pct_to": 0.725574,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1926,7 +1926,7 @@
       "pct_to": 0.666187,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1949,7 +1949,7 @@
       "pct_to": 0.271398,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1972,7 +1972,7 @@
       "pct_to": 0.000125,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -1995,7 +1995,7 @@
       "pct_to": 77.075932,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2018,7 +2018,7 @@
       "pct_to": 0.328827,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2041,7 +2041,7 @@
       "pct_to": 0.003583,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2064,7 +2064,7 @@
       "pct_to": 0.000191,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2087,7 +2087,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2110,7 +2110,7 @@
       "pct_to": 2.662635,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2133,7 +2133,7 @@
       "pct_to": 0.000231,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2156,7 +2156,7 @@
       "pct_to": 0.000014,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2179,7 +2179,7 @@
       "pct_to": 0.000001,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2202,7 +2202,7 @@
       "pct_to": 44.254212,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2225,7 +2225,7 @@
       "pct_to": 0.000103,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2248,7 +2248,7 @@
       "pct_to": 0.000249,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2271,7 +2271,7 @@
       "pct_to": 0.000012,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2294,7 +2294,7 @@
       "pct_to": 53.045682,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2317,7 +2317,7 @@
       "pct_to": 0.000954,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2340,7 +2340,7 @@
       "pct_to": 0.000293,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2363,7 +2363,7 @@
       "pct_to": 0.000234,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2386,7 +2386,7 @@
       "pct_to": 55.221021,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2409,7 +2409,7 @@
       "pct_to": 0.14428,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2432,7 +2432,7 @@
       "pct_to": 25.940023,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2455,7 +2455,7 @@
       "pct_to": 0.22906,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2478,7 +2478,7 @@
       "pct_to": 7.601916,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2501,7 +2501,7 @@
       "pct_to": 0.000007,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2524,7 +2524,7 @@
       "pct_to": 8.971234,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2547,7 +2547,7 @@
       "pct_to": 0.000111,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2570,7 +2570,7 @@
       "pct_to": 47.073896,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2593,7 +2593,7 @@
       "pct_to": 0.050725,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2616,7 +2616,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2639,7 +2639,7 @@
       "pct_to": 19.917204,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2662,7 +2662,7 @@
       "pct_to": 0.000042,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2685,7 +2685,7 @@
       "pct_to": 30.814834,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2708,7 +2708,7 @@
       "pct_to": 1.429294,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2728,10 +2728,10 @@
       "method": "polygon_intersection_epsg2263",
       "intersection_area_sqft": 769629.474,
       "pct_from": 2.274654,
-      "pct_to": 0.584608,
+      "pct_to": 0.584595,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2754,7 +2754,7 @@
       "pct_to": 11.805206,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2777,7 +2777,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2800,7 +2800,7 @@
       "pct_to": 39.390692,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2823,7 +2823,7 @@
       "pct_to": 0.820462,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2846,7 +2846,7 @@
       "pct_to": 0.329694,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2869,7 +2869,7 @@
       "pct_to": 0.09026,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2892,7 +2892,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2915,7 +2915,7 @@
       "pct_to": 17.004567,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2938,7 +2938,7 @@
       "pct_to": 0.666133,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2961,7 +2961,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -2984,7 +2984,7 @@
       "pct_to": 29.467948,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3007,7 +3007,7 @@
       "pct_to": 1.501286,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3030,7 +3030,7 @@
       "pct_to": 0.582506,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3053,7 +3053,7 @@
       "pct_to": 0.000197,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3076,7 +3076,7 @@
       "pct_to": 25.44701,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3096,10 +3096,10 @@
       "method": "polygon_intersection_epsg2263",
       "intersection_area_sqft": 2989681.186,
       "pct_from": 11.571908,
-      "pct_to": 2.27095,
+      "pct_to": 2.2709,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3122,7 +3122,7 @@
       "pct_to": 0.373031,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3145,7 +3145,7 @@
       "pct_to": 53.91438,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3168,7 +3168,7 @@
       "pct_to": 14.129388,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3188,10 +3188,10 @@
       "method": "polygon_intersection_epsg2263",
       "intersection_area_sqft": 1092660.299,
       "pct_from": 8.055509,
-      "pct_to": 0.82998,
+      "pct_to": 0.829962,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3214,7 +3214,7 @@
       "pct_to": 4.783309,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3237,7 +3237,7 @@
       "pct_to": 29.23005,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3260,7 +3260,7 @@
       "pct_to": 0.004473,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3283,7 +3283,7 @@
       "pct_to": 0.000052,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3306,7 +3306,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3329,7 +3329,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3352,7 +3352,7 @@
       "pct_to": 26.378362,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3375,7 +3375,7 @@
       "pct_to": 1.23405,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3398,7 +3398,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3421,7 +3421,7 @@
       "pct_to": 38.481874,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3444,7 +3444,7 @@
       "pct_to": 0.209031,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3464,10 +3464,10 @@
       "method": "polygon_intersection_epsg2263",
       "intersection_area_sqft": 103009.316,
       "pct_from": 0.319722,
-      "pct_to": 0.078245,
+      "pct_to": 0.078244,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3490,7 +3490,7 @@
       "pct_to": 0.000339,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3510,10 +3510,10 @@
       "method": "polygon_intersection_epsg2263",
       "intersection_area_sqft": 34113047.672,
       "pct_from": 97.801814,
-      "pct_to": 25.912136,
+      "pct_to": 25.911569,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3536,7 +3536,7 @@
       "pct_to": 0.508302,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3559,7 +3559,7 @@
       "pct_to": 0.295354,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3582,7 +3582,7 @@
       "pct_to": 0.000138,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3605,7 +3605,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3625,10 +3625,10 @@
       "method": "polygon_intersection_epsg2263",
       "intersection_area_sqft": 26735692.221,
       "pct_from": 97.650112,
-      "pct_to": 20.308326,
+      "pct_to": 20.307882,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3651,7 +3651,7 @@
       "pct_to": 0.178003,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3674,7 +3674,7 @@
       "pct_to": 0.27246,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3692,12 +3692,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 63366860.632,
-      "pct_from": 99.994497,
-      "pct_to": 48.133217,
+      "intersection_area_sqft": 63366175.99,
+      "pct_from": 99.993417,
+      "pct_to": 48.131643,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3720,7 +3720,7 @@
       "pct_to": 0.000235,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3743,7 +3743,7 @@
       "pct_to": 0.000013,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3766,7 +3766,7 @@
       "pct_to": 35.684385,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3789,7 +3789,7 @@
       "pct_to": 1.318468,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3812,7 +3812,7 @@
       "pct_to": 0.365637,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3835,7 +3835,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3858,7 +3858,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3881,7 +3881,7 @@
       "pct_to": 59.251394,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3904,7 +3904,7 @@
       "pct_to": 0.047319,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3927,7 +3927,7 @@
       "pct_to": 0.00058,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3950,7 +3950,7 @@
       "pct_to": 0.000009,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3973,7 +3973,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -3996,7 +3996,7 @@
       "pct_to": 19.43416,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4019,7 +4019,7 @@
       "pct_to": 1.230231,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4042,7 +4042,7 @@
       "pct_to": 1.162771,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4065,7 +4065,7 @@
       "pct_to": 24.912555,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4088,7 +4088,7 @@
       "pct_to": 0.317742,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4111,7 +4111,7 @@
       "pct_to": 0.00021,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4134,7 +4134,7 @@
       "pct_to": 28.256479,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4157,7 +4157,7 @@
       "pct_to": 1.533418,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4180,7 +4180,7 @@
       "pct_to": 0.000058,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4203,7 +4203,7 @@
       "pct_to": 18.721294,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4226,7 +4226,7 @@
       "pct_to": 1.596363,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4249,7 +4249,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4272,7 +4272,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4295,7 +4295,7 @@
       "pct_to": 4.558283,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4318,7 +4318,7 @@
       "pct_to": 22.065017,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4341,7 +4341,7 @@
       "pct_to": 2.021166,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4364,7 +4364,7 @@
       "pct_to": 0.537832,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4387,7 +4387,7 @@
       "pct_to": 0.000018,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4410,7 +4410,7 @@
       "pct_to": 24.760407,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4430,10 +4430,10 @@
       "method": "polygon_intersection_epsg2263",
       "intersection_area_sqft": 518354.798,
       "pct_from": 0.880489,
-      "pct_to": 0.39374,
+      "pct_to": 0.393732,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4456,7 +4456,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4479,7 +4479,7 @@
       "pct_to": 29.159168,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4502,7 +4502,7 @@
       "pct_to": 1.934902,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4525,7 +4525,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4548,7 +4548,7 @@
       "pct_to": 12.328432,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4571,7 +4571,7 @@
       "pct_to": 9.598344,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4591,10 +4591,10 @@
       "method": "polygon_intersection_epsg2263",
       "intersection_area_sqft": 1956749.209,
       "pct_from": 4.497297,
-      "pct_to": 1.486339,
+      "pct_to": 1.486306,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4617,7 +4617,7 @@
       "pct_to": 4.456111,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4640,7 +4640,7 @@
       "pct_to": 2.03149,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4663,7 +4663,7 @@
       "pct_to": 3.40004,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4686,7 +4686,7 @@
       "pct_to": 2.717984,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4709,7 +4709,7 @@
       "pct_to": 97.236946,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4732,7 +4732,7 @@
       "pct_to": 2.290355,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4755,7 +4755,7 @@
       "pct_to": 0.028137,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4778,7 +4778,7 @@
       "pct_to": 0.000208,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4801,7 +4801,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4824,7 +4824,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4847,7 +4847,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4870,7 +4870,7 @@
       "pct_to": 38.511178,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4893,7 +4893,7 @@
       "pct_to": 1.926972,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4916,7 +4916,7 @@
       "pct_to": 30.529635,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4939,7 +4939,7 @@
       "pct_to": 0.000034,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4962,7 +4962,7 @@
       "pct_to": 14.044163,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -4985,7 +4985,7 @@
       "pct_to": 67.836359,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5008,7 +5008,7 @@
       "pct_to": 0.000045,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5031,7 +5031,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5054,7 +5054,7 @@
       "pct_to": 28.455389,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5077,7 +5077,7 @@
       "pct_to": 0.188338,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5100,7 +5100,7 @@
       "pct_to": 0.000522,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5120,10 +5120,10 @@
       "method": "polygon_intersection_epsg2263",
       "intersection_area_sqft": 45034939.568,
       "pct_from": 99.994491,
-      "pct_to": 72.861856,
+      "pct_to": 72.861857,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5146,7 +5146,7 @@
       "pct_to": 0.000002,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5169,7 +5169,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5192,7 +5192,7 @@
       "pct_to": 23.198735,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5215,7 +5215,7 @@
       "pct_to": 2.348252,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5238,7 +5238,7 @@
       "pct_to": 0.000087,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5261,7 +5261,7 @@
       "pct_to": 1.49133,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5284,7 +5284,7 @@
       "pct_to": 0.013786,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5307,7 +5307,7 @@
       "pct_to": 30.384426,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5330,7 +5330,7 @@
       "pct_to": 0.322049,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5353,7 +5353,7 @@
       "pct_to": 0.001372,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5376,7 +5376,7 @@
       "pct_to": 0.000049,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5399,7 +5399,7 @@
       "pct_to": 20.681228,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5422,7 +5422,7 @@
       "pct_to": 0.960423,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5445,7 +5445,7 @@
       "pct_to": 0.447652,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5468,7 +5468,7 @@
       "pct_to": 0.024757,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5486,12 +5486,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 13092295.417,
-      "pct_from": 81.960925,
-      "pct_to": 29.22567,
+      "intersection_area_sqft": 13092295.566,
+      "pct_from": 81.960926,
+      "pct_to": 29.225671,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5509,12 +5509,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 1564913.292,
+      "intersection_area_sqft": 1564913.26,
       "pct_from": 9.796734,
       "pct_to": 1.369293,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5532,12 +5532,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 1312077.712,
-      "pct_from": 8.213923,
-      "pct_to": 2.122806,
+      "intersection_area_sqft": 1312077.594,
+      "pct_from": 8.213922,
+      "pct_to": 2.122805,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5560,7 +5560,7 @@
       "pct_to": 0.01064,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5583,7 +5583,7 @@
       "pct_to": 14.152086,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5606,7 +5606,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5629,7 +5629,7 @@
       "pct_to": 41.822287,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5652,7 +5652,7 @@
       "pct_to": 3.692394,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5675,7 +5675,7 @@
       "pct_to": 2.347284,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5698,7 +5698,7 @@
       "pct_to": 23.501683,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5721,7 +5721,7 @@
       "pct_to": 24.506991,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5744,7 +5744,7 @@
       "pct_to": 0.000627,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5767,7 +5767,7 @@
       "pct_to": 5.062805,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5790,7 +5790,7 @@
       "pct_to": 3.35374,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5813,7 +5813,7 @@
       "pct_to": 50.213763,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5836,7 +5836,7 @@
       "pct_to": 0.716355,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5859,7 +5859,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5882,7 +5882,7 @@
       "pct_to": 29.43133,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5905,7 +5905,7 @@
       "pct_to": 3.196704,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5928,7 +5928,7 @@
       "pct_to": 0.074249,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5951,7 +5951,7 @@
       "pct_to": 18.574661,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5974,7 +5974,7 @@
       "pct_to": 0.490914,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -5997,7 +5997,7 @@
       "pct_to": 0.00088,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6015,12 +6015,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 9229066.501,
-      "pct_from": 78.872755,
+      "intersection_area_sqft": 9229066.619,
+      "pct_from": 78.872756,
       "pct_to": 21.632802,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6038,12 +6038,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 985387.188,
+      "intersection_area_sqft": 985387.187,
       "pct_from": 8.421242,
       "pct_to": 0.982297,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6061,12 +6061,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 972028.889,
+      "intersection_area_sqft": 972028.797,
       "pct_from": 8.30708,
       "pct_to": 0.850521,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6084,12 +6084,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 300571.654,
+      "intersection_area_sqft": 300571.628,
       "pct_from": 2.568723,
       "pct_to": 0.67096,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6112,7 +6112,7 @@
       "pct_to": 0.681356,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6135,7 +6135,7 @@
       "pct_to": 37.102454,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6158,7 +6158,7 @@
       "pct_to": 0.00113,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6181,7 +6181,7 @@
       "pct_to": 36.466566,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6204,7 +6204,7 @@
       "pct_to": 1.569085,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6227,7 +6227,7 @@
       "pct_to": 0.000048,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6250,7 +6250,7 @@
       "pct_to": 0.000012,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6273,7 +6273,7 @@
       "pct_to": 33.10166,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6296,7 +6296,7 @@
       "pct_to": 1.753234,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6319,7 +6319,7 @@
       "pct_to": 0.000034,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6342,7 +6342,7 @@
       "pct_to": 34.6457,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6365,7 +6365,7 @@
       "pct_to": 6.608423,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6388,7 +6388,7 @@
       "pct_to": 29.489354,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6411,7 +6411,7 @@
       "pct_to": 0.001537,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6434,7 +6434,7 @@
       "pct_to": 0.000257,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6457,7 +6457,7 @@
       "pct_to": 0.000004,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6480,7 +6480,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6503,7 +6503,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6526,7 +6526,7 @@
       "pct_to": 11.895363,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6549,7 +6549,7 @@
       "pct_to": 0.032351,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6572,7 +6572,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6595,7 +6595,7 @@
       "pct_to": 12.993063,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6618,7 +6618,7 @@
       "pct_to": 0.654144,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6641,7 +6641,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6664,7 +6664,7 @@
       "pct_to": 68.402689,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6687,7 +6687,7 @@
       "pct_to": 0.000674,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6705,12 +6705,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 32187278.381,
-      "pct_from": 99.936091,
+      "intersection_area_sqft": 32187278.577,
+      "pct_from": 99.936092,
       "pct_to": 28.163736,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6728,12 +6728,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 20420.756,
+      "intersection_area_sqft": 20420.676,
       "pct_from": 0.063403,
       "pct_to": 0.047866,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6751,12 +6751,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 162.891,
-      "pct_from": 0.000506,
-      "pct_to": 0.000264,
+      "intersection_area_sqft": 162.775,
+      "pct_from": 0.000505,
+      "pct_to": 0.000263,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6779,7 +6779,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6797,12 +6797,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 30321581.299,
+      "intersection_area_sqft": 30321581.3,
       "pct_from": 99.993229,
       "pct_to": 26.531259,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6825,7 +6825,7 @@
       "pct_to": 24.593714,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6848,7 +6848,7 @@
       "pct_to": 2.677305,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6871,7 +6871,7 @@
       "pct_to": 8.036254,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6894,7 +6894,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6917,7 +6917,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6940,7 +6940,7 @@
       "pct_to": 6.819079,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6963,7 +6963,7 @@
       "pct_to": 0.000414,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -6981,12 +6981,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 10478716.408,
-      "pct_from": 68.123985,
+      "intersection_area_sqft": 10478716.787,
+      "pct_from": 68.123988,
       "pct_to": 5.855326,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7004,12 +7004,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 4153126.584,
-      "pct_from": 27.000209,
-      "pct_to": 3.633969,
+      "intersection_area_sqft": 4153126.144,
+      "pct_from": 27.000206,
+      "pct_to": 3.633968,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7032,7 +7032,7 @@
       "pct_to": 0.747221,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7055,7 +7055,7 @@
       "pct_to": 37.143464,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7078,7 +7078,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7101,7 +7101,7 @@
       "pct_to": 19.726196,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7124,7 +7124,7 @@
       "pct_to": 0.000012,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7142,12 +7142,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 27741338.228,
+      "intersection_area_sqft": 27741338.156,
       "pct_from": 95.483114,
       "pct_to": 15.501382,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7165,12 +7165,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 1251945.364,
+      "intersection_area_sqft": 1251945.437,
       "pct_from": 4.30908,
       "pct_to": 0.808196,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7193,7 +7193,7 @@
       "pct_to": 0.064944,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7216,7 +7216,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7239,7 +7239,7 @@
       "pct_to": 2.74031,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7262,7 +7262,7 @@
       "pct_to": 12.149598,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7280,12 +7280,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 15515099.2,
+      "intersection_area_sqft": 15515099.337,
       "pct_from": 99.530091,
       "pct_to": 15.466445,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7308,7 +7308,7 @@
       "pct_to": 0.168968,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7326,12 +7326,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 1094.27,
-      "pct_from": 0.00702,
+      "intersection_area_sqft": 1094.134,
+      "pct_from": 0.007019,
       "pct_to": 0.000957,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7354,7 +7354,7 @@
       "pct_to": 0.000226,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7377,7 +7377,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7395,12 +7395,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 27832841.584,
+      "intersection_area_sqft": 27832841.591,
       "pct_from": 99.998531,
-      "pct_to": 27.74556,
+      "pct_to": 27.745559,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7418,12 +7418,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 408.852,
+      "intersection_area_sqft": 408.846,
       "pct_from": 0.001469,
       "pct_to": 0.000228,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7446,7 +7446,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7469,7 +7469,7 @@
       "pct_to": 29.117653,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7492,7 +7492,7 @@
       "pct_to": 0.551413,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7515,7 +7515,7 @@
       "pct_to": 14.683169,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7538,7 +7538,7 @@
       "pct_to": 0.652303,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7561,7 +7561,7 @@
       "pct_to": 0.045401,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7579,12 +7579,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 11241199.249,
-      "pct_from": 92.281886,
+      "intersection_area_sqft": 11241199.299,
+      "pct_from": 92.281887,
       "pct_to": 11.205948,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7602,12 +7602,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 940172.091,
-      "pct_from": 7.718114,
+      "intersection_area_sqft": 940172.04,
+      "pct_from": 7.718113,
       "pct_to": 0.525352,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7630,7 +7630,7 @@
       "pct_to": 23.396052,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7653,7 +7653,7 @@
       "pct_to": 0.000312,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7676,7 +7676,7 @@
       "pct_to": 0.00006,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7699,7 +7699,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7722,7 +7722,7 @@
       "pct_to": 36.24749,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7745,7 +7745,7 @@
       "pct_to": 0.255415,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7768,7 +7768,7 @@
       "pct_to": 0.004025,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7791,7 +7791,7 @@
       "pct_to": 0.001193,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7814,7 +7814,7 @@
       "pct_to": 25.593862,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7837,7 +7837,7 @@
       "pct_to": 11.541372,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7860,7 +7860,7 @@
       "pct_to": 0.014735,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7883,7 +7883,7 @@
       "pct_to": 0.000098,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7906,7 +7906,7 @@
       "pct_to": 99.9969,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7929,7 +7929,7 @@
       "pct_to": 0.097729,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7952,7 +7952,7 @@
       "pct_to": 0.002993,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7975,7 +7975,7 @@
       "pct_to": 0.000943,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -7998,7 +7998,7 @@
       "pct_to": 99.271468,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8021,7 +8021,7 @@
       "pct_to": 1.203256,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8044,7 +8044,7 @@
       "pct_to": 0.925467,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8067,7 +8067,7 @@
       "pct_to": 0.000267,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8085,12 +8085,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 92663427.319,
+      "intersection_area_sqft": 92663427.411,
       "pct_from": 93.331016,
       "pct_to": 99.675432,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8108,12 +8108,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 6565834.706,
+      "intersection_area_sqft": 6565834.682,
       "pct_from": 6.613138,
       "pct_to": 3.668875,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8131,12 +8131,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 50093.495,
+      "intersection_area_sqft": 50093.515,
       "pct_from": 0.050454,
       "pct_to": 0.049936,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8154,12 +8154,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 82.561,
+      "intersection_area_sqft": 82.563,
       "pct_from": 0.000083,
       "pct_to": 0.000053,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8182,7 +8182,7 @@
       "pct_to": 43.561347,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8205,7 +8205,7 @@
       "pct_to": 1.31082,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8228,7 +8228,7 @@
       "pct_to": 0.045996,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8246,12 +8246,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 13577706.287,
+      "intersection_area_sqft": 13577706.286,
       "pct_from": 99.996227,
       "pct_to": 32.562776,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8274,7 +8274,7 @@
       "pct_to": 0.000458,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8297,7 +8297,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8320,7 +8320,7 @@
       "pct_to": 23.154702,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8343,7 +8343,7 @@
       "pct_to": 1.305453,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8366,7 +8366,7 @@
       "pct_to": 0.296575,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8384,12 +8384,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 12705620.326,
-      "pct_from": 98.365669,
-      "pct_to": 33.678251,
+      "intersection_area_sqft": 12705620.433,
+      "pct_from": 98.36567,
+      "pct_to": 33.678249,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8407,12 +8407,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 210482.197,
+      "intersection_area_sqft": 210482.249,
       "pct_from": 1.629533,
       "pct_to": 0.50479,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8430,12 +8430,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 463.265,
-      "pct_from": 0.003587,
+      "intersection_area_sqft": 463.105,
+      "pct_from": 0.003585,
       "pct_to": 0.000988,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8453,12 +8453,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 10602522.608,
-      "pct_from": 99.996549,
-      "pct_to": 28.103659,
+      "intersection_area_sqft": 10602522.653,
+      "pct_from": 99.99655,
+      "pct_to": 28.103657,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8476,12 +8476,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 365.893,
-      "pct_from": 0.003451,
+      "intersection_area_sqft": 365.849,
+      "pct_from": 0.00345,
       "pct_to": 0.00078,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8504,7 +8504,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8522,12 +8522,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 14416158.027,
+      "intersection_area_sqft": 14416158.044,
       "pct_from": 99.995391,
-      "pct_to": 38.212301,
+      "pct_to": 38.212299,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8550,7 +8550,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8573,7 +8573,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8591,12 +8591,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 11453148.879,
+      "intersection_area_sqft": 11453148.88,
       "pct_from": 99.235787,
       "pct_to": 24.428139,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8619,7 +8619,7 @@
       "pct_to": 0.20974,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8642,7 +8642,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8662,10 +8662,10 @@
       "method": "polygon_intersection_epsg2263",
       "intersection_area_sqft": 16458429.656,
       "pct_from": 99.898434,
-      "pct_to": 35.103779,
+      "pct_to": 35.10378,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8688,7 +8688,7 @@
       "pct_to": 0.020302,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8711,7 +8711,7 @@
       "pct_to": 40.399112,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8734,7 +8734,7 @@
       "pct_to": 0.029204,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8757,7 +8757,7 @@
       "pct_to": 0.000007,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8780,7 +8780,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8803,7 +8803,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8821,12 +8821,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 29668997.042,
-      "pct_from": 99.990832,
-      "pct_to": 60.168437,
+      "intersection_area_sqft": 29668994.732,
+      "pct_from": 99.990824,
+      "pct_to": 60.168435,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8844,12 +8844,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 999.301,
-      "pct_from": 0.003368,
-      "pct_to": 0.002282,
+      "intersection_area_sqft": 999.565,
+      "pct_from": 0.003369,
+      "pct_to": 0.002283,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8867,12 +8867,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 519.875,
-      "pct_from": 0.001752,
-      "pct_to": 0.001378,
+      "intersection_area_sqft": 521.921,
+      "pct_from": 0.001759,
+      "pct_to": 0.001383,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8890,12 +8890,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 18380457.91,
+      "intersection_area_sqft": 18380457.995,
       "pct_from": 99.989803,
-      "pct_to": 37.27539,
+      "pct_to": 37.275392,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8913,12 +8913,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 855.473,
-      "pct_from": 0.004654,
-      "pct_to": 0.001954,
+      "intersection_area_sqft": 855.387,
+      "pct_from": 0.004653,
+      "pct_to": 0.001953,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8941,7 +8941,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8959,12 +8959,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 14735462.207,
-      "pct_from": 99.035474,
-      "pct_to": 33.650235,
+      "intersection_area_sqft": 14735462.109,
+      "pct_from": 99.035473,
+      "pct_to": 33.650159,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -8982,12 +8982,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 142946.323,
+      "intersection_area_sqft": 142946.335,
       "pct_from": 0.960727,
-      "pct_to": 0.369079,
+      "pct_to": 0.36908,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9005,12 +9005,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 308.3,
-      "pct_from": 0.002072,
+      "intersection_area_sqft": 308.375,
+      "pct_from": 0.002073,
       "pct_to": 0.000817,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9028,12 +9028,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 256.966,
+      "intersection_area_sqft": 256.977,
       "pct_from": 0.001727,
       "pct_to": 0.000521,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9056,7 +9056,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9074,12 +9074,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 23892431.036,
+      "intersection_area_sqft": 23892431.037,
       "pct_from": 97.311365,
-      "pct_to": 54.561296,
+      "pct_to": 54.561174,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9097,12 +9097,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 660128.804,
+      "intersection_area_sqft": 660128.802,
       "pct_from": 2.688635,
-      "pct_to": 1.704415,
+      "pct_to": 1.704419,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9125,7 +9125,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9148,7 +9148,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9171,7 +9171,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9189,12 +9189,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 5569068.574,
-      "pct_from": 99.88388,
-      "pct_to": 14.379015,
+      "intersection_area_sqft": 5569068.543,
+      "pct_from": 99.883879,
+      "pct_to": 14.379051,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9212,12 +9212,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 5830.177,
+      "intersection_area_sqft": 5830.169,
       "pct_from": 0.104567,
       "pct_to": 0.004427,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9235,12 +9235,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 521.083,
+      "intersection_area_sqft": 521.114,
       "pct_from": 0.009346,
       "pct_to": 0.001111,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9258,12 +9258,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 5980985.021,
-      "pct_from": 79.471249,
-      "pct_to": 15.44256,
+      "intersection_area_sqft": 5980985.212,
+      "pct_from": 79.471252,
+      "pct_to": 15.442599,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9281,12 +9281,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 1544650.496,
-      "pct_from": 20.524262,
-      "pct_to": 3.527399,
+      "intersection_area_sqft": 1544650.283,
+      "pct_from": 20.524259,
+      "pct_to": 3.52739,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9304,12 +9304,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 337.824,
+      "intersection_area_sqft": 337.846,
       "pct_from": 0.004489,
       "pct_to": 0.000721,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9332,7 +9332,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9350,12 +9350,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 14695239.263,
-      "pct_from": 93.178264,
-      "pct_to": 37.942263,
+      "intersection_area_sqft": 14695190.697,
+      "pct_from": 93.177956,
+      "pct_to": 37.942234,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9373,12 +9373,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 1074739.441,
-      "pct_from": 6.814612,
-      "pct_to": 2.454299,
+      "intersection_area_sqft": 1074788.004,
+      "pct_from": 6.81492,
+      "pct_to": 2.454405,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9396,12 +9396,12 @@
       "to_type": "community_district",
       "relation": "below_threshold",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 4.783,
+      "intersection_area_sqft": 4.785,
       "pct_from": 0.00003,
       "pct_to": 0.000003,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9424,7 +9424,7 @@
       "pct_to": 0.000001,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9442,12 +9442,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 10590172.593,
-      "pct_from": 80.603555,
-      "pct_to": 27.343217,
+      "intersection_area_sqft": 10590123.4,
+      "pct_from": 80.603181,
+      "pct_to": 27.343159,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9465,12 +9465,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 2540245.355,
-      "pct_from": 19.334227,
-      "pct_to": 5.800962,
+      "intersection_area_sqft": 2540294.548,
+      "pct_from": 19.334602,
+      "pct_to": 5.801061,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9488,12 +9488,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 7627.457,
+      "intersection_area_sqft": 7627.456,
       "pct_from": 0.058054,
       "pct_to": 0.013814,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9513,10 +9513,10 @@
       "method": "polygon_intersection_epsg2263",
       "intersection_area_sqft": 1090923.293,
       "pct_from": 99.970217,
-      "pct_to": 2.816701,
+      "pct_to": 2.816708,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9534,12 +9534,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 14540275.908,
-      "pct_from": 92.042198,
+      "intersection_area_sqft": 14540275.787,
+      "pct_from": 92.042197,
       "pct_to": 27.355682,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9557,12 +9557,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 1256177.81,
-      "pct_from": 7.9518,
-      "pct_to": 2.547516,
+      "intersection_area_sqft": 1256177.929,
+      "pct_from": 7.951801,
+      "pct_to": 2.547517,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9580,12 +9580,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 609.91,
+      "intersection_area_sqft": 609.903,
       "pct_from": 0.003861,
       "pct_to": 0.001592,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9603,12 +9603,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 61.294,
+      "intersection_area_sqft": 61.303,
       "pct_from": 0.000388,
       "pct_to": 0.00014,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9626,12 +9626,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 25409541.009,
+      "intersection_area_sqft": 25409541.008,
       "pct_from": 99.99547,
       "pct_to": 47.804824,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9654,7 +9654,7 @@
       "pct_to": 0.002471,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9677,7 +9677,7 @@
       "pct_to": 24.834032,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9700,7 +9700,7 @@
       "pct_to": 0.001334,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9723,7 +9723,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9746,7 +9746,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9764,12 +9764,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 21490508.596,
+      "intersection_area_sqft": 21490508.556,
       "pct_from": 99.951394,
       "pct_to": 38.92154,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9792,7 +9792,7 @@
       "pct_to": 0.002102,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9810,12 +9810,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 3579.268,
+      "intersection_area_sqft": 3579.271,
       "pct_from": 0.016647,
       "pct_to": 0.002556,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9833,12 +9833,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 394.818,
-      "pct_from": 0.001836,
-      "pct_to": 0.001019,
+      "intersection_area_sqft": 394.883,
+      "pct_from": 0.001837,
+      "pct_to": 0.00102,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9861,7 +9861,7 @@
       "pct_to": 36.339917,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9884,7 +9884,7 @@
       "pct_to": 0.000537,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9907,7 +9907,7 @@
       "pct_to": 0.000207,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9930,7 +9930,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9953,7 +9953,7 @@
       "pct_to": 24.71103,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9976,7 +9976,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -9999,7 +9999,7 @@
       "pct_to": 38.003861,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10022,7 +10022,7 @@
       "pct_to": 0.001602,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10045,7 +10045,7 @@
       "pct_to": 0.000897,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10068,7 +10068,7 @@
       "pct_to": 25.621536,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10091,7 +10091,7 @@
       "pct_to": 0.001341,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10114,7 +10114,7 @@
       "pct_to": 36.298195,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10137,7 +10137,7 @@
       "pct_to": 1.987201,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10160,7 +10160,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10183,7 +10183,7 @@
       "pct_to": 36.917934,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10206,7 +10206,7 @@
       "pct_to": 0.001064,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10229,7 +10229,7 @@
       "pct_to": 0.00106,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10252,7 +10252,7 @@
       "pct_to": 0.000122,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10275,7 +10275,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10298,7 +10298,7 @@
       "pct_to": 60.889828,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10321,7 +10321,7 @@
       "pct_to": 0.000965,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10344,7 +10344,7 @@
       "pct_to": 0.000052,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10367,7 +10367,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10390,7 +10390,7 @@
       "pct_to": 25.164957,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10413,7 +10413,7 @@
       "pct_to": 0.006972,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10436,7 +10436,7 @@
       "pct_to": 39.36271,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10459,7 +10459,7 @@
       "pct_to": 0.193813,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10482,7 +10482,7 @@
       "pct_to": 35.46613,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10505,7 +10505,7 @@
       "pct_to": 26.932374,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10528,7 +10528,7 @@
       "pct_to": 0.071988,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10551,7 +10551,7 @@
       "pct_to": 31.772819,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10574,7 +10574,7 @@
       "pct_to": 18.516125,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10597,7 +10597,7 @@
       "pct_to": 9.939558,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10620,7 +10620,7 @@
       "pct_to": 0.008228,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10643,7 +10643,7 @@
       "pct_to": 0.000021,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10666,7 +10666,7 @@
       "pct_to": 12.835107,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10689,7 +10689,7 @@
       "pct_to": 0.000774,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10707,12 +10707,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 38309934.611,
-      "pct_from": 99.993457,
+      "intersection_area_sqft": 38309934.512,
+      "pct_from": 99.993456,
       "pct_to": 99.993543,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10735,7 +10735,7 @@
       "pct_to": 0.002794,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10758,7 +10758,7 @@
       "pct_to": 0.000853,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10776,12 +10776,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 392.602,
+      "intersection_area_sqft": 392.697,
       "pct_from": 0.001025,
       "pct_to": 0.000897,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10799,12 +10799,12 @@
       "to_type": "community_district",
       "relation": "below_threshold",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 7.555,
+      "intersection_area_sqft": 7.559,
       "pct_from": 0.00002,
       "pct_to": 0.000015,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10827,7 +10827,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10850,7 +10850,7 @@
       "pct_to": 32.750994,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10873,7 +10873,7 @@
       "pct_to": 6.346644,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10896,7 +10896,7 @@
       "pct_to": 0.084784,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10919,7 +10919,7 @@
       "pct_to": 6.469071,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10942,7 +10942,7 @@
       "pct_to": 12.298318,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10965,7 +10965,7 @@
       "pct_to": 15.162889,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -10988,7 +10988,7 @@
       "pct_to": 0.054058,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11011,7 +11011,7 @@
       "pct_to": 0.000658,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11034,7 +11034,7 @@
       "pct_to": 15.888411,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11057,7 +11057,7 @@
       "pct_to": 0.344038,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11080,7 +11080,7 @@
       "pct_to": 10.593639,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11103,7 +11103,7 @@
       "pct_to": 2.619867,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11126,7 +11126,7 @@
       "pct_to": 0.006183,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11149,7 +11149,7 @@
       "pct_to": 2.559779,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11172,7 +11172,7 @@
       "pct_to": 0.000081,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11195,7 +11195,7 @@
       "pct_to": 1.560238,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11213,12 +11213,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 27592978.674,
+      "intersection_area_sqft": 27592978.675,
       "pct_from": 99.991668,
       "pct_to": 19.707849,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11241,7 +11241,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11264,7 +11264,7 @@
       "pct_to": 34.069384,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11287,7 +11287,7 @@
       "pct_to": 23.166386,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11310,7 +11310,7 @@
       "pct_to": 0.781385,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11333,7 +11333,7 @@
       "pct_to": 0.000443,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11356,7 +11356,7 @@
       "pct_to": 0.000012,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11379,7 +11379,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11402,7 +11402,7 @@
       "pct_to": 6.273475,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11425,7 +11425,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11448,7 +11448,7 @@
       "pct_to": 10.20729,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11471,7 +11471,7 @@
       "pct_to": 0.000233,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11494,7 +11494,7 @@
       "pct_to": 46.615902,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11512,12 +11512,12 @@
       "to_type": "community_district",
       "relation": "intersects",
       "method": "polygon_intersection_epsg2263",
-      "intersection_area_sqft": 247553.825,
+      "intersection_area_sqft": 247553.824,
       "pct_from": 0.629648,
       "pct_to": 0.176811,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11540,7 +11540,7 @@
       "pct_to": 0.09009,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11563,7 +11563,7 @@
       "pct_to": 0.002608,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11586,7 +11586,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11609,7 +11609,7 @@
       "pct_to": 34.11818,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11632,7 +11632,7 @@
       "pct_to": 0.86586,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11655,7 +11655,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11678,7 +11678,7 @@
       "pct_to": 16.723867,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11701,7 +11701,7 @@
       "pct_to": 0.001855,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11724,7 +11724,7 @@
       "pct_to": 61.50785,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11747,7 +11747,7 @@
       "pct_to": 0.418441,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11770,7 +11770,7 @@
       "pct_to": 0.35873,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11793,7 +11793,7 @@
       "pct_to": 0.340392,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11816,7 +11816,7 @@
       "pct_to": 36.546322,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11839,7 +11839,7 @@
       "pct_to": 0.000531,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11862,7 +11862,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11885,7 +11885,7 @@
       "pct_to": 23.933284,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11908,7 +11908,7 @@
       "pct_to": 5.684896,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11931,7 +11931,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11954,7 +11954,7 @@
       "pct_to": 20.222679,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -11977,7 +11977,7 @@
       "pct_to": 0.002602,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12000,7 +12000,7 @@
       "pct_to": 0.000137,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12023,7 +12023,7 @@
       "pct_to": 13.059182,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12046,7 +12046,7 @@
       "pct_to": 3.05936,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12069,7 +12069,7 @@
       "pct_to": 0.001765,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12092,7 +12092,7 @@
       "pct_to": 16.566426,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12115,7 +12115,7 @@
       "pct_to": 0.134227,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12138,7 +12138,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12161,7 +12161,7 @@
       "pct_to": 3.634498,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12184,7 +12184,7 @@
       "pct_to": 2.619595,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12207,7 +12207,7 @@
       "pct_to": 4.160807,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12230,7 +12230,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12253,7 +12253,7 @@
       "pct_to": 14.841101,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12276,7 +12276,7 @@
       "pct_to": 0.0011,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12299,7 +12299,7 @@
       "pct_to": 0.000697,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12322,7 +12322,7 @@
       "pct_to": 23.884667,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12345,7 +12345,7 @@
       "pct_to": 0.667586,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12368,7 +12368,7 @@
       "pct_to": 0.000549,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12391,7 +12391,7 @@
       "pct_to": 69.956627,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12414,7 +12414,7 @@
       "pct_to": 0.147775,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12437,7 +12437,7 @@
       "pct_to": 0.005117,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12460,7 +12460,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12483,7 +12483,7 @@
       "pct_to": 20.315271,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12506,7 +12506,7 @@
       "pct_to": 0.042275,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12529,7 +12529,7 @@
       "pct_to": 16.034097,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12552,7 +12552,7 @@
       "pct_to": 11.346334,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12575,7 +12575,7 @@
       "pct_to": 0.795629,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12598,7 +12598,7 @@
       "pct_to": 16.938649,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12621,7 +12621,7 @@
       "pct_to": 0.324897,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12644,7 +12644,7 @@
       "pct_to": 9.6441,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12667,7 +12667,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12690,7 +12690,7 @@
       "pct_to": 7.564198,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12713,7 +12713,7 @@
       "pct_to": 0.768746,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12736,7 +12736,7 @@
       "pct_to": 0.000019,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12759,7 +12759,7 @@
       "pct_to": 0.000011,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12782,7 +12782,7 @@
       "pct_to": 11.384228,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12805,7 +12805,7 @@
       "pct_to": 2.442228,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12828,7 +12828,7 @@
       "pct_to": 2.119051,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12851,7 +12851,7 @@
       "pct_to": 3.355639,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12874,7 +12874,7 @@
       "pct_to": 0.000055,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12897,7 +12897,7 @@
       "pct_to": 16.527682,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12920,7 +12920,7 @@
       "pct_to": 0.000002,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12943,7 +12943,7 @@
       "pct_to": 17.787168,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12966,7 +12966,7 @@
       "pct_to": 0.016957,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -12989,7 +12989,7 @@
       "pct_to": 15.922556,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13012,7 +13012,7 @@
       "pct_to": 0.041221,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13035,7 +13035,7 @@
       "pct_to": 0.012299,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13058,7 +13058,7 @@
       "pct_to": 18.981132,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13081,7 +13081,7 @@
       "pct_to": 0.00513,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13104,7 +13104,7 @@
       "pct_to": 0.00008,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13127,7 +13127,7 @@
       "pct_to": 12.762705,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13150,7 +13150,7 @@
       "pct_to": 0.387735,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13173,7 +13173,7 @@
       "pct_to": 0.110637,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13196,7 +13196,7 @@
       "pct_to": 0.000025,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13219,7 +13219,7 @@
       "pct_to": 4.436801,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13242,7 +13242,7 @@
       "pct_to": 0.000006,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13265,7 +13265,7 @@
       "pct_to": 10.194408,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13288,7 +13288,7 @@
       "pct_to": 0.055961,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13311,7 +13311,7 @@
       "pct_to": 17.444144,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13334,7 +13334,7 @@
       "pct_to": 5.688018,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13357,7 +13357,7 @@
       "pct_to": 0.185531,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13380,7 +13380,7 @@
       "pct_to": 0.028887,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13403,7 +13403,7 @@
       "pct_to": 0.00317,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13426,7 +13426,7 @@
       "pct_to": 28.187111,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13449,7 +13449,7 @@
       "pct_to": 0.011329,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13472,7 +13472,7 @@
       "pct_to": 14.758627,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13495,7 +13495,7 @@
       "pct_to": 0.000866,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13518,7 +13518,7 @@
       "pct_to": 16.077949,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13541,7 +13541,7 @@
       "pct_to": 0.478122,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13564,7 +13564,7 @@
       "pct_to": 0.000151,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13587,7 +13587,7 @@
       "pct_to": 22.089676,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13610,7 +13610,7 @@
       "pct_to": 0.031236,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13633,7 +13633,7 @@
       "pct_to": 0.000172,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13656,7 +13656,7 @@
       "pct_to": 47.220798,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13679,7 +13679,7 @@
       "pct_to": 0.539956,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13702,7 +13702,7 @@
       "pct_to": 0.00008,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13725,7 +13725,7 @@
       "pct_to": 14.160449,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13748,7 +13748,7 @@
       "pct_to": 0.689662,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13771,7 +13771,7 @@
       "pct_to": 0.00012,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13794,7 +13794,7 @@
       "pct_to": 29.915126,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13817,7 +13817,7 @@
       "pct_to": 0.935136,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13840,7 +13840,7 @@
       "pct_to": 0.000453,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13863,7 +13863,7 @@
       "pct_to": 0.000002,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13886,7 +13886,7 @@
       "pct_to": 6.755468,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13909,7 +13909,7 @@
       "pct_to": 0.184267,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13932,7 +13932,7 @@
       "pct_to": 0.000214,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13955,7 +13955,7 @@
       "pct_to": 20.360013,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -13978,7 +13978,7 @@
       "pct_to": 0.74763,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14001,7 +14001,7 @@
       "pct_to": 27.04318,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14024,7 +14024,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14047,7 +14047,7 @@
       "pct_to": 26.070679,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14070,7 +14070,7 @@
       "pct_to": 0.077102,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14093,7 +14093,7 @@
       "pct_to": 15.169329,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14116,7 +14116,7 @@
       "pct_to": 0.067302,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14139,7 +14139,7 @@
       "pct_to": 10.036591,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14162,7 +14162,7 @@
       "pct_to": 16.67654,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14185,7 +14185,7 @@
       "pct_to": 1.030554,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14208,7 +14208,7 @@
       "pct_to": 0.100261,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14231,7 +14231,7 @@
       "pct_to": 0.000004,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14254,7 +14254,7 @@
       "pct_to": 14.125011,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14277,7 +14277,7 @@
       "pct_to": 0.061091,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14300,7 +14300,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14323,7 +14323,7 @@
       "pct_to": 17.873817,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14346,7 +14346,7 @@
       "pct_to": 0.096358,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14369,7 +14369,7 @@
       "pct_to": 12.891801,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14392,7 +14392,7 @@
       "pct_to": 0.000003,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14415,7 +14415,7 @@
       "pct_to": 27.595074,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14438,7 +14438,7 @@
       "pct_to": 0.144271,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14461,7 +14461,7 @@
       "pct_to": 9.153022,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14484,7 +14484,7 @@
       "pct_to": 0,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14507,7 +14507,7 @@
       "pct_to": 12.959995,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14530,7 +14530,7 @@
       "pct_to": 15.739124,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14553,7 +14553,7 @@
       "pct_to": 0.061279,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14576,7 +14576,7 @@
       "pct_to": 19.814356,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14599,7 +14599,7 @@
       "pct_to": 0.053268,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14622,7 +14622,7 @@
       "pct_to": 0.038305,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14645,7 +14645,7 @@
       "pct_to": 0.000601,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14668,7 +14668,7 @@
       "pct_to": 9.436739,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14691,7 +14691,7 @@
       "pct_to": 0.000087,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14714,7 +14714,7 @@
       "pct_to": 11.030132,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14737,7 +14737,7 @@
       "pct_to": 0.442582,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14760,7 +14760,7 @@
       "pct_to": 15.735853,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14783,7 +14783,7 @@
       "pct_to": 0.848601,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14806,7 +14806,7 @@
       "pct_to": 0.00888,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14829,7 +14829,7 @@
       "pct_to": 0.001694,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14852,7 +14852,7 @@
       "pct_to": 13.071434,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14875,7 +14875,7 @@
       "pct_to": 0.73977,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14898,7 +14898,7 @@
       "pct_to": 1.518535,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14921,7 +14921,7 @@
       "pct_to": 30.919173,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14944,7 +14944,7 @@
       "pct_to": 25.819944,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14967,7 +14967,7 @@
       "pct_to": 33.973828,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -14990,7 +14990,7 @@
       "pct_to": 2.316397,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15013,7 +15013,7 @@
       "pct_to": 4.565328,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15036,7 +15036,7 @@
       "pct_to": 92.73387,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15059,7 +15059,7 @@
       "pct_to": 0.232765,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15082,7 +15082,7 @@
       "pct_to": 0.000218,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15105,7 +15105,7 @@
       "pct_to": 97.526019,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15128,7 +15128,7 @@
       "pct_to": 1.464508,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15151,7 +15151,7 @@
       "pct_to": 2.913577,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15174,7 +15174,7 @@
       "pct_to": 0.518423,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15197,7 +15197,7 @@
       "pct_to": 1.828825,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15220,7 +15220,7 @@
       "pct_to": 0.210393,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15243,7 +15243,7 @@
       "pct_to": 94.262534,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15266,7 +15266,7 @@
       "pct_to": 0.542277,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15289,7 +15289,7 @@
       "pct_to": 0.001968,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15312,7 +15312,7 @@
       "pct_to": 0.000239,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15335,7 +15335,7 @@
       "pct_to": 0.000024,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15358,7 +15358,7 @@
       "pct_to": 99.256312,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15381,7 +15381,7 @@
       "pct_to": 2.264411,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15404,7 +15404,7 @@
       "pct_to": 1.301159,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15427,7 +15427,7 @@
       "pct_to": 0.470969,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15450,7 +15450,7 @@
       "pct_to": 58.166107,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15473,7 +15473,7 @@
       "pct_to": 0.000665,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15496,7 +15496,7 @@
       "pct_to": 0.000501,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15519,7 +15519,7 @@
       "pct_to": 0.000149,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15542,7 +15542,7 @@
       "pct_to": 36.12269,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15565,7 +15565,7 @@
       "pct_to": 4.713327,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15588,7 +15588,7 @@
       "pct_to": 7.027126,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15611,7 +15611,7 @@
       "pct_to": 6.426089,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15634,7 +15634,7 @@
       "pct_to": 9.251594,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15657,7 +15657,7 @@
       "pct_to": 0.059334,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15680,7 +15680,7 @@
       "pct_to": 0.000213,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15703,7 +15703,7 @@
       "pct_to": 22.605274,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15726,7 +15726,7 @@
       "pct_to": 0.014271,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15749,7 +15749,7 @@
       "pct_to": 20.207033,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15772,7 +15772,7 @@
       "pct_to": 0.051029,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15795,7 +15795,7 @@
       "pct_to": 9.605995,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15818,7 +15818,7 @@
       "pct_to": 23.654062,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15841,7 +15841,7 @@
       "pct_to": 0.026779,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15864,7 +15864,7 @@
       "pct_to": 0.998948,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15887,7 +15887,7 @@
       "pct_to": 12.787142,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15910,7 +15910,7 @@
       "pct_to": 8.206815,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15933,7 +15933,7 @@
       "pct_to": 9.815075,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15956,7 +15956,7 @@
       "pct_to": 7.557532,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -15979,7 +15979,7 @@
       "pct_to": 0.000132,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -16002,7 +16002,7 @@
       "pct_to": 30.038397,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -16025,7 +16025,7 @@
       "pct_to": 1.384591,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -16048,7 +16048,7 @@
       "pct_to": 0.084238,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -16071,7 +16071,7 @@
       "pct_to": 35.310485,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -16094,7 +16094,7 @@
       "pct_to": 0.137794,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -16117,7 +16117,7 @@
       "pct_to": 0.000013,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -16140,7 +16140,7 @@
       "pct_to": 11.448708,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -16163,7 +16163,7 @@
       "pct_to": 0.076211,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -16186,7 +16186,7 @@
       "pct_to": 8.760787,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -16209,7 +16209,7 @@
       "pct_to": 4.691811,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -16232,7 +16232,7 @@
       "pct_to": 0.132549,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -16255,7 +16255,7 @@
       "pct_to": 19.445042,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -16278,7 +16278,7 @@
       "pct_to": 0.015265,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -16301,7 +16301,7 @@
       "pct_to": 11.289214,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -16324,7 +16324,7 @@
       "pct_to": 30.053935,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -16347,7 +16347,7 @@
       "pct_to": 21.11605,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -16370,7 +16370,7 @@
       "pct_to": 7.843426,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -16393,7 +16393,7 @@
       "pct_to": 0.113317,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -16416,7 +16416,7 @@
       "pct_to": 17.966104,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -16439,7 +16439,7 @@
       "pct_to": 0.01127,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -16462,7 +16462,7 @@
       "pct_to": 0.000973,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -16485,7 +16485,7 @@
       "pct_to": 1.165523,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -16508,7 +16508,7 @@
       "pct_to": 17.849695,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -16531,7 +16531,7 @@
       "pct_to": 0.191616,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -16554,7 +16554,7 @@
       "pct_to": 42.543546,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
@@ -16577,7 +16577,7 @@
       "pct_to": 0.029766,
       "source_vintages": {
         "from": "26B",
-        "to": "2026-11-02"
+        "to": "2026-12-28"
       },
       "threshold": {
         "min_area_sqft": 50
