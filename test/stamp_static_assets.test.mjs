@@ -38,7 +38,9 @@ function build(t, leaf, previous, now = 0, extra = {}) {
   put("brand.css", "body {}");
   put("data/file.json", "{}");
   put("wincitywork/app.js", "");
-  const prefix = stampStaticAssets(root, { previous, now, ...extra });
+  const { files = {}, ...options } = extra;
+  for (const [path, body] of Object.entries(files)) put(path, body);
+  const prefix = stampStaticAssets(root, { previous, now, ...options });
   const read = path => readFileSync(join(root, path), "utf8");
   const ASSETS = {
     async fetch(req) {
@@ -85,6 +87,32 @@ test("versioned modules resolve JSON imports and module-relative data outside th
   assert.ok(model.includes('fetch("./data/file.json")'));
   // A directory is named without a trailing slash; the separator travels with the appended name.
   assert.ok(model.includes('new URL("/data/glyphs", import.meta.url).href + "/{range}.pbf"'));
+});
+
+test("an embedded JSON module is written into the code that imports it", t => {
+  const registry = { schema: "fixture.registry.v1", rows: [{ id: "a", label: "Line \u2028 separator" }] };
+  const { root, prefix, read } = build(t, "export default 1", undefined, 0, {
+    embeddedJson: ["data/registry.json"],
+    files: {
+      "data/registry.json": JSON.stringify(registry, null, 2),
+      "app/registry_user.mjs": 'import registry from "../data/registry.json" with { type: "json" };\nexport default registry;\n',
+    },
+  });
+  const served = read(prefix + "/app/registry_user.mjs");
+  assert.ok(!served.includes("/data/registry.json"), served);
+  assert.ok(!/\bimport\s+registry\b/.test(served));
+  // Other JSON modules still resolve to the published data tree.
+  assert.ok(read(prefix + "/app/model.mjs").includes('from "/data/file.json" with { type: "json" }'));
+  return import(pathToFileURL(join(root, prefix, "app/registry_user.mjs")).href)
+    .then(module => assert.deepEqual(module.default, registry));
+});
+
+test("an embedded JSON module that is missing or not JSON stops the build", t => {
+  for (const body of [null, "{not json"]) {
+    const files = { "app/registry_user.mjs": 'import registry from "../data/registry.json" with { type: "json" };\n' };
+    if (body !== null) files["data/registry.json"] = body;
+    assert.throws(() => build(t, "export default 1", undefined, 0, { embeddedJson: ["data/registry.json"], files }));
+  }
 });
 
 test("legacy queries bypass immutable caching and the app shell cannot masquerade as code", async t => {

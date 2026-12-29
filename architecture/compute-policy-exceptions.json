@@ -3267,35 +3267,36 @@
       "rationale": "The stamp runs once per Pages build. It rewrites each script and style file once, minifies non-vendor CSS through the separate measured minifyCss pass, then writes one copy for the current code version and for each version kept inside the 26-hour window, capped at 8 generations and trimmed further when the site would exceed 18,000 files. Five earlier samples of the same stamp on 22 versions (1,284 script and style files) had a median of 4.9 s, under the 10 s budget; the smaller cap stays inside that measurement. The CSS pass over the 24 committed stylesheets measured a median of 13.4 ms and does not move this caller over the 10 s budget.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "sampling": "Eight builds to fill the retained versions, then five timed builds of 1282 script, style and page files with eight versions kept.",
+        "sampling": "Eight builds to fill the retained versions, then five timed builds of the site tree (1758 script, style and page files) with eight versions kept, including the build-time JSON module embed.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "9185375566d5b2464575b69e00b9254243035c10593eb3ba20d4bb211758a6dd",
+          "input_digest": "4f9b475b4dfab7a6fb6b0c7ce3d6d3ede66d1382a6aaf5020edb60d6eb482bd9",
           "revisions": {
-            "base": "origin/main"
+            "base": "origin/main@a3f10d86468625bc5d72e9186e0d4b83c64ff7d9",
+            "candidate": "boot-graph-no-data-plane"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 515434,
+            "value": 443984,
             "unit": "KiB process rss"
           },
           "samples": [
-            1151.3443750000006,
-            1066.5040410000001,
-            2484.784875000005,
-            1167.5182090000017,
-            1549.92979200001
+            4908.095916000006,
+            5257.376833000002,
+            5233.077833000003,
+            5170.850875000004,
+            3663.781875000015
           ],
-          "median": 1167.5182090000017
+          "median": 5170.850875000004
         }
       },
-      "evidence_digest": "820ab45a2e2a9fec2b38a9213fc7bd117ab4e1852561c43cdcc6aa1dc8493fcb",
+      "evidence_digest": "7d10faf1fa07b870575598fe2a8a9c83661705d1c4eb942978b5e9d2b38e5644",
       "expires_at": "2027-12-31",
-      "code_digest": "bffa4da876c83c694a32cff828ccae021f54de83de89b1b4301c742c88a499ad"
+      "code_digest": "68411bf4f51a9c8921311f462a62bde0a1da6a4869e53f598809e9b993e33284"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3317,32 +3318,32 @@
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "85dc0834857b53b70f69bd773e82f83dace3489bd86fae5c71f3f5b94317e8ed",
+          "input_digest": "4f9b475b4dfab7a6fb6b0c7ce3d6d3ede66d1382a6aaf5020edb60d6eb482bd9",
           "revisions": {
-            "base": "origin/main@4142b16054d960204919ab4ab04d4156608cab6c",
-            "candidate": "convoy/fpl-app-versioned-static-files"
+            "base": "origin/main@a3f10d86468625bc5d72e9186e0d4b83c64ff7d9",
+            "candidate": "boot-graph-no-data-plane"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 455.78125,
+            "value": 433.58,
             "unit": "MiB"
           },
           "samples": [
-            5754.740124999999,
-            5524.231625,
-            6504.461625,
-            5244.549083,
-            3984.170708
+            4908.095916000006,
+            5257.376833000002,
+            5233.077833000003,
+            5170.850875000004,
+            3663.781875000015
           ],
-          "median": 5524.231625
+          "median": 5170.850875000004
         }
       },
-      "evidence_digest": "dd27882504d29642527751d711a58aeaea6bf9b6c836ec67a567356c0a761a43",
+      "evidence_digest": "0f0b26d78ed1a02a3a998c2d7a4cc583ee15182e7fd023367c33b51936b7362c",
       "expires_at": "2027-12-31",
-      "code_digest": "7d94828a431e010be007406f0718b76638e2028aac77047a11311295d4ae52d2"
+      "code_digest": "b841731bf9fbb6d274c45cdebb99db2564466b2755516ac9ef94a3271790bc2d"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
