@@ -30,23 +30,23 @@
     },
     {
       "dataset_id": "procurement-spine-sources",
-      "release_id": "20261219T120215Z-5219998dfd90",
+      "release_id": "20261229T073725Z-31d725566b0a",
       "files": [
         {
           "path": "site/data/procurement_spine_sources.json",
-          "sha256": "d642fa20d9d27eb186a75e4c7968cac5d3d242b537651dde81992584a75e1f55",
-          "bytes": 27912939
+          "sha256": "94bb6ff804edf96c166360d989b785b7012d207346d014f23b71a54a30130674",
+          "bytes": 28063698
         }
       ]
     },
     {
       "dataset_id": "ocp-awards-warehouse-lookup",
-      "release_id": "20261219T120222Z-245802418a06",
+      "release_id": "20261229T073732Z-d2db92495504",
       "files": [
         {
           "path": "site/data/ocp_awards_warehouse_lookup.json",
-          "sha256": "dfd84da7f3a55ff24394b6852ceef5cfec31e446a21fe254b928ecceb8a51cb1",
-          "bytes": 20259675
+          "sha256": "35a23787fe92a80e89516c775d0793bea9354b986ca803bb1a9b7ec8f0960d27",
+          "bytes": 20275041
         }
       ]
     },
@@ -62,5 +62,5 @@
       ]
     }
   ],
-  "input_digest": "52093d6dc09206dc98e8ea0269ba9da6ad94167740c7b974e17183cc04778b95"
+  "input_digest": "9df27f4b67dbeb40bb5c17b73aab1752caf45a782e431ea65908c8f03367fb30"
 }

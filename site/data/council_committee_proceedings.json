@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.council_committee_proceedings.v1",
   "source_contract": "cityscroll.council_committee_proceeding_source_contract.v1",
-  "generated_at": "2026-12-27T14:31:28.755Z",
+  "generated_at": "2026-12-29T07:46:38.843Z",
   "negative_rule": "Never mint a Council committee, meeting, chair, or land-use matter edge from a display name, a City Council publisher label, or a nearby meeting date.",
   "rows": [
     {

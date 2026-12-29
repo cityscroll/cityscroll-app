@@ -1,8 +1,8 @@
 {
   "schema": "cityscroll.procurement_browse_rows.v1",
-  "generated_at": "2026-12-19T11:59:45.428Z",
+  "generated_at": "2026-12-29T07:34:46.845Z",
   "source_model_schema": "cityscroll.shared_procurement_read_model.v1",
-  "row_count": 20491,
+  "row_count": 20590,
   "coverage": {
     "passport_public_contracts": {
       "source_system": "passport_public_contracts",
@@ -24,9 +24,9 @@
       "source_system": "checkbook_contracts",
       "status": "available",
       "available": true,
-      "generated_at": "2026-12-19T11:59:45.428Z",
+      "generated_at": "2026-12-29T07:34:46.845Z",
       "reason": null,
-      "source_row_count": 9299
+      "source_row_count": 9380
     },
     "checkbook_nycha_contracts": {
       "source_system": "checkbook_nycha_contracts",
@@ -88,7 +88,7 @@
       "source_system": "city_record",
       "status": "available",
       "available": true,
-      "generated_at": "2026-12-18",
+      "generated_at": "2026-12-28",
       "reason": null,
       "source_row_count": 12989
     }
@@ -98,14 +98,14 @@
     "lookback_days": 365,
     "amount_min_exclusive": 0,
     "amount_max_exclusive": 10000000000,
-    "as_of": "2026-12-19",
-    "floor": "2025-12-19",
+    "as_of": "2026-12-29",
+    "floor": "2025-12-29",
     "row_cap": null,
     "coverage": "City Record Award window (valid amount, last 365 days); not a citywide inventory",
-    "selected_rows": 35089,
+    "selected_rows": 35170,
     "census_rows": {
       "passport_contracts": 12795,
-      "checkbook_contracts": 10498,
+      "checkbook_contracts": 10585,
       "checkbook_nycha_contracts": 1
     }
   },
@@ -114,13 +114,13 @@
   "shards": [
     {
       "path": "procurement_browse_rows_population/shard-000.json",
-      "bytes": 18695186,
-      "row_count": 12691
+      "bytes": 18695932,
+      "row_count": 12709
     },
     {
       "path": "procurement_browse_rows_population/shard-001.json",
-      "bytes": 11900592,
-      "row_count": 7800
+      "bytes": 12016448,
+      "row_count": 7881
     }
   ]
 }

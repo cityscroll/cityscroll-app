@@ -1,18 +1,18 @@
 {
   "schema": "cityscroll.first_class_refresh_run_history.v1",
-  "generated_at": "2026-12-27T16:46:26.947Z",
+  "generated_at": "2026-12-29T10:38:56.577Z",
   "run": {
-    "run_id": "local:2026-12-27T16:46:26.947Z",
+    "run_id": "local:2026-12-29T10:38:56.577Z",
     "github_run_id": null,
     "run_url": null,
     "trigger": "schedule",
-    "started_at": "2026-12-27T14:29:15Z",
-    "finished_at": "2026-12-27T16:46:26.947Z",
-    "code_revision": "6c2ada7bb9088e22d243079055e4c27b6db5808c"
+    "started_at": "2026-12-29T07:44:08Z",
+    "finished_at": "2026-12-29T10:38:56.577Z",
+    "code_revision": "5ab45412bc5bbc6e945a3bba2ec1e69c6ff90773"
   },
   "total": 15,
-  "due_count": 11,
-  "published_count": 8,
+  "due_count": 9,
+  "published_count": 2,
   "datasets": [
     {
       "id": "agency-procurement-history",
@@ -44,11 +44,11 @@
     {
       "id": "community-board-people",
       "public_artifact_path": "site/data/community_board_people.json",
-      "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "not_applicable",
-      "rebuild_status": "succeeded",
-      "published": true
+      "due": false,
+      "acquisition_status": "not_due",
+      "builder_status": "not_due",
+      "rebuild_status": "not_applicable",
+      "published": false
     },
     {
       "id": "meetings-domain",
@@ -57,7 +57,7 @@
       "acquisition_status": "succeeded",
       "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
-      "published": true
+      "published": false
     },
     {
       "id": "contracts-open",
@@ -66,7 +66,7 @@
       "acquisition_status": "succeeded",
       "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
-      "published": true
+      "published": false
     },
     {
       "id": "contracts-resident-snapshot",
@@ -80,11 +80,11 @@
     {
       "id": "community-board-committees",
       "public_artifact_path": "site/data/non_council_outcome_sources/community_board_committees.json",
-      "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "not_applicable",
-      "rebuild_status": "succeeded",
-      "published": true
+      "due": false,
+      "acquisition_status": "not_due",
+      "builder_status": "not_due",
+      "rebuild_status": "not_applicable",
+      "published": false
     },
     {
       "id": "official-roll-call-session",
@@ -120,7 +120,7 @@
       "acquisition_status": "not_due",
       "builder_status": "not_due",
       "rebuild_status": "not_applicable",
-      "published": true
+      "published": false
     },
     {
       "id": "staffing-hires",
@@ -129,7 +129,7 @@
       "acquisition_status": "succeeded",
       "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
-      "published": true
+      "published": false
     },
     {
       "id": "staffing-exams",
@@ -151,6 +151,15 @@
     }
   ],
   "prior_runs": [
+    {
+      "run_id": "local:2026-12-27T16:46:26.947Z",
+      "trigger": "schedule",
+      "started_at": "2026-12-27T14:29:15Z",
+      "finished_at": "2026-12-27T16:46:26.947Z",
+      "due_count": 11,
+      "published_count": 8,
+      "receipt_sha256": "sha256:b42f06cc11dc37a0c9e13a38aeb4b3b713da6a0959cb08a1ec6052262656c804"
+    },
     {
       "run_id": "local:2026-12-25T10:31:28.290Z",
       "trigger": "schedule",

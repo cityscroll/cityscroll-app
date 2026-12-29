@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.source_vintage_observations.v1",
-  "generated_at": "2026-12-23T14:25:27.828Z",
+  "generated_at": "2026-12-29T09:03:53.623Z",
   "contract_count": 77,
   "observations": [
     {
@@ -329,7 +329,7 @@
       "publisher_last_update_basis": null,
       "cityscroll_retrieval": {
         "status": "succeeded",
-        "retrieved_at": "2026-12-19T11:59:45.428Z",
+        "retrieved_at": "2026-12-29T09:03:53.623Z",
         "receipt_ref": null,
         "receipt_schema": "cityscroll.source_acquisition_receipt.v1",
         "run_id": "warehouse/receipts/proof/checkbook_contracts_population_latest.json"
@@ -700,11 +700,11 @@
       "publisher_last_updated_at": null,
       "publisher_last_update_basis": null,
       "cityscroll_retrieval": {
-        "status": "succeeded",
-        "retrieved_at": "2026-12-23T12:13:06.148Z",
+        "status": "unknown",
+        "retrieved_at": null,
         "receipt_ref": null,
-        "receipt_schema": "cityscroll.source_acquisition_receipt.v1",
-        "run_id": "council-expense-funding:2026-12-23T12:13:06.148Z"
+        "receipt_schema": null,
+        "run_id": null
       },
       "expected_cadence": "Workbooks by fiscal year, revised as the Council updates award disclosures",
       "expected_lag_tolerance_days": 14,

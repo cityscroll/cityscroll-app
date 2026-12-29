@@ -358,7 +358,7 @@
     },
     {
       "adapter_id": "mcp.get_procurement_oversight@1",
-      "adapter_semantic_sha256": "722d1953aa48ee55d6e6e285a72e42822fc5feee12d0eb2e4dc72b5382744ce9",
+      "adapter_semantic_sha256": "ce150386ba6b69261c694ce1b7651f5cc48d0597d9dd20b883a88568c27c4009",
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -373,7 +373,7 @@
       },
       "calls": 1,
       "capability_reference": "procurement.oversight.get@1",
-      "direct_semantic_sha256": "722d1953aa48ee55d6e6e285a72e42822fc5feee12d0eb2e4dc72b5382744ce9",
+      "direct_semantic_sha256": "ce150386ba6b69261c694ce1b7651f5cc48d0597d9dd20b883a88568c27c4009",
       "name": "get_procurement_oversight",
       "operation_class": "read",
       "parity": "pass",
@@ -384,7 +384,7 @@
     },
     {
       "adapter_id": "mcp.get_person_or_organization@1",
-      "adapter_semantic_sha256": "c9a0bd8fa3c3dd60ab0cd4da6524a9c7d31a0993991a359cd3f55d56d8fe4975",
+      "adapter_semantic_sha256": "3cbc5795f41e65ed587b9a3c30461881df273545b6fee7d1ba489f80d14440a5",
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -398,7 +398,7 @@
       },
       "calls": 1,
       "capability_reference": "people.get@1",
-      "direct_semantic_sha256": "c9a0bd8fa3c3dd60ab0cd4da6524a9c7d31a0993991a359cd3f55d56d8fe4975",
+      "direct_semantic_sha256": "3cbc5795f41e65ed587b9a3c30461881df273545b6fee7d1ba489f80d14440a5",
       "name": "get_person_or_organization",
       "operation_class": "read",
       "parity": "pass",
@@ -409,7 +409,7 @@
     },
     {
       "adapter_id": "mcp.browse_organizations@1",
-      "adapter_semantic_sha256": "aeaff4ed996c56fee0f9d0ff08b4a8d59061f6a2e5f72e41bb9a8c0fa4f3da88",
+      "adapter_semantic_sha256": "3a9bdcd8a3384215bba878668c72c30436d59f8b895a8a5df446728d3c089db0",
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -427,7 +427,7 @@
       },
       "calls": 1,
       "capability_reference": "organizations.browse@1",
-      "direct_semantic_sha256": "aeaff4ed996c56fee0f9d0ff08b4a8d59061f6a2e5f72e41bb9a8c0fa4f3da88",
+      "direct_semantic_sha256": "3a9bdcd8a3384215bba878668c72c30436d59f8b895a8a5df446728d3c089db0",
       "name": "browse_organizations",
       "operation_class": "read",
       "parity": "pass",
