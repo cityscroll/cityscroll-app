@@ -223,9 +223,9 @@
 /site/alerts_rollup_prefs.mjs
 /site/analytical_payment_projection.mjs
 /site/analytical_performance_evidence.mjs
-/site/analytical_projection.mjs
 /site/analytical_projection_contract.mjs
 /site/analytical_projection_shards.mjs
+/site/analytical_query.mjs
 /site/analytics.js
 /site/analytics_surface_taxonomy.mjs
 /site/api.html
@@ -895,6 +895,7 @@
 /site/record_address_resolution_cache.mjs
 /site/record_card.mjs
 /site/record_location_memberships.mjs
+/site/registered_contract_analytics_summary.mjs
 /site/regulatory_agenda.mjs
 /site/regulatory_agenda_document.mjs
 /site/rendered_copy_lint.mjs

@@ -1,5 +1,5 @@
 import { resolveAgencyIdentity } from "./agency_identity.mjs";
-import { analyticalDrillThroughHref } from "./analytical_projection.mjs";
+import { analyticalDrillThroughHref } from "./analytical_query.mjs";
 import {
   paymentTransactionDrillThroughHref,
 } from "./analytical_payment_projection.mjs";

@@ -15,7 +15,7 @@
     },
     {
       "id": "registered-contract-projection",
-      "path": "site/analytical_projection.mjs"
+      "path": "site/analytical_query.mjs"
     },
     {
       "id": "research-compare-replay",

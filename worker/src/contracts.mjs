@@ -18,7 +18,8 @@ import {
   ANALYTICAL_MEASURES,
   ANALYTICAL_PROJECTION_URL,
   analyticalDrillThroughHref,
-} from "../../site/analytical_projection.mjs";
+} from "../../site/analytical_query.mjs";
+import { REGISTERED_CONTRACT_ANALYTICS_URL } from "../../site/registered_contract_analytics_summary.mjs";
 import { ANALYTICAL_PROJECTION_SCHEMA, REGISTERED_CONTRACT_PROJECTION } from "../../site/analytical_projection_contract.mjs";
 import { researchResponseBytes, RESEARCH_STRUCTURED_MAX_BYTES, fitResearchBrowsePage } from "../../capabilities/research_response_limits.mjs";
 import { analyzeContractsProjection, registeredGroupRows, registeredContractReference } from "../../capabilities/contracts_analysis_projection.mjs";
@@ -131,13 +132,20 @@ async function readAnalyticalProjectionJson(path, { signal } = {}) {
   return response.json();
 }
 
-async function readAnalyticalProjection(env, { keepRow, signal } = {}) {
+async function readAnalyticalProjection(env, { keepRow, signal, includeSummary = false } = {}) {
   const injected = env?.ANALYTICAL_PROJECTION
     || env?.ANALYTICAL_REGISTERED_CONTRACTS
     || (env?.schema === ANALYTICAL_PROJECTION_SCHEMA ? env : null);
-  if (injected && typeof injected === "object") return keepRow
-    ? { ...injected, rows: injected.rows.filter(keepRow) }
-    : injected;
+  if (injected && typeof injected === "object") {
+    const rows = keepRow ? injected.rows.filter(keepRow) : injected.rows;
+    return {
+      ...injected,
+      ...(keepRow ? { rows } : {}),
+      registered_contract_analytics: injected.registered_contract_analytics
+        || (includeSummary ? env?.REGISTERED_CONTRACT_ANALYTICS : null)
+        || null,
+    };
+  }
   // The published document is the index; the population it names lives in
   // bounded shards beside it. A shard that cannot be read fails the request
   // rather than answering from a partial population.
@@ -147,7 +155,16 @@ async function readAnalyticalProjection(env, { keepRow, signal } = {}) {
     { keepRow },
   );
   if (!projection) throw new Error("registered contract analytical projection is incomplete");
-  return projection;
+  if (!includeSummary) return projection;
+  let summary = env?.REGISTERED_CONTRACT_ANALYTICS || null;
+  if (!summary) {
+    try {
+      summary = await readAnalyticalProjectionJson(REGISTERED_CONTRACT_ANALYTICS_URL, { signal });
+    } catch {
+      summary = null;
+    }
+  }
+  return summary ? { ...projection, registered_contract_analytics: summary } : projection;
 }
 
 /**
@@ -522,7 +539,7 @@ export function workerContractsAnalysis(env) {
     async execute(input) {
       try {
         const detailIndex = await readProcurementDetailIndex(env);
-        return analyzeRegisteredContracts(await readAnalyticalProjection(env), input, detailIndex);
+        return analyzeRegisteredContracts(await readAnalyticalProjection(env, { includeSummary: true }), input, detailIndex);
       } catch (error) {
         console.error("Contracts analysis projection unavailable:", String(error?.message || error));
         return {

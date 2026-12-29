@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { normalizeCheckbookContractRows } from "../warehouse/lib/checkbook_contracts.mjs";
-import { normalizeAnalyticalContractRow } from "../site/analytical_projection.mjs";
+import { normalizeAnalyticalContractRow } from "../tools/lib/registered_contract_cohort.mjs";
 import { buildShare } from "../tools/build_agency_mwbe_contract_share.mjs";
 
 const fixture = JSON.parse(readFileSync(new URL("./fixtures/agency_mwbe_contract_share.json", import.meta.url)));

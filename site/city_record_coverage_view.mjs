@@ -15,10 +15,9 @@
 import {
   CITY_RECORD_COVERAGE_DEFAULT_THRESHOLD,
   analyticalDrillThroughHref,
-  cityRecordCoverage,
   formatRegisteredValue,
-  groupCityRecordCoverage,
-} from "./analytical_projection.mjs";
+} from "./analytical_query.mjs";
+import { selectRegisteredContractAnalyticsSummary } from "./registered_contract_analytics_summary.mjs";
 
 function analyticalCoverageControls(ui) {
   return {
@@ -48,18 +47,19 @@ export function openCoverageDestination(panel) {
   if (location.hash === "#contracts-analytics-coverage") panel.open = true;
 }
 
-export function renderCityRecordCoverage(projectionRows, filters, ui) {
+export function renderCityRecordCoverage(summaryDocument, filters, ui) {
   const panel = ui.$("#contracts-analytics-coverage");
   openCoverageDestination(panel);
   const controls = analyticalCoverageControls(ui);
-  const coverageFilters = {
-    min_amount: controls.threshold,
-    registration_fiscal_year: filters.registration_fiscal_year,
-    contract_amount_band: controls.contract_amount_band,
-    agency: filters.agency,
-  };
-  const coverage = cityRecordCoverage(projectionRows, coverageFilters);
-  const grouped = groupCityRecordCoverage(projectionRows, { groupBy: "agency", ...coverageFilters });
+  const selected = selectRegisteredContractAnalyticsSummary(summaryDocument, {
+    agency: filters.agency || null,
+    fiscalYear: filters.registration_fiscal_year || null,
+    coverageThreshold: controls.threshold,
+    coverageAmountBand: controls.contract_amount_band || null,
+  });
+  const block = selected?.found ? selected.city_record_coverage : null;
+  const coverage = block?.overall || block || {};
+  const grouped = { groups: Array.isArray(block?.by_agency) ? block.by_agency : [] };
   const summary = ui.$("#contracts-analytics-coverage-summary");
   const statement = ui.$("#contracts-analytics-coverage-statement");
   const table = ui.$("#contracts-analytics-coverage-groups");

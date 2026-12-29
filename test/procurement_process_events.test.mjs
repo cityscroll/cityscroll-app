@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { registrationLagDaysBetween } from "../site/analytical_projection.mjs";
+import { registrationLagDaysBetween } from "../site/analytical_query.mjs";
 import { testClockISOString, withPinnedClock } from "./helpers/test_clock.mjs";
 
 import {

@@ -21,7 +21,7 @@ import {
   inspectBuyerHistoryCase,
   openedBuyerHistoryCases,
 } from "./buyer_contracting_history.mjs";
-import { formatRegisteredValue, registrationTimingView, REGISTRATION_BADGE_MIN_DAYS } from "./analytical_projection.mjs";
+import { formatRegisteredValue, registrationTimingView, REGISTRATION_BADGE_MIN_DAYS } from "./analytical_query.mjs";
 import {
   addBuyerHistoryComparison,
   buyerHistoryCitationCsv,

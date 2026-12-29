@@ -23,6 +23,7 @@ import { workerD1EntityDossier } from "../src/entity_dossier.mjs";
 import { workerD1NoticeSearch } from "../src/lib/notices.mjs";
 import { mcpCitedPassagesInput, mcpExamsBrowseInput, mcpFederatedSearchInput, mcpMeetingsBrowseInput, mcpNoticeGetInput, mcpNoticeSearchInput, mcpRulesBrowseInput, workerExamsBrowse, workerRulesBrowse } from "../src/mcp.mjs";
 import { mcpContractsAnalysisInput } from "../src/contracts.mjs";
+import { attachRegisteredContractAnalyticsSummary } from "../../test/helpers/build_registered_contract_analytics_summary.mjs";
 import { executeProcurementOversight } from "../../capabilities/procurement_oversight.mjs";
 import { mcpProcurementOversightInput, workerProcurementOversight } from "../src/procurement_oversight.mjs";
 import { workerNoticeGet } from "../src/notice.mjs";
@@ -365,7 +366,7 @@ export function createRemoteMcpFixtureEnv() {
       ALERT_STATE: alertState,
       PROCUREMENT_READ_MODEL: procurementModel,
       buildProcurementBrowseCapabilityIndex,
-      ANALYTICAL_PROJECTION: {
+      ANALYTICAL_PROJECTION: attachRegisteredContractAnalyticsSummary({
         schema: "cityscroll.analytical_projection.v1",
         generated_at: "2026-08-18T20:00:00Z",
         snapshot_date: "2026-08-18",
@@ -375,7 +376,7 @@ export function createRemoteMcpFixtureEnv() {
           { prime_contract_id: "CT-REMOTE", agency: "Remote Agency", prime_vendor: "Remote Vendor", registration_fiscal_year: 2027, current_registered_amount: 125000, original_registered_amount: 125000, city_record_match: "exact" },
           { prime_contract_id: "CT-OTHER", agency: "Remote Agency", prime_vendor: "Other Vendor", registration_fiscal_year: 2027, current_registered_amount: 250000, original_registered_amount: 250000, city_record_match: "none" },
         ],
-      },
+      }),
       PEOPLE_ORGANIZATIONS_READ_MODEL: PEOPLE_ORGANIZATIONS_MODEL,
       RULES_DOMAIN_MODEL: RULES_READ_MODEL,
       EXAMS_READ_MODEL,

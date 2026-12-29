@@ -48,11 +48,11 @@ import {
   analyticalDrillThroughHref,
   filterAnalyticalContracts,
   formatRegisteredValue,
-  groupAnalyticalContracts,
-  populationSummary,
-  vendorConcentration,
-  registrationTimingSummary,
-} from "../analytical_projection.mjs";
+} from "../analytical_query.mjs";
+import {
+  REGISTERED_CONTRACT_ANALYTICS_URL,
+  publishedAnalyticalGroups,
+} from "../registered_contract_analytics_summary.mjs";
 import { loadAnalyticalProjectionDocument } from "../analytical_projection_shards.mjs";
 import { switchAnalyticalFact } from "../analytical_projection_contract.mjs";
 import { openCoverageDestination, renderCityRecordCoverage } from "../city_record_coverage_view.mjs";
@@ -235,7 +235,8 @@ function loadAnalyticalProjection(){
       loadAnalyticalProjectionDocument(ANALYTICAL_PROJECTION_URL,u=>fetch(u).then(r=>r.ok?r.json():null)),
       fetch(PAYMENT_ANALYTICAL_PROJECTION_URL).then(r=>r.ok?r.json():null),
       fetch(PERFORMANCE_EVIDENCE_ANALYTICAL_PROJECTION_URL).then(r=>r.ok?r.json():null),
-    ]).then(([registered_contract, payment, performance_evidence])=>{
+      fetch(REGISTERED_CONTRACT_ANALYTICS_URL).then(r=>r.ok?r.json():null).catch(()=>null),
+    ]).then(([registered_contract, payment, performance_evidence, registered_contract_analytics])=>{
       if(registered_contract && performance_evidence) {
         const byContract=new Map((performance_evidence.rows||[]).map(row=>[row.prime_contract_id,row]));
         registered_contract={
@@ -250,6 +251,7 @@ function loadAnalyticalProjection(){
           }),
         };
       }
+      if(registered_contract && registered_contract_analytics) registered_contract={...registered_contract, registered_contract_analytics};
       return {registered_contract, payment, performance_evidence};
     }).catch(()=>null);
   }
@@ -665,14 +667,19 @@ function formatAnalyticalShare(value){
   return `${(Number(value || 0) * 100).toLocaleString("en-US", { maximumFractionDigits: 1 })}%`;
 }
 
-function renderAnalyticalVendorConcentration(filtered, filters, measure, agency){
+function renderAnalyticalVendorConcentration(summaryDocument, filters, measure, agency){
   const panel=$("#contracts-analytics-concentration");
   if(!panel) return;
   const scopedAgency=!!agency && !filters.prime_vendor;
   panel.hidden=!scopedAgency;
   if(!scopedAgency) return;
   const concentrationMeasure=measure === "original" ? "original" : "current";
-  const concentration=vendorConcentration(filtered,{measure:concentrationMeasure,topN:10});
+  const concentration=publishedAnalyticalGroups(summaryDocument,{
+    agency,
+    fiscalYear:filters.registration_fiscal_year||null,
+    measure:concentrationMeasure,
+  }).concentration;
+  if(!concentration) return;
   const measureLabel=analyticalMeasureLabel(concentrationMeasure);
   const title=$("#contracts-analytics-concentration-heading");
   if(title) title.textContent=t("analytics_concentration_heading");
@@ -783,12 +790,12 @@ function renderAnalyticalFactComparison(projection, filters){
     agency:filters.agency, prime_vendor:filters.prime_vendor, fiscal_year:filters.fiscal_year,
   });
   const paymentRows=filterAnalyticalPayments(payments.rows || [], filters);
-  const registeredSummary=populationSummary(registeredRows);
+  const currentRegisteredValue=registeredRows.reduce((sum,row)=>sum+(Number(row.current_registered_amount)||0),0);
   const paymentSummary=paymentPopulationSummary(paymentRows, payments);
   const registeredHref=analyticalDrillThroughHref({ agency:filters.agency, prime_vendor:filters.prime_vendor, registration_fiscal_year:filters.fiscal_year });
   const paymentHref=paymentTransactionDrillThroughHref({ agency:filters.agency, prime_vendor:filters.prime_vendor, fiscal_year:filters.fiscal_year });
   const contractHref=paymentRelatedContractDrillThroughHref({ agency:filters.agency, prime_vendor:filters.prime_vendor, fiscal_year:filters.fiscal_year });
-  cards.innerHTML=`<div class="contracts-analytics-fact-card"><span>${escUiHtml(t("analytics_fact_registered"))}</span><strong>${escUiHtml(formatRegisteredValue(registeredSummary.current_registered_value))}</strong><small>${escUiHtml(t("analytics_measure_current"))}</small><a href="${escUiHtml(registeredHref)}">${escUiHtml(t("analytics_view_contract_records"))}</a></div><div class="contracts-analytics-fact-card"><span>${escUiHtml(t("analytics_fact_payments"))}</span><strong>${escUiHtml(formatRegisteredValue(paymentSummary.actual_payment_amount))}</strong><small>${escUiHtml(t("analytics_payment_measure_amount"))}</small><a href="${escUiHtml(paymentHref)}">${escUiHtml(t("analytics_view_payment_transactions"))}</a><a href="${escUiHtml(contractHref)}">${escUiHtml(t("analytics_view_related_contracts"))}</a></div>`;
+  cards.innerHTML=`<div class="contracts-analytics-fact-card"><span>${escUiHtml(t("analytics_fact_registered"))}</span><strong>${escUiHtml(formatRegisteredValue(currentRegisteredValue))}</strong><small>${escUiHtml(t("analytics_measure_current"))}</small><a href="${escUiHtml(registeredHref)}">${escUiHtml(t("analytics_view_contract_records"))}</a></div><div class="contracts-analytics-fact-card"><span>${escUiHtml(t("analytics_fact_payments"))}</span><strong>${escUiHtml(formatRegisteredValue(paymentSummary.actual_payment_amount))}</strong><small>${escUiHtml(t("analytics_payment_measure_amount"))}</small><a href="${escUiHtml(paymentHref)}">${escUiHtml(t("analytics_view_payment_transactions"))}</a><a href="${escUiHtml(contractHref)}">${escUiHtml(t("analytics_view_related_contracts"))}</a></div>`;
   panel.hidden=false;
 }
 
@@ -914,8 +921,6 @@ async function renderAnalyticalProjection(rows){
   const controls=analyticalControlsFilters();
   if(urlFilters.registration_fiscal_year && [...($("#analytics-fy")?.options || [])].some((option)=>option.value===urlFilters.registration_fiscal_year)) $("#analytics-fy").value=urlFilters.registration_fiscal_year;
   const filters={...controls, agency:urlFilters.agency, prime_vendor:urlFilters.prime_vendor, contract_amount_band:controls.contract_amount_band || urlFilters.contract_amount_band};
-  // A drill-through scope is authoritative for the population shown in the
-  // ordinary list, while the panel still lets the reader change its grouping.
   if(urlFilters.registration_fiscal_year) filters.registration_fiscal_year=urlFilters.registration_fiscal_year;
   if(urlFilters.min_amount) filters.min_amount=urlFilters.min_amount;
   if(urlFilters.max_amount) filters.max_amount=urlFilters.max_amount;
@@ -929,11 +934,17 @@ async function renderAnalyticalProjection(rows){
     destination_candidates: (currentMoneyLineageRows || currentRows || []).filter((row)=>row?.contract_id || row?.canonical_href),
   },controls,buyerHistoryUi());
   const filtered=filterAnalyticalContracts(projectionRows,filters);
-  const summary=populationSummary(filtered,{snapshot_date:registeredProjection.snapshot_date,population_definition:registeredProjection.population_definition});
-  const timingSummary=registrationTimingSummary(filtered);
   const groupBy=$("#analytics-group")?.value||"agency";
   const measure=$("#analytics-measure")?.value||"current";
-  const groupedLegacy=groupAnalyticalContracts(filtered,{groupBy,measure,topN:10});
+  const summaryPanel=publishedAnalyticalGroups(registeredProjection.registered_contract_analytics || null,{
+    agency:filters.agency||null,
+    fiscalYear:filters.registration_fiscal_year||null,
+    measure,
+    groupBy,
+  });
+  const summary=summaryPanel.population || { contract_count: filtered.length, current_registered_value: 0, year_label: "" };
+  const timingSummary=summaryPanel.registration_timing;
+  const groupedLegacy=summaryPanel.grouped;
   let grouped=groupedLegacy;
   if(!timingView){
     try{
@@ -952,17 +963,12 @@ async function renderAnalyticalProjection(rows){
       const valueKey=valueKeyForMeasure(measure);
       grouped={
         ...groupedLegacy,
-        // The capability owns the ranked groups and exact drill-through ids;
-        // timing-only metadata stays on the existing timing presentation.
         shown_groups:capability.groups.map(group=>({...group,[valueKey]:group.value})),
       };
-    }catch(_error){
-      // A malformed or unavailable projection keeps the existing local empty
-      // or degraded rendering instead of blanking the Contracts page.
-    }
+    }catch{ /* unavailable projection keeps the prior groups */ }
   }
   const measureLabel=analyticalMeasureLabel(measure);
-  renderAnalyticalVendorConcentration(filtered,filters,measure,urlFilters.agency);
+  renderAnalyticalVendorConcentration(registeredProjection.registered_contract_analytics || null,filters,measure,urlFilters.agency);
   const population=$("#contracts-analytics-population");
   if(population){
     const headline=timingView ? renderRegistrationTimingMetrics(timingSummary, summary, buyerHistoryUi()) : measure==="count"
@@ -996,7 +1002,7 @@ async function renderAnalyticalProjection(rows){
     : remaining>0
       ? t("analytics_rank_note",{n:grouped.shown_groups.length,group:analyticalGroupLabel(groupBy),measure:measureLabel.toLowerCase(),remaining:remaining.toLocaleString("en-US")})
       : t("analytics_group_exact_note");
-  renderCityRecordCoverage(projectionRows, filters, buyerHistoryUi());
+  renderCityRecordCoverage(registeredProjection.registered_contract_analytics || null, filters, buyerHistoryUi());
   renderAnalyticalFactComparison(projection, { agency:filters.agency, prime_vendor:filters.prime_vendor, fiscal_year:filters.registration_fiscal_year });
   renderAnalyticalFactStatus();
 }
