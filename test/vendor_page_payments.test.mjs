@@ -143,3 +143,21 @@ test("a year still running is never called complete and never leads a finished o
   body.vendor_payments.lead_year = { ...running, agency_count: 1 };
   assert.match(textOf(renderVendorCapabilityPage(buildVendorDocumentView("AECOM", body))), /paid this company \$5 so far in fiscal year 2027/);
 });
+
+test("an agency printed two ways is counted once", async () => {
+  const body = await readApi("AECOM", deployment({ contracts: 5 }));
+  const printed = ["Transportation", "Department of Transportation", "Design and Construction", "Department of Design and Construction", "Department of Transportation"];
+  body.results.forEach((row, index) => { row.fields.agency_name = printed[index]; });
+  const view = buildVendorDocumentView("AECOM", body);
+  assert.deepEqual(view.agencies.map((agency) => [agency.name, agency.count]), [["Transportation", 3], ["Design and Construction", 2]]);
+  assert.match(textOf(renderVendorCapabilityPage(view)), /5 contracts across 2 agencies/);
+});
+
+test("similar names are listed from the most paid in the year shown", async () => {
+  const body = await readApi("AECOM", deployment());
+  const paid = (name, amounts) => ({ name, slug: name.toLowerCase(), kind: "similar_name", by_year: amounts.map(([fiscal_year, amount_usd]) => ({ fiscal_year, complete: fiscal_year < 2027, payments: 1, amount_usd })) });
+  body.vendor_payments.related_payees = [paid("AAA LATER", [[2027, "900.00"]]), paid("BBB SMALL", [[2026, "9.00"], [2027, "800.00"]]), paid("CCC LARGE", [[2026, "10.00"]])];
+  const text = textOf(renderVendorCapabilityPage(buildVendorDocumentView("AECOM", body)));
+  const at = ["CCC LARGE", "BBB SMALL", "AAA LATER"].map((name) => text.indexOf(name));
+  assert.ok(at.every((position) => position > 0) && at[0] < at[1] && at[1] < at[2], String(at));
+});
