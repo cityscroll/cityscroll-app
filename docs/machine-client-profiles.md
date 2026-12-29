@@ -1,14 +1,16 @@
 # Machine-client profiles for the tool endpoint
 
-`POST /mcp` accepts three kinds of caller. This page is the operator contract for the third.
+`POST /mcp` accepts four kinds of caller. This page is the operator contract for the named
+profile, and says how to test the endpoint without using up a public caller's limit.
 
 | Caller | Credential | Inventory | Quota key |
 | --- | --- | --- | --- |
 | Anonymous | none | full | connecting address |
 | Endpoint-wide bearer | `MCP_BEARER_TOKEN` | full | connecting address |
 | Named profile | a profile secret binding | the profile's allowlist | the profile id |
+| Internal testing | a developer-exclusion token | full | one shared developer bucket |
 
-The first two are unchanged. Adding a profile does not alter them. Unmatched bearers follow
+Adding a profile does not alter the first two. Unmatched bearers follow
 the fail-closed rule under [Rotation](#rotation).
 
 `capabilities/machine_client_profile.mjs` owns the declarations, the resolution rules, and the
@@ -74,6 +76,41 @@ the grant.
 
 Actor identifiers are hashed before they become KV keys (`worker/src/lib/meter.mjs`), so neither
 a profile id nor an address appears directly in a key name.
+
+## Internal testing
+
+Our own tests must not spend the anonymous limit. In order of preference:
+
+1. **The local server.** It runs the real handler over this checkout's data, sends nothing to
+   Cloudflare, and has no daily limit. At the start it lists the tools it can answer.
+
+   ```
+   make prepare-offline
+   node tools/serve_local_mcp.mjs
+   ```
+
+   `make prepare-offline` writes generated files, so use a disposable checkout.
+
+2. **The live endpoint with a developer token**, only when the question is about the deployed
+   system.
+
+   ```
+   node tools/mcp_developer_call.mjs --tool browse_rules --args '{"limit":1}'
+   ```
+
+   The tool reads the signing key from `ANALYTICS_DEV_KEY`, or from the file named by
+   `CITYSCROLL_DEV_KEY_FILE`, which must have mode 0600. It makes a token that lasts five minutes
+   and never prints the key or the token. `--dry-run` shows the request without sending it.
+
+3. **Never the anonymous bucket.**
+
+A request with a valid token (`X-CROL-Analytics-Dev`, described in
+[`docs/analytics-event-taxonomy.md`](analytics-event-taxonomy.md)) meters under `mcpdev`. All such
+requests share one bucket of 20,000 a day, or `MCP_DEVELOPER_MAX_PER_DAY` when that is set. Over the
+limit they get the same `429` as anyone else. Tools, answers and the plain-English limit are
+those of an anonymous caller. A missing, expired or invalid token is ignored, and the request
+counts against its address. A named profile keeps its own meter even with a token. A
+non-production environment alone does not give a request the developer bucket.
 
 ## Credentials
 
