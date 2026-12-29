@@ -116,7 +116,7 @@ test("the list links to every page, says each answer, and keeps the old section 
   for (const anchor of [
     "small-purchases-at-the-limit", "subcontractor-payments", "contract-renewals", "capital-projects", "exclusion-lists",
     "audit-recommendations", "notice-deadlines", "bid-document-changes", "bid-competition", "leased-property-owners",
-    "vendor-connections", "reading-the-labels",
+    "vendor-connections", "retroactive-registration", "reading-the-labels",
   ]) assert.ok(html.includes(`id="${anchor}"`), anchor);
 });
 

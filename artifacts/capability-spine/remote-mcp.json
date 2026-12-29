@@ -358,7 +358,7 @@
     },
     {
       "adapter_id": "mcp.get_procurement_oversight@1",
-      "adapter_semantic_sha256": "722d1953aa48ee55d6e6e285a72e42822fc5feee12d0eb2e4dc72b5382744ce9",
+      "adapter_semantic_sha256": "7dfff2c0571ad79febb0ec4ba5a9cc522937938c025559c26a14cd9724674637",
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -368,12 +368,12 @@
       "authority_class": "public_read",
       "bounds": {
         "indicatorMaximumLength": 64,
-        "maximumIndicators": 11,
+        "maximumIndicators": 12,
         "maximumResponseBytes": 57344
       },
       "calls": 1,
       "capability_reference": "procurement.oversight.get@1",
-      "direct_semantic_sha256": "722d1953aa48ee55d6e6e285a72e42822fc5feee12d0eb2e4dc72b5382744ce9",
+      "direct_semantic_sha256": "7dfff2c0571ad79febb0ec4ba5a9cc522937938c025559c26a14cd9724674637",
       "name": "get_procurement_oversight",
       "operation_class": "read",
       "parity": "pass",

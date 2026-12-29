@@ -19,6 +19,7 @@ Each page gives the answer, the table, how it was counted, the date the records 
 - [One solicitation in seven drew a single bid](https://cityscroll.org/oversight/one-bidder/): 81 of 583 solicitations drew a single bidder, across the results DOT, DEP and DCAS post online.
 - [Deeds name an owner for 549 of 666 lots the City leases](https://cityscroll.org/oversight/leased-property-owners/): The latest deed names an owner for 549 of 666 lots the City leases, and 18 lots have no owner named in any file read.
 - [10,032 pairs of City vendors share a published fact](https://cityscroll.org/oversight/vendor-connections/): 10,032 pairs of City vendors share a published fact such as a principal, a phone number or an address, and every pair is a lead to check.
+- [Contracts registered after work began](https://cityscroll.org/oversight/retroactive-registration/): 94,463 prime contracts outside master-agreement pools were registered more than 30 days after the start date, and 17,197 were registered after the end date.
 
 ## Records
 

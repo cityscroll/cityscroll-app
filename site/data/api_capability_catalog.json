@@ -3098,9 +3098,9 @@
     {
       "reference": "procurement.oversight.get@1",
       "id": "procurement.oversight.get",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "title": "Procurement Oversight Get",
-      "description": "Read eleven procurement oversight indicators, each measured over a whole published population: purchase orders clustered at the $20,000 and $35,000 micropurchase ceilings against the PON control; sub-vendor reporting gaps, paid-to-date discrepancies and pass-through concentration; multi-year renewal chains, published as a lower bound with the renewals that could not be linked; capital project budget growth, schedule slippage and stale reporting periods; City vendor names on five exclusion and debarment registers, counted by tier and always as candidates; Comptroller audit recommendations left unresolved, disagreed with or not addressed; City Record notices with short, expired or far-off due dates and notices that state a special-case reason or a non-competitive method; solicitation addenda, postponements and question sheets, with M/WBE goal tables and the printed sums in them that do not add up; bid openings at DOT, DEP and DCAS, with single-bidder rates and how bidders were told apart; owners of record for lots the City leases or does not own, and owners that share a deed mailing address; and City vendor names on corporate registers and Doing Business filings, with pairs of vendors that publish a value in common. Omit indicator for every headline; name one for its detail. Each finding names its public page, to link or cite. Counts are whole numbers; dollar amounts are exact decimal strings. Indicators describe population patterns and carry the source's scope note. A count of matched records always states its status: accepted, candidate, contradicted or homonym. Names appear only in detail, as the source prints them; no tax number is returned.",
+      "description": "Read twelve procurement oversight indicators, each measured over a whole published population: purchase orders clustered at the $20,000 and $35,000 micropurchase ceilings against the PON control; sub-vendor reporting gaps, paid-to-date discrepancies and pass-through concentration; multi-year renewal chains, published as a lower bound with the renewals that could not be linked; capital project budget growth, schedule slippage and stale reporting periods; City vendor names on five exclusion and debarment registers, counted by tier and always as candidates; Comptroller audit recommendations left unresolved, disagreed with or not addressed; City Record notices with short, expired or far-off due dates and notices that state a special-case reason or a non-competitive method; solicitation addenda, postponements and question sheets, with M/WBE goal tables and the printed sums in them that do not add up; bid openings at DOT, DEP and DCAS, with single-bidder rates and how bidders were told apart; owners of record for lots the City leases or does not own, and owners that share a deed mailing address; and City vendor names on corporate registers and Doing Business filings, with pairs of vendors that publish a value in common; and contracts registered after the printed start date or after the printed end date, with ordinary contracts counted beside master agreements, Council discretionary awards, public utilities and other structural controls, plus a June registration surge. Omit indicator for every headline; name one for its detail. Each finding names its public page, to link or cite. Counts are whole numbers; dollar amounts are exact decimal strings. Indicators describe population patterns and carry the source's scope note. A count of matched records always states its status: accepted, candidate, contradicted or homonym. Names appear only in detail, as the source prints them; no tax number is returned.",
       "owner": "procurement",
       "operation": "read",
       "authority": {
@@ -3126,14 +3126,15 @@
           "solicitation_changes_and_mwbe_goals",
           "bid_competition",
           "parcel_ownership_and_city_leases",
-          "vendor_registry_connections"
+          "vendor_registry_connections",
+          "registration_retroactivity"
         ],
         "filters": {
           "indicator": "exact indicator id; omit it for the headline figures of every indicator, name one for that indicator with its detail"
         },
         "limits": {
           "indicatorMaximumLength": 64,
-          "maximumIndicators": 11,
+          "maximumIndicators": 12,
           "maximumResponseBytes": 57344
         }
       },
@@ -3180,11 +3181,11 @@
       "bounds": {
         "input": {
           "indicatorMaximumLength": 64,
-          "maximumIndicators": 11,
+          "maximumIndicators": 12,
           "maximumResponseBytes": 57344
         },
         "output": {
-          "maximumIndicators": 11,
+          "maximumIndicators": 12,
           "maximumBytes": 57344
         }
       },
@@ -3195,7 +3196,7 @@
             "availability": "complete",
             "indicator": null,
             "coverage": {
-              "returned": 11,
+              "returned": 12,
               "population_basis": "full_population_receipt"
             }
           }
@@ -3231,7 +3232,7 @@
         "readModel": "site/data/procurement_oversight_indicators.json",
         "identity": "indicator.id",
         "sourceObservation": "indicator.source.receipts, the schema and content digest of every full-population receipt the summary was read from; receipt_schema and receipt_sha256 repeat the first of them",
-        "coverage": "eleven declared indicators, reconciled and shaped where the read model is built; the reader accepts it only when its shape and indicator ids are the declared ones"
+        "coverage": "twelve declared indicators, reconciled and shaped where the read model is built; the reader accepts it only when its shape and indicator ids are the declared ones"
       },
       "freshness": {
         "owner": "committed procurement oversight read model",

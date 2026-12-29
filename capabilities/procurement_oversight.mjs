@@ -1,5 +1,5 @@
 // Transport-neutral contract and read-model reader for the procurement oversight
-// indicators: eleven full-population indicators read from one published read
+// indicators: twelve full-population indicators read from one published read
 // model (site/data/procurement_oversight_indicators.json), in which each
 // indicator arrives already shaped in its overview and detail forms with its
 // headline sentence. The bid figures are replaced by the ones published with
@@ -25,6 +25,7 @@ export const PROCUREMENT_OVERSIGHT_INDICATORS = Object.freeze([
   "bid_competition",
   "parcel_ownership_and_city_leases",
   "vendor_registry_connections",
+  "registration_retroactivity",
 ]);
 
 /** The public page of each indicator, by its address under /oversight/. An address never changes once published. */
@@ -40,6 +41,7 @@ export const PROCUREMENT_OVERSIGHT_PAGE_SLUGS = Object.freeze({
   bid_competition: "one-bidder",
   parcel_ownership_and_city_leases: "leased-property-owners",
   vendor_registry_connections: "vendor-connections",
+  registration_retroactivity: "retroactive-registration",
 });
 
 export function procurementOversightPageUrl(id) {
@@ -180,7 +182,7 @@ export function procurementOversightHeadline(indicator) {
 }
 
 export const PROCUREMENT_OVERSIGHT_CAPABILITY_ID = "procurement.oversight.get";
-export const PROCUREMENT_OVERSIGHT_CAPABILITY_VERSION = "1.2.0";
+export const PROCUREMENT_OVERSIGHT_CAPABILITY_VERSION = "1.3.0";
 export const PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE = "procurement.oversight.get@1";
 export const PROCUREMENT_OVERSIGHT_PROVIDER_ID = "worker-static.procurement-oversight.get";
 export const PROCUREMENT_OVERSIGHT_LIMITS = Object.freeze({
@@ -236,7 +238,7 @@ export const PROCUREMENT_OVERSIGHT_CAPABILITY = deepFreeze({
     readModel: "site/data/procurement_oversight_indicators.json",
     identity: "indicator.id",
     sourceObservation: "indicator.source.receipts, the schema and content digest of every full-population receipt the summary was read from; receipt_schema and receipt_sha256 repeat the first of them",
-    coverage: "eleven declared indicators, reconciled and shaped where the read model is built; the reader accepts it only when its shape and indicator ids are the declared ones",
+    coverage: "twelve declared indicators, reconciled and shaped where the read model is built; the reader accepts it only when its shape and indicator ids are the declared ones",
   },
   freshness: {
     owner: "committed procurement oversight read model",
@@ -252,7 +254,7 @@ export const PROCUREMENT_OVERSIGHT_CAPABILITY = deepFreeze({
   examples: [
     {
       input: {},
-      output: { availability: "complete", indicator: null, coverage: { returned: 11, population_basis: "full_population_receipt" } },
+      output: { availability: "complete", indicator: null, coverage: { returned: 12, population_basis: "full_population_receipt" } },
     },
     {
       input: { indicator: "vendor_exclusion_overlaps" },
