@@ -20,7 +20,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import path from "node:path";
 
-import { REPO_ROOT, WAREHOUSE_DIR } from "../warehouse/lib/catalog.mjs";
+import { REPO_ROOT, WAREHOUSE_DIR, warehouseScriptEnv, warehouseScriptPath } from "../warehouse/lib/catalog.mjs";
 import {
   assessZapBulkCsvFreshness,
   bulkReceiptLastModified,
@@ -72,7 +72,7 @@ function runBulkIngest(datasetId) {
   const result = spawnSync(
     py,
     [
-      path.join(WAREHOUSE_DIR, "scripts", "ingest.py"),
+      warehouseScriptPath("ingest.py"),
       "--dataset",
       datasetId,
       "--bulk",
@@ -80,7 +80,7 @@ function runBulkIngest(datasetId) {
       "--write-sample",
       "25",
     ],
-    { cwd: REPO_ROOT, encoding: "utf8" },
+    { cwd: REPO_ROOT, encoding: "utf8", env: warehouseScriptEnv() },
   );
   return {
     ok: result.status === 0,

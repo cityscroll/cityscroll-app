@@ -26,7 +26,7 @@ import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { performance } from "node:perf_hooks";
 
-import { catalogExists, WAREHOUSE_DIR, REPO_ROOT } from "../warehouse/lib/catalog.mjs";
+import { catalogExists, WAREHOUSE_DIR, REPO_ROOT, warehouseScriptEnv, warehouseScriptPath } from "../warehouse/lib/catalog.mjs";
 import {
   assessSellFacingDrift,
   assertLandCanariesPresent,
@@ -122,7 +122,7 @@ function ensureFixtureCatalog() {
   const r = spawnSync(
     py,
     [
-      path.join(WAREHOUSE_DIR, "scripts", "ingest.py"),
+      warehouseScriptPath("ingest.py"),
       "--dataset",
       "zap-projects",
       "--from-fixture",
@@ -130,7 +130,7 @@ function ensureFixtureCatalog() {
       "5",
       "--force-headroom",
     ],
-    { cwd: ROOT, encoding: "utf8" }
+    { cwd: ROOT, encoding: "utf8", env: warehouseScriptEnv() }
   );
   if (r.status !== 0) {
     throw new Error(`fixture ingest failed: ${(r.stderr || r.stdout || "").trim()}`);

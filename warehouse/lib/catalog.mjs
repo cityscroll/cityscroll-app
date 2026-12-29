@@ -17,6 +17,20 @@ export function warehouseRoot() {
   return WAREHOUSE_DIR;
 }
 
+// The warehouse acquisition scripts (ingest.py and the modules it imports) are
+// not kept in this repository. A host that runs a refresh names the directory
+// holding them in CITYSCROLL_WAREHOUSE_SCRIPTS_DIR; they are told this
+// checkout's warehouse directory, so they read its dataset registry, fixtures
+// and proof receipts.
+export function warehouseScriptPath(name, env = process.env) {
+  const dir = (env.CITYSCROLL_WAREHOUSE_SCRIPTS_DIR || "").trim();
+  return join(dir ? resolve(dir) : join(WAREHOUSE_DIR, "scripts"), name);
+}
+
+export function warehouseScriptEnv(env = process.env) {
+  return { ...env, CITYSCROLL_WAREHOUSE_DIR: WAREHOUSE_DIR };
+}
+
 export function duckdbPath() {
   return join(warehouseRoot(), "duckdb", "cityscroll.duckdb");
 }
