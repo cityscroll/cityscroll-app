@@ -11,11 +11,11 @@
     },
     {
       "id": "contracts-browse-scoped-surface",
-      "path": "ops/application-runtime-release-pin.json#money-list"
+      "path": "site/app/money-list.mjs"
     },
     {
       "id": "procurement-pursuit-snapshot-notice-detail-mount",
-      "path": "ops/application-runtime-release-pin.json#money-history"
+      "path": "site/app/money-history.mjs"
     },
     {
       "id": "brand-type-tokens",

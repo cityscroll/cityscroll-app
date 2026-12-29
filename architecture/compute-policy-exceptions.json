@@ -369,6 +369,52 @@
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/hydrate_application_runtime_release.mjs",
+      "symbol": "hydrateApplicationRuntimeRelease",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_files": 36,
+        "max_megabytes": 2,
+        "unit": "pinned compiled runtime files"
+      },
+      "budget": {
+        "value": 500,
+        "unit": "ms"
+      },
+      "rationale": "Copy the verified compiled runtime into a disposable site directory from the local pin cache. Five warm runs reused cached bytes and checked each digest.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "revisions": {
+            "candidate": "99c0e5213b6c7a216b19915a454a6dd4c8e66ce69b45b6928fb7fdd3a19de667"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "samples": [
+            3.134,
+            2.376,
+            2.389,
+            5.534,
+            8.5
+          ],
+          "median": 3.134,
+          "peak_memory": {
+            "value": 162754,
+            "unit": "KiB process rss"
+          },
+          "input_digest": "ae573db6a1f32c8a47f6b227631b95ee525edde968147e5b7e8b56ce1c2edcad"
+        }
+      },
+      "evidence_digest": "87e3d1658384ee64829f99184056c5065f5528752bf737fedebf475fcdc3fccc",
+      "expires_at": "2027-12-31",
+      "code_digest": "121ca6b90824ecb7f0a7d53c9897461e076f39b6e3e0fb7b3600c02ac0b40273"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
       "owner": "data-plane",
       "input_scale": {
         "max_files": 8,
@@ -538,7 +584,7 @@
       },
       "evidence_digest": "1e53726b32a4db31dabf84a36eca3e3d10b1c9b62fa42e3fc20082a4cac84ed7",
       "expires_at": "2027-12-31",
-      "code_digest": "5bed7e4fa4f120543b641a4db21573897d0a505ed30b6b8529ab0f1e28a67c8f"
+      "code_digest": "6615fe8af509ba510fbeea12140680fa66c6fa639c01f1502027204681dc878b"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3249,7 +3295,7 @@
       },
       "evidence_digest": "820ab45a2e2a9fec2b38a9213fc7bd117ab4e1852561c43cdcc6aa1dc8493fcb",
       "expires_at": "2027-12-31",
-      "code_digest": "440b7499e8fdfa48ad944da79a0452abca8ffd43fa2b03a6488293e3326db1f4"
+      "code_digest": "bffa4da876c83c694a32cff828ccae021f54de83de89b1b4301c742c88a499ad"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3296,7 +3342,7 @@
       },
       "evidence_digest": "dd27882504d29642527751d711a58aeaea6bf9b6c836ec67a567356c0a761a43",
       "expires_at": "2027-12-31",
-      "code_digest": "9d82ad7fabfcdb342572b0097481080664e8efccfe5683cf4d78d198e2a34c8a"
+      "code_digest": "7d94828a431e010be007406f0718b76638e2028aac77047a11311295d4ae52d2"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -5360,6 +5406,51 @@
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/determinism_lint.mjs",
+      "symbol": "isInjectedClockLine",
+      "owner": "cityscroll-engineering",
+      "input_scale": {
+        "max_files": 900,
+        "unit": "JavaScript modules under site/"
+      },
+      "budget": {
+        "value": 2000,
+        "unit": "ms"
+      },
+      "rationale": "Editing the public-site inventory walk reopens this file's existing scan. Five walks of the shipped site modules stayed under 2s. site/app stays in the repository for tests and is not part of the shipped inventory.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "7021b3a8b6066841e6bff85c4edc656438866515694e9c861f07bc7eeb48b4db",
+          "revisions": {
+            "candidate": "compiled-runtime-cutover"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 0,
+            "unit": "not measured; walk is CPU only"
+          },
+          "samples": [
+            44.468,
+            44.623,
+            44.687,
+            45.829,
+            45.908
+          ],
+          "median": 44.687
+        }
+      },
+      "evidence_digest": "f9ddc4460d6aff359175f965f47c73ccf35893d7cc884beab2402f52f7be10a6",
+      "expires_at": "2027-12-31",
+      "code_digest": "b073063471a2161adf3df105e7c18ccc97744dfa3b316c6ad3c24127588cce50"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
       "path": "tools/densify_rule_evidence_attachments.mjs",
       "symbol": "extractGetFileDocumentId",
       "owner": "cityscroll-engineering",
@@ -6026,7 +6117,7 @@
       },
       "evidence_digest": "4e922539f2b7e871b1c6211527611e08fe0d6f384e325f3b55b71545260ee318",
       "expires_at": "2027-06-30",
-      "code_digest": "449efd52cbe16994fc699551f7cf5d569e99d753c82ecb2ccbb99be267b0ce9b"
+      "code_digest": "148d7b44ced48ed9f6f9ba78ecad8dc03f19220ffbc7428ff04480d148d8805a"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -7958,7 +8049,7 @@
       },
       "evidence_digest": "1e3bb19ddea18dabede1d6f2deca61d3467dc2c63098d741826e04919b685d85",
       "expires_at": "2027-12-31",
-      "code_digest": "4fc277b94961fdc69afe53cd7c20d0f738263db5bc4fdacc9472836de07f4071"
+      "code_digest": "bf9074eea4296101927c1447c31f20e2bd3d48ca381f399e2e585a0d315d8e2d"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8005,7 +8096,7 @@
       },
       "evidence_digest": "51669b33c2284a92c557d0739d14157412b833a11ef92cada3e2f7c4ac2116d8",
       "expires_at": "2027-12-31",
-      "code_digest": "aaa227015a1da0057db5a2191752a47ae0dafcfef7b728db036f74bd988c3e99"
+      "code_digest": "59123dd13cce3cb62fee552fdbac206dc7ffa87198bf46505d205e009e731c25"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8051,7 +8142,7 @@
       },
       "evidence_digest": "bd25af3cf696f5582c26c9c7797ed77644b2e1491c2df2e7c954a6f7a768b633",
       "expires_at": "2027-12-31",
-      "code_digest": "b96aa4b3581af9b90f859ef4a1c3d8de20d32c67c287f22e324592ccfd5dc505"
+      "code_digest": "22b91315ec5f941f07b128204184621a6181a3b3a7503b6967d729b4954306d4"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8146,7 +8237,7 @@
       },
       "evidence_digest": "48f26e23b7859145fe4793e7af6e218dd9d73f408589e6580d9972e9f1e58a25",
       "expires_at": "2027-12-31",
-      "code_digest": "a375845afbafbe46f7cb04085dded68d614add139114c709802454809e8de058"
+      "code_digest": "1a1b89f1079b3ce5eebc76faff3316dec969e5946dbdf46210a9061c71b05829"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8191,7 +8282,7 @@
       },
       "evidence_digest": "228a9bf44c4e17839c5f0f10c1001a8104ae2639c9998214815893c09ccfed94",
       "expires_at": "2027-12-31",
-      "code_digest": "c82e7ffe7e4d65a2c2a5cdb79daebeb2dd01a4d11c227f7b5c48d611015aff8d"
+      "code_digest": "57af80a4fffa6a153c63766f26f5290e5a7bdbf1a3b33d0db6fd1c0f5626ef55"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8236,7 +8327,7 @@
       },
       "evidence_digest": "a460df284100eaf5121ca37c206527da292acab36258cebff1b15c801b324016",
       "expires_at": "2027-12-31",
-      "code_digest": "657e225f31a0c791e0446f984a31793e422705a7ec8ac50d40eecdc49ef761d7"
+      "code_digest": "2097ec3e6fd52a71d384bbb5a67ff035a6ac0e51d5a24541f0c1dfb42c53fc6f"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8282,7 +8373,7 @@
       },
       "evidence_digest": "ff3163d97f61e4448efb987368eb96a3ca9f7a77162f10db16057b84f3e84fa3",
       "expires_at": "2027-12-31",
-      "code_digest": "5dde8766284b1ae0435aebc368fc3ddb7dd8e5331e302d15aec83b50d67b7222"
+      "code_digest": "e49c9e5cb10e3860a199814ae571aff62b5d68103673020a151d5d926678b40b"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8328,7 +8419,7 @@
       },
       "evidence_digest": "770b99151d60fd5a53053d87159da28419bd3a92ac31355754bc6dd8d9e2d0ca",
       "expires_at": "2027-12-31",
-      "code_digest": "6f844530999712c09de8bb74a07c08654f4ea3b9a35f2337e55dca51ff697f30"
+      "code_digest": "c02c3520c166e83ac8f017625ed10d55df52d57c2a59694346594f377b094e2f"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8373,7 +8464,7 @@
       },
       "evidence_digest": "68976a2c9f56134abc471f3ab1bcfd28676e0e8a02afe5677e242c56b9a1f5e4",
       "expires_at": "2027-12-31",
-      "code_digest": "6f4515b6df2c63d25d954d74b6bf5fc3627af3c421aedfc7a3f8c06a4123ac9e"
+      "code_digest": "d29239d30ed35dd3eeac48cc5bcedb019cafe38c2b303880cf89a9b8f9a531ac"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8418,7 +8509,7 @@
       },
       "evidence_digest": "01ebf060625b2b972f54c01d79c34e2c0a8ee1adba58b44423783bd252d8d11f",
       "expires_at": "2027-12-31",
-      "code_digest": "dbf26abd192d0b97704100f47ec5cd874e784af132b496ceeaccd4724124f26e"
+      "code_digest": "12dbf64c858b4cf2b4842b27d70d96fbc06a41f474d9caef8952ccab05cfdb36"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8464,7 +8555,7 @@
       },
       "evidence_digest": "53ef2593d08a6813bc693c928de94a1f8b32e1333408540135f3d84498bc46ab",
       "expires_at": "2027-12-31",
-      "code_digest": "30b0bc4b21ebe149e04e0eaa53b5d4412ccc2966c62c173d564855e70699025f"
+      "code_digest": "3a6f8fe2273a6c5ee62cb892fc8a05b9b18b4b4bb8131a437f5965ef5cdc1e89"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -9310,7 +9401,7 @@
       },
       "expires_at": "2027-12-31",
       "evidence_digest": "0d3bc63db42b73fc01cc4896a04a40ad6eabba22fc68ee42b79f55f8ab3179de",
-      "code_digest": "fefe729ae5c909e742d837604b83e2b1ccfd0a982e7ae89e7c73cedbdcd6523d"
+      "code_digest": "3784e1a1643dcbf02e2f4d6daafa23277719845d16cec7ed8d3bce246e3ad4d8"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -10065,7 +10156,52 @@
       },
       "evidence_digest": "3ffb8609469c162ca169250bad1405dbfba8dfbc3e106e3dd3d9e2cf36f78843",
       "expires_at": "2027-12-31",
-      "code_digest": "06cfebed2f329810e8c4697bd4c12d6c5e601db295681c7bd65484aedd1147f3"
+      "code_digest": "631f7b4ee565ac39a4241a2b3b6aa9200ff8535962a6470df65d6f055fd004a4"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/site_module_architecture.mjs",
+      "symbol": "validateModuleGraph",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_files": 36,
+        "unit": "pinned runtime manifest files"
+      },
+      "budget": {
+        "value": 50,
+        "unit": "ms"
+      },
+      "rationale": "Confirm the pinned runtime manifest names 12 entrypoints and 35 chunks. Five warm runs read that one JSON file.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "revisions": {
+            "candidate": "fbc88b54b73c700afd8a01a141ee5d6e2f325115d7d2b36719e05fab3f87a273"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "samples": [
+            0.236,
+            0.194,
+            0.077,
+            0.043,
+            0.056
+          ],
+          "median": 0.077,
+          "peak_memory": {
+            "value": 157170,
+            "unit": "KiB process rss"
+          },
+          "input_digest": "ae573db6a1f32c8a47f6b227631b95ee525edde968147e5b7e8b56ce1c2edcad"
+        }
+      },
+      "evidence_digest": "e1261f47fd1c6e507c8a5732a72db416136a97013350eb889d607b64e8f328df",
+      "expires_at": "2027-12-31",
+      "code_digest": "1e02672f7922a6a2a4f4ded9efe4f667739a2535e2016f881680c598812adaa1"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -10111,6 +10247,96 @@
       "evidence_digest": "2d8cc7913ded766e267a357b7cf8d3ddc1125c5b39ad059bb3ba26d2d42a125a",
       "expires_at": "2027-12-31",
       "code_digest": "331cb190c4d69fbc4809ebe29c15146100fa15cc4d5b7f46ce98281ebc4ea1df"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/notice_cold_path.mjs",
+      "symbol": "measureChain",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_files": 35,
+        "unit": "compiled runtime chunks in one boot chain"
+      },
+      "budget": {
+        "value": 50,
+        "unit": "ms"
+      },
+      "rationale": "Walk the pinned home boot chain and sum recorded chunk sizes. Five warm runs stayed on the pin.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "revisions": {
+            "candidate": "4d022419f085e5d4d7e2ed28bc0e6a1b1629774f47391cd456a0e99d4e34f08f"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "samples": [
+            0.411,
+            0.324,
+            0.322,
+            0.306,
+            0.306
+          ],
+          "median": 0.322,
+          "peak_memory": {
+            "value": 157250,
+            "unit": "KiB process rss"
+          },
+          "input_digest": "ae573db6a1f32c8a47f6b227631b95ee525edde968147e5b7e8b56ce1c2edcad"
+        }
+      },
+      "evidence_digest": "9826d45bead83cf9266f1a9fa81fe7361f9da84b0d8d36591456a4082adaa2bb",
+      "expires_at": "2027-12-31",
+      "code_digest": "c1260a8facf97e53ca5864282647b310348eced996634424b62f5d29759f0b61"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/notice_cold_path.mjs",
+      "symbol": "staticImports",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_files": 35,
+        "unit": "compiled runtime chunks named by the pin"
+      },
+      "budget": {
+        "value": 50,
+        "unit": "ms"
+      },
+      "rationale": "Read the static import list already recorded on one pinned chunk. Five warm runs used the home boot entry.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "revisions": {
+            "candidate": "4d022419f085e5d4d7e2ed28bc0e6a1b1629774f47391cd456a0e99d4e34f08f"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "samples": [
+            0.001,
+            0.001,
+            0,
+            0,
+            0
+          ],
+          "median": 0,
+          "peak_memory": {
+            "value": 157170,
+            "unit": "KiB process rss"
+          },
+          "input_digest": "ae573db6a1f32c8a47f6b227631b95ee525edde968147e5b7e8b56ce1c2edcad"
+        }
+      },
+      "evidence_digest": "2b4fc1ecf44d3cbaad9d5df491b2fd95961eeafb0a3edd9139531867fc46053b",
+      "expires_at": "2027-12-31",
+      "code_digest": "a4ace59e009e161582932bac126854bbb2f9db067c0f0553073692f35e100ab7"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -10357,7 +10583,7 @@
       "rationale": "The reader wording changed inside this existing caller. The timed fixture stays inside the same small budget.",
       "evidence_digest": "5626396e142f73c1dd48af3b220ef93d6616f62bf728fda40015050f869cab7d",
       "expires_at": "2027-12-31",
-      "code_digest": "09fb5cee1ded0276454a6a660bcb920a2447bcf47daf74ac4236a216b4f770b1",
+      "code_digest": "3d111018550ad329d09c1f7e1b4a0e5d7c61f85e76908a5e4532c23147df7261",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "fixture": "20 published rows rendered by the preview, five timed calls after one warm-up",
@@ -10479,7 +10705,7 @@
       },
       "evidence_digest": "6d819a381c658d33adaa7cdcb77eceb8c9c96dd320a281ca34baa38b9befa2a5",
       "expires_at": "2027-12-31",
-      "code_digest": "6e9bdd2d4c38dbe55934f093411f0bdfafcbe110ac7a34df29ceab2a622f5584"
+      "code_digest": "986038451339f8d23cffc3745f457acd04631b9d5f40e9dfc31b3378a37a2655"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -10526,7 +10752,7 @@
       },
       "evidence_digest": "5a137e9c697ead3342aaabd84a96ae970332b363c93f5fb21a332b9f0dd0ded2",
       "expires_at": "2027-12-31",
-      "code_digest": "ecf62a6e30c0a0cbf77e24b4a9da935209873af251d1d8e2eb0e7dc8ca325324"
+      "code_digest": "f005e6af499c51cb2736e0f2ec40f70ab95aac55a220021aaa4452ca677181ea"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -11079,7 +11305,7 @@
         "threshold": 40000,
         "action": "Repeat the benchmark when the input exceeds this row count."
       },
-      "code_digest": "9fa8b402ff0fd39ef557e2ebe88334da7e7b4c756e7c67267b4d645c7f14fad3"
+      "code_digest": "819b8cee4cb2fb4017b2fee056c32f03d13f477faef11677896417bd798751de"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -11130,7 +11356,7 @@
         "threshold": 40000,
         "action": "Repeat the benchmark when the input exceeds this row count."
       },
-      "code_digest": "c8017f30c473d971dd18315b2e6ff52f7fa7619c7290732c0d9f638200186dc4"
+      "code_digest": "fd93d9e5ef2b4cd6f0c91872d7cfa6732167eb807cb5c63f9ffc13898fd1e596"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -11181,7 +11407,7 @@
         "threshold": 40000,
         "action": "Repeat the benchmark when the input exceeds this row count."
       },
-      "code_digest": "91e168abb2cc6cbb7aaabc1a083d57a69a58967ffe30098402121141b31ed2fd"
+      "code_digest": "5f30cae170909260aefd555ab5df6da10f495df5eef912d5ff84422cd5323ac0"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -11232,7 +11458,7 @@
         "threshold": 40000,
         "action": "Repeat the benchmark when the input exceeds this row count."
       },
-      "code_digest": "e6eecce8448840377b587ad3dfd359b9eb55c34b20a52e63e3786db4226592a0"
+      "code_digest": "17076ffb963586438012ba63b5403c1f17dc1574cea9bfd88472ebb77ab084f1"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -11283,7 +11509,7 @@
         "threshold": 40000,
         "action": "Repeat the benchmark when the input exceeds this row count."
       },
-      "code_digest": "4340b157e38ec182ca9bdf0ab0a8ab28b427dd5a5a54a3f22864dc7027b6954b"
+      "code_digest": "1af1b26cd9dc0dcea169e9b066f9eb49425819598441869647562a441f838be9"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",

@@ -7,7 +7,7 @@
   "projections": [
     {
       "id": "land-map-runtime",
-      "path": "ops/application-runtime-release-pin.json#map_runtime"
+      "path": "site/app/map_runtime.mjs"
     },
     {
       "id": "land-authority-resident-labels",

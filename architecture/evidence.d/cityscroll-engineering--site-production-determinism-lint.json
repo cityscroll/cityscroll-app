@@ -31,7 +31,7 @@
     },
     {
       "id": "site-production-civic-day-seam",
-      "path": "ops/application-runtime-release-pin.json#core"
+      "path": "site/app/core.mjs"
     }
   ]
 }

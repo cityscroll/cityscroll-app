@@ -390,7 +390,7 @@ test("the shared renderer emits exact server-owned records, counts, map paths, a
   assert.match(deferred, /data-bag="virtual"/);
   assert.match(deferred, /data-bag="unlocated"/);
   assert.match(deferred, /m-citywide/);
-  assert.match(html, /type="module" src="\/app\/map\.mjs"/);
+  assert.match(html, /type="module" src="\/wincitywork\/assets\/application-runtime\/chunks\/map-/);
   assert.match(html, /<form[^>]+method="get"/);
   assert.match(html, /rel="stylesheet" href="\/brand\.css"/);
   assert.match(html, /rel="stylesheet" href="\/civic-documents\.css"/);

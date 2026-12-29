@@ -15,7 +15,7 @@
     },
     {
       "id": "following-default-receipt-consumption",
-      "path": "ops/application-runtime-release-pin.json#following"
+      "path": "site/app/following.mjs"
     },
     {
       "id": "following-personal-watch-fingerprint",

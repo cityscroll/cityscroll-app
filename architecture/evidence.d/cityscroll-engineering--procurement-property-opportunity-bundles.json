@@ -19,7 +19,7 @@
     },
     {
       "id": "property-opportunity-wiring",
-      "path": "ops/application-runtime-release-pin.json#property"
+      "path": "site/app/property.mjs"
     }
   ]
 }

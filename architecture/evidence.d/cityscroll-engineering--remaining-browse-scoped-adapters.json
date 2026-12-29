@@ -11,15 +11,15 @@
     },
     {
       "id": "remaining-browse-source-seams",
-      "path": "ops/application-runtime-release-pin.json#feed-actions"
+      "path": "site/app/feed-actions.mjs"
     },
     {
       "id": "remaining-browse-land-seam",
-      "path": "ops/application-runtime-release-pin.json#land"
+      "path": "site/app/land.mjs"
     },
     {
       "id": "remaining-browse-exams-seam",
-      "path": "ops/application-runtime-release-pin.json#exams"
+      "path": "site/app/exams.mjs"
     },
     {
       "id": "remaining-browse-people-seam",

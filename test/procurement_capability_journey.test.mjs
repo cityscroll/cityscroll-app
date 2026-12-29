@@ -208,7 +208,7 @@ test("standalone compare page ships with noscript source links", () => {
   assert.match(html, /notices\/20231220107/);
   assert.match(html, /notices\/20251008021/);
   assert.match(html, /beta_flags\.js/);
-  assert.match(html, /app\/capability-compare\.mjs/);
+  assert.match(html, /application-runtime\/chunks\/capability-compare-/);
 });
 
 test("classic capability-profile-scrub.js precedes analytics.js in the HTML without Clarity", () => {

@@ -15,7 +15,7 @@
     },
     {
       "id": "preview-scope-ui-seam",
-      "path": "ops/application-runtime-release-pin.json#search-share"
+      "path": "site/app/search-share.mjs"
     },
     {
       "id": "preview-all-sources-path",

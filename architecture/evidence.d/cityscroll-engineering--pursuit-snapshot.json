@@ -15,7 +15,7 @@
     },
     {
       "id": "procurement-pursuit-snapshot-notice-detail-mount",
-      "path": "ops/application-runtime-release-pin.json#money-history"
+      "path": "site/app/money-history.mjs"
     },
     {
       "id": "procurement-pursuit-snapshot-tests",

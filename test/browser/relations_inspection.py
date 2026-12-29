@@ -126,7 +126,9 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self) -> None:
         url = urlsplit(self.path)
         query = {key: values[0] for key, values in parse_qs(url.query).items() if key != "lang"}
-        if url.path == "/app/main.mjs":
+        if url.path == "/app/main.mjs" or url.path.startswith("/wincitywork/assets/application-runtime/"):
+            # The compiled runtime repaints Browse from live data. This journey
+            # inspects the rendered document, so the runtime answers empty.
             self.reply(200, "text/javascript", b"")
         elif url.path != ROUTE:
             super().do_GET()

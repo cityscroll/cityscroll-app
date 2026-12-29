@@ -127,9 +127,10 @@ test("the public shell, runtime styles and deferred English dictionary share the
   check("--verify-built");
   const prefix = stampStaticAssets(root);
   const read = path => readFileSync(join(root, path), "utf8");
-  for (const name of ["i18n.js", "app/main.mjs", "analytics.js", "beta_flags.js"]) {
+  for (const name of ["i18n.js", "analytics.js", "beta_flags.js"]) {
     assert.ok(read("index.html").includes('"' + prefix + "/" + name + '"'));
   }
+  assert.match(read("index.html"), /\/wincitywork\/assets\/application-runtime\/chunks\/main-/);
   assert.ok(read(prefix + "/analytics.js").includes(prefix + "/rum_bootstrap.mjs"));
   assert.ok(read(prefix + "/app/traversal.mjs").includes(prefix + "/traversal.css"));
   assert.ok(read(prefix + "/i18n.js").includes('const assetPath = "' + prefix + '/"'));

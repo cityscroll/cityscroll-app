@@ -19,7 +19,7 @@
     },
     {
       "id": "land-filing-report-runtime",
-      "path": "ops/application-runtime-release-pin.json#land_filing_report_runtime"
+      "path": "site/app/land_filing_report_runtime.mjs"
     },
     {
       "id": "land-rer-product-tests",

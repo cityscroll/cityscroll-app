@@ -19,7 +19,7 @@
     },
     {
       "id": "near-you-map-island",
-      "path": "ops/application-runtime-release-pin.json#map"
+      "path": "site/app/map.mjs"
     },
     {
       "id": "document-route-scroll-helper",

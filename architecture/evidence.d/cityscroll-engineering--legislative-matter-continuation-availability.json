@@ -23,7 +23,7 @@
     },
     {
       "id": "meeting-outcomes-client-destinations",
-      "path": "ops/application-runtime-release-pin.json#meetings"
+      "path": "site/app/meetings.mjs"
     },
     {
       "id": "legislative-matter-continuation-availability-tests",

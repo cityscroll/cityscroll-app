@@ -19,7 +19,7 @@
     },
     {
       "id": "contracts-browse-scoped-surface",
-      "path": "ops/application-runtime-release-pin.json#money-list"
+      "path": "site/app/money-list.mjs"
     },
     {
       "id": "buyer-history-regressions",

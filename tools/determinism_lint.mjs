@@ -427,15 +427,24 @@ function trackedSiteModules(root) {
  * module that only a dynamic import or an inline page script names; the tree
  * cannot hide one.
  */
+function shipsOnPublicSite(modulePath) {
+  // site/_config.yml excludes the app directory. Those modules stay in the
+  // repository for tests; the public site serves the compiled runtime instead.
+  const normalized = modulePath.replaceAll("\\", "/");
+  return normalized !== "site/app" && !normalized.startsWith("site/app/");
+}
+
 export function discoverSiteModules({ root = ROOT, siteDir = path.join(root, "site") } = {}) {
-  const modules = new Set(trackedSiteModules(root));
+  const modules = new Set(trackedSiteModules(root).filter((modulePath) => shipsOnPublicSite(modulePath)));
   const walk = (directory) => {
     let entries;
     try { entries = readdirSync(directory, { withFileTypes: true }); } catch { return; }
     for (const entry of entries.sort((left, right) => left.name.localeCompare(right.name))) {
       const absolute = path.join(directory, entry.name);
+      const modulePath = path.relative(root, absolute).replaceAll("\\", "/");
+      if (!shipsOnPublicSite(modulePath)) continue;
       if (entry.isDirectory()) walk(absolute);
-      else if (entry.isFile() && SITE_MODULE_EXTENSIONS.has(path.extname(entry.name))) modules.add(relative(root, absolute));
+      else if (entry.isFile() && SITE_MODULE_EXTENSIONS.has(path.extname(entry.name))) modules.add(modulePath);
     }
   };
   if (existsSync(siteDir)) walk(siteDir);
