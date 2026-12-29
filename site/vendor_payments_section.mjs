@@ -103,8 +103,10 @@ function agencyTables(year) {
 
 function relatedPayees(payments, year) {
   if (!payments.related_payees?.length) return "";
-  const rows = payments.related_payees.map((payee) => {
-    const figures = payee.by_year.find((held) => held.fiscal_year === year.fiscal_year);
+  const paidInYear = payments.related_payees
+    .map((payee) => ({ payee, figures: payee.by_year.find((held) => held.fiscal_year === year.fiscal_year) }))
+    .sort((left, right) => Number(right.figures?.amount_usd ?? -Infinity) - Number(left.figures?.amount_usd ?? -Infinity) || 0);
+  const rows = paidInYear.map(({ payee, figures }) => {
     const stem = vendorStem(payee.name);
     const name = stem.length >= 3
       ? constellationLink({ href: `/vendors/${encodeURIComponent(stem)}/`, label: payee.name, escape: esc })

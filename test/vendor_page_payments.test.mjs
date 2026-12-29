@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
+import { createServer } from "node:http";
 import { test } from "node:test";
 
 import edgeWorker from "../site/pages_edge.mjs";
@@ -142,4 +144,98 @@ test("a year still running is never called complete and never leads a finished o
   body.vendor_payments.by_year.shift();
   body.vendor_payments.lead_year = { ...running, agency_count: 1 };
   assert.match(textOf(renderVendorCapabilityPage(buildVendorDocumentView("AECOM", body))), /paid this company \$5 so far in fiscal year 2027/);
+});
+
+test("an agency printed two ways is counted once", async () => {
+  const body = await readApi("AECOM", deployment({ contracts: 5 }));
+  const printed = ["Transportation", "Department of Transportation", "Design and Construction", "Department of Design and Construction", "Department of Transportation"];
+  body.results.forEach((row, index) => { row.fields.agency_name = printed[index]; });
+  const view = buildVendorDocumentView("AECOM", body);
+  assert.deepEqual(view.agencies.map((agency) => [agency.name, agency.count]), [["Transportation", 3], ["Design and Construction", 2]]);
+  assert.match(textOf(renderVendorCapabilityPage(view)), /5 contracts across 2 agencies/);
+});
+
+test("similar names are listed from the most paid in the year shown", async () => {
+  const body = await readApi("AECOM", deployment());
+  const paid = (name, amounts) => ({ name, slug: name.toLowerCase(), kind: "similar_name", by_year: amounts.map(([fiscal_year, amount_usd]) => ({ fiscal_year, complete: fiscal_year < 2027, payments: 1, amount_usd })) });
+  body.vendor_payments.related_payees = [paid("AAA LATER", [[2027, "900.00"]]), paid("BBB SMALL", [[2026, "9.00"], [2027, "800.00"]]), paid("CCC LARGE", [[2026, "10.00"]])];
+  const text = textOf(renderVendorCapabilityPage(buildVendorDocumentView("AECOM", body)));
+  const at = ["CCC LARGE", "BBB SMALL", "AAA LATER"].map((name) => text.indexOf(name));
+  assert.ok(at.every((position) => position > 0) && at[0] < at[1] && at[1] < at[2], String(at));
+});
+
+// Measures the served page in a real browser. Every table is opened first, so a
+// folded one cannot hide a column that runs off the screen.
+const WIDTHS = `
+import json, sys
+from playwright.sync_api import sync_playwright
+measured = []
+with sync_playwright() as p:
+    browser = p.chromium.launch()
+    try:
+        for path in sys.argv[2:]:
+            for width in (320, 390, 1280):
+                page = browser.new_page(viewport={"width": width, "height": 900})
+                page.goto(sys.argv[1] + path, wait_until="load")
+                measured.append({"path": path, "width": width, **page.evaluate("""() => {
+                    document.querySelectorAll("main details").forEach((fold) => { fold.open = true; });
+                    const cells = [...document.querySelectorAll(".vendor-paid-table th, .vendor-paid-table td")];
+                    const words = cells.map((cell) => cell.querySelector(".ui-link-label")).filter(Boolean);
+                    return {
+                        page: document.documentElement.scrollWidth,
+                        tables: document.querySelectorAll(".vendor-paid-table").length,
+                        off: cells.filter((cell) => { const box = cell.getBoundingClientRect(); return box.width < 1 || box.left < 0 || box.right > innerWidth; }).map((cell) => cell.textContent),
+                        spill: cells.filter((cell) => cell.scrollWidth > cell.clientWidth + 1).map((cell) => cell.textContent),
+                        broken: words.filter((label) => label.textContent.split(" ").some((word) => {
+                            const range = document.createRange(), node = label.firstChild, at = node.data.indexOf(word);
+                            range.setStart(node, at); range.setEnd(node, at + word.length);
+                            return !word.includes("-") && range.getClientRects().length > 1;
+                        })).map((label) => label.textContent),
+                    };
+                }""")})
+                page.close()
+    finally:
+        browser.close()
+print(json.dumps(measured))
+`;
+
+test("every payment column fits the screen at 320, 390 and 1280 pixels", { timeout: 120_000 }, async (t) => {
+  const env = deployment();
+  let largest = false;
+  t.mock.method(globalThis, "fetch", async (input, init) => {
+    const request = new Request(input, init);
+    if (new URL(request.url).pathname !== "/contracts") return new Response(null, { status: 404 });
+    const body = await (await handleContractsBrowse(request, env)).json();
+    // The widest figures the City pays one company in a year run to ten digits.
+    if (largest) for (const row of [body.vendor_payments.lead_year, ...body.vendor_payments.by_year, ...body.vendor_payments.by_year[0].by_agency]) row.amount_usd = "8888888888.00";
+    return Response.json(body);
+  });
+  const server = createServer(async (request, response) => {
+    const { pathname, searchParams } = new URL(request.url, "http://localhost");
+    if (!pathname.startsWith("/vendors/")) {
+      try {
+        const file = readFileSync(new URL(`../site${pathname}`, import.meta.url));
+        response.writeHead(200, { "content-type": pathname.endsWith(".css") ? "text/css" : "application/octet-stream" }).end(file);
+      } catch { response.writeHead(404).end(); }
+      return;
+    }
+    largest = searchParams.has("largest");
+    const page = await edgeWorker.fetch(new Request(`https://cityscroll.org${pathname}`), { ASSETS: { fetch: async () => new Response("missing", { status: 404 }) } });
+    response.writeHead(page.status, { "content-type": "text/html; charset=utf-8" }).end(await page.text());
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  t.after(() => server.close());
+  const child = spawn("python3", ["-c", WIDTHS, `http://127.0.0.1:${server.address().port}`, "/vendors/AECOM/", "/vendors/AECOM/?largest"]);
+  let out = "";
+  let errors = "";
+  child.stdout.on("data", (chunk) => { out += chunk; });
+  child.stderr.on("data", (chunk) => { errors += chunk; });
+  assert.equal(await new Promise((resolve) => child.on("close", resolve)), 0, errors);
+  const measured = JSON.parse(out);
+  assert.equal(measured.length, 6);
+  for (const { path, width, page, tables, ...faults } of measured) {
+    assert.ok(tables >= 4, `${path} at ${width}: ${tables} tables`);
+    assert.equal(page, width, `${path} at ${width}: the page is ${page} wide`);
+    assert.deepEqual(faults, { off: [], spill: [], broken: [] }, `${path} at ${width}`);
+  }
 });

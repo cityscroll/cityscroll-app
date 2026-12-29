@@ -176,6 +176,20 @@ export function resolveVendorCorporateEntity(stem, dosLookup = defaultDosVendorL
   };
 }
 
+/** The agencies behind these contracts, most contracts first. One agency printed two ways is one agency. */
+function countAgencies(rows) {
+  const agencies = new Map();
+  for (const row of rows) {
+    if (!row.agency_name) continue;
+    const identity = resolveAgencyIdentity(row.agency_name);
+    const key = identity.matched ? identity.canonical_id : row.agency_name;
+    const entry = agencies.get(key) || { name: identity.matched ? identity.canonical_name : row.agency_name, href: row.agency_href, count: 0 };
+    entry.count += 1;
+    agencies.set(key, entry);
+  }
+  return [...agencies.values()].sort((left, right) => right.count - left.count || left.name.localeCompare(right.name));
+}
+
 function addAgencyAmount(agencies, agency, key, amount) {
   if (!Number.isFinite(amount)) return;
   const label = clean(agency) || null;
@@ -277,29 +291,16 @@ export function buildVendorDocumentView(slug, browse, options = {}) {
   const names = [...spellings.entries()]
     .sort((left, right) => right[1] - left[1] || left[0].localeCompare(right[0]))
     .map(([name]) => name);
-  const agencies = new Map();
-  for (const row of rows) {
-    if (!row.agency_name) continue;
-    const entry = agencies.get(row.agency_name) || { name: row.agency_name, href: row.agency_href, count: 0 };
-    entry.count += 1;
-    agencies.set(row.agency_name, entry);
-  }
   const sum = (key) => {
     const present = rows.map((row) => row[key]).filter((value) => value != null);
     return present.length ? present.reduce((total, value) => total + value, 0) : null;
   };
   const fallback = !rows.length ? registeredFallbackGroup(browse.registered_fallback, matchKey) : null;
   if (fallback) {
-    const fallbackAgencies = new Map();
     const sampleRows = fallback.contract_sample.map((sample) => {
       const agencyName = sample.agency_name || "";
       const agencyRef = agencyName ? entityRouteRef("agency", agencyName) : "";
       const agencyHref = agencyRef ? entityHref({ ref: agencyRef, label: agencyName }) : "";
-      if (agencyName) {
-        const entry = fallbackAgencies.get(agencyName) || { name: agencyName, href: agencyHref, count: 0 };
-        entry.count += 1;
-        fallbackAgencies.set(agencyName, entry);
-      }
       return {
         id: sample.id,
         contract_id: sample.id,
@@ -330,7 +331,7 @@ export function buildVendorDocumentView(slug, browse, options = {}) {
       registered_count: fallback.amount_count,
       award_total: null,
       award_count: 0,
-      agencies: [...fallbackAgencies.values()].sort((left, right) => right.count - left.count || left.name.localeCompare(right.name)),
+      agencies: countAgencies(sampleRows),
       browse_href: fallback.browse_href,
     });
   }
@@ -349,7 +350,7 @@ export function buildVendorDocumentView(slug, browse, options = {}) {
     registered_count: rows.filter((row) => row.registered_amount != null).length,
     award_total: sum("award_amount"),
     award_count: rows.filter((row) => row.award_amount != null).length,
-    agencies: [...agencies.values()].sort((left, right) => right.count - left.count || left.name.localeCompare(right.name)),
+    agencies: countAgencies(rows),
   });
 }
 
