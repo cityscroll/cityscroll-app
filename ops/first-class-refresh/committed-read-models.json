@@ -294,19 +294,6 @@
       "note": "Rewrites the demand hierarchy from the solicitations, plan, history, and payment inputs the refresh just published. The site-node gate compares the committed file to that builder, so leaving the previous bytes behind the new inputs fails publication."
     },
     {
-      "id": "action-path-generalization-audit",
-      "command": [
-        "tools/build_action_path_generalization_audit.mjs"
-      ],
-      "covers": [
-        "tools/build_action_path_generalization_audit.mjs"
-      ],
-      "after": [
-        "derived-json-build-boundary"
-      ],
-      "note": "Rebuilds the committed action-path generalization audit from the refreshed meeting-outcomes snapshot and retained fixtures; its site-node reproducibility test compares the committed JSON and Markdown byte-for-byte."
-    },
-    {
       "id": "agency-entity-records",
       "command": [
         "tools/build_agency_entity_publication.mjs"
@@ -812,7 +799,6 @@
     "ops/first-class-refresh/guard-publication.mjs",
     "ops/first-class-refresh/rebuild-institution-census.mjs",
     "tools/board_neighborhood_refresh.mjs",
-    "tools/build_action_path_generalization_audit.mjs",
     "tools/build_agency_demand_hierarchy.mjs",
     "tools/build_agency_documents.mjs",
     "tools/build_agency_lifecycle_conformance.mjs",
