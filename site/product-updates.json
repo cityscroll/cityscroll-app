@@ -1,8 +1,8 @@
 {
   "schema": "cityscroll.product_updates.v1",
   "method": "product_updates_source_v1",
-  "as_of": "2026-12-29T03:19:22-05:00",
-  "observed_commit": "5a52a2b7cf",
+  "as_of": "2026-12-29T08:07:50-05:00",
+  "observed_commit": "90a265fd30aca516fbf6374f99e4b10aa4cb0b88",
   "source_inputs": [
     {
       "id": "changelog",
@@ -31,16 +31,16 @@
         "schema": "cityscroll.architecture.reconciliation.v1",
         "status": "checked",
         "baseline": "architecture/watermark.d",
-        "observed_commit": "5a52a2b7cf",
-        "as_of": "2026-12-29T03:19:22-05:00"
+        "observed_commit": "90a265fd30aca516fbf6374f99e4b10aa4cb0b88",
+        "as_of": "2026-12-29T08:07:50-05:00"
       },
       "capability": {
         "reference": "notice.get@1",
         "id": "notice.get",
         "version": "1.1.0"
       },
-      "observed_commit": "5a52a2b7cf",
-      "as_of": "2026-12-29T03:19:22-05:00",
+      "observed_commit": "90a265fd30aca516fbf6374f99e4b10aa4cb0b88",
+      "as_of": "2026-12-29T08:07:50-05:00",
       "claim": "A rule notice pivots to the law that required it, its agency, and a mandate watch; publication evidence becomes a traversable civic object.",
       "demo": {
         "id": "notice-sanitation-connected-mandate",
@@ -84,16 +84,16 @@
         "schema": "cityscroll.architecture.reconciliation.v1",
         "status": "checked",
         "baseline": "architecture/watermark.d",
-        "observed_commit": "5a52a2b7cf",
-        "as_of": "2026-12-29T03:19:22-05:00"
+        "observed_commit": "90a265fd30aca516fbf6374f99e4b10aa4cb0b88",
+        "as_of": "2026-12-29T08:07:50-05:00"
       },
       "capability": {
         "reference": "search.federated@1",
         "id": "search.federated",
         "version": "1.2.0"
       },
-      "observed_commit": "5a52a2b7cf",
-      "as_of": "2026-12-29T03:19:22-05:00",
+      "observed_commit": "90a265fd30aca516fbf6374f99e4b10aa4cb0b88",
+      "as_of": "2026-12-29T08:07:50-05:00",
       "claim": "One concept query returns cited passages across Rules and Meetings while preserving six typed lanes instead of flattening civic objects.",
       "demo": {
         "id": "semantic-search-housing",
@@ -134,5 +134,5 @@
     "search.federated@1::semantic-search-housing"
   ],
   "ineligible_ids": [],
-  "content_hash": "721011153a654dd4d836562fa56968dd58b8597d27cad274a03453956fbb259f"
+  "content_hash": "605d45d257d030cf3a94eb56218e21645cd6a581047ad3637f067cf84fc22fc5"
 }
