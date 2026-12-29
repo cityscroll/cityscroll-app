@@ -12,7 +12,7 @@ import { dirname, join, extname } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 
-import { buildNowSurface } from "../site/now_surface.mjs";
+import { buildNowSurface, nowDataDay } from "../site/now_surface.mjs";
 import { groupConsecutivePlaceRepeats } from "../site/now_record_card.mjs";
 import { buildNowDocument, renderNowBuildView } from "../site/primary_document_view.mjs";
 import { renderNowSurface } from "../site/now_view.mjs";
@@ -119,7 +119,8 @@ test("the built page and the repaint use the same words, and every record stays 
   const surface = buildNowSurface(sources, { today: TODAY, compileActionRail: rail });
   const built = renderNowBuildView(sources, TODAY, STRINGS);
   box.innerHTML = "";
-  renderNowSurface(surface, { dataDay: surface.generated_for });
+  // The page repaints with the day its data was read, as site/now_view.mjs does.
+  renderNowSurface(surface, { dataDay: nowDataDay(sources) });
   assert.equal(visibleWords(box.innerHTML), visibleWords(built.replace(/\sdata-build-rendered="now"/, "").replace(/\sdata-generated-for="[^"]*"/, "")));
 
   const ids = [...surface.act_by.dated, ...surface.act_by.open_without_date, ...surface.happening_soon.items].map((row) => row.id);

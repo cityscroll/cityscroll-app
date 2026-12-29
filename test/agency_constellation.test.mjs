@@ -52,6 +52,12 @@ const certification = JSON.parse(
 const staffingExams = JSON.parse(
   readFileSync(join(ROOT, "site/data/staffing_exams.json"), "utf8"),
 );
+// The agency pages are built with the meetings snapshot as the meetings source
+// (tools/build_agency_constellation_documents.mjs), and the Parks meetings
+// expectations follow that snapshot, so the views below are built with it too.
+const meetingsDomain = JSON.parse(
+  readFileSync(join(ROOT, "site/data/meetings_domain_observations.json"), "utf8"),
+);
 const obligations = existsSync(join(ROOT, "site/data/agency_obligations_lookup.json"))
   ? JSON.parse(readFileSync(join(ROOT, "site/data/agency_obligations_lookup.json"), "utf8"))
   : null;
@@ -235,6 +241,7 @@ test("Parks constellation spans contracts, meetings, rules, obligations, and sta
     certification,
     obligations,
     staffing_exams: staffingExams,
+    meetings_domain: meetingsDomain,
   });
   assert.equal(view.kind, "agency-constellation");
   assert.equal(view.subject_ref, "agency:id:parks-and-recreation");
@@ -494,6 +501,7 @@ test("rendered document is a parcel-shaped civic object with ER basis stamp", ()
     certification,
     obligations,
     staffing_exams: staffingExams,
+    meetings_domain: meetingsDomain,
   });
   const html = renderAgencyConstellationDocument(view);
   assert.match(html, /data-civic-object-kind="agency-constellation"/);
