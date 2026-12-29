@@ -4,6 +4,9 @@ The broader axe walk uses 390px and desktop review widths. This focused gate cov
 the narrower phone width where intrinsic grid sizing and compact controls have
 historically escaped: no document overflow, 44px primary touch targets, a vertical
 phase chain, a tap/focus path for abbreviated phase labels, and contained tables.
+
+Contracts is also read in every language the site ships, at 390px and 360px: no
+element may run past the viewport, whatever face the host sets the text in.
 """
 
 from __future__ import annotations
@@ -67,6 +70,42 @@ SURFACES = (
     ("rule detail", "index.html#notice/20260714029", ".rule-phase-stepper"),
     ("reader action", "index.html#notice/20260701099", "#noticeview .panel"),
 )
+
+CONTRACTS_LANGUAGE_WIDTHS = (390, 360)
+# Faces differ by host: the Linux faces set the Bengali sort label half again as
+# wide as the macOS faces do (110px against 74px). Larger type in the sort row
+# stands in for a wider face, so the result does not depend on the host.
+WIDER_FACE = (
+    "#tab-money .lens-sort label{font-size:16px!important}"
+    "#tab-money .lens-sort select{font-size:20px!important}"
+)
+PAST_THE_VIEWPORT = """() => {
+  const width = document.documentElement.clientWidth;
+  const name = node => node.tagName.toLowerCase() + (node.id ? '#' + node.id : '')
+    + (node.classList.length ? '.' + node.classList[0] : '');
+  // A box that scrolls or clips its own content keeps that content off the page edge.
+  const contained = node => {
+    for (let up = node.parentElement; up && up !== document.body; up = up.parentElement) {
+      if (getComputedStyle(up).overflowX !== 'visible') return true;
+    }
+    return false;
+  };
+  const past = [];
+  for (const node of document.querySelectorAll('body *')) {
+    const box = node.getBoundingClientRect();
+    if (!box.width || !box.height) continue;
+    // Wholly outside is how the skip link is parked; scrollWidth below catches the rest.
+    const crosses = (box.left < -1 && box.right > 0) || (box.right > width + 1 && box.left < width);
+    if (crosses && !contained(node)) past.push([name(node), Math.round(box.left), Math.round(box.right)]);
+  }
+  return {
+    width,
+    scrollWidth: document.documentElement.scrollWidth,
+    past: past.slice(0, 12),
+    count: document.querySelector('#rescount')?.textContent || '',
+  };
+}"""
+
 
 def rendered_target_failures(page: Page) -> list[dict]:
     return page.evaluate(
@@ -193,6 +232,64 @@ def assert_hub_header_and_language(page: Page, name: str) -> None:
         )
 
 
+def assert_contracts_fit_in_every_language(browser, base: str) -> int:
+    """Contracts with its rows and count painted: nothing runs past a phone's edge.
+
+    Its own context, so the language chosen here does not follow the visit into
+    the checks after it. Returns how many language, width and face states it read.
+    """
+    context = browser.new_context(
+        viewport={"width": CONTRACTS_LANGUAGE_WIDTHS[0], "height": VIEWPORT["height"]}, has_touch=True
+    )
+    pin_fixture_clock(context)
+    page = context.new_page()
+    install_routes(page)
+    route, _, fragment = MOBILE_CONTRACTS_LIST_NO_ROWS["route"].lstrip("/").partition("#")
+    languages = ["en"]
+    too_wide: list[dict] = []
+    states = 0
+    for language in languages:
+        page.goto(f"{base}{route}?lang={language}#{fragment}", wait_until="domcontentloaded", timeout=30_000)
+        wait_for_locator(
+            page.locator(MOBILE_CONTRACTS_LIST_NO_ROWS["selector"]).first,
+            timeout=45_000,
+            label=f"contracts rows in {language}",
+        )
+        # The sort label in the language's own words: its dictionary loaded and was applied.
+        wait_for_function(
+            page,
+            """code => document.documentElement.lang === code
+              && Boolean(STRINGS[code]?.sort_label)
+              && document.querySelector('label[for="sort"]')?.textContent === STRINGS[code].sort_label""",
+            arg=language,
+            label=f"contracts language {language} applied",
+        )
+        if language == "en":
+            languages.extend(page.evaluate("() => window.SHIPPING_LANGS"))
+            assert len(languages) >= 11, languages
+        for face in ("host", "wider"):
+            if face == "wider":
+                page.add_style_tag(content=WIDER_FACE)
+            for width in CONTRACTS_LANGUAGE_WIDTHS:
+                page.set_viewport_size({"width": width, "height": VIEWPORT["height"]})
+                wait_for_function(
+                    page,
+                    "width => innerWidth === width",
+                    arg=width,
+                    label=f"contracts layout at {width}px",
+                )
+                found = page.evaluate(PAST_THE_VIEWPORT)
+                where = {"language": language, "face": face, **found}
+                assert found["count"], f"contracts result count is not painted: {where}"
+                if found["scrollWidth"] > found["width"] + 1 or found["past"]:
+                    too_wide.append(where)
+                states += 1
+    context.close()
+    # Every state is read before failing, so one run names each language that is too wide.
+    assert not too_wide, f"contracts runs past the viewport in {len(too_wide)} of {states} states: {too_wide}"
+    return states
+
+
 def install_and_measure_table(page: Page) -> dict:
     """Render the attachment-table fixture and measure it in one evaluation.
 
@@ -285,7 +382,7 @@ def measure_contained_attachment_table(page: Page) -> dict:
     raise AssertionError("unreachable fixture measurement loop")
 
 
-def run(base: str) -> None:
+def run(base: str) -> int:
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True)
         context = browser.new_context(viewport=VIEWPORT, has_touch=True)
@@ -516,7 +613,9 @@ def run(base: str) -> None:
         assert following_contract["sectionOrder"] == ["create", "your-following", "packs"], following_contract
         assert following_contract["layout"] == "browse", following_contract
         no_js.close()
+        language_states = assert_contracts_fit_in_every_language(browser, base)
         browser.close()
+        return language_states
 
 
 def main() -> None:
@@ -530,8 +629,11 @@ def main() -> None:
             thread = threading.Thread(target=server.serve_forever, daemon=True)
             thread.start()
             BASE = f"http://127.0.0.1:{server.server_port}/"
-        run(BASE)
-        print("OK mobile viewport: 360px overflow, touch targets, phase disclosure, and table containment")
+        language_states = run(BASE)
+        print(
+            "OK mobile viewport: 360px overflow, touch targets, phase disclosure, table containment, "
+            f"and Contracts inside the viewport in {language_states} language, width and face states"
+        )
     finally:
         if server:
             server.shutdown()

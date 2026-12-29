@@ -1057,7 +1057,10 @@
     #tab-money .lens-primary-label{margin:0;white-space:nowrap}
     #tab-money #money-method-primary{display:flex;align-items:center;gap:6px;min-width:0}
     #tab-money .lens-resultbar{flex-wrap:nowrap;align-items:center}
-    #tab-money .lens-sort{flex-wrap:nowrap}
+    /* The count wraps in the room the sort control leaves. When that is less than its longest word, the sort label moves above the select, and the select narrows before the row passes the edge. */
+    #tab-money .lens-count{flex:1 1 0%}
+    #tab-money .lens-sort{flex:0 1 auto;flex-wrap:wrap;min-width:0}
+    #tab-money .lens-sort select{flex:0 1 auto;width:auto;min-width:0;max-width:100%}
     #tab-money .grid{margin-top:0}
     #contracts-market-context{margin:0}
     #tab-money .panel .panelbar{padding:2px 8px}
