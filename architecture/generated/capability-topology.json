@@ -2371,7 +2371,7 @@
     {
       "reference": "bid_openings.browse@1",
       "id": "bid_openings.browse",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "owner": "procurement",
       "operation": "read",
       "authority": {
@@ -2392,7 +2392,8 @@
           "minimum": 1,
           "maximum": 10,
           "default": 10,
-          "companyRecords": 5
+          "companyRecords": 5,
+          "rivalsPerCompany": 10
         },
         "output": {
           "maximumResults": 10
@@ -2454,7 +2455,7 @@
             {
               "id": "json",
               "mediaType": "application/json",
-              "projection": "paged bid openings with every bidder and amount, and a company's record"
+              "projection": "paged bid openings with every bidder and amount, and a company's record with the companies it bid against"
             },
             {
               "id": "text-summary",
@@ -2474,7 +2475,7 @@
             {
               "id": "json",
               "mediaType": "application/json",
-              "projection": "paged bid openings with every bidder and amount, and a company's record"
+              "projection": "paged bid openings with every bidder and amount, and a company's record with the companies it bid against"
             },
             {
               "id": "text-summary",
@@ -3099,7 +3100,8 @@
             "minimum": 1,
             "maximum": 10,
             "default": 10,
-            "companyRecords": 5
+            "companyRecords": 5,
+            "rivalsPerCompany": 10
           },
           "output": {
             "maximumResults": 10

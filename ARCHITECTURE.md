@@ -442,7 +442,10 @@ read-only MCP tool `browse_bid_openings`. It finds the openings of DOT, DEP and 
 e-PIN with or without punctuation, by company, by agency and by opening date, 10 a page. The published index
 decides which openings match and in what order, and each opening shown is read from its own published file, so
 an answer carries the SHA-256 of the exact bytes it came from. A company search also returns the firm's
-published record; the app never recounts it. A lookup never reaches an agency's site. An amount that was not
+published record; the app never recounts it. Each record lists the companies the firm bid against, read from
+the published pairs file `rivals.json`: the ten met on the most openings, with the contracts where each of the
+two was lowest and where a third bidder was, the count of all of them and the address of the whole table. When
+that file cannot be read the record's `rivals` is null and the rest of the answer stands. A lookup never reaches an agency's site. An amount that was not
 read is null, a sheet read only in part is marked, and an unreadable release answers `unavailable`, never an
 empty list. When a contracts search finds nothing and a bid opening has the number searched for, the answer of
 `browse_contracts` names the tool that reads it. The checks are in

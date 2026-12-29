@@ -3457,9 +3457,9 @@
     {
       "reference": "bid_openings.browse@1",
       "id": "bid_openings.browse",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "title": "Bid Openings Browse",
-      "description": "Look up who bid on a City solicitation and what each bidder asked, from the bid sheets DOT, DEP and DCAS publish. Give number for one contract number, PIN or e-PIN, with or without punctuation; company for the openings a company bid on, with its record: openings, how many it was lowest on, and how many rest on a sheet read only in part; agency and opened_from/opened_to to narrow either. Each opening lists every bidder with the amount and rank as printed, the engineer's estimate where the sheet prints one, and a link to the agency's own file. A bid opening comes before a contract, so it can be here when browse_contracts has nothing. The lowest bid is not an award. An amount that was not read is null.",
+      "description": "Look up who bid on a City solicitation and what each bidder asked, from the bid sheets DOT, DEP and DCAS publish. Give number for one contract number, PIN or e-PIN, with or without punctuation; company for the openings a company bid on, with its record: openings, how many it was lowest on, and how many rest on a sheet read only in part; agency and opened_from/opened_to to narrow either. Each opening lists every bidder with the amount and rank as printed, the engineer's estimate where the sheet prints one, and a link to the agency's own file. A company's record also has rivals: the companies it bid against, with the openings both bid on and, of the contracts compared, how many each was lowest on and how many a third bidder was; rivals.all_pairs_url is the whole published table, and rivals is null when that table could not be read. A bid opening comes before a contract, so it can be here when browse_contracts has nothing. The lowest bid is not an award. An amount that was not read is null.",
       "owner": "procurement",
       "operation": "read",
       "authority": {
@@ -3482,7 +3482,8 @@
           "minimum": 1,
           "maximum": 10,
           "default": 10,
-          "companyRecords": 5
+          "companyRecords": 5,
+          "rivalsPerCompany": 10
         }
       },
       "output_schema": "cityscroll.capability.bid_openings_browse.output.v1",
@@ -3509,7 +3510,7 @@
           {
             "id": "json",
             "mediaType": "application/json",
-            "projection": "paged bid openings with every bidder and amount, and a company's record"
+            "projection": "paged bid openings with every bidder and amount, and a company's record with the companies it bid against"
           },
           {
             "id": "text-summary",
@@ -3517,7 +3518,7 @@
             "projection": "bounded bid opening summary"
           }
         ],
-        "recordStates": "bidders_complete is false when part of a bid sheet was not read; an amount or rank that was not read is null and never zero-filled; company.records state how many openings rest on such a sheet"
+        "recordStates": "bidders_complete is false when part of a bid sheet was not read; an amount or rank that was not read is null and never zero-filled; company.records state how many openings rest on such a sheet; a record's rivals is null when the published pairs could not be read, and is counted only on openings whose whole bidder list was read"
       },
       "bounds": {
         "input": {
@@ -3526,7 +3527,8 @@
           "minimum": 1,
           "maximum": 10,
           "default": 10,
-          "companyRecords": 5
+          "companyRecords": 5,
+          "rivalsPerCompany": 10
         },
         "output": {
           "maximumResults": 10
@@ -3583,7 +3585,7 @@
             {
               "id": "json",
               "mediaType": "application/json",
-              "projection": "paged bid openings with every bidder and amount, and a company's record"
+              "projection": "paged bid openings with every bidder and amount, and a company's record with the companies it bid against"
             },
             {
               "id": "text-summary",
@@ -3603,7 +3605,7 @@
             {
               "id": "json",
               "mediaType": "application/json",
-              "projection": "paged bid openings with every bidder and amount, and a company's record"
+              "projection": "paged bid openings with every bidder and amount, and a company's record with the companies it bid against"
             },
             {
               "id": "text-summary",

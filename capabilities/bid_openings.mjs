@@ -5,7 +5,7 @@
 // a figure the sheet's reader could not settle stays null.
 
 export const BID_OPENINGS_BROWSE_CAPABILITY_ID = "bid_openings.browse";
-export const BID_OPENINGS_BROWSE_CAPABILITY_VERSION = "1.0.0";
+export const BID_OPENINGS_BROWSE_CAPABILITY_VERSION = "1.1.0";
 export const BID_OPENINGS_BROWSE_CAPABILITY_REFERENCE = "bid_openings.browse@1";
 export const BID_OPENINGS_BROWSE_PROVIDER_ID = "worker-r2.bid-ledger.browse";
 export const BID_OPENINGS_BROWSE_LIMITS = Object.freeze({
@@ -15,16 +15,18 @@ export const BID_OPENINGS_BROWSE_LIMITS = Object.freeze({
   maximum: 10,
   default: 10,
   companyRecords: 5,
+  rivalsPerCompany: 10,
 });
 export const BID_OPENINGS_AVAILABILITY = Object.freeze(["complete", "empty", "unavailable"]);
 export const BID_OPENINGS_AGENCIES = Object.freeze(["DCAS", "DEP", "DOT"]);
 export const BID_OPENINGS_BROWSE_REPRESENTATIONS = Object.freeze([
-  Object.freeze({ id: "json", mediaType: "application/json", projection: "paged bid openings with every bidder and amount, and a company's record" }),
+  Object.freeze({ id: "json", mediaType: "application/json", projection: "paged bid openings with every bidder and amount, and a company's record with the companies it bid against" }),
   Object.freeze({ id: "text-summary", mediaType: "text/plain", projection: "bounded bid opening summary" }),
 ]);
 
 const INPUT_FIELDS = new Set(["number", "company", "agency", "openedFrom", "openedTo", "limit", "cursor"]);
 const SCOPE_NOTE = "Bids as each agency prints them. The lowest bid is not an award: the agency may reject it, and the contract may never be registered.";
+const RIVALS_NOTE = "Counted on openings whose whole bidder list was read; a contract is compared only where every amount was read. Companies in one trade meet often, and the lowest bid is not an award.";
 
 function deepFreeze(value) {
   if (!value || typeof value !== "object" || Object.isFrozen(value)) return value;
@@ -52,7 +54,7 @@ export const BID_OPENINGS_BROWSE_CAPABILITY = deepFreeze({
     fields: ["capability_reference", "availability", "results", "total_matches", "company", "pagination", "filters", "coverage", "freshness", "error"],
     availability: BID_OPENINGS_AVAILABILITY,
     representations: BID_OPENINGS_BROWSE_REPRESENTATIONS,
-    recordStates: "bidders_complete is false when part of a bid sheet was not read; an amount or rank that was not read is null and never zero-filled; company.records state how many openings rest on such a sheet",
+    recordStates: "bidders_complete is false when part of a bid sheet was not read; an amount or rank that was not read is null and never zero-filled; company.records state how many openings rest on such a sheet; a record's rivals is null when the published pairs could not be read, and is counted only on openings whose whole bidder list was read",
   },
   provenance: {
     identity: "result.id, with the contract number, PIN and e-PIN printed for it",
@@ -202,10 +204,41 @@ const unavailable = () => ({
   pagination: null, filters: null, coverage: null, freshness: null, error: "unavailable",
 });
 
-const recordOf = (firm) => ({
+const recordOf = (firm, rivals) => ({
   name: firm.name, names_printed: firm.names_printed, openings: firm.openings, openings_with_an_incomplete_list: firm.openings_with_an_incomplete_list,
   low_openings: firm.low_openings, lots: firm.lots, low_lots: firm.low_lots, by_agency: firm.by_agency, first_on: firm.first_on, last_on: firm.last_on,
+  rivals,
 });
+
+const isCount = (value) => Number.isInteger(value) && value >= 0;
+const isPair = (pair) => pair && typeof pair === "object" && Array.isArray(pair.bidders) && pair.bidders.length === 2 && pair.bidders.every((id) => typeof id === "string" && id !== "")
+  && Array.isArray(pair.low_lots) && pair.low_lots.length === 2 && pair.low_lots.every(isCount)
+  && [pair.shared_openings, pair.shared_lots, pair.lots_with_a_low_bid, pair.lots_another_bidder_was_low].every(isCount);
+
+/**
+ * The companies a firm bid against, from the published pairs: the one it met
+ * on the most openings first. `total` counts them all and `listed` holds the
+ * first `rivalsPerCompany`. The counts are the published ones. A pair that
+ * names a firm the bidder file does not hold is left out. Null when the pairs
+ * were not read, so that "none" is never said for "not known".
+ */
+export function rivalsOfFirm(firm, pairs, firms, { origin = "https://api.cityscroll.org", limit = BID_OPENINGS_BROWSE_LIMITS.rivalsPerCompany } = {}) {
+  if (!Array.isArray(pairs) || typeof firm?.id !== "string") return null;
+  const nameOf = new Map(firms.filter((one) => typeof one?.id === "string").map((one) => [one.id, one.name]));
+  const rows = [];
+  for (const pair of pairs) {
+    if (!isPair(pair)) return null;
+    const at = pair.bidders.indexOf(firm.id);
+    const other = at === -1 ? null : pair.bidders[1 - at];
+    if (other === null || other === firm.id || !nameOf.has(other)) continue;
+    rows.push({
+      name: nameOf.get(other), shared_openings: pair.shared_openings, shared_lots: pair.shared_lots, lots_with_a_low_bid: pair.lots_with_a_low_bid,
+      low_lots_of_this_company: pair.low_lots[at], low_lots_of_the_other_company: pair.low_lots[1 - at], lots_another_bidder_was_low: pair.lots_another_bidder_was_low,
+    });
+  }
+  rows.sort((a, b) => b.shared_openings - a.shared_openings || b.lots_with_a_low_bid - a.lots_with_a_low_bid || a.name.localeCompare(b.name));
+  return { total: rows.length, listed: rows.slice(0, limit), truncated: rows.length > limit, note: RIVALS_NOTE, all_pairs_url: `${origin}/data/bid-ledger/rivals.json` };
+}
 
 /** Names that are the query, then those that begin with it, then the rest; the firm with more openings first. */
 function byCloseness(query) {
@@ -248,7 +281,16 @@ export async function bidOpeningsFromStore(store, input = {}, { origin = "https:
     const found = firms.filter((firm) => firm.names_printed.some((name) => companyNameMatches(name, wanted.company))).sort(byCloseness(wanted.company));
     const ids = new Set(found.flatMap((firm) => firm.opening_ids));
     rows = rows.filter((row) => ids.has(row.id));
-    company = { query: wanted.company, companies_found: found.length, records: found.slice(0, BID_OPENINGS_BROWSE_LIMITS.companyRecords).map(recordOf) };
+    // The pairs are a file of their own: a company's record is given without them when it cannot be read.
+    let pairs = null;
+    if (found.length && typeof store.rivals === "function") {
+      try {
+        pairs = (await store.rivals())?.pairs ?? null;
+      } catch {
+        pairs = null;
+      }
+    }
+    company = { query: wanted.company, companies_found: found.length, records: found.slice(0, BID_OPENINGS_BROWSE_LIMITS.companyRecords).map((firm) => recordOf(firm, rivalsOfFirm(firm, pairs, firms, { origin }))) };
   }
   // A sheet that prints no opening date is placed by the day bids were due.
   const dayOf = (row) => row.opened_on ?? row.bids_due_on;
@@ -266,7 +308,9 @@ export async function bidOpeningsFromStore(store, input = {}, { origin = "https:
     return unavailable();
   }
   const size = (value) => new TextEncoder().encode(JSON.stringify(value)).byteLength;
-  while (results.length > 1 && size(results) > maximumBytes) results.pop();
+  // What a company's record takes is taken from the room the openings have.
+  const room = maximumBytes - (company ? size(company) : 0);
+  while (results.length > 1 && size(results) > room) results.pop();
   const next = offset + results.length;
   return {
     capability_reference: BID_OPENINGS_BROWSE_CAPABILITY_REFERENCE,
@@ -346,10 +390,21 @@ function openingText(opening) {
   return lines.join("\n");
 }
 
+/** The companies a firm met most often, in words. Nothing when the pairs were not read. */
+function rivalsText(firm) {
+  const rivals = firm.rivals;
+  if (!rivals) return "";
+  if (!rivals.total) return "\n  No other company is on an opening with it whose whole bidder list was read.";
+  const lines = rivals.listed.slice(0, 5).map((row) => (
+    `  ${row.name}: ${row.shared_openings} openings with both; of ${row.lots_with_a_low_bid} contracts compared, ${firm.name} was lowest on ${row.low_lots_of_this_company}, ${row.name} on ${row.low_lots_of_the_other_company}, a third bidder on ${row.lots_another_bidder_was_low}.`
+  ));
+  return `\n  It bid against ${rivals.total} other ${rivals.total === 1 ? "company" : "companies"}. Met most often:\n${lines.join("\n")}\n  ${rivals.note}`;
+}
+
 export function formatBidOpeningsText(result) {
   if (result.availability === "unavailable") return "Bid openings are unavailable right now.";
   const firms = (result.company?.records ?? []).map((firm) => (
-    `${firm.name}: on ${firm.openings} bid openings${firm.first_on ? ` from ${firm.first_on} to ${firm.last_on}` : ""}, lowest on at least one contract ${times(firm.low_openings)}. ${firm.openings_with_an_incomplete_list} of these rest on a sheet read only in part.`
+    `${firm.name}: on ${firm.openings} bid openings${firm.first_on ? ` from ${firm.first_on} to ${firm.last_on}` : ""}, lowest on at least one contract ${times(firm.low_openings)}. ${firm.openings_with_an_incomplete_list} of these rest on a sheet read only in part.${rivalsText(firm)}`
   ));
   const read = result.freshness?.read_on ? ` Last read from the agencies on ${result.freshness.read_on}.` : "";
   const head = result.total_matches

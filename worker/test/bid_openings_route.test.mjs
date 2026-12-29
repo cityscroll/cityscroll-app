@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { companyNameMatches, executeBidOpeningsBrowse } from "../../capabilities/bid_openings.mjs";
+import { BID_OPENINGS_BROWSE_LIMITS, companyNameMatches, executeBidOpeningsBrowse, rivalsOfFirm } from "../../capabilities/bid_openings.mjs";
 import { RESEARCH_RESPONSE_MAX_BYTES, researchResponseBytes } from "../../capabilities/research_response_limits.mjs";
 import { bidOpeningsBesideContracts, createBidLedgerStore, handleBidOpenings, workerBidOpeningsBrowse } from "../src/bid_openings.mjs";
 import { handleDataPlaneRequest } from "../src/lib/data_plane_origin.mjs";
@@ -89,6 +89,64 @@ test("a company brings its published record and its openings, newest first", asy
   assert.deepEqual([none.availability, none.results, none.company.companies_found], ["empty", [], 0]);
 });
 
+// Pairs in the published shape. The two electrical pairs carry the counts of the whole release.
+const pairOf = (a, b, openings, lots, lowA, lowB, other) => ({
+  bidders: [a, b], shared_openings: openings, shared_lots: lots + 2, lots_with_a_low_bid: lots, low_lots: [lowA, lowB],
+  lots_another_bidder_was_low: other, lots_with_a_tied_low_bid: lots - lowA - lowB - other, agencies: ["DOT"],
+});
+const RIVALS = {
+  schema: "cityscroll.bid_ledger_rivals.v1", build_commit: COMMIT,
+  pairs: [
+    pairOf("hellman-electric-corp", "welsbach-electric-corp", 85, 119, 23, 49, 47),
+    pairOf("ej-electric-installation-co", "welsbach-electric-corp", 81, 108, 34, 43, 31),
+    pairOf("ej-electric-installation-co", "hellman-electric-corp", 90, 120, 40, 30, 50),
+    pairOf("welsbach-electric-corp", "a-firm-the-bidder-file-does-not-hold", 3, 3, 1, 1, 1),
+  ],
+};
+
+test("a company's record lists the companies it bid against and which of the two was lowest", async () => {
+  const { env } = published({ ...SLICE, "rivals.json": RIVALS });
+  const nameOf = (id) => SLICE["bidders.json"].bidders.find((one) => one.id === id).name;
+  const [firm] = (await browse(env, { company: "Welsbach Electric" })).company.records;
+  assert.deepEqual([firm.rivals.total, firm.rivals.truncated, firm.rivals.all_pairs_url], [2, false, "https://api.cityscroll.org/data/bid-ledger/rivals.json"]);
+  // Welsbach is second in the first pair, and its own low count is read from that place.
+  assert.deepEqual(firm.rivals.listed, [
+    { name: nameOf("hellman-electric-corp"), shared_openings: 85, shared_lots: 121, lots_with_a_low_bid: 119, low_lots_of_this_company: 49, low_lots_of_the_other_company: 23, lots_another_bidder_was_low: 47 },
+    { name: nameOf("ej-electric-installation-co"), shared_openings: 81, shared_lots: 110, lots_with_a_low_bid: 108, low_lots_of_this_company: 43, low_lots_of_the_other_company: 34, lots_another_bidder_was_low: 31 },
+  ]);
+  assert.match(firm.rivals.note, /lowest bid is not an award/);
+  assert.equal(JSON.stringify(firm.rivals).includes("a-firm-the-bidder-file-does-not-hold"), false);
+
+  const http = await ask(env, "?company=Welsbach+Electric");
+  assert.deepEqual(http.body.company.records[0].rivals, firm.rivals, "the HTTP form and the connector give one record");
+  const words = (await call(env, "browse_bid_openings", { company: "Welsbach Electric" })).content[0].text;
+  assert.match(words, /It bid against 2 other companies\. Met most often:\n  Hellman Electric[^\n]*: 85 openings with both; of 119 contracts compared, Welsbach Electric Corp\. was lowest on 49, Hellman Electric[^\n]* on 23, a third bidder on 47\./);
+});
+
+test("a company's record is given without rivals when the pairs are missing or misshapen, and never says none for not known", async () => {
+  for (const files of [SLICE, { ...SLICE, "rivals.json": { ...RIVALS, schema: "another" } }, { ...SLICE, "rivals.json": { ...RIVALS, pairs: [{ bidders: ["only-one"] }] } }]) {
+    const result = await browse(published(files).env, { company: "Welsbach Electric" });
+    assert.equal(result.availability, "complete");
+    assert.deepEqual([result.company.records[0].openings, result.company.records[0].rivals], [106, null]);
+  }
+  const { env } = published(SLICE);
+  assert.doesNotMatch((await call(env, "browse_bid_openings", { company: "Welsbach Electric" })).content[0].text, /bid against|No other company/);
+  const alone = (await browse(published({ ...SLICE, "rivals.json": { ...RIVALS, pairs: [] } }).env, { company: "Welsbach Electric" })).company.records[0].rivals;
+  assert.deepEqual([alone.total, alone.listed], [0, []]);
+});
+
+test("the companies met most often come first and a long list says it was cut", () => {
+  const firm = { id: "a", name: "A Co" };
+  const firms = [firm, ...Array.from({ length: 30 }, (_, at) => ({ id: `b${at}`, name: `B${String(at).padStart(2, "0")} Co` }))];
+  const pairs = firms.slice(1).map((other, at) => (at % 2 ? pairOf("a", other.id, at + 1, at + 1, at + 1, 0, 0) : pairOf(other.id, "a", at + 1, at + 1, 0, at + 1, 0)));
+  const rivals = rivalsOfFirm(firm, pairs, firms);
+  assert.deepEqual([rivals.total, rivals.listed.length, rivals.truncated], [30, BID_OPENINGS_BROWSE_LIMITS.rivalsPerCompany, true]);
+  assert.deepEqual(rivals.listed.map((row) => row.shared_openings), Array.from({ length: BID_OPENINGS_BROWSE_LIMITS.rivalsPerCompany }, (_, at) => 30 - at));
+  assert.ok(rivals.listed.every((row) => row.low_lots_of_this_company === row.shared_openings && row.low_lots_of_the_other_company === 0));
+  assert.equal(rivalsOfFirm({ name: "No id" }, pairs, firms), null);
+  assert.equal(rivalsOfFirm(firm, null, firms), null);
+});
+
 test("a company name matches from the start of a word", () => {
   for (const [printed, query, expected] of [
     ["E-J Electric Installation Co.", "EJ Electric", true], ["E.J. ELECTRIC INSTALLATION CO.", "e-j electric", true], ["D'Onofrio General Contractors", "donofrio", true],
@@ -141,6 +199,18 @@ test("the connector tool answers in words and stays within the response budget",
   const { results, pagination } = cut.structuredContent;
   assert.ok(results.length > 1 && results.length < 10);
   assert.match(pagination.next_cursor, new RegExp(`^${results.length}\\.`));
+
+  // Five companies with a full list of rivals each leave less room for openings, and the answer still fits.
+  const crowded = structuredClone(long);
+  const firm = crowded["bidders.json"].bidders[0];
+  const others = Array.from({ length: 40 }, (_, at) => ({ ...firm, id: `other-${at}`, name: `Another Long-Named Contracting Company of New York Number ${at}, Inc.`, names_printed: [`Other ${at}`], opening_ids: [] }));
+  const five = Array.from({ length: 5 }, (_, at) => ({ ...firm, id: `crowd-${at}`, name: `Crowd Builders ${at}`, names_printed: [`Crowd Builders ${at}`], opening_ids: crowded["index.json"].openings.map((one) => one.id) }));
+  crowded["bidders.json"].bidders = [...five, ...others];
+  crowded["rivals.json"] = { ...RIVALS, pairs: five.flatMap((one) => others.map((other, at) => pairOf(one.id, other.id, 40 - at, 50, 20, 20, 10))) };
+  const full = await call(published(crowded).env, "browse_bid_openings", { company: "Crowd Builders" });
+  assert.ok(researchResponseBytes(full) <= RESEARCH_RESPONSE_MAX_BYTES);
+  assert.deepEqual(full.structuredContent.company.records.map((one) => [one.rivals.total, one.rivals.listed.length, one.rivals.truncated]), Array.from({ length: 5 }, () => [40, 10, true]));
+  assert.ok(full.structuredContent.results.length >= 1 && full.structuredContent.results.length <= results.length);
 });
 
 test("a contracts search that finds nothing names the bid opening with that number", async () => {
