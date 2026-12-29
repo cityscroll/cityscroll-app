@@ -12,7 +12,9 @@ import {
   refreshStaffingExams,
   STAFFING_EXAMS_KV_KEY,
 } from "../src/staffing_exams.mjs";
+import { executeExamsBrowse, examsBrowseProvider } from "../../capabilities/exams.mjs";
 import {
+  committedCurrentExamSchedule,
   committedStaffingExamsFloor,
   loadStaffingExams,
   overlayStaffingExams,
@@ -113,7 +115,7 @@ test("committed floor is the shape Staffing and compile already consume", () => 
 test("cold, empty, unparseable, and failed KV fall back to the committed JSON", async () => {
   const none = await loadStaffingExams({});
   assert.equal(none.source, "committed_floor");
-  assert.equal(none.record, FLOOR);
+  assert.equal(none.record.exams.length, FLOOR.exams.length);
 
   const empty = await loadStaffingExams({ ALERT_STATE: memoryKV() });
   assert.equal(empty.source, "committed_floor");
@@ -251,4 +253,141 @@ test("scheduled staffing refresh is public SODA + OASys, not a secret-bearing pa
   assert.match(lib, /GetActiveExams/);
   assert.match(lib, /staffingExamsContentHash/);
   assert.doesNotMatch(lib, /process\.env|SECRET|API_KEY|LEGISTAR|token=/i);
+});
+
+/**
+ * Publisher values observed on 2026-12-28. DCAS had moved both closing dates to
+ * 2027-01-12 on its current schedule, while the annual open-data table still
+ * carried its 2026-07-22 snapshot with the original 2026-12-22 closing date.
+ */
+const AMENDED_SCHEDULE = {
+  source: { id: "dcas-open-competitive", verified_at: "2026-12-27" },
+  records: [
+    { exam_number: "7020", title: "Civil Engineer", application_start: "2026-12-02", application_end: "2027-01-12" },
+    { exam_number: "7308", title: "Police Communications Technician", application_start: "2026-12-02", application_end: "2027-01-12" },
+  ],
+};
+const SUPERSEDED_ANNUAL_ROWS = [
+  ["7020", "20215", "Civil Engineer"],
+  ["7308", "71012", "Police Communications Technician"],
+].map(([exam_number, title_code, exam_title]) => ({
+  exam_number,
+  title_code,
+  exam_title,
+  application_period_start: "2026-12-02T00:00:00.000",
+  application_period_end_date: "2026-12-22T00:00:00.000",
+  open_competitive_promotion: "Open Competitive",
+  data_current_as_of: "2026-07-22T00:00:00.000",
+}));
+
+/** The committed floor with the two exams set to a chosen closing date. */
+function floorWithWindow(applicationEnd, overrides = {}) {
+  const subjects = new Set(AMENDED_SCHEDULE.records.map((row) => row.exam_number));
+  return {
+    ...FLOOR,
+    annual_schedule_current_as_of: "2026-07-22",
+    sources: [
+      ...FLOOR.sources.filter((source) => source.id !== "dcas-open-competitive"),
+      { ...AMENDED_SCHEDULE.source },
+    ],
+    exams: [
+      ...FLOOR.exams.filter((exam) => !subjects.has(exam.exam_number)),
+      ...AMENDED_SCHEDULE.records.map((row) => ({
+        ...row,
+        application_end: applicationEnd,
+        eligibility: "open_competitive",
+        schedule_status: "scheduled",
+        sources: ["dcas-annual-schedule", "dcas-open-competitive"],
+      })),
+    ],
+    ...overrides,
+  };
+}
+
+const closingDates = (record) => Object.fromEntries(
+  record.exams
+    .filter((exam) => ["7020", "7308"].includes(exam.exam_number))
+    .map((exam) => [exam.exam_number, exam.application_end]),
+);
+const EXTENDED = { 7020: "2027-01-12", 7308: "2027-01-12" };
+
+test("an older annual snapshot does not overwrite a filing window DCAS has since extended", () => {
+  const overlaid = overlayStaffingExams(floorWithWindow("2027-01-12"), {
+    annualRows: SUPERSEDED_ANNUAL_ROWS,
+    listRecords: listRecords(),
+    currentSchedule: AMENDED_SCHEDULE,
+    now: new Date("2026-12-28T08:01:47.796Z"),
+  });
+  assert.deepEqual(closingDates(overlaid), EXTENDED);
+});
+
+test("a stored record holding the superseded window is corrected when it is read", async () => {
+  const stored = floorWithWindow("2026-12-22", { kv_refreshed_at: "2026-12-28T08:01:47.796Z" });
+  const loaded = await loadStaffingExams(
+    { ALERT_STATE: memoryKV({ [STAFFING_EXAMS_KV_KEY]: JSON.stringify(stored) }) },
+    { currentSchedule: AMENDED_SCHEDULE },
+  );
+  assert.equal(loaded.source, "kv");
+  assert.deepEqual(closingDates(loaded.record), EXTENDED);
+  const browse = await executeExamsBrowse(
+    examsBrowseProvider(async () => loaded.record),
+    { status: "open", asOf: "2026-12-28" },
+  );
+  assert.deepEqual(
+    browse.results.map((row) => row.id).filter((id) => id in EXTENDED).sort(),
+    ["7020", "7308"],
+  );
+});
+
+test("a cancellation on the current schedule outranks the older annual window", () => {
+  const overlaid = overlayStaffingExams(floorWithWindow("2026-12-22"), {
+    annualRows: SUPERSEDED_ANNUAL_ROWS,
+    listRecords: listRecords(),
+    currentSchedule: {
+      ...AMENDED_SCHEDULE,
+      records: [{ exam_number: "7020", title: "Civil Engineer", application_notes: "CANCELLED" }],
+    },
+    now: new Date("2026-12-28T08:00:00.000Z"),
+  });
+  const exam = overlaid.exams.find((row) => row.exam_number === "7020");
+  assert.equal(exam.schedule_status, "canceled");
+  assert.equal(exam.application_end, "2026-12-22", "a row with no dates keeps the published ones");
+});
+
+test("a newer annual snapshot or a newer stored schedule check still wins", async () => {
+  const newerAnnual = overlayStaffingExams(floorWithWindow("2027-01-12"), {
+    annualRows: SUPERSEDED_ANNUAL_ROWS.map((row) => ({
+      ...row,
+      application_period_end_date: "2027-01-26T00:00:00.000",
+      data_current_as_of: "2026-12-30T00:00:00.000",
+    })),
+    listRecords: listRecords(),
+    currentSchedule: AMENDED_SCHEDULE,
+    now: new Date("2026-12-31T08:00:00.000Z"),
+  });
+  assert.deepEqual(closingDates(newerAnnual), { 7020: "2027-01-26", 7308: "2027-01-26" });
+
+  const newerStored = floorWithWindow("2027-01-26");
+  newerStored.sources = newerStored.sources.map((source) => (
+    source.id === "dcas-open-competitive" ? { ...source, verified_at: "2026-12-30" } : source
+  ));
+  const loaded = await loadStaffingExams(
+    { ALERT_STATE: memoryKV({ [STAFFING_EXAMS_KV_KEY]: JSON.stringify(newerStored) }) },
+    { currentSchedule: AMENDED_SCHEDULE },
+  );
+  assert.deepEqual(closingDates(loaded.record), { 7020: "2027-01-26", 7308: "2027-01-26" });
+});
+
+test("every window on the committed current schedule reaches a stored-record reader", async () => {
+  const schedule = committedCurrentExamSchedule();
+  const stored = { ...FLOOR, kv_refreshed_at: "2026-12-28T08:01:47.796Z" };
+  const { record } = await loadStaffingExams({
+    ALERT_STATE: memoryKV({ [STAFFING_EXAMS_KV_KEY]: JSON.stringify(stored) }),
+  });
+  const served = new Map(record.exams.map((exam) => [exam.exam_number, exam]));
+  for (const row of schedule.records) {
+    const exam = served.get(row.exam_number);
+    if (!exam) continue;
+    if (row.application_end) assert.equal(exam.application_end, row.application_end);
+  }
 });
