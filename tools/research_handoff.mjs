@@ -249,6 +249,15 @@ export function readResearchDescriptor(input) {
   if (!Array.isArray(input.supportedKeys) || input.supportedKeys.length === 0) {
     return { ok: false, reason: "absent_field", field: "supportedKeys", descriptor: null };
   }
+  const spans = [];
+  if (input.spans != null) {
+    if (!Array.isArray(input.spans)) return { ok: false, reason: "missing_locator", descriptor: null };
+    for (const span of input.spans) {
+      const approved = approveSpanReference(span);
+      if (!approved.ok) return { ok: false, reason: approved.reason, descriptor: null };
+      spans.push(approved.span);
+    }
+  }
   return {
     ok: true,
     legacy,
@@ -259,6 +268,7 @@ export function readResearchDescriptor(input) {
       grain: input.grain,
       supportedKeys: [...input.supportedKeys],
       version: input.version || null,
+      spans,
     },
   };
 }
@@ -724,3 +734,45 @@ const invoked = process.argv[1] && import.meta.url === pathToFileURL(process.arg
 if (invoked) main();
 
 export const HISTORICAL_INPUT = HISTORICAL_RECEIPT_REL;
+
+/** Families a clause comparison may cover. Each input still names its own version. */
+export const COMPARISON_FAMILIES = Object.freeze([
+  "board_answers",
+  "environmental_exchanges",
+  "prior_purchases",
+  "class_evidence",
+  "dated_intent",
+]);
+
+const SPAN_DIGEST = /^[a-f0-9]{64}$/;
+
+/**
+ * An optional span on a research descriptor. Absent spans stay valid.
+ * A present span needs a digest, a locator, and a versioned availability.
+ * The passage text stays at the locator.
+ */
+export function approveSpanReference(span) {
+  if (span == null) return { ok: false, reason: "missing_locator", span: null };
+  if (!isPlainObject(span)) return { ok: false, reason: "unreadable_input", span: null };
+  const locator = span.locator;
+  if (!isPlainObject(locator) || !locator.path || !locator.pointer) {
+    return { ok: false, reason: "missing_locator", span: null };
+  }
+  if (!SPAN_DIGEST.test(String(span.digest || ""))) {
+    return { ok: false, reason: "missing_digest", span: null };
+  }
+  const availability = span.availability;
+  if (!isPlainObject(availability) || !availability.version) {
+    return { ok: false, reason: "missing_availability", span: null };
+  }
+  return {
+    ok: true,
+    reason: null,
+    span: {
+      digest: span.digest,
+      locator: { path: String(locator.path), pointer: String(locator.pointer) },
+      role: span.role ? String(span.role) : null,
+      availability: { version: String(availability.version), status: availability.status || "retained" },
+    },
+  };
+}

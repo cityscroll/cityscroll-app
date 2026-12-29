@@ -1,0 +1,169 @@
+{
+  "schema": "cityscroll.relation_observations_contract.v1",
+  "version": "v1",
+  "asOf": "2026-09-07",
+  "families": [
+    "board_answers",
+    "environmental_exchanges",
+    "prior_purchases",
+    "class_evidence",
+    "dated_intent"
+  ],
+  "observationFields": [
+    "schema",
+    "family",
+    "id",
+    "origin",
+    "tracking_codes",
+    "source_identity",
+    "publication_clocks",
+    "spans",
+    "coverage",
+    "substantive_change",
+    "wrapper_only",
+    "priced_entries",
+    "availability"
+  ],
+  "sourceIdentityFields": [
+    "publisher",
+    "agency",
+    "request_id",
+    "pin",
+    "vendor",
+    "document_id",
+    "opening_id",
+    "source_url",
+    "board_id"
+  ],
+  "spanFields": [
+    "digest",
+    "locator",
+    "role",
+    "availability"
+  ],
+  "locatorFields": [
+    "path",
+    "pointer"
+  ],
+  "spanAvailabilityFields": [
+    "version",
+    "status"
+  ],
+  "clockFields": [
+    "publication",
+    "date"
+  ],
+  "coverageFields": [
+    "version",
+    "status",
+    "family"
+  ],
+  "availabilityFields": [
+    "version",
+    "as_of"
+  ],
+  "pricedEntryFields": [
+    "class_id",
+    "count"
+  ],
+  "publisherWrappers": [
+    "OMB supports the agency's position as follows:"
+  ],
+  "roundLabels": [
+    "executive",
+    "adopted"
+  ],
+  "forbiddenFields": [
+    "score",
+    "private_criterion",
+    "criterion",
+    "weight",
+    "realized_at",
+    "realized_by",
+    "outcome",
+    "label"
+  ],
+  "rules": [
+    "A span is a digest and a locator. The export does not copy a corpus.",
+    "A synthetic origin is not an observation.",
+    "A date after the contract as-of, or a realized outcome, is not a historical input.",
+    "A wrapper-only change is not a substantive answer.",
+    "Every span needs a locator path and pointer.",
+    "A wrapper sentence or a round label listed here is the publisher's moving part. A change in it alone is not a change of answer."
+  ],
+  "pricedOpening": {
+    "opening_id": "85726B0004",
+    "priced": {
+      "1": 2,
+      "2": 1
+    }
+  },
+  "approvedQuotes": [
+    {
+      "id": "cb14-cortelyou-answer",
+      "tracking_code": "214202702C",
+      "publications": [
+        "20260512",
+        "20260630"
+      ],
+      "text": "brought to the attention of your Elected Officials"
+    },
+    {
+      "id": "cb14-bus-stop-earlier",
+      "tracking_code": "214202710C",
+      "publications": [
+        "20260512"
+      ],
+      "text": "Sidewalks are the responsibility of the adjacent property owner"
+    },
+    {
+      "id": "cb14-bus-stop-later",
+      "tracking_code": "214202710C",
+      "publications": [
+        "20260630"
+      ],
+      "text": "resurfaced in Summer 2025"
+    },
+    {
+      "id": "cb14-wrapper-earlier",
+      "tracking_code": "214202727E",
+      "publications": [
+        "20260512"
+      ],
+      "text": "This request has already been completed"
+    },
+    {
+      "id": "cb14-wrapper-later",
+      "tracking_code": "214202727E",
+      "publications": [
+        "20260630"
+      ],
+      "text": "OMB supports the agency's position as follows: This request has already been completed"
+    }
+  ],
+  "priorPurchases": [
+    {
+      "request_id": "20220314107",
+      "pin": "80622E0016001",
+      "agency": "Housing Preservation and Development",
+      "vendor": "Granite Environmental, LLC",
+      "start_date": "2022-03-18",
+      "title": "IMMEDIATE EMERGENCY DEMOLITION OF 28 W 130th St, MANHATTAN (DM00121 E-6038R)"
+    },
+    {
+      "request_id": "20190621041",
+      "pin": "80619E0021001",
+      "agency": "Housing Preservation and Development",
+      "vendor": "Granite Environmental, LLC",
+      "start_date": "2019-06-28",
+      "title": "IMMEDIATE EMERGENCY DEMOLITION"
+    }
+  ],
+  "datedIntent": {
+    "id": "pir-candidate:8f5b4be4aaa29277",
+    "observed_at": "2025-05-19",
+    "source_record_id": "council:testimony:dycd-fy2026-executive-budget",
+    "path": "warehouse/fixtures/procurement-intent-radar/candidate_review.v0.json",
+    "pointer": "/rows/0/assertion/source_span"
+  }
+}

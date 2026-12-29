@@ -1,0 +1,189 @@
+{
+  "schema": "cityscroll.relation_evidence_contract.v1",
+  "projectionSchema": "cityscroll.relation_evidence.v1",
+  "releaseSchema": "cityscroll.research_release.v1",
+  "methodVersion": 1,
+  "kinds": {
+    "answers_part": "ri_response",
+    "answers_scope": "ri_response",
+    "documented_predecessor": "ri_purchase",
+    "documented_split": "ri_purchase",
+    "documented_bundle": "ri_purchase",
+    "supersedes_clause": "ri_clause"
+  },
+  "coverage": [
+    "complete",
+    "partial"
+  ],
+  "limits": {
+    "maxEvidence": 5000,
+    "maxTokenLength": 120,
+    "maxScopeLength": 240,
+    "maxExcerptLength": 280,
+    "citations": 2
+  },
+  "projectionFields": [
+    "schema",
+    "release_id",
+    "release_content_sha256",
+    "method_version",
+    "verification",
+    "evidence"
+  ],
+  "verificationFields": [
+    "status",
+    "content_sha256",
+    "evidence_count"
+  ],
+  "evidenceFields": [
+    "token",
+    "kind",
+    "family",
+    "out_id",
+    "in_id",
+    "row_ids",
+    "scope",
+    "coverage",
+    "method_version",
+    "citations"
+  ],
+  "citationFields": [
+    "endpoint",
+    "source_url",
+    "page",
+    "row",
+    "published_on",
+    "excerpt",
+    "content_sha256"
+  ],
+  "rules": [
+    "Each release row of these families carries an evidence token as its value. The token names one evidence record.",
+    "An evidence record names two public endpoints and the out row and the in row that carry its token.",
+    "It has one citation for the out endpoint and then one for the in endpoint. Each has a public https source, a page or a row, a day, a short excerpt and the SHA-256 of that excerpt.",
+    "No citation is dated after the day the rows became known.",
+    "A field this contract does not list is refused at any depth.",
+    "A record states what a source documents. It carries no score and no inference."
+  ],
+  "vector": {
+    "note": "Synthetic. The hosts, ids and words are invented and name no record.",
+    "release": {
+      "schema": "cityscroll.research_release.v1",
+      "schema_major": 1,
+      "release_id": "20260630T000000Z-0123456789ab",
+      "owner": "data",
+      "access": "public",
+      "history": {
+        "composed_graph_snapshots": false
+      },
+      "vintage": {
+        "produced_at": "2026-06-30T00:00:00Z",
+        "knowledge_from": "2026-05-12",
+        "knowledge_through": "2026-06-30"
+      },
+      "families": [
+        {
+          "id": "ri_response",
+          "relation": "answers",
+          "directions": [
+            "out",
+            "in"
+          ],
+          "coverage": {
+            "status": "partial",
+            "effective_from": "2026-05-12",
+            "effective_to": null
+          },
+          "row_count": 2
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "content_sha256": "245dd56391e5c81643695b57d3bc5009166fcc63f923bdb2fa1b231ce438edd4",
+        "row_count": 2
+      },
+      "rows": [
+        {
+          "row_id": "ev1.in",
+          "release_id": "20260630T000000Z-0123456789ab",
+          "family": "ri_response",
+          "direction": "in",
+          "entity_id": "ans1",
+          "counterpart_id": "req1",
+          "effective_from": "2026-05-12",
+          "effective_to": null,
+          "known_from": "2026-06-30",
+          "known_to": null,
+          "version": 1,
+          "source_id": "src1",
+          "root_id": "root1",
+          "value": "ev1"
+        },
+        {
+          "row_id": "ev1.out",
+          "release_id": "20260630T000000Z-0123456789ab",
+          "family": "ri_response",
+          "direction": "out",
+          "entity_id": "req1",
+          "counterpart_id": "ans1",
+          "effective_from": "2026-05-12",
+          "effective_to": null,
+          "known_from": "2026-06-30",
+          "known_to": null,
+          "version": 1,
+          "source_id": "src1",
+          "root_id": "root1",
+          "value": "ev1"
+        }
+      ]
+    },
+    "projection": {
+      "schema": "cityscroll.relation_evidence.v1",
+      "release_id": "20260630T000000Z-0123456789ab",
+      "release_content_sha256": "245dd56391e5c81643695b57d3bc5009166fcc63f923bdb2fa1b231ce438edd4",
+      "method_version": 1,
+      "verification": {
+        "status": "verified",
+        "content_sha256": "6d0883c847f10482e9ae13b9b6d051a404bb84aeffbcafbfab5a7fc06008754a",
+        "evidence_count": 1
+      },
+      "evidence": [
+        {
+          "token": "ev1",
+          "kind": "answers_part",
+          "family": "ri_response",
+          "out_id": "req1",
+          "in_id": "ans1",
+          "row_ids": [
+            "ev1.out",
+            "ev1.in"
+          ],
+          "scope": "The answer addresses the resurfacing part of the request. The lighting part has no answer.",
+          "coverage": "partial",
+          "method_version": 1,
+          "citations": [
+            {
+              "endpoint": "out",
+              "source_url": "https://records.example.org/requests/req1",
+              "page": 3,
+              "published_on": "2026-05-12",
+              "excerpt": "Resurface the avenue and repair the street lighting.",
+              "content_sha256": "9167a27e0c40bac623976880d485af4413a9d343fc4c7e191ce6c44f7207927f"
+            },
+            {
+              "endpoint": "in",
+              "source_url": "https://records.example.org/answers/ans1",
+              "row": 12,
+              "published_on": "2026-06-30",
+              "excerpt": "The avenue was resurfaced last summer.",
+              "content_sha256": "e63afb7958f322c9a24bf40494bfc3246d3956966ce0d5c9d211f326a65c7a09"
+            }
+          ]
+        }
+      ]
+    },
+    "negative": {
+      "remove": "/projection/evidence/0/citations/1",
+      "reason": "citation_pair_incomplete"
+    }
+  }
+}
