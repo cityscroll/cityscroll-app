@@ -185,6 +185,11 @@ with sync_playwright() as p:
                         page: document.documentElement.scrollWidth,
                         tables: document.querySelectorAll(".vendor-paid-table").length,
                         off: cells.filter((cell) => { const box = cell.getBoundingClientRect(); return box.width < 1 || box.left < 0 || box.right > innerWidth; }).map((cell) => cell.textContent),
+                        boxes: [...document.querySelectorAll(".vendor-kpi")].filter((box) => {
+                            const range = document.createRange(); range.selectNodeContents(box);
+                            const edge = box.getBoundingClientRect().right - parseFloat(getComputedStyle(box).paddingRight);
+                            return [...range.getClientRects()].some((line) => line.right > edge + 1);
+                        }).map((box) => box.textContent),
                         spill: cells.filter((cell) => cell.scrollWidth > cell.clientWidth + 1).map((cell) => cell.textContent),
                         broken: words.filter((label) => label.textContent.split(" ").some((word) => {
                             const range = document.createRange(), node = label.firstChild, at = node.data.indexOf(word);
@@ -199,7 +204,7 @@ with sync_playwright() as p:
 print(json.dumps(measured))
 `;
 
-test("every payment column fits the screen at 320, 390 and 1280 pixels", { timeout: 120_000 }, async (t) => {
+test("every payment column and contract total fits the screen at 320, 390 and 1280 pixels", { timeout: 120_000 }, async (t) => {
   const env = deployment();
   let largest = false;
   t.mock.method(globalThis, "fetch", async (input, init) => {
@@ -207,6 +212,7 @@ test("every payment column fits the screen at 320, 390 and 1280 pixels", { timeo
     if (new URL(request.url).pathname !== "/contracts") return new Response(null, { status: 404 });
     const body = await (await handleContractsBrowse(request, env)).json();
     // The widest figures the City pays one company in a year run to ten digits.
+    if (largest) for (const row of body.results) row.fields.award_amount = row.fields.registered_amount = 88888888.88;
     if (largest) for (const row of [body.vendor_payments.lead_year, ...body.vendor_payments.by_year, ...body.vendor_payments.by_year[0].by_agency]) row.amount_usd = "8888888888.00";
     return Response.json(body);
   });
@@ -236,6 +242,6 @@ test("every payment column fits the screen at 320, 390 and 1280 pixels", { timeo
   for (const { path, width, page, tables, ...faults } of measured) {
     assert.ok(tables >= 4, `${path} at ${width}: ${tables} tables`);
     assert.equal(page, width, `${path} at ${width}: the page is ${page} wide`);
-    assert.deepEqual(faults, { off: [], spill: [], broken: [] }, `${path} at ${width}`);
+    assert.deepEqual(faults, { off: [], boxes: [], spill: [], broken: [] }, `${path} at ${width}`);
   }
 });
