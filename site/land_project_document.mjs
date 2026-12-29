@@ -20,6 +20,7 @@ import { humanDateText } from "./human_date.mjs";
 import { renderCiteOrReproduce } from "./cite_or_reproduce.mjs";
 import { renderConnectedRecordsSection } from "./connected_records_section.mjs";
 import { LAND_PROJECT_ID_PATTERN, landProjectPath as landProjectRoutePath } from "./land_project_route.mjs";
+import { LAND_ULURP_PHASES } from "./land_phase_spine.mjs";
 import { landSameApplicantProjectsHTML, sameApplicantProjectsView } from "./land_same_applicant_projects.mjs";
 
 export const LAND_PROJECT_DOCUMENT_SCHEMA = "cityscroll.land_project_document.v1";
@@ -64,11 +65,76 @@ function boardFromCode(code) {
 }
 
 function projectRecordFromSources(id, { catalog = null, defaultUlurp = null } = {}) {
-  const sources = [
-    ...(Array.isArray(defaultUlurp?.projects) ? defaultUlurp.projects : []),
-    ...(Array.isArray(catalog?.projects) ? catalog.projects : []),
-  ];
-  return sources.find((row) => normalizeLandProjectId(row?.project_id) === id) || null;
+  for (const source of [defaultUlurp, catalog]) {
+    const row = (Array.isArray(source?.projects) ? source.projects : [])
+      .find((item) => normalizeLandProjectId(item?.project_id) === id);
+    if (row) return { ...row, _read_at: clean(source.materialized_at || source.generated_at, 40) || null };
+  }
+  return null;
+}
+
+/** A project the committed lists do not carry, from the latest stored read of the City. */
+function projectRecordFromAnswer(answer) {
+  if (!answer) return null;
+  return {
+    project_id: answer.project_id,
+    project_name: answer.project_name,
+    public_status: answer.statuses?.public_status,
+    borough: answer.geography?.borough,
+    community_district: answer.geography?.community_district,
+    cc_district: answer.geography?.council_district,
+    primary_applicant: answer.applicant?.primary_applicant,
+    ulurp_non: answer.procedure?.publisher_observation,
+    _record_source: "latest_read",
+  };
+}
+
+const stepDay = (event) => clean(event?.time?.value, 40).slice(0, 10);
+
+const phaseRank = (event) => LAND_ULURP_PHASES.indexOf(event?.phase_id);
+// The letter that closes a file is office work, not a step of the review.
+const isClosingLetter = (event) => /final letter sent|approval letter/i.test(`${event.source_title || ""} ${event.title}`);
+
+/**
+ * Where a project stands, from the latest stored read. A step the City marks in
+ * progress is the current one, unless a later phase has already finished. With
+ * none in progress, the last step completed is named as completed. The next
+ * step's planned date is never given as a start.
+ */
+export function landProjectStanding(answer) {
+  const observed = answer?.decision_path?.observed;
+  if (!observed) return null;
+  const phase = observed.current_phase || {};
+  const steps = (Array.isArray(observed.events) ? observed.events : [])
+    .filter((event) => event?.kind === "zap_milestone" && clean(event.title, 200) && !isClosingLetter(event));
+  const completed = steps.filter((event) => /^completed?$/i.test(clean(event.status, 40)));
+  const furthest = Math.max(-1, ...completed.map(phaseRank));
+  const current = steps
+    .filter((event) => /in progress/i.test(event.status || "") && phaseRank(event) >= furthest)
+    .sort((a, b) => phaseRank(a) - phaseRank(b))
+    .at(-1);
+  if (current) {
+    const since = landDateText(current.started_on);
+    return { label: "Current step", text: [clean(current.title, 200), since && `since ${since}`].filter(Boolean).join(" · ") };
+  }
+  const done = completed
+    .filter((event) => event.time?.certainty === "actual" && stepDay(event))
+    .sort((a, b) => stepDay(a).localeCompare(stepDay(b)))
+    .at(-1);
+  if (done) return { label: "Latest step", text: `${clean(done.title, 200)} · completed ${landDateText(stepDay(done))}` };
+  const milestone = clean(phase.milestone, 200);
+  return milestone ? { label: "Current step", text: [milestone, landDateText(phase.since)].filter(Boolean).join(" · ") } : null;
+}
+
+/** The committed list's step, labelled with the day that list was read. */
+function committedStanding(project) {
+  const milestone = clean(project.current_milestone, 200);
+  if (!milestone) return null;
+  const read = landDateText(project._read_at);
+  return {
+    label: read ? `Step on ${read}` : "Last known step",
+    text: [milestone, landDateText(project.current_milestone_date)].filter(Boolean).join(" · "),
+  };
 }
 
 /**
@@ -180,10 +246,13 @@ export function buildLandProjectDocumentView(projectId, {
   matterIndex = null,
   crossDomain = null,
   upcomingHearings = null,
+  latestRead = null,
 } = {}) {
   const id = normalizeLandProjectId(projectId);
   if (!id) return null;
+  const answer = latestRead && normalizeLandProjectId(latestRead.project_id) === id ? latestRead : null;
   const project = projectRecordFromSources(id, { catalog, defaultUlurp })
+    || projectRecordFromAnswer(answer)
     || projectRecordFromParcelLinks(id, crossDomain);
   if (!project) return null;
   const projectRows = [
@@ -230,9 +299,9 @@ export function buildLandProjectDocumentView(projectId, {
     official_zap_url: `https://zap.planning.nyc.gov/projects/${encodeURIComponent(id)}`,
     map_href: `/browse/zoning/?view=map#land/${encodeURIComponent(id)}`,
     procedure: clean(project.ulurp_non, 40) || null,
-    public_status: clean(project.public_status, 80) || null,
-    current_milestone: clean(project.current_milestone, 200) || null,
-    current_milestone_date: landDateText(project.current_milestone_date),
+    public_status: clean(answer?.statuses?.public_status || project.public_status, 80) || null,
+    standing: answer ? landProjectStanding(answer) : committedStanding(project),
+    last_read: landDateText(/^\d{4}-/.test(answer?.freshness?.as_of || "") ? answer.freshness.as_of : null),
     filed_date: landDateText(project.app_filed_date),
     approval_date: landDateText(project.approval_date),
     completed_date: landDateText(project.completed_date),
@@ -309,15 +378,13 @@ export function renderLandProjectDocument(view, { currentHref = "", assetPrefix 
   const kickerParts = ["Land-use application", view.procedure].filter(Boolean);
 
   // 1. Where it stands and what you can do now.
-  const milestone = view.current_milestone
-    ? [view.current_milestone, view.current_milestone_date].filter(Boolean).join(" · ")
-    : null;
   const standingFacts = factList([
     view.public_status ? ["Status", esc(view.public_status)] : null,
-    milestone ? ["Current step", esc(milestone)] : null,
+    view.standing ? [esc(view.standing.label), esc(view.standing.text)] : null,
     view.completed_date ? ["Completed", esc(view.completed_date)] : null,
     !view.completed_date && view.approval_date ? ["Approved", esc(view.approval_date)] : null,
     view.filed_date ? ["Filed", esc(view.filed_date)] : null,
+    view.last_read ? ["Last read from the City", esc(view.last_read)] : null,
   ]);
   const hearingsList = view.hearings.length
     ? `<h3 class="node-subheading">Public hearings</h3><ul class="node-record-list" data-project-hearings="1">${view.hearings.map((hearing) => {

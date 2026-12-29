@@ -1,0 +1,1079 @@
+{
+ "note": "Answers of the land project address on December 29, 2026, reduced to the fields the project page reads. The steps are the City's own milestones.",
+ "projects": {
+  "2025X0283": {
+   "project_id": "2025X0283",
+   "project_name": "Fordham Landing South Rezoning",
+   "statuses": {
+    "public_status": "In Public Review",
+    "project_status": "Active"
+   },
+   "geography": {
+    "borough": "Bronx",
+    "community_district": "X07",
+    "council_district": "16"
+   },
+   "applicant": {
+    "primary_applicant": "DS Fordham Landing 1 LLC"
+   },
+   "freshness": {
+    "as_of": "2026-12-29T08:02:58.496Z"
+   },
+   "coverage": {
+    "state": "observed",
+    "richness": "exact"
+   },
+   "decision_path": {
+    "observed": {
+     "current_phase": {
+      "layer": "observed",
+      "status": "known",
+      "phase_id": "cpc",
+      "milestone": "Review Session - Pre-Hearing Review / Post Referral",
+      "since": "2026-12-21",
+      "derivation": "in_progress"
+     },
+     "events": [
+      {
+       "id": "zap-milestone:c8aba63e-2563-f011-bec2-001dd80c29f4",
+       "kind": "zap_milestone",
+       "title": "Post Hearing Follow-Up / Future Votes",
+       "status": "Not Started",
+       "started_on": null,
+       "phase_id": "cpc",
+       "time": {
+        "value": "2026-08-24",
+        "basis": "review_meeting",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:c0aba63e-2563-f011-bec2-001dd80c29f4",
+       "kind": "zap_milestone",
+       "title": "City Planning Commission Review",
+       "status": "Not Started",
+       "started_on": null,
+       "phase_id": "cpc",
+       "time": {
+        "value": "2026-08-26",
+        "basis": "review_meeting",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:dcaba63e-2563-f011-bec2-001dd80c29f4",
+       "kind": "zap_milestone",
+       "title": "City Planning Commission Vote",
+       "status": "Not Started",
+       "started_on": null,
+       "phase_id": "cpc",
+       "time": {
+        "value": "2026-08-26",
+        "basis": "review_meeting",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:caacb038-2563-f011-bec2-001dd80c29f4",
+       "kind": "zap_milestone",
+       "title": "Application Reviewed at City Planning Commission Review Session",
+       "status": "Completed",
+       "started_on": "2026-09-23",
+       "phase_id": "certification",
+       "time": {
+        "value": "2026-09-23",
+        "basis": "review_meeting",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:d62ed772-fa05-f111-8407-001dd80a623a",
+       "kind": "zap_milestone",
+       "title": "Request for Appeals Board Review",
+       "status": "Not Started",
+       "started_on": null,
+       "phase_id": "mayoral_appeals",
+       "time": {
+        "value": "2026-10-26",
+        "basis": "planned_completion",
+        "certainty": "planned"
+       }
+      },
+      {
+       "id": "zap-milestone:db1a2a7f-fa05-f111-8407-001dd80a623a",
+       "kind": "zap_milestone",
+       "title": "Appeals Board Review",
+       "status": "Not Started",
+       "started_on": null,
+       "phase_id": "mayoral_appeals",
+       "time": {
+        "value": "2026-11-09",
+        "basis": "planned_completion",
+        "certainty": "planned"
+       }
+      },
+      {
+       "id": "zap-milestone:f7acb038-2563-f011-bec2-001dd80c29f4",
+       "kind": "zap_milestone",
+       "title": "Community Board Review",
+       "status": "Completed",
+       "started_on": "2026-10-02",
+       "phase_id": "community_board",
+       "time": {
+        "value": "2026-11-29",
+        "basis": "actual_end",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:13adb038-2563-f011-bec2-001dd80c29f4",
+       "kind": "zap_milestone",
+       "title": "Borough President Review",
+       "status": "Completed",
+       "started_on": "2026-11-30",
+       "phase_id": "borough_president",
+       "time": {
+        "value": "2026-12-30",
+        "basis": "actual_end",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:a7aba63e-2563-f011-bec2-001dd80c29f4",
+       "kind": "zap_milestone",
+       "title": "Review Session - Pre-Hearing Review / Post Referral",
+       "status": "In Progress",
+       "started_on": "2026-12-21",
+       "phase_id": "cpc",
+       "time": {
+        "value": "2027-01-04",
+        "basis": "review_meeting",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:e2aba63e-2563-f011-bec2-001dd80c29f4",
+       "kind": "zap_milestone",
+       "title": "City Council Review",
+       "status": "Not Started",
+       "started_on": null,
+       "phase_id": "city_council",
+       "time": {
+        "value": "2027-03-22",
+        "basis": "planned_completion",
+        "certainty": "planned"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "2022K0416": {
+   "project_id": "2022K0416",
+   "project_name": "1584 Flatbush Avenue Rezoning",
+   "statuses": {
+    "public_status": "In Public Review",
+    "project_status": "Active"
+   },
+   "geography": {
+    "borough": "Brooklyn",
+    "community_district": "K14",
+    "council_district": "45"
+   },
+   "applicant": {
+    "primary_applicant": "Eddie Mizrachi"
+   },
+   "freshness": {
+    "as_of": "2026-12-29T08:01:42.681Z"
+   },
+   "coverage": {
+    "state": "observed",
+    "richness": "exact"
+   },
+   "decision_path": {
+    "observed": {
+     "current_phase": {
+      "layer": "observed",
+      "status": "known",
+      "phase_id": "city_council",
+      "milestone": "City Council Review",
+      "since": "2027-02-22",
+      "derivation": "advanced_past_terminal"
+     },
+     "events": [
+      {
+       "id": "zap-milestone:5baec836-1624-ef11-840b-001dd8306c80",
+       "kind": "zap_milestone",
+       "title": "Application Reviewed at City Planning Commission Review Session",
+       "status": "Completed",
+       "started_on": "2026-07-07",
+       "phase_id": "certification",
+       "time": {
+        "value": "2026-07-27",
+        "basis": "review_meeting",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:85aec836-1624-ef11-840b-001dd8306c80",
+       "kind": "zap_milestone",
+       "title": "Community Board Review",
+       "status": "Completed",
+       "started_on": "2026-08-05",
+       "phase_id": "community_board",
+       "time": {
+        "value": "2026-10-05",
+        "basis": "actual_end",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:e6aec836-1624-ef11-840b-001dd8306c80",
+       "kind": "zap_milestone",
+       "title": "Borough President Review",
+       "status": "Completed",
+       "started_on": "2026-10-06",
+       "phase_id": "borough_president",
+       "time": {
+        "value": "2026-11-04",
+        "basis": "actual_end",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:54afc836-1624-ef11-840b-001dd8306c80",
+       "kind": "zap_milestone",
+       "title": "Review Session - Pre-Hearing Review / Post Referral",
+       "status": "Completed",
+       "started_on": "2026-11-05",
+       "phase_id": "cpc",
+       "time": {
+        "value": "2026-11-16",
+        "basis": "review_meeting",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:64afc836-1624-ef11-840b-001dd8306c80",
+       "kind": "zap_milestone",
+       "title": "City Planning Commission Review",
+       "status": "Completed",
+       "started_on": "2026-11-16",
+       "phase_id": "cpc",
+       "time": {
+        "value": "2026-11-18",
+        "basis": "review_meeting",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:1356c33c-1624-ef11-840b-001dd8306c80",
+       "kind": "zap_milestone",
+       "title": "Post Hearing Follow-Up / Future Votes",
+       "status": "Completed",
+       "started_on": "2026-11-20",
+       "phase_id": "cpc",
+       "time": {
+        "value": "2026-12-14",
+        "basis": "review_meeting",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:1e56c33c-1624-ef11-840b-001dd8306c80",
+       "kind": "zap_milestone",
+       "title": "City Planning Commission Vote",
+       "status": "Completed",
+       "started_on": "2026-12-14",
+       "phase_id": "cpc",
+       "time": {
+        "value": "2026-12-16",
+        "basis": "review_meeting",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:2556c33c-1624-ef11-840b-001dd8306c80",
+       "kind": "zap_milestone",
+       "title": "City Council Review",
+       "status": "Not Started",
+       "started_on": null,
+       "phase_id": "city_council",
+       "time": {
+        "value": "2027-02-22",
+        "basis": "planned_completion",
+        "certainty": "planned"
+       }
+      },
+      {
+       "id": "zap-milestone:f56f819f-fd64-f111-a824-001dd800e224",
+       "kind": "zap_milestone",
+       "title": "Request for Appeals Board Review",
+       "status": "Not Started",
+       "started_on": null,
+       "phase_id": "mayoral_appeals",
+       "time": {
+        "value": "2027-02-28",
+        "basis": "planned_completion",
+        "certainty": "planned"
+       }
+      },
+      {
+       "id": "zap-milestone:43f085a5-fd64-f111-a824-001dd800e224",
+       "kind": "zap_milestone",
+       "title": "Appeals Board Review",
+       "status": "Not Started",
+       "started_on": null,
+       "phase_id": "mayoral_appeals",
+       "time": {
+        "value": "2027-03-16",
+        "basis": "planned_completion",
+        "certainty": "planned"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "2023Q0125": {
+   "project_id": "2023Q0125",
+   "project_name": "21-31 46th Ave Rezoning",
+   "statuses": {
+    "public_status": "In Public Review",
+    "project_status": "Active"
+   },
+   "geography": {
+    "borough": "Queens",
+    "community_district": "Q02",
+    "council_district": "26"
+   },
+   "applicant": {
+    "primary_applicant": "21-31 Holdings, LLC"
+   },
+   "freshness": {
+    "as_of": "2026-12-29T08:01:18.131Z"
+   },
+   "coverage": {
+    "state": "observed",
+    "richness": "exact"
+   },
+   "decision_path": {
+    "observed": {
+     "current_phase": {
+      "layer": "observed",
+      "status": "known",
+      "phase_id": "mayoral_appeals",
+      "milestone": "Request for Appeals Board Review",
+      "since": "2026-10-13",
+      "derivation": "last_actual"
+     },
+     "events": [
+      {
+       "id": "zap-milestone:82e42e3e-d7b9-ed11-83fe-001dd806abde",
+       "kind": "zap_milestone",
+       "title": "Application Reviewed at City Planning Commission Review Session",
+       "status": "Completed",
+       "started_on": "2026-02-10",
+       "phase_id": "certification",
+       "time": {
+        "value": "2026-03-02",
+        "basis": "review_meeting",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:ede42e3e-d7b9-ed11-83fe-001dd806abde",
+       "kind": "zap_milestone",
+       "title": "Community Board Review",
+       "status": "Completed",
+       "started_on": "2026-03-11",
+       "phase_id": "community_board",
+       "time": {
+        "value": "2026-05-11",
+        "basis": "actual_end",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:8ee52e3e-d7b9-ed11-83fe-001dd806abde",
+       "kind": "zap_milestone",
+       "title": "Borough President Review",
+       "status": "Completed",
+       "started_on": "2026-05-12",
+       "phase_id": "borough_president",
+       "time": {
+        "value": "2026-06-10",
+        "basis": "actual_end",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:01e62e3e-d7b9-ed11-83fe-001dd806abde",
+       "kind": "zap_milestone",
+       "title": "Review Session - Pre-Hearing Review / Post Referral",
+       "status": "Completed",
+       "started_on": "2026-06-08",
+       "phase_id": "cpc",
+       "time": {
+        "value": "2026-06-15",
+        "basis": "review_meeting",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:21e62e3e-d7b9-ed11-83fe-001dd806abde",
+       "kind": "zap_milestone",
+       "title": "City Planning Commission Review",
+       "status": "Completed",
+       "started_on": "2026-06-15",
+       "phase_id": "cpc",
+       "time": {
+        "value": "2026-06-17",
+        "basis": "review_meeting",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:3fe62e3e-d7b9-ed11-83fe-001dd806abde",
+       "kind": "zap_milestone",
+       "title": "Post Hearing Follow-Up / Future Votes",
+       "status": "Completed",
+       "started_on": "2026-06-17",
+       "phase_id": "cpc",
+       "time": {
+        "value": "2026-07-13",
+        "basis": "review_meeting",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:002f2744-d7b9-ed11-83fe-001dd806abde",
+       "kind": "zap_milestone",
+       "title": "City Planning Commission Vote",
+       "status": "Completed",
+       "started_on": "2026-07-13",
+       "phase_id": "cpc",
+       "time": {
+        "value": "2026-07-15",
+        "basis": "review_meeting",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:232f2744-d7b9-ed11-83fe-001dd806abde",
+       "kind": "zap_milestone",
+       "title": "City Council Review",
+       "status": "Completed",
+       "started_on": "2026-08-08",
+       "phase_id": "city_council",
+       "time": {
+        "value": "2026-09-24",
+        "basis": "actual_end",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:665b7806-bdc1-f111-aaae-001dd80b8f49",
+       "kind": "zap_milestone",
+       "title": "City Planning Commission Review of City Council Modification",
+       "status": "Completed",
+       "started_on": "2026-09-25",
+       "phase_id": "city_council",
+       "time": {
+        "value": "2026-10-05",
+        "basis": "review_meeting",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:33445230-bdc1-f111-aaae-001dd80b8f49",
+       "kind": "zap_milestone",
+       "title": "City Council Review",
+       "status": "Completed",
+       "started_on": "2026-10-08",
+       "phase_id": "city_council",
+       "time": {
+        "value": "2026-10-08",
+        "basis": "actual_end",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:0d1dd3de-fa05-f111-8407-001dd80a623a",
+       "kind": "zap_milestone",
+       "title": "Request for Appeals Board Review",
+       "status": "Completed",
+       "started_on": "2026-10-09",
+       "phase_id": "mayoral_appeals",
+       "time": {
+        "value": "2026-10-13",
+        "basis": "actual_end",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:2f66d4f0-fa05-f111-8407-001dd80a623a",
+       "kind": "zap_milestone",
+       "title": "Appeals Board Review",
+       "status": "Not Started",
+       "started_on": null,
+       "phase_id": "mayoral_appeals",
+       "time": {
+        "value": "2026-11-24",
+        "basis": "planned_completion",
+        "certainty": "planned"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "2025K0497": {
+   "project_id": "2025K0497",
+   "project_name": "Con Edison Permanent Easement Gateway Microtunnel",
+   "statuses": {
+    "public_status": "In Public Review",
+    "project_status": "Withdrawn-Other"
+   },
+   "geography": {
+    "borough": "Brooklyn",
+    "community_district": "K02",
+    "council_district": "33"
+   },
+   "applicant": {
+    "primary_applicant": "DCAS - NYC Department of Citywide Administrative Services"
+   },
+   "freshness": {
+    "as_of": "2026-12-29T08:00:34.112Z"
+   },
+   "coverage": {
+    "state": "observed",
+    "richness": "exact"
+   },
+   "decision_path": {
+    "observed": {
+     "current_phase": {
+      "layer": "observed",
+      "status": "known",
+      "phase_id": "cpc",
+      "milestone": null,
+      "since": null,
+      "derivation": "last_actual"
+     },
+     "events": [
+      {
+       "id": "zap-milestone:55af3f7c-775e-f011-bec2-001dd80a67c9",
+       "kind": "zap_milestone",
+       "title": "Application Reviewed at City Planning Commission Review Session",
+       "status": "Completed",
+       "started_on": "2026-04-20",
+       "phase_id": "certification",
+       "time": {
+        "value": "2026-05-11",
+        "basis": "review_meeting",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:bbaf3f7c-775e-f011-bec2-001dd80a67c9",
+       "kind": "zap_milestone",
+       "title": "Community Board Review",
+       "status": "Completed",
+       "started_on": "2026-05-20",
+       "phase_id": "community_board",
+       "time": {
+        "value": "2026-07-06",
+        "basis": "actual_end",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:15b03f7c-775e-f011-bec2-001dd80a67c9",
+       "kind": "zap_milestone",
+       "title": "Borough President Review",
+       "status": "Completed",
+       "started_on": "2026-07-07",
+       "phase_id": "borough_president",
+       "time": {
+        "value": "2026-08-05",
+        "basis": "actual_end",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:e4533a82-775e-f011-bec2-001dd80a67c9",
+       "kind": "zap_milestone",
+       "title": "Review Session - Pre-Hearing Review / Post Referral",
+       "status": "Completed",
+       "started_on": "2026-08-06",
+       "phase_id": "cpc",
+       "time": {
+        "value": "2026-08-10",
+        "basis": "review_meeting",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:1c543a82-775e-f011-bec2-001dd80a67c9",
+       "kind": "zap_milestone",
+       "title": "City Planning Commission Review",
+       "status": "Completed",
+       "started_on": "2026-08-10",
+       "phase_id": "cpc",
+       "time": {
+        "value": "2026-08-12",
+        "basis": "review_meeting",
+        "certainty": "actual"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "2022K0430": {
+   "project_id": "2022K0430",
+   "project_name": "Park Avenue Brooklyn Rezoning",
+   "statuses": {
+    "public_status": "In Public Review",
+    "project_status": "Active"
+   },
+   "geography": {
+    "borough": "Brooklyn",
+    "community_district": "K03",
+    "council_district": "33"
+   },
+   "applicant": {
+    "primary_applicant": "Park Avenue Rezoning Partners LLC"
+   },
+   "milestones": {
+    "current_milestone": "Ad-hoc - CPC Review of Modification Scope",
+    "current_milestone_date": "2026-10-06T00:00:00.000"
+   },
+   "freshness": {
+    "as_of": "2026-12-29T08:01:43.288Z"
+   },
+   "coverage": {
+    "state": "observed",
+    "richness": "exact"
+   },
+   "decision_path": {
+    "observed": {
+     "current_phase": {
+      "layer": "observed",
+      "status": "known",
+      "phase_id": "mayoral_appeals",
+      "milestone": "Request for Appeals Board Review",
+      "since": "2026-10-14",
+      "derivation": "last_actual"
+     },
+     "events": [
+      {
+       "id": "zap-milestone:aa99a3fe-e2ed-ee11-904d-001dd8306e04",
+       "kind": "zap_milestone",
+       "title": "Application Reviewed at City Planning Commission Review Session",
+       "source_title": "Review Session - Certified / Referred",
+       "status": "Completed",
+       "started_on": "2026-02-24",
+       "phase_id": "certification",
+       "time": {
+        "value": "2026-03-16",
+        "basis": "review_meeting",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:f199a3fe-e2ed-ee11-904d-001dd8306e04",
+       "kind": "zap_milestone",
+       "title": "Community Board Review",
+       "source_title": "Community Board Referral",
+       "status": "In Progress",
+       "started_on": "2026-03-25",
+       "phase_id": "community_board",
+       "time": {
+        "value": "2026-03-25",
+        "basis": "actual_start",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:309aa3fe-e2ed-ee11-904d-001dd8306e04",
+       "kind": "zap_milestone",
+       "title": "Borough President Review",
+       "source_title": "Borough President Referral",
+       "status": "Completed",
+       "started_on": "2026-05-27",
+       "phase_id": "borough_president",
+       "time": {
+        "value": "2026-06-26",
+        "basis": "actual_end",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:2904a304-e3ed-ee11-904d-001dd8306e04",
+       "kind": "zap_milestone",
+       "title": "Review Session - Pre-Hearing Review / Post Referral",
+       "source_title": "Review Session - Pre-Hearing Review / Post Referral",
+       "status": "Completed",
+       "started_on": "2026-06-26",
+       "phase_id": "cpc",
+       "time": {
+        "value": "2026-06-29",
+        "basis": "review_meeting",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:4104a304-e3ed-ee11-904d-001dd8306e04",
+       "kind": "zap_milestone",
+       "title": "City Planning Commission Review",
+       "source_title": "CPC Public Meeting - Public Hearing",
+       "status": "Completed",
+       "started_on": "2026-06-29",
+       "phase_id": "cpc",
+       "time": {
+        "value": "2026-07-01",
+        "basis": "review_meeting",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:4a04a304-e3ed-ee11-904d-001dd8306e04",
+       "kind": "zap_milestone",
+       "title": "Post Hearing Follow-Up / Future Votes",
+       "source_title": "Review Session - Post Hearing Follow-Up / Future Votes",
+       "status": "Completed",
+       "started_on": "2026-07-14",
+       "phase_id": "cpc",
+       "time": {
+        "value": "2026-08-24",
+        "basis": "review_meeting",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:5704a304-e3ed-ee11-904d-001dd8306e04",
+       "kind": "zap_milestone",
+       "title": "City Planning Commission Vote",
+       "source_title": "CPC Public Meeting - Vote",
+       "status": "Completed",
+       "started_on": "2026-08-24",
+       "phase_id": "cpc",
+       "time": {
+        "value": "2026-09-09",
+        "basis": "review_meeting",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:6604a304-e3ed-ee11-904d-001dd8306e04",
+       "kind": "zap_milestone",
+       "title": "City Council Review",
+       "source_title": "City Council Review",
+       "status": "Completed",
+       "started_on": "2026-08-25",
+       "phase_id": "city_council",
+       "time": {
+        "value": "2026-10-06",
+        "basis": "actual_end",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:3001b14f-bec1-f111-aaae-001dd80b8f49",
+       "kind": "zap_milestone",
+       "title": "City Planning Commission Review of City Council Modification",
+       "source_title": "CPC Review of Modification Scope",
+       "status": "Completed",
+       "started_on": "2026-10-06",
+       "phase_id": "city_council",
+       "time": {
+        "value": "2026-10-07",
+        "basis": "review_meeting",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:d7255ca0-11c7-f111-aaae-001dd80b8f49",
+       "kind": "zap_milestone",
+       "title": "City Council Review",
+       "source_title": "City Council Review",
+       "status": "Completed",
+       "started_on": "2026-10-08",
+       "phase_id": "city_council",
+       "time": {
+        "value": "2026-10-08",
+        "basis": "actual_end",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:a63681b1-960f-f111-8407-001dd803dca7",
+       "kind": "zap_milestone",
+       "title": "Request for Appeals Board Review",
+       "source_title": "Request for Appeals Board Review",
+       "status": "Completed",
+       "started_on": "2026-10-09",
+       "phase_id": "mayoral_appeals",
+       "time": {
+        "value": "2026-10-14",
+        "basis": "actual_end",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:10ec87bd-960f-f111-8407-001dd803dca7",
+       "kind": "zap_milestone",
+       "title": "Appeals Board Review",
+       "source_title": "Appeals Board Review",
+       "status": "Not Started",
+       "started_on": null,
+       "phase_id": "mayoral_appeals",
+       "time": {
+        "value": "2026-11-30",
+        "basis": "planned_completion",
+        "certainty": "planned"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "2026M0382": {
+   "project_id": "2026M0382",
+   "project_name": "1700 Broadway OAC Certification",
+   "statuses": {
+    "public_status": "In Public Review",
+    "project_status": "Active"
+   },
+   "geography": {
+    "borough": "Manhattan",
+    "community_district": "M05",
+    "council_district": "3"
+   },
+   "applicant": {
+    "primary_applicant": "Carolina Ramos"
+   },
+   "milestones": {
+    "current_milestone": "Ad-hoc - Community Board Referral",
+    "current_milestone_date": "2026-09-16T00:00:00.000"
+   },
+   "freshness": {
+    "as_of": "2026-12-29T08:05:02.887Z"
+   },
+   "coverage": {
+    "state": "observed",
+    "richness": "exact"
+   },
+   "decision_path": {
+    "observed": {
+     "current_phase": {
+      "layer": "observed",
+      "status": "known",
+      "phase_id": "community_board",
+      "milestone": "Ad-hoc - Community Board Referral",
+      "since": "2026-11-23",
+      "derivation": "open_data_milestone"
+     },
+     "events": [
+      {
+       "id": "zap-milestone:db4037dd-77b3-f111-aaac-001dd8084607",
+       "kind": "zap_milestone",
+       "title": "Community Board Review",
+       "source_title": "Community Board Referral",
+       "status": "Completed",
+       "started_on": "2026-09-16",
+       "phase_id": "community_board",
+       "time": {
+        "value": "2026-11-16",
+        "basis": "actual_end",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:674d8016-4417-f111-8407-001dd80bcb64",
+       "kind": "zap_milestone",
+       "title": "Approval Letter Sent to Responsible Agency",
+       "source_title": "Final Letter Sent",
+       "status": "In Progress",
+       "started_on": "2026-11-23",
+       "phase_id": "pre_application",
+       "time": {
+        "value": "2026-11-23",
+        "basis": "actual_start",
+        "certainty": "actual"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "2026R0319": {
+   "project_id": "2026R0319",
+   "project_name": "South Richmond Designated Open Space Amendment",
+   "statuses": {
+    "public_status": "In Public Review",
+    "project_status": "Active"
+   },
+   "geography": {
+    "borough": "Staten Island",
+    "community_district": "R03",
+    "council_district": "51"
+   },
+   "applicant": {
+    "primary_applicant": "DCP - NYC Department of City Planning Staten Island Office"
+   },
+   "milestones": {
+    "current_milestone": "ZR - City Council Review",
+    "current_milestone_date": "2026-09-26T00:00:00.000"
+   },
+   "freshness": {
+    "as_of": "2026-12-29T08:03:47.612Z"
+   },
+   "coverage": {
+    "state": "observed",
+    "richness": "exact"
+   },
+   "decision_path": {
+    "observed": {
+     "current_phase": {
+      "layer": "observed",
+      "status": "known",
+      "phase_id": "city_council",
+      "milestone": "ZR - City Council Review",
+      "since": "2026-09-26",
+      "derivation": "open_data_milestone"
+     },
+     "events": [
+      {
+       "id": "zap-milestone:d8371c35-2913-f111-8406-001dd80e207a",
+       "kind": "zap_milestone",
+       "title": "Application Reviewed at City Planning Commission Review Session",
+       "source_title": "Review Session - Certified / Referred",
+       "status": "Completed",
+       "started_on": "2026-05-04",
+       "phase_id": "certification",
+       "time": {
+        "value": "2026-06-01",
+        "basis": "review_meeting",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:20381c35-2913-f111-8406-001dd80e207a",
+       "kind": "zap_milestone",
+       "title": "Community Board Review",
+       "source_title": "Community Board Referral",
+       "status": "Completed",
+       "started_on": "2026-06-05",
+       "phase_id": "community_board",
+       "time": {
+        "value": "2026-06-24",
+        "basis": "actual_end",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:df9d273b-2913-f111-8406-001dd80e207a",
+       "kind": "zap_milestone",
+       "title": "Borough President Review",
+       "source_title": "Borough President Referral",
+       "status": "Completed",
+       "started_on": "2026-06-05",
+       "phase_id": "borough_president",
+       "time": {
+        "value": "2026-07-30",
+        "basis": "actual_end",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:289e273b-2913-f111-8406-001dd80e207a",
+       "kind": "zap_milestone",
+       "title": "Review Session - Pre-Hearing Review / Post Referral",
+       "source_title": "Review Session - Pre-Hearing Review / Post Referral",
+       "status": "Completed",
+       "started_on": "2026-07-30",
+       "phase_id": "cpc",
+       "time": {
+        "value": "2026-08-24",
+        "basis": "review_meeting",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:5b9e273b-2913-f111-8406-001dd80e207a",
+       "kind": "zap_milestone",
+       "title": "City Planning Commission Review",
+       "source_title": "CPC Public Meeting - Public Hearing",
+       "status": "Completed",
+       "started_on": "2026-08-24",
+       "phase_id": "cpc",
+       "time": {
+        "value": "2026-08-26",
+        "basis": "review_meeting",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:8d9e273b-2913-f111-8406-001dd80e207a",
+       "kind": "zap_milestone",
+       "title": "Post Hearing Follow-Up / Future Votes",
+       "source_title": "Review Session - Post Hearing Follow-Up / Future Votes",
+       "status": "Completed",
+       "started_on": "2026-09-03",
+       "phase_id": "cpc",
+       "time": {
+        "value": "2026-09-23",
+        "basis": "review_meeting",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:ac9e273b-2913-f111-8406-001dd80e207a",
+       "kind": "zap_milestone",
+       "title": "City Planning Commission Vote",
+       "source_title": "CPC Public Meeting - Vote",
+       "status": "Completed",
+       "started_on": "2026-09-23",
+       "phase_id": "cpc",
+       "time": {
+        "value": "2026-09-23",
+        "basis": "review_meeting",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:b89e273b-2913-f111-8406-001dd80e207a",
+       "kind": "zap_milestone",
+       "title": "City Council Review",
+       "source_title": "City Council Review",
+       "status": "Completed",
+       "started_on": "2026-09-26",
+       "phase_id": "city_council",
+       "time": {
+        "value": "2026-11-12",
+        "basis": "actual_end",
+        "certainty": "actual"
+       }
+      },
+      {
+       "id": "zap-milestone:d69e273b-2913-f111-8406-001dd80e207a",
+       "kind": "zap_milestone",
+       "title": "Mayoral Review",
+       "source_title": "Mayoral Veto",
+       "status": "Completed",
+       "started_on": "2026-11-13",
+       "phase_id": "pre_application",
+       "time": {
+        "value": "2026-11-17",
+        "basis": "actual_end",
+        "certainty": "actual"
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

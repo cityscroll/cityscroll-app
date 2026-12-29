@@ -296,7 +296,15 @@
       "effect": null,
       "source_basis": {
         "profile": null,
-        "phase": null,
+        "phase": {
+          "current_milestone": "Environmental Assessment Statement Filed",
+          "phase_id": "environmental",
+          "milestone_phase_id": "environmental",
+          "source_type": "materialized_phase_spine",
+          "source_field": "spine.events",
+          "evidence_source_id": "zap-project-api",
+          "observed_at": "2026-11-08T08:01:03.479Z"
+        },
         "geography": {
           "status": "unresolved",
           "profile_version": null
@@ -892,7 +900,7 @@
       "procedure_resolution": "mixed",
       "current_stage": {
         "stage_id": null,
-        "spine_phase_id": "city_council",
+        "spine_phase_id": "mayoral_appeals",
         "status": "unknown"
       },
       "current_actor_refs": [],
@@ -903,9 +911,9 @@
           "procedure_id": "ulurp_197c"
         },
         "phase": {
-          "current_milestone": "EAS - City Council Review",
-          "phase_id": "city_council",
-          "milestone_phase_id": "city_council",
+          "current_milestone": "Mayoral Review",
+          "phase_id": "mayoral_appeals",
+          "milestone_phase_id": "mayoral_appeals",
           "source_type": "materialized_phase_spine",
           "source_field": "spine.events",
           "evidence_source_id": "zap-project-api",

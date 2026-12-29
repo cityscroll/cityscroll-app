@@ -452,7 +452,7 @@
   "generation": {
     "derivation": "node tools/build_land_authority_summary.mjs",
     "payload_path": "site/data/land_authority_summary.json",
-    "payload_bytes": 86547,
-    "payload_sha256": "495b5219a03360ee2c680728e8112a565e53ffceef7b6442c955bd4c40bc7be9"
+    "payload_bytes": 86913,
+    "payload_sha256": "be874eebd294fb1d28d667f164f2c8b1670d6fa015058e13e299c486eb37cf66"
   }
 }
