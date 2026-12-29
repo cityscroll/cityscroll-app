@@ -39,6 +39,8 @@ import {
   validateNoticeGetOutput,
 } from "../capabilities/notice_get.mjs";
 
+import { comparePaymentLookup, readLivePaymentLookups } from "../tools/live_payment_lookup.mjs";
+
 const ROOT = resolve(import.meta.dirname, "..");
 const CANARY_SOURCE_PATH = resolve(ROOT, "tools/verify_live_remote_mcp_canary.mjs");
 const canarySource = readFileSync(CANARY_SOURCE_PATH, "utf8");
@@ -206,6 +208,25 @@ test("A5: notice citation and missing-notice assertions run against fixtures (lo
   );
 });
 
+// Local half of the payment reads: the comparison itself must refuse a wrong
+// amount, a running year given as the lead, and an answer that never came.
+test("A13: a payment lookup agrees with the published record or the check fails (local half)", () => {
+  const catalog = JSON.parse(readFileSync(resolve(ROOT, "site/data/mcp_tool_catalog.json"), "utf8"));
+  const registered = catalog.tools.find((tool) => tool.name === "get_vendor_payments");
+  assert.equal(registered?.authority_class, "public_read");
+  assert.ok(registered.input_schema.properties.company);
+
+  const finished = { fiscal_year: 2026, complete: true, payments: 2, amount_usd: "9.00" };
+  const running = { fiscal_year: 2027, complete: false, payments: 1, amount_usd: "4.00" };
+  const record = { by_year: [{ ...running, by_agency: [] }, { ...finished, by_agency: [] }] };
+  const answer = (year) => ({ availability: "available", measure: { id: "money_paid" }, payments: { lead_year: { ...year, agency_count: 1 } } });
+  assert.equal(comparePaymentLookup("A", answer(finished), record).matches_record, true);
+  assert.equal(comparePaymentLookup("A", answer({ ...finished, amount_usd: "9.01" }), record).matches_record, false);
+  assert.equal(comparePaymentLookup("A", answer(running), record).matches_record, false);
+  assert.equal(comparePaymentLookup("A", null, record).matches_record, false);
+  assert.equal(comparePaymentLookup("A", null, null).matches_record, false);
+});
+
 if (process.env.CS10_SKIP_LIVE_CANARY || process.env.CITYSCROLL_LIVE_CHECK !== "mcp") {
   test("CS-10 live MCP canary skipped: offline test run", () => {});
 } else {
@@ -359,6 +380,17 @@ if (process.env.CS10_SKIP_LIVE_CANARY || process.env.CITYSCROLL_LIVE_CHECK !== "
     assert.ok(Array.isArray(cited.cited_links));
     for (const link of cited.cited_links) {
       assert.match(link, /^https?:\/\//i);
+    }
+  });
+
+  test("A13: the payment lookup answers three companies with the figures on the public record", async (t) => {
+    const reads = await readLivePaymentLookups();
+    assert.equal(reads.length, 3);
+    for (const read of reads) {
+      t.diagnostic(`${read.company}: ${JSON.stringify(read.answered)}`);
+      assert.equal(read.measure, "money_paid");
+      assert.equal(read.answered?.complete, true);
+      assert.equal(read.matches_record, true, JSON.stringify(read));
     }
   });
 
