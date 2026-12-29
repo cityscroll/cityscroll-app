@@ -7743,7 +7743,10 @@ select {
 
 .vendor-paid-table th:first-child {
   text-align: start;
-  overflow-wrap: anywhere;
+}
+
+.vendor-paid-table a {
+  overflow-wrap: break-word;
 }
 
 .vendor-paid-table thead th {
@@ -7805,6 +7808,11 @@ select {
 }
 
 @media (max-width: 600px) {
+  .vendor-paid-table th,
+  .vendor-paid-table td {
+    padding-inline: var(--space-2);
+  }
+
   .vendor-kpis {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-2);
