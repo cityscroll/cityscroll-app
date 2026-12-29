@@ -35,10 +35,21 @@ function clean(value) { return String(value ?? "").replace(/\s+/g, " ").trim(); 
 function corsHeaders() { return { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, OPTIONS", "Access-Control-Allow-Headers": "Accept, Content-Type" }; }
 function json(body, status = 200, cacheControl = "no-store") { return new Response(JSON.stringify(body), { status, headers: { ...corsHeaders(), "Content-Type": "application/json; charset=utf-8", "Cache-Control": cacheControl, "X-Content-Type-Options": "nosniff" } }); }
 
+/** An exact copy of a row is the same record, so it is read once. Two different rows under one id stay, and the identity guard refuses them. */
+function readOnce(model) {
+  if (!Array.isArray(model?.rows)) return model;
+  const seen = new Set();
+  const rows = model.rows.filter((row) => {
+    const whole = JSON.stringify(row);
+    return !seen.has(whole) && seen.add(whole);
+  });
+  return rows.length === model.rows.length ? model : { ...model, rows };
+}
+
 async function readModel(env) {
-  if (env?.PEOPLE_ORGANIZATIONS_READ_MODEL && typeof env.PEOPLE_ORGANIZATIONS_READ_MODEL === "object") return env.PEOPLE_ORGANIZATIONS_READ_MODEL;
+  if (env?.PEOPLE_ORGANIZATIONS_READ_MODEL && typeof env.PEOPLE_ORGANIZATIONS_READ_MODEL === "object") return readOnce(env.PEOPLE_ORGANIZATIONS_READ_MODEL);
   const { payload } = await readDataPlaneJson(env, MODEL_URL);
-  return payload;
+  return readOnce(payload);
 }
 
 function coverage(model) { return { state: model.generated_at ? "published" : "unknown", read_model_schema: model.schema, row_kinds: model.row_kinds, relation_states: model.relation_states, counts: model.counts }; }

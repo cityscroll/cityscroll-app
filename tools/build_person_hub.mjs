@@ -52,7 +52,12 @@ async function fetchAll() {
     if (batch.length < page) break;
     offset += page;
   }
-  return rows;
+  // The City's list sometimes holds the same term row twice.
+  return distinctRows(rows);
+}
+
+export function distinctRows(rows) {
+  return [...new Set(rows.map((row) => JSON.stringify(row)))].map((row) => JSON.parse(row));
 }
 
 function loadVotes() {
@@ -115,7 +120,9 @@ async function main() {
   );
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}

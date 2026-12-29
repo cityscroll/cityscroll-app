@@ -12414,14 +12414,14 @@
         "value": 1500,
         "unit": "ms"
       },
-      "rationale": "Only calls readVendorDirectorySources, whose measured work this is.",
+      "rationale": "Only calls readVendorDirectorySources. The samples time a whole vendor query, which also reads each people and organizations row once.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "sampling": "A warm-up run, then five new processes, each making a first read of the 37,296 published payee names and 21,000 contract entries naming 5,326 companies, served from memory.",
+        "sampling": "A warm-up run, then five new processes, each answering one vendor query over the 37,296 published payee names, 21,000 contract entries naming 5,310 companies and the published 2,261-row people and organizations model, served from memory.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "bd1d9578678614aa9600c600b0cd7852f77fb33f7e1de692b02f5771a36f74a7",
+          "input_digest": "cd526cc58939e2e97da95cbfecc7dc4d1cb96c1a8d0d4ef604093fa713810b54",
           "revisions": {
             "base": "origin/main"
           },
@@ -12430,22 +12430,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 94939,
+            "value": 197680,
             "unit": "KiB process rss"
           },
           "samples": [
-            83.31,
-            91.735416,
-            81.779667,
-            79.066166,
-            86.13662500000001
+            111.048167,
+            112.92366700000001,
+            111.502167,
+            112.58562500000001,
+            113.027917
           ],
-          "median": 83.31
+          "median": 112.58562500000001
         }
       },
-      "evidence_digest": "896c46b2cd9fe873697959a8d1f2d27a4a4eee04c548ed23093b529d2b7826eb",
+      "evidence_digest": "c284e940a91f35af99989fb1ea5144fbc2d2e74fa2382d2353e8548279e6c2b6",
       "expires_at": "2027-12-31",
-      "code_digest": "f01aee870190b311d148e8c311e775077124f0c287c14dd13f422ada4da6bf3f"
+      "code_digest": "84ec52ad05f6084dea271f939d4210a05fc239590138f91e8950e0b1c4f04202"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",

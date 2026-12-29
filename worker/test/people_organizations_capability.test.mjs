@@ -55,6 +55,20 @@ test("capability provider preserves exact identity, relation state, and freshnes
   assert.equal("search_text" in browse.results[0], false);
 });
 
+// The City's council list held 54 terms twice on December 29, 2026, and every
+// people and organizations answer was refused for it.
+test("an exact copy of a row is read once, and two different rows under one id are refused", async () => {
+  const browse = (rows) => executeOrganizationsBrowse(
+    workerPeopleOrganizations({ PEOPLE_ORGANIZATIONS_READ_MODEL: { ...model, rows } }).browse, { limit: 10 },
+  );
+  const repeated = await browse([...model.rows, { ...model.rows[0] }]);
+  assert.equal(repeated.availability, "complete");
+  assert.deepEqual(repeated.results.map((row) => row.id).sort(), ["agency:id:parks", "official:42"]);
+  assert.equal(repeated.total_matches, 2);
+  const conflicting = await browse([...model.rows, { ...model.rows[0], label: "Someone Else" }]);
+  assert.equal(conflicting.availability, "unavailable");
+});
+
 test("HTTP and MCP adapters delegate to the same capability result", async () => {
   const direct = await executePeopleGet(workerPeopleOrganizations(env).get, { entityId: "official:42" });
   const http = await handlePeopleOrganizations(new Request("https://api.cityscroll.org/people-organizations?id=official%3A42"), env);
