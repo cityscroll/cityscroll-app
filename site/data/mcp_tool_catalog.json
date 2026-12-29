@@ -21,7 +21,8 @@
     "meetings.browse@1",
     "rules.browse@1",
     "exams.browse@1",
-    "procurement.oversight.get@1"
+    "procurement.oversight.get@1",
+    "vendor.payments.get@1"
   ],
   "tools": [
     {
@@ -871,7 +872,7 @@
         "overflow": "An explicit tool error asks for a smaller page or narrower filters; civic facts are never silently removed."
       },
       "authority_class": "public_read",
-      "description": "Get the bounded public dossier for one exact canonical CityScroll entity. Preserves attributed disagreements, availability, provenance, and public redaction.",
+      "description": "Get the bounded public dossier for one exact canonical CityScroll entity. Preserves attributed disagreements, availability, provenance, and public redaction. A vendor dossier also carries payments: the money the City paid it by fiscal year and agency, which is not contract value, with related payees listed separately. To start from a company name, use get_vendor_payments.",
       "schema_reference": "entity.dossier.get@1",
       "capability_reference": "entity.dossier.get@1",
       "input_schema": {
@@ -2069,7 +2070,7 @@
         "overflow": "An explicit tool error asks for a smaller page or narrower filters; civic facts are never silently removed."
       },
       "authority_class": "public_read",
-      "description": "Rank groups by agency, vendor, fiscal year, or amount band. Uses the registered-contract population. Reports registered value or contract count, a scope denominator, and coverage. Each group gives contract_count, contract_sample (default 10, maximum 50; id, procurement_id, canonical href), and an exact browse_contracts continuation. Null procurement_id/href means no individual detail record is published. Groups are paginated in filters.pagination to keep research responses below 64 KiB; repeat the same filters with next_cursor. Does not report payments or spending. Omit agency to discover filters.discovery.agency.accepted_labels; retry an unrecognized label using a suggested exact label. fiscal_year is derived from registration date, July 1 through June 30.",
+      "description": "Rank groups by agency, vendor, fiscal year, or amount band. Uses the registered-contract population. Reports registered value or contract count, a scope denominator, and coverage. Each group gives contract_count, contract_sample (default 10, maximum 50; id, procurement_id, canonical href), and an exact browse_contracts continuation. Null procurement_id/href means no individual detail record is published. Groups are paginated in filters.pagination to keep research responses below 64 KiB; repeat the same filters with next_cursor. Does not report payments or spending: get_vendor_payments does, for one company. Omit agency to discover filters.discovery.agency.accepted_labels; retry an unrecognized label using a suggested exact label. fiscal_year is derived from registration date, July 1 through June 30.",
       "schema_reference": "contracts.analysis@1",
       "capability_reference": "contracts.analysis@1",
       "input_schema": {
@@ -2410,6 +2411,298 @@
             "availability": "complete",
             "measure": "unique registered contracts",
             "drillThrough": "contract_sample and exact registered-population contracts.browse@1 continuation"
+          }
+        }
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "store_access": "provider-only"
+    },
+    {
+      "name": "get_vendor_payments",
+      "operation_class": "read",
+      "research_response": {
+        "maximum_bytes": 65536,
+        "byte_basis": "UTF-8 JSON tool result, including content and structuredContent",
+        "identifier_default": 10,
+        "identifier_maximum": 50,
+        "continuation": "Analysis: group.browse and filters.pagination. Other identifier arrays: counts and replay arguments in content, with identifier_offset/identifier_limit.",
+        "overflow": "An explicit tool error asks for a smaller page or narrower filters; civic facts are never silently removed."
+      },
+      "authority_class": "public_read",
+      "description": "How much did the City pay this company? Give a company name in any spelling and get the money New York City paid it: the total for the latest finished fiscal year, each fiscal year held, the split by agency, the number of payments, the date read, and related payees such as joint ventures listed separately with their own totals. Figures are money paid, added up from every Checkbook NYC payment to the company as main contractor. They are not contract value: for that use browse_contracts or analyze_contracts. If several payees match the name, it lists them with their totals and adds nothing up.",
+      "schema_reference": "vendor.payments.get@1",
+      "capability_reference": "vendor.payments.get@1",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "company": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240,
+            "description": "Company name, for example AECOM USA Inc. Capitals, spacing and punctuation do not matter. A vendor id from browse_organizations also works."
+          },
+          "identifier_path": {
+            "type": "string",
+            "maxLength": 1024,
+            "description": "JSON Pointer to the identifier array named by a continuation."
+          },
+          "identifier_offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Offset for identifier arrays only; use the returned continuation with unchanged result filters."
+          },
+          "identifier_limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10,
+            "description": "Maximum identifiers per array; counts and replay continuations accompany sampled arrays."
+          }
+        },
+        "required": [
+          "company"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "capability_reference",
+          "availability",
+          "company",
+          "measure",
+          "matched_by",
+          "payments",
+          "matches",
+          "coverage",
+          "freshness",
+          "error"
+        ],
+        "properties": {
+          "capability_reference": {
+            "type": "string",
+            "const": "vendor.payments.get@1"
+          },
+          "availability": {
+            "type": "string",
+            "enum": [
+              "available",
+              "several_matches",
+              "not_found",
+              "unavailable"
+            ]
+          },
+          "company": {
+            "type": "string"
+          },
+          "measure": {
+            "type": "object",
+            "required": [
+              "id",
+              "label",
+              "definition"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "const": "money_paid"
+              },
+              "label": {
+                "type": "string"
+              },
+              "definition": {
+                "type": "string"
+              }
+            }
+          },
+          "matched_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "exact_name",
+              "company_name",
+              "only_match",
+              null
+            ]
+          },
+          "payments": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "slug": {
+                "type": "string"
+              },
+              "printed_names": {
+                "type": "array"
+              },
+              "lead_year": {
+                "type": "object"
+              },
+              "total": {
+                "type": "object"
+              },
+              "by_year": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "fiscal_year",
+                    "payments",
+                    "amount_usd"
+                  ],
+                  "properties": {
+                    "fiscal_year": {
+                      "type": "integer",
+                      "description": "The year it ends: fiscal 2026 ran July 1, 2025 through June 30, 2026."
+                    },
+                    "complete": {
+                      "type": "boolean",
+                      "description": "False while the City is still paying in that year."
+                    },
+                    "payments": {
+                      "type": "integer",
+                      "description": "How many payments."
+                    },
+                    "amount_usd": {
+                      "type": "string",
+                      "description": "Dollars paid, exact, with two decimals."
+                    }
+                  }
+                }
+              },
+              "related_payees": {
+                "type": "array",
+                "maxItems": 12
+              },
+              "related_payees_note": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "record": {
+                "type": "object"
+              }
+            }
+          },
+          "matches": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "maxItems": 10,
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "slug",
+                "by_year"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "slug": {
+                  "type": "string"
+                },
+                "by_year": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "fiscal_year",
+                      "payments",
+                      "amount_usd"
+                    ],
+                    "properties": {
+                      "fiscal_year": {
+                        "type": "integer",
+                        "description": "The year it ends: fiscal 2026 ran July 1, 2025 through June 30, 2026."
+                      },
+                      "complete": {
+                        "type": "boolean",
+                        "description": "False while the City is still paying in that year."
+                      },
+                      "payments": {
+                        "type": "integer",
+                        "description": "How many payments."
+                      },
+                      "amount_usd": {
+                        "type": "string",
+                        "description": "Dollars paid, exact, with two decimals."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "coverage": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "freshness": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "bounds": {
+        "input": {
+          "companyMaximumLength": 240
+        },
+        "output": {
+          "maximumAgenciesPerYear": 25,
+          "maximumYears": 12,
+          "maximumRelatedPayees": 12,
+          "maximumMatches": 10,
+          "maximumBytes": 57344
+        }
+      },
+      "examples": [
+        {
+          "input": {
+            "company": "AECOM USA Inc"
+          },
+          "output": {
+            "availability": "available",
+            "matched_by": "exact_name",
+            "measure": "money_paid",
+            "fiscal_year": 2026,
+            "payments": 11835,
+            "amount_usd": "108535490.43"
+          }
+        },
+        {
+          "input": {
+            "company": "engineering"
+          },
+          "output": {
+            "availability": "several_matches",
+            "maximumMatches": 10
           }
         }
       ],
@@ -2873,7 +3166,7 @@
         "overflow": "An explicit tool error asks for a smaller page or narrower filters; civic facts are never silently removed."
       },
       "authority_class": "public_read",
-      "description": "Browse the bounded typed People and organizations snapshot with exact row-kind and token filters. Results retain published, empty, or unknown relation states and read-model freshness.",
+      "description": "Browse the bounded typed People and organizations snapshot with exact row-kind and token filters. Results retain published, empty, or unknown relation states and read-model freshness. Vendor rows cover every company the City has paid in the fiscal years held or that is named on a contract record. Payments on a row are money the City paid, not contract value. The number of contract records is a count, not dollars.",
       "schema_reference": "organizations.browse@1",
       "capability_reference": "organizations.browse@1",
       "input_schema": {

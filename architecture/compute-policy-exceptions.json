@@ -11675,6 +11675,335 @@
       "evidence_digest": "a056512b7ecc46274988cd8a3082b9ca02319e63824f461679a071f022219dd0",
       "expires_at": "2027-12-31",
       "code_digest": "e042803411efaa5540eab87e873e54406f99ba2c0e96755503075215834849d5"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "procurement-records",
+      "path": "worker/src/lib/vendor_directory.mjs",
+      "symbol": "contractCounts",
+      "input_scale": {
+        "max_rows": 60000,
+        "unit": "published payee names, plus the published contract index"
+      },
+      "budget": {
+        "value": 1500,
+        "unit": "ms"
+      },
+      "rationale": "Counts contract records under each company name once per isolate every ten minutes; the published index is read whole by every contract browse already.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "the full fiscal 2026 payee list (33,462 names) and 21,000 contract index entries, served from memory; each sample is a first read in a new isolate: parse, index by company name and one two-word query",
+        "sampling": "One warm-up pass, then five timed passes with performance.now().",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "cccaaaf3030924e82be86c6ed288d5af89f3e8144edd3a7224e6778af1ac023f",
+          "revisions": {
+            "candidate": "vendor-payment-lookup"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 290,
+            "unit": "MiB process rss"
+          },
+          "samples": [
+            164.48012499999993,
+            159.32212500000003,
+            142.8459580000001,
+            135.3207910000001,
+            132.28270800000018
+          ],
+          "median": 142.8459580000001
+        }
+      },
+      "expires_at": "2027-12-31",
+      "code_digest": "be364bfacc3c784a56bf933331520f72691d2556f01f13ad1bfeca97a0d6d9eb",
+      "evidence_digest": "c64d40e83140f766032435fc855e8b6064b81b925984d3f1fc7e2d5c1529ad79"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "procurement-records",
+      "path": "worker/src/lib/vendor_directory.mjs",
+      "symbol": "payeesByKey",
+      "input_scale": {
+        "max_rows": 60000,
+        "unit": "published payee names, plus the published contract index"
+      },
+      "budget": {
+        "value": 1500,
+        "unit": "ms"
+      },
+      "rationale": "Groups the published payee names by company name once per release in an isolate; later calls reuse it.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "the full fiscal 2026 payee list (33,462 names) and 21,000 contract index entries, served from memory; each sample is a first read in a new isolate: parse, index by company name and one two-word query",
+        "sampling": "One warm-up pass, then five timed passes with performance.now().",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "cccaaaf3030924e82be86c6ed288d5af89f3e8144edd3a7224e6778af1ac023f",
+          "revisions": {
+            "candidate": "vendor-payment-lookup"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 290,
+            "unit": "MiB process rss"
+          },
+          "samples": [
+            164.48012499999993,
+            159.32212500000003,
+            142.8459580000001,
+            135.3207910000001,
+            132.28270800000018
+          ],
+          "median": 142.8459580000001
+        }
+      },
+      "expires_at": "2027-12-31",
+      "code_digest": "e13c642fad29fda4f6eae9fa30e9bb37ffc1014cb98e4d183acea354069a7e85",
+      "evidence_digest": "c64d40e83140f766032435fc855e8b6064b81b925984d3f1fc7e2d5c1529ad79"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "procurement-records",
+      "path": "worker/src/lib/vendor_directory.mjs",
+      "symbol": "readVendorDirectorySources",
+      "input_scale": {
+        "max_rows": 60000,
+        "unit": "published payee names, plus the published contract index"
+      },
+      "budget": {
+        "value": 1500,
+        "unit": "ms"
+      },
+      "rationale": "Scans the grouped company names once per vendor query to find the words asked for; a page of at most 100 rows is returned.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "the full fiscal 2026 payee list (33,462 names) and 21,000 contract index entries, served from memory; each sample is a first read in a new isolate: parse, index by company name and one two-word query",
+        "sampling": "One warm-up pass, then five timed passes with performance.now().",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "cccaaaf3030924e82be86c6ed288d5af89f3e8144edd3a7224e6778af1ac023f",
+          "revisions": {
+            "candidate": "vendor-payment-lookup"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 290,
+            "unit": "MiB process rss"
+          },
+          "samples": [
+            164.48012499999993,
+            159.32212500000003,
+            142.8459580000001,
+            135.3207910000001,
+            132.28270800000018
+          ],
+          "median": 142.8459580000001
+        }
+      },
+      "expires_at": "2027-12-31",
+      "code_digest": "788702f684a7b5b0e275e6a37f60e765be99416998ed40c0c4d5d39d33cc04d6",
+      "evidence_digest": "c64d40e83140f766032435fc855e8b6064b81b925984d3f1fc7e2d5c1529ad79"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "procurement-records",
+      "path": "worker/src/people_organizations.mjs",
+      "symbol": "vendorSources",
+      "input_scale": {
+        "max_rows": 60000,
+        "unit": "published payee names, plus the published contract index"
+      },
+      "budget": {
+        "value": 1500,
+        "unit": "ms"
+      },
+      "rationale": "Only calls readVendorDirectorySources, whose measured work this is.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "the full fiscal 2026 payee list (33,462 names) and 21,000 contract index entries, served from memory; each sample is a first read in a new isolate: parse, index by company name and one two-word query",
+        "sampling": "One warm-up pass, then five timed passes with performance.now().",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "cccaaaf3030924e82be86c6ed288d5af89f3e8144edd3a7224e6778af1ac023f",
+          "revisions": {
+            "candidate": "vendor-payment-lookup"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 290,
+            "unit": "MiB process rss"
+          },
+          "samples": [
+            164.48012499999993,
+            159.32212500000003,
+            142.8459580000001,
+            135.3207910000001,
+            132.28270800000018
+          ],
+          "median": 142.8459580000001
+        }
+      },
+      "expires_at": "2027-12-31",
+      "code_digest": "63ad45007aef1bfafd90ebb467ab65bd0ba804839461c3859fcdbdcf1452ae9c",
+      "evidence_digest": "c64d40e83140f766032435fc855e8b6064b81b925984d3f1fc7e2d5c1529ad79"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "procurement-records",
+      "path": "worker/src/vendor_payments.mjs",
+      "symbol": "viewOf",
+      "input_scale": {
+        "max_rows": 2000,
+        "unit": "agency rows of one company's record"
+      },
+      "budget": {
+        "value": 20,
+        "unit": "ms"
+      },
+      "rationale": "Shapes one company's published record; the record is bounded by the fiscal years held and the City's agencies.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "one synthetic payee record: 12 fiscal years of 160 agencies",
+        "sampling": "One warm-up pass, then five timed passes with performance.now().",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "a1d08ceb7ea3f65e0bac21941758382e65492cf8b868da9fb01357192adb6762",
+          "revisions": {
+            "candidate": "vendor-payment-lookup"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 290,
+            "unit": "MiB process rss"
+          },
+          "samples": [
+            0.21870899999998983,
+            0.19983300000012605,
+            0.2048339999998916,
+            0.18262499999991633,
+            0.17995799999994233
+          ],
+          "median": 0.19983300000012605
+        }
+      },
+      "expires_at": "2027-12-31",
+      "code_digest": "33ea3d2bc5009f4e849fb9fb157cef92d2a2e541acfc38638e119fae8bfac80a",
+      "evidence_digest": "f7224830d3bfc2beaaaabfa039823f0f04c397c5cf153e85c806883561fcd425"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "procurement-records",
+      "path": "worker/src/vendor_payments.mjs",
+      "symbol": "<module>",
+      "input_scale": {
+        "max_rows": 2000,
+        "unit": "agency rows of one company's record"
+      },
+      "budget": {
+        "value": 20,
+        "unit": "ms"
+      },
+      "rationale": "The module imports vendorPaymentsView, whose measured work this is.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "one synthetic payee record: 12 fiscal years of 160 agencies",
+        "sampling": "One warm-up pass, then five timed passes with performance.now().",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "a1d08ceb7ea3f65e0bac21941758382e65492cf8b868da9fb01357192adb6762",
+          "revisions": {
+            "candidate": "vendor-payment-lookup"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 290,
+            "unit": "MiB process rss"
+          },
+          "samples": [
+            0.21870899999998983,
+            0.19983300000012605,
+            0.2048339999998916,
+            0.18262499999991633,
+            0.17995799999994233
+          ],
+          "median": 0.19983300000012605
+        }
+      },
+      "expires_at": "2027-12-31",
+      "code_digest": "acc7116cd2f225d799ab45c6c3e71b2de1b7b0bac7ed999696be3c43369650dc",
+      "evidence_digest": "f7224830d3bfc2beaaaabfa039823f0f04c397c5cf153e85c806883561fcd425"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "procurement-records",
+      "path": "site/vendor_capability_page.mjs",
+      "symbol": "buildVendorDirectoryView",
+      "input_scale": {
+        "max_rows": 500,
+        "unit": "vendor rows one directory page reads"
+      },
+      "budget": {
+        "value": 50,
+        "unit": "ms"
+      },
+      "rationale": "Groups and orders at most the 500 vendor rows one directory page reads.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "500 synthetic vendor rows and 90 agencies",
+        "sampling": "One warm-up pass, then five timed passes with performance.now().",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "7d6f56b0f98db9cdde50a0dab942d6dc50868924b4fdc3d261972342fde26901",
+          "revisions": {
+            "candidate": "vendor-payment-lookup"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 290,
+            "unit": "MiB process rss"
+          },
+          "samples": [
+            1.065417000000025,
+            0.6947089999998752,
+            0.6674160000000029,
+            0.6613330000000133,
+            0.7746250000000146
+          ],
+          "median": 0.6947089999998752
+        }
+      },
+      "expires_at": "2027-12-31",
+      "code_digest": "6de0dd1d1afae26d06f0e205a2e3f9b0bffba16a850ea294d6620635d6b10640",
+      "evidence_digest": "2aa9985bdbe3e9acafcb30a8a7a6e4957d7858f64bd803c26a58a8c54b532230"
     }
   ]
 }

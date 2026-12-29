@@ -122,9 +122,11 @@ async function readVendorRows(env, query) {
     first ||= result;
     rows.push(...result.results);
     cursor = clean(result.pagination?.next_cursor, 400);
-    if (!result.pagination?.truncated || !cursor) break;
+    // Unfiltered, this page lists the vendors with matched award notices. They
+    // come first; every other paid or contracted company is found by name.
+    if (!result.pagination?.truncated || !cursor || (!query && !result.results.at(-1)?.award_count)) break;
   }
-  return { ...first, results: rows };
+  return { ...first, results: query ? rows : rows.filter((row) => row.award_count > 0) };
 }
 
 async function parseOrganizationsModel(response) {
@@ -239,6 +241,8 @@ function vendorRow(row) {
     award_count: Number.isInteger(row.award_count) ? row.award_count : 0,
     agency_count: Number.isInteger(row.agency_count) ? row.agency_count : 0,
     agency_ids: Array.isArray(row.agency_ids) ? row.agency_ids.map((id) => clean(id, 200)).filter(Boolean) : [],
+    ...(row.payments?.measure === "money_paid" ? { paid: { amount_usd: row.payments.amount_usd, fiscal_year: row.payments.fiscal_year, complete: row.payments.complete } } : {}),
+    ...(Number.isInteger(row.contract_record_count) ? { contract_record_count: row.contract_record_count } : {}),
   };
 }
 
@@ -299,6 +303,7 @@ export function buildVendorDirectoryView({ query = "", agency = "", page = 1 } =
   const matched = (selected ? all.filter((vendor) => vendor.agency_ids.includes(selected)) : all)
     .sort((left, right) => right.award_count - left.award_count
       || right.agency_count - left.agency_count
+      || (Number(right.paid?.amount_usd) || 0) - (Number(left.paid?.amount_usd) || 0)
       || left.title.localeCompare(right.title));
   const pageCount = Math.max(1, Math.ceil(matched.length / VENDOR_DIRECTORY_PAGE_SIZE));
   const current = Math.min(Math.max(1, Math.trunc(Number(page)) || 1), pageCount);
@@ -312,6 +317,8 @@ export function buildVendorDirectoryView({ query = "", agency = "", page = 1 } =
     agencies,
     items,
     total_count: matched.length,
+    // A broad name can match more companies than one page load reads.
+    ...(base.query && !selected && browse.total_matches > browse.results.length ? { all_matches: browse.total_matches } : {}),
     page: current,
     page_count: pageCount,
     registered: registeredRows(reads.registered),
@@ -401,7 +408,12 @@ function awardFact(countValue) {
 }
 
 function renderVendorItem(item) {
-  const facts = [awardFact(item.award_count), item.agency_count ? plural(item.agency_count, "agency", "agencies") : ""].filter(Boolean);
+  const facts = [
+    item.paid ? `City paid ${vendorMoney(Number(item.paid.amount_usd))} in fiscal ${item.paid.fiscal_year}${item.paid.complete ? "" : " so far"}` : "",
+    awardFact(item.award_count),
+    item.agency_count ? plural(item.agency_count, "agency", "agencies") : "",
+    !item.award_count && item.contract_record_count ? plural(item.contract_record_count, "contract record") : "",
+  ].filter(Boolean);
   return recordCardHTML({
     id: item.id,
     kind: "record",
@@ -443,6 +455,9 @@ function renderPagination(view) {
 function directoryLede(view) {
   if (view.state === "unavailable") return "";
   const scope = [view.query ? `matching “${view.query}”` : "", view.agency_label ? `with ${view.agency_label}` : ""].filter(Boolean).join(" ");
+  if (view.query) {
+    return `${view.all_matches ? `${count(view.total_count)} of ${plural(view.all_matches, "vendor")}` : plural(view.total_count, "vendor")} ${scope}`;
+  }
   return `${plural(view.total_count, "vendor")} with matched award notices${scope ? ` ${scope}` : ""}`;
 }
 
@@ -459,7 +474,7 @@ function directoryBody(view) {
     ? `<section class="vendor-directory-section" aria-labelledby="vendor-registered"><h2 id="vendor-registered">Largest registered value</h2><ol class="cap-list vendor-directory-list">${view.registered.map(renderRegisteredItem).join("")}</ol></section>`
     : "";
   const asOf = view.as_of ? ` As of ${esc(humanDateText(view.as_of))}.` : "";
-  const provenance = `<aside class="vendor-provenance" aria-label="Sources"><p>Vendors are grouped by the name published in City Record award notices. Registered values are Checkbook contract registrations.${asOf}</p></aside>`;
+  const provenance = `<aside class="vendor-provenance" aria-label="Sources"><p>Vendors are grouped by the name published in City Record award notices. Registered values are Checkbook contract registrations.${view.items.some((item) => item.paid) ? " Amounts the City paid are Checkbook payments. They are not contract values." : ""}${asOf}</p></aside>`;
   return `${header}${renderSearch(view)}${ranked}${registered}${provenance}`;
 }
 

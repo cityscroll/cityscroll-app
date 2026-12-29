@@ -76,3 +76,68 @@ export async function handleVendorPaymentRequest(request, env, servedPath, manif
   }
   return new Response(request.method === "HEAD" ? null : record.text, { status: 200, headers });
 }
+
+/**
+ * Reads one published address in process, exactly as the public address serves
+ * it. Null means the release does not hold it; an unpublished release throws,
+ * so "no payments" is never said when the totals could not be read.
+ */
+async function readPublished(env, path, headers = {}) {
+  const { handleDataPlaneRequest } = await import("./data_plane_origin.mjs");
+  const response = await handleDataPlaneRequest(new Request(`https://api.cityscroll.org${path}`, { headers }), env);
+  if (response?.status === 404) return null;
+  if (!response || (!response.ok && response.status !== 304)) throw new Error(`published payment totals could not be read (${response?.status || "no release"})`);
+  return response;
+}
+
+/** One company's published record by any spelling of its name: `{ document, url, sha256 }` or null. */
+export async function fetchVendorPaymentRecord(env, name) {
+  const slug = vendorPaymentSlug(name);
+  if (!slug) return null;
+  const response = await readPublished(env, vendorPaymentPath(slug));
+  if (!response) return null;
+  const text = await response.text();
+  const document = JSON.parse(text);
+  return { document, url: `https://api.cityscroll.org${vendorPaymentPath(document.slug)}`, sha256: await sha256Hex(text) };
+}
+
+/** Payee slugs that share a company name once its legal suffix is set aside, largest first. */
+export async function fetchPayeesByStem(env, stemKey) {
+  if (!stemKey) return [];
+  const response = await readPublished(env, `/${PREFIX}stems/${(await sha256Hex(stemKey))[0]}.json`);
+  const stems = response ? (await response.json()).stems : {};
+  return Object.hasOwn(stems, stemKey) ? stems[stemKey] : [];
+}
+
+let heldNames = null;
+
+/**
+ * Every published payee name with its totals. `rows` stay as published, one
+ * short array per payee, because the list is long and a reader wants few of
+ * them; `payee(row)` spells one out. Held in the isolate and checked against
+ * the release on each call.
+ */
+export async function fetchPayeeNames(env) {
+  const store = env?.DATA_PLANE;
+  const known = heldNames?.store === store ? heldNames : null;
+  const response = await readPublished(env, `/${PREFIX}names.json`, known ? { "if-none-match": known.etag } : {});
+  if (!response) throw new Error("published payment totals hold no names");
+  if (response.status === 304) return known.names;
+  const { years, payees: rows } = await response.json();
+  const payee = (row) => ({
+    name: row[0],
+    slug: vendorPaymentSlug(row[0]),
+    by_year: years.flatMap((year, index) => {
+      const payments = row[2 + index * 2];
+      return payments ? [{ fiscal_year: year.fiscal_year, complete: year.complete, payments, amount_usd: centsText(row[1 + index * 2]) }] : [];
+    }),
+  });
+  const names = { years, rows, payee };
+  heldNames = { store, etag: response.headers.get("etag"), names };
+  return names;
+}
+
+function centsText(value) {
+  const digits = String(Math.abs(value)).padStart(3, "0");
+  return `${value < 0 ? "-" : ""}${digits.slice(0, -2)}.${digits.slice(-2)}`;
+}

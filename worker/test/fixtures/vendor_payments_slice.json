@@ -1,0 +1,539 @@
+{
+ "from": "Checkbook NYC spending, fiscal 2026, read 2026-12-26",
+ "index": {
+  "schema": "cityscroll.vendor_payments_index.v1",
+  "build_commit": "fixture",
+  "measure": "money_paid",
+  "source": {
+   "name": "Checkbook NYC",
+   "url": "https://www.checkbooknyc.com/"
+  },
+  "counts": "Payments to prime payees. Payments a prime vendor passed on to a sub-vendor are left out so no dollar is counted twice, and payroll is not included.",
+  "payees": 33463,
+  "shard_rule": "shards/<first two hex digits of the SHA-256 of the payee key>.json",
+  "years": [
+   {
+    "fiscal_year": 2026,
+    "complete": true,
+    "read_at": "2026-12-26T03:47:34.023Z",
+    "capture_digest": "df462bc6c8134d1e55095b33bd9066a1628d08bc756c96b1ac4142724905b4da",
+    "rows": 2914036,
+    "sub_vendor_rows": 14106,
+    "payroll_rows_not_included": 437963,
+    "payments": 2899930,
+    "amount_usd": "100833149138.94",
+    "payees": 33463,
+    "payees_amount_usd": "100833149138.94",
+    "reconciled": true
+   }
+  ]
+ },
+ "names": {
+  "schema": "cityscroll.vendor_payment_names.v1",
+  "build_commit": "fixture",
+  "measure": "money_paid",
+  "source": {
+   "name": "Checkbook NYC",
+   "url": "https://www.checkbooknyc.com/"
+  },
+  "years": [
+   {
+    "fiscal_year": 2026,
+    "complete": true,
+    "read_at": "2026-12-26T03:47:34.023Z"
+   }
+  ],
+  "columns": [
+   "name",
+   "fy2026_cents",
+   "fy2026_payments"
+  ],
+  "payees": [
+   [
+    "AECOM USA INC",
+    10853549043,
+    11835
+   ],
+   [
+    "STV CONSTRUCTION INC.",
+    6840980062,
+    4893
+   ],
+   [
+    "AECOM-HILL JV",
+    2888076919,
+    143
+   ],
+   [
+    "WSP USA INC",
+    2469608447,
+    1806
+   ],
+   [
+    "STV INC.",
+    1502032386,
+    770
+   ],
+   [
+    "STV-DELVE UNDERGROUND A JOINT VENTURE",
+    975448674,
+    16
+   ],
+   [
+    "BCAS PARTNERS A GF-STV JV",
+    635387804,
+    12
+   ],
+   [
+    "PTG-WSP ESA JV",
+    239143375,
+    19
+   ],
+   [
+    "WSP USA SOLUTIONS INC",
+    213834313,
+    55
+   ],
+   [
+    "STV ARCHITECTS PC",
+    201959958,
+    57
+   ],
+   [
+    "DEWBERRY-STV",
+    121339532,
+    14
+   ],
+   [
+    "HAZEN STV JOINT VENTURE",
+    57251875,
+    12
+   ],
+   [
+    "RBA-WSP PARSONS BRINCKERHOFF",
+    49476223,
+    8
+   ],
+   [
+    "BRADFORD STV JOINT VENTURE",
+    47243615,
+    5
+   ],
+   [
+    "WSP USA BUILDINGS INC",
+    35684132,
+    32
+   ]
+  ]
+ },
+ "payees": {
+  "AECOMUSAINC": {
+   "slug": "aecom-usa-inc",
+   "name": "AECOM USA INC",
+   "names": [
+    {
+     "name": "AECOM USA INC",
+     "payments": 11834
+    },
+    {
+     "name": "AECOM USA, INC.",
+     "payments": 1
+    }
+   ],
+   "by_year": [
+    {
+     "fiscal_year": 2026,
+     "complete": true,
+     "payments": 11835,
+     "amount_usd": "108535490.43",
+     "first_issue_date": "2025-07-01",
+     "last_issue_date": "2026-06-30",
+     "read_at": "2026-12-26T03:47:34.023Z",
+     "by_agency": [
+      {
+       "agency": "Department of Environmental Protection",
+       "payments": 807,
+       "amount_usd": "37008158.31"
+      },
+      {
+       "agency": "SCHOOL CONSTRUCTION AUTHORITY",
+       "payments": 10211,
+       "amount_usd": "35692113.96"
+      },
+      {
+       "agency": "Department of Transportation",
+       "payments": 189,
+       "amount_usd": "8517222.20"
+      },
+      {
+       "agency": "WATER SUPPLY",
+       "payments": 13,
+       "amount_usd": "7497617.53"
+      },
+      {
+       "agency": "Health and Hospitals Corporation",
+       "payments": 26,
+       "amount_usd": "7154299.68"
+      },
+      {
+       "agency": "Department of Citywide Administrative Services",
+       "payments": 398,
+       "amount_usd": "5541104.66"
+      },
+      {
+       "agency": "Department of Parks and Recreation",
+       "payments": 98,
+       "amount_usd": "3087541.77"
+      },
+      {
+       "agency": "Department of Design and Construction",
+       "payments": 28,
+       "amount_usd": "2280815.38"
+      },
+      {
+       "agency": "Department of Sanitation",
+       "payments": 49,
+       "amount_usd": "1191438.94"
+      },
+      {
+       "agency": "Department of Small Business Services",
+       "payments": 15,
+       "amount_usd": "480178.00"
+      },
+      {
+       "agency": "Miscellaneous",
+       "payments": 1,
+       "amount_usd": "85000.00"
+      }
+     ],
+     "by_category": [
+      {
+       "category": "Capital Contracts",
+       "payments": 11433,
+       "amount_usd": "99376757.34"
+      },
+      {
+       "category": "Contracts",
+       "payments": 401,
+       "amount_usd": "9073733.09"
+      },
+      {
+       "category": "Others",
+       "payments": 1,
+       "amount_usd": "85000.00"
+      }
+     ]
+    }
+   ],
+   "lines": [],
+   "related": [
+    {
+     "slug": "aecom-hill-jv",
+     "name": "AECOM-HILL JV",
+     "kind": "joint_venture",
+     "by_year": [
+      {
+       "fiscal_year": 2026,
+       "payments": 143,
+       "amount_usd": "28880769.19"
+      }
+     ]
+    }
+   ]
+  },
+  "AECOMHILLJV": {
+   "slug": "aecom-hill-jv",
+   "name": "AECOM-HILL JV",
+   "names": [
+    {
+     "name": "AECOM-HILL JV",
+     "payments": 143
+    }
+   ],
+   "by_year": [
+    {
+     "fiscal_year": 2026,
+     "complete": true,
+     "payments": 143,
+     "amount_usd": "28880769.19",
+     "first_issue_date": "2025-08-01",
+     "last_issue_date": "2026-06-16",
+     "read_at": "2026-12-26T03:47:34.023Z",
+     "by_agency": [
+      {
+       "agency": "Department of Correction",
+       "payments": 143,
+       "amount_usd": "28880769.19"
+      }
+     ],
+     "by_category": [
+      {
+       "category": "Capital Contracts",
+       "payments": 143,
+       "amount_usd": "28880769.19"
+      }
+     ]
+    }
+   ],
+   "lines": [],
+   "related": [
+    {
+     "slug": "aecom-usa-inc",
+     "name": "AECOM USA INC",
+     "kind": "similar_name",
+     "by_year": [
+      {
+       "fiscal_year": 2026,
+       "payments": 11835,
+       "amount_usd": "108535490.43"
+      }
+     ]
+    }
+   ]
+  },
+  "WSPUSAINC": {
+   "slug": "wsp-usa-inc",
+   "name": "WSP USA INC",
+   "names": [
+    {
+     "name": "WSP USA INC",
+     "payments": 1806
+    }
+   ],
+   "by_year": [
+    {
+     "fiscal_year": 2026,
+     "complete": true,
+     "payments": 1806,
+     "amount_usd": "24696084.47",
+     "first_issue_date": "2025-07-07",
+     "last_issue_date": "2026-06-24",
+     "read_at": "2026-12-26T03:47:34.023Z",
+     "by_agency": [
+      {
+       "agency": "SCHOOL CONSTRUCTION AUTHORITY",
+       "payments": 1638,
+       "amount_usd": "16877077.05"
+      },
+      {
+       "agency": "Department of Transportation",
+       "payments": 103,
+       "amount_usd": "6028381.02"
+      },
+      {
+       "agency": "Department of Environmental Protection",
+       "payments": 19,
+       "amount_usd": "1332041.85"
+      },
+      {
+       "agency": "Department of Emergency Management",
+       "payments": 42,
+       "amount_usd": "362168.19"
+      },
+      {
+       "agency": "Department of City Planning",
+       "payments": 4,
+       "amount_usd": "96416.36"
+      }
+     ],
+     "by_category": [
+      {
+       "category": "Capital Contracts",
+       "payments": 1736,
+       "amount_usd": "23105904.96"
+      },
+      {
+       "category": "Contracts",
+       "payments": 70,
+       "amount_usd": "1590179.51"
+      }
+     ]
+    }
+   ],
+   "lines": [],
+   "related": [
+    {
+     "slug": "ptg-wsp-esa-jv",
+     "name": "PTG-WSP ESA JV",
+     "kind": "joint_venture",
+     "by_year": [
+      {
+       "fiscal_year": 2026,
+       "payments": 19,
+       "amount_usd": "2391433.75"
+      }
+     ]
+    },
+    {
+     "slug": "wsp-usa-solutions-inc",
+     "name": "WSP USA SOLUTIONS INC",
+     "kind": "similar_name",
+     "by_year": [
+      {
+       "fiscal_year": 2026,
+       "payments": 55,
+       "amount_usd": "2138343.13"
+      }
+     ]
+    },
+    {
+     "slug": "wsp-usa-buildings-inc",
+     "name": "WSP USA BUILDINGS INC",
+     "kind": "similar_name",
+     "by_year": [
+      {
+       "fiscal_year": 2026,
+       "payments": 32,
+       "amount_usd": "356841.32"
+      }
+     ]
+    }
+   ]
+  },
+  "STVINC": {
+   "slug": "stv-inc",
+   "name": "STV INC.",
+   "names": [
+    {
+     "name": "STV INC.",
+     "payments": 770
+    }
+   ],
+   "by_year": [
+    {
+     "fiscal_year": 2026,
+     "complete": true,
+     "payments": 770,
+     "amount_usd": "15020323.86",
+     "first_issue_date": "2025-07-07",
+     "last_issue_date": "2026-06-24",
+     "read_at": "2026-12-26T03:47:34.023Z",
+     "by_agency": [
+      {
+       "agency": "SCHOOL CONSTRUCTION AUTHORITY",
+       "payments": 611,
+       "amount_usd": "5283157.05"
+      },
+      {
+       "agency": "Department of Environmental Protection",
+       "payments": 113,
+       "amount_usd": "3064392.32"
+      },
+      {
+       "agency": "Department of Citywide Administrative Services",
+       "payments": 9,
+       "amount_usd": "2256891.81"
+      },
+      {
+       "agency": "Health and Hospitals Corporation",
+       "payments": 6,
+       "amount_usd": "1972330.39"
+      },
+      {
+       "agency": "Department of Transportation",
+       "payments": 16,
+       "amount_usd": "1703269.32"
+      },
+      {
+       "agency": "Department of City Planning",
+       "payments": 13,
+       "amount_usd": "731740.87"
+      },
+      {
+       "agency": "Department of Correction",
+       "payments": 2,
+       "amount_usd": "8542.10"
+      }
+     ],
+     "by_category": [
+      {
+       "category": "Capital Contracts",
+       "payments": 735,
+       "amount_usd": "14274691.76"
+      },
+      {
+       "category": "Contracts",
+       "payments": 35,
+       "amount_usd": "745632.10"
+      }
+     ]
+    }
+   ],
+   "lines": [],
+   "related": [
+    {
+     "slug": "stv-construction-inc",
+     "name": "STV CONSTRUCTION INC.",
+     "kind": "similar_name",
+     "by_year": [
+      {
+       "fiscal_year": 2026,
+       "payments": 4893,
+       "amount_usd": "68409800.62"
+      }
+     ]
+    },
+    {
+     "slug": "stv-delve-underground-a-joint-venture",
+     "name": "STV-DELVE UNDERGROUND A JOINT VENTURE",
+     "kind": "joint_venture",
+     "by_year": [
+      {
+       "fiscal_year": 2026,
+       "payments": 16,
+       "amount_usd": "9754486.74"
+      }
+     ]
+    },
+    {
+     "slug": "bcas-partners-a-gf-stv-jv",
+     "name": "BCAS PARTNERS A GF-STV JV",
+     "kind": "joint_venture",
+     "by_year": [
+      {
+       "fiscal_year": 2026,
+       "payments": 12,
+       "amount_usd": "6353878.04"
+      }
+     ]
+    },
+    {
+     "slug": "stv-architects-pc",
+     "name": "STV ARCHITECTS PC",
+     "kind": "similar_name",
+     "by_year": [
+      {
+       "fiscal_year": 2026,
+       "payments": 57,
+       "amount_usd": "2019599.58"
+      }
+     ]
+    },
+    {
+     "slug": "hazen-stv-joint-venture",
+     "name": "HAZEN STV JOINT VENTURE",
+     "kind": "joint_venture",
+     "by_year": [
+      {
+       "fiscal_year": 2026,
+       "payments": 12,
+       "amount_usd": "572518.75"
+      }
+     ]
+    },
+    {
+     "slug": "bradford-stv-joint-venture",
+     "name": "BRADFORD STV JOINT VENTURE",
+     "kind": "joint_venture",
+     "by_year": [
+      {
+       "fiscal_year": 2026,
+       "payments": 5,
+       "amount_usd": "472436.15"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

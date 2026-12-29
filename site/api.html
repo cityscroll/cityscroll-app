@@ -462,9 +462,9 @@ rate-limited and cached, and none touches a paid service. Base URL: <code>https:
     {
       "reference": "entity.dossier.get@1",
       "id": "entity.dossier.get",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "title": "Entity Dossier Get",
-      "description": "Get the bounded public dossier for one exact canonical CityScroll entity. Preserves attributed disagreements, availability, provenance, and public redaction.",
+      "description": "Get the bounded public dossier for one exact canonical CityScroll entity. Preserves attributed disagreements, availability, provenance, and public redaction. A vendor dossier also carries payments: the money the City paid it by fiscal year and agency, which is not contract value, with related payees listed separately. To start from a company name, use get_vendor_payments.",
       "owner": "entity-resolution",
       "operation": "read",
       "authority": {
@@ -558,7 +558,8 @@ rate-limited and cached, and none touches a paid service. Base URL: <code>https:
         "entityIdentity": "entity.id",
         "sourceIdentity": "linked_records[].source + assertions[].provenance.source",
         "observationClock": "scope.observed_from + scope.observed_through",
-        "disagreementsPreserved": true
+        "disagreementsPreserved": true,
+        "vendorPayments": "dossier.payments is money the City paid a vendor, from the published payment totals, never contract value; dossier.payments_status is available, none_held or unavailable"
       },
       "freshness": {
         "owner": "D1 entity-resolution read model",
@@ -569,7 +570,7 @@ rate-limited and cached, and none touches a paid service. Base URL: <code>https:
         "module": "worker/src/entity_dossier.mjs",
         "export": "workerD1EntityDossier",
         "store": "Cloudflare D1",
-        "readModel": "canonical entities plus accepted source-record links"
+        "readModel": "canonical entities plus accepted source-record links, with published payment totals for a vendor"
       },
       "transports": [
         {
@@ -1533,7 +1534,7 @@ rate-limited and cached, and none touches a paid service. Base URL: <code>https:
       "id": "contracts.analysis",
       "version": "1.2.1",
       "title": "Contracts Analysis",
-      "description": "Rank groups by agency, vendor, fiscal year, or amount band. Uses the registered-contract population. Reports registered value or contract count, a scope denominator, and coverage. Each group gives contract_count, contract_sample (default 10, maximum 50; id, procurement_id, canonical href), and an exact browse_contracts continuation. Null procurement_id/href means no individual detail record is published. Groups are paginated in filters.pagination to keep research responses below 64 KiB; repeat the same filters with next_cursor. Does not report payments or spending. Omit agency to discover filters.discovery.agency.accepted_labels; retry an unrecognized label using a suggested exact label. fiscal_year is derived from registration date, July 1 through June 30.",
+      "description": "Rank groups by agency, vendor, fiscal year, or amount band. Uses the registered-contract population. Reports registered value or contract count, a scope denominator, and coverage. Each group gives contract_count, contract_sample (default 10, maximum 50; id, procurement_id, canonical href), and an exact browse_contracts continuation. Null procurement_id/href means no individual detail record is published. Groups are paginated in filters.pagination to keep research responses below 64 KiB; repeat the same filters with next_cursor. Does not report payments or spending: get_vendor_payments does, for one company. Omit agency to discover filters.discovery.agency.accepted_labels; retry an unrecognized label using a suggested exact label. fiscal_year is derived from registration date, July 1 through June 30.",
       "owner": "procurement",
       "operation": "read",
       "authority": {
@@ -1882,9 +1883,9 @@ rate-limited and cached, and none touches a paid service. Base URL: <code>https:
     {
       "reference": "organizations.browse@1",
       "id": "organizations.browse",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "title": "Organizations Browse",
-      "description": "Browse the bounded typed People and organizations snapshot with exact row-kind and token filters. Results retain published, empty, or unknown relation states and read-model freshness.",
+      "description": "Browse the bounded typed People and organizations snapshot with exact row-kind and token filters. Results retain published, empty, or unknown relation states and read-model freshness. Vendor rows cover every company the City has paid in the fiscal years held or that is named on a contract record. Payments on a row are money the City paid, not contract value. The number of contract records is a count, not dollars.",
       "owner": "people-organizations",
       "operation": "read",
       "authority": {
@@ -1903,7 +1904,7 @@ rate-limited and cached, and none touches a paid service. Base URL: <code>https:
           "query": "case-insensitive token match over the existing read-model search_text projection",
           "kind": "exact row kind from the closed vocabulary"
         },
-        "ordering": "row kind order, then label, then exact row id (the existing read-model order)",
+        "ordering": "row kind order, then label, then exact row id (the existing read-model order); companies known only from payments or contract records follow, by dollars paid in the newest year held and then by name",
         "pagination": "opaque cursor after the last exact row id",
         "limits": {
           "queryMaximumLength": 240,
@@ -2005,7 +2006,7 @@ rate-limited and cached, and none touches a paid service. Base URL: <code>https:
         "id": "worker-static.people-organizations.browse",
         "module": "worker/src/people_organizations.mjs",
         "export": "workerPeopleOrganizations",
-        "store": "precomputed people and organizations read model",
+        "store": "precomputed people and organizations read model, published payment totals and contract index",
         "readModel": "typed People + organizations rows"
       },
       "transports": [
@@ -3418,6 +3419,173 @@ rate-limited and cached, and none touches a paid service. Base URL: <code>https:
           ]
         }
       ]
+    },
+    {
+      "reference": "vendor.payments.get@1",
+      "id": "vendor.payments.get",
+      "version": "1.0.0",
+      "title": "Vendor Payments Get",
+      "description": "How much did the City pay this company? Give a company name in any spelling and get the money New York City paid it: the total for the latest finished fiscal year, each fiscal year held, the split by agency, the number of payments, the date read, and related payees such as joint ventures listed separately with their own totals. Figures are money paid, added up from every Checkbook NYC payment to the company as main contractor. They are not contract value: for that use browse_contracts or analyze_contracts. If several payees match the name, it lists them with their totals and adds nothing up.",
+      "owner": "procurement",
+      "operation": "read",
+      "authority": {
+        "class": "public-read",
+        "sideEffect": "none",
+        "approval": "none"
+      },
+      "cost": {
+        "class": "bounded-object-read",
+        "machineFanOut": "low"
+      },
+      "input_schema": "cityscroll.capability.vendor_payments_get.input.v1",
+      "input_contract": {
+        "schema": "cityscroll.capability.vendor_payments_get.input.v1",
+        "filters": {
+          "company": "a company name in any spelling, or a vendor id from organizations.browse@1"
+        },
+        "limits": {
+          "companyMaximumLength": 240,
+          "maximumAgenciesPerYear": 25,
+          "maximumYears": 12,
+          "maximumRelatedPayees": 12,
+          "maximumMatches": 10,
+          "maximumResponseBytes": 57344
+        }
+      },
+      "output_schema": "cityscroll.capability.vendor_payments_get.output.v1",
+      "output_contract": {
+        "schema": "cityscroll.capability.vendor_payments_get.output.v1",
+        "fields": [
+          "capability_reference",
+          "availability",
+          "company",
+          "measure",
+          "matched_by",
+          "payments",
+          "matches",
+          "coverage",
+          "freshness",
+          "error"
+        ],
+        "availability": [
+          "available",
+          "several_matches",
+          "not_found",
+          "unavailable"
+        ],
+        "matchedBy": [
+          "exact_name",
+          "company_name",
+          "only_match"
+        ],
+        "representations": [
+          {
+            "id": "json",
+            "mediaType": "application/json",
+            "projection": "one company's payment totals by fiscal year and agency"
+          },
+          {
+            "id": "text-summary",
+            "mediaType": "text/plain",
+            "projection": "the totals in sentences, with the agency split and related payees"
+          }
+        ],
+        "recordStates": "amounts are exact dollars as two-decimal text; a fiscal year runs July 1 through June 30 and is named for the year it ends; complete is false while a year's payments are still being made; spellings that differ only in case, spacing or punctuation are one payee; joint ventures and similar names stay separate payees with their own totals; several_matches lists payees by name and adds nothing up"
+      },
+      "bounds": {
+        "input": {
+          "companyMaximumLength": 240
+        },
+        "output": {
+          "maximumAgenciesPerYear": 25,
+          "maximumYears": 12,
+          "maximumRelatedPayees": 12,
+          "maximumMatches": 10,
+          "maximumBytes": 57344
+        }
+      },
+      "examples": [
+        {
+          "input": {
+            "company": "AECOM USA Inc"
+          },
+          "output": {
+            "availability": "available",
+            "matched_by": "exact_name",
+            "measure": "money_paid",
+            "fiscal_year": 2026,
+            "payments": 11835,
+            "amount_usd": "108535490.43"
+          }
+        },
+        {
+          "input": {
+            "company": "engineering"
+          },
+          "output": {
+            "availability": "several_matches",
+            "maximumMatches": 10
+          }
+        }
+      ],
+      "provenance": {
+        "readModel": "vendor-payments release in the data store",
+        "identity": "payments.slug, the payee name with case, spacing and punctuation folded",
+        "sourceObservation": "payments.record.url and payments.record.sha256, the published record the answer was read from",
+        "coverage": "every prime payment in the fiscal years held; sub-vendor payments and payroll are left out so no dollar is counted twice"
+      },
+      "freshness": {
+        "owner": "vendor-payments release",
+        "projection": "freshness.as_of is the newest reading of Checkbook NYC in the answer; by_year[].read_at dates each year"
+      },
+      "provider": {
+        "id": "worker-r2.vendor-payments.get",
+        "module": "worker/src/vendor_payments.mjs",
+        "export": "workerVendorPayments",
+        "store": "published payment totals in the data store",
+        "readModel": "cityscroll.vendor_payments.v1"
+      },
+      "transports": [
+        {
+          "id": "worker-http.vendor-payments@1",
+          "module": "worker/src/vendor_payments.mjs",
+          "kind": "http-route",
+          "route": "GET /vendor-payments",
+          "surface": "City payments to one company",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "one company's payment totals by fiscal year and agency"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "the totals in sentences, with the agency split and related payees"
+            }
+          ]
+        },
+        {
+          "id": "mcp.get_vendor_payments@1",
+          "module": "worker/src/mcp.mjs",
+          "kind": "mcp-tool",
+          "tool": "get_vendor_payments",
+          "route": "POST /mcp",
+          "surface": "MCP",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "one company's payment totals by fiscal year and agency"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "the totals in sentences, with the agency split and related payees"
+            }
+          ]
+        }
+      ]
     }
   ]
 }</script>
@@ -3506,15 +3674,16 @@ Per-IP and daily model-call ceilings apply. Machine-readable catalog: <code>JSON
   <li><code>search_federated</code> <span aria-hidden="true">·</span> read — Search the registered public CityScroll lenses in one bounded result set. Optional scope selects only allowlisted registered lenses. Preserves per-lens coverage, source observations, exact object routes, and federated ranking. It does not expose a raw store or arbitrary query language.</li>
   <li><code>search_notices</code> <span aria-hidden="true">·</span> read — Search, list or count NYC City Record notices (the daily-refreshed mirror). Every answer states the exact number of notices matching the filters, whatever the page size, and the first and last publication dates searched. To list awards or solicitations, filter by notice type, not by a query word. Ask for counts to get totals by month, agency or type instead of rows. Keyword terms are OR-matched. Add structured filters to narrow. A page holds as many rows as fit in one response. Repeat the same filters with the returned cursor for the rest. Rows carry a short snippet. Get_notice returns the full text and attachments. Amounts are validity-filtered (data-entry errors excluded). Rolling placeholder deadlines are labeled, never shown as dates.</li>
   <li><code>get_notice</code> <span aria-hidden="true">·</span> read — Get one public City Record notice by its exact RequestID. The result preserves retrieval freshness and, when available, includes citation-ready publisher and record links. Missing and unavailable reads remain explicit.</li>
-  <li><code>get_entity_dossier</code> <span aria-hidden="true">·</span> read — Get the bounded public dossier for one exact canonical CityScroll entity. Preserves attributed disagreements, availability, provenance, and public redaction.</li>
+  <li><code>get_entity_dossier</code> <span aria-hidden="true">·</span> read — Get the bounded public dossier for one exact canonical CityScroll entity. Preserves attributed disagreements, availability, provenance, and public redaction. A vendor dossier also carries payments: the money the City paid it by fiscal year and agency, which is not contract value, with related payees listed separately. To start from a company name, use get_vendor_payments.</li>
   <li><code>get_entity_relationships</code> <span aria-hidden="true">·</span> read — Explore the public links for one exact CityScroll entity. Agency leaders link to the same person's published leadership record when held. The result states if a separate dossier exists, gives the source date and confidence, and explains the source's limits.</li>
   <li><code>retrieve_cited_passages</code> <span aria-hidden="true">·</span> read — Find source passages with stable citations and exact source links. Results include the corpus date, source types, counts, and date bounds, even with no hits. The search returns source text and its scope. It does not write an answer or infer civic links.</li>
   <li><code>get_contract</code> <span aria-hidden="true">·</span> read — Get one public contract by its exact ID. Uses the same Contracts record as CityScroll. Includes source links, coverage, freshness, amount validity, and lifecycle facts when available.</li>
   <li><code>browse_contracts</code> <span aria-hidden="true">·</span> read — List contracts in bounded pages. Each row keeps its exact identity, even when records share a PIN. Follow an analysis group to page through every registration, including those with no individual detail record.</li>
   <li><code>analyze_contracts</code> <span aria-hidden="true">·</span> read — Rank agencies, vendors, fiscal years, or amount bands by registered contract value or count. Each group links to its contracts when held. Start with no agency filter to get the accepted labels. An unknown label gets suggestions. The fiscal year uses the registration date, from July 1 through June 30. These totals do not measure payments or spending.</li>
+  <li><code>get_vendor_payments</code> <span aria-hidden="true">·</span> read — See how much the City paid one company. Give the company's name in any spelling. You get the total for the latest finished fiscal year, each year held, the split by agency, the number of payments, and the date we read them. Joint ventures and similar names are listed on their own, with their own totals. These figures are money paid. They are not contract value.</li>
   <li><code>get_procurement_oversight</code> <span aria-hidden="true">·</span> read — Read eleven procurement oversight indicators, each measured over a whole published population. They cover purchase orders at the micropurchase ceiling, sub-vendor reporting, renewal chains, capital project budgets and schedules, vendor names on exclusion registers, audit recommendations, City Record notice deadlines, solicitation changes and M/WBE goal tables, bid openings, owners of lots the City leases, and vendor names on corporate registers. Each one states its scope and its source. A match that rests on a name is a candidate, and says so. Renewal chains are a lower bound. Detail shows names only as the source prints them.</li>
   <li><code>get_person_or_organization</code> <span aria-hidden="true">·</span> read — Get one exact typed person or organization row from the published People and organizations read model. Display names never create identity. Relation states and source fields are preserved.</li>
-  <li><code>browse_organizations</code> <span aria-hidden="true">·</span> read — Browse the bounded typed People and organizations snapshot with exact row-kind and token filters. Results retain published, empty, or unknown relation states and read-model freshness.</li>
+  <li><code>browse_organizations</code> <span aria-hidden="true">·</span> read — Browse the bounded typed People and organizations snapshot with exact row-kind and token filters. Results retain published, empty, or unknown relation states and read-model freshness. Vendor rows cover every company the City has paid in the fiscal years held or that is named on a contract record. Payments on a row are money the City paid, not contract value. The number of contract records is a count, not dollars.</li>
   <li><code>get_meeting</code> <span aria-hidden="true">·</span> read — Read one exact source meeting, with its ID, board, source date, and documents intact. The record states whether the meeting is held, whether minutes were published, and whether a City Record notice is linked. A missing notice link does not mean the source meeting is absent.</li>
   <li><code>browse_meetings</code> <span aria-hidden="true">·</span> read — Browse the typed shared meeting read model with bounded dates, resident-time availability, attendance and source filters. Returns structured rows, applied filters, stable pages, per-source coverage, freshness, and explicit unknown-start exclusions.</li>
   <li><code>browse_rules</code> <span aria-hidden="true">·</span> read — Browse agency rulemaking notices from the committed Rules read model, newest first. Titles are returned readable with the publisher's raw_title retained. Each notice carries a rulemaking stage (proposal, public_process, adoption, effective, other), stage counts describe the selection, reviewed related-language matches are returned for a keyword they cover, and results are paged by an opaque cursor.</li>

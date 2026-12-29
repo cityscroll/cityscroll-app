@@ -2167,7 +2167,11 @@
         "ops/dagster/cityscroll_dagster/assets.py"
       ],
       "served_reader_files": [
-        "worker/src/lib/vendor_payments.mjs"
+        "capabilities/vendor_payments.mjs",
+        "worker/src/entity_dossier.mjs",
+        "worker/src/lib/vendor_payments.mjs",
+        "worker/src/vendor_payments.mjs",
+        "worker/src/worker.mjs"
       ]
     }
   ]

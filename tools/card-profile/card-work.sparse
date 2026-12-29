@@ -1203,6 +1203,7 @@
 /worker/src/translate.mjs
 /worker/src/unsubscribe.mjs
 /worker/src/usage.mjs
+/worker/src/vendor_payments.mjs
 /worker/src/vendor_profile.mjs
 /worker/src/worker.mjs
 /worker/src/zap_outcomes.mjs

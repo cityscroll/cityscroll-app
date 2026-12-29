@@ -353,11 +353,24 @@ holds the projections, the parity, the byte budgets and the edge routes, and
 `node tools/verify_capability_ui_tier1.mjs --base <built-site-server> --routes /browse/rules/ /browse/exams/`
 audits the served documents without a browser.
 
+What the City paid a company is one registered read over the published payment totals.
+`vendor.payments.get@1` ([`capabilities/vendor_payments.mjs`](capabilities/vendor_payments.mjs)) answers
+`GET /vendor-payments?company=<name>` and the public read-only MCP tool `get_vendor_payments` from a company
+name in one call: totals and payment counts by fiscal year and agency, the day they were read, and payees with
+similar names listed apart, each with its own totals. Every answer carries the measure `money_paid` and says it is
+not a contract value, because Checkbook publishes both and they differ by orders of magnitude for one firm. The
+company dossier carries the same block, and `organizations.browse@1` finds vendors that have payments or contract
+records as well as those with award notices, listing award-linked vendors first. All of them read the stored release
+in process ([`worker/src/vendor_payments.mjs`](worker/src/vendor_payments.mjs)), so an answer is the same bytes the
+public address serves and no call waits on Checkbook. The names index is held in the isolate until its release
+changes. [`worker/test/vendor_payments_lookup.test.mjs`](worker/test/vendor_payments_lookup.test.mjs) checks the
+totals, the joined spellings, the separate joint venture and the missing-release answer on real published records.
+
 Procurement oversight indicators are one registered read over one small committed read model, and one public
 page built from it.
 `procurement.oversight.get@1` ([`capabilities/procurement_oversight.mjs`](capabilities/procurement_oversight.mjs))
 answers `GET /procurement/oversight` and the public read-only MCP tool `get_procurement_oversight`, which
-brings `POST /mcp` to 19 public tools. It publishes eleven indicators, each measured over a whole published
+is served by `POST /mcp`. It publishes eleven indicators, each measured over a whole published
 population: purchase orders clustered at the $20,000 and $35,000 micropurchase ceilings against the `PON`
 control, sub-vendor reporting gaps and pass-through, multi-year renewal chains, capital project budget growth
 and schedule slippage, City vendor names on five exclusion and debarment registers, Comptroller audit

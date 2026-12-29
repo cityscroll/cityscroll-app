@@ -76,7 +76,7 @@
     {
       "reference": "entity.dossier.get@1",
       "id": "entity.dossier.get",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "family": "entity-resolution",
       "method": "entityDossierGet",
       "tool": "get_entity_dossier",
@@ -312,7 +312,7 @@
     {
       "reference": "organizations.browse@1",
       "id": "organizations.browse",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "family": "people-organizations",
       "method": "organizationsBrowse",
       "tool": "browse_organizations",
@@ -560,6 +560,36 @@
       "canonical_link_fields": [
         "indicators[].page_url"
       ],
+      "canonical_link_policy": "Validated responses are returned without projection; canonical links remain in their public response fields."
+    },
+    {
+      "reference": "vendor.payments.get@1",
+      "id": "vendor.payments.get",
+      "version": "1.0.0",
+      "family": "procurement",
+      "method": "vendorPaymentsGet",
+      "tool": "get_vendor_payments",
+      "input_schema_file": "schemas/vendor_payments_get.input.schema.json",
+      "output_schema_file": "schemas/vendor_payments_get.output.schema.json",
+      "bounds": {
+        "input": {
+          "companyMaximumLength": 240
+        },
+        "output": {
+          "maximumAgenciesPerYear": 25,
+          "maximumYears": 12,
+          "maximumRelatedPayees": 12,
+          "maximumMatches": 10,
+          "maximumBytes": 57344
+        }
+      },
+      "availability": [
+        "available",
+        "several_matches",
+        "not_found",
+        "unavailable"
+      ],
+      "canonical_link_fields": [],
       "canonical_link_policy": "Validated responses are returned without projection; canonical links remain in their public response fields."
     }
   ]
