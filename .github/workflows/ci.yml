@@ -1119,6 +1119,7 @@ jobs:
             /worker/src/lib/
             /rust/modules.json
             /ops/first-class-refresh/
+            /ops/application-runtime-release-pin.json
             /test/pinned-replay/
             /package.json
             /.node-version
