@@ -20,10 +20,13 @@ import {
   approveSpanReference,
 } from "./research_handoff.mjs";
 
-export const EVIDENCE_SCHEMA = "cityscroll.relation_evidence_observation.v1";
-export const EXPORT_SCHEMA = "cityscroll.relation_evidence_export.v1";
-export const REPLAY_SCHEMA = "cityscroll.relation_evidence_replay.v1";
-export const CONTRACT_REL = "contracts/relation_evidence.v1.json";
+export const OBSERVATION_SCHEMA = "cityscroll.relation_observation.v1";
+export const EXPORT_SCHEMA = "cityscroll.relation_observation_export.v1";
+export const REPLAY_SCHEMA = "cityscroll.relation_handoff_replay.v1";
+export const CONTRACT_REL = "contracts/relation_observations.v1.json";
+
+export const EVIDENCE_CONTRACT_REL = "contracts/relation_evidence.v1.json";
+export const EVIDENCE_PROJECTION_SCHEMA = "cityscroll.relation_evidence.v1";
 
 const HEARING_REL = "site/data/community_board_hearing_context.json";
 const BATCH_REL = "test/fixtures/bid_tabulations/class_batch.json";
@@ -124,7 +127,7 @@ function clocks(publications, dates) {
 
 function observation(partial) {
   return {
-    schema: EVIDENCE_SCHEMA,
+    schema: OBSERVATION_SCHEMA,
     origin: "published",
     priced_entries: null,
     substantive_change: null,
@@ -400,6 +403,30 @@ function forbiddenKey(value, forbidden, path) {
   return null;
 }
 
+// The first nested key the contract does not list, as a path, or null.
+// A span may carry its text inside this repository. The export drops it.
+function unapprovedNestedField(input, contract) {
+  const listed = (name, extra = []) => new Set([...(contract[name] || []), ...extra]);
+  const groups = [
+    ["source_identity", [input.source_identity], listed("sourceIdentityFields")],
+    ["coverage", [input.coverage], listed("coverageFields")],
+    ["availability", [input.availability], listed("availabilityFields")],
+    ["publication_clocks", input.publication_clocks, listed("clockFields")],
+    ["priced_entries", input.priced_entries, listed("pricedEntryFields")],
+    ["spans", input.spans, listed("spanFields", ["text"])],
+    ["spans/locator", (Array.isArray(input.spans) ? input.spans : []).map((span) => span?.locator), listed("locatorFields")],
+    ["spans/availability", (Array.isArray(input.spans) ? input.spans : []).map((span) => span?.availability), listed("spanAvailabilityFields")],
+  ];
+  for (const [name, values, allowed] of groups) {
+    for (const value of Array.isArray(values) ? values : []) {
+      if (!isPlainObject(value)) continue;
+      const extra = Object.keys(value).find((key) => !allowed.has(key));
+      if (extra) return `${name}/${extra}`;
+    }
+  }
+  return null;
+}
+
 function dayAfter(asOf, date) {
   return typeof date === "string" && date > asOf;
 }
@@ -433,6 +460,11 @@ export function admitRelationObservation(input, contract) {
       field = field || key;
     }
   }
+  const nested = unapprovedNestedField(input, contract);
+  if (nested) {
+    reasons.push("unapproved_field");
+    field = field || nested;
+  }
   const spans = Array.isArray(input.spans) ? input.spans : null;
   if (!spans || spans.length === 0) reasons.push("missing_locator");
   else {
@@ -441,18 +473,16 @@ export function admitRelationObservation(input, contract) {
       if (!approved.ok) reasons.push(approved.reason);
     }
   }
+  // A clock after the contract's as-of day is not a historical input, whatever the family.
   const asOf = contract.asOf;
-  if (input.family === "dated_intent") {
-    for (const clock of input.publication_clocks || []) {
-      if (dayAfter(asOf, clock?.date)) reasons.push("future_outcome");
-    }
-  }
+  const clockRows = Array.isArray(input.publication_clocks) ? input.publication_clocks : [];
+  if (clockRows.some((clock) => dayAfter(asOf, clock?.date))) reasons.push("future_outcome");
   if (input.wrapper_only === true && input.substantive_change === true) reasons.push("wrapper_only_change");
   if (reasons.length) return { ok: false, reason: reasons[0], reasons, field, id: input.id || null };
   return { ok: true, reason: null, reasons: [], id: input.id };
 }
 
-export function validateRelationEvidence(vector, contract) {
+export function validateRelationObservations(vector, contract) {
   const observations = vector?.observations;
   if (!Array.isArray(observations)) return { ok: false, reason: "absent_input", rejected: [] };
   const rejected = [];
@@ -467,6 +497,153 @@ export function validateRelationEvidence(vector, contract) {
     if (!families.has(family)) rejected.push({ id: null, reason: "missing_coverage", field: family });
   }
   return { ok: rejected.length === 0, reason: rejected.length ? "rejected" : null, rejected };
+}
+
+// ---------------------------------------------------------------------------
+// The public evidence projection that accompanies a research release.
+
+const EVIDENCE_TOKEN = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$/;
+const EVIDENCE_DAY = /^\d{4}-\d{2}-\d{2}$/;
+const EVIDENCE_SHA256 = /^[a-f0-9]{64}$/;
+const PRIVATE_HOST = /^(localhost|.*\.(local|localhost|internal|lan|test|invalid|example)|\d{1,3}(\.\d{1,3}){3}|\[.*\])$/i;
+
+const evidenceRefusal = (reason, detail = {}) => ({ ok: false, reason, ...detail });
+const isToken = (value) => typeof value === "string" && EVIDENCE_TOKEN.test(value);
+const extraKey = (value, allowed) => Object.keys(value).find((key) => !allowed.includes(key)) ?? null;
+const plainText = (value, limit) => typeof value === "string" && value.trim().length > 0 && value.length <= limit && !/[<>\u0000-\u001f]/.test(value);
+
+/** Whether a citation points at a page anyone can open: https, a public host name, no credentials. */
+export function isPublicSourceUrl(value) {
+  if (typeof value !== "string" || value.length > 2000) return false;
+  let url;
+  try {
+    url = new URL(value);
+  } catch {
+    return false;
+  }
+  return url.protocol === "https:" && !url.username && !url.password && !url.port
+    && url.hostname.includes(".") && !PRIVATE_HOST.test(url.hostname);
+}
+
+/** One canonical line for each evidence record. The projection digest is the SHA-256 of the lines joined by newlines. */
+export function relationEvidenceDigestLine(item) {
+  return JSON.stringify([
+    item.token, item.kind, item.family, item.out_id, item.in_id, item.row_ids, item.scope, item.coverage, item.method_version,
+    item.citations.map((cite) => [cite.endpoint, cite.source_url, cite.page ?? null, cite.row ?? null, cite.published_on, cite.excerpt, cite.content_sha256]),
+  ]);
+}
+
+export function relationEvidenceDigest(evidence) {
+  return sha256Hex(evidence.map(relationEvidenceDigestLine).join("\n"));
+}
+
+export function loadEvidenceContract(root) {
+  const file = readJson(root, EVIDENCE_CONTRACT_REL);
+  if (!file.ok) return file;
+  return { ok: true, ...file, contract: file.value };
+}
+
+function evidenceCitationRefusal(cite, contract, knownFrom) {
+  if (!isPlainObject(cite)) return "citation_not_object";
+  if (extraKey(cite, contract.citationFields)) return "citation_field_not_published";
+  if (!["out", "in"].includes(cite.endpoint)) return "citation_endpoint_invalid";
+  if (!isPublicSourceUrl(cite.source_url)) return "citation_url_not_public";
+  const hasPage = Object.hasOwn(cite, "page");
+  const hasRow = Object.hasOwn(cite, "row");
+  if (hasPage === hasRow) return "citation_locator_invalid";
+  if (hasPage && !(Number.isInteger(cite.page) && cite.page >= 1)) return "citation_locator_invalid";
+  if (hasRow && !(isToken(cite.row) || (Number.isInteger(cite.row) && cite.row >= 1))) return "citation_locator_invalid";
+  if (typeof cite.published_on !== "string" || !EVIDENCE_DAY.test(cite.published_on)) return "citation_date_invalid";
+  if (cite.published_on > knownFrom) return "citation_after_knowledge_date";
+  if (!plainText(cite.excerpt, contract.limits.maxExcerptLength)) return "citation_excerpt_invalid";
+  if (!EVIDENCE_SHA256.test(String(cite.content_sha256 || "")) || sha256Hex(cite.excerpt) !== cite.content_sha256) return "citation_digest_mismatch";
+  return null;
+}
+
+function evidenceItemRefusal(item, contract, rowsById) {
+  if (!isPlainObject(item)) return "evidence_not_object";
+  if (extraKey(item, contract.evidenceFields)) return "evidence_field_not_published";
+  if (!isToken(item.token)) return "evidence_token_invalid";
+  if (!Object.hasOwn(contract.kinds, item.kind)) return "evidence_kind_not_allowed";
+  if (contract.kinds[item.kind] !== item.family) return "evidence_family_mismatch";
+  if (!isToken(item.out_id) || !isToken(item.in_id) || item.out_id === item.in_id) return "evidence_endpoint_invalid";
+  if (item.method_version !== contract.methodVersion) return "evidence_method_version_mismatch";
+  if (!plainText(item.scope, contract.limits.maxScopeLength)) return "evidence_scope_invalid";
+  if (!contract.coverage.includes(item.coverage)) return "evidence_coverage_invalid";
+  if (!Array.isArray(item.row_ids) || item.row_ids.length !== 2 || item.row_ids[0] === item.row_ids[1]) return "evidence_rows_invalid";
+  const rows = item.row_ids.map((id) => rowsById.get(id));
+  if (rows.some((row) => !row)) return "evidence_row_missing";
+  const out = rows.find((row) => row.direction === "out");
+  const back = rows.find((row) => row.direction === "in");
+  if (!out || !back) return "evidence_direction_unpaired";
+  if (rows.some((row) => row.value !== item.token || row.family !== item.family)) return "evidence_row_mismatch";
+  if (out.entity_id !== item.out_id || out.counterpart_id !== item.in_id
+    || back.entity_id !== item.in_id || back.counterpart_id !== item.out_id) return "evidence_endpoint_mismatch";
+  if (out.effective_from !== back.effective_from || out.known_from !== back.known_from) return "evidence_clock_mismatch";
+  if (!Array.isArray(item.citations) || item.citations.length !== contract.limits.citations) return "citation_pair_incomplete";
+  for (const cite of item.citations) {
+    const refused = evidenceCitationRefusal(cite, contract, out.known_from);
+    if (refused) return refused;
+  }
+  if (item.citations[0].endpoint !== "out" || item.citations[1].endpoint !== "in") return "citation_pair_incomplete";
+  return null;
+}
+
+/**
+ * Check a relation evidence projection against the release it accompanies.
+ *
+ * Every evidence record names a kind the contract allows, two public
+ * endpoints, the two release rows that carry its token, and one dated public
+ * citation for each endpoint. An unknown field at any depth, a row with no
+ * evidence, evidence with no rows, a citation dated after the rows became
+ * known, a source that is not a public https page, or a digest that does not
+ * match is refused. Nothing here reads a score or decides a relation.
+ */
+export function validateRelationEvidence(projection, release, contract) {
+  if (!isPlainObject(contract) || contract.projectionSchema !== EVIDENCE_PROJECTION_SCHEMA) return evidenceRefusal("contract_unreadable");
+  if (!isPlainObject(projection)) return evidenceRefusal("projection_absent");
+  if (projection.schema !== EVIDENCE_PROJECTION_SCHEMA) return evidenceRefusal("wrong_schema", { schema: projection.schema ?? null });
+  if (extraKey(projection, contract.projectionFields)) return evidenceRefusal("projection_field_not_published", { field: extraKey(projection, contract.projectionFields) });
+  if (!isPlainObject(release) || release.schema !== contract.releaseSchema || !Array.isArray(release.rows)) return evidenceRefusal("release_absent");
+  if (projection.release_id !== release.release_id) return evidenceRefusal("mixed_generations");
+  if (projection.release_content_sha256 !== release.verification?.content_sha256) return evidenceRefusal("release_digest_mismatch");
+  if (projection.method_version !== contract.methodVersion) return evidenceRefusal("method_version_mismatch");
+  const verification = projection.verification;
+  if (!isPlainObject(verification) || extraKey(verification, contract.verificationFields) || verification.status !== "verified") {
+    return evidenceRefusal("projection_not_verified");
+  }
+  const evidence = projection.evidence;
+  if (!Array.isArray(evidence)) return evidenceRefusal("evidence_missing");
+  if (evidence.length > contract.limits.maxEvidence) {
+    return evidenceRefusal("resource_limit", { resource: "evidence", limit: contract.limits.maxEvidence, required: evidence.length });
+  }
+  if (verification.evidence_count !== evidence.length) return evidenceRefusal("evidence_count_mismatch");
+  const families = new Set(Object.values(contract.kinds));
+  const rowsById = new Map();
+  const tokensInRows = new Set();
+  for (const row of release.rows) {
+    if (!isPlainObject(row) || !families.has(row.family)) continue;
+    rowsById.set(row.row_id, row);
+    tokensInRows.add(row.value);
+  }
+  const tokens = new Set();
+  let previous = null;
+  for (let position = 0; position < evidence.length; position += 1) {
+    const item = evidence[position];
+    const refused = evidenceItemRefusal(item, contract, rowsById);
+    if (refused) return evidenceRefusal(refused, { evidence: position });
+    if (tokens.has(item.token)) return evidenceRefusal("evidence_token_repeated", { evidence: position });
+    if (previous !== null && !(previous < item.token)) return evidenceRefusal("evidence_order_invalid", { evidence: position });
+    previous = item.token;
+    tokens.add(item.token);
+  }
+  for (const value of tokensInRows) {
+    if (!tokens.has(value)) return evidenceRefusal("row_without_evidence", { token: typeof value === "string" ? value.slice(0, 120) : null });
+  }
+  if (!EVIDENCE_SHA256.test(String(verification.content_sha256 || "")) || relationEvidenceDigest(evidence) !== verification.content_sha256) {
+    return evidenceRefusal("content_digest_mismatch");
+  }
+  return { ok: true, reason: null, evidence_count: evidence.length, tokens: [...tokens] };
 }
 
 /** Offline adapter payload. Locators stay inside this repository. */
@@ -518,6 +695,48 @@ export function recoverSpanText(root, span) {
   return { ok: true, reason: null, text, digest };
 }
 
+/** A deep copy of the contract's vector with one change applied. */
+export function evidenceVectorWith(contract, change) {
+  const copy = structuredClone(contract.vector);
+  change(copy);
+  return copy;
+}
+
+/**
+ * Check the contract's own synthetic vector: it is admitted as written, both
+ * directions are present, and its negative variant is refused for the reason
+ * the contract states.
+ */
+function replayEvidenceVector(root) {
+  const loaded = loadEvidenceContract(root);
+  if (!loaded.ok) return { checked: 0, refused: [], inputs: [], differences: [{ check: "evidence_contract", reason: loaded.reason }] };
+  const { contract } = loaded;
+  const differences = [];
+  const { release, projection, negative } = contract.vector;
+  const admitted = validateRelationEvidence(projection, release, contract);
+  if (!admitted.ok) differences.push({ check: "evidence_vector", reason: admitted.reason });
+  const directions = release.rows.filter((row) => row.value === "ev1").map((row) => row.direction).sort().join(",");
+  if (directions !== "in,out") differences.push({ check: "evidence_directions", actual: directions });
+  const parts = String(negative.remove).split("/").slice(1);
+  const last = parts.pop();
+  const broken = evidenceVectorWith(contract, (vector) => {
+    let at = vector;
+    for (const part of parts) at = at[part];
+    if (Array.isArray(at)) at.splice(Number(last), 1);
+    else delete at[last];
+  });
+  const refused = validateRelationEvidence(broken.projection, broken.release, contract);
+  if (refused.ok || refused.reason !== negative.reason) {
+    differences.push({ check: "evidence_negative", expected: negative.reason, actual: refused.ok ? "admitted" : refused.reason });
+  }
+  return {
+    checked: 2,
+    refused: [{ variant: negative.remove, reason: refused.ok ? null : refused.reason }],
+    inputs: [{ path: EVIDENCE_CONTRACT_REL, sha256: sha256Hex(loaded.text), bytes: loaded.bytes }],
+    differences,
+  };
+}
+
 export function replayRelationHandoff(root, options = {}) {
   const started = performance.now();
   const built = buildRelationEvidence(root);
@@ -529,7 +748,7 @@ export function replayRelationHandoff(root, options = {}) {
   let observations = built.observations || [];
   if (options.broken) {
     observations = observations.concat([{
-      schema: EVIDENCE_SCHEMA,
+      schema: OBSERVATION_SCHEMA,
       family: "dated_intent",
       id: "broken-future-outcome",
       origin: "synthetic",
@@ -546,7 +765,7 @@ export function replayRelationHandoff(root, options = {}) {
     }]);
   }
   const vector = { observations };
-  const validated = built.contract ? validateRelationEvidence(vector, options.broken ? contract : built.contract) : { ok: false, rejected: [] };
+  const validated = built.contract ? validateRelationObservations(vector, options.broken ? contract : built.contract) : { ok: false, rejected: [] };
   if (!options.broken && !validated.ok) {
     for (const row of validated.rejected) differences.push({ check: "admit", ...row });
   }
@@ -596,6 +815,11 @@ export function replayRelationHandoff(root, options = {}) {
     }
   }
 
+  const evidence = replayEvidenceVector(root);
+  if (!options.broken) {
+    for (const row of evidence.differences) differences.push(row);
+  }
+
   const elapsedMs = Math.round((performance.now() - started) * 1000) / 1000;
   const intact = differences.length === 0 && built.ok === true;
   const ok = options.broken ? false : intact;
@@ -609,9 +833,10 @@ export function replayRelationHandoff(root, options = {}) {
     differences,
     rejected: validated.rejected || [],
     elapsedMs,
-    inputs: built.inputs || [],
+    inputs: [...(built.inputs || []), ...evidence.inputs],
     coverage: COMPARISON_FAMILIES,
     priced: built.priced || [],
+    evidence: { checked: evidence.checked, refused: evidence.refused },
   };
 }
 
@@ -638,6 +863,7 @@ function main() {
     inputs: result.inputs,
     priced: result.priced,
     coverage: result.coverage,
+    evidence: result.evidence,
   })}\n`);
   process.exit(result.ok ? 0 : 1);
 }

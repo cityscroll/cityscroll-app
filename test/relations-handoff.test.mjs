@@ -9,12 +9,20 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { join } from "node:path";
 
+import { createHash } from "node:crypto";
+
+import { validateResearchRelease } from "../site/research_reads.mjs";
 import {
   admitRelationObservation,
   buildRelationEvidence,
+  evidenceVectorWith,
   exportRelationEvidence,
+  isPublicSourceUrl,
+  loadEvidenceContract,
   recoverSpanText,
+  relationEvidenceDigest,
   replayRelationHandoff,
+  validateRelationEvidence,
 } from "../tools/relations_handoff.mjs";
 import { approveSpanReference, readResearchDescriptor, HANDOFF_SCHEMA } from "../tools/research_handoff.mjs";
 
@@ -136,4 +144,109 @@ test("descriptor admission accepts an optional approved span and refuses a bare 
   const refused = approveSpanReference({ digest: span.digest });
   assert.equal(refused.ok, false);
   assert.equal(refused.reason, "missing_locator");
+});
+
+const sha256 = (text) => createHash("sha256").update(text).digest("hex");
+
+// The vector after one change, with the projection digest brought up to date
+// so that the refusal under test is the first thing the validator meets.
+function refusalAfter(contract, change, { redigest = true } = {}) {
+  const vector = evidenceVectorWith(contract, change);
+  if (redigest && Array.isArray(vector.projection.evidence) && vector.projection.evidence.every((item) => Array.isArray(item?.citations))) {
+    vector.projection.verification.content_sha256 = relationEvidenceDigest(vector.projection.evidence);
+  }
+  return validateRelationEvidence(vector.projection, vector.release, contract).reason;
+}
+
+test("the public evidence vector is admitted in both directions with both halves verified", () => {
+  const { contract } = loadEvidenceContract(ROOT);
+  const { release, projection } = contract.vector;
+  const half = validateResearchRelease(release, { sha256 });
+  assert.equal(half.ok, true);
+  assert.equal(half.digest_checked, true);
+  const admitted = validateRelationEvidence(projection, release, contract);
+  assert.deepEqual(admitted, { ok: true, reason: null, evidence_count: 1, tokens: ["ev1"] });
+  const [item] = projection.evidence;
+  assert.deepEqual([item.kind, item.family, item.out_id, item.in_id], ["answers_part", "ri_response", "req1", "ans1"]);
+  const rows = release.rows.filter((row) => row.value === "ev1");
+  assert.deepEqual(rows.map((row) => [row.direction, row.entity_id, row.counterpart_id]).sort(), [["in", "ans1", "req1"], ["out", "req1", "ans1"]]);
+  assert.deepEqual(rows.map((row) => [row.effective_from, row.known_from]), [["2026-05-12", "2026-06-30"], ["2026-05-12", "2026-06-30"]]);
+  assert.deepEqual(item.citations.map((cite) => cite.published_on), ["2026-05-12", "2026-06-30"]);
+});
+
+test("the negative vector and every boundary change are refused with a named reason", () => {
+  const { contract } = loadEvidenceContract(ROOT);
+  const replay = replayRelationHandoff(ROOT);
+  assert.deepEqual(replay.evidence, { checked: 2, refused: [{ variant: "/projection/evidence/0/citations/1", reason: "citation_pair_incomplete" }] });
+  const first = (vector) => vector.projection.evidence[0];
+  const cases = [
+    ["citation_pair_incomplete", (v) => first(v).citations.pop()],
+    ["citation_pair_incomplete", (v) => first(v).citations.reverse()],
+    ["projection_field_not_published", (v) => { v.projection.score = 0.9; }],
+    ["evidence_field_not_published", (v) => { first(v).reviewer = "someone"; }],
+    ["citation_field_not_published", (v) => { first(v).citations[0].note = "extra"; }],
+    ["projection_not_verified", (v) => { v.projection.verification.signer = "x"; }],
+    ["evidence_kind_not_allowed", (v) => { first(v).kind = "likely_same_vendor"; }],
+    ["evidence_family_mismatch", (v) => { first(v).kind = "documented_split"; }],
+    ["evidence_endpoint_mismatch", (v) => { first(v).out_id = "req2"; }],
+    ["evidence_direction_unpaired", (v) => { v.release.rows[0].direction = "out"; }],
+    ["evidence_row_missing", (v) => { first(v).row_ids[1] = "ev1.gone"; }],
+    ["evidence_row_mismatch", (v) => { v.release.rows[0].value = "ev2"; }],
+    ["evidence_clock_mismatch", (v) => { v.release.rows[0].known_from = "2026-07-01"; }],
+    ["evidence_method_version_mismatch", (v) => { first(v).method_version = 2; }],
+    ["evidence_scope_invalid", (v) => { first(v).scope = "<b>bold</b>"; }],
+    ["evidence_scope_invalid", (v) => { first(v).scope = "x".repeat(241); }],
+    ["evidence_token_invalid", (v) => { first(v).token = "e".repeat(121); }],
+    ["citation_url_not_public", (v) => { first(v).citations[0].source_url = "http://records.example.org/requests/req1"; }],
+    ["citation_url_not_public", (v) => { first(v).citations[0].source_url = "https://user:secret@records.example.org/x"; }],
+    ["citation_url_not_public", (v) => { first(v).citations[0].source_url = "https://localhost/x"; }],
+    ["citation_url_not_public", (v) => { first(v).citations[0].source_url = "https://10.0.0.8/x"; }],
+    ["citation_locator_invalid", (v) => { delete first(v).citations[0].page; }],
+    ["citation_locator_invalid", (v) => { first(v).citations[0].row = 4; }],
+    ["citation_after_knowledge_date", (v) => { first(v).citations[1].published_on = "2026-07-01"; }],
+    ["citation_digest_mismatch", (v) => { first(v).citations[1].excerpt = "The avenue will be resurfaced."; }],
+    ["citation_excerpt_invalid", (v) => { first(v).citations[1].excerpt = "x".repeat(281); }],
+    ["mixed_generations", (v) => { v.projection.release_id = "20260701T000000Z-0123456789ab"; }],
+    ["release_digest_mismatch", (v) => { v.projection.release_content_sha256 = "0".repeat(64); }],
+    ["method_version_mismatch", (v) => { v.projection.method_version = 2; }],
+    ["evidence_count_mismatch", (v) => { v.projection.verification.evidence_count = 2; }],
+    ["wrong_schema", (v) => { v.projection.schema = "cityscroll.relation_evidence.v2"; }],
+    ["row_without_evidence", (v) => { v.release.rows.push({ ...v.release.rows[0], row_id: "ev9.in", value: "ev9" }); }],
+  ];
+  const counts = {};
+  for (const [reason, change] of cases) {
+    assert.equal(refusalAfter(contract, change), reason, reason);
+    counts[reason] = (counts[reason] || 0) + 1;
+  }
+  assert.equal(refusalAfter(contract, (v) => { v.projection.evidence[0].scope = "Another scope."; }, { redigest: false }), "content_digest_mismatch");
+  assert.equal(refusalAfter(contract, (v) => { v.projection.evidence.push(structuredClone(v.projection.evidence[0])); v.projection.verification.evidence_count = 2; }), "evidence_token_repeated");
+  assert.equal(Object.values(counts).reduce((total, count) => total + count, 0), cases.length);
+  assert.equal(validateRelationEvidence(contract.vector.projection, null, contract).reason, "release_absent");
+  assert.equal(validateRelationEvidence(null, contract.vector.release, contract).reason, "projection_absent");
+});
+
+test("a source url is public only as an https page on a named public host", () => {
+  for (const url of ["https://records.example.org/a?b=1", "https://a856-cityrecord.nyc.gov/RequestDetail/20220314107"]) {
+    assert.equal(isPublicSourceUrl(url), true, url);
+  }
+  for (const url of ["http://nyc.gov/a", "https://nyc.gov:8443/a", "https://intranet/a", "https://files.internal/a", "ftp://nyc.gov/a", "file:///tmp/a", "nyc.gov/a", null]) {
+    assert.equal(isPublicSourceUrl(url), false, String(url));
+  }
+});
+
+test("an observation with a nested field the contract does not list is refused", () => {
+  const built = buildRelationEvidence(ROOT);
+  const base = exportRelationEvidence(built).export.observations[0];
+  const cases = [
+    { ...base, source_identity: { ...base.source_identity, reviewer_note: "x" } },
+    { ...base, coverage: { ...base.coverage, rank: 1 } },
+    { ...base, spans: [{ ...base.spans[0], locator: { ...base.spans[0].locator, offset: 3 } }] },
+    { ...base, publication_clocks: [{ ...base.publication_clocks[0], realized: true }] },
+  ];
+  for (const input of cases) {
+    const refused = admitRelationObservation(input, built.contract);
+    assert.equal(refused.ok, false);
+    assert.ok(refused.reasons.includes("unapproved_field"), refused.reasons.join(","));
+  }
+  assert.equal(admitRelationObservation(base, built.contract).ok, true);
 });
