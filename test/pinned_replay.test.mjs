@@ -170,6 +170,41 @@ test("search index replay passes on the real wasm module and hydrates only input
   }
 });
 
+test("search index replay reads the keyword replay's reference results instead of searching again", async () => {
+  // The keyword module already runs the reference search over every document
+  // for every query; its first SEARCH_RESULT_LIMIT hits are the search
+  // module's reference, because the reference keeps document order.
+  const adapter = await loadDefaultSearchIndexWasm();
+  const wasm = await loadDefaultKeywordMatcherWasm();
+  const familyIndexes = new Map([...new Set(CORPUS.map((doc) => doc.release_family))].map((id, i) => [id, i]));
+  const recomputed = await runSearchIndexReplay({ documents: CORPUS, familyIndexes, queries: QUERIES, adapter, limit: 1 });
+  const referenceRefs = new Map();
+  runKeywordMatcherReplay({
+    documents: CORPUS,
+    queries: QUERIES,
+    wasmMatcher: wasm,
+    onReferenceHits: (entry, hits) => referenceRefs.set(entry.query, hits.map((hit) => hit.object_ref)),
+  });
+  let searched = 0;
+  const reused = await runSearchIndexReplay({
+    documents: CORPUS,
+    familyIndexes,
+    queries: QUERIES,
+    adapter,
+    limit: 1,
+    referenceRefs,
+    jsSearch: () => {
+      searched += 1;
+      return [];
+    },
+  });
+  assert.equal(searched, 0);
+  assert.equal(reused.verdict, recomputed.verdict);
+  assert.deepEqual(reused.per_query, recomputed.per_query);
+  assert.ok(recomputed.per_query.some((row) => row.reference_results === 1), "the limit applies to the reused results");
+  assert.equal(reused.items_compared.reference_source, "keyword_matcher_wasm javascript reference run");
+});
+
 test("search index replay fails when the module returns a doc id outside the input", async () => {
   const adapter = await loadDefaultSearchIndexWasm();
   const poisoned = {
