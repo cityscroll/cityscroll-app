@@ -7717,8 +7717,54 @@ select {
   font-size: .8125rem;
 }
 
-.vendor-contracts {
+.vendor-contracts,
+.vendor-paid {
   margin-block-start: var(--space-5);
+}
+
+.vendor-contracts .vendor-summary {
+  margin-block: var(--space-3) var(--space-4);
+}
+
+.vendor-paid-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-surface);
+  font: 400 1rem/1.4 var(--font-label);
+  font-variant-numeric: tabular-nums;
+}
+
+.vendor-paid-table th,
+.vendor-paid-table td {
+  padding: var(--space-2) var(--space-3);
+  border-block-end: 1px solid var(--color-border);
+  text-align: end;
+}
+
+.vendor-paid-table th:first-child {
+  text-align: start;
+}
+
+.vendor-paid-table a {
+  overflow-wrap: break-word;
+}
+
+.vendor-paid-table thead th {
+  border-block-end: 2px solid var(--color-action);
+  font-size: .875rem;
+}
+
+.vendor-paid-kind {
+  color: var(--color-text-muted);
+  font-size: .8125rem;
+  font-weight: 400;
+}
+
+.vendor-paid-more > summary,
+.vendor-more > summary {
+  min-height: 2.75rem;
+  padding-block: var(--space-2);
+  cursor: pointer;
 }
 
 .vendor-contract-list {
@@ -7762,6 +7808,11 @@ select {
 }
 
 @media (max-width: 600px) {
+  .vendor-paid-table th,
+  .vendor-paid-table td {
+    padding-inline: var(--space-2);
+  }
+
   .vendor-kpis {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-2);

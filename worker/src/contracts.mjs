@@ -4,6 +4,8 @@
 
 import { vendorStem, vendorStemMatchKey } from "../../site/vendor_stem.mjs";
 import { readVendorEvidence } from "./lib/vendor_document_evidence.mjs";
+import { isDataPlaneEnabled } from "./lib/data_plane_origin.mjs";
+import { vendorDossierPayments } from "./vendor_payments.mjs";
 import { loadAnalyticalProjectionDocument } from "../../site/analytical_projection_shards.mjs";
 import {
   composeProcurementBrowseCapabilityContract,
@@ -384,7 +386,7 @@ export function workerContractsBrowse(env) {
         // being published as a complete answer.
         if (!details) throw new Error("Contracts browse detail is incomplete");
         const results = details.map((detail) => composeProcurementBrowseCapabilityContract(manifest, detail));
-        return fitResearchBrowsePage({
+        const answer = {
           capability_reference: CONTRACTS_BROWSE_CAPABILITY_REFERENCE,
           availability: results.length ? "complete" : "empty",
           results,
@@ -401,7 +403,10 @@ export function workerContractsBrowse(env) {
           },
           freshness: { ...manifest.freshness },
           error: null,
-        }, (row) => encodeCursor(row.procurement_id));
+        };
+        // A tool answer is cut to the size a model can read. A vendor page lists
+        // every contract, so its read keeps the whole page of rows.
+        return vendorKey ? answer : fitResearchBrowsePage(answer, (row) => encodeCursor(row.procurement_id));
       } catch (error) {
         console.error("contracts browse read model unavailable:", String(error?.message || error));
         return { capability_reference: CONTRACTS_BROWSE_CAPABILITY_REFERENCE, availability: "unavailable", results: null, total_matches: null, pagination: null, coverage: null, freshness: null, error: "unavailable" };
@@ -706,11 +711,40 @@ async function vendorRegisteredFallback(env, stem) {
   };
 }
 
+// The most rows a vendor page reads. The largest vendor in the index has a few hundred.
+const VENDOR_DOCUMENT_MAXIMUM_PAGES = 5;
+
+/** Every matching contract for a vendor page, with only the parts of each record the page shows. */
+async function readVendorDocumentContracts(env, input) {
+  const provider = providerForBrowse(env);
+  const first = await executeContractsBrowse(provider, input);
+  if (first.availability === "unavailable") return first;
+  const pages = [first];
+  while (pages.at(-1).pagination.truncated && pages.length < VENDOR_DOCUMENT_MAXIMUM_PAGES) {
+    const next = await executeContractsBrowse(provider, { ...input, cursor: pages.at(-1).pagination.next_cursor });
+    if (next.availability === "unavailable") return next;
+    pages.push(next);
+  }
+  const results = pages.flatMap((page) => page.results).map((row) => ({
+    procurement_id: row.procurement_id,
+    fields: row.fields,
+    lifecycle_stages: row.lifecycle_stages,
+    compatibility: row.compatibility,
+  }));
+  return { ...first, results, pagination: { ...pages.at(-1).pagination, returned: results.length } };
+}
+
 async function withVendorDocument(result, env, stem) {
   const detail = result.results.filter((row) => vendorStem(row?.fields?.vendor_name) === stem);
   const registered = result.results.length ? null : await vendorRegisteredFallback(env, stem).catch(() => null);
   const signal = AbortSignal.timeout(2000);
   const readFile = env?.VENDOR_EVIDENCE_READER || ((path) => readAnalyticalProjectionJson(env, path, { signal }));
+  const payments = isDataPlaneEnabled(env)
+    ? vendorDossierPayments(env, `vendor:stem:${encodeURIComponent(stem)}`).catch((error) => {
+      console.error("vendor payment totals unavailable for page:", String(error?.message || error));
+      return null;
+    })
+    : null;
   const vendorEvidence = await readVendorEvidence(readFile, stem, {
     contractIds: new Set([
       ...detail.map((row) => row.fields.contract_id),
@@ -724,6 +758,7 @@ async function withVendorDocument(result, env, stem) {
     registered_fallback: registered?.fallback ?? null,
     ...(!result.results.length && !registered ? { registered_fallback_unavailable: true } : {}),
     vendor_evidence: vendorEvidence,
+    vendor_payments: await payments,
   };
 }
 
@@ -753,7 +788,9 @@ export async function handleContractsBrowse(request, env) {
     let scopedEnv = env;
     if (refinement) scopedEnv = { ...env, REGISTERED_PAGE_REFINEMENT: refinement };
     if (vendorDocument) scopedEnv = { ...env, VENDOR_DOCUMENT_STEM: stem };
-    const result = await executeContractsBrowse(providerForBrowse(scopedEnv), input);
+    const result = vendorDocument
+      ? await readVendorDocumentContracts(scopedEnv, input)
+      : await executeContractsBrowse(providerForBrowse(scopedEnv), input);
     if (result.availability === "unavailable") return json(result, 503);
     if (wantsSemanticXml(request)) {
       return new Response(serializeCapabilityXml(CONTRACTS_BROWSE_CAPABILITY_REFERENCE, result, { route: "/contracts" }), {
