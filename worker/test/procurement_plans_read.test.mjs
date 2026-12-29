@@ -143,3 +143,41 @@ test("rows=1 returns a bounded validated page and keeps LL63 and LL1 distinct", 
   assert.ok(filteredBody.plans.every((row) => row.mwbe_plan === false && row.provenance === "mocs_ll63"));
   assert.ok(Buffer.byteLength(JSON.stringify(filteredBody)) <= PROCUREMENT_PLANS_MAX_BYTES);
 });
+
+test("with only the deployed bindings, the route reads the published index and shards", async () => {
+  // An env built from the deployed config: the route must not rely on a binding
+  // that wrangler.toml does not declare.
+  const config = readFileSync(new URL("../wrangler.toml", import.meta.url), "utf8");
+  const env = {};
+  for (const [, name] of config.matchAll(/^binding\s*=\s*"(\w+)"/gm)) env[name] = {};
+  assert.ok(env.DATA_PLANE, "wrangler.toml declares the data store binding");
+  // The data store holds no release here, so every read reaches the published file.
+  env.DATA_PLANE = { get: async () => null, head: async () => null };
+  env.DATA_PLANE_ENABLED = "true";
+
+  const published = {
+    "https://cityscroll.org/data/procurement_plan_index.json": {
+      ...INDEX,
+      shards: [{ path: "site/data/procurement_planning_payload/plans-000.json", sha256: "s", rows: SHARD.rows.length, agency_codes: [] }],
+    },
+    "https://cityscroll.org/data/procurement_planning_payload/plans-000.json": {
+      ...SHARD,
+      schema: "cityscroll.procurement_planning.shard.v1",
+    },
+  };
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (input) => {
+    const body = published[String(input?.url ?? input)];
+    return body ? Response.json(body) : new Response("not found", { status: 404 });
+  };
+  try {
+    const catalog = await handleProcurementPlans(new Request("https://api.cityscroll.org/procurement-plans"), env);
+    assert.equal(catalog.status, 200);
+    const page = await handleProcurementPlans(new Request("https://api.cityscroll.org/procurement-plans?rows=1"), env);
+    const body = await page.json();
+    assert.ok(body.plans.length > 0);
+    assert.equal(body.population.reasons.includes("shard_unavailable"), false);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
