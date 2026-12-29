@@ -1,5 +1,5 @@
 {
-  "comment": "Ceiling for the module graph a cold Notice boot must fetch before the application reports itself ready. Measured by tools/notice_cold_path.mjs; enforced by test/notice_cold_path.test.mjs. Reintroducing a lens group the Notice route never shows fails here rather than in a report months later. Measured after search results draw the shared record card: 148 modules, 2288875 bytes, 59 serial request stages. The byte ceiling is that measurement plus about 6 KB.",
+  "comment": "Ceiling for the module graph a cold Notice boot must fetch before the application reports itself ready. Measured by tools/notice_cold_path.mjs from the pinned compiled application runtime; enforced by test/notice_cold_path.test.mjs. Reintroducing a lens group the Notice route never shows fails here. Measured on the compiled runtime: 56 modules, 895275 bytes, 37 serial request stages. The byte ceiling is that measurement plus about 6 KB.",
   "gatedLensModules": [
     "money",
     "land",
@@ -7,7 +7,7 @@
     "staffing",
     "meetings"
   ],
-  "maxBytes": 2295000,
-  "maxModules": 150,
-  "maxSerialRequestStages": 62
+  "maxBytes": 901275,
+  "maxModules": 60,
+  "maxSerialRequestStages": 40
 }

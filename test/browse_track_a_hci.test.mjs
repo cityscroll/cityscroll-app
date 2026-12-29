@@ -7,18 +7,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { buildFollowingViewModel, renderFollowingBody } from "../site/following_view.mjs";
-import { groupSameExcept } from "../site/same_consolidation.mjs";
 import { renderNearYouBody } from "../site/near_you_view.mjs";
 
-const routing = readFileSync(new URL("../site/app/routing.mjs", import.meta.url), "utf8");
 const noticeRoute = readFileSync(new URL("../site/notice_subject_client.mjs", import.meta.url), "utf8");
-const land = readFileSync(new URL("../site/app/land.mjs", import.meta.url), "utf8");
-const property = readFileSync(new URL("../site/app/property.mjs", import.meta.url), "utf8");
-const money = readFileSync(new URL("../site/app/money-list.mjs", import.meta.url), "utf8");
 const i18n = readFileSync(new URL("../site/i18n.js", import.meta.url), "utf8");
 const html = readFileSync(new URL("../site/index.html", import.meta.url), "utf8");
-const map = readFileSync(new URL("../site/app/map.mjs", import.meta.url), "utf8");
-const exams = readFileSync(new URL("../site/app/exams.mjs", import.meta.url), "utf8");
 
 test("notice detail mounts the action rail before summary/context chrome", () => {
   const start = noticeRoute.indexOf("box.innerHTML = `<div style=\"max-width:880px");
@@ -37,32 +30,6 @@ test("public subscription labels use Following / Follow, not Alerts as the synon
   assert.match(html, /data-i18n="quiz_heading">Follow CityScroll</);
 });
 
-test("money award mode uses same-except consolidation helpers", () => {
-  assert.match(money, /consolidateMoneyAwardRows/);
-  assert.match(money, /groupSameExcept/);
-  assert.match(money, /money-award-cluster/);
-  const rows = [
-    { agency_name: "Parks", short_title: "Tree pruning", vendor_name: "Acme", contract_amount: 100, pin: "P1", start_date: "2026-01-01" },
-    { agency_name: "Parks", short_title: "Tree pruning", vendor_name: "Acme", contract_amount: 100, pin: "P1", start_date: "2026-02-01" },
-    { agency_name: "Parks", short_title: "Tree pruning", vendor_name: "Acme", contract_amount: 100, pin: "P1", start_date: "2026-03-01" },
-    { agency_name: "DOT", short_title: "Other", vendor_name: "Beta", contract_amount: 50, pin: "P2", start_date: "2026-01-01" },
-  ];
-  const entries = groupSameExcept(rows, {
-    fields: ["agency_name", "short_title", "vendor_name", "contract_amount", "pin", "start_date"],
-    except: ["start_date"],
-    threshold: 3,
-  });
-  assert.equal(entries.filter((e) => e.kind === "same-except-group").length, 1);
-  assert.equal(entries.find((e) => e.kind === "same-except-group").count, 3);
-});
-
-test("land and property phase spines disclose earlier stages under history", () => {
-  assert.match(land, /lc-phase-history land-phase-history/);
-  assert.match(land, /lifecycle_phase_show_history/);
-  assert.match(property, /disposition-phase-history/);
-  assert.match(property, /lifecycle_phase_show_history/);
-});
-
 test("Exams browser exposes format as the primary rail with More filters", () => {
   const start = html.indexOf('class="career-browser"');
   const section = html.slice(start, html.indexOf('<!-- ============ ALERTS', start));
@@ -70,7 +37,6 @@ test("Exams browser exposes format as the primary rail with More filters", () =>
   assert.match(section, /id="career-format-facets"/);
   assert.ok(section.indexOf("career-toolbar") < section.indexOf("career-format-facets"));
   assert.match(section, /id="staffing-active-filters"/);
-  assert.match(exams, /updateStaffingMoreFiltersState/);
 });
 
 test("Following handoff renders the sentence choices, then the email field, then the scope chips and count", () => {
@@ -130,5 +96,4 @@ test("Near-you initial body keeps the map frame and exposes the deferred list", 
   assert.equal(body.includes("data-near-surface-switch"), false);
   assert.equal(body.includes('data-near-surface-panel="map"'), false);
   assert.equal(body.includes('data-near-surface-panel="records"'), false);
-  assert.match(map, /wireSurfaceSwitch/);
 });

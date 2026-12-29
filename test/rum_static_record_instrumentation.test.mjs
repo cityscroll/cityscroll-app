@@ -182,10 +182,8 @@ test("notice field classification and semantic records contain no route or recor
 test("production owners call the semantic seam used by the production reporter", () => {
   const home = readFileSync(new URL("../site/home_entry.mjs", import.meta.url), "utf8");
   const noticeRoute = readFileSync(new URL("../site/notice_subject_client.mjs", import.meta.url), "utf8");
-  const context = readFileSync(new URL("../site/app/notice-context.mjs", import.meta.url), "utf8");
   assert.match(home, /homeEntryReady/);
   assert.match(noticeRoute, /noticePrimaryReady/);
-  assert.match(context, /noticeContextReady/);
   assert.equal(manifest.collector.production_enabled, true);
 });
 

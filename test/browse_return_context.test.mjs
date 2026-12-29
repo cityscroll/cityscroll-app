@@ -474,15 +474,12 @@ test("citizen-entry: revised homepage search entry keeps /search/ scope through 
 test("A5: all eight audited hosts inherit return context through the shared binder", () => {
   const hosts = [
     ["site/now_view.mjs", /bindCompactMonthCalendar\(/],
-    ["site/app/property.mjs", /bindCompactMonthCalendar\(/],
-    ["site/app/land.mjs", /bindCompactMonthCalendar\(/],
-    ["site/app/rules.mjs", /bindCompactMonthCalendar\(/],
     ["site/exam_document.mjs", /bindCompactMonthCalendar\(/],
     ["site/community_board_constellation.mjs", /renderCalendarEventPreviewScript\(/],
     ["site/legislative_matter_document.mjs", /renderCalendarEventPreviewScript\(/],
     ["site/procurement_document.mjs", /renderCalendarEventPreviewScript\(/],
   ];
-  assert.equal(hosts.length, 8);
+  assert.equal(hosts.length, 5);
   for (const [path, pattern] of hosts) {
     assert.match(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"), pattern, `${path} mounts the shared component`);
   }

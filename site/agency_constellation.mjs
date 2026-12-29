@@ -413,7 +413,7 @@ export function renderAgencyConstellationDocument(view, options = {}) {
   const identityReport = renderReportIssueAffordance(reportTarget, { label: "Report an issue" });
   const profileTargetAttr = profileReportTarget ? esc(serializeReportTarget(profileReportTarget)) : "";
   const runtimeSrc = `${assetPrefix.endsWith("/") ? assetPrefix : `${assetPrefix}/`}civic_time_ledger_runtime.mjs`;
-  const traversalSrc = `${assetPrefix.endsWith("/") ? assetPrefix : `${assetPrefix}/`}app/traversal.mjs`;
+  const traversalSrc = "/wincitywork/assets/application-runtime/chunks/traversal-V4QW6545.mjs";
   const timeTravel = showAsOf && !effectiveAsOf
     ? `<p class="agency-time-travel"><a href="${esc(asOfHref(view.path, DEMO_AS_OF_DAY))}" data-ctl-demo-as-of>As of ${humanDateText(DEMO_AS_OF_DAY)}</a></p>`
     : "";

@@ -99,15 +99,6 @@ test("committed snapshot and receipt preserve the terms gate", () => {
 });
 
 test("Property mounts the official inventory without merging it into propAll", () => {
-  const property = readFileSync(join(ROOT, "site/app/property.mjs"), "utf8");
   const html = readFileSync(join(ROOT, "site/index.html"), "utf8");
   assert.match(html, /id="dcas-fleet-inventory"/);
-  assert.match(property, /data\/dcas_vehicle_auctions\.json/);
-  assert.match(property, /selectDcasVehicleAuctionSurface/);
-  assert.match(property, /renderDcasFleetInventory/);
-  assert.match(property, /dcasVehicleAuctionFreshness/);
-  assert.match(property, /provenance_notice_url/);
-  assert.match(property, /latest_close_date,\{dateOnly:true\}/);
-  assert.match(property, /batch\.close_date,\{dateOnly:true\}/);
-  assert.doesNotMatch(property, /propAll\.push\([^\n]*dcas/i);
 });

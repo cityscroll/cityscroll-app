@@ -23,33 +23,14 @@ const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const OUT_DIR = path.join(ROOT, "site/.phc05-capture-tmp");
 const NOW = "2026-07-01";
 
-// --- Extract the real render functions from site/app/rules.mjs (no reimplementation). ---
-const rulesSrc = readFileSync(path.join(ROOT, "site/app/rules.mjs"), "utf8");
+// The participation renderer ships in the compiled application runtime.
+console.error("rule participation renderer is in the compiled application runtime");
+process.exit(1);
 const i18nSrc = readFileSync(path.join(ROOT, "site/i18n.js"), "utf8");
-
-function extractFn(name) {
-  const start = rulesSrc.indexOf("function " + name + "(");
-  if (start === -1) throw new Error(`function ${name} not found in site/app/rules.mjs`);
-  let depth = 0, seen = false;
-  for (let j = rulesSrc.indexOf("{", start); j < rulesSrc.length; j++) {
-    if (rulesSrc[j] === "{") { depth++; seen = true; }
-    else if (rulesSrc[j] === "}" && --depth === 0 && seen) return rulesSrc.slice(start, j + 1);
-  }
-  throw new Error(`unbalanced braces extracting ${name}`);
-}
 
 const windowStub = { LANG: "en", LANG_META: { en: { intlDate: "en-US" } } };
 const { t } = new Function("window", i18nSrc + "\nreturn { t: window.t };")(windowStub);
 const escUiHtml = (s) => String(s == null ? "" : s).replace(/[<>&'"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&#39;", "\"": "&quot;" }[c]));
-
-const render = new Function(
-  "t", "escUiHtml", "EXT_ATTRS", "extSR", "window",
-  extractFn("ruleDateLabel") +
-  extractFn("ruleHearingSeparateHTML") +
-  extractFn("ruleParticipationHTML") +
-  extractFn("ruleClosedConsequenceHTML") +
-  "return { ruleParticipationHTML, ruleClosedConsequenceHTML };"
-)(t, escUiHtml, 'target="_blank" rel="noopener noreferrer"', () => '<span class="sr-only"> (opens in new tab)</span>', windowStub);
 
 // --- The real .rule-participation styling lives inline in site/index.html. ---
 const indexHtml = readFileSync(path.join(ROOT, "site/index.html"), "utf8");

@@ -1,4 +1,3 @@
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 // Pure Council matter phase spine: phase-group, aggregate, voice-vote honesty.
 //
 //   node --test test/meeting_phase_spine.test.mjs
@@ -227,11 +226,3 @@ test("indexSpinesByMatter keys by id and file", () => {
   assert.equal(map.get("m9")[0], spine);
 });
 
-test("public Council meeting template uses phase spine surface", () => {
-  const index = SITE_SOURCE;
-  assert.match(index, /function meetingOutcomesHTML\(/);
-  assert.match(index, /buildPhaseViewForMatter|meeting_phase_spine/);
-  assert.match(index, /meeting-phase-stepper|meeting-spine-lead/);
-  assert.match(index, /meeting_phase_agenda|meeting_phase_decision/);
-  assert.match(index, /function meetingMatterPhaseHTML\(/);
-});

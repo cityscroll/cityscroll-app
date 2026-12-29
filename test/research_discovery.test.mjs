@@ -32,11 +32,7 @@ import {
   renderAgencyConstellationDocument,
 } from "../site/agency_constellation.mjs";
 
-const routing = readFileSync(new URL("../site/app/routing.mjs", import.meta.url), "utf8");
 const noticeSubjectClient = readFileSync(new URL("../site/notice_subject_client.mjs", import.meta.url), "utf8");
-const moneyHistory = readFileSync(new URL("../site/app/money-history.mjs", import.meta.url), "utf8");
-const workspace = readFileSync(new URL("../site/app/workspace.mjs", import.meta.url), "utf8");
-const entities = readFileSync(new URL("../site/app/entities.mjs", import.meta.url), "utf8");
 const apiHtml = readFileSync(new URL("../site/api.html", import.meta.url), "utf8");
 const guideHome = readFileSync(new URL("../site/guide/index.html", import.meta.url), "utf8");
 const i18n = readFileSync(new URL("../site/i18n.js", import.meta.url), "utf8");
@@ -181,17 +177,8 @@ test("Guide and API expose direct research task entrances", () => {
 
 test("eligible contract entity and institution surfaces mount the discovery projection", () => {
   const discovery = readFileSync(new URL("../site/research_discovery.mjs", import.meta.url), "utf8");
-  assert.match(routing, /notice_subject_client\.mjs/);
   assert.match(noticeSubjectClient, /renderNoticeClientActionRegions/);
   assert.match(discovery, /notice-more-tools/);
-  for (const [name, source] of [
-    ["money-history", moneyHistory],
-    ["workspace", workspace],
-    ["entities", entities],
-  ]) {
-    assert.match(source, /renderEligibleRecordTools/, name);
-    assert.match(source, /more-tools/, name);
-  }
   const intelligence = JSON.parse(readFileSync(
     new URL("../site/data/entity_intelligence_lookup.json", import.meta.url),
     "utf8",
@@ -207,7 +194,6 @@ test("eligible contract entity and institution surfaces mount the discovery proj
   const claimDeferred = renderAgencyConstellationDeferredFragment(agencyView, { activeClaimId: claimId });
   assert.match(claimDeferred, new RegExp(`data-edge-claim="${claimId}"`));
   assert.doesNotMatch(claimDeferred, /id="edge-provenance"[^>]*hidden/);
-  assert.doesNotMatch(routing, /per-row toolbar|second workspace/i);
 });
 
 test("saved collection and share control ids remain available inside More tools", () => {
@@ -217,12 +203,6 @@ test("saved collection and share control ids remain available inside More tools"
   assert.match(discovery, /id="nxlsx"/);
   assert.match(discovery, /id="nprint"/);
   assert.match(discovery, /notice-more-tools/);
-  assert.match(moneyHistory, /id="dcopy"/);
-  assert.match(moneyHistory, /qrButtonHTML\("dqr"/);
-  assert.match(moneyHistory, /notice-detail-more-tools/);
-  assert.match(workspace, /matter-more-tools/);
-  assert.match(entities, /agency-more-tools/);
-  assert.match(entities, /vendor-more-tools/);
   assert.match(i18n, /more_tools_label:\s*"More tools"/);
   assert.equal(MORE_TOOLS_LABEL, "More tools");
 });

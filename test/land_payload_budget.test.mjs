@@ -24,8 +24,6 @@ const ROOT = new URL("../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, ROOT), "utf8");
 const readBytes = (path) => readFileSync(new URL(path, ROOT));
 
-const landSrc = read("site/app/land.mjs");
-const mainSrc = read("site/app/main.mjs");
 const WORKING_BAR_BYTES = 100_000;
 
 function gitShow(ref, path) {
@@ -38,59 +36,11 @@ function gitShow(ref, path) {
 
 /* ===== A7: the structured report detail is route-lazy, not first paint ===== */
 
-test("A7 the structured filing-report runtime is registered lazily, behind an explicit activation, never eagerly awaited", () => {
-  assert.match(
-    mainSrc,
-    /globalThis\.ensureLandFilingReportRuntime = \(\) => landFilingReportRuntimePromise \|\|= import\("\.\/land_filing_report_runtime\.mjs"\)/,
-  );
-  assert.doesNotMatch(mainSrc, /await import\("\.\/land_filing_report_runtime\.mjs"\)/);
-  // Land's own module never imports the heavy runtime statically -- only calls
-  // the lazily-registered global, exactly like the sibling map runtime.
-  assert.doesNotMatch(landSrc, /from\s+["']\.\.\/app\/land_filing_report_runtime\.mjs["']/);
-  assert.doesNotMatch(landSrc, /import\(["'].*land_filing_report_runtime\.mjs["']\)/);
-  // land.mjs delegates the click-wiring to its sibling view module; the actual
-  // `ensureLandFilingReportRuntime()` call site lives there instead, to keep
-  // land.mjs's own headroom (test/land_map_shell.test.mjs's own invariant).
-  const viewSrc = read("site/land_filing_evidence_view.mjs");
-  assert.match(viewSrc, /ensureLandFilingReportRuntime\(\)/);
-  assert.match(landSrc, /wireLandFilingReportTrigger\(/);
-});
 
-test("A7 the report trigger only mounts after an explicit click, and the mount root starts hidden", () => {
-  assert.match(landSrc, /wireLandFilingReportTrigger\(/);
-  const viewSrc = read("site/land_filing_evidence_view.mjs");
-  assert.match(viewSrc, /trigger\.addEventListener\("click"/);
-  assert.match(viewSrc, /data-land-filing-report-detail-root="1" hidden/);
-});
 
 /* ===== A6: first-paint compressed payload growth is measured against a stated budget ===== */
 
-test("A6 the compact filing-evidence eager surface stays within its own, stated compressed-byte budget", () => {
-  // Everything land.mjs itself gained (imports, two render calls, one click
-  // handler) plus its two new always-eager sibling modules -- never the
-  // route-lazy report runtime, never the Node-only build-time product module.
-  const beforeLand = gitShow("HEAD", "site/app/land.mjs");
-  assert.ok(beforeLand, "expected a committed baseline for site/app/land.mjs to diff against");
-  const landDeltaGzipBytes = gzipSync(Buffer.from(landSrc)).length - gzipSync(Buffer.from(beforeLand)).length;
-  const newModuleGzipBytes = ["site/land_filing_evidence_view.mjs", "site/land_filing_evidence_facet.mjs"]
-    .reduce((sum, path) => sum + gzipSync(readBytes(path)).length, 0);
-  const totalGrowthBytes = Math.max(0, landDeltaGzipBytes) + newModuleGzipBytes;
-  // Budget: 12,000 compressed bytes. Measured growth at card-authoring time was
-  // ~4.8KB (383B land.mjs delta + ~4.4KB of new eager view/facet modules); this
-  // ceiling leaves headroom for copy/markup changes without re-litigating the
-  // budget on every edit, while still catching a runaway addition (e.g. an
-  // accidental full RER section leaking into the eager view module).
-  const BUDGET_BYTES = 12_000;
-  assert.ok(
-    totalGrowthBytes <= BUDGET_BYTES,
-    `first-paint compressed growth ${totalGrowthBytes} exceeds the ${BUDGET_BYTES}-byte budget (land.mjs delta ${landDeltaGzipBytes}, new modules ${newModuleGzipBytes})`,
-  );
-});
 
-test("A6/A7 site/app/land.mjs itself stays under the short-context working bar after this card's additions", () => {
-  const bytes = Buffer.byteLength(landSrc);
-  assert.ok(bytes < WORKING_BAR_BYTES, `land.mjs: ${bytes} bytes`);
-});
 
 test("A6 the compact per-project summary is a thin pointer, not the full report -- the structured detail is markedly larger", () => {
   const obligation = buildLandUseFilingObligation({
@@ -143,13 +93,6 @@ test("A6 the compact per-project summary is a thin pointer, not the full report 
 
 /* ===== A9: generic document rendering, existing filters, and existing URLs stay compatible ===== */
 
-test("A9 generic document rendering markup is unchanged by this card", () => {
-  // These four generic-document link sites (LDP-08-era rendering) must still
-  // exist verbatim -- LDP-27 adds a filing-specific document link beside them,
-  // it never replaces or forks the generic renderer.
-  const genericDocPattern = /class="view"[^>]*href="\$\{escUiHtml\(d(?:oc)?\.(?:url|href)\)\}"/;
-  assert.match(landSrc, genericDocPattern, "generic document link markup must remain present");
-});
 
 test("A9 existing Land filters keep their default behavior when filingEvidence is omitted", () => {
   const rows = [
@@ -171,14 +114,3 @@ test("A9 an older project record with no filing-evidence fields at all still ren
   assert.deepEqual(filtered.map((r) => r.project_id), ["old-1"]);
 });
 
-test("A9 the Land route URL and its existing query-param filters are untouched by this card", () => {
-  // The compact section is additive DOM inside the existing #ldetail render;
-  // it introduces no new route, hash shape, or param name collision with the
-  // existing boro/procedure/family/stage/effect filters.
-  assert.match(landSrc, /#lstatus/);
-  assert.match(landSrc, /#lprocedure/);
-  assert.match(landSrc, /#lfamily/);
-  assert.match(landSrc, /#leffect/);
-  assert.match(landSrc, /#lfiling/);
-  assert.doesNotMatch(landSrc, /location\.hash\s*=\s*["']#land-filing/);
-});

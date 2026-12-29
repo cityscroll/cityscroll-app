@@ -186,25 +186,7 @@ test("grouping and derived-meaning affordances render the durable target", () =>
 
 test("higher-inference cards use the shared report target affordance", async () => {
   const fs = await import("node:fs/promises");
-  const [meetings, land, rules, index] = await Promise.all([
-    fs.readFile(new URL("../site/app/feed-actions.mjs", import.meta.url), "utf8"),
-    fs.readFile(new URL("../site/app/land.mjs", import.meta.url), "utf8"),
-    fs.readFile(new URL("../site/app/rules.mjs", import.meta.url), "utf8"),
-    fs.readFile(new URL("../site/index.html", import.meta.url), "utf8"),
-  ]);
-  assert.match(meetings, /buildMeetingGroupingReportTarget/);
-  assert.match(meetings, /renderReportIssueAffordance/);
-  assert.match(land, /buildLandRegulatoryEffectReportTarget/);
-  assert.match(land, /renderReportIssueAffordance/);
-  assert.match(rules, /buildRulemakingLifecycleReportTarget/);
-  assert.match(rules, /renderReportIssueAffordance/);
-  assert.match(rules, /function rulesExplorerCardHTML/);
-  const cardTemplate = rules.slice(
-    rules.indexOf("function rulesExplorerCardHTML"),
-    rules.indexOf("let rulesActionBandToolsPromise"),
-  );
-  assert.match(cardTemplate, /buildRulemakingLifecycleReportTarget\(entry\)/);
-  assert.match(cardTemplate, /ui-object-card-report/);
+  const index = await fs.readFile(new URL("../site/index.html", import.meta.url), "utf8");
   assert.match(index, /data-i18n="footer_feedback">Feedback/);
   assert.match(reportIssueAction(null).href, /about\.html#feedback/);
   const agency = await fs.readFile(new URL("../site/agency_constellation.mjs", import.meta.url), "utf8");

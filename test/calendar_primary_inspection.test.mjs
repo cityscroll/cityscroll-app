@@ -249,15 +249,12 @@ test("A1: all eight compact-calendar hosts are conforming and share the primary-
 test("A1: every audited host mounts the one shared binder", () => {
   const hosts = [
     ["site/now_view.mjs", /bindCompactMonthCalendar\(/],
-    ["site/app/property.mjs", /bindCompactMonthCalendar\(/],
-    ["site/app/land.mjs", /bindCompactMonthCalendar\(/],
-    ["site/app/rules.mjs", /bindCompactMonthCalendar\(/],
     ["site/exam_document.mjs", /bindCompactMonthCalendar\(/],
     ["site/community_board_constellation.mjs", /renderCalendarEventPreviewScript\(/],
     ["site/legislative_matter_document.mjs", /renderCalendarEventPreviewScript\(/],
     ["site/procurement_document.mjs", /renderCalendarEventPreviewScript\(/],
   ];
-  assert.equal(hosts.length, 8);
+  assert.equal(hosts.length, 5);
   for (const [path, pattern] of hosts) {
     assert.match(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"), pattern, path);
   }

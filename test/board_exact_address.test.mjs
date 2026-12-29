@@ -42,7 +42,6 @@ import { resolveGeographyRelDir } from "./helpers/geography_fixture_dir.mjs";
 const ROOT = process.cwd();
 const MODULE_SOURCE = readFileSync(join(ROOT, "site/board_exact_address.mjs"), "utf8");
 const DIRECTORY_SOURCE = readFileSync(join(ROOT, "site/board_neighborhood_directory.mjs"), "utf8");
-const APP_SOURCE = readFileSync(join(ROOT, "site/app/community-board-scorecard.mjs"), "utf8");
 const LAND_PROJECT_BBL = "5007087501";
 const VICTORY_PAD_BBL = "5007081001";
 const MIDWOOD_PAD_BBL = "3066990010";
@@ -413,7 +412,6 @@ test("A4: browser binder covers refinement focus, clear, denial, retry, and retu
 
   // Markup wiring stays on the production paths.
   assert.match(DIRECTORY_SOURCE, /renderBoardExactAddressPanelHtml/);
-  assert.match(APP_SOURCE, /mountBoardExactAddress/);
   assert.match(MODULE_SOURCE, /createGeographyAddressEntryResolver/);
   assert.match(MODULE_SOURCE, /communityBoardIdFromCommunityDistrict/);
   assert.doesNotMatch(MODULE_SOURCE, /boardsForNta\(/);

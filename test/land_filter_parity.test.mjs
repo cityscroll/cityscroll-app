@@ -59,7 +59,6 @@ const pointArtifact = JSON.parse(
 const hearings = JSON.parse(
   readFileSync(new URL("../site/data/land_upcoming_hearings.json", import.meta.url), "utf8"),
 );
-const runtimeSrc = readFileSync(new URL("../site/app/map_runtime.mjs", import.meta.url), "utf8");
 const modelSrc = readFileSync(new URL("../site/land_map_model.mjs", import.meta.url), "utf8");
 const paritySrc = readFileSync(new URL("../site/land_filter_parity.mjs", import.meta.url), "utf8");
 
@@ -322,51 +321,6 @@ test("A1 representative and generated combinations keep the same population", ()
 
 /* ---------------------------------------------------- A2: Map has no query of its own -------- */
 
-test("A2 the Map renderer consumes only the filtered rows it is handed", () => {
-  // Assert against the browse-map section alone. The same file also holds the unrelated
-  // project-detail Leaflet map, whose lot geometry and fitBounds are not this surface.
-  const browse = runtimeSrc.slice(runtimeSrc.indexOf("LAND_MAP_SHELL_SCHEMA"));
-  assert.equal(browse.length > 2000, true);
-
-  // The mount signature is the boundary: rows in, markers out.
-  assert.equal(/export async function mountLandBrowseMap\(host, \{rows, selectedProjectId, filters\}/.test(browse), true);
-  // Those rows go straight into the model, unfiltered and untrimmed.
-  assert.equal(/buildLandMapModel\(\{\s*rows: population,/.test(browse), true);
-  assert.equal(/const population = Array\.isArray\(rows\) \? rows : \[\];/.test(browse), true);
-
-  for (const forbidden of [
-    /applyLandMapFilters/,
-    /filterLandSnapshot/,
-    /loadLandProjectsSnapshot/,
-    /landProjectInventory/,
-    /land_default_ulurp/,
-    /landSearch\s*\(/,
-    /population\.(?:filter|slice|sort)\(/,
-    /markers\.(?:filter|slice|sort)\(/,
-    /rows\.(?:filter|slice|sort)\(/,
-    /MAP_LIMIT|maxMarkers|mapOnly/i,
-    /inBounds|withinViewport|isVisible\(/i,
-  ]) {
-    assert.equal(forbidden.test(browse), false, `browse map must not contain ${forbidden}`);
-  }
-
-  // Initial activation fetches only the compact point/index artifact. Detail geometry
-  // shards may load later on inspection through the same budgeted wrapper.
-  assert.doesNotMatch(runtimeSrc, /\bfetch\(/, "the shell should route requests through fetchLandMapArtifact, not fetch()");
-  assert.match(runtimeSrc, /fetchLandMapArtifact\(LAND_MAP_POINTS_URL/);
-  assert.match(runtimeSrc, /landMapInitialPointIndexUrls/);
-  assert.match(runtimeSrc, /loadSelectedLandMapGeometry/);
-  assert.equal(/landMapInitialPointIndexUrls\(\)\s*\{\s*return Object\.freeze\(\[LAND_MAP_POINTS_URL\]\)/.test(runtimeSrc), true);
-
-  // `bounds` is derived from markers that already exist; it never selects them. The only reader
-  // of the model's bounds is the view box, which is drawing, not membership.
-  assert.equal(/model\.bounds/.test(browse), true);
-  const boundsReaders = [...browse.matchAll(/([A-Za-z]+)\(model\.bounds\)/g)].map((match) => match[1]);
-  assert.deepEqual([...new Set(boundsReaders)], ["landMapViewBox"]);
-
-  // And the model itself stays a projection.
-  assert.equal(/filterLandSnapshot|applyLandMapFilters|\bfetch\s*\(/.test(modelSrc), false);
-});
 
 test("A2 the parity module is pure: no clock, no request, no DOM, no data source", () => {
   for (const forbidden of [/\bfetch\s*\(/, /Date\.now/, /new Date\(/, /Math\.random/, /document\./, /localStorage/, /https?:\/\//]) {
@@ -870,30 +824,3 @@ test("A4 the receipt check fails on drift instead of passing quietly", () => {
   assert.deepEqual(check(() => {}), []);
 });
 
-test("A2 the module's top-level bindings cannot collide when the site is flattened", () => {
-  // test/functional/21_module_dom_equivalence.py flattens site modules into one classic script
-  // to compare the module and no-module DOM. Duplicate `function` declarations are legal there;
-  // a duplicate top-level `const` or `let` is a hard "already been declared" and takes the page
-  // down. land_map_model.mjs carries the same warning in prose -- this makes it executable.
-  const bindings = [...paritySrc.matchAll(/^(?:export )?(?:const|let)\s+([A-Za-z_$][\w$]*)/gm)]
-    .map((match) => match[1]);
-  assert.equal(bindings.length > 5, true);
-
-  const siteDir = new URL("../site/", import.meta.url);
-  const neighbours = [
-    ...readdirSync(siteDir).filter((name) => name.endsWith(".mjs")).map((name) => `site/${name}`),
-    ...readdirSync(new URL("../site/app/", import.meta.url))
-      .filter((name) => name.endsWith(".mjs")).map((name) => `site/app/${name}`),
-  ].filter((path) => path !== "site/land_filter_parity.mjs");
-
-  const collisions = [];
-  for (const path of neighbours) {
-    const source = readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
-    for (const name of bindings) {
-      if (new RegExp(`^(?:export )?(?:const|let)\\s+${name}\\b`, "m").test(source)) {
-        collisions.push(`${name} also declared in ${path}`);
-      }
-    }
-  }
-  assert.deepEqual(collisions, [], "rename the binding so the flattened fixture still parses");
-});

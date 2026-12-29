@@ -7,7 +7,7 @@
  * evaluated because no PIN is published" as separate states rather than
  * collapsing either into the other.
  *
- * This block lives beside the route module rather than inside it: `app/money-list.mjs`
+ * This block lives beside the route module rather than inside it: `/wincitywork/assets/application-runtime/chunks/chunk-money-list-MT5PBWE3.mjs`
  * sits against the per-module size gate, and a self-contained panel is what
  * moves out. DOM and copy helpers arrive from the caller (`ui`), the same
  * injection the other shared resident renderers use.

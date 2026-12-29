@@ -141,12 +141,3 @@ test("a pinned civic day is the clock for the live helpers", () => {
     globalThis.CROL_PINNED_TODAY = previous;
   }
 });
-
-test("the Ask path uses the shared destination rows for closing this week, not federated keyword search", () => {
-  const source = readFileSync(new URL("../site/app/search-share.mjs", import.meta.url), "utf8");
-  assert.match(source, /async function renderClosingWeekPreview/);
-  assert.match(source, /moneySuggestionDestinationRows/);
-  const closingBranch = source.slice(source.indexOf("if(closingWeek){"));
-  assert.match(closingBranch.slice(0, 500), /renderClosingWeekPreview/);
-  assert.doesNotMatch(closingBranch.slice(0, 500), /renderPreviewFormFactor/);
-});

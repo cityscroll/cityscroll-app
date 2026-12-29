@@ -58,8 +58,6 @@ test("committed receipt is scheduled, bounded, source-qualified, and keeps Timba
 });
 test("resident modules load only the retained digest and never call a publisher", () => {
   const view = readFileSync(new URL("../site/e_designation_digest_view.mjs", import.meta.url), "utf8");
-  const app = readFileSync(new URL("../site/app/land.mjs", import.meta.url), "utf8");
   assert.match(view, /data\/e_designation_project_digest\.json/);
   assert.doesNotMatch(view, /hxm3-23vy|data\.cityofnewyork\.us|planning\.nyc\.gov/);
-  assert.doesNotMatch(app, /hxm3-23vy/);
 });

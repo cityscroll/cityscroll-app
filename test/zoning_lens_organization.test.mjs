@@ -4,23 +4,6 @@ import { readFileSync } from "node:fs";
 
 const html = readFileSync(new URL("../site/index.html", import.meta.url), "utf8");
 const appCss = readFileSync(new URL("../site/app-shell.css", import.meta.url), "utf8");
-const landSource = readFileSync(new URL("../site/app/land.mjs", import.meta.url), "utf8");
-
-function extractFunction(source, name) {
-  const start = source.indexOf(`function ${name}(`);
-  assert.notEqual(start, -1, `${name} must exist`);
-  let depth = 0;
-  let opened = false;
-  for (let index = source.indexOf("{", start); index < source.length; index += 1) {
-    if (source[index] === "{") {
-      depth += 1;
-      opened = true;
-    } else if (source[index] === "}" && opened && --depth === 0) {
-      return source.slice(start, index + 1);
-    }
-  }
-  throw new Error(`unbalanced function ${name}`);
-}
 
 const zoningSection = html.slice(
   html.indexOf('<section id="tab-land"'),
@@ -47,8 +30,6 @@ test("Zoning keeps review view visible while place controls stay in one disclosu
   }
   assert.doesNotMatch(disclosure, /<select[^>]+(?:lboro|borough|lhearingmode)/);
   assert.doesNotMatch(disclosure, /id="lhearingmode"/);
-  assert.match(landSource, /boroughScopeLinksHTML/);
-  assert.match(landSource, /renderLandBoroughScopeLinks/);
   assert.doesNotMatch(disclosure, /id="lkw"|id="lstage"|id="lfuture"|id="lfamily"/);
   assert.match(zoningSection, /id="lkw"[\s\S]*?id="land-more-filters"/);
   assert.match(zoningSection, /id="lstatus" hidden aria-hidden="true" aria-label="Status" data-i18n-aria="status_label"/);
@@ -60,31 +41,9 @@ test("Zoning keeps review view visible while place controls stay in one disclosu
   assert.ok(zoningSection.indexOf('id="lstage"') < zoningSection.indexOf('id="land-resultbar"'));
 });
 
-test("Zoning paints an exact count and gives empty scopes a prominent widen action", () => {
-  const paint = extractFunction(landSource, "paintLandRows");
-  const count = extractFunction(landSource, "setLandResultCount");
-  const list = extractFunction(landSource, "landRenderList");
-  const hearings = extractFunction(landSource, "landSearchHearings");
-  assert.match(paint, /setLandResultCount\(lRows\.length\)/);
-  assert.match(count, /results_count/);
-  assert.doesNotMatch(paint, /40\+/);
-  assert.doesNotMatch(list, /no_zap|zap_project_index_html|zap_explainer_html/);
-  assert.match(list, /landEmptyStateHTML\(\)/);
-  assert.match(list, /wireLandEmptyState\(\)/);
-  assert.match(landSource, /data-land-widen/);
-  assert.match(landSource, /resetLandFilters/);
-  assert.doesNotMatch(hearings, /land_hearings_empty|land_hearings_empty_next_steps_html/);
-  assert.match(landSource, /if\(!view \|\| !view\.event_count\) return "";/);
-  assert.match(landSource, /function landSpineGapsHTML\(_gaps\)\{[\s\S]*?return "";/);
-  assert.doesNotMatch(landSource, /map_needs_connection/);
-});
-
 test("Zoning hides the detail surface until a published project is selected", () => {
   assert.match(zoningSection, /id="land-item-card"[^>]* hidden/);
   assert.match(zoningSection, /id="ldetail" translate="no"><\/div>/);
-  const select = extractFunction(landSource, "landSelect");
-  assert.match(select, /land-item-card/);
-  assert.match(select, /\.hidden=false/);
 });
 
 test("Zoning lens chrome consumes the shared design-language tokens", () => {

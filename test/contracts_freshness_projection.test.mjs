@@ -9,7 +9,6 @@ import {
 } from "../site/resident_snapshot_queries.mjs";
 import { buildBrowseView, renderBrowseView } from "../site/browse_view.mjs";
 
-const moneyListSource = readFileSync(new URL("../site/app/money-list.mjs", import.meta.url), "utf8");
 
 function notice(id, dueDate, overrides = {}) {
   return {
@@ -169,12 +168,3 @@ test("buildBrowseView without an explicit clock keeps its prior unfiltered contr
   assert.equal(view.contractsFreshness, null);
 });
 
-test("money-list.mjs hydration reads the shared projection instead of a private due-date filter", () => {
-  assert.match(moneyListSource, /openContractSnapshotProjection/);
-  assert.doesNotMatch(moneyListSource, /function filterStillOpenMoneyNotices/);
-  // The default-search path paints straight from the projection's rows and its
-  // freshness state; it never separately re-derives "still open" or clears a
-  // populated list back to the generic empty state on its own.
-  assert.match(moneyListSource, /currentMoneyFreshness=defaultProjection/);
-  assert.match(moneyListSource, /currentMoneyFreshness && !currentMoneyFreshness\.emptyStateEligible/);
-});

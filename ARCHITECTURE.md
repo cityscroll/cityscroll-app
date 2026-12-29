@@ -155,7 +155,7 @@ The main external outputs are the public site and record documents, saved-search
 
 The repository is a modular monolith with separate browser, edge, and host-data seams:
 
-- **Site.** `site/index.html`, `site/app/`, and pure `site/*.mjs` modules own browser presentation, route state, scopes, process timelines, actions, and progressive disclosure. `site/data/` holds committed read models and source-contract artifacts. The loader and module boundaries are recorded in [`docs/module-map.md`](docs/module-map.md).
+- **Site.** `site/index.html`, the compiled application runtime under `/wincitywork/assets/application-runtime/`, and pure `site/*.mjs` modules own browser presentation, route state, scopes, process timelines, actions, and progressive disclosure. `site/data/` holds committed read models and source-contract artifacts. The loader and module boundaries are recorded in [`docs/module-map.md`](docs/module-map.md). The compiled runtime is one of the offline release pins restored before browser checks.
 - **Pages edge.** `site/_worker.js` delegates to `site/pages_edge.mjs`, the handler in front of the whole Pages project. `site/_routes.json` includes `/`, so a root query invokes this handler: a recognized Near You parameter (`site/near_you_root_params.mjs`) forwards to `/near-you/` with the query preserved, while other root requests serve the static Civic Hub home document with its own cache headers. It composes documents from static assets and Worker projections, so an edge document has two independent dependencies and two independent failure modes. It is a serving seam, not a data owner: it reads materializations and does not write any.
 - **Worker.** `worker/src/worker.mjs` routes requests for Near You (`/near-you*`), Following (`/following*`), preferences (`/prefs*`), accounts (`/account*`), `/data/*`, and API endpoints. Feature modules own ingest, notices, alerts, feeds, Checkbook, vendor and entity views, property and hearing projections, translations, usage, and scheduled work. The Worker uses Web APIs and does not open the warehouse on a request.
 - **Cloudflare state.** The active production configuration has D1 `DB` (`crol-notices`) for the recent-notice mirror, FTS and durable workflow tables; KV `NL_METER` for metering; `ALERT_STATE` for digests, counters, forecasts, and versioned read models; `SUBS` for confirmed subscriptions and rate limits; and `FEEDBACK` for stored feedback and rate limits. Analytics Engine `USAGE_ANALYTICS` stores bounded aggregate events. Queue `DIGEST_QUEUE` fans out digest jobs to `crol-digests`, with a retrying consumer and dead-letter queue. Separate queue `DIGEST_SHADOW_QUEUE` carries authenticated post-repair shadow rebuilds to `crol-digest-shadow-rebuild`; D1 stores the run and per-digest checkpoints so retries resume without returning long work to the request path. These bindings are declared in [`worker/wrangler.toml`](worker/wrangler.toml).
@@ -545,8 +545,8 @@ device.
 A hard number and ratchet exist to make silent page-weight creep visible. Every new home-surface
 dependency or user-facing card consumes part of a shared allowance, so adding it should be a
 conscious trade rather than the default outcome of an otherwise successful feature merge. The
-`460000`-byte ceiling is deliberately above the recorded measurement of about
-`447729` bytes, leaving `12271` bytes of headroom at that observation. Those values and the
+`490000`-byte ceiling is deliberately above the recorded measurement of
+`477666` bytes for the compiled application runtime, leaving `12334` bytes of headroom at that observation. The previous ceiling was `460000` against a measurement of about `447729` bytes. Those values and the
 audience assumption are retained as the evidence basis for the current guard.
 
 Loosening the ceiling has a real cost: a higher ceiling can make first paint slower on weak

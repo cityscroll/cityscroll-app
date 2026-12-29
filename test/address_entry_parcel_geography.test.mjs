@@ -49,7 +49,6 @@ import {
 import { resolveGeographyRelDir } from "./helpers/geography_fixture_dir.mjs";
 
 const ROOT = process.cwd();
-const MAP_SOURCE = readFileSync(join(ROOT, "site/app/map.mjs"), "utf8");
 const ADDRESS_GEOCODER_SOURCE = readFileSync(join(ROOT, "site/address_geocoder.mjs"), "utf8");
 const ADAPTER_SOURCE = readFileSync(join(ROOT, "site/geography_address_entry.mjs"), "utf8");
 const ENTRY_SOURCE = readFileSync(join(ROOT, "site/geography_navigation_entry.mjs"), "utf8");
@@ -301,11 +300,6 @@ test("A3: ambiguous Broadway asks for refinement; missing parcel memberships off
 });
 
 test("A4: map island wires the geography address adapter; reads stay shard-scoped; PAD BBL contract unchanged", async () => {
-  assert.match(MAP_SOURCE, /resolveGeographyAddressEntry/);
-  assert.match(MAP_SOURCE, /geography_address_entry\.mjs/);
-  assert.doesNotMatch(MAP_SOURCE, /geocode:\s*geocodeAddressText/);
-  assert.doesNotMatch(MAP_SOURCE, /resolveGeographyEntryFromAddressAsync/);
-
   // address_geocoder keeps the BBL-only export for parcel callers.
   assert.match(ADDRESS_GEOCODER_SOURCE, /export function geocodeAddressText/);
   assert.match(ADAPTER_SOURCE, /geocodeAddressText/);

@@ -76,6 +76,7 @@
       "site/vendor_metric.mjs"
     ],
     "issues": [
+      "architecture/site-production-determinism.json lists site/app/local_time.mjs, which no longer ships from site/",
       "site/unlisted_module.mjs ships from site/ but is not in architecture/site-production-determinism.json; add it with --write-site-inventory"
     ],
     "findings": [

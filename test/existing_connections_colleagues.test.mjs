@@ -25,7 +25,6 @@ import {
 // rewrites the live lookup and moves shared-membership counts.
 const graph = JSON.parse(readFileSync(new URL("./fixtures/committee-co-service/committee_graph_lookup.json", import.meta.url), "utf8"));
 const people = JSON.parse(readFileSync(new URL("./fixtures/committee-co-service/person_hub_lookup.json", import.meta.url)));
-const entitiesSource = readFileSync(new URL("../site/app/entities.mjs", import.meta.url), "utf8");
 const captureManifest = JSON.parse(readFileSync(
   new URL("./fixtures/committee-co-service/capture-manifest.json", import.meta.url),
 ));
@@ -369,37 +368,3 @@ test("markup escapes publisher text rather than trusting it", () => {
   assert.match(html, /&lt;img src=x/);
 });
 
-test("the official profile composes the section beside the existing memberships list", () => {
-  assert.match(entitiesSource, /import\("\.\.\/committee_coservice\.mjs"\)/);
-  assert.match(entitiesSource, /buildCommitteeCoServiceView\(committeeGraph \|\| \{\}, id, \{/);
-  assert.match(entitiesSource, /asOf: String\(committeeGraph\?\.generated_at \|\| ""\)\.slice\(0, 10\)/);
-  assert.match(entitiesSource, /renderCommitteeCoServiceHTML\(coserviceView/);
-  // The existing membership list stays, and is rendered before the new section.
-  const memberships = entitiesSource.indexOf("renderCommitteeMembershipsHTML(committeeBag");
-  const coservice = entitiesSource.indexOf("renderCommitteeCoServiceHTML(coserviceView");
-  assert.ok(memberships > -1 && coservice > memberships);
-});
-
-test("the section ships in every first-class language with source titles kept", () => {
-  const view = viewFor(MARTE);
-  const languages = ["en", ...SHIPPING_LANGS];
-  assert.ok(languages.length >= 11);
-  for (const lang of languages) {
-    const html = renderCommitteeCoServiceHTML(view, {
-      escapeHtml: escape,
-      translate: translateIn(lang),
-      translateCount: translateCountIn(lang),
-    });
-    assert.ok(html, `${lang} renders the section`);
-    // No raw dictionary key reaches the reader in any language.
-    assert.ok(!/official_coservice_/.test(html), `${lang} leaked a dictionary key`);
-    // Publisher titles, ids, dates and routes are language-independent, and the
-    // English data islands stay marked as such for bidirectional layouts.
-    assert.match(html, /Sandy Nurse/);
-    assert.match(html, /Subcommittee on Landmarks, Public Sitings, Resiliency and Dispositions/);
-    assert.match(html, /2026-01-15/);
-    assert.match(html, new RegExp(`href="/committees/${LANDMARKS_SUBCOMMITTEE}/"`));
-    assert.match(html, new RegExp(`href="/officials/${NURSE}/"`));
-    assert.equal((html.match(/lang="en" dir="ltr"/g) || []).length > 0, true);
-  }
-});

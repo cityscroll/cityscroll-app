@@ -236,7 +236,7 @@ def assert_composed(page, base: str, *, label: str) -> dict[str, object]:
     errors: list[str] = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("requestfailed", lambda request: errors.append(f"request {request.url}: {request.failure}")
-            if "app/main.mjs" not in request.url else None)
+            if "application-runtime/chunks/main-" not in request.url else None)
     response = page.goto(f"{base}{NOTICE_ROUTE.lstrip('/')}", wait_until="domcontentloaded")
     assert response and response.status == 200, f"{label}: notice route did not return 200"
     page.wait_for_selector("#notice-route-chrome .document-mast", state="visible")
@@ -405,7 +405,7 @@ def assert_subject(page, base: str, *, label: str) -> dict[str, object]:
     errors: list[str] = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("requestfailed", lambda request: errors.append(f"request {request.url}: {request.failure}")
-            if "app/main.mjs" not in request.url else None)
+            if "application-runtime/chunks/main-" not in request.url else None)
     response = page.goto(f"{base}{SUBJECT_NOTICE_ROUTE.lstrip('/')}", wait_until="domcontentloaded")
     assert response and response.status == 200, f"{label}: notice route did not return 200"
     page.wait_for_selector("#notice-route-chrome .document-mast", state="visible")
@@ -524,7 +524,7 @@ def assert_notice_tools(page, base: str, *, label: str) -> dict[str, object]:
     page.on(
         "requestfailed",
         lambda request: errors.append(f"request {request.url}: {request.failure}")
-        if "app/main.mjs" not in request.url
+        if "application-runtime/chunks/main-" not in request.url
         and "api.cityscroll.org" not in request.url
         and "cloudflareinsights.com" not in request.url
         and "workers.dev" not in request.url
@@ -696,7 +696,7 @@ def run_notice_tools(base: str, *, write_manifest: bool, revision: str) -> None:
 
             failed = browser.new_context(viewport=viewport)
             failed_page = failed.new_page()
-            failed_page.route("**/app/main.mjs", lambda route: route.abort())
+            failed_page.route("**/wincitywork/assets/application-runtime/chunks/main-*.mjs", lambda route: route.abort())
             failed_result = assert_notice_tools(failed_page, base, label="failed enhancement")
             captures.append({
                 "case": "notice-tools-failed-enhancement",
@@ -819,7 +819,7 @@ def run_notice_subject(base: str, *, write_manifest: bool, revision: str) -> Non
 
             failed = browser.new_context(viewport=viewport)
             failed_page = failed.new_page()
-            failed_page.route("**/app/main.mjs", lambda route: route.abort())
+            failed_page.route("**/wincitywork/assets/application-runtime/chunks/main-*.mjs", lambda route: route.abort())
             failed_result = assert_subject(failed_page, base, label="failed enhancement")
             captures.append({
                 "case": "notice-subject-failed-enhancement",
@@ -1474,7 +1474,7 @@ def main() -> None:
 
                 failed = browser.new_context(viewport=viewport)
                 failed_page = failed.new_page()
-                failed_page.route("**/app/main.mjs", lambda route: route.abort())
+                failed_page.route("**/wincitywork/assets/application-runtime/chunks/main-*.mjs", lambda route: route.abort())
                 failed_result = assert_composed(failed_page, base, label="failed enhancement")
                 captures.append({
                     "case": "notice-shell-failed-enhancement",

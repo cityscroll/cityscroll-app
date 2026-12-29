@@ -132,4 +132,12 @@ test("extractors and coupling scanner parse representative inputs cleanly", () =
     countCouplingsInText("Open /wincitywork/live or write to team@cityscroll.org"),
     { "external-product-route": 1, "org-outreach-identity": 1 },
   );
+  assert.deepEqual(
+    countCouplingsInText('<script type="module" src="/wincitywork/assets/application-runtime/chunks/main-IYHQ6FW4.mjs"></script>'),
+    {},
+  );
+  assert.deepEqual(
+    countCouplingsInText("See /wincitywork/live and /wcw/start"),
+    { "external-product-route": 2 },
+  );
 });

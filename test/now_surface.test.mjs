@@ -445,9 +445,6 @@ test("meeting records that are not hearings carry the Meeting event kind", () =>
 
 test("Now is promoted as a document route while browse-by-type groups remain", () => {
   const html = readFileSync(new URL("../site/index.html", import.meta.url), "utf8");
-  const routing = readFileSync(new URL("../site/app/routing.mjs", import.meta.url), "utf8");
-  const main = readFileSync(new URL("../site/app/main.mjs", import.meta.url), "utf8");
-  const nowApp = readFileSync(new URL("../site/app/now.mjs", import.meta.url), "utf8");
   const nowView = readFileSync(new URL("../site/now_view.mjs", import.meta.url), "utf8");
   const model = readFileSync(new URL("../site/now_surface.mjs", import.meta.url), "utf8");
 
@@ -465,12 +462,6 @@ test("Now is promoted as a document route while browse-by-type groups remain", (
   assert.doesNotMatch(html, /data-tab="map"/);
   assert.match(html, /href="\/near-you\/"/);
   assert.match(html, /href="\/browse\/"/);
-  assert.match(routing, /raw === "now" \|\| raw\.startsWith\("now\?"\)/);
-  assert.match(routing, /scopeFromRouteHash\("#"\+raw/);
-  assert.match(routing, /showNow\(\{\s*scope:CrolScope\.scopeHasConstraints\(scope\)\?scope:null,/);
-  assert.match(main, /import\("\.\/now\.mjs"\)/);
-  assert.match(nowApp, /import\("\.\.\/now_view\.mjs"\)/);
-  assert.doesNotMatch(nowApp, /now_surface/);
   assert.match(nowView, /workerJson\("\/rules", "rules"\)/);
   assert.match(nowView, /workerJson\("\/property-locations", "properties"\)/);
   assert.match(nowView, /workerJson\("\/hearings", "hearings"\)/);

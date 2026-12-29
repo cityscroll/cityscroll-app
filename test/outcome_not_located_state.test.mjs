@@ -16,8 +16,6 @@ const committedLookup = JSON.parse(readFileSync(
   new URL("../site/data/non_council_outcome_lookup.json", import.meta.url),
   "utf8",
 ));
-const meetingsApp = readFileSync(new URL("../site/app/meetings.mjs", import.meta.url), "utf8");
-
 const REQUEST_ID = "20260102003";
 
 const NOTICE = Object.freeze({
@@ -299,11 +297,6 @@ test("the committed lookup matches nothing, so every real notice reads as not lo
   assert.equal(offline.state, OUTCOME_STATES.NOT_LOCATED);
   assert.equal(offline.disclosure.last_checked, null);
   assert.match(renderOutcomeState(null, REQUEST_ID, NOTICE), /Outcome not found/);
-});
-
-test("the meeting detail mount point renders the outcome state, not a bare panel", () => {
-  assert.match(meetingsApp, /outcome_not_located_state\.mjs/);
-  assert.match(meetingsApp, /loadOutcomeState\(r\.request_id, r,/);
 });
 
 test("localized states keep their distinct wording", () => {

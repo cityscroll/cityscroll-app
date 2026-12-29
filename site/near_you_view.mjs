@@ -2194,7 +2194,7 @@ ${body}
 <footer class="near-footer">Counts and place names come from the listed public records. Check each record with the linked official source. <a href="/guide/">Guide</a> · ${renderAskWithAiLink()}.${renderDocumentLanguage()}</footer>
 <script type="module" src="${esc(prefix)}legacy_hash_forward.mjs"></script>
 <script type="module" src="${esc(prefix)}analytics.js?v=1.4.0"></script>
-<script type="module" src="${esc(prefix)}app/walk-entry.mjs"></script>
-<script type="module" src="${esc(prefix)}app/traversal.mjs"></script><script type="module" src="${esc(prefix)}app/map.mjs"></script></body></html>`;
+<script type="module" src="/wincitywork/assets/application-runtime/chunks/walk-entry-TZIZJDPC.mjs"></script>
+<script type="module" src="/wincitywork/assets/application-runtime/chunks/traversal-V4QW6545.mjs"></script><script type="module" src="/wincitywork/assets/application-runtime/chunks/map-UZJPLYZR.mjs"></script></body></html>`;
   return html.replace(/[ \t]+$/gm, "");
 }

@@ -49,5 +49,6 @@ node tools/build_public_site.mjs --source-dir . --site-dir _site
 node tools/hydrate_contracts_awards_release.mjs --disposable-tree --overlay-site-dir _site
 node tools/hydrate_org_entity_geo_release.mjs --disposable-tree --overlay-site-dir _site
 node tools/hydrate_lookup_tail_release.mjs --disposable-tree --overlay-site-dir _site
+node tools/hydrate_application_runtime_release.mjs --disposable-tree --overlay-site-dir _site
 
 node tools/assert_tracked_working_tree_unchanged.mjs --baseline "${TRACKED_BASELINE}"

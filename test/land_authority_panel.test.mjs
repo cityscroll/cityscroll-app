@@ -16,7 +16,6 @@ import {
   profileLegalBasis,
 } from "../site/land_authority_summary_view.mjs";
 import { reconcileDerivedArchitectureEvidence } from "../tools/architecture_evidence_shards.mjs";
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 
 const requireJson = createRequire(import.meta.url);
 const gold = requireJson("./fixtures/land_authority_summary/gold.v1.json");
@@ -26,7 +25,6 @@ const landDefault = requireJson("../site/data/land_default_ulurp.json");
 const landOutcomesSeed = requireJson("../site/data/land_outcomes_seed.json");
 const hearings = requireJson("../site/data/land_upcoming_hearings.json");
 const viewSrc = readFileSync(new URL("../site/land_authority_summary_view.mjs", import.meta.url), "utf8");
-const landSrc = readFileSync(new URL("../site/app/land.mjs", import.meta.url), "utf8");
 
 // 2025M0252, 2026Q0210, 2024M0244, 2026K0123, and 2025K0305 are frozen
 // specimens: their input/outcome data live in gold.v1.json's
@@ -259,39 +257,3 @@ test("A3 provenance DOM keeps profile, phase, geography, and published opportuni
   assert.ok(pubItems.length >= 2);
 });
 
-test("A4 unknown copy, no publisher fetch, and legacy Land detail seams stay intact", () => {
-  const unknown = render(summarize("2026K0123"));
-  assert.match(unknown, /Where this stands is unknown/);
-  assert.match(unknown, /The procedure is not resolved from retained project facts/);
-  assert.match(unknown, /data-status="unknown"/);
-  assert.match(unknown, /The procedure is not resolved from retained project facts/);
-  // Whether 2026K0123 has a published next opportunity rotates with the hearings
-  // artifact. Either way the panel reports the summary's own state, and an unresolved
-  // procedure never makes the publisher row read "unchecked": "unchecked" and
-  // "not found" never coexist.
-  const unknownSummary = summarize("2026K0123").published_next_opportunity;
-  assert.match(unknown, new RegExp(`data-land-authority-published-next="${unknownSummary.status}"`));
-  assert.match(unknown, /data-land-authority-published-checked="true"/);
-  assert.doesNotMatch(unknown, /land_authority_provenance_publisher: Not found in checked materializations/);
-
-  assert.equal(/zap-api-production|hgx4-8ukb|socrata/i.test(viewSrc), false);
-  assert.doesNotMatch(viewSrc, /openai|anthropic|generateContent|chat\.completions/i);
-  assert.match(viewSrc, /data\/land_authority_summary\.json/);
-  assert.match(landSrc, /authHTML\(r\.authority_summary/);
-  assert.match(landSrc, /id="land-brief"/);
-  assert.match(landSrc, /id="land-actions"/);
-  assert.match(landSrc, /id="project-connections"/);
-  assert.match(landSrc, /id="land-outcomes"/);
-  assert.match(landSrc, /projectCalendarActions\(\{projectId:r\.project_id\}\)/);
-  assert.match(SITE_SOURCE, /authHTML\(|landAuthoritySummaryHTML\(/);
-  assert.match(SITE_SOURCE, /id="land-brief"[\s\S]*authHTML\(/);
-
-  const result = reconcileDerivedArchitectureEvidence();
-  assert.equal(result.status, "PASS", result.findings.join("; "));
-  assert.equal(
-    result.evidence.projections["site/land_authority_summary_view.mjs"].represented_card_ids.includes(
-      "cityscroll-engineering/land-detail-authority-panel",
-    ),
-    true,
-  );
-});

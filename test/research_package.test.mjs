@@ -166,18 +166,8 @@ test("the JSON export is deterministic, bounded, and fails closed on copied data
   assert.deepEqual(normalizeResearchPackage(copied), v1, "unknown dataset payloads are not admitted");
 });
 
-test("the package uses the existing Investigation workspace, /inv route, and shared renderer", () => {
-  const workspace = readFileSync(new URL("../site/app/workspace.mjs", import.meta.url), "utf8");
+test("the package stays on the existing /inv route", () => {
   const worker = readFileSync(new URL("../worker/src/inv.mjs", import.meta.url), "utf8");
-
-  assert.match(workspace, /researchPackageRequestFromInvestigation\(cur,/);
-  assert.match(workspace, /workerFetch\("\/inv"/);
-  assert.match(workspace, /id="invpackage"/);
-  assert.match(workspace, /j\?\.schema===RESEARCH_PACKAGE_SCHEMA/);
-  assert.match(workspace, /researchPackageNewerData\(researchPackage,currentSignals\)/);
-  assert.match(workspace, /researchPackageJson\(researchPackage\)/);
-  assert.doesNotMatch(workspace, /crd_(?:research|package)/,
-    "the pilot must not create a parallel browser storage subsystem");
   assert.match(worker, /validResearchPackageRequest\(body\)/);
   assert.match(worker, /`inv:\$\{id\}`/,
     "package versions stay in the existing /inv KV namespace");

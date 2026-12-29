@@ -77,7 +77,6 @@ import { rememberDocumentRouteScroll } from "../site/document_route_scroll.mjs";
 
 const ROOT = process.cwd();
 const MODULE_SOURCE = readFileSync(join(ROOT, "site/geography_navigation_entry.mjs"), "utf8");
-const MAP_SOURCE = readFileSync(join(ROOT, "site/app/map.mjs"), "utf8");
 const registry = JSON.parse(
   readFileSync(join(ROOT, "site/data/geography/layer_registry.json"), "utf8"),
 );
@@ -244,26 +243,6 @@ test("A5: geolocation recovery reasons stay distinct and plain", () => {
   for (const message of messages) {
     assert.match(message, /choose an area from the list/i);
   }
-
-  // Gesture gate: the map island requests location from the button's click
-  // handler, or once on load through the site owner's load-time policy
-  // (observed at runtime in test/functional/59_near_you_location_permission.py).
-  const start = MAP_SOURCE.indexOf("function wireGeolocation(");
-  assert.ok(start >= 0);
-  const wireBody = MAP_SOURCE.slice(start, MAP_SOURCE.indexOf("\n}\n", start) + 2);
-  const handler = wireBody.indexOf('button.addEventListener("click", () => {');
-  assert.ok(handler >= 0);
-  assert.ok(wireBody.indexOf("requestGeographyEntryLocation(button)") > handler);
-  assert.ok(wireBody.indexOf("button.hidden = false") > wireBody.indexOf("requestGeographyEntryLocation(button)"));
-  const requestStart = MAP_SOURCE.indexOf("async function requestGeographyEntryLocation(");
-  assert.ok(requestStart >= 0);
-  const requestBody = MAP_SOURCE.slice(requestStart, start);
-  assert.equal((MAP_SOURCE.match(/getCurrentPosition/g) || []).length, 1);
-  assert.ok(requestBody.includes("navigator.geolocation.getCurrentPosition("));
-  // Retry repeats the request only by pressing the same button.
-  assert.match(requestBody, /const retry = \(\) => button\.click\(\);/);
-  // The existing low-accuracy request, 10-second timeout and cached-position window.
-  assert.match(requestBody, /\{ enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 \}/);
 });
 
 test("A6: raw coordinates and address query text never persist, serialize, or report", () => {

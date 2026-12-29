@@ -311,17 +311,6 @@ test("land upcoming hearings snapshot is present and free of synthetic rows", ()
 });
 
 test("site modules reference pipeline position and hearing logistics", () => {
-  const land = readFileSync(join(ROOT, "site/app/land.mjs"), "utf8");
-  assert.match(land, /landPipelinePositionHTML/);
-  assert.match(land, /buildUlurpPipelinePosition/);
-  assert.match(land, /land_upcoming_hearings/);
-  assert.match(land, /normalizeLandFutureAction/);
-  assert.match(land, /futureAction==="hearing"/);
-
-  const feed = readFileSync(join(ROOT, "site/app/feed-actions.mjs"), "utf8");
-  assert.match(feed, /landActionZapHearingsFromRecord/);
-  assert.match(feed, /hearing_logistics/);
-
   const i18n = readFileSync(join(ROOT, "site/i18n.js"), "utf8");
   assert.match(i18n, /land_pipeline_position_html/);
   assert.match(i18n, /land_action_watch_live/);

@@ -104,7 +104,7 @@ test("A1 matrix is the exact ten-surface set with every disposition named", () =
   );
   assert.deepEqual(dispositions, { ...EXPECTED_DISPOSITIONS });
   for (const row of FOLLOW_DISCOVERY_SURFACE_MATRIX) {
-    assert.match(row.render_owner, /^site\/.+\.mjs/);
+    assert.match(row.render_owner, /^(?:site\/.+\.mjs|site\/index\.html \+ ops\/application-runtime-release-pin\.json|ops\/application-runtime-release-pin\.json)$/);
   }
 });
 

@@ -2,7 +2,7 @@
   "schema": "cityscroll.performance.operator_inventory.v1",
   "manifest_version": "rum-surfaces-v1",
   "registry_version": "1.0.0",
-  "registry_hash": "6a9207344d119b8ab298d4d217d1e73e21707fde1b9f82af4fc709218df80107",
+  "registry_hash": "9d86cde8c319a67ef451c6828bede2ab4d0ee1d06b16e1986542994ac865c679",
   "surfaces": [
     {
       "surface_id": "about",
@@ -1677,7 +1677,7 @@
       "aliases": [],
       "supersedes": [],
       "introduced_version": "1.0.0",
-      "owner_source_path": "site/app/money-list.mjs"
+      "owner_source_path": "ops/application-runtime-release-pin.json"
     },
     {
       "component_id": "browse-contracts-results",
@@ -1705,7 +1705,7 @@
       "aliases": [],
       "supersedes": [],
       "introduced_version": "1.0.0",
-      "owner_source_path": "site/app/money-list.mjs"
+      "owner_source_path": "ops/application-runtime-release-pin.json"
     },
     {
       "component_id": "browse-filter-apply",
@@ -1735,7 +1735,7 @@
       "aliases": [],
       "supersedes": [],
       "introduced_version": "1.0.0",
-      "owner_source_path": "site/app/feed-actions.mjs"
+      "owner_source_path": "ops/application-runtime-release-pin.json"
     },
     {
       "component_id": "browse-results",
@@ -1907,7 +1907,7 @@
       "aliases": [],
       "supersedes": [],
       "introduced_version": "1.0.0",
-      "owner_source_path": "site/app/land.mjs"
+      "owner_source_path": "ops/application-runtime-release-pin.json"
     },
     {
       "component_id": "near-you-borough",
@@ -2056,7 +2056,7 @@
       "aliases": [],
       "supersedes": [],
       "introduced_version": "1.0.0",
-      "owner_source_path": "site/app/map.mjs"
+      "owner_source_path": "ops/application-runtime-release-pin.json"
     },
     {
       "component_id": "near-you-scope-change",
@@ -2114,7 +2114,7 @@
       "aliases": [],
       "supersedes": [],
       "introduced_version": "1.0.0",
-      "owner_source_path": "site/app/notice-context.mjs"
+      "owner_source_path": "ops/application-runtime-release-pin.json"
     },
     {
       "component_id": "search-results",

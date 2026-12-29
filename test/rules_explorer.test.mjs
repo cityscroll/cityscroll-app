@@ -36,7 +36,6 @@ import { rulesCardInteractionProjection } from "../site/rules_card_interaction.m
 import { buildRulemakingLifecycleReportTarget } from "../site/report_issue.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const RULES_APP_SOURCE = readFileSync(join(ROOT, "site/app/rules.mjs"), "utf8");
 const APP_SHELL_CSS = readFileSync(join(ROOT, "site/app-shell.css"), "utf8");
 const CURRENT_UNSTAGED = JSON.parse(readFileSync(
   join(ROOT, "test/fixtures/rules_stage/20260728026.json"),
@@ -572,34 +571,4 @@ test("public Rules domain presents chain membership as an ordinary facet", () =>
   assert.match(index, /buildRulesPhaseView|rules_phase_spine/);
   assert.match(index, /rule-phase-stepper|rule-spine-lead/);
 
-  const cardTemplate = RULES_APP_SOURCE.slice(
-    RULES_APP_SOURCE.indexOf("function rulesExplorerCardHTML"),
-    RULES_APP_SOURCE.indexOf("let rulesActionBandToolsPromise"),
-  );
-  assert.doesNotMatch(cardTemplate, /ruleStageChip\(/);
-  assert.doesNotMatch(cardTemplate, /rules-action-lead/);
-  assert.match(cardTemplate, /data-card-fact/);
-  assert.match(cardTemplate, /rulesCardInteractionProjection\(/);
-  assert.match(cardTemplate, /renderObjectCardTitle\(/);
-  assert.match(cardTemplate, /renderObjectCardCopy\(/);
-  assert.match(cardTemplate, /renderObjectCardActionRail\(/);
-  assert.match(cardTemplate, /buildRulemakingLifecycleReportTarget\(entry\)/);
-  assert.match(cardTemplate, /renderReportIssueAffordance/);
-  assert.match(cardTemplate, /ui-object-card-report/);
-  assert.doesNotMatch(cardTemplate, /compactCardActions|data-link=|rule_action_open_notice/);
-  const processLineTemplate = cardTemplate.slice(
-    cardTemplate.indexOf('const processLine='),
-    cardTemplate.indexOf('const commentLabel='),
-  );
-  assert.match(processLineTemplate, /class="rules-process-line"/);
-  assert.match(processLineTemplate, /class="tag open"/);
-  assert.doesNotMatch(processLineTemplate, /tag place|ui-constellation-link|rules_list_no_agency/);
-  assert.match(cardTemplate, /<div class="ftype">\$\{r\.type_of_notice_description[^\n]+agencyMention/);
-
-  const processControlTemplate = RULES_APP_SOURCE.slice(
-    RULES_APP_SOURCE.indexOf("function rulesProcessControlHTML"),
-    RULES_APP_SOURCE.indexOf("async function renderRulesExplorer"),
-  );
-  assert.match(processControlTemplate, /chiprow rules-stage-facets/);
-  assert.doesNotMatch(processControlTemplate, /lc-step|lc-step-arrow|→|<ol/);
 });

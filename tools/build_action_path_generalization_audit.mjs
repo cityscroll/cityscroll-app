@@ -122,7 +122,10 @@ function matterReplayProbe() {
 export function collectActionPathGeneralizationProbes(root = ROOT) {
   const fixtures = JSON.parse(readFileSync(path.join(root, "test/fixtures/action_path_v0.json"), "utf8"));
   const snapshot = JSON.parse(readFileSync(path.join(root, "site/data/meeting_outcomes_snapshot.json"), "utf8"));
-  const feedActions = readFileSync(path.join(root, "site/app/feed-actions.mjs"), "utf8");
+  const landContinuationSrc = [
+    readFileSync(path.join(root, "site/place_navigation_continuity.mjs"), "utf8"),
+    readFileSync(path.join(root, "site/parcel_scope.mjs"), "utf8"),
+  ].join("\n");
   const participationSrc = readFileSync(path.join(root, "site/community_board_participation.mjs"), "utf8");
 
   const hearingActions = uniqueTypes(compileActionRail({
@@ -186,7 +189,7 @@ export function collectActionPathGeneralizationProbes(root = ROOT) {
     board_id: "manhattan-cb-06",
     board: { body_id: "manhattan-cb-06", homepage_url: "https://cbsix.org/" },
   });
-  const landHashContinuation = /href:`#land\/\$\{encodeURIComponent\(projectId\)\}`/.test(feedActions);
+  const landHashContinuation = /#land\/\$\{encodeURIComponent\(projectId\)\}/.test(landContinuationSrc);
   const committeeOmitted = /Follow committee remains omitted/.test(participationSrc);
 
   return {
@@ -254,7 +257,7 @@ export function collectActionPathGeneralizationProbes(root = ROOT) {
       document_continuation: landHashContinuation,
       href_kind: landHashContinuation ? "hash_document" : "unknown",
       continuation_evidence: evidence(
-        { kind: "source", ref: "site/app/feed-actions.mjs", locator: "exactLandActionPath" },
+        { kind: "source", ref: "site/place_navigation_continuity.mjs", locator: "land project hash continuation" },
         { kind: "test", ref: "test/notice_land_spine.test.mjs", locator: "Timbale Terrace 20230912001" },
       ),
       grounded_project_id: "2022M0258",
@@ -269,7 +272,7 @@ export function collectActionPathGeneralizationProbes(root = ROOT) {
         { kind: "source", ref: "worker/src/lib/continuation_replay.mjs", locator: EXACT_REPLAY_FAMILY },
       ),
       card_evidence: evidence(
-        { kind: "source", ref: "site/app/feed-actions.mjs", locator: "hash document destination is not Following replay" },
+        { kind: "source", ref: "site/place_navigation_continuity.mjs", locator: "hash document destination is not Following replay" },
       ),
     },
     money: {
@@ -280,7 +283,7 @@ export function collectActionPathGeneralizationProbes(root = ROOT) {
       ),
       action_path_adapter: false,
       continuation_evidence: evidence(
-        { kind: "source", ref: "site/app/feed-actions.mjs", locator: "no exactMoneyActionPath" },
+        { kind: "source", ref: "site/action_path_v0.mjs", locator: "no exact money action-path adapter" },
         { kind: "test", ref: "test/action-rail.test.mjs" },
       ),
       procurement_id_supported: LENSES.money.includes("procurement_id"),
@@ -305,7 +308,7 @@ export function collectActionPathGeneralizationProbes(root = ROOT) {
       ),
       action_path_adapter: false,
       continuation_evidence: evidence(
-        { kind: "source", ref: "site/app/feed-actions.mjs", locator: "no exactExamActionPath" },
+        { kind: "source", ref: "site/exam_process_spine.mjs", locator: "no exact exam action-path adapter" },
         { kind: "test", ref: "test/exam_process_spine.test.mjs" },
       ),
       exam_number: "7016",
@@ -359,7 +362,7 @@ export function collectActionPathGeneralizationProbes(root = ROOT) {
       ),
       action_path_adapter: false,
       continuation_evidence: evidence(
-        { kind: "source", ref: "site/app/feed-actions.mjs", locator: "no exactPropertyActionPath" },
+        { kind: "source", ref: "site/property_phase_spine.mjs", locator: "no exact property action-path adapter" },
         { kind: "test", ref: "test/property_disposition_spine.test.mjs" },
       ),
       disposition_join: "exact BBL or borough + block/lot",

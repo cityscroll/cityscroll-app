@@ -39,6 +39,8 @@ test("public site build publishes capability modules reached by client code", as
     ], { cwd: REPOSITORY_ROOT, encoding: "utf8" });
     assert.equal(result.status, 0, result.stderr);
     assert.ok(existsSync(join(siteDir, "capabilities/federated_search.mjs")));
+    assert.ok(existsSync(join(siteDir, "capabilities/contracts_analysis.mjs")));
+    assert.ok(existsSync(join(siteDir, "capabilities/research_response_limits.mjs")));
     assert.equal(
       existsSync(join(siteDir, "site/official_influence.mjs")),
       false,

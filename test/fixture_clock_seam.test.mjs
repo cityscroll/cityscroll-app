@@ -22,21 +22,21 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
-const coreSource = read("site/app/core.mjs");
+const coreSource = read("site/civic_day.mjs");
 const helperSource = read("test/functional/assets/fixture_clock.py");
 const openSnapshot = JSON.parse(read("site/data/money_default_open.json"));
 
 /** The seam, lifted out of `core.mjs` so its behaviour is exercised rather than described. */
 function loadTodayISO(scope) {
   const match = coreSource.match(
-    /const CROL_PINNED_DAY[\s\S]*?const todayISO = [^\n]*\n/);
-  assert.ok(match, "core.mjs no longer defines the pinned-day seam");
-  return new Function("globalThis", `${match[0]}; return todayISO;`)(scope);
+    /const CROL_PINNED_DAY[\s\S]*?export const todayISO = [^\n]*\n/);
+  assert.ok(match, "civic_day.mjs no longer defines the pinned-day seam");
+  return new Function("globalThis", `${match[0].replace(/^export /gm, "")}; return todayISO;`)(scope);
 }
 
 test("a harness can pin the civic day", () => {
-  const todayISO = loadTodayISO({ CROL_PINNED_TODAY: "2026-08-15" });
-  assert.equal(todayISO(), "2026-08-15T00:00:00");
+  const civicDay = loadTodayISO({ CROL_PINNED_TODAY: "2026-08-15" });
+  assert.equal(civicDay(), "2026-08-15T00:00:00");
 });
 
 const CIVIC_DAY = /^\d{4}-\d{2}-\d{2}T00:00:00$/;
@@ -64,7 +64,7 @@ test("a malformed pin is ignored rather than trusted", () => {
 test("the shipped product sets no pin of its own", () => {
   // The seam is for harnesses. If any shipped module assigned it, the product could ship a day
   // that is not the resident's day, which is the failure this whole change exists to avoid.
-  for (const path of ["site/app/core.mjs", "site/app/money-list.mjs", "site/app/land.mjs"]) {
+  for (const path of ["site/civic_day.mjs", "site/closing_this_week.mjs", "site/money-freshness.mjs"]) {
     assert.doesNotMatch(read(path), /CROL_PINNED_TODAY\s*=/,
       `${path} assigns the fixture clock; only a harness may set it`);
   }

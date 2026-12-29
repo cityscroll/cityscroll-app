@@ -1,11 +1,9 @@
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 
 const require = createRequire(import.meta.url);
-const indexSource = SITE_SOURCE;
 const {
   bindLocationControl,
   coarseLandFilter,
@@ -450,10 +448,3 @@ test("missing district boundaries fall back to MapPLUTO for community only", asy
   assert.equal(resolved.councilDistrict, undefined);
 });
 
-test("the Land control is a translated, focusable button wired through the click gate", () => {
-  assert.match(indexSource, /<button[^>]+id="landlocation"[^>]+data-i18n="use_my_location"/);
-  assert.match(indexSource, /#landlocation\{min-height:32px;/);
-  assert.match(indexSource, /bindLocationControl\(\$\("#landlocation"\)/);
-  assert.doesNotMatch(indexSource, /maybeAutoLocateLand|navigator\.permissions\.query/);
-  assert.doesNotMatch(indexSource, /(?:DOMContentLoaded|addEventListener\("load")[\s\S]{0,300}getCurrentPosition/);
-});

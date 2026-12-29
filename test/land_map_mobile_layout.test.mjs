@@ -21,11 +21,6 @@ import { fileURLToPath } from "node:url";
 import { buildLandMapModel } from "../site/land_map_model.mjs";
 import { LAND_PROJECT_MAP_POINT_SPECIMENS } from "./helpers/land_map_specimens.mjs";
 import { filterLandSnapshot } from "../site/resident_snapshot_queries.mjs";
-import {
-  landMapListHandoff,
-  landMapOrientationHTML,
-  landMapPanelHTML,
-} from "../site/app/map_runtime.mjs";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const read = (...parts) => readFileSync(join(ROOT, "..", ...parts), "utf8");
@@ -64,8 +59,6 @@ const modelFor = (selectedProjectId, overrides = {}) => buildLandMapModel({
   filters: { ...DEFAULT_FILTER, ...overrides },
 });
 
-const panelFor = (selectedProjectId, currentHash = "#land") =>
-  landMapPanelHTML(modelFor(selectedProjectId), { t, sourceVintage: points.schema, currentHash });
 
 test("the default 40-row corpus keeps its mapped/unmapped partition", () => {
   const model = modelFor(null);
@@ -86,64 +79,8 @@ test("the default 40-row corpus keeps its mapped/unmapped partition", () => {
   );
 });
 
-test("orientation -- counts and the List exit -- reads before the canvas, every time", () => {
-  for (const selected of [null, ANCHOR_SPECIMEN]) {
-    const html = panelFor(selected);
-    const orientation = html.indexOf('class="land-map-orientation"');
-    const canvas = html.indexOf('class="land-map-canvas"');
-    const summary = html.indexOf('id="land-map-summary"');
-    const listLink = html.indexOf('data-land-map-list-handoff=""');
-    assert.ok(orientation > -1 && canvas > -1 && summary > -1 && listLink > -1, html);
-    assert.ok(orientation < canvas, "orientation was not first");
-    assert.ok(summary < canvas, "the population summary moved behind the canvas");
-    assert.ok(listLink < canvas, "the unconditional List exit moved behind the canvas");
-  }
-});
 
-test("the List exit is a real route, not only a script hook", () => {
-  const html = landMapOrientationHTML(modelFor(null), { t, currentHash: "#land?boro=Queens" });
-  assert.match(html, /<a class="land-map-list-link act mini" href="#land\?boro=Queens"/);
-  assert.match(html, /data-land-map-list-handoff="">/);
-  assert.ok(html.includes(t("land_map_back_to_list")), "the List link carries no accessible name");
-});
 
-test("a Map request stays out of the List link's own route", () => {
-  // The link this card adds always names the List destination, even while the resident is
-  // looking at Map -- naming the current view would be a link to nowhere.
-  const html = landMapOrientationHTML(modelFor(null), { t, currentHash: "#land?view=map" });
-  assert.match(html, /href="#land"/);
-});
 
-test("counts and the List exit survive an empty filtered population", () => {
-  const empty = buildLandMapModel({ rows: [], pointLookup: points, selectedProjectId: null });
-  const html = landMapOrientationHTML(empty, { t, currentHash: "#land" });
-  assert.match(html, /land-map-summary/);
-  assert.match(html, /data-land-map-list-handoff=""/);
-  assert.ok(!html.includes('class="land-map-unmapped"'), "an empty population has nothing unmapped to report");
-});
 
-test("the unconditional handoff clears presentation without naming a row", () => {
-  const calls = [];
-  const priorSetLandView = globalThis.setLandView;
-  const priorFocusListProject = globalThis.landFocusListProject;
-  globalThis.setLandView = (view) => calls.push(view);
-  globalThis.landFocusListProject = () => {
-    throw new Error("the generic List exit must not try to focus a row");
-  };
-  try {
-    const result = landMapListHandoff("");
-    assert.deepEqual(calls, ["list"]);
-    assert.equal(result, false, "an id-less handoff reported focusing a row");
-  } finally {
-    globalThis.setLandView = priorSetLandView;
-    globalThis.landFocusListProject = priorFocusListProject;
-  }
-});
 
-test("orientation never displaces the selected-project summary", () => {
-  const html = panelFor(ANCHOR_SPECIMEN);
-  const listLink = html.indexOf('data-land-map-list-handoff=""');
-  const selected = html.indexOf('id="land-map-selected"');
-  assert.ok(listLink > -1 && selected > -1);
-  assert.ok(listLink < selected, "the generic List exit displaced the selected project's own summary");
-});

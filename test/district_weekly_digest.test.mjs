@@ -156,7 +156,6 @@ test("materialized payload stays under its declared transfer ceiling", () => {
 test("unified alerts retain district watches while Near you watches its shared scope", () => {
   const index = readFileSync(join(ROOT, "site/index.html"), "utf8");
   const nearView = readFileSync(join(ROOT, "site/near_you_view.mjs"), "utf8");
-  const boot = readFileSync(join(ROOT, "site/app/boot.mjs"), "utf8");
   const activity = JSON.parse(readFileSync(join(ROOT, "site/data/district_activity.json"), "utf8"));
   const placed = scopeWithPlace(scopeFromLensState("meetings", {}), { borough: "Brooklyn" });
   const placedPage = renderNearYouDocument(buildNearYouViewModel(placed, activity, boundaries, {
@@ -169,7 +168,6 @@ test("unified alerts retain district watches while Near you watches its shared s
   ));
   assert.match(index, /data-w="district"[^>]*>Follow City Council District</);
   assert.match(index, /id="adistrict"/);
-  assert.match(boot, /targetLens==="district"/);
   assert.match(nearView, /watchFromScope/);
   assert.match(placedPage, />Email me these</);
   assert.equal(beforeAddress.includes(">Email me these<"), false);

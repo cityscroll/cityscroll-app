@@ -52,13 +52,13 @@ import { createPrecomputedAddressGeocoder } from "../site/precomputed_address_ge
 import { broaderDistrictsFromCommittedArtifacts } from "../tools/build_worker_route_read_models.mjs";
 import { FakeEvent, mountDocument } from "./helpers/preview_dom.mjs";
 import { withPinnedClock } from "./helpers/test_clock.mjs";
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 import { resolveGeographyRelDir } from "./helpers/geography_fixture_dir.mjs";
+import { SITE_SOURCE } from "./helpers/site_source.mjs";
 
 const ROOT = process.cwd();
+const INDEX_SOURCE = SITE_SOURCE;
 const MODULE_SOURCE = readFileSync(join(ROOT, "site/home_local_entry.mjs"), "utf8");
 const HOME_ENTRY_SOURCE = readFileSync(join(ROOT, "site/home_entry.mjs"), "utf8");
-const INDEX_SOURCE = SITE_SOURCE;
 
 const SEPT23_ID =
   "meeting:community_board:https://cb14brooklyn.com/meeting/housing-and-land-use-committee-meeting-september-2026/";

@@ -58,6 +58,56 @@
       ]
     },
     {
+      "code": "NONLOCAL_IMPORT_REQUIRES_OBSERVER",
+      "path": "site/legacy_hash_forward.mjs",
+      "site_sha256": "988e0e02d6dc813626aa07a8ec9e9480e9f612fdb988846abd5ec1f40596c0a5",
+      "classification": "served-site-module",
+      "reason": "Browser import of a content-hashed compiled application runtime chunk. The pinned release records the chunk; the site does not vendor the bytes.",
+      "targets": [
+        "ops/application-runtime-release-pin.json"
+      ]
+    },
+    {
+      "code": "NONLOCAL_IMPORT_REQUIRES_OBSERVER",
+      "path": "site/legacy_hash_forward.mjs",
+      "site_sha256": "c8258213ada58254c9311a5402223b0004993fd5f643ad4ed6acb6dd7011c0a1",
+      "classification": "served-site-module",
+      "reason": "Browser import of a content-hashed compiled application runtime chunk. The pinned release records the chunk; the site does not vendor the bytes.",
+      "targets": [
+        "ops/application-runtime-release-pin.json"
+      ]
+    },
+    {
+      "code": "NONLOCAL_IMPORT_REQUIRES_OBSERVER",
+      "path": "site/notice_subject_client.mjs",
+      "site_sha256": "2e9230106d0067ba48d89daa815cafb59a7e9e5252b1fbee38114906c5f3285e",
+      "classification": "served-site-module",
+      "reason": "Browser import of a content-hashed compiled application runtime chunk. The pinned release records the chunk; the site does not vendor the bytes.",
+      "targets": [
+        "ops/application-runtime-release-pin.json"
+      ]
+    },
+    {
+      "code": "NONLOCAL_IMPORT_REQUIRES_OBSERVER",
+      "path": "site/notice_subject_client.mjs",
+      "site_sha256": "45628fd605e69318e937502fdf9219ef422aedd8f23cd2d9d44402052e2f79e0",
+      "classification": "served-site-module",
+      "reason": "Browser import of a content-hashed compiled application runtime chunk. The pinned release records the chunk; the site does not vendor the bytes.",
+      "targets": [
+        "ops/application-runtime-release-pin.json"
+      ]
+    },
+    {
+      "code": "NONLOCAL_IMPORT_REQUIRES_OBSERVER",
+      "path": "site/notice_subject_client.mjs",
+      "site_sha256": "6116875a9ae6cbcb48774a06ead518dd51f38e9dbbf7fa6355b9134141e6d318",
+      "classification": "served-site-module",
+      "reason": "Browser import of a content-hashed compiled application runtime chunk. The pinned release records the chunk; the site does not vendor the bytes.",
+      "targets": [
+        "ops/application-runtime-release-pin.json"
+      ]
+    },
+    {
       "code": "INDIRECT_CODE_LOADING_REQUIRES_OBSERVER",
       "path": "site/vendor/maplibre-gl-4.7.1.js",
       "site_sha256": "237381a41d6c61231f673be78c3974603a6f6a45c3f8a2a1f93524751d241d9d",
@@ -326,16 +376,6 @@
       "reason": "Inline Node program, with committee ids and an output directory written into its text, imports site/committee_document.mjs and writes committee documents.",
       "targets": [
         "site/committee_document.mjs"
-      ]
-    },
-    {
-      "code": "INDIRECT_CODE_LOADING_REQUIRES_OBSERVER",
-      "path": "tools/capture_phc05_rulemaking_comment_consequence.mjs",
-      "site_sha256": "56607992e80903315f76b391fd0fde5a0eca2e4c6ac1b0e521de6ffbedfa0464",
-      "classification": "evaluated-repository-source",
-      "reason": "Evaluates rule-rendering functions extracted by name from the text of site/app/rules.mjs for an offline capture.",
-      "targets": [
-        "site/app/rules.mjs"
       ]
     },
     {

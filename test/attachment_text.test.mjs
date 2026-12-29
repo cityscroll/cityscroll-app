@@ -89,12 +89,6 @@ test("T1 match evidence labels attachment-text provenance", () => {
 });
 
 test("notice chrome exposes progressive attachment extract disclosure", () => {
-  assert.match(SITE_SOURCE, /function attachmentExtractHTML/);
-  assert.match(SITE_SOURCE, /class="[^"]*attachment-extract/);
-  assert.match(SITE_SOURCE, /attachment-extract-preview/);
-  assert.match(SITE_SOURCE, /notice_attachment_extract_summary/);
-  assert.match(SITE_SOURCE, /digest_match_attachment_html/);
-  assert.match(SITE_SOURCE, /attachment-text/);
   const cannonsville = lookup.notices["20240515016"][0];
   assert.equal(cannonsville.text_status, "ok");
   assert.match(cannonsville.extracted_text, /187 MBF/);

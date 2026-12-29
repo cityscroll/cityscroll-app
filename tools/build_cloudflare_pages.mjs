@@ -374,6 +374,11 @@ if (residentSnapshotRefreshEvidence || firstClassFreshnessReport) {
     writeFileSync(generationReceiptPath, `${JSON.stringify(merged, null, 2)}\n`);
   }
 }
+runNode(sourceDir, "hydrate_application_runtime_release.mjs", [
+  "--source-dir", sourceDir,
+  "--disposable-tree",
+  "--overlay-site-dir", siteDir,
+]);
 runNode(sourceDir, "check_client_module_assets.mjs", ["--site-dir", siteDir]);
 runNode(sourceDir, "check_pages_bundle_sizes.mjs", ["--site-dir", siteDir]);
 const releaseId = /^[a-f0-9]{40}$/.test(commitSha)

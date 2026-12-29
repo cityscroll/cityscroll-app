@@ -4,24 +4,6 @@ import { readFileSync } from "node:fs";
 
 const html = readFileSync(new URL("../site/index.html", import.meta.url), "utf8");
 const appCss = readFileSync(new URL("../site/app-shell.css", import.meta.url), "utf8");
-const moneySource = readFileSync(new URL("../site/app/money-list.mjs", import.meta.url), "utf8");
-
-function extractFunction(source, name) {
-  const start = source.indexOf(`function ${name}(`);
-  assert.notEqual(start, -1, `${name} must exist`);
-  let depth = 0;
-  let opened = false;
-  for (let i = source.indexOf("{", start); i < source.length; i += 1) {
-    if (source[i] === "{") {
-      depth += 1;
-      opened = true;
-    } else if (source[i] === "}" && opened && --depth === 0) {
-      return source.slice(start, i + 1);
-    }
-  }
-  throw new Error(`unbalanced function ${name}`);
-}
-
 const moneySection = html.slice(
   html.indexOf('<section id="tab-money"'),
   html.indexOf("<!-- ============ PEOPLE"),
@@ -93,9 +75,6 @@ test("Contracts reserves token-based space only for its asynchronous primary fac
 test("Contracts initial and zero-result detail states stay quiet", () => {
   assert.match(moneySection, /<div class="detail" id="detail" translate="no"><\/div>/);
   assert.doesNotMatch(moneySection, /pick_notice_empty/);
-  const renderList = extractFunction(moneySource, "renderList");
-  assert.match(renderList, /#detail/);
-  assert.match(renderList, /selectedRFP=null/);
 });
 
 test("shared lens chrome consumes design-language tokens", () => {
@@ -109,39 +88,3 @@ test("shared lens chrome consumes design-language tokens", () => {
   assert.doesNotMatch(css, /#[0-9a-f]{3,8}\b|rgba?\(/i);
 });
 
-const { partitionMoneyRows } = new Function(
-  `${extractFunction(moneySource, "moneyRowIsClosed")}
-   ${extractFunction(moneySource, "partitionMoneyRows")}
-   return { partitionMoneyRows };`,
-)();
-
-test("All RFPs keeps current deadlines first and preserves every counted row", () => {
-  const rows = [
-    { request_id: "closed-new", due_date: "2026-07-01" },
-    { request_id: "later", due_date: "2026-09-10" },
-    { request_id: "soon", due_date: "2026-08-05" },
-    { request_id: "closed-old", due_date: "2025-12-01" },
-  ];
-  const sections = partitionMoneyRows(rows, "2026-08-03");
-  assert.deepEqual(sections.current.map((item) => item.row.request_id), ["soon", "later"]);
-  assert.deepEqual(sections.closed.map((item) => item.row.request_id), ["closed-new", "closed-old"]);
-  assert.equal(sections.current.length + sections.closed.length, rows.length);
-  assert.deepEqual(
-    [...sections.current, ...sections.closed].map((item) => item.index).sort((a, b) => a - b),
-    [0, 1, 2, 3],
-  );
-});
-
-test("award mode groups PIN-family siblings before same-except clustering", () => {
-  assert.match(moneySource, /groupPinSiblingRows/);
-  assert.match(moneySource, /data-pin-sibling="related_instrument"/);
-  assert.match(moneySource, /pin_sibling_candidate/);
-  assert.match(moneySource, /function enhanceMoneyAwardList/);
-});
-
-test("secondary-filter badge names active state and hides at the default", () => {
-  const update = extractFunction(moneySource, "updateMoneyMoreFiltersState");
-  assert.match(update, /closingWeek/);
-  assert.match(update, /property_filters_active/);
-  assert.match(update, /badge\.hidden=active===0/);
-});

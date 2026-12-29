@@ -68,7 +68,7 @@ test("Following renders the public control center and a complete no-JavaScript f
   assert.doesNotMatch(html, /href="https:\/\/api\.cityscroll\.org\/following/);
   assert.doesNotMatch(visible, /\b(?:facet|scope)\b|without JavaScript|server-rendered|static-first/i);
   assert.doesNotMatch(visible, /sources and limits|materialization|bounded default|not yet shown|not available/i);
-  assert.match(html, /type="module" src="\/app\/following\.mjs"/);
+  assert.match(html, /type="module" src="\/wincitywork\/assets\/application-runtime\/chunks\/following-/);
   assert.match(html, /rel="stylesheet" href="\/brand\.css"/);
   assert.match(html, /rel="stylesheet" href="\/civic-documents\.css"/);
   assert.doesNotMatch(html, /<style>/);
@@ -311,22 +311,17 @@ test("contextual watch links open the server-rendered Following preview with the
 });
 
 test("Following owns its enhancement island and unrelated routes do not load alerts.mjs", () => {
-  const loader = readFileSync(new URL("../site/app/main.mjs", import.meta.url), "utf8");
   const following = readFileSync(new URL("../site/following/index.html", import.meta.url), "utf8");
   const home = readFileSync(new URL("../site/index.html", import.meta.url), "utf8");
-  const people = readFileSync(new URL("../site/app/staffing.mjs", import.meta.url), "utf8");
 
-  assert.doesNotMatch(loader, /import\("\.\/alerts\.mjs"\)/);
   assert.doesNotMatch(home, /app\/alerts\.mjs/);
-  assert.match(following, /app\/following\.mjs/);
+  assert.match(following, /\/wincitywork\/assets\/application-runtime\/chunks\/following-/);
   assert.match(home, /href="\/following\/"[^>]*>[^<]*<strong[^>]*>Following/);
-  assert.doesNotMatch(people, /location\.hash\s*=\s*carry\.alertsHref/);
 });
 
 test("Following cold transfer stays below the existing static-first ceiling", () => {
   const files = [
     "../site/following/index.html",
-    "../site/app/following.mjs",
     "../site/scope_v0.mjs",
   ];
   const bytes = files.reduce((sum, path) => sum + gzipSync(readFileSync(new URL(path, import.meta.url))).length, 0);

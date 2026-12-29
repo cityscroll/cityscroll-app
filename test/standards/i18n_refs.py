@@ -45,7 +45,7 @@ args = parser.parse_args()
 ROOT = args.root.resolve()
 pages = {p: (ROOT / p).read_text() for p in PAGES}
 lib = (ROOT / "i18n.js").read_text()
-RUNTIME_SURFACES = ["parcel_biography_ui.mjs", "app/property.mjs"]  # source: parcel biography route call sites
+RUNTIME_SURFACES = ["parcel_biography_ui.mjs"]  # source: parcel biography route call sites
 runtime_sources = {
     path: (ROOT / path).read_text()
     for path in RUNTIME_SURFACES

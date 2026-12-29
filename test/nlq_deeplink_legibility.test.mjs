@@ -1,4 +1,3 @@
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
@@ -8,7 +7,6 @@ import { dirname, join } from "node:path";
 
 const require = createRequire(import.meta.url);
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const indexSource = SITE_SOURCE;
 const {
   canonicalSearchURL,
   moneyActiveFilterItems,
@@ -80,18 +78,6 @@ test("widget-visible filters alone do not produce a redundant interpreted row", 
   );
 });
 
-test("the Money page projects active state into one visible row with a clear-filters control", () => {
-  assert.match(indexSource, /id="moneyactivefilters"/);
-  assert.match(indexSource, /function renderMoneyActiveFilters\(\)/);
-  assert.match(indexSource, /moneyActiveFilterItems\(\{/);
-  assert.match(indexSource, /id="moneyactiveclear"/);
-  assert.match(indexSource, /moneyNlResolved=\{\}/);
-
-  const applyHashStart = indexSource.indexOf("function applyHash()");
-  const applyHashEnd = indexSource.indexOf("const NOTICE_SELECT", applyHashStart);
-  const applyHashSource = indexSource.slice(applyHashStart, applyHashEnd);
-  assert.match(applyHashSource, /showTab\("money"\); search\(\)/);
-});
 
 test("same-hash sharing resolves to a canonical absolute URL and opens a new tab safely", () => {
   assert.equal(typeof canonicalSearchURL, "function");
@@ -102,10 +88,4 @@ test("same-hash sharing resolves to a canonical absolute URL and opens a new tab
     ),
     "https://cityscroll.org/browse/contracts/?mode=award&min=500000&category=Construction%2FConstruction+Services",
   );
-  assert.match(
-    indexSource,
-    /id="nlqshare"[^>]*target="_blank"[^>]*rel="noopener noreferrer"/,
-  );
-  assert.match(indexSource, /share\.href=url/);
-  assert.match(indexSource, /currentLanguageURL\(canonicalSearchURL\(location, hash\)\)/);
 });

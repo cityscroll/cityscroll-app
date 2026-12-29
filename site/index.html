@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="brand.css">
 <link rel="stylesheet" href="/app-shell.css">
 <link rel="stylesheet" href="procurement_pursuit_snapshot.css">
-<!-- No map dependency is on the Land critical path. app/map_runtime.mjs holds the browse Map
+<!-- No map dependency is on the Land critical path. /wincitywork/assets/application-runtime/chunks/chunk-map_runtime-CKHRC3UQ.mjs holds the browse Map
      shell, the point projection, and the detail map's Leaflet assets, and loads only on Map
      activation or a project selection — not on Land-lens entry. -->
 <script src="i18n.js?v=__I18N_ASSET_VERSION__"></script>
@@ -73,7 +73,7 @@
     <script data-lang-select-early-bind="true">
     (function(){
       // Bind this control's change handler as soon as it exists, not when
-      // app/boot.mjs (the application's last import) gets around to it. A
+      // /wincitywork/assets/application-runtime/chunks/chunk-boot-6CC274AV.mjs (the application's last import) gets around to it. A
       // selection made in that gap used to hit no listener at all, and boot
       // then overwrote the control back to the restored language, silently
       // dropping the pick. Applying the change here (setLang/i18n.js already
@@ -1227,7 +1227,7 @@
   </div>
 </footer>
 
-<script type="module" src="app/main.mjs"></script>
+<script type="module" src="/wincitywork/assets/application-runtime/chunks/main-IYHQ6FW4.mjs"></script>
 <!-- Cloudflare Web Analytics — cookieless, aggregate. Manual JS beacon: the static origin is served
      through the Cloudflare Pages production site, so zone-level Automatic Setup collects
      nothing — the snippet must live here. Token is a public site id, safe to commit. -->

@@ -1,4 +1,3 @@
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -13,7 +12,6 @@ import {
 } from "../worker/src/lib/action_registry.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const index = SITE_SOURCE;
 // RFC 2606 reserved domain — assembled so the PR surface does not look like a personal inbox.
 const EXAMPLE_EMAIL = ["testify", "example.com"].join("@");
 
@@ -51,31 +49,8 @@ test("landHearingBody classifies CB / BP / CPC / Council from agency+title", () 
   assert.equal(landHearingBody({title: "Generic land notice"}), null);
 });
 
-test("land detail mounts a next-action rail host and paints from ZAP outcomes", () => {
-  assert.match(index, /id="land-actions"/);
-  assert.match(index, /paintLandActionRail/);
-  assert.match(index, /landActionMatter/);
-  assert.match(index, /function landActionHearingsFromRecord/);
-  assert.match(index, /city_record_notices/);
-  // Rail paints on select and again when outcomes hydrate (normalized record
-  // rebuilds stale-open statutory clocks before paint).
-  assert.match(index, /paintLandActionRail\(\$\("#land-actions"\),\s*r,\s*null/);
-  assert.match(index, /paintLandActionRail\(\$\("#land-actions"\),\s*r,\s*(?:record|warm\.data\.record|data\.record)/);
-  assert.match(index, /normalizeLandRecord/);
-});
 
-test("rezone dig items deep-link into #land detail (not only ZAP)", () => {
-  assert.match(index, /#land\/\$\{encodeURIComponent\(r\.project_id\)\}/);
-  assert.match(index, /land_dig_open_detail/);
-});
 
-test("zoning_extracted guide renders phase-tied participation steps", () => {
-  assert.match(index, /guide\.system==="zoning_extracted"/);
-  assert.match(index, /land_guide_heading/);
-  assert.match(index, /land_guide_phase_step/);
-  assert.match(index, /land_guide_testimony_step_html/);
-  assert.match(index, /land_guide_zap_comment_step_html/);
-});
 
 test("in-public-review rezoning with hearing extracts join, testimony, venue, and calendar", () => {
   const matter = {

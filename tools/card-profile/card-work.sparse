@@ -293,6 +293,7 @@
 /site/city_record_search_producers.mjs
 /site/civic-documents.css
 /site/civic_address_geocode.mjs
+/site/civic_day.mjs
 /site/civic_document_chrome.mjs
 /site/civic_geography.mjs
 /site/civic_geography_overlay.mjs
@@ -584,6 +585,7 @@
 /site/land_map_authority_handoff.mjs
 /site/land_map_boundary_context.mjs
 /site/land_map_density_measurement.mjs
+/site/land_map_marker_positions.mjs
 /site/land_map_model.mjs
 /site/land_map_performance_budget.mjs
 /site/land_map_selection.mjs

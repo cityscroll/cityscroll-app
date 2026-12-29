@@ -1,4 +1,3 @@
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -144,15 +143,6 @@ test("edge read model materializes the strict City Record join into record.spine
   } finally {
     globalThis.fetch = originalFetch;
   }
-});
-
-test("public Land detail renders the phase-grouped spine", () => {
-  const index = SITE_SOURCE;
-  assert.match(index, /function landSpineHTML/);
-  assert.match(index, /land_phase_spine\.mjs|buildLandPhaseView/);
-  assert.match(index, /land-phase-stepper|land-spine-lead/);
-  assert.match(index, /land-spine-event/);
-  assert.match(index, /record\.spine/);
 });
 
 // Fordham Landing South on December 28, 2026: the City shows the pre-hearing

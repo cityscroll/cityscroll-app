@@ -15,7 +15,6 @@ import {
 import { renderEdgeNotice } from "../site/pages_edge.mjs";
 
 const clientSource = readFileSync(new URL("../site/notice_subject_client.mjs", import.meta.url), "utf8");
-const moneyHistorySource = readFileSync(new URL("../site/app/money-history.mjs", import.meta.url), "utf8");
 const harnessSource = readFileSync(
   new URL("./functional/resident_document_presentation.py", import.meta.url),
   "utf8",
@@ -133,14 +132,9 @@ test("edge notice presents each agency/vendor role once and closes optional tool
   assert.match(html, /a856-cityrecord\.nyc\.gov\/RequestDetail\/20240829105/);
 });
 
-test("client and money-detail templates keep utilities inside More tools", () => {
+test("client notice template keeps utilities inside More tools", () => {
   assert.match(clientSource, /renderNoticeClientActionRegions/);
   assert.match(clientSource, /id="ncopy"|ncopy/);
-  assert.match(moneyHistorySource, /renderEligibleRecordTools/);
-  assert.match(moneyHistorySource, /id="dcopy"/);
-  assert.match(moneyHistorySource, /id="dxlsx"/);
-  assert.match(moneyHistorySource, /id="dprint"/);
-  assert.match(moneyHistorySource, /notice-detail-more-tools|moreToolsHtml/);
 });
 
 test("A9 harness advertises the notice-tools browser case", () => {

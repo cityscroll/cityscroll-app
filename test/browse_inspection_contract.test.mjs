@@ -76,8 +76,8 @@ test("A1: every audited family and all eight compact-calendar hosts are classifi
     assert.equal(host.kind, "compact_calendar_host");
     assert.ok(BROWSE_PRIMARY_INTENTS.includes(host.primary_intent));
     assert.ok(BROWSE_DETAIL_HOSTS.includes(host.detail_host));
-    assert.ok(host.domain_adapter.startsWith("site/"));
-    assert.ok(host.render_owner.startsWith("site/"));
+    assert.match(host.domain_adapter, /^(?:site\/|ops\/application-runtime-release-pin\.json)/);
+    assert.match(host.render_owner, /^(?:site\/|ops\/application-runtime-release-pin\.json)/);
     assert.ok(host.journey_owner.startsWith("test/"));
     assert.ok(host.restoration_adapter);
     assert.ok(host.canonical_destination_policy);

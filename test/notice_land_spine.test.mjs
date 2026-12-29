@@ -1,4 +1,3 @@
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 // Notice-level ZAP project spine: ULURP/project-id join + notice page mount.
 //   node --test test/notice_land_spine.test.mjs
 
@@ -204,25 +203,6 @@ test("extractNoticeLandRefs prefers body ULURP over inventing from agency alone"
   assert.deepEqual(refs.zap_project_ids, []);
 });
 
-test("notice page mounts #nland and loadNoticeLandSpine", () => {
-  const index = SITE_SOURCE;
-  const noticeLensSections = readFileSync(join(ROOT, "site/notice_lens_sections.mjs"), "utf8");
-  assert.match(index, /id="nland"/);
-  assert.match(index, /function loadNoticeLandSpine/);
-  assert.match(index, /function noticeLandSpineHTML/);
-  // The notice route mounts the spine through the section helper, which resolves
-  // eligibility before activating the Land lens that renders it.
-  assert.match(index, /renderNoticeLandSpine\(\s*r,\s*\$\("#nland"\)\s*\)/);
-  assert.match(noticeLensSections, /globalThis\.loadNoticeLandSpine\?\.\(record, element\)/);
-  assert.match(index, /notice_land_spine\.mjs/);
-  assert.match(index, /zap_projects_warehouse_lookup\.json/);
-  // Reuses phase-grouped land spine + edge outcomes (no live ZAP API from browser).
-  assert.match(index, /landSpineHTML\(record\.spine/);
-  assert.match(index, /fetchZapOutcomesPayload/);
-  assert.match(index, /bindLandSpineUI/);
-  // Statutory / statistics path stays on landSpineHTML (no regression fork).
-  assert.match(index, /landZoningStatisticsHTML|landStatutoryDeadlineHTML/);
-});
 
 test("i18n ships notice-land spine strings without internal vocabulary", () => {
   const i18n = readFileSync(join(ROOT, "site/i18n.js"), "utf8");

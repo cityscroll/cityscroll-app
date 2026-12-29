@@ -29,7 +29,6 @@ const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
 const home = readFileSync(new URL("../site/index.html", import.meta.url), "utf8");
 const search = readFileSync(new URL("../site/search/index.html", import.meta.url), "utf8");
 const i18n = readFileSync(new URL("../site/i18n.js", import.meta.url), "utf8");
-const workspace = readFileSync(new URL("../site/app/workspace.mjs", import.meta.url), "utf8");
 
 function helpCount(html, topic) {
   const { href } = GUIDE_HELP[topic];
@@ -130,9 +129,6 @@ test("calendar handoff, connection evidence, as-of, and empty collections each g
   const asOf = renderCivicTimeLedgerPanel({ path: "/agencies/parks-and-recreation/" });
   assert.equal(helpCount(asOf, "asOf"), 1);
   assert.match(asOf, /How as-of works/);
-
-  assert.match(workspace, /invEmptyGuideHtml/);
-  assert.match(workspace, /renderGuideHelpLink\("emptyCollection"\)/);
   assert.equal(helpCount(renderGuideHelpLink("emptyCollection"), "emptyCollection"), 1);
 });
 

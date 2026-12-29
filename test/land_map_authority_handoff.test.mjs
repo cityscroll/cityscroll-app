@@ -6,7 +6,6 @@ import {
   landMapAuthorityHandoff,
 } from "../site/land_map_authority_handoff.mjs";
 import { buildLandMapModel } from "../site/land_map_model.mjs";
-import { landMapSelectionHTML } from "../site/app/map_runtime.mjs";
 
 const point = { points: { "2025K0305": {
   lat: 40.65, lon: -73.95, method: "multi_bbl_anchor", precision: "anchor", bbl_count: 25,
@@ -59,19 +58,6 @@ test("missing, unknown, and stale summaries are typed without changing location 
   }
 });
 
-test("map selection renders a compact handoff and keeps point provenance separate", () => {
-  const model = buildLandMapModel({
-    rows: [row(summary())], pointLookup: point, selectedProjectId: "2025K0305",
-  });
-  const html = landMapSelectionHTML(model, { sourceVintage: "cityscroll.land_project_map_points.v1" });
-  assert.match(html, /data-land-map-authority-state="available"/);
-  assert.match(html, /data-land-map-authority-projection="ldp06_authority_summary_v1"/);
-  assert.match(html, /data-land-map-authority-source-vintage="2026-08-23T07:59:14\.162Z"/);
-  assert.match(html, /data-land-map-method="multi_bbl_anchor"/);
-  assert.match(html, /data-land-map-source-vintage="cityscroll\.land_project_map_points\.v1"/);
-  assert.match(html, /data-land-map-authority-detail="2025K0305"/);
-  assert.doesNotMatch(html, /land-authority-facts|data-land-authority-actor/);
-});
 
 // LM-15: the compact handoff also carries a typed procedure state, a normative role kept
 // separate from the observed stage, and a next-action affordance that never promises more
@@ -164,32 +150,4 @@ test("A4 invalid-summary fixtures (wrong schema, non-object, no project match) a
   }
 });
 
-test("A2 the map selection HTML separates location, next-action, and normative role into distinct data attributes", () => {
-  const withRole = summary({
-    current_role: "administrative_certifier",
-    published_next_opportunity: {
-      status: "published", checked: true, checked_vintage: "2026-08-20",
-      source_id: "hearing-1", date: "2026-09-15", representing: "City Planning Commission",
-    },
-  });
-  const model = buildLandMapModel({
-    rows: [row(withRole)], pointLookup: point, selectedProjectId: "2025K0305",
-  });
-  const html = landMapSelectionHTML(model, { sourceVintage: "cityscroll.land_project_map_points.v1" });
-  assert.match(html, /data-land-map-authority-procedure-state="known"/);
-  assert.match(html, /data-land-map-authority-role="administrative_certifier"/);
-  assert.match(html, /data-land-map-authority-next-action="published"/);
-  assert.match(html, /data-land-map-authority-next-action-date="2026-09-15"/);
-  assert.match(html, /data-land-map-location-state="mapped"/);
-});
 
-test("A1/A3 a mixed selection never shows a next-action date and never shows raw geometry-derived text", () => {
-  const model = buildLandMapModel({
-    rows: [row(summary({ status: "unknown", reason: "mixed_procedure", procedure_resolution: "mixed" }))],
-    pointLookup: point, selectedProjectId: "2025K0305",
-  });
-  const html = landMapSelectionHTML(model, { sourceVintage: "cityscroll.land_project_map_points.v1" });
-  assert.match(html, /data-land-map-authority-procedure-state="mixed"/);
-  assert.match(html, /No next action is published|land_map_authority_next_action_not_published/);
-  assert.doesNotMatch(html, /data-land-map-authority-next-action="published"/);
-});

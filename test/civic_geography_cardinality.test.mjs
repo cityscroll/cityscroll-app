@@ -111,8 +111,6 @@ test("the registry exposes NTA and precinct only through Near You while DSNY and
   const nonNearYouSurfaces = [
     "site/browse_view.mjs",
     "site/map_exploration.mjs",
-    "site/app/feed-actions.mjs",
-    "site/app/core.mjs",
   ];
   for (const path of nonNearYouSurfaces) {
     const source = readFileSync(new URL(path, ROOT), "utf8");

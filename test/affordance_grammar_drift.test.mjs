@@ -72,9 +72,6 @@ test("scope rails do not regress into navigational links styled as chips", () =>
     "site/borough_scope_links.mjs",
     "site/following_view.mjs",
     "site/property_disposition_facets_ui.mjs",
-    "site/app/property.mjs",
-    "site/app/entities.mjs",
-    "site/app/staffing.mjs",
   ];
   for (const file of files) {
     const source = read(file);
@@ -215,12 +212,6 @@ test("shared external-action colors clear WCAG AA normal-text contrast", () => {
   assert.ok(ratio >= 4.5, `expected at least 4.5:1, received ${ratio.toFixed(2)}:1`);
 });
 
-test("core installs the shared copy behavior and publishes the external-action renderer", () => {
-  const core = read("site/app/core.mjs");
-  assert.match(core, /installObjectCardCopyLinks\(document/);
-  assert.match(core, /globalThis\.externalActionLink\s*=/);
-});
-
 /* ---------- three-role signifiers ---------- */
 
 /** The text of every call to `name(` in a source, balanced to its closing paren. */
@@ -303,7 +294,6 @@ test("no renderer carries an opt-in flag for the role grammar, because every lin
     "site/vendor_document.mjs",
     "site/agency_constellation_sections/category_section.mjs",
     "site/agency_obligations.mjs",
-    "site/app/entities.mjs",
   ];
   for (const file of surfaces) {
     assert.doesNotMatch(read(file), /\bsignify\b/, `${file}: the grammar has no opt-in to pass`);

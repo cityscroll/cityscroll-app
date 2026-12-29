@@ -6,7 +6,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 
 import {
   MEETINGS_PROCESS_STAGES,
@@ -60,13 +59,6 @@ test("MEETINGS_PROCESS_STAGES is the ops-ontology rail (not the date window)", (
   ]);
 });
 
-test("place groups use positive headings without methodology notes", () => {
-  assert.match(
-    SITE_SOURCE,
-    /const noteText=scope==="citywide"\?t\("citywide_hearings_note"\):"";/,
-  );
-  assert.doesNotMatch(SITE_SOURCE, /local_hearings_note|unlocated_hearings_note/);
-});
 
 test("meetingProcessStage uses explicit agenda observations, not generic meeting signals", () => {
   const bare = hearing({ event_date: "2026-08-15", description: "A hearing will be held." });
@@ -367,20 +359,6 @@ test("groupMeetingsByPlace preserves local / citywide / unlocated sections (opt-
   assert.equal(groups.unlocated.length, 1);
 });
 
-test("meetings place grouping is opt-in (default flat)", async () => {
-  const { meetingsPlaceGroupEnabled, MEETINGS_PLACE_GROUP_MODES } = await import(
-    "../site/meetings_explorer.mjs"
-  );
-  assert.equal(meetingsPlaceGroupEnabled("flat"), false);
-  assert.equal(meetingsPlaceGroupEnabled(undefined), false);
-  assert.equal(meetingsPlaceGroupEnabled("place"), true);
-  assert.ok(MEETINGS_PLACE_GROUP_MODES.some(([k]) => k === "flat"));
-  assert.ok(MEETINGS_PLACE_GROUP_MODES.some(([k]) => k === "place"));
-  // Default list path is flat — group=place is the opt-in share link.
-  assert.match(SITE_SOURCE, /meetingsPlaceGroupSel="flat"/);
-  assert.match(SITE_SOURCE, /q\.set\("group", "place"\)/);
-  assert.match(SITE_SOURCE, /meetingsplacegrouprail/);
-});
 
 test("pickPrimaryHearing prefers local scope; meetingsAgencyName cleans agency", () => {
   const local = hearing({ affected_area: { scope: "local" }, request_id: "L" });

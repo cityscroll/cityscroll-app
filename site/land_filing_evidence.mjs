@@ -10,7 +10,7 @@
  * Like its Node-only sibling `land_authority_summary.mjs`, this file lives
  * beside the resident-facing view modules by convention but is never part of
  * the browser's own module graph -- only `land_filing_evidence_view.mjs` and
- * `app/land_filing_report_runtime.mjs` are fetched by the site, and neither
+ * `/wincitywork/assets/application-runtime/chunks/chunk-land_filing_report_runtime-5XBCKG2W.mjs` are fetched by the site, and neither
  * imports `ontology/` or `warehouse/` directly. This module is the one place
  * allowed to do so, at build time, producing the already-shaped JSON those
  * two view modules read.

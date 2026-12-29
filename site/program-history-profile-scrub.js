@@ -4,7 +4,7 @@
  * Included in <head> before analytics.js so legacy
  * capability_keywords / job_training / employer_placement /
  * roof_installation_crew never remain in location.href when those collectors
- * first read the URL. The module boot in app/program-history.mjs still scrubs
+ * first read the URL. The module boot in /wincitywork/assets/application-runtime/chunks/program-history-42YQA2XY.mjs still scrubs
  * as a backup.
  */
 (function () {

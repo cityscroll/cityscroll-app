@@ -56,16 +56,24 @@ function copyTree(sourceRoot, destinationRoot) {
 }
 
 function publishClientCapabilityModules(sourceDir, siteSource, siteDir) {
+  // The runtime overlay is already in siteDir. Walk that built tree so imports
+  // inside the compiled chunks publish the capability modules they still load.
   const graph = discoverClientModuleGraph({
-    rootDir: siteSource,
-    sourceRoots: [siteSource, sourceDir],
+    rootDir: siteDir,
+    sourceRoots: [siteDir, siteSource, sourceDir],
   });
   if (graph.missing.length) {
     throw new Error(`Client module graph has missing source modules: ${graph.missing.join(", ")}`);
   }
 
+  const siteRoot = resolve(siteDir);
+  const sitePrefix = siteRoot.endsWith(sep) ? siteRoot : `${siteRoot}${sep}`;
   for (const [urlPath, { sourcePath }] of graph.modules.entries()) {
-    if (!urlPath.startsWith("/capabilities/") && !urlPath.startsWith("/site/")) continue;
+    const resolvedSource = resolve(sourcePath);
+    if (resolvedSource === siteRoot || resolvedSource.startsWith(sitePrefix)) continue;
+    if (!urlPath.startsWith("/capabilities/") && !urlPath.startsWith("/site/")) {
+      throw new Error(`Client module graph reaches a module outside the public payload: ${urlPath}`);
+    }
     const destinationPath = join(siteDir, ...urlPath.slice(1).split("/"));
     mkdirSync(dirname(destinationPath), { recursive: true });
     cpSync(sourcePath, destinationPath);
@@ -91,6 +99,17 @@ if (siteDir === sourceDir || siteDir === siteSource || siteDir.startsWith(`${sou
 }
 
 copyTree(siteSource, siteDir);
+// Pages and browser checks read the compiled runtime from the built site.
+// The pin is absent for tiny fixtures that do not ship the public shell.
+const runtimePin = join(sourceDir, "ops/application-runtime-release-pin.json");
+if (existsSync(runtimePin)) {
+  execFileSync(process.execPath, [
+    join(scriptRoot, "hydrate_application_runtime_release.mjs"),
+    "--source-dir", sourceDir,
+    "--disposable-tree",
+    "--overlay-site-dir", siteDir,
+  ], { cwd: sourceDir, stdio: "inherit" });
+}
 // The refresh capture server has no Worker. Mirror only the two Worker data
 // routes the official and committee pages read, using the same inputs the
 // capture scripts use to select examples. Pages continues to exclude them.

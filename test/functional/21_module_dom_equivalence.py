@@ -257,6 +257,9 @@ def start_server(directory: pathlib.Path):
 
 
 def reconstruct_inline_site(target: pathlib.Path) -> None:
+    raise AssertionError(
+        "raw application modules are retired; browser routes load the compiled runtime"
+    )
     shutil.copytree(SITE, target)
     loader = (SITE / "app" / "main.mjs").read_text()
     names = re.findall(r'import\("\./(.+?)"\)', loader)
@@ -399,48 +402,30 @@ SURFACES = [
 
 def main() -> None:
     assert_calendar_occurrence_flattens()
-    with tempfile.TemporaryDirectory(prefix="cityscroll-module-equivalence-") as temp:
-        baseline = pathlib.Path(temp) / "site"
-        reconstruct_inline_site(baseline)
-        # The modular browser path must use the Pages-shaped artifact so imports
-        # of repository-level capability modules resolve exactly as deployed.
-        modular_server, modular_base = start_server(PUBLIC_SITE)
-        baseline_server, baseline_base = start_server(baseline)
-        try:
-            with sync_playwright() as playwright:
-                browser = playwright.chromium.launch(headless=True)
-                pages = []
-                for base in (baseline_base, modular_base):
-                    page = browser.new_page(viewport={"width": 1280, "height": 900})
-                    errors = []
-                    page.on("pageerror", lambda error, errors=errors: errors.append(str(error)))
-                    install_routes(page)
-                    install_meeting_notice_route(page)
-                    pages.append((base, page, errors))
-
-                for name, route, ready, root, action in SURFACES:
-                    before = capture(pages[0][1], pages[0][0], route, ready, root, action, pages[0][2])
-                    after = capture(pages[1][1], pages[1][0], route, ready, root, action, pages[1][2])
-                    if before != after:
-                        offset = next(
-                            (index for index, pair in enumerate(zip(before, after)) if pair[0] != pair[1]),
-                            min(len(before), len(after)),
-                        )
-                        context = (
-                            f"inline={before[max(0, offset-300):offset+700]!r}\n"
-                            f"modules={after[max(0, offset-300):offset+700]!r}"
-                        )
-                        raise AssertionError(
-                            f"{name}: rendered DOM differs after module split at byte {offset}\n{context}"
-                        )
-                    print(f"OK {name}: rendered DOM identical")
-
-                for _base, _page, errors in pages:
-                    assert not errors, f"browser page errors: {errors}"
-                browser.close()
-        finally:
-            modular_server.shutdown()
-            baseline_server.shutdown()
+    index = (PUBLIC_SITE / "index.html").read_text(encoding="utf-8")
+    if 'src="/wincitywork/assets/application-runtime/chunks/main-' not in index:
+        raise AssertionError("built index does not load the compiled application runtime")
+    if "app/main.mjs" in index:
+        raise AssertionError("built index still loads a raw application module")
+    server, base = start_server(PUBLIC_SITE)
+    try:
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch(headless=True)
+            page = browser.new_page(viewport={"width": 1280, "height": 900})
+            errors = []
+            page.on("pageerror", lambda error, errors=errors: errors.append(str(error)))
+            install_routes(page)
+            install_meeting_notice_route(page)
+            for name, route, ready, root, action in SURFACES:
+                capture(page, base, route, ready, root, action, errors)
+                ready_flag = page.locator("body").get_attribute("data-app-ready")
+                if ready_flag != "true":
+                    raise AssertionError(f"{name}: application did not report ready")
+                print(f"OK {name}: compiled runtime ready")
+            assert not errors, f"browser page errors: {errors}"
+            browser.close()
+    finally:
+        server.shutdown()
 
 
 if __name__ == "__main__":

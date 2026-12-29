@@ -93,16 +93,3 @@ test("the show-more click grows the window, repaints, and focuses the first new 
   assert.equal(bindShowMore({ querySelector: () => null }, { rendered: 0 }, list, () => {}, "article", "meetings"), undefined);
 });
 
-test("the Meetings renderer windows only its markup and reads every match for counts and export", () => {
-  const source = readFileSync(new URL("../site/app/feed-actions.mjs", import.meta.url), "utf8");
-  assert.match(source, /import \{ bindShowMore, createListWindow, showMoreMarkup, windowLists \} from "\.\.\/list_window\.mjs"/);
-  const windowed = source.indexOf("const win=windowLists(");
-  assert.ok(windowed > 0);
-  const counted = source.indexOf("setMeetingsResultCount(uniqueRows.length)");
-  const exported = source.indexOf("setExportBandVisibility(visibleEntries.length");
-  assert.ok(counted > 0 && counted < windowed, "the result count is taken before the window");
-  assert.ok(exported > 0 && exported < windowed, "export reads the whole result");
-  assert.match(source, /const meetingsWindow=createListWindow\(24,12\)/);
-  assert.match(source, /renderEntryCollection\(win\.upcoming,win\.upcomingRanking\)/);
-  assert.doesNotMatch(source, /renderEntryCollection\(entries,boardRanking\)/);
-});

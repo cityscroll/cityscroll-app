@@ -8,7 +8,6 @@ import {
 } from "../site/subsidy_project_panel.mjs";
 
 const lookup = JSON.parse(readFileSync(new URL("../site/data/subsidy_project_lookup.json", import.meta.url)));
-const subsidyApp = readFileSync(new URL("../site/app/subsidy.mjs", import.meta.url), "utf8");
 
 const esc = (value) => String(value ?? "")
   .replace(/&/g, "&amp;")
@@ -70,9 +69,3 @@ test("unmatched and untrusted payloads preserve honest absence", () => {
   }, { esc, money, date }), "");
 });
 
-test("notice subsidy loader mounts the receipt-backed panel inside the existing lifecycle slot", () => {
-  assert.match(subsidyApp, /ensureSubsidyProjectPanelTools/);
-  assert.match(subsidyApp, /subsidyProjectPanelHTML\(data/);
-  assert.match(subsidyApp, /timeZone:\s*["']UTC["']/);
-  assert.doesNotMatch(subsidyApp, /getElementById\(["']nsubsidyproject/);
-});

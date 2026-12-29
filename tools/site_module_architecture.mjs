@@ -1,80 +1,64 @@
 #!/usr/bin/env node
 /**
- * Module-graph digest for site/app/*.mjs.
+ * Digest for the compiled application runtime.
  *
- *   node tools/site_module_architecture.mjs --check   # validate graph and print digest
- *   node tools/site_module_architecture.mjs --update  # compatibility alias for --check
- *   node tools/site_module_architecture.mjs --print   # print digest as JSON
+ *   node tools/site_module_architecture.mjs --check
+ *   node tools/site_module_architecture.mjs --update
+ *   node tools/site_module_architecture.mjs --print
  *
- * Fingerprint rules match test/site_module_architecture.test.mjs:
- * concatenate each module's behavior source (before live-binding publication
- * footers) in SITE_MODULES loader order, normalizing moved-module dynamic
- * imports from "../" to "./".
+ * The browser loads content-hashed chunks. This check records the pinned
+ * bundle digest, the twelve entrypoints, and the chunk count. It does not
+ * read retired raw application modules.
  */
-import { createHash } from "node:crypto";
-import { readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { ROUTE_ISLAND_MODULES, SITE_MODULES } from "../test/helpers/site_source.mjs";
 import { runArchitectureFitness } from "./architecture_fitness.mjs";
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const APP_DIR = path.join(ROOT, "site/app");
-const LOADER_PATH = path.join(APP_DIR, "main.mjs");
+const PIN_PATH = path.join(ROOT, "ops/application-runtime-release-pin.json");
+const PIN_SCHEMA = "cityscroll.application_runtime_release_pin.v1";
 
-const LIVE_BINDING_MARKER =
-  "\n// Publish live bindings for neighboring modules and legacy inline handlers.";
-
-function behaviorSource(name) {
-  const raw = readFileSync(path.join(APP_DIR, name), "utf8");
-  return raw
-    .split(LIVE_BINDING_MARKER)[0]
-    .replaceAll('import("../', 'import("./');
+export function readApplicationRuntimePin() {
+  return JSON.parse(readFileSync(PIN_PATH, "utf8"));
 }
 
 export function computeModuleGraphDigest() {
-  const source = SITE_MODULES.map(behaviorSource).join("\n");
+  const pin = readApplicationRuntimePin();
   return {
-    normalized_source_bytes: Buffer.byteLength(source),
-    normalized_source_sha256: createHash("sha256").update(source).digest("hex"),
-    module_count: SITE_MODULES.length,
+    normalized_source_bytes: pin.files.reduce((sum, file) => sum + (file.path.endsWith(".mjs") ? file.bytes : 0), 0),
+    normalized_source_sha256: pin.bundle_sha256,
+    module_count: pin.chunk_count,
   };
 }
 
-// Both lists are checked for duplicates before they are compared, so equal
-// length and shared membership means the same set of modules.
-function sameMembers(left, right) {
-  const members = new Set(right);
-  return left.length === right.length && left.every((name) => members.has(name));
-}
-
 export function validateModuleGraph() {
-  const loader = readFileSync(LOADER_PATH, "utf8");
-  const loaderModules = [...loader.matchAll(/import\("\.\/(.+?)"\)/g)].map(
-    (match) => match[1],
-  );
-  const applicationModules = readdirSync(APP_DIR)
-    .filter((name) => name.endsWith(".mjs") && name !== "main.mjs");
-
-  if (new Set(loaderModules).size !== loaderModules.length) {
-    throw new Error("site/app/main.mjs registers a module more than once");
+  const pin = readApplicationRuntimePin();
+  if (pin.schema !== PIN_SCHEMA) {
+    throw new Error(`unexpected application runtime pin schema: ${pin.schema}`);
   }
-  // The loader registers its route-gated lenses in one block ahead of the eager
-  // imports, so its source order is not the registry order. Compare the two as
-  // sets; test/site_module_architecture.test.mjs reads the wire order from the
-  // boot chain the gate produces.
-  if (!sameMembers(loaderModules, SITE_MODULES)) {
-    throw new Error("site/app/main.mjs and SITE_MODULES register different modules");
+  const entrypoints = Object.keys(pin.entrypoints || {});
+  if (entrypoints.length !== pin.entrypoint_count || entrypoints.length !== 12) {
+    throw new Error("application runtime pin does not name 12 entrypoints");
   }
-  if (new Set(ROUTE_ISLAND_MODULES).size !== ROUTE_ISLAND_MODULES.length) {
-    throw new Error("route-only island registry contains a duplicate module");
+  const chunks = (pin.files || []).filter((file) => file.path.endsWith(".mjs"));
+  if (chunks.length !== pin.chunk_count || chunks.length !== 35) {
+    throw new Error("application runtime pin does not name 35 chunks");
   }
-  if (ROUTE_ISLAND_MODULES.some((name) => loaderModules.includes(name))) {
-    throw new Error("route-only island is also registered on the home loader");
+  for (const name of entrypoints) {
+    const entry = pin.entrypoints[name];
+    if (!entry.bundle_url.startsWith("/wincitywork/assets/application-runtime/chunks/")) {
+      throw new Error(`entrypoint ${name} is not a compiled runtime chunk`);
+    }
+    if (!chunks.some((file) => entry.bundle_url === `/${file.path}` && file.sha256 === entry.sha256)) {
+      throw new Error(`entrypoint ${name} is missing from the pinned chunk list`);
+    }
   }
-  if (!sameMembers([...loaderModules, ...ROUTE_ISLAND_MODULES], applicationModules)) {
-    throw new Error("site/app contains an orphan or unregistered module");
+  for (const route of ["notice", "other", "home"]) {
+    if (!Array.isArray(pin.boot_chains?.[route]) || pin.boot_chains[route].length === 0) {
+      throw new Error(`application runtime pin is missing the ${route} boot chain`);
+    }
   }
 }
 

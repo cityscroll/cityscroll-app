@@ -934,11 +934,6 @@ test("offered-facet-actually-filters: property borough browse scope uses propert
 });
 
 test("offered-facet-actually-filters: agency section chips target Browse facets that filter", () => {
-  const entities = fs.readFileSync(new URL("../site/app/entities.mjs", import.meta.url), "utf8");
-  assert.match(entities, /data-agency-section-scope/);
-  assert.match(entities, /entity_refs_all/);
-  assert.match(entities, /\/browse\/\$\{browse\}\//);
-
   const targets = [
     { facet: "contracts", agencyId: null },
     { facet: "meetings", agencyId: null },

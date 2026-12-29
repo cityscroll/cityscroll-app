@@ -12,7 +12,6 @@ const committedLookup = JSON.parse(readFileSync(
   new URL("../site/data/non_council_outcome_lookup.json", import.meta.url),
   "utf8",
 ));
-const meetingsApp = readFileSync(new URL("../site/app/meetings.mjs", import.meta.url), "utf8");
 const panelSource = readFileSync(new URL("../site/non_council_outcome_panel.mjs", import.meta.url), "utf8");
 
 const receiptPassedLookup = {
@@ -197,15 +196,3 @@ test("panel rejects non-receipted, inexact, or incomplete rows", () => {
   }, "20260102003"), "");
 });
 
-test("meeting detail loader conditionally reads and mounts the static outcome panel", () => {
-  // The mount point is the outcome-state projection, which renders this panel
-  // for a matched decision and its own states otherwise (see
-  // site/outcome_not_located_state.mjs).
-  assert.match(meetingsApp, /loadOutcomeState/);
-  assert.match(
-    readFileSync(new URL("../site/outcome_not_located_state.mjs", import.meta.url), "utf8"),
-    /nonCouncilOutcomePanelHTML/,
-  );
-  assert.match(panelSource, /loadNonCouncilOutcomeLookup/);
-  assert.match(panelSource, /non_council_outcome_lookup\.json/);
-});

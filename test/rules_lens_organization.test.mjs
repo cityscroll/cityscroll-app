@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const html = readFileSync(new URL("../site/index.html", import.meta.url), "utf8");
-const rulesSource = readFileSync(new URL("../site/app/rules.mjs", import.meta.url), "utf8");
 
 const rulesSection = html.slice(
   html.indexOf('<section id="tab-rules"'),
@@ -42,8 +41,3 @@ test("Rules methodology is collapsed by default and does not lead the fold", () 
   );
 });
 
-test("Rules more-filters badge tracks agency and borough state", () => {
-  assert.match(rulesSource, /function updateRulesMoreFiltersState/);
-  assert.match(rulesSource, /rules-filter-badge/);
-  assert.match(rulesSource, /property_filters_active/);
-});

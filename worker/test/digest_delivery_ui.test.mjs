@@ -2,7 +2,7 @@
 // framing, match-evidence salience, prefs/unsub latency honesty, and preview≡email awareness.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -180,10 +180,15 @@ test("preview awareness and email share one deadline model; the email states the
     "https://api.cityscroll.org", [], "en", [], null, "", null, null, TODAY,
   );
   assert.ok(emailHtml.includes(`${model.deadline.days_left} days left`));
-  // Site digItemHTML must import the same pure module (no third renderer).
-  const resultMatch = readFileSync(join(ROOT, "site/app/result-match.mjs"), "utf8");
-  assert.match(resultMatch, /digest_item_awareness\.mjs/);
-  assert.match(resultMatch, /function digItemHTML/);
+  // The shared deadline model stays in the public module. The compiled
+  // application runtime is the only remaining digItemHTML renderer.
+  const awareness = readFileSync(join(ROOT, "site/digest_item_awareness.mjs"), "utf8");
+  assert.match(awareness, /export function digestItemAwareness/);
+  const siteModules = readdirSync(join(ROOT, "site")).filter((name) => name.endsWith(".mjs"));
+  for (const name of siteModules) {
+    const source = readFileSync(join(ROOT, "site", name), "utf8");
+    assert.doesNotMatch(source, /function digItemHTML/, `${name} defines a second digest item renderer`);
+  }
   // Following list preview is a documented slim subset (title/summary), not a third dig item model.
   const following = readFileSync(join(ROOT, "site/following_view.mjs"), "utf8");
   assert.match(following, /following-delivery-help|Weekly digest sends Monday/);

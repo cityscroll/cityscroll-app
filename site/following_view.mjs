@@ -1622,5 +1622,5 @@ ${renderCivicDocumentMast({ current: "following", siteBase, surfaceClass: "follo
 ${renderFollowingBody(view, options)}
 <footer class="following-footer">Check each item at its source. <a href="/guide/">Guide</a> · ${renderAskWithAiLink()}.${renderDocumentLanguage({ languages: ALL_DOCUMENT_LANGUAGES })}</footer>
 <script type="module" src="${esc(prefix)}analytics.js?v=1.4.0"></script>
-<script type="module" src="${esc(prefix)}app/following.mjs"></script></body></html>`.replace(/[ \t]+$/gm, "");
+<script type="module" src="/wincitywork/assets/application-runtime/chunks/following-PTVQFSS7.mjs"></script></body></html>`.replace(/[ \t]+$/gm, "");
 }

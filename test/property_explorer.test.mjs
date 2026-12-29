@@ -357,24 +357,6 @@ test("clusterRepeatedEntries never collapses already-grouped multi-notice spines
   assert.ok(out.some((e) => e === spine), "multi-notice spine is untouched");
 });
 
-test("renderPropExplorer keeps the closed archive one tap away instead of appending it to the default feed", () => {
-  const index = readFileSync(join(ROOT, "site/app/property.mjs"), "utf8");
-  const routing = readFileSync(join(ROOT, "site/app/routing.mjs"), "utf8");
-  const markup = readFileSync(join(ROOT, "site/index.html"), "utf8");
-  assert.match(index, /partitionPropertyExplorerEntries/);
-  assert.match(index, /propertyView===\"archive\"/);
-  assert.match(routing, /q\.set\("view", "archive"\)/);
-  assert.match(markup, /id="property-view-switch"/);
-  assert.match(index, /property_nothing_current/);
-  assert.match(index, /data-property-empty-watch/);
-  assert.match(index, /propertyActionEnablingInfoHTML/);
-  assert.match(index, /property_related_current_sales/);
-  // Small-multiples collapse is wired into the feed.
-  assert.match(index, /clusterRepeatedEntries/);
-  assert.match(index, /propertyClusterCardHTML/);
-  assert.match(index, /groupPropertyArchiveEntries/);
-});
-
 test("archive records group by what they taught and retain honest coverage", () => {
   const entries = [
     noticeEntry({ id: "sale", title: "Public auction results", asset: "real_property", close: "2020-05-01" }),
@@ -552,20 +534,3 @@ test("archive safety detector rejects a record with a live typed event or expose
   );
 });
 
-test("Property cards lead with the cached plain variant and disclose the exact legal title", () => {
-  const source = readFileSync(join(ROOT, "site/app/property.mjs"), "utf8");
-  const summarySource = readFileSync(join(ROOT, "site/property_plain_summary.mjs"), "utf8");
-  const cardTemplate = source.slice(
-    source.indexOf("function propertyExplorerCardHTML"),
-    source.indexOf("function propClusterRange"),
-  );
-  assert.match(source, /ensurePropertyCardPlainSummary/);
-  assert.match(cardTemplate, /property-card-summary/);
-  assert.match(summarySource, /property-card-title-source/);
-  assert.match(summarySource, /property-card-original-title/);
-  assert.match(cardTemplate, /data-card-fact/);
-  assert.ok(
-    cardTemplate.indexOf("property-card-summary") < cardTemplate.indexOf("propertyCardTitleDisclosureHTML"),
-    "plain summary call leads the title-disclosure call",
-  );
-});

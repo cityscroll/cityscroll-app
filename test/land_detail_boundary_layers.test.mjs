@@ -719,12 +719,4 @@ describe("A4: controls, legend contrast, keyboard affordances, and measured view
 });
 
 describe("production path wiring", () => {
-  it("detail map runtime mounts boundary layers after project geometry paints", () => {
-    const runtime = readFileSync(join(REPO, "site/app/map_runtime.mjs"), "utf8");
-    const land = readFileSync(join(REPO, "site/app/land.mjs"), "utf8");
-    assert.match(runtime, /attachLandDetailBoundaryLayers/);
-    assert.match(runtime, /land_detail_boundary_layers\.mjs/);
-    assert.match(runtime, /options\?\.projectId/);
-    assert.match(land, /projectId:\s*r\.project_id/);
   });
-});

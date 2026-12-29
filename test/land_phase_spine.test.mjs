@@ -1,4 +1,3 @@
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 /**
  * Characterization: Land/ZAP timeline ULURP phase grouping.
  * Field cases: long pre-cert thrash (2019K0147); mid-public-review (2022M0258).
@@ -246,15 +245,6 @@ test("2019K0190: stranded CB In Progress does not stay current after BP/CPC comp
     completedLike: false,
   });
   assert.equal(pointer.phase_id, "city_council");
-});
-
-test("public Land detail template uses phase spine surface", () => {
-  const index = SITE_SOURCE;
-  assert.match(index, /function landSpineHTML/);
-  assert.match(index, /buildLandPhaseView|land_phase_spine/);
-  assert.match(index, /land-phase-stepper|land-spine-lead/);
-  assert.match(index, /land_spine_portal_link|land_outcomes_portal_link/);
-  assert.match(index, /land_spine_show_dates|land_spine_show_all/);
 });
 
 /**
@@ -566,40 +556,6 @@ test("transport-neutral phase-model import closure excludes the role-strip rende
   assert.equal(loaded.has(roleStrip.href), false, [...loaded].sort().join("\n"));
 });
 
-test("public Land detail renders the role strip above observed rows", async () => {
-  const view = viewFromLdp31Fixture(fixtureUlurpControl);
-  const appUrl = new URL("../site/app/land.mjs", import.meta.url).href;
-  const previous = Object.fromEntries(
-    ["t", "escUiHtml", "fdate", "EXT_ATTRS", "extSR"].map((key) => [key, globalThis[key]]),
-  );
-  globalThis.t = (key, vars = {}) => Object.entries(vars).reduce(
-    (text, [name, value]) => text.replaceAll(`{${name}}`, String(value)),
-    key,
-  );
-  globalThis.escUiHtml = testEscape;
-  globalThis.fdate = (value) => String(value ?? "").slice(0, 10);
-  globalThis.EXT_ATTRS = "";
-  globalThis.extSR = () => "";
-  let rendered;
-  try {
-    await import(appUrl);
-    const tools = await globalThis.ensureLandPhaseSpineTools();
-    rendered = globalThis.landPhaseSpineHTML(view, tools, {});
-  } finally {
-    for (const [key, value] of Object.entries(previous)) {
-      if (value === undefined) delete globalThis[key];
-      else globalThis[key] = value;
-    }
-  }
-  const roleStripIndex = rendered.indexOf('data-land-role-strip="1"');
-  const observedIndexes = [
-    rendered.indexOf('class="land-phase-row'),
-    rendered.indexOf('class="land-phase-agg'),
-  ].filter((index) => index >= 0);
-  assert.ok(roleStripIndex >= 0, "the rendered Land phase panel omitted its role strip");
-  assert.ok(observedIndexes.length > 0, "the rendered Land phase panel omitted its observed rows");
-  assert.ok(roleStripIndex < Math.min(...observedIndexes), "the role strip followed an observed row");
-});
 
 test("hearing notices and occurrence alone do not complete Borough President review", () => {
   const milestone = (title, status) => ({ kind: "zap_milestone", title, status,

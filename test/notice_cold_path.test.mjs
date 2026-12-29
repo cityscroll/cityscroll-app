@@ -21,27 +21,31 @@ import { NOTICE_MODULE_PRELOADS } from "../site/notice_module_preload.mjs";
 import { renderNoticeModulePreloadHTML } from "../site/pages_edge.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const MAIN_SOURCE = readFileSync(join(ROOT, "site/app/main.mjs"), "utf8");
+const PIN = JSON.parse(readFileSync(join(ROOT, "ops/application-runtime-release-pin.json"), "utf8"));
 const BUDGET = JSON.parse(readFileSync(join(ROOT, "architecture/notice-cold-path-budget.json"), "utf8"));
+
+function lensChunk(name) {
+  const fragment = name === "money" ? "chunk-money-list-" : `chunk-${name}-`;
+  const url = PIN.boot_chains.other.find((entry) => entry.includes(fragment));
+  assert.ok(url, `compiled runtime has no ${name} lens chunk on the other boot chain`);
+  return url;
+}
 
 // One module per gated lens group, named so a reader can see which lens each entry owns.
 const GATED_LENS_MODULES = Object.freeze({
-  money: "/app/money-list.mjs",
-  land: "/app/land.mjs",
-  exams: "/app/exams.mjs",
-  staffing: "/app/staffing.mjs",
-  meetings: "/app/meetings.mjs",
+  money: lensChunk("money"),
+  land: lensChunk("land"),
+  exams: lensChunk("exams"),
+  staffing: lensChunk("staffing"),
+  meetings: lensChunk("meetings"),
 });
 
-test("the loader registers every gated lens group as a route module", () => {
-  for (const name of Object.keys(GATED_LENS_MODULES)) {
-    assert.match(
-      MAIN_SOURCE,
-      new RegExp(`\\n\\s+${name}: \\(\\) => import\\(`),
-      `routeModuleLoaders is missing the ${name} lens`,
-    );
-  }
+test("the compiled loader keeps every gated lens group off the Notice chain", () => {
   assert.deepEqual([...BUDGET.gatedLensModules].sort(), Object.keys(GATED_LENS_MODULES).sort());
+  for (const [name, modulePath] of Object.entries(GATED_LENS_MODULES)) {
+    assert.equal(PIN.boot_chains.notice.includes(modulePath), false, `${name} is on the notice boot chain`);
+    assert.equal(PIN.boot_chains.other.includes(modulePath), true, `${name} is missing from the other boot chain`);
+  }
 });
 
 test("a cold Notice boot loads none of the five gated lens groups", () => {
@@ -58,24 +62,14 @@ test("a route that shows a lens still loads it", () => {
   }
 });
 
-test("every lens route resolves to its own module through the loader's route gate", () => {
-  const gate = MAIN_SOURCE.slice(MAIN_SOURCE.indexOf("function routeModuleForHash"));
-  const expected = [
-    ['tab==="money"', "money"],
-    ['tab==="land"', "land"],
-    ['tab==="exams"', "exams"],
-    ['tab==="staffing"', "staffing"],
-    ['tab==="meetings"', "meetings"],
-    ['raw.startsWith("land/")', "land"],
-    ['raw.startsWith("exam/")', "exams"],
-  ];
-  for (const [condition, name] of expected) {
-    const line = gate.split("\n").find((text) => text.includes(condition));
-    assert.ok(line, `routeModuleForHash never tests ${condition}`);
-    assert.match(line, new RegExp(`return "${name}"`), `${condition} does not activate the ${name} lens`);
-  }
-  // The notice detail keeps the property gate it already had, which chains rules.
-  assert.match(gate, /raw\.startsWith\("notice\/"\)[\s\S]*?return "property"/);
+test("the Notice boot chain keeps the property and rules chunks and the home chain stays short", () => {
+  assert.ok(PIN.boot_chains.notice.some((entry) => entry.includes("/chunk-property-")));
+  assert.ok(PIN.boot_chains.notice.some((entry) => entry.includes("/chunk-rules-")));
+  assert.deepEqual(PIN.boot_chains.home, [
+    PIN.entrypoints.main.bundle_url,
+    "/home_default_watch.mjs",
+    "/home_entry.mjs",
+  ]);
 });
 
 test("the Notice cold path stays under its committed ceiling", () => {
@@ -121,11 +115,11 @@ test("the preload manifest matches the real import closure", () => {
 
 test("the manifest announces the chain without the entry module the document already requests", () => {
   const notice = measureNoticeColdPath();
-  assert.equal(NOTICE_MODULE_PRELOADS.includes("/app/main.mjs"), false);
+  assert.equal(NOTICE_MODULE_PRELOADS.includes(PIN.entrypoints.main.bundle_url), false);
   assert.equal(NOTICE_MODULE_PRELOADS.length, notice.moduleCount - 1);
   assert.deepEqual(
     [...NOTICE_MODULE_PRELOADS].sort(),
-    notice.modules.filter((path) => path !== "/app/main.mjs").sort(),
+    notice.modules.filter((path) => path !== PIN.entrypoints.main.bundle_url).sort(),
   );
 });
 

@@ -222,7 +222,7 @@ test("standalone program-history page ships with noscript source links", () => {
   assert.match(html, /notices\/20240417107/);
   assert.match(html, /notices\/20260708004/);
   assert.match(html, /beta_flags\.js/);
-  assert.match(html, /app\/program-history\.mjs/);
+  assert.match(html, /application-runtime\/chunks\/program-history-/);
 });
 
 test("classic program-history-profile-scrub.js precedes analytics.js without Clarity", () => {

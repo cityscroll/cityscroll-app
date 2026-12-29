@@ -104,12 +104,21 @@ export function isCouplingScanTarget(relPath) {
   return true;
 }
 
+// Compiled application assets are public static files. They are not a second
+// product route. Every other /wincitywork or /wcw reference stays blocked.
+export const COMPILED_RUNTIME_ASSET_PREFIX = "/wincitywork/assets/application-runtime/";
+
+export function textForCouplingScan(text) {
+  return String(text).split(COMPILED_RUNTIME_ASSET_PREFIX).join("/");
+}
+
 export function countCouplingsInText(text) {
+  const scanned = textForCouplingScan(text);
   const counts = {};
   for (const rule of COUPLING_RULES) {
     const re = new RegExp(rule.pattern.source, rule.pattern.flags);
     let count = 0;
-    for (const _ of text.matchAll(re)) count += 1;
+    for (const _ of scanned.matchAll(re)) count += 1;
     if (count > 0) counts[rule.id] = count;
   }
   return counts;

@@ -429,7 +429,7 @@ def run_citizen_entry_case(base: str | None = None, *, write_manifest: bool = Fa
 
                 failed = browser.new_context(viewport=viewport)
                 failed_page = failed.new_page()
-                failed_page.route("**/app/main.mjs", lambda route: route.abort())
+                failed_page.route("**/wincitywork/assets/application-runtime/chunks/main-*.mjs", lambda route: route.abort())
                 failed_page.route("**/i18n.js", lambda route: route.continue_())
                 open_route(failed_page, base, HOME_ROUTE, label="home failed")
                 assert_home_hierarchy(sample_hierarchy(failed_page), label="home failed")

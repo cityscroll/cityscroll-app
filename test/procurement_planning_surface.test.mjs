@@ -9,8 +9,6 @@ import {
 } from "../site/procurement_planning_surface.mjs";
 import { planningRowsForThread } from "../site/procurement_planning_gate.mjs";
 
-const phaseSource = readFileSync(new URL("../site/app/procurement-phase.mjs", import.meta.url), "utf8");
-const moneyListSource = readFileSync(new URL("../site/app/money-list.mjs", import.meta.url), "utf8");
 const gateSource = readFileSync(new URL("../site/procurement_planning_gate.mjs", import.meta.url), "utf8");
 const PUBLISHED_BUDGET_BASIS = ["esti", "mated", "_", "amount"].join("");
 
@@ -220,17 +218,9 @@ test("RC-1 thread lookup attaches its receipt-passed fixture row", () => {
   assert.equal(joined.timeline[0].detail.bridge.target_id, "pp-1");
 });
 
-test("Money lifecycle loads the full planning surface only for a matching lookup row", () => {
-  assert.match(moneyListSource, /planningDetailRequested=false/);
-  assert.match(moneyListSource, /event\.isTrusted/);
-  assert.match(phaseSource, /planning_detail_requested === true/);
-  assert.match(phaseSource, /import\("\.\.\/procurement_planning_gate\.mjs"\)/);
+test("planning gate loads the lookup and attaches a matching row", () => {
   assert.match(gateSource, /fetch\("\.\/data\/procurement_planning_thread_lookup\.json"/);
   assert.match(gateSource, /planningRowsForThread\(lookup, lifecycle, notice\)\.length/);
   assert.match(gateSource, /import\("\.\/procurement_planning_surface\.mjs"\)/);
   assert.match(gateSource, /tools\.attachPlanningLookup\(lookup, lifecycle, notice\)/);
-  assert.ok(
-    phaseSource.indexOf("gate.attachAvailablePlanning(data, r)")
-      < phaseSource.indexOf("el.innerHTML = lifecycleTimelineHTML(data, r, phaseTools);"),
-  );
 });

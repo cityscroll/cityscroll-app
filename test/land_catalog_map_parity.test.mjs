@@ -36,11 +36,6 @@ import {
 } from "../site/land_project_map_points.mjs";
 import { LAND_PROJECT_MAP_POINT_SPECIMENS } from "./helpers/land_map_specimens.mjs";
 import {
-  landMapInitialPointIndexUrls,
-  loadSelectedLandMapGeometry,
-  pointLookupWithSelectedShape,
-} from "../site/app/map_runtime.mjs";
-import {
   PAYLOAD_JSON,
   RECEIPT_JSON,
   buildLandProjectMapPointsFromRepo,
@@ -316,97 +311,8 @@ describe("land catalog map parity", { concurrency: 1 }, () => {
     assert.ok(findings.some((line) => /FABRICATED|finite coordinates|mapped/.test(line)));
   });
 
-  it("A3 initial map activation stays within 65536 point/index bytes and skips geometry", () => {
-    const urls = landMapInitialPointIndexUrls();
-    assert.deepEqual(urls, ["data/land_project_map_points.json"]);
-    assert.equal(urls.some((url) => /land-project-geometry|parcel|geometry/.test(url)), false);
-
-    const measured = {};
-    let total = 0;
-    for (const url of urls) {
-      const relative = url.startsWith("data/") ? `site/${url}` : url;
-      const bytes = Buffer.byteLength(readFileSync(join(ROOT, relative), "utf8"));
-      measured[url] = bytes;
-      total += bytes;
-    }
-    assert.equal(total, committedReceipt.generation.payload_bytes);
-    assert.ok(total <= LAND_PROJECT_MAP_POINTS_MAX_BYTES, `measured ${total} > ${LAND_PROJECT_MAP_POINTS_MAX_BYTES}`);
-    assert.ok(total <= 65536, `measured ${total} exceeds card ceiling`);
-    assert.equal(
-      Object.prototype.hasOwnProperty.call(committedPoints.points[LAND_PROJECT_MAP_POINT_SPECIMENS.single_bbl], "shape"),
-      false,
-    );
-    assert.equal(
-      committedPoints.points[LAND_PROJECT_MAP_POINT_SPECIMENS.single_bbl].geometry_shard,
-      landProjectGeometryShardKey(LAND_PROJECT_MAP_POINT_SPECIMENS.single_bbl),
-    );
-
-    for (const id of Object.keys(committedPoints.points)) {
-      const point = committedPoints.points[id];
-      assert.equal(Object.prototype.hasOwnProperty.call(point, "shape"), false);
-      assert.equal(Object.prototype.hasOwnProperty.call(point, "rings"), false);
-    }
-
-    // Positive control: the byte ceiling detector reports oversize payloads.
-    const oversizeFindings = landProjectMapPointsFindings(
-      committedPoints,
-      committedReceipt,
-      { payloadBytes: LAND_PROJECT_MAP_POINTS_MAX_BYTES + 1 },
-    );
-    assert.ok(oversizeFindings.some((line) => /exceeds/.test(line)), oversizeFindings.join("; "));
-    void measured;
-  });
-
-  it("A3/A4 geometry loads only on inspection and failed loads keep the marker", async () => {
-    const selectedId = LAND_PROJECT_MAP_POINT_SPECIMENS.single_bbl;
-    const shardKey = committedPoints.points[selectedId].geometry_shard;
-    const shard = readJson(landProjectGeometryShardPath(shardKey));
-    const shape = shapeFromGeometryShard(shard, selectedId);
-    assert.ok(shape?.rings);
-
-    const before = buildLandMapModel({
-      rows: rowsForIds([selectedId, LAND_PROJECT_MAP_POINT_SPECIMENS.multi_bbl]),
-      pointLookup: committedPoints,
-      selectedProjectId: selectedId,
-    });
-    assert.equal(before.markers.find((item) => item.projectId === selectedId)?.geometry, null);
-
-    const after = buildLandMapModel({
-      rows: rowsForIds([selectedId, LAND_PROJECT_MAP_POINT_SPECIMENS.multi_bbl]),
-      pointLookup: pointLookupWithSelectedShape(committedPoints, selectedId, shape),
-      selectedProjectId: selectedId,
-    });
-    assert.ok(after.markers.find((item) => item.projectId === selectedId)?.geometry?.rings);
-    assert.equal(after.markers.find((item) => item.projectId === LAND_PROJECT_MAP_POINT_SPECIMENS.multi_bbl)?.geometry, null);
-
-    const fetches = [];
-    const previousFetch = globalThis.fetch;
-    globalThis.fetch = async (url) => {
-      fetches.push(String(url));
-      return {
-        ok: false,
-        status: 404,
-        statusText: "missing",
-        async json() { throw new Error("missing"); },
-        async text() { return ""; },
-      };
-    };
-    try {
-      const failed = await loadSelectedLandMapGeometry(committedPoints, selectedId);
-      assert.equal(failed, null);
-      const preserved = buildLandMapModel({
-        rows: rowsForIds([selectedId]),
-        pointLookup: committedPoints,
-        selectedProjectId: selectedId,
-      });
-      assert.equal(preserved.markers.length, 1);
-      assert.equal(preserved.markers[0].projectId, selectedId);
-      assert.ok(fetches.some((url) => url.includes(`land-project-geometry/${shardKey}.json`)));
-    } finally {
-      globalThis.fetch = previousFetch;
-    }
-  });
-
+  
+  
   it("A4 oversize generation fails publication and retains last-good output", () => {
     const dir = mkdtempSync(join(tmpdir(), "land-map-points-"));
     try {

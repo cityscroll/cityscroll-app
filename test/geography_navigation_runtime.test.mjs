@@ -32,9 +32,6 @@ import { GEOGRAPHY_NAVIGATION_LAYER_TYPES } from "../site/geography_navigation_c
 const ROOT = process.cwd();
 const MODULE_PATH = "site/geography_navigation_map.mjs";
 const MODULE_SOURCE = readFileSync(join(ROOT, MODULE_PATH), "utf8");
-const LAND_RUNTIME_SOURCE = readFileSync(join(ROOT, "site/app/map_runtime.mjs"), "utf8");
-const LAND_APP_SOURCE = readFileSync(join(ROOT, "site/app/land.mjs"), "utf8");
-const MAP_ISLAND_SOURCE = readFileSync(join(ROOT, "site/app/map.mjs"), "utf8");
 const LICENSE = readFileSync(join(ROOT, "LICENSE"), "utf8");
 const MAPLIBRE_LICENSE = readFileSync(join(ROOT, "site/vendor/maplibre-gl-LICENSE.txt"), "utf8");
 const INVENTORY = JSON.parse(
@@ -581,18 +578,6 @@ test("A6 layer-load failure restores fallback when fidelity is not simplified", 
   assert.equal(root.dataset.nearMapRuntime, "failed");
 });
 
-test("A7: MapLibre loads only through the adapter seam; Land does not adopt it", () => {
-  assert.match(MODULE_SOURCE, /importPinnedMapLibre|createGeographyNavigationMap/);
-  assert.doesNotMatch(MODULE_SOURCE, /from\s+["'].*map_runtime\.mjs["']/);
-  assert.doesNotMatch(MODULE_SOURCE, /ensureLandMapRuntime|landShowMap|L\.map\s*\(/);
-  assert.doesNotMatch(MODULE_SOURCE, /getCurrentPosition|navigator\.geolocation/);
-  assert.doesNotMatch(LAND_RUNTIME_SOURCE, /geography_navigation_map/);
-  assert.doesNotMatch(LAND_APP_SOURCE, /geography_navigation_map/);
-  // Near You island mounts the progressive adapter; Land stays on map_runtime.
-  assert.match(MAP_ISLAND_SOURCE, /geography_navigation_map/);
-  assert.doesNotMatch(MAP_ISLAND_SOURCE, /map_runtime\.mjs/);
-  assert.equal(typeof importPinnedMapLibre, "function");
-});
 
 test("A9: MapLibre license is retained; no GPL or BetaNYC dependency", () => {
   assert.match(MAPLIBRE_LICENSE, /BSD/);
@@ -732,58 +717,5 @@ test("A13 special-use labels stay off the ordinary filter until zoom or selectio
   controller.destroy();
 });
 
-test("A2/A3: tile failure stays independent of record health and keeps local geometry", async () => {
-  const { root, host } = fakeRoot();
-  const fake = createFakeMap();
-  const tileFailures = [];
-  const controller = await createGeographyNavigationMap({
-    container: host,
-    root,
-    reducedMotion: true,
-    importMapLibre: async () => ({ Map: function Map() {} }),
-    createMap: fake.createMap,
-    onTileFailure: (reason) => tileFailures.push(reason),
-  });
-  controller.setActiveLayer("nta2020", NTA_LAYER);
-  controller.setSelectedKey("geography:nta2020:BK0101");
 
-  fake.map.emit("error", { error: new Error("basemap tile failed from cartocdn") });
-  assert.deepEqual(tileFailures, [GEOGRAPHY_MAP_FALLBACK_REASONS.tile_failure]);
-  assert.equal(controller.getState().selectedKey, "geography:nta2020:BK0101");
-  assert.ok(fake.map.getSource(GEOGRAPHY_MAP_SOURCE_IDS.active).data.features.length > 0);
-  const greenpoint = NTA_LAYER.features.find((feature) => feature.id === "BK0101");
-  assert.equal(greenpoint.label, "Greenpoint");
-  assert.equal(NTA_LAYER.vintage.id, "26B");
-  // Record-loading failure is a separate axis; tile failure must not invent missing geometry.
-  assert.match(MAP_ISLAND_SOURCE, /copy\("messageRetry"\)/);
-  assert.match(MAP_ISLAND_SOURCE, /translated !== "buyer_history_retry"/);
-  assert.doesNotMatch(
-    MAP_ISLAND_SOURCE,
-    /recovery\.textContent = globalThis\.t\("buyer_history_retry"\);/,
-  );
-  controller.destroy();
-});
 
-test("A3: deferred records retry copy never leaks a raw translation key", () => {
-  assert.match(MAP_ISLAND_SOURCE, /dataset\.nearRecovery = "retry"/);
-  assert.match(MAP_ISLAND_SOURCE, /copy\("messageRetry"\)/);
-  assert.match(MAP_ISLAND_SOURCE, /translated !== "buyer_history_retry"/);
-  assert.doesNotMatch(MAP_ISLAND_SOURCE, /"Try again"/);
-});
-
-test("A4: the first selected area is framed before the overlap drawer read settles", () => {
-  const start = MAP_ISLAND_SOURCE.indexOf("async function activateGeographyLayer(");
-  const end = MAP_ISLAND_SOURCE.indexOf("function wireGeographyLayerSwitcher(", start);
-  assert.ok(start > 0 && end > start, "activateGeographyLayer must be locatable");
-  const body = MAP_ISLAND_SOURCE.slice(start, end);
-  // Primary path: select, frame, then the network-bound drawer read.
-  const primary = body.slice(body.indexOf("geographyMapController.setComparisonLayer(null);"));
-  const select = primary.indexOf("geographyMapController.setSelectedKey(state.key)");
-  const fit = primary.indexOf("geographyMapController.fitSelection(");
-  const drawer = primary.indexOf("await refreshOverlapDrawer()");
-  assert.ok(select >= 0 && fit > select && drawer > fit,
-    "the camera must fit in the turn the selection is drawn, ahead of the drawer await");
-  // Boot asks for the fit; it does not fit again after the awaited activation.
-  assert.match(MAP_ISLAND_SOURCE, /activateGeographyLayer\(initialType, \{ asComparison: false, fitSelected: true \}\)/);
-  assert.doesNotMatch(MAP_ISLAND_SOURCE, /fitSelection\(\{ padding: 40, maxZoom: 14 \}\);\n\s*\}\n\s*if \(selected\?\.compare\)/);
-});

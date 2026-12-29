@@ -346,19 +346,6 @@ test("fixture measurement recovers future milestones without manufacturing logis
   }
 });
 
-test("published date-only milestone timestamps render on the publisher calendar day", () => {
-  const windowStub = { LANG: "en", LANG_META: { en: { intlDate: "en-US" } } };
-  const fdt = new Function(
-    "window",
-    `${extractFn("fdt")}; return fdt;`,
-  )(windowStub);
-  assert.equal(
-    fdt("2026-08-10T04:00:00.000Z", { dateOnly: true }),
-    "August 10, 2026",
-  );
-  const landSource = readFileSync(join(ROOT, "site/app/land.mjs"), "utf8");
-  assert.match(landSource, /dateOnly:row\.parse_status==="published_date_only"/);
-});
 
 test("loadFixtureHearings reads only test fixtures and invents nothing", () => {
   const rows = loadFixtureHearings();

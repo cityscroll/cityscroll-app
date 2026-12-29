@@ -199,23 +199,6 @@ test("A4/A5: a testimony session renders its testify action while a listen-only 
 
 // ---- A1: the result card gives purpose and role higher priority than provenance, and lower than date/status ----
 
-test("A1: the meetings result card renders purpose/role after date-and-status and before the official-source provenance link", () => {
-  const source = readFileSync(new URL("../site/app/feed-actions.mjs", import.meta.url), "utf8");
-  const start = source.indexOf("function meetingsExplorerCardHTML");
-  assert.notEqual(start, -1, "meetingsExplorerCardHTML must exist");
-  const end = source.indexOf("\nfunction renderHearingGroup", start);
-  assert.notEqual(end, -1, "the next top-level function must exist to bound the slice");
-  const body = source.slice(start, end);
-
-  const dateStatusIndex = body.indexOf('<div class="ftype">');
-  const purposeIndex = body.indexOf("meetingPurposeAuthorityCardHTML?.(record");
-  const provenanceIndex = body.indexOf('class="ui-object-card-handoffs"');
-  assert.notEqual(dateStatusIndex, -1);
-  assert.notEqual(purposeIndex, -1);
-  assert.notEqual(provenanceIndex, -1);
-  assert.ok(dateStatusIndex < purposeIndex, "date/status must render before purpose/role");
-  assert.ok(purposeIndex < provenanceIndex, "purpose/role must render before provenance");
-});
 
 test("A1: the meetings result card i18n copy exists for the purpose label and every body-role plain-language key", () => {
   assert.equal(i18nValue("meeting_purpose_question_label"), "Considering:");

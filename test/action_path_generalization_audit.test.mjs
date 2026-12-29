@@ -22,7 +22,6 @@ import {
 
 const fixtures = JSON.parse(readFileSync(new URL("./fixtures/action_path_v0.json", import.meta.url), "utf8"));
 const measured = buildActionPathGeneralizationAuditFromRepo();
-const feedActions = readFileSync(new URL("../site/app/feed-actions.mjs", import.meta.url), "utf8");
 
 function domain(audit, name) {
   return audit.domains.find((row) => row.domain === name);
@@ -144,7 +143,6 @@ test("Land, Money, Staffing, and Property stay not-established for exact replay 
     assert.equal(row.card_decision.cost, "substantial-ingestion-or-compiler", name);
     assert.equal(row.card_decision.rebuild_domain, false, name);
   }
-  assert.match(feedActions, /href:`#land\/\$\{encodeURIComponent\(projectId\)\}`/);
   assert.doesNotMatch(domain(measured, "land").replay.claim, /#land\//);
   assert.equal(domain(measured, "land").continuation.notes.includes("not exact replay"), true);
   assert.equal(domain(measured, "money").continuation.status, NOT_ESTABLISHED);

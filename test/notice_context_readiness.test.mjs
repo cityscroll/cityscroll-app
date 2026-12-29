@@ -21,7 +21,6 @@ import {
 import { build as buildEvidence } from "../tools/build_notice_context_readiness_evidence.mjs";
 import manifest from "../site/data/performance-classification-manifest.v1.json" with { type: "json" };
 
-const contextSource = readFileSync(new URL("../site/app/notice-context.mjs", import.meta.url), "utf8");
 const routingSource = readFileSync(new URL("../site/notice_subject_client.mjs", import.meta.url), "utf8");
 const RELEASE_ID = "a".repeat(40);
 
@@ -37,36 +36,7 @@ function primaryRow(overrides = {}) {
   };
 }
 
-test("primary context result states stay honest and optional branches stay named", () => {
-  assert.equal(noticeContextPrimaryResultState(true), "content");
-  assert.equal(noticeContextPrimaryResultState(false), "empty");
-  assert.deepEqual([...NOTICE_CONTEXT_OPTIONAL_BRANCHES], [
-    "flags",
-    "award",
-    "related",
-    "mandate",
-    "tables",
-  ]);
-  for (const branch of NOTICE_CONTEXT_OPTIONAL_BRANCHES) {
-    assert.match(contextSource, new RegExp(`${branch}:\\(\\)=>`));
-  }
-  assert.match(contextSource, /NOTICE_CONTEXT_OPTIONAL_BRANCHES\.map\(branch=>timedContextBranch/);
-  assert.match(contextSource, /contextReady\(el,noticeContextPrimaryResultState/);
-  const fillContext = contextSource.slice(contextSource.indexOf("async function fillContext"));
-  assert.ok(fillContext.indexOf("contextReady(el,noticeContextPrimaryResultState")
-    < fillContext.indexOf("NOTICE_CONTEXT_OPTIONAL_BRANCHES.map"));
-});
 
-test("optional enrichments cannot gate the owner milestone in source", () => {
-  const fillContext = contextSource.slice(contextSource.indexOf("async function fillContext"));
-  assert.equal(fillContext.includes("await noticeFlags"), false);
-  assert.equal(fillContext.includes("await awardContext"), false);
-  assert.equal(fillContext.includes("await attachmentRelatedHTMLFor"), false);
-  assert.equal(fillContext.includes("await mandateBacklinksHTMLFor"), false);
-  assert.equal(fillContext.includes("await attachmentTablesHTMLFor"), false);
-  assert.equal(fillContext.includes("await Promise.all"), false);
-  assert.match(fillContext, /contextReady\(el,"error"\)/);
-});
 
 test("unavailable and fallback Notice traces stay distinct from fillContext success", () => {
   const showNotice = routingSource.slice(routingSource.indexOf("async function showNotice"));

@@ -73,24 +73,6 @@ test("the Browse bridge rejects evidence-only notices and inconsistent contract 
   }), null);
 });
 
-test("the Contracts award query path augments the bounded resident snapshot from universal search", () => {
-  const source = readFileSync(new URL("../site/app/money-list.mjs", import.meta.url), "utf8");
-  assert.match(source, /loadContractScopedRetrieval\(retrievalQuery,contractIdentity\)/);
-  assert.match(source, /workerFetch\(request\.path,null,SLOW_MS\)/);
-  assert.match(source, /const retrievalQuery=kw\|\|scopedVendorStem/);
-  assert.match(source, /contractObjectRef:contractIdentity\?\.object_ref\|\|""/);
-  assert.match(source, /mergeContractSearchRows\(retainedRows,scopedRetrieval\.documents\)/);
-  assert.match(source, /loadMoneyProcurementSnapshot\(\{\.\.\.common,method:methodSel\},\[\]\)/);
-  assert.match(source, /loadMoneyProcurementSnapshot\(\{\.\.\.common,method:methodSel\},searchedRows\)/);
-  assert.match(source, /mergeCanonicalProcurementBrowseRows\(searchedRows,hydrated\.rows\)/);
-  // Retrieval is no longer gated on the award/archive read models: every keyword
-  // and exact reference goes to the capability, in every Browse mode.
-  assert.match(source, /const needsSearch=Boolean\(contractIdentity\|\|retrievalQuery\)/);
-  // The transport failure path resolves to a disclosed outcome, never to [].
-  assert.match(source, /contractScopedRetrievalUnavailable\(request,error\?\.message\)/);
-  assert.doesNotMatch(source, /\.catch\(\(\)=>\[\]\)/);
-});
-
 // The 2026-11-04 awards lookup retains these 16 in-window rows. Award
 // 20261112008 (PIN 85026B0061001, P&T II Contracting Corp, Design and
 // Construction, start 2026-11-18, amount 26893320) is also published and is

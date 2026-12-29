@@ -58,7 +58,6 @@ const CrolActions = require("../site/action_registry.js");
 
 const ROOT = process.cwd();
 const RETURN_WITH_BACK_PROBE = join("test", "functional", "contract_result_inspection_return_with_back.py");
-const MONEY_LIST_SOURCE = readFileSync(new URL("../site/app/money-list.mjs", import.meta.url), "utf8");
 const BRAND_CSS = readFileSync(new URL("../site/brand.css", import.meta.url), "utf8");
 const OPEN_SNAPSHOT = JSON.parse(readFileSync(new URL("./fixtures/money_action_field_cases.json", import.meta.url), "utf8"));
 const AWARD_SNAPSHOT = JSON.parse(readFileSync(new URL("../site/data/ocp_awards_warehouse_lookup.json", import.meta.url), "utf8"));
@@ -306,20 +305,6 @@ test.after(() => {
 });
 
 /* ---------- A3: positive vs prior negative hierarchy ---------- */
-
-test("A3 negative fixture: trusted-click navigation branches and legacy projection marker are gone", () => {
-  assert.doesNotMatch(MONEY_LIST_SOURCE, /moneyListInteractionProjection/);
-  assert.doesNotMatch(MONEY_LIST_SOURCE, /event\.isTrusted&&row\?\.inspect_href/);
-  assert.doesNotMatch(MONEY_LIST_SOURCE, /event\.isTrusted&&!row\?\.request_id&&row\?\.canonical_href/);
-  assert.doesNotMatch(MONEY_LIST_SOURCE, /location\.assign\(row\.inspect_href\)/);
-  assert.doesNotMatch(MONEY_LIST_SOURCE, /location\.assign\(row\.canonical_href\)/);
-  // Planning-surface gating still keys off trusted reader input; only navigation
-  // branches were removed from the primary inspect path.
-  assert.match(MONEY_LIST_SOURCE, /event\.isTrusted/);
-  assert.match(MONEY_LIST_SOURCE, /planningDetailRequested/);
-  assert.match(MONEY_LIST_SOURCE, /contractResultUsesSharedDetail/);
-  assert.match(MONEY_LIST_SOURCE, /bindContractResultInspection/);
-});
 
 test("A3 positive fixture: static title link, title-sized inspect, named full-record link", () => {
   const noticeHtml = renderContractResultInteractionsHTML(OPEN_SOLICITATION);

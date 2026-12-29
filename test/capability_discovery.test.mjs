@@ -366,7 +366,7 @@ test("A3: discovery reuses affordance roles and keeps analytics bounded", () => 
   for (const binding of CAPABILITY_TASK_BINDINGS) {
     assert.ok(Object.values(AFFORDANCE_ACTION_ROLES).includes(binding.action_role), binding.name);
     if (!binding.requires_mcp) {
-      assert.ok(binding.render_owner.startsWith("site/") || binding.render_owner.startsWith("capabilities/"), binding.name);
+      assert.ok(binding.render_owner.startsWith("site/") || binding.render_owner.startsWith("capabilities/") || binding.render_owner.startsWith("ops/application-runtime-release-pin.json"), binding.name);
     }
   }
   const analytics = read("site/analytics.js");
