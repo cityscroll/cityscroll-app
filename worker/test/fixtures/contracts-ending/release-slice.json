@@ -1,0 +1,798 @@
+{
+  "index.json": {
+    "schema": "cityscroll.contracts_ending_index.v1",
+    "build_commit": "0000000000000000000000000000000000000000",
+    "as_of": "2026-12-29",
+    "generated_on": "2026-12-29",
+    "source": {
+      "name": "PASSPort Public contracts",
+      "publisher": "NYC Mayor's Office of Contract Services",
+      "page": "https://a0333-passportpublic.nyc.gov/contracts.html",
+      "url": "https://a0333-passportpublic.nyc.gov/dataJs/contractData.js",
+      "read_on": "2026-12-29",
+      "last_modified": null,
+      "bytes": 4404,
+      "sha256": "d2d1b35ea33b081a81010444c4e7e57a76f72fbcc6e30a87e0672daf98b470ee",
+      "rows": 14
+    },
+    "window": {
+      "from": "2026-12-29",
+      "through": "2027-12-29",
+      "months": 12
+    },
+    "totals": {
+      "entries": 5,
+      "contract_amount": "178400.80",
+      "entries_without_a_contract_amount": 1,
+      "vendors": 4,
+      "agencies": 3
+    },
+    "by_months_until_end": [
+      {
+        "months_until_end": 1,
+        "through": "2027-01-29",
+        "entries": 1,
+        "contract_amount": "900.10",
+        "entries_without_a_contract_amount": 0
+      },
+      {
+        "months_until_end": 2,
+        "through": "2027-02-28",
+        "entries": 0,
+        "contract_amount": "0.00",
+        "entries_without_a_contract_amount": 0
+      },
+      {
+        "months_until_end": 3,
+        "through": "2027-03-29",
+        "entries": 1,
+        "contract_amount": "75000.00",
+        "entries_without_a_contract_amount": 0
+      },
+      {
+        "months_until_end": 4,
+        "through": "2027-04-29",
+        "entries": 0,
+        "contract_amount": "0.00",
+        "entries_without_a_contract_amount": 0
+      },
+      {
+        "months_until_end": 5,
+        "through": "2027-05-29",
+        "entries": 0,
+        "contract_amount": "0.00",
+        "entries_without_a_contract_amount": 0
+      },
+      {
+        "months_until_end": 6,
+        "through": "2027-06-29",
+        "entries": 0,
+        "contract_amount": "0.00",
+        "entries_without_a_contract_amount": 0
+      },
+      {
+        "months_until_end": 7,
+        "through": "2027-07-29",
+        "entries": 2,
+        "contract_amount": "102500.50",
+        "entries_without_a_contract_amount": 1
+      },
+      {
+        "months_until_end": 8,
+        "through": "2027-08-29",
+        "entries": 0,
+        "contract_amount": "0.00",
+        "entries_without_a_contract_amount": 0
+      },
+      {
+        "months_until_end": 9,
+        "through": "2027-09-29",
+        "entries": 0,
+        "contract_amount": "0.00",
+        "entries_without_a_contract_amount": 0
+      },
+      {
+        "months_until_end": 10,
+        "through": "2027-10-29",
+        "entries": 0,
+        "contract_amount": "0.00",
+        "entries_without_a_contract_amount": 0
+      },
+      {
+        "months_until_end": 11,
+        "through": "2027-11-29",
+        "entries": 0,
+        "contract_amount": "0.00",
+        "entries_without_a_contract_amount": 0
+      },
+      {
+        "months_until_end": 12,
+        "through": "2027-12-29",
+        "entries": 1,
+        "contract_amount": "0.20",
+        "entries_without_a_contract_amount": 0
+      }
+    ],
+    "by_month": [
+      {
+        "month": "2026-12",
+        "entries": 1,
+        "contract_amount": "900.10",
+        "entries_without_a_contract_amount": 0,
+        "files": [
+          "months/2026-12.json"
+        ],
+        "file_entries": [
+          1
+        ]
+      },
+      {
+        "month": "2027-03",
+        "entries": 1,
+        "contract_amount": "75000.00",
+        "entries_without_a_contract_amount": 0,
+        "files": [
+          "months/2027-03.json"
+        ],
+        "file_entries": [
+          1
+        ]
+      },
+      {
+        "month": "2027-06",
+        "entries": 2,
+        "contract_amount": "102500.50",
+        "entries_without_a_contract_amount": 1,
+        "files": [
+          "months/2027-06.json"
+        ],
+        "file_entries": [
+          2
+        ]
+      },
+      {
+        "month": "2027-12",
+        "entries": 1,
+        "contract_amount": "0.20",
+        "entries_without_a_contract_amount": 0,
+        "files": [
+          "months/2027-12.json"
+        ],
+        "file_entries": [
+          1
+        ]
+      }
+    ],
+    "by_agency": [
+      {
+        "agency": "DEPARTMENT OF EXAMPLE PARKS",
+        "slug": "department-of-example-parks",
+        "entries": 2,
+        "contract_amount": "177500.50",
+        "entries_without_a_contract_amount": 0,
+        "files": [
+          "agencies/department-of-example-parks.json"
+        ],
+        "file_entries": [
+          2
+        ]
+      },
+      {
+        "agency": "OFFICE OF EXAMPLE JUSTICE (002)",
+        "slug": "office-of-example-justice-002",
+        "entries": 1,
+        "contract_amount": "900.10",
+        "entries_without_a_contract_amount": 0,
+        "files": [
+          "agencies/office-of-example-justice-002.json"
+        ],
+        "file_entries": [
+          1
+        ]
+      },
+      {
+        "agency": "OFFICE OF EXAMPLE JUSTICE (128)",
+        "slug": "office-of-example-justice-128",
+        "entries": 2,
+        "contract_amount": "0.20",
+        "entries_without_a_contract_amount": 1,
+        "files": [
+          "agencies/office-of-example-justice-128.json"
+        ],
+        "file_entries": [
+          2
+        ]
+      }
+    ],
+    "by_industry": [
+      {
+        "industry": "Construction",
+        "slug": "construction",
+        "entries": 1,
+        "contract_amount": "0.00",
+        "entries_without_a_contract_amount": 1,
+        "files": [
+          "industries/construction.json"
+        ],
+        "file_entries": [
+          1
+        ]
+      },
+      {
+        "industry": "Human/Client Service",
+        "slug": "human-client-service",
+        "entries": 2,
+        "contract_amount": "900.30",
+        "entries_without_a_contract_amount": 0,
+        "files": [
+          "industries/human-client-service.json"
+        ],
+        "file_entries": [
+          2
+        ]
+      },
+      {
+        "industry": "Professional Services",
+        "slug": "professional-services",
+        "entries": 1,
+        "contract_amount": "75000.00",
+        "entries_without_a_contract_amount": 0,
+        "files": [
+          "industries/professional-services.json"
+        ],
+        "file_entries": [
+          1
+        ]
+      },
+      {
+        "industry": "Standard Services",
+        "slug": "standard-services",
+        "entries": 1,
+        "contract_amount": "102500.50",
+        "entries_without_a_contract_amount": 0,
+        "files": [
+          "industries/standard-services.json"
+        ],
+        "file_entries": [
+          1
+        ]
+      }
+    ],
+    "rows_set_aside": {
+      "line_not_parsed": 1,
+      "cells_out_of_place": 0,
+      "no_epin_or_contract_id": 1,
+      "not_registered": 1,
+      "no_contract_id": 1,
+      "no_agency": 0,
+      "end_date_not_read": 1
+    },
+    "coverage": "Contracts in PASSPort Public with the status Registered, a contract id and an end date in the window. PASSPort Public lists contracts handled in PASSPort, roughly from late 2020 on.",
+    "does_not_show": [
+      "Every City contract. A contract that was never handled in PASSPort is not in the source.",
+      "Whether a contract will be renewed or extended. A contract with a renewal option or a pending extension still shows its registered end date, and a renewal registered under its own contract id is a separate contract.",
+      "When a new solicitation will appear, or whether one will. An end date is not a solicitation date.",
+      "That the work under a master agreement ends with it. Master agreements and the task orders under them are separate contracts, and each ends on its own date.",
+      "Which vendor names are one company. The holder is the vendor name as printed, and two spellings are not merged. The number of contracts a holder has with an agency therefore misses those under another spelling. It counts every registered contract in the file, ended ones and task orders included.",
+      "Every contract that continues an earlier one. A contract is marked as a renewal only when its own row prints the procurement method Renewal. An extension under another method is not marked.",
+      "The value of a contract in its latest action. An amendment or change-order row prints only the change, which is often zero. The contract amount comes from the contract's own row, and is missing when the file holds only changes to the contract. In this file the own rows of 0 of 1 (0.0%) contracts that can be compared do not equal the award plus the registered changes.",
+      "An earlier end set by a later action. The end date is the latest one on any registered row of the contract, so a contract that was cut short can still show its longer date. In this file 0 of the contracts listed have a more recently registered action that prints an earlier end date."
+    ]
+  },
+  "agencies/department-of-example-parks.json": {
+    "schema": "cityscroll.contracts_ending_agency.v1",
+    "build_commit": "0000000000000000000000000000000000000000",
+    "as_of": "2026-12-29",
+    "agency": "DEPARTMENT OF EXAMPLE PARKS",
+    "slug": "department-of-example-parks",
+    "part": 1,
+    "parts": 1,
+    "count": 2,
+    "contract_amount": "177500.50",
+    "entries_without_a_contract_amount": 0,
+    "entries": [
+      {
+        "contract_id": "CT1-901-20260000002",
+        "epin": "90126P0002001A001",
+        "title": "Playground design",
+        "agency": "DEPARTMENT OF EXAMPLE PARKS",
+        "vendor": "Quillmark Example Studio LLC",
+        "industry": "Professional Services",
+        "procurement_method": "Assignment",
+        "contract_type": "General Contract Revision (CTR)",
+        "start_date": "2025-03-01",
+        "end_date": "2027-03-15",
+        "end_date_source": "contract",
+        "registration_date": "2026-10-01",
+        "contract_amount": "75000.00",
+        "latest_action_amount": "0.00",
+        "latest_action_kind": "Assignment / General Contract Revision (CTR)",
+        "months_until_end": 3,
+        "rows_folded": 2,
+        "action_kinds": [
+          "Assignment",
+          "Competitive Sealed Proposal"
+        ],
+        "registered_as_renewal": false,
+        "holder_contracts_with_agency": 1
+      },
+      {
+        "contract_id": "CT1-901-20260000001",
+        "epin": "90126B0001001A001",
+        "title": "Tree care, one more year",
+        "agency": "DEPARTMENT OF EXAMPLE PARKS",
+        "vendor": "Fernhollow Example Tree Co",
+        "industry": "Standard Services",
+        "procurement_method": "Amendment",
+        "contract_type": "General Contract Revision (CTR)",
+        "start_date": "2025-01-01",
+        "end_date": "2027-06-30",
+        "end_date_source": "revision",
+        "registration_date": "2026-11-02",
+        "contract_amount": "102500.50",
+        "latest_action_amount": "2500.50",
+        "latest_action_kind": "Amendment / General Contract Revision (CTR)",
+        "months_until_end": 7,
+        "rows_folded": 2,
+        "action_kinds": [
+          "Amendment",
+          "Competitive Sealed Bid"
+        ],
+        "registered_as_renewal": false,
+        "holder_contracts_with_agency": 3
+      }
+    ]
+  },
+  "agencies/office-of-example-justice-002.json": {
+    "schema": "cityscroll.contracts_ending_agency.v1",
+    "build_commit": "0000000000000000000000000000000000000000",
+    "as_of": "2026-12-29",
+    "agency": "OFFICE OF EXAMPLE JUSTICE (002)",
+    "slug": "office-of-example-justice-002",
+    "part": 1,
+    "parts": 1,
+    "count": 1,
+    "contract_amount": "900.10",
+    "entries_without_a_contract_amount": 0,
+    "entries": [
+      {
+        "contract_id": "CT1-002-20260000001",
+        "epin": "00226N0001001",
+        "title": "First day of the window",
+        "agency": "OFFICE OF EXAMPLE JUSTICE (002)",
+        "vendor": "Lanternfield Example Services Inc",
+        "industry": "Human/Client Service",
+        "procurement_method": "Negotiated Acquisition",
+        "contract_type": "General Contract (CT1)",
+        "start_date": "2026-01-01",
+        "end_date": "2026-12-29",
+        "end_date_source": "contract",
+        "registration_date": "2026-01-02",
+        "contract_amount": "900.10",
+        "latest_action_amount": "900.10",
+        "latest_action_kind": "Negotiated Acquisition / General Contract (CT1)",
+        "months_until_end": 1,
+        "rows_folded": 1,
+        "action_kinds": [
+          "Negotiated Acquisition"
+        ],
+        "registered_as_renewal": false,
+        "holder_contracts_with_agency": 1
+      }
+    ]
+  },
+  "agencies/office-of-example-justice-128.json": {
+    "schema": "cityscroll.contracts_ending_agency.v1",
+    "build_commit": "0000000000000000000000000000000000000000",
+    "as_of": "2026-12-29",
+    "agency": "OFFICE OF EXAMPLE JUSTICE (128)",
+    "slug": "office-of-example-justice-128",
+    "part": 1,
+    "parts": 1,
+    "count": 2,
+    "contract_amount": "0.20",
+    "entries_without_a_contract_amount": 1,
+    "entries": [
+      {
+        "contract_id": "CT1-128-20250000002",
+        "epin": "12825N0002001C001",
+        "title": "A change whose contract is not in the file",
+        "agency": "OFFICE OF EXAMPLE JUSTICE (128)",
+        "vendor": "Lanternfield Example Services, Inc.",
+        "industry": "Construction",
+        "procurement_method": "Construction Change Order",
+        "contract_type": "General Contract Revision (CTR)",
+        "start_date": "2025-01-01",
+        "end_date": "2027-06-30",
+        "end_date_source": "revision",
+        "registration_date": "2026-02-01",
+        "contract_amount": null,
+        "latest_action_amount": "-1200.00",
+        "latest_action_kind": "Construction Change Order / General Contract Revision (CTR)",
+        "months_until_end": 7,
+        "rows_folded": 1,
+        "action_kinds": [
+          "Construction Change Order"
+        ],
+        "registered_as_renewal": null,
+        "holder_contracts_with_agency": 2
+      },
+      {
+        "contract_id": "CT1-128-20260000001",
+        "epin": "12826N0001001",
+        "title": "Last day of the window",
+        "agency": "OFFICE OF EXAMPLE JUSTICE (128)",
+        "vendor": "Lanternfield Example Services, Inc.",
+        "industry": "Human/Client Service",
+        "procurement_method": "Renewal",
+        "contract_type": "Master Agreements (MA1)",
+        "start_date": "2026-01-01",
+        "end_date": "2027-12-29",
+        "end_date_source": "contract",
+        "registration_date": "2026-01-02",
+        "contract_amount": "0.20",
+        "latest_action_amount": "0.20",
+        "latest_action_kind": "Renewal / Master Agreements (MA1)",
+        "months_until_end": 12,
+        "rows_folded": 1,
+        "action_kinds": [
+          "Renewal"
+        ],
+        "registered_as_renewal": true,
+        "holder_contracts_with_agency": 2
+      }
+    ]
+  },
+  "industries/construction.json": {
+    "schema": "cityscroll.contracts_ending_industry.v1",
+    "build_commit": "0000000000000000000000000000000000000000",
+    "as_of": "2026-12-29",
+    "industry": "Construction",
+    "slug": "construction",
+    "part": 1,
+    "parts": 1,
+    "count": 1,
+    "contract_amount": "0.00",
+    "entries_without_a_contract_amount": 1,
+    "entries": [
+      {
+        "contract_id": "CT1-128-20250000002",
+        "epin": "12825N0002001C001",
+        "title": "A change whose contract is not in the file",
+        "agency": "OFFICE OF EXAMPLE JUSTICE (128)",
+        "vendor": "Lanternfield Example Services, Inc.",
+        "industry": "Construction",
+        "procurement_method": "Construction Change Order",
+        "contract_type": "General Contract Revision (CTR)",
+        "start_date": "2025-01-01",
+        "end_date": "2027-06-30",
+        "end_date_source": "revision",
+        "registration_date": "2026-02-01",
+        "contract_amount": null,
+        "latest_action_amount": "-1200.00",
+        "latest_action_kind": "Construction Change Order / General Contract Revision (CTR)",
+        "months_until_end": 7,
+        "rows_folded": 1,
+        "action_kinds": [
+          "Construction Change Order"
+        ],
+        "registered_as_renewal": null,
+        "holder_contracts_with_agency": 2
+      }
+    ]
+  },
+  "industries/human-client-service.json": {
+    "schema": "cityscroll.contracts_ending_industry.v1",
+    "build_commit": "0000000000000000000000000000000000000000",
+    "as_of": "2026-12-29",
+    "industry": "Human/Client Service",
+    "slug": "human-client-service",
+    "part": 1,
+    "parts": 1,
+    "count": 2,
+    "contract_amount": "900.30",
+    "entries_without_a_contract_amount": 0,
+    "entries": [
+      {
+        "contract_id": "CT1-002-20260000001",
+        "epin": "00226N0001001",
+        "title": "First day of the window",
+        "agency": "OFFICE OF EXAMPLE JUSTICE (002)",
+        "vendor": "Lanternfield Example Services Inc",
+        "industry": "Human/Client Service",
+        "procurement_method": "Negotiated Acquisition",
+        "contract_type": "General Contract (CT1)",
+        "start_date": "2026-01-01",
+        "end_date": "2026-12-29",
+        "end_date_source": "contract",
+        "registration_date": "2026-01-02",
+        "contract_amount": "900.10",
+        "latest_action_amount": "900.10",
+        "latest_action_kind": "Negotiated Acquisition / General Contract (CT1)",
+        "months_until_end": 1,
+        "rows_folded": 1,
+        "action_kinds": [
+          "Negotiated Acquisition"
+        ],
+        "registered_as_renewal": false,
+        "holder_contracts_with_agency": 1
+      },
+      {
+        "contract_id": "CT1-128-20260000001",
+        "epin": "12826N0001001",
+        "title": "Last day of the window",
+        "agency": "OFFICE OF EXAMPLE JUSTICE (128)",
+        "vendor": "Lanternfield Example Services, Inc.",
+        "industry": "Human/Client Service",
+        "procurement_method": "Renewal",
+        "contract_type": "Master Agreements (MA1)",
+        "start_date": "2026-01-01",
+        "end_date": "2027-12-29",
+        "end_date_source": "contract",
+        "registration_date": "2026-01-02",
+        "contract_amount": "0.20",
+        "latest_action_amount": "0.20",
+        "latest_action_kind": "Renewal / Master Agreements (MA1)",
+        "months_until_end": 12,
+        "rows_folded": 1,
+        "action_kinds": [
+          "Renewal"
+        ],
+        "registered_as_renewal": true,
+        "holder_contracts_with_agency": 2
+      }
+    ]
+  },
+  "industries/professional-services.json": {
+    "schema": "cityscroll.contracts_ending_industry.v1",
+    "build_commit": "0000000000000000000000000000000000000000",
+    "as_of": "2026-12-29",
+    "industry": "Professional Services",
+    "slug": "professional-services",
+    "part": 1,
+    "parts": 1,
+    "count": 1,
+    "contract_amount": "75000.00",
+    "entries_without_a_contract_amount": 0,
+    "entries": [
+      {
+        "contract_id": "CT1-901-20260000002",
+        "epin": "90126P0002001A001",
+        "title": "Playground design",
+        "agency": "DEPARTMENT OF EXAMPLE PARKS",
+        "vendor": "Quillmark Example Studio LLC",
+        "industry": "Professional Services",
+        "procurement_method": "Assignment",
+        "contract_type": "General Contract Revision (CTR)",
+        "start_date": "2025-03-01",
+        "end_date": "2027-03-15",
+        "end_date_source": "contract",
+        "registration_date": "2026-10-01",
+        "contract_amount": "75000.00",
+        "latest_action_amount": "0.00",
+        "latest_action_kind": "Assignment / General Contract Revision (CTR)",
+        "months_until_end": 3,
+        "rows_folded": 2,
+        "action_kinds": [
+          "Assignment",
+          "Competitive Sealed Proposal"
+        ],
+        "registered_as_renewal": false,
+        "holder_contracts_with_agency": 1
+      }
+    ]
+  },
+  "industries/standard-services.json": {
+    "schema": "cityscroll.contracts_ending_industry.v1",
+    "build_commit": "0000000000000000000000000000000000000000",
+    "as_of": "2026-12-29",
+    "industry": "Standard Services",
+    "slug": "standard-services",
+    "part": 1,
+    "parts": 1,
+    "count": 1,
+    "contract_amount": "102500.50",
+    "entries_without_a_contract_amount": 0,
+    "entries": [
+      {
+        "contract_id": "CT1-901-20260000001",
+        "epin": "90126B0001001A001",
+        "title": "Tree care, one more year",
+        "agency": "DEPARTMENT OF EXAMPLE PARKS",
+        "vendor": "Fernhollow Example Tree Co",
+        "industry": "Standard Services",
+        "procurement_method": "Amendment",
+        "contract_type": "General Contract Revision (CTR)",
+        "start_date": "2025-01-01",
+        "end_date": "2027-06-30",
+        "end_date_source": "revision",
+        "registration_date": "2026-11-02",
+        "contract_amount": "102500.50",
+        "latest_action_amount": "2500.50",
+        "latest_action_kind": "Amendment / General Contract Revision (CTR)",
+        "months_until_end": 7,
+        "rows_folded": 2,
+        "action_kinds": [
+          "Amendment",
+          "Competitive Sealed Bid"
+        ],
+        "registered_as_renewal": false,
+        "holder_contracts_with_agency": 3
+      }
+    ]
+  },
+  "months/2026-12.json": {
+    "schema": "cityscroll.contracts_ending_month.v1",
+    "build_commit": "0000000000000000000000000000000000000000",
+    "as_of": "2026-12-29",
+    "month": "2026-12",
+    "part": 1,
+    "parts": 1,
+    "count": 1,
+    "contract_amount": "900.10",
+    "entries_without_a_contract_amount": 0,
+    "entries": [
+      {
+        "contract_id": "CT1-002-20260000001",
+        "epin": "00226N0001001",
+        "title": "First day of the window",
+        "agency": "OFFICE OF EXAMPLE JUSTICE (002)",
+        "vendor": "Lanternfield Example Services Inc",
+        "industry": "Human/Client Service",
+        "procurement_method": "Negotiated Acquisition",
+        "contract_type": "General Contract (CT1)",
+        "start_date": "2026-01-01",
+        "end_date": "2026-12-29",
+        "end_date_source": "contract",
+        "registration_date": "2026-01-02",
+        "contract_amount": "900.10",
+        "latest_action_amount": "900.10",
+        "latest_action_kind": "Negotiated Acquisition / General Contract (CT1)",
+        "months_until_end": 1,
+        "rows_folded": 1,
+        "action_kinds": [
+          "Negotiated Acquisition"
+        ],
+        "registered_as_renewal": false,
+        "holder_contracts_with_agency": 1
+      }
+    ]
+  },
+  "months/2027-03.json": {
+    "schema": "cityscroll.contracts_ending_month.v1",
+    "build_commit": "0000000000000000000000000000000000000000",
+    "as_of": "2026-12-29",
+    "month": "2027-03",
+    "part": 1,
+    "parts": 1,
+    "count": 1,
+    "contract_amount": "75000.00",
+    "entries_without_a_contract_amount": 0,
+    "entries": [
+      {
+        "contract_id": "CT1-901-20260000002",
+        "epin": "90126P0002001A001",
+        "title": "Playground design",
+        "agency": "DEPARTMENT OF EXAMPLE PARKS",
+        "vendor": "Quillmark Example Studio LLC",
+        "industry": "Professional Services",
+        "procurement_method": "Assignment",
+        "contract_type": "General Contract Revision (CTR)",
+        "start_date": "2025-03-01",
+        "end_date": "2027-03-15",
+        "end_date_source": "contract",
+        "registration_date": "2026-10-01",
+        "contract_amount": "75000.00",
+        "latest_action_amount": "0.00",
+        "latest_action_kind": "Assignment / General Contract Revision (CTR)",
+        "months_until_end": 3,
+        "rows_folded": 2,
+        "action_kinds": [
+          "Assignment",
+          "Competitive Sealed Proposal"
+        ],
+        "registered_as_renewal": false,
+        "holder_contracts_with_agency": 1
+      }
+    ]
+  },
+  "months/2027-06.json": {
+    "schema": "cityscroll.contracts_ending_month.v1",
+    "build_commit": "0000000000000000000000000000000000000000",
+    "as_of": "2026-12-29",
+    "month": "2027-06",
+    "part": 1,
+    "parts": 1,
+    "count": 2,
+    "contract_amount": "102500.50",
+    "entries_without_a_contract_amount": 1,
+    "entries": [
+      {
+        "contract_id": "CT1-901-20260000001",
+        "epin": "90126B0001001A001",
+        "title": "Tree care, one more year",
+        "agency": "DEPARTMENT OF EXAMPLE PARKS",
+        "vendor": "Fernhollow Example Tree Co",
+        "industry": "Standard Services",
+        "procurement_method": "Amendment",
+        "contract_type": "General Contract Revision (CTR)",
+        "start_date": "2025-01-01",
+        "end_date": "2027-06-30",
+        "end_date_source": "revision",
+        "registration_date": "2026-11-02",
+        "contract_amount": "102500.50",
+        "latest_action_amount": "2500.50",
+        "latest_action_kind": "Amendment / General Contract Revision (CTR)",
+        "months_until_end": 7,
+        "rows_folded": 2,
+        "action_kinds": [
+          "Amendment",
+          "Competitive Sealed Bid"
+        ],
+        "registered_as_renewal": false,
+        "holder_contracts_with_agency": 3
+      },
+      {
+        "contract_id": "CT1-128-20250000002",
+        "epin": "12825N0002001C001",
+        "title": "A change whose contract is not in the file",
+        "agency": "OFFICE OF EXAMPLE JUSTICE (128)",
+        "vendor": "Lanternfield Example Services, Inc.",
+        "industry": "Construction",
+        "procurement_method": "Construction Change Order",
+        "contract_type": "General Contract Revision (CTR)",
+        "start_date": "2025-01-01",
+        "end_date": "2027-06-30",
+        "end_date_source": "revision",
+        "registration_date": "2026-02-01",
+        "contract_amount": null,
+        "latest_action_amount": "-1200.00",
+        "latest_action_kind": "Construction Change Order / General Contract Revision (CTR)",
+        "months_until_end": 7,
+        "rows_folded": 1,
+        "action_kinds": [
+          "Construction Change Order"
+        ],
+        "registered_as_renewal": null,
+        "holder_contracts_with_agency": 2
+      }
+    ]
+  },
+  "months/2027-12.json": {
+    "schema": "cityscroll.contracts_ending_month.v1",
+    "build_commit": "0000000000000000000000000000000000000000",
+    "as_of": "2026-12-29",
+    "month": "2027-12",
+    "part": 1,
+    "parts": 1,
+    "count": 1,
+    "contract_amount": "0.20",
+    "entries_without_a_contract_amount": 0,
+    "entries": [
+      {
+        "contract_id": "CT1-128-20260000001",
+        "epin": "12826N0001001",
+        "title": "Last day of the window",
+        "agency": "OFFICE OF EXAMPLE JUSTICE (128)",
+        "vendor": "Lanternfield Example Services, Inc.",
+        "industry": "Human/Client Service",
+        "procurement_method": "Renewal",
+        "contract_type": "Master Agreements (MA1)",
+        "start_date": "2026-01-01",
+        "end_date": "2027-12-29",
+        "end_date_source": "contract",
+        "registration_date": "2026-01-02",
+        "contract_amount": "0.20",
+        "latest_action_amount": "0.20",
+        "latest_action_kind": "Renewal / Master Agreements (MA1)",
+        "months_until_end": 12,
+        "rows_folded": 1,
+        "action_kinds": [
+          "Renewal"
+        ],
+        "registered_as_renewal": true,
+        "holder_contracts_with_agency": 2
+      }
+    ]
+  }
+}

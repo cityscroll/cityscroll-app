@@ -1,0 +1,297 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "capability_reference",
+    "availability",
+    "request",
+    "contracts",
+    "matched",
+    "matched_note",
+    "next_offset",
+    "summary",
+    "coverage",
+    "source",
+    "freshness",
+    "error"
+  ],
+  "properties": {
+    "capability_reference": {
+      "type": "string",
+      "const": "contracts.ending.browse@1"
+    },
+    "availability": {
+      "type": "string",
+      "enum": [
+        "complete",
+        "unavailable"
+      ]
+    },
+    "request": {
+      "type": "object"
+    },
+    "contracts": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "required": [
+          "contract_id",
+          "agency",
+          "vendor",
+          "end_date",
+          "contract_amount",
+          "source_url"
+        ],
+        "properties": {
+          "contract_id": {
+            "type": "string"
+          },
+          "epin": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "agency": {
+            "type": "string"
+          },
+          "vendor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "industry": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "end_date": {
+            "type": "string",
+            "description": "The latest registered end date."
+          },
+          "end_date_source": {
+            "type": "string",
+            "enum": [
+              "contract",
+              "revision"
+            ]
+          },
+          "contract_amount": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Exact dollars. Null when the file holds only changes to the contract."
+          },
+          "latest_action_amount": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The amount of the latest action alone, not of the contract."
+          },
+          "months_until_end": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "registered_as_renewal": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether the contract's own row prints the method Renewal. Null when that row is not in the file."
+          },
+          "holder_contracts_with_agency": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Registered contracts in the whole file with this vendor and agency as printed, this one included."
+          },
+          "source_url": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "matched": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "matched_note": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Why matched is null."
+    },
+    "next_offset": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "summary": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Only without an agency or industry, at offset 0. Its figures are for all twelve months.",
+      "properties": {
+        "figures_are_for": {
+          "type": "string"
+        },
+        "totals": {
+          "type": "object",
+          "properties": {
+            "entries": {
+              "type": "integer"
+            },
+            "contract_amount": {
+              "type": "string"
+            },
+            "entries_without_a_contract_amount": {
+              "type": "integer"
+            }
+          }
+        },
+        "by_months_until_end": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "entries": {
+                "type": "integer"
+              },
+              "contract_amount": {
+                "type": "string"
+              },
+              "entries_without_a_contract_amount": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "agencies_with_the_most_contracts": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "properties": {
+              "entries": {
+                "type": "integer"
+              },
+              "contract_amount": {
+                "type": "string"
+              },
+              "entries_without_a_contract_amount": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "agencies_in_all": {
+          "type": "integer"
+        },
+        "industries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "entries": {
+                "type": "integer"
+              },
+              "contract_amount": {
+                "type": "string"
+              },
+              "entries_without_a_contract_amount": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "coverage": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "source": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "freshness": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "error": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "record_dates": {
+      "type": "array",
+      "description": "When each kind of record behind this answer was last read from the City. state is behind when the copy is older than CityScroll allows; check city_page then.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "label",
+          "last_read_at",
+          "state",
+          "city_page"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "last_read_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "current",
+              "behind",
+              "unknown"
+            ]
+          },
+          "city_page": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

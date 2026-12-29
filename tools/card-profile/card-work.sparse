@@ -1110,6 +1110,7 @@
 /worker/src/confirm.mjs
 /worker/src/contract.mjs
 /worker/src/contracts.mjs
+/worker/src/contracts_ending.mjs
 /worker/src/data/agency_crosswalk.json
 /worker/src/data/attachment_metadata_lookup.json
 /worker/src/data/attachment_related_notices.json

@@ -2609,6 +2609,124 @@
           ]
         }
       ]
+    },
+    {
+      "reference": "contracts.ending.browse@1",
+      "id": "contracts.ending.browse",
+      "version": "1.0.0",
+      "owner": "procurement",
+      "operation": "read",
+      "authority": {
+        "class": "public-read",
+        "sideEffect": "none",
+        "approval": "none"
+      },
+      "cost": {
+        "class": "bounded-materialized-read",
+        "machineFanOut": "one-index-and-at-most-two-files"
+      },
+      "input_schema": "cityscroll.capability.contracts_ending_browse.input.v1",
+      "output_schema": "cityscroll.capability.contracts_ending_browse.output.v1",
+      "bounds": {
+        "input": {
+          "filterMaximumLength": 240,
+          "monthsMinimum": 1,
+          "monthsMaximum": 12,
+          "monthsDefault": 3,
+          "minimum": 1,
+          "maximum": 50,
+          "default": 20,
+          "offsetMaximum": 100000,
+          "filesPerRequest": 2,
+          "summaryAgencies": 10,
+          "namesInRefusal": 80
+        },
+        "output": {
+          "maximumResults": 50
+        }
+      },
+      "examples": [
+        {
+          "input": {
+            "months": 6,
+            "agency": "department-of-parks-and-recreation"
+          },
+          "output": {
+            "availability": "complete"
+          }
+        },
+        {
+          "input": {
+            "months": 3,
+            "industry": "Construction",
+            "limit": 50
+          },
+          "output": {
+            "availability": "complete"
+          }
+        }
+      ],
+      "availability": [
+        "complete",
+        "unavailable"
+      ],
+      "provenance": {
+        "identity": "contract_id, with the EPIN where the source prints one",
+        "sourceObservation": "source: the file PASSPort Public serves, with its size, its SHA-256 and the day it was read",
+        "coverage": "coverage: what the list holds, the rows set aside by reason, and what it does not show"
+      },
+      "freshness": {
+        "owner": "published contracts file, refreshed once a day",
+        "projection": "as_of, the day the months are counted from, and read_on, the day the source was read"
+      },
+      "provider": {
+        "id": "worker-r2.contracts-ending.browse",
+        "module": "worker/src/contracts_ending.mjs",
+        "export": "workerContractsEndingBrowse",
+        "store": "published data store (R2)",
+        "readModel": "cityscroll.contracts_ending_index.v1"
+      },
+      "adapters": [
+        {
+          "id": "worker-http.contracts-ending@1",
+          "module": "worker/src/contracts_ending.mjs",
+          "kind": "http-route",
+          "route": "GET /contracts-ending",
+          "surface": "Contracts by end date",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "registered contracts in the order of their end date, with the vendor, the contract amount and the number that match"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "one line for each contract, then how many match and what the list does not show"
+            }
+          ]
+        },
+        {
+          "id": "mcp.browse_contracts_ending@1",
+          "module": "worker/src/mcp.mjs",
+          "kind": "mcp-tool",
+          "tool": "browse_contracts_ending",
+          "route": "POST /mcp",
+          "surface": "MCP",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "registered contracts in the order of their end date, with the vendor, the contract amount and the number that match"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "one line for each contract, then how many match and what the list does not show"
+            }
+          ]
+        }
+      ]
     }
   ],
   "mcp": {
@@ -3080,6 +3198,62 @@
               "pagination": {
                 "limit": 5
               }
+            }
+          }
+        ],
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "store_access": "provider-only"
+      },
+      {
+        "name": "browse_contracts_ending",
+        "operation_class": "read",
+        "authority_class": "public_read",
+        "schema_reference": "contracts.ending.browse@1",
+        "capability_reference": "contracts.ending.browse@1",
+        "adapter_id": "mcp.browse_contracts_ending@1",
+        "contract_reference": null,
+        "pilot_exception": null,
+        "bounds": {
+          "input": {
+            "filterMaximumLength": 240,
+            "monthsMinimum": 1,
+            "monthsMaximum": 12,
+            "monthsDefault": 3,
+            "minimum": 1,
+            "maximum": 50,
+            "default": 20,
+            "offsetMaximum": 100000,
+            "filesPerRequest": 2,
+            "summaryAgencies": 10,
+            "namesInRefusal": 80
+          },
+          "output": {
+            "maximumResults": 50
+          }
+        },
+        "examples": [
+          {
+            "input": {
+              "months": 6,
+              "agency": "department-of-parks-and-recreation"
+            },
+            "output": {
+              "availability": "complete"
+            }
+          },
+          {
+            "input": {
+              "months": 3,
+              "industry": "Construction",
+              "limit": 50
+            },
+            "output": {
+              "availability": "complete"
             }
           }
         ],
