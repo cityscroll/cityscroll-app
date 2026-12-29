@@ -16,7 +16,8 @@
     "partial"
   ],
   "limits": {
-    "maxEvidence": 5000,
+    "maxReleaseRows": 5000,
+    "maxEvidence": 2500,
     "maxTokenLength": 120,
     "maxScopeLength": 240,
     "maxExcerptLength": 280,
@@ -62,7 +63,9 @@
     "It has one citation for the out endpoint and then one for the in endpoint. Each has a public https source, a page or a row, a day, a short excerpt and the SHA-256 of that excerpt.",
     "No citation is dated after the day the rows became known.",
     "A field this contract does not list is refused at any depth.",
-    "A record states what a source documents. It carries no score and no inference."
+    "A record states what a source documents. It carries no score and no inference.",
+    "A release holds at most 5,000 rows across all of its families, so at most 2,500 evidence records. A larger release is refused whole; it is never cut short.",
+    "Release rows are in ascending order of family, direction, entity id, effective-from day, known-from day and row id, compared as one text joined by the character U+0001. The release digest is the SHA-256 of one JSON array line per row, in that order, joined by newlines."
   ],
   "vector": {
     "note": "Synthetic. The hosts, ids and words are invented and name no record.",

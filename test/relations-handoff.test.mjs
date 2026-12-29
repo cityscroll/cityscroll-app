@@ -11,7 +11,7 @@ import { join } from "node:path";
 
 import { createHash } from "node:crypto";
 
-import { validateResearchRelease } from "../site/research_reads.mjs";
+import { RESEARCH_READ_LIMITS, validateResearchRelease } from "../site/research_reads.mjs";
 import {
   admitRelationObservation,
   buildRelationEvidence,
@@ -174,6 +174,17 @@ test("the public evidence vector is admitted in both directions with both halves
   assert.deepEqual(rows.map((row) => [row.direction, row.entity_id, row.counterpart_id]).sort(), [["in", "ans1", "req1"], ["out", "req1", "ans1"]]);
   assert.deepEqual(rows.map((row) => [row.effective_from, row.known_from]), [["2026-05-12", "2026-06-30"], ["2026-05-12", "2026-06-30"]]);
   assert.deepEqual(item.citations.map((cite) => cite.published_on), ["2026-05-12", "2026-06-30"]);
+});
+
+test("the contract's ceilings are the release reader's own, and a larger release is refused whole", () => {
+  const { contract } = loadEvidenceContract(ROOT);
+  assert.equal(contract.limits.maxReleaseRows, RESEARCH_READ_LIMITS.maxReleaseRows);
+  assert.equal(contract.limits.maxEvidence * 2, contract.limits.maxReleaseRows);
+  const { release, projection } = contract.vector;
+  const [row] = release.rows;
+  const rows = Array.from({ length: contract.limits.maxReleaseRows + 1 }, (_, at) => ({ ...row, row_id: `r${at}` }));
+  const refused = validateRelationEvidence(projection, { ...release, rows }, contract);
+  assert.deepEqual([refused.reason, refused.resource, refused.limit, refused.required], ["resource_limit", "release_rows", 5000, 5001]);
 });
 
 test("the negative vector and every boundary change are refused with a named reason", () => {
