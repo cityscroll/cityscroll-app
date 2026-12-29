@@ -192,6 +192,11 @@ async function readBrowseCapabilityIndex(env) {
   return tier;
 }
 
+/** The published contract index, one entry per record with its vendor name in the lower-case text the browse filter reads. */
+export async function readContractIndexEntries(env) {
+  return (await readBrowseCapabilityIndex(env)).entries;
+}
+
 function sourceSystemFromRef(ref) {
   return clean(ref).split(":", 1)[0].toLowerCase() || null;
 }

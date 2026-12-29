@@ -20,6 +20,9 @@ import {
 } from "../../capabilities/people_organizations_provider.mjs";
 import { agencyLeadershipAnswer } from "./lib/published_agency_entity.mjs";
 import { readDataPlaneJson } from "./lib/data_plane_json.mjs";
+import { isDataPlaneEnabled } from "./lib/data_plane_origin.mjs";
+import { readVendorDirectorySources, vendorKeyOfRef } from "./lib/vendor_directory.mjs";
+import { readContractIndexEntries } from "./contracts.mjs";
 
 const MODEL_URL = "https://cityscroll.org/data/people_organizations_read_model.json";
 const CACHE = "public, max-age=60, s-maxage=300, stale-while-revalidate=3600";
@@ -62,6 +65,17 @@ export function organizationsBrowseCursor(row) {
   return btoa(row.id).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
 }
 
+/** The payment totals and contract records behind vendor rows, or null where no data store is bound. */
+function vendorSources(env) {
+  return isDataPlaneEnabled(env) ? readVendorDirectorySources(env, readContractIndexEntries) : null;
+}
+
+/** The read model with every other paid or contracted company after its own rows. */
+function withVendors(model, vendors, query) {
+  const listed = new Set(modelRows(model).filter((row) => row.kind === "vendor").map((row) => vendorKeyOfRef(row.entity_ref || row.id)));
+  return { ...model, rows: [...model.rows, ...vendors.rows(query, listed)] };
+}
+
 export function workerPeopleOrganizations(env) {
   return Object.freeze({
     get: Object.freeze({
@@ -71,7 +85,11 @@ export function workerPeopleOrganizations(env) {
         try {
           const model = await readModel(env);
           if (!PEOPLE_ORGANIZATIONS_READ_MODEL_SCHEMAS.includes(model?.schema)) throw new Error("people organizations read model is unavailable");
-          const row = modelRows(model).find((candidate) => candidate.id === input.entityId.trim());
+          const entityId = input.entityId.trim();
+          const vendors = entityId.startsWith("vendor:") ? await vendorSources(env) : null;
+          const held = modelRows(model).find((candidate) => candidate.id === entityId);
+          const other = held ? null : vendors?.get(vendorKeyOfRef(entityId));
+          const row = held && vendors ? vendors.describe(held) : held || (other?.id === entityId ? other : null);
           return { capability_reference: PEOPLE_GET_CAPABILITY_REFERENCE, availability: row ? "available" : "not_yet_public", person_or_organization: row ? publicModelRow(row) : null, error: row ? null : "not-found" };
         } catch (error) {
           console.error("people organizations read model unavailable:", String(error?.message || error));
@@ -86,9 +104,15 @@ export function workerPeopleOrganizations(env) {
         try {
           const model = await readModel(env);
           if (!PEOPLE_ORGANIZATIONS_READ_MODEL_SCHEMAS.includes(model?.schema)) throw new Error("people organizations read model is unavailable");
-          const browsed = organizationsBrowseFromModel(model, input);
+          const vendors = !input.kind || input.kind === "vendor" ? await vendorSources(env) : null;
+          const browsed = organizationsBrowseFromModel(vendors ? withVendors(model, vendors, input.query) : model, input);
+          const describe = (row) => withLeadership(vendors ? vendors.describe(row) : row);
           return Array.isArray(browsed?.results)
-            ? fitResearchBrowsePage({ ...browsed, results: browsed.results.map(withLeadership) }, organizationsBrowseCursor)
+            ? fitResearchBrowsePage({
+              ...browsed,
+              results: browsed.results.map(describe),
+              coverage: vendors ? { ...browsed.coverage, vendors: vendors.coverage } : browsed.coverage,
+            }, organizationsBrowseCursor)
             : browsed;
         } catch (error) {
           console.error("people organizations browse unavailable:", String(error?.message || error));

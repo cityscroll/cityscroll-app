@@ -1,0 +1,201 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "capability_reference",
+    "availability",
+    "company",
+    "measure",
+    "matched_by",
+    "payments",
+    "matches",
+    "coverage",
+    "freshness",
+    "error"
+  ],
+  "properties": {
+    "capability_reference": {
+      "type": "string",
+      "const": "vendor.payments.get@1"
+    },
+    "availability": {
+      "type": "string",
+      "enum": [
+        "available",
+        "several_matches",
+        "not_found",
+        "unavailable"
+      ]
+    },
+    "company": {
+      "type": "string"
+    },
+    "measure": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "definition"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "const": "money_paid"
+        },
+        "label": {
+          "type": "string"
+        },
+        "definition": {
+          "type": "string"
+        }
+      }
+    },
+    "matched_by": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "exact_name",
+        "company_name",
+        "only_match",
+        null
+      ]
+    },
+    "payments": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "printed_names": {
+          "type": "array"
+        },
+        "lead_year": {
+          "type": "object"
+        },
+        "total": {
+          "type": "object"
+        },
+        "by_year": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "fiscal_year",
+              "payments",
+              "amount_usd"
+            ],
+            "properties": {
+              "fiscal_year": {
+                "type": "integer",
+                "description": "The year it ends: fiscal 2026 ran July 1, 2025 through June 30, 2026."
+              },
+              "complete": {
+                "type": "boolean",
+                "description": "False while the City is still paying in that year."
+              },
+              "payments": {
+                "type": "integer",
+                "description": "How many payments."
+              },
+              "amount_usd": {
+                "type": "string",
+                "description": "Dollars paid, exact, with two decimals."
+              }
+            }
+          }
+        },
+        "related_payees": {
+          "type": "array",
+          "maxItems": 12
+        },
+        "related_payees_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "record": {
+          "type": "object"
+        }
+      }
+    },
+    "matches": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "slug",
+          "by_year"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "by_year": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "fiscal_year",
+                "payments",
+                "amount_usd"
+              ],
+              "properties": {
+                "fiscal_year": {
+                  "type": "integer",
+                  "description": "The year it ends: fiscal 2026 ran July 1, 2025 through June 30, 2026."
+                },
+                "complete": {
+                  "type": "boolean",
+                  "description": "False while the City is still paying in that year."
+                },
+                "payments": {
+                  "type": "integer",
+                  "description": "How many payments."
+                },
+                "amount_usd": {
+                  "type": "string",
+                  "description": "Dollars paid, exact, with two decimals."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "coverage": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "freshness": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "error": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

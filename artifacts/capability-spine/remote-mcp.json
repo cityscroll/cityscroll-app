@@ -18,7 +18,7 @@
   "policy_boundary": {
     "mutation_capabilities": 0,
     "raw_store_bindings_exposed": 0,
-    "registered_public_tools": 19,
+    "registered_public_tools": 20,
     "unregistered_public_tools": 0
   },
   "protocol": {
@@ -108,7 +108,7 @@
     },
     {
       "adapter_id": "mcp.get_entity_dossier@1",
-      "adapter_semantic_sha256": "1509ef85049d6c0207f14cea32bed835afb61fe62f762d8163fad3511df2ae65",
+      "adapter_semantic_sha256": "1a3c257fdf4e19dbdebf044ff6316146c9fa8f8e4ea519158e73642bfa1f0f82",
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -122,7 +122,7 @@
       },
       "calls": 1,
       "capability_reference": "entity.dossier.get@1",
-      "direct_semantic_sha256": "1509ef85049d6c0207f14cea32bed835afb61fe62f762d8163fad3511df2ae65",
+      "direct_semantic_sha256": "1a3c257fdf4e19dbdebf044ff6316146c9fa8f8e4ea519158e73642bfa1f0f82",
       "name": "get_entity_dossier",
       "operation_class": "read",
       "parity": "pass",
@@ -266,6 +266,35 @@
       "operation_class": "read",
       "parity": "pass",
       "provider_id": "worker-static.procurement-contracts.analysis",
+      "store_access": "provider-only",
+      "store_read_operations": 0,
+      "store_rows_read": 0
+    },
+    {
+      "adapter_id": "mcp.get_vendor_payments@1",
+      "adapter_semantic_sha256": "127286509dd949334725a71a3b83f893e1665ecb51a0f84133ff9474d241f5dd",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "authority_class": "public_read",
+      "bounds": {
+        "companyMaximumLength": 240,
+        "maximumAgenciesPerYear": 25,
+        "maximumMatches": 10,
+        "maximumRelatedPayees": 12,
+        "maximumResponseBytes": 57344,
+        "maximumYears": 12
+      },
+      "calls": 1,
+      "capability_reference": "vendor.payments.get@1",
+      "direct_semantic_sha256": "127286509dd949334725a71a3b83f893e1665ecb51a0f84133ff9474d241f5dd",
+      "name": "get_vendor_payments",
+      "operation_class": "read",
+      "parity": "pass",
+      "provider_id": "worker-r2.vendor-payments.get",
       "store_access": "provider-only",
       "store_read_operations": 0,
       "store_rows_read": 0
@@ -539,11 +568,11 @@
     }
   ],
   "request_counts": {
-    "capability_calls": 19,
+    "capability_calls": 20,
     "initialize": 1,
     "list_tools": 1,
     "optional_get_probe": 1,
-    "post_requests": 22
+    "post_requests": 23
   },
   "schema": "cityscroll.remote_mcp_public_adapter_receipt.v1",
   "source_scan": {

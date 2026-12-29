@@ -70,6 +70,8 @@ import {
 } from "../../capabilities/meetings.mjs";
 import { executeProcurementOversight, formatProcurementOversightText } from "../../capabilities/procurement_oversight.mjs";
 import { mcpProcurementOversightInput, workerProcurementOversight } from "./procurement_oversight.mjs";
+import { executeVendorPayments, formatVendorPaymentsBlock, formatVendorPaymentsText } from "../../capabilities/vendor_payments.mjs";
+import { mcpVendorPaymentsInput, workerVendorPayments } from "./vendor_payments.mjs";
 import { executeRulesBrowse, rulesBrowseProvider, RULES_BROWSE_LIMITS } from "../../capabilities/rules.mjs";
 import { executeExamsBrowse, examsBrowseProvider, EXAMS_BROWSE_LIMITS } from "../../capabilities/exams.mjs";
 import {
@@ -141,7 +143,7 @@ import {
   scheduleMcpUsageObservation,
 } from "./lib/mcp_usage.mjs";
 import { workerCitedPassages, formatCitedPassagesText } from "./cited_retrieval.mjs";
-import { workerD1EntityDossier } from "./entity_dossier.mjs";
+import { vendorPaymentReader, workerD1EntityDossier } from "./entity_dossier.mjs";
 import { workerD1EntityRelationships } from "./public_relationship_graph.mjs";
 import { workerNoticeGet } from "./notice.mjs";
 import { executeFederatedSearchPage, federatedSearchCursorScope, workerFederatedSearch } from "./search.mjs";
@@ -567,9 +569,12 @@ async function callTool(env, req, name, args, { federatedProvider = null } = {})
       if (input.entityId.length > ENTITY_DOSSIER_LIMITS.entityIdMaximumLength) {
         return toolError(`entity_id must be ${ENTITY_DOSSIER_LIMITS.entityIdMaximumLength} characters or fewer.`);
       }
-      const result = await executeEntityDossier(workerD1EntityDossier(env.DB), input);
+      const result = await executeEntityDossier(workerD1EntityDossier(env.DB, { readPayments: vendorPaymentReader(env) }), input);
       const summary = result.availability === "available"
-        ? `Returned the public dossier for ${result.dossier.entity.name}. Use the structured result for attributed facts and provenance.`
+        ? [
+          `Returned the public dossier for ${result.dossier.entity.name}. Use the structured result for attributed facts and provenance.`,
+          result.dossier.payments ? formatVendorPaymentsBlock(result.dossier.payments) : null,
+        ].filter(Boolean).join("\n\n")
         : `Entity dossier is ${result.availability.replaceAll("_", " ")} (${result.error}).`;
       return structuredResult(result, summary);
     }
@@ -606,6 +611,14 @@ async function callTool(env, req, name, args, { federatedProvider = null } = {})
       }
       const result = await executeContractsAnalysis(workerProcurementContracts(env).analysis, input);
       return structuredResult(result, formatContractsAnalysisText(result));
+    }
+    case "get_vendor_payments": {
+      try {
+        const result = await executeVendorPayments(workerVendorPayments(env), mcpVendorPaymentsInput(args));
+        return structuredResult(result, formatVendorPaymentsText(result));
+      } catch (error) {
+        return toolError(error?.message || "Vendor payment request is invalid.");
+      }
     }
     case "get_procurement_oversight": {
       try {

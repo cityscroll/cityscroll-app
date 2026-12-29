@@ -239,7 +239,7 @@
     {
       "reference": "entity.dossier.get@1",
       "id": "entity.dossier.get",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "owner": "entity-resolution",
       "operation": "read",
       "authority": {
@@ -292,7 +292,8 @@
         "entityIdentity": "entity.id",
         "sourceIdentity": "linked_records[].source + assertions[].provenance.source",
         "observationClock": "scope.observed_from + scope.observed_through",
-        "disagreementsPreserved": true
+        "disagreementsPreserved": true,
+        "vendorPayments": "dossier.payments is money the City paid a vendor, from the published payment totals, never contract value; dossier.payments_status is available, none_held or unavailable"
       },
       "freshness": {
         "owner": "D1 entity-resolution read model",
@@ -303,7 +304,7 @@
         "module": "worker/src/entity_dossier.mjs",
         "export": "workerD1EntityDossier",
         "store": "Cloudflare D1",
-        "readModel": "canonical entities plus accepted source-record links"
+        "readModel": "canonical entities plus accepted source-record links, with published payment totals for a vendor"
       },
       "adapters": [
         {
@@ -1173,7 +1174,7 @@
     {
       "reference": "organizations.browse@1",
       "id": "organizations.browse",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "owner": "people-organizations",
       "operation": "read",
       "authority": {
@@ -1242,7 +1243,7 @@
         "id": "worker-static.people-organizations.browse",
         "module": "worker/src/people_organizations.mjs",
         "export": "workerPeopleOrganizations",
-        "store": "precomputed people and organizations read model",
+        "store": "precomputed people and organizations read model, published payment totals and contract index",
         "readModel": "typed People + organizations rows"
       },
       "adapters": [
@@ -2248,6 +2249,124 @@
           ]
         }
       ]
+    },
+    {
+      "reference": "vendor.payments.get@1",
+      "id": "vendor.payments.get",
+      "version": "1.0.0",
+      "owner": "procurement",
+      "operation": "read",
+      "authority": {
+        "class": "public-read",
+        "sideEffect": "none",
+        "approval": "none"
+      },
+      "cost": {
+        "class": "bounded-object-read",
+        "machineFanOut": "low"
+      },
+      "input_schema": "cityscroll.capability.vendor_payments_get.input.v1",
+      "output_schema": "cityscroll.capability.vendor_payments_get.output.v1",
+      "bounds": {
+        "input": {
+          "companyMaximumLength": 240
+        },
+        "output": {
+          "maximumAgenciesPerYear": 25,
+          "maximumYears": 12,
+          "maximumRelatedPayees": 12,
+          "maximumMatches": 10,
+          "maximumBytes": 57344
+        }
+      },
+      "examples": [
+        {
+          "input": {
+            "company": "AECOM USA Inc"
+          },
+          "output": {
+            "availability": "available",
+            "matched_by": "exact_name",
+            "measure": "money_paid",
+            "fiscal_year": 2026,
+            "payments": 11835,
+            "amount_usd": "108535490.43"
+          }
+        },
+        {
+          "input": {
+            "company": "engineering"
+          },
+          "output": {
+            "availability": "several_matches",
+            "maximumMatches": 10
+          }
+        }
+      ],
+      "availability": [
+        "available",
+        "several_matches",
+        "not_found",
+        "unavailable"
+      ],
+      "provenance": {
+        "readModel": "vendor-payments release in the data store",
+        "identity": "payments.slug, the payee name with case, spacing and punctuation folded",
+        "sourceObservation": "payments.record.url and payments.record.sha256, the published record the answer was read from",
+        "coverage": "every prime payment in the fiscal years held; sub-vendor payments and payroll are left out so no dollar is counted twice"
+      },
+      "freshness": {
+        "owner": "vendor-payments release",
+        "projection": "freshness.as_of is the newest reading of Checkbook NYC in the answer; by_year[].read_at dates each year"
+      },
+      "provider": {
+        "id": "worker-r2.vendor-payments.get",
+        "module": "worker/src/vendor_payments.mjs",
+        "export": "workerVendorPayments",
+        "store": "published payment totals in the data store",
+        "readModel": "cityscroll.vendor_payments.v1"
+      },
+      "adapters": [
+        {
+          "id": "worker-http.vendor-payments@1",
+          "module": "worker/src/vendor_payments.mjs",
+          "kind": "http-route",
+          "route": "GET /vendor-payments",
+          "surface": "City payments to one company",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "one company's payment totals by fiscal year and agency"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "the totals in sentences, with the agency split and related payees"
+            }
+          ]
+        },
+        {
+          "id": "mcp.get_vendor_payments@1",
+          "module": "worker/src/mcp.mjs",
+          "kind": "mcp-tool",
+          "tool": "get_vendor_payments",
+          "route": "POST /mcp",
+          "surface": "MCP",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "one company's payment totals by fiscal year and agency"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "the totals in sentences, with the agency split and related payees"
+            }
+          ]
+        }
+      ]
     }
   ],
   "mcp": {
@@ -2781,6 +2900,59 @@
               "availability": "complete",
               "measure": "unique registered contracts",
               "drillThrough": "contract_sample and exact registered-population contracts.browse@1 continuation"
+            }
+          }
+        ],
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "store_access": "provider-only"
+      },
+      {
+        "name": "get_vendor_payments",
+        "operation_class": "read",
+        "authority_class": "public_read",
+        "schema_reference": "vendor.payments.get@1",
+        "capability_reference": "vendor.payments.get@1",
+        "adapter_id": "mcp.get_vendor_payments@1",
+        "contract_reference": null,
+        "pilot_exception": null,
+        "bounds": {
+          "input": {
+            "companyMaximumLength": 240
+          },
+          "output": {
+            "maximumAgenciesPerYear": 25,
+            "maximumYears": 12,
+            "maximumRelatedPayees": 12,
+            "maximumMatches": 10,
+            "maximumBytes": 57344
+          }
+        },
+        "examples": [
+          {
+            "input": {
+              "company": "AECOM USA Inc"
+            },
+            "output": {
+              "availability": "available",
+              "matched_by": "exact_name",
+              "measure": "money_paid",
+              "fiscal_year": 2026,
+              "payments": 11835,
+              "amount_usd": "108535490.43"
+            }
+          },
+          {
+            "input": {
+              "company": "engineering"
+            },
+            "output": {
+              "availability": "several_matches",
+              "maximumMatches": 10
             }
           }
         ],

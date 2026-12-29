@@ -2,7 +2,7 @@
   "schema": "cityscroll.architecture-evidence-entry.v1",
   "id": "cityscroll-engineering/vendor-payment-totals",
   "status": "implemented",
-  "fingerprint": "vendor-payment-totals.v1-payee-address",
+  "fingerprint": "vendor-payment-totals.v2-company-lookup",
   "updated_at": "2026-12-28T00:00:00.000Z",
   "projections": [
     {
@@ -12,6 +12,22 @@
     {
       "id": "payee-payment-route-regressions",
       "path": "worker/test/vendor_payments_route.test.mjs"
+    },
+    {
+      "id": "vendor-payments-capability",
+      "path": "capabilities/vendor_payments.mjs"
+    },
+    {
+      "id": "vendor-payments-worker-adapter",
+      "path": "worker/src/vendor_payments.mjs"
+    },
+    {
+      "id": "vendor-directory-sources",
+      "path": "worker/src/lib/vendor_directory.mjs"
+    },
+    {
+      "id": "vendor-payments-lookup-regressions",
+      "path": "worker/test/vendor_payments_lookup.test.mjs"
     }
   ]
 }
