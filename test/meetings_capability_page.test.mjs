@@ -39,7 +39,7 @@ import {
   resolveFacetAgency,
   withBsaSessions,
 } from "../site/meetings_capability_page.mjs";
-import { meetingEntryKind } from "../site/meeting_object_contract.mjs";
+import { MEETING_SOURCE_SYSTEMS, meetingEntryKind } from "../site/meeting_object_contract.mjs";
 import { orderMeetingsByUpcomingFirst } from "../site/meetings_explorer.mjs";
 import { loadSharedMeetingReadModelDocument } from "../site/shared_meeting_read_model_shards.mjs";
 import { assertCapabilityParity, auditCapabilityHtml, RECORD_CARD_LIST_MAX_HTML_BYTES } from "../tools/verify_capability_ui_tier1.mjs";
@@ -392,6 +392,17 @@ test("the next page continues exactly where the first stopped, and a stale curso
   assert.equal(stale.result.pagination.offset, 0);
   const staleHtml = renderMeetingsCapabilityPage(stale.result, { state: parseMeetingsQuery("cursor=eyJ2ZXJzaW9uIjoxfQ"), expiredCursor: true });
   assert.match(visible(staleHtml), /That page link is out of date\. Showing the first 25 meetings\./);
+});
+
+test("an out-of-date calendar is named in words, never by its source id", () => {
+  const state = parseMeetingsQuery("");
+  for (const id of [...MEETING_SOURCE_SYSTEMS, "some_new_calendar"]) {
+    const model = modelOf([row("a", { source_system: id })], { sources: { [id]: { status: "stale" } } });
+    const { result } = buildMeetingsResult(model, state, { today: "2026-12-02" });
+    const text = visible(renderMeetingsCapabilityPage(result, { state }));
+    assert.match(text, /is out of date, so some meetings from it may be missing\./, id);
+    assert.ok(!text.includes(id), `${id} is not shown to a reader`);
+  }
 });
 
 test("a filter the page cannot apply is named, never silently dropped", () => {
