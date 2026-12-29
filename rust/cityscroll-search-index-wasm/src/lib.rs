@@ -16,7 +16,7 @@
 
 use serde::{Deserialize, Serialize};
 use std::cell::RefCell;
-use std::collections::{BTreeMap, HashMap, HashSet};
+use std::collections::HashMap;
 use std::slice;
 
 const MAGIC: u32 = 0x58495343; // "CSIX"
@@ -150,6 +150,27 @@ fn push_folded(out: &mut String, c: char) {
 
 fn tokenize(text: &str) -> Vec<String> {
     let mut toks = Vec::new();
+    if text.is_ascii() {
+        let bytes = text.as_bytes();
+        let mut i = 0usize;
+        while i < bytes.len() {
+            while i < bytes.len() && !bytes[i].is_ascii_alphanumeric() {
+                i += 1;
+            }
+            let start = i;
+            while i < bytes.len() && bytes[i].is_ascii_alphanumeric() {
+                i += 1;
+            }
+            if i > start {
+                let mut s = String::with_capacity(i - start);
+                for &b in &bytes[start..i] {
+                    s.push(b.to_ascii_lowercase() as char);
+                }
+                toks.push(s);
+            }
+        }
+        return toks;
+    }
     let mut cur = String::new();
     for ch in text.chars() {
         if is_combining_mark(ch) {
@@ -210,6 +231,41 @@ struct Posting {
     doc_id: u32,
     tf: u32,
     positions: Vec<u32>,
+}
+
+fn decode_postings_doc_tf(bytes: &[u8], doc_count: u32) -> Result<Vec<(u32, u32)>, ()> {
+    let mut out = Vec::new();
+    let mut prev_doc = 0u32;
+    let mut i = 0usize;
+    while i < bytes.len() {
+        let delta = decode_varint(bytes, &mut i)?;
+        let doc_id = prev_doc.checked_add(delta).ok_or(())?;
+        if doc_id >= doc_count {
+            return Err(());
+        }
+        if !out.is_empty() && doc_id <= prev_doc {
+            return Err(());
+        }
+        let tf = decode_varint(bytes, &mut i)?;
+        if tf == 0 {
+            return Err(());
+        }
+        if tf as usize > bytes.len().saturating_sub(i) {
+            return Err(());
+        }
+        let mut prev_pos = 0u32;
+        for slot in 0..tf {
+            let delta_pos = decode_varint(bytes, &mut i)?;
+            let pos = prev_pos.checked_add(delta_pos).ok_or(())?;
+            if slot > 0 && pos <= prev_pos {
+                return Err(());
+            }
+            prev_pos = pos;
+        }
+        out.push((doc_id, tf));
+        prev_doc = doc_id;
+    }
+    Ok(out)
 }
 
 fn decode_postings(bytes: &[u8], doc_count: u32) -> Result<Vec<Posting>, ()> {
@@ -280,7 +336,7 @@ pub extern "C" fn build_index_bin(ptr: *const u8, len: usize) -> u64 {
     let mut ordinals: Vec<u32> = Vec::with_capacity(docs.len());
     let mut doc_lengths: Vec<u32> = Vec::with_capacity(docs.len());
     let mut next_ordinal: HashMap<u8, u32> = HashMap::new();
-    let mut postings_map: BTreeMap<String, Vec<Posting>> = BTreeMap::new();
+    let mut postings_map: HashMap<String, Vec<Posting>> = HashMap::new();
 
     for (doc_id, d) in docs.iter().enumerate() {
         families.push(d.family);
@@ -290,7 +346,7 @@ pub extern "C" fn build_index_bin(ptr: *const u8, len: usize) -> u64 {
 
         let toks = tokenize(&d.text);
         doc_lengths.push(toks.len() as u32);
-        let mut positions_by_term: BTreeMap<String, Vec<u32>> = BTreeMap::new();
+        let mut positions_by_term: HashMap<String, Vec<u32>> = HashMap::with_capacity(toks.len());
         for (pos, tok) in toks.into_iter().enumerate() {
             positions_by_term
                 .entry(tok)
@@ -306,6 +362,9 @@ pub extern "C" fn build_index_bin(ptr: *const u8, len: usize) -> u64 {
         }
     }
 
+    let mut sorted_terms: Vec<(String, Vec<Posting>)> = postings_map.into_iter().collect();
+    sorted_terms.sort_unstable_by(|a, b| a.0.cmp(&b.0));
+
     let mut meta_blob: Vec<u8> = Vec::new();
     for &ordinal in &ordinals {
         encode_varint(ordinal, &mut meta_blob);
@@ -316,9 +375,9 @@ pub extern "C" fn build_index_bin(ptr: *const u8, len: usize) -> u64 {
 
     let mut postings_blob: Vec<u8> = Vec::new();
     let mut dir_bytes: Vec<u8> = Vec::new();
-    let term_count = postings_map.len() as u32;
+    let term_count = sorted_terms.len() as u32;
 
-    for (term, list) in &postings_map {
+    for (term, list) in &sorted_terms {
         let start = postings_blob.len() as u32;
         let mut prev_doc = 0u32;
         for posting in list {
@@ -464,9 +523,11 @@ struct QueryResp {
     doc_count: u32,
 }
 
-fn lookup_term_postings(idx: &LoadedIndex, term: &str) -> Result<Vec<Posting>, ()> {
-    let folded: String = {
-        let mut out = String::new();
+fn lookup_term_slice<'a>(idx: &'a LoadedIndex, term: &str) -> Result<Option<&'a [u8]>, ()> {
+    let pos = if term.is_ascii() && term.bytes().all(|b| !b.is_ascii_uppercase()) {
+        idx.terms.binary_search_by(|(t, _, _)| t.as_str().cmp(term))
+    } else {
+        let mut out = String::with_capacity(term.len());
         for ch in term.chars() {
             if is_combining_mark(ch) {
                 continue;
@@ -475,21 +536,26 @@ fn lookup_term_postings(idx: &LoadedIndex, term: &str) -> Result<Vec<Posting>, (
                 push_folded(&mut out, lc);
             }
         }
-        out
+        idx.terms
+            .binary_search_by(|(t, _, _)| t.as_str().cmp(out.as_str()))
     };
-    if let Ok(pos) = idx
-        .terms
-        .binary_search_by(|(t, _, _)| t.as_str().cmp(folded.as_str()))
-    {
+    if let Ok(pos) = pos {
         let (_, off, len) = &idx.terms[pos];
         let s = *off as usize;
         let e = s.checked_add(*len as usize).ok_or(())?;
         if e > idx.postings.len() {
             return Err(());
         }
-        return decode_postings(&idx.postings[s..e], idx.doc_count);
+        return Ok(Some(&idx.postings[s..e]));
     }
-    Ok(Vec::new())
+    Ok(None)
+}
+
+fn lookup_term_postings(idx: &LoadedIndex, term: &str) -> Result<Vec<Posting>, ()> {
+    match lookup_term_slice(idx, term)? {
+        Some(slice) => decode_postings(slice, idx.doc_count),
+        None => Ok(Vec::new()),
+    }
 }
 
 fn phrase_matches(idx: &LoadedIndex, phrase: &[String]) -> Result<Vec<(u32, u32)>, ()> {
@@ -497,8 +563,10 @@ fn phrase_matches(idx: &LoadedIndex, phrase: &[String]) -> Result<Vec<(u32, u32)
         return Ok(Vec::new());
     }
     if phrase.len() == 1 {
-        let postings = lookup_term_postings(idx, &phrase[0])?;
-        return Ok(postings.into_iter().map(|p| (p.doc_id, p.tf)).collect());
+        return match lookup_term_slice(idx, &phrase[0])? {
+            Some(slice) => decode_postings_doc_tf(slice, idx.doc_count),
+            None => Ok(Vec::new()),
+        };
     }
     let mut lists: Vec<Vec<Posting>> = Vec::with_capacity(phrase.len());
     for token in phrase {
@@ -564,14 +632,14 @@ fn phrase_matches(idx: &LoadedIndex, phrase: &[String]) -> Result<Vec<(u32, u32)
     }
 }
 
-fn bm25_contribution(idx: &LoadedIndex, tf: u32, dl: u32, df: u32) -> f64 {
-    let n = idx.doc_count as f64;
-    if n <= 0.0 || idx.total_tokens == 0 {
-        return 0.0;
-    }
-    let avgdl = idx.total_tokens as f64 / n;
+#[inline]
+fn bm25_idf(n: f64, df: u32) -> f64 {
     let idf_raw = ((n - df as f64 + 0.5) / (df as f64 + 0.5)).ln();
-    let idf = if idf_raw <= 0.0 { 1e-6 } else { idf_raw };
+    if idf_raw <= 0.0 { 1e-6 } else { idf_raw }
+}
+
+#[inline]
+fn bm25_score_with_idf(idf: f64, avgdl: f64, tf: u32, dl: u32) -> f64 {
     let tf_f = tf as f64;
     let dl_f = dl as f64;
     -idf * (tf_f * (BM25_K1 + 1.0)) / (tf_f + BM25_K1 * (1.0 - BM25_B + BM25_B * dl_f / avgdl))
@@ -586,59 +654,151 @@ fn empty_response(idx: &LoadedIndex) -> Vec<u8> {
     .unwrap_or_default()
 }
 
+fn intersect_sorted_u32(a: &[u32], b: &[u32]) -> Vec<u32> {
+    let mut out = Vec::with_capacity(a.len().min(b.len()));
+    let (mut i, mut j) = (0usize, 0usize);
+    while i < a.len() && j < b.len() {
+        let av = a[i];
+        let bv = b[j];
+        if av == bv {
+            out.push(av);
+            i += 1;
+            j += 1;
+        } else if av < bv {
+            i += 1;
+        } else {
+            j += 1;
+        }
+    }
+    out
+}
+
+fn union_sorted_u32(a: &mut Vec<u32>, b: &[u32]) {
+    if b.is_empty() {
+        return;
+    }
+    if a.is_empty() {
+        a.extend_from_slice(b);
+        return;
+    }
+    let mut out = Vec::with_capacity(a.len() + b.len());
+    let (mut i, mut j) = (0usize, 0usize);
+    while i < a.len() && j < b.len() {
+        let av = a[i];
+        let bv = b[j];
+        if av == bv {
+            out.push(av);
+            i += 1;
+            j += 1;
+        } else if av < bv {
+            out.push(av);
+            i += 1;
+        } else {
+            out.push(bv);
+            j += 1;
+        }
+    }
+    if i < a.len() {
+        out.extend_from_slice(&a[i..]);
+    }
+    if j < b.len() {
+        out.extend_from_slice(&b[j..]);
+    }
+    *a = out;
+}
+
 fn run_query(idx: &LoadedIndex, req: &QueryReq) -> Result<Vec<u8>, ()> {
     if req.groups.is_empty() {
         return Ok(empty_response(idx));
     }
-    let mut matched: Option<HashSet<u32>> = None;
-    let mut scores: HashMap<u32, f64> = HashMap::new();
-    for group in &req.groups {
-        if group.is_empty() {
+    let n = idx.doc_count as f64;
+    let valid_bm25 = n > 0.0 && idx.total_tokens > 0;
+    let avgdl = if valid_bm25 { idx.total_tokens as f64 / n } else { 1.0 };
+
+    let mut results: Vec<(u32, f64)> = if req.groups.len() == 1 && req.groups[0].len() == 1 {
+        // Fast path: single group, single variant -> hits are already unique & sorted by doc_id.
+        let tokens = tokenize(&req.groups[0][0]);
+        if tokens.is_empty() {
             return Ok(empty_response(idx));
         }
-        let mut group_docs: HashSet<u32> = HashSet::new();
-        for variant in group {
-            let tokens = tokenize(variant);
-            if tokens.is_empty() {
-                continue;
-            }
-            let hits = phrase_matches(idx, &tokens)?;
-            let df = hits.len() as u32;
-            for (doc_id, tf) in hits {
-                group_docs.insert(doc_id);
-                let dl = idx
-                    .doc_lengths
-                    .get(doc_id as usize)
-                    .copied()
-                    .unwrap_or(0);
-                let contribution = bm25_contribution(idx, tf, dl, df);
-                *scores.entry(doc_id).or_insert(0.0) += contribution;
-            }
-        }
-        if group_docs.is_empty() {
+        let hits = phrase_matches(idx, &tokens)?;
+        if hits.is_empty() {
             return Ok(empty_response(idx));
         }
-        matched = Some(match matched {
-            None => group_docs,
-            Some(prev) => prev.intersection(&group_docs).copied().collect(),
-        });
-        if matched.as_ref().map(|set| set.is_empty()).unwrap_or(false) {
-            return Ok(empty_response(idx));
-        }
-    }
-    let mut results: Vec<(u32, f64)> = matched
-        .unwrap_or_default()
-        .into_iter()
-        .filter(|&doc_id| {
+        let df = hits.len() as u32;
+        let idf = if valid_bm25 { bm25_idf(n, df) } else { 0.0 };
+        let mut out = Vec::with_capacity(hits.len());
+        for (doc_id, tf) in hits {
             if let Some(fam) = req.family {
-                idx.families.get(doc_id as usize).copied() == Some(fam)
-            } else {
-                true
+                if idx.families.get(doc_id as usize).copied() != Some(fam) {
+                    continue;
+                }
             }
-        })
-        .map(|doc_id| (doc_id, *scores.get(&doc_id).unwrap_or(&0.0)))
-        .collect();
-    results.sort_by(|a, b| {
+            let score = if valid_bm25 {
+                let dl = idx.doc_lengths.get(doc_id as usize).copied().unwrap_or(0);
+                bm25_score_with_idf(idf, avgdl, tf, dl)
+            } else {
+                0.0
+            };
+            out.push((doc_id, score));
+        }
+        out
+    } else {
+        let mut matched: Option<Vec<u32>> = None;
+        let mut scores: HashMap<u32, f64> = HashMap::new();
+        for group in &req.groups {
+            if group.is_empty() {
+                return Ok(empty_response(idx));
+            }
+            let mut group_docs: Vec<u32> = Vec::new();
+            for variant in group {
+                let tokens = tokenize(variant);
+                if tokens.is_empty() {
+                    continue;
+                }
+                let hits = phrase_matches(idx, &tokens)?;
+                if hits.is_empty() {
+                    continue;
+                }
+                let df = hits.len() as u32;
+                let idf = if valid_bm25 { bm25_idf(n, df) } else { 0.0 };
+                let mut var_docs = Vec::with_capacity(hits.len());
+                for (doc_id, tf) in hits {
+                    if let Some(fam) = req.family {
+                        if idx.families.get(doc_id as usize).copied() != Some(fam) {
+                            continue;
+                        }
+                    }
+                    var_docs.push(doc_id);
+                    let contribution = if valid_bm25 {
+                        let dl = idx.doc_lengths.get(doc_id as usize).copied().unwrap_or(0);
+                        bm25_score_with_idf(idf, avgdl, tf, dl)
+                    } else {
+                        0.0
+                    };
+                    *scores.entry(doc_id).or_insert(0.0) += contribution;
+                }
+                union_sorted_u32(&mut group_docs, &var_docs);
+            }
+            if group_docs.is_empty() {
+                return Ok(empty_response(idx));
+            }
+            matched = Some(match matched {
+                None => group_docs,
+                Some(prev) => intersect_sorted_u32(&prev, &group_docs),
+            });
+            if matched.as_ref().map(|v| v.is_empty()).unwrap_or(false) {
+                return Ok(empty_response(idx));
+            }
+        }
+        matched
+            .unwrap_or_default()
+            .into_iter()
+            .map(|doc_id| (doc_id, *scores.get(&doc_id).unwrap_or(&0.0)))
+            .collect()
+    };
+
+    let cmp = |a: &(u32, f64), b: &(u32, f64)| {
         a.1.total_cmp(&b.1)
             .then_with(|| {
                 let ord_a = idx.ordinals.get(a.0 as usize).copied().unwrap_or(u32::MAX);
@@ -646,12 +806,20 @@ fn run_query(idx: &LoadedIndex, req: &QueryReq) -> Result<Vec<u8>, ()> {
                 ord_a.cmp(&ord_b)
             })
             .then_with(|| a.0.cmp(&b.0))
-    });
+    };
     let total_hits = results.len();
     if let Some(limit) = req.limit {
-        if results.len() > limit {
+        if limit == 0 {
+            results.clear();
+        } else if results.len() > limit {
+            results.select_nth_unstable_by(limit, cmp);
             results.truncate(limit);
+            results.sort_unstable_by(cmp);
+        } else {
+            results.sort_unstable_by(cmp);
         }
+    } else {
+        results.sort_unstable_by(cmp);
     }
     let doc_ids: Vec<u32> = results.into_iter().map(|(doc_id, _)| doc_id).collect();
     Ok(serde_json::to_vec(&QueryResp {

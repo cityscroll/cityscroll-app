@@ -5,16 +5,16 @@
       "name": "search_index_wasm",
       "crate": "rust/cityscroll-search-index-wasm",
       "binary": "worker/src/lib/search_index_wasm.wasm",
-      "sha256": "db04b9d26de6420539a2645a281a8052f881dce4408eeef4904030046069d9c8",
-      "bytes": 186339,
+      "sha256": "c3a7534c3b14cee4a2b1897b67a34faafb7732f3e10984573164aff5d8edb322",
+      "bytes": 129324,
       "toolchain": "1.100.1"
     },
     {
       "name": "keyword_matcher_wasm",
       "crate": "worker/rust/keyword-matcher-wasm",
       "binary": "worker/src/lib/keyword_matcher_wasm.wasm",
-      "sha256": "a8319b24fd0560d327d469bbcc02337264c45249aba55ebcd908a750eb7d1404",
-      "bytes": 229764,
+      "sha256": "781151b3a7e98d3a82e29cfbd26dbceeb31471a3fb4e6725694cdb62f6dd6cf4",
+      "bytes": 216108,
       "toolchain": "1.100.1"
     }
   ]
