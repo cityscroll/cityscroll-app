@@ -336,6 +336,17 @@ function createCalendarOccurrence(input = {}) {
 // type rather than a factory.
 const CalendarOccurrence = createCalendarOccurrence;
 
+/**
+ * A source record's `status` is the publisher's own wording and often describes the
+ * whole project ("Active", "In Public Review"). Keep it only where it names a calendar
+ * status; otherwise the dated event is simply scheduled.
+ */
+function calendarStatusForRecord(record = {}) {
+  const published = String(text(record.status) || "").toLowerCase().replace(/^canceled$/, "cancelled");
+  if (CALENDAR_OCCURRENCE_STATUSES.includes(published)) return published;
+  return recordIsCancelled(record) ? "cancelled" : "scheduled";
+}
+
 function occurrenceInput(record, fields, options) {
   record = asObject(record) || {};
   fields = asObject(fields);
@@ -354,7 +365,7 @@ function occurrenceInput(record, fields, options) {
     ...(dateIsOnly(fields.when) ? { date: fields.when } : { starts_at: fields.when }),
     ends_at: fields.ends_at,
     timezone: fields.timezone || (Object.hasOwn(options, "timezone") ? options.timezone : record.timezone || "America/New_York"),
-    status: fields.status || record.status || (recordIsCancelled(record) ? "cancelled" : "scheduled"),
+    status: fields.status || calendarStatusForRecord(record),
     lifecycle: fields.lifecycle || record.lifecycle || record.occurrence_lifecycle
       || (fields.status === "cancelled" || recordIsCancelled(record) ? "cancelled" : null),
     sequence: fields.sequence ?? record.sequence ?? record.sequence_number ?? record.revision
