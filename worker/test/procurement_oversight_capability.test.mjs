@@ -20,6 +20,7 @@ import {
   workerProcurementOversight,
 } from "../src/procurement_oversight.mjs";
 import worker from "../src/worker.mjs";
+import { answeredRecords } from "./remote_mcp_fixture.mjs";
 
 const COMMITTED = JSON.parse(readFileSync(new URL("../../site/data/procurement_oversight_indicators.json", import.meta.url), "utf8"));
 const { pages: PAGES } = JSON.parse(readFileSync(new URL("../../site/data/procurement_oversight_pages.json", import.meta.url), "utf8"));
@@ -151,8 +152,8 @@ test("tools/call returns the same answer as the provider, inside the research re
   for (const args of [{}, ...PROCUREMENT_OVERSIGHT_INDICATORS.map((indicator) => ({ indicator }))]) {
     const result = await callTool(args);
     assert.notEqual(result.isError, true, JSON.stringify(args));
-    assert.deepEqual(result.structuredContent, await executeProcurementOversight(workerProcurementOversight({}), mcpProcurementOversightInput(args)));
-    assert.equal(result.content[0].text, formatProcurementOversightText(result.structuredContent));
+    assert.deepEqual(answeredRecords(result.structuredContent), await executeProcurementOversight(workerProcurementOversight({}), mcpProcurementOversightInput(args)));
+    assert.ok(result.content[0].text.startsWith(formatProcurementOversightText(result.structuredContent)));
     assert.ok(researchResponseBytes(result) <= RESEARCH_RESPONSE_MAX_BYTES, JSON.stringify(args));
   }
 });

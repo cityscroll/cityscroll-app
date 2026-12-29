@@ -1596,7 +1596,7 @@
     {
       "reference": "people.get@1",
       "id": "people.get",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "title": "People Get",
       "description": "Get one exact typed person or organization row from the published People and organizations read model. Display names never create identity; relation states and source fields are preserved.",
       "owner": "people-organizations",
@@ -1626,6 +1626,7 @@
           "capability_reference",
           "availability",
           "person_or_organization",
+          "freshness",
           "error"
         ],
         "availability": [
@@ -2386,7 +2387,7 @@
     {
       "reference": "land.decision_path.get@1",
       "id": "land.decision_path.get",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "title": "Land Decision Path Get",
       "description": "Get the typed Land decision path for one exact project. Observed milestones and events remain separate from the reviewed normative procedure stages, actors, effects, and parallel review groups; absent and unknown stages stay explicit.",
       "owner": "land",
@@ -2417,6 +2418,7 @@
           "availability",
           "project_id",
           "decision_path",
+          "freshness",
           "error"
         ],
         "availability": [

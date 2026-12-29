@@ -120,6 +120,7 @@ export {
   MCP_TOOL_BINDINGS,
   MCP_TOOLS,
 } from "../../capabilities/mcp_tool_declarations.mjs";
+import { recordDatesForAnswer, withRecordDates } from "../../capabilities/record_dates.mjs";
 import { parseLensFilter } from "./nl.mjs";
 import { prepareWatchFilter } from "./lib/filter.mjs";
 import { compileSub, ensureProcurementDigestSnapshot, getProcurementDigestSnapshot, rowsForCompiledQuery } from "./lib/compile.mjs";
@@ -150,7 +151,7 @@ import { workerCitedPassages, formatCitedPassagesText } from "./cited_retrieval.
 import { vendorPaymentReader, workerD1EntityDossier } from "./entity_dossier.mjs";
 import { workerD1EntityRelationships } from "./public_relationship_graph.mjs";
 import { workerNoticeGet } from "./notice.mjs";
-import { executeFederatedSearchPage, federatedSearchCursorScope, workerFederatedSearch } from "./search.mjs";
+import { executeFederatedSearchPage, federatedSearchCursorScope, noticeMirrorAsOf, workerFederatedSearch } from "./search.mjs";
 import { contractsBrowseCursor, formatContractsAnalysisText, formatContractsBrowseText, formatContractText, mcpContractGetInput, mcpContractsAnalysisInput, mcpContractsBrowseInput, workerProcurementContracts } from "./contracts.mjs";
 import { landProjectsBrowseCursor, formatLandDecisionPathText, formatLandProjectText, formatLandProjectsBrowseText, mcpLandDecisionPathGetInput, mcpLandProjectGetInput, mcpLandProjectsBrowseInput, workerLandDecisionPathGet, workerLandProjectGet, workerLandProjectsBrowse } from "./land_projects.mjs";
 import { organizationsBrowseCursor, formatPeopleGetText, formatOrganizationsBrowseText, mcpPeopleGetInput, mcpOrganizationsBrowseInput, workerPeopleOrganizations } from "./people_organizations.mjs";
@@ -427,16 +428,16 @@ function structuredResult(result, summary) {
 }
 
 /** A list page's text and rows, with any fields one oversized record had to leave out named. */
-function presentList(format) {
+function presentList(format, dated) {
   return (page) => {
     const omitted = Array.isArray(page?.results) && page.results.find((row) => row?.omitted_fields)?.omitted_fields;
-    return structuredResult(page, `${format(page)}${omitted ? `\n\nThis record is too long for one response. Left out: ${omitted.join(", ")}.` : ""}`);
+    return dated(structuredResult(page, `${format(page)}${omitted ? `\n\nThis record is too long for one response. Left out: ${omitted.join(", ")}.` : ""}`));
   };
 }
 
 /** One page of a list tool: as many whole rows as a response can hold, and a cursor for the rest. */
-function listResult(tool, args, result, format, cursorFor) {
-  const present = presentList(format);
+function listResult(tool, args, result, format, cursorFor, dated) {
+  const present = presentList(format, dated);
   return present(fitResearchToolPage(result, { present, cursorFor, tool, arguments: args }));
 }
 
@@ -518,7 +519,21 @@ function previewText(p) {
   return `${head}\n\nRecent matches (${p.rows.length} shown):\n` + items.join("\n");
 }
 
+/** Tools whose rows come from the City Record copy, dated by its last complete read. */
+const NOTICE_DATED_TOOLS = new Set(["search_notices", "get_notice", "search_federated", "get_entity_dossier", "get_entity_relationships"]);
+
 async function callTool(env, req, name, args, { federatedProvider = null } = {}) {
+  const dates = {
+    nowMs: Date.now(),
+    noticesReadAt: NOTICE_DATED_TOOLS.has(name) ? await noticeMirrorAsOf(env.DB) : null,
+  };
+  // Every answer says when its records were last read, and says first when a copy is old.
+  const dated = (answer) => (answer?.structuredContent?.record_dates
+    ? answer : withRecordDates(answer, recordDatesForAnswer(name, answer?.structuredContent, dates)));
+  return dated(await answerTool(env, req, name, args, { federatedProvider, dated }));
+}
+
+async function answerTool(env, req, name, args, { federatedProvider, dated }) {
   switch (name) {
     case "search_federated": {
       const input = mcpFederatedSearchInput(args);
@@ -540,7 +555,7 @@ async function callTool(env, req, name, args, { federatedProvider = null } = {})
       }
       const fitted = listResult(name, args, result, (page) => (
         `Returned ${page.results.length} federated public search result${page.results.length === 1 ? "" : "s"}. Use the structured result for per-lens coverage, source observations, and exact object routes.${page.pagination.next_cursor ? ` For the next page, repeat the same query with cursor ${page.pagination.next_cursor}.` : ""}`
-      ), (_row, returned) => encodeOffsetCursor(federatedSearchCursorScope(input), result.pagination.offset + returned));
+      ), (_row, returned) => encodeOffsetCursor(federatedSearchCursorScope(input), result.pagination.offset + returned), dated);
       const { structuredContent } = fitted;
       return { ...fitted, structuredContent: { ...structuredContent, coverage: { ...structuredContent.coverage, returned_count: structuredContent.results.length } } };
     }
@@ -553,7 +568,7 @@ async function callTool(env, req, name, args, { federatedProvider = null } = {})
       console.log("notice-search:", JSON.stringify({ route: "mcp.search_notices", ...res.retrieval }));
       return listResult(name, args, res, formatMcpNoticeSearchResult, (_row, returned) => (
         encodeOffsetCursor(noticeSearchCursorScope(input), (input.offset || 0) + returned)
-      ));
+      ), dated);
     }
     case "get_notice": {
       const input = mcpNoticeGetInput(args);
@@ -608,7 +623,7 @@ async function callTool(env, req, name, args, { federatedProvider = null } = {})
       const result = await executeContractsBrowse(workerProcurementContracts(env).browse, input);
       const opened = result.availability === "empty" ? await bidOpeningsBesideContracts(env, input.query) : null;
       if (opened) return structuredResult({ ...result, bid_openings: opened }, `${formatContractsBrowseText(result)}\n\n${opened.message}`);
-      return listResult(name, args, result, formatContractsBrowseText, (row) => contractsBrowseCursor(row, input));
+      return listResult(name, args, result, formatContractsBrowseText, (row) => contractsBrowseCursor(row, input), dated);
     }
     case "browse_bid_openings": {
       try {
@@ -661,7 +676,7 @@ async function callTool(env, req, name, args, { federatedProvider = null } = {})
       const input = mcpOrganizationsBrowseInput(args);
       if (input.limit != null && (input.limit < ORGANIZATIONS_BROWSE_LIMITS.minimum || input.limit > ORGANIZATIONS_BROWSE_LIMITS.maximum)) return toolError(`limit must be a whole number from ${ORGANIZATIONS_BROWSE_LIMITS.minimum} through ${ORGANIZATIONS_BROWSE_LIMITS.maximum}.`);
       const result = await executeOrganizationsBrowse(workerPeopleOrganizations(env).browse, input);
-      return listResult(name, args, result, formatOrganizationsBrowseText, organizationsBrowseCursor);
+      return listResult(name, args, result, formatOrganizationsBrowseText, organizationsBrowseCursor, dated);
     }
     case "get_meeting": {
       const input = mcpMeetingGetInput(args);
@@ -676,7 +691,7 @@ async function callTool(env, req, name, args, { federatedProvider = null } = {})
         if (input.limit != null && (input.limit < MEETINGS_BROWSE_LIMITS.minimum || input.limit > MEETINGS_BROWSE_LIMITS.maximum)) {
           return toolError(`limit must be a whole number from ${MEETINGS_BROWSE_LIMITS.minimum} through ${MEETINGS_BROWSE_LIMITS.maximum}.`);
         }
-        const present = presentList(formatMeetingsBrowseText);
+        const present = presentList(formatMeetingsBrowseText, dated);
         const fitPage = (page, cursorAfter) => fitResearchToolPage(page, {
           present, tool: name, arguments: args, cursorFor: (_row, returned) => cursorAfter(returned),
         });
@@ -724,7 +739,7 @@ async function callTool(env, req, name, args, { federatedProvider = null } = {})
         return toolError(`limit must be a whole number from ${LAND_PROJECTS_BROWSE_LIMITS.minimum} through ${LAND_PROJECTS_BROWSE_LIMITS.maximum}.`);
       }
       const result = await executeLandProjectsBrowse(workerLandProjectsBrowse(env), input);
-      return listResult(name, args, result, formatLandProjectsBrowseText, landProjectsBrowseCursor);
+      return listResult(name, args, result, formatLandProjectsBrowseText, landProjectsBrowseCursor, dated);
     }
     case "get_land_decision_path": {
       const input = mcpLandDecisionPathGetInput(args);

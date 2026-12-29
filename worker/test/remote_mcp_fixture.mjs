@@ -262,8 +262,18 @@ function canonicalize(value) {
   return Object.fromEntries(Object.keys(value).sort().map((key) => [key, canonicalize(value[key])]));
 }
 
+/**
+ * A tool's structured answer without its reading dates, which the connector adds to
+ * the provider's result and which grow old with the clock. record_dates.test.mjs
+ * covers them.
+ */
+export function answeredRecords(structuredContent) {
+  const { record_dates: _dates, ...records } = structuredContent;
+  return records;
+}
+
 export function semanticHash(value) {
-  const stable = structuredClone(value);
+  const stable = structuredClone(answeredRecords(value));
   if (stable?.retrieval) delete stable.retrieval.duration_ms;
   return createHash("sha256").update(JSON.stringify(canonicalize(stable))).digest("hex");
 }
@@ -376,7 +386,8 @@ export function createRemoteMcpFixtureEnv() {
         },
         async first() {
           const result = prepared.get(...args) ?? null;
-          reads.push({ capability_reference: "notice.get@1", rows_read: result ? 1 : 0 });
+          // The day the notices were last read is a date on the answer, not a record read for it.
+          if (!sql.includes("ingest_state")) reads.push({ capability_reference: "notice.get@1", rows_read: result ? 1 : 0 });
           return result;
         },
       };

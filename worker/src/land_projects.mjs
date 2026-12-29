@@ -156,14 +156,18 @@ export async function completeLandProjectPopulation(env) {
     if (id && !byId.has(id)) byId.set(id, row);
   }
   const activeLookup = await landPresentation().loadZapProjectsLookup(env);
+  // A row the active lookup does not carry was last read when the floor was built.
+  const activeIds = new Set();
   for (const row of Array.isArray(activeLookup?.record?.rows) ? activeLookup.record.rows : []) {
     const id = clean(row?.project_id);
     if (!id) continue;
+    activeIds.add(id);
     byId.set(id, { ...(byId.get(id) || {}), ...row });
   }
 
   return {
     rows: [...byId.values()],
+    populationOf: (projectId) => (activeIds.has(projectId) ? "active_lookup" : "warehouse_floor"),
     generated_at: activeLookup?.record?.materialized_at || floor.materialized_at || null,
     sources: {
       warehouse_floor: { row_count: floor.rowCount, materialized_at: floor.materialized_at },
@@ -232,7 +236,7 @@ function collectConflicts(landActions) {
  * thinner Open-Data-only warehouse/default-ULURP row. Richness is carried
  * explicitly rather than guessed from shape.
  */
-export function projectLandProject(record, { richness = "open_data_only", populationAsOf = null, nowMs = Date.now() } = {}) {
+export function projectLandProject(record, { richness = "open_data_only", populationAsOf = null, population = null, nowMs = Date.now() } = {}) {
   const resolved = landPresentation().resolveLandActionProcedures(record);
   const decisionPath = landPresentation().publicLandDecisionPathView(landPresentation().buildLandDecisionPathView(record, { generatedAt: populationAsOf }));
   const projectId = resolved.project_id || clean(record?.project_id);
@@ -311,6 +315,7 @@ export function projectLandProject(record, { richness = "open_data_only", popula
       as_of: isExact ? (record.generated_at || populationAsOf || "unknown") : (populationAsOf || "unknown"),
       generated_at: isExact ? (record.generated_at || null) : null,
       population_as_of: populationAsOf,
+      ...(isExact || !population ? {} : { population }),
       stale: isExact ? !landPresentation().outcomeCacheIsFresh(record, nowMs) : null,
     },
   };
@@ -338,10 +343,16 @@ export function workerLandProjectGet(env, { nowMs = Date.now() } = {}) {
         if (!row) {
           return { capability_reference: LAND_PROJECT_GET_CAPABILITY_REFERENCE, availability: "not_yet_public", project: null, error: "not-found" };
         }
+        const source = population.populationOf?.(projectId);
         return {
           capability_reference: LAND_PROJECT_GET_CAPABILITY_REFERENCE,
           availability: "available",
-          project: projectLandProject(row, { richness: "open_data_only", populationAsOf: population.generated_at, nowMs }),
+          project: projectLandProject(row, {
+            richness: "open_data_only",
+            populationAsOf: population.sources[source]?.materialized_at || population.generated_at,
+            population: source,
+            nowMs,
+          }),
           error: null,
         };
       } catch (error) {
@@ -374,6 +385,7 @@ export function workerLandDecisionPathGet(env, { nowMs = Date.now() } = {}) {
           availability: "available",
           project_id: projectResult.project.project_id,
           decision_path: projectResult.project.decision_path,
+          freshness: projectResult.project.freshness,
           error: null,
         };
       } catch (error) {

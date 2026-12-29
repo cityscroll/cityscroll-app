@@ -25,6 +25,7 @@ import edgeWorker from "../site/pages_edge.mjs";
 import { loadRulesPage, parseRulesQuery, renderRulesCapabilityPage, renderRulesCapabilityXml, rulesHref } from "../site/rules_capability_page.mjs";
 import { assertCapabilityParity, auditCapabilityHtml } from "../tools/verify_capability_ui_tier1.mjs";
 import { handleMcp, workerExamsBrowse, workerRulesBrowse } from "../worker/src/mcp.mjs";
+import { answeredRecords } from "../worker/test/remote_mcp_fixture.mjs";
 
 const RULES_MODEL = JSON.parse(fs.readFileSync("site/data/rules_domain_observations.json", "utf8"));
 const LANE = JSON.parse(fs.readFileSync("site/data/rules_semantic_lane.json", "utf8"));
@@ -408,12 +409,12 @@ test("the MCP tools return the same projection the documents render", async () =
 
   const rules = await call("browse_rules", { stage: "public_process", limit: 10 });
   assert.equal(rules.result.structuredContent.capability_reference, "rules.browse@1");
-  assert.deepEqual(rules.result.structuredContent, rulesBrowseFromModel(model, { stage: "public_process", limit: 10 }));
+  assert.deepEqual(answeredRecords(rules.result.structuredContent), rulesBrowseFromModel(model, { stage: "public_process", limit: 10 }));
   assert.match(rules.result.content[0].text, /structuredContent/);
 
   const exams = await call("browse_exams", { status: "open", as_of: "2026-12-02", limit: 5 });
   assert.equal(exams.result.structuredContent.capability_reference, "exams.browse@1");
-  assert.deepEqual(exams.result.structuredContent, examsBrowseFromModel(EXAMS_MODEL, { status: "open", asOf: "2026-12-02", limit: 5 }));
+  assert.deepEqual(answeredRecords(exams.result.structuredContent), examsBrowseFromModel(EXAMS_MODEL, { status: "open", asOf: "2026-12-02", limit: 5 }));
   assert.match(exams.result.content[0].text, /DCAS open-exam schedule last checked/);
 
   const tooMany = await call("browse_rules", { limit: 26 });

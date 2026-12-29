@@ -323,6 +323,32 @@ export function procurementSourceRecordsFromMaterializations(spine, awards, nati
   ];
 }
 
+/**
+ * When each source was last read. The model is rebuilt far more often than some of its
+ * sources are read, so the build time is not the date of the records.
+ */
+export function procurementSourceReadDates({ spine, awards, mta, nativeFixtures } = {}) {
+  const spineSources = spine?.sources || {};
+  const native = (system) => (nativeFixtures?.fixtures || [])
+    .filter((row) => row?.source_system === system).map((row) => row.retrieved_at)
+    .reduce((oldest, at) => (at && (!oldest || at < oldest) ? at : oldest), null);
+  const readAt = {
+    checkbook_contracts: spineSources.checkbook_contracts?.pulled_at,
+    checkbook_spending: spineSources.checkbook_spending?.pulled_at,
+    checkbook_nycha_contracts: spineSources.checkbook_nycha_contracts?.retrieved_at,
+    passport_public_contracts: spineSources.passport_contracts?.population?.pulled_on,
+    passport_public_rfx: spineSources.passport_rfx?.population?.pulled_on || spineSources.passport_contracts?.population?.pulled_on,
+    city_record: awards?.source_snapshot?.snapshot_date || awards?.materialized_at,
+    mta_annual_contracts: mta?.retrieval?.annual_contracts || mta?.generated_at,
+    mta_cd_awards: mta?.retrieval?.cd_awards || mta?.generated_at,
+    nys_contract_reporter: native("nys_contract_reporter"),
+    mta_current_opportunities: native("mta_current_opportunities"),
+    mta_bid_results: native("mta_bid_results"),
+  };
+  return Object.fromEntries(Object.entries(readAt).filter(([, at]) => at)
+    .map(([source, at]) => [source, { status: "available", generated_at: at }]));
+}
+
 export function buildProcurementArtifacts(spine, awards, options = {}) {
   const nativeFixtures = options.nativeFixtures ?? (
     Array.isArray(spine?.rows?.passport_contracts) && spine.rows.passport_contracts.length
@@ -363,6 +389,7 @@ export function buildProcurementArtifacts(spine, awards, options = {}) {
   const unsigned = {
     ...buildSharedProcurementReadModel({
       sourceRecords,
+      sourceStatus: procurementSourceReadDates({ spine, awards, mta: options.mtaSources, nativeFixtures }),
       checkbookLookupRows,
       generatedAt: spine?.generated_at || null,
       now: spine?.generated_at || null,

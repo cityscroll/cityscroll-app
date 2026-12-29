@@ -15,6 +15,7 @@ import {
   workerPeopleOrganizations,
 } from "../src/people_organizations.mjs";
 import { handleMcp } from "../src/mcp.mjs";
+import { answeredRecords } from "./remote_mcp_fixture.mjs";
 
 const model = {
   schema: "cityscroll.people_organizations_read_model.v1",
@@ -63,14 +64,15 @@ test("HTTP and MCP adapters delegate to the same capability result", async () =>
   const browseHttp = await handlePeopleOrganizations(new Request("https://api.cityscroll.org/people-organizations?q=parks&limit=1"), env);
   assert.deepEqual(await browseHttp.json(), browse);
   const mcp = await handleMcp(post({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "get_person_or_organization", arguments: { entity_id: "official:42" } } }), { ...env, SUBS: new MockKV() });
-  assert.deepEqual((await mcp.json()).result.structuredContent, direct);
+  assert.deepEqual(answeredRecords((await mcp.json()).result.structuredContent), direct);
   const mcpBrowse = await handleMcp(post({ jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "browse_organizations", arguments: { query: "parks", limit: 1 } } }), { ...env, SUBS: new MockKV() });
-  assert.deepEqual((await mcpBrowse.json()).result.structuredContent, browse);
+  assert.deepEqual(answeredRecords((await mcpBrowse.json()).result.structuredContent), browse);
 });
 
 test("unknown exact ids remain not-yet-public and invalid kinds fail closed", async () => {
   const missing = await executePeopleGet(workerPeopleOrganizations(env).get, { entityId: "agency:id:unknown" });
-  assert.deepEqual(missing, { capability_reference: PEOPLE_GET_CAPABILITY_REFERENCE, availability: "not_yet_public", person_or_organization: null, error: "not-found" });
+  assert.deepEqual(missing, { capability_reference: PEOPLE_GET_CAPABILITY_REFERENCE, availability: "not_yet_public", person_or_organization: null, freshness: missing.freshness, error: "not-found" });
+  assert.ok(missing.freshness.as_of, "a miss still says how old the copy that was searched is");
   await assert.rejects(() => executeOrganizationsBrowse(workerPeopleOrganizations(env).browse, { kind: "not-a-kind" }), /row kind/);
 });
 

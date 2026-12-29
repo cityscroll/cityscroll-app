@@ -131,7 +131,9 @@ test("the HTTP route and the tool give the same answer", async () => {
   const ask = (query) => handleVendorPayments(new Request(`https://api.cityscroll.org/vendor-payments${query}`), env);
   const response = await ask("?company=AECOM%20USA%20Inc");
   assert.equal(response.status, 200);
-  assert.deepEqual(await response.json(), (await call("get_vendor_payments", { company: "AECOM USA Inc" }, env)).structuredContent);
+  const { record_dates: [paid], ...answer } = (await call("get_vendor_payments", { company: "AECOM USA Inc" }, env)).structuredContent;
+  assert.deepEqual(await response.json(), answer);
+  assert.deepEqual([paid.kind, paid.last_read_at], ["payments", answer.freshness.as_of]);
   assert.match(await (await ask("?company=AECOM&format=text")).text(), /money paid, not contract value/);
   assert.deepEqual([(await ask("")).status, (await ask("?company=no%20such%20firm")).status], [400, 404]);
 });

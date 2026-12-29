@@ -13,6 +13,7 @@ import {
   workerContractsAnalysis,
 } from "../src/contracts.mjs";
 import { handleMcp } from "../src/mcp.mjs";
+import { answeredRecords } from "./remote_mcp_fixture.mjs";
 
 const projection = {
   schema: "cityscroll.analytical_projection.v1",
@@ -86,7 +87,7 @@ test("HTTP and MCP adapters delegate without reconstructing the analysis", async
   const mcp = await handleMcp(post({ jsonrpc: "2.0", id: 1, method: "tools/call", params: {
     name: "analyze_contracts", arguments: { group_by: "vendor", measure: "current", agency: "Agency A", limit: 10 },
   } }), env);
-  assert.deepEqual((await mcp.json()).result.structuredContent, direct);
+  assert.deepEqual(answeredRecords((await mcp.json()).result.structuredContent), direct);
 
   const source = readFileSync(new URL("../src/contracts.mjs", import.meta.url), "utf8");
   const mcpSource = readFileSync(new URL("../src/mcp.mjs", import.meta.url), "utf8");

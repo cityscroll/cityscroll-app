@@ -295,10 +295,13 @@ export async function refreshHearings(env, fetchImpl = fetch, now = new Date(), 
   let communityBoardIndex = options.communityBoardIndex || null;
   if (!communityBoardIndex && options.includeCommunityBoard === true) {
     const rows = await loadMeetingRows(env, { todayISO: todayISO(now) });
+    const boardRows = rows.filter((row) => row?.source_system === "community_board");
     communityBoardIndex = {
-      generated_at: rows.find((row) => row?.source_system === "community_board")?.source_receipt?.observed_at || null,
+      // A row keeps the day it was last seen on its board's calendar, so rows differ.
+      // The boards as a whole were last read when the newest of them was.
+      generated_at: boardRows.map((row) => row.source_receipt?.observed_at || "").reduce((newest, at) => (at > newest ? at : newest), "") || null,
       coverage: { source: "route-read-model", row_count: rows.length },
-      rows: rows.filter((row) => row?.source_system === "community_board"),
+      rows: boardRows,
     };
   }
   const nycLegistarEventsIndex = await loadUpcomingCouncilMeetingsIndex(

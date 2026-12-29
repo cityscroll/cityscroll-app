@@ -20,6 +20,7 @@ import {
   workerProcurementContracts,
 } from "../src/contracts.mjs";
 import { handleMcp } from "../src/mcp.mjs";
+import { answeredRecords } from "./remote_mcp_fixture.mjs";
 
 function sourceRecord(sourceSystem, sourceSystemId, snapshot) {
   return {
@@ -134,7 +135,7 @@ test("HTTP and MCP adapters delegate to the same capability semantics", async ()
   const mcpGet = await handleMcp(post({ jsonrpc: "2.0", id: 1, method: "tools/call", params: {
     name: "get_contract", arguments: { procurement_id: firstId },
   } }), { ...env, SUBS: new MockKV() });
-  assert.deepEqual((await mcpGet.json()).result.structuredContent, direct);
+  assert.deepEqual(answeredRecords((await mcpGet.json()).result.structuredContent), direct);
   // Capability-layer camelCase is not an MCP wire alias: the published
   // input_schema requires procurement_id. Callers (including the live canary)
   // must use the snake_case wire name or the tool returns a bounded error.
@@ -147,7 +148,7 @@ test("HTTP and MCP adapters delegate to the same capability semantics", async ()
   const mcpBrowse = await handleMcp(post({ jsonrpc: "2.0", id: 2, method: "tools/call", params: {
     name: "browse_contracts", arguments: { vendor: "HNTB", limit: 1 },
   } }), { ...env, SUBS: new MockKV() });
-  assert.deepEqual((await mcpBrowse.json()).result.structuredContent, browse);
+  assert.deepEqual(answeredRecords((await mcpBrowse.json()).result.structuredContent), browse);
 });
 
 test("missing objects retain not-yet-public state across capability and HTTP", async () => {

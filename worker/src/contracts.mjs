@@ -349,7 +349,7 @@ export function workerContractsBrowse(env) {
               matched_current_registered_amount: matches.reduce((sum, row) => sum + (Number.isFinite(Number(row.current_registered_amount)) ? Number(row.current_registered_amount) : 0), 0),
               filter_options: registeredFilterOptions(projection.rows),
             },
-            freshness: { as_of: projection.generated_at || projection.snapshot_date || "unknown" }, error: null,
+            freshness: { as_of: projection.source_population?.observed_at || projection.generated_at || projection.snapshot_date || "unknown" }, error: null,
           };
           const paginate = () => {
             result.pagination.returned = results.length;

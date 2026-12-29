@@ -114,3 +114,24 @@ test("Community Board cards link to the board institution without Council person
   assert.equal(staff.detail, "District Manager");
   assert.doesNotMatch(renderPeopleOrganizationRow(staff), /member|votes|finance|lobbying/i);
 });
+
+test("the model carries the date of each input and takes the oldest as its own", () => {
+  const model = buildPeopleOrganizationsReadModel({
+    people: { retrieved_at: "2026-12-27T22:55:11.776Z", by_person_id: {} },
+    committees: { generated_at: "2026-12-04T15:20:09Z", nodes: [] },
+    agencies: {
+      generated_at: "12796|2026-08-06T00:00:00Z|2026-12-27T15:46:10.084Z",
+      provenance: { intelligence_generated_at: "2026-12-27T15:46:10.084Z", vendor_rollup_as_of: "2026-12-19" },
+      by_id: {},
+    },
+    hires: { generated_at: "2026-12-27T15:40:44.930Z", notices: [] },
+  });
+  assert.deepEqual(model.input_dates.map(({ id, read_at }) => [id, read_at]), [
+    ["council-members", "2026-12-27T22:55:11.776Z"],
+    ["council-committees", "2026-12-04T15:20:09Z"],
+    ["agencies", "2026-12-27T15:46:10.084Z"],
+    ["vendors", "2026-12-19"],
+    ["appointments", "2026-12-27T15:40:44.930Z"],
+  ]);
+  assert.equal(model.generated_at, "2026-12-04T15:20:09Z");
+});

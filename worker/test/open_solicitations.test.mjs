@@ -71,6 +71,7 @@ function openD1(rows) {
     vendor_name TEXT,
     ingested_at TEXT
   )`);
+  sqlite.exec("CREATE TABLE IF NOT EXISTS ingest_state (k TEXT PRIMARY KEY, v TEXT)");
   const insert = sqlite.prepare(`INSERT INTO notices (
     request_id, pin, start_date, due_date, agency, type_of_notice, category,
     short_title, selection_method, contract_amount, vendor_name, ingested_at
@@ -86,6 +87,7 @@ function openD1(rows) {
     prepare(sql) {
       const statement = sqlite.prepare(sql);
       return {
+        async first() { return statement.get() ?? null; },
         bind(...args) {
           return {
             async first() { return statement.get(...args) ?? null; },
@@ -232,7 +234,7 @@ test("GET /open-solicitations is edge-cacheable and matches the fixture predicat
     assert.equal(body.population.state, "partial");
     assert.ok(body.population.reasons.includes("page"));
     assert.equal(body.count, 5);
-    assert.equal(body.mirror_ingested_at, "2026-11-01T11:00:00.000Z");
+    assert.equal(body.mirror_ingested_at, "2026-11-01T12:00:00.000Z");
     assert.ok(body.notices.every((row) => row.type_of_notice_description === "Solicitation"));
     assert.ok(body.notices.every((row) => String(row.due_date) > "2026-11-01"));
     const ids = body.notices.map((row) => row.request_id);

@@ -149,7 +149,7 @@ test("noticeSearchLanes runs independent D1 queries concurrently", async () => {
     assert.ok(response.lanes.contracts);
     assert.ok(response.lanes.rules);
     assert.ok(stats.maxInFlight >= 2, `expected concurrent D1 lanes, saw max ${stats.maxInFlight}`);
-    assert.ok(stats.queries.some((sql) => /MAX\(ingested_at\) AS as_of FROM notices/i.test(sql)));
+    assert.ok(stats.queries.some((sql) => /ingest_last_success_at/.test(sql)));
     assert.ok(stats.queries.some((sql) => /ocp_awards_warehouse/i.test(sql)));
     assert.ok(stats.queries.some((sql) => /keyword_search_families/i.test(sql)));
   } finally {
@@ -225,7 +225,7 @@ test("noticeMirrorAsOf caches the notices metadata read per binding until reset"
   let calls = 0;
   const db = {
     prepare(sql) {
-      assert.match(sql, /MAX\(ingested_at\) AS as_of FROM notices/i);
+      assert.match(sql, /ingest_last_success_at/);
       calls += 1;
       return {
         async first() { return { as_of: "2026-08-01T00:00:00.000Z" }; },

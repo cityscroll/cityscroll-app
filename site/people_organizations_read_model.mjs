@@ -83,6 +83,22 @@ function sourceDate(...values) {
   return values.map((value) => clean(value, 40)).find(Boolean) || null;
 }
 
+/** The published files this model is made from, each with the day it was last read. */
+function inputDates(inputs) {
+  return inputs
+    .filter(([, , , present]) => present)
+    .map(([id, label, value]) => {
+      const at = clean(value, 40);
+      return { id, label, read_at: Number.isFinite(Date.parse(at)) ? at : null };
+    });
+}
+
+/** A model is only as new as its oldest part. */
+function oldestInputDate(dates) {
+  return dates.map((input) => input.read_at).filter(Boolean)
+    .reduce((oldest, at) => (!oldest || Date.parse(at) < Date.parse(oldest) ? at : oldest), null);
+}
+
 function officialRows(people = {}) {
   return Object.values(people.by_person_id || {})
     .filter((person) => clean(person?.person_id, 80) && clean(person?.person_name))
@@ -582,6 +598,16 @@ export function buildPeopleOrganizationsReadModel(sources = {}) {
     ...vendorRows(agencies, sources.awards || {}),
     ...noticeOnlyHireRows(hires),
   ];
+  const dates = inputDates([
+    ["council-members", "City Council members", people.retrieved_at, people.by_person_id],
+    ["council-committees", "City Council committees", committees.generated_at, committees.nodes],
+    ["agencies", "City agencies", agencies.provenance?.intelligence_generated_at || agencies.generated_at, agencies.by_id],
+    ["vendors", "Vendors in agency award records", agencies.provenance?.vendor_rollup_as_of || agencies.generated_at, agencies.by_id],
+    ["community-board-places", "Community boards", places.generated_at, places.nodes],
+    ["community-board-people", "Community board members", communityBoardPeople.observed_on, communityBoardPeople.observed_on],
+    ["community-board-committees", "Community board committees", communityBoardCommittees.observed_on, communityBoardCommittees.observed_on],
+    ["appointments", "City job appointments", hires.generated_at, hires.notices],
+  ]);
   const order = new Map(PEOPLE_ORGANIZATION_ROW_KINDS.map((kind, index) => [kind, index]));
   rows.sort((left, right) => (order.get(left.kind) - order.get(right.kind))
     || left.label.localeCompare(right.label)
@@ -596,6 +622,7 @@ export function buildPeopleOrganizationsReadModel(sources = {}) {
     counts: Object.fromEntries(PEOPLE_ORGANIZATION_ROW_KINDS.map((kind) => [kind, rows.filter((row) => row.kind === kind).length])),
     relation_states: [...RELATION_STATES],
     institutions: [...PEOPLE_ORGANIZATION_INSTITUTIONS],
-    generated_at: sourceDate(people.retrieved_at, committees.generated_at, agencies.generated_at, places.generated_at, hires.generated_at, communityBoardPeople.observed_on, communityBoardCommittees.observed_on),
+    input_dates: dates,
+    generated_at: oldestInputDate(dates),
   };
 }

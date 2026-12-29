@@ -65,7 +65,6 @@ test("MCP structured results preserve direct-provider semantics and declared bou
     }
     assert.deepEqual(adapterFixture.reads.map(({ capability_reference: reference }) => reference), [
       "notice.search@1",
-      "notice.get@1",
       "notice.search@1",
       // The publication dates the search covers.
       "notice.search@1",

@@ -3,6 +3,7 @@ import { RESEARCH_IDENTIFIER_SAMPLE_DEFAULT, RESEARCH_IDENTIFIER_SAMPLE_MAXIMUM 
 // Keep this module free of request handling and optional Worker-only dependencies so
 // topology tests can inspect the public tool contract in the site Unit family.
 
+import { DATED_TOOLS, RECORD_DATES_OUTPUT_SCHEMA } from "./record_dates.mjs";
 import {
   FEDERATED_SEARCH_CAPABILITY_REFERENCE,
   FEDERATED_SEARCH_LENS_IDS,
@@ -398,7 +399,7 @@ const PEOPLE_GET_OUTPUT_SCHEMA = Object.freeze({
   properties: {
     capability_reference: { type: "string", const: PEOPLE_GET_CAPABILITY_REFERENCE },
     availability: { type: "string", enum: ["available", "not_yet_public", "unavailable"] },
-    person_or_organization: { type: ["object", "null"] }, error: { type: ["string", "null"] },
+    person_or_organization: { type: ["object", "null"] }, freshness: { type: ["object", "null"] }, error: { type: ["string", "null"] },
   },
 });
 const ORGANIZATIONS_BROWSE_OUTPUT_SCHEMA = Object.freeze({
@@ -687,6 +688,7 @@ const LAND_DECISION_PATH_GET_OUTPUT_SCHEMA = Object.freeze({
     availability: { type: "string", enum: ["available", "not_yet_public", "unavailable"] },
     project_id: { type: ["string", "null"] },
     decision_path: { type: ["object", "null"] },
+    freshness: { type: ["object", "null"] },
     error: { type: ["string", "null"] },
   },
 });
@@ -1369,7 +1371,12 @@ const MCP_CAPABILITY_GAPS_BINDING = Object.freeze({
   annotations: MCP_PUBLIC_READ_ANNOTATIONS,
 });
 
-export const MCP_TOOLS = [...MCP_REGISTERED_AND_PILOT_TOOLS, MCP_CAPABILITY_GAPS_TOOL].map((tool) =>
+export const MCP_TOOLS = [
+  ...MCP_REGISTERED_AND_PILOT_TOOLS.map((tool) => (DATED_TOOLS.includes(tool.name) ? { ...tool, outputSchema: { ...tool.outputSchema,
+    properties: { ...tool.outputSchema.properties, record_dates: RECORD_DATES_OUTPUT_SCHEMA },
+  } } : tool)),
+  MCP_CAPABILITY_GAPS_TOOL,
+].map((tool) =>
   tool.annotations === MCP_PUBLIC_READ_ANNOTATIONS ? { ...tool, inputSchema: { ...tool.inputSchema,
     properties: { ...tool.inputSchema.properties,
       identifier_path: { type: "string", maxLength: 1024, description: "JSON Pointer to the identifier array named by a continuation." },
