@@ -31,6 +31,26 @@ test("a dry run prints the request body and header names only", () => {
   assert.equal(JSON.parse(dryRun(["--list"], { MCP_DEVELOPER_KEY: FAKE_KEY }).stdout).body.method, "tools/list");
 });
 
+test("a request the endpoint did not count in the developer bucket fails and says so", async () => {
+  const { main } = await import("../tools/mcp_developer_call.mjs");
+  const answer = (headers) => async () => new Response(JSON.stringify({ jsonrpc: "2.0", id: 1, result: { tools: [] } }), { headers });
+  const run = async (send) => {
+    const printed = [];
+    const warned = [];
+    const status = await main(["--list"], { env: { MCP_DEVELOPER_KEY: FAKE_KEY }, print: (line) => printed.push(line), warn: (line) => warned.push(line), send });
+    assert.ok(!`${printed}${warned}`.includes(FAKE_KEY));
+    assert.doesNotMatch(`${printed}${warned}`, TOKEN);
+    return { status, printed, warned };
+  };
+  const counted = await run(answer({ "X-CityScroll-MCP-Meter": "mcpdev" }));
+  assert.equal(counted.status, 0);
+  assert.deepEqual(counted.warned, ["Counted in the developer bucket."]);
+  const fellBack = await run(answer({}));
+  assert.equal(fellBack.status, 1);
+  assert.equal(fellBack.printed.length, 1, "the answer is still printed");
+  assert.match(fellBack.warned.join(" "), /did not accept the developer token.*counted in the public bucket.*MCP_DEVELOPER_KEY/);
+});
+
 test("a key file is read only with mode 0600", () => {
   const folder = mkdtempSync(join(tmpdir(), "developer-key-"));
   const file = join(folder, "key");

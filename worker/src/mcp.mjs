@@ -145,6 +145,7 @@ import {
   deploymentIdentityFromEnv,
   resolveMcpCallerClass,
   scheduleMcpUsageObservation,
+  MCP_METER_HEADER,
 } from "./lib/mcp_usage.mjs";
 import { workerCitedPassages, formatCitedPassagesText } from "./cited_retrieval.mjs";
 import { vendorPaymentReader, workerD1EntityDossier } from "./entity_dossier.mjs";
@@ -854,9 +855,21 @@ function rpc(id, result, error) {
   return error ? { jsonrpc: "2.0", id, error } : { jsonrpc: "2.0", id, result };
 }
 
-export async function handleMcp(req, env, { federatedProvider = null } = {}) {
+export async function handleMcp(req, env, options = {}) {
   const startedAt = Date.now();
-  const { observationClass, developerTokenValid } = await resolveMcpCallerClass(req, env);
+  const caller = await resolveMcpCallerClass(req, env);
+  const counted = { meter: null };
+  const response = await answerMcp(req, env, options, caller, counted, startedAt);
+  // A request with a valid developer token is told which daily meter counted it, so
+  // the caller can tell an accepted token from one that fell back to the public meter.
+  // No other request gets the header.
+  if (!caller.developerTokenValid || !counted.meter) return response;
+  const told = new Response(response.body, response);
+  told.headers.set(MCP_METER_HEADER, counted.meter);
+  return told;
+}
+
+async function answerMcp(req, env, { federatedProvider = null }, { observationClass, developerTokenValid }, counted, startedAt) {
   const deploymentIdentity = deploymentIdentityFromEnv(env);
   const baseObservation = {
     observation_class: observationClass,
@@ -896,6 +909,7 @@ export async function handleMcp(req, env, { federatedProvider = null } = {}) {
   // Internal testing with a valid MCP developer token has its own bucket for that address.
   const ip = req.headers.get("CF-Connecting-IP") || "";
   const { meter, actor, limit } = machineClientMeterIdentity(profile, ip, { developer: developerTokenValid });
+  counted.meter = meter;
   const cap = limit ?? (meter === DEVELOPER_TOKEN_METER
     ? Number(env.MCP_DEVELOPER_MAX_PER_DAY) || MCP_DEFAULT_DEVELOPER_PER_DAY
     : Number(env.MCP_MAX_PER_IP_DAY) || MCP_DEFAULT_PER_IP_DAY);
