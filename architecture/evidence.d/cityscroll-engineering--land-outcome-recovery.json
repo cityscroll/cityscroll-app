@@ -15,7 +15,7 @@
     },
     {
       "id": "remaining-browse-land-seam",
-      "path": "ops/first-class-refresh/application-runtime-release-pin.json#land"
+      "path": "ops/application-runtime-release-pin.json#land"
     },
     {
       "id": "phase-completion-evidence",

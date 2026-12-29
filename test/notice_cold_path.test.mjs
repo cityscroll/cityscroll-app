@@ -21,7 +21,7 @@ import { NOTICE_MODULE_PRELOADS } from "../site/notice_module_preload.mjs";
 import { renderNoticeModulePreloadHTML } from "../site/pages_edge.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const PIN = JSON.parse(readFileSync(join(ROOT, "ops/first-class-refresh/application-runtime-release-pin.json"), "utf8"));
+const PIN = JSON.parse(readFileSync(join(ROOT, "ops/application-runtime-release-pin.json"), "utf8"));
 const BUDGET = JSON.parse(readFileSync(join(ROOT, "architecture/notice-cold-path-budget.json"), "utf8"));
 
 function lensChunk(name) {

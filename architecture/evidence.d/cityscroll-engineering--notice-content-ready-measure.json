@@ -15,7 +15,7 @@
     },
     {
       "id": "notice-primary-readiness-owner",
-      "path": "ops/first-class-refresh/application-runtime-release-pin.json#routing"
+      "path": "ops/application-runtime-release-pin.json#routing"
     }
   ]
 }

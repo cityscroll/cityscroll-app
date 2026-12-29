@@ -11,7 +11,7 @@
     },
     {
       "id": "rules-browse-lifecycle-report-action",
-      "path": "ops/first-class-refresh/application-runtime-release-pin.json#rules"
+      "path": "ops/application-runtime-release-pin.json#rules"
     },
     {
       "id": "rulemaking-lifecycle-report-fixtures",

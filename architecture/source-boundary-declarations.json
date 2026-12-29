@@ -64,7 +64,7 @@
       "classification": "served-site-module",
       "reason": "Browser import of a content-hashed compiled application runtime chunk. The pinned release records the chunk; the site does not vendor the bytes.",
       "targets": [
-        "ops/first-class-refresh/application-runtime-release-pin.json"
+        "ops/application-runtime-release-pin.json"
       ]
     },
     {
@@ -74,7 +74,7 @@
       "classification": "served-site-module",
       "reason": "Browser import of a content-hashed compiled application runtime chunk. The pinned release records the chunk; the site does not vendor the bytes.",
       "targets": [
-        "ops/first-class-refresh/application-runtime-release-pin.json"
+        "ops/application-runtime-release-pin.json"
       ]
     },
     {
@@ -84,7 +84,7 @@
       "classification": "served-site-module",
       "reason": "Browser import of a content-hashed compiled application runtime chunk. The pinned release records the chunk; the site does not vendor the bytes.",
       "targets": [
-        "ops/first-class-refresh/application-runtime-release-pin.json"
+        "ops/application-runtime-release-pin.json"
       ]
     },
     {
@@ -94,7 +94,7 @@
       "classification": "served-site-module",
       "reason": "Browser import of a content-hashed compiled application runtime chunk. The pinned release records the chunk; the site does not vendor the bytes.",
       "targets": [
-        "ops/first-class-refresh/application-runtime-release-pin.json"
+        "ops/application-runtime-release-pin.json"
       ]
     },
     {
@@ -104,7 +104,7 @@
       "classification": "served-site-module",
       "reason": "Browser import of a content-hashed compiled application runtime chunk. The pinned release records the chunk; the site does not vendor the bytes.",
       "targets": [
-        "ops/first-class-refresh/application-runtime-release-pin.json"
+        "ops/application-runtime-release-pin.json"
       ]
     },
     {

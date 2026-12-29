@@ -22,7 +22,7 @@ for (const cohort of ["meetings", "contracts-awards", "org-entity-geo", "lookup-
 
 {
   const { readPinnedFile } = await import("./hydrate_application_runtime_release.mjs");
-  const pin = JSON.parse(readFileSync("ops/first-class-refresh/application-runtime-release-pin.json", "utf8"));
+  const pin = JSON.parse(readFileSync("ops/application-runtime-release-pin.json", "utf8"));
   for (const file of pin.files) {
     await pinnedObject(file, async () => {
       downloads++;

@@ -7,11 +7,11 @@ export const AI_ENDPOINT = "https://api.cityscroll.org/mcp";
 export const CAPABILITY_DISCOVERY_MATRIX = Object.freeze([
   // [name, task, availability, render owner, disposition, placement]
   ["MCP", "Connect an assistant to public records", "available", "worker/src/mcp.mjs", "machine_connector", "introduction"],
-  ["Follow", "Follow a search", "available", "ops/first-class-refresh/application-runtime-release-pin.json", "existing_control", "scope_tools"],
+  ["Follow", "Follow a search", "available", "ops/application-runtime-release-pin.json", "existing_control", "scope_tools"],
   ["Calendar", "Save dated events", "available when dated", "site/calendar_subscription.mjs", "conditional_control", "scope_tools"],
-  ["Feeds", "Read a scoped feed", "available", "ops/first-class-refresh/application-runtime-release-pin.json", "existing_control", "scope_tools"],
-  ["Saved searches", "Keep a search in this browser", "available", "ops/first-class-refresh/application-runtime-release-pin.json", "browser_local", "more_tools"],
-  ["Collection/export", "Collect and export records", "available", "ops/first-class-refresh/application-runtime-release-pin.json", "browser_local", "more_tools"],
+  ["Feeds", "Read a scoped feed", "available", "ops/application-runtime-release-pin.json", "existing_control", "scope_tools"],
+  ["Saved searches", "Keep a search in this browser", "available", "ops/application-runtime-release-pin.json", "browser_local", "more_tools"],
+  ["Collection/export", "Collect and export records", "available", "ops/application-runtime-release-pin.json", "browser_local", "more_tools"],
   ["Evidence", "Inspect source and connections", "available", "site/guide_contextual_links.mjs", "contextual_control", "more_tools"],
   ["As-of", "Read records as of a day", "available", "site/guide_contextual_links.mjs", "contextual_control", "more_tools"],
   ["Comparative analysis", "Compare supported contract measures", "available when supported", "capabilities/contracts_analysis.mjs", "machine_analysis", "more_tools"],

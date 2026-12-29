@@ -19,7 +19,7 @@
     },
     {
       "id": "near-you-map-island",
-      "path": "ops/first-class-refresh/application-runtime-release-pin.json#map"
+      "path": "ops/application-runtime-release-pin.json#map"
     },
     {
       "id": "geography-navigation-shell-capture",

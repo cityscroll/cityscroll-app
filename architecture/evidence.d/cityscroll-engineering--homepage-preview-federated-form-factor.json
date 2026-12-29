@@ -15,7 +15,7 @@
     },
     {
       "id": "preview-scope-ui-seam",
-      "path": "ops/first-class-refresh/application-runtime-release-pin.json#search-share"
+      "path": "ops/application-runtime-release-pin.json#search-share"
     },
     {
       "id": "preview-all-sources-path",

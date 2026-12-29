@@ -17,7 +17,7 @@ import { fileURLToPath } from "node:url";
 import { runArchitectureFitness } from "./architecture_fitness.mjs";
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const PIN_PATH = path.join(ROOT, "ops/first-class-refresh/application-runtime-release-pin.json");
+const PIN_PATH = path.join(ROOT, "ops/application-runtime-release-pin.json");
 const PIN_SCHEMA = "cityscroll.application_runtime_release_pin.v1";
 
 export function readApplicationRuntimePin() {

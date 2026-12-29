@@ -23,7 +23,7 @@
     },
     {
       "id": "meeting-outcomes-client-destinations",
-      "path": "ops/first-class-refresh/application-runtime-release-pin.json#meetings"
+      "path": "ops/application-runtime-release-pin.json#meetings"
     },
     {
       "id": "legislative-matter-continuation-availability-tests",

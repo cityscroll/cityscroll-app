@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 
 export const PIN_SCHEMA = "cityscroll.application_runtime_release_pin.v1";
 export const RECEIPT_SCHEMA = "cityscroll.application_runtime_release_receipt.v1";
-export const DEFAULT_PIN = "ops/first-class-refresh/application-runtime-release-pin.json";
+export const DEFAULT_PIN = "ops/application-runtime-release-pin.json";
 export const DEFAULT_RECEIPT = ".artifacts/application-runtime-release-receipt.json";
 export const RUNTIME_PREFIX = "wincitywork/assets/application-runtime/";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");

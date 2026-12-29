@@ -11,7 +11,7 @@
     },
     {
       "id": "land-map-runtime",
-      "path": "ops/first-class-refresh/application-runtime-release-pin.json#map_runtime"
+      "path": "ops/application-runtime-release-pin.json#map_runtime"
     },
     {
       "id": "land-boundary-context-model",

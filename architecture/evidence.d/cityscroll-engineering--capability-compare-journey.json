@@ -11,7 +11,7 @@
     },
     {
       "id": "procurement-capability-journey-boot",
-      "path": "ops/first-class-refresh/application-runtime-release-pin.json#capability-compare"
+      "path": "ops/application-runtime-release-pin.json#capability-compare"
     },
     {
       "id": "procurement-capability-journey-tests",

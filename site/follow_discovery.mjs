@@ -34,7 +34,7 @@ function followingHrefFromWatch(watch, { base = FOLLOWING_BASE } = {}) {
 
 /** Surface → placement disposition used to close absent or inconsistent access. */
 export const FOLLOW_DISCOVERY_SURFACE_MATRIX = Object.freeze([
-  Object.freeze({ surface: "search", disposition: "positive_control", render_owner: "site/index.html + ops/first-class-refresh/application-runtime-release-pin.json" }),
+  Object.freeze({ surface: "search", disposition: "positive_control", render_owner: "site/index.html + ops/application-runtime-release-pin.json" }),
   Object.freeze({ surface: "browse", disposition: "repair", render_owner: "site/browse_view.mjs" }),
   Object.freeze({ surface: "now", disposition: "repair", render_owner: "site/now_view.mjs + site/primary_document_view.mjs" }),
   Object.freeze({ surface: "near_you", disposition: "repair", render_owner: "site/near_you_view.mjs" }),

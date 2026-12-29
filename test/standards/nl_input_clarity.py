@@ -27,7 +27,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).parents[2]
 SITE_ROOT = ROOT / "site"
-RUNTIME_PIN = ROOT / "ops/first-class-refresh/application-runtime-release-pin.json"
+RUNTIME_PIN = ROOT / "ops/application-runtime-release-pin.json"
 
 
 def pin_cache_dir():

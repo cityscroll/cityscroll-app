@@ -11,15 +11,15 @@
     },
     {
       "id": "remaining-browse-source-seams",
-      "path": "ops/first-class-refresh/application-runtime-release-pin.json#feed-actions"
+      "path": "ops/application-runtime-release-pin.json#feed-actions"
     },
     {
       "id": "remaining-browse-land-seam",
-      "path": "ops/first-class-refresh/application-runtime-release-pin.json#land"
+      "path": "ops/application-runtime-release-pin.json#land"
     },
     {
       "id": "remaining-browse-exams-seam",
-      "path": "ops/first-class-refresh/application-runtime-release-pin.json#exams"
+      "path": "ops/application-runtime-release-pin.json#exams"
     },
     {
       "id": "remaining-browse-people-seam",

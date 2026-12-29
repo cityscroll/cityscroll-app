@@ -19,7 +19,7 @@ import { dirname, join, posix, resolve } from "node:path";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE_ROOT = join(ROOT, "site");
-const PIN_PATH = join(ROOT, "ops/first-class-refresh/application-runtime-release-pin.json");
+const PIN_PATH = join(ROOT, "ops/application-runtime-release-pin.json");
 const PIN = JSON.parse(readFileSync(PIN_PATH, "utf8"));
 const PIN_FILES = new Map((PIN.files || []).map((file) => [`/${file.path}`, file]));
 export const MAIN_URL_PATH = PIN.entrypoints.main.bundle_url;

@@ -1677,7 +1677,7 @@
       "aliases": [],
       "supersedes": [],
       "introduced_version": "1.0.0",
-      "owner_source_path": "ops/first-class-refresh/application-runtime-release-pin.json"
+      "owner_source_path": "ops/application-runtime-release-pin.json"
     },
     {
       "component_id": "browse-contracts-results",
@@ -1705,7 +1705,7 @@
       "aliases": [],
       "supersedes": [],
       "introduced_version": "1.0.0",
-      "owner_source_path": "ops/first-class-refresh/application-runtime-release-pin.json"
+      "owner_source_path": "ops/application-runtime-release-pin.json"
     },
     {
       "component_id": "browse-filter-apply",
@@ -1735,7 +1735,7 @@
       "aliases": [],
       "supersedes": [],
       "introduced_version": "1.0.0",
-      "owner_source_path": "ops/first-class-refresh/application-runtime-release-pin.json"
+      "owner_source_path": "ops/application-runtime-release-pin.json"
     },
     {
       "component_id": "browse-results",
@@ -1907,7 +1907,7 @@
       "aliases": [],
       "supersedes": [],
       "introduced_version": "1.0.0",
-      "owner_source_path": "ops/first-class-refresh/application-runtime-release-pin.json"
+      "owner_source_path": "ops/application-runtime-release-pin.json"
     },
     {
       "component_id": "near-you-borough",
@@ -2056,7 +2056,7 @@
       "aliases": [],
       "supersedes": [],
       "introduced_version": "1.0.0",
-      "owner_source_path": "ops/first-class-refresh/application-runtime-release-pin.json"
+      "owner_source_path": "ops/application-runtime-release-pin.json"
     },
     {
       "component_id": "near-you-scope-change",
@@ -2114,7 +2114,7 @@
       "aliases": [],
       "supersedes": [],
       "introduced_version": "1.0.0",
-      "owner_source_path": "ops/first-class-refresh/application-runtime-release-pin.json"
+      "owner_source_path": "ops/application-runtime-release-pin.json"
     },
     {
       "component_id": "search-results",

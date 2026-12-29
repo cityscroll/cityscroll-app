@@ -27,7 +27,7 @@
     },
     {
       "id": "contracts-browse-scoped-surface",
-      "path": "ops/first-class-refresh/application-runtime-release-pin.json#money-list"
+      "path": "ops/application-runtime-release-pin.json#money-list"
     },
     {
       "id": "prime-owned-source-normalization",
