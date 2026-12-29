@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.procurement_planning.manifest.v1",
-  "generated_at": "2026-12-18T13:13:24Z",
+  "generated_at": "2026-12-29T18:35:09Z",
   "fiscal_year": 2027,
   "contract": {
     "unmatched_rows_remain_unmatched": true,
@@ -12,12 +12,12 @@
     {
       "source": "mocs_ll63_index",
       "url": "https://www.nyc.gov/site/mocs/resources/standard-prof-services-ll63.page",
-      "sha256": "1e0b1ee89c376413d38d2d6e18458048634d39808f85ace01af9e6829f4582fb"
+      "sha256": "ad5cb4ff42b0e5ac02c1c8acdf7a2aba32c3a0e54955ed220d0287fa328179bd"
     },
     {
       "source": "mocs_ll1_index",
       "url": "https://www.nyc.gov/site/mocs/resources/m-wbe-ll1.page",
-      "sha256": "c06bab9a3049844c8bbbdf601c55a7d5ad40d3b7bf0a5e170a3817a94eb1de37"
+      "sha256": "52396c88736601d5ecdf599de651147b860f05f6fbd4f6202f6af8704478bb30"
     },
     {
       "source": "mocs_ll63",
@@ -25,7 +25,7 @@
       "label": "New ACS Procurement Added in FY",
       "sha256": "ded60c6f7158e390bd12536455b6f69d144302fd3779a4ef5a63ef82a346fb5a",
       "plan_rows": 1,
-      "observed_at": "2026-12-18T13:13:29Z",
+      "observed_at": "2026-12-29T18:35:16Z",
       "index_note": "(Posted on 09/25/2026)"
     },
     {
@@ -34,7 +34,7 @@
       "label": "ACS Renewal/Extension Procurement Added in FY",
       "sha256": "c0ae4f3919f877debb6f9f80ef461210550a5ee845805184b5aa88ce5946bf4d",
       "plan_rows": 3,
-      "observed_at": "2026-12-18T13:13:31Z",
+      "observed_at": "2026-12-29T18:35:18Z",
       "index_note": "(Posted on 10/16/2026)"
     },
     {
@@ -43,7 +43,7 @@
       "label": "New ACS Procurement Plan",
       "sha256": "78e0f7d5553fe5a6bac490fdc79e32ab1cf00e395e8e18d8965cd6e29d7825e3",
       "plan_rows": 11,
-      "observed_at": "2026-12-18T13:13:32Z",
+      "observed_at": "2026-12-29T18:35:19Z",
       "index_note": "(Posted on 07/27/2026)"
     },
     {
@@ -52,7 +52,7 @@
       "label": "ACS Renewal/Amendment Plan",
       "sha256": "4d47c14c8301b4605f324e734a5cebd31d3da0411a156d6d1d335a837a99a2df",
       "plan_rows": 32,
-      "observed_at": "2026-12-18T13:13:35Z",
+      "observed_at": "2026-12-29T18:35:26Z",
       "index_note": "(Posted on 07/27/2026)"
     },
     {
@@ -61,7 +61,7 @@
       "label": "New CFB Procurement Plan",
       "sha256": "d715819ad889cab25af9a018b424da7cc186966404ea62511f1f1247e9e39bca",
       "plan_rows": 21,
-      "observed_at": "2026-12-18T13:13:37Z",
+      "observed_at": "2026-12-29T18:35:35Z",
       "index_note": "(Posted on 07/16/2026)"
     },
     {
@@ -70,7 +70,7 @@
       "label": "CFB Renewal/Amendment Plan",
       "sha256": "19fe95ac359d5f5e93de0b590516dc7f5ddd1a39d01fd9839b83af5af6a9270c",
       "plan_rows": 4,
-      "observed_at": "2026-12-18T13:13:40Z",
+      "observed_at": "2026-12-29T18:35:43Z",
       "index_note": "(Posted on 07/16/2026)"
     },
     {
@@ -79,7 +79,7 @@
       "label": "New CORE Procurement Plan",
       "sha256": "ac3c4575f7f8c672c453069dd9da569676483e9576d5f3ea077e37aa81f56347",
       "plan_rows": 1,
-      "observed_at": "2026-12-18T13:13:42Z",
+      "observed_at": "2026-12-29T18:35:52Z",
       "index_note": "(Posted on 07/27/2026)"
     },
     {
@@ -88,7 +88,7 @@
       "label": "CORE Renewal/Amendment Plan",
       "sha256": "3d53ba27fa3a9dc6501e036dee04f3caba417a1ed40b2a4bc9c5df0cf8d8d566",
       "plan_rows": 1,
-      "observed_at": "2026-12-18T13:13:45Z",
+      "observed_at": "2026-12-29T18:36:02Z",
       "index_note": "(Posted on 07/27/2026)"
     },
     {
@@ -97,7 +97,7 @@
       "label": "New City Hall Procurement Plan",
       "sha256": "c07e65a70086cc919e77bc2edf525525cf5134ccaebc2a5a87175235228e10bf",
       "plan_rows": 1,
-      "observed_at": "2026-12-18T13:13:48Z",
+      "observed_at": "2026-12-29T18:36:10Z",
       "index_note": "(Posted on 07/24/2026)"
     },
     {
@@ -106,7 +106,7 @@
       "label": "New Comptroller Procurement Added in FY",
       "sha256": "e66befd3a384c5ea2c54606511ff60fac942da397d6c78e06d4c6fe843ed5d37",
       "plan_rows": 4,
-      "observed_at": "2026-12-18T13:13:50Z",
+      "observed_at": "2026-12-29T18:36:19Z",
       "index_note": "(Posted on 08/13/2026)"
     },
     {
@@ -115,7 +115,7 @@
       "label": "Comptroller Renewal/Extension Procurement Added in FY",
       "sha256": "41a600b01838fbcf55857dcb3ce09f4fbb3c54a6a150e8c4c20838acc47e33a5",
       "plan_rows": 9,
-      "observed_at": "2026-12-18T13:13:52Z",
+      "observed_at": "2026-12-29T18:36:20Z",
       "index_note": "(Posted on 08/20/2026)"
     },
     {
@@ -124,7 +124,7 @@
       "label": "New Comptroller Procurement Plan",
       "sha256": "0db5c33f36b82e77bf4008a507cc3183e3f8b1fcc8b55d1f9429647e0adcda9f",
       "plan_rows": 38,
-      "observed_at": "2026-12-18T13:13:53Z",
+      "observed_at": "2026-12-29T18:36:21Z",
       "index_note": "(Posted on 07/30/2026)"
     },
     {
@@ -133,7 +133,7 @@
       "label": "Comptroller Renewal/Amendment Plan",
       "sha256": "437da393f5e1921bc0d167fb7b341fbe7afc65abe927db665f69bab72573db82",
       "plan_rows": 36,
-      "observed_at": "2026-12-18T13:13:56Z",
+      "observed_at": "2026-12-29T18:36:31Z",
       "index_note": "(Posted on 07/30/2026)"
     },
     {
@@ -142,7 +142,7 @@
       "label": "New DCAS Procurement Added in FY",
       "sha256": "7880d522f686f5f84896fb7ca358da3890e71a512f08c006b68d7f2c1ce8cd6c",
       "plan_rows": 2,
-      "observed_at": "2026-12-18T13:13:59Z",
+      "observed_at": "2026-12-29T18:36:38Z",
       "index_note": "(Posted on 10/30/2026)"
     },
     {
@@ -151,7 +151,7 @@
       "label": "DCAS Renewal/Extension Procurement Added in FY",
       "sha256": "c8cd63b3393acc3cfa66388a6c3c8ec0626b5797721be9c1afe540730bdbc0e4",
       "plan_rows": 2,
-      "observed_at": "2026-12-18T13:14:00Z",
+      "observed_at": "2026-12-29T18:36:40Z",
       "index_note": "(Posted on 10/23/2026)"
     },
     {
@@ -160,7 +160,7 @@
       "label": "New DCAS Procurement Plan",
       "sha256": "ff8f90dad9686f2cec4c755ab2ec9ec313379ae5ac0873ab25efb76d4671ab87",
       "plan_rows": 97,
-      "observed_at": "2026-12-18T13:14:01Z",
+      "observed_at": "2026-12-29T18:36:41Z",
       "index_note": "(Posted on 07/31/2026)"
     },
     {
@@ -169,7 +169,7 @@
       "label": "DCAS Renewal/Amendment Plan",
       "sha256": "64f907fbd936a9af4e60fb069a91d7b8716edac7f1229a92a5c4ca7cc0c1a726",
       "plan_rows": 20,
-      "observed_at": "2026-12-18T13:14:04Z",
+      "observed_at": "2026-12-29T18:36:49Z",
       "index_note": "(Posted on 07/30/2026)"
     },
     {
@@ -178,7 +178,7 @@
       "label": "New DCP Procurement Plan",
       "sha256": "28296b5566da27f06ed4ed3ef980896336623aaa667783bb3824faf37f0ebaa1",
       "plan_rows": 64,
-      "observed_at": "2026-12-18T13:14:07Z",
+      "observed_at": "2026-12-29T18:36:56Z",
       "index_note": "(Posted on 07/27/2026)"
     },
     {
@@ -187,7 +187,7 @@
       "label": "DCP Renewal/Amendment Plan",
       "sha256": "84eeb23e62f8fae46ec32fc04f9803976476ced54eeb1f6371255d9fb246a475",
       "plan_rows": 12,
-      "observed_at": "2026-12-18T13:14:09Z",
+      "observed_at": "2026-12-29T18:37:05Z",
       "index_note": "(Posted on 07/27/2026)"
     },
     {
@@ -196,7 +196,7 @@
       "label": "New DCWP Procurement Plan",
       "sha256": "94701a9515735a6e812817cb14ece7fe749a848b83578811135c46d15cdb2d38",
       "plan_rows": 2,
-      "observed_at": "2026-12-18T13:14:12Z",
+      "observed_at": "2026-12-29T18:37:12Z",
       "index_note": "(Posted on 07/01/2026)"
     },
     {
@@ -205,7 +205,7 @@
       "label": "DCWP Renewal/Amendment Plan",
       "sha256": "1d22a044c5b7256e42ccf99cc30686e603a2194bbd244f820b07d203bc1b72f8",
       "plan_rows": 1,
-      "observed_at": "2026-12-18T13:14:15Z",
+      "observed_at": "2026-12-29T18:37:20Z",
       "index_note": "(Posted on 07/01/2026)"
     },
     {
@@ -214,17 +214,17 @@
       "label": "New DDC Procurement Added in FY",
       "sha256": "e0623ccf1fd4e2ed9ea6d796a0c52c5d67dabd032529b6ffcf7b13f13cc6f95b",
       "plan_rows": 89,
-      "observed_at": "2026-12-18T13:14:18Z",
+      "observed_at": "2026-12-29T18:37:27Z",
       "index_note": "(Posted on 11/20/2026)"
     },
     {
       "source": "mocs_ll63",
       "url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DDC_FY27LL63_RE_ADFY.xlsx",
       "label": "DDC Renewal/Extension Procurement Added in FY",
-      "sha256": "57350aa4135342845b5372b4864f178008646fe4ec4d089f220e46207d4411f5",
-      "plan_rows": 106,
-      "observed_at": "2026-12-18T13:14:19Z",
-      "index_note": "(Posted on 12/17/2026)"
+      "sha256": "27a8dab1ba1226493f5824703cc352fd80ebc4bd05335b719f25520f1ed7a079",
+      "plan_rows": 109,
+      "observed_at": "2026-12-29T18:37:28Z",
+      "index_note": "(Posted on 12/28/2026)"
     },
     {
       "source": "mocs_ll63",
@@ -232,7 +232,7 @@
       "label": "New DDC Procurement Plan",
       "sha256": "307efdd4d02186653bbc2520605fa5643be8bcf898a29c7081cdf778cc41a3bf",
       "plan_rows": 788,
-      "observed_at": "2026-12-18T13:14:21Z",
+      "observed_at": "2026-12-29T18:37:30Z",
       "index_note": "(Posted on 07/31/2026)"
     },
     {
@@ -241,7 +241,7 @@
       "label": "DDC Renewal/Amendment Plan",
       "sha256": "4fe97a6963bc95dfcb4b861da135b45296df445902a535f48fc03147bd183cf5",
       "plan_rows": 15,
-      "observed_at": "2026-12-18T13:14:24Z",
+      "observed_at": "2026-12-29T18:37:38Z",
       "index_note": "(Posted on 07/31/2026)"
     },
     {
@@ -250,17 +250,17 @@
       "label": "New DEP Procurement Added in FY",
       "sha256": "91a0e32c95615547b1691567e36f60d719373f7473a41c0e878c7c9eaa8e38eb",
       "plan_rows": 19,
-      "observed_at": "2026-12-18T13:14:26Z",
+      "observed_at": "2026-12-29T18:37:46Z",
       "index_note": "(Posted on 12/04/2026)"
     },
     {
       "source": "mocs_ll63",
       "url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DEP_FY27LL63_RE_ADFY.xlsx",
       "label": "DEP Renewal/Extension Procurement Added in FY",
-      "sha256": "5e8dde17ffa62c6ba671bd16fb2beb3a7c0da99d69dd3b302d329894153fede8",
-      "plan_rows": 6,
-      "observed_at": "2026-12-18T13:14:28Z",
-      "index_note": "(Posted on 12/04/2026)"
+      "sha256": "b0117d912d2a17855aa0e9460bd1c4ba9a301e619800ed344c06095fa5cbc21b",
+      "plan_rows": 7,
+      "observed_at": "2026-12-29T18:37:47Z",
+      "index_note": "(Posted on 12/28/2026)"
     },
     {
       "source": "mocs_ll63",
@@ -268,7 +268,7 @@
       "label": "New DEP Procurement Plan",
       "sha256": "b1417dc88fc38b442d776ac9d478c6829bb47b261945c0a6ca88416d3c97048c",
       "plan_rows": 93,
-      "observed_at": "2026-12-18T13:14:29Z",
+      "observed_at": "2026-12-29T18:37:49Z",
       "index_note": "(Posted on 07/27/2026)"
     },
     {
@@ -277,17 +277,17 @@
       "label": "DEP Renewal/Amendment Plan",
       "sha256": "dbb750f9703f5a5edd709a619da49ba8467560bd2fca4b3009093dcef70707e7",
       "plan_rows": 142,
-      "observed_at": "2026-12-18T13:14:32Z",
+      "observed_at": "2026-12-29T18:37:57Z",
       "index_note": "(Posted on 07/21/2026)"
     },
     {
       "source": "mocs_ll63",
       "url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DHS_FY27LL63_NP_ADFY.xlsx",
       "label": "New DHS Procurement Plan Added in FY",
-      "sha256": "b5564f7b9801459e5f167c402a9e2326061f2e96c7ac1e13fb7015c6e2059953",
-      "plan_rows": 2,
-      "observed_at": "2026-12-18T13:14:35Z",
-      "index_note": "(Posted on 10/30/2026)"
+      "sha256": "87d4eb1c3db8685b9b3be17876dfdb8bb0e8a17d55c0f86edbe775202b8d70cd",
+      "plan_rows": 3,
+      "observed_at": "2026-12-29T18:38:05Z",
+      "index_note": "(Posted on 12/28/2026)"
     },
     {
       "source": "mocs_ll63",
@@ -295,7 +295,7 @@
       "label": "New DHS Procurement Plan",
       "sha256": "4128be46d9cd7de07832ba92c03e33fa061391b6a09295fa77ea25312a5a0ff6",
       "plan_rows": 18,
-      "observed_at": "2026-12-18T13:14:36Z",
+      "observed_at": "2026-12-29T18:38:06Z",
       "index_note": "(Posted on 07/08/2026)"
     },
     {
@@ -304,7 +304,7 @@
       "label": "DHS Renewal/Amendment Plan",
       "sha256": "40b9eaea3f7648dc1fba4bb8e7f4bdcff00fe2b860b0a7d9803c6b0056c2ea1a",
       "plan_rows": 16,
-      "observed_at": "2026-12-18T13:14:39Z",
+      "observed_at": "2026-12-29T18:38:13Z",
       "index_note": "(Posted on 07/08/2026)"
     },
     {
@@ -313,7 +313,7 @@
       "label": "New DOB Procurement Plan",
       "sha256": "0c82ac24f7255314505c4344878c5d6636a7ffc8ffd20464607dd381b80e9288",
       "plan_rows": 15,
-      "observed_at": "2026-12-18T13:14:42Z",
+      "observed_at": "2026-12-29T18:38:21Z",
       "index_note": "(Posted on 07/31/2026)"
     },
     {
@@ -322,7 +322,7 @@
       "label": "DOB Renewal/Amendment Plan",
       "sha256": "4bedb3d6d344fabaf165f359308be73b3ea2a52a362aee3f7df8d64a46b9e6ec",
       "plan_rows": 6,
-      "observed_at": "2026-12-18T13:14:46Z",
+      "observed_at": "2026-12-29T18:38:29Z",
       "index_note": "(Posted on 07/31/2026)"
     },
     {
@@ -331,7 +331,7 @@
       "label": "New DOC Procurement Added in FY",
       "sha256": "0aa6ed47eef8b6e1e444c3c0a2d9170fd363cd65e1b613b2420a22d6f0600c17",
       "plan_rows": 2,
-      "observed_at": "2026-12-18T13:14:48Z",
+      "observed_at": "2026-12-29T18:38:37Z",
       "index_note": "(Posted on 09/25/2026)"
     },
     {
@@ -340,7 +340,7 @@
       "label": "New DOC Procurement Plan",
       "sha256": "bd4e5343a39c226981a5d1999508ab4f9f9d29dde64be04bf4e3cc5b55f3c38d",
       "plan_rows": 35,
-      "observed_at": "2026-12-18T13:14:50Z",
+      "observed_at": "2026-12-29T18:38:38Z",
       "index_note": "(Posted on 07/08/2026)"
     },
     {
@@ -349,7 +349,7 @@
       "label": "DOC Renewal/Amendment Plan",
       "sha256": "211c638b26726f172bcd6356159303120b404f1f36c2de89e53feb444b98484d",
       "plan_rows": 6,
-      "observed_at": "2026-12-18T13:14:52Z",
+      "observed_at": "2026-12-29T18:38:47Z",
       "index_note": "(Posted on 07/08/2026)"
     },
     {
@@ -358,7 +358,7 @@
       "label": "New DOF Procurement Added in FY",
       "sha256": "9b46ff99e51c958ffc4cd480e00ff263ed912180d8d58d81f8cc5a1cf4d735ec",
       "plan_rows": 3,
-      "observed_at": "2026-12-18T13:14:55Z",
+      "observed_at": "2026-12-29T18:38:59Z",
       "index_note": "(Posted on 12/11/2026)"
     },
     {
@@ -367,7 +367,7 @@
       "label": "DOF Renewal/Extension Procurement Added in FY",
       "sha256": "7a30d81ae9fc5022256277f87d974aa9a326680b53707a485f58a8f46348134a",
       "plan_rows": 3,
-      "observed_at": "2026-12-18T13:14:57Z",
+      "observed_at": "2026-12-29T18:39:01Z",
       "index_note": "(Posted on 08/07/2026)"
     },
     {
@@ -376,7 +376,7 @@
       "label": "New DOF Procurement Plan",
       "sha256": "56578413ce5eb0634b05bf2ae09b2650965bd2a8a1f954374f4cabfc1ff9e73e",
       "plan_rows": 13,
-      "observed_at": "2026-12-18T13:14:58Z",
+      "observed_at": "2026-12-29T18:39:02Z",
       "index_note": "(Posted on 07/01/2026)"
     },
     {
@@ -385,7 +385,7 @@
       "label": "DOF Renewal/Amendment Plan",
       "sha256": "4b7a8f42606a7a474d0f7518ae2f1d5765f378a9490acc74d14617fe8bd1a977",
       "plan_rows": 8,
-      "observed_at": "2026-12-18T13:15:01Z",
+      "observed_at": "2026-12-29T18:39:14Z",
       "index_note": "(Posted on 07/01/2026)"
     },
     {
@@ -394,7 +394,7 @@
       "label": "New DOHMH Procurement Plan Added in FY",
       "sha256": "2857329c24bf02b736d13acba4ea9f9f127eb6c918eebf488b61dbd3048d2663",
       "plan_rows": 3,
-      "observed_at": "2026-12-18T13:15:03Z",
+      "observed_at": "2026-12-29T18:39:22Z",
       "index_note": "(Posted on 11/20/2026)"
     },
     {
@@ -403,7 +403,7 @@
       "label": "DOHMH Renewal/Extension Procurement Added in FY",
       "sha256": "071bfb29786473d8582ac90e81bb49b0740fff537234ef632c0eddf70c84426d",
       "plan_rows": 1,
-      "observed_at": "2026-12-18T13:15:05Z",
+      "observed_at": "2026-12-29T18:39:23Z",
       "index_note": "(Posted on 09/25/2026)"
     },
     {
@@ -412,7 +412,7 @@
       "label": "New DOHMH Procurement Plan",
       "sha256": "4ca56a9130f7aee2e4ab4f9ca37062ae9e53b74ca82eecad4a0c08db2c907971",
       "plan_rows": 174,
-      "observed_at": "2026-12-18T13:15:06Z",
+      "observed_at": "2026-12-29T18:39:25Z",
       "index_note": "(Posted on 07/30/2026)"
     },
     {
@@ -421,7 +421,7 @@
       "label": "DOHMH Renewal/Amendment Plan",
       "sha256": "c9c4c31b898a0753f449f272e9b8931b75382347b43474ecf9b573bd33b08957",
       "plan_rows": 25,
-      "observed_at": "2026-12-18T13:15:09Z",
+      "observed_at": "2026-12-29T18:39:33Z",
       "index_note": "(Posted on 07/30/2026)"
     },
     {
@@ -430,7 +430,7 @@
       "label": "New DOI Procurement Plan",
       "sha256": "3bd486d808fb643c71a03a08ef2ff374b890ab82a85d15b70839cb1a5a80aa93",
       "plan_rows": 2,
-      "observed_at": "2026-12-18T13:15:12Z",
+      "observed_at": "2026-12-29T18:39:41Z",
       "index_note": "(Posted on 07/27/2026)"
     },
     {
@@ -439,7 +439,7 @@
       "label": "New DOP Procurement Plan",
       "sha256": "b72fc85ec710dad7495beaab0819ab00a74e5a4dc2d74ed5926a557384dc78b0",
       "plan_rows": 3,
-      "observed_at": "2026-12-18T13:15:15Z",
+      "observed_at": "2026-12-29T18:39:48Z",
       "index_note": "(Posted on 07/08/2026)"
     },
     {
@@ -448,7 +448,7 @@
       "label": "New DORIS Procurement Plan",
       "sha256": "eb5f42e478501cea3b1536267f014e76326519b7ef63290b45bd976540164432",
       "plan_rows": 2,
-      "observed_at": "2026-12-18T13:15:18Z",
+      "observed_at": "2026-12-29T18:39:55Z",
       "index_note": "(Posted on 07/30/2026)"
     },
     {
@@ -457,7 +457,7 @@
       "label": "New DOT Procurement Plan Added in FY",
       "sha256": "5e8cd6a8993b0a0d6d56797cfefb1ee01564ea3e2ee8c5045fd8af517e69152f",
       "plan_rows": 19,
-      "observed_at": "2026-12-18T13:15:22Z",
+      "observed_at": "2026-12-29T18:40:03Z",
       "index_note": "(Posted on 12/17/2026)"
     },
     {
@@ -466,7 +466,7 @@
       "label": "DOT Renewal/Extension Procurement Added in FY",
       "sha256": "f0afa267bb71c34562bf053c53b0274d8340d49a883891aad613d183e21b147c",
       "plan_rows": 13,
-      "observed_at": "2026-12-18T13:15:23Z",
+      "observed_at": "2026-12-29T18:40:05Z",
       "index_note": "(Posted on 12/17/2026)"
     },
     {
@@ -475,7 +475,7 @@
       "label": "New DOT Procurement Plan",
       "sha256": "61b1cfba5ff30bfeb491dd101fec0339a874ca43439ebd4f3786e26f587ea349",
       "plan_rows": 2533,
-      "observed_at": "2026-12-18T13:15:25Z",
+      "observed_at": "2026-12-29T18:40:06Z",
       "index_note": "(Posted on 07/31/2026)"
     },
     {
@@ -484,7 +484,7 @@
       "label": "DOT Renewal/Amendment Plan",
       "sha256": "1c1175dc5e75a0f339caf89eb967ea398ed25f326ca01b6d56befa1097f293e0",
       "plan_rows": 93,
-      "observed_at": "2026-12-18T13:15:28Z",
+      "observed_at": "2026-12-29T18:40:14Z",
       "index_note": "(Posted on 07/31/2026)"
     },
     {
@@ -493,7 +493,7 @@
       "label": "New DPR-C Procurement Plan Added in FY",
       "sha256": "879d9eecab54cda8597706de6b4c265317c663a5c4a2d5e21a25087b13dab4c5",
       "plan_rows": 1,
-      "observed_at": "2026-12-18T13:15:31Z",
+      "observed_at": "2026-12-29T18:40:21Z",
       "index_note": "(Posted on 09/17/2026)"
     },
     {
@@ -502,7 +502,7 @@
       "label": "DPR-C Renewal/Extension Procurement Added in FY",
       "sha256": "d480858adc14de5b8559c33c43cca7718f10fd9cc2c965c836fa5ea6b4faebb4",
       "plan_rows": 22,
-      "observed_at": "2026-12-18T13:15:32Z",
+      "observed_at": "2026-12-29T18:40:23Z",
       "index_note": "(Posted on 12/17/2026)"
     },
     {
@@ -511,7 +511,7 @@
       "label": "New DPR-C Procurement Plan",
       "sha256": "4000c9544f624a6b2e265384651415a55e0c02d44f6066fba6771220182a7ce9",
       "plan_rows": 1508,
-      "observed_at": "2026-12-18T13:15:34Z",
+      "observed_at": "2026-12-29T18:40:25Z",
       "index_note": "(Posted on 07/16/2026)"
     },
     {
@@ -520,7 +520,7 @@
       "label": "DPR-C Renewal/Amendment Plan",
       "sha256": "d5aae8aa89bb0713ad1fd7069a0b3943c4d6755f668cf40786156f21c9b1e717",
       "plan_rows": 71,
-      "observed_at": "2026-12-18T13:15:37Z",
+      "observed_at": "2026-12-29T18:40:31Z",
       "index_note": "(Posted on 07/16/2026)"
     },
     {
@@ -529,7 +529,7 @@
       "label": "New DPR-E Procurement Plan",
       "sha256": "188c92013916e11878be8070a66670d6333f0db20f3041ce07f7585f3bceabfb",
       "plan_rows": 47,
-      "observed_at": "2026-12-18T13:15:40Z",
+      "observed_at": "2026-12-29T18:40:38Z",
       "index_note": "(Posted on 08/05/2026)"
     },
     {
@@ -538,7 +538,7 @@
       "label": "DPR-E Renewal/Amendment Plan",
       "sha256": "69c49e59325a78f4a6e29dc8223c9219303af0d481bf7527556317fce76ca2b4",
       "plan_rows": 9,
-      "observed_at": "2026-12-18T13:15:43Z",
+      "observed_at": "2026-12-29T18:40:46Z",
       "index_note": "(Posted on 08/05/2026)"
     },
     {
@@ -547,7 +547,7 @@
       "label": "New DSNY Procurement Plan Added in FY",
       "sha256": "9d4559df82f3f93cfc359fa6cf63df9795e65305233a2066e90f61c19709fb01",
       "plan_rows": 3,
-      "observed_at": "2026-12-18T13:15:46Z",
+      "observed_at": "2026-12-29T18:40:54Z",
       "index_note": "(Posted on 12/17/2026)"
     },
     {
@@ -556,7 +556,7 @@
       "label": "DSNY Renewal/Extension Procurement Added in FY",
       "sha256": "3db315b0665165f7a1c89db861bec933e31ada5847654f6c7285f2f81b63b106",
       "plan_rows": 3,
-      "observed_at": "2026-12-18T13:15:47Z",
+      "observed_at": "2026-12-29T18:40:55Z",
       "index_note": "(Posted on 10/30/2026)"
     },
     {
@@ -565,7 +565,7 @@
       "label": "New DSNY Procurement Plan",
       "sha256": "ae9df628d99215570d4411903ed90cf74ad97f0155abf6aafc5181c6e8d4efb6",
       "plan_rows": 24,
-      "observed_at": "2026-12-18T13:15:50Z",
+      "observed_at": "2026-12-29T18:40:57Z",
       "index_note": "(Posted on 07/01/2026)"
     },
     {
@@ -574,7 +574,7 @@
       "label": "DSNY Renewal/Amendment Plan",
       "sha256": "81e73b8b31c8d530d95df55b4699405bc2f158523599e49cf111ba5c9befeb11",
       "plan_rows": 28,
-      "observed_at": "2026-12-18T13:15:52Z",
+      "observed_at": "2026-12-29T18:41:04Z",
       "index_note": "(Posted on 07/01/2026)"
     },
     {
@@ -583,7 +583,7 @@
       "label": "New DYCD Procurement Plan Added in FY",
       "sha256": "4e474e4a8b014bdbea8b3303cbf8b25c89c1d078db4dceb0f788e12df1584753",
       "plan_rows": 1,
-      "observed_at": "2026-12-18T13:15:55Z",
+      "observed_at": "2026-12-29T18:41:11Z",
       "index_note": "(Posted on 08/20/2026)"
     },
     {
@@ -592,7 +592,7 @@
       "label": "New DYCD Procurement Plan",
       "sha256": "3eb477aa64a9d71bd877a75afb421c01f69ee69a849dc819f0e451d4de6bf71f",
       "plan_rows": 35,
-      "observed_at": "2026-12-18T13:15:56Z",
+      "observed_at": "2026-12-29T18:41:12Z",
       "index_note": "(Posted on 07/16/2026)"
     },
     {
@@ -601,17 +601,17 @@
       "label": "DYCD Renewal/Amendment Plan",
       "sha256": "ad38a280c731b512bcd82d87730861ced1279fa53156cb45f094cbaba9f70b2c",
       "plan_rows": 6,
-      "observed_at": "2026-12-18T13:15:59Z",
+      "observed_at": "2026-12-29T18:41:20Z",
       "index_note": "(Posted on 07/16/2026)"
     },
     {
       "source": "mocs_ll63",
       "url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/FDNY_FY27LL63_NP_ADFY.xlsx",
       "label": "New FDNY Procurement Plan Added in FY",
-      "sha256": "de6334e773af3412d8fc2055888a5867ae774308c28d8393b746ca84ed866ce1",
-      "plan_rows": 1,
-      "observed_at": "2026-12-18T13:16:02Z",
-      "index_note": "(Posted on 10/02/2026)"
+      "sha256": "e21e6d21744a17e28b4bce6419ea482f1c9e255ab46262d96296f54b918403a1",
+      "plan_rows": 2,
+      "observed_at": "2026-12-29T18:41:27Z",
+      "index_note": "(Posted on 12/28/2026)"
     },
     {
       "source": "mocs_ll63",
@@ -619,7 +619,7 @@
       "label": "New FDNY Procurement Plan",
       "sha256": "1177f78f2dd4f564b5600bed5bb2f5c2af3d3edc1e5f79b0f5afcb657e690602",
       "plan_rows": 59,
-      "observed_at": "2026-12-18T13:16:04Z",
+      "observed_at": "2026-12-29T18:41:29Z",
       "index_note": "(Posted on 07/24/2026)"
     },
     {
@@ -628,7 +628,7 @@
       "label": "FDNY Renewal/Amendment Plan",
       "sha256": "06dcad6812cefef2e5843e878966762bb0b3c438eccecbfe5a48873e9ae91e41",
       "plan_rows": 14,
-      "observed_at": "2026-12-18T13:16:07Z",
+      "observed_at": "2026-12-29T18:41:38Z",
       "index_note": "(Posted on 07/24/2026)"
     },
     {
@@ -637,7 +637,7 @@
       "label": "New FISA Procurement Plan",
       "sha256": "a0651f8d2e5e9115e0497796ed8c1990e8b47e18ba3449367d8cba618e0d56eb",
       "plan_rows": 49,
-      "observed_at": "2026-12-18T13:16:09Z",
+      "observed_at": "2026-12-29T18:41:47Z",
       "index_note": "(Posted on 07/01/2026)"
     },
     {
@@ -646,7 +646,7 @@
       "label": "FISA Renewal/Amendment Plan",
       "sha256": "67a8b1afbb533cbfc53a2bf678399bca4646747d2ff804fef0f05e3f285bce59",
       "plan_rows": 2,
-      "observed_at": "2026-12-18T13:16:12Z",
+      "observed_at": "2026-12-29T18:41:59Z",
       "index_note": "(Posted on 07/01/2026)"
     },
     {
@@ -655,7 +655,7 @@
       "label": "HPD Renewal/Extension Procurement Added in FY",
       "sha256": "112684a8a283ec315a7763d3ba860eca2e244154d50b2ec430a8c470a3d390d0",
       "plan_rows": 2,
-      "observed_at": "2026-12-18T13:16:15Z",
+      "observed_at": "2026-12-29T18:42:07Z",
       "index_note": "(Posted on 12/17/2026)"
     },
     {
@@ -664,7 +664,7 @@
       "label": "New HPD Procurement Plan",
       "sha256": "28f08855b6e0d41ef3ad244740a1fdd46eb20470109955cd24015106f174260c",
       "plan_rows": 26,
-      "observed_at": "2026-12-18T13:16:16Z",
+      "observed_at": "2026-12-29T18:42:08Z",
       "index_note": "(Posted on 07/30/2026)"
     },
     {
@@ -673,7 +673,7 @@
       "label": "HPD Renewal/Amendment Plan",
       "sha256": "599152aa661b74168ee2d8d746cea437b311a31c5e81abba21c445275083e016",
       "plan_rows": 7,
-      "observed_at": "2026-12-18T13:16:19Z",
+      "observed_at": "2026-12-29T18:42:22Z",
       "index_note": "(Posted on 07/30/2026)"
     },
     {
@@ -682,7 +682,7 @@
       "label": "New HRA Procurement Added in FY",
       "sha256": "ca2fcdb1acd6c12968dda86d1720c01054f40655cdc8e267659da60cded2846c",
       "plan_rows": 5,
-      "observed_at": "2026-12-18T13:16:22Z",
+      "observed_at": "2026-12-29T18:42:30Z",
       "index_note": "(Posted on 12/11/2026)"
     },
     {
@@ -691,7 +691,7 @@
       "label": "New HRA Procurement Plan",
       "sha256": "ecc510f2f2b21df0e028e56874a84d59e11a59283bb63ebe57850d0dde20d0d7",
       "plan_rows": 28,
-      "observed_at": "2026-12-18T13:16:23Z",
+      "observed_at": "2026-12-29T18:42:32Z",
       "index_note": "(Posted on 07/08/2026)"
     },
     {
@@ -700,7 +700,7 @@
       "label": "HRA Renewal/Amendment Plan",
       "sha256": "846a6288c556640f4f4b8b4439bace7b53d30b394cd2ef5cf69c60361df27e79",
       "plan_rows": 40,
-      "observed_at": "2026-12-18T13:16:26Z",
+      "observed_at": "2026-12-29T18:42:41Z",
       "index_note": "(Posted on 07/08/2026)"
     },
     {
@@ -709,7 +709,7 @@
       "label": "New LAW Procurement Added in FY",
       "sha256": "d7b98c47cba02ddbe133515fc93b591d7e57f0dd113da08799862f2e5a776909",
       "plan_rows": 2,
-      "observed_at": "2026-12-18T13:16:29Z",
+      "observed_at": "2026-12-29T18:42:55Z",
       "index_note": "(Posted on 11/20/2026)"
     },
     {
@@ -718,7 +718,7 @@
       "label": "New LAW Procurement Plan",
       "sha256": "36d4dd9acb2b69d2b4417a7ee6b8e07033802fbbf9986c9a6f3bce4f57e211f7",
       "plan_rows": 15,
-      "observed_at": "2026-12-18T13:16:30Z",
+      "observed_at": "2026-12-29T18:42:56Z",
       "index_note": "(Posted on 07/27/2026)"
     },
     {
@@ -727,7 +727,7 @@
       "label": "LAW Renewal/Amendment Plan",
       "sha256": "c69c3d2844d4f035a8b5bb7ebd9aecfc1456a1561ea6b5742de68879602cf64b",
       "plan_rows": 4,
-      "observed_at": "2026-12-18T13:16:33Z",
+      "observed_at": "2026-12-29T18:43:07Z",
       "index_note": "(Posted on 07/27/2026)"
     },
     {
@@ -736,7 +736,7 @@
       "label": "New MOCS Procurement Plan",
       "sha256": "3e3d6e549ca8bff53b4ba34076076b1ebbfe639b442da7a4df19516053edcbfc",
       "plan_rows": 2,
-      "observed_at": "2026-12-18T13:16:36Z",
+      "observed_at": "2026-12-29T18:43:16Z",
       "index_note": "(Posted on 07/31/2026)"
     },
     {
@@ -745,7 +745,7 @@
       "label": "New NYCEM Procurement Plan",
       "sha256": "94fe2b5e367065e0bb103b76ad5c7139bd3d18e395b3215d8db82d620e6e6ddc",
       "plan_rows": 3,
-      "observed_at": "2026-12-18T13:16:39Z",
+      "observed_at": "2026-12-29T18:43:30Z",
       "index_note": "(Posted on 07/31/2026)"
     },
     {
@@ -754,7 +754,7 @@
       "label": "NYCEM Renewal/Amendment Plan",
       "sha256": "fd8c728bf0f708638c61f82cbbe1c4395d6243a2f0f3a91d7ca874ee8ad79973",
       "plan_rows": 4,
-      "observed_at": "2026-12-18T13:16:42Z",
+      "observed_at": "2026-12-29T18:43:40Z",
       "index_note": "(Posted on 07/31/2026)"
     },
     {
@@ -763,7 +763,7 @@
       "label": "NYPD Renewal/Extension Procurement Added in FY",
       "sha256": "20f56ce60ca67021e4cdd53601a48c20f247ed6f0b63d8a07060a22734a4cd59",
       "plan_rows": 3,
-      "observed_at": "2026-12-18T13:16:46Z",
+      "observed_at": "2026-12-29T18:43:50Z",
       "index_note": "(Posted on 11/20/2026)"
     },
     {
@@ -772,7 +772,7 @@
       "label": "New NYPD Procurement Plan",
       "sha256": "bbf1a927c2067ad163f265ddd274d89137033df0f3a36fc904f3a254dfb5ded6",
       "plan_rows": 1796,
-      "observed_at": "2026-12-18T13:16:47Z",
+      "observed_at": "2026-12-29T18:43:52Z",
       "index_note": "(Posted on 07/16/2026)"
     },
     {
@@ -781,7 +781,7 @@
       "label": "NYPD Renewal/Amendment Plan",
       "sha256": "86e8311bff04840dc04f4ace69825aec157d0f845041eff039557576bc3577c5",
       "plan_rows": 25,
-      "observed_at": "2026-12-18T13:16:51Z",
+      "observed_at": "2026-12-29T18:44:08Z",
       "index_note": "(Posted on 07/16/2026)"
     },
     {
@@ -790,7 +790,7 @@
       "label": "OATH Renewal/Amendment Plan",
       "sha256": "ac139ad8b948b084b70925af952816e6be3fcd20a2f78692d3df95ae4dbec24b",
       "plan_rows": 3,
-      "observed_at": "2026-12-18T13:16:53Z",
+      "observed_at": "2026-12-29T18:44:22Z",
       "index_note": "(Posted on 07/01/2026)"
     },
     {
@@ -799,7 +799,7 @@
       "label": "New OCME Procurement Plan",
       "sha256": "802072da2a4d45e725fb4f338f9a595aa2ec70d83993c4772b6e8c1c521501fa",
       "plan_rows": 5,
-      "observed_at": "2026-12-18T13:16:56Z",
+      "observed_at": "2026-12-29T18:44:39Z",
       "index_note": "(Posted on 07/01/2026)"
     },
     {
@@ -808,7 +808,7 @@
       "label": "OCME Renewal/Amendment Plan",
       "sha256": "9976d278c97a008056bb3fe525a32be60c96caefb401e1db08147a5cf259c623",
       "plan_rows": 2,
-      "observed_at": "2026-12-18T13:16:59Z",
+      "observed_at": "2026-12-29T18:45:02Z",
       "index_note": "(Posted on 07/01/2026)"
     },
     {
@@ -817,7 +817,7 @@
       "label": "New OLR Procurement Plan",
       "sha256": "d6c9ed553ebf41320d9541923f70affd098c51cd90758f790d07e71bf5c79916",
       "plan_rows": 47,
-      "observed_at": "2026-12-18T13:17:02Z",
+      "observed_at": "2026-12-29T18:49:01Z",
       "index_note": "(Posted on 07/08/2026)"
     },
     {
@@ -826,7 +826,7 @@
       "label": "OLR Renewal/Amendment Plan",
       "sha256": "ea3dbff231a64627ccd299fb72693f345273dea1f6e79378d6157d739e3aa0f1",
       "plan_rows": 1,
-      "observed_at": "2026-12-18T13:17:05Z",
+      "observed_at": "2026-12-29T18:50:02Z",
       "index_note": "(Posted on 07/08/2026)"
     },
     {
@@ -835,7 +835,7 @@
       "label": "New OMB Procurement Added in FY",
       "sha256": "7eef4d6746c1076824937d5dd20025b21b29bb7fc1a46e0b95750d5642f9f629",
       "plan_rows": 1,
-      "observed_at": "2026-12-18T13:17:09Z",
+      "observed_at": "2026-12-29T18:51:32Z",
       "index_note": "(Posted on 09/17/2026)"
     },
     {
@@ -844,7 +844,7 @@
       "label": "OMB Renewal/Extension Procurement Added in FY",
       "sha256": "14f88bc87add502ad8623f503dfb4ca4127f20db50c459fa651f54e7e26ba0d3",
       "plan_rows": 2,
-      "observed_at": "2026-12-18T13:17:10Z",
+      "observed_at": "2026-12-29T18:51:34Z",
       "index_note": "(Posted on 12/04/2026)"
     },
     {
@@ -853,7 +853,7 @@
       "label": "New OMB Procurement Plan",
       "sha256": "97d68fc02cc6a574ea1ed2a30385b19a4065dd01face5a10802568b06b392155",
       "plan_rows": 43,
-      "observed_at": "2026-12-18T13:17:11Z",
+      "observed_at": "2026-12-29T18:51:36Z",
       "index_note": "(Posted on 07/21/2026)"
     },
     {
@@ -862,7 +862,7 @@
       "label": "OMB Renewal/Amendment Plan",
       "sha256": "c5fe948f2899c87a519dfdbda085779e6394a5dcb94ced4832be7e17c13a0dbe",
       "plan_rows": 15,
-      "observed_at": "2026-12-18T13:17:14Z",
+      "observed_at": "2026-12-29T18:52:10Z",
       "index_note": "(Posted on 07/21/2026)"
     },
     {
@@ -871,7 +871,7 @@
       "label": "OPA Renewal/Amendment Plan",
       "sha256": "a09cb52df15897058aa73cb2791d2bc5e959a89703b8ae941b1c4033232f9a8c",
       "plan_rows": 1,
-      "observed_at": "2026-12-18T13:17:17Z",
+      "observed_at": "2026-12-29T18:52:29Z",
       "index_note": "(Posted on 07/01/2026)"
     },
     {
@@ -880,7 +880,7 @@
       "label": "OTI Renewal/Extension Procurement Added in FY",
       "sha256": "c668c695783181ee8208a52ad30b0693924eaddc270018dc086fa3801abcc481",
       "plan_rows": 4,
-      "observed_at": "2026-12-18T13:17:20Z",
+      "observed_at": "2026-12-29T18:53:16Z",
       "index_note": "(Posted on 10/30/2026)"
     },
     {
@@ -889,7 +889,7 @@
       "label": "New OTI Procurement Plan",
       "sha256": "6e53e3f674e68b22c81e9585b45d0ea83e886930a48afa994999981da044440f",
       "plan_rows": 378,
-      "observed_at": "2026-12-18T13:17:22Z",
+      "observed_at": "2026-12-29T18:53:18Z",
       "index_note": "(Posted on 07/27/2026)"
     },
     {
@@ -898,7 +898,7 @@
       "label": "OTI Renewal/Amendment Plan",
       "sha256": "d2dae42cbfd7126883b57154912d84b09b4ab56d088ece419c379814f640ac3c",
       "plan_rows": 21,
-      "observed_at": "2026-12-18T13:17:25Z",
+      "observed_at": "2026-12-29T18:53:25Z",
       "index_note": "(Posted on 07/27/2026)"
     },
     {
@@ -907,7 +907,7 @@
       "label": "SBS Renewal/Extension Procurement Added in FY",
       "sha256": "3e0a5a8be25e4a8487b36918118ca83ef3dee0ae42917ab30cb48a62bafcb7e5",
       "plan_rows": 1,
-      "observed_at": "2026-12-18T13:17:29Z",
+      "observed_at": "2026-12-29T18:53:33Z",
       "index_note": "(Posted on 08/13/2026)"
     },
     {
@@ -916,7 +916,7 @@
       "label": "New SBS Procurement Plan",
       "sha256": "420589c6057e772c63455e5592ca0d7cdd16a463dc97300dbcb7c78bc0833b6c",
       "plan_rows": 22,
-      "observed_at": "2026-12-18T13:17:30Z",
+      "observed_at": "2026-12-29T18:53:35Z",
       "index_note": "(Posted on 07/08/2026)"
     },
     {
@@ -925,7 +925,7 @@
       "label": "SBS Renewal/Amendment Plan",
       "sha256": "a86724e09e52961ade18325fb6c3122801c23aabc3d773becc015ab7c57df98d",
       "plan_rows": 21,
-      "observed_at": "2026-12-18T13:17:34Z",
+      "observed_at": "2026-12-29T18:53:43Z",
       "index_note": "(Posted on 07/08/2026)"
     },
     {
@@ -934,7 +934,7 @@
       "label": "New TLC Procurement Plan",
       "sha256": "b7da3f41d1f0f79577731790bbd14320578d0d7cac0b3112b52d6be270632371",
       "plan_rows": 4,
-      "observed_at": "2026-12-18T13:17:37Z",
+      "observed_at": "2026-12-29T18:53:53Z",
       "index_note": "(Posted on 07/27/2026)"
     },
     {
@@ -943,7 +943,7 @@
       "label": "TLC Renewal/Amendment Plan",
       "sha256": "2ea79fe862f0a019fd709a2a6480bca4916fbc193aadadafe5946afb0082912d",
       "plan_rows": 4,
-      "observed_at": "2026-12-18T13:17:41Z",
+      "observed_at": "2026-12-29T18:54:03Z",
       "index_note": "(Posted on 07/27/2026)"
     },
     {
@@ -952,7 +952,7 @@
       "label": "Administration for Children's Services",
       "sha256": "0da53b3456137734a082585fe86c7048f4d6386c88752c15882168d885f94f90",
       "plan_rows": 5,
-      "observed_at": "2026-12-18T13:17:44Z",
+      "observed_at": "2026-12-29T18:54:12Z",
       "index_note": "(updated 6/30/2026)"
     },
     {
@@ -961,7 +961,7 @@
       "label": "City Commission on Human Rights",
       "sha256": "e781378a80558d197d54efd6224e37e852cf32f494e7c8339a9fbeb6072c8db6",
       "plan_rows": 3,
-      "observed_at": "2026-12-18T13:17:45Z",
+      "observed_at": "2026-12-29T18:54:14Z",
       "index_note": "(updated 6/30/2026)"
     },
     {
@@ -970,7 +970,7 @@
       "label": "Civilian Complaint Review Board",
       "sha256": "c06d987ea8e07838266f5ea61f2955dbd80b1e2a6a30d805b420a4553ae19ec5",
       "plan_rows": 4,
-      "observed_at": "2026-12-18T13:17:47Z",
+      "observed_at": "2026-12-29T18:54:15Z",
       "index_note": "(updated 6/30/2026)"
     },
     {
@@ -979,7 +979,7 @@
       "label": "Department of Citywide Administrative Services",
       "sha256": "a85501cd8f36c859d19c551a44d4e9f2f879f325b068921efdac8f8659d03b1a",
       "plan_rows": 115,
-      "observed_at": "2026-12-18T13:17:48Z",
+      "observed_at": "2026-12-29T18:54:17Z",
       "index_note": "(updated 6/30/2026)"
     },
     {
@@ -988,7 +988,7 @@
       "label": "Department of City Planning",
       "sha256": "dac0d3c5ee1738ff59325de28994f2f250f4cba0e2665bd1d37aaf10d1229ddf",
       "plan_rows": 30,
-      "observed_at": "2026-12-18T13:17:50Z",
+      "observed_at": "2026-12-29T18:54:19Z",
       "index_note": "(updated 6/30/2026)"
     },
     {
@@ -997,7 +997,7 @@
       "label": "Department of Consumer and Worker Protection",
       "sha256": "e2544545307ce4e43826d04e0d2da14ea7c69189340fcd7799ed7799f4a09de4",
       "plan_rows": 5,
-      "observed_at": "2026-12-18T13:17:52Z",
+      "observed_at": "2026-12-29T18:54:21Z",
       "index_note": "(updated 6/30/2026)"
     },
     {
@@ -1006,7 +1006,7 @@
       "label": "Department of Design and Construction",
       "sha256": "ba2f176dd6f8794d884b1548fe31f37007c65689e030ef2e4e3664246d514159",
       "plan_rows": 150,
-      "observed_at": "2026-12-18T13:17:53Z",
+      "observed_at": "2026-12-29T18:54:22Z",
       "index_note": "(updated 6/30/2026)"
     },
     {
@@ -1015,7 +1015,7 @@
       "label": "Department of Environmental Protection",
       "sha256": "c63b8c1f105d2af76d9a90eccdec365d588e5174e6e67cf8ed9f0b4d247f39ab",
       "plan_rows": 133,
-      "observed_at": "2026-12-18T13:17:54Z",
+      "observed_at": "2026-12-29T18:54:24Z",
       "index_note": "(updated 6/30/2026)"
     },
     {
@@ -1024,7 +1024,7 @@
       "label": "Department of Homeless Services",
       "sha256": "a64c9682d612c2fe55031985446938b41a15e06bd11e964cfe8fa129b5a9b625",
       "plan_rows": 18,
-      "observed_at": "2026-12-18T13:17:56Z",
+      "observed_at": "2026-12-29T18:54:26Z",
       "index_note": "(updated 6/30/2026)"
     },
     {
@@ -1033,7 +1033,7 @@
       "label": "Department of Correction",
       "sha256": "f2570d37b5c59050b1dff40d910b98fc34f6d9ae97244bdc17da4a2f71b78cbe",
       "plan_rows": 31,
-      "observed_at": "2026-12-18T13:17:57Z",
+      "observed_at": "2026-12-29T18:54:28Z",
       "index_note": "(updated 6/30/2026)"
     },
     {
@@ -1042,7 +1042,7 @@
       "label": "Department of Finance",
       "sha256": "02465508e8f2807468c333ffe88c07365ca6b570d17f3af98fdb3519bfaa8607",
       "plan_rows": 11,
-      "observed_at": "2026-12-18T13:17:59Z",
+      "observed_at": "2026-12-29T18:54:30Z",
       "index_note": "(updated 6/30/2026)"
     },
     {
@@ -1051,7 +1051,7 @@
       "label": "Department of Health and Mental Hygiene",
       "sha256": "27672036636e697451537a3e770cb5c67caad115a72f72bebf8c288fd254ae7d",
       "plan_rows": 8,
-      "observed_at": "2026-12-18T13:18:00Z",
+      "observed_at": "2026-12-29T18:54:31Z",
       "index_note": "(updated 6/30/2026)"
     },
     {
@@ -1060,7 +1060,7 @@
       "label": "Department of Investigation",
       "sha256": "83d359641d46ed0fa2e0bea5ce0afa437993d144cb38d02300c5727817b9213d",
       "plan_rows": 15,
-      "observed_at": "2026-12-18T13:18:02Z",
+      "observed_at": "2026-12-29T18:54:33Z",
       "index_note": "(updated 6/30/2026)"
     },
     {
@@ -1069,7 +1069,7 @@
       "label": "Department of Records and Information Services",
       "sha256": "a12b2e71293f4abdde7fb706ffea30cd3e7d7481257e97ba7fcc80c3d7ad76b9",
       "plan_rows": 10,
-      "observed_at": "2026-12-18T13:18:03Z",
+      "observed_at": "2026-12-29T18:54:35Z",
       "index_note": "(updated 6/30/2026)"
     },
     {
@@ -1078,7 +1078,7 @@
       "label": "Department of Transportation",
       "sha256": "f1087bc296e7d26c8adc3a45de0cf40e04ee9020b6f17e731490da2b258d0f84",
       "plan_rows": 88,
-      "observed_at": "2026-12-18T13:18:05Z",
+      "observed_at": "2026-12-29T18:54:36Z",
       "index_note": "(updated 6/30/2026)"
     },
     {
@@ -1087,7 +1087,7 @@
       "label": "Department of Parks and Recreation",
       "sha256": "2ab60f0c22aeca58b8794404cc7707df1eeea271a63a0fd22f07324e2e7a29b8",
       "plan_rows": 1606,
-      "observed_at": "2026-12-18T13:18:07Z",
+      "observed_at": "2026-12-29T18:54:38Z",
       "index_note": "(updated 6/30/2026)"
     },
     {
@@ -1096,7 +1096,7 @@
       "label": "Department of Sanitation",
       "sha256": "9b5d814ab08b14a0eefd69a97c527054f4761f832137bfdb13fc7351c0e13ed5",
       "plan_rows": 37,
-      "observed_at": "2026-12-18T13:18:09Z",
+      "observed_at": "2026-12-29T18:54:39Z",
       "index_note": "(updated 6/30/2026)"
     },
     {
@@ -1105,7 +1105,7 @@
       "label": "Department of Youth and Community Development",
       "sha256": "5e33ab1d95a32d89c2d45bda38e8254e4d4a71ed46d6f933d2527585a718b54e",
       "plan_rows": 36,
-      "observed_at": "2026-12-18T13:18:10Z",
+      "observed_at": "2026-12-29T18:54:41Z",
       "index_note": "(updated 6/30/2026)"
     },
     {
@@ -1114,7 +1114,7 @@
       "label": "Fire Department of New York",
       "sha256": "34d7f1bea6843433239221756183278fa63ecb6fcb86c85523930c28c099ce74",
       "plan_rows": 62,
-      "observed_at": "2026-12-18T13:18:11Z",
+      "observed_at": "2026-12-29T18:54:42Z",
       "index_note": "(updated 6/30/2026)"
     },
     {
@@ -1123,7 +1123,7 @@
       "label": "Housing Preservation and Development",
       "sha256": "45e2373b565e8a30ae5ae3a38ab0451b67a22088ca61cf5fc7cdc8fcbd96d2b6",
       "plan_rows": 34,
-      "observed_at": "2026-12-18T13:18:13Z",
+      "observed_at": "2026-12-29T18:54:44Z",
       "index_note": "(updated 7/20/2026)"
     },
     {
@@ -1132,7 +1132,7 @@
       "label": "Human Resources Administration",
       "sha256": "d1f54eb76081b98f54941ec55c5b2c87b1e856f845b0d92c8f16c4854a9b8c15",
       "plan_rows": 17,
-      "observed_at": "2026-12-18T13:18:15Z",
+      "observed_at": "2026-12-29T18:54:46Z",
       "index_note": "(updated 6/30/2026)"
     },
     {
@@ -1141,7 +1141,7 @@
       "label": "Law Department",
       "sha256": "0bebfa39b9e32335cbebd0297f522a0cfb187d90186ab3af7c5f977af5fb1092",
       "plan_rows": 24,
-      "observed_at": "2026-12-18T13:18:16Z",
+      "observed_at": "2026-12-29T18:54:48Z",
       "index_note": "(updated 6/30/2026)"
     },
     {
@@ -1150,7 +1150,7 @@
       "label": "Mayor's Office of Criminal Justice",
       "sha256": "f5a91a4faba31a8d0b88a0340716275ddd3b28fb1c9785511e26e27a47b1afc0",
       "plan_rows": 4,
-      "observed_at": "2026-12-18T13:18:18Z",
+      "observed_at": "2026-12-29T18:54:50Z",
       "index_note": "(updated 6/30/2026)"
     },
     {
@@ -1159,7 +1159,7 @@
       "label": "Mayor's Office",
       "sha256": "f6fbcda3c4e703a183c9cf5d70f11c000647f49447b8f07127bace4c42b87a7e",
       "plan_rows": 3,
-      "observed_at": "2026-12-18T13:18:19Z",
+      "observed_at": "2026-12-29T18:54:52Z",
       "index_note": "(updated 6/30/2026)"
     },
     {
@@ -1168,7 +1168,7 @@
       "label": "New York City Emergency Management Department",
       "sha256": "0bad237479d07f8a68c6600e14eabd401ed843c24b796fb04cc7a763371e8e1f",
       "plan_rows": 12,
-      "observed_at": "2026-12-18T13:18:21Z",
+      "observed_at": "2026-12-29T18:54:53Z",
       "index_note": "(updated 6/30/2026)"
     },
     {
@@ -1177,7 +1177,7 @@
       "label": "New York Police Department",
       "sha256": "a9f63713ea7798018a3c3ffef572bec9ea1891190627d67ff3d6c63aa63d63ca",
       "plan_rows": 32,
-      "observed_at": "2026-12-18T13:18:22Z",
+      "observed_at": "2026-12-29T18:54:55Z",
       "index_note": "(updated 6/30/2026)"
     },
     {
@@ -1186,7 +1186,7 @@
       "label": "Office of Chief Medical Examiner",
       "sha256": "fe907d5c5eddf179267080b42f6a03e7b3083a415333983f9057b9bdaf9c5228",
       "plan_rows": 3,
-      "observed_at": "2026-12-18T13:18:23Z",
+      "observed_at": "2026-12-29T18:54:57Z",
       "index_note": "(updated 6/30/2026)"
     },
     {
@@ -1195,7 +1195,7 @@
       "label": "Office of Labor Relations",
       "sha256": "ac1309615070c37b2923ae94baedcd9535858fc8aa710538f16ff5f6bacd64ca",
       "plan_rows": 40,
-      "observed_at": "2026-12-18T13:18:25Z",
+      "observed_at": "2026-12-29T18:54:59Z",
       "index_note": "(updated 6/30/2026)"
     },
     {
@@ -1204,7 +1204,7 @@
       "label": "Mayor's Office of Management and Budget",
       "sha256": "7b0cc280b42c12fe90f8342a2feede24734d2b79a1a15d1e1cbc529a3bbc7977",
       "plan_rows": 42,
-      "observed_at": "2026-12-18T13:18:26Z",
+      "observed_at": "2026-12-29T18:55:01Z",
       "index_note": "(updated 6/30/2026)"
     },
     {
@@ -1213,7 +1213,7 @@
       "label": "Office of Technology and Innovation",
       "sha256": "d71ee118ef85530688cda1e474ab9311560317937a0848cdc62826c6dcd00a27",
       "plan_rows": 248,
-      "observed_at": "2026-12-18T13:18:28Z",
+      "observed_at": "2026-12-29T18:55:03Z",
       "index_note": "(updated 6/30/2026)"
     },
     {
@@ -1222,7 +1222,7 @@
       "label": "Department of Small Business Services",
       "sha256": "fd9c3c93aebc755f9021e4a24139e59e2d6e28421bbf63a67076d14ff6c7a4cd",
       "plan_rows": 1,
-      "observed_at": "2026-12-18T13:18:29Z",
+      "observed_at": "2026-12-29T18:55:05Z",
       "index_note": "(updated 6/30/2026)"
     },
     {
@@ -1231,31 +1231,31 @@
       "label": "Taxi and Limousine Commission",
       "sha256": "9245c1c3799e719efb9f7a21b5d83cf5ee48c5f86f94caa7bc1ef5ccae9453bb",
       "plan_rows": 5,
-      "observed_at": "2026-12-18T13:18:30Z",
+      "observed_at": "2026-12-29T18:55:06Z",
       "index_note": "(updated 6/30/2026)"
     },
     {
       "source": "capital_projects_dashboard",
       "url": "https://data.cityofnewyork.us/d/fb86-vt7u",
-      "sha256": "fe7a94606f0602d0bbf79ffc4390afbe8c380389bc0db48ffe935f6ac2f014e6",
+      "sha256": "970e6a2512c4550d7d2d85e5de927780fb7feeaa37b23d8dde90e32f673f11da",
       "plan_rows": 50000
     }
   ],
   "collections": {
     "plans": {
-      "rows": 11867,
+      "rows": 11873,
       "shards": [
         {
           "path": "site/data/procurement_planning_payload/plans-000.json",
           "rows": 10000,
-          "bytes": 8593875,
-          "sha256": "082fa63b2b352a3ef400ba4677a93a193d6ad9e1df731df80bd4bf778e4390d7"
+          "bytes": 8592888,
+          "sha256": "f44f25272ee695385c480662ab103b5a98dc881af7a36b14745cee3a09cae9e7"
         },
         {
           "path": "site/data/procurement_planning_payload/plans-001.json",
-          "rows": 1867,
-          "bytes": 1976402,
-          "sha256": "cefa2330355562558f0d46bc1764e40ec5794ba4486a80a7295ed72aae83f936"
+          "rows": 1873,
+          "bytes": 1982563,
+          "sha256": "590d52f9a0f1cde73d8647981e3fa461c090b38b5df831f8bb84f8eadab53576"
         }
       ]
     },
@@ -1265,32 +1265,32 @@
         {
           "path": "site/data/procurement_planning_payload/capital-projects-000.json",
           "rows": 10000,
-          "bytes": 10843487,
-          "sha256": "b4ae0af8b41ea59429aa2f4e79e918672008c478453944ab124c2564929a5378"
+          "bytes": 10840405,
+          "sha256": "ece957d0ccdfcd77bf25055162492fdae702c720bf45dfe5237d1eec3fa01a1c"
         },
         {
           "path": "site/data/procurement_planning_payload/capital-projects-001.json",
           "rows": 10000,
-          "bytes": 10765262,
-          "sha256": "10783c4338ad098b65c1a12a742f6f235300f8b44fa4c0e581a046606d4e88b3"
+          "bytes": 10760736,
+          "sha256": "b99b2c7b4c23a21e8a0af18f98a2b504f8767bee5bdcbc65013796f54e30b607"
         },
         {
           "path": "site/data/procurement_planning_payload/capital-projects-002.json",
           "rows": 10000,
-          "bytes": 10595771,
-          "sha256": "249cd27033dbe820dde4c695a7ab4dbadeb3cefae4e92611e9b57d76122761e1"
+          "bytes": 10608041,
+          "sha256": "e6f17bdd0fdb393e8ffd81c2540176b957b676ec7182e5b9bb2490d5cc47a0d2"
         },
         {
           "path": "site/data/procurement_planning_payload/capital-projects-003.json",
           "rows": 10000,
-          "bytes": 10658593,
-          "sha256": "710d13887db5eeb432b2658897f65d92ef50fd5395ef7a6f1f187ed8b74b4008"
+          "bytes": 10665814,
+          "sha256": "997df24fbf4c09c21a0097d4f97658303b268e44b330c7bb77ed4c992aa720db"
         },
         {
           "path": "site/data/procurement_planning_payload/capital-projects-004.json",
           "rows": 10000,
-          "bytes": 10619673,
-          "sha256": "0ac83d5a0fc708c9e46aa2505d98bbd4bd346202e984a6e89c6a869c2d65f429"
+          "bytes": 10705864,
+          "sha256": "b3deb4982026acdd71b855ed9fd5c87020562ca32b76f598ffea2ca690b9e367"
         }
       ]
     },

@@ -40,6 +40,10 @@
         "parcel_ownership_and_city_leases",
         "vendor_registry_connections",
         "registration_retroactivity",
+        "award_method_drift",
+        "market_concentration",
+        "lobbying_and_awards",
+        "nonprofit_funding_dependence",
         null
       ]
     },
@@ -77,7 +81,11 @@
               "bid_competition",
               "parcel_ownership_and_city_leases",
               "vendor_registry_connections",
-              "registration_retroactivity"
+              "registration_retroactivity",
+              "award_method_drift",
+              "market_concentration",
+              "lobbying_and_awards",
+              "nonprofit_funding_dependence"
             ]
           },
           "page_url": {
@@ -191,7 +199,60 @@
       "type": [
         "object",
         "null"
-      ]
+      ],
+      "properties": {
+        "next_offset": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "The offset that returns the next headline figures; null when none follow."
+        },
+        "not_returned": {
+          "type": "array",
+          "maxItems": 16,
+          "description": "Every indicator left out of an answer without indicator.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "title",
+              "page_url"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "enum": [
+                  "purchase_order_threshold_bunching",
+                  "sub_vendor_reporting",
+                  "renewal_chains",
+                  "capital_project_overruns",
+                  "vendor_exclusion_overlaps",
+                  "audit_recommendation_accountability",
+                  "city_record_notice_timing",
+                  "solicitation_changes_and_mwbe_goals",
+                  "bid_competition",
+                  "parcel_ownership_and_city_leases",
+                  "vendor_registry_connections",
+                  "registration_retroactivity",
+                  "award_method_drift",
+                  "market_concentration",
+                  "lobbying_and_awards",
+                  "nonprofit_funding_dependence"
+                ]
+              },
+              "title": {
+                "type": "string"
+              },
+              "page_url": {
+                "type": "string",
+                "format": "uri"
+              }
+            }
+          }
+        }
+      }
     },
     "freshness": {
       "type": [

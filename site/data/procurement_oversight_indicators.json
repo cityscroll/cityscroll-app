@@ -14,7 +14,11 @@
     "bid_competition",
     "parcel_ownership_and_city_leases",
     "vendor_registry_connections",
-    "registration_retroactivity"
+    "registration_retroactivity",
+    "award_method_drift",
+    "market_concentration",
+    "lobbying_and_awards",
+    "nonprofit_funding_dependence"
   ],
   "evidentiary_statuses": [
     "screening_indicator",
@@ -5797,6 +5801,1955 @@
           ]
         },
         "headline": "Of 224,807 prime contracts, 147,513 are in the standard stratum and 77,294 are structural controls (master-agreement pools 13,686, Council or borough discretionary 34,233, public entity or utility 7,656, statutory mandate 10,212, intergovernmental 11,507). Outside the pools, 94,463 were registered more than 30 days after the start date, 70,421 more than 90 days, and 21,017 more than a year (13,098 of the year-late count are outside discretionary and mandated controls, $23.64B current value). 17,197 were registered after the stated end date. June accounts for 22,751 registrations (10.8%), and 33 agencies are flagged for a June surge. In fiscal year 2026, 2 disbursement lines fall before registration and 199 before the start date, across 59 contracts. Department of Youth and Community Development has the most registrations after the end date."
+      }
+    },
+    "award_method_drift": {
+      "overview": {
+        "id": "award_method_drift",
+        "title": "Contracts awarded without competition, by fiscal year",
+        "evidence": {
+          "basis": "full_population_receipt",
+          "classification": "measured",
+          "evidentiary_status": "screening_indicator",
+          "scope_note": "Reads the award method Checkbook NYC prints on each registered expense contract. The noncompetitive share is sole source, emergency and negotiated acquisition contracts over those plus competitive sealed ones. Small purchases, discretionary awards, renewals, mandated awards, government purchases and public bodies are counted apart. Each of these methods is one the procurement rules allow."
+        },
+        "vintage": {
+          "captured_on": "2026-12-26",
+          "fiscal_years": {
+            "first": 2015,
+            "last": 2027,
+            "count": 13
+          }
+        },
+        "figures": {
+          "contracts": 170743,
+          "agencies": 103,
+          "contracts_by_basis": {
+            "competitive_sealed": 18345,
+            "sole_source": 850,
+            "emergency": 2304,
+            "negotiated_acquisition": 9163
+          },
+          "citywide_change": {
+            "first_fiscal_years": [
+              2015,
+              2016,
+              2017
+            ],
+            "last_fiscal_years": [
+              2022,
+              2023,
+              2024
+            ],
+            "noncompetitive_share": {
+              "first": {
+                "by_count": "0.339814",
+                "by_value": "0.110918"
+              },
+              "last": {
+                "by_count": "0.410219",
+                "by_value": "0.204089"
+              }
+            }
+          },
+          "by_fiscal_year": [
+            {
+              "fiscal_year": 2015,
+              "share_by_count": "0.402644",
+              "share_by_value": "0.129633"
+            },
+            {
+              "fiscal_year": 2016,
+              "share_by_count": "0.293787",
+              "share_by_value": "0.099350"
+            },
+            {
+              "fiscal_year": 2017,
+              "share_by_count": "0.303691",
+              "share_by_value": "0.103787"
+            },
+            {
+              "fiscal_year": 2018,
+              "share_by_count": "0.253292",
+              "share_by_value": "0.169285"
+            },
+            {
+              "fiscal_year": 2019,
+              "share_by_count": "0.246620",
+              "share_by_value": "0.212171"
+            },
+            {
+              "fiscal_year": 2020,
+              "share_by_count": "0.517816",
+              "share_by_value": "0.384029"
+            },
+            {
+              "fiscal_year": 2021,
+              "share_by_count": "0.584550",
+              "share_by_value": "0.271408"
+            },
+            {
+              "fiscal_year": 2022,
+              "share_by_count": "0.366104",
+              "share_by_value": "0.140640"
+            },
+            {
+              "fiscal_year": 2023,
+              "share_by_count": "0.388703",
+              "share_by_value": "0.180624"
+            },
+            {
+              "fiscal_year": 2024,
+              "share_by_count": "0.506881",
+              "share_by_value": "0.320801"
+            },
+            {
+              "fiscal_year": 2025,
+              "share_by_count": "0.545980",
+              "share_by_value": "0.298770"
+            },
+            {
+              "fiscal_year": 2026,
+              "share_by_count": "0.515761",
+              "share_by_value": "0.216510"
+            },
+            {
+              "fiscal_year": 2027,
+              "complete": false,
+              "share_by_count": "0.327947",
+              "share_by_value": "0.047463"
+            }
+          ],
+          "agencies_with_a_rising_or_sustained_share": 25,
+          "agency_and_vendor_pairs_with_repeated_noncompetitive_awards": 624
+        },
+        "source": {
+          "publisher": "Checkbook NYC registered expense contracts",
+          "summary_schema": "cityscroll.procurement_oversight.award_method_drift.v1",
+          "receipt_schema": "cityscroll.data.method_drift_indicators_replay.v1",
+          "receipt_sha256": "b99ad2fa14d95b0cf5848580a7692b7403eac05734f49a7a009824d0819690c4",
+          "receipts": [
+            {
+              "schema": "cityscroll.data.method_drift_indicators_replay.v1",
+              "sha256": "b99ad2fa14d95b0cf5848580a7692b7403eac05734f49a7a009824d0819690c4"
+            }
+          ]
+        },
+        "headline": "Among contracts awarded by a competitive or a noncompetitive method, the noncompetitive share went from 34.0% in fiscal years 2015-2017 to 41.0% in 2022-2024, and from 11.1% to 20.4% of the dollars. The share is rising or sustained at 25 of 103 agencies."
+      },
+      "detail": {
+        "id": "award_method_drift",
+        "title": "Contracts awarded without competition, by fiscal year",
+        "evidence": {
+          "basis": "full_population_receipt",
+          "classification": "measured",
+          "evidentiary_status": "screening_indicator",
+          "scope_note": "Reads the award method Checkbook NYC prints on each registered expense contract. The noncompetitive share is sole source, emergency and negotiated acquisition contracts over those plus competitive sealed ones. Small purchases, discretionary awards, renewals, mandated awards, government purchases and public bodies are counted apart. Each of these methods is one the procurement rules allow.",
+          "does_not_establish": [
+            "That an award outside competitive sealed bidding or proposals broke a rule. Sole source, emergency and negotiated acquisition are award methods with their own conditions, and the written determination behind an award has to be read.",
+            "That a change in a share is a change in how an agency buys. The mix also moves when the rules change which purchases use which method, as the small purchase and M/WBE small purchase limits did inside these fiscal years, and when a declared emergency adds awards. The shares divide by registered contracts as the publisher lists them; no rule change is adjusted for.",
+            "Which emergency declaration, if any, an emergency award answered. The award method names none. Fiscal years are never pooled: each is shown on its own and labelled with the citywide declarations that existed in it, and the publisher's COVID spending share is counted where it prints one. An emergency award in a labelled year can be for something else.",
+            "That repeated emergency awards were foreseeable, or that a season is the cause. Three fiscal years of emergency awards from one agency to one vendor, or awards that start in the same quarter, is what the registrations show.",
+            "That awards under one vendor name went to one legal entity, or that two spellings are two entities. Vendors are grouped on the printed name with case and punctuation set aside, and every printed spelling is listed.",
+            "That a vendor counted with private vendors is private. Only the vendors on a short, exact list of public bodies are moved to the public entity control, each with the basis for listing it; a public body that is not on the list is counted under its award method.",
+            "That a renewal, assignment or extension continues a competitive award. A contract awarded as a renewal or an assignment is counted under continuation, whatever method the earlier award used, so the noncompetitive counts are of awards whose own method is sole source, emergency or negotiated acquisition.",
+            "Anything about money paid. Amounts are the original and current contract amounts on the day of capture. A contract that names a parent contract and that parent can both be listed, and both are counted, so a dollar total can hold one commitment more than once.",
+            "The method a contract had before the day of capture. The publisher lists each contract once, in the fiscal year it was registered, at its latest version.",
+            "Anything about purchases that are not registered expense contracts in Checkbook NYC, about a fiscal year that had not ended when the pages were captured, or about the classes themselves, which are a reading of the printed method names and not the publisher's."
+          ]
+        },
+        "vintage": {
+          "captured_on": "2026-12-26",
+          "fiscal_years": {
+            "first": 2015,
+            "last": 2027,
+            "count": 13
+          }
+        },
+        "figures": {
+          "contracts": 170743,
+          "agencies": 103,
+          "contracts_by_basis": {
+            "competitive_sealed": 18345,
+            "sole_source": 850,
+            "emergency": 2304,
+            "negotiated_acquisition": 9163
+          },
+          "citywide_change": {
+            "first_fiscal_years": [
+              2015,
+              2016,
+              2017
+            ],
+            "last_fiscal_years": [
+              2022,
+              2023,
+              2024
+            ],
+            "noncompetitive_share": {
+              "first": {
+                "by_count": "0.339814",
+                "by_value": "0.110918"
+              },
+              "last": {
+                "by_count": "0.410219",
+                "by_value": "0.204089"
+              }
+            }
+          },
+          "by_fiscal_year": [
+            {
+              "fiscal_year": 2015,
+              "share_by_count": "0.402644",
+              "share_by_value": "0.129633"
+            },
+            {
+              "fiscal_year": 2016,
+              "share_by_count": "0.293787",
+              "share_by_value": "0.099350"
+            },
+            {
+              "fiscal_year": 2017,
+              "share_by_count": "0.303691",
+              "share_by_value": "0.103787"
+            },
+            {
+              "fiscal_year": 2018,
+              "share_by_count": "0.253292",
+              "share_by_value": "0.169285"
+            },
+            {
+              "fiscal_year": 2019,
+              "share_by_count": "0.246620",
+              "share_by_value": "0.212171"
+            },
+            {
+              "fiscal_year": 2020,
+              "share_by_count": "0.517816",
+              "share_by_value": "0.384029"
+            },
+            {
+              "fiscal_year": 2021,
+              "share_by_count": "0.584550",
+              "share_by_value": "0.271408"
+            },
+            {
+              "fiscal_year": 2022,
+              "share_by_count": "0.366104",
+              "share_by_value": "0.140640"
+            },
+            {
+              "fiscal_year": 2023,
+              "share_by_count": "0.388703",
+              "share_by_value": "0.180624"
+            },
+            {
+              "fiscal_year": 2024,
+              "share_by_count": "0.506881",
+              "share_by_value": "0.320801"
+            },
+            {
+              "fiscal_year": 2025,
+              "share_by_count": "0.545980",
+              "share_by_value": "0.298770"
+            },
+            {
+              "fiscal_year": 2026,
+              "share_by_count": "0.515761",
+              "share_by_value": "0.216510"
+            },
+            {
+              "fiscal_year": 2027,
+              "complete": false,
+              "share_by_count": "0.327947",
+              "share_by_value": "0.047463"
+            }
+          ],
+          "agencies_with_a_rising_or_sustained_share": 25,
+          "agency_and_vendor_pairs_with_repeated_noncompetitive_awards": 624
+        },
+        "detail": {
+          "thresholds": {
+            "rising_min_change": "0.100000",
+            "sustained_min_share": "0.500000",
+            "sustained_min_years": 5,
+            "min_edge_contracts": 10,
+            "min_year_contracts": 5,
+            "min_emergency_fiscal_years": 3,
+            "min_streak_fiscal_years": 3
+          },
+          "award_method_classes": [
+            {
+              "class": "competitive_sealed",
+              "role": "competitive",
+              "contracts": 18345,
+              "original_usd": "155234882822.75",
+              "award_methods": 5
+            },
+            {
+              "class": "sole_source",
+              "role": "noncompetitive",
+              "contracts": 850,
+              "original_usd": "3066311938.25",
+              "award_methods": 2
+            },
+            {
+              "class": "emergency",
+              "role": "noncompetitive",
+              "contracts": 2304,
+              "original_usd": "12362941119.61",
+              "award_methods": 2
+            },
+            {
+              "class": "negotiated_acquisition",
+              "role": "noncompetitive",
+              "contracts": 9163,
+              "original_usd": "23330255322.79",
+              "award_methods": 2
+            },
+            {
+              "class": "small_purchase",
+              "role": "threshold",
+              "contracts": 67918,
+              "original_usd": "3276887631.28",
+              "award_methods": 13
+            },
+            {
+              "class": "discretionary_award",
+              "role": "discretionary",
+              "contracts": 25803,
+              "original_usd": "4130452054.17",
+              "award_methods": 2
+            },
+            {
+              "class": "intergovernmental_or_utility",
+              "role": "control",
+              "contracts": 6687,
+              "original_usd": "39961199269.30",
+              "award_methods": 7
+            },
+            {
+              "class": "mandated_or_exempt",
+              "role": "exempt",
+              "contracts": 7207,
+              "original_usd": "23085131236.45",
+              "award_methods": 16
+            },
+            {
+              "class": "continuation",
+              "role": "continuation",
+              "contracts": 15319,
+              "original_usd": "69256300596.86",
+              "award_methods": 5
+            },
+            {
+              "class": "other_stated_method",
+              "role": "other",
+              "contracts": 10537,
+              "original_usd": "27146058823.21",
+              "award_methods": 8
+            },
+            {
+              "class": "public_entity_vendor",
+              "role": "control",
+              "contracts": 6423,
+              "original_usd": "53730291594.86",
+              "award_methods": 38
+            },
+            {
+              "class": "unclassified",
+              "role": "unclassified",
+              "contracts": 187,
+              "original_usd": "86742747.46",
+              "award_methods": 1
+            }
+          ],
+          "contracts_by_fiscal_year": [
+            {
+              "fiscal_year": 2015,
+              "contracts": 12388,
+              "contracts_by_class": {
+                "competitive_sealed": 1988,
+                "sole_source": 53,
+                "emergency": 111,
+                "negotiated_acquisition": 1176,
+                "small_purchase": 3912,
+                "discretionary_award": 1905,
+                "intergovernmental_or_utility": 994,
+                "mandated_or_exempt": 562,
+                "continuation": 625,
+                "other_stated_method": 853,
+                "public_entity_vendor": 209,
+                "unclassified": 0
+              }
+            },
+            {
+              "fiscal_year": 2016,
+              "contracts": 13888,
+              "contracts_by_class": {
+                "competitive_sealed": 1887,
+                "sole_source": 67,
+                "emergency": 126,
+                "negotiated_acquisition": 592,
+                "small_purchase": 4361,
+                "discretionary_award": 2539,
+                "intergovernmental_or_utility": 771,
+                "mandated_or_exempt": 684,
+                "continuation": 1177,
+                "other_stated_method": 1326,
+                "public_entity_vendor": 358,
+                "unclassified": 0
+              }
+            },
+            {
+              "fiscal_year": 2017,
+              "contracts": 13992,
+              "contracts_by_class": {
+                "competitive_sealed": 1660,
+                "sole_source": 53,
+                "emergency": 96,
+                "negotiated_acquisition": 575,
+                "small_purchase": 4890,
+                "discretionary_award": 2312,
+                "intergovernmental_or_utility": 704,
+                "mandated_or_exempt": 781,
+                "continuation": 1251,
+                "other_stated_method": 1130,
+                "public_entity_vendor": 540,
+                "unclassified": 0
+              }
+            },
+            {
+              "fiscal_year": 2018,
+              "contracts": 14580,
+              "contracts_by_class": {
+                "competitive_sealed": 1701,
+                "sole_source": 75,
+                "emergency": 70,
+                "negotiated_acquisition": 432,
+                "small_purchase": 5163,
+                "discretionary_award": 2701,
+                "intergovernmental_or_utility": 631,
+                "mandated_or_exempt": 795,
+                "continuation": 1273,
+                "other_stated_method": 1144,
+                "public_entity_vendor": 595,
+                "unclassified": 0
+              }
+            },
+            {
+              "fiscal_year": 2019,
+              "contracts": 16439,
+              "contracts_by_class": {
+                "competitive_sealed": 1616,
+                "sole_source": 66,
+                "emergency": 57,
+                "negotiated_acquisition": 406,
+                "small_purchase": 6266,
+                "discretionary_award": 3015,
+                "intergovernmental_or_utility": 666,
+                "mandated_or_exempt": 720,
+                "continuation": 1996,
+                "other_stated_method": 1113,
+                "public_entity_vendor": 518,
+                "unclassified": 0
+              }
+            },
+            {
+              "fiscal_year": 2020,
+              "contracts": 13616,
+              "contracts_by_class": {
+                "competitive_sealed": 1245,
+                "sole_source": 58,
+                "emergency": 525,
+                "negotiated_acquisition": 754,
+                "small_purchase": 5152,
+                "discretionary_award": 2454,
+                "intergovernmental_or_utility": 482,
+                "mandated_or_exempt": 780,
+                "continuation": 1089,
+                "other_stated_method": 728,
+                "public_entity_vendor": 349,
+                "unclassified": 0
+              }
+            },
+            {
+              "fiscal_year": 2021,
+              "contracts": 11937,
+              "contracts_by_class": {
+                "competitive_sealed": 882,
+                "sole_source": 59,
+                "emergency": 443,
+                "negotiated_acquisition": 739,
+                "small_purchase": 5335,
+                "discretionary_award": 1493,
+                "intergovernmental_or_utility": 472,
+                "mandated_or_exempt": 484,
+                "continuation": 1119,
+                "other_stated_method": 542,
+                "public_entity_vendor": 369,
+                "unclassified": 0
+              }
+            },
+            {
+              "fiscal_year": 2022,
+              "contracts": 17728,
+              "contracts_by_class": {
+                "competitive_sealed": 2289,
+                "sole_source": 69,
+                "emergency": 303,
+                "negotiated_acquisition": 950,
+                "small_purchase": 8405,
+                "discretionary_award": 2448,
+                "intergovernmental_or_utility": 433,
+                "mandated_or_exempt": 436,
+                "continuation": 1107,
+                "other_stated_method": 792,
+                "public_entity_vendor": 496,
+                "unclassified": 0
+              }
+            },
+            {
+              "fiscal_year": 2023,
+              "contracts": 13103,
+              "contracts_by_class": {
+                "competitive_sealed": 1461,
+                "sole_source": 82,
+                "emergency": 192,
+                "negotiated_acquisition": 655,
+                "small_purchase": 4800,
+                "discretionary_award": 2495,
+                "intergovernmental_or_utility": 423,
+                "mandated_or_exempt": 572,
+                "continuation": 962,
+                "other_stated_method": 748,
+                "public_entity_vendor": 711,
+                "unclassified": 2
+              }
+            },
+            {
+              "fiscal_year": 2024,
+              "contracts": 12372,
+              "contracts_by_class": {
+                "competitive_sealed": 1075,
+                "sole_source": 69,
+                "emergency": 168,
+                "negotiated_acquisition": 868,
+                "small_purchase": 5386,
+                "discretionary_award": 1857,
+                "intergovernmental_or_utility": 294,
+                "mandated_or_exempt": 437,
+                "continuation": 747,
+                "other_stated_method": 674,
+                "public_entity_vendor": 761,
+                "unclassified": 36
+              }
+            },
+            {
+              "fiscal_year": 2025,
+              "contracts": 12670,
+              "contracts_by_class": {
+                "competitive_sealed": 943,
+                "sole_source": 89,
+                "emergency": 107,
+                "negotiated_acquisition": 938,
+                "small_purchase": 5836,
+                "discretionary_award": 1361,
+                "intergovernmental_or_utility": 351,
+                "mandated_or_exempt": 391,
+                "continuation": 1290,
+                "other_stated_method": 613,
+                "public_entity_vendor": 602,
+                "unclassified": 149
+              }
+            },
+            {
+              "fiscal_year": 2026,
+              "contracts": 12015,
+              "contracts_by_class": {
+                "competitive_sealed": 891,
+                "sole_source": 70,
+                "emergency": 76,
+                "negotiated_acquisition": 803,
+                "small_purchase": 6090,
+                "discretionary_award": 895,
+                "intergovernmental_or_utility": 347,
+                "mandated_or_exempt": 385,
+                "continuation": 1208,
+                "other_stated_method": 606,
+                "public_entity_vendor": 644,
+                "unclassified": 0
+              }
+            },
+            {
+              "fiscal_year": 2027,
+              "contracts": 6015,
+              "contracts_by_class": {
+                "competitive_sealed": 707,
+                "sole_source": 40,
+                "emergency": 30,
+                "negotiated_acquisition": 275,
+                "small_purchase": 2322,
+                "discretionary_award": 328,
+                "intergovernmental_or_utility": 119,
+                "mandated_or_exempt": 180,
+                "continuation": 1475,
+                "other_stated_method": 268,
+                "public_entity_vendor": 271,
+                "unclassified": 0
+              }
+            }
+          ],
+          "change_without_emergency_awards": {
+            "first": {
+              "by_count": "0.312508",
+              "by_value": "0.099210"
+            },
+            "last": {
+              "by_count": "0.358207",
+              "by_value": "0.139462"
+            }
+          },
+          "declared_emergencies": [
+            {
+              "id": "covid_19",
+              "declared": "2020-03-12",
+              "first_fiscal_year": 2020,
+              "source": "New York City Emergency Executive Order No. 98 of March 12, 2020"
+            },
+            {
+              "id": "asylum_seeker_arrivals",
+              "declared": "2022-10-07",
+              "first_fiscal_year": 2023,
+              "source": "New York City Emergency Executive Order No. 224 of October 7, 2022"
+            }
+          ],
+          "by_industry": [
+            {
+              "industry": "Professional Services",
+              "contracts": 20784,
+              "noncompetitive_contracts": 1758,
+              "by_count": {
+                "first": "0.337872",
+                "last": "0.469231",
+                "rising": true,
+                "sustained": false
+              },
+              "by_value": {
+                "first": "0.137450",
+                "last": "0.302401",
+                "rising": true,
+                "sustained": false
+              }
+            },
+            {
+              "industry": "Human Services",
+              "contracts": 69803,
+              "noncompetitive_contracts": 8042,
+              "by_count": {
+                "first": "0.487601",
+                "last": "0.518706",
+                "rising": false,
+                "sustained": true
+              },
+              "by_value": {
+                "first": "0.294992",
+                "last": "0.231639",
+                "rising": false,
+                "sustained": false
+              }
+            },
+            {
+              "industry": "Standardized Services",
+              "contracts": 14847,
+              "noncompetitive_contracts": 510,
+              "by_count": {
+                "first": "0.250685",
+                "last": "0.217300",
+                "rising": false,
+                "sustained": false
+              },
+              "by_value": {
+                "first": "0.039287",
+                "last": "0.298249",
+                "rising": true,
+                "sustained": false
+              }
+            },
+            {
+              "industry": "Not Classified",
+              "contracts": 21479,
+              "noncompetitive_contracts": 255,
+              "by_count": {
+                "first": "0.219512",
+                "last": "0.371795",
+                "rising": true,
+                "sustained": false
+              },
+              "by_value": {
+                "first": "0.261214",
+                "last": "0.246422",
+                "rising": false,
+                "sustained": false
+              }
+            },
+            {
+              "industry": "Goods",
+              "contracts": 36252,
+              "noncompetitive_contracts": 1042,
+              "by_count": {
+                "first": "0.103968",
+                "last": "0.189886",
+                "rising": false,
+                "sustained": false
+              },
+              "by_value": {
+                "first": "0.069864",
+                "last": "0.137097",
+                "rising": false,
+                "sustained": false
+              }
+            },
+            {
+              "industry": "Construction Services",
+              "contracts": 7578,
+              "noncompetitive_contracts": 710,
+              "by_count": {
+                "first": "0.156309",
+                "last": "0.201241",
+                "rising": false,
+                "sustained": false
+              },
+              "by_value": {
+                "first": "0.031399",
+                "last": "0.047146",
+                "rising": false,
+                "sustained": false
+              }
+            }
+          ],
+          "agencies": {
+            "total": 103,
+            "rising_or_sustained": 25,
+            "order": "most flags first, then most noncompetitive contracts, then most contracts, then name",
+            "listed": [
+              {
+                "agency": "Department of Youth and Community Development",
+                "contracts": 21819,
+                "noncompetitive_contracts": 3782,
+                "by_count": {
+                  "first": "0.415480",
+                  "last": "0.935673",
+                  "rising": true,
+                  "sustained": true
+                },
+                "by_value": {
+                  "first": "0.204739",
+                  "last": "0.955748",
+                  "rising": true,
+                  "sustained": true
+                }
+              },
+              {
+                "agency": "City Council",
+                "contracts": 898,
+                "noncompetitive_contracts": 89,
+                "by_count": {
+                  "first": "0.642857",
+                  "last": "0.857143",
+                  "rising": true,
+                  "sustained": true
+                },
+                "by_value": {
+                  "first": "0.691236",
+                  "last": "0.807669",
+                  "rising": true,
+                  "sustained": true
+                }
+              },
+              {
+                "agency": "Mayoralty",
+                "contracts": 2168,
+                "noncompetitive_contracts": 243,
+                "by_count": {
+                  "first": "0.277778",
+                  "last": "0.754717",
+                  "rising": true,
+                  "sustained": true
+                },
+                "by_value": {
+                  "first": "0.169020",
+                  "last": "0.628403",
+                  "rising": true,
+                  "sustained": false
+                }
+              },
+              {
+                "agency": "Office of the Comptroller",
+                "contracts": 887,
+                "noncompetitive_contracts": 108,
+                "by_count": {
+                  "first": "0.458333",
+                  "last": "0.687500",
+                  "rising": true,
+                  "sustained": true
+                },
+                "by_value": {
+                  "first": "0.078504",
+                  "last": "0.629332",
+                  "rising": true,
+                  "sustained": false
+                }
+              },
+              {
+                "agency": "Police Department",
+                "contracts": 3507,
+                "noncompetitive_contracts": 98,
+                "by_count": {
+                  "first": "0.393939",
+                  "last": "0.469388",
+                  "rising": false,
+                  "sustained": false
+                },
+                "by_value": {
+                  "first": "0.388876",
+                  "last": "0.575599",
+                  "rising": true,
+                  "sustained": true
+                }
+              }
+            ]
+          },
+          "emergency_awards": {
+            "contracts": 2304,
+            "min_fiscal_years": 3,
+            "agency_and_vendor_pairs": 44,
+            "agency_and_industry_pairs": 51,
+            "order": "most fiscal years first, then most contracts, then agency, then the grouped name",
+            "listed": [
+              {
+                "agency": "Housing Preservation and Development",
+                "industry": "Construction Services",
+                "fiscal_years": 13,
+                "contracts": 591,
+                "original_usd": "219747894.56"
+              },
+              {
+                "agency": "Department of Homeless Services",
+                "industry": "Human Services",
+                "fiscal_years": 12,
+                "contracts": 205,
+                "original_usd": "2421189877.33"
+              },
+              {
+                "agency": "Department of Design and Construction",
+                "industry": "Professional Services",
+                "fiscal_years": 10,
+                "contracts": 122,
+                "original_usd": "763126302.98"
+              },
+              {
+                "agency": "Department of Environmental Protection",
+                "industry": "Construction Services",
+                "fiscal_years": 10,
+                "contracts": 15,
+                "original_usd": "189211930.00"
+              },
+              {
+                "agency": "Department of Health and Mental Hygiene",
+                "industry": "Human Services",
+                "fiscal_years": 8,
+                "contracts": 96,
+                "original_usd": "362862769.35"
+              }
+            ]
+          },
+          "repeated_noncompetitive_awards": {
+            "min_fiscal_years": 3,
+            "agency_and_vendor_pairs": 624,
+            "in_consecutive_fiscal_years": 316
+          }
+        },
+        "source": {
+          "publisher": "Checkbook NYC registered expense contracts",
+          "summary_schema": "cityscroll.procurement_oversight.award_method_drift.v1",
+          "receipt_schema": "cityscroll.data.method_drift_indicators_replay.v1",
+          "receipt_sha256": "b99ad2fa14d95b0cf5848580a7692b7403eac05734f49a7a009824d0819690c4",
+          "receipts": [
+            {
+              "schema": "cityscroll.data.method_drift_indicators_replay.v1",
+              "sha256": "b99ad2fa14d95b0cf5848580a7692b7403eac05734f49a7a009824d0819690c4"
+            }
+          ]
+        },
+        "headline": "Among contracts awarded by a competitive or a noncompetitive method, the noncompetitive share went from 34.0% in fiscal years 2015-2017 to 41.0% in 2022-2024, and from 11.1% to 20.4% of the dollars. The share is rising or sustained at 25 of 103 agencies."
+      }
+    },
+    "market_concentration": {
+      "overview": {
+        "id": "market_concentration",
+        "title": "Market concentration and returning vendors",
+        "evidence": {
+          "basis": "full_population_receipt",
+          "classification": "measured",
+          "evidentiary_status": "screening_indicator",
+          "scope_note": "Counts each vendor name on its own; no figure here joins vendors that may be related. A market is one agency's contracts in one industry or expense category, and the HHI is the sum of squared vendor shares of its current contract value. Public bodies and government purchases are set aside. Some markets have few qualified suppliers."
+        },
+        "vintage": {
+          "captured_on": "2026-12-26",
+          "fiscal_years": {
+            "first": 2015,
+            "last": 2026,
+            "count": 12
+          }
+        },
+        "figures": {
+          "contracts_measured": 157633,
+          "public_body_contracts_set_aside": 13110,
+          "measured_current_usd": "323205441431.30",
+          "thresholds": {
+            "min_market_contracts": 5,
+            "hhi_moderately_concentrated_min": 1500,
+            "hhi_highly_concentrated_min": 2500,
+            "long_run_fiscal_years": 5,
+            "many_agencies": 5
+          },
+          "agency_and_industry_markets": {
+            "total": 337,
+            "with_enough_contracts": 247,
+            "by_concentration": {
+              "highly_concentrated": 78,
+              "moderately_concentrated": 46,
+              "unconcentrated": 123
+            }
+          },
+          "agency_and_expense_category_markets": {
+            "total": 2758,
+            "with_enough_contracts": 988,
+            "by_concentration": {
+              "highly_concentrated": 475,
+              "moderately_concentrated": 197,
+              "unconcentrated": 316
+            }
+          },
+          "after_the_baseline_year": {
+            "baseline_fiscal_year": 2015,
+            "contracts": 140823,
+            "current_usd": "279718893689.37",
+            "first_time_vendor_contracts": 21821,
+            "first_time_vendor_current_usd": "52827163626.85",
+            "first_time_vendor_value_share": "0.188858",
+            "returning_vendor_rate": "0.533129"
+          },
+          "vendors": 20538,
+          "vendors_with_a_long_run_of_years": 2630,
+          "vendors_at_many_agencies": {
+            "vendors": 777,
+            "current_usd": "97142125753.08",
+            "share_of_measured_value": "0.300558"
+          }
+        },
+        "source": {
+          "publisher": "Checkbook NYC registered expense contracts",
+          "summary_schema": "cityscroll.procurement_oversight.market_concentration.v1",
+          "receipt_schema": "cityscroll.data.market_concentration_indicators_replay.v1",
+          "receipt_sha256": "1d36d57faa945a1097ad5dad1f97ad2199b7a76444507be02fe59f63d8f0bb7e",
+          "receipts": [
+            {
+              "schema": "cityscroll.data.market_concentration_indicators_replay.v1",
+              "sha256": "1d36d57faa945a1097ad5dad1f97ad2199b7a76444507be02fe59f63d8f0bb7e"
+            }
+          ]
+        },
+        "headline": "78 of 247 agency-and-industry markets with at least 5 contracts are highly concentrated (an HHI of 2,500 or more). After fiscal year 2015, 53.3% of a year's vendors, on average, had another contract registered the next year, and first-time vendors received 18.9% of contract value."
+      },
+      "detail": {
+        "id": "market_concentration",
+        "title": "Market concentration and returning vendors",
+        "evidence": {
+          "basis": "full_population_receipt",
+          "classification": "measured",
+          "evidentiary_status": "screening_indicator",
+          "scope_note": "Counts each vendor name on its own; no figure here joins vendors that may be related. A market is one agency's contracts in one industry or expense category, and the HHI is the sum of squared vendor shares of its current contract value. Public bodies and government purchases are set aside. Some markets have few qualified suppliers.",
+          "does_not_establish": [
+            "That high market concentration (HHI >= 2500), high top-3/top-5 share, or multi-year incumbent persistence reflects unlawful exclusion, bid rigging, or improper steering. Specialized municipal markets (such as proprietary public-safety telecom hardware, licensed human-services facilities, specialized bridge engineering, or utility-adjacent services) can have few qualified suppliers.",
+            "That a first-time winner in FY2015 was a new market entrant. Because the pinned Checkbook NYC history begins in FY2015, FY2015 is left-censored and reported as a baseline year with null retention and new-entrant rates; partial FY2027 (ending after the capture date) is kept separate from the FY2015-FY2026 complete-year persistence series.",
+            "Bid-level competition or losing bidders. Checkbook NYC records registered winning prime contracts only, not how many firms were solicited or submitted bids.",
+            "Actual cash disbursements or net obligation deduplication across parent-child contract hierarchies. Dollar weights use Checkbook NYC registered current contract amounts (with original and spent-to-date amounts also reported); parent master agreements and child task orders can both appear in registered contract rows.",
+            "That vendors outside the short listed public-entity control table are strictly private firms. Only the exact statutory public bodies listed in the control table and intergovernmental/public-utility award methods are moved to excluded controls.",
+            "That two vendor names are, or are not, the same owner. Each printed vendor name is counted on its own."
+          ]
+        },
+        "vintage": {
+          "captured_on": "2026-12-26",
+          "fiscal_years": {
+            "first": 2015,
+            "last": 2026,
+            "count": 12
+          }
+        },
+        "figures": {
+          "contracts_measured": 157633,
+          "public_body_contracts_set_aside": 13110,
+          "measured_current_usd": "323205441431.30",
+          "thresholds": {
+            "min_market_contracts": 5,
+            "hhi_moderately_concentrated_min": 1500,
+            "hhi_highly_concentrated_min": 2500,
+            "long_run_fiscal_years": 5,
+            "many_agencies": 5
+          },
+          "agency_and_industry_markets": {
+            "total": 337,
+            "with_enough_contracts": 247,
+            "by_concentration": {
+              "highly_concentrated": 78,
+              "moderately_concentrated": 46,
+              "unconcentrated": 123
+            }
+          },
+          "agency_and_expense_category_markets": {
+            "total": 2758,
+            "with_enough_contracts": 988,
+            "by_concentration": {
+              "highly_concentrated": 475,
+              "moderately_concentrated": 197,
+              "unconcentrated": 316
+            }
+          },
+          "after_the_baseline_year": {
+            "baseline_fiscal_year": 2015,
+            "contracts": 140823,
+            "current_usd": "279718893689.37",
+            "first_time_vendor_contracts": 21821,
+            "first_time_vendor_current_usd": "52827163626.85",
+            "first_time_vendor_value_share": "0.188858",
+            "returning_vendor_rate": "0.533129"
+          },
+          "vendors": 20538,
+          "vendors_with_a_long_run_of_years": 2630,
+          "vendors_at_many_agencies": {
+            "vendors": 777,
+            "current_usd": "97142125753.08",
+            "share_of_measured_value": "0.300558"
+          }
+        },
+        "detail": {
+          "by_fiscal_year": [
+            {
+              "fiscal_year": 2015,
+              "contracts": 11185,
+              "current_usd": "14804939957.31",
+              "vendors": 4828,
+              "baseline": true
+            },
+            {
+              "fiscal_year": 2016,
+              "contracts": 12759,
+              "current_usd": "16112631982.93",
+              "vendors": 5282,
+              "returning_vendor_rate": "0.533969",
+              "first_time_vendors": 2704,
+              "first_time_vendor_value_share": "0.293700"
+            },
+            {
+              "fiscal_year": 2017,
+              "contracts": 12748,
+              "current_usd": "19407996648.69",
+              "vendors": 5395,
+              "returning_vendor_rate": "0.544491",
+              "first_time_vendors": 1989,
+              "first_time_vendor_value_share": "0.219181"
+            },
+            {
+              "fiscal_year": 2018,
+              "contracts": 13354,
+              "current_usd": "19158921196.22",
+              "vendors": 5461,
+              "returning_vendor_rate": "0.527711",
+              "first_time_vendors": 1720,
+              "first_time_vendor_value_share": "0.262151"
+            },
+            {
+              "fiscal_year": 2019,
+              "contracts": 15255,
+              "current_usd": "19821895350.02",
+              "vendors": 5704,
+              "returning_vendor_rate": "0.568760",
+              "first_time_vendors": 1551,
+              "first_time_vendor_value_share": "0.195950"
+            },
+            {
+              "fiscal_year": 2020,
+              "contracts": 12785,
+              "current_usd": "19263131776.72",
+              "vendors": 5262,
+              "returning_vendor_rate": "0.525421",
+              "first_time_vendors": 1276,
+              "first_time_vendor_value_share": "0.257540"
+            },
+            {
+              "fiscal_year": 2021,
+              "contracts": 11096,
+              "current_usd": "21292489897.38",
+              "vendors": 4643,
+              "returning_vendor_rate": "0.479285",
+              "first_time_vendors": 1063,
+              "first_time_vendor_value_share": "0.217825"
+            },
+            {
+              "fiscal_year": 2022,
+              "contracts": 16799,
+              "current_usd": "32612717038.49",
+              "vendors": 6051,
+              "returning_vendor_rate": "0.606074",
+              "first_time_vendors": 1333,
+              "first_time_vendor_value_share": "0.178810"
+            },
+            {
+              "fiscal_year": 2023,
+              "contracts": 11969,
+              "current_usd": "32760134905.53",
+              "vendors": 5344,
+              "returning_vendor_rate": "0.482895",
+              "first_time_vendors": 1228,
+              "first_time_vendor_value_share": "0.099527"
+            },
+            {
+              "fiscal_year": 2024,
+              "contracts": 11317,
+              "current_usd": "26252547270.90",
+              "vendors": 4886,
+              "returning_vendor_rate": "0.515531",
+              "first_time_vendors": 1006,
+              "first_time_vendor_value_share": "0.128277"
+            },
+            {
+              "fiscal_year": 2025,
+              "contracts": 11717,
+              "current_usd": "39996875609.90",
+              "vendors": 4948,
+              "returning_vendor_rate": "0.555874",
+              "first_time_vendors": 952,
+              "first_time_vendor_value_share": "0.228674"
+            },
+            {
+              "fiscal_year": 2026,
+              "contracts": 11024,
+              "current_usd": "33039552012.59",
+              "vendors": 4798,
+              "returning_vendor_rate": "0.542441",
+              "first_time_vendors": 888,
+              "first_time_vendor_value_share": "0.112879"
+            }
+          ],
+          "longest_run_of_consecutive_years": {
+            "citywide_vendors": {
+              "total": 20538,
+              "with_a_long_run": 2630,
+              "by_longest_run": [
+                {
+                  "fiscal_years": "1",
+                  "count": 11129,
+                  "contracts": 18166,
+                  "current_usd": "59612140504.30",
+                  "share_of_current_usd": "0.202402"
+                },
+                {
+                  "fiscal_years": "2",
+                  "count": 3828,
+                  "contracts": 16248,
+                  "current_usd": "36014647904.27",
+                  "share_of_current_usd": "0.122281"
+                },
+                {
+                  "fiscal_years": "3",
+                  "count": 1885,
+                  "contracts": 14126,
+                  "current_usd": "20556362831.47",
+                  "share_of_current_usd": "0.069795"
+                },
+                {
+                  "fiscal_years": "4",
+                  "count": 1066,
+                  "contracts": 12028,
+                  "current_usd": "15138097825.77",
+                  "share_of_current_usd": "0.051399"
+                },
+                {
+                  "fiscal_years": "5_to_7",
+                  "count": 1558,
+                  "contracts": 30000,
+                  "current_usd": "47709006251.07",
+                  "share_of_current_usd": "0.161987"
+                },
+                {
+                  "fiscal_years": "8_to_10",
+                  "count": 589,
+                  "contracts": 21981,
+                  "current_usd": "26239372182.84",
+                  "share_of_current_usd": "0.089091"
+                },
+                {
+                  "fiscal_years": "11_plus",
+                  "count": 483,
+                  "contracts": 39459,
+                  "current_usd": "89254206146.96",
+                  "share_of_current_usd": "0.303046"
+                }
+              ]
+            },
+            "vendor_and_market_pairs": {
+              "total": 39125,
+              "with_a_long_run": 2410,
+              "by_longest_run": [
+                {
+                  "fiscal_years": "1",
+                  "count": 26452,
+                  "contracts": 38584,
+                  "current_usd": "99099455976.73",
+                  "share_of_current_usd": "0.336473"
+                },
+                {
+                  "fiscal_years": "2",
+                  "count": 6299,
+                  "contracts": 24561,
+                  "current_usd": "46871351548.75",
+                  "share_of_current_usd": "0.159143"
+                },
+                {
+                  "fiscal_years": "3",
+                  "count": 2664,
+                  "contracts": 18309,
+                  "current_usd": "24020878050.04",
+                  "share_of_current_usd": "0.081558"
+                },
+                {
+                  "fiscal_years": "4",
+                  "count": 1300,
+                  "contracts": 13650,
+                  "current_usd": "19396878343.76",
+                  "share_of_current_usd": "0.065858"
+                },
+                {
+                  "fiscal_years": "5_to_7",
+                  "count": 1712,
+                  "contracts": 28233,
+                  "current_usd": "43577722064.99",
+                  "share_of_current_usd": "0.147960"
+                },
+                {
+                  "fiscal_years": "8_to_10",
+                  "count": 455,
+                  "contracts": 15141,
+                  "current_usd": "26009481170.23",
+                  "share_of_current_usd": "0.088310"
+                },
+                {
+                  "fiscal_years": "11_plus",
+                  "count": 243,
+                  "contracts": 13530,
+                  "current_usd": "35548066492.18",
+                  "share_of_current_usd": "0.120697"
+                }
+              ]
+            }
+          },
+          "agencies": {
+            "total": 102,
+            "order": "largest current contract value after the baseline year first, then agency",
+            "listed": [
+              {
+                "agency": "Department of Design and Construction",
+                "contracts": 4667,
+                "current_usd": "43602654538.15",
+                "returning_vendor_rate": "0.447412",
+                "first_time_vendor_value_share": "0.334925"
+              },
+              {
+                "agency": "Department of Homeless Services",
+                "contracts": 1931,
+                "current_usd": "42491528088.82",
+                "returning_vendor_rate": "0.430439",
+                "first_time_vendor_value_share": "0.074046"
+              },
+              {
+                "agency": "Department of Education",
+                "contracts": 45572,
+                "current_usd": "26816687747.01",
+                "returning_vendor_rate": "0.477771",
+                "first_time_vendor_value_share": "0.194407"
+              },
+              {
+                "agency": "Administration for Children's Services",
+                "contracts": 3244,
+                "current_usd": "18105611725.74",
+                "returning_vendor_rate": "0.386196",
+                "first_time_vendor_value_share": "0.123739"
+              },
+              {
+                "agency": "Department of Environmental Protection",
+                "contracts": 3434,
+                "current_usd": "17621664927.62",
+                "returning_vendor_rate": "0.310749",
+                "first_time_vendor_value_share": "0.471308"
+              },
+              {
+                "agency": "Department of Health and Mental Hygiene",
+                "contracts": 8937,
+                "current_usd": "15994251218.99",
+                "returning_vendor_rate": "0.474726",
+                "first_time_vendor_value_share": "0.127069"
+              },
+              {
+                "agency": "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE",
+                "contracts": 2704,
+                "current_usd": "13498960019.08",
+                "returning_vendor_rate": "0.227683",
+                "first_time_vendor_value_share": "0.330743"
+              },
+              {
+                "agency": "Department of Social Services",
+                "contracts": 4142,
+                "current_usd": "13338949228.51",
+                "returning_vendor_rate": "0.451111",
+                "first_time_vendor_value_share": "0.199396"
+              },
+              {
+                "agency": "Department of Citywide Administrative Services",
+                "contracts": 2951,
+                "current_usd": "11799653631.11",
+                "returning_vendor_rate": "0.232922",
+                "first_time_vendor_value_share": "0.774390"
+              },
+              {
+                "agency": "Department of Transportation",
+                "contracts": 2647,
+                "current_usd": "10918339073.09",
+                "returning_vendor_rate": "0.357931",
+                "first_time_vendor_value_share": "0.326636"
+              }
+            ]
+          },
+          "vendors_with_the_most_value_among_those_at_many_agencies": {
+            "total": 777,
+            "order": "largest current contract value first",
+            "listed": [
+              {
+                "vendor": "SAMARITAN DAYTOP VILLAGE INC",
+                "agencies": 8,
+                "contracts": 104,
+                "current_usd": "3101747105.49"
+              },
+              {
+                "vendor": "HELP SOCIAL SERVICE CORPORATION",
+                "agencies": 6,
+                "contracts": 93,
+                "current_usd": "2999725607.10"
+              },
+              {
+                "vendor": "URBAN RESOURCE INSTITUTE",
+                "agencies": 7,
+                "contracts": 81,
+                "current_usd": "2948782842.19"
+              },
+              {
+                "vendor": "THE LEGAL AID SOCIETY",
+                "agencies": 7,
+                "contracts": 176,
+                "current_usd": "2476641283.78"
+              },
+              {
+                "vendor": "PROJECT RENEWAL INC",
+                "agencies": 6,
+                "contracts": 80,
+                "current_usd": "2099543216.50"
+              },
+              {
+                "vendor": "SCO FAMILY OF SERVICES",
+                "agencies": 13,
+                "contracts": 319,
+                "current_usd": "2027120439.96"
+              },
+              {
+                "vendor": "WOMEN IN NEED, INC.",
+                "agencies": 5,
+                "contracts": 97,
+                "current_usd": "1881883290.50"
+              },
+              {
+                "vendor": "CAMBA INC",
+                "agencies": 12,
+                "contracts": 356,
+                "current_usd": "1837330422.90"
+              },
+              {
+                "vendor": "COMMON GROUND MANAGEMENT CORP",
+                "agencies": 5,
+                "contracts": 38,
+                "current_usd": "1705101825.97"
+              },
+              {
+                "vendor": "UNIVERSAL PROTECTION SERVICE LLC",
+                "agencies": 19,
+                "contracts": 40,
+                "current_usd": "1482698484.90"
+              }
+            ]
+          }
+        },
+        "source": {
+          "publisher": "Checkbook NYC registered expense contracts",
+          "summary_schema": "cityscroll.procurement_oversight.market_concentration.v1",
+          "receipt_schema": "cityscroll.data.market_concentration_indicators_replay.v1",
+          "receipt_sha256": "1d36d57faa945a1097ad5dad1f97ad2199b7a76444507be02fe59f63d8f0bb7e",
+          "receipts": [
+            {
+              "schema": "cityscroll.data.market_concentration_indicators_replay.v1",
+              "sha256": "1d36d57faa945a1097ad5dad1f97ad2199b7a76444507be02fe59f63d8f0bb7e"
+            }
+          ]
+        },
+        "headline": "78 of 247 agency-and-industry markets with at least 5 contracts are highly concentrated (an HHI of 2,500 or more). After fiscal year 2015, 53.3% of a year's vendors, on average, had another contract registered the next year, and first-time vendors received 18.9% of contract value."
+      }
+    },
+    "lobbying_and_awards": {
+      "overview": {
+        "id": "lobbying_and_awards",
+        "title": "Lobbying of an agency and contract awards by it",
+        "evidence": {
+          "basis": "full_population_receipt",
+          "classification": "measured",
+          "evidentiary_status": "candidate",
+          "scope_note": "Compares names across public lists that share no identifier: lobbying reports from 2021 to 2026, one contracts-and-awards release, and City payroll. The release holds the PASSPort and Checkbook contracts published in it, not every City contract. Clients, vendors and people are counted by match status and never named. An award after lobbying is an order of dates, not a result of it."
+        },
+        "vintage": {
+          "contract_release_observed_on": "2026-12-19",
+          "payroll_through_fiscal_year": 2026
+        },
+        "figures": {
+          "lobbying_reports": 84824,
+          "reports_naming_an_agency": 41524,
+          "contract_awards_read": 21666,
+          "lobbying_clients": {
+            "total": 4665,
+            "by_status": [
+              {
+                "evidentiary_status": "accepted",
+                "clients": 1087
+              },
+              {
+                "evidentiary_status": "candidate",
+                "clients": 64
+              },
+              {
+                "evidentiary_status": "contradicted",
+                "clients": 4
+              },
+              {
+                "evidentiary_status": "homonym",
+                "clients": 52
+              }
+            ],
+            "without_a_vendor_of_that_name": 3458
+          },
+          "client_and_agency_pairs": {
+            "lobbied": 17830,
+            "with_an_award_by_that_agency": {
+              "total": 369,
+              "by_status": [
+                {
+                  "evidentiary_status": "accepted",
+                  "pairs": 328
+                },
+                {
+                  "evidentiary_status": "candidate",
+                  "pairs": 12
+                },
+                {
+                  "evidentiary_status": "homonym",
+                  "pairs": 29
+                }
+              ]
+            },
+            "with_an_award_on_or_after_first_lobbying": {
+              "total": 316,
+              "statuses_counted": [
+                "accepted",
+                "candidate",
+                "homonym"
+              ]
+            }
+          },
+          "former_official_names_on_other_lists": {
+            "by_status": [
+              {
+                "evidentiary_status": "accepted",
+                "matches": 47
+              },
+              {
+                "evidentiary_status": "candidate",
+                "matches": 421
+              },
+              {
+                "evidentiary_status": "contradicted",
+                "matches": 33
+              },
+              {
+                "evidentiary_status": "homonym",
+                "matches": 1186
+              }
+            ]
+          }
+        },
+        "source": {
+          "publisher": "NYC City Clerk lobbying reports, Citywide Payroll, the NYC Doing Business Database, NYS DOS active corporations, and PASSPort and Checkbook NYC contracts",
+          "summary_schema": "cityscroll.procurement_oversight.lobbying_and_awards.v1",
+          "receipt_schema": "cityscroll.lobbying_revolving_door_replay.v1",
+          "receipt_sha256": "5969127a4a883fe8c3d027586f12da8383abb40b297fb7fb0ba691615f3a0134",
+          "receipts": [
+            {
+              "schema": "cityscroll.lobbying_revolving_door_replay.v1",
+              "sha256": "5969127a4a883fe8c3d027586f12da8383abb40b297fb7fb0ba691615f3a0134"
+            }
+          ]
+        },
+        "headline": "In one release of 21,666 contract awards, a lobbying client's name matched a vendor that the lobbied agency gave an award 369 times: 328 accepted matches, 12 candidate, 29 homonym. In 316 of them an award is dated on or after the first lobbying report. An order of dates shows no cause."
+      },
+      "detail": {
+        "id": "lobbying_and_awards",
+        "title": "Lobbying of an agency and contract awards by it",
+        "evidence": {
+          "basis": "full_population_receipt",
+          "classification": "measured",
+          "evidentiary_status": "candidate",
+          "scope_note": "Compares names across public lists that share no identifier: lobbying reports from 2021 to 2026, one contracts-and-awards release, and City payroll. The release holds the PASSPort and Checkbook contracts published in it, not every City contract. Clients, vendors and people are counted by match status and never named. An award after lobbying is an order of dates, not a result of it.",
+          "does_not_establish": [
+            "That two records with the same name are one person. No list here carries an identifier the other shares, so every match is a name match, and an accepted one is a name that one record carries in each list, with an agency and a date that agree.",
+            "That a person who left the payroll and is later named beside a vendor broke a post-employment rule. The Conflicts of Interest Board decides that on facts these lists do not hold: what the official worked on, a waiver, the date of an appearance.",
+            "That lobbying caused an award. A report names every agency it was addressed to and states one compensation figure, which is not divided among them; an award by the same agency in a later period is a coincidence in time until someone shows more.",
+            "That a client and a vendor with the same name are one legal entity. A client is matched to a vendor by its name alone; the status says how the two names compare.",
+            "That a name carried by one payroll record is rare in the city. The payroll lists City employees only, and a principal or a lobbyist may be someone who never worked for the City.",
+            "That an official who is absent from later payroll years left City service on a known day. The payroll states a fiscal year and a status on June 30, so an exit is a fiscal year, and a person rehired under a new start date is a second record.",
+            "That a vendor without a match was not lobbied for. Only clients, lobbyists and periods the City Clerk publishes are read, and only awards in the pinned contract release.",
+            "That the payroll titles in scope are every senior or procurement role. The rule is a list of words in a title; a senior person under a title without one of them is not screened, and uniformed ranks are left out.",
+            "That a lobbying target is the contracting agency. A report names the body it addressed as the City Clerk lists it; a mayoral office, a board and the City Council are named beside the departments that sign contracts."
+          ]
+        },
+        "vintage": {
+          "contract_release_observed_on": "2026-12-19",
+          "payroll_through_fiscal_year": 2026
+        },
+        "figures": {
+          "lobbying_reports": 84824,
+          "reports_naming_an_agency": 41524,
+          "contract_awards_read": 21666,
+          "lobbying_clients": {
+            "total": 4665,
+            "by_status": [
+              {
+                "evidentiary_status": "accepted",
+                "clients": 1087
+              },
+              {
+                "evidentiary_status": "candidate",
+                "clients": 64
+              },
+              {
+                "evidentiary_status": "contradicted",
+                "clients": 4
+              },
+              {
+                "evidentiary_status": "homonym",
+                "clients": 52
+              }
+            ],
+            "without_a_vendor_of_that_name": 3458
+          },
+          "client_and_agency_pairs": {
+            "lobbied": 17830,
+            "with_an_award_by_that_agency": {
+              "total": 369,
+              "by_status": [
+                {
+                  "evidentiary_status": "accepted",
+                  "pairs": 328
+                },
+                {
+                  "evidentiary_status": "candidate",
+                  "pairs": 12
+                },
+                {
+                  "evidentiary_status": "homonym",
+                  "pairs": 29
+                }
+              ]
+            },
+            "with_an_award_on_or_after_first_lobbying": {
+              "total": 316,
+              "statuses_counted": [
+                "accepted",
+                "candidate",
+                "homonym"
+              ]
+            }
+          },
+          "former_official_names_on_other_lists": {
+            "by_status": [
+              {
+                "evidentiary_status": "accepted",
+                "matches": 47
+              },
+              {
+                "evidentiary_status": "candidate",
+                "matches": 421
+              },
+              {
+                "evidentiary_status": "contradicted",
+                "matches": 33
+              },
+              {
+                "evidentiary_status": "homonym",
+                "matches": 1186
+              }
+            ]
+          }
+        },
+        "detail": {
+          "lobbying_reports": {
+            "reports": 84824,
+            "naming_no_agency": 43300,
+            "registrations": 17088,
+            "clients": 4665,
+            "compensation_usd": "792534971.23",
+            "expenses_usd": "55436520.57"
+          },
+          "contract_release": {
+            "observed_on": "2026-12-19",
+            "rows": 23296,
+            "repeated_across_tables": 1608,
+            "without_vendor_or_agency": 22,
+            "awards": 21666,
+            "by_table": {
+              "checkbook_contracts": 8913,
+              "checkbook_nycha_contracts": 1,
+              "passport_contracts": 12752
+            },
+            "by_kind": {
+              "amendment": 1558,
+              "award": 15728,
+              "renewal": 4380
+            }
+          },
+          "award_and_lobbying_dollars_by_status": [
+            {
+              "evidentiary_status": "accepted",
+              "pairs": 328,
+              "award_usd": "21712256743.01",
+              "award_usd_on_or_after_first_lobbying": "18136714237.55",
+              "lobbying_compensation_usd": "17461829.18"
+            },
+            {
+              "evidentiary_status": "candidate",
+              "pairs": 12,
+              "award_usd": "191649883.96",
+              "award_usd_on_or_after_first_lobbying": "28104537.66",
+              "lobbying_compensation_usd": "981066.59"
+            },
+            {
+              "evidentiary_status": "homonym",
+              "pairs": 29,
+              "award_usd": "1761960963.77",
+              "award_usd_on_or_after_first_lobbying": "1223636671.38",
+              "lobbying_compensation_usd": "1479225.49"
+            }
+          ],
+          "lobbying_dollars_note": "A report states one compensation figure and may name several agencies. The figure is not divided among them, so these sums count some compensation more than once.",
+          "awards_in_pairs": {
+            "total": 1804,
+            "by_kind": {
+              "amendment": 369,
+              "award": 931,
+              "renewal": 504
+            },
+            "statuses_counted": [
+              "accepted",
+              "candidate",
+              "homonym"
+            ]
+          },
+          "former_official_names": {
+            "officials_in_scope": 35116,
+            "officials_with_an_exit": 20596,
+            "by_list": [
+              {
+                "list": "doing_business_principal",
+                "names_on_both_lists": 1188,
+                "names_one_record_carries_on_each_list": 339,
+                "by_status": [
+                  {
+                    "evidentiary_status": "accepted",
+                    "matches": 20
+                  },
+                  {
+                    "evidentiary_status": "candidate",
+                    "matches": 317
+                  },
+                  {
+                    "evidentiary_status": "contradicted",
+                    "matches": 31
+                  },
+                  {
+                    "evidentiary_status": "homonym",
+                    "matches": 849
+                  }
+                ]
+              },
+              {
+                "list": "nys_dos_officer",
+                "names_on_both_lists": 60,
+                "names_one_record_carries_on_each_list": 6,
+                "by_status": [
+                  {
+                    "evidentiary_status": "candidate",
+                    "matches": 6
+                  },
+                  {
+                    "evidentiary_status": "homonym",
+                    "matches": 54
+                  }
+                ]
+              },
+              {
+                "list": "registered_lobbyist",
+                "names_on_both_lists": 410,
+                "names_one_record_carries_on_each_list": 127,
+                "by_status": [
+                  {
+                    "evidentiary_status": "accepted",
+                    "matches": 27
+                  },
+                  {
+                    "evidentiary_status": "candidate",
+                    "matches": 98
+                  },
+                  {
+                    "evidentiary_status": "contradicted",
+                    "matches": 2
+                  },
+                  {
+                    "evidentiary_status": "homonym",
+                    "matches": 283
+                  }
+                ]
+              }
+            ],
+            "status_meanings": {
+              "accepted": "One record carries the name on each list, the surname is rare on the payroll, and an agency and a date after the exit agree.",
+              "candidate": "One record carries the name on each list and at least one of those facts is missing.",
+              "contradicted": "The middle initials or the suffixes differ.",
+              "homonym": "Several records carry the name on one of the lists, so no match is made. Each is one name."
+            }
+          }
+        },
+        "source": {
+          "publisher": "NYC City Clerk lobbying reports, Citywide Payroll, the NYC Doing Business Database, NYS DOS active corporations, and PASSPort and Checkbook NYC contracts",
+          "summary_schema": "cityscroll.procurement_oversight.lobbying_and_awards.v1",
+          "receipt_schema": "cityscroll.lobbying_revolving_door_replay.v1",
+          "receipt_sha256": "5969127a4a883fe8c3d027586f12da8383abb40b297fb7fb0ba691615f3a0134",
+          "receipts": [
+            {
+              "schema": "cityscroll.lobbying_revolving_door_replay.v1",
+              "sha256": "5969127a4a883fe8c3d027586f12da8383abb40b297fb7fb0ba691615f3a0134"
+            }
+          ]
+        },
+        "headline": "In one release of 21,666 contract awards, a lobbying client's name matched a vendor that the lobbied agency gave an award 369 times: 328 accepted matches, 12 candidate, 29 homonym. In 316 of them an award is dated on or after the first lobbying report. An order of dates shows no cause."
+      }
+    },
+    "nonprofit_funding_dependence": {
+      "overview": {
+        "id": "nonprofit_funding_dependence",
+        "title": "Government grants in the revenue of nonprofit vendors",
+        "evidence": {
+          "basis": "full_population_receipt",
+          "classification": "measured",
+          "evidentiary_status": "screening_indicator",
+          "scope_note": "Reads the latest Form 990 in one IRS index year for each vendor name tied to an IRS record by a confirmed link. It is every return found for those vendors, not every nonprofit the City pays. The share is government grants over total revenue, from all levels of government. Overhead is management and fundraising over total expenses. No organization or officer is named."
+        },
+        "vintage": {
+          "irs_index_year": 2025,
+          "returns_retrieved_on": "2026-12-25"
+        },
+        "figures": {
+          "vendor_names": 14131,
+          "vendors_with_a_confirmed_irs_record": {
+            "evidentiary_status": "accepted",
+            "vendors": 541
+          },
+          "organizations_with_a_return_read": 479,
+          "government_grants": {
+            "organizations_measured": 452,
+            "over_80_percent_of_revenue": 106,
+            "over_95_percent_of_revenue": 53,
+            "by_share_of_revenue": {
+              "none": 62,
+              "up_to_50": 208,
+              "over_50_to_80": 76,
+              "over_80_to_95": 53,
+              "over_95": 53
+            },
+            "pooled_share_of_revenue": "0.297171"
+          },
+          "overhead": {
+            "organizations_measured": 415,
+            "median_share_of_expenses": "0.155826",
+            "pooled_share_of_expenses": "0.131017"
+          }
+        },
+        "source": {
+          "publisher": "IRS Form 990 e-file returns and the IRS Exempt Organizations Business Master File",
+          "summary_schema": "cityscroll.procurement_oversight.nonprofit_funding_dependence.v1",
+          "receipt_schema": "cityscroll.nonprofit_discretionary_population.v1",
+          "receipt_sha256": "4f2850b9ea8d989af8344a503425ef7c3695f949a32b4067181a504d9c9bfdea",
+          "receipts": [
+            {
+              "schema": "cityscroll.nonprofit_discretionary_population.v1",
+              "sha256": "4f2850b9ea8d989af8344a503425ef7c3695f949a32b4067181a504d9c9bfdea"
+            },
+            {
+              "schema": "cityscroll.nonprofit_economics_receipt.v1",
+              "sha256": "adb159a86c31e306e3210ad3c2e14b0bf9f5fb04c4ff2d017d37fb4bbd14efd1"
+            }
+          ]
+        },
+        "headline": "Of 452 nonprofit vendors whose tax return states government grants apart, 106 (23.5%) draw more than 80% of revenue from them and 53 more than 95%. Taken together the grants are 29.7% of revenue. They are federal, state and local, not the City's alone."
+      },
+      "detail": {
+        "id": "nonprofit_funding_dependence",
+        "title": "Government grants in the revenue of nonprofit vendors",
+        "evidence": {
+          "basis": "full_population_receipt",
+          "classification": "measured",
+          "evidentiary_status": "screening_indicator",
+          "scope_note": "Reads the latest Form 990 in one IRS index year for each vendor name tied to an IRS record by a confirmed link. It is every return found for those vendors, not every nonprofit the City pays. The share is government grants over total revenue, from all levels of government. Overhead is management and fundraising over total expenses. No organization or officer is named.",
+          "does_not_establish": [
+            "That an organization below a threshold does not depend on government money. The share is Form 990 Part VIII line 1e (government grants) over line 12 (total revenue). Payments under a government contract that the filer reports as program service revenue, Medicaid among them, are in the denominator and not in the numerator.",
+            "Anything about a filer of Form 990-EZ or 990-PF. Those forms do not separate government grants from other contributions, so such a filer is counted as excluded and is in no band.",
+            "That the grants came from the City. Line 1e adds federal, state and local grants.",
+            "More than one tax period. Each organization is read from its latest return in the index year held.",
+            "Anything about a contractor with no accepted EIN link or no return in the index year held. The denominator is the organizations read, not the vendor population.",
+            "Waste, mismanagement, or improper allocation. Overhead shares are read directly from Form 990 Part IX (management & general plus fundraising over total functional expenses). Legitimate accounting differences in joint-cost allocation, fiscal-sponsorship accounting, capital fundraising campaigns, or pass-through grant administration can raise reported management or fundraising shares.",
+            "Anything about Form 990-EZ or Form 990-PF filers. Neither form reports a Part IX Statement of Functional Expenses; those filers are separated into explicit non-functional-expense control strata and excluded from overhead benchmarking.",
+            "That a small nonprofit (<$500,000 total revenue) has excessive overhead. Small organizations face fixed baseline audit, compliance, and executive costs and are counted in a separate group rather than compared against larger peer bands.",
+            "Multi-year trend or contract-level indirect cost rate. Each EIN is read from its latest Form 990 filing in the held IRS index year, which measures organization-wide expenses rather than the negotiated indirect cost rate on a specific NYC human-services contract."
+          ]
+        },
+        "vintage": {
+          "irs_index_year": 2025,
+          "returns_retrieved_on": "2026-12-25"
+        },
+        "figures": {
+          "vendor_names": 14131,
+          "vendors_with_a_confirmed_irs_record": {
+            "evidentiary_status": "accepted",
+            "vendors": 541
+          },
+          "organizations_with_a_return_read": 479,
+          "government_grants": {
+            "organizations_measured": 452,
+            "over_80_percent_of_revenue": 106,
+            "over_95_percent_of_revenue": 53,
+            "by_share_of_revenue": {
+              "none": 62,
+              "up_to_50": 208,
+              "over_50_to_80": 76,
+              "over_80_to_95": 53,
+              "over_95": 53
+            },
+            "pooled_share_of_revenue": "0.297171"
+          },
+          "overhead": {
+            "organizations_measured": 415,
+            "median_share_of_expenses": "0.155826",
+            "pooled_share_of_expenses": "0.131017"
+          }
+        },
+        "detail": {
+          "population": {
+            "vendor_names": 14131,
+            "vendors_with_a_confirmed_irs_record": 541,
+            "confirmed_vendors_without_a_return": 62,
+            "returns_read": 545,
+            "earlier_returns_set_aside": 66,
+            "organizations": 479
+          },
+          "government_grants": {
+            "government_grants_usd": "3057453985.00",
+            "total_revenue_usd": "10288509055.00",
+            "not_measured": {
+              "form_does_not_separate_government_grants": 24,
+              "no_positive_total_revenue": 3
+            },
+            "blank_grants_line_read_as_zero": 62
+          },
+          "overhead": {
+            "revenue_floor_usd": "500000.00",
+            "overhead_usd": "1324118806.00",
+            "total_expenses_usd": "10106417882.00",
+            "not_measured": {
+              "small_filers_under_500k": 38,
+              "form_990ez_no_functional_expenses": 23,
+              "form_990pf_private_foundation": 1,
+              "missing_or_invalid_functional_expenses": 2
+            },
+            "by_share_of_expenses": {
+              "under_15pct": 191,
+              "15_to_25pct": 156,
+              "25_to_35pct": 49,
+              "over_35pct": 19
+            },
+            "by_revenue": [
+              {
+                "revenue": "mid_500k_to_1m",
+                "organizations": 49,
+                "median_share": "0.147565"
+              },
+              {
+                "revenue": "mid_1m_to_5m",
+                "organizations": 140,
+                "median_share": "0.172060"
+              },
+              {
+                "revenue": "large_5m_to_25m",
+                "organizations": 140,
+                "median_share": "0.161117"
+              },
+              {
+                "revenue": "major_25m_plus",
+                "organizations": 86,
+                "median_share": "0.143459"
+              }
+            ]
+          }
+        },
+        "source": {
+          "publisher": "IRS Form 990 e-file returns and the IRS Exempt Organizations Business Master File",
+          "summary_schema": "cityscroll.procurement_oversight.nonprofit_funding_dependence.v1",
+          "receipt_schema": "cityscroll.nonprofit_discretionary_population.v1",
+          "receipt_sha256": "4f2850b9ea8d989af8344a503425ef7c3695f949a32b4067181a504d9c9bfdea",
+          "receipts": [
+            {
+              "schema": "cityscroll.nonprofit_discretionary_population.v1",
+              "sha256": "4f2850b9ea8d989af8344a503425ef7c3695f949a32b4067181a504d9c9bfdea"
+            },
+            {
+              "schema": "cityscroll.nonprofit_economics_receipt.v1",
+              "sha256": "adb159a86c31e306e3210ad3c2e14b0bf9f5fb04c4ff2d017d37fb4bbd14efd1"
+            }
+          ]
+        },
+        "headline": "Of 452 nonprofit vendors whose tax return states government grants apart, 106 (23.5%) draw more than 80% of revenue from them and 53 more than 95%. Taken together the grants are 29.7% of revenue. They are federal, state and local, not the City's alone."
       }
     }
   }

@@ -651,7 +651,20 @@ const PROCUREMENT_OVERSIGHT_OUTPUT_SCHEMA = Object.freeze({
         },
       },
     },
-    coverage: { type: ["object", "null"] },
+    coverage: {
+      type: ["object", "null"],
+      properties: {
+        next_offset: { type: ["integer", "null"], description: "The offset that returns the next headline figures; null when none follow." },
+        not_returned: {
+          type: "array", maxItems: PROCUREMENT_OVERSIGHT_INDICATORS.length,
+          description: "Every indicator left out of an answer without indicator.",
+          items: {
+            type: "object", additionalProperties: false, required: ["id", "title", "page_url"],
+            properties: { id: { type: "string", enum: [...PROCUREMENT_OVERSIGHT_INDICATORS] }, title: { type: "string" }, page_url: { type: "string", format: "uri" } },
+          },
+        },
+      },
+    },
     freshness: { type: ["object", "null"] },
     error: { type: ["string", "null"] },
   },
@@ -998,11 +1011,12 @@ const MCP_REGISTERED_AND_PILOT_TOOLS = [
   },
   {
     name: "get_procurement_oversight",
-    description: "Read twelve procurement oversight indicators, each measured over a whole published population: purchase orders clustered at the $20,000 and $35,000 micropurchase ceilings against the PON control; sub-vendor reporting gaps, paid-to-date discrepancies and pass-through concentration; multi-year renewal chains, published as a lower bound with the renewals that could not be linked; capital project budget growth, schedule slippage and stale reporting periods; City vendor names on five exclusion and debarment registers, counted by tier and always as candidates; Comptroller audit recommendations left unresolved, disagreed with or not addressed; City Record notices with short, expired or far-off due dates and notices that state a special-case reason or a non-competitive method; solicitation addenda, postponements and question sheets, with M/WBE goal tables and the printed sums in them that do not add up; bid openings at DOT, DEP and DCAS, with single-bidder rates and how bidders were told apart; owners of record for lots the City leases or does not own, and owners that share a deed mailing address; and City vendor names on corporate registers and Doing Business filings, with pairs of vendors that publish a value in common; and contracts registered after the printed start date or after the printed end date, with ordinary contracts counted beside master agreements, Council discretionary awards, public utilities and other structural controls, plus a June registration surge. Omit indicator for every headline; name one for its detail. Each finding names its public page, to link or cite. Counts are whole numbers; dollar amounts are exact decimal strings. Indicators describe population patterns and carry the source's scope note. A count of matched records always states its status: accepted, candidate, contradicted or homonym. Names appear only in detail, as the source prints them; no tax number is returned.",
+    description: "Read sixteen procurement oversight indicators, each measured over a whole published population: purchase orders clustered at the $20,000 and $35,000 micropurchase ceilings against the PON control; sub-vendor reporting gaps, paid-to-date discrepancies and pass-through concentration; multi-year renewal chains, published as a lower bound with the renewals that could not be linked; capital project budget growth, schedule slippage and stale reporting periods; City vendor names on five exclusion and debarment registers, counted by tier and always as candidates; Comptroller audit recommendations left unresolved, disagreed with or not addressed; City Record notices with short, expired or far-off due dates and notices that state a special-case reason or a non-competitive method; solicitation addenda, postponements and question sheets, with M/WBE goal tables and the printed sums in them that do not add up; bid openings at DOT, DEP and DCAS, with single-bidder rates and how bidders were told apart; owners of record for lots the City leases or does not own, and owners that share a deed mailing address; City vendor names on corporate registers and Doing Business filings, with pairs of vendors that publish a value in common; contracts registered after the printed start date or after the printed end date, with ordinary contracts counted beside master agreements, Council discretionary awards, public utilities and other structural controls, plus a June registration surge; the share of contracts awarded by sole source, emergency or negotiated acquisition beside sealed competition, by fiscal year; how concentrated contract value is among vendors in each agency's markets, and how often vendors return; lobbying clients whose name matches a vendor the lobbied agency gave an award, always by match status; and government grants as a share of nonprofit vendors' revenue. Omit indicator for headlines; name one for its detail. Headlines come twelve at a time: coverage.not_returned names the rest, and offset 12 returns them. Each finding names its public page, to link or cite. Counts are whole numbers; dollar amounts are exact decimal strings. Indicators describe population patterns and carry the source's scope note. A count of matched records always states its status: accepted, candidate, contradicted or homonym. Names appear only in detail, as the source prints them; no tax number is returned.",
     inputSchema: {
       type: "object", additionalProperties: false,
       properties: {
-        indicator: { type: "string", enum: [...PROCUREMENT_OVERSIGHT_INDICATORS], description: "One indicator id, returned with its detail. Omit for the headline figures of all twelve." },
+        indicator: { type: "string", enum: [...PROCUREMENT_OVERSIGHT_INDICATORS], description: "One indicator id, returned with its detail. Omit for headline figures, twelve indicators at a time." },
+        offset: { type: "integer", minimum: 0, maximum: PROCUREMENT_OVERSIGHT_LIMITS.maximumOffset, default: 0, description: "Where in the indicator order the headline figures start. Use coverage.next_offset. Not accepted with indicator." },
       },
     },
     outputSchema: PROCUREMENT_OVERSIGHT_OUTPUT_SCHEMA,

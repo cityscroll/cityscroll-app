@@ -95,7 +95,7 @@ function cell(text, value) {
 const count = (value) => cell(whole(value), Number(value));
 const share = (part, all) => cell(percent(part / all), Number((part / all).toFixed(6)));
 
-const COUNT_WORDS = { 10: "Ten", 11: "Eleven", 12: "Twelve", 13: "Thirteen", 14: "Fourteen" };
+const COUNT_WORDS = { 10: "Ten", 11: "Eleven", 12: "Twelve", 13: "Thirteen", 14: "Fourteen", 15: "Fifteen", 16: "Sixteen" };
 
 // A row of the figure list: [label, value, status?]. The status names how far
 // a match has been confirmed and is printed beside the value.
@@ -113,6 +113,20 @@ function requireStatus(holder, expected, where) {
   }
   return expected;
 }
+
+// One count out of a list that keeps a separate count for each status.
+function statusCount(rows, status, key, where) {
+  const row = rows.find((entry) => entry.evidentiary_status === status);
+  if (!row) throw new Error(`${where} carry no ${status} count`);
+  return row[key];
+}
+
+// "2015-2017", from a list of consecutive years.
+function yearSpan(years) {
+  return `${years[0]}-${years.at(-1)}`;
+}
+
+const CITYWIDE_EMERGENCIES = { covid_19: "COVID-19", asylum_seeker_arrivals: "the arrival of asylum seekers" };
 
 const BID_AGENCIES = { DCAS: "Citywide Administrative Services", DEP: "Environmental Protection", DOT: "Transportation" };
 
@@ -748,6 +762,277 @@ const MEASURES = [
       ]),
     }),
   },
+  {
+    id: "award_method_drift",
+    anchor: "awards-without-competition",
+    title: (f) => {
+      const { first, last } = f.citywide_change.noncompetitive_share;
+      return `The share of contracts awarded without sealed competition went from ${wholePercent(first.by_count)} to ${wholePercent(last.by_count)}`;
+    },
+    answer: (f) => {
+      const { first_fiscal_years: early, last_fiscal_years: late, noncompetitive_share: moved } = f.citywide_change;
+      return `Agencies award contracts by sealed bids or proposals, or without them by sole source, emergency or negotiation. The share without them went from ${percent(moved.first.by_count)} in fiscal years ${yearSpan(early)} to ${percent(moved.last.by_count)} in ${yearSpan(late)}.`;
+    },
+    table: (f) => ({
+      caption: "Sole source, emergency and negotiated awards as a share of those plus sealed bids and proposals",
+      head: ["Fiscal year", "Share of contracts", "Share of dollars"],
+      rows: f.by_fiscal_year.map((row) => [
+        row.complete === false ? `${row.fiscal_year}, not over when read` : String(row.fiscal_year),
+        cell(percent(row.share_by_count), Number(row.share_by_count)),
+        cell(percent(row.share_by_value), Number(row.share_by_value)),
+      ]),
+    }),
+    note: (f, d) => {
+      const declared = d.declared_emergencies.map((row) => {
+        const name = CITYWIDE_EMERGENCIES[row.id];
+        if (!name) throw new Error(`no name for declared emergency ${row.id}`);
+        return `${name} on ${longDate(row.declared)}`;
+      });
+      return `City rules allow each of these methods. Emergency awards are part of the share, and the City declared citywide emergencies for ${declared.join(" and for ")}.`;
+    },
+    read: (v) => ({ label: "Contracts read", on: v.captured_on }),
+    sources: [["Checkbook NYC", "https://www.checkbooknyc.com/"]],
+    measures: "Checkbook NYC prints how each contract was awarded. This compares two groups. In the first, vendors sent in sealed bids or proposals. In the second, the agency bought from the only source it found, bought in an emergency, or negotiated with a limited number of vendors. The share is the second group divided by both groups together. Small purchases, awards chosen by elected officials, renewals, purchases the law requires and contracts with public bodies are counted apart and are not in the share.",
+    figures: (f, d) => {
+      const moved = f.citywide_change.noncompetitive_share;
+      const without = d.change_without_emergency_awards;
+      const { rising_min_change: rise, sustained_min_share: high, sustained_min_years: years } = d.thresholds;
+      return [
+        ["Contracts read, awarded by any method", whole(f.contracts)],
+        ["Awarded by sealed bids or proposals", whole(f.contracts_by_basis.competitive_sealed)],
+        ["Awarded from a sole source", whole(f.contracts_by_basis.sole_source)],
+        ["Awarded in an emergency", whole(f.contracts_by_basis.emergency)],
+        ["Awarded by negotiation", whole(f.contracts_by_basis.negotiated_acquisition)],
+        ["Share of contracts, earliest years to latest years compared", `${percent(moved.first.by_count)} to ${percent(moved.last.by_count)}`],
+        ["Share of dollars, the same years", `${percent(moved.first.by_value)} to ${percent(moved.last.by_value)}`],
+        ["Share of contracts with emergency awards left out", `${percent(without.first.by_count)} to ${percent(without.last.by_count)}`],
+        [`Agencies where the share rose by ${Math.round(Number(rise) * 100)} points or more, or was at least ${wholePercent(high)} in ${whole(years)} or more years`, of(f.agencies_with_a_rising_or_sustained_share, f.agencies)],
+        [`Pairs of an agency and a vendor with these awards in ${whole(d.repeated_noncompetitive_awards.min_fiscal_years)} or more fiscal years`, whole(f.agency_and_vendor_pairs_with_repeated_noncompetitive_awards)],
+      ];
+    },
+    limits: [
+      "That an award without sealed competition broke a rule. Each method has its own conditions, and the agency's written reasons for an award have to be read.",
+      "That an agency changed how it buys. The share also moves when the rules change, such as when the limit for small purchases rises, and when an emergency is declared.",
+      "What an emergency award was for. The award method does not say which emergency it answered.",
+      "Anything about money paid. Dollars here are the amounts printed on the contracts, and an agreement and an order placed under it can both be counted.",
+      "How a renewed contract was first awarded. Renewals are counted apart, whatever method came before.",
+    ],
+    dated: (v) => `Contracts from fiscal years ${v.fiscal_years.first} to ${v.fiscal_years.last}.`,
+    more: (f, d) => ({
+      summary: "Agencies with rising shares",
+      caption: `${whole(d.agencies.listed.length)} of the ${whole(d.agencies.rising_or_sustained)} agencies where the share rose or stayed high`,
+      head: ["Agency", "Share of contracts, earliest to latest years", "Share of dollars, earliest to latest years"],
+      rows: d.agencies.listed.map((row) => [
+        row.agency,
+        `${percent(row.by_count.first)} to ${percent(row.by_count.last)}`,
+        `${percent(row.by_value.first)} to ${percent(row.by_value.last)}`,
+      ]),
+    }),
+    alsoMore: (f, d) => ({
+      summary: "Emergency awards by agency",
+      caption: "Agencies with emergency awards in the most fiscal years, by type of work",
+      head: ["Agency", "Type of work", "Fiscal years", "Contracts"],
+      rows: d.emergency_awards.listed.map((row) => [row.agency, row.industry, whole(row.fiscal_years), whole(row.contracts)]),
+    }),
+  },
+  {
+    id: "market_concentration",
+    anchor: "concentrated-markets",
+    title: (f) => {
+      const markets = f.agency_and_industry_markets;
+      return `Contract value sits with a few vendors in ${of(markets.by_concentration.highly_concentrated, markets.with_enough_contracts)} markets`;
+    },
+    answer: (f) => {
+      const markets = f.agency_and_industry_markets;
+      return `In ${of(markets.by_concentration.highly_concentrated, markets.with_enough_contracts)} markets, contract value is at least as concentrated as if four vendors split it evenly. A market here is one agency's contracts for one type of work.`;
+    },
+    table: (f) => {
+      const markets = f.agency_and_industry_markets;
+      const all = markets.with_enough_contracts;
+      const { hhi_moderately_concentrated_min: middle, hhi_highly_concentrated_min: high } = f.thresholds;
+      const row = (label, value) => [label, count(value), share(value, all)];
+      return {
+        caption: `Markets with at least ${whole(f.thresholds.min_market_contracts)} contracts, by concentration score`,
+        head: ["Score", "Markets", "Share"],
+        rows: [
+          row(`High, ${whole(high)} or more`, markets.by_concentration.highly_concentrated),
+          row(`Middle, from ${whole(middle)} up to ${whole(high)}`, markets.by_concentration.moderately_concentrated),
+          row(`Low, under ${whole(middle)}`, markets.by_concentration.unconcentrated),
+          row("All markets scored", all),
+        ],
+      };
+    },
+    note: () => "The score is 10,000 when one vendor holds all the value, and 2,500 when four vendors hold equal parts. Some kinds of work have few qualified suppliers.",
+    read: (v) => ({ label: "Contracts read", on: v.captured_on }),
+    sources: [["Checkbook NYC", "https://www.checkbooknyc.com/"]],
+    measures: "This groups City contracts into markets, each one agency's contracts for one type of work, and scores how the value is split among vendors. The score takes each vendor's percentage share of the value, multiplies it by itself, and adds up the results. Economists call it the Herfindahl-Hirschman Index, or HHI. This also counts how often vendors come back: how many have another contract the next year, and how much value goes to vendors with no earlier contract in these records. Contracts with public bodies are set aside.",
+    figures: (f) => {
+      const { thresholds: t, after_the_baseline_year: later, vendors_at_many_agencies: many } = f;
+      const narrow = f.agency_and_expense_category_markets;
+      return [
+        ["Contracts counted", `${whole(f.contracts_measured)}, worth ${dollars(f.measured_current_usd)}`],
+        ["Contracts with public bodies, set aside", whole(f.public_body_contracts_set_aside)],
+        [`Markets with fewer than ${whole(t.min_market_contracts)} contracts, not scored`, whole(f.agency_and_industry_markets.total - f.agency_and_industry_markets.with_enough_contracts)],
+        ["Highly concentrated markets when the work is split into narrower spending categories", of(narrow.by_concentration.highly_concentrated, narrow.with_enough_contracts)],
+        ["Vendors", whole(f.vendors)],
+        [`Vendors with a contract in ${whole(t.long_run_fiscal_years)} or more fiscal years in a row`, whole(f.vendors_with_a_long_run_of_years)],
+        [`Vendors with contracts at ${whole(t.many_agencies)} or more agencies`, `${whole(many.vendors)}, with ${percent(many.share_of_measured_value)} of the value`],
+        ["Vendors with another contract the next year, on average", percent(later.returning_vendor_rate)],
+        [`Value that went to first-time vendors after fiscal year ${later.baseline_fiscal_year}`, percent(later.first_time_vendor_value_share)],
+      ];
+    },
+    limits: (f) => [
+      "That any vendor was kept out or given an unfair advantage. Some work, such as bridge engineering or licensed care, has few qualified suppliers.",
+      "How many firms competed. Checkbook NYC lists the contracts that were awarded, and not who else made an offer.",
+      "That two vendor names have different owners. Each printed name is counted on its own.",
+      `That a first-time vendor is new to the City. These records start in fiscal year ${f.after_the_baseline_year.baseline_fiscal_year}, and an earlier contract would not be seen.`,
+      "Anything about money paid. Dollars here are the current amounts printed on the contracts, and an agreement and an order placed under it can both be counted.",
+    ],
+    dated: (v) => `Contracts registered from fiscal year ${v.fiscal_years.first} on, as listed on ${longDate(v.captured_on)}. Counts of vendors, and of how often they return, stop at fiscal year ${v.fiscal_years.last}.`,
+    more: (f, d) => {
+      const { listed } = d.vendors_with_the_most_value_among_those_at_many_agencies;
+      return {
+        summary: "Vendors at many agencies",
+        caption: `The ${whole(listed.length)} vendors with the most contract value among those at ${whole(f.thresholds.many_agencies)} or more agencies`,
+        head: ["Vendor, as printed", "Agencies", "Contracts", "Contract value"],
+        rows: listed.map((row) => [row.vendor, whole(row.agencies), whole(row.contracts), dollars(row.current_usd)]),
+      };
+    },
+  },
+  {
+    id: "lobbying_and_awards",
+    anchor: "lobbying-and-awards",
+    status: CANDIDATE,
+    // A shared name is set apart on every page, so the title counts only the
+    // accepted and candidate matches and the answer says how many were set apart.
+    title: (f) => {
+      const matched = f.client_and_agency_pairs.with_an_award_by_that_agency.by_status;
+      const kept = statusCount(matched, "accepted", "pairs", "client and agency pairs") + statusCount(matched, "candidate", "pairs", "client and agency pairs");
+      return `In ${whole(kept)} cases a lobbying client has the same name as a vendor of the agency it lobbied`;
+    },
+    answer: (f) => {
+      const matched = f.client_and_agency_pairs.with_an_award_by_that_agency.by_status;
+      const pairs = (status) => whole(statusCount(matched, status, "pairs", "client and agency pairs"));
+      return `Among ${whole(f.contract_awards_read)} contract awards in one release, a lobbying client's name matches a vendor that the lobbied agency gave an award in ${pairs("accepted")} accepted cases and ${pairs("candidate")} candidate ones. In ${pairs("homonym")} more the name belongs to more than one company, and those are set apart.`;
+    },
+    table: (f) => {
+      const matched = f.client_and_agency_pairs.with_an_award_by_that_agency;
+      const row = (status) => {
+        const pairs = statusCount(matched.by_status, status, "pairs", "client and agency pairs");
+        return [STATUS_LABELS[status], count(pairs), share(pairs, matched.total)];
+      };
+      return {
+        caption: "Pairs with a matching name, by how far the match is confirmed",
+        status: CANDIDATE,
+        head: ["Label", "Pairs", "Share"],
+        rows: [row("accepted"), row("candidate"), row("homonym"), ["All pairs with a matching name", count(matched.total), share(matched.total, matched.total)]],
+      };
+    },
+    note: (f) => `In ${of(f.client_and_agency_pairs.with_an_award_on_or_after_first_lobbying.total, f.client_and_agency_pairs.with_an_award_by_that_agency.total)} pairs, whatever the label, an award is dated on or after the first lobbying report. The order of the dates does not show that lobbying led to the award.`,
+    read: (v) => ({ label: "Contract awards read", on: v.contract_release_observed_on }),
+    sources: [
+      ["Lobbying reports, City Clerk, NYC Open Data", "https://data.cityofnewyork.us/d/fmf3-knd8"],
+      ["Contracts, PASSPort Public", "https://a0333-passportpublic.nyc.gov/contracts.html"],
+      ["Contracts, Checkbook NYC", "https://www.checkbooknyc.com/"],
+      ["Citywide Payroll, NYC Open Data", "https://data.cityofnewyork.us/d/k397-673e"],
+      ["Doing Business Database, NYC Open Data", "https://data.cityofnewyork.us/d/72mk-a8z7"],
+      ["Active corporations, New York State", "https://data.ny.gov/d/n9v6-gdp6"],
+    ],
+    measures: "Lobbyists report to the City Clerk whom they work for and which agencies they contact. This compares the names of those clients, in reports from 2021 to 2026, with the names of vendors on City contract awards (new contracts, renewals and amendments), and counts the pairs where the agency that was lobbied also made an award. It also compares the names of senior and purchasing staff who left the City payroll with three public lists: people named in Doing Business filings, officers of companies on the State's register, and registered lobbyists. These lists share no identification number, so every match rests on a name. This page names no client, company or person.",
+    figures: (f) => {
+      const { lobbying_clients: clients, client_and_agency_pairs: pairs, former_official_names_on_other_lists: names } = f;
+      const byStatus = (rows, key, label) => ["accepted", "candidate", "contradicted", "homonym"].map((status) => [
+        `${label}, ${STATUS_LABELS[status].toLowerCase()}`, whole(statusCount(rows, status, key, label)), status,
+      ]);
+      return [
+        ["Lobbying reports read", whole(f.lobbying_reports)],
+        ["Reports that name an agency", whole(f.reports_naming_an_agency)],
+        ["Contract awards read", whole(f.contract_awards_read)],
+        ["Lobbying clients", whole(clients.total)],
+        ...byStatus(clients.by_status, "clients", "Clients whose name matches a vendor"),
+        ["Clients with no vendor of that name", whole(clients.without_a_vendor_of_that_name)],
+        ["Pairs of a client and an agency it lobbied", whole(pairs.lobbied)],
+        ["Pairs with an award on or after the first lobbying report, whatever the label", whole(pairs.with_an_award_on_or_after_first_lobbying.total)],
+        ...byStatus(names.by_status, "matches", "Names of former City staff found on another list"),
+      ];
+    },
+    limits: [
+      "That lobbying led to an award. A lobbying report and a later award by the same agency can be unrelated.",
+      "That a client and a vendor of the same name are the same organization, or that two records of one name are the same person. No shared number confirms any match, whatever its label.",
+      "That a former City employee broke a rule. The Conflicts of Interest Board decides that, on facts these lists do not hold.",
+      "That a client with no match has no City contract. This reads the awards in one published set of contracts, and that set is not every City contract.",
+      "That the agency lobbied was asked about a contract. Reports also name the Mayor's office, boards and the City Council, and the subject can be a law or a budget.",
+    ],
+    dated: (v) => `Payroll through fiscal year ${v.payroll_through_fiscal_year}.`,
+  },
+  {
+    id: "nonprofit_funding_dependence",
+    anchor: "nonprofit-government-grants",
+    title: (f) => `${of(f.government_grants.over_80_percent_of_revenue, f.government_grants.organizations_measured)} nonprofit vendors get over 80% of their revenue from government grants`,
+    answer: (f) => {
+      const grants = f.government_grants;
+      return `${of(grants.over_80_percent_of_revenue, grants.organizations_measured)} nonprofit City vendors whose tax returns list government grants separately get more than 80% of their revenue from those grants, and ${whole(grants.over_95_percent_of_revenue)} of them get more than 95%.`;
+    },
+    table: (f) => {
+      const { organizations_measured: all, by_share_of_revenue: bands } = f.government_grants;
+      const row = (label, value) => [label, count(value), share(value, all)];
+      return {
+        caption: "Nonprofit vendors by the part of their revenue that is government grants",
+        head: ["Government grants", "Nonprofits", "Share"],
+        rows: [
+          row("None reported", bands.none),
+          row("Up to 50% of revenue", bands.up_to_50),
+          row("Over 50%, up to 80%", bands.over_50_to_80),
+          row("Over 80%, up to 95%", bands.over_80_to_95),
+          row("Over 95%", bands.over_95),
+          row("All with grants listed apart", all),
+        ],
+      };
+    },
+    note: (f) => `The grants are federal, State and local together, and the City's part is not shown. Across all ${whole(f.government_grants.organizations_measured)} nonprofits, grants are ${percent(f.government_grants.pooled_share_of_revenue)} of revenue.`,
+    read: (v) => ({ label: "Tax returns read", on: v.returns_retrieved_on }),
+    sources: [
+      ["Nonprofit tax returns (Form 990), IRS", "https://www.irs.gov/charities-non-profits/form-990-series-downloads"],
+      ["Tax-exempt organizations, IRS", "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf"],
+    ],
+    measures: "Most larger nonprofits file a yearly tax return, Form 990, that the public can read. It lists government grants on a line of their own. This finds City vendors on the IRS list of nonprofits, reads each one's latest return, and divides government grants by total revenue. It also adds up management and fundraising costs and divides them by total spending. This page names no organization.",
+    figures: (f) => {
+      const confirmed = f.vendors_with_a_confirmed_irs_record;
+      const accepted = requireStatus(confirmed, "accepted", "nonprofit vendors tied to an IRS record");
+      return [
+        ["City vendor names compared with the IRS list", whole(f.vendor_names)],
+        ["Vendors matched to an IRS record", whole(confirmed.vendors), accepted],
+        ["Nonprofits with a return read", whole(f.organizations_with_a_return_read)],
+        ["Nonprofits whose return lists government grants apart", whole(f.government_grants.organizations_measured)],
+        ["Nonprofits with management and fundraising costs measured", whole(f.overhead.organizations_measured)],
+        ["Management and fundraising as a share of spending, at the median", percent(f.overhead.median_share_of_expenses)],
+        ["Management and fundraising as a share of all their spending together", percent(f.overhead.pooled_share_of_expenses)],
+      ];
+    },
+    limits: (f, d) => [
+      "That the grants came from the City. The tax return adds federal, State and local grants into one line.",
+      "That a nonprofit with a small grant share does not rely on government. Payments under a government contract, and Medicaid, can be reported as fees for services and are not in the grant line.",
+      `Every nonprofit the City pays. ${whole(d.population.confirmed_vendors_without_a_return)} matched vendors had no return in the year read, and vendors with no confirmed match are not counted.`,
+      "That high management or fundraising costs are waste. Nonprofits divide shared costs in different ways, and a building campaign can raise fundraising costs.",
+      `That a return which reports no grants means there were none. A blank grants line is counted as none, and ${whole(d.government_grants.blank_grants_line_read_as_zero)} of the returns left it blank.`,
+      "How things changed over time. Each nonprofit is read from one return.",
+    ],
+    dated: (v) => `Returns in the IRS list for ${v.irs_index_year}.`,
+    more: (f, d) => {
+      const bands = d.overhead.by_share_of_expenses;
+      return {
+        summary: "Management and fundraising costs",
+        caption: `Nonprofits with revenue of ${dollars(d.overhead.revenue_floor_usd)} or more, by management and fundraising as a share of spending`,
+        head: ["Share of spending", "Nonprofits"],
+        rows: [
+          ["Under 15%", whole(bands.under_15pct)],
+          ["15% to 25%", whole(bands["15_to_25pct"])],
+          ["25% to 35%", whole(bands["25_to_35pct"])],
+          ["Over 35%", whole(bands.over_35pct)],
+        ],
+      };
+    },
+  },
 ];
 
 function figureList(rows) {
@@ -801,7 +1086,7 @@ function finding(document, measure, project) {
     title: measure.title(figures),
     answer: measure.answer(figures, detail, vintage),
     table: measure.table(figures, detail),
-    note: measure.note(figures),
+    note: measure.note(figures, detail),
     read: measure.read(vintage, document),
     dated: measure.dated(vintage),
     measures: measure.measures,

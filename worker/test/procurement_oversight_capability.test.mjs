@@ -60,7 +60,7 @@ test("the HTTP adapter and provider are the ones the capability registers", () =
   assert.equal(provider.providerId, PROCUREMENT_OVERSIGHT_CAPABILITY.provider.id);
 });
 
-test("GET /procurement/oversight answers every indicator from the committed read model", async () => {
+test("GET /procurement/oversight answers the first twelve indicators from the committed read model", async () => {
   const response = await handleProcurementOversight(get("/procurement/oversight"), {});
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type"), /^application\/json/);
@@ -68,7 +68,9 @@ test("GET /procurement/oversight answers every indicator from the committed read
   assert.equal(response.headers.get("access-control-allow-origin"), "*");
   const body = await response.json();
   assert.deepEqual(body, await executeProcurementOversight(workerProcurementOversight({}), {}));
-  assert.deepEqual(body.indicators.map(({ id }) => id), [...PROCUREMENT_OVERSIGHT_INDICATORS]);
+  assert.deepEqual(body.indicators.map(({ id }) => id), PROCUREMENT_OVERSIGHT_INDICATORS.slice(0, 12));
+  assert.equal(body.coverage.next_offset, 12);
+  assert.deepEqual(body.coverage.not_returned.map(({ id }) => id), PROCUREMENT_OVERSIGHT_INDICATORS.slice(12));
   assert.equal(body.freshness.as_of, COMMITTED.generated_at);
   assert.equal(body.indicators.at(-1).id, "registration_retroactivity");
   assert.equal(body.indicators.at(-1).page_url, "https://cityscroll.org/oversight/retroactive-registration/");
@@ -79,6 +81,22 @@ test("GET /procurement/oversight answers every indicator from the committed read
     const [, , slug] = new URL(pageUrl).pathname.split("/");
     assert.ok(PAGES[slug].html.includes(`<link rel="canonical" href="${pageUrl}">`));
     assert.equal(indicator.source.receipt_sha256, indicator.source.receipts[0].sha256);
+  }
+});
+
+test("offset returns the remaining indicators, and a bad one is refused", async () => {
+  const response = await worker.fetch(get("/procurement/oversight?offset=12"), {}, { waitUntil() {} });
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.deepEqual(body, await executeProcurementOversight(workerProcurementOversight({}), { offset: 12 }));
+  assert.deepEqual(body.indicators.map(({ id }) => id), PROCUREMENT_OVERSIGHT_INDICATORS.slice(12));
+  assert.equal(body.coverage.next_offset, null);
+  for (const { page_url: pageUrl } of body.indicators) assert.ok(PAGES[new URL(pageUrl).pathname.split("/")[2]], pageUrl);
+  const refusal = { ok: false, reason: "invalid-request", field: "offset", accepted: { minimum: 0, maximum: 15, with_indicator: false } };
+  for (const query of ["offset=-1", "offset=1.5", "offset=16", "offset=twelve", "offset=1e1", "indicator=renewal_chains&offset=0"]) {
+    const invalid = await handleProcurementOversight(get(`/procurement/oversight?${query}`), {});
+    assert.equal(invalid.status, 400, query);
+    assert.deepEqual(await invalid.json(), refusal, query);
   }
 });
 
@@ -147,6 +165,7 @@ test("the MCP tool is a registered public read with a closed input schema", () =
   assert.deepEqual(tool.annotations, { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false });
   assert.equal(tool.inputSchema.additionalProperties, false);
   assert.deepEqual(tool.inputSchema.properties.indicator.enum, [...PROCUREMENT_OVERSIGHT_INDICATORS]);
+  assert.deepEqual([tool.inputSchema.properties.offset.type, tool.inputSchema.properties.offset.minimum, tool.inputSchema.properties.offset.maximum], ["integer", 0, 15]);
   assert.equal(tool.outputSchema.additionalProperties, false);
   assert.deepEqual(tool.outputSchema.required, PROCUREMENT_OVERSIGHT_CAPABILITY.output.fields);
   const binding = MCP_PUBLIC_CAPABILITY_TOOL_BINDINGS.find(({ name }) => name === "get_procurement_oversight");
@@ -156,7 +175,7 @@ test("the MCP tool is a registered public read with a closed input schema", () =
 });
 
 test("tools/call returns the same answer as the provider, inside the research response budget", async () => {
-  for (const args of [{}, ...PROCUREMENT_OVERSIGHT_INDICATORS.map((indicator) => ({ indicator }))]) {
+  for (const args of [{}, { offset: 12 }, ...PROCUREMENT_OVERSIGHT_INDICATORS.map((indicator) => ({ indicator }))]) {
     const result = await callTool(args);
     assert.notEqual(result.isError, true, JSON.stringify(args));
     assert.deepEqual(answeredRecords(result.structuredContent), await executeProcurementOversight(workerProcurementOversight({}), mcpProcurementOversightInput(args)));
@@ -169,6 +188,11 @@ test("tools/call refuses an unknown indicator or field instead of answering some
   const unknown = await callTool({ indicator: "bid_rigging" });
   assert.equal(unknown.isError, true);
   assert.match(unknown.content[0].text, /indicator must be one of/);
+  for (const [args, message] of [[{ offset: 16 }, /offset must be a whole number/], [{ offset: "12" }, /offset must be a whole number/], [{ offset: 12, indicator: "renewal_chains" }, /offset cannot be used with indicator/]]) {
+    const refused = await callTool(args);
+    assert.equal(refused.isError, true);
+    assert.match(refused.content[0].text, message);
+  }
   const extra = await callTool({ vendor: "Example Vendor" });
   assert.equal(extra.isError, true);
   assert.match(extra.content[0].text, /does not accept field: vendor/);
