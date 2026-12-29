@@ -30,6 +30,8 @@ export const MCP_USAGE_OBSERVATION_CLASS_QUERY = "observation_class";
 
 /** Header for internal testing of the tool endpoint. Its key, MCP_DEVELOPER_KEY, grants the developer meter and nothing else. */
 export const MCP_DEVELOPER_HEADER = "X-CityScroll-MCP-Developer";
+/** Response header naming the daily meter that counted a request. Sent only to a request that carried a valid developer token. */
+export const MCP_METER_HEADER = "X-CityScroll-MCP-Meter";
 const MCP_DEVELOPER_TOKEN_CONTEXT = "cityscroll-mcp-developer";
 
 export function createMcpDeveloperToken(secret, nowMs = Date.now()) {

@@ -19,7 +19,7 @@ import {
   validateMachineClientProfiles,
 } from "../../capabilities/machine_client_profile.mjs";
 import { ANALYTICS_DEV_HEADER, createDeveloperExclusionToken } from "../src/events.mjs";
-import { createMcpDeveloperToken, MCP_DEVELOPER_HEADER, resolveMcpObservationClass } from "../src/lib/mcp_usage.mjs";
+import { createMcpDeveloperToken, MCP_DEVELOPER_HEADER, MCP_METER_HEADER, resolveMcpObservationClass } from "../src/lib/mcp_usage.mjs";
 import { checkOperatorProbeKey } from "../src/admin.mjs";
 
 class MockKV {
@@ -522,6 +522,8 @@ test("a valid developer token uses the developer bucket for its address when the
   const served = await handleMcp(withToken(token), env);
   assert.equal(served.status, 200);
   assert.deepEqual((await served.json()).result.tools.map((t) => t.name), MCP_TOOLS.map((t) => t.name));
+  // The answer says which bucket counted it, so a caller can tell the token was accepted.
+  assert.equal(served.headers.get(MCP_METER_HEADER), "mcpdev");
   assert.equal((await handleMcp(withToken(token, { "CF-Connecting-IP": "198.51.100.4" }), env)).status, 200);
   assert.deepEqual(metersIn(env), ["mcpdev", "mcpip"]);
   // One developer bucket for each address.
@@ -577,6 +579,7 @@ test("an invalid, expired or malformed developer token stays on the address buck
     assert.equal(refused.status, 429);
     assert.equal(await refused.text(), plainBody);
     assert.deepEqual([...refused.headers], [...plain.headers]);
+    assert.equal(refused.headers.get(MCP_METER_HEADER), null);
   }
   assert.deepEqual(metersIn(env), ["mcpip"]);
 });

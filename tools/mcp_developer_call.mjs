@@ -13,7 +13,8 @@ import { closeSync, fstatSync, openSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 
-import { createMcpDeveloperToken, MCP_DEVELOPER_HEADER } from "../worker/src/lib/mcp_usage.mjs";
+import { DEVELOPER_TOKEN_METER } from "../capabilities/machine_client_profile.mjs";
+import { createMcpDeveloperToken, MCP_DEVELOPER_HEADER, MCP_METER_HEADER } from "../worker/src/lib/mcp_usage.mjs";
 
 export const DEFAULT_ENDPOINT = "https://api.cityscroll.org/mcp";
 const USAGE = "Usage: node tools/mcp_developer_call.mjs (--list | --tool <name> [--args '<json object>']) [--endpoint <url>] [--dry-run]";
@@ -64,7 +65,7 @@ export function developerKey(env = process.env) {
   return key;
 }
 
-export async function main(argv, { env = process.env, print = console.log, send = fetch } = {}) {
+export async function main(argv, { env = process.env, print = console.log, warn = console.error, send = fetch } = {}) {
   const { endpoint, body, dryRun } = requestFrom(argv);
   const token = await createMcpDeveloperToken(developerKey(env));
   if (!token) throw new Error("A developer token could not be made from that key.");
@@ -79,8 +80,14 @@ export async function main(argv, { env = process.env, print = console.log, send 
   let answer = null;
   try { answer = JSON.parse(text); } catch { /* not JSON: only the status is reported */ }
   if (answer) print(JSON.stringify(answer, null, 2));
-  if (response.ok && answer && !answer.error && !answer.result?.isError) return 0;
-  console.error(`The endpoint answered ${response.status}${answer ? "" : " without JSON"}.`);
+  // The endpoint names the meter only when it accepted the token. Without that
+  // header the request was counted against the public limit for this address.
+  const counted = response.headers.get(MCP_METER_HEADER) === DEVELOPER_TOKEN_METER;
+  warn(counted
+    ? "Counted in the developer bucket."
+    : "The endpoint did not accept the developer token, so this request was counted in the public bucket. Check that the key matches the Worker's MCP_DEVELOPER_KEY.");
+  if (response.ok && answer && !answer.error && !answer.result?.isError) return counted ? 0 : 1;
+  warn(`The endpoint answered ${response.status}${answer ? "" : " without JSON"}.`);
   return 1;
 }
 

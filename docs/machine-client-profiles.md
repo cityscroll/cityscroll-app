@@ -103,6 +103,8 @@ Our own tests must not spend the anonymous limit. In order of preference:
    The tool reads the signing key from `MCP_DEVELOPER_KEY`, or from the file named by
    `CITYSCROLL_MCP_DEVELOPER_KEY_FILE`, which must have mode 0600. It makes a token that lasts five minutes
    and never prints the key or the token. `--dry-run` shows the request without sending it.
+   It ends with "Counted in the developer bucket." when the endpoint accepted the token. If the
+   endpoint did not, the tool says the request was counted in the public bucket and exits 1.
 
 3. **Never the anonymous bucket.**
 
@@ -112,6 +114,10 @@ limit it gets the same `429` as anyone else. Tools, answers and the plain-Englis
 of an anonymous caller, and the request is recorded as developer use, not public use. A missing,
 expired or invalid token is ignored, and the request counts in the public bucket for its address.
 A named profile keeps its own meter even with a token.
+
+The answer to a request with a valid token carries `X-CityScroll-MCP-Meter`, naming the meter that
+counted it (`mcpdev` for the developer bucket). No other answer carries that header, so a wrong or
+rotated key shows as a missing header, not as a quiet draw on the public limit.
 
 `MCP_DEVELOPER_KEY` grants this bucket and nothing else. `ANALYTICS_DEV_KEY` does not grant it: that
 key's token only marks a request as developer use. Set the key, at least 32 characters, with
