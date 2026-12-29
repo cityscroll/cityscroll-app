@@ -4993,11 +4993,11 @@
       "rationale": "The meeting-index file is one compute unit to the policy scanner because a brace in a regular expression extends the unit. The callable title parser was measured over 2,000 titles. It runs only while building the meeting index.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "sampling": "One warm-up pass, then five timed passes over 2,000 titles cycled from the committee-title cases in the named test.",
+        "sampling": "One warm-up pass, then five timed passes over 2,000 titles cycled from the meeting names one board publishes.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "5ef74b4f34bd8e4416d18d625e5fd8b894f82cb280a73580f3f32e1aa5bca851",
+          "input_digest": "0e86b2739e100b5909ad773eaca1c6f1bfbec278b294db36a746bf6e0ead7455",
           "revisions": {
             "base": "origin/main"
           },
@@ -5006,22 +5006,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 36293,
+            "value": 138873,
             "unit": "KiB process rss"
           },
           "samples": [
-            0.736542,
-            0.8889999999999958,
-            0.7435410000000076,
-            0.7725829999999974,
-            0.7522919999999971
+            3.5801250000000095,
+            0.8120000000000118,
+            0.8543750000000045,
+            1.0339999999999918,
+            1.010499999999979
           ],
-          "median": 0.7522919999999971
+          "median": 1.010499999999979
         }
       },
-      "evidence_digest": "c19d48a26d0fb9856535f28b6f392e88a599b3470e8940627c2392aef90e2db1",
+      "evidence_digest": "a45955ea81a956659a5028a955858d318c32c77f22d544f4562e1f6bdbbb2275",
       "expires_at": "2027-12-31",
-      "code_digest": "9122f15dd963fba5b412f41ae656bfc237109132718d8f15b585feedc843ad11"
+      "code_digest": "5dd978c7807e0e9b34a7f68791c5e073b670870c96c67cd56b65dcb5cd04008e"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -5030,20 +5030,20 @@
       "owner": "community-boards",
       "input_scale": {
         "max_documents": 1,
-        "unit": "one community-board HTML page"
+        "unit": "one community-board page and the calendar it links to"
       },
       "budget": {
-        "value": 15,
+        "value": 120,
         "unit": "ms"
       },
-      "rationale": "The source-adapter file is one compute unit to the policy scanner because a brace in a regular expression extends the unit. The public page fetch that contains the calendar harvest was measured on one board page and the month calendar it links to. It runs during the offline board refresh, not on a resident read.",
+      "rationale": "The source-adapter file is one compute unit to the policy scanner because a brace in a regular expression extends the unit. The public page fetch was measured on the largest calendar read, a board page and its 1.18 MB public calendar. It runs during the offline board refresh, not on a resident read.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "sampling": "One warm-up read, then five timed reads of one board page and its linked month calendar, five meetings, with the pause between two requests left out.",
+        "sampling": "One warm-up read, then five timed reads of one board page and its linked public calendar of 938 events, with the pause between two requests left out.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "84b7d5d154be9119b886b6f666d05c83f3c24e4e83fe6bfe493f69c15a596f53",
+          "input_digest": "d1b3d137ee9581e109d59691807e663170239e4949a4ca0e4950cf9179d59c50",
           "revisions": {
             "base": "origin/main"
           },
@@ -5052,22 +5052,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 35348,
+            "value": 129337,
             "unit": "KiB process rss"
           },
           "samples": [
-            1.8309169999999995,
-            1.4571669999999983,
-            1.4264590000000013,
-            1.3526670000000038,
-            1.3461670000000012
+            38.279832999999996,
+            39.13199999999998,
+            37.910874999999976,
+            37.08208299999998,
+            37.52095799999998
           ],
-          "median": 1.4264590000000013
+          "median": 37.910874999999976
         }
       },
-      "evidence_digest": "c2faee8214110148a200900605ee9fc67b881045d6201d9fabf4c440d95b086d",
+      "evidence_digest": "5d59efc9cf5ddbfd330b79244091352232a19b0e784e01617d107ff095c27a25",
       "expires_at": "2027-12-31",
-      "code_digest": "7ad9940fdd60a8d113acb4122e7e6924d29c984e39dc65cd3d3e485d22ad2238"
+      "code_digest": "a6a1e9447d87fb889c6ef1c9a46d3e8e7524db7fca048232cc87538dcc180544"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -13354,7 +13354,7 @@
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "2ad86dae619eb2f15681d7407fb3992c6347f7d4ae9298839cb35965d05087ce",
+          "input_digest": "63268eccad661da64a651927a368f20eac7e43ee60d7eef5eafd321f15183f67",
           "revisions": {
             "base": "origin/main"
           },
@@ -13363,22 +13363,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 48230,
+            "value": 23619,
             "unit": "KiB process rss"
           },
           "samples": [
-            2.8594999999999686,
-            2.4756249999999795,
-            1.0480830000000196,
-            0.8737499999999727,
-            0.7571249999999736
+            0.9968750000000028,
+            0.9428749999999972,
+            0.8387090000000015,
+            0.7086249999999978,
+            0.6639580000000009
           ],
-          "median": 1.0480830000000196
+          "median": 0.8387090000000015
         }
       },
-      "evidence_digest": "e3fbb124a49051dfbe9f8d68f94bf4168a060498c594858489413e540972ed21",
+      "evidence_digest": "5c92238d39e3806ae826dba7cb9aabf845b85accde18fc649f0a815dffafe034",
       "expires_at": "2027-12-31",
-      "code_digest": "125ff9dd4aae7eb07f987e97ee6fc038a9f0ea1c6cf876671491429a2b19e558"
+      "code_digest": "35c4116dfae4b45182f7d27e01a8d2545534b0c553b74b390e833a220ca91ca9"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -13613,6 +13613,52 @@
       "evidence_digest": "3042c6ab4ec2ab66f5675faf6d93d78e87a701313baed2adca02852e7c8a79c7",
       "expires_at": "2027-12-31",
       "code_digest": "55aa1c1c2e5b31fee9502f1ec282a3e93dfb92ae007c0aa6d07f4dfb75276126"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_community_board_source_inventory.mjs",
+      "symbol": "isUrl",
+      "owner": "community-boards",
+      "input_scale": {
+        "max_rows": 295,
+        "unit": "board source roles"
+      },
+      "budget": {
+        "value": 1000,
+        "unit": "ms"
+      },
+      "rationale": "Rebuilds the list of 59 boards and their official pages when a source is rechecked. The file is one compute unit to the policy scanner because a brace in a regular expression extends the unit. It never runs in a reader request.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up run, then five timed runs of the whole command over the 59 boards.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "8e24d9deb2e37c5bbdbde71e95ed7d799adbc2498583044f06b96e5f7141181f",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 52312,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            35.581790999999996,
+            34.73174999999999,
+            35.315124999999995,
+            35.55208299999998,
+            36.39512500000001
+          ],
+          "median": 35.55208299999998
+        }
+      },
+      "evidence_digest": "07713373d7c41f42c64165c9bfb46c0937e432cf223d2672ed369ca2b7003247",
+      "expires_at": "2027-12-31",
+      "code_digest": "89100a7b1ddfe80adf3fdb6c84208f598f0b3cbe5d4cc1ba4b91186f7c2c173a"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",

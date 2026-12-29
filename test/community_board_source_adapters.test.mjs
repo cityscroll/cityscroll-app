@@ -35,7 +35,7 @@ const receipt = { status: "ok", observed_at: "2026-08-14T12:00:00Z" };
 
 test("each heterogeneous source has a bounded explicit adapter contract", () => {
   assert.deepEqual(Object.keys(COMMUNITY_BOARD_SOURCE_ADAPTER_CONTRACTS).sort(), [
-    "airtable_v1", "google_calendar_v1", "html_pdf_v1", "nyc_official_calendar_v1", "pdf_calendar_v1", "video_record_v1",
+    "airtable_v1", "google_calendar_v1", "html_pdf_v1", "meeting_data_json_v1", "nyc_official_calendar_v1", "pdf_calendar_v1", "video_record_v1",
   ]);
   for (const contract of Object.values(COMMUNITY_BOARD_SOURCE_ADAPTER_CONTRACTS)) {
     assert.ok(contract.max_bytes > 0);
@@ -793,6 +793,101 @@ test("challenge HTML detection rejects access walls without matching ordinary pr
   assert.equal(looksLikeChallengeHtml('<h1>Access Denied</h1><p>Forbidden</p>', 'text/html'), true);
   assert.equal(looksLikeChallengeHtml('<div>Just a moment...</div><p>cloudflare ray id: abc</p>', 'text/html'), true);
   assert.equal(looksLikeChallengeHtml('{"ok":true}', 'application/json'), false);
+});
+
+test("a page whose contact form uses a captcha is not an access wall", () => {
+  const nav = Array.from({ length: 8 }, (_, i) => `<a href="/page-${i}">Page ${i}</a>`).join("");
+  const form = '<script src="https://www.google.com/recaptcha/api.js"></script><link href="/wp-content/plugins/captcha/css/style.css" rel="stylesheet">'
+    + '<script>var labels = {"captcha":"Captcha","wrong_captcha":"You entered the wrong number in captcha."};</script>';
+  // Manhattan Community Board 9's calendar page: a public calendar beside a form to suggest an event.
+  assert.equal(looksLikeChallengeHtml(`<title>Calendar and Events</title>${form}${nav}
+    <iframe src="https://calendar.google.com/calendar/embed?src=g4b54u7hbpp1b6p63gp0n97448%40group.calendar.google.com"></iframe>
+    <form><div class="g-recaptcha" data-sitekey="k"></div></form><p>Have a community event? Let us add it to our calendar.</p>`), false);
+  // Walls served in place of the page, as measured on December 29, 2026.
+  assert.equal(looksLikeChallengeHtml('<title>Just a moment...</title><p>Enable JavaScript and cookies to continue</p><script src="/cdn-cgi/challenge-platform/h/b/orchestrate"></script>'), true);
+  assert.equal(looksLikeChallengeHtml('<title>Radware Page</title><p>Verifying your browser before proceeding...</p>'), true);
+  assert.equal(looksLikeChallengeHtml('<title>Site</title><div class="g-recaptcha" id="captcha"></div><script src="https://www.google.com/recaptcha/api.js"></script>'), true, "a page that is only a captcha is a wall");
+  assert.equal(looksLikeChallengeHtml(`${nav}<script src="https://www.google.com/recaptcha/api.js"></script><p>Complete the CAPTCHA to continue to this site.</p>`), true);
+});
+
+const cb8Data = readFileSync(new URL("./fixtures/boards/manhattan-cb-08-meetings.json", import.meta.url), "utf8");
+const cb8Source = {
+  board_id: "manhattan-cb-08", body_id: "manhattan-cb-08", role: "upcoming_meetings",
+  url: "https://cb8m.com/meetings", format: "board-owned meeting data file", adapter: "meeting_data_json_v1",
+};
+
+test("Manhattan Community Board 8's meetings come from the data file its own page loads", async () => {
+  const asked = [];
+  const { records, receipt: read } = await fetchCommunityBoardSource(cb8Source, {
+    observedAt: "2026-12-29T16:49:00Z",
+    transportOptions: { minOriginIntervalMs: 0 },
+    fetchImpl: async (url) => {
+      asked.push(String(url));
+      return new Response(cb8Data, { status: 200, headers: { "content-type": "application/json" } });
+    },
+  });
+  assert.deepEqual(asked, ["https://cb8m.com/data/meetings.json"]);
+  assert.equal(read.status, "ok");
+  const task = records.find((row) => row.record_id === "E336");
+  assert.equal(task.title, "Voting Reform and Charter Revision Task Force - January 2027");
+  assert.equal(task.start_at, "2027-01-12T18:30:00-05:00");
+  assert.equal(task.date, "2027-01-12", "the meeting is on the New York day, not the UTC day");
+  assert.equal(task.end_at, "2027-01-12T20:30:00-05:00");
+  assert.equal(task.mode, "virtual");
+  assert.equal(task.record_url, "https://cb8m.com/meetings/E336");
+  assert.equal(task.participation.links[0].url, "https://cb8m.fillout.com/attend?Meeting=recb4DNg46ea35U3r");
+  assert.equal(records.some((row) => row.record_id === "E1"), false, "a meeting more than 90 days past is not upcoming");
+  assert.match(records.find((row) => row.record_id === "E127").title, /^CANCELED: /);
+});
+
+test("a data file that is not a list of meetings is a failed read, not an empty calendar", async () => {
+  const { records, receipt: read } = await fetchCommunityBoardSource(cb8Source, {
+    observedAt: "2026-12-29T16:49:00Z",
+    transportOptions: { minOriginIntervalMs: 0 },
+    fetchImpl: async () => new Response("<!doctype html><title>Community Board 8 Manhattan</title>", { status: 200, headers: { "content-type": "text/html" } }),
+  });
+  assert.equal(records.length, 0);
+  assert.equal(read.status, "unknown");
+});
+
+test("a public calendar larger than one megabyte is read whole", async () => {
+  // Manhattan Community Board 9's calendar holds 938 events in 1.18 MB.
+  const past = Array.from({ length: 900 }, (_, i) => `BEGIN:VEVENT\r\nUID:old-${i}@google.com\r\nDTSTART:20190910T223000Z\r\nSUMMARY:Past meeting\r\nDESCRIPTION:${"x".repeat(1_300)}\r\nEND:VEVENT\r\n`).join("");
+  const ics = `BEGIN:VCALENDAR\r\n${past}BEGIN:VEVENT\r\nUID:next@google.com\r\nDTSTART:20270121T233000Z\r\nSUMMARY:General Board Meeting\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`;
+  assert.ok(ics.length > 1_178_000);
+  const { records, receipt: read } = await fetchCommunityBoardSource({
+    board_id: "manhattan-cb-09", role: "upcoming_meetings", url: "https://www.cb9m.org/cal_events", adapter: "google_calendar_v1",
+  }, {
+    observedAt: "2026-12-29T16:49:00Z",
+    transportOptions: { minOriginIntervalMs: 0 },
+    fetchImpl: async (url) => (String(url).includes("/ical/")
+      ? new Response(ics, { status: 200, headers: { "content-type": "text/calendar" } })
+      : new Response('<iframe src="https://calendar.google.com/calendar/embed?src=g4b54u7hbpp1b6p63gp0n97448%40group.calendar.google.com"></iframe>', { status: 200, headers: { "content-type": "text/html" } })),
+  });
+  assert.equal(read.acquisition.complete, true);
+  assert.deepEqual(records.map((row) => row.title), ["General Board Meeting"]);
+});
+
+test("a holiday on a board's calendar is not a board meeting", () => {
+  const event = (uid, start, title) => `BEGIN:VEVENT\r\nUID:${uid}@google.com\r\nDTSTART${start}\r\nSUMMARY:${title}\r\nEND:VEVENT\r\n`;
+  const rows = parseGoogleCalendarSource(`BEGIN:VCALENDAR\r\n${
+    event("a", ";VALUE=DATE:20270101", "New Year's Day")}${
+    event("b", ";VALUE=DATE:20261127", "Black Friday - Thanksgiving Holiday")}${
+    event("c", ";VALUE=DATE:20270120", "Housing Committee")}${
+    event("d", ":20261225T233000Z", "Christmas Day tree lighting")}END:VCALENDAR\r\n`,
+  { board_id: "manhattan-cb-09", role: "upcoming_meetings", url: "https://www.cb9m.org/cal_events" }, { observedAt: "2026-12-29T16:49:00Z" });
+  assert.deepEqual(rows.map((row) => row.title), ["Housing Committee", "Christmas Day tree lighting"], "an entry with a time is kept");
+});
+
+test("three boards once listed as unreadable are read like the others", () => {
+  const upcoming = Object.fromEntries(cb12Inventory.boards.map((row) => [row.id, row.upcoming]));
+  for (const id of ["manhattan-cb-08", "manhattan-cb-09", "queens-cb-03"]) {
+    assert.equal(upcoming[id].verification.fetchability, "machine_fetchable", id);
+    assert.equal(upcoming[id].access_constraint, null, id);
+  }
+  assert.equal(upcoming["queens-cb-03"].url, "https://queenscb3.cityofnewyork.us/events/list/");
+  assert.equal(upcoming["manhattan-cb-09"].adapter, "google_calendar_v1");
+  assert.equal(upcoming["manhattan-cb-05"].verification.fetchability, "browser_required", "Manhattan 5 answers with a challenge");
 });
 
 test("presence and population invariants stay separate for silent-empty sources", () => {

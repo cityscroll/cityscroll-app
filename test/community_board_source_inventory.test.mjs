@@ -133,12 +133,13 @@ test("adapter-gap boards keep machine-fetchable upcoming sources on the inventor
   assert.equal(mn05.upcoming.verification.fetchability, "browser_required");
   assert.equal(mn05.upcoming.verification.access_note, "browser_protected");
   assert.equal(mn05.minutes.verification.fetchability, "browser_required");
-  const mn08 = byId.get("manhattan-cb-08");
-  assert.equal(mn08.upcoming.verification.fetchability, "browser_required");
-  assert.equal(mn08.upcoming.verification.access_note, "browser_protected");
-  const qn03 = byId.get("queens-cb-03");
-  assert.equal(qn03.upcoming.verification.fetchability, "browser_required");
-  assert.equal(qn03.upcoming.verification.access_note, "browser_protected");
+  // These two answered an ordinary named request on December 29, 2026.
+  for (const id of ["manhattan-cb-08", "queens-cb-03"]) {
+    const { upcoming } = byId.get(id);
+    assert.equal(upcoming.verification.fetchability, "machine_fetchable", id);
+    assert.equal(upcoming.verification.access_note, null, id);
+    assert.equal(upcoming.seen_on, "2026-12-29", id);
+  }
 });
 
 test("calendar and minutes are separate receipt-backed source roles", () => {
@@ -157,7 +158,8 @@ test("calendar and minutes are separate receipt-backed source roles", () => {
       assert.ok(Object.hasOwn(value, "format"));
       assert.ok(Object.hasOwn(value, "fetch_mode"));
       assert.ok(Object.hasOwn(value, "access_constraint"));
-      assert.match(value.seen_on, /^2026-08-13$/);
+      // Seen in the August pass, or on the later day the source was rechecked.
+      assert.equal(value.seen_on, value.rechecked_on || "2026-08-13", `${board.id} ${role}`);
       assert.deepEqual(Object.keys(value.archive_depth).sort(), ["earliest_year", "latest_year", "status"]);
       assert.ok(Object.hasOwn(value, "stable_key"));
       assert.ok(value.verification?.receipt_ref);
