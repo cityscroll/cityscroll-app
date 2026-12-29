@@ -18,7 +18,6 @@ import {
   validateCapabilityRegistry,
 } from "../capabilities/registry.mjs";
 import {
-  MCP_CITED_PASSAGES_ADAPTER,
   MCP_FEDERATED_SEARCH_ADAPTER,
   MCP_CONTRACT_GET_ADAPTER,
   MCP_CONTRACTS_ANALYSIS_ADAPTER,
@@ -52,10 +51,6 @@ import {
   ENTITY_RELATIONSHIPS_CAPABILITY_REFERENCE,
 } from "../capabilities/entity_relationships.mjs";
 import {
-  CITED_PASSAGES_CAPABILITY,
-  CITED_PASSAGES_CAPABILITY_REFERENCE,
-} from "../capabilities/cited_passages.mjs";
-import {
   CONTRACT_GET_CAPABILITY,
   CONTRACT_GET_CAPABILITY_REFERENCE,
   CONTRACTS_BROWSE_CAPABILITY,
@@ -72,7 +67,6 @@ import {
 import { LAND_DECISION_PATH_GET_CAPABILITY, LAND_DECISION_PATH_GET_CAPABILITY_REFERENCE } from "../capabilities/land_decision_path.mjs";
 import { workerD1NoticeSearch } from "../worker/src/lib/notices.mjs";
 import { NOTICE_GET_HTTP_ADAPTER, workerNoticeGet } from "../worker/src/notice.mjs";
-import { HTTP_CITED_PASSAGES_ADAPTER } from "../worker/src/cited_retrieval.mjs";
 import { CONTRACT_GET_HTTP_ADAPTER, CONTRACTS_BROWSE_HTTP_ADAPTER } from "../worker/src/contracts.mjs";
 import { SEARCH_NOTICE_ADAPTER } from "../worker/src/search.mjs";
 import { SEARCH_FEDERATED_ADAPTER, workerFederatedSearch } from "../worker/src/search.mjs";
@@ -84,7 +78,6 @@ import {
   ENTITY_RELATIONSHIPS_HTTP_ADAPTER,
   workerD1EntityRelationships,
 } from "../worker/src/public_relationship_graph.mjs";
-import { workerCitedPassages } from "../worker/src/cited_retrieval.mjs";
 import {
   LAND_PROJECT_GET_HTTP_ADAPTER,
   LAND_PROJECTS_BROWSE_HTTP_ADAPTER,
@@ -109,22 +102,21 @@ const API_CATALOG = new URL("../site/data/api_capability_catalog.json", import.m
 
 test("the registry is frozen, versioned, owned, and contains the federated search capability", () => {
   assert.equal(validateCapabilityRegistry(CAPABILITY_REGISTRY), CAPABILITY_REGISTRY);
-  assert.equal(CAPABILITY_REGISTRY.length, 22);
+  assert.equal(CAPABILITY_REGISTRY.length, 21);
   assert.equal(CAPABILITY_REGISTRY[0], NOTICE_SEARCH_CAPABILITY);
   assert.equal(CAPABILITY_REGISTRY[1], NOTICE_GET_CAPABILITY);
   assert.equal(CAPABILITY_REGISTRY[2], ENTITY_DOSSIER_CAPABILITY);
   assert.equal(CAPABILITY_REGISTRY[3], ENTITY_RELATIONSHIPS_CAPABILITY);
-  assert.equal(CAPABILITY_REGISTRY[4], CITED_PASSAGES_CAPABILITY);
-  assert.equal(CAPABILITY_REGISTRY[5], FEDERATED_SEARCH_CAPABILITY);
-  assert.equal(CAPABILITY_REGISTRY[6], CONTRACT_GET_CAPABILITY);
-  assert.equal(CAPABILITY_REGISTRY[7], CONTRACTS_BROWSE_CAPABILITY);
-  assert.equal(CAPABILITY_REGISTRY[8], CONTRACTS_ANALYSIS_CAPABILITY);
-  assert.equal(CAPABILITY_REGISTRY[9].reference, "people.get@1");
-  assert.equal(CAPABILITY_REGISTRY[10].reference, "organizations.browse@1");
-  assert.equal(CAPABILITY_REGISTRY[11], MEETING_GET_CAPABILITY);
-  assert.equal(CAPABILITY_REGISTRY[12], LAND_PROJECT_GET_CAPABILITY);
-  assert.equal(CAPABILITY_REGISTRY[13], LAND_PROJECTS_BROWSE_CAPABILITY);
-  assert.equal(CAPABILITY_REGISTRY[14], LAND_DECISION_PATH_GET_CAPABILITY);
+  assert.equal(CAPABILITY_REGISTRY[4], FEDERATED_SEARCH_CAPABILITY);
+  assert.equal(CAPABILITY_REGISTRY[5], CONTRACT_GET_CAPABILITY);
+  assert.equal(CAPABILITY_REGISTRY[6], CONTRACTS_BROWSE_CAPABILITY);
+  assert.equal(CAPABILITY_REGISTRY[7], CONTRACTS_ANALYSIS_CAPABILITY);
+  assert.equal(CAPABILITY_REGISTRY[8].reference, "people.get@1");
+  assert.equal(CAPABILITY_REGISTRY[9].reference, "organizations.browse@1");
+  assert.equal(CAPABILITY_REGISTRY[10], MEETING_GET_CAPABILITY);
+  assert.equal(CAPABILITY_REGISTRY[11], LAND_PROJECT_GET_CAPABILITY);
+  assert.equal(CAPABILITY_REGISTRY[12], LAND_PROJECTS_BROWSE_CAPABILITY);
+  assert.equal(CAPABILITY_REGISTRY[13], LAND_DECISION_PATH_GET_CAPABILITY);
   assert.equal(NOTICE_SEARCH_CAPABILITY.reference, "notice.search@1");
   assert.equal(NOTICE_SEARCH_CAPABILITY.version, "1.1.0");
   assert.equal(NOTICE_SEARCH_CAPABILITY.owner, "notices");
@@ -137,9 +129,6 @@ test("the registry is frozen, versioned, owned, and contains the federated searc
   assert.equal(ENTITY_RELATIONSHIPS_CAPABILITY.reference, "entity.relationships.get@1");
   assert.equal(ENTITY_RELATIONSHIPS_CAPABILITY.version, "1.1.0");
   assert.equal(ENTITY_RELATIONSHIPS_CAPABILITY.owner, "entity-resolution");
-  assert.equal(CITED_PASSAGES_CAPABILITY.reference, "cited.passages.retrieve@1");
-  assert.equal(CITED_PASSAGES_CAPABILITY.version, "1.1.0");
-  assert.equal(CITED_PASSAGES_CAPABILITY.owner, "semantic-retrieval");
   assert.equal(FEDERATED_SEARCH_CAPABILITY.reference, FEDERATED_SEARCH_CAPABILITY_REFERENCE);
   assert.equal(FEDERATED_SEARCH_CAPABILITY.version, "1.2.0");
   assert.equal(FEDERATED_SEARCH_CAPABILITY.owner, "universal-search");
@@ -162,8 +151,6 @@ test("the registry is frozen, versioned, owned, and contains the federated searc
   assert.ok(Object.isFrozen(ENTITY_DOSSIER_CAPABILITY.adapters));
   assert.ok(Object.isFrozen(ENTITY_RELATIONSHIPS_CAPABILITY));
   assert.ok(Object.isFrozen(ENTITY_RELATIONSHIPS_CAPABILITY.adapters));
-  assert.ok(Object.isFrozen(CITED_PASSAGES_CAPABILITY));
-  assert.ok(Object.isFrozen(CITED_PASSAGES_CAPABILITY.adapters));
   assert.ok(Object.isFrozen(FEDERATED_SEARCH_CAPABILITY));
   assert.ok(Object.isFrozen(FEDERATED_SEARCH_CAPABILITY.adapters));
   assert.ok(Object.isFrozen(CONTRACT_GET_CAPABILITY));
@@ -282,27 +269,6 @@ test("provider and multi-representation HTTP adapter reference entity.relationsh
   assert.equal(validateRuntimeTopology(), true);
 });
 
-test("provider and MCP adapter explicitly reference cited.passages.retrieve@1", () => {
-  const provider = workerCitedPassages();
-  assert.equal(provider.capabilityReference, CITED_PASSAGES_CAPABILITY_REFERENCE);
-  assert.equal(provider.providerId, CITED_PASSAGES_CAPABILITY.provider.id);
-  assert.deepEqual({
-    id: MCP_CITED_PASSAGES_ADAPTER.id,
-    capabilityReference: MCP_CITED_PASSAGES_ADAPTER.capabilityReference,
-    providerId: MCP_CITED_PASSAGES_ADAPTER.providerId,
-    representations: MCP_CITED_PASSAGES_ADAPTER.representations,
-  }, {
-      id: CITED_PASSAGES_CAPABILITY.adapters[1].id,
-      capabilityReference: CITED_PASSAGES_CAPABILITY_REFERENCE,
-      providerId: CITED_PASSAGES_CAPABILITY.provider.id,
-      representations: CITED_PASSAGES_CAPABILITY.adapters[1].representations,
-  });
-  assert.equal(HTTP_CITED_PASSAGES_ADAPTER.capabilityReference, CITED_PASSAGES_CAPABILITY_REFERENCE);
-  assert.equal(HTTP_CITED_PASSAGES_ADAPTER.providerId, CITED_PASSAGES_CAPABILITY.provider.id);
-  assert.equal(HTTP_CITED_PASSAGES_ADAPTER.id, CITED_PASSAGES_CAPABILITY.adapters[0].id);
-  assert.equal(validateRuntimeTopology(), true);
-});
-
 test("notice retrieval has one authoritative provider and HTTP/MCP adapters", () => {
   const provider = workerNoticeGet({});
   assert.equal(provider.capabilityReference, NOTICE_GET_CAPABILITY_REFERENCE);
@@ -337,9 +303,7 @@ test("every MCP tool has a capability, existing contract, or scoped pilot except
   const search = MCP_TOOL_BINDINGS.find(({ name }) => name === "search_notices");
   assert.equal(search.capabilityReference, NOTICE_SEARCH_CAPABILITY_REFERENCE);
   assert.equal(search.adapterId, MCP_NOTICE_SEARCH_ADAPTER.id);
-  const cited = MCP_TOOL_BINDINGS.find(({ name }) => name === "retrieve_cited_passages");
-  assert.equal(cited.capabilityReference, CITED_PASSAGES_CAPABILITY_REFERENCE);
-  assert.equal(cited.adapterId, MCP_CITED_PASSAGES_ADAPTER.id);
+  assert.equal(MCP_TOOL_BINDINGS.find(({ name }) => name === "retrieve_cited_passages"), undefined);
   const exceptions = MCP_TOOL_BINDINGS.filter(({ pilotException }) => pilotException);
   assert.deepEqual(exceptions.map(({ name }) => name), ["preview_watch", "create_watch"]);
   assert.equal(exceptions.find(({ name }) => name === "create_watch").operationClass, "mutation");
@@ -379,7 +343,6 @@ test("topology and public MCP catalog are deterministic and committed", () => {
     "notice.get@1",
     "entity.dossier.get@1",
     "entity.relationships.get@1",
-    "cited.passages.retrieve@1",
     "search.federated@1",
     "contract.get@1",
     "contracts.browse@1",
@@ -404,7 +367,6 @@ test("topology and public MCP catalog are deterministic and committed", () => {
     "get_notice",
     "get_entity_dossier",
     "get_entity_relationships",
-    "retrieve_cited_passages",
     "get_contract",
     "browse_contracts",
     "browse_bid_openings",
@@ -452,7 +414,7 @@ test("topology and public MCP catalog are deterministic and committed", () => {
   const embeddedCatalog = renderedApi.match(/<script type="application\/json" id="api-capability-catalog">([\s\S]*)<\/script>/);
   assert.ok(embeddedCatalog, "generated API page must embed its machine-readable catalog");
   assert.deepEqual(JSON.parse(embeddedCatalog[1]), buildApiCapabilityCatalog());
-  assert.equal(renderMcpCatalogHtml(catalog).match(/<li>/g).length, 25);
+  assert.equal(renderMcpCatalogHtml(catalog).match(/<li>/g).length, 24);
 });
 
 test("an undocumented capability operation fails the generated documentation check", () => {

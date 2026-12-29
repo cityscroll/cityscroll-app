@@ -17,7 +17,6 @@ test("research additions are accepted by the existing closed output schemas", as
       ["analyze_contracts", "contracts_analysis"],
       ["get_entity_relationships", "entity_relationships_get"],
       ["get_meeting", "meeting_get"],
-      ["retrieve_cited_passages", "cited_passages_retrieve"],
     ]) {
       const result = results.get(tool);
       assert.ok(result);
@@ -25,7 +24,6 @@ test("research additions are accepted by the existing closed output schemas", as
       assert.throws(() => validateJsonSchema({ ...result, undeclared_top_level_field: true }, legacy.schemas[schema]), /not a declared property/);
     }
     assert.ok(results.get("analyze_contracts").filters.discovery.agency.accepted_labels.length);
-    assert.ok(results.get("retrieve_cited_passages").hard_scope.corpus.source_families.length);
     assert.equal(results.get("get_meeting").meeting.source_presence.status, "present");
     assert.ok(results.get("get_entity_relationships").graph.nodes.some((node) => node.available_detail));
   } finally {

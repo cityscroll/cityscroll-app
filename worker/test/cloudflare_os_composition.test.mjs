@@ -13,7 +13,7 @@ import {
 test("CS-07 uses exactly four registered public-read tools", () => {
   assert.deepEqual(
     REQUIRED_TOOL_GRANT.map(({ name }) => name),
-    ["get_entity_dossier", "get_entity_relationships", "search_notices", "retrieve_cited_passages"],
+    ["get_entity_dossier", "get_entity_relationships", "search_notices", "browse_contracts"],
   );
   assert.equal(new Set(REQUIRED_TOOL_GRANT.map(({ name }) => name)).size, 4);
   assert.ok(REQUIRED_TOOL_GRANT.every(({ authority_class }) => authority_class === "public_read"));

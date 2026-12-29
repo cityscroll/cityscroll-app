@@ -17,6 +17,7 @@ import {
   PROCUREMENT_OVERSIGHT_PAGE_SLUGS,
   projectProcurementOversightIndicator,
 } from "../capabilities/procurement_oversight.mjs";
+import { proposedStartBeforeCommentClose } from "../capabilities/procurement_contract_signals.mjs";
 
 const root = new URL("../", import.meta.url);
 const indicators = JSON.parse(readFileSync(new URL(OVERSIGHT_PAGE_SOURCE, root), "utf8"));
@@ -29,6 +30,7 @@ const pages = new Map(PROCUREMENT_OVERSIGHT_INDICATORS.map((id) => (
 function visibleText(html) {
   return html
     .replace(/<style[\s\S]*?<\/style>/g, " ")
+    .replace(/<script[\s\S]*?<\/script>/g, " ")
     .replace(/<head[\s\S]*?<\/head>/g, " ")
     .replace(/<[^>]+>/g, " ")
     .replaceAll("&amp;", "&")
@@ -152,6 +154,13 @@ test("the page is a CityScroll document with one canonical address and a way onw
   assert.match(committed, /id="retroactive-registration"/);
   assert.match(committed, /Contracts registered after work began/);
   assert.match(committed, /href="\/browse\/contracts\/\?retroactive=true">See the contracts registered after the start date/);
+  assert.match(committed, /id="proposed-contracts-already-started"/);
+  assert.match(committed, /href="#proposed-contracts-already-started">Proposed contracts already started/);
+  assert.match(committed, /data-proposed-retroactive-status/);
+  assert.equal([...committed.matchAll(/<script>/g)].length, 1);
+  assert.match(committed, /scope="col">Days retroactive/);
+  assert.match(committed, /Standard procurements only/);
+  assert.match(committed, /class="oversight-scroll"/);
   const retroactive = pages.get("registration_retroactivity");
   assert.match(retroactive, /href="\/browse\/contracts\/\?retroactive=true"/);
   assert.match(retroactive, /ap_agency=/);
@@ -159,5 +168,20 @@ test("the page is a CityScroll document with one canonical address and a way onw
   assert.match(retroactive, /<summary>Agencies registering late<\/summary>/);
   assert.match(committed, /href="\/use-with-ai\/"/);
   assert.match(committed, /href="\/api\.html"/);
-  assert.doesNotMatch(committed, /<script/);
+});
+
+test("a public comment award shows the proposed-start gap only when the start is already past", () => {
+  const notice = {
+    section_name: "Public Comment on Contract Awards",
+    proposed_start_date: "2026-12-01",
+    comment_close_date: "2026-12-31",
+  };
+  assert.equal(proposedStartBeforeCommentClose(notice, "2026-12-29").daysBeforeCommentCloses, 30);
+  assert.equal(proposedStartBeforeCommentClose(notice, "2026-11-01"), null);
+  assert.equal(proposedStartBeforeCommentClose({ ...notice, section_name: "Contract Award Hearings" }, "2026-12-29"), null);
+  assert.equal(proposedStartBeforeCommentClose({ ...notice, comment_close_date: "2026-11-01" }, "2026-12-29"), null);
+  const source = readFileSync(new URL("../capabilities/procurement_contract_signals.mjs", import.meta.url), "utf8");
+  assert.match(source, /Proposed start already passed — \$\{n\} \$\{unit\} before comment closes/);
+  const noticePage = readFileSync(new URL("../site/app/money-history.mjs", import.meta.url), "utf8");
+  assert.match(noticePage, /proposedStartCommentChipHtml/);
 });

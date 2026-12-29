@@ -3,7 +3,6 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 
-import { executeCitedPassages } from "../../capabilities/cited_passages.mjs";
 import { executeNoticeGet } from "../../capabilities/notice_get.mjs";
 import { executeEntityDossier } from "../../capabilities/entity_dossier.mjs";
 import { executeEntityRelationships } from "../../capabilities/entity_relationships.mjs";
@@ -17,10 +16,9 @@ import { executeRulesBrowse } from "../../capabilities/rules.mjs";
 import { executeExamsBrowse } from "../../capabilities/exams.mjs";
 import { executeLandDecisionPathGet } from "../../capabilities/land_decision_path.mjs";
 import { buildSharedProcurementReadModel } from "../../site/shared_procurement_read_model.mjs";
-import { workerCitedPassages } from "../src/cited_retrieval.mjs";
 import { vendorPaymentReader, workerD1EntityDossier } from "../src/entity_dossier.mjs";
 import { workerD1NoticeSearch } from "../src/lib/notices.mjs";
-import { mcpCitedPassagesInput, mcpExamsBrowseInput, mcpFederatedSearchInput, mcpMeetingsBrowseInput, mcpNoticeGetInput, mcpNoticeSearchInput, mcpRulesBrowseInput, workerExamsBrowse, workerRulesBrowse } from "../src/mcp.mjs";
+import { mcpExamsBrowseInput, mcpFederatedSearchInput, mcpMeetingsBrowseInput, mcpNoticeGetInput, mcpNoticeSearchInput, mcpRulesBrowseInput, workerExamsBrowse, workerRulesBrowse } from "../src/mcp.mjs";
 import { mcpContractsAnalysisInput } from "../src/contracts.mjs";
 import { executeProcurementOversight } from "../../capabilities/procurement_oversight.mjs";
 import { executeBidOpeningsBrowse } from "../../capabilities/bid_openings.mjs";
@@ -76,15 +74,6 @@ export const CAPABILITY_TOOL_CASES = Object.freeze([
       entity_id: "vendor:stem:ACME CONSTRUCTION",
       depth: 2,
       fan_out: 12,
-    }),
-  }),
-  Object.freeze({
-    capabilityReference: "cited.passages.retrieve@1",
-    name: "retrieve_cited_passages",
-    arguments: Object.freeze({
-      query: "energy conservation",
-      source_family: "city_record_notice",
-      limit: 5,
     }),
   }),
   Object.freeze({
@@ -397,7 +386,53 @@ export function createRemoteMcpFixtureEnv() {
 
   return {
     env: {
-      ...vendorPaymentsDataPlane({ files: capitalProjectFiles() }),
+      ...vendorPaymentsDataPlane({
+        files: capitalProjectFiles(),
+        heads: {
+          meetings: {
+            group_name: "meetings",
+            members: {
+              "oath-trial-calendar": "20261229T031402Z-fixture00001",
+              "pdc-calendar": "20261228T194814Z-fixture00002",
+            },
+          },
+          land_use: {
+            group_name: "land_use",
+            members: {
+              "property-domain": "20261228T134616Z-fixture00003",
+            },
+          },
+          procurement_catalog: {
+            group_name: "procurement_catalog",
+            members: {
+              "contracts-open": "20261229T171636Z-fixture00004",
+            },
+          },
+          checkbook: {
+            group_name: "checkbook",
+            members: {
+              "contracts-payments": "20261229T165259Z-fixture00005",
+            },
+          },
+          civic: {
+            group_name: "civic",
+            members: {
+              "official-cfb-influence": "20261229T121740Z-fixture00006",
+              "official-roll-call-session": "20261227T153632Z-fixture00007",
+              "community-board-budget-register": "20261229T121802Z-fixture00008",
+            },
+          },
+          entity_geo: {
+            group_name: "entity_geo",
+            members: {
+              "irs-eo-bmf-ny": "20261229T120823Z-fixture00009",
+              "sbs-certified-businesses": "20261223T114852Z-fixture00010",
+              "doing-business": "20261210T145250Z-fixture00011",
+              "nyc-sca-prequalified-firms": "20261214T233046Z-fixture00012",
+            },
+          },
+        },
+      }),
       DB,
       SUBS: new MockKV(),
       NL_METER: new MockKV(),
@@ -460,11 +495,6 @@ export async function directCapabilityResults(env) {
       depth: relationshipsArgs.depth,
       fanOut: relationshipsArgs.fan_out,
     },
-  ));
-  const citedArgs = argsFor("retrieve_cited_passages");
-  results.set("retrieve_cited_passages", await executeCitedPassages(
-    workerCitedPassages(),
-    mcpCitedPassagesInput(citedArgs),
   ));
   const contractGetArgs = argsFor("get_contract");
   results.set("get_contract", await executeContractGet(

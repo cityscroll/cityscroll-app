@@ -95,19 +95,6 @@
       }
     },
     {
-      "id": "semantic-retrieval-question",
-      "question": "Which source passages support a resident's terms?",
-      "answer": {
-        "recipe_id": "semantic-retrieval.capability-recipe",
-        "methods": [
-          "citedPassagesRetrieve"
-        ],
-        "capability_references": [
-          "cited.passages.retrieve@1"
-        ]
-      }
-    },
-    {
       "id": "staffing-question",
       "question": "Which public records answer this staffing question?",
       "answer": {

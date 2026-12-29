@@ -15,6 +15,158 @@ import {
   withPublishedBidCompetition,
 } from "../../capabilities/procurement_oversight.mjs";
 import { publishedBidCompetition } from "./bid_openings.mjs";
+import { readDataPlaneJson } from "./lib/data_plane_json.mjs";
+
+export const PROPOSED_RETROACTIVE_SCHEMA = "cityscroll.retroactive_proposed_contracts.v1";
+export const PROPOSED_RETROACTIVE_PATH = "data/retroactive-proposed-contracts/live.json";
+const PROPOSED_RETROACTIVE_URL = `https://cityscroll.org/${PROPOSED_RETROACTIVE_PATH}`;
+const PROPOSED_RETROACTIVE_CACHE = "public, max-age=300, stale-while-revalidate=600";
+
+/** Civil day in New York, YYYY-MM-DD. Comment windows are read on this day. */
+// determinism-lint: allow clock the open-comment filter is evaluated on the current New York day.
+export function easternCivilDay(now = new Date()) {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/New_York",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
+}
+
+function isoDay(value) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(value ?? "").trim());
+  if (!match) return null;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const probe = new Date(Date.UTC(year, month - 1, day));
+  if (probe.getUTCFullYear() !== year || probe.getUTCMonth() !== month - 1 || probe.getUTCDate() !== day) return null;
+  return match[0];
+}
+
+function dayGap(later, earlier) {
+  return Math.round((Date.parse(`${later}T00:00:00Z`) - Date.parse(`${earlier}T00:00:00Z`)) / 86_400_000);
+}
+
+function moneyNumber(value) {
+  if (value == null || value === "") return null;
+  const number = typeof value === "number" ? value : Number(String(value).replace(/[$,]/g, ""));
+  return Number.isFinite(number) ? number : null;
+}
+
+function cleanText(value) {
+  const text = String(value ?? "").replace(/\s+/g, " ").trim();
+  return text || null;
+}
+
+function procurementClass(row) {
+  if (row?.council_discretionary === true || row?.discretionary === true || row?.line_item_appropriation === true) {
+    return "council_discretionary";
+  }
+  const raw = String(row?.procurement_class || row?.appropriation_kind || row?.kind || "").toLowerCase();
+  if (/discretion|line[-_ ]?item|borough/.test(raw)) return "council_discretionary";
+  return "standard";
+}
+
+function sourceRows(document) {
+  if (Array.isArray(document)) return document;
+  if (!document || typeof document !== "object") return null;
+  if (document.schema && document.schema !== PROPOSED_RETROACTIVE_SCHEMA) return null;
+  for (const key of ["contracts", "rows", "proposed_contracts", "notices"]) {
+    if (Array.isArray(document[key])) return document[key];
+  }
+  return null;
+}
+
+/**
+ * Keep proposed contracts whose start is already before `today` and whose
+ * comment window has not closed. A close date equal to `today` is still open.
+ * Counts are taken from the rows that remain.
+ */
+export function selectOpenProposedRetroactive(document, today) {
+  const asOf = isoDay(today);
+  const rows = sourceRows(document);
+  if (!asOf || !rows) return null;
+  const contracts = [];
+  const seenAgencies = new Map();
+  let agencyRows = [];
+  let standard = 0;
+  let councilDiscretionary = 0;
+  for (const row of rows) {
+    if (!row || typeof row !== "object") continue;
+    const start = isoDay(row.proposed_start_date || row.proposed_start || row.start_date);
+    const close = isoDay(row.comment_close_date || row.comment_closes || row.comment_deadline);
+    if (!start || !close) continue;
+    if (close < asOf) continue;
+    if (!(start < asOf)) continue;
+    const requestId = cleanText(row.request_id || row.notice_id);
+    if (!requestId) continue;
+    const procurement = procurementClass(row);
+    const contract = {
+      requestId,
+      agency: cleanText(row.agency || row.agency_name) || "Agency not named",
+      contractor: cleanText(row.contractor || row.vendor_name || row.vendor) || "Contractor not named",
+      purpose: cleanText(row.purpose || row.description || row.title),
+      epin: cleanText(row.epin || row.e_pin || row.pin),
+      maxValue: moneyNumber(row.max_value ?? row.proposed_maximum ?? row.contract_amount),
+      proposedStart: start,
+      commentCloses: close,
+      daysRetroactive: dayGap(asOf, start),
+      procurementClass: procurement,
+      noticePath: `/notices/${encodeURIComponent(requestId)}/`,
+    };
+    contracts.push(contract);
+    if (procurement === "council_discretionary") councilDiscretionary += 1;
+    else standard += 1;
+    const bucket = seenAgencies.get(contract.agency) || { agency: contract.agency, standard: 0, councilDiscretionary: 0, open: 0 };
+    if (procurement === "council_discretionary") bucket.councilDiscretionary += 1;
+    else bucket.standard += 1;
+    bucket.open = bucket.standard + bucket.councilDiscretionary;
+    seenAgencies.set(contract.agency, bucket);
+    agencyRows = [...seenAgencies.values()];
+  }
+  return {
+    ok: true,
+    schema: PROPOSED_RETROACTIVE_SCHEMA,
+    asOf,
+    source: PROPOSED_RETROACTIVE_PATH,
+    citywide: {
+      open: contracts.length,
+      standard,
+      councilDiscretionary,
+    },
+    agencies: agencyRows,
+    contracts,
+  };
+}
+
+function proposedRetroactiveAsOf(env) {
+  const pinned = env?.PROPOSED_RETROACTIVE_AS_OF;
+  if (typeof pinned === "string" && isoDay(pinned)) return isoDay(pinned);
+  // determinism-lint: allow clock request time, not a fixture date.
+  return easternCivilDay(new Date());
+}
+
+async function readProposedRetroactiveDocument(env) {
+  if (env?.PROPOSED_RETROACTIVE_LIVE && typeof env.PROPOSED_RETROACTIVE_LIVE === "object") {
+    return env.PROPOSED_RETROACTIVE_LIVE;
+  }
+  const { payload } = await readDataPlaneJson(env, PROPOSED_RETROACTIVE_URL);
+  return payload;
+}
+
+export async function handleProposedRetroactive(request, env) {
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders() });
+  if (request.method !== "GET") return json({ ok: false, reason: "method" }, 405);
+  try {
+    const selected = selectOpenProposedRetroactive(await readProposedRetroactiveDocument(env), proposedRetroactiveAsOf(env));
+    if (!selected) return json({ ok: false, reason: "unavailable" }, 503);
+    return json(selected, 200, PROPOSED_RETROACTIVE_CACHE);
+  } catch (error) {
+    console.error("Proposed retroactive contracts were not read:", String(error?.message || error));
+    return json({ ok: false, reason: "unavailable" }, 503);
+  }
+}
 
 export const PROCUREMENT_OVERSIGHT_HTTP_ADAPTER = Object.freeze({
   id: "worker-http.procurement-oversight@1",

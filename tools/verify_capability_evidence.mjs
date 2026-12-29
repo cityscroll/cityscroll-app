@@ -44,7 +44,6 @@ import { CAPABILITY_REGISTRY } from "../capabilities/registry.mjs";
 
 const REMOTE_MCP_STATIC_READ_TOOLS = new Set([
   "search_federated",
-  "retrieve_cited_passages",
   "get_contract",
   "browse_contracts",
   "get_person_or_organization",

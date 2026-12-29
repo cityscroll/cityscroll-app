@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmdirSync, unlinkSync, writeFileSync } from "node:fs";
+import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmdirSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -696,6 +696,12 @@ function loadDeliveryOwners(registry, root) {
 const CHECKBOOK = "warehouse/scripts/checkbook_contracts.mjs";
 const SPINE = "procurement-spine-sources";
 const PROCUREMENT_INPUTS = ["contracts-registered", SPINE, "ocp-awards", "contracts-payments"];
+// Keyword search reads the shared procurement read model. A run that does not
+// rebuild procurement derives the model from the pinned procurement inputs, the
+// way verification prepares it, and removes it again before publication.
+const PROCUREMENT_READ_MODEL = "contracts-procurement-rows";
+const PROCUREMENT_READ_MODEL_DOCUMENT = "site/data/shared_procurement_read_model.json";
+const PROCUREMENT_READ_MODEL_BUILDER = "tools/build_shared_procurement_read_model.mjs";
 
 // These commands open checkout files before they can do any useful work. In
 // particular, Checkbook and Doing Business import the Worker compiler, which
@@ -717,7 +723,7 @@ const WAREHOUSE_COMMAND_INPUTS = new Map([
   ["tools/build_procurement_evidence.mjs", ["contracts-registered"]],
   ["tools/build_committee_graph.mjs", ["person-hub", "official-committee-memberships"]],
   ["tools/build_primary_documents.mjs", ["staffing-exams", "person-hub", "committee-graph"]],
-  ["tools/build_keyword_search_index.mjs", ["staffing-exams", "person-hub", "committee-graph"]],
+  ["tools/build_keyword_search_index.mjs", ["staffing-exams", "person-hub", "committee-graph", PROCUREMENT_READ_MODEL]],
 ]);
 
 /**
@@ -887,6 +893,7 @@ function warehouseInputs(root, artifactsById, spawnStep) {
   const prepared = new Map();
   const temporaryFiles = new Set();
   const temporaryDirs = new Set();
+  const restoredFiles = new Map();
   const spine = join(root, SPINE_SOURCE_PATH);
   let seedDigest;
   function missing(id) {
@@ -923,6 +930,67 @@ function warehouseInputs(root, artifactsById, spawnStep) {
     });
     return success;
   }
+  function filesUnder(path) {
+    if (!existsSync(path)) return [];
+    if (!statSync(path).isDirectory()) return [path];
+    return readdirSync(path, { withFileTypes: true, recursive: true })
+      .filter((entry) => entry.isFile()).map((entry) => join(entry.parentPath, entry.name));
+  }
+  function prepareReadModel(report) {
+    if (prepared.has(PROCUREMENT_READ_MODEL)) return prepared.get(PROCUREMENT_READ_MODEL);
+    if (existsSync(join(root, PROCUREMENT_READ_MODEL_DOCUMENT))) {
+      prepared.set(PROCUREMENT_READ_MODEL, true);
+      return true;
+    }
+    const command = ["node", PROCUREMENT_READ_MODEL_BUILDER];
+    let success = false;
+    let detail = {};
+    try {
+      // The builder writes into the checkout, including a tracked browse file.
+      // Its registered outputs are read inputs here: new files are removed and
+      // overwritten ones restored before publication.
+      const outputs = readJson(join(root, "ops/first-class-refresh/committed-read-models.json"))
+        .verification_preparation.find((row) => row.id === "procurement-read-model").restores
+        .filter((path) => path.startsWith("site/"))
+        .map((path) => join(root, path));
+      const before = new Map(outputs.flatMap(filesUnder).map((file) => [file, readFileSync(file)]));
+      const dirsBefore = new Set(outputs.filter((path) => existsSync(path) && statSync(path).isDirectory())
+        .flatMap((dir) => [dir, ...readdirSync(dir, { withFileTypes: true, recursive: true })
+          .filter((entry) => entry.isDirectory()).map((entry) => join(entry.parentPath, entry.name))]));
+      if (PROCUREMENT_INPUTS.every((id) => prepare(id, report))) {
+        const result = spawnStep(command);
+        success = !result?.error && result?.status === 0;
+        detail = { exit_code: result?.status ?? null, reason: result?.reason };
+      } else {
+        detail = { exit_code: null, reason: "a pinned procurement input could not be staged" };
+      }
+      for (const dir of outputs) {
+        for (const file of filesUnder(dir)) {
+          if (!before.has(file)) {
+            for (let parent = dirname(file); parent.startsWith(dir); parent = dirname(parent)) {
+              if (!dirsBefore.has(parent)) temporaryDirs.add(parent);
+            }
+            temporaryFiles.add(file);
+          } else if (!readFileSync(file).equals(before.get(file))) {
+            restoredFiles.set(file, before.get(file));
+          }
+        }
+      }
+      if (success && !existsSync(join(root, PROCUREMENT_READ_MODEL_DOCUMENT))) {
+        success = false;
+        detail = { ...detail, reason: `the builder did not write ${PROCUREMENT_READ_MODEL_DOCUMENT}` };
+      }
+    } catch (error) {
+      success = false;
+      detail = { exit_code: null, reason: error.message };
+    }
+    prepared.set(PROCUREMENT_READ_MODEL, success);
+    report(command, success ? "succeeded" : "failed", detail.exit_code, {
+      input_id: PROCUREMENT_READ_MODEL,
+      ...(detail.reason ? { reason: detail.reason } : {}),
+    });
+    return success;
+  }
   function acceptOutput(command) {
     // Checkbook updates its seed in place. A successful exit alone cannot
     // turn that input into a publishable observation.
@@ -950,11 +1018,16 @@ function warehouseInputs(root, artifactsById, spawnStep) {
       // determinism-lint: allow write refresh cleanup removes staged inputs before publication
       if (existsSync(path)) unlinkSync(path);
     }
-    for (const dir of temporaryDirs) {
-      if (readdirSync(dir).length === 0) rmdirSync(dir);
+    for (const [path, bytes] of restoredFiles) {
+      // determinism-lint: allow write refresh cleanup restores a staged builder's overwritten file
+      writeFileSync(path, bytes);
+    }
+    // Deepest directories first, so emptied parents can go too.
+    for (const dir of [...temporaryDirs].sort((a, b) => b.length - a.length)) {
+      if (existsSync(dir) && readdirSync(dir).length === 0) rmdirSync(dir);
     }
   }
-  return { prepare, cleanInputs, missing, acceptOutput };
+  return { prepare, prepareReadModel, cleanInputs, missing, acceptOutput };
 }
 
 // The second graph runs in a separate process after the refresh has removed
@@ -1178,13 +1251,20 @@ export function runRefreshCommands(registry, options = {}) {
     });
   }
   const visiting = new Set();
-  const { prepare, cleanInputs, acceptOutput } = warehouseInputs(root, artifactsById, spawnStep);
+  const { prepare, prepareReadModel, cleanInputs, acceptOutput } = warehouseInputs(root, artifactsById, spawnStep);
   // Several artifacts share this acquisition, including when registered
   // contracts are not due. It is the only writer of the spine in this graph.
   const checkbookKey = [...steps.keys()].find((key) => steps.get(key).command[1] === CHECKBOOK);
   function inputBlocker(command, consumers, declaredIds = []) {
     const warehouseIds = rail === "all" ? WAREHOUSE_COMMAND_INPUTS.get(command[1]) || [] : [];
     for (const id of new Set([...declaredIds, ...warehouseIds])) {
+      if (id === PROCUREMENT_READ_MODEL && warehouseIds.includes(id)) {
+        // A run that selects procurement has already run its producer in the
+        // step pass; keyword search reads what that leaves, as before.
+        if (runnableById.has(id)) continue;
+        if (!prepareReadModel((cmd, status, code, extra) => record("pinned-input", cmd, consumers, status, code, extra))) return id;
+        continue;
+      }
       const producer = runnableById.get(id);
       if (producer) {
         const currentKey = commandKey(command);

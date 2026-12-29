@@ -187,20 +187,19 @@ test("input and output boundaries fail closed on arbitrary scope, scores, joins,
   );
 });
 
-test("MCP structured content is byte-compatible with the direct provider", async () => {
+test("MCP call to retired retrieve_cited_passages returns a clean retired error", async () => {
   const arguments_ = {
     query: "energy conservation",
     source_family: "city_record_notice",
     limit: 5,
   };
-  const direct = await executeCitedPassages(workerCitedPassages(), mcpCitedPassagesInput(arguments_));
   const mcp = await (await handleMcp(post(arguments_), {
     SUBS: new MockKV(),
     NL_METER: new MockKV(),
   })).json();
-  assert.equal(JSON.stringify(answeredRecords(mcp.result.structuredContent)), JSON.stringify(direct));
-  assert.match(mcp.result.content[0].text, /Returned 1 source passage.*Corpus observed on 2026-08-04; coverage partial/);
-  assertEvidenceOnly(mcp.result.structuredContent);
+  assert.equal(mcp.result.isError, true);
+  assert.match(mcp.result.content[0].text, /has been retired/);
+  assert.equal(mcp.result.structuredContent, undefined);
 });
 
 test("HTTP JSON and text adapters preserve the direct cited-passages semantics", async () => {

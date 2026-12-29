@@ -102,7 +102,8 @@ Until then, (b) is the honest fit for precompute-first.
   text appear only as *targets* (via title/body embedding in the neighbor pool),
   not as *sources*, until they gain extracts.
 - Rebuild after T1 inventory growth:
-  `node tools/build_attachment_related.mjs` (fixture or inventory mode).
+  `node tools/build_attachment_related.mjs --inventory FILE`. The fixture mode only
+  measures the method on a made-up corpus; its notices are never served.
 - Metric: `attachment_related_edge_rate` = notices with ≥1 related edge /
   notices with T1 text (fixture golden: Cannonsville ≥1 environmental neighbor
   that keyword “Cannonsville” does not hit).

@@ -205,7 +205,7 @@ export const CAPABILITY_TASK_BINDINGS = Object.freeze([
     name: "Evidence",
     task: "Inspect source and connections",
     requires_mcp: false,
-    mcp_tools: Object.freeze(["retrieve_cited_passages"]),
+    mcp_tools: Object.freeze(["get_entity_relationships"]),
     render_owner: "site/guide_contextual_links.mjs",
     guide_topic: "connection",
     action_role: AFFORDANCE_ACTION_ROLES.inspect,
@@ -466,7 +466,7 @@ export function mutateDiscoveryContract(kind) {
           ? { ...row, guide_topic: "missing-guide-topic", mcp_tools: ["not_a_real_mcp_tool"] }
           : row
       )),
-      mcpToolNames: ["list_capability_gaps", "retrieve_cited_passages", "analyze_contracts"],
+      mcpToolNames: ["list_capability_gaps", "get_entity_relationships", "analyze_contracts"],
     };
   }
   if (kind === "unsupported_task_mapping") {
@@ -476,7 +476,7 @@ export function mutateDiscoveryContract(kind) {
           ? { ...row, placement: "row_toolbar" }
           : row
       )),
-      mcpToolNames: ["list_capability_gaps", "retrieve_cited_passages", "analyze_contracts"],
+      mcpToolNames: ["list_capability_gaps", "get_entity_relationships", "analyze_contracts"],
     };
   }
   throw new Error(`unknown discovery mutation: ${kind}`);

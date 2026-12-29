@@ -7,42 +7,40 @@ import schema2Input from "./schemas/entity_dossier_get.input.schema.json" with {
 import schema2Output from "./schemas/entity_dossier_get.output.schema.json" with { type: "json" };
 import schema3Input from "./schemas/entity_relationships_get.input.schema.json" with { type: "json" };
 import schema3Output from "./schemas/entity_relationships_get.output.schema.json" with { type: "json" };
-import schema4Input from "./schemas/cited_passages_retrieve.input.schema.json" with { type: "json" };
-import schema4Output from "./schemas/cited_passages_retrieve.output.schema.json" with { type: "json" };
-import schema5Input from "./schemas/search_federated.input.schema.json" with { type: "json" };
-import schema5Output from "./schemas/search_federated.output.schema.json" with { type: "json" };
-import schema6Input from "./schemas/contract_get.input.schema.json" with { type: "json" };
-import schema6Output from "./schemas/contract_get.output.schema.json" with { type: "json" };
-import schema7Input from "./schemas/contracts_browse.input.schema.json" with { type: "json" };
-import schema7Output from "./schemas/contracts_browse.output.schema.json" with { type: "json" };
-import schema8Input from "./schemas/contracts_analysis.input.schema.json" with { type: "json" };
-import schema8Output from "./schemas/contracts_analysis.output.schema.json" with { type: "json" };
-import schema9Input from "./schemas/people_get.input.schema.json" with { type: "json" };
-import schema9Output from "./schemas/people_get.output.schema.json" with { type: "json" };
-import schema10Input from "./schemas/organizations_browse.input.schema.json" with { type: "json" };
-import schema10Output from "./schemas/organizations_browse.output.schema.json" with { type: "json" };
-import schema11Input from "./schemas/meeting_get.input.schema.json" with { type: "json" };
-import schema11Output from "./schemas/meeting_get.output.schema.json" with { type: "json" };
-import schema12Input from "./schemas/land_project_get.input.schema.json" with { type: "json" };
-import schema12Output from "./schemas/land_project_get.output.schema.json" with { type: "json" };
-import schema13Input from "./schemas/land_projects_browse.input.schema.json" with { type: "json" };
-import schema13Output from "./schemas/land_projects_browse.output.schema.json" with { type: "json" };
-import schema14Input from "./schemas/land_decision_path_get.input.schema.json" with { type: "json" };
-import schema14Output from "./schemas/land_decision_path_get.output.schema.json" with { type: "json" };
-import schema15Input from "./schemas/meetings_browse.input.schema.json" with { type: "json" };
-import schema15Output from "./schemas/meetings_browse.output.schema.json" with { type: "json" };
-import schema16Input from "./schemas/rules_browse.input.schema.json" with { type: "json" };
-import schema16Output from "./schemas/rules_browse.output.schema.json" with { type: "json" };
-import schema17Input from "./schemas/exams_browse.input.schema.json" with { type: "json" };
-import schema17Output from "./schemas/exams_browse.output.schema.json" with { type: "json" };
-import schema18Input from "./schemas/procurement_oversight_get.input.schema.json" with { type: "json" };
-import schema18Output from "./schemas/procurement_oversight_get.output.schema.json" with { type: "json" };
-import schema19Input from "./schemas/vendor_payments_get.input.schema.json" with { type: "json" };
-import schema19Output from "./schemas/vendor_payments_get.output.schema.json" with { type: "json" };
-import schema20Input from "./schemas/bid_openings_browse.input.schema.json" with { type: "json" };
-import schema20Output from "./schemas/bid_openings_browse.output.schema.json" with { type: "json" };
-import schema21Input from "./schemas/capital_projects_get.input.schema.json" with { type: "json" };
-import schema21Output from "./schemas/capital_projects_get.output.schema.json" with { type: "json" };
+import schema4Input from "./schemas/search_federated.input.schema.json" with { type: "json" };
+import schema4Output from "./schemas/search_federated.output.schema.json" with { type: "json" };
+import schema5Input from "./schemas/contract_get.input.schema.json" with { type: "json" };
+import schema5Output from "./schemas/contract_get.output.schema.json" with { type: "json" };
+import schema6Input from "./schemas/contracts_browse.input.schema.json" with { type: "json" };
+import schema6Output from "./schemas/contracts_browse.output.schema.json" with { type: "json" };
+import schema7Input from "./schemas/contracts_analysis.input.schema.json" with { type: "json" };
+import schema7Output from "./schemas/contracts_analysis.output.schema.json" with { type: "json" };
+import schema8Input from "./schemas/people_get.input.schema.json" with { type: "json" };
+import schema8Output from "./schemas/people_get.output.schema.json" with { type: "json" };
+import schema9Input from "./schemas/organizations_browse.input.schema.json" with { type: "json" };
+import schema9Output from "./schemas/organizations_browse.output.schema.json" with { type: "json" };
+import schema10Input from "./schemas/meeting_get.input.schema.json" with { type: "json" };
+import schema10Output from "./schemas/meeting_get.output.schema.json" with { type: "json" };
+import schema11Input from "./schemas/land_project_get.input.schema.json" with { type: "json" };
+import schema11Output from "./schemas/land_project_get.output.schema.json" with { type: "json" };
+import schema12Input from "./schemas/land_projects_browse.input.schema.json" with { type: "json" };
+import schema12Output from "./schemas/land_projects_browse.output.schema.json" with { type: "json" };
+import schema13Input from "./schemas/land_decision_path_get.input.schema.json" with { type: "json" };
+import schema13Output from "./schemas/land_decision_path_get.output.schema.json" with { type: "json" };
+import schema14Input from "./schemas/meetings_browse.input.schema.json" with { type: "json" };
+import schema14Output from "./schemas/meetings_browse.output.schema.json" with { type: "json" };
+import schema15Input from "./schemas/rules_browse.input.schema.json" with { type: "json" };
+import schema15Output from "./schemas/rules_browse.output.schema.json" with { type: "json" };
+import schema16Input from "./schemas/exams_browse.input.schema.json" with { type: "json" };
+import schema16Output from "./schemas/exams_browse.output.schema.json" with { type: "json" };
+import schema17Input from "./schemas/procurement_oversight_get.input.schema.json" with { type: "json" };
+import schema17Output from "./schemas/procurement_oversight_get.output.schema.json" with { type: "json" };
+import schema18Input from "./schemas/vendor_payments_get.input.schema.json" with { type: "json" };
+import schema18Output from "./schemas/vendor_payments_get.output.schema.json" with { type: "json" };
+import schema19Input from "./schemas/bid_openings_browse.input.schema.json" with { type: "json" };
+import schema19Output from "./schemas/bid_openings_browse.output.schema.json" with { type: "json" };
+import schema20Input from "./schemas/capital_projects_get.input.schema.json" with { type: "json" };
+import schema20Output from "./schemas/capital_projects_get.output.schema.json" with { type: "json" };
 import manifest from "./manifest.json" with { type: "json" };
 
 const SCHEMAS = new Map([
@@ -50,24 +48,23 @@ const SCHEMAS = new Map([
   ["notice.get@1", { input: schema1Input, output: schema1Output }],
   ["entity.dossier.get@1", { input: schema2Input, output: schema2Output }],
   ["entity.relationships.get@1", { input: schema3Input, output: schema3Output }],
-  ["cited.passages.retrieve@1", { input: schema4Input, output: schema4Output }],
-  ["search.federated@1", { input: schema5Input, output: schema5Output }],
-  ["contract.get@1", { input: schema6Input, output: schema6Output }],
-  ["contracts.browse@1", { input: schema7Input, output: schema7Output }],
-  ["contracts.analysis@1", { input: schema8Input, output: schema8Output }],
-  ["people.get@1", { input: schema9Input, output: schema9Output }],
-  ["organizations.browse@1", { input: schema10Input, output: schema10Output }],
-  ["meeting.get@1", { input: schema11Input, output: schema11Output }],
-  ["land.project.get@1", { input: schema12Input, output: schema12Output }],
-  ["land.projects.browse@1", { input: schema13Input, output: schema13Output }],
-  ["land.decision_path.get@1", { input: schema14Input, output: schema14Output }],
-  ["meetings.browse@1", { input: schema15Input, output: schema15Output }],
-  ["rules.browse@1", { input: schema16Input, output: schema16Output }],
-  ["exams.browse@1", { input: schema17Input, output: schema17Output }],
-  ["procurement.oversight.get@1", { input: schema18Input, output: schema18Output }],
-  ["vendor.payments.get@1", { input: schema19Input, output: schema19Output }],
-  ["bid_openings.browse@1", { input: schema20Input, output: schema20Output }],
-  ["capital.projects.get@1", { input: schema21Input, output: schema21Output }],
+  ["search.federated@1", { input: schema4Input, output: schema4Output }],
+  ["contract.get@1", { input: schema5Input, output: schema5Output }],
+  ["contracts.browse@1", { input: schema6Input, output: schema6Output }],
+  ["contracts.analysis@1", { input: schema7Input, output: schema7Output }],
+  ["people.get@1", { input: schema8Input, output: schema8Output }],
+  ["organizations.browse@1", { input: schema9Input, output: schema9Output }],
+  ["meeting.get@1", { input: schema10Input, output: schema10Output }],
+  ["land.project.get@1", { input: schema11Input, output: schema11Output }],
+  ["land.projects.browse@1", { input: schema12Input, output: schema12Output }],
+  ["land.decision_path.get@1", { input: schema13Input, output: schema13Output }],
+  ["meetings.browse@1", { input: schema14Input, output: schema14Output }],
+  ["rules.browse@1", { input: schema15Input, output: schema15Output }],
+  ["exams.browse@1", { input: schema16Input, output: schema16Output }],
+  ["procurement.oversight.get@1", { input: schema17Input, output: schema17Output }],
+  ["vendor.payments.get@1", { input: schema18Input, output: schema18Output }],
+  ["bid_openings.browse@1", { input: schema19Input, output: schema19Output }],
+  ["capital.projects.get@1", { input: schema20Input, output: schema20Output }],
 ]);
 const OPERATIONS = new Map(manifest.capabilities.map((operation) => [operation.reference, operation]));
 
@@ -166,10 +163,6 @@ export class IntegrationClient {
 
   async entityRelationshipsGet(input) {
     return this.#invoke("entity.relationships.get@1", input);
-  }
-
-  async citedPassagesRetrieve(input) {
-    return this.#invoke("cited.passages.retrieve@1", input);
   }
 
   async searchFederated(input) {

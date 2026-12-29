@@ -205,6 +205,13 @@ function main() {
     golden: goldenEval,
   });
 
+  // The golden corpus is made up for the test: its notices are not City notices.
+  // It measures the method and never supplies what a notice page shows. Only
+  // text read from published attachments (--inventory) may be served.
+  const served = args.inventory
+    ? artifact
+    : buildRelatedArtifact({ ...nn, by_notice: {} }, { builtAt: artifact.built_at, sourceCount: 0, targetCount: 0 });
+
   if (args.check) {
     if (!existsSync(OUT_SITE) || !existsSync(OUT_WORKER)) {
       console.error("attachment related lookup missing — run without --check");
@@ -224,14 +231,13 @@ function main() {
       console.error("architecture must be precomputed_related_edges");
       process.exit(1);
     }
-    // Golden must stay green on committed fixture artifact.
-    if (site.golden && site.golden.golden_pass !== true) {
-      console.error("golden case failed on committed artifact", site.golden);
+    if (goldenEval && goldenEval.golden_pass !== true) {
+      console.error("golden case failed", goldenEval);
       process.exit(1);
     }
-    const cannonsville = site.by_notice?.["20240515016"]?.related || [];
-    if (!cannonsville.length) {
-      console.error("Cannonsville must have related edges");
+    const servedText = JSON.stringify(site.by_notice || {});
+    if (loadFixtureDocs().docs.some(({ title }) => servedText.includes(JSON.stringify(title)))) {
+      console.error("served related notices come from the made-up golden corpus — rebuild");
       process.exit(1);
     }
     console.log(
@@ -245,8 +251,8 @@ function main() {
     process.exit(1);
   }
 
-  writeJson(OUT_SITE, artifact);
-  writeJson(OUT_WORKER, artifact);
+  writeJson(OUT_SITE, served);
+  writeJson(OUT_WORKER, served);
 
   const receipt = {
     schema: "cityscroll.attachment_embeddings.receipt.v1",
@@ -270,7 +276,7 @@ function main() {
   writeJson(OUT_RECEIPT, receipt);
 
   console.log(
-    `wrote ${OUT_SITE.replace(ROOT + "/", "")} and worker twin — sources=${artifact.source_count} edges=${artifact.edge_count} golden_pass=${artifact.golden?.golden_pass}`,
+    `wrote ${OUT_SITE.replace(ROOT + "/", "")} and worker twin — sources=${served.source_count} edges=${served.edge_count} golden_pass=${artifact.golden?.golden_pass}`,
   );
 }
 

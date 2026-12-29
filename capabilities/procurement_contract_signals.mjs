@@ -133,6 +133,40 @@ export function deriveContractSignals({
   return signals;
 }
 
+const COMMENT_AWARD_SECTION = "Public Comment on Contract Awards";
+
+/**
+ * A public-comment award notice whose proposed start is earlier than the
+ * comment close. `daysBeforeCommentCloses` is the calendar gap between those
+ * two published days. When `today` is set, the start must already be before
+ * that day so the notice is not labelled as past while the start is still ahead.
+ * @returns {{proposedStart:string, commentCloses:string, daysBeforeCommentCloses:number}|null}
+ */
+export function proposedStartBeforeCommentClose(notice, today = null) {
+  const section = String(notice?.section_name || notice?.section || "");
+  if (section !== COMMENT_AWARD_SECTION) return null;
+  const start = utcDay(notice?.proposed_start_date || notice?.proposed_contract_start || notice?.parsed_proposed_start);
+  const close = utcDay(notice?.comment_close_date || notice?.comment_deadline || notice?.comment_by_date);
+  if (!start || !close || !(start.day < close.day)) return null;
+  const asOf = today == null || today === "" ? null : utcDay(today);
+  if (today != null && today !== "" && !asOf) return null;
+  if (asOf && !(start.day < asOf.day)) return null;
+  return {
+    proposedStart: start.day,
+    commentCloses: close.day,
+    daysBeforeCommentCloses: Math.round((close.stamp - start.stamp) / DAY_MS),
+  };
+}
+
+/** Notice chip for a start that is already past and still before comments close. */
+export function proposedStartCommentChipHtml(notice, today) {
+  const signal = proposedStartBeforeCommentClose(notice, today);
+  if (!signal) return "";
+  const n = signal.daysBeforeCommentCloses;
+  const unit = n === 1 ? "day" : "days";
+  return `<p class="signal-chip" role="status"><span class="tag">Proposed start already passed — ${n} ${unit} before comment closes</span></p>`;
+}
+
 /** True when a stored value is a well-formed signal list (possibly empty). */
 export function isContractSignalList(value) {
   return Array.isArray(value) && value.every((entry) => (

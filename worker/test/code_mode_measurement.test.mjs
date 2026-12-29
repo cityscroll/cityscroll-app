@@ -36,7 +36,7 @@ test("matched-arm token accounting ignores retrieval duration", () => {
   const fixture = {
     entity_id: "vendor:name:acme",
     notice_query: "acme",
-    cited_query: "acme",
+    contract_vendor: "Remote Vendor",
   };
   const record = (duration) => ({
     tool: "search_notices",
@@ -126,7 +126,7 @@ test("CS-08 measurement receipt is isolated and matches the CS-07 frozen fixture
   assert.equal(receipt.prerequisite.status, "pass");
   assert.equal(receipt.prerequisite.raw_store_bindings, 0);
   assert.deepEqual(receipt.grant.capability_versions, [
-    "cited.passages.retrieve@1",
+    "contracts.browse@1",
     "entity.dossier.get@1",
     "entity.relationships.get@1",
     "notice.search@1",

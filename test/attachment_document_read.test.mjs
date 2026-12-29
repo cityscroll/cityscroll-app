@@ -23,7 +23,6 @@ const fixtureDocx = new URL(
   "../warehouse/fixtures/attachment_binaries/37470-cannonsville.docx",
   import.meta.url,
 );
-const lookup = JSON.parse(readFileSync(new URL("../site/data/attachment_metadata_lookup.json", import.meta.url), "utf8"));
 
 const page = (page_number, text, method, ocr_required = false) => ({
   page_number, text, method, ocr_required, ocr_attempted: method === "ocr",
@@ -64,26 +63,21 @@ test("the retained DOCX reads through the document reader with identical text", 
     "049013e37213104d4602d6b192ef10924f6201872a9b528eae8aaf371d823455");
 });
 
-test("the new read path reproduces the published cannonsville row byte-for-byte", async () => {
-  const published = lookup.notices["20240515016"][0];
-  assert.equal(published.document_id, "37470");
+test("a stamped text-layer row carries the reading and gains no scan fields", async () => {
   const bytes = readFileSync(fixtureDocx);
   const res = await runWithDocumentReader(fixtureOfficeReader, () => readAttachmentDocument(bytes));
+  const extract = attachmentTextFromReading(res, { kind: "docx" });
   const stamped = stampAttachmentText(
-    {
-      request_id: "20240515016",
-      document_id: "37470",
-      title: published.title,
-      url: published.url,
-      content_type: published.content_type,
-      bytes: published.bytes,
-      source: "portal",
-    },
-    { ...attachmentTextFromReading(res, { kind: "docx" }), extracted_at: published.text_extracted_at },
+    { request_id: "1", document_id: "2", title: "Test document.docx", bytes: bytes.length, source: "portal" },
+    { ...extract, extracted_at: "2026-08-03T00:00:00Z" },
   );
-  for (const field of ["text_status", "text_reason", "text_method", "text_chars", "text_preview", "extracted_text", "text_extracted_at"]) {
-    assert.deepEqual(stamped[field], published[field], field);
-  }
+  assert.equal(stamped.text_status, "ok");
+  assert.equal(stamped.text_reason, null);
+  assert.equal(stamped.text_method, "docx_xml");
+  assert.equal(stamped.text_chars, 1410);
+  assert.equal(stamped.extracted_text.length, stamped.text_chars);
+  assert.match(stamped.text_preview, /^New York City Department of Environmental Protection/);
+  assert.equal(stamped.text_extracted_at, "2026-08-03T00:00:00Z");
   assert.equal("text_source" in stamped, false, "text-layer rows gain no scan fields");
   assert.equal("ocr_text" in stamped, false);
 });

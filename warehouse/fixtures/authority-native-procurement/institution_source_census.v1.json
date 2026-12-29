@@ -53,30 +53,30 @@
     "rejected"
   ],
   "existing_snapshot": {
-    "generated_at": "2026-12-25T05:33:04.596Z",
+    "generated_at": "2026-12-29T17:06:57.432Z",
     "artifacts": {
       "browse_rows": {
         "path": "site/data/procurement_browse_rows.json",
-        "sha256": "ea80065383d9f056dd8352fd9617149411df5f29d78fd285373266c0003fc861",
-        "row_count": 20529
+        "sha256": "8fecf2dcfc8a4684d97fb3f6ff0808d546328b5c5b47932ec30694246a02af9d",
+        "row_count": 21963
       },
       "spine_sources": {
         "path": "site/data/procurement_spine_sources.json",
-        "sha256": "d0b9c57f807142eb5c7365a52606d7250e7c4156068d7d797b2dd57cdf263399",
-        "passport_contract_rows": 12795
+        "sha256": "21439dfe348af6ea2ffa3b2016ab4478b1dce1d35e94414de2503aac73b5911c",
+        "passport_contract_rows": 14085
       },
       "shared_read_model": {
         "path": "site/data/shared_procurement_read_model.json",
-        "sha256": "c40827a111d4a78ebd5b77e4f406855d86749d0ce17b55dfb99a4e163932350c",
-        "object_count": 20529
+        "sha256": "327177388a636f3cf8d78ecd9fc4246b59728f266fc0b080f8242f51d798731c",
+        "object_count": 21963
       }
     },
     "served_source_counts": {
-      "city_record": 12686,
-      "passport_public_contracts": 12771,
-      "checkbook_contracts": 9320
+      "city_record": 13823,
+      "passport_public_contracts": 14054,
+      "checkbook_contracts": 10386
     },
-    "interpretation": "Browse and read-model counts describe the sealed December 25 procurement model (release group 20261225T053309Z-8031a67347a8) paired with its two-pass verified Checkbook acquisition receipt. Counts do not establish complete citywide coverage."
+    "interpretation": "Browse and read-model counts describe the sealed December 29 procurement model (release group 20261229T170704Z-8ea4ae4e2846) paired with its two-pass verified Checkbook acquisition receipt. Counts do not establish complete citywide coverage."
   },
   "sources": [
     {
@@ -475,46 +475,121 @@
       "passport_public_contracts": 12782,
       "checkbook_contracts": 9807
     },
-    "doe_canonical_rows": 4590,
+    "doe_canonical_rows": 4635,
     "doe_rows_by_source": {
-      "city_record": 431,
-      "passport_public_contracts": 438,
-      "checkbook_contracts": 4152
+      "city_record": 416,
+      "passport_public_contracts": 463,
+      "checkbook_contracts": 4172
     },
     "doe_source_combinations": {
-      "city_record+passport_public_contracts": 431,
-      "passport_public_contracts": 7,
-      "checkbook_contracts": 4152
+      "city_record+passport_public_contracts": 416,
+      "passport_public_contracts": 47,
+      "checkbook_contracts": 4172
     },
     "already_served_rows": {
-      "checkbook_only": 4152,
-      "passport_only": 7,
-      "city_record_and_passport": 431,
+      "checkbook_only": 4172,
+      "passport_only": 47,
+      "city_record_and_passport": 416,
       "all_three": 0,
-      "total": 4590
+      "total": 4635
     },
     "demonstrated_missing_rows": 0,
     "production_card_proposed": false,
-    "conclusion": "The reviewed snapshot serves all 4,590 observed DOE canonical rows through City Record, PASSPort, and Checkbook. The census found zero records demonstrating a distinct missing DOE corpus.",
+    "conclusion": "The reviewed snapshot serves all 4,635 observed DOE canonical rows through City Record, PASSPort, and Checkbook. The census found zero records demonstrating a distinct missing DOE corpus.",
     "review_note": "Re-reviewed after the DOE canonical row count moved from 3856 to 4412 on the 2026-10-09 Checkbook/OCP browse rematerialization. Counts by source before -> after: city_record 436 -> 433, passport_public_contracts 438 -> 438, checkbook_contracts 3418 -> 3974. New combination keys: none. No DOE row is left without a recognised source family. The added rows are served Checkbook/PASSPort/City Record records rather than a newly discovered distinct DOE corpus, so the finding is unchanged in substance: no distinct public DOE corpus is demonstrated missing, and no production card is proposed.",
     "re_review": {
-      "reviewed_at": "2026-12-25",
-      "reviewer": "site owner",
-      "authority": "site-owner approval (automated fresh baseline on two-pass verified Checkbook acquisition)",
-      "previous_reviewed_at": "2026-12-15",
-      "previous_doe_canonical_rows": 4623,
-      "reason": "Fresh baseline pinned to the first two-pass verified Checkbook acquisition (2026-12-25T05:33:04.596Z, release group 20261225T053309Z-8031a67347a8, 42,068 observed rows across 85 pages) so automated post-staging DOE census replay can verify future rolling-window movements without manual contract-by-contract review. Protected sets (431 City Record+PASSPort, 7 PASSPort-only) are unchanged; Checkbook-only DOE rows moved 4185 -> 4152 across the rolling 365-day window.",
-      "release_group": "20261225T053309Z-8031a67347a8",
-      "model_release": "20261225T053304Z-da57c132bfe5",
-      "checkbook_acquisition_sha256": "0e23281fe59e0622f0e46ceeba7289b6d85a54ecd8db4474b64af81408843b61",
-      "findings": "City Record plus PASSPort (431) and PASSPort-only (7) retained the exact same counts. Two-pass Checkbook acquisition (0e23281fe59e0622f0e46ceeba7289b6d85a54ecd8db4474b64af81408843b61) verified 42,068 observed rows across 85 pages.",
+      "reviewed_at": "2026-12-29",
+      "reviewer": "delegated reviewer",
+      "authority": "delegated review against the published source records; not a site-owner sign-off",
+      "previous_reviewed_at": "2026-12-25",
+      "previous_doe_canonical_rows": 4590,
+      "reason": "Every changed contract id was compared with its source after PASSPort was read again on 2026-12-29. No contract left the served set. PASSPort added 25 contracts and Checkbook added 20.",
+      "release_group": "20261229T170704Z-8ea4ae4e2846",
+      "model_release": "20261229T170657Z-00d7ec3944fe",
+      "checkbook_acquisition_sha256": "97e893f6c29d436cd53d729c0d1276142824e7bbfc363c2ec85f9ed6da9c3a11",
+      "findings": "The 20 contracts that moved from City Record plus PASSPort to PASSPort only each share a PIN with one of the 20 new PASSPort-only contracts for a later year. One City Record award notice names each of those 20 PINs. In 19 the notice title gives the fiscal year of the new contract, not of the one it had been attached to, and in all 6 pairs whose amounts differ the notice amount equals the new contract's. The notice was attached to the wrong year before; with two contracts on one PIN it is now attached to neither. The 5 new City Record plus PASSPort contracts match their notices on PIN and amount. The 20 new Checkbook contracts are absent from the complete 2026-12-25 acquisition and present in the complete 2026-12-29 one, with registration dates from 2026-12-10 to 2026-12-24.",
+      "moved_to_passport_only_contract_ids": [
+        "CT104020228800459",
+        "CT104020228801956",
+        "CT104020228803038",
+        "CT104020228803458",
+        "CT104020228803815",
+        "CT104020228808323",
+        "CT104020238802102",
+        "CT104020238802111",
+        "CT104020238802687",
+        "CT104020238802767",
+        "CT104020238802771",
+        "CT104020238803204",
+        "CT104020238803298",
+        "CT104020238804109",
+        "CT104020238804414",
+        "CT104020238804455",
+        "CT104020238804800",
+        "CT104020238805816",
+        "CT104020238806633",
+        "CT104020238808051"
+      ],
+      "added_passport_only_contract_ids": [
+        "CT104020238802928",
+        "CT104020238804386",
+        "CT104020238804828",
+        "CT104020238804840",
+        "CT104020238805378",
+        "CT104020238805436",
+        "CT104020238805604",
+        "CT104020238805956",
+        "CT104020238806564",
+        "CT104020238806709",
+        "CT104020238807102",
+        "CT104020238807103",
+        "CT104020238807806",
+        "CT104020238807810",
+        "CT104020238807811",
+        "CT104020238808183",
+        "CT104020248802251",
+        "CT104020248802409",
+        "CT104020248802425",
+        "CT104020248803128"
+      ],
+      "added_city_record_and_passport_contract_ids": [
+        "CT104020278802083",
+        "CT104020278802383",
+        "MA104020228806119",
+        "MA104020268804970",
+        "MA104020278801167"
+      ],
+      "added_checkbook_only_contract_ids": [
+        "CT104020273012076",
+        "CT104020273046913",
+        "CT104020273059936",
+        "CT104020273059987",
+        "CT104020273061680",
+        "CT104020273068797",
+        "CT104020273068879",
+        "CT104020273069209",
+        "CT104020273069378",
+        "CT104020273069536",
+        "CT104020273069905",
+        "CT104020273069970",
+        "CT104020273069988",
+        "CT104020273070121",
+        "CT104020273070137",
+        "CT104020273070202",
+        "CT104020279761747",
+        "MA104020279776415",
+        "MA104020279776805",
+        "MA104020279777030"
+      ],
       "limits": [
-        "Fresh baseline replaces the pre-acquisition-receipt 2026-12-14 review without per-contract manual audit between 2026-12-14 and 2026-12-25; subsequent runs are verified automatically by two-pass replay against this pinned acquisition."
+        "Notice 20230203108 (WNET, PIN 04021L0327001R001) gives no fiscal year and the two contract amounts are equal, so the evidence does not say which year it belongs to.",
+        "The 20 notices are not attached to the later contracts. Doing that needs a rule that reads the year or amount, which this review does not add.",
+        "Checkbook posted these registrations after the dates they carry. Later postings dated on or before 2026-12-29 will ask for review again."
       ]
     },
     "served_measurement": {
       "artifact": "site/data/procurement_browse_rows.json",
-      "generated_at": "2026-12-25T05:33:04.596Z"
+      "generated_at": "2026-12-29T17:06:57.432Z"
     },
     "superseded_human_review": {
       "measured_doe_canonical_rows": 4667,

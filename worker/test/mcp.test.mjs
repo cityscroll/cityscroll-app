@@ -6,7 +6,6 @@ import { readdirSync, readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import {
   handleMcp,
-  MCP_CITED_PASSAGES_ADAPTER,
   MCP_NOTICE_SEARCH_ADAPTER,
   MCP_DEFAULT_LLM_CALLS_PER_DAY,
   MCP_DEFAULT_DEVELOPER_PER_DAY,
@@ -72,7 +71,6 @@ test("initialize + tools/list expose retrieval and action tools", async () => {
     "get_notice",
     "get_entity_dossier",
     "get_entity_relationships",
-    "retrieve_cited_passages",
     "get_contract",
     "browse_contracts",
     "browse_bid_openings",
@@ -96,8 +94,6 @@ test("initialize + tools/list expose retrieval and action tools", async () => {
   const createWatch = list.result.tools.find(({ name }) => name === "create_watch");
   assert.match(createWatch.description, /temporarily suspended for anonymous MCP callers/i);
   assert.match(createWatch.description, /only when explicitly granted/i);
-  const cited = list.result.tools.find(({ name }) => name === "retrieve_cited_passages");
-  assert.equal(cited.outputSchema.properties.schema.const, "cityscroll.semantic_retrieval.cited_passage_response.v1");
   const search = list.result.tools.find(({ name }) => name === "search_notices");
   const { identifier_path, identifier_offset, identifier_limit, ...searchProperties } = search.inputSchema.properties;
   assert.equal(identifier_path.type, "string");
@@ -128,11 +124,7 @@ test("initialize + tools/list expose retrieval and action tools", async () => {
     "notice.search@1",
   );
   assert.equal(MCP_NOTICE_SEARCH_ADAPTER.capabilityReference, "notice.search@1");
-  assert.equal(MCP_CITED_PASSAGES_ADAPTER.capabilityReference, "cited.passages.retrieve@1");
-  assert.equal(
-    MCP_TOOL_BINDINGS.find(({ name }) => name === "retrieve_cited_passages").capabilityReference,
-    "cited.passages.retrieve@1",
-  );
+  assert.equal(MCP_TOOL_BINDINGS.find(({ name }) => name === "retrieve_cited_passages"), undefined);
 });
 
 test("A5: public MCP identity, grants, quotas, and POST-only transport stay contract-bound", async () => {
@@ -247,7 +239,7 @@ test("get_meeting delegates to the shared read-model capability and fails closed
   assert.equal(missing.result.structuredContent.error, "not-found");
 });
 
-test("retrieve_cited_passages returns source-only structured citations", async () => {
+test("retrieve_cited_passages returns a clean retired error over MCP", async () => {
   const env = { SUBS: new MockKV(), NL_METER: new MockKV() };
   const response = await (await handleMcp(post({
     jsonrpc: "2.0", id: 21, method: "tools/call",
@@ -257,42 +249,9 @@ test("retrieve_cited_passages returns source-only structured citations", async (
     },
   }), env)).json();
 
-  assert.match(response.result.content[0].text, /1 source passage\./);
-  assert.equal(
-    response.result.structuredContent.schema,
-    "cityscroll.semantic_retrieval.cited_passage_response.v1",
-  );
-  assert.equal(response.result.structuredContent.query, "energy conservation");
-  assert.equal(response.result.structuredContent.retrieval.method, "lexical_fallback_v1");
-  assert.equal(response.result.structuredContent.citations.length, 1);
-  assert.ok(response.result.structuredContent.citations.every(({ exact_join_evidence: evidence }) => (
-    evidence.state === "matched"
-  )));
-  assert.doesNotMatch(
-    JSON.stringify(response.result.structuredContent),
-    /"(?:answer|synthesis|action|legal_conclusion|graph_edge|relationship)"\s*:/i,
-  );
-});
-
-test("retrieve_cited_passages rejects invalid scope and respects the candidate kill switch", async () => {
-  const env = { SUBS: new MockKV(), NL_METER: new MockKV() };
-  const invalid = await (await handleMcp(post({
-    jsonrpc: "2.0", id: 22, method: "tools/call",
-    params: {
-      name: "retrieve_cited_passages",
-      arguments: { query: "energy", source_family: "invented_source" },
-    },
-  }), env)).json();
-  assert.equal(invalid.result.isError, true);
-  assert.match(invalid.result.content[0].text, /not part of the cited retrieval corpus/);
-
-  const disabled = await (await handleMcp(post({
-    jsonrpc: "2.0", id: 23, method: "tools/call",
-    params: { name: "retrieve_cited_passages", arguments: { query: "energy" } },
-  }), { ...env, SEMANTIC_CANDIDATES_ENABLED: "false" })).json();
-  assert.equal(disabled.result.isError, true);
-  assert.match(disabled.result.content[0].text, /unavailable right now/);
-  assert.equal(disabled.result.structuredContent, undefined);
+  assert.equal(response.result.isError, true);
+  assert.match(response.result.content[0].text, /has been retired/);
+  assert.equal(response.result.structuredContent, undefined);
 });
 
 test("search_notices returns formatted mirror results", async () => {

@@ -26,15 +26,9 @@ import {
   ENTITY_RELATIONSHIPS_CAPABILITY_REFERENCE,
   executeEntityRelationships,
 } from "../capabilities/entity_relationships.mjs";
-import {
-  CITED_PASSAGES_CAPABILITY_REFERENCE,
-  CITED_PASSAGES_LIMITS,
-  executeCitedPassages,
-} from "../capabilities/cited_passages.mjs";
 import { workerD1NoticeSearch } from "../worker/src/lib/notices.mjs";
 import { workerD1EntityDossier } from "../worker/src/entity_dossier.mjs";
 import { workerD1EntityRelationships } from "../worker/src/public_relationship_graph.mjs";
-import { workerCitedPassages } from "../worker/src/cited_retrieval.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DEFAULT_FIXTURE = join(ROOT, "test/fixtures/capability_semantic_scout.json");
@@ -46,7 +40,6 @@ const REQUIRED_REFERENCES = Object.freeze([
   NOTICE_SEARCH_CAPABILITY_REFERENCE,
   ENTITY_DOSSIER_CAPABILITY_REFERENCE,
   ENTITY_RELATIONSHIPS_CAPABILITY_REFERENCE,
-  CITED_PASSAGES_CAPABILITY_REFERENCE,
 ]);
 
 function canonicalize(value) {
@@ -383,14 +376,10 @@ async function executeFixtureCases(fixture) {
     relationships.input,
   );
 
-  const cited = fixture.cases.cited_passages;
-  const citedResult = await executeCitedPassages(workerCitedPassages(), cited.input);
-
   return [
     [notice, projectNoticeSearch(noticeResult, notice.input)],
     [dossier, projectEntityDossier(dossierResult, dossier.input)],
     [relationships, projectEntityRelationships(relationshipsResult, relationships.input)],
-    [cited, projectCitedPassages(citedResult, cited.input)],
   ];
 }
 
@@ -400,9 +389,10 @@ export async function buildCapabilitySemanticScoutReceipt(fixture, options = {})
   }
   const fixtureReferences = Object.values(fixture.cases || {}).map(({ capability_reference: ref }) => ref);
   if (canonicalJson(fixtureReferences) !== canonicalJson(REQUIRED_REFERENCES)) {
-    throw new TypeError("semantic scout fixture must contain the four registered capabilities in order");
+    throw new TypeError("semantic scout fixture must contain the registered capabilities in order");
   }
   const cases = await executeFixtureCases(fixture);
+  const providerIds = new Map(CAPABILITY_REGISTRY.map((entry) => [entry.reference, entry.provider.id]));
   const receipt = {
     schema: "cityscroll.capability_semantic_scout_receipt.v1",
     generated_at: options.generatedAt || fixture.generated_at,
@@ -427,7 +417,7 @@ export async function buildCapabilitySemanticScoutReceipt(fixture, options = {})
       return {
         id: fixtureCase.id,
         capability_reference: fixtureCase.capability_reference,
-        provider_id: CAPABILITY_REGISTRY.find(({ reference }) => reference === fixtureCase.capability_reference)?.provider.id,
+        provider_id: providerIds.get(fixtureCase.capability_reference),
         input: fixtureCase.input,
         expected_projection: expected,
         actual_projection: actual,

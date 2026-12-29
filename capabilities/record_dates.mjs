@@ -24,7 +24,8 @@ export const RECORD_KINDS = Object.freeze({
   community_board_meetings: kind("Community board meetings", 1.5, COMMUNITY_BOARDS, "When a board changes its calendar", "non-council-board-minutes"),
   council_meetings: kind("City Council meetings", 1.5, "https://legistar.council.nyc.gov/Calendar.aspx", "Daily", "nyc-council-legistar"),
   standards_appeals_hearings: kind("Board of Standards and Appeals hearings", 7, "https://www.nyc.gov/site/bsa/public-hearings/upcoming-hearing-info.page", "Before each monthly hearing", null),
-  other_meetings: kind("Other public meetings", 7, "https://www.nyc.gov/events/", "When an agency changes its calendar", "pdc-calendar"),
+  oath_hearings: kind("OATH administrative hearings", 7, "https://www.nyc.gov/site/oath/hearings/calendar.page", "Daily", "oath-trial-calendar"),
+  other_meetings: kind("Public Design Commission hearings", 7, "https://www.nyc.gov/site/designcommission/review/meeting-schedule/meeting-schedule.page", "Monthly", "pdc-calendar"),
   rules: kind("City rulemaking notices", 7, "https://rules.cityofnewyork.us/", "Every weekday", "city-record"),
   exams: kind("City exam schedules", 35, "https://www.nyc.gov/site/dcas/employment/exam-schedules-open-competitive-exams.page", "Monthly", null),
   rezonings: kind("Land projects under review", 2, ZAP, "Daily", "zap-projects"),
@@ -52,11 +53,17 @@ export const RECORD_KINDS = Object.freeze({
   vendors: kind("Vendors in award notices", 14, CITY_RECORD, "Every weekday", "ocp-recent-contract-awards"),
   community_boards: kind("Community boards", 45, COMMUNITY_BOARDS, "When a board changes", "non-council-board-minutes"),
   appointments: kind("City job appointments", 7, CITY_RECORD, "Every weekday", "city-record"),
-  passages: kind("Quoted source passages", 45, CITY_RECORD, "Every weekday", null),
+  council_votes: kind("City Council roll-call votes", 14, "https://legistar.council.nyc.gov/Legislation.aspx", "After each Council vote", null),
+  board_budget_requests: kind("Community board budget requests", 240, "https://www.nyc.gov/site/omb/publications/community-board-budget-register.page", "Yearly", "omb-community-board-budget-requests"),
+  city_property_actions: kind("City property sales and leases", 14, "https://www.nyc.gov/site/dcas/business/real-estate-services.page", "Monthly", null),
+  ny_nonprofits: kind("NY tax-exempt nonprofits (IRS)", 30, "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf", "Monthly", "irs-eo-bmf-ny"),
+  mwbe_certified_businesses: kind("NYC certified M/WBE businesses", 45, "https://sbsconnect.nyc.gov/", "Weekly", "sbs-certified-business-list"),
+  doing_business_registry: kind("NYC Doing Business database", 45, "https://www.nyc.gov/site/mocs/doing-business/doing-business-database.page", "Monthly", "doing-business-entities"),
+  sca_prequalified_firms: kind("School Construction prequalified firms", 30, "https://www.nycsca.org/Business/Working-With-the-SCA/Prequalification", "Monthly", "nyc-sca-prequalified-firms"),
   legal_code: kind("Administrative Code", 60, "https://codelibrary.amlegal.com/codes/newyorkcity/latest/overview", "Several times a year", "nyc-administrative-code"),
   parcels: kind("Tax lots", 120, "https://zola.planning.nyc.gov/", "Several times a year", "mappluto"),
   consultations: kind("City consultations", 7, "https://www.nyc.gov/", "When an agency opens one", "public-consultations"),
-  campaign_committees: kind("Campaign committees", 90, "https://www.nyccfb.info/follow-the-money/", "Several times a year", "cfb-campaign-contributions"),
+  campaign_committees: kind("Campaign finance filings (CFB)", 90, "https://www.nyccfb.info/follow-the-money/", "Several times a year", "cfb-campaign-contributions"),
 });
 
 const CONTRACT_SOURCES = Object.freeze({
@@ -196,13 +203,12 @@ const DATED_ANSWERS = Object.freeze({
   get_entity_relationships: (result, options, { noticesReadAt }) => linkedRecordDates(
     (result.graph?.nodes || []).map((node) => node.provenance || {}), options, noticesReadAt,
   ),
-  retrieve_cited_passages: (result, options) => [recordDate("passages", result.retrieval?.corpus?.observed_on, options)],
   get_contract: (result, options) => contractDates([result.contract], options),
   browse_contracts: (result, options) => (result.coverage?.population === "registered"
     ? [recordDate("contract_totals", result.freshness?.as_of, options)]
     : result.results?.length
       ? contractDates(result.results, options)
-      : fromSources(result.coverage?.sources, CONTRACT_SOURCES, options, (entry) => entry?.row_count > 1)),
+      : fromSources(result.coverage?.sources, CONTRACT_SOURCES, options, (entry) => entry?.row_count >= 1)),
   // Each agency's bid files are read on their own, so the oldest reading dates them all.
   browse_bid_openings: (result, options) => {
     const sources = result.coverage?.sources || [];
