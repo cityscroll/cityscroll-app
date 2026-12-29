@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // Restore the pinned compiled application runtime into a disposable site directory.
-// The bytes are the public content-hashed chunks. The hydrator checks every
-// digest, refuses a path that leaves the runtime asset prefix, and never publishes.
+// The pin holds only content-hashed chunks, whose bytes never change under a
+// name. The build's manifest.json is not pinned: every newer build rewrites it.
+// The hydrator checks every digest, refuses any other path, and never publishes.
+// --check-served reads every pinned chunk from the live site, past any cache.
 import { pinnedObject } from "./lib/pinned_object_cache.mjs";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -13,6 +15,7 @@ export const RECEIPT_SCHEMA = "cityscroll.application_runtime_release_receipt.v1
 export const DEFAULT_PIN = "ops/application-runtime-release-pin.json";
 export const DEFAULT_RECEIPT = ".artifacts/application-runtime-release-receipt.json";
 export const RUNTIME_PREFIX = "wincitywork/assets/application-runtime/";
+const CHUNK_NAME = /^chunks\/[\w-]+-[A-Z0-9]{8}\.mjs$/;
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 export function assertSafeRuntimePath(repoPath) {
@@ -22,6 +25,14 @@ export function assertSafeRuntimePath(repoPath) {
     throw new Error(`refusing application runtime path: ${repoPath}`);
   }
   return cleaned;
+}
+
+function assertPinnedChunkPath(repoPath) {
+  const path = assertSafeRuntimePath(repoPath);
+  if (!CHUNK_NAME.test(path.slice(RUNTIME_PREFIX.length))) {
+    throw dataError(`${path} is not a content-hashed chunk, so its bytes cannot be pinned`);
+  }
+  return path;
 }
 
 export function runtimeOverlayPath(siteDir, repoPath) {
@@ -69,7 +80,7 @@ async function fetchBytes(fetchImpl, url) {
 }
 
 export async function readPinnedFile(fetchImpl, origin, _dataset, file) {
-  const path = assertSafeRuntimePath(file.path);
+  const path = assertPinnedChunkPath(file.path);
   const expected = String(file.sha256 || "");
   if (!/^[a-f0-9]{64}$/.test(expected)) throw dataError(`invalid pin digest for ${path}`);
   if (!Number.isInteger(file.bytes) || file.bytes < 0) throw dataError(`invalid pin length for ${path}`);
@@ -81,6 +92,34 @@ export async function readPinnedFile(fetchImpl, origin, _dataset, file) {
     throw dataError(`application runtime path ${path} bytes do not match the pin`);
   }
   return { path, bytes: hit.body, source: "path", sha256: expected };
+}
+
+/** One read, tried again when the site does not answer. A clear answer such as 404 is final. */
+async function fetchServed(fetchImpl, url, attempts, retryDelayMs) {
+  const hit = await fetchBytes(fetchImpl, url);
+  if ((hit && hit.status < 500) || attempts <= 1) return hit;
+  await new Promise((done) => setTimeout(done, retryDelayMs));
+  return fetchServed(fetchImpl, url, attempts - 1, retryDelayMs);
+}
+
+/** Read every pinned chunk from the live site and fail on any it no longer serves. */
+export async function checkServedRuntime({ pin, origin = null, fetchImpl = globalThis.fetch, attempts = 3, retryDelayMs = 2000 } = {}) {
+  if (pin?.schema !== PIN_SCHEMA) throw dataError(`unexpected application runtime pin schema: ${pin?.schema}`);
+  if (!pin.files?.length) throw dataError("the application runtime pin names no chunks");
+  const base = String(origin || pin.origin || "https://cityscroll.org").replace(/\/$/, "");
+  const problems = [];
+  for (const file of pin.files) {
+    const path = assertPinnedChunkPath(file.path);
+    const hit = await fetchServed(fetchImpl, `${base}/${path}`, attempts, retryDelayMs);
+    const name = path.slice(RUNTIME_PREFIX.length);
+    if (!hit) problems.push(`${name}: no answer`);
+    else if (hit.status !== 200) problems.push(`${name}: ${hit.status}`);
+    else if (hit.body.length !== file.bytes || sha256(hit.body) !== file.sha256) problems.push(`${name}: differs from the pin`);
+  }
+  if (problems.length) {
+    throw dataError(`the live site does not serve ${problems.length} of ${pin.files.length} pinned app scripts: ${problems.join("; ")}`);
+  }
+  return { checked: pin.files.length, bundle_sha256: pin.bundle_sha256 };
 }
 
 function writeOverlay(siteDir, file) {
@@ -114,7 +153,7 @@ export async function hydrateApplicationRuntimeRelease({
   const siteDir = resolve(root, overlaySiteDir || "_site");
   const placed = [];
   for (const file of pin.files || []) {
-    const path = assertSafeRuntimePath(file.path);
+    const path = assertPinnedChunkPath(file.path);
     const expected = String(file.sha256 || "");
     const dest = runtimeOverlayPath(siteDir, path);
     if (existsSync(dest)) {
@@ -154,6 +193,7 @@ function parseArgs(argv) {
   for (let i = 0; i < argv.length; i += 1) {
     const token = argv[i];
     if (token === "--disposable-tree") args.disposableTree = true;
+    else if (token === "--check-served") args.checkServed = true;
     else if (token === "--source-dir") args.sourceDir = argv[++i];
     else if (token === "--pin") args.pin = argv[++i];
     else if (token === "--origin") args.origin = argv[++i];
@@ -166,6 +206,12 @@ function parseArgs(argv) {
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
+  if (args.checkServed) {
+    const pin = JSON.parse(readFileSync(resolve(args.sourceDir || ROOT, args.pin || DEFAULT_PIN), "utf8"));
+    const served = await checkServedRuntime({ pin, origin: args.origin });
+    console.log(`application runtime: the live site serves all ${served.checked} pinned chunks`);
+    return;
+  }
   const receipt = await hydrateApplicationRuntimeRelease({
     root: resolve(args.sourceDir || ROOT),
     pinPath: args.pin,

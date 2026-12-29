@@ -147,12 +147,6 @@
   },
   "files": [
     {
-      "path": "wincitywork/assets/application-runtime/manifest.json",
-      "url": "/wincitywork/assets/application-runtime/manifest.json",
-      "sha256": "c6f6bcb4b01212682ceb466ca105e4d6f2fec1b51563f5d411764ea8e62c03bc",
-      "bytes": 32161
-    },
-    {
       "path": "wincitywork/assets/application-runtime/chunks/authority-award-TQBO3X4S.mjs",
       "url": "/wincitywork/assets/application-runtime/chunks/authority-award-TQBO3X4S.mjs",
       "sha256": "9cf22a0bbaa4a45ad4deda8aea61f88a135ef34341113108b5273059165778ca",
