@@ -595,7 +595,7 @@
     {
       "reference": "bid_openings.browse@1",
       "id": "bid_openings.browse",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "family": "procurement",
       "method": "bidOpeningsBrowse",
       "tool": "browse_bid_openings",
@@ -608,7 +608,8 @@
           "minimum": 1,
           "maximum": 10,
           "default": 10,
-          "companyRecords": 5
+          "companyRecords": 5,
+          "rivalsPerCompany": 10
         },
         "output": {
           "maximumResults": 10

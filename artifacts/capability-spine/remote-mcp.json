@@ -256,7 +256,8 @@
         "default": 10,
         "filterMaximumLength": 240,
         "maximum": 10,
-        "minimum": 1
+        "minimum": 1,
+        "rivalsPerCompany": 10
       },
       "calls": 1,
       "capability_reference": "bid_openings.browse@1",

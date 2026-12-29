@@ -29,7 +29,10 @@ export const BID_OPENINGS_HTTP_ADAPTER = Object.freeze({
 
 const ORIGIN = "https://api.cityscroll.org";
 const PREFIX = "/data/bid-ledger/";
-const INDEX_SCHEMAS = Object.freeze({ "index.json": "cityscroll.bid_ledger.v1", "bidders.json": "cityscroll.bid_ledger_bidders.v1", "competition.json": PUBLISHED_BID_COMPETITION_SCHEMA });
+const INDEX_SCHEMAS = Object.freeze({
+  "index.json": "cityscroll.bid_ledger.v1", "bidders.json": "cityscroll.bid_ledger_bidders.v1", "competition.json": PUBLISHED_BID_COMPETITION_SCHEMA,
+  "rivals.json": "cityscroll.bid_ledger_rivals.v1",
+});
 const OPENING_SCHEMA = "cityscroll.bid_ledger_opening.v1";
 // The records change twice a day.
 const CACHE_CONTROL = "public, max-age=60, stale-while-revalidate=300";
@@ -56,6 +59,8 @@ export function createBidLedgerStore(env, { read = handleDataPlaneRequest, held 
     index: () => indexFile("index.json"),
     bidders: () => indexFile("bidders.json"),
     competition: () => indexFile("competition.json"),
+    // The pairs of firms on the same openings. A reader gives a company's record without them when this throws.
+    rivals: () => indexFile("rivals.json"),
     async opening(path) {
       if (!/^openings\/[A-Z0-9-]+\.json$/.test(path)) throw new Error("not the path of an opening");
       const text = await (await fetchFile(path)).text();
