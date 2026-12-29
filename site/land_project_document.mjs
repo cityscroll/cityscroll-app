@@ -20,7 +20,7 @@ import { humanDateText } from "./human_date.mjs";
 import { renderCiteOrReproduce } from "./cite_or_reproduce.mjs";
 import { renderConnectedRecordsSection } from "./connected_records_section.mjs";
 import { LAND_PROJECT_ID_PATTERN, landProjectPath as landProjectRoutePath } from "./land_project_route.mjs";
-import { LAND_ULURP_PHASES } from "./land_phase_spine.mjs";
+import { landProjectStep } from "./land_project_step.mjs";
 import { landSameApplicantProjectsHTML, sameApplicantProjectsView } from "./land_same_applicant_projects.mjs";
 
 export const LAND_PROJECT_DOCUMENT_SCHEMA = "cityscroll.land_project_document.v1";
@@ -89,41 +89,16 @@ function projectRecordFromAnswer(answer) {
   };
 }
 
-const stepDay = (event) => clean(event?.time?.value, 40).slice(0, 10);
-
-const phaseRank = (event) => LAND_ULURP_PHASES.indexOf(event?.phase_id);
-// The letter that closes a file is office work, not a step of the review.
-const isClosingLetter = (event) => /final letter sent|approval letter/i.test(`${event.source_title || ""} ${event.title}`);
-
-/**
- * Where a project stands, from the latest stored read. A step the City marks in
- * progress is the current one, unless a later phase has already finished. With
- * none in progress, the last step completed is named as completed. The next
- * step's planned date is never given as a start.
- */
+/** Where a project stands, from the latest stored read. */
 export function landProjectStanding(answer) {
-  const observed = answer?.decision_path?.observed;
-  if (!observed) return null;
-  const phase = observed.current_phase || {};
-  const steps = (Array.isArray(observed.events) ? observed.events : [])
-    .filter((event) => event?.kind === "zap_milestone" && clean(event.title, 200) && !isClosingLetter(event));
-  const completed = steps.filter((event) => /^completed?$/i.test(clean(event.status, 40)));
-  const furthest = Math.max(-1, ...completed.map(phaseRank));
-  const current = steps
-    .filter((event) => /in progress/i.test(event.status || "") && phaseRank(event) >= furthest)
-    .sort((a, b) => phaseRank(a) - phaseRank(b))
-    .at(-1);
-  if (current) {
-    const since = landDateText(current.started_on);
-    return { label: "Current step", text: [clean(current.title, 200), since && `since ${since}`].filter(Boolean).join(" · ") };
-  }
-  const done = completed
-    .filter((event) => event.time?.certainty === "actual" && stepDay(event))
-    .sort((a, b) => stepDay(a).localeCompare(stepDay(b)))
-    .at(-1);
-  if (done) return { label: "Latest step", text: `${clean(done.title, 200)} · completed ${landDateText(stepDay(done))}` };
-  const milestone = clean(phase.milestone, 200);
-  return milestone ? { label: "Current step", text: [milestone, landDateText(phase.since)].filter(Boolean).join(" · ") } : null;
+  const step = landProjectStep(answer);
+  if (!step) return null;
+  const day = landDateText(step.day);
+  const when = { current: `since ${day}`, completed: `completed ${day}` }[step.state] || day;
+  return {
+    label: step.state === "completed" ? "Latest step" : "Current step",
+    text: [step.title, day && when].filter(Boolean).join(" · "),
+  };
 }
 
 /** The committed list's step, labelled with the day that list was read. */

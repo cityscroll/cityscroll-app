@@ -3249,7 +3249,7 @@
       },
       "evidence_digest": "820ab45a2e2a9fec2b38a9213fc7bd117ab4e1852561c43cdcc6aa1dc8493fcb",
       "expires_at": "2027-12-31",
-      "code_digest": "67b79a6c3144e9dac499793718585402692a90e0645a7a991f2b44aeddc36975"
+      "code_digest": "e8ee610b399493ec885408aa927e9af55b1258505b205b094dff532913c5c267"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12301,7 +12301,7 @@
       },
       "evidence_digest": "c9b08af502899dfe9285f5428d9fead9bdbb17b01b2db5db5a547f4b58c0741f",
       "expires_at": "2027-12-31",
-      "code_digest": "bcabdf2c8881d3daccce13a65c7b143db497e0d13605b9425461b36d66c8cde6"
+      "code_digest": "384f86ee451427cbf2fae9e46a3c5ec3c109c247ecc7ef8bdd8ee44ac67d770f"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12442,6 +12442,52 @@
       "expires_at": "2027-12-31",
       "code_digest": "1cf3fafa4e953a3e4bce4313bb1a97f51b74e5298c2b565132ba15d28fc4ad9f",
       "evidence_digest": "24c0c38087bb9cd9d0715424701a0ef8b84beee0fe4c38d962dffcb26d1d4b86"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/land_project_step.mjs",
+      "symbol": "landProjectStep",
+      "owner": "land-records",
+      "input_scale": {
+        "max_rows": 500,
+        "unit": "dated steps in one land use project"
+      },
+      "budget": {
+        "value": 20,
+        "unit": "ms"
+      },
+      "rationale": "Finds the step one project has reached among its own dated steps.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up, then five timed runs on one real project in public review.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "37cc9e6c2cddb2d102a8c160adf1186e102f504f33a83f528a77c5d906257fa3",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 150337,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            0.015166999999991049,
+            0.010041999999998552,
+            0.009000000000000341,
+            0.008459000000001993,
+            0.008958000000006905
+          ],
+          "median": 0.009000000000000341
+        }
+      },
+      "evidence_digest": "d555ca6e1dacd39a08d9ef4b1cc52143bee6d8d01da5fa2d0c174841ef1cc919",
+      "expires_at": "2027-12-31",
+      "code_digest": "8a225f2e0fec8f2ba5918f3625de875407da395ab64b9e4b54c9a6cf6ee906d7"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12674,6 +12720,98 @@
       "evidence_digest": "e098343bef83df67085d087f641f9ea97d42a6bc980db7ba6df7ae485b47e3c4",
       "expires_at": "2027-12-31",
       "code_digest": "53c588c6e465342779cddffeac6068f4abeb73583ae60f9517263417671ba240"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/land_steps.mjs",
+      "symbol": "storedProjectIds",
+      "owner": "land-records",
+      "input_scale": {
+        "max_rows": 1000,
+        "unit": "stored land use projects"
+      },
+      "budget": {
+        "value": 15000,
+        "unit": "ms"
+      },
+      "rationale": "Reads the names of the stored projects, one page of names at a time.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up, then five timed builds over 300 stored copies of one real project in public review.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "37cc9e6c2cddb2d102a8c160adf1186e102f504f33a83f528a77c5d906257fa3",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 150337,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            42.187292000000014,
+            41.284458,
+            44.20470800000001,
+            41.451791999999955,
+            40.65920799999998
+          ],
+          "median": 41.451791999999955
+        }
+      },
+      "evidence_digest": "36669788d5e2189e166559ee5d65bdbddd41e2fd8a9f1b4811686717cfb55d0e",
+      "expires_at": "2027-12-31",
+      "code_digest": "074517d2eef3464fd529c483ad72320895a93d04644c15b8a3b421280d2e958f"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/land_steps.mjs",
+      "symbol": "buildLandSteps",
+      "owner": "land-records",
+      "input_scale": {
+        "max_rows": 1000,
+        "unit": "stored land use projects"
+      },
+      "budget": {
+        "value": 15000,
+        "unit": "ms"
+      },
+      "rationale": "Runs once a day after the morning read, and reads each stored project once to keep its step in one small record.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up, then five timed builds over 300 stored copies of one real project in public review.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "37cc9e6c2cddb2d102a8c160adf1186e102f504f33a83f528a77c5d906257fa3",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 150337,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            42.187292000000014,
+            41.284458,
+            44.20470800000001,
+            41.451791999999955,
+            40.65920799999998
+          ],
+          "median": 41.451791999999955
+        }
+      },
+      "evidence_digest": "36669788d5e2189e166559ee5d65bdbddd41e2fd8a9f1b4811686717cfb55d0e",
+      "expires_at": "2027-12-31",
+      "code_digest": "3797561c9dbdc02b16a603c08606bf0450e23ecda82a80ba6eceadb621594d60"
     }
   ]
 }
