@@ -17,6 +17,7 @@ site/data/community_board_adopted_budget.json
 site/data/community_board_district_projects.json
 site/data/community_board_land_positions.json
 site/data/community_district_digests.json
+site/data/consultations.json
 site/data/district_boundaries.json
 site/data/geography/crosswalks/manifest.json
 site/data/legislative_matter_index.json
