@@ -324,6 +324,12 @@ test("propose publishes the bound bytes, checks them, and leaves siblings in pla
     assert.ok(calls.some((args) => args.some((arg) => String(arg).endsWith("tools/build_land_project_catalog.mjs")) && args.includes("--check")));
     assert.ok(calls.some((args) => args.some((arg) => String(arg).endsWith("tools/build_keyword_search_index.mjs")) && args.includes("--check")));
     assert.ok(calls.some((args) => args.some((arg) => String(arg).endsWith("worker/scripts/build_remote_mcp_evidence.mjs")) && args.includes("--check")));
+    // Keyword search reads the shared procurement read model, which no Land
+    // pin carries: verification hydrates the active procurement group first.
+    const hydrate = calls.findIndex((args) => String(args[0]).endsWith("tools/hydrate_r2_inputs.mjs"));
+    const keyword = calls.findIndex((args) => String(args[0]).endsWith("tools/build_keyword_search_index.mjs"));
+    assert.ok(hydrate !== -1 && hydrate < keyword);
+    assert.ok(calls[hydrate].includes("--include-procurement"));
   });
 });
 
@@ -350,6 +356,7 @@ test("an upload failure during propose rolls back the moved member and restores 
     mkdirSync(dirname(join(work, LAND_DEFAULT_PATH)), { recursive: true });
     writeFileSync(join(work, LAND_DEFAULT_PATH), "old-defaults");
     const rollbacks = [];
+    const hydrations = [];
     const decision = runLandLinkedPropose({
       sourceRoot: source,
       worktree: work,
@@ -357,6 +364,10 @@ test("an upload failure during propose rolls back the moved member and restores 
       spawn(_executable, args) {
         if (args.includes("--rollback")) {
           rollbacks.push(args[args.indexOf("--rollback") + 1]);
+          return { status: 0 };
+        }
+        if (!args.includes("--dataset")) {
+          hydrations.push(args);
           return { status: 0 };
         }
         const datasetId = args[args.indexOf("--dataset") + 1];
@@ -372,6 +383,9 @@ test("an upload failure during propose rolls back the moved member and restores 
     assert.equal(decision.status, "gap");
     assert.deepEqual(decision.gaps.map((row) => row.dataset_id), ["zap-projects-warehouse-lookup"]);
     assert.deepEqual(rollbacks, ["zap-bbl-warehouse-lookup"]);
+    // The set is not proposed, so the pinned sources are staged again.
+    assert.deepEqual(hydrations, [[join(work, "tools/hydrate_r2_inputs.mjs"), "--disposable-tree"]]);
+    assert.equal(decision.retained_sources, "hydrated");
     assert.equal(readFileSync(join(work, LAND_DEFAULT_PATH), "utf8"), "old-defaults");
     const property = JSON.parse(readFileSync(join(work, ORG_ENTITY_GEO_PIN), "utf8"));
     assert.equal(property.datasets.find((row) => row.dataset_id === "property-resident-snapshot").release_id, "prior-property");
@@ -707,5 +721,90 @@ test("the real lookup-tail pin advances staffing exams and its source snapshots 
         assert.equal(file.bytes, Buffer.byteLength(`${dataset.dataset_id}:${file.path}:2026-12-19\n`));
       }
     }
+  });
+});
+
+test("a failed consumer check leaves the worktree on the retained generation, sources and geometry included", () => {
+  withTempDirSync("land-linked-check-gap", (root) => {
+    const source = join(root, "source");
+    const work = join(root, "work");
+    const sample = generation();
+    for (const [rel, text] of [
+      [LAND_DEFAULT_PATH, sample.defaultsText],
+      [ZAP_PROJECTS_PATH, sample.zapProjectsText],
+      [ZAP_BBL_PATH, sample.zapBblText],
+      [LAND_CATALOG_PATH, sample.catalogText],
+    ]) {
+      const file = join(source, rel);
+      mkdirSync(dirname(file), { recursive: true });
+      writeFileSync(file, text);
+    }
+    for (const [rel, pin] of Object.entries(pins())) {
+      const file = join(work, rel);
+      mkdirSync(dirname(file), { recursive: true });
+      writeFileSync(file, `${JSON.stringify(pin, null, 2)}\n`);
+    }
+    // The worktree holds the retained generation: the pinned sources and the
+    // tracked map files derived from them.
+    const RECEIPT = "site/data/land_project_map_points_receipt.json";
+    const KEPT_GEOMETRY = "site/data/land-project-geometry/3d.json";
+    const NEW_GEOMETRY = "site/data/land-project-geometry/ff.json";
+    const retained = new Map([
+      [LAND_DEFAULT_PATH, "old-defaults"],
+      [ZAP_PROJECTS_PATH, `pinned:prior:${ZAP_PROJECTS_PATH}`],
+      [ZAP_BBL_PATH, `pinned:prior:${ZAP_BBL_PATH}`],
+      [LAND_CATALOG_PATH, `pinned:prior:${LAND_CATALOG_PATH}`],
+      [RECEIPT, "retained-receipt"],
+      [KEPT_GEOMETRY, "retained-geometry"],
+    ]);
+    for (const [rel, text] of retained) {
+      mkdirSync(dirname(join(work, rel)), { recursive: true });
+      // The cohort built the new sources in this checkout before the proposal.
+      writeFileSync(join(work, rel), text.startsWith("pinned:") ? `built:${rel}` : text);
+    }
+    const pinBytes = Object.keys(pins()).map((rel) => [rel, readFileSync(join(work, rel), "utf8")]);
+    const rollbacks = [];
+    const decision = runLandLinkedPropose({
+      sourceRoot: source,
+      worktree: work,
+      env: { CITYSCROLL_R2_PUBLISH_BUCKET: "fixture-bucket" },
+      spawn(_executable, args) {
+        if (args.includes("--rollback")) {
+          rollbacks.push(args[args.indexOf("--rollback") + 1]);
+          return { status: 0 };
+        }
+        const datasetFlag = args.indexOf("--dataset");
+        if (datasetFlag !== -1) {
+          const datasetId = args[datasetFlag + 1];
+          writeFileSync(args[args.indexOf("--receipt-out") + 1], JSON.stringify({
+            dataset_id: datasetId, release_id: `next-${datasetId}`, changed: true,
+          }));
+          return { status: 0 };
+        }
+        const tool = String(args[0]);
+        // Verification hydrates the proposed sources and derives the map from them.
+        if (tool.endsWith("tools/hydrate_r2_inputs.mjs")) {
+          // The hydrator stages whatever generation the pins name right now.
+          const catalog = JSON.parse(readFileSync(join(work, LOOKUP_TAIL_PIN), "utf8")).datasets
+            .find((row) => row.dataset_id === "land-project-catalog").release_id;
+          const generationName = catalog.startsWith("prior") ? "prior" : "next";
+          for (const rel of [ZAP_PROJECTS_PATH, ZAP_BBL_PATH, LAND_CATALOG_PATH]) writeFileSync(join(work, rel), `pinned:${generationName}:${rel}`);
+        }
+        if (tool.endsWith("tools/build_land_project_map_points.mjs") && !args.includes("--check")) {
+          writeFileSync(join(work, RECEIPT), "fresh-receipt");
+          writeFileSync(join(work, KEPT_GEOMETRY), "fresh-geometry");
+          writeFileSync(join(work, NEW_GEOMETRY), "fresh-new-geometry");
+        }
+        if (tool.endsWith("tools/build_keyword_search_index.mjs")) return { status: 1 };
+        return { status: 0 };
+      },
+    });
+    assert.equal(decision.status, "gap");
+    assert.equal(decision.retained_sources, "hydrated");
+    assert.match(decision.gaps[0].reason, /check_failed:tools\/build_keyword_search_index\.mjs/);
+    assert.equal(rollbacks.length, LAND_LINKED_DATASETS.length);
+    for (const [rel, text] of retained) assert.equal(readFileSync(join(work, rel), "utf8"), text, rel);
+    assert.equal(existsSync(join(work, NEW_GEOMETRY)), false, "geometry from the unpublished generation must not stay");
+    for (const [rel, text] of pinBytes) assert.equal(readFileSync(join(work, rel), "utf8"), text, rel);
   });
 });
