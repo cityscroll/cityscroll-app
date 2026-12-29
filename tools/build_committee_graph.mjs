@@ -55,13 +55,33 @@ function samplePeople(people, socrata) {
   };
 }
 
+const REQUEST_ATTEMPTS = 3;
+const RETRY_PAUSE_MS = 2000;
+
+// The sample is 30 requests to a slow publisher, and one lost request keeps the
+// whole graph at its previous date. A dropped or timed-out request, or a
+// publisher fault, is asked again after a pause. A refusal (401, 403, 404) is an
+// answer: it is never asked again.
+async function officeRecords(personId, token) {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      return await fetchLegistarPersonOfficeRecords({ personId, token });
+    } catch (error) {
+      const passing = !error?.status || error.status === 408 || error.status === 429 || error.status >= 500;
+      if (!passing || attempt >= REQUEST_ATTEMPTS) throw error;
+      console.warn(`Office records for person ${personId}: try ${attempt} failed (${error.status || error.name || "error"}), trying again`);
+      await new Promise((resolve) => setTimeout(resolve, RETRY_PAUSE_MS * attempt));
+    }
+  }
+}
+
 async function acquire(personIds, token) {
   if (!token) return { rows: null, sampleComplete: false, error: "LEGISTAR_API_TOKEN is not configured" };
   const rows = [];
   const errors = [];
   for (const personId of personIds) {
     try {
-      rows.push(...await fetchLegistarPersonOfficeRecords({ personId, token }));
+      rows.push(...await officeRecords(personId, token));
     } catch (error) {
       errors.push({ person_id: personId, error: error?.message || "legistar request failed", status: error?.status || null });
     }

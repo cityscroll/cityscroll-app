@@ -40,6 +40,7 @@ const REFUSING_FETCH = "data:text/javascript,"
     if (new URL(url).searchParams.get("token") !== "fixture-token") {
       return new Response("missing fixture token", { status: 401 });
     }
+    console.error("asked " + new URL(url).pathname);
     return new Response("forbidden", { status: 403 });
   };`);
 
@@ -58,10 +59,68 @@ test("a refused Legistar sample keeps the last reviewed committee graph and fail
 
     assert.notEqual(run.status, 0, `the step must report failure, got status ${run.status}`);
     assert.match(run.stderr, /Legistar office-record requests failed \(403\); retaining the last reviewed committee graph/);
+    const asked = run.stderr.match(/^asked .*$/gm);
+    assert.equal(new Set(asked).size, asked.length, "a refusal is not asked a second time");
     for (const [rel, text] of Object.entries(before)) {
       assert.equal(readFileSync(path.join(dir, rel), "utf8"), text, `${rel} must be left as reviewed`);
     }
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+// Drops one person's request until it has been asked `failures` times, and
+// writes how often each person was asked when the step ends.
+function droppingFetch(failures, countsFile) {
+  return "data:text/javascript," + encodeURIComponent(`
+    import { writeFileSync } from "node:fs";
+    const asked = {};
+    let dropped = null;
+    globalThis.fetch = async (url) => {
+      const id = new URL(url).pathname.split("/").at(-2);
+      asked[id] = (asked[id] || 0) + 1;
+      dropped ??= id;
+      if (id === dropped && asked[id] <= ${failures}) throw new TypeError("fetch failed");
+      return new Response("[]", { status: 200 });
+    };
+    process.on("exit", () => writeFileSync(${JSON.stringify(countsFile)}, JSON.stringify(asked)));`);
+}
+
+function runDropping(failures) {
+  const dir = disposableRoot();
+  try {
+    const tokenFile = path.join(dir, "fixture-token");
+    writeFileSync(tokenFile, "fixture-token\n");
+    const countsFile = path.join(dir, "asked.json");
+    const before = readFileSync(path.join(dir, GRAPH), "utf8");
+    const run = spawnSync(process.execPath, ["--import", droppingFetch(failures, countsFile), path.join(dir, "tools/build_committee_graph.mjs")], {
+      env: { ...process.env, LEGISTAR_API_TOKEN_FILE: tokenFile, LEGISTAR_API_TOKEN: "", COMMITTEE_RETRIEVED_AT: "2026-12-08T19:03:25Z" },
+      encoding: "utf8",
+    });
+    return {
+      run,
+      asked: Object.values(JSON.parse(readFileSync(countsFile, "utf8"))),
+      unchanged: readFileSync(path.join(dir, GRAPH), "utf8") === before,
+      receipt: JSON.parse(readFileSync(path.join(dir, RECEIPT), "utf8")),
+    };
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+test("one dropped office-record request is asked again and the sample completes", () => {
+  const { run, asked, receipt } = runDropping(1);
+  assert.equal(run.status, 0, run.stderr);
+  assert.equal(receipt.sample_acquisition.complete, true);
+  assert.equal(receipt.sample_acquisition.retrieved_at, "2026-12-08T19:03:25Z");
+  assert.deepEqual([...new Set(asked)].sort(), [1, 2], "only the dropped request is repeated");
+  assert.equal(asked.filter((count) => count === 2).length, 1);
+});
+
+test("a request that keeps failing stops after three tries and keeps the reviewed graph", () => {
+  const { run, asked, unchanged } = runDropping(99);
+  assert.notEqual(run.status, 0);
+  assert.match(run.stderr, /1 of \d+ Legistar office-record requests failed \(error\); retaining/);
+  assert.equal(Math.max(...asked), 3);
+  assert.equal(unchanged, true);
 });
