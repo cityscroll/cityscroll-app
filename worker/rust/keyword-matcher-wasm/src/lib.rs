@@ -1,5 +1,6 @@
 use serde::Serialize;
 use std::alloc::{alloc, dealloc, Layout};
+use std::borrow::Cow;
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::slice;
@@ -133,6 +134,41 @@ fn is_js_whitespace(c: char) -> bool {
     )
 }
 
+fn is_already_clean_ascii(input: &str, max_utf16: usize) -> bool {
+    let bytes = input.as_bytes();
+    if bytes.is_empty() || bytes.len() > max_utf16 {
+        return false;
+    }
+    if bytes[0] == b' ' || bytes[bytes.len() - 1] == b' ' {
+        return false;
+    }
+    let mut prev_space = false;
+    for &b in bytes {
+        if b < 0x20 || b >= 0x7F {
+            return false;
+        }
+        if b == b' ' {
+            if prev_space {
+                return false;
+            }
+            prev_space = true;
+        } else {
+            prev_space = false;
+        }
+    }
+    true
+}
+
+fn clean_cow(input: &str, max_utf16: usize) -> Cow<'_, str> {
+    if input.is_empty() {
+        return Cow::Borrowed("");
+    }
+    if is_already_clean_ascii(input, max_utf16) {
+        return Cow::Borrowed(input);
+    }
+    Cow::Owned(clean(input, max_utf16))
+}
+
 /// Exact equivalent of JS:
 ///   String(value ?? "").normalize("NFKC")
 ///     .replace(/[\u0000-\u001f\u007f]/g, " ")
@@ -231,9 +267,7 @@ fn singular_token(value: &str) -> String {
     token
 }
 
-struct Token {
-    normalized: String,
-    canonical: String,
+struct TokenSpan {
     /// UTF-16 code unit start/end in cleaned text
     utf16_start: usize,
     utf16_end: usize,
@@ -242,47 +276,101 @@ struct Token {
     byte_end: usize,
 }
 
+#[inline]
 fn is_word_like(seg: &str) -> bool {
-    seg.chars().any(|c| c.is_alphanumeric())
-}
-
-fn push_word_segment(
-    seg: &str,
-    base_byte: usize,
-    base_u16: usize,
-    tokens: &mut Vec<Token>,
-) {
-    if !is_word_like(seg) {
-        return;
-    }
-    let norm = if seg.is_ascii() {
-        let end = seg.len().min(MAX_TOKEN_LENGTH);
-        seg[..end].to_ascii_lowercase()
+    if seg.is_ascii() {
+        seg.bytes().any(|b| b.is_ascii_alphanumeric())
     } else {
-        clean(seg, MAX_TOKEN_LENGTH).to_lowercase()
-    };
-    if norm.is_empty() {
-        return;
+        seg.chars().any(|c| c.is_alphanumeric())
     }
-    let seg_bytes = seg.len();
-    let seg_u16 = utf16_len(seg);
-    let canon = singular_token(&norm);
-    tokens.push(Token {
-        normalized: norm,
-        canonical: canon,
-        utf16_start: base_u16,
-        utf16_end: base_u16 + seg_u16,
-        byte_start: base_byte,
-        byte_end: base_byte + seg_bytes,
-    });
 }
 
-fn tokenize_cleaned(text: &str) -> Vec<Token> {
+#[inline]
+fn seg_equals_query_str(seg: &str, query_canon: &str) -> bool {
+    if seg.is_ascii() {
+        let len = seg.len().min(MAX_TOKEN_LENGTH);
+        if len == 0 {
+            return false;
+        }
+        let mut norm_buf = [0u8; MAX_TOKEN_LENGTH];
+        for (dst, &b) in norm_buf[..len].iter_mut().zip(&seg.as_bytes()[..len]) {
+            *dst = b.to_ascii_lowercase();
+        }
+        let norm = unsafe { std::str::from_utf8_unchecked(&norm_buf[..len]) };
+        let mut canon_buf = [0u8; MAX_TOKEN_LENGTH];
+        let canon: &str = if len <= 4
+            || norm.ends_with("ss")
+            || norm.ends_with("us")
+            || norm.ends_with("is")
+        {
+            norm
+        } else if norm.ends_with("ies") && len > 5 {
+            let prefix_len = len - 3;
+            canon_buf[..prefix_len].copy_from_slice(&norm_buf[..prefix_len]);
+            canon_buf[prefix_len] = b'y';
+            unsafe { std::str::from_utf8_unchecked(&canon_buf[..prefix_len + 1]) }
+        } else if norm.ends_with("oes") && len > 5 {
+            &norm[..len - 2]
+        } else if len > 5
+            && (norm.ends_with("ches")
+                || norm.ends_with("shes")
+                || norm.ends_with("xes")
+                || norm.ends_with("zes")
+                || norm.ends_with("ses"))
+        {
+            &norm[..len - 2]
+        } else if norm.ends_with('s') {
+            &norm[..len - 1]
+        } else {
+            norm
+        };
+        return norm_canon_equals_query(norm, canon, query_canon);
+    }
+    let norm = clean(seg, MAX_TOKEN_LENGTH).to_lowercase();
+    if norm.is_empty() {
+        return false;
+    }
+    let canon = singular_token(&norm);
+    norm_canon_equals_query(&norm, &canon, query_canon)
+}
+
+#[inline]
+fn norm_canon_equals_query(norm: &str, canon: &str, query_canon: &str) -> bool {
+    if canon == query_canon || norm == query_canon {
+        return true;
+    }
+    let qlen = query_canon.len();
+    if canon.len() == qlen + 1 && canon.ends_with('s') && canon.starts_with(query_canon) {
+        return true;
+    }
+    if norm.len() == qlen + 1 && norm.ends_with('s') && norm.starts_with(query_canon) {
+        return true;
+    }
+    let q_u16 = utf16_len(query_canon);
+    if q_u16 > 3
+        && query_canon.ends_with('s')
+        && !query_canon.ends_with("ss")
+        && !query_canon.ends_with("us")
+        && !query_canon.ends_with("is")
+    {
+        let stem = &query_canon[..qlen - 1];
+        if canon == stem || norm == stem {
+            return true;
+        }
+    }
+    false
+}
+
+/// Stream every word segment in `text` matching `tokenize_cleaned` semantics without
+/// allocating per-token `String`s. Returning `Some(v)` stops immediately.
+fn scan_word_segments<T>(
+    text: &str,
+    mut on_word: impl FnMut(&str, usize, usize, usize, usize) -> Option<T>,
+) -> Option<T> {
     if text.is_empty() {
-        return Vec::new();
+        return None;
     }
     let cldr_split = CLDR_EN_SPLIT.with(|c| *c.borrow());
-    let mut tokens = Vec::new();
     let mut utf16_pos = 0usize;
     let mut byte_pos = 0usize;
 
@@ -291,7 +379,6 @@ fn tokenize_cleaned(text: &str) -> Vec<Token> {
         let seg_u16 = utf16_len(seg);
         if is_word_like(seg) {
             if cldr_split && (seg.contains(':') || seg.contains('.')) {
-                // Sub-split at ':' or any '.' not flanked by ASCII digits on both sides (preserves 3.14).
                 let bytes = seg.as_bytes();
                 let mut part_byte_start = 0usize;
                 let mut part_u16_start = 0usize;
@@ -305,12 +392,19 @@ fn tokenize_cleaned(text: &str) -> Vec<Token> {
                                 && bytes[b_idx + 1].is_ascii_digit()));
                     if is_split {
                         if b_idx > part_byte_start {
-                            push_word_segment(
-                                &seg[part_byte_start..b_idx],
-                                byte_pos + part_byte_start,
-                                utf16_pos + part_u16_start,
-                                &mut tokens,
-                            );
+                            let part = &seg[part_byte_start..b_idx];
+                            if is_word_like(part) && (!part.is_ascii() || !part.is_empty()) {
+                                let part_u16 = cur_u16 - part_u16_start;
+                                if let Some(hit) = on_word(
+                                    part,
+                                    byte_pos + part_byte_start,
+                                    byte_pos + b_idx,
+                                    utf16_pos + part_u16_start,
+                                    utf16_pos + part_u16_start + part_u16,
+                                ) {
+                                    return Some(hit);
+                                }
+                            }
                         }
                         part_byte_start = b_idx + ch.len_utf8();
                         part_u16_start = cur_u16 + ch.len_utf16();
@@ -318,21 +412,71 @@ fn tokenize_cleaned(text: &str) -> Vec<Token> {
                     cur_u16 += ch.len_utf16();
                 }
                 if part_byte_start < seg_bytes {
-                    push_word_segment(
-                        &seg[part_byte_start..],
-                        byte_pos + part_byte_start,
-                        utf16_pos + part_u16_start,
-                        &mut tokens,
-                    );
+                    let part = &seg[part_byte_start..];
+                    if is_word_like(part) {
+                        let part_u16 = seg_u16 - part_u16_start;
+                        if let Some(hit) = on_word(
+                            part,
+                            byte_pos + part_byte_start,
+                            byte_pos + seg_bytes,
+                            utf16_pos + part_u16_start,
+                            utf16_pos + part_u16_start + part_u16,
+                        ) {
+                            return Some(hit);
+                        }
+                    }
                 }
-            } else {
-                push_word_segment(seg, byte_pos, utf16_pos, &mut tokens);
+            } else if let Some(hit) = on_word(
+                seg,
+                byte_pos,
+                byte_pos + seg_bytes,
+                utf16_pos,
+                utf16_pos + seg_u16,
+            ) {
+                return Some(hit);
             }
         }
         utf16_pos += seg_u16;
         byte_pos += seg_bytes;
     }
-    tokens
+    None
+}
+
+fn tokenize_spans(text: &str) -> Vec<TokenSpan> {
+    let mut spans = Vec::new();
+    scan_word_segments(text, |seg, b_start, b_end, u_start, u_end| {
+        if !seg.is_ascii() && clean(seg, MAX_TOKEN_LENGTH).is_empty() {
+            return None::<()>;
+        }
+        spans.push(TokenSpan {
+            utf16_start: u_start,
+            utf16_end: u_end,
+            byte_start: b_start,
+            byte_end: b_end,
+        });
+        None
+    });
+    spans
+}
+
+fn sequence_start_spans(text: &str, spans: &[TokenSpan], seq: &[String]) -> Option<usize> {
+    if seq.is_empty() || spans.len() < seq.len() {
+        return None;
+    }
+    for start in 0..=(spans.len() - seq.len()) {
+        let mut matched = true;
+        for (off, q) in seq.iter().enumerate() {
+            let sp = &spans[start + off];
+            if !seg_equals_query_str(&text[sp.byte_start..sp.byte_end], q) {
+                matched = false;
+                break;
+            }
+        }
+        if matched {
+            return Some(start);
+        }
+    }
+    None
 }
 
 fn reviewed_alias(key: &str) -> Option<(&'static str, &'static str)> {
@@ -365,22 +509,40 @@ fn stem_for_prefilter(q: &str) -> Vec<u8> {
     }
 }
 
+fn tokenize_query_strings(text: &str) -> Vec<(String, String)> {
+    let mut out = Vec::new();
+    scan_word_segments(text, |seg, _, _, _, _| {
+        let norm = if seg.is_ascii() {
+            let end = seg.len().min(MAX_TOKEN_LENGTH);
+            seg[..end].to_ascii_lowercase()
+        } else {
+            clean(seg, MAX_TOKEN_LENGTH).to_lowercase()
+        };
+        if !norm.is_empty() {
+            let canon = singular_token(&norm);
+            out.push((norm, canon));
+        }
+        None::<()>
+    });
+    out
+}
+
 fn compile_query(raw_query: &str) -> CompiledQuery {
     let cleaned = clean(raw_query, MAX_QUERY_LENGTH);
-    let literal_tokens = tokenize_cleaned(&cleaned);
+    let literal_tokens = tokenize_query_strings(&cleaned);
     let alias_key = if literal_tokens.len() == 1 {
-        Some(literal_tokens[0].normalized.as_str())
+        Some(literal_tokens[0].0.as_str())
     } else {
         None
     };
     let resolved_tokens = if let Some((canonical_str, _)) = alias_key.and_then(reviewed_alias) {
         let alias_clean = clean(canonical_str, MAX_QUERY_LENGTH);
-        tokenize_cleaned(&alias_clean)
+        tokenize_query_strings(&alias_clean)
     } else {
         literal_tokens
     };
 
-    let canonical_tokens: Vec<String> = resolved_tokens.into_iter().map(|t| t.canonical).collect();
+    let canonical_tokens: Vec<String> = resolved_tokens.into_iter().map(|(_, c)| c).collect();
     let sequences = build_match_sequences(&canonical_tokens);
     let all_ascii = sequences
         .iter()
@@ -485,55 +647,6 @@ fn field_might_match(raw_field: &str, query: &CompiledQuery, precomputed_exotic:
     }
 }
 
-fn token_equals_query(doc_tok: &Token, query_canon: &str) -> bool {
-    if doc_tok.canonical == query_canon || doc_tok.normalized == query_canon {
-        return true;
-    }
-    // Check simplePlural(queryCanonical) without allocating
-    let qlen = query_canon.len();
-    if doc_tok.canonical.len() == qlen + 1
-        && doc_tok.canonical.ends_with('s')
-        && doc_tok.canonical.starts_with(query_canon)
-    {
-        return true;
-    }
-    if doc_tok.normalized.len() == qlen + 1
-        && doc_tok.normalized.ends_with('s')
-        && doc_tok.normalized.starts_with(query_canon)
-    {
-        return true;
-    }
-    let q_u16 = utf16_len(query_canon);
-    if q_u16 > 3
-        && query_canon.ends_with('s')
-        && !query_canon.ends_with("ss")
-        && !query_canon.ends_with("us")
-        && !query_canon.ends_with("is")
-    {
-        let stem = &query_canon[..qlen - 1];
-        if doc_tok.canonical == stem || doc_tok.normalized == stem {
-            return true;
-        }
-    }
-    false
-}
-
-fn sequence_start(tokens: &[Token], seq: &[String]) -> Option<usize> {
-    if seq.is_empty() || tokens.len() < seq.len() {
-        return None;
-    }
-    for start in 0..=(tokens.len() - seq.len()) {
-        if seq
-            .iter()
-            .enumerate()
-            .all(|(off, q)| token_equals_query(&tokens[start + off], q))
-        {
-            return Some(start);
-        }
-    }
-    None
-}
-
 /// Convert UTF-16 offset to UTF-8 byte offset in `s` (clamped at char boundary).
 fn utf16_to_byte_offset(s: &str, target_u16: usize) -> usize {
     if s.is_ascii() {
@@ -572,6 +685,51 @@ struct SearchHitOut {
     evidence: EvidenceOut,
 }
 
+fn build_evidence_from_bounds(
+    field: &'static str,
+    text: &str,
+    text_u16_len: usize,
+    start_tok: usize,
+    end_tok: usize,
+    char_start: usize,
+    char_end: usize,
+    tok_byte_start: usize,
+    tok_byte_end: usize,
+    seq: &[String],
+    source_id: &Option<String>,
+) -> EvidenceOut {
+    let snippet_start = char_start.saturating_sub(SNIPPET_RADIUS);
+    let snippet_end = (char_end + SNIPPET_RADIUS).min(text_u16_len);
+
+    let prefix = if snippet_start > 0 { "\u{2026}" } else { "" };
+    let suffix = if snippet_end < text_u16_len { "\u{2026}" } else { "" };
+    let b_start = if snippet_start == char_start {
+        tok_byte_start
+    } else {
+        utf16_to_byte_offset(text, snippet_start)
+    };
+    let b_end = if snippet_end == char_end {
+        tok_byte_end
+    } else {
+        utf16_to_byte_offset(text, snippet_end)
+    };
+    let passage = format!("{}{}{}", prefix, &text[b_start..b_end], suffix);
+    let prefix_u16 = if snippet_start > 0 { 1 } else { 0 };
+
+    EvidenceOut {
+        field,
+        token_offsets: [start_tok, end_tok],
+        character_offsets: [char_start, char_end],
+        matched_normalized_term: seq.join(" "),
+        source_identifier: source_id.clone(),
+        snippet: SnippetOut {
+            text: passage,
+            mark_start: prefix_u16 + char_start - snippet_start,
+            mark_end: prefix_u16 + char_end - snippet_start,
+        },
+    }
+}
+
 fn evidence_for_field(
     field: &'static str,
     raw_value: &str,
@@ -582,48 +740,62 @@ fn evidence_for_field(
     if !field_might_match(raw_value, query, precomputed_exotic) {
         return None;
     }
-    let text = clean(raw_value, MAX_FIELD_LENGTH);
+    let text_cow = clean_cow(raw_value, MAX_FIELD_LENGTH);
+    let text = text_cow.as_ref();
     if text.is_empty() {
         return None;
     }
-    let tokens = tokenize_cleaned(&text);
-    let text_u16_len = utf16_len(&text);
 
-    for seq in &query.sequences {
-        if let Some(start_tok) = sequence_start(&tokens, seq) {
-            let end_tok = start_tok + seq.len();
-            let char_start = tokens[start_tok].utf16_start;
-            let char_end = tokens[end_tok - 1].utf16_end;
-            let snippet_start = char_start.saturating_sub(SNIPPET_RADIUS);
-            let snippet_end = (char_end + SNIPPET_RADIUS).min(text_u16_len);
-
-            let prefix = if snippet_start > 0 { "\u{2026}" } else { "" };
-            let suffix = if snippet_end < text_u16_len { "\u{2026}" } else { "" };
-            let b_start = if snippet_start == char_start {
-                tokens[start_tok].byte_start
+    // Zero-allocation streaming fast path for single-sequence, single-token queries
+    if query.sequences.len() == 1 && query.sequences[0].len() == 1 {
+        let q = &query.sequences[0][0];
+        let mut tok_idx = 0usize;
+        let hit = scan_word_segments(text, |seg, b_start, b_end, u_start, u_end| {
+            if !seg.is_ascii() && clean(seg, MAX_TOKEN_LENGTH).is_empty() {
+                return None;
+            }
+            let cur = tok_idx;
+            tok_idx += 1;
+            if seg_equals_query_str(seg, q) {
+                Some((cur, b_start, b_end, u_start, u_end))
             } else {
-                utf16_to_byte_offset(&text, snippet_start)
-            };
-            let b_end = if snippet_end == char_end {
-                tokens[end_tok - 1].byte_end
-            } else {
-                utf16_to_byte_offset(&text, snippet_end)
-            };
-            let passage = format!("{}{}{}", prefix, &text[b_start..b_end], suffix);
-            let prefix_u16 = if snippet_start > 0 { 1 } else { 0 };
-
-            return Some(EvidenceOut {
+                None
+            }
+        });
+        return hit.map(|(cur, b_start, b_end, u_start, u_end)| {
+            build_evidence_from_bounds(
                 field,
-                token_offsets: [start_tok, end_tok],
-                character_offsets: [char_start, char_end],
-                matched_normalized_term: seq.join(" "),
-                source_identifier: source_id.clone(),
-                snippet: SnippetOut {
-                    text: passage,
-                    mark_start: prefix_u16 + char_start - snippet_start,
-                    mark_end: prefix_u16 + char_end - snippet_start,
-                },
-            });
+                text,
+                utf16_len(text),
+                cur,
+                cur + 1,
+                u_start,
+                u_end,
+                b_start,
+                b_end,
+                &query.sequences[0],
+                source_id,
+            )
+        });
+    }
+
+    let spans = tokenize_spans(text);
+    for seq in &query.sequences {
+        if let Some(start_tok) = sequence_start_spans(text, &spans, seq) {
+            let end_tok = start_tok + seq.len();
+            return Some(build_evidence_from_bounds(
+                field,
+                text,
+                utf16_len(text),
+                start_tok,
+                end_tok,
+                spans[start_tok].utf16_start,
+                spans[end_tok - 1].utf16_end,
+                spans[start_tok].byte_start,
+                spans[end_tok - 1].byte_end,
+                seq,
+                source_id,
+            ));
         }
     }
     None
@@ -877,10 +1049,21 @@ pub extern "C" fn text_matches(
     if query.sequences.is_empty() || !field_might_match(tstr, &query, None) {
         return 0;
     }
-    let cleaned = clean(tstr, MAX_FIELD_LENGTH);
-    let tokens = tokenize_cleaned(&cleaned);
+    let cleaned = clean_cow(tstr, MAX_FIELD_LENGTH);
+    let text = cleaned.as_ref();
+    if query.sequences.len() == 1 && query.sequences[0].len() == 1 {
+        let q = &query.sequences[0][0];
+        let found = scan_word_segments(text, |seg, _, _, _, _| {
+            if !seg.is_ascii() && clean(seg, MAX_TOKEN_LENGTH).is_empty() {
+                return None;
+            }
+            if seg_equals_query_str(seg, q) { Some(()) } else { None }
+        });
+        return u32::from(found.is_some());
+    }
+    let spans = tokenize_spans(text);
     for seq in &query.sequences {
-        if sequence_start(&tokens, seq).is_some() {
+        if sequence_start_spans(text, &spans, seq).is_some() {
             return 1;
         }
     }
