@@ -1,0 +1,104 @@
+{
+  "schema": "cityscroll.pinned_replay_receipt.v1",
+  "subject": "Relocation of compute-policy measurement receipts from docs/evidence to architecture/compute-evidence, and retirement of three archived read-back snapshots",
+  "base_revision": "b154bbfdffe7d44b2c05d42d37a75e921202193b",
+  "command": "node --test test/compute_evidence_relocation_replay.test.mjs",
+  "sides": {
+    "before": "Receipt bytes at base_revision, frozen by the sha256 and size recorded under inputs.relocated",
+    "after": "Receipt bytes in the working tree at after_path, and the evidence_path / evidence_digest pairs in architecture/compute-policy-exceptions.json"
+  },
+  "inputs": {
+    "relocated": [
+      {
+        "before_path": "docs/evidence/authority-award-context-compute.json",
+        "after_path": "architecture/compute-evidence/authority-award-context-compute.json",
+        "sha256": "2a07b870ba675970165d900674e4f631a940f5e47b91b87b155ddc31c31d3da9",
+        "bytes": 2153,
+        "registry_entries": 7
+      },
+      {
+        "before_path": "docs/evidence/council-expense-funding-compute.json",
+        "after_path": "architecture/compute-evidence/council-expense-funding-compute.json",
+        "sha256": "dc5baa3ea1b4f4425c3d3287d1fc6e96be7eccdeb91d055e8c334f444f63e70b",
+        "bytes": 1502,
+        "registry_entries": 12
+      },
+      {
+        "before_path": "docs/evidence/lobbying-filings-compute.json",
+        "after_path": "architecture/compute-evidence/lobbying-filings-compute.json",
+        "sha256": "92186c79b1e2e112519805954d358de27aa2bc8d81de7017fe0428cce9b7f68b",
+        "bytes": 1494,
+        "registry_entries": 7
+      },
+      {
+        "before_path": "docs/evidence/lobbying-vendor-links-compute.json",
+        "after_path": "architecture/compute-evidence/lobbying-vendor-links-compute.json",
+        "sha256": "72ccad037f07c006a65ef8edcd32d5d49a4f3f3d451c5f1e6487df2f85765b97",
+        "bytes": 1300,
+        "registry_entries": 4
+      },
+      {
+        "before_path": "docs/evidence/schedule-retirement-compute.json",
+        "after_path": "architecture/compute-evidence/schedule-retirement-compute.json",
+        "sha256": "608cf6adf7bede12910a368fcd2e9096abdc9b3e8db7030691c82e87e63ae551",
+        "bytes": 869,
+        "registry_entries": 3
+      }
+    ],
+    "retired": [
+      {
+        "path": "docs/evidence/board-acquisition/deployed-parity-readback.json",
+        "sha256": "400c8e3bd331b428a7dfe82401aa82342b7be907c2f065c83fc1c45176ab6fb4",
+        "bytes": 93024,
+        "disposition": "retired; read by no check, build, or workflow in the repository"
+      },
+      {
+        "path": "docs/evidence/browse-contracts-first-page-read-back/read-back.json",
+        "sha256": "0845aae8256e6d0096d2d91e9e183b7ae9d66a7a293d2033252c1ed68ecc5a80",
+        "bytes": 4698,
+        "disposition": "retired; read by no check, build, or workflow in the repository"
+      },
+      {
+        "path": "docs/evidence/digest-owed-drain/district-owed-drain-read.json",
+        "sha256": "d244ff85c0f3dc708c4fd93434e46c1ea22e8ed01a6d559877f39c30d5e1963d",
+        "bytes": 2077,
+        "disposition": "retired; read by no check, build, or workflow in the repository"
+      }
+    ],
+    "registry_before": {
+      "path": "architecture/compute-policy-exceptions.json",
+      "sha256": "fda78baad616c667cf6c1e19d1d93bd745ad490191b631faac610824d60e4f49",
+      "bytes": 525859,
+      "path_backed_entries": 33
+    }
+  },
+  "compared": {
+    "files": 5,
+    "registry_entries": 33
+  },
+  "differences": {
+    "byte_differences": 0,
+    "evidence_digest_changes": 0,
+    "evidence_path_changes": 33,
+    "examples": [
+      {
+        "field": "evidence_path",
+        "before": "docs/evidence/authority-award-context-compute.json",
+        "after": "architecture/compute-evidence/authority-award-context-compute.json",
+        "evidence_digest": "2a07b870ba675970165d900674e4f631a940f5e47b91b87b155ddc31c31d3da9 (unchanged)"
+      }
+    ]
+  },
+  "policy_check": {
+    "command": "node tools/compute-policy.mjs --check",
+    "before": "compute policy passed: 0 changed path(s), 0 heavy unit(s), 316 exception(s) checked",
+    "after": "compute policy passed: 3 changed path(s), 0 heavy unit(s), 316 exception(s) checked"
+  },
+  "run_time_ms": 3.7,
+  "verdict": "identical",
+  "does_not_establish": [
+    "That the measurements inside the receipts are still current; the replay compares bytes and bindings, not the measured workloads.",
+    "Anything about the three retired read-back snapshots beyond their absence; they recorded past production reads and are not reproduced.",
+    "That the capture tools succeed against the deployed service; their scratch-output behavior is covered by fixture tests only."
+  ]
+}

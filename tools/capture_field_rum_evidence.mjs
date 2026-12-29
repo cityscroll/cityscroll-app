@@ -3,14 +3,18 @@
  * Read-only production field capture for the snappiness evidence readers.
  *
  * The deployed Worker's authenticated GET /admin/performance route returns only bounded
- * Analytics Engine aggregates. This producer records those aggregates at the existing
- * reader paths and adds provenance; it never posts to the Worker or writes production data.
+ * Analytics Engine aggregates. This producer records those aggregates with provenance in
+ * a scratch directory under the operating system's temporary directory, or in the directory
+ * given with --out; the read-backs are not tracked repository files. A read-back already in
+ * that directory supplies the historical context carried into the next one. It never posts
+ * to the Worker or writes production data.
  * The admin credential is accepted only through CITYSCROLL_ADMIN_KEY_FILE, read in-process.
  */
 
-import { readFileSync, writeFileSync, statSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { existsSync, mkdirSync, readFileSync, writeFileSync, statSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 
 import {
   buildFieldPerformanceProvenance,
@@ -19,15 +23,32 @@ import {
 import { buildNoticeContextReadinessEvidence } from "../site/notice_context_readiness.mjs";
 import { buildNoticePrimaryReadinessEvidence } from "../site/notice_primary_readiness.mjs";
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DATASET = "crol_rum_observations_v1";
 const DEFAULT_BASE_URL = "https://api.cityscroll.org";
 const SAMPLE_FLOOR = 30;
-const OUTPUTS = Object.freeze({
-  browse: join(ROOT, "docs/evidence/browse-contracts-first-page-read-back/read-back.json"),
-  context: join(ROOT, "docs/evidence/notice-context-readiness/read-back.json"),
-  primary: join(ROOT, "docs/evidence/notice-primary-readiness/read-back.json"),
+export const DEFAULT_OUT_DIR = join(tmpdir(), "cityscroll-field-rum-evidence");
+const OUTPUT_NAMES = Object.freeze({
+  browse: "browse-contracts-first-page-read-back.json",
+  context: "notice-context-readiness-read-back.json",
+  primary: "notice-primary-readiness-read-back.json",
 });
+// Identity of a Browse Contracts read-back that has no earlier read-back to extend.
+const BROWSE_HEADER = Object.freeze({
+  schema: "cityscroll.browse_contracts_content_ready_readback.v1",
+  version: 1,
+  title: "Browse Contracts content-ready production read-back",
+  metric_id: "content_ready_ms",
+  surface_id: "browse-contracts",
+  component_id: "none",
+  traffic_class: "production",
+  sample_floor: SAMPLE_FLOOR,
+  p75_budget_ms: 2500,
+  p95_budget_ms: 5000,
+});
+
+export function fieldRumOutputPaths(outDir = DEFAULT_OUT_DIR) {
+  return Object.fromEntries(Object.entries(OUTPUT_NAMES).map(([name, file]) => [name, join(outDir, file)]));
+}
 
 const SPECS = Object.freeze({
   browse: { route: "/browse/contracts/", metric: "content_ready_ms", surface: "browse-contracts", component: "none" },
@@ -35,11 +56,12 @@ const SPECS = Object.freeze({
   primary: { route: "/notice/", metric: "content_ready_ms", surface: "notice", component: "none" },
 });
 
-function readJson(path) {
-  return JSON.parse(readFileSync(path, "utf8"));
+function readPrior(path) {
+  return existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : {};
 }
 
 function writeJson(path, value) {
+  mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, `${JSON.stringify(value, null, 2)}\n`);
 }
 
@@ -111,8 +133,8 @@ function provenanceFor(spec, body, revision) {
   });
 }
 
-function browseEvidence(body, provenance) {
-  const existing = readJson(OUTPUTS.browse);
+function browseEvidence(body, provenance, priorPath) {
+  const existing = { ...BROWSE_HEADER, ...readPrior(priorPath) };
   const series = body.series?.[0] || {};
   const current = series.current || {};
   const window = windowFor(body.retention?.current);
@@ -154,8 +176,8 @@ function browseEvidence(body, provenance) {
   return evidence;
 }
 
-function contextEvidence(body, provenance) {
-  const existing = readJson(OUTPUTS.context);
+function contextEvidence(body, provenance, priorPath) {
+  const existing = readPrior(priorPath);
   const series = body.series?.[0] || {};
   const evidence = buildNoticeContextReadinessEvidence({
     primaryAggregate: aggregateFromSeries(series, body.retention?.current, "current"),
@@ -170,8 +192,8 @@ function contextEvidence(body, provenance) {
   return evidence;
 }
 
-function primaryEvidence(body, provenance) {
-  const existing = readJson(OUTPUTS.primary);
+function primaryEvidence(body, provenance, priorPath) {
+  const existing = readPrior(priorPath);
   const series = body.series?.[0] || {};
   const currentWindow = body.retention?.current;
   const previousWindow = body.retention?.previous;
@@ -197,7 +219,9 @@ function primaryEvidence(body, provenance) {
 export async function captureFieldRumEvidence({
   baseUrl = process.env.CITYSCROLL_PERFORMANCE_URL || DEFAULT_BASE_URL,
   fetchImpl = globalThis.fetch,
+  outDir = DEFAULT_OUT_DIR,
 } = {}) {
+  const outputs = fieldRumOutputPaths(outDir);
   if (typeof fetchImpl !== "function") throw new Error("fetch is required");
   const admin = adminKey();
   const health = await getJson(fetchImpl, `${baseUrl.replace(/\/$/, "")}/health`, admin);
@@ -212,20 +236,33 @@ export async function captureFieldRumEvidence({
     );
   }
   const evidence = {
-    browse: browseEvidence(bodies.browse, provenanceFor(SPECS.browse, bodies.browse, health.commit)),
-    context: contextEvidence(bodies.context, provenanceFor(SPECS.context, bodies.context, health.commit)),
-    primary: primaryEvidence(bodies.primary, provenanceFor(SPECS.primary, bodies.primary, health.commit)),
+    browse: browseEvidence(bodies.browse, provenanceFor(SPECS.browse, bodies.browse, health.commit), outputs.browse),
+    context: contextEvidence(bodies.context, provenanceFor(SPECS.context, bodies.context, health.commit), outputs.context),
+    primary: primaryEvidence(bodies.primary, provenanceFor(SPECS.primary, bodies.primary, health.commit), outputs.primary),
   };
-  writeJson(OUTPUTS.browse, evidence.browse);
-  writeJson(OUTPUTS.context, evidence.context);
-  writeJson(OUTPUTS.primary, evidence.primary);
-  return { revision: health.commit, evidence };
+  writeJson(outputs.browse, evidence.browse);
+  writeJson(outputs.context, evidence.context);
+  writeJson(outputs.primary, evidence.primary);
+  return { revision: health.commit, evidence, outputs };
+}
+
+export function parseArgs(argv = process.argv.slice(2)) {
+  const args = { outDir: DEFAULT_OUT_DIR };
+  for (let i = 0; i < argv.length; i += 1) {
+    if (argv[i] === "--out") {
+      const value = argv[++i];
+      if (!value) throw new Error("--out requires a directory");
+      args.outDir = resolve(value);
+    } else throw new Error(`unknown argument: ${argv[i]}`);
+  }
+  return args;
 }
 
 async function main() {
-  const result = await captureFieldRumEvidence();
+  const result = await captureFieldRumEvidence({ outDir: parseArgs().outDir });
   console.log(JSON.stringify({
     source: "production field",
+    out_dir: dirname(result.outputs.browse),
     code_revision: result.revision,
     browse: result.evidence.browse.primary.sampled_count,
     notice_context: result.evidence.context.primary.sampled_count,

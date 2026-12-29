@@ -6,9 +6,11 @@
 // recovery work: all seven bounded community-board acquisition sources read
 // through the deployed acquisition worker's real public surface —
 // GET /health for the deployed revision and one GET /hearings browse per
-// board for the acquired records — and written to
-// docs/evidence/board-acquisition/deployed-parity-readback.json under schema
-// cityscroll.board_acquisition_deployed_parity.v1.
+// board for the acquired records — under schema
+// cityscroll.board_acquisition_deployed_parity.v1. With --write the
+// observation goes to a scratch file under the operating system's temporary
+// directory, or to the path given with --out; it is not a tracked repository
+// file.
 //
 // Like the live MCP canary, this tool never overrides fetch and never opens a
 // fixture environment: the moment it could reach a local handler it would stop
@@ -19,6 +21,7 @@
 
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, resolve } from "node:path";
 import { randomUUID } from "node:crypto";
 import { fileURLToPath } from "node:url";
@@ -30,7 +33,7 @@ import {
 } from "./board_acquisition_deployed_parity.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const DEFAULT_OUT = resolve(ROOT, "docs/evidence/board-acquisition/deployed-parity-readback.json");
+const DEFAULT_OUT = resolve(tmpdir(), "cityscroll-board-acquisition", "deployed-parity-readback.json");
 const TRACKED_INDEX_PATH = resolve(ROOT, "site/data/community_board_meeting_index.json");
 const DEFAULT_BASE_URL = "https://api.cityscroll.org";
 const USER_AGENT = "cityscroll-board-acquisition-deployed-parity/1.0";
