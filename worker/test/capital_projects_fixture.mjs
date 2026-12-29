@@ -10,11 +10,12 @@ const shardOf = (slug) => createHash("sha256").update(slug).digest("hex").slice(
 /** The published files that hold the slice, by path under `data/`. */
 export function capitalProjectFiles() {
   const { header, names, rows, projects } = CAPITAL_PROJECTS_SLICE;
+  const built = { build_commit: "c".repeat(40) };
   const shards = Object.groupBy(Object.entries(projects), ([slug]) => shardOf(slug));
   return {
     "capital-project-history/index.json": { schema: "cityscroll.capital_project_history_index.v1" },
-    "capital-project-history/names.json": { ...names, projects: rows },
-    ...Object.fromEntries(Object.entries(shards).map(([id, held]) => [`capital-project-history/shards/${id}.json`, { ...header, projects: Object.fromEntries(held) }])),
+    "capital-project-history/names.json": { ...names, ...built, projects: rows },
+    ...Object.fromEntries(Object.entries(shards).map(([id, held]) => [`capital-project-history/shards/${id}.json`, { ...header, ...built, projects: Object.fromEntries(held) }])),
   };
 }
 

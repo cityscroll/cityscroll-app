@@ -151,7 +151,7 @@ ${view.agencies_overlap ? `<p>${agencies} agencies each report a budget under th
 <p>${esc(facts)}</p>${works.length ? `
 <h2>When the work is due</h2>
 ${works.slice(0, WORKS_OPEN).join("\n")}${works.length > WORKS_OPEN ? `
-<details><summary>${count(works.length - WORKS_OPEN)} more projects under this number</summary>
+<details><summary>${count(works.length - WORKS_OPEN)} more projects</summary>
 ${works.slice(WORKS_OPEN).join("\n")}
 </details>` : ""}` : `
 <p>The City gives no completion date for this project.</p>`}
