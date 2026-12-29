@@ -3218,7 +3218,7 @@
         "value": 10000,
         "unit": "ms"
       },
-      "rationale": "The stamp runs once per Pages build. It rewrites each script and style file once, then writes one copy for the current code version and for each version kept inside the 26-hour window, capped at 8 generations and trimmed further when the site would exceed 18,000 files.",
+      "rationale": "The stamp runs once per Pages build. It rewrites each script and style file once, minifies non-vendor CSS through the separate measured minifyCss pass, then writes one copy for the current code version and for each version kept inside the 26-hour window, capped at 8 generations and trimmed further when the site would exceed 18,000 files. Five earlier samples of the same stamp on 22 versions (1,284 script and style files) had a median of 4.9 s, under the 10 s budget; the smaller cap stays inside that measurement. The CSS pass over the 24 committed stylesheets measured a median of 13.4 ms and does not move this caller over the 10 s budget.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "sampling": "Eight builds to fill the retained versions, then five timed builds of 1282 script, style and page files with eight versions kept.",
@@ -3249,7 +3249,7 @@
       },
       "evidence_digest": "820ab45a2e2a9fec2b38a9213fc7bd117ab4e1852561c43cdcc6aa1dc8493fcb",
       "expires_at": "2027-12-31",
-      "code_digest": "e8ee610b399493ec885408aa927e9af55b1258505b205b094dff532913c5c267"
+      "code_digest": "440b7499e8fdfa48ad944da79a0452abca8ffd43fa2b03a6488293e3326db1f4"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3265,7 +3265,7 @@
         "value": 10000,
         "unit": "ms"
       },
-      "rationale": "The build module calls the stamp once per build, after the site tree is assembled, then counts the files once. It does not loop over files itself. Five samples of that stamp call on 22 versions had a median of 5.5 s, under the 10 s budget. Production now keeps at most 8 generations, which is inside that measurement. The other build steps run as separate commands and are not counted. Choosing the arguments for the lookup-tail hydration is one condition per build and adds no loop.",
+      "rationale": "The build module calls the stamp once per build, after the site tree is assembled, then counts the files once. It does not loop over files itself. Five samples of that stamp call on 22 versions had a median of 5.5 s, under the 10 s budget. Production now keeps at most 8 generations, which is inside that measurement. The stamp now also minifies non-vendor CSS; that pass is bounded by its own exception and a 13.4 ms median over 24 stylesheets. The other build steps run as separate commands and are not counted. Choosing the arguments for the lookup-tail hydration is one condition per build and adds no loop.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
@@ -3296,7 +3296,7 @@
       },
       "evidence_digest": "dd27882504d29642527751d711a58aeaea6bf9b6c836ec67a567356c0a761a43",
       "expires_at": "2027-12-31",
-      "code_digest": "6fd71891880ae55961cbff92041e4ca1fe10f684ec6c680138ba17fbf1c62b08"
+      "code_digest": "9d82ad7fabfcdb342572b0097481080664e8efccfe5683cf4d78d198e2a34c8a"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12812,6 +12812,53 @@
       "evidence_digest": "36669788d5e2189e166559ee5d65bdbddd41e2fd8a9f1b4811686717cfb55d0e",
       "expires_at": "2027-12-31",
       "code_digest": "3797561c9dbdc02b16a603c08606bf0450e23ecda82a80ba6eceadb621594d60"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/lib/minify_css.mjs",
+      "symbol": "minifyCss",
+      "owner": "deployment-release",
+      "input_scale": {
+        "max_stylesheets": 32,
+        "max_bytes": 800000,
+        "unit": "committed site stylesheets minified once during one static-code stamp"
+      },
+      "budget": {
+        "value": 50,
+        "unit": "ms"
+      },
+      "rationale": "Versioned CSS is minified once per stylesheet during the Pages stamp. Five samples over all 24 committed site stylesheets (574,943 bytes) had a median of 13.4 ms, under a 50 ms budget. The bound allows 32 stylesheets and 800,000 bytes, a small step above the measured set.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "f79b2e5d9591625159e627ae0ad84923a6e0d3c655fa41e0adde2a95ee790c67",
+          "revisions": {
+            "base": "origin/main@211e5a8f0c0bdd5afeda0d3372b3b0f0ed8b9c73",
+            "candidate": "perf/wave4-minify-stamped-css@5c88021c0c7563c140bf584578c096d398a67c9d"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 21.69635772705078,
+            "unit": "MiB"
+          },
+          "samples": [
+            10.135541999999987,
+            13.393625000000014,
+            9.658500000000004,
+            17.971542,
+            14.085874999999987
+          ],
+          "median": 13.393625000000014
+        }
+      },
+      "evidence_digest": "e3babaa3d72043e92a034ca35fa4413bb9aea507cb6fc5b2aae8ae96ddc1c201",
+      "expires_at": "2027-12-31",
+      "code_digest": "7bd6f9ac3e5ec5e0160d99978af5f70df901631f73d2d6ccdf776589e992d77e"
     }
   ]
 }
