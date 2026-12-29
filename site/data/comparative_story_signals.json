@@ -1,12 +1,12 @@
 {
   "schema": "cityscroll.story_signal_read_model.v1",
   "method": "published_comparative_story_signals_v1",
-  "generated_at": "2026-12-19T11:57:10.800Z",
+  "generated_at": "2026-12-29T07:28:42.503Z",
   "signals": [
     {
       "schema": "cityscroll.story_signal.v1",
-      "signal_id": "story_signal:comparative_fact:award_amount_rank:ocp_award:20240119104:2024-01-01:2026-12-19",
-      "fact_id": "comparative_fact:award_amount_rank:ocp_award:20240119104:2024-01-01:2026-12-19",
+      "signal_id": "story_signal:comparative_fact:award_amount_rank:ocp_award:20240119104:2024-01-01:2026-12-29",
+      "fact_id": "comparative_fact:award_amount_rank:ocp_award:20240119104:2024-01-01:2026-12-29",
       "subject": {
         "type": "ocp_award",
         "id": "20240119104",
@@ -19,7 +19,7 @@
         "unit": "USD"
       },
       "value": 53000000,
-      "basis_sentence": "This $53.0M award is 4th-largest among 285 Housing Preservation and Development award rows observed in the OCP snapshot from Jan. 1, 2024 through Dec. 19, 2026.",
+      "basis_sentence": "This $53.0M award is 4th-largest among 287 Housing Preservation and Development award rows observed in the OCP snapshot from Jan. 1, 2024 through Dec. 29, 2026.",
       "comparison": {
         "population": {
           "object_type": "award",
@@ -27,11 +27,11 @@
           "agency_id": "housing-preservation-and-development",
           "agency_name": "Housing Preservation and Development"
         },
-        "eligible_count": 285,
-        "observed_count": 285,
+        "eligible_count": 287,
+        "observed_count": 287,
         "window": {
           "start": "2024-01-01",
-          "end": "2026-12-19",
+          "end": "2026-12-29",
           "end_inclusive": true
         },
         "rank": 4
@@ -39,10 +39,10 @@
       "comparison_receipt": {
         "schema": "cityscroll.comparative_fact_reference.v1",
         "receipt_schema": "cityscroll.comparative_fact.v1",
-        "receipt_id": "comparative_fact:award_amount_rank:ocp_award:20240119104:2024-01-01:2026-12-19",
+        "receipt_id": "comparative_fact:award_amount_rank:ocp_award:20240119104:2024-01-01:2026-12-29",
         "metric_method": "source_bounded_award_amount_rank_v1",
         "peer_basis": {
-          "class_id": "award_amount_rank:ocp-recent-contract-awards:housing-preservation-and-development:2024-01-01:2026-12-19",
+          "class_id": "award_amount_rank:ocp-recent-contract-awards:housing-preservation-and-development:2024-01-01:2026-12-29",
           "observability_basis": "bounded_complete",
           "source_contract_versions": [
             "source_contracts.v1:ocp-recent-contract-awards"
@@ -52,8 +52,8 @@
               "source_contract_id": "ocp-recent-contract-awards",
               "source_contract_schema_version": 1,
               "dataset_id": "qyyg-4tf5",
-              "materialized_at": "2026-12-19T11:57:10.800Z",
-              "row_count": 54236
+              "materialized_at": "2026-12-29T07:28:42.503Z",
+              "row_count": 54278
             }
           ],
           "inclusion_rule": "award row in the explicit window with unique request_id, canonical agency, and positive amount below the money-honesty cap",
@@ -63,7 +63,7 @@
           "selected_level": "source_agency_window",
           "small_n_policy_id": "award_amount_rank_small_n_v1"
         },
-        "generated_at": "2026-12-19T11:57:10.800Z"
+        "generated_at": "2026-12-29T07:28:42.503Z"
       },
       "evidence": [
         {
@@ -73,7 +73,7 @@
           "href": "https://data.cityofnewyork.us/d/qyyg-4tf5"
         }
       ],
-      "generated_at": "2026-12-19T11:57:10.800Z"
+      "generated_at": "2026-12-29T07:28:42.503Z"
     }
   ]
 }

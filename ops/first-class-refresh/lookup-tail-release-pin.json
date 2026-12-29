@@ -2,7 +2,7 @@
   "schema": "cityscroll.lookup_tail_release_pin.v1",
   "origin": "https://cityscroll.org",
   "datasets": [
-    {"dataset_id":"agency-constellation-lookup","release_id":"20261227T164548Z-310141ae75ef","files":[{"path":"site/data/agency_constellation_lookup.json","sha256":"28ba1ad7a6dd65688275a25eb1e6a6050aa0ff2bb6d3f4c48d271199b2db2611","bytes":1846087}]},
+    {"dataset_id":"agency-constellation-lookup","release_id":"20261229T103503Z-3b7a4821791e","files":[{"path":"site/data/agency_constellation_lookup.json","sha256":"391ff78a77f7b4c0c87a816a550152bfb0971abddf262563610778f377cf1379","bytes":1844942}]},
     {"dataset_id":"agency-entity-publication","release_id":"20261225T131950Z-d684033e3133","files":[{"path":"site/data/agency_entity_publication.json","sha256":"9dc15a74c5e776ecf2c129006e85f14024f6d8aa17166d2546aed0736fb92145","bytes":795827}]},
     {
       "dataset_id": "agency-fiscal-agency-index",
@@ -37,7 +37,7 @@
         }
       ]
     },
-    {"dataset_id":"community-board-activity-lookup","release_id":"20261227T164441Z-45587c5b07dd","files":[{"path":"site/data/community_board_activity_lookup.json","sha256":"8bbcdcf082def1b063a6ffbc00731266a94a745a3fc0425af6714d30251b9200","bytes":733307}]},
+    {"dataset_id":"community-board-activity-lookup","release_id":"20261229T103419Z-2524d188c357","files":[{"path":"site/data/community_board_activity_lookup.json","sha256":"a43beb9c5c389ff94f5f0296ebc40c588a935d7238c4f0cdc40c717bbcfe2c11","bytes":732782}]},
     {
       "dataset_id": "community-board-budget-requests-lookup",
       "release_id": "20261213T151925Z-f38108b8c1dd",
@@ -96,7 +96,7 @@
         }
       ]
     },
-    {"dataset_id":"exam-sources","release_id":"20261227T164619Z-4ef712da5802","files":[{"path":"site/data/exam_sources/annual_schedule_history.json","sha256":"8dcefeaadd748435973fd21f32b74827112ccaff36e1bd6bf8e743c262e9c287","bytes":329537},{"path":"site/data/exam_sources/annual_schedule.json","sha256":"fe6d920c3c2c37a50a24fb1f36a4af135ee19e9a0dfd213b2d65a35e068b3692","bytes":53427},{"path":"site/data/exam_sources/civil_service_list_aggregates.json","sha256":"8fa879c7e8279e478b607c885523558ef83bf828b064586ec0051326a59028e2","bytes":168286},{"path":"site/data/exam_sources/eligible_list_utilization.json","sha256":"6df3241affc84b48eee3a6961401723a922c4109590e8d0986e902c7056cc366","bytes":767268},{"path":"site/data/exam_sources/list_depth_closed_exams.json","sha256":"d338d9d17510c76625789b1125535f82c30955f48e9212a659577017c0d51a72","bytes":30772},{"path":"site/data/exam_sources/noe_differentiators.json","sha256":"999a03826747705a0d3c52fb78e5c83a010f6dee475d6c4b1fa234df4b417072","bytes":42889},{"path":"site/data/exam_sources/oasys_exam_map.json","sha256":"4ad176675ee56e6660f091dc0c9b882b17cb7575f0c4cef986b60758a777ef8a","bytes":36288},{"path":"site/data/exam_sources/title_code_alias_registry.json","sha256":"8914c2360122896cb4909ee6d72db1a42a165338c4a4ed0e848b97b842cffd50","bytes":881741}]},
+    {"dataset_id":"exam-sources","release_id":"20261229T103538Z-e86503ddf39e","files":[{"path":"site/data/exam_sources/annual_schedule_history.json","sha256":"8dcefeaadd748435973fd21f32b74827112ccaff36e1bd6bf8e743c262e9c287","bytes":329537},{"path":"site/data/exam_sources/annual_schedule.json","sha256":"fe6d920c3c2c37a50a24fb1f36a4af135ee19e9a0dfd213b2d65a35e068b3692","bytes":53427},{"path":"site/data/exam_sources/civil_service_list_aggregates.json","sha256":"8fa879c7e8279e478b607c885523558ef83bf828b064586ec0051326a59028e2","bytes":168286},{"path":"site/data/exam_sources/eligible_list_utilization.json","sha256":"6df3241affc84b48eee3a6961401723a922c4109590e8d0986e902c7056cc366","bytes":767268},{"path":"site/data/exam_sources/list_depth_closed_exams.json","sha256":"9434d553ac0dfa0e31186aa85c743e8f490a8e0eaacfc2f24df6ad68b1ade37e","bytes":30772},{"path":"site/data/exam_sources/noe_differentiators.json","sha256":"999a03826747705a0d3c52fb78e5c83a010f6dee475d6c4b1fa234df4b417072","bytes":42889},{"path":"site/data/exam_sources/oasys_exam_map.json","sha256":"4ad176675ee56e6660f091dc0c9b882b17cb7575f0c4cef986b60758a777ef8a","bytes":36288},{"path":"site/data/exam_sources/title_code_alias_registry.json","sha256":"8914c2360122896cb4909ee6d72db1a42a165338c4a4ed0e848b97b842cffd50","bytes":881741}]},
     {
       "dataset_id": "land-outcomes-seed",
       "release_id": "20261213T152001Z-7dcd775039ca",
@@ -110,7 +110,7 @@
     },
     {
       "dataset_id": "land-project-catalog",
-      "release_id": "20261213T152007Z-15ae6672bd85",
+      "release_id": "20261229T014046Z-15ae6672bd85",
       "files": [
         {
           "path": "site/data/land_project_catalog.json",
@@ -152,7 +152,7 @@
         }
       ]
     },
-    {"dataset_id":"notice-context-lookup","release_id":"20261227T164503Z-0c9e937e2991","files":[{"path":"site/data/notice_context_lookup.json","sha256":"7765c392b420634c1b3c2aa4b29d243e211f974f053255cd02ced5d98ae437d6","bytes":109874}]},
+    {"dataset_id":"notice-context-lookup","release_id":"20261229T103431Z-397a882647cc","files":[{"path":"site/data/notice_context_lookup.json","sha256":"72251c3cae2fc45b705dd1f160c4574b1480343f35a79cac2b0ca3aab934a72d","bytes":109874}]},
     {
       "dataset_id": "notice-procurement-subject-buckets",
       "release_id": "20261213T151836Z-5f8431d972b1",
@@ -545,7 +545,7 @@
         }
       ]
     },
-    {"dataset_id":"people-organizations-read-model","release_id":"20261227T164553Z-15e255b64139","files":[{"path":"site/data/people_organizations_read_model.json","sha256":"535853616e696b853ca216f848e4ba0f1083721424b6b3bf166e5129668f7252","bytes":12353800}]},
+    {"dataset_id":"people-organizations-read-model","release_id":"20261229T103511Z-b4ac19931670","files":[{"path":"site/data/people_organizations_read_model.json","sha256":"9cee173e05975228e15c4f85bb50cb9f12e5b8ae40c9836b6e2348d77074349e","bytes":12352610}]},
     {
       "dataset_id": "person-hub-lookup",
       "release_id": "20261213T152106Z-691b824f6201",
@@ -557,8 +557,8 @@
         }
       ]
     },
-    {"dataset_id":"person-votes-lookup","release_id":"20261227T164559Z-8022397f92dd","files":[{"path":"site/data/person_votes_lookup.json","sha256":"621a0e3265d47aaa43a8373f1e8630005f6afff77f68dd661911487de229682c","bytes":1434510}]},
-    {"dataset_id":"process-conformance-lookup","release_id":"20261227T164510Z-39ba85d02909","files":[{"path":"site/data/process_conformance_lookup.json","sha256":"428f954d95fd7025f99e2a62ea9cd89ff58c6083db7d9b071926dcf65444ed3b","bytes":2683532}]},
+    {"dataset_id":"person-votes-lookup","release_id":"20261229T103518Z-7565a699c42a","files":[{"path":"site/data/person_votes_lookup.json","sha256":"bb1778c51eb6732ddb8db7c6bcffd12851c7990d305f20bd347731fd1e1de042","bytes":1434510}]},
+    {"dataset_id":"process-conformance-lookup","release_id":"20261229T103436Z-b390ddf12b22","files":[{"path":"site/data/process_conformance_lookup.json","sha256":"ad29b704c59b901605f5a75eea81fbec942f47ffd3d64570afd67df64fc1673d","bytes":2683532}]},
     {
       "dataset_id": "procurement-planning-thread-lookup",
       "release_id": "20261218T132808Z-7cb017dd5edf",
@@ -592,7 +592,7 @@
         }
       ]
     },
-    {"dataset_id":"staffing-exams","release_id":"20261227T164613Z-e151c1cf836f","files":[{"path":"site/data/staffing_exams.json","sha256":"ee8a0b9ece94f4def1e5b8fe95f88d6572c9225b5a72ded16accd24606923871","bytes":1281713}]},
+    {"dataset_id":"staffing-exams","release_id":"20261229T103531Z-060b5ecfea65","files":[{"path":"site/data/staffing_exams.json","sha256":"56c9a9af119d06f72b6f49f4699ff699c7e2d7402c602587a735adb9f8ebcc14","bytes":1281713}]},
     {
       "dataset_id": "ulurp-recommendations-lookup",
       "release_id": "20261213T152139Z-52c7fd32b567",
@@ -606,7 +606,7 @@
     },
     {
       "dataset_id": "zap-projects-warehouse-lookup",
-      "release_id": "20261213T152143Z-27eddf9bc635",
+      "release_id": "20261229T014043Z-27eddf9bc635",
       "files": [
         {
           "path": "site/data/zap_projects_warehouse_lookup.json",

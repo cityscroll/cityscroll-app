@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.upcoming_council_meetings.v1",
   "schema_version": 1,
-  "generated_at": "2026-12-27T14:31:28.755Z",
+  "generated_at": "2026-12-29T07:46:38.843Z",
   "source": {
     "name": "NYC Council Legistar (authenticated Web API)",
     "dataset": "Events",
@@ -15,8 +15,8 @@
   "discovery": {
     "basis": "shared authenticated Events acquisition of the daily refresh (no additional Events request)",
     "horizon_days": 120,
-    "window_start": "2026-12-27",
-    "window_end": "2027-04-26",
+    "window_start": "2026-12-29",
+    "window_end": "2027-04-28",
     "events_pages": 2,
     "events_page_truncated": false,
     "item_events_max": 60,
@@ -29,9 +29,9 @@
   "source_health": {
     "status": "healthy",
     "basis": "authenticated-events-acquisition",
-    "observed_at": "2026-12-27T14:31:28.755Z",
-    "events_observed": 343,
-    "last_successful_observation": "2026-12-27T14:31:28.755Z",
+    "observed_at": "2026-12-29T07:46:38.843Z",
+    "events_observed": 341,
+    "last_successful_observation": "2026-12-29T07:46:38.843Z",
     "upcoming": 38,
     "standalone": 38,
     "exactly_joined": 0,
@@ -41,8 +41,8 @@
   "counts": {
     "eligible_events": 38,
     "meetings": 38,
-    "agenda_items": 51,
-    "agenda_items_observed": 51,
+    "agenda_items": 58,
+    "agenda_items_observed": 58,
     "events_with_items": 38,
     "events_no_published_items": 0,
     "events_items_deferred": 0,
@@ -104,7 +104,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-27T14:31:28.755Z",
+        "observed_at": "2026-12-29T07:46:38.843Z",
         "row_version": "AAAAAOhaCUw=",
         "last_modified_utc": "2026-11-11T16:37:18.277",
         "agenda_last_published_utc": "2026-11-11T16:37:18.23"
@@ -162,7 +162,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-27T14:31:28.755Z",
+        "observed_at": "2026-12-29T07:46:38.843Z",
         "row_version": "AAAAAOhaCR0=",
         "last_modified_utc": "2026-11-11T16:36:32.243",
         "agenda_last_published_utc": "2026-11-11T16:36:32.193"
@@ -220,7 +220,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-27T14:31:28.755Z",
+        "observed_at": "2026-12-29T07:46:38.843Z",
         "row_version": "AAAAAOhlQ30=",
         "last_modified_utc": "2026-12-23T20:37:58.64",
         "agenda_last_published_utc": "2026-12-23T20:37:58.573"
@@ -278,7 +278,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-27T14:31:28.755Z",
+        "observed_at": "2026-12-29T07:46:38.843Z",
         "row_version": "AAAAAOhlQ7U=",
         "last_modified_utc": "2026-12-23T20:39:24.537",
         "agenda_last_published_utc": "2026-12-23T20:39:24.447"
@@ -336,7 +336,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-27T14:31:28.755Z",
+        "observed_at": "2026-12-29T07:46:38.843Z",
         "row_version": "AAAAAOhaCOE=",
         "last_modified_utc": "2026-11-11T16:34:37.54",
         "agenda_last_published_utc": "2026-11-11T16:34:37.477"
@@ -394,7 +394,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-27T14:31:28.755Z",
+        "observed_at": "2026-12-29T07:46:38.843Z",
         "row_version": "AAAAAOhlQzc=",
         "last_modified_utc": "2026-12-23T20:35:56.707",
         "agenda_last_published_utc": "2026-12-23T20:35:56.583"
@@ -452,7 +452,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-27T14:31:28.755Z",
+        "observed_at": "2026-12-29T07:46:38.843Z",
         "row_version": "AAAAAOhlQ2c=",
         "last_modified_utc": "2026-12-23T20:37:17.34",
         "agenda_last_published_utc": "2026-12-23T20:37:17.247"
@@ -533,7 +533,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-27T14:31:28.755Z",
+        "observed_at": "2026-12-29T07:46:38.843Z",
         "row_version": "AAAAAOha+rM=",
         "last_modified_utc": "2026-11-17T15:40:12.917",
         "agenda_last_published_utc": "2026-11-17T15:40:12.747"
@@ -597,7 +597,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-27T14:31:28.755Z",
+        "observed_at": "2026-12-29T07:46:38.843Z",
         "row_version": "AAAAAOhlRbk=",
         "last_modified_utc": "2026-12-23T18:19:25.133",
         "agenda_last_published_utc": "2026-12-23T18:19:24.99"
@@ -655,7 +655,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-27T14:31:28.755Z",
+        "observed_at": "2026-12-29T07:46:38.843Z",
         "row_version": "AAAAAOhaCLI=",
         "last_modified_utc": "2026-11-11T16:33:35.76",
         "agenda_last_published_utc": "2026-11-11T16:33:35.667"
@@ -713,7 +713,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-27T14:31:28.755Z",
+        "observed_at": "2026-12-29T07:46:38.843Z",
         "row_version": "AAAAAOhhwpI=",
         "last_modified_utc": "2026-12-10T16:55:36.707",
         "agenda_last_published_utc": "2026-12-10T16:55:36.673"
@@ -771,7 +771,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-27T14:31:28.755Z",
+        "observed_at": "2026-12-29T07:46:38.843Z",
         "row_version": "AAAAAOhh1/M=",
         "last_modified_utc": "2026-12-10T19:53:09.72",
         "agenda_last_published_utc": "2026-12-10T19:53:09.55"
@@ -835,7 +835,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-27T14:31:28.755Z",
+        "observed_at": "2026-12-29T07:46:38.843Z",
         "row_version": "AAAAAOhlPb8=",
         "last_modified_utc": "2026-12-23T18:27:52.95",
         "agenda_last_published_utc": "2026-12-23T18:27:52.883"
@@ -893,7 +893,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-27T14:31:28.755Z",
+        "observed_at": "2026-12-29T07:46:38.843Z",
         "row_version": "AAAAAOhhwn0=",
         "last_modified_utc": "2026-12-10T16:55:11.653",
         "agenda_last_published_utc": "2026-12-10T16:55:11.533"
@@ -968,7 +968,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-27T14:31:28.755Z",
+        "observed_at": "2026-12-29T07:46:38.843Z",
         "row_version": "AAAAAOhh16E=",
         "last_modified_utc": "2026-12-10T19:49:26.487",
         "agenda_last_published_utc": "2026-12-10T19:49:26.423"
@@ -1043,7 +1043,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-27T14:31:28.755Z",
+        "observed_at": "2026-12-29T07:46:38.843Z",
         "row_version": "AAAAAOhh18I=",
         "last_modified_utc": "2026-12-10T19:51:13.51",
         "agenda_last_published_utc": "2026-12-10T19:51:13.43"
@@ -1107,7 +1107,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-27T14:31:28.755Z",
+        "observed_at": "2026-12-29T07:46:38.843Z",
         "row_version": "AAAAAOhjoNA=",
         "last_modified_utc": "2026-12-16T17:00:12.45",
         "agenda_last_published_utc": "2026-12-16T17:00:12.32"
@@ -1171,7 +1171,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-27T14:31:28.755Z",
+        "observed_at": "2026-12-29T07:46:38.843Z",
         "row_version": "AAAAAOhlFcg=",
         "last_modified_utc": "2026-12-22T17:08:44.79",
         "agenda_last_published_utc": "2026-12-22T17:08:44.693"
@@ -1229,7 +1229,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-27T14:31:28.755Z",
+        "observed_at": "2026-12-29T07:46:38.843Z",
         "row_version": "AAAAAOhlQWM=",
         "last_modified_utc": "2026-12-23T19:40:42.837",
         "agenda_last_published_utc": "2026-12-23T19:40:42.713"
@@ -1287,7 +1287,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-27T14:31:28.755Z",
+        "observed_at": "2026-12-29T07:46:38.843Z",
         "row_version": "AAAAAOhaCIM=",
         "last_modified_utc": "2026-11-11T16:32:42.32",
         "agenda_last_published_utc": "2026-11-11T16:32:42.257"
@@ -1345,7 +1345,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-27T14:31:28.755Z",
+        "observed_at": "2026-12-29T07:46:38.843Z",
         "row_version": "AAAAAOhfKpE=",
         "last_modified_utc": "2026-12-03T17:21:15.287",
         "agenda_last_published_utc": "2026-12-03T17:21:15.267"
@@ -1403,7 +1403,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-27T14:31:28.755Z",
+        "observed_at": "2026-12-29T07:46:38.843Z",
         "row_version": "AAAAAOhh6BM=",
         "last_modified_utc": "2026-12-10T21:28:55.107",
         "agenda_last_published_utc": "2026-12-10T21:28:55.043"
@@ -1461,7 +1461,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-27T14:31:28.755Z",
+        "observed_at": "2026-12-29T07:46:38.843Z",
         "row_version": "AAAAAOhh6Ns=",
         "last_modified_utc": "2026-12-10T21:28:06.967",
         "agenda_last_published_utc": "2026-12-10T21:28:06.873"
@@ -1542,7 +1542,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-27T14:31:28.755Z",
+        "observed_at": "2026-12-29T07:46:38.843Z",
         "row_version": "AAAAAOhk2OA=",
         "last_modified_utc": "2026-12-18T19:51:01.513",
         "agenda_last_published_utc": "2026-12-18T19:51:01.353"
@@ -1600,7 +1600,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-27T14:31:28.755Z",
+        "observed_at": "2026-12-29T07:46:38.843Z",
         "row_version": "AAAAAOhk+2E=",
         "last_modified_utc": "2026-12-21T17:40:15.997",
         "agenda_last_published_utc": "2026-12-21T17:40:15.83"
@@ -1732,7 +1732,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-27T14:31:28.755Z",
+        "observed_at": "2026-12-29T07:46:38.843Z",
         "row_version": "AAAAAOhlPOg=",
         "last_modified_utc": "2026-12-23T18:11:11.41",
         "agenda_last_published_utc": "2026-12-23T18:11:11.287"
@@ -1796,7 +1796,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-27T14:31:28.755Z",
+        "observed_at": "2026-12-29T07:46:38.843Z",
         "row_version": "AAAAAOhlM7w=",
         "last_modified_utc": "2026-12-22T16:57:38.503",
         "agenda_last_published_utc": "2026-12-22T16:57:38.38"
@@ -1871,7 +1871,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-27T14:31:28.755Z",
+        "observed_at": "2026-12-29T07:46:38.843Z",
         "row_version": "AAAAAOhlRUo=",
         "last_modified_utc": "2026-12-24T02:47:02.543",
         "agenda_last_published_utc": "2026-12-24T02:47:02.433"
@@ -1946,7 +1946,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-27T14:31:28.755Z",
+        "observed_at": "2026-12-29T07:46:38.843Z",
         "row_version": "AAAAAOhlRZ4=",
         "last_modified_utc": "2026-12-24T02:48:05.473",
         "agenda_last_published_utc": "2026-12-24T02:48:05.39"
@@ -2004,7 +2004,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-27T14:31:28.755Z",
+        "observed_at": "2026-12-29T07:46:38.843Z",
         "row_version": "AAAAAOhlQSY=",
         "last_modified_utc": "2026-12-23T19:39:23.167",
         "agenda_last_published_utc": "2026-12-23T19:39:23.06"
@@ -2085,7 +2085,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-27T14:31:28.755Z",
+        "observed_at": "2026-12-29T07:46:38.843Z",
         "row_version": "AAAAAOhlOpY=",
         "last_modified_utc": "2026-12-23T15:32:45.013",
         "agenda_last_published_utc": "2026-12-23T15:32:44.843"
@@ -2143,7 +2143,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-27T14:31:28.755Z",
+        "observed_at": "2026-12-29T07:46:38.843Z",
         "row_version": "AAAAAOhlRag=",
         "last_modified_utc": "2026-12-23T19:20:44.04",
         "agenda_last_published_utc": "2026-12-23T19:20:43.907"
@@ -2201,7 +2201,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-27T14:31:28.755Z",
+        "observed_at": "2026-12-29T07:46:38.843Z",
         "row_version": "AAAAAOhhXlE=",
         "last_modified_utc": "2026-12-09T20:29:15.233",
         "agenda_last_published_utc": "2026-12-09T20:29:15.123"
@@ -2276,7 +2276,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-27T14:31:28.755Z",
+        "observed_at": "2026-12-29T07:46:38.843Z",
         "row_version": "AAAAAOhk/Qo=",
         "last_modified_utc": "2026-12-21T19:40:54.167",
         "agenda_last_published_utc": "2026-12-21T19:40:54.133"
@@ -2351,7 +2351,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-27T14:31:28.755Z",
+        "observed_at": "2026-12-29T07:46:38.843Z",
         "row_version": "AAAAAOhk/WI=",
         "last_modified_utc": "2026-12-21T19:42:00.21",
         "agenda_last_published_utc": "2026-12-21T19:42:00.077"
@@ -2409,7 +2409,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-27T14:31:28.755Z",
+        "observed_at": "2026-12-29T07:46:38.843Z",
         "row_version": "AAAAAOhfKDQ=",
         "last_modified_utc": "2026-12-03T15:55:56.66",
         "agenda_last_published_utc": "2026-12-03T15:55:56.553"
@@ -2445,20 +2445,145 @@
         "status": "items",
         "items": [
           {
-            "agenda_item_id": "445258",
+            "agenda_item_id": "445858",
             "agenda_number": null,
-            "title": "See Land Use Calendar",
+            "title": "Application No. HPD 270002 PPX (1605 Nelson Avenue) submitted by the Department of Housing Preservation and Development (HPD), pursuant to Section 197-e of New York City Charter, for the disposition of city-owned land located at 1605 Nelson Avenue (Block 2876, Lot 55), Borough of the Bronx, Community District 5, Council District 14.",
             "body_text": null,
-            "matter": null,
+            "matter": {
+              "matter_id": "80038",
+              "matter_file": "T2026-3085",
+              "matter_name": "Landmarks, 1605 Nelson Avenue, Bronx (HPD 270002 PPX).",
+              "matter_type": "Land Use Application",
+              "matter_status": "Introduced"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          },
+          {
+            "agenda_item_id": "445859",
+            "agenda_number": null,
+            "title": "Application No. G 270001 XAX (1605 Nelson Avenue) submitted by the Department of Housing Preservation and Development (HPD) for the proposed sale of 1605 Nelson Avenue (Block 2876, Lot 55) to a developer to be selected by HPD for the nominal price of $1 per tax lot, pursuant to Section 576-a(2) of the Private Housing Finance Law, to facilitate the development of rental housing for persons of low-income, Borough of the Bronx, Community District 5, Council District 14.",
+            "body_text": null,
+            "matter": {
+              "matter_id": "80039",
+              "matter_file": "T2026-3086",
+              "matter_name": "Landmarks, 1605 Nelson Avenue, Bronx (G 270001 XAX).",
+              "matter_type": "Land Use Application",
+              "matter_status": "Introduced"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          },
+          {
+            "agenda_item_id": "445860",
+            "agenda_number": null,
+            "title": "Application No. HPD 270001 PPX (The Stemma) submitted by the Department of Housing Preservation and Development (HPD), pursuant to Section 197-e of New York City Charter, for the disposition of city-owned land located at 1388-1400 Stebbins Avenue (Block 2965, Lots 6, 7, 8 and 13), Borough of the Bronx, Community District 3, Council District 17.",
+            "body_text": null,
+            "matter": {
+              "matter_id": "80036",
+              "matter_file": "T2026-3083",
+              "matter_name": "Landmarks, The Stemma, Bronx (HPD 270001 PPX).",
+              "matter_type": "Land Use Application",
+              "matter_status": "Introduced"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          },
+          {
+            "agenda_item_id": "445861",
+            "agenda_number": null,
+            "title": "Application No. G 270004 XAX (The Stemma) submitted by the Department of Housing Preservation and Development (HPD) for the proposed sale of 1388-1400 Stebbins Ave (Block 2965, Lots 6, 7, 8, and 13) to a developer to be selected by HPD for the nominal price of $1 per tax lot, pursuant to Section 576-a(2) of the Private Housing Finance Law, to facilitate the development of rental housing for persons of low-income, Borough of the Bronx, Community District 3, Council District 17.",
+            "body_text": null,
+            "matter": {
+              "matter_id": "80037",
+              "matter_file": "T2026-3084",
+              "matter_name": "Landmarks, The Stemma, Bronx (G 270004 XAX).",
+              "matter_type": "Land Use Application",
+              "matter_status": "Introduced"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          },
+          {
+            "agenda_item_id": "445862",
+            "agenda_number": null,
+            "title": "Application No. HPD 270003 PPK (153 Nevins Street) submitted by the Department of Housing Preservation and Development (HPD), pursuant to Section 197-e of New York City Charter, for the disposition of city-owned land located at 153 Nevins Street (Block 388, Lot 1), Borough of Brooklyn, Community District 2, Council District 39.",
+            "body_text": null,
+            "matter": {
+              "matter_id": "80040",
+              "matter_file": "T2026-3087",
+              "matter_name": "Landmarks, 153 Nevins Street, Brooklyn (HPD 270003 PPK).",
+              "matter_type": "Land Use Application",
+              "matter_status": "Introduced"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          },
+          {
+            "agenda_item_id": "445863",
+            "agenda_number": null,
+            "title": "Application No. G 270002 XAK (153 Nevins Street) submitted by the Department of Housing Preservation and Development (HPD) for the proposed sale of 153 Nevins Street (Block 388, Lot 1) to a developer to be selected by HPD for the nominal price of $1 per tax lot, pursuant to Section 576-a(2) of the Private Housing Finance Law, to facilitate the development of rental housing for persons of low-income, Borough of Brooklyn, Community District 2, Council District 39.",
+            "body_text": null,
+            "matter": {
+              "matter_id": "80041",
+              "matter_file": "T2026-3088",
+              "matter_name": "Landmarks, 153 Nevins Street, Brooklyn (G 270002 XAK).",
+              "matter_type": "Land Use Application",
+              "matter_status": "Introduced"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          },
+          {
+            "agenda_item_id": "445864",
+            "agenda_number": null,
+            "title": "Application No. HPD 270004 PPK (Third Act Apartments) submitted by the Department of Housing Preservation and Development (HPD), pursuant to Section 197-e of New York City Charter, for the disposition of city-owned land located at 108-114 Third Avenue and 289 Wyckoff Street (Block 388, Lots 34, 35, 36, 37, and 41), Borough of Brooklyn, Community District 2, Council District 39.",
+            "body_text": null,
+            "matter": {
+              "matter_id": "80042",
+              "matter_file": "T2026-3089",
+              "matter_name": "Landmarks, Third Act Apartments, Brooklyn (HPD 270004 PPK).",
+              "matter_type": "Land Use Application",
+              "matter_status": "Introduced"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          },
+          {
+            "agenda_item_id": "445865",
+            "agenda_number": null,
+            "title": "Application No. G 270003 XAK (Third Act Apartments) submitted by the Department of Housing Preservation and Development (HPD) for the proposed sale of 108-114 Third Avenue and 289 Wyckoff Street (Block 388, Lots 34, 35, 36, 37, and 41) to a developer to be selected by HPD for the nominal price of $1 per tax lot, pursuant to Section 576-a(2) of the Private Housing Finance Law, to facilitate the development of rental housing for person of low-income, Borough of Brooklyn, Community District 2, Council District 39.",
+            "body_text": null,
+            "matter": {
+              "matter_id": "80043",
+              "matter_file": "T2026-3090",
+              "matter_name": "Landmarks, Third Act Apartments, Brooklyn (G 270003 XAK).",
+              "matter_type": "Land Use Application",
+              "matter_status": "Introduced"
+            },
             "action": {
               "name": null,
               "passed_flag": null
             }
           }
         ],
-        "observed_items": 1,
-        "published_items": 1,
-        "search_text": "See Land Use Calendar"
+        "observed_items": 8,
+        "published_items": 8,
+        "search_text": "Application No. HPD 270002 PPX (1605 Nelson Avenue) submitted by the Department of Housing Preservation and Development (HPD), pursuant to Section 197-e of New York City Charter, for the disposition of city-owned land located at 1605 Nelson Avenue (Block 2876, Lot 55), Borough of the Bronx, Community District 5, Council District 14. | Landmarks, 1605 Nelson Avenue, Bronx (HPD 270002 PPX). | T2026-3085 | Application No. G 270001 XAX (1605 Nelson Avenue) submitted by the Department of Housing Preservation and Development (HPD) for the proposed sale of 1605 Nelson Avenue (Block 2876, Lot 55) to a developer to be selected by HPD for the nominal price of $1 per tax lot, pursuant to Section 576-a(2) of the Private Housing Finance Law, to facilitate the development of rental housing for persons of low-income, Borough of the Bronx, Community District 5, Council District 14. | Landmarks, 1605 Nelson Avenue, Bronx (G 270001 XAX). | T2026-3086 | Application No. HPD 270001 PPX (The Stemma) submitted by the Department of Housing Preservation and Development (HPD), pursuant to Section 197-e of New York City Charter, for the disposition of city-owned land located at 1388-1400 Stebbins Avenue (Block 2965, Lots 6, 7, 8 and 13), Borough of the Bronx, Community District 3, Council District 17. | Landmarks, The Stemma, Bronx (HPD 270001 PPX). | T2026-3083 | Application No. G 270004 XAX (The Stemma) submitted by the Department of Housing Preservation and Development (HPD) for the proposed sale of 1388-1400 Stebbins Ave (Block 2965, Lots 6, 7, 8, and 13) to a developer to be selected by HPD for the nominal price of $1 per tax lot, pursuant to Section 576-a(2) of the Private Housing Finance Law, to facilitate the development of rental housing for persons of low-income, Borough of the Bronx, Community District 3, Council District 17. | Landmarks, The Stemma, Bronx (G 270004 XAX). | T2026-3084 | Application No. HPD 270003 PPK (153 Nevins Street) submitted by the Department of Housing Preservation and Development (HPD), pursuant to Section 197-e of New York City Charter, for the disposition of city-owned land located at 153 Nevins Street (Block 388, Lot 1), Borough of Brooklyn, Community District 2, Council District 39. | Landmarks, 153 Nevins Street, Brooklyn (HPD 270003 PPK). | T2026-3087 | Application No. G 270002 XAK (153 Nevins Street) submitted by the Department of Housing Preservation and Development (HPD) for the proposed sale of 153 Nevins Street (Block 388, Lot 1) to a developer to be selected by HPD for the nominal price of $1 per tax lot, pursuant to Section 576-a(2) of the Private Housing Finance Law, to facilitate the development of rental housing for persons of low-income, Borough of Brooklyn, Community District 2, Council District 39. | Landmarks, 153 Nevins Street, Brooklyn (G 270002 XAK). | T2026-3088 | Application No. HPD 270004 PPK (Third Act Apartments) submitted by the Department of Housing Preservation and Development (HPD), pursuant to Section 197-e of New York City Charter, for the disposition of city-owned land located at 108-114 Third Avenue and 289 Wyckoff Street (Block 388, Lots 34, 35, 36, 37, and 41), Borough of Brooklyn, Community District 2, Council District 39. | Landmarks, Third Act Apartments, Brooklyn (HPD 270004 PPK). | T2026-3089 | Application No. G 270003 XAK (Third Act Apartments) submitted by the Department of Housing Preservation and Development (HPD) for the proposed sale of 108-114 Third Avenue and 289 Wyckoff Street (Block 388, Lots 34, 35, 36, 37, and 41) to a developer to be selected by HPD for the nominal price of $1 per tax lot, pursuant to Section 576-a(2) of the Private Housing Finance Law, to facilitate the development of rental housing for person of low-income, Borough of Brooklyn, Community District 2, Council District 39. | Landmarks, Third Act Apartments, Brooklyn (G 270003 XAK). | T2026-3090"
       },
       "city_record_notice": {
         "matched_in_window": false,
@@ -2467,10 +2592,10 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-27T14:31:28.755Z",
-        "row_version": "AAAAAOhhXlA=",
-        "last_modified_utc": "2026-12-09T20:30:23.323",
-        "agenda_last_published_utc": "2026-12-09T20:30:23.293"
+        "observed_at": "2026-12-29T07:46:38.843Z",
+        "row_version": "AAAAAOhlyMU=",
+        "last_modified_utc": "2026-12-28T18:11:51.213",
+        "agenda_last_published_utc": "2026-12-28T18:11:51.073"
       }
     },
     {
@@ -2525,7 +2650,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-27T14:31:28.755Z",
+        "observed_at": "2026-12-29T07:46:38.843Z",
         "row_version": "AAAAAOhaB+g=",
         "last_modified_utc": "2026-11-11T16:20:58.727",
         "agenda_last_published_utc": "2026-11-11T16:20:58.573"

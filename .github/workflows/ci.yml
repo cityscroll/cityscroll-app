@@ -1098,7 +1098,11 @@ jobs:
     needs: changes
     if: needs.changes.outputs.rust_replay == 'true' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    # Warm replay on the previous pin finished in about 17.5 minutes. A refresh
+    # misses the pin cache and was cancelled at the 20 minute ceiling before
+    # the receipt was written. 25 minutes is that measurement plus headroom
+    # for one cold pin restore.
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
