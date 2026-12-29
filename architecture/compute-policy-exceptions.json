@@ -11179,22 +11179,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 109052,
+            "value": 98394,
             "unit": "KiB process rss"
           },
           "samples": [
-            2.110167000000004,
-            2.0365000000000038,
-            2.002875000000003,
-            1.9511249999999905,
-            2.409917000000007
+            12.40133400000002,
+            5.1875,
+            4.710916999999995,
+            4.55641700000001,
+            3.9344580000000065
           ],
-          "median": 2.0365000000000038
+          "median": 4.710916999999995
         }
       },
-      "evidence_digest": "747dda2044db0aeda550940027f803e6454b6a166442cc64273dcbb855ae0ed1",
+      "evidence_digest": "dfa6a8eb67a06a174bb222f255b25c2788fe96d107df193c57150c9254e4e6ce",
       "expires_at": "2027-12-31",
-      "code_digest": "6a9bf589957291cf26f9e7c2b425963334cf3eeed101fd227c8b61a5b544bd32"
+      "code_digest": "c815485b18681a11519750c7cf36d20d406a396da819be38f97265aa88c813d7"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -11225,22 +11225,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 109052,
+            "value": 98394,
             "unit": "KiB process rss"
           },
           "samples": [
-            2.110167000000004,
-            2.0365000000000038,
-            2.002875000000003,
-            1.9511249999999905,
-            2.409917000000007
+            12.40133400000002,
+            5.1875,
+            4.710916999999995,
+            4.55641700000001,
+            3.9344580000000065
           ],
-          "median": 2.0365000000000038
+          "median": 4.710916999999995
         }
       },
-      "evidence_digest": "747dda2044db0aeda550940027f803e6454b6a166442cc64273dcbb855ae0ed1",
+      "evidence_digest": "dfa6a8eb67a06a174bb222f255b25c2788fe96d107df193c57150c9254e4e6ce",
       "expires_at": "2027-12-31",
-      "code_digest": "642731d0df9cc46fd3df797584f379fc1ac51d4732d9442edfc8ac6698bb15a9"
+      "code_digest": "a112173999c84414f6e435953d05f7d11adbf673a1f06044e16941b06f7056c6"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -11271,22 +11271,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 109052,
+            "value": 98394,
             "unit": "KiB process rss"
           },
           "samples": [
-            2.110167000000004,
-            2.0365000000000038,
-            2.002875000000003,
-            1.9511249999999905,
-            2.409917000000007
+            12.40133400000002,
+            5.1875,
+            4.710916999999995,
+            4.55641700000001,
+            3.9344580000000065
           ],
-          "median": 2.0365000000000038
+          "median": 4.710916999999995
         }
       },
-      "evidence_digest": "747dda2044db0aeda550940027f803e6454b6a166442cc64273dcbb855ae0ed1",
+      "evidence_digest": "dfa6a8eb67a06a174bb222f255b25c2788fe96d107df193c57150c9254e4e6ce",
       "expires_at": "2027-12-31",
-      "code_digest": "74271088e2d89346e4facd597071f5bc1e398fa4e88ea2505202833321c2b31a"
+      "code_digest": "6f4177a63f2dfcc8bfadf957f19f6579d880c8609f4c9ad712fd2e8fda9330b9"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -11317,22 +11317,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 109052,
+            "value": 98394,
             "unit": "KiB process rss"
           },
           "samples": [
-            2.110167000000004,
-            2.0365000000000038,
-            2.002875000000003,
-            1.9511249999999905,
-            2.409917000000007
+            12.40133400000002,
+            5.1875,
+            4.710916999999995,
+            4.55641700000001,
+            3.9344580000000065
           ],
-          "median": 2.0365000000000038
+          "median": 4.710916999999995
         }
       },
-      "evidence_digest": "747dda2044db0aeda550940027f803e6454b6a166442cc64273dcbb855ae0ed1",
+      "evidence_digest": "dfa6a8eb67a06a174bb222f255b25c2788fe96d107df193c57150c9254e4e6ce",
       "expires_at": "2027-12-31",
-      "code_digest": "ab721fb05838f76c25a00c0df24419200bfba6cc52385c1a1e841e7f544dffc8"
+      "code_digest": "795a3f4b2b7a6a3f1f6c2f047c8c35b1cd751028433f19594f4f552d0a61ce9a"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -11485,6 +11485,98 @@
       "evidence_digest": "198321f725b209e044b18a592b40637c4e33107f52513550dd96cd6757f8fcb1",
       "expires_at": "2027-12-31",
       "code_digest": "a2b40ac4c4cbfc6fbb1889b9905795196b6f5610615297d93e3add1809b17f8d"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/land_phase_spine.mjs",
+      "symbol": "buildLandPhaseView",
+      "owner": "land-records",
+      "input_scale": {
+        "max_rows": 500,
+        "unit": "dated steps in one land use project"
+      },
+      "budget": {
+        "value": 20,
+        "unit": "ms"
+      },
+      "rationale": "Arranges the dated steps of one project into its review stages.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up, then five timed runs on one real project in public review with 17 dated steps.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "37cc9e6c2cddb2d102a8c160adf1186e102f504f33a83f528a77c5d906257fa3",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 23843,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            0.7992080000000072,
+            0.5202089999999941,
+            0.3742909999999995,
+            1.1495829999999927,
+            0.37716700000000003
+          ],
+          "median": 0.5202089999999941
+        }
+      },
+      "evidence_digest": "7e15c642fdfc98c3f6f70c519f7138a508e6c25afa015553cc595a1aefd9f4ac",
+      "expires_at": "2027-12-31",
+      "code_digest": "c69fedf95267c85f7116f9aaca448bd978a40f578ea820f599e9f21e4ee6f1e1"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/ulurp_statutory_clock.mjs",
+      "symbol": "resolveStatutoryPhaseStart",
+      "owner": "land-records",
+      "input_scale": {
+        "max_rows": 500,
+        "unit": "dated steps in one land use project"
+      },
+      "budget": {
+        "value": 20,
+        "unit": "ms"
+      },
+      "rationale": "Finds when one review stage of one project began.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up, then five timed runs on one real project in public review with 17 dated steps.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "37cc9e6c2cddb2d102a8c160adf1186e102f504f33a83f528a77c5d906257fa3",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 24275,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            0.17970800000000509,
+            0.1532499999999999,
+            0.10091599999999801,
+            0.12454199999999105,
+            0.09591700000000003
+          ],
+          "median": 0.12454199999999105
+        }
+      },
+      "evidence_digest": "9be438a6f1240031780fdc1f8531854d3f61c17dbabcab014f40034864b92f1c",
+      "expires_at": "2027-12-31",
+      "code_digest": "39a12a3e85c8457496c42a5d0260fbd7e655a6e3ab38b9ac0000412a121409ef"
     }
   ]
 }

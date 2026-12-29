@@ -398,7 +398,12 @@ export function resolveStatutoryPhaseStart(record = {}, phaseId, completedMap = 
   if (!ULURP_PUBLIC_REVIEW_PHASE_IDS.includes(phaseId)) return null;
   const completed = completedMap || completedStatutoryPhases(record);
 
-  const considerMilestone = (title, status, detail, date, basis, certainty, evidenceId) => {
+  const considerMilestone = (title, status, detail, date, basis, certainty, evidenceId, startedOn) => {
+    const inProgress = /\bin progress\b/.test(`${status || ""} ${detail || ""}`.toLowerCase());
+    const started = inProgress ? isoDateOnly(startedOn) : null;
+    if (started) { date = started; basis = "actual_start"; certainty = "actual"; }
+    // A scheduled review meeting is not when the step began.
+    else if (basis === "review_meeting") return null;
     const day = isoDateOnly(date);
     if (!day) return null;
     if (certainty === "planned" || basis === "planned_completion") return null;
@@ -408,12 +413,7 @@ export function resolveStatutoryPhaseStart(record = {}, phaseId, completedMap = 
       detail: detail || null,
     });
     if (mapped !== phaseId) return null;
-    const statusBlob = `${status || ""} ${detail || ""}`.toLowerCase();
-    const isStart =
-      basis === "actual_start"
-      || /\bin progress\b/.test(statusBlob)
-      || (basis === "actual_end" && /\bin progress\b/.test(statusBlob));
-    if (isStart || basis === "actual_start") {
+    if (inProgress || basis === "actual_start") {
       return {
         start_date: day,
         start_basis: basis === "actual_start" ? "milestone_actual_start" : "milestone_in_progress",
@@ -434,6 +434,7 @@ export function resolveStatutoryPhaseStart(record = {}, phaseId, completedMap = 
       m?.time?.basis || null,
       m?.time?.certainty || null,
       m?.id ? `zap-milestone:${m.id}` : null,
+      m?.started_on,
     );
     if (hit) starts.push(hit);
   }
@@ -447,6 +448,7 @@ export function resolveStatutoryPhaseStart(record = {}, phaseId, completedMap = 
       e?.time?.basis || null,
       e?.time?.certainty || null,
       e?.id ? String(e.id) : null,
+      e?.started_on,
     );
     if (hit) starts.push(hit);
   }
