@@ -39,6 +39,9 @@ test("the bid openings dataset is registered as one R2-only path owned by the re
     git_commit: false,
     paths: ["site/data/bid-openings"],
     owner_files: ["ops/dagster/cityscroll_dagster/assets.py"],
+    // The API's /bid-openings route shares this dataset's name, so the publication
+    // check asks for its files here. They read the bid-ledger records.
+    served_reader_files: ["capabilities/bid_openings.mjs", "worker/src/bid_openings.mjs", "worker/src/worker.mjs"],
   });
 });
 

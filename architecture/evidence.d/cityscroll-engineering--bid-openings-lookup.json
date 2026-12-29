@@ -1,0 +1,21 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/bid-openings-lookup",
+  "status": "implemented",
+  "fingerprint": "bid-openings-lookup.v1",
+  "updated_at": "2026-12-29T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "bid-openings-capability",
+      "path": "capabilities/bid_openings.mjs"
+    },
+    {
+      "id": "bid-openings-worker-adapter",
+      "path": "worker/src/bid_openings.mjs"
+    },
+    {
+      "id": "bid-openings-regressions",
+      "path": "worker/test/bid_openings_route.test.mjs"
+    }
+  ]
+}

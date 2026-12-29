@@ -1,0 +1,1535 @@
+{
+ "index.json": {
+  "schema": "cityscroll.bid_ledger.v1",
+  "build_commit": "example-commit",
+  "sources": [
+   {
+    "id": "dot",
+    "agency": "DOT",
+    "publisher": "NYC Department of Transportation",
+    "page": "https://a841-dotwebpcard01.nyc.gov/OnlineBids/Solicitations/Closed?page=1&pageSize=500",
+    "read_on": "2026-12-26",
+    "files": 437,
+    "files_not_read_yet": 0
+   },
+   {
+    "id": "dep",
+    "agency": "DEP",
+    "publisher": "NYC Department of Environmental Protection",
+    "page": "https://www.nyc.gov/assets/dep/downloads/pdf/about/bids-and-proposals/bid-results.pdf",
+    "read_on": "2026-12-26",
+    "files": 1,
+    "files_not_read_yet": 0
+   },
+   {
+    "id": "dcas-agency",
+    "agency": "DCAS",
+    "publisher": "NYC Department of Citywide Administrative Services",
+    "page": "https://www.nyc.gov/site/dcas/business/recent-dcas-bid-tabulations.page",
+    "read_on": "2026-12-26",
+    "files": 49,
+    "files_not_read_yet": 0
+   },
+   {
+    "id": "dcas-citywide",
+    "agency": "DCAS",
+    "publisher": "NYC Department of Citywide Administrative Services",
+    "page": "https://www.nyc.gov/site/dcas/business/recent-citywide-bid-tabulations.page",
+    "read_on": "2026-12-28",
+    "files": 70,
+    "files_not_read_yet": 0
+   }
+  ],
+  "counts": {
+   "openings": 562,
+   "with_a_whole_bidder_list": 530,
+   "without_bids_read": 16,
+   "bids": 3574,
+   "bidders": 667,
+   "by_agency": {
+    "DCAS": 119,
+    "DEP": 6,
+    "DOT": 437
+   }
+  },
+  "openings": [
+   {
+    "id": "DEP-C547B",
+    "agency": "DEP",
+    "contract_number": "C547B",
+    "pin": null,
+    "epin": "82626B0055",
+    "title": "Installation of Equipment's and appurtenance for shaft 17B & 18B City Tunnel no 3, Stage 2 in Queens",
+    "opened_on": "2026-12-22",
+    "bids_due_on": null,
+    "bidder_count": 3,
+    "bidders_complete": true,
+    "low_bidder": "SPC Construction Co., LLC",
+    "low_amount_usd": 796800000,
+    "engineers_estimate_usd": 443000000,
+    "state": "clean",
+    "path": "openings/82626B0055.json",
+    "source_url": "https://www.nyc.gov/assets/dep/downloads/pdf/about/bids-and-proposals/bid-results.pdf"
+   },
+   {
+    "id": "DEP-GI-CONS-4",
+    "agency": "DEP",
+    "contract_number": "GI-CONS-4",
+    "pin": null,
+    "epin": "82627B0009",
+    "title": "Installation of green infrastructure at various NYC Parks in Queens and The Bronx",
+    "opened_on": "2026-12-17",
+    "bids_due_on": null,
+    "bidder_count": 16,
+    "bidders_complete": true,
+    "low_bidder": "PMY CONSTRUCTION CORP.",
+    "low_amount_usd": 5998239,
+    "engineers_estimate_usd": 7805009,
+    "state": "clean",
+    "path": "openings/82627B0009.json",
+    "source_url": "https://www.nyc.gov/assets/dep/downloads/pdf/about/bids-and-proposals/bid-results.pdf"
+   },
+   {
+    "id": "DCAS-85727B0003",
+    "agency": "DCAS",
+    "contract_number": null,
+    "pin": "85727B0003",
+    "epin": "85727B0003",
+    "title": "OIL PRODUCTS: Lubricating, Automotive",
+    "opened_on": "2026-12-16",
+    "bids_due_on": null,
+    "bidder_count": 0,
+    "bidders_complete": false,
+    "low_bidder": null,
+    "low_amount_usd": null,
+    "engineers_estimate_usd": null,
+    "state": "partial",
+    "path": "openings/85727B0003.json",
+    "source_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/business/bidtabs/2026/85727B0003.pdf"
+   },
+   {
+    "id": "DOT-84125MBTR687",
+    "agency": "DOT",
+    "contract_number": null,
+    "pin": "84125MBTR687",
+    "epin": "84125B0014",
+    "title": "FURNISH AND INSTALL TRAFFIC SIGNALS EQUIPMENT THROUGHOUT NEW YORK CITY",
+    "opened_on": "2025-06-04",
+    "bids_due_on": "2025-06-04",
+    "bidder_count": 4,
+    "bidders_complete": true,
+    "low_bidder": "E-J Electric Installation Co.",
+    "low_amount_usd": 45560000,
+    "engineers_estimate_usd": null,
+    "state": "clean",
+    "path": "openings/84125B0014.json",
+    "source_url": "https://a841-dotwebpcard01.nyc.gov/OnlineBids/pdf/br_84125MBTR687.pdf"
+   },
+   {
+    "id": "DOT-84124MBTR639",
+    "agency": "DOT",
+    "contract_number": null,
+    "pin": "84124MBTR639",
+    "epin": "84124B0006",
+    "title": "FURNISH AND INSTALL M2 POLES TO SUPPORT GANTRY SIGNS THROUGHOUT NYC",
+    "opened_on": "2025-03-05",
+    "bids_due_on": "2025-03-05",
+    "bidder_count": 4,
+    "bidders_complete": true,
+    "low_bidder": "EJ Electric Installation Co.",
+    "low_amount_usd": 1599500,
+    "engineers_estimate_usd": null,
+    "state": "clean",
+    "path": "openings/84124B0006.json",
+    "source_url": "https://a841-dotwebpcard01.nyc.gov/OnlineBids/pdf/br_84124MBTR639.pdf"
+   },
+   {
+    "id": "DOT-84122MBTR497",
+    "agency": "DOT",
+    "contract_number": null,
+    "pin": "84122MBTR497",
+    "epin": "84122B0013",
+    "title": "TRAFFIC SIGNAL MAINTENANCE OF ILLUMINATED TRAFFIC CONTROL DEVICES IN THE BOROUGH OF MANHATTAN IN THE CITY OF NEW YORK",
+    "opened_on": "2022-05-19",
+    "bids_due_on": "2022-05-19",
+    "bidder_count": 5,
+    "bidders_complete": false,
+    "low_bidder": null,
+    "low_amount_usd": null,
+    "engineers_estimate_usd": null,
+    "state": "partial",
+    "path": "openings/84122B0013.json",
+    "source_url": "https://a841-dotwebpcard01.nyc.gov/OnlineBids/pdf/br_84122MBTR497.pdf"
+   },
+   {
+    "id": "DOT-84119MBAD260",
+    "agency": "DOT",
+    "contract_number": null,
+    "pin": "84119MBAD260",
+    "epin": null,
+    "title": "Spill Response and Environmental Remediation.",
+    "opened_on": null,
+    "bids_due_on": "2019-04-08",
+    "bidder_count": 1,
+    "bidders_complete": true,
+    "low_bidder": null,
+    "low_amount_usd": null,
+    "engineers_estimate_usd": null,
+    "state": "partial",
+    "path": "openings/84119MBAD260.json",
+    "source_url": "https://a841-dotwebpcard01.nyc.gov/OnlineBids/pdf/br_84119MBAD260.pdf"
+   }
+  ]
+ },
+ "bidders.json": {
+  "schema": "cityscroll.bid_ledger_bidders.v1",
+  "build_commit": "example-commit",
+  "sources": [
+   {
+    "id": "dot",
+    "agency": "DOT",
+    "publisher": "NYC Department of Transportation",
+    "page": "https://a841-dotwebpcard01.nyc.gov/OnlineBids/Solicitations/Closed?page=1&pageSize=500",
+    "read_on": "2026-12-26",
+    "files": 437,
+    "files_not_read_yet": 0
+   },
+   {
+    "id": "dep",
+    "agency": "DEP",
+    "publisher": "NYC Department of Environmental Protection",
+    "page": "https://www.nyc.gov/assets/dep/downloads/pdf/about/bids-and-proposals/bid-results.pdf",
+    "read_on": "2026-12-26",
+    "files": 1,
+    "files_not_read_yet": 0
+   },
+   {
+    "id": "dcas-agency",
+    "agency": "DCAS",
+    "publisher": "NYC Department of Citywide Administrative Services",
+    "page": "https://www.nyc.gov/site/dcas/business/recent-dcas-bid-tabulations.page",
+    "read_on": "2026-12-26",
+    "files": 49,
+    "files_not_read_yet": 0
+   },
+   {
+    "id": "dcas-citywide",
+    "agency": "DCAS",
+    "publisher": "NYC Department of Citywide Administrative Services",
+    "page": "https://www.nyc.gov/site/dcas/business/recent-citywide-bid-tabulations.page",
+    "read_on": "2026-12-28",
+    "files": 70,
+    "files_not_read_yet": 0
+   }
+  ],
+  "counts": {
+   "openings": 562,
+   "with_a_whole_bidder_list": 530,
+   "without_bids_read": 16,
+   "bids": 3574,
+   "bidders": 667,
+   "by_agency": {
+    "DCAS": 119,
+    "DEP": 6,
+    "DOT": 437
+   }
+  },
+  "bidders": [
+   {
+    "id": "ej-electric-installation-co",
+    "name": "EJ Electric Installation Co.",
+    "names_printed": [
+     "EJ Electric Installation Co.",
+     "E-J Electric Installation Co.",
+     "E-J Electric Installation, Co.",
+     "EJ Electric Installation, Co.",
+     "E-J Electric Installation Company",
+     "E.J. Electric Installation Co.",
+     "E.J. Electric Installation, Co.",
+     "E-J Electric Installation",
+     "E-J Electric Installation Co",
+     "E. J. Electric Installation, Co.",
+     "E.J. ELECTRIC INSTALLATION CO.",
+     "E-J ELECTRIC INSTALLATION",
+     "E-J ELECTRIC INSTALLATION COMPANY",
+     "E-J Electric Installation Co,",
+     "E-J Electric Installation, Co..",
+     "E. J. Electric Installation Co.",
+     "EJ Electric Installation Co"
+    ],
+    "openings": 115,
+    "openings_with_an_incomplete_list": 12,
+    "low_openings": 55,
+    "lots": 222,
+    "low_lots": 87,
+    "by_agency": {
+     "DCAS": 1,
+     "DOT": 114
+    },
+    "first_on": "2010-11-04",
+    "last_on": "2026-10-27",
+    "opening_ids": [
+     "DOT-84125MBTR687",
+     "DOT-84124MBTR639",
+     "DOT-84122MBTR497"
+    ]
+   },
+   {
+    "id": "hellman-electric-corp",
+    "name": "Hellman Electric Corp.",
+    "names_printed": [
+     "Hellman Electric Corp.",
+     "Hellman Electric, Corp.",
+     "Hellman Electric LLC.",
+     "Hellman Electric Corporation",
+     "Hellman Electric",
+     "Hellman Electric Corporation.",
+     "Hellman Electric Corp",
+     "Hellman Electric LLC",
+     "Hellman Electric, LLC.",
+     "HELLMAN ELECTRIC CORP.",
+     "HELLMAN ELECTRIC, CORP",
+     "Hellman Electric, Corp..",
+     "Hellman Electric, Corp..."
+    ],
+    "openings": 114,
+    "openings_with_an_incomplete_list": 12,
+    "low_openings": 33,
+    "lots": 210,
+    "low_lots": 29,
+    "by_agency": {
+     "DOT": 114
+    },
+    "first_on": "2010-11-04",
+    "last_on": "2026-04-29",
+    "opening_ids": [
+     "DOT-84125MBTR687",
+     "DOT-84124MBTR639",
+     "DOT-84122MBTR497"
+    ]
+   },
+   {
+    "id": "welsbach-electric-corp",
+    "name": "Welsbach Electric Corp.",
+    "names_printed": [
+     "Welsbach Electric Corp.",
+     "Welsbach Electric, Corp..",
+     "Welsbach Electric, Corp.",
+     "Welsbach Electric Corp",
+     ". WELSBACH ELECTRIC CORP.",
+     "WELSBACH ELECTRIC, CORP",
+     "Welsbach Electric",
+     "Welsbach Electric Corporation",
+     "Welsbach Electric, Corp",
+     "Welsbach Electric, Corporation",
+     "Welsbach Electric, Inc."
+    ],
+    "openings": 106,
+    "openings_with_an_incomplete_list": 12,
+    "low_openings": 54,
+    "lots": 180,
+    "low_lots": 79,
+    "by_agency": {
+     "DOT": 106
+    },
+    "first_on": "2010-11-04",
+    "last_on": "2025-06-04",
+    "opening_ids": [
+     "DOT-84125MBTR687",
+     "DOT-84124MBTR639",
+     "DOT-84122MBTR497"
+    ]
+   },
+   {
+    "id": "hylan-datacom-and-electrical-llc",
+    "name": "Hylan Datacom & Electrical, LLC",
+    "names_printed": [
+     "Hylan Datacom & Electrical, LLC",
+     "Hylan Datacom & Electrical LLC.",
+     "Hylan Datacom & Electrical, LLC.",
+     "Hylan Datacom & Electrical LLC",
+     "Hylan Datacom & Electrical",
+     "Hylan Datacom & Electric, LLC",
+     ".Hylan Datacom & Electrical, LLC",
+     "Hylan Datacom & Electric LLC.",
+     "Hylan Datacom & Electric, LLC.",
+     "Hylan Datacom & Electrical LLC:",
+     "Hylan Datacom Electrical, LLC"
+    ],
+    "openings": 55,
+    "openings_with_an_incomplete_list": 6,
+    "low_openings": 10,
+    "lots": 93,
+    "low_lots": 17,
+    "by_agency": {
+     "DOT": 55
+    },
+    "first_on": "2014-04-16",
+    "last_on": "2026-04-29",
+    "opening_ids": [
+     "DOT-84125MBTR687",
+     "DOT-84124MBTR639",
+     "DOT-84122MBTR497"
+    ]
+   },
+   {
+    "id": "jr-cruz-corp",
+    "name": "JR Cruz Corp.",
+    "names_printed": [
+     "JR Cruz Corp.",
+     "JR Cruz Corp",
+     "JR Cruz",
+     "JR CRUZ CORP.",
+     "JR Cruz.",
+     "JRCRUZ Corp."
+    ],
+    "openings": 18,
+    "openings_with_an_incomplete_list": 1,
+    "low_openings": 2,
+    "lots": 32,
+    "low_lots": 6,
+    "by_agency": {
+     "DEP": 3,
+     "DOT": 15
+    },
+    "first_on": "2010-09-16",
+    "last_on": "2026-12-21",
+    "opening_ids": [
+     "DEP-GI-CONS-4"
+    ]
+   },
+   {
+    "id": "verde-electric-corp",
+    "name": "Verde Electric Corp.",
+    "names_printed": [
+     "Verde Electric Corp.",
+     "Verde Electric Corp",
+     "Verde Electric, Corp.",
+     "Verde Electric, Corp",
+     "Verde Electrical, Corp."
+    ],
+    "openings": 16,
+    "openings_with_an_incomplete_list": 2,
+    "low_openings": 2,
+    "lots": 19,
+    "low_lots": 2,
+    "by_agency": {
+     "DOT": 16
+    },
+    "first_on": "2012-03-07",
+    "last_on": "2026-10-27",
+    "opening_ids": [
+     "DOT-84122MBTR497"
+    ]
+   },
+   {
+    "id": "gramercy-group-inc",
+    "name": "GRAMERCY GROUP INC",
+    "names_printed": [
+     "GRAMERCY GROUP INC",
+     "Gramercy Group, Inc.",
+     "GRAMERCY GROUP, INC",
+     "Gramercy Group Inc"
+    ],
+    "openings": 7,
+    "openings_with_an_incomplete_list": 0,
+    "low_openings": 2,
+    "lots": 7,
+    "low_lots": 2,
+    "by_agency": {
+     "DCAS": 4,
+     "DEP": 1,
+     "DOT": 2
+    },
+    "first_on": "2017-02-23",
+    "last_on": "2026-12-22",
+    "opening_ids": [
+     "DEP-C547B"
+    ]
+   },
+   {
+    "id": "triumph-construction-corp",
+    "name": "TRIUMPH CONSTRUCTION CORP.",
+    "names_printed": [
+     "TRIUMPH CONSTRUCTION CORP.",
+     "Triump Construction Corp.",
+     "Triumph Construction Corp",
+     "Triumph Construction Corp.",
+     "Triumph Electric Installation Corp."
+    ],
+    "openings": 7,
+    "openings_with_an_incomplete_list": 0,
+    "low_openings": 2,
+    "lots": 7,
+    "low_lots": 2,
+    "by_agency": {
+     "DEP": 3,
+     "DOT": 4
+    },
+    "first_on": "2014-02-10",
+    "last_on": "2026-12-21",
+    "opening_ids": [
+     "DEP-GI-CONS-4"
+    ]
+   },
+   {
+    "id": "padilla-construction-services-inc",
+    "name": "PADILLA CONSTRUCTION SERVICES INC",
+    "names_printed": [
+     "PADILLA CONSTRUCTION SERVICES INC",
+     "Padilla Construction Services, Inc."
+    ],
+    "openings": 6,
+    "openings_with_an_incomplete_list": 0,
+    "low_openings": 0,
+    "lots": 6,
+    "low_lots": 0,
+    "by_agency": {
+     "DEP": 3,
+     "DOT": 3
+    },
+    "first_on": "2012-04-17",
+    "last_on": "2026-12-21",
+    "opening_ids": [
+     "DEP-GI-CONS-4"
+    ]
+   },
+   {
+    "id": "j-pizzirusso-landscaping-corp",
+    "name": "J. PIZZIRUSSO LANDSCAPING CORP.",
+    "names_printed": [
+     "J. PIZZIRUSSO LANDSCAPING CORP.",
+     "J. Pizzirusso Landscaping Corp."
+    ],
+    "openings": 4,
+    "openings_with_an_incomplete_list": 0,
+    "low_openings": 0,
+    "lots": 4,
+    "low_lots": 0,
+    "by_agency": {
+     "DEP": 3,
+     "DOT": 1
+    },
+    "first_on": "2010-09-16",
+    "last_on": "2026-12-21",
+    "opening_ids": [
+     "DEP-GI-CONS-4"
+    ]
+   },
+   {
+    "id": "miller-environmental-group-inc",
+    "name": "Miller Environmental Group, Inc.",
+    "names_printed": [
+     "Miller Environmental Group, Inc."
+    ],
+    "openings": 4,
+    "openings_with_an_incomplete_list": 0,
+    "low_openings": 1,
+    "lots": 4,
+    "low_lots": 1,
+    "by_agency": {
+     "DOT": 4
+    },
+    "first_on": "2013-05-14",
+    "last_on": "2019-04-08",
+    "opening_ids": [
+     "DOT-84119MBAD260"
+    ]
+   },
+   {
+    "id": "dbc-electrical-contracting",
+    "name": "DBC ELECTRICAL CONTRACTING",
+    "names_printed": [
+     "DBC ELECTRICAL CONTRACTING"
+    ],
+    "openings": 3,
+    "openings_with_an_incomplete_list": 0,
+    "low_openings": 0,
+    "lots": 3,
+    "low_lots": 0,
+    "by_agency": {
+     "DEP": 3
+    },
+    "first_on": "2026-12-17",
+    "last_on": "2026-12-21",
+    "opening_ids": [
+     "DEP-GI-CONS-4"
+    ]
+   },
+   {
+    "id": "dragonetti-brothers-landscaping-nursery-and-florist",
+    "name": "DRAGONETTI BROTHERS LANDSCAPING, NURSERY & FLORIST",
+    "names_printed": [
+     "DRAGONETTI BROTHERS LANDSCAPING, NURSERY & FLORIST"
+    ],
+    "openings": 3,
+    "openings_with_an_incomplete_list": 0,
+    "low_openings": 0,
+    "lots": 3,
+    "low_lots": 0,
+    "by_agency": {
+     "DEP": 3
+    },
+    "first_on": "2026-12-17",
+    "last_on": "2026-12-21",
+    "opening_ids": [
+     "DEP-GI-CONS-4"
+    ]
+   },
+   {
+    "id": "galvin-brothers-inc",
+    "name": "GALVIN BROTHERS, INC.",
+    "names_printed": [
+     "GALVIN BROTHERS, INC."
+    ],
+    "openings": 3,
+    "openings_with_an_incomplete_list": 0,
+    "low_openings": 1,
+    "lots": 3,
+    "low_lots": 1,
+    "by_agency": {
+     "DEP": 3
+    },
+    "first_on": "2026-12-17",
+    "last_on": "2026-12-21",
+    "opening_ids": [
+     "DEP-GI-CONS-4"
+    ]
+   },
+   {
+    "id": "pmy-construction-corp",
+    "name": "PMY CONSTRUCTION CORP.",
+    "names_printed": [
+     "PMY CONSTRUCTION CORP."
+    ],
+    "openings": 3,
+    "openings_with_an_incomplete_list": 0,
+    "low_openings": 2,
+    "lots": 3,
+    "low_lots": 2,
+    "by_agency": {
+     "DEP": 3
+    },
+    "first_on": "2026-12-17",
+    "last_on": "2026-12-21",
+    "opening_ids": [
+     "DEP-GI-CONS-4"
+    ]
+   },
+   {
+    "id": "william-a-gross-construction",
+    "name": "WILLIAM A. GROSS CONSTRUCTION",
+    "names_printed": [
+     "WILLIAM A. GROSS CONSTRUCTION"
+    ],
+    "openings": 3,
+    "openings_with_an_incomplete_list": 0,
+    "low_openings": 0,
+    "lots": 3,
+    "low_lots": 0,
+    "by_agency": {
+     "DEP": 3
+    },
+    "first_on": "2026-12-17",
+    "last_on": "2026-12-21",
+    "opening_ids": [
+     "DEP-GI-CONS-4"
+    ]
+   },
+   {
+    "id": "fgi-corporation",
+    "name": "FGI CORPORATION",
+    "names_printed": [
+     "FGI CORPORATION",
+     "FGI Corporation"
+    ],
+    "openings": 2,
+    "openings_with_an_incomplete_list": 0,
+    "low_openings": 0,
+    "lots": 2,
+    "low_lots": 0,
+    "by_agency": {
+     "DEP": 1,
+     "DOT": 1
+    },
+    "first_on": "2011-07-20",
+    "last_on": "2026-12-17",
+    "opening_ids": [
+     "DEP-GI-CONS-4"
+    ]
+   },
+   {
+    "id": "kundal-construction-inc",
+    "name": "Kundal Construction Inc",
+    "names_printed": [
+     "Kundal Construction Inc"
+    ],
+    "openings": 2,
+    "openings_with_an_incomplete_list": 0,
+    "low_openings": 0,
+    "lots": 2,
+    "low_lots": 0,
+    "by_agency": {
+     "DEP": 2
+    },
+    "first_on": "2026-12-17",
+    "last_on": "2026-12-18",
+    "opening_ids": [
+     "DEP-GI-CONS-4"
+    ]
+   },
+   {
+    "id": "quintal-contracting-corp",
+    "name": "QUINTAL CONTRACTING CORP.",
+    "names_printed": [
+     "QUINTAL CONTRACTING CORP."
+    ],
+    "openings": 2,
+    "openings_with_an_incomplete_list": 0,
+    "low_openings": 0,
+    "lots": 2,
+    "low_lots": 0,
+    "by_agency": {
+     "DEP": 2
+    },
+    "first_on": "2026-12-17",
+    "last_on": "2026-12-18",
+    "opening_ids": [
+     "DEP-GI-CONS-4"
+    ]
+   },
+   {
+    "id": "cmr-civil-llc",
+    "name": "CMR CIVIL LLC",
+    "names_printed": [
+     "CMR CIVIL LLC"
+    ],
+    "openings": 1,
+    "openings_with_an_incomplete_list": 0,
+    "low_openings": 0,
+    "lots": 1,
+    "low_lots": 0,
+    "by_agency": {
+     "DEP": 1
+    },
+    "first_on": "2026-12-17",
+    "last_on": "2026-12-17",
+    "opening_ids": [
+     "DEP-GI-CONS-4"
+    ]
+   },
+   {
+    "id": "difazio-ind-llc-dba-difazio-industries",
+    "name": "DIFAZIO IND., LLC DBA DIFAZIO INDUSTRIES",
+    "names_printed": [
+     "DIFAZIO IND., LLC DBA DIFAZIO INDUSTRIES"
+    ],
+    "openings": 1,
+    "openings_with_an_incomplete_list": 0,
+    "low_openings": 0,
+    "lots": 1,
+    "low_lots": 0,
+    "by_agency": {
+     "DEP": 1
+    },
+    "first_on": "2026-12-17",
+    "last_on": "2026-12-17",
+    "opening_ids": [
+     "DEP-GI-CONS-4"
+    ]
+   },
+   {
+    "id": "inter-contracting-corp",
+    "name": "INTER CONTRACTING CORP.",
+    "names_printed": [
+     "INTER CONTRACTING CORP."
+    ],
+    "openings": 1,
+    "openings_with_an_incomplete_list": 0,
+    "low_openings": 0,
+    "lots": 1,
+    "low_lots": 0,
+    "by_agency": {
+     "DEP": 1
+    },
+    "first_on": "2026-12-17",
+    "last_on": "2026-12-17",
+    "opening_ids": [
+     "DEP-GI-CONS-4"
+    ]
+   },
+   {
+    "id": "new-york-concrete-corp",
+    "name": "NEW YORK CONCRETE CORP.",
+    "names_printed": [
+     "NEW YORK CONCRETE CORP."
+    ],
+    "openings": 1,
+    "openings_with_an_incomplete_list": 0,
+    "low_openings": 0,
+    "lots": 1,
+    "low_lots": 0,
+    "by_agency": {
+     "DEP": 1
+    },
+    "first_on": "2026-12-17",
+    "last_on": "2026-12-17",
+    "opening_ids": [
+     "DEP-GI-CONS-4"
+    ]
+   },
+   {
+    "id": "spc-construction-co-llc",
+    "name": "SPC Construction Co., LLC",
+    "names_printed": [
+     "SPC Construction Co., LLC"
+    ],
+    "openings": 1,
+    "openings_with_an_incomplete_list": 0,
+    "low_openings": 1,
+    "lots": 1,
+    "low_lots": 1,
+    "by_agency": {
+     "DEP": 1
+    },
+    "first_on": "2026-12-22",
+    "last_on": "2026-12-22",
+    "opening_ids": [
+     "DEP-C547B"
+    ]
+   },
+   {
+    "id": "walsh-skanska-jv",
+    "name": "WALSH SKANSKA JV",
+    "names_printed": [
+     "WALSH SKANSKA JV"
+    ],
+    "openings": 1,
+    "openings_with_an_incomplete_list": 0,
+    "low_openings": 0,
+    "lots": 1,
+    "low_lots": 0,
+    "by_agency": {
+     "DEP": 1
+    },
+    "first_on": "2026-12-22",
+    "last_on": "2026-12-22",
+    "opening_ids": [
+     "DEP-C547B"
+    ]
+   }
+  ]
+ },
+ "openings/82626B0055.json": {
+  "schema": "cityscroll.bid_ledger_opening.v1",
+  "build_commit": "example-commit",
+  "id": "DEP-C547B",
+  "agency": "DEP",
+  "contract_number": "C547B",
+  "pin": null,
+  "epin": "82626B0055",
+  "title": "Installation of Equipment's and appurtenance for shaft 17B & 18B City Tunnel no 3, Stage 2 in Queens",
+  "opened_on": "2026-12-22",
+  "bids_due_on": null,
+  "bidder_count": 3,
+  "bidders_complete": true,
+  "low_bidder": "SPC Construction Co., LLC",
+  "low_amount_usd": 796800000,
+  "engineers_estimate_usd": 443000000,
+  "state": "clean",
+  "epin_from": "city_record",
+  "category": "DIVISION OF CONTRACT SERVICES",
+  "bids": [
+   {
+    "bidder": "SPC Construction Co., LLC",
+    "amount_usd": 796800000,
+    "printed_rank": null
+   },
+   {
+    "bidder": "GRAMERCY GROUP, INC",
+    "amount_usd": 905677316,
+    "printed_rank": null
+   },
+   {
+    "bidder": "WALSH SKANSKA JV",
+    "amount_usd": 981756764,
+    "printed_rank": null
+   }
+  ],
+  "reasons": [
+   "fewer_pages_than_the_file_prints"
+  ],
+  "source": {
+   "publisher": "NYC Department of Environmental Protection",
+   "page": "https://www.nyc.gov/assets/dep/downloads/pdf/about/bids-and-proposals/bid-results.pdf",
+   "url": "https://www.nyc.gov/assets/dep/downloads/pdf/about/bids-and-proposals/bid-results.pdf",
+   "sha256": "1ad360a36400e21077adef527342cd24e334618937c6000286478a48765e176d",
+   "read_on": "2026-12-26",
+   "still_listed": true
+  },
+  "city_record_notice": {
+   "url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260706027",
+   "title": "Bid Extension: 82626B0055-BEDC-C547B: SHAFT EQUPMENT INSTALLATION & RETROFIT TUNNEL ACTIVATION",
+   "published_on": "2026-07-13"
+  }
+ },
+ "openings/82627B0009.json": {
+  "schema": "cityscroll.bid_ledger_opening.v1",
+  "build_commit": "example-commit",
+  "id": "DEP-GI-CONS-4",
+  "agency": "DEP",
+  "contract_number": "GI-CONS-4",
+  "pin": null,
+  "epin": "82627B0009",
+  "title": "Installation of green infrastructure at various NYC Parks in Queens and The Bronx",
+  "opened_on": "2026-12-17",
+  "bids_due_on": null,
+  "bidder_count": 16,
+  "bidders_complete": true,
+  "low_bidder": "PMY CONSTRUCTION CORP.",
+  "low_amount_usd": 5998239,
+  "engineers_estimate_usd": 7805009,
+  "state": "clean",
+  "epin_from": "city_record",
+  "category": "DIVISION OF CONTRACT SERVICES",
+  "bids": [
+   {
+    "bidder": "PMY CONSTRUCTION CORP.",
+    "amount_usd": 5998239,
+    "printed_rank": null
+   },
+   {
+    "bidder": "DRAGONETTI BROTHERS LANDSCAPING, NURSERY & FLORIST",
+    "amount_usd": 6148423.4,
+    "printed_rank": null
+   },
+   {
+    "bidder": "WILLIAM A. GROSS CONSTRUCTION",
+    "amount_usd": 6273000,
+    "printed_rank": null
+   },
+   {
+    "bidder": "FGI CORPORATION",
+    "amount_usd": 6475954.37,
+    "printed_rank": null
+   },
+   {
+    "bidder": "DBC ELECTRICAL CONTRACTING",
+    "amount_usd": 6905166.13,
+    "printed_rank": null
+   },
+   {
+    "bidder": "INTER CONTRACTING CORP.",
+    "amount_usd": 6994471,
+    "printed_rank": null
+   },
+   {
+    "bidder": "GALVIN BROTHERS, INC.",
+    "amount_usd": 7239838,
+    "printed_rank": null
+   },
+   {
+    "bidder": "QUINTAL CONTRACTING CORP.",
+    "amount_usd": 7422364,
+    "printed_rank": null
+   },
+   {
+    "bidder": "Kundal Construction Inc",
+    "amount_usd": 7852934,
+    "printed_rank": null
+   },
+   {
+    "bidder": "J. PIZZIRUSSO LANDSCAPING CORP.",
+    "amount_usd": 7853200,
+    "printed_rank": null
+   },
+   {
+    "bidder": "CMR CIVIL LLC",
+    "amount_usd": 8164763.36,
+    "printed_rank": null
+   },
+   {
+    "bidder": "JR CRUZ CORP.",
+    "amount_usd": 8167000,
+    "printed_rank": null
+   },
+   {
+    "bidder": "TRIUMPH CONSTRUCTION CORP.",
+    "amount_usd": 8288672,
+    "printed_rank": null
+   },
+   {
+    "bidder": "NEW YORK CONCRETE CORP.",
+    "amount_usd": 9458646,
+    "printed_rank": null
+   },
+   {
+    "bidder": "PADILLA CONSTRUCTION SERVICES INC",
+    "amount_usd": 9896170.4,
+    "printed_rank": null
+   },
+   {
+    "bidder": "DIFAZIO IND., LLC DBA DIFAZIO INDUSTRIES",
+    "amount_usd": 11825171,
+    "printed_rank": null
+   }
+  ],
+  "reasons": [
+   "fewer_pages_than_the_file_prints"
+  ],
+  "source": {
+   "publisher": "NYC Department of Environmental Protection",
+   "page": "https://www.nyc.gov/assets/dep/downloads/pdf/about/bids-and-proposals/bid-results.pdf",
+   "url": "https://www.nyc.gov/assets/dep/downloads/pdf/about/bids-and-proposals/bid-results.pdf",
+   "sha256": "1ad360a36400e21077adef527342cd24e334618937c6000286478a48765e176d",
+   "read_on": "2026-12-26",
+   "still_listed": true
+  },
+  "city_record_notice": {
+   "url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261027025",
+   "title": "82627B0009-BEPA: GI-CONS-4: Installation of green infrastructure at various NYC Parks in Queens and The Bronx",
+   "published_on": "2026-11-04"
+  }
+ },
+ "openings/85727B0003.json": {
+  "schema": "cityscroll.bid_ledger_opening.v1",
+  "build_commit": "example-commit",
+  "id": "DCAS-85727B0003",
+  "agency": "DCAS",
+  "contract_number": null,
+  "pin": "85727B0003",
+  "epin": "85727B0003",
+  "title": "OIL PRODUCTS: Lubricating, Automotive",
+  "opened_on": "2026-12-16",
+  "bids_due_on": null,
+  "bidder_count": 0,
+  "bidders_complete": false,
+  "low_bidder": null,
+  "low_amount_usd": null,
+  "engineers_estimate_usd": null,
+  "state": "partial",
+  "epin_from": "bid_results",
+  "category": null,
+  "bids": [],
+  "listed_without_a_price": [
+   "DAVID WEBER OIL COMPANY",
+   "NCH CORPORATION",
+   "LUBENET LLC",
+   "RELADYNE NORTHEAST LLC",
+   "MOOVE NA DISTRIBUTION LLC",
+   "SAFETY KLEEN SYSTEMS INC."
+  ],
+  "reasons": [
+   "class_without_a_total",
+   "row_not_read"
+  ],
+  "source": {
+   "publisher": "NYC Department of Citywide Administrative Services",
+   "page": "https://www.nyc.gov/site/dcas/business/recent-citywide-bid-tabulations.page",
+   "url": "https://www.nyc.gov/assets/dcas/downloads/pdf/business/bidtabs/2026/85727B0003.pdf",
+   "sha256": "27b583f259c31a87558283b47507350448c5e8d7d7a843cef2a562088797642b",
+   "read_on": "2026-12-26",
+   "still_listed": true
+  }
+ },
+ "openings/84125B0014.json": {
+  "schema": "cityscroll.bid_ledger_opening.v1",
+  "build_commit": "example-commit",
+  "id": "DOT-84125MBTR687",
+  "agency": "DOT",
+  "contract_number": null,
+  "pin": "84125MBTR687",
+  "epin": "84125B0014",
+  "title": "FURNISH AND INSTALL TRAFFIC SIGNALS EQUIPMENT THROUGHOUT NEW YORK CITY",
+  "opened_on": "2025-06-04",
+  "bids_due_on": "2025-06-04",
+  "bidder_count": 4,
+  "bidders_complete": true,
+  "low_bidder": "E-J Electric Installation Co.",
+  "low_amount_usd": 45560000,
+  "engineers_estimate_usd": null,
+  "state": "clean",
+  "epin_from": "bid_results",
+  "category": "DIVISION OF TRAFFIC OPERATIONS",
+  "bids": [
+   {
+    "bidder": "Hylan Datacom & Electrical, LLC.",
+    "amount_usd": 49605999.48,
+    "printed_rank": 2
+   },
+   {
+    "bidder": "E-J Electric Installation Co.",
+    "amount_usd": 45560000,
+    "printed_rank": 1
+   },
+   {
+    "bidder": "Welsbach Electric Corp.",
+    "amount_usd": 55868738,
+    "printed_rank": 3
+   },
+   {
+    "bidder": "Hellman Electric LLC",
+    "amount_usd": 58980690.6,
+    "printed_rank": 4
+   }
+  ],
+  "reasons": [],
+  "awarded_vendor_listed": "E-J Electric Installation Co..",
+  "source": {
+   "publisher": "NYC Department of Transportation",
+   "page": "https://a841-dotwebpcard01.nyc.gov/OnlineBids/Solicitations/Closed?page=1&pageSize=500",
+   "url": "https://a841-dotwebpcard01.nyc.gov/OnlineBids/pdf/br_84125MBTR687.pdf",
+   "sha256": "b14cba1b295030d61cb7ff435b279998200473e659cf9964be12095ba71ebd02",
+   "read_on": "2026-12-26",
+   "still_listed": true
+  }
+ },
+ "openings/84124B0006.json": {
+  "schema": "cityscroll.bid_ledger_opening.v1",
+  "build_commit": "example-commit",
+  "id": "DOT-84124MBTR639",
+  "agency": "DOT",
+  "contract_number": null,
+  "pin": "84124MBTR639",
+  "epin": "84124B0006",
+  "title": "FURNISH AND INSTALL M2 POLES TO SUPPORT GANTRY SIGNS THROUGHOUT NYC",
+  "opened_on": "2025-03-05",
+  "bids_due_on": "2025-03-05",
+  "bidder_count": 4,
+  "bidders_complete": true,
+  "low_bidder": "EJ Electric Installation Co.",
+  "low_amount_usd": 1599500,
+  "engineers_estimate_usd": null,
+  "state": "clean",
+  "epin_from": "bid_results",
+  "category": "DIVISION OF TRAFFIC OPERATIONS",
+  "bids": [
+   {
+    "bidder": "Welsbach Electric Corp",
+    "amount_usd": 1939119,
+    "printed_rank": 3
+   },
+   {
+    "bidder": "Hellman Electric LLC.",
+    "amount_usd": 2444278,
+    "printed_rank": 4
+   },
+   {
+    "bidder": "EJ Electric Installation Co.",
+    "amount_usd": 1599500,
+    "printed_rank": 1
+   },
+   {
+    "bidder": "Hylan Datacom & Electrical LLC.",
+    "amount_usd": 1782824.8,
+    "printed_rank": 2
+   }
+  ],
+  "reasons": [],
+  "source": {
+   "publisher": "NYC Department of Transportation",
+   "page": "https://a841-dotwebpcard01.nyc.gov/OnlineBids/Solicitations/Closed?page=1&pageSize=500",
+   "url": "https://a841-dotwebpcard01.nyc.gov/OnlineBids/pdf/br_84124MBTR639.pdf",
+   "sha256": "2a1a6ef5e7a3b1413be486b1f31d981def233df16b4d8a0ffd4fe929cfbf0d28",
+   "read_on": "2026-12-26",
+   "still_listed": true
+  }
+ },
+ "openings/84122B0013.json": {
+  "schema": "cityscroll.bid_ledger_opening.v1",
+  "build_commit": "example-commit",
+  "id": "DOT-84122MBTR497",
+  "agency": "DOT",
+  "contract_number": null,
+  "pin": "84122MBTR497",
+  "epin": "84122B0013",
+  "title": "TRAFFIC SIGNAL MAINTENANCE OF ILLUMINATED TRAFFIC CONTROL DEVICES IN THE BOROUGH OF MANHATTAN IN THE CITY OF NEW YORK",
+  "opened_on": "2022-05-19",
+  "bids_due_on": "2022-05-19",
+  "bidder_count": 5,
+  "bidders_complete": false,
+  "low_bidder": null,
+  "low_amount_usd": null,
+  "engineers_estimate_usd": null,
+  "state": "partial",
+  "epin_from": "bid_results",
+  "category": "DIVISION OF TRAFFIC",
+  "bids": [
+   {
+    "bidder": "E-J Electric Installation Co.",
+    "amount_usd": 25170670,
+    "printed_rank": 3,
+    "lot": "MANHATTAN"
+   },
+   {
+    "bidder": "Hylan Datacom & Electrical LLC.",
+    "amount_usd": 24559364,
+    "printed_rank": 1,
+    "lot": "MANHATTAN"
+   },
+   {
+    "bidder": "Welsbach Electric Corp.",
+    "amount_usd": 26615744.9,
+    "printed_rank": 4,
+    "lot": "MANHATTAN"
+   },
+   {
+    "bidder": "Hellman Electric LLC.",
+    "amount_usd": 24570255.9,
+    "printed_rank": 2,
+    "lot": "MANHATTAN"
+   },
+   {
+    "bidder": "E-J Electric Installation Co.",
+    "amount_usd": 19476200,
+    "printed_rank": 2,
+    "lot": "BRONX"
+   },
+   {
+    "bidder": "Hylan Datacom & Electrical LLC:",
+    "amount_usd": 20444927,
+    "printed_rank": 3,
+    "lot": "BRONX"
+   },
+   {
+    "bidder": "Welsbach Electric Corp.",
+    "amount_usd": 23775489.2,
+    "printed_rank": 4,
+    "lot": "BRONX"
+   },
+   {
+    "bidder": "Hellman Electric LLC.",
+    "amount_usd": 19430634.6,
+    "printed_rank": 1,
+    "lot": "BRONX"
+   },
+   {
+    "bidder": "E-J Electric Installation Co.",
+    "amount_usd": 29882781,
+    "printed_rank": 2,
+    "lot": "BROOKLYN"
+   },
+   {
+    "bidder": "Welsbach Electric Corp.",
+    "amount_usd": 29982758.5,
+    "printed_rank": 3,
+    "lot": "BROOKLYN"
+   },
+   {
+    "bidder": "Hellman Electric LLC.",
+    "amount_usd": 27908937.7,
+    "printed_rank": 1,
+    "lot": "BROOKLYN"
+   },
+   {
+    "bidder": "E-J Electric Installation Co.",
+    "amount_usd": 27547168,
+    "printed_rank": 3,
+    "lot": "QUEENS"
+   },
+   {
+    "bidder": "Welsbach Electric Corp.",
+    "amount_usd": 27172624.3,
+    "printed_rank": 2,
+    "lot": "QUEENS"
+   },
+   {
+    "bidder": "Hellman Electric LLC.",
+    "amount_usd": 25755758.5,
+    "printed_rank": 1,
+    "lot": "QUEENS"
+   },
+   {
+    "bidder": "E-J Electric Installation Co.",
+    "amount_usd": 15033026,
+    "printed_rank": 4,
+    "lot": "STATEN ISLAND"
+   },
+   {
+    "bidder": "Verde Electric Corp.",
+    "amount_usd": 13284594.95,
+    "printed_rank": 3,
+    "lot": "STATEN ISLAND"
+   },
+   {
+    "bidder": "Hylan Datacom & Electrical LLC.",
+    "amount_usd": 11919887,
+    "printed_rank": 1,
+    "lot": "STATEN ISLAND"
+   },
+   {
+    "bidder": "Welsbach Electric Corp.",
+    "amount_usd": 19326418.6,
+    "printed_rank": 5,
+    "lot": "STATEN ISLAND"
+   },
+   {
+    "bidder": "Hellman Electric LLC.",
+    "amount_usd": 13042007.2,
+    "printed_rank": 2,
+    "lot": "STATEN ISLAND"
+   },
+   {
+    "bidder": "E-J Electric Installation Co.",
+    "amount_usd": 31775062,
+    "printed_rank": 1,
+    "lot": "OPTION A MANHATTAN AND BRONX AREA1 & AREA 2"
+   },
+   {
+    "bidder": "Welsbach Electric Corp.",
+    "amount_usd": 34878055.7,
+    "printed_rank": 3,
+    "lot": "OPTION A MANHATTAN AND BRONX AREA1 & AREA 2"
+   },
+   {
+    "bidder": "Hellman Electric LLC.",
+    "amount_usd": 33570135.5,
+    "printed_rank": 2,
+    "lot": "OPTION A MANHATTAN AND BRONX AREA1 & AREA 2"
+   },
+   {
+    "bidder": "E-J Electric Installation Co.",
+    "amount_usd": 40448959,
+    "printed_rank": 1,
+    "lot": "OPTIONB MANHATTAN AND BROOKLYN AREA 1 & AREA3"
+   },
+   {
+    "bidder": "Welsbach Electric Corp",
+    "amount_usd": 41529799.5,
+    "printed_rank": 2,
+    "lot": "OPTIONB MANHATTAN AND BROOKLYN AREA 1 & AREA3"
+   },
+   {
+    "bidder": "Hellman Electric LLC.",
+    "amount_usd": 41979486.4,
+    "printed_rank": 3,
+    "lot": "OPTIONB MANHATTAN AND BROOKLYN AREA 1 & AREA3"
+   },
+   {
+    "bidder": "E-J Electric Installation Co.",
+    "amount_usd": 38957736,
+    "printed_rank": 3,
+    "lot": "OPTIONC MANHATTAN AND QUEENS AREA1 & AREA 4"
+   },
+   {
+    "bidder": "Welsbach Electric Corp.",
+    "amount_usd": 37541884,
+    "printed_rank": 1,
+    "lot": "OPTIONC MANHATTAN AND QUEENS AREA1 & AREA 4"
+   },
+   {
+    "bidder": "Hellman Electric LLC.",
+    "amount_usd": 38544758,
+    "printed_rank": 2,
+    "lot": "OPTIONC MANHATTAN AND QUEENS AREA1 & AREA 4"
+   },
+   {
+    "bidder": "E-J Electric Installation Co.",
+    "amount_usd": 34409973,
+    "printed_rank": 1,
+    "lot": "OPTIOND BRONX AND QUEENS AREA2&AREA4"
+   },
+   {
+    "bidder": "Welsbach Electric Corp.",
+    "amount_usd": 34774730,
+    "printed_rank": 2,
+    "lot": "OPTIOND BRONX AND QUEENS AREA2&AREA4"
+   },
+   {
+    "bidder": "Hellman Electric LLC.",
+    "amount_usd": 34812054.9,
+    "printed_rank": 3,
+    "lot": "OPTIOND BRONX AND QUEENS AREA2&AREA4"
+   },
+   {
+    "bidder": "E-J Electric Installation Co.",
+    "amount_usd": 40380425,
+    "printed_rank": 1,
+    "lot": "OPTIONE BROOKLYN AND QUEENS AREA3 & AREA 4"
+   },
+   {
+    "bidder": "Welsbach Electric Corp.",
+    "amount_usd": 40975065.1,
+    "printed_rank": 2,
+    "lot": "OPTIONE BROOKLYN AND QUEENS AREA3 & AREA 4"
+   },
+   {
+    "bidder": "Hellman Electric LLC.",
+    "amount_usd": 43205392,
+    "printed_rank": 3,
+    "lot": "OPTIONE BROOKLYN AND QUEENS AREA3 & AREA 4"
+   },
+   {
+    "bidder": "E-J Electric Installation Co.",
+    "amount_usd": 30096743,
+    "printed_rank": 1,
+    "lot": "OPTIONF BROOKLYN AND STATEN ISLAND AREA3 &AREA5"
+   },
+   {
+    "bidder": "Welsbach Electric Corp.",
+    "amount_usd": 34168888.5,
+    "printed_rank": 2,
+    "lot": "OPTIONF BROOKLYN AND STATEN ISLAND AREA3 &AREA5"
+   },
+   {
+    "bidder": "Hellman Electric LLC.",
+    "amount_usd": 34590526.7,
+    "printed_rank": 3,
+    "lot": "OPTIONF BROOKLYN AND STATEN ISLAND AREA3 &AREA5"
+   },
+   {
+    "bidder": "E-J Electric Installation Co.",
+    "amount_usd": 26626684,
+    "printed_rank": 2,
+    "lot": "OPTIONG MANHATTAN AND STATEN ISLAND AREA1&AREA5"
+   },
+   {
+    "bidder": "Hylan Datacom & Electrical LLC.",
+    "amount_usd": 23489078.5,
+    "printed_rank": 1,
+    "lot": "OPTIONG MANHATTAN AND STATEN ISLAND AREA1&AREA5"
+   },
+   {
+    "bidder": "Welsbach Electric Corp.",
+    "amount_usd": 32270400.8,
+    "printed_rank": 4,
+    "lot": "OPTIONG MANHATTAN AND STATEN ISLAND AREA1&AREA5"
+   },
+   {
+    "bidder": "Hellman Electric LLC.",
+    "amount_usd": 28657418.3,
+    "printed_rank": 3,
+    "lot": "OPTIONG MANHATTAN AND STATEN ISLAND AREA1&AREA5"
+   }
+  ],
+  "lots": [
+   {
+    "name": "MANHATTAN",
+    "bids": 4,
+    "low_bidder": "Hylan Datacom & Electrical LLC.",
+    "low_amount_usd": 24559364
+   },
+   {
+    "name": "BRONX",
+    "bids": 4,
+    "low_bidder": "Hellman Electric LLC.",
+    "low_amount_usd": 19430634.6
+   },
+   {
+    "name": "BROOKLYN",
+    "bids": 3,
+    "low_bidder": "Hellman Electric LLC.",
+    "low_amount_usd": 27908937.7
+   },
+   {
+    "name": "QUEENS",
+    "bids": 3,
+    "low_bidder": "Hellman Electric LLC.",
+    "low_amount_usd": 25755758.5
+   },
+   {
+    "name": "STATEN ISLAND",
+    "bids": 5,
+    "low_bidder": "Hylan Datacom & Electrical LLC.",
+    "low_amount_usd": 11919887
+   },
+   {
+    "name": "OPTION A MANHATTAN AND BRONX AREA1 & AREA 2",
+    "bids": 3,
+    "low_bidder": "E-J Electric Installation Co.",
+    "low_amount_usd": 31775062
+   },
+   {
+    "name": "OPTIONB MANHATTAN AND BROOKLYN AREA 1 & AREA3",
+    "bids": 3,
+    "low_bidder": "E-J Electric Installation Co.",
+    "low_amount_usd": 40448959
+   },
+   {
+    "name": "OPTIONC MANHATTAN AND QUEENS AREA1 & AREA 4",
+    "bids": 3,
+    "low_bidder": "Welsbach Electric Corp.",
+    "low_amount_usd": 37541884
+   },
+   {
+    "name": "OPTIOND BRONX AND QUEENS AREA2&AREA4",
+    "bids": 3,
+    "low_bidder": "E-J Electric Installation Co.",
+    "low_amount_usd": 34409973
+   },
+   {
+    "name": "OPTIONE BROOKLYN AND QUEENS AREA3 & AREA 4",
+    "bids": 3,
+    "low_bidder": "E-J Electric Installation Co.",
+    "low_amount_usd": 40380425
+   },
+   {
+    "name": "OPTIONF BROOKLYN AND STATEN ISLAND AREA3 &AREA5",
+    "bids": 3,
+    "low_bidder": "E-J Electric Installation Co.",
+    "low_amount_usd": 30096743
+   },
+   {
+    "name": "OPTIONG MANHATTAN AND STATEN ISLAND AREA1&AREA5",
+    "bids": 4,
+    "low_bidder": "Hylan Datacom & Electrical LLC.",
+    "low_amount_usd": 23489078.5
+   }
+  ],
+  "read_from_a_scan": true,
+  "reasons": [
+   "pages_print_different_values",
+   "pin_not_read",
+   "tax_number_differs_from_page_text"
+  ],
+  "awarded_vendor_listed": "E-J ELECTRIC INSTALLATION COMPANY",
+  "source": {
+   "publisher": "NYC Department of Transportation",
+   "page": "https://a841-dotwebpcard01.nyc.gov/OnlineBids/Solicitations/Closed?page=1&pageSize=500",
+   "url": "https://a841-dotwebpcard01.nyc.gov/OnlineBids/pdf/br_84122MBTR497.pdf",
+   "sha256": "8d88b64411b5de454f241170642312c3783cf7454b35768447752cdd38af458c",
+   "read_on": "2026-12-26",
+   "still_listed": true
+  }
+ },
+ "openings/84119MBAD260.json": {
+  "schema": "cityscroll.bid_ledger_opening.v1",
+  "build_commit": "example-commit",
+  "id": "DOT-84119MBAD260",
+  "agency": "DOT",
+  "contract_number": null,
+  "pin": "84119MBAD260",
+  "epin": null,
+  "title": "Spill Response and Environmental Remediation.",
+  "opened_on": null,
+  "bids_due_on": "2019-04-08",
+  "bidder_count": 1,
+  "bidders_complete": true,
+  "low_bidder": null,
+  "low_amount_usd": null,
+  "engineers_estimate_usd": null,
+  "state": "partial",
+  "epin_from": null,
+  "category": "DIVISION OF ADMINISTRATION",
+  "bids": [
+   {
+    "bidder": "Miller Environmental Group, Inc.",
+    "amount_usd": null,
+    "printed_rank": 1
+   }
+  ],
+  "reasons": [
+   "amount_not_read",
+   "opening_date_not_read"
+  ],
+  "awarded_vendor_listed": "Miller Environmental Group, Inc.",
+  "source": {
+   "publisher": "NYC Department of Transportation",
+   "page": "https://a841-dotwebpcard01.nyc.gov/OnlineBids/Solicitations/Closed?page=1&pageSize=500",
+   "url": "https://a841-dotwebpcard01.nyc.gov/OnlineBids/pdf/br_84119MBAD260.pdf",
+   "sha256": "9dd2f6e8c57d36d314f94be44c5d31581182bf7e73c906ea532881cc9e0eb2dd",
+   "read_on": "2026-12-26",
+   "still_listed": true
+  }
+ }
+}

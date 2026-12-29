@@ -23,6 +23,8 @@ import { workerD1NoticeSearch } from "../src/lib/notices.mjs";
 import { mcpCitedPassagesInput, mcpExamsBrowseInput, mcpFederatedSearchInput, mcpMeetingsBrowseInput, mcpNoticeGetInput, mcpNoticeSearchInput, mcpRulesBrowseInput, workerExamsBrowse, workerRulesBrowse } from "../src/mcp.mjs";
 import { mcpContractsAnalysisInput } from "../src/contracts.mjs";
 import { executeProcurementOversight } from "../../capabilities/procurement_oversight.mjs";
+import { executeBidOpeningsBrowse } from "../../capabilities/bid_openings.mjs";
+import { mcpBidOpeningsBrowse, mcpBidOpeningsBrowseInput } from "../src/bid_openings.mjs";
 import { mcpProcurementOversightInput, workerProcurementOversight } from "../src/procurement_oversight.mjs";
 import { executeVendorPayments } from "../../capabilities/vendor_payments.mjs";
 import { mcpVendorPaymentsInput, workerVendorPayments } from "../src/vendor_payments.mjs";
@@ -35,6 +37,9 @@ import { workerPeopleOrganizations } from "../src/people_organizations.mjs";
 import { workerMeetingGet, workerMeetingsBrowse } from "../src/hearings.mjs";
 import { workerLandProjects } from "../src/land_projects.mjs";
 import { buildProcurementBrowseCapabilityIndex } from "../../site/procurement_browse_capability_index.mjs";
+
+// Published bid records, cut to a few openings.
+const BID_LEDGER_SLICE = JSON.parse(readFileSync(new URL("./fixtures/bid-ledger/release-slice.json", import.meta.url), "utf8"));
 
 export const CAPABILITY_TOOL_CASES = Object.freeze([
   Object.freeze({
@@ -88,6 +93,11 @@ export const CAPABILITY_TOOL_CASES = Object.freeze([
     capabilityReference: "contracts.browse@1",
     name: "browse_contracts",
     arguments: Object.freeze({ vendor: "Remote Vendor", limit: 1 }),
+  }),
+  Object.freeze({
+    capabilityReference: "bid_openings.browse@1",
+    name: "browse_bid_openings",
+    arguments: Object.freeze({ number: "82626B0055" }),
   }),
   Object.freeze({
     capabilityReference: "contracts.analysis@1",
@@ -388,6 +398,11 @@ export function createRemoteMcpFixtureEnv() {
       PEOPLE_ORGANIZATIONS_READ_MODEL: PEOPLE_ORGANIZATIONS_MODEL,
       RULES_DOMAIN_MODEL: RULES_READ_MODEL,
       EXAMS_READ_MODEL,
+      BID_LEDGER_STORE: {
+        index: async () => BID_LEDGER_SLICE["index.json"],
+        bidders: async () => BID_LEDGER_SLICE["bidders.json"],
+        opening: async (path) => ({ document: BID_LEDGER_SLICE[path], sha256: createHash("sha256").update(`${JSON.stringify(BID_LEDGER_SLICE[path])}\n`).digest("hex") }),
+      },
     },
     reads,
     close() { sqlite.close(); },
@@ -449,6 +464,10 @@ export async function directCapabilityResults(env) {
   results.set("get_vendor_payments", await executeVendorPayments(
     workerVendorPayments(env),
     mcpVendorPaymentsInput(argsFor("get_vendor_payments")),
+  ));
+  results.set("browse_bid_openings", await executeBidOpeningsBrowse(
+    mcpBidOpeningsBrowse(env),
+    mcpBidOpeningsBrowseInput(argsFor("browse_bid_openings")),
   ));
   results.set("get_procurement_oversight", await executeProcurementOversight(
     workerProcurementOversight(env),

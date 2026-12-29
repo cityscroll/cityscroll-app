@@ -9,6 +9,7 @@ import { boundResearchToolResult, decodeOffsetCursor, encodeOffsetCursor, fitRes
 //   get_entity_relationships     — one bounded, evidence-bearing public graph
 //   retrieve_cited_passages      — typed source passages only (no model call, cheap)
 //   get_contract / browse_contracts — canonical Contracts objects from the shared read model
+//   browse_bid_openings          — who bid and what they asked, from the published bid records
 //   preview_watch                — plain English → lens filter → live results (LLM, metered)
 //   create_watch                 — named clients only during the browser signup abuse hold
 // No list/delete tools: watch management stays behind the emailed unsubscribe links,
@@ -72,6 +73,7 @@ import { executeProcurementOversight, formatProcurementOversightText } from "../
 import { mcpProcurementOversightInput, workerProcurementOversight } from "./procurement_oversight.mjs";
 import { executeVendorPayments, formatVendorPaymentsBlock, formatVendorPaymentsText } from "../../capabilities/vendor_payments.mjs";
 import { mcpVendorPaymentsInput, workerVendorPayments } from "./vendor_payments.mjs";
+import { bidOpeningsBesideContracts, executeBidOpeningsBrowse, formatBidOpeningsText, mcpBidOpeningsBrowse, mcpBidOpeningsBrowseInput } from "./bid_openings.mjs";
 import { executeRulesBrowse, rulesBrowseProvider, RULES_BROWSE_LIMITS } from "../../capabilities/rules.mjs";
 import { executeExamsBrowse, examsBrowseProvider, EXAMS_BROWSE_LIMITS } from "../../capabilities/exams.mjs";
 import {
@@ -602,7 +604,17 @@ async function callTool(env, req, name, args, { federatedProvider = null } = {})
         return toolError(`limit must be a whole number from ${CONTRACTS_BROWSE_LIMITS.minimum} through ${CONTRACTS_BROWSE_LIMITS.maximum}.`);
       }
       const result = await executeContractsBrowse(workerProcurementContracts(env).browse, input);
+      const opened = result.availability === "empty" ? await bidOpeningsBesideContracts(env, input.query) : null;
+      if (opened) return structuredResult({ ...result, bid_openings: opened }, `${formatContractsBrowseText(result)}\n\n${opened.message}`);
       return listResult(name, args, result, formatContractsBrowseText, (row) => contractsBrowseCursor(row, input));
+    }
+    case "browse_bid_openings": {
+      try {
+        const result = await executeBidOpeningsBrowse(mcpBidOpeningsBrowse(env), mcpBidOpeningsBrowseInput(args));
+        return structuredResult(result, formatBidOpeningsText(result));
+      } catch (error) {
+        return toolError(error?.message || "Bid openings request is invalid.");
+      }
     }
     case "analyze_contracts": {
       const input = mcpContractsAnalysisInput(args);
