@@ -53,7 +53,7 @@ export const RESEARCH_READ_SURFACES = Object.freeze(["analytical_read", "graph_e
  * refused; nothing is truncated silently.
  */
 export const RESEARCH_READ_LIMITS = Object.freeze({
-  maxReleaseRows: 5000,
+  maxReleaseRows: 40000,
   maxFamilies: 16,
   maxRowsPerEntity: 200,
   maxPageSize: 50,

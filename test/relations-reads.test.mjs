@@ -230,8 +230,8 @@ const REFUSALS = [
   ["method_version_mismatch", (p) => { p.projection.method_version = 2; }],
   ["evidence_method_version_mismatch", (p) => { evidenceOf(p).method_version = 2; }],
   ["evidence_token_invalid", (p) => { const token = "e".repeat(121); for (const row of rowsOf(p.release, "ev1")) row.value = token; evidenceOf(p).token = token; }],
-  ["resource_limit", (p) => { p.projection.evidence = Array(5001).fill(evidenceOf(p)); }],
-  ["resource_limit", (p) => { p.release.rows = Array(5001).fill(p.release.rows[0]); }],
+  ["resource_limit", (p) => { p.projection.evidence = Array(contract.limits.maxEvidence + 1).fill(evidenceOf(p)); }],
+  ["resource_limit", (p) => { p.release.rows = Array(contract.limits.maxReleaseRows + 1).fill(p.release.rows[0]); }],
   ["entity_fanout_exceeds_bound", (p) => {
     const row = outRow(p);
     for (let index = 0; index < 200; index += 1) p.release.rows.push({ ...row, row_id: `more.${index}` });

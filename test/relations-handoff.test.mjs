@@ -184,7 +184,7 @@ test("the contract's ceilings are the release reader's own, and a larger release
   const [row] = release.rows;
   const rows = Array.from({ length: contract.limits.maxReleaseRows + 1 }, (_, at) => ({ ...row, row_id: `r${at}` }));
   const refused = validateRelationEvidence(projection, { ...release, rows }, contract);
-  assert.deepEqual([refused.reason, refused.resource, refused.limit, refused.required], ["resource_limit", "release_rows", 5000, 5001]);
+  assert.deepEqual([refused.reason, refused.resource, refused.limit, refused.required], ["resource_limit", "release_rows", contract.limits.maxReleaseRows, contract.limits.maxReleaseRows + 1]);
 });
 
 test("the negative vector and every boundary change are refused with a named reason", () => {
