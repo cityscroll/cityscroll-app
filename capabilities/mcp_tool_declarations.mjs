@@ -40,12 +40,6 @@ import {
   ENTITY_RELATIONSHIPS_PROVIDER_ID,
 } from "./entity_relationships.mjs";
 import {
-  CITED_PASSAGES_CAPABILITY_REFERENCE,
-  CITED_PASSAGES_LIMITS,
-  CITED_PASSAGES_PROVIDER_ID,
-  CITED_PASSAGES_REPRESENTATIONS,
-} from "./cited_passages.mjs";
-import {
   CONTRACT_GET_CAPABILITY_REFERENCE,
   CONTRACT_GET_LIMITS,
   CONTRACT_GET_PROVIDER_ID,
@@ -199,16 +193,6 @@ export const MCP_NOTICE_GET_ADAPTER = Object.freeze({
   tool: "get_notice",
   surface: "MCP",
   representations: NOTICE_GET_REPRESENTATIONS,
-});
-
-export const MCP_CITED_PASSAGES_ADAPTER = Object.freeze({
-  id: "mcp.retrieve_cited_passages@1",
-  capabilityReference: CITED_PASSAGES_CAPABILITY_REFERENCE,
-  providerId: CITED_PASSAGES_PROVIDER_ID,
-  route: "POST /mcp",
-  tool: "retrieve_cited_passages",
-  surface: "MCP",
-  representations: CITED_PASSAGES_REPRESENTATIONS,
 });
 
 export const MCP_ENTITY_DOSSIER_ADAPTER = Object.freeze({
@@ -828,24 +812,6 @@ const MCP_REGISTERED_AND_PILOT_TOOLS = [
     annotations: MCP_PUBLIC_READ_ANNOTATIONS,
   },
   {
-    name: "retrieve_cited_passages",
-    description: "Retrieve source passages with stable citations and exact source joins. Returns source text only. hard_scope.corpus includes observed_on, source_families with coverage and source publication-date bounds, record_count, and passage_count even when no citations match. It does not generate an answer or infer civic relationships.",
-    inputSchema: {
-      type: "object", additionalProperties: false,
-      properties: {
-        query: { type: "string", minLength: 1, maxLength: 240, description: "The resident's original search terms." },
-        source_family: { type: "string", enum: SEMANTIC_SOURCE_FAMILIES },
-        body_id: { type: "string", maxLength: 120, description: "Exact civic body identifier." },
-        published_from: { type: "string", format: "date" },
-        published_to: { type: "string", format: "date" },
-        limit: { type: "integer", minimum: 1, maximum: 20, default: 10 },
-      },
-      required: ["query"],
-    },
-    outputSchema: CITED_RETRIEVAL_OUTPUT_SCHEMA,
-    annotations: MCP_PUBLIC_READ_ANNOTATIONS,
-  },
-  {
     name: "get_contract",
     description: "Get one public contract by its exact ID. Uses the same Contracts record as CityScroll. Includes source links, coverage, freshness, amount validity, and lifecycle facts when available.",
     inputSchema: {
@@ -1217,17 +1183,6 @@ const MCP_REGISTERED_AND_PILOT_TOOL_BINDINGS = Object.freeze([
     authorityClass: "public_read",
     storeAccess: "provider-only",
     bounds: ENTITY_RELATIONSHIPS_LIMITS,
-    annotations: MCP_PUBLIC_READ_ANNOTATIONS,
-  }),
-  Object.freeze({
-    name: "retrieve_cited_passages",
-    operationClass: "read",
-    schemaReference: CITED_PASSAGES_CAPABILITY_REFERENCE,
-    capabilityReference: CITED_PASSAGES_CAPABILITY_REFERENCE,
-    adapterId: MCP_CITED_PASSAGES_ADAPTER.id,
-    authorityClass: "public_read",
-    storeAccess: "provider-only",
-    bounds: CITED_PASSAGES_LIMITS,
     annotations: MCP_PUBLIC_READ_ANNOTATIONS,
   }),
   Object.freeze({

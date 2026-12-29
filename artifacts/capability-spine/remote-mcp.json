@@ -8,7 +8,7 @@
   "evidence_class": "local_protocol_interop",
   "evidence_notes": "Exercises the current MCP SDK client against handleMcp() with the client transport's fetch overridden to dispatch in-process. It proves protocol and semantic parity, not that a deployed https://api.cityscroll.org/mcp endpoint is reachable.",
   "execution_environment": "node-intercepted-transport-fixture",
-  "fixture_sha256": "7ee58db101af36b0887a97c9b40fd525b4d816b840712b093333e6f97799db61",
+  "fixture_sha256": "9265c20dd6f84fa38ddea0463872af6fd16d9098109dfe783b31a3867b638648",
   "layers": {
     "adapter_policy": "worker/src/mcp.mjs plus capabilities/mcp_tool_declarations.mjs",
     "cloudflare_os_runtime": "downstream and not built by cs-06",
@@ -18,7 +18,7 @@
   "policy_boundary": {
     "mutation_capabilities": 0,
     "raw_store_bindings_exposed": 0,
-    "registered_public_tools": 22,
+    "registered_public_tools": 21,
     "unregistered_public_tools": 0
   },
   "protocol": {
@@ -159,33 +159,6 @@
       "store_access": "provider-only",
       "store_read_operations": 1,
       "store_rows_read": 3
-    },
-    {
-      "adapter_id": "mcp.retrieve_cited_passages@1",
-      "adapter_semantic_sha256": "d6b19f86cd5b47d81cb23afd7bc67030d654bcc39474a5dadb04351b6a2f49a3",
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true
-      },
-      "authority_class": "public_read",
-      "bounds": {
-        "bodyIdMaximumLength": 120,
-        "defaultResults": 10,
-        "maximumResults": 20,
-        "queryMaximumLength": 240
-      },
-      "calls": 1,
-      "capability_reference": "cited.passages.retrieve@1",
-      "direct_semantic_sha256": "d6b19f86cd5b47d81cb23afd7bc67030d654bcc39474a5dadb04351b6a2f49a3",
-      "name": "retrieve_cited_passages",
-      "operation_class": "read",
-      "parity": "pass",
-      "provider_id": "worker-semantic.cited-passages",
-      "store_access": "provider-only",
-      "store_read_operations": 0,
-      "store_rows_read": 0
     },
     {
       "adapter_id": "mcp.get_contract@1",
@@ -625,11 +598,11 @@
     }
   ],
   "request_counts": {
-    "capability_calls": 22,
+    "capability_calls": 21,
     "initialize": 1,
     "list_tools": 1,
     "optional_get_probe": 1,
-    "post_requests": 25
+    "post_requests": 24
   },
   "schema": "cityscroll.remote_mcp_public_adapter_receipt.v1",
   "source_scan": {

@@ -157,3 +157,16 @@ test("a read recorded by day alone keeps its day", () => {
   assert.match(oldCopyNotice([date]), /September 14, 2026/);
   assert.equal(recordDate("payments", "2026-12-29T04:35:39.293Z").last_read_at, "2026-12-29T04:35:39.293Z");
 });
+
+test("single-row contract sources like NYCHA still report their read date", () => {
+  const result = {
+    availability: "complete",
+    results: [],
+    coverage: {
+      sources: {
+        checkbook_nycha_contracts: { row_count: 1, generated_at: "2026-12-29T00:00:00.000Z" },
+      },
+    },
+  };
+  assert.deepEqual(dates("browse_contracts", result), [["nycha_contracts", "2026-12-29", "current"]]);
+});

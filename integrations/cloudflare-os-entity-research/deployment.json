@@ -26,7 +26,7 @@
   "grant": {
     "authority_class": "public_read",
     "capability_references": [
-      "cited.passages.retrieve@1",
+      "contracts.browse@1",
       "entity.dossier.get@1",
       "entity.relationships.get@1",
       "notice.search@1"
@@ -35,7 +35,7 @@
       "get_entity_dossier",
       "get_entity_relationships",
       "search_notices",
-      "retrieve_cited_passages"
+      "browse_contracts"
     ],
     "write_tools": []
   },

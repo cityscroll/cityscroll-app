@@ -24,7 +24,6 @@ const REQUIRED_REFERENCES = [
   "notice.search@1",
   "entity.dossier.get@1",
   "entity.relationships.get@1",
-  "cited.passages.retrieve@1",
 ];
 
 function check(receipt, reference) {
@@ -68,13 +67,6 @@ test("local semantic scout proves the four registered civic capabilities", async
   assert.equal(relationships.counts.edges, 5);
   assert.ok(relationships.provenance.every(({ source_fields: fields }) => fields.length > 0));
   assert.ok(relationships.evidence.confidence.every((confidence) => !Object.hasOwn(confidence, "score")));
-
-  const cited = check(receipt, "cited.passages.retrieve@1").actual_projection;
-  assert.equal(cited.availability, "partial");
-  assert.equal(cited.counts.citations, 1);
-  assert.equal(cited.evidence.exact_joins[0].state, "matched");
-  assert.equal(cited.evidence.exact_joins[0].passage_id, cited.identity.citation_ids[0]);
-  assert.equal(cited.freshness[0].state, "observed");
   assert.ok(receipt.checks.every(({ actual_projection: projection }) => projection.public_redaction.passed));
 });
 
@@ -111,11 +103,6 @@ test("seeded semantic corruptions fail with exact agent-readable JSON paths", as
       name: "source provenance",
       path: "checks[1].actual_projection.provenance.linked_sources[0]",
       mutate(receipt) { receipt.checks[1].actual_projection.provenance.linked_sources[0] = "unknown:source"; },
-    },
-    {
-      name: "citation exact join",
-      path: "checks[3].actual_projection.evidence.exact_joins[0].state",
-      mutate(receipt) { receipt.checks[3].actual_projection.evidence.exact_joins[0].state = "unknown"; },
     },
     {
       name: "edge vocabulary",
@@ -161,7 +148,7 @@ test("seeded semantic corruptions fail with exact agent-readable JSON paths", as
 
 test("verifier CLI exits nonzero and prints the semantic JSON path", async () => {
   const receipt = await buildCapabilitySemanticScoutReceipt(FIXTURE);
-  receipt.checks[3].actual_projection.evidence.exact_joins[0].state = "unknown";
+  receipt.checks[2].actual_projection.evidence.edge_types[0] = "associated_with";
   const directory = mkdtempSync(join(tmpdir(), "crol-semantic-scout-"));
   const path = join(directory, "corrupt.json");
   try {
@@ -174,7 +161,7 @@ test("verifier CLI exits nonzero and prints the semantic JSON path", async () =>
     assert.equal(result.status, 1);
     assert.match(
       result.stderr,
-      /checks\[3\]\.actual_projection\.evidence\.exact_joins\[0\]\.state/,
+      /checks\[2\]\.actual_projection\.evidence\.edge_types\[0\]/,
     );
   } finally {
     rmSync(directory, { recursive: true, force: true });

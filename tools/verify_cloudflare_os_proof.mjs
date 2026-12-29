@@ -138,7 +138,7 @@ function validateGrantInventory(listedTools) {
   const publicBindings = new Map(MCP_PUBLIC_CAPABILITY_TOOL_BINDINGS.map((binding) => [binding.name, binding]));
   const registryReferences = new Set(CAPABILITY_REGISTRY.map(({ reference }) => reference));
   const allowedNames = REQUIRED_TOOL_GRANT.map(({ name }) => name);
-  assertEqual(allowedNames, ["get_entity_dossier", "get_entity_relationships", "search_notices", "retrieve_cited_passages"], "exact grant order drifted");
+  assertEqual(allowedNames, ["get_entity_dossier", "get_entity_relationships", "search_notices", "browse_contracts"], "exact grant order drifted");
   assertEqual(new Set(allowedNames).size, 4, "grant is not exactly four tools");
   for (const grant of REQUIRED_TOOL_GRANT) {
     const binding = publicBindings.get(grant.name);
@@ -192,7 +192,7 @@ async function exerciseMcpGatekeeper() {
       callTool,
       entityId: fixture.entity_id,
       noticeQuery: fixture.notice_query,
-      citedQuery: fixture.cited_query,
+      contractVendor: fixture.contract_vendor,
     });
     return { fixtureEnv, requests, workbook, calls, gatekeeper };
   } catch (error) {
@@ -212,14 +212,14 @@ function verifyWorkbook(workbook, calls, fixture) {
   assert(workbook.groups.entity?.capability_reference === "entity.dossier.get@1", "entity group is not dossier output");
   assert(workbook.groups.relationships?.capability_reference === "entity.relationships.get@1", "relationship group is not relationship output");
   assert(workbook.groups.notices?.results, "notice group is missing results");
-  assert(workbook.groups.cited_evidence?.citations, "cited-evidence group is missing citations");
+  assert(workbook.groups.contracts?.results, "contracts group is missing results");
   const hashes = {};
   for (const { name } of calls) {
     const record = workbook.calls.find(({ tool }) => tool === name);
     const result = workbook.groups[
       name === "get_entity_dossier" ? "entity"
         : name === "get_entity_relationships" ? "relationships"
-          : name === "search_notices" ? "notices" : "cited_evidence"
+          : name === "search_notices" ? "notices" : "contracts"
     ];
     hashes[name] = semanticHash(result);
     assert(hashes[name] === fixture.expected.result_semantic_sha256[name], `semantic result hash drifted for ${name}`);
@@ -227,10 +227,10 @@ function verifyWorkbook(workbook, calls, fixture) {
   }
   assertEqual(workbook.groups.notices.results.map(({ request_id: id }) => id).sort(), fixture.expected.notice_request_ids, "notice result identity drifted");
   assertEqual(workbook.groups.relationships.graph.nodes.map(({ id }) => id).sort(), fixture.expected.relationship_node_ids, "relationship node identity drifted");
-  assertEqual(workbook.groups.cited_evidence.citations.map(({ citation_id: id }) => id), fixture.expected.citation_ids, "citation identity drifted");
+  assertEqual(workbook.groups.contracts.results.map(({ procurement_id: id }) => id), fixture.expected.contract_procurement_ids, "contract procurement identity drifted");
   const args = new Map(workbook.calls.map(({ tool, arguments: argumentsValue }) => [tool, argumentsValue]));
   assert(args.get("search_notices").limit === fixture.expected.bounds.notice_limit, "notice limit drifted");
-  assert(args.get("retrieve_cited_passages").limit === fixture.expected.bounds.cited_passage_limit, "cited-passage limit drifted");
+  assert(args.get("browse_contracts").limit === fixture.expected.bounds.contract_limit, "contract limit drifted");
   assert(args.get("get_entity_relationships").depth === fixture.expected.bounds.relationship_depth, "relationship depth drifted");
   assert(args.get("get_entity_relationships").fan_out === fixture.expected.bounds.relationship_fan_out, "relationship fan-out drifted");
   return {
@@ -240,7 +240,7 @@ function verifyWorkbook(workbook, calls, fixture) {
     result_ids: {
       notice_request_ids: fixture.expected.notice_request_ids,
       relationship_node_ids: fixture.expected.relationship_node_ids,
-      citation_ids: fixture.expected.citation_ids,
+      contract_procurement_ids: fixture.expected.contract_procurement_ids,
     },
     bounds: fixture.expected.bounds,
     row_bounds: {
@@ -257,9 +257,9 @@ function verifyWorkbook(workbook, calls, fixture) {
         maximum_results: 100,
         returned_results: workbook.groups.notices.results.length,
       },
-      cited_passages: {
-        maximum_results: 20,
-        returned_citations: workbook.groups.cited_evidence.citations.length,
+      contracts: {
+        maximum_results: 50,
+        returned_contracts: workbook.groups.contracts.results.length,
       },
     },
     provenance: {
@@ -275,9 +275,9 @@ function verifyWorkbook(workbook, calls, fixture) {
           provenance.source,
         ])).values()],
       notice_source_ids: workbook.groups.notices.results.map(({ request_id: id }) => `city_record:${id}`),
-      cited_sources: workbook.groups.cited_evidence.citations.map(({ source }) => ({
-        id: source.id,
-        url: source.url,
+      contract_sources: workbook.groups.contracts.results.map(({ procurement_id: id, provenance }) => ({
+        id,
+        source_observations: (provenance?.source_observations || []).map(({ source_observation_ref: ref }) => ref),
       })),
     },
     model_enabled: workbook.model_enabled,

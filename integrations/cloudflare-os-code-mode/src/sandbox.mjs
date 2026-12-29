@@ -12,7 +12,7 @@ export const GRANTED_TOOL_NAMES = Object.freeze([
   "get_entity_dossier",
   "get_entity_relationships",
   "search_notices",
-  "retrieve_cited_passages",
+  "browse_contracts",
 ]);
 
 export const PINNED_PROGRAM_SOURCE = `async () => {
@@ -27,12 +27,11 @@ export const PINNED_PROGRAM_SOURCE = `async () => {
     agency: "Department of Design and Construction",
     limit: 10,
   });
-  const cited = await codemode.retrieve_cited_passages({
-    query: citedQuery,
-    source_family: "city_record_notice",
+  const contracts = await codemode.browse_contracts({
+    vendor: contractVendor,
     limit: 10,
   });
-  return { entity, relationships, notices, cited };
+  return { entity, relationships, notices, contracts };
 }`;
 
 const GRANTED = new Set(GRANTED_TOOL_NAMES);
@@ -75,11 +74,11 @@ export async function executePinnedCodeModeProgram({
   callTool,
   entityId,
   noticeQuery,
-  citedQuery,
+  contractVendor,
 }) {
   if (typeof entityId !== "string" || !entityId) throw new TypeError("entityId is required");
   if (typeof noticeQuery !== "string" || !noticeQuery) throw new TypeError("noticeQuery is required");
-  if (typeof citedQuery !== "string" || !citedQuery) throw new TypeError("citedQuery is required");
+  if (typeof contractVendor !== "string" || !contractVendor) throw new TypeError("contractVendor is required");
 
   const invoke = createGrantedInvoker(callTool);
   const records = [];
@@ -91,9 +90,8 @@ export async function executePinnedCodeModeProgram({
       agency: "Department of Design and Construction",
       limit: 10,
     }],
-    ["retrieve_cited_passages", {
-      query: citedQuery,
-      source_family: "city_record_notice",
+    ["browse_contracts", {
+      vendor: contractVendor,
       limit: 10,
     }],
   ];

@@ -23,8 +23,8 @@ export const REQUIRED_TOOL_GRANT = Object.freeze([
     authority_class: "public_read",
   }),
   Object.freeze({
-    name: "retrieve_cited_passages",
-    capability_reference: "cited.passages.retrieve@1",
+    name: "browse_contracts",
+    capability_reference: "contracts.browse@1",
     authority_class: "public_read",
   }),
 ]);
@@ -57,17 +57,17 @@ function callRecord(name, args, response) {
  * callTool function. No model, store binding, or direct HTTP client is needed
  * by the Gadget itself.
  */
-export async function runEntityResearch({ callTool, entityId, noticeQuery, citedQuery }) {
+export async function runEntityResearch({ callTool, entityId, noticeQuery, contractVendor }) {
   if (typeof callTool !== "function") throw new TypeError("callTool is required");
   if (typeof entityId !== "string" || !entityId) throw new TypeError("entityId is required");
   if (typeof noticeQuery !== "string" || !noticeQuery) throw new TypeError("noticeQuery is required");
-  if (typeof citedQuery !== "string" || !citedQuery) throw new TypeError("citedQuery is required");
+  if (typeof contractVendor !== "string" || !contractVendor) throw new TypeError("contractVendor is required");
 
   const calls = [
     ["get_entity_dossier", { entity_id: entityId }],
     ["get_entity_relationships", { entity_id: entityId, depth: 2, fan_out: 12 }],
     ["search_notices", { query: noticeQuery, agency: "Department of Design and Construction", limit: 10 }],
-    ["retrieve_cited_passages", { query: citedQuery, source_family: "city_record_notice", limit: 10 }],
+    ["browse_contracts", { vendor: contractVendor, limit: 10 }],
   ];
   const records = [];
   for (const [name, args] of calls) {
@@ -100,7 +100,7 @@ export function renderEvidenceWorkbook(records) {
       entity: clone(byTool.get("get_entity_dossier").structured_content),
       relationships: clone(byTool.get("get_entity_relationships").structured_content),
       notices: clone(byTool.get("search_notices").structured_content),
-      cited_evidence: clone(byTool.get("retrieve_cited_passages").structured_content),
+      contracts: clone(byTool.get("browse_contracts").structured_content),
     },
     calls: records.map(({ tool, arguments: args }) => ({ tool, arguments: clone(args) })),
   };

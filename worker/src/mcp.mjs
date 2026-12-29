@@ -7,7 +7,6 @@ import { boundResearchToolResult, decodeOffsetCursor, encodeOffsetCursor, fitRes
 //   search_notices / get_notice  — the D1 notices mirror (no model call, cheap)
 //   get_entity_dossier           — one bounded, attributed public entity record
 //   get_entity_relationships     — one bounded, evidence-bearing public graph
-//   retrieve_cited_passages      — typed source passages only (no model call, cheap)
 //   get_contract / browse_contracts — canonical Contracts objects from the shared read model
 //   browse_bid_openings          — who bid and what they asked, from the published bid records
 //   preview_watch                — plain English → lens filter → live results (LLM, metered)
@@ -103,7 +102,6 @@ import {
   MCP_TOOL_BINDINGS,
 } from "../../capabilities/mcp_tool_declarations.mjs";
 export {
-  MCP_CITED_PASSAGES_ADAPTER,
   MCP_CONTRACT_GET_ADAPTER,
   MCP_CONTRACTS_BROWSE_ADAPTER,
   MCP_ORGANIZATIONS_BROWSE_ADAPTER,
@@ -750,42 +748,8 @@ async function answerTool(env, req, name, args, { federatedProvider, dated }) {
       const result = await executeLandDecisionPathGet(workerLandDecisionPathGet(env), input);
       return structuredResult(result, formatLandDecisionPathText(result));
     }
-    case "retrieve_cited_passages": {
-      if (env.SEMANTIC_CANDIDATES_ENABLED === "false") {
-        return toolError("Cited passage retrieval is unavailable right now.");
-      }
-      const query = String(args.query || "").trim();
-      if (!query) return toolError("query is required.");
-      if (query.length > CITED_PASSAGES_LIMITS.queryMaximumLength) return toolError("query must be 240 characters or fewer.");
-      const sourceFamily = String(args.source_family || "").trim() || null;
-      if (sourceFamily && !CITED_PASSAGES_SOURCE_FAMILIES.includes(sourceFamily)) {
-        return toolError("source_family is not part of the cited retrieval corpus.");
-      }
-      const bodyId = String(args.body_id || "").trim() || null;
-      if (bodyId && bodyId.length > CITED_PASSAGES_LIMITS.bodyIdMaximumLength) return toolError("body_id must be 120 characters or fewer.");
-      const publishedFrom = String(args.published_from || "").trim() || null;
-      const publishedTo = String(args.published_to || "").trim() || null;
-      if (publishedFrom && !validIsoDate(publishedFrom)) return toolError("published_from must be a date.");
-      if (publishedTo && !validIsoDate(publishedTo)) return toolError("published_to must be a date.");
-      if (publishedFrom && publishedTo && publishedFrom > publishedTo) {
-        return toolError("published_from must not be after published_to.");
-      }
-      const rawLimit = args.limit == null ? 10 : Number(args.limit);
-      if (!Number.isInteger(rawLimit) || rawLimit < 1 || rawLimit > CITED_PASSAGES_LIMITS.maximumResults) {
-        return toolError("limit must be a whole number from 1 through 20.");
-      }
-      const result = await executeCitedPassages(
-        workerCitedPassages(),
-        mcpCitedPassagesInput(args),
-      );
-      return {
-        content: [{
-          type: "text",
-          text: formatCitedPassagesText(result),
-        }],
-        structuredContent: result,
-      };
-    }
+    case "retrieve_cited_passages":
+      return toolError("retrieve_cited_passages has been retired.");
     case "preview_watch": {
       const lens = String(args.lens || "");
       if (!SUBSCRIBABLE.has(lens)) return toolError("lens must be one of: " + [...SUBSCRIBABLE].join(", "));

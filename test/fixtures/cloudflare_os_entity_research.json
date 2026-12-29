@@ -3,19 +3,19 @@
   "id": "cs-07-acme-entity-research-v1",
   "entity_id": "vendor:stem:ACME CONSTRUCTION",
   "notice_query": "acme construction",
-  "cited_query": "energy conservation",
+  "contract_vendor": "Remote Vendor",
   "expected": {
     "call_order": [
       "get_entity_dossier",
       "get_entity_relationships",
       "search_notices",
-      "retrieve_cited_passages"
+      "browse_contracts"
     ],
     "call_count": 4,
     "model_enabled": false,
     "bounds": {
       "notice_limit": 10,
-      "cited_passage_limit": 10,
+      "contract_limit": 10,
       "relationship_depth": 2,
       "relationship_fan_out": 12
     },
@@ -23,7 +23,7 @@
       "get_entity_dossier": "1a3c257fdf4e19dbdebf044ff6316146c9fa8f8e4ea519158e73642bfa1f0f82",
       "get_entity_relationships": "9e7afdde1e9eb0da3ac87cb39c4bb80b6d9ee0932c5c37284a171b9617966bb4",
       "search_notices": "12b26d9f64f34fb3aae1185a1a7adc2ea9e3a633f42d9799a9280ce6bd83fb9a",
-      "retrieve_cited_passages": "d6b19f86cd5b47d81cb23afd7bc67030d654bcc39474a5dadb04351b6a2f49a3"
+      "browse_contracts": "fb7e804d96b76782817020a2a1a37378aa1f9ab5cfa1612d851370af6571bb40"
     },
     "notice_request_ids": ["20260730001", "20260730002"],
     "relationship_node_ids": [
@@ -33,6 +33,6 @@
       "solicitation:city_record:20260730002",
       "vendor:stem:ACME CONSTRUCTION"
     ],
-    "citation_ids": ["city_record_notice:20260715041:p0001"]
+    "contract_procurement_ids": ["procurement:contract:CTREMOTE"]
   }
 }
