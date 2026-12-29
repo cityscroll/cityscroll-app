@@ -648,6 +648,7 @@ worker/src/lib/batch.mjs
 worker/src/lib/bid_class_coverage.mjs
 worker/src/lib/bid_tabulations_join.mjs
 worker/src/lib/cafe_consent.mjs
+worker/src/lib/capital_project_history.mjs
 worker/src/lib/checkbook_lifecycle.mjs
 worker/src/lib/checkbook_source_records.mjs
 worker/src/lib/city_record_pin_chain_warehouse_lookup.mjs

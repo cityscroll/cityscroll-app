@@ -19,6 +19,7 @@ import {
   handleProductionHeadDataRequest,
   handlePublicGroupReleaseRead,
 } from "./data_plane_production_head.mjs";
+import { handleCapitalProjectRequest } from "./capital_project_history.mjs";
 import { handleVendorPaymentRequest } from "./vendor_payments.mjs";
 
 const DEFAULT_CHANNEL_CACHE_TTL_MS = 30_000;
@@ -125,7 +126,10 @@ export async function handleDataPlaneRequest(request, env, {
   if (!manifest) return null;
 
   const route = manifest.routes[servedPath];
-  if (!route) return handleVendorPaymentRequest(request, env, servedPath, manifest);
+  if (!route) {
+    return (await handleVendorPaymentRequest(request, env, servedPath, manifest))
+      ?? handleCapitalProjectRequest(request, env, servedPath, manifest);
+  }
 
   const etag = `"${route.sha256}"`;
   const headers = new Headers({

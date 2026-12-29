@@ -2173,6 +2173,20 @@
         "worker/src/vendor_payments.mjs",
         "worker/src/worker.mjs"
       ]
+    },
+    {
+      "dataset_id": "capital-project-history",
+      "tier": "wave3",
+      "git_commit": false,
+      "paths": [
+        "site/data/capital-project-history"
+      ],
+      "owner_files": [
+        "ops/dagster/cityscroll_dagster/assets.py"
+      ],
+      "served_reader_files": [
+        "worker/src/lib/capital_project_history.mjs"
+      ]
     }
   ]
 }
