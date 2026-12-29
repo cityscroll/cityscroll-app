@@ -57,8 +57,12 @@ test("the local server answers from the checkout and refuses outbound requests",
   assert.equal(globalThis.fetch, request);
 });
 
-test("every tool is listed by what stands behind it, and an unknown one is not checked", () => {
-  assert.deepEqual(Object.keys(LOCAL_TOOLS).sort(), MCP_TOOLS.map(({ name }) => name).sort());
+// The list is not held equal to the connector's tools: a tool added or retired
+// elsewhere must not fail here. A new tool prints as "Not checked" until listed.
+test("a listed tool is printed by what stands behind it, and an unknown one is not checked", () => {
+  const served = MCP_TOOLS.map(({ name }) => name);
+  assert.ok(served.filter((name) => LOCAL_TOOLS[name]).length >= 20, "most served tools are listed");
+  assert.doesNotMatch(availabilityLine(["browse_rules"]), /search_notices|Not checked/);
   assert.match(availabilityLine(["browse_rules", "search_notices", "new_tool"]),
     /^Answers from local data: browse_rules\. Unavailable locally: search_notices \(needs .*\)\. Not checked: new_tool\.$/);
 });

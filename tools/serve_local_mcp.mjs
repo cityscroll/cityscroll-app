@@ -48,7 +48,6 @@ export const LOCAL_TOOLS = Object.freeze({
   get_notice: { needs: NOTICES_DATABASE },
   get_entity_dossier: { needs: NOTICES_DATABASE },
   get_entity_relationships: { needs: NOTICES_DATABASE },
-  retrieve_cited_passages: { local: true },
   get_contract: { local: true },
   browse_contracts: { local: true },
   browse_bid_openings: { needs: DATA_STORE },
