@@ -2154,6 +2154,11 @@
       ],
       "owner_files": [
         "ops/dagster/cityscroll_dagster/assets.py"
+      ],
+      "served_reader_files": [
+        "capabilities/bid_openings.mjs",
+        "worker/src/bid_openings.mjs",
+        "worker/src/worker.mjs"
       ]
     },
     {
@@ -2168,6 +2173,7 @@
       ],
       "served_reader_files": [
         "capabilities/vendor_payments.mjs",
+        "tools/live_payment_lookup.mjs",
         "worker/src/entity_dossier.mjs",
         "worker/src/lib/vendor_payments.mjs",
         "worker/src/vendor_payments.mjs",
@@ -2191,6 +2197,21 @@
         "worker/src/capital_projects.mjs",
         "worker/src/lib/capital_project_history.mjs",
         "worker/src/worker.mjs"
+      ]
+    },
+    {
+      "dataset_id": "bid-ledger",
+      "tier": "wave3",
+      "git_commit": false,
+      "paths": [
+        "site/data/bid-ledger"
+      ],
+      "owner_files": [
+        "ops/dagster/cityscroll_dagster/assets.py"
+      ],
+      "served_reader_files": [
+        "capabilities/bid_openings.mjs",
+        "worker/src/bid_openings.mjs"
       ]
     }
   ]

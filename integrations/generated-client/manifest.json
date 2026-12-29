@@ -593,6 +593,36 @@
       "canonical_link_policy": "Validated responses are returned without projection; canonical links remain in their public response fields."
     },
     {
+      "reference": "bid_openings.browse@1",
+      "id": "bid_openings.browse",
+      "version": "1.0.0",
+      "family": "procurement",
+      "method": "bidOpeningsBrowse",
+      "tool": "browse_bid_openings",
+      "input_schema_file": "schemas/bid_openings_browse.input.schema.json",
+      "output_schema_file": "schemas/bid_openings_browse.output.schema.json",
+      "bounds": {
+        "input": {
+          "filterMaximumLength": 240,
+          "cursorMaximumLength": 512,
+          "minimum": 1,
+          "maximum": 10,
+          "default": 10,
+          "companyRecords": 5
+        },
+        "output": {
+          "maximumResults": 10
+        }
+      },
+      "availability": [
+        "complete",
+        "empty",
+        "unavailable"
+      ],
+      "canonical_link_fields": [],
+      "canonical_link_policy": "Validated responses are returned without projection; canonical links remain in their public response fields."
+    },
+    {
       "reference": "capital.projects.get@1",
       "id": "capital.projects.get",
       "version": "1.0.0",

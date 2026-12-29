@@ -77,6 +77,13 @@ import {
   VENDOR_PAYMENTS_REPRESENTATIONS,
 } from "./vendor_payments.mjs";
 import {
+  BID_OPENINGS_AGENCIES,
+  BID_OPENINGS_BROWSE_CAPABILITY_REFERENCE,
+  BID_OPENINGS_BROWSE_LIMITS,
+  BID_OPENINGS_BROWSE_PROVIDER_ID,
+  BID_OPENINGS_BROWSE_REPRESENTATIONS,
+} from "./bid_openings.mjs";
+import {
   CAPITAL_PROJECT_AVAILABILITY,
   CAPITAL_PROJECT_CAPABILITY_REFERENCE,
   CAPITAL_PROJECT_LIMITS,
@@ -249,6 +256,7 @@ export const MCP_CONTRACTS_ANALYSIS_ADAPTER = Object.freeze({
 });
 
 export const MCP_VENDOR_PAYMENTS_ADAPTER = Object.freeze({ id: "mcp.get_vendor_payments@1", capabilityReference: VENDOR_PAYMENTS_CAPABILITY_REFERENCE, providerId: VENDOR_PAYMENTS_PROVIDER_ID, route: "POST /mcp", tool: "get_vendor_payments", surface: "MCP", representations: VENDOR_PAYMENTS_REPRESENTATIONS });
+export const MCP_BID_OPENINGS_BROWSE_ADAPTER = Object.freeze({ id: "mcp.browse_bid_openings@1", capabilityReference: BID_OPENINGS_BROWSE_CAPABILITY_REFERENCE, providerId: BID_OPENINGS_BROWSE_PROVIDER_ID, route: "POST /mcp", tool: "browse_bid_openings", surface: "MCP", representations: BID_OPENINGS_BROWSE_REPRESENTATIONS });
 export const MCP_CAPITAL_PROJECT_ADAPTER = Object.freeze({ id: "mcp.get_capital_project@1", capabilityReference: CAPITAL_PROJECT_CAPABILITY_REFERENCE, providerId: CAPITAL_PROJECT_PROVIDER_ID, route: "POST /mcp", tool: "get_capital_project", surface: "MCP", representations: CAPITAL_PROJECT_REPRESENTATIONS });
 export const MCP_PROCUREMENT_OVERSIGHT_ADAPTER = Object.freeze({ id: "mcp.get_procurement_oversight@1", capabilityReference: PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE, providerId: PROCUREMENT_OVERSIGHT_PROVIDER_ID, route: "POST /mcp", tool: "get_procurement_oversight", surface: "MCP", representations: PROCUREMENT_OVERSIGHT_REPRESENTATIONS });
 export const MCP_PEOPLE_GET_ADAPTER = Object.freeze({ id: "mcp.get_person_or_organization@1", capabilityReference: PEOPLE_GET_CAPABILITY_REFERENCE, providerId: PEOPLE_GET_PROVIDER_ID, route: "POST /mcp", tool: "get_person_or_organization", surface: "MCP" });
@@ -381,6 +389,7 @@ const CONTRACTS_BROWSE_OUTPUT_SCHEMA = Object.freeze({
     coverage: { type: ["object", "null"] },
     freshness: { type: ["object", "null"] },
     error: { type: ["string", "null"] },
+    bid_openings: { type: "object", description: "Present only when nothing matched and a bid opening has the number searched for; names the tool and arguments that read it." },
   },
 });
 const PEOPLE_GET_OUTPUT_SCHEMA = Object.freeze({
@@ -493,6 +502,22 @@ const VENDOR_PAYMENTS_OUTPUT_SCHEMA = Object.freeze({
       type: ["array", "null"], maxItems: VENDOR_PAYMENTS_LIMITS.maximumMatches,
       items: { type: "object", required: ["name", "slug", "by_year"], properties: { name: { type: "string" }, slug: { type: "string" }, by_year: VENDOR_PAYMENT_YEARS_SCHEMA } },
     },
+    coverage: { type: ["object", "null"] },
+    freshness: { type: ["object", "null"] },
+    error: { type: ["string", "null"] },
+  },
+});
+const BID_OPENINGS_BROWSE_OUTPUT_SCHEMA = Object.freeze({
+  type: "object", additionalProperties: false,
+  required: ["capability_reference", "availability", "results", "total_matches", "company", "pagination", "filters", "coverage", "freshness", "error"],
+  properties: {
+    capability_reference: { type: "string", const: BID_OPENINGS_BROWSE_CAPABILITY_REFERENCE },
+    availability: { type: "string", enum: ["complete", "empty", "unavailable"] },
+    results: { type: ["array", "null"], maxItems: BID_OPENINGS_BROWSE_LIMITS.maximum, items: { type: "object" } },
+    total_matches: { type: ["integer", "null"], minimum: 0 },
+    company: { type: ["object", "null"] },
+    pagination: { type: ["object", "null"] },
+    filters: { type: ["object", "null"] },
     coverage: { type: ["object", "null"] },
     freshness: { type: ["object", "null"] },
     error: { type: ["string", "null"] },
@@ -864,6 +889,24 @@ const MCP_REGISTERED_AND_PILOT_TOOLS = [
     annotations: MCP_PUBLIC_READ_ANNOTATIONS,
   },
   {
+    name: "browse_bid_openings",
+    description: "Look up who bid on a City solicitation and what each bidder asked, from the bid sheets DOT, DEP and DCAS publish. Give number for one contract number, PIN or e-PIN, with or without punctuation; company for the openings a company bid on, with its record: openings, how many it was lowest on, and how many rest on a sheet read only in part; agency and opened_from/opened_to to narrow either. Each opening lists every bidder with the amount and rank as printed, the engineer's estimate where the sheet prints one, and a link to the agency's own file. A bid opening comes before a contract, so it can be here when browse_contracts has nothing. The lowest bid is not an award. An amount that was not read is null.",
+    inputSchema: {
+      type: "object", additionalProperties: false,
+      properties: {
+        number: { type: "string", maxLength: BID_OPENINGS_BROWSE_LIMITS.filterMaximumLength, description: "Contract number, PIN or e-PIN, for example C547B or 82626B0055." },
+        company: { type: "string", maxLength: BID_OPENINGS_BROWSE_LIMITS.filterMaximumLength, description: "Company name or the start of it, for example Welsbach Electric." },
+        agency: { type: "string", enum: [...BID_OPENINGS_AGENCIES] },
+        opened_from: { type: "string", pattern: "^\\d{4}-\\d{2}-\\d{2}$", description: "First opening date. A sheet without an opening date is placed by the day bids were due." },
+        opened_to: { type: "string", pattern: "^\\d{4}-\\d{2}-\\d{2}$", description: "Last opening date." },
+        limit: { type: "integer", minimum: BID_OPENINGS_BROWSE_LIMITS.minimum, maximum: BID_OPENINGS_BROWSE_LIMITS.maximum, default: BID_OPENINGS_BROWSE_LIMITS.default },
+        cursor: { type: "string", maxLength: BID_OPENINGS_BROWSE_LIMITS.cursorMaximumLength, description: "Opaque cursor returned by the previous page; repeat the same filters." },
+      },
+    },
+    outputSchema: BID_OPENINGS_BROWSE_OUTPUT_SCHEMA,
+    annotations: MCP_PUBLIC_READ_ANNOTATIONS,
+  },
+  {
     name: "analyze_contracts",
     description: "Rank groups by agency, vendor, fiscal year, or amount band. Uses the registered-contract population. Reports registered value or contract count, a scope denominator, and coverage. Each group gives contract_count, contract_sample (default 10, maximum 50; id, procurement_id, canonical href), and an exact browse_contracts continuation. Null procurement_id/href means no individual detail record is published. Groups are paginated in filters.pagination to keep research responses below 64 KiB; repeat the same filters with next_cursor. Does not report payments or spending: get_vendor_payments does, for one company. Omit agency to discover filters.discovery.agency.accepted_labels; retry an unrecognized label using a suggested exact label. fiscal_year is derived from registration date, July 1 through June 30.",
     inputSchema: {
@@ -1207,6 +1250,7 @@ const MCP_REGISTERED_AND_PILOT_TOOL_BINDINGS = Object.freeze([
     bounds: CONTRACTS_BROWSE_LIMITS,
     annotations: MCP_PUBLIC_READ_ANNOTATIONS,
   }),
+  Object.freeze({ name: "browse_bid_openings", operationClass: "read", schemaReference: BID_OPENINGS_BROWSE_CAPABILITY_REFERENCE, capabilityReference: BID_OPENINGS_BROWSE_CAPABILITY_REFERENCE, adapterId: MCP_BID_OPENINGS_BROWSE_ADAPTER.id, authorityClass: "public_read", storeAccess: "provider-only", bounds: BID_OPENINGS_BROWSE_LIMITS, annotations: MCP_PUBLIC_READ_ANNOTATIONS }),
   Object.freeze({
     name: "analyze_contracts",
     operationClass: "read",

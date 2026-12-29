@@ -23,6 +23,7 @@
     "exams.browse@1",
     "procurement.oversight.get@1",
     "vendor.payments.get@1",
+    "bid_openings.browse@1",
     "capital.projects.get@1"
   ],
   "tools": [
@@ -2012,6 +2013,10 @@
               "string",
               "null"
             ]
+          },
+          "bid_openings": {
+            "type": "object",
+            "description": "Present only when nothing matched and a bid opening has the number searched for; names the tool and arguments that read it."
           }
         }
       },
@@ -2048,6 +2053,211 @@
           "output": {
             "availability": "complete",
             "pagination": "cursor when more rows remain"
+          }
+        }
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "store_access": "provider-only"
+    },
+    {
+      "name": "browse_bid_openings",
+      "operation_class": "read",
+      "research_response": {
+        "maximum_bytes": 65536,
+        "byte_basis": "UTF-8 JSON tool result, including content and structuredContent",
+        "identifier_default": 10,
+        "identifier_maximum": 50,
+        "continuation": "Analysis: group.browse and filters.pagination. Other identifier arrays: counts and replay arguments in content, with identifier_offset/identifier_limit.",
+        "overflow": "An explicit tool error asks for a smaller page or narrower filters; civic facts are never silently removed."
+      },
+      "authority_class": "public_read",
+      "description": "Look up who bid on a City solicitation and what each bidder asked, from the bid sheets DOT, DEP and DCAS publish. Give number for one contract number, PIN or e-PIN, with or without punctuation; company for the openings a company bid on, with its record: openings, how many it was lowest on, and how many rest on a sheet read only in part; agency and opened_from/opened_to to narrow either. Each opening lists every bidder with the amount and rank as printed, the engineer's estimate where the sheet prints one, and a link to the agency's own file. A bid opening comes before a contract, so it can be here when browse_contracts has nothing. The lowest bid is not an award. An amount that was not read is null.",
+      "schema_reference": "bid_openings.browse@1",
+      "capability_reference": "bid_openings.browse@1",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "number": {
+            "type": "string",
+            "maxLength": 240,
+            "description": "Contract number, PIN or e-PIN, for example C547B or 82626B0055."
+          },
+          "company": {
+            "type": "string",
+            "maxLength": 240,
+            "description": "Company name or the start of it, for example Welsbach Electric."
+          },
+          "agency": {
+            "type": "string",
+            "enum": [
+              "DCAS",
+              "DEP",
+              "DOT"
+            ]
+          },
+          "opened_from": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "First opening date. A sheet without an opening date is placed by the day bids were due."
+          },
+          "opened_to": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Last opening date."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 10
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 512,
+            "description": "Opaque cursor returned by the previous page; repeat the same filters."
+          },
+          "identifier_path": {
+            "type": "string",
+            "maxLength": 1024,
+            "description": "JSON Pointer to the identifier array named by a continuation."
+          },
+          "identifier_offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Offset for identifier arrays only; use the returned continuation with unchanged result filters."
+          },
+          "identifier_limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10,
+            "description": "Maximum identifiers per array; counts and replay continuations accompany sampled arrays."
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "capability_reference",
+          "availability",
+          "results",
+          "total_matches",
+          "company",
+          "pagination",
+          "filters",
+          "coverage",
+          "freshness",
+          "error"
+        ],
+        "properties": {
+          "capability_reference": {
+            "type": "string",
+            "const": "bid_openings.browse@1"
+          },
+          "availability": {
+            "type": "string",
+            "enum": [
+              "complete",
+              "empty",
+              "unavailable"
+            ]
+          },
+          "results": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "maxItems": 10,
+            "items": {
+              "type": "object"
+            }
+          },
+          "total_matches": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "company": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "pagination": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "filters": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "coverage": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "freshness": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "bounds": {
+        "input": {
+          "filterMaximumLength": 240,
+          "cursorMaximumLength": 512,
+          "minimum": 1,
+          "maximum": 10,
+          "default": 10,
+          "companyRecords": 5
+        },
+        "output": {
+          "maximumResults": 10
+        }
+      },
+      "examples": [
+        {
+          "input": {
+            "number": "C547B"
+          },
+          "output": {
+            "availability": "complete",
+            "total_matches": 1
+          }
+        },
+        {
+          "input": {
+            "company": "Welsbach Electric",
+            "agency": "DOT",
+            "limit": 5
+          },
+          "output": {
+            "availability": "complete",
+            "pagination": {
+              "limit": 5
+            }
           }
         }
       ],

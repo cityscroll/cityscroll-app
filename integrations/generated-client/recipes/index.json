@@ -836,6 +836,29 @@
       "schema": "cityscroll.integration_recipe.v1",
       "id": "procurement.capability-recipe",
       "family": "procurement",
+      "capability_reference": "bid_openings.browse@1",
+      "method": "bidOpeningsBrowse",
+      "input": {
+        "number": "C547B"
+      },
+      "bounded_output": {
+        "availability": "complete",
+        "total_matches": 1
+      },
+      "output_schema": "schemas/bid_openings_browse.output.schema.json",
+      "availability": [
+        "complete",
+        "empty",
+        "unavailable"
+      ],
+      "canonical_link_fields": [],
+      "canonical_link_policy": "Validated responses are returned without projection; canonical links remain in their public response fields.",
+      "evidence_class": "local_contract"
+    },
+    {
+      "schema": "cityscroll.integration_recipe.v1",
+      "id": "procurement.capability-recipe",
+      "family": "procurement",
       "capability_reference": "capital.projects.get@1",
       "method": "capitalProjectsGet",
       "input": {

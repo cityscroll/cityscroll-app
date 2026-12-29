@@ -2369,6 +2369,123 @@
       ]
     },
     {
+      "reference": "bid_openings.browse@1",
+      "id": "bid_openings.browse",
+      "version": "1.0.0",
+      "owner": "procurement",
+      "operation": "read",
+      "authority": {
+        "class": "public-read",
+        "sideEffect": "none",
+        "approval": "none"
+      },
+      "cost": {
+        "class": "bounded-materialized-read",
+        "machineFanOut": "two-indexes-and-one-file-per-result"
+      },
+      "input_schema": "cityscroll.capability.bid_openings_browse.input.v1",
+      "output_schema": "cityscroll.capability.bid_openings_browse.output.v1",
+      "bounds": {
+        "input": {
+          "filterMaximumLength": 240,
+          "cursorMaximumLength": 512,
+          "minimum": 1,
+          "maximum": 10,
+          "default": 10,
+          "companyRecords": 5
+        },
+        "output": {
+          "maximumResults": 10
+        }
+      },
+      "examples": [
+        {
+          "input": {
+            "number": "C547B"
+          },
+          "output": {
+            "availability": "complete",
+            "total_matches": 1
+          }
+        },
+        {
+          "input": {
+            "company": "Welsbach Electric",
+            "agency": "DOT",
+            "limit": 5
+          },
+          "output": {
+            "availability": "complete",
+            "pagination": {
+              "limit": 5
+            }
+          }
+        }
+      ],
+      "availability": [
+        "complete",
+        "empty",
+        "unavailable"
+      ],
+      "provenance": {
+        "identity": "result.id, with the contract number, PIN and e-PIN printed for it",
+        "sourceObservation": "result.source.url, the agency's own bid file, with its SHA-256 and the day it was read",
+        "coverage": "coverage.sources names each agency list and the day it was last read"
+      },
+      "freshness": {
+        "owner": "published bid records, refreshed twice a day",
+        "projection": "read_on for each agency list"
+      },
+      "provider": {
+        "id": "worker-r2.bid-ledger.browse",
+        "module": "worker/src/bid_openings.mjs",
+        "export": "workerBidOpeningsBrowse",
+        "store": "published data store (R2)",
+        "readModel": "cityscroll.bid_ledger.v1"
+      },
+      "adapters": [
+        {
+          "id": "worker-http.bid-openings@1",
+          "module": "worker/src/bid_openings.mjs",
+          "kind": "http-route",
+          "route": "GET /bid-openings",
+          "surface": "Bid openings lookup",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "paged bid openings with every bidder and amount, and a company's record"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "bounded bid opening summary"
+            }
+          ]
+        },
+        {
+          "id": "mcp.browse_bid_openings@1",
+          "module": "worker/src/mcp.mjs",
+          "kind": "mcp-tool",
+          "tool": "browse_bid_openings",
+          "route": "POST /mcp",
+          "surface": "MCP",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "paged bid openings with every bidder and amount, and a company's record"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "bounded bid opening summary"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "reference": "capital.projects.get@1",
       "id": "capital.projects.get",
       "version": "1.0.0",
@@ -2955,6 +3072,60 @@
             "output": {
               "availability": "complete",
               "pagination": "cursor when more rows remain"
+            }
+          }
+        ],
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "store_access": "provider-only"
+      },
+      {
+        "name": "browse_bid_openings",
+        "operation_class": "read",
+        "authority_class": "public_read",
+        "schema_reference": "bid_openings.browse@1",
+        "capability_reference": "bid_openings.browse@1",
+        "adapter_id": "mcp.browse_bid_openings@1",
+        "contract_reference": null,
+        "pilot_exception": null,
+        "bounds": {
+          "input": {
+            "filterMaximumLength": 240,
+            "cursorMaximumLength": 512,
+            "minimum": 1,
+            "maximum": 10,
+            "default": 10,
+            "companyRecords": 5
+          },
+          "output": {
+            "maximumResults": 10
+          }
+        },
+        "examples": [
+          {
+            "input": {
+              "number": "C547B"
+            },
+            "output": {
+              "availability": "complete",
+              "total_matches": 1
+            }
+          },
+          {
+            "input": {
+              "company": "Welsbach Electric",
+              "agency": "DOT",
+              "limit": 5
+            },
+            "output": {
+              "availability": "complete",
+              "pagination": {
+                "limit": 5
+              }
             }
           }
         ],

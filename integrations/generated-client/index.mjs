@@ -39,8 +39,10 @@ import schema18Input from "./schemas/procurement_oversight_get.input.schema.json
 import schema18Output from "./schemas/procurement_oversight_get.output.schema.json" with { type: "json" };
 import schema19Input from "./schemas/vendor_payments_get.input.schema.json" with { type: "json" };
 import schema19Output from "./schemas/vendor_payments_get.output.schema.json" with { type: "json" };
-import schema20Input from "./schemas/capital_projects_get.input.schema.json" with { type: "json" };
-import schema20Output from "./schemas/capital_projects_get.output.schema.json" with { type: "json" };
+import schema20Input from "./schemas/bid_openings_browse.input.schema.json" with { type: "json" };
+import schema20Output from "./schemas/bid_openings_browse.output.schema.json" with { type: "json" };
+import schema21Input from "./schemas/capital_projects_get.input.schema.json" with { type: "json" };
+import schema21Output from "./schemas/capital_projects_get.output.schema.json" with { type: "json" };
 import manifest from "./manifest.json" with { type: "json" };
 
 const SCHEMAS = new Map([
@@ -64,7 +66,8 @@ const SCHEMAS = new Map([
   ["exams.browse@1", { input: schema17Input, output: schema17Output }],
   ["procurement.oversight.get@1", { input: schema18Input, output: schema18Output }],
   ["vendor.payments.get@1", { input: schema19Input, output: schema19Output }],
-  ["capital.projects.get@1", { input: schema20Input, output: schema20Output }],
+  ["bid_openings.browse@1", { input: schema20Input, output: schema20Output }],
+  ["capital.projects.get@1", { input: schema21Input, output: schema21Output }],
 ]);
 const OPERATIONS = new Map(manifest.capabilities.map((operation) => [operation.reference, operation]));
 
@@ -227,6 +230,10 @@ export class IntegrationClient {
 
   async vendorPaymentsGet(input) {
     return this.#invoke("vendor.payments.get@1", input);
+  }
+
+  async bidOpeningsBrowse(input) {
+    return this.#invoke("bid_openings.browse@1", input);
   }
 
   async capitalProjectsGet(input) {

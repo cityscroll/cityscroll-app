@@ -3452,6 +3452,166 @@
       ]
     },
     {
+      "reference": "bid_openings.browse@1",
+      "id": "bid_openings.browse",
+      "version": "1.0.0",
+      "title": "Bid Openings Browse",
+      "description": "Look up who bid on a City solicitation and what each bidder asked, from the bid sheets DOT, DEP and DCAS publish. Give number for one contract number, PIN or e-PIN, with or without punctuation; company for the openings a company bid on, with its record: openings, how many it was lowest on, and how many rest on a sheet read only in part; agency and opened_from/opened_to to narrow either. Each opening lists every bidder with the amount and rank as printed, the engineer's estimate where the sheet prints one, and a link to the agency's own file. A bid opening comes before a contract, so it can be here when browse_contracts has nothing. The lowest bid is not an award. An amount that was not read is null.",
+      "owner": "procurement",
+      "operation": "read",
+      "authority": {
+        "class": "public-read",
+        "sideEffect": "none",
+        "approval": "none"
+      },
+      "cost": {
+        "class": "bounded-materialized-read",
+        "machineFanOut": "two-indexes-and-one-file-per-result"
+      },
+      "input_schema": "cityscroll.capability.bid_openings_browse.input.v1",
+      "input_contract": {
+        "schema": "cityscroll.capability.bid_openings_browse.input.v1",
+        "filters": "one contract number, PIN or e-PIN, a company name, an agency, and an opening-date range",
+        "pagination": "opaque cursor bound to the normalized filters and the published release",
+        "limits": {
+          "filterMaximumLength": 240,
+          "cursorMaximumLength": 512,
+          "minimum": 1,
+          "maximum": 10,
+          "default": 10,
+          "companyRecords": 5
+        }
+      },
+      "output_schema": "cityscroll.capability.bid_openings_browse.output.v1",
+      "output_contract": {
+        "schema": "cityscroll.capability.bid_openings_browse.output.v1",
+        "fields": [
+          "capability_reference",
+          "availability",
+          "results",
+          "total_matches",
+          "company",
+          "pagination",
+          "filters",
+          "coverage",
+          "freshness",
+          "error"
+        ],
+        "availability": [
+          "complete",
+          "empty",
+          "unavailable"
+        ],
+        "representations": [
+          {
+            "id": "json",
+            "mediaType": "application/json",
+            "projection": "paged bid openings with every bidder and amount, and a company's record"
+          },
+          {
+            "id": "text-summary",
+            "mediaType": "text/plain",
+            "projection": "bounded bid opening summary"
+          }
+        ],
+        "recordStates": "bidders_complete is false when part of a bid sheet was not read; an amount or rank that was not read is null and never zero-filled; company.records state how many openings rest on such a sheet"
+      },
+      "bounds": {
+        "input": {
+          "filterMaximumLength": 240,
+          "cursorMaximumLength": 512,
+          "minimum": 1,
+          "maximum": 10,
+          "default": 10,
+          "companyRecords": 5
+        },
+        "output": {
+          "maximumResults": 10
+        }
+      },
+      "examples": [
+        {
+          "input": {
+            "number": "C547B"
+          },
+          "output": {
+            "availability": "complete",
+            "total_matches": 1
+          }
+        },
+        {
+          "input": {
+            "company": "Welsbach Electric",
+            "agency": "DOT",
+            "limit": 5
+          },
+          "output": {
+            "availability": "complete",
+            "pagination": {
+              "limit": 5
+            }
+          }
+        }
+      ],
+      "provenance": {
+        "identity": "result.id, with the contract number, PIN and e-PIN printed for it",
+        "sourceObservation": "result.source.url, the agency's own bid file, with its SHA-256 and the day it was read",
+        "coverage": "coverage.sources names each agency list and the day it was last read"
+      },
+      "freshness": {
+        "owner": "published bid records, refreshed twice a day",
+        "projection": "read_on for each agency list"
+      },
+      "provider": {
+        "id": "worker-r2.bid-ledger.browse",
+        "module": "worker/src/bid_openings.mjs",
+        "export": "workerBidOpeningsBrowse",
+        "store": "published data store (R2)",
+        "readModel": "cityscroll.bid_ledger.v1"
+      },
+      "transports": [
+        {
+          "id": "worker-http.bid-openings@1",
+          "module": "worker/src/bid_openings.mjs",
+          "kind": "http-route",
+          "route": "GET /bid-openings",
+          "surface": "Bid openings lookup",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "paged bid openings with every bidder and amount, and a company's record"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "bounded bid opening summary"
+            }
+          ]
+        },
+        {
+          "id": "mcp.browse_bid_openings@1",
+          "module": "worker/src/mcp.mjs",
+          "kind": "mcp-tool",
+          "tool": "browse_bid_openings",
+          "route": "POST /mcp",
+          "surface": "MCP",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "paged bid openings with every bidder and amount, and a company's record"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "bounded bid opening summary"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "reference": "capital.projects.get@1",
       "id": "capital.projects.get",
       "version": "1.0.0",

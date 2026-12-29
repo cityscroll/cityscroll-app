@@ -109,7 +109,7 @@ const API_CATALOG = new URL("../site/data/api_capability_catalog.json", import.m
 
 test("the registry is frozen, versioned, owned, and contains the federated search capability", () => {
   assert.equal(validateCapabilityRegistry(CAPABILITY_REGISTRY), CAPABILITY_REGISTRY);
-  assert.equal(CAPABILITY_REGISTRY.length, 21);
+  assert.equal(CAPABILITY_REGISTRY.length, 22);
   assert.equal(CAPABILITY_REGISTRY[0], NOTICE_SEARCH_CAPABILITY);
   assert.equal(CAPABILITY_REGISTRY[1], NOTICE_GET_CAPABILITY);
   assert.equal(CAPABILITY_REGISTRY[2], ENTITY_DOSSIER_CAPABILITY);
@@ -395,6 +395,7 @@ test("topology and public MCP catalog are deterministic and committed", () => {
     "exams.browse@1",
     "procurement.oversight.get@1",
     "vendor.payments.get@1",
+    "bid_openings.browse@1",
     "capital.projects.get@1",
   ]);
   assert.deepEqual(catalog.tools.map(({ name }) => name), [
@@ -406,6 +407,7 @@ test("topology and public MCP catalog are deterministic and committed", () => {
     "retrieve_cited_passages",
     "get_contract",
     "browse_contracts",
+    "browse_bid_openings",
     "analyze_contracts",
     "get_vendor_payments",
     "get_capital_project",
@@ -450,7 +452,7 @@ test("topology and public MCP catalog are deterministic and committed", () => {
   const embeddedCatalog = renderedApi.match(/<script type="application\/json" id="api-capability-catalog">([\s\S]*)<\/script>/);
   assert.ok(embeddedCatalog, "generated API page must embed its machine-readable catalog");
   assert.deepEqual(JSON.parse(embeddedCatalog[1]), buildApiCapabilityCatalog());
-  assert.equal(renderMcpCatalogHtml(catalog).match(/<li>/g).length, 24);
+  assert.equal(renderMcpCatalogHtml(catalog).match(/<li>/g).length, 25);
 });
 
 test("an undocumented capability operation fails the generated documentation check", () => {

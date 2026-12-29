@@ -1093,6 +1093,7 @@
 /worker/src/alerts.mjs
 /worker/src/attachment_metadata.mjs
 /worker/src/batch.mjs
+/worker/src/bid_openings.mjs
 /worker/src/capital_projects.mjs
 /worker/src/checkbook.mjs
 /worker/src/checkbook_lifecycle.mjs
