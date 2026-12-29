@@ -19,6 +19,18 @@ const PEOPLE_ORG = join(ROOT, "site/data/people_organizations_read_model.json");
 const BROWSE_SHELL = join(ROOT, "site/browse/index.html");
 const BUILDER = join(ROOT, "tools/build_primary_documents.mjs");
 
+// These tests are about where the build writes, not how long it takes. The limit
+// only ends a build that hangs: the build takes about 10 seconds alone, and has
+// passed 120 seconds on a machine that was short of memory.
+const HUNG_BUILD_MS = 600_000;
+
+function assertBuildFinished(result) {
+  if (result.error?.code === "ETIMEDOUT") {
+    assert.fail(`the build was stopped after ${HUNG_BUILD_MS / 1000} seconds without finishing`);
+  }
+  assert.equal(result.status, 0, result.stderr || result.stdout);
+}
+
 function sha256(path) {
   return createHash("sha256").update(readFileSync(path)).digest("hex");
 }
@@ -82,9 +94,9 @@ test("build_primary_documents --preserve-tracked leaves the pinned shared meetin
       ...isolatedGitEnv(),
       CROL_BUILD_DAY: process.env.CROL_BUILD_DAY || "2026-09-09",
     },
-    timeout: 120_000,
+    timeout: HUNG_BUILD_MS,
   });
-  assert.equal(result.status, 0, result.stderr || result.stdout);
+  assertBuildFinished(result);
   assert.match(result.stdout, /preserved release/);
   assert.match(result.stdout, /shared_meeting_read_model\.json/);
   assert.equal(sha256(SHARED_MEETING), beforeHash);
@@ -107,10 +119,10 @@ test("build_primary_documents --output-root writes the shared meeting model only
           ...isolatedGitEnv(),
           CROL_BUILD_DAY: process.env.CROL_BUILD_DAY || "2026-09-09",
         },
-        timeout: 120_000,
+        timeout: HUNG_BUILD_MS,
       },
     );
-    assert.equal(result.status, 0, result.stderr || result.stdout);
+    assertBuildFinished(result);
     assert.equal(sha256(SHARED_MEETING), beforeHash);
     const staged = join(outputRoot, "data/shared_meeting_read_model.json");
     const stagedBody = readFileSync(staged, "utf8");
