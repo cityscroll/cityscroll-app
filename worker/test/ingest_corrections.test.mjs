@@ -3,7 +3,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { ingestNotices } from "../src/ingest.mjs";
+import { toRecord } from "../src/lib/notices.mjs";
 import { workerNoticeGet } from "../src/notice.mjs";
+import { publicSearchResult } from "../src/search.mjs";
 import { withPinnedClock } from "../../test/helpers/test_clock.mjs";
 
 function openDb() {
@@ -77,6 +79,39 @@ test("a correction made after a notice's start date has passed still arrives", a
   assert.deepEqual(result.corrections, { read: 2, changed: 2, complete: true });
   assert.ok(result.noticeRequestIds.includes("1000001"), "the served page of a corrected notice is rebuilt");
   assert.equal(JSON.parse(db.prepare("SELECT raw FROM notices WHERE request_id = '1000001'").get().raw)[":updated_at"], undefined);
+});
+
+test("a solicitation whose deadline the publisher extends is open in search, with the later date", async () => {
+  const { db, DB } = openDb();
+  const solicitation = (id, due, updated, extra = {}) => row(id, "2026-10-28", updated, {
+    section_name: "Procurement", type_of_notice_description: "Solicitation", due_date: due, ...extra,
+  });
+  const source = publisher([
+    solicitation("1000001", "2026-11-19T14:00:00.000", "2026-10-28T13:30:00.000Z", { short_title: "Example Moving Services" }),
+    solicitation("1000002", "2026-11-20T14:00:00.000", "2026-10-28T13:30:00.000Z", { short_title: "Example Storage Services" }),
+  ]);
+  await runAt("2026-10-29T13:00:00.000Z", { DB }, source);
+  // Newer notices move the start-date cursor past the day both were published.
+  source.rows.push(row("1000003", "2026-12-10", "2026-12-10T13:30:00.000Z"));
+  await runAt("2026-12-11T13:00:00.000Z", { DB }, source);
+
+  const nowMs = Date.parse("2026-12-30T12:00:00.000Z");
+  const lifecycle = (id) => publicSearchResult(
+    toRecord(db.prepare("SELECT * FROM notices WHERE request_id = ?").get(id)),
+    { nowMs },
+  ).provenance.lifecycle;
+  assert.deepEqual(lifecycle("1000001"), { state: "closed", due_date: "2026-11-19 14:00:00" });
+
+  // The publisher extends the first deadline in place; the second is never changed.
+  Object.assign(source.rows[0], {
+    short_title: "Correction: Example Moving Services",
+    due_date: "2027-01-06T14:00:00.000",
+    ":updated_at": "2026-12-12T13:55:00.000Z",
+  });
+  await runAt("2026-12-30T10:00:00.000Z", { DB }, source);
+
+  assert.deepEqual(lifecycle("1000001"), { state: "open", due_date: "2027-01-06 14:00:00" });
+  assert.deepEqual(lifecycle("1000002"), { state: "closed", due_date: "2026-11-20 14:00:00" });
 });
 
 test("a long list of changes sharing one update time continues where the last run stopped", async () => {
