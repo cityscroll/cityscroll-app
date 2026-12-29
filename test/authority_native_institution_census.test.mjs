@@ -39,22 +39,22 @@ test("the DOE baseline pins the verified release group and two-pass Checkbook ac
   checkReviewedCensus(census);
   const section = census.doe_missing_record_census;
   const review = section.re_review;
-  assert.equal(review.release_group, "20261229T170704Z-8ea4ae4e2846");
-  assert.equal(review.model_release, "20261229T170657Z-00d7ec3944fe");
-  assert.equal(review.checkbook_acquisition_sha256, "97e893f6c29d436cd53d729c0d1276142824e7bbfc363c2ec85f9ed6da9c3a11");
-  assert.equal(census.existing_snapshot.generated_at, "2026-12-29T17:06:57.432Z");
+  assert.equal(review.release_group, "20261229T205836Z-0ceb6d5dc4c5");
+  assert.equal(review.model_release, "20261229T205828Z-073e832a89ee");
+  assert.equal(review.checkbook_acquisition_sha256, "3f50721413e12ca21424ac199e4004987f81ec1d2438351865e0aa962f657a04");
+  assert.equal(census.existing_snapshot.generated_at, "2026-12-29T20:58:28.682Z");
   assert.equal(
     census.existing_snapshot.artifacts.shared_read_model.sha256,
-    "327177388a636f3cf8d78ecd9fc4246b59728f266fc0b080f8242f51d798731c",
+    "2c84d62e7c1b6348d78f8aba66e053ea0ac97da7e06f7da429e34c00ceafa76f",
   );
   assert.equal(section.doe_canonical_rows, 4635);
   assert.deepEqual(section.doe_source_combinations, {
-    "city_record+passport_public_contracts": 416,
-    passport_public_contracts: 47,
+    "city_record+passport_public_contracts": 435,
+    passport_public_contracts: 28,
     checkbook_contracts: 4172,
   });
   assert.deepEqual(section.doe_rows_by_source, {
-    city_record: 416,
+    city_record: 435,
     passport_public_contracts: 463,
     checkbook_contracts: 4172,
   });
