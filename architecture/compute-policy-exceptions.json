@@ -1950,37 +1950,35 @@
       "rationale": "Render the operator-only Product Activity page from bounded aggregate rows. The panel sorts a handful of daily and channel keys and prints quarantined owed subscribers before emitting static HTML, behind the operator key with no public or resident read path.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "worker/test/admin.test.mjs",
-        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
+        "sampling": "Five independent runs of worker/test/admin.test.mjs after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "8a66292bc7a2fffc87b3c897c9bcb67573487e992869bbe4c168682204c631d7",
+          "input_digest": "7c8f60bbd7207eb4480b80236d9275ed746ee8f9dade38e1053d2651f9966d65",
           "revisions": {
-            "base": "24bd763e90296ca30378ec528861927f43d5fcab",
-            "caller": "cc1949d6074fa10ceeaa576a52c8a3e571c32beaabbe63854760304830408035"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 217424,
-            "unit": "KiB process high-water RSS"
+            "value": 188085,
+            "unit": "KiB process rss"
           },
           "samples": [
-            4.496167000000014,
-            4.49308300000007,
-            3.6770420000000286,
-            3.65954099999999,
-            3.1415000000000646
+            3.939958000000047,
+            3.654584,
+            4.684958999999992,
+            3.9978340000000117,
+            3.6588749999999663
           ],
-          "median": 3.6770420000000286
+          "median": 3.939958000000047
         }
       },
-      "evidence_digest": "05b24ade10161baa830724f71168a3c2d8deab7261aa32918443f870ed6c28e8",
+      "evidence_digest": "9002cca497b2a2762a62f0f96648d71b0c3df04b45e5a26ac08648b42f7fcc84",
       "expires_at": "2027-12-31",
-      "code_digest": "60c8c851267ab5643e1c16dffe8b6bc2d67aefe1409bd8c0a4d320d050ffcedd"
+      "code_digest": "c2c3ddb0e3bbeaf7e187b72fbde2ffaf1a76f8077152ea390ca849d6c2158903"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2743,10 +2741,9 @@
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
-      "owner": "product-desk",
-      "expires_at": "2027-12-31",
       "path": "worker/src/admin.mjs",
       "symbol": "previewSubscribers",
+      "owner": "product-desk",
       "input_scale": {
         "max_subscribers": 500,
         "unit": "digest preview subscribers"
@@ -2758,43 +2755,41 @@
       "rationale": "Index owed subscribers with subscription metadata and sort one private next-digest preview list so quarantined rows stay visible beside eligible rows.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "worker/test/next_digest_preview.test.mjs",
-        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
+        "sampling": "Five independent runs of worker/test/next_digest_preview.test.mjs after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
           "input_digest": "c0ece0f1c09bc3ec40a5756379a70d137fdb7dc02f6a6a8a0fdb486c09e1d18f",
           "revisions": {
-            "base": "24bd763e90296ca30378ec528861927f43d5fcab",
-            "caller": "7c035d4d5f58524255d3f7915bda2b2bf53867741235f3e7840e789230752a7c"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 164400,
-            "unit": "KiB process high-water RSS"
+            "value": 158801,
+            "unit": "KiB process rss"
           },
           "samples": [
-            0.12783300000000963,
-            0.14116699999999582,
-            0.048042000000009466,
-            0.04854199999999764,
-            0.06379200000000651
+            0.6879170000000272,
+            1.0163330000000315,
+            0.9224159999999983,
+            1.6936249999999973,
+            0.90625
           ],
-          "median": 0.06379200000000651
+          "median": 0.9224159999999983
         }
       },
-      "evidence_digest": "34efdce90cdeacf0d42dff48b88b4c46b3fc027aa3b36ca86cad81c301d85c7d",
-      "code_digest": "22401cbc3406d658f5f41ebdfe9124143f74179e6b266b4c745bf00d7d5992be"
+      "evidence_digest": "4c8b7883ced7526f8829db1b76234597745142b8c952907561e8fe0bdf1e566a",
+      "expires_at": "2027-12-31",
+      "code_digest": "5f04577e03831c414ff184c9d319c3e4a48feb1ca7d6a236ef589d47adfdd7dd"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
-      "owner": "product-desk",
-      "expires_at": "2027-12-31",
       "path": "worker/src/admin.mjs",
       "symbol": "handleAdminNextDigestPreview",
+      "owner": "product-desk",
       "input_scale": {
         "max_subscribers": 500,
         "max_operator_rows": 200,
@@ -2808,36 +2803,35 @@
       "rationale": "Build the authenticated read-only next-digest index by reading owed rows, delivery holds, and subscription labels, then sorting one preview list. The route sends nothing and advances no delivery state.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "worker/test/next_digest_preview.test.mjs",
-        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
+        "sampling": "Five independent runs of worker/test/next_digest_preview.test.mjs after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
           "input_digest": "c0ece0f1c09bc3ec40a5756379a70d137fdb7dc02f6a6a8a0fdb486c09e1d18f",
           "revisions": {
-            "base": "24bd763e90296ca30378ec528861927f43d5fcab",
-            "caller": "013103ac595a33e39a4a663b992b6895813271efc035235e5c9d50512559fd5f"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 164400,
-            "unit": "KiB process high-water RSS"
+            "value": 158801,
+            "unit": "KiB process rss"
           },
           "samples": [
-            16.044083999999998,
-            11.671666999999957,
-            9.035665999999992,
-            9.396833000000015,
-            9.86191599999998
+            25.27991700000001,
+            23.533083999999974,
+            19.354041999999993,
+            18.66754199999997,
+            20.771708999999987
           ],
-          "median": 9.86191599999998
+          "median": 20.771708999999987
         }
       },
-      "evidence_digest": "5a8642cf4ff187492fa81070e63274bb69fb89abc413b477d0aa4db6f6293212",
-      "code_digest": "3ea6ba8052c4bf03475f5edbc7864c7288c70ea229ed8c68a4d75868e59f5406"
+      "evidence_digest": "0673b08904492ab55f3c36bc83fb1d41123be5ea43d0a483bbaba9d4bf70a670",
+      "expires_at": "2027-12-31",
+      "code_digest": "f17c2eea5da8bc0aeb2f42bda9a62e4fd54c0c1f082a330c1ca33307d563669d"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4573,37 +4567,35 @@
       "rationale": "Keep the existing compute budget after rechecking the caller against its offline fixtures with this dependency change.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "worker/test/digest_fanout_deadline.test.mjs",
-        "sampling": "Replay of the 180-subscription fixture with the artificial per-read delay removed, after a warm-up run. The scheduled slice still reads at most 40 subscriptions. Each sample is the slowest invocation in one of five runs.",
+        "sampling": "Five independent runs of worker/test/digest_fanout_deadline.test.mjs after a warm-up run, with its artificial per-read delay removed. Each sample is the slowest observed invocation of the caller in one run.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
           "input_digest": "0732f4e24532ab83d645dd40aa948bc8d8d1558c7f5dfc2fe84072e58eb76641",
           "revisions": {
-            "base": "24bd763e90296ca30378ec528861927f43d5fcab",
-            "caller": "1d357e5dcd57c7f108d771c065e5cb4d96dea9d932337e0a87974790716c855b"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 112880,
-            "unit": "KiB process high-water RSS"
+            "value": 61992,
+            "unit": "KiB process rss"
           },
           "samples": [
-            3.5357500000000073,
-            2.943540999999982,
-            3.0133329999999887,
-            4.805792000000025,
-            2.957915999999983
+            7.0038339999999835,
+            7.075749999999999,
+            14.674125000000004,
+            9.167082999999991,
+            6.676625000000001
           ],
-          "median": 3.0133329999999887
+          "median": 7.075749999999999
         }
       },
-      "evidence_digest": "737238adba947657827d6f03e16237ef96aff6404703935401a37a4090e30b41",
+      "evidence_digest": "9fd0f78be6c7d357d536a5d9d36f62e4ffc05c6a5e89d3822cec6aae9b1ebdb6",
       "expires_at": "2027-12-31",
-      "code_digest": "5775ced681fce6aa662d4d2e0935451a0e8bd20ee2449bfc42ff9126b5b6ceb3"
+      "code_digest": "7ab83dedbeb0749e3a20321d55f0e2334d8a37cf9e5d9ed90fbf2bae752baff5"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4621,37 +4613,35 @@
       "rationale": "Keep the existing compute budget after rechecking the caller against its offline fixtures with this dependency change.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "worker/test/digest_fanout_deadline.test.mjs",
-        "sampling": "Replay of the 180-subscription fixture with the artificial per-read delay removed, after a warm-up run. The scheduled slice still reads at most 40 subscriptions. Each sample is the slowest invocation in one of five runs.",
+        "sampling": "Five independent runs of worker/test/digest_fanout_deadline.test.mjs after a warm-up run, with its artificial per-read delay removed. Each sample is the slowest observed invocation of the caller in one run.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
           "input_digest": "0732f4e24532ab83d645dd40aa948bc8d8d1558c7f5dfc2fe84072e58eb76641",
           "revisions": {
-            "base": "24bd763e90296ca30378ec528861927f43d5fcab",
-            "caller": "31563cf4614cf2834d275d7eae568bef32e03fac0cb0d0ea2e931efc53985e18"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 112880,
-            "unit": "KiB process high-water RSS"
+            "value": 61992,
+            "unit": "KiB process rss"
           },
           "samples": [
-            1.5165000000000077,
-            1.325000000000017,
-            1.321583000000004,
-            1.816790999999995,
-            1.4452920000000233
+            2.3990830000000187,
+            3.050167000000016,
+            2.2817909999999983,
+            3.0241250000000264,
+            2.3704999999999927
           ],
-          "median": 1.4452920000000233
+          "median": 2.3990830000000187
         }
       },
-      "evidence_digest": "019ece7b32d699ab1c52351e3d097bc731d81dd0ba32025b4aca1b8e98624956",
+      "evidence_digest": "fa6e33cacc0473678ca6ad21098ffc070e73521170057d270c5212779ad92b62",
       "expires_at": "2027-12-31",
-      "code_digest": "eaf2b815ccf8695faa5201633e4b9ec4a2f73ad065bed41f8b11a2dd1f3686c4"
+      "code_digest": "36c3050f65fdad30434c36e74c8900217ab010092518017e398781840ae82edf"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8615,37 +8605,35 @@
       "rationale": "Renders one subscription's digest: one pass over its fresh rows to build items, the heading and the next date. It runs once per subscription in the scheduled send, never on a resident read.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "worker/test/digest_email_basics.test.mjs",
-        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
+        "sampling": "Five independent runs of worker/test/digest_email_basics.test.mjs after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "f595d6dd1bf723e58c1bed0e374d78dcf5172c32d55e6507390362f87877e710",
+          "input_digest": "33ac53a1a806d27d17043ca83b68791d4f5c9809ab5d37897db01cb433e52ba8",
           "revisions": {
-            "base": "24bd763e90296ca30378ec528861927f43d5fcab",
-            "caller": "f876f5ab3e516fc12a34d838a458aeccced2a54068d5321e52bac76392b32460"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 125936,
-            "unit": "KiB process high-water RSS"
+            "value": 72153,
+            "unit": "KiB process rss"
           },
           "samples": [
-            25.068333999999993,
-            17.466000000000008,
-            20.32483400000001,
-            21.64812500000002,
-            17.047917000000012
+            32.646625,
+            31.30408300000002,
+            36.899,
+            35.64150000000001,
+            45.55195800000001
           ],
-          "median": 20.32483400000001
+          "median": 35.64150000000001
         }
       },
-      "evidence_digest": "3f419a661967f546e5d07b2cb34bf97d9e1f16cb7e45c6c7c148f043c4e16b71",
+      "evidence_digest": "5e83dc05c5deda6ef2a216f63b8797ef82e446a1632c1041bb970c12b9282dca",
       "expires_at": "2027-12-31",
-      "code_digest": "016eff28a1521bdd8cc5ada25576957d17eee07cc51d405ed3e65ff9a2a017d3"
+      "code_digest": "ad5c846ecac82935b7234f4dd1cbe7c3dab4199236c935a201000b55beef9d46"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8664,37 +8652,35 @@
       "rationale": "Builds one account's rollup digest from its watch sections: groups fresh rows by section, sorts them by date and words the heading. It runs once per account in the scheduled send.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "worker/test/digest_rollup.test.mjs",
-        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
+        "sampling": "Five independent runs of worker/test/digest_rollup.test.mjs after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "8c2558155fcf021570a76b660227090fbf015c762f3a88ce3faf19fc800a2758",
+          "input_digest": "19972a17be8cc08b9991951bbfcf827821cfb0e4d9c882662f715cf6850c817c",
           "revisions": {
-            "base": "24bd763e90296ca30378ec528861927f43d5fcab",
-            "caller": "6e9361db0069bb8513d1e67f72055ade500ede90ecb996e12e97d2adbad27d09"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 122368,
-            "unit": "KiB process high-water RSS"
+            "value": 68056,
+            "unit": "KiB process rss"
           },
           "samples": [
-            20.239000000000004,
-            21.544292000000013,
-            18.78604100000001,
-            23.710874999999987,
-            23.25199999999998
+            42.68658300000001,
+            37.55683299999998,
+            42.318625000000026,
+            38.7885,
+            40.803207999999984
           ],
-          "median": 21.544292000000013
+          "median": 40.803207999999984
         }
       },
-      "evidence_digest": "80006f9783a4a6ba4bd949bc28d1d794d243ceafac6d45cf6e031138fdcc919a",
+      "evidence_digest": "a4de038f69a03cdc949b33198e34980a7e6f28d655a846182b11bb933e3031e7",
       "expires_at": "2027-12-31",
-      "code_digest": "aabc6efe0f7b86541dde3ab3dc01479c768a49202d40d2121d1f596bd9fc1be0"
+      "code_digest": "6a3e48c75f5688a12fbed7b3a29b43bcba91db0410abd4adcc8f8eb7d2edf0c2"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8712,37 +8698,35 @@
       "rationale": "Renders one static-watch digest: one item per fresh row, then the heading and the next date. It runs once per static watch in the scheduled send.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "test/fixtures/batch-precompute/money_open_solicitations_raw.json",
-        "sampling": "A warm-up run, then five fresh processes each rendering the 194 open solicitations of the named fixture as one static-watch digest. Each sample is the slowest invocation in one run.",
+        "sampling": "A warm-up run, then five fresh processes each rendering 200 open solicitations, repeated from the 105 of the named fixture, as one static-watch digest. Each sample is the second render in one process.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "477b3a91fc884cc7458bf9592994a5ed0367cc948f41fbafbfa141ec4d968260",
+          "input_digest": "d29f9c86e1dc97c0f62967b6cd13e95eb263da59b5a1823664a75b3bb5cc9e60",
           "revisions": {
-            "base": "24bd763e90296ca30378ec528861927f43d5fcab",
-            "caller": "e6f8806316df7cd56ec852b57591862950dc52fcb1c39833c4222ab80a111c4d"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 112224,
-            "unit": "KiB process high-water RSS"
+            "value": 84347,
+            "unit": "KiB process rss"
           },
           "samples": [
-            27.807124999999985,
-            15.493625000000009,
-            16.577541999999994,
-            15.339124999999996,
-            20.882457999999986
+            18.999708,
+            14.637750000000011,
+            19.48441699999998,
+            14.552875,
+            19.70387500000001
           ],
-          "median": 16.577541999999994
+          "median": 18.999708
         }
       },
-      "evidence_digest": "b71944f0dce07f217c0cc9e77ee61b08a1bf632f81656d14622f5d2a003817c2",
+      "evidence_digest": "b9f6481437a505e510dd11e3ee1b6ea39498682f0922d9eb1971308977e41802",
       "expires_at": "2027-12-31",
-      "code_digest": "f0343983b77e2aaa8e563bb9400876100c07efbc79bb1c18aadce4166db78067"
+      "code_digest": "74de9f4545648a4b695ade5b66ba0f870cbedbf8d95466b3f7dcc9ad00020f63"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8760,37 +8744,35 @@
       "rationale": "Renders the HTML of one subscription digest: one item per fresh row, then the heading and the next date. It runs once per subscription in the scheduled send.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "worker/test/digest_email_basics.test.mjs",
-        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
+        "sampling": "Five independent runs of worker/test/digest_email_basics.test.mjs after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "f595d6dd1bf723e58c1bed0e374d78dcf5172c32d55e6507390362f87877e710",
+          "input_digest": "33ac53a1a806d27d17043ca83b68791d4f5c9809ab5d37897db01cb433e52ba8",
           "revisions": {
-            "base": "24bd763e90296ca30378ec528861927f43d5fcab",
-            "caller": "6a6f18eac2589aab6ac719245bad5e7fb1f80f3d9e9f4046293afcecf40d7060"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 125936,
-            "unit": "KiB process high-water RSS"
+            "value": 72153,
+            "unit": "KiB process rss"
           },
           "samples": [
-            9.396540999999985,
-            8.246958000000006,
-            7.647666999999984,
-            7.703958,
-            8.304249999999996
+            16.506332999999984,
+            12.71591699999999,
+            15.055915999999996,
+            16.295084000000003,
+            19.361541999999986
           ],
-          "median": 8.246958000000006
+          "median": 16.295084000000003
         }
       },
-      "evidence_digest": "6830af50cea786ecb5fdd5e6db996f89e901e58f2e06fa03338758deb3b670a3",
+      "evidence_digest": "9b1e93d91b975ea9248be319812fc9a690cdb12b50661580d6998dd883c1b5ee",
       "expires_at": "2027-12-31",
-      "code_digest": "314bee6af8d3470c7dd983fb8be62cd3f6ba931a9833b0cba48a3d4989c4b2ad"
+      "code_digest": "1f5b609ae44f75c6d94b16fdbdf5dc1f06eebe8f682b2ce498703337ab54c369"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8808,37 +8790,35 @@
       "rationale": "Picks the sections of one rollup that carry news and maps each to its rows and kind for the heading. Award sections map each candidate to an empty row so they count once each.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "worker/test/digest_email_basics.test.mjs",
-        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
+        "sampling": "Five independent runs of worker/test/digest_email_basics.test.mjs after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "f595d6dd1bf723e58c1bed0e374d78dcf5172c32d55e6507390362f87877e710",
+          "input_digest": "33ac53a1a806d27d17043ca83b68791d4f5c9809ab5d37897db01cb433e52ba8",
           "revisions": {
-            "base": "24bd763e90296ca30378ec528861927f43d5fcab",
-            "caller": "613ef6a36af46d0d3827ee007b2d79aac3db2b47ea20d4998b7888051043efee"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 125936,
-            "unit": "KiB process high-water RSS"
+            "value": 72153,
+            "unit": "KiB process rss"
           },
           "samples": [
-            0.03445899999996982,
-            0.03204099999999244,
-            0.03079199999999105,
-            0.03358300000002146,
-            0.03341699999998582
+            0.05445900000000847,
+            0.05283400000001848,
+            0.05462499999998727,
+            0.10008299999998371,
+            0.5747499999999945
           ],
-          "median": 0.03341699999998582
+          "median": 0.05462499999998727
         }
       },
-      "evidence_digest": "e4f28fce99c080e9d32680223182ebc77b0656a7ef6b46842745b361c72935ef",
+      "evidence_digest": "96792712fdeac833237f08e3168b9fb61d63f42cb904b4a2ef05f016d44136bf",
       "expires_at": "2027-12-31",
-      "code_digest": "94eb4da1647f6549220fe14a7d32c7c28d9b3266b8854d2c6013e4c1e616282d"
+      "code_digest": "eb1309ddc83982bde864e35cb2120b270f05ad9fcac7e25bfab96a18ac7d8c51"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8856,37 +8836,35 @@
       "rationale": "The module imports the next-date helper for the digest headings; no digest work runs at import.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "worker/test/digest_email_basics.test.mjs",
-        "sampling": "Five fresh imports of the module after a warm-up run. Each sample is the module body's evaluation time in one run.",
+        "sampling": "Five independent runs of worker/test/digest_email_basics.test.mjs after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "f595d6dd1bf723e58c1bed0e374d78dcf5172c32d55e6507390362f87877e710",
+          "input_digest": "33ac53a1a806d27d17043ca83b68791d4f5c9809ab5d37897db01cb433e52ba8",
           "revisions": {
-            "base": "24bd763e90296ca30378ec528861927f43d5fcab",
-            "caller": "f0091854ee8f4fe3b12104641c69ccbace5e3f001a5c2d8a6641d6c47d45e0bc"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 125936,
-            "unit": "KiB process high-water RSS"
+            "value": 72153,
+            "unit": "KiB process rss"
           },
           "samples": [
-            0.0019580000000019027,
-            0.0020000000000095497,
-            0.002125000000006594,
-            0.0019170000000201526,
-            0.0020410000000197215
+            0.017083000000013726,
+            0.013666999999998097,
+            0.014250000000004093,
+            0.013790999999997666,
+            0.014207999999996446
           ],
-          "median": 0.0020000000000095497
+          "median": 0.014207999999996446
         }
       },
-      "evidence_digest": "f2adce97162972cb6d690bd60bdf6bdd4dc6b2a5f4485554f821174052589ac5",
+      "evidence_digest": "673d8a835060faf6279afb7c26117f1d20298d1a1986b6d90dbb2452070effd6",
       "expires_at": "2027-12-31",
-      "code_digest": "8af8687ce39f74ff9e15f0dc249207e19f04b8a2d3ea5e8e44333d6030990046"
+      "code_digest": "52f621f3f9e7a1ad4c6f7a4ea786543e04eebd2ed42c8743b5b456ed544b80b4"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -10266,38 +10244,37 @@
         "unit": "ms"
       },
       "rationale": "The reader wording changed inside this existing caller. The timed fixture stays inside the same small budget.",
-      "evidence_digest": "5a4221bd1ea54711ec5bad94c5f821229bb83b34ad011c7854c314afc1bf8b91",
-      "expires_at": "2027-12-31",
-      "code_digest": "44e83cbda219781dbac26964ea5a3683b65a3b84342c6ccdbb217d35fe48581c",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "8 stored alerts, none selected, five timed calls",
-        "sampling": "Each sample is one catch-up call over 8 stored alerts with a selector that matches none, so no message is built. Clock is 2026-06-01T12:00:00Z.",
+        "sampling": "Five independent runs of worker/test/digest_catchup.test.mjs after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "7a95edf567db7ea20110e08766a9895cc6fe1abe692cadd0798b1470a34105e1",
+          "input_digest": "75897f3a62fa9afd5d55dd9093074fd6cae8a20bb04cf24b4674baa141ce76a8",
           "revisions": {
-            "caller": "catch-up-wording"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 79241,
+            "value": 61527,
             "unit": "KiB process rss"
           },
           "samples": [
-            3.841916999999995,
-            0.4638339999999914,
-            0.37341699999998923,
-            0.38237500000002456,
-            0.32929200000000947
+            16.944582999999994,
+            18.84537499999999,
+            21.76766599999999,
+            23.579125000000005,
+            21.678833999999995
           ],
-          "median": 0.38237500000002456
+          "median": 21.678833999999995
         }
-      }
+      },
+      "evidence_digest": "53828c16fc6d32defd779d8112cddd9438f5b752809d884f74f7bad0c511ce38",
+      "expires_at": "2027-12-31",
+      "code_digest": "193d51029b2ed7109bfbca0f942186730b9952591f16997c555b14eda448b570"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -11340,53 +11317,137 @@
       "symbol": "workerMeetingsBrowse",
       "owner": "cityscroll-engineering",
       "input_scale": {
-        "max_rows": 5000,
-        "unit": "meeting rows in the stored read model"
+        "max_rows": 2000,
+        "unit": "meeting rows in the stored list view"
       },
       "budget": {
         "value": 250,
         "unit": "ms"
       },
-      "rationale": "One browse request parses the stored meeting read model, filters and sorts its rows once and keeps one page. This change only passes the page-size callback through. Seven calls at that scale measured a 35.042 ms median, under a 250 ms budget.",
+      "rationale": "One browse request parses the stored meeting list, filters and sorts its rows once and keeps one page. 2,000 rows of today's size are the most one stored value can hold.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "sampling": "Seven timed runs of the whole call after one warm-up, over synthetic input at the stated scale.",
+        "sampling": "One warm-up, then five timed calls for one day over 2,000 stored rows (25.1 MiB), repeated from a real list of 1,003.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "31a99b1512204d98d845bf8cacfa090dbdb0327060ca4e62e5228622d5ab522b",
+          "input_digest": "434a5d3db63c9de315c0f9ede00891306bf7350a936896454fcf6e213e59b3cb",
           "revisions": {
-            "incumbent": "main",
-            "candidate": "notice-type-and-date-filters"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 245,
-            "unit": "MB RSS of the benchmark process"
+            "value": 627859,
+            "unit": "KiB process rss"
           },
           "samples": [
-            38.392,
-            30.809,
-            35.042,
-            39.594,
-            31.928,
-            35.589,
-            32.253
+            90.903,
+            88.708,
+            94.394,
+            95.305,
+            93.813
           ],
-          "median": 35.042
+          "median": 93.813
         }
       },
-      "evidence_digest": "639784ddf7f91106fa6c9b2581cb6f5ba5caf15cdcae07017d6ea5fc6b223511",
+      "evidence_digest": "46fe46cd0edb09caa07aa55742edb2b182ba2c8304f802e60c3d43fbd1c8d3a0",
       "expires_at": "2027-12-31",
-      "recheck_trigger": {
-        "metric": "meeting read model rows",
-        "threshold": 5000,
-        "action": "Repeat the benchmark when the read model exceeds the measured row count."
+      "code_digest": "f06af1d1efb1ce5436c1c4332833e1fa8c8acbf5ba1b6c941b337e1ccf5d38c7"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/hearings.mjs",
+      "symbol": "handleHearings",
+      "owner": "cityscroll-engineering",
+      "input_scale": {
+        "max_rows": 2000,
+        "unit": "meeting rows in the stored list view"
       },
-      "code_digest": "18bd086826c8f3c26de03f34888b50b36c3e37ab43abd1fabdbd83ac4899d4e7"
+      "budget": {
+        "value": 250,
+        "unit": "ms"
+      },
+      "rationale": "One request to the public meetings route parses the stored list and filters it once. 2,000 rows of today's size are the most one stored value can hold.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up, then five timed calls for one day over 2,000 stored rows (25.1 MiB), repeated from a real list of 1,003.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "434a5d3db63c9de315c0f9ede00891306bf7350a936896454fcf6e213e59b3cb",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 627859,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            85.541,
+            100.2,
+            97.099,
+            115.558,
+            116.067
+          ],
+          "median": 100.2
+        }
+      },
+      "evidence_digest": "ce3891185550d776ceedad043ff94c09a30ec2d906de0914d81d2a98e694cb67",
+      "expires_at": "2027-12-31",
+      "code_digest": "14d8f403279dd4c124858f8de03d447a9360acb303be4b3923fff1b2449d9fbc"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/hearings.mjs",
+      "symbol": "buildHearingView",
+      "owner": "cityscroll-engineering",
+      "input_scale": {
+        "max_rows": 2000,
+        "unit": "meeting rows in the stored list view"
+      },
+      "budget": {
+        "value": 400,
+        "unit": "ms"
+      },
+      "rationale": "The scheduled refresh shapes the meeting rows into the stored list once a day. No reader waits for it.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up, then five timed builds of the list from 1,003 real community board rows, with the publisher requests answered from memory.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "434a5d3db63c9de315c0f9ede00891306bf7350a936896454fcf6e213e59b3cb",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 627859,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            94.264,
+            93.661,
+            107.97,
+            94.68,
+            91.432
+          ],
+          "median": 94.264
+        }
+      },
+      "evidence_digest": "03614e640f2481d20d35127ca7821140d99045f41fb8c91a91b81dee7786956e",
+      "expires_at": "2027-12-31",
+      "code_digest": "45e22205514da28056624697ffcb4d66bcab72fd224da3c0f8105c61a385902e"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",

@@ -11,7 +11,7 @@ import {
 } from "../src/hearings.mjs";
 import { normalizeHearing } from "../src/lib/hearings.mjs";
 
-const TEST_NOW = new Date();
+const TEST_NOW = new Date(); // test-clock: allow-real-clock, the handlers under test read the process clock
 const CITY_RECORD_20260713006_HTML = await readFile(
   new URL("./fixtures/city-record-hearing/20260713006.html", import.meta.url),
   "utf8",
@@ -87,7 +87,10 @@ test("refresh writes one materialized view and the read route serves it", async 
   const kv = memoryKV();
   const result = await refreshHearings({ ALERT_STATE: kv }, fetchFixture([]), TEST_NOW);
   assert.equal(result.status, "success");
-  assert.ok(kv.values.has(HEARINGS_KV_KEY));
+  // One value holds at most 25 MiB, so the rows are stored once, not under both names.
+  const stored = JSON.parse(kv.values.get(HEARINGS_KV_KEY));
+  assert.equal(stored.rows.length, 1);
+  assert.equal(Object.hasOwn(stored, "hearings"), false);
 
   const response = await handleHearings(new Request("https://api.cityscroll.org/hearings"), { ALERT_STATE: kv });
   assert.equal(response.status, 200);

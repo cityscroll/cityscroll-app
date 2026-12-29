@@ -117,6 +117,39 @@ test("meeting record reads are keyed and cache the versioned slice", async () =>
   assert.equal(store.getCount(), 2, "manifest and keyed meeting slice are each fetched once");
 });
 
+test("slices published while the service is running reach the next reader", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"] });
+  const manifest = (version, key, generatedAt) => JSON.stringify({
+    schema_version: 1, kind: "meetings", version, slices: { [version]: key }, id_to_slice: { "meeting:one": key },
+    read_model: { sources: { community_board: { generated_at: generatedAt } } },
+  });
+  const slice = (title) => JSON.stringify({ schema_version: 1, kind: "meetings", rows: [{ meeting_id: "meeting:one", title }] });
+  const values = new Map([
+    [MEETING_MANIFEST_KEY, manifest("old", "slice:old", "2026-12-10T22:40:52.455Z")],
+    ["slice:old", slice("Old")],
+    ["slice:new", slice("New")],
+  ]);
+  let reads = 0;
+  let down = false;
+  const env = { ALERT_STATE: { async get(key) {
+    reads += 1;
+    if (down) throw new Error("unavailable");
+    return values.get(key) ?? null;
+  } } };
+  const title = async () => (await loadMeetingRecord(env, "meeting:one")).title;
+  assert.equal(await title(), "Old");
+  values.set(MEETING_MANIFEST_KEY, manifest("new", "slice:new", "2026-12-29T04:33:00.000Z"));
+  t.mock.timers.tick(30_000);
+  assert.equal(await title(), "Old");
+  assert.equal(reads, 2, "inside the window nothing is read again");
+  t.mock.timers.tick(31_000);
+  assert.equal(await title(), "New");
+  // A failed reread keeps the last manifest that was read.
+  down = true;
+  t.mock.timers.tick(61_000);
+  assert.equal(await title(), "New");
+});
+
 test("community district digest request reads only the keyed slice, never the full corpus", async () => {
   const key = "community-district-digest:v1:test:K15";
   const values = new Map([

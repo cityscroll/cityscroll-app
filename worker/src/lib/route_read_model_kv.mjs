@@ -5,6 +5,8 @@ export const NEAR_YOU_MANIFEST_KEY = "route-read-model:near-you:manifest:v1";
 export const MEETING_MANIFEST_KEY = "route-read-model:meetings:manifest:v1";
 export const COMMUNITY_DISTRICT_DIGEST_MANIFEST_KEY = "route-read-model:community-district-digest:manifest:v1";
 export const ROUTE_READ_MODEL_TIMEOUT_MS = 5_000;
+/** How long one manifest answers before it is read again. The slices are also published between deploys. */
+export const ROUTE_MANIFEST_REREAD_MS = 60_000;
 
 const cacheByKv = new WeakMap();
 const boroughNames = ["Bronx", "Brooklyn", "Manhattan", "Queens", "Staten Island"];
@@ -78,12 +80,16 @@ async function getJson(kv, key, state, timeoutMs = ROUTE_READ_MODEL_TIMEOUT_MS) 
 
 async function manifestFor(kv, kind, timeoutMs = ROUTE_READ_MODEL_TIMEOUT_MS) {
   const state = stateFor(kv);
-  if (!state.manifests.has(kind)) {
+  const held = state.manifests.get(kind);
+  if (!held || Date.now() - held.readAt >= ROUTE_MANIFEST_REREAD_MS) {
     const key = kind === "near-you"
       ? NEAR_YOU_MANIFEST_KEY
       : kind === "community-district-digest"
         ? COMMUNITY_DISTRICT_DIGEST_MANIFEST_KEY
         : MEETING_MANIFEST_KEY;
+    // Slice keys name their content, so only the manifest is read again.
+    const heldValue = state.values.get(key);
+    state.values.delete(key);
     const manifest = await getJson(kv, key, state, timeoutMs).catch((error) => {
       if (!(error instanceof RouteReadModelUnavailable)) throw error;
       if (error.reason === ROUTE_READ_MODEL_CAUSES.missing) error.reason = ROUTE_READ_MODEL_CAUSES.manifestMissing;
@@ -96,10 +102,20 @@ async function manifestFor(kv, kind, timeoutMs = ROUTE_READ_MODEL_TIMEOUT_MS) {
         throw new RouteReadModelUnavailable(`invalid ${kind} route read-model manifest`, ROUTE_READ_MODEL_CAUSES.manifestInvalid);
       }
       return manifest;
+    }).catch((error) => {
+      // A failed reread keeps answering from the last manifest that was read.
+      if (!held) throw error;
+      state.values.set(key, heldValue);
+      return held.manifest;
     });
-    state.manifests.set(kind, manifest);
+    // Slices only an earlier version names would otherwise stay in memory.
+    if (held && held.manifest.version !== manifest.version) {
+      for (const slice of Object.values(held.manifest.slices)) state.values.delete(slice);
+    }
+    state.manifests.set(kind, { manifest, readAt: Date.now() });
+    return manifest;
   }
-  return state.manifests.get(kind);
+  return held.manifest;
 }
 
 /** The special buckets, each an independently loaded Near You section. */
