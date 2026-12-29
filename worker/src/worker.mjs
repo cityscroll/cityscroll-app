@@ -149,7 +149,7 @@ import { handleSearch } from "./search.mjs";
 import { handleSemanticCandidates } from "./semantic_candidates.mjs";
 import { handleCitedPassages } from "./cited_retrieval.mjs";
 import { handleContract, handleContractsAnalysis, handleContractsBrowse } from "./contracts.mjs";
-import { handleProcurementOversight, handleProposedRetroactive } from "./procurement_oversight.mjs";
+import { handleContractClock, handleProcurementOversight, handleProposedRetroactive } from "./procurement_oversight.mjs";
 import { handleVendorPayments } from "./vendor_payments.mjs";
 import { handleBidOpenings } from "./bid_openings.mjs";
 import { handleCapitalProjects } from "./capital_projects.mjs";
@@ -647,6 +647,7 @@ const worker = {
     if (pathname === "/contracts/analysis") return handleContractsAnalysis(request, env, { ctx });
     if (pathname === "/bid-openings") return handleBidOpenings(request, env);
     if (pathname === "/procurement/oversight/proposed-retroactive") return handleProposedRetroactive(request, env);
+    if (pathname === "/procurement/oversight/contract-clock") return handleContractClock(request, env);
     if (pathname === "/procurement/oversight") return handleProcurementOversight(request, env);
     if (pathname === "/vendor-payments") return handleVendorPayments(request, env);
     if (pathname === "/capital-projects") return handleCapitalProjects(request, env);

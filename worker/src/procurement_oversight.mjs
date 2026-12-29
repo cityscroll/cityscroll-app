@@ -16,6 +16,7 @@ import {
 } from "../../capabilities/procurement_oversight.mjs";
 import { publishedBidCompetition } from "./bid_openings.mjs";
 import { readDataPlaneJson } from "./lib/data_plane_json.mjs";
+import { CONTRACT_MILESTONE_NOTE, milestonesForContract } from "./contract.mjs";
 
 export const PROPOSED_RETROACTIVE_SCHEMA = "cityscroll.retroactive_proposed_contracts.v1";
 export const PROPOSED_RETROACTIVE_PATH = "data/retroactive-proposed-contracts/live.json";
@@ -153,6 +154,172 @@ async function readProposedRetroactiveDocument(env) {
   }
   const { payload } = await readDataPlaneJson(env, PROPOSED_RETROACTIVE_URL);
   return payload;
+}
+
+export const CONTRACT_CLOCK_SCHEMA = "cityscroll.contract_lifecycle_clock.v1";
+export const CONTRACT_CLOCK_PATH = "data/retroactive-proposed-contracts/pending-clock.json";
+const CONTRACT_CLOCK_URL = `https://cityscroll.org/${CONTRACT_CLOCK_PATH}`;
+const CONTRACT_CLOCK_CACHE = "public, max-age=300, stale-while-revalidate=600";
+
+const STAGE_LABELS = Object.freeze({
+  solicitation_open_window: "Solicitation open",
+  solicitation_close_to_comment_or_award: "Award / public comment",
+  comment_or_award_to_pending_receipt: "Comptroller pending",
+  pending_receipt_to_registration: "Registered",
+  start_date_to_registration: "Start date to registration",
+});
+
+const STRATUM_KEYS = Object.freeze({
+  standard: "standard",
+  council_or_borough_discretionary: "discretionary",
+  master_agreement_pool: "pool",
+});
+
+function wholeNumber(value) {
+  if (value == null || value === "") return null;
+  const number = Number(value);
+  return Number.isInteger(number) ? number : null;
+}
+
+function usdAmount(value) {
+  if (value == null || value === "") return null;
+  const number = typeof value === "number" ? value : Number(String(value).replace(/[$,]/g, ""));
+  return Number.isFinite(number) ? number : null;
+}
+
+function checkbookHref(row) {
+  const term = cleanText(row.contract_id || row.contractId || row.pin);
+  if (!term) return null;
+  return `https://www.checkbooknyc.com/smart_search/citywide?search_term=${encodeURIComponent(term)}`;
+}
+
+function epinHref(row) {
+  const pin = cleanText(row.pin || row.epin);
+  if (!pin) return null;
+  return `/browse/contracts/?q=${encodeURIComponent(pin)}`;
+}
+
+function stratumBlock(document, name) {
+  const block = document?.pending_past_start?.by_stratum?.[name];
+  return block && typeof block === "object" ? block : null;
+}
+
+function projectPendingContract(row) {
+  if (!row || typeof row !== "object") return null;
+  const pin = cleanText(row.pin || row.epin);
+  const startDate = isoDay(row.start_date);
+  const daysPastStart = wholeNumber(row.days_past_start);
+  if (!pin || !startDate || daysPastStart == null) return null;
+  return {
+    pin,
+    agency: cleanText(row.agency) || "Agency not named",
+    vendor: cleanText(row.vendor) || "Contractor not named",
+    contractId: cleanText(row.contract_id || row.contractId),
+    amountUsd: usdAmount(row.current_amount_usd ?? row.amount_usd),
+    startDate,
+    daysPastStart,
+    stratum: STRATUM_KEYS[row.stratum] || (STRATUM_KEYS[row.stratum] === undefined && row.stratum ? String(row.stratum) : "standard"),
+    checkbookUrl: checkbookHref(row),
+    epinUrl: epinHref(row),
+  };
+}
+
+/**
+ * Public view of the published lifecycle clock. Counts keep standard
+ * contracts apart from discretionary awards and master-agreement pools.
+ * Returns null when the document is not the published schema.
+ */
+export function projectContractClock(document) {
+  if (!document || typeof document !== "object") return null;
+  if (document.schema && document.schema !== CONTRACT_CLOCK_SCHEMA) return null;
+  if (!document.pending_past_start || !Array.isArray(document.stages)) return null;
+  const asOf = isoDay(document.as_of || document.pending_past_start.as_of);
+  if (!asOf) return null;
+  const citywide = { standard: 0, discretionary: 0, pool: 0, total: 0 };
+  const agencies = new Map();
+  const contracts = [];
+  const seen = new Set();
+  for (const [sourceName, publicName] of Object.entries(STRATUM_KEYS)) {
+    const block = stratumBlock(document, sourceName);
+    const count = wholeNumber(block?.count) ?? 0;
+    citywide[publicName] = count;
+    citywide.total += count;
+    for (const agencyRow of block?.by_agency || []) {
+      const agency = cleanText(agencyRow?.agency) || "Agency not named";
+      const bucket = agencies.get(agency) || { agency, standard: 0, discretionary: 0, pool: 0 };
+      bucket[publicName] += wholeNumber(agencyRow.count) ?? 0;
+      agencies.set(agency, bucket);
+    }
+    for (const row of block?.top || []) {
+      const projected = projectPendingContract({ ...row, stratum: row?.stratum || sourceName });
+      if (!projected) continue;
+      const key = `${projected.pin}|${projected.contractId || ""}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      contracts.push(projected);
+    }
+  }
+  contracts.sort((a, b) => (b.amountUsd ?? -1) - (a.amountUsd ?? -1) || b.daysPastStart - a.daysPastStart || a.pin.localeCompare(b.pin));
+  const stages = document.stages.map((stage) => {
+    const id = cleanText(stage?.id) || "";
+    return {
+      id,
+      label: STAGE_LABELS[id] || cleanText(stage?.statutory_name) || id || "Stage",
+      from: cleanText(stage?.from),
+      to: cleanText(stage?.to),
+      medianDays: wholeNumber(stage?.p50 ?? stage?.median_days),
+      p75Days: wholeNumber(stage?.p75 ?? stage?.p75_days),
+      p90Days: wholeNumber(stage?.p90 ?? stage?.p90_days),
+      benchmarkDays: wholeNumber(stage?.coge_benchmark_days ?? stage?.benchmark_days),
+      matched: wholeNumber(stage?.count ?? stage?.matched) ?? 0,
+    };
+  });
+  return {
+    ok: true,
+    schema: CONTRACT_CLOCK_SCHEMA,
+    asOf,
+    source: CONTRACT_CLOCK_PATH,
+    pendingPastStart: {
+      citywide,
+      agencies: [...agencies.values()].sort((a, b) => (b.standard + b.discretionary + b.pool) - (a.standard + a.discretionary + a.pool) || a.agency.localeCompare(b.agency)),
+      contracts: contracts.slice(0, 25),
+    },
+    stages,
+    note: "An observed percentile beside a City Comptroller benchmark is a comparison with that published line. It is not a finding that a contract met or missed a legal deadline.",
+  };
+}
+
+async function readContractClockDocument(env) {
+  if (env?.CONTRACT_CLOCK_LIVE && typeof env.CONTRACT_CLOCK_LIVE === "object") return env.CONTRACT_CLOCK_LIVE;
+  const { payload } = await readDataPlaneJson(env, CONTRACT_CLOCK_URL);
+  return payload;
+}
+
+export async function handleContractClock(request, env) {
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders() });
+  if (request.method !== "GET") return json({ ok: false, reason: "method" }, 405);
+  try {
+    const document = await readContractClockDocument(env);
+    const projected = projectContractClock(document);
+    if (!projected) return json({ ok: false, reason: "unavailable" }, 503);
+    const url = new URL(request.url);
+    const pin = url.searchParams.get("pin") || url.searchParams.get("epin");
+    const contractId = url.searchParams.get("contract_id") || url.searchParams.get("contractId");
+    if (pin || contractId) {
+      const milestones = milestonesForContract(document, { pin, contractId, epin: pin });
+      return json({
+        ok: true,
+        schema: CONTRACT_CLOCK_SCHEMA,
+        asOf: projected.asOf,
+        milestones,
+        note: milestones.length ? CONTRACT_MILESTONE_NOTE : null,
+      }, 200, CONTRACT_CLOCK_CACHE);
+    }
+    return json(projected, 200, CONTRACT_CLOCK_CACHE);
+  } catch (error) {
+    console.error("Contract lifecycle clock was not read:", String(error?.message || error));
+    return json({ ok: false, reason: "unavailable" }, 503);
+  }
 }
 
 export async function handleProposedRetroactive(request, env) {

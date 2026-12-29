@@ -1129,6 +1129,7 @@ function renderDetail(r, chain, stats, loadContext = true){
   // visually subordinated (smaller figures) so notice-specific facts read first.
   if(!pending) html += noticeAgencyBar(stats, r.agency_name, "agencybar sub");
   $("#detail").innerHTML = html;
+  globalThis.mountContractClockRail?.($("#detail"), r);
   const pursuitMount = $("#detail")?.querySelector?.("[data-pursuit-controls-mount]");
   if (pursuitMount && r.request_id) {
     import("../procurement_pursuit_controls.mjs").then(async (controls) => {

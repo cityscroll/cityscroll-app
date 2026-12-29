@@ -83,13 +83,20 @@ body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--font-
 <p>10,032 pairs of City vendors share a published fact such as a principal, a phone number or an address, and every pair is a lead to check. <span class="oversight-status oversight-status-candidate">Candidate</span></p></li>
 <li id="retroactive-registration"><h2><a href="/oversight/retroactive-registration/">Contracts registered after work began</a></h2>
 <p>94,463 prime contracts outside master-agreement pools were registered more than 30 days after the start date, and 17,197 were registered after the end date.</p>
-<p><a href="/browse/contracts/?retroactive=true">See the contracts registered after the start date</a></p><p><a href="#proposed-contracts-already-started">Proposed contracts already started</a></p></li>
+<p><a href="/browse/contracts/?retroactive=true">See the contracts registered after the start date</a></p><p><a href="#proposed-contracts-already-started">Proposed contracts already started</a></p><p><a href="#contract-stage-clock">Pending registration and the stage clock</a></p></li>
 </ol>
 <section class="oversight-measure" id="proposed-contracts-already-started" data-endpoint="https://api.cityscroll.org/procurement/oversight/proposed-retroactive" aria-labelledby="proposed-contracts-already-started-title">
 <h2 id="proposed-contracts-already-started-title">Proposed contracts already started</h2>
 <p>Contracts proposed in the City Record whose start date has already passed, while written comments are still open. Standard procurements are listed apart from Council and borough discretionary line-item appropriations.</p>
 <p data-proposed-retroactive-status="1">The current list is not available right now.</p>
 <div data-proposed-retroactive-live="1" hidden></div>
+</section>
+
+<section class="oversight-measure" id="contract-stage-clock" data-endpoint="https://api.cityscroll.org/procurement/oversight/contract-clock" aria-labelledby="contract-stage-clock-title">
+<h2 id="contract-stage-clock-title">Pending registration and the stage clock</h2>
+<p>Checkbook pending contracts whose printed start date is already past, counted apart for standard contracts, discretionary awards, and master-agreement pool controls, plus the observed time at each measured stage beside the Comptroller's published benchmark.</p>
+<p data-contract-clock-status="1">The contract clock is not available right now.</p>
+<div data-contract-clock-live="1" hidden></div>
 </section>
 <script>
 (function () {
@@ -214,6 +221,102 @@ body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--font-
     return response.json();
   }).then(paint).catch(function () { paint({ ok: false }); });
 })();
+
+
+(function () {
+  var root = document.getElementById("contract-stage-clock");
+  if (!root) return;
+  var endpoint = root.getAttribute("data-endpoint");
+
+  function text(value) {
+    return String(value == null ? "" : value).replace(/[&<>"]/g, function (ch) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch];
+    });
+  }
+
+  function money(value) {
+    if (value == null || value !== value) return "—";
+    var rounded = Math.round(value);
+    var sign = rounded < 0 ? "-" : "";
+    var digits = String(Math.abs(rounded));
+    var grouped = "";
+    while (digits.length > 3) {
+      grouped = "," + digits.slice(-3) + grouped;
+      digits = digits.slice(0, -3);
+    }
+    return sign + "$" + digits + grouped;
+  }
+
+  function dayLabel(iso) {
+    var parts = String(iso || "").split("-");
+    if (parts.length !== 3) return "—";
+    var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    var month = months[Number(parts[1]) - 1];
+    if (!month) return "—";
+    return month + " " + Number(parts[2]) + ", " + parts[0];
+  }
+
+  function days(value) {
+    return value == null || value !== value ? "—" : String(value);
+  }
+
+  function kind(stratum) {
+    if (stratum === "discretionary") return "Discretionary";
+    if (stratum === "pool") return "Pool control";
+    return "Standard contract";
+  }
+
+  function paint(payload) {
+    var live = root.querySelector("[data-contract-clock-live]");
+    var note = root.querySelector("[data-contract-clock-status]");
+    if (!live || !note) return;
+    if (!payload || payload.ok === false || !payload.pendingPastStart) {
+      note.hidden = false;
+      note.textContent = "The contract clock is not available right now.";
+      live.hidden = true;
+      live.innerHTML = "";
+      return;
+    }
+    var pending = payload.pendingPastStart;
+    var city = pending.citywide || {};
+    var agencies = pending.agencies || [];
+    var contracts = pending.contracts || [];
+    var stages = payload.stages || [];
+    note.hidden = true;
+    live.hidden = false;
+    var agencyBody = agencies.map(function (row) {
+      var total = (row.standard || 0) + (row.discretionary || 0) + (row.pool || 0);
+      return "<tr><th scope=\"row\">" + text(row.agency) + "</th><td class=\"num\">" + (row.standard || 0) + "</td><td class=\"num\">" + (row.discretionary || 0) + "</td><td class=\"num\">" + (row.pool || 0) + "</td><td class=\"num\">" + total + "</td></tr>";
+    }).join("");
+    if (!agencyBody) agencyBody = '<tr><td colspan="5">No agency has a pending contract past its start date in this file.</td></tr>';
+    var contractBody = contracts.map(function (row) {
+      var links = [];
+      if (row.checkbookUrl) links.push('<a href="' + text(row.checkbookUrl) + '">Checkbook</a>');
+      if (row.epinUrl) links.push('<a href="' + text(row.epinUrl) + '">E-PIN ' + text(row.pin) + "</a>");
+      return "<tr><td>" + text(row.agency) + "<br><span>" + kind(row.stratum) + "</span></td><td>" + text(row.vendor) + "</td><td class=\"num\">" + money(row.amountUsd) + "</td><td>" + dayLabel(row.startDate) + "</td><td class=\"num\">" + days(row.daysPastStart) + "</td><td>" + (links.join(" · ") || "—") + "</td></tr>";
+    }).join("");
+    if (!contractBody) contractBody = '<tr><td colspan="6">No pending contract past its start date is listed.</td></tr>';
+    var stageBody = stages.map(function (stage) {
+      return "<tr><th scope=\"row\">" + text(stage.label) + "</th><td class=\"num\">" + days(stage.medianDays) + "</td><td class=\"num\">" + days(stage.p75Days) + "</td><td class=\"num\">" + days(stage.p90Days) + "</td><td class=\"num\">" + days(stage.benchmarkDays) + "</td><td class=\"num\">" + days(stage.matched) + "</td></tr>";
+    }).join("");
+    if (!stageBody) stageBody = '<tr><td colspan="6">No stage has both boundary dates in this file.</td></tr>';
+    live.innerHTML = ""
+      + '<h3 id="pending-registration-past-start">Pending registration past start date</h3>'
+      + '<div class="oversight-figures" aria-label="Citywide pending contracts past the start date"><div><dt>Standard contracts</dt><dd>' + (city.standard || 0) + '</dd></div><div><dt>Discretionary</dt><dd>' + (city.discretionary || 0) + '</dd></div><div><dt>Pool controls</dt><dd>' + (city.pool || 0) + '</dd></div></div>'
+      + '<div class="oversight-scroll"><table class="oversight-table"><caption>Pending contracts past the start date, by agency. Standard contracts are counted apart from discretionary awards and master-agreement pool controls.</caption><thead><tr><th scope="col">Agency</th><th scope="col">Standard</th><th scope="col">Discretionary</th><th scope="col">Pool controls</th><th scope="col">Pending past start</th></tr></thead><tbody>' + agencyBody + "</tbody></table></div>"
+      + '<div class="oversight-scroll"><table class="oversight-table"><caption>Largest pending contracts whose start date has passed. Days are calendar days after the printed start date.</caption><thead><tr><th scope="col">Agency</th><th scope="col">Contractor</th><th scope="col">Amount</th><th scope="col">Start</th><th scope="col">Days past start</th><th scope="col">Checkbook and E-PIN</th></tr></thead><tbody>' + contractBody + "</tbody></table></div>"
+      + '<h3 id="contract-stage-dwell">Contract stage clock</h3>'
+      + '<div class="oversight-scroll"><table class="oversight-table"><caption>Observed calendar days at each measured stage, beside the City Comptroller benchmark. The count is contracts with both boundary dates.</caption><thead><tr><th scope="col">Stage</th><th scope="col">Median days</th><th scope="col">75th percentile</th><th scope="col">90th percentile</th><th scope="col">Comptroller benchmark days</th><th scope="col">Matched contracts</th></tr></thead><tbody>' + stageBody + "</tbody></table></div>"
+      + "<p>" + text(payload.note || "A percentile beside a benchmark is a comparison. It is not a finding that a contract met or missed a legal deadline.") + "</p>";
+  }
+
+  root.paintContractClock = paint;
+  fetch(endpoint, { headers: { Accept: "application/json" } }).then(function (response) {
+    if (!response.ok) throw new Error("unavailable");
+    return response.json();
+  }).then(paint).catch(function () { paint({ ok: false }); });
+})();
+
 </script>
 <section class="oversight-measure" id="reading-the-labels" aria-labelledby="reading-the-labels-title">
 <h2 id="reading-the-labels-title">How to read the labels</h2>

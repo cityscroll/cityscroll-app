@@ -15,8 +15,10 @@ import { RESEARCH_RESPONSE_MAX_BYTES, researchResponseBytes } from "../../capabi
 import { handleMcp } from "../src/mcp.mjs";
 import {
   PROCUREMENT_OVERSIGHT_HTTP_ADAPTER,
+  handleContractClock,
   handleProcurementOversight,
   handleProposedRetroactive,
+  projectContractClock,
   selectOpenProposedRetroactive,
   mcpProcurementOversightInput,
   workerProcurementOversight,
@@ -281,5 +283,98 @@ test("GET /procurement/oversight/proposed-retroactive keeps open windows and dro
     PROPOSED_RETROACTIVE_LIVE: LIVE,
     PROPOSED_RETROACTIVE_AS_OF: "2026-12-29",
   }, { waitUntil() {} });
+  assert.equal(route.status, 200);
+});
+
+const CLOCK = {
+  schema: "cityscroll.contract_lifecycle_clock.v1",
+  as_of: "2026-12-29",
+  pending_past_start: {
+    as_of: "2026-12-29",
+    by_stratum: {
+      standard: {
+        count: 2,
+        by_agency: [{ agency: "Department of Parks and Recreation", count: 2 }],
+        top: [{
+          pin: "84626P0001",
+          contract_id: "CT184626",
+          agency: "Department of Parks and Recreation",
+          vendor: "North Lawn Care",
+          start_date: "2026-10-01",
+          received_date: "2026-11-02",
+          days_past_start: 89,
+          current_amount_usd: "250000.00",
+          stratum: "standard",
+        }],
+      },
+      council_or_borough_discretionary: {
+        count: 1,
+        by_agency: [{ agency: "Department of Youth and Community Development", count: 1 }],
+        top: [{
+          pin: "260001234",
+          agency: "Department of Youth and Community Development",
+          vendor: "Block Association",
+          start_date: "2026-12-01",
+          days_past_start: 28,
+          current_amount_usd: "40000",
+          stratum: "council_or_borough_discretionary",
+        }],
+      },
+      master_agreement_pool: {
+        count: 1,
+        by_agency: [{ agency: "Department of Citywide Administrative Services", count: 1 }],
+        top: [{
+          pin: "85700MA01",
+          agency: "Department of Citywide Administrative Services",
+          vendor: "Pool Vendor",
+          start_date: "2026-06-01",
+          received_date: "2026-07-01",
+          registration_date: "2026-08-15",
+          days_past_start: 211,
+          current_amount_usd: "10",
+          stratum: "master_agreement_pool",
+        }],
+      },
+    },
+  },
+  stages: [
+    { id: "solicitation_open_window", statutory_name: "Solicitation", from: "publish", to: "due", count: 12, p50: 40, p75: 55, p90: 80, coge_benchmark_days: 50 },
+    { id: "solicitation_close_to_comment_or_award", statutory_name: "Evaluation", count: 9, p50: 120, p75: 150, p90: 200, coge_benchmark_days: 130 },
+    { id: "comment_or_award_to_pending_receipt", statutory_name: "Oversight", count: 4, p50: 90, p75: 110, p90: 140, coge_benchmark_days: 100 },
+    { id: "pending_receipt_to_registration", statutory_name: "Comptroller registration", count: 3, p50: 21, p75: 30, p90: 45, coge_benchmark_days: 30 },
+    { id: "start_date_to_registration", statutory_name: "Start date to Comptroller registration", count: 3, p50: 70, p75: 100, p90: 180, coge_benchmark_days: null },
+  ],
+};
+
+test("GET /procurement/oversight/contract-clock separates pending contracts and reports stage dwell", async () => {
+  const response = await handleContractClock(get("/procurement/oversight/contract-clock"), { CONTRACT_CLOCK_LIVE: CLOCK });
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("cache-control"), /public/);
+  const body = await response.json();
+  assert.equal(body.schema, "cityscroll.contract_lifecycle_clock.v1");
+  assert.deepEqual(body.pendingPastStart.citywide, { standard: 2, discretionary: 1, pool: 1, total: 4 });
+  assert.equal(body.pendingPastStart.agencies[0].agency, "Department of Parks and Recreation");
+  assert.equal(body.pendingPastStart.contracts[0].vendor, "North Lawn Care");
+  assert.equal(body.pendingPastStart.contracts[0].daysPastStart, 89);
+  assert.match(body.pendingPastStart.contracts[0].checkbookUrl, /checkbooknyc\.com/);
+  assert.match(body.pendingPastStart.contracts[0].epinUrl, /84626P0001/);
+  assert.equal(body.stages[0].label, "Solicitation open");
+  assert.equal(body.stages[0].medianDays, 40);
+  assert.equal(body.stages[0].p75Days, 55);
+  assert.equal(body.stages[0].benchmarkDays, 50);
+  assert.equal(body.stages[0].matched, 12);
+  assert.equal(body.stages[3].label, "Registered");
+  assert.equal(body.stages[4].benchmarkDays, null);
+  const one = await handleContractClock(get("/procurement/oversight/contract-clock?pin=84626P0001"), { CONTRACT_CLOCK_LIVE: CLOCK });
+  const milestones = await one.json();
+  assert.deepEqual(milestones.milestones.map((item) => item.id), ["comptroller_pending"]);
+  assert.match(milestones.note, /does not mean they did not happen/);
+  const registered = await handleContractClock(get("/procurement/oversight/contract-clock?pin=85700MA01"), { CONTRACT_CLOCK_LIVE: CLOCK });
+  assert.deepEqual((await registered.json()).milestones.map((item) => item.id), ["comptroller_pending", "registered"]);
+  const absent = projectContractClock({ schema: "other" });
+  assert.equal(absent, null);
+  const missing = await quietly(() => handleContractClock(get("/procurement/oversight/contract-clock"), {}));
+  assert.equal(missing.status, 503);
+  const route = await worker.fetch(get("/procurement/oversight/contract-clock"), { CONTRACT_CLOCK_LIVE: CLOCK }, { waitUntil() {} });
   assert.equal(route.status, 200);
 });
