@@ -107,7 +107,7 @@ test("an unreadable or empty Contracts read is a plain state, never a blank page
   assert.equal(buildVendorDocumentView("ab", browse), null);
 });
 
-test("a long vendor list caps the inline rows and links to the full set", () => {
+test("a long vendor list folds the rows past the first page and links to the full set", () => {
   const many = structuredClone(browse);
   many.results = Array.from({ length: VENDOR_DOCUMENT_INLINE_LIMIT + 8 }, (_, index) => ({
     ...structuredClone(browse.results[0]),
@@ -117,7 +117,9 @@ test("a long vendor list caps the inline rows and links to the full set", () => 
   many.total_matches = 300;
   many.pagination = { ...many.pagination, truncated: true };
   const html = renderVendorCapabilityPage(buildVendorDocumentView("ABM INDUSTRY GROUPS", many));
-  assert.equal((html.match(/<li class="node-record vendor-contract"/g) || []).length, VENDOR_DOCUMENT_INLINE_LIMIT);
+  assert.equal((html.split("<details")[0].match(/<li class="node-record vendor-contract"/g) || []).length, VENDOR_DOCUMENT_INLINE_LIMIT);
+  assert.equal((html.match(/<li class="node-record vendor-contract"/g) || []).length, VENDOR_DOCUMENT_INLINE_LIMIT + 8);
+  assert.match(html, /<summary>Show 8 more contracts<\/summary>/);
   assert.match(html, /Browse all 300 matching contracts/);
   assert.match(html, /48 contracts, 252 more matched contracts are not listed here/);
   assert.ok((html.match(/48 contracts, 252 more matched contracts are not listed here/g) || []).length >= 2);

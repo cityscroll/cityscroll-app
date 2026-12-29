@@ -24,6 +24,7 @@ import { normalizeProcurementTitle } from "./procurement_title_normalizer.mjs";
 import { procurementVendorFollowHref } from "./procurement_document.mjs";
 import { vendorFootprintScopeHref } from "./vendor_footprint.mjs";
 import { renderCiteOrReproduce } from "./cite_or_reproduce.mjs";
+import { CONTRACT_VALUE_NOTE, renderVendorPaidLede, vendorPaymentsOf } from "./vendor_payments_section.mjs";
 import { vendorStem, vendorStemMatchKey } from "./vendor_stem.mjs";
 import { lookupRelationship, sharedAddressHref } from "./nys_vendor_relationship.mjs";
 import { formatHumanDate, humanDateText } from "./human_date.mjs";
@@ -200,7 +201,9 @@ function withVendorEvidence(view, evidence) {
   });
 
   const agencies = new Map();
-  if (payments) {
+  // The page's own payment table covers every agency, so the older partial
+  // breakdown is shown only for a company with no published total.
+  if (payments && !view.payments) {
     for (const row of rows) {
       const agency = row.agency_name || null;
       addAgencyAmount(agencies, agency, "award_amount", row.award_amount);
@@ -253,6 +256,7 @@ export function buildVendorDocumentView(slug, browse, options = {}) {
     canonical_href: `/vendors/${encodeURIComponent(stem)}/`,
     as_of: vendorDate(browse?.freshness?.as_of || browse?.freshness?.generated_at),
     corporate_entity: corporateEntity,
+    payments: vendorPaymentsOf(browse),
   };
   if (!browse || browse.availability === "unavailable" || !Array.isArray(browse.results)) {
     return { ...base, state: "unavailable", name: stem, rows: [] };
@@ -336,7 +340,7 @@ export function buildVendorDocumentView(slug, browse, options = {}) {
   return projectEvidence({
     ...base,
     state: rows.length ? "available" : browse.registered_fallback_unavailable ? "unavailable" : "empty",
-    name: names[0] || stem,
+    name: names[0] || base.payments?.name || stem,
     names,
     rows,
     truncated,
@@ -446,15 +450,16 @@ export function renderVendorHero(view) {
       attrs: { "data-follow": "vendor", "data-name": view.name },
     }], { ariaLabel: "Vendor actions", extraClass: "civic-object-actions" })
     : "";
-  const lede = view.state === "available" ? `<p class="node-lede">${esc(vendorSubtitle(view))}</p>` : "";
+  const contracts = view.state === "available" ? `<p class="node-lede">${esc(vendorSubtitle(view))}</p>` : "";
+  const lede = view.payments ? renderVendorPaidLede(view.payments) : contracts;
   const match = view.name_match ? `<p class="vendor-name-match">${esc(view.name_match)}</p>` : "";
   return `<header class="node-hero civic-object-hero vendor-hero"><p class="node-kicker civic-object-kicker">Vendor</p><h1>${esc(view.name)}</h1>${match}${lede}${actions}</header>`;
 }
 
 export function renderVendorKpis(view) {
   const tiles = [];
-  if (view.registered_total != null) tiles.push(kpiTile("Registered total", vendorMoney(view.registered_total), vendorContractCountText(view)));
-  if (view.award_total != null) tiles.push(kpiTile("Awards total", vendorMoney(view.award_total), plural(view.award_count, "award")));
+  if (view.registered_total != null) tiles.push(kpiTile(view.payments ? "Registered contract value" : "Registered total", vendorMoney(view.registered_total), vendorContractCountText(view)));
+  if (view.award_total != null) tiles.push(kpiTile(view.payments ? "Award notice value" : "Awards total", vendorMoney(view.award_total), plural(view.award_count, "award")));
   if (view.agencies.length) tiles.push(kpiTile("Agencies", view.agencies.length.toLocaleString("en-US")));
   if (!tiles.length) return "";
   const pills = view.agencies.length
@@ -669,7 +674,11 @@ export function renderVendorEvidence(view) {
 
 export function renderVendorContracts(view) {
   const shown = view.rows.slice(0, VENDOR_DOCUMENT_INLINE_LIMIT);
-  const more = view.browse_href || view.rows.length > shown.length || view.truncated
+  const folded = view.rows.slice(VENDOR_DOCUMENT_INLINE_LIMIT);
+  const rest = folded.length
+    ? `<details class="vendor-more"><summary>Show ${plural(folded.length, "more contract")}</summary><ul class="node-record-list vendor-contract-list">${folded.map(renderContractRow).join("")}</ul></details>`
+    : "";
+  const more = view.browse_href || view.truncated
     ? (() => {
       const href = view.browse_href || vendorFootprintScopeHref(entityRouteRef("vendor", view.stem), "awards");
       const label = view.browse_href ? "Browse registered contracts"
@@ -684,7 +693,7 @@ export function renderVendorContracts(view) {
     headingId: "vendor-contracts",
     extraClass: "vendor-contracts",
     exportClass: "vendor_contracts",
-    body: `<ul class="node-record-list vendor-contract-list">${shown.map(renderContractRow).join("")}</ul>${more}`,
+    body: `${view.payments ? `<p>${esc(vendorSubtitle(view))}. ${esc(CONTRACT_VALUE_NOTE)}</p>${renderVendorKpis(view)}` : ""}<ul class="node-record-list vendor-contract-list">${shown.map(renderContractRow).join("")}</ul>${rest}${more}`,
   });
 }
 

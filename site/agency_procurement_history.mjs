@@ -85,6 +85,10 @@ function collectNotices(notices, { windowStart, windowEnd }, accept) {
   return unique;
 }
 
+// When a deadline moves, the City Record usually keeps one notice, retitled "Bid Extension: ...",
+// with the moved due date and no original one. Its span is not the time bidders were first given.
+const MOVED_DEADLINE_TITLE = /^\s*bid extension\s*:/i;
+
 function reduceNotices(unique) {
   const windows = [];
   const excluded = {};
@@ -95,6 +99,7 @@ function reduceNotices(unique) {
     if (Number(due.slice(0, 4)) >= 2090) { reject('rolling_deadline_placeholder'); continue; }
     const days = (Date.parse(due) - Date.parse(start)) / DAY;
     if (days < 0) { reject('deadline_before_publication'); continue; }
+    if (MOVED_DEADLINE_TITLE.test(n.short_title ?? '')) { reject('extended_deadline'); continue; }
     windows.push(days);
   }
   return {
@@ -112,8 +117,9 @@ function reduceNotices(unique) {
 
 // Distinct published solicitation notices and the publication-to-due
 // response window for one canonical agency (DYCD unless agencyId says
-// otherwise). Rolling placeholder deadlines (year 2090+) and invalid
-// dates are explicit exclusions, never silent drops.
+// otherwise). Rolling placeholder deadlines (year 2090+), invalid dates
+// and deadlines that had already moved are explicit exclusions, never
+// silent drops.
 export function noticeMetrics(notices, { windowStart, windowEnd, agencyId = DYCD_AGENCY_ID }) {
   return reduceNotices(collectNotices(notices, { windowStart, windowEnd }, n => cityRecordAgency(n.agency_name ?? n.agency)?.agency_id === agencyId));
 }
