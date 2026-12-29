@@ -798,7 +798,9 @@
         "complete",
         "unavailable"
       ],
-      "canonical_link_fields": [],
+      "canonical_link_fields": [
+        "indicators[].page_url"
+      ],
       "canonical_link_policy": "Validated responses are returned without projection; canonical links remain in their public response fields.",
       "evidence_class": "local_contract"
     }

@@ -379,12 +379,17 @@ pattern, not a finding about a party. Each one carries a scope note, a list of w
 an evidentiary status: `screening_indicator`, or `candidate` where a name is the only tie. A name match keeps
 the status its source gave it (`accepted`, `candidate`, `contradicted` or `homonym`), and the read model is
 refused before it is published if any match count has lost its status. Renewal chains are published as a
-lower bound beside the renewal awards that could not be linked. The public page [`/oversight/`](site/oversight/index.html) is a static document that
-[`tools/build_oversight_page.mjs`](tools/build_oversight_page.mjs) writes through the same reader: one
-section per indicator with its figures, what it measures and what it does not prove, each match count printed
-beside its status, and the builder stops when a count has lost one. Check with
+lower bound beside the renewal awards that could not be linked. The public pages are static documents that
+[`tools/build_oversight_page.mjs`](tools/build_oversight_page.mjs) writes through the same reader: one page
+per indicator at a fixed address (`PROCUREMENT_OVERSIGHT_PAGE_SLUGS`) with the answer in its title and first
+sentence, its table and a CSV of it, how it was counted, what it does not prove, its sources, a line to cite
+and `Dataset` structured data. The builder writes them into one data file
+([`site/data/procurement_oversight_pages.json`](site/data/procurement_oversight_pages.json)) and the Pages edge
+serves each at its address, so a new finding adds no deployed file. [`/oversight/`](site/oversight/index.html) lists them, `/llms.txt` names them
+for a reading assistant, and the capability returns each one as `page_url`. Each match count is printed beside
+its status, and the builder stops when a count has lost one. Check with
 `node tools/build_oversight_page.mjs --check` and
-`node --test test/procurement_oversight_projection.test.mjs test/oversight_page.test.mjs test/engine_site_helper_parity.test.mjs worker/test/procurement_oversight_capability.test.mjs`.
+`node --test test/procurement_oversight_projection.test.mjs test/oversight_page.test.mjs test/oversight_finding_pages.test.mjs test/engine_site_helper_parity.test.mjs worker/test/procurement_oversight_capability.test.mjs`.
 
 The Meetings list at `/browse/meetings/` is a server-rendered document projected from one
 `meetings.browse@1` read over the committed shared meeting read model

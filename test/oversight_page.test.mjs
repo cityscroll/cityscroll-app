@@ -1,23 +1,30 @@
-// The public /oversight page is built from the committed oversight indicators.
-// These tests hold the committed page to the builder, and hold the reader copy
-// to plain language with every match kept under its evidentiary label.
+// The public oversight pages are built from the committed oversight indicators.
+// These tests hold the reader copy on the list and on every finding's page to
+// plain language, with every match kept under its evidentiary label. The pages'
+// answers, tables and addresses are held by oversight_finding_pages.test.mjs.
 
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import {
   OVERSIGHT_PAGE_PATH,
+  OVERSIGHT_FINDING_PAGES_PATH,
   OVERSIGHT_PAGE_SOURCE,
-  renderOversightPage,
+  oversightOutputs,
 } from "../tools/build_oversight_page.mjs";
 import {
   PROCUREMENT_OVERSIGHT_INDICATORS,
+  PROCUREMENT_OVERSIGHT_PAGE_SLUGS,
   projectProcurementOversightIndicator,
 } from "../capabilities/procurement_oversight.mjs";
 
 const root = new URL("../", import.meta.url);
 const indicators = JSON.parse(readFileSync(new URL(OVERSIGHT_PAGE_SOURCE, root), "utf8"));
 const committed = readFileSync(new URL(OVERSIGHT_PAGE_PATH, root), "utf8");
+const findingPages = JSON.parse(readFileSync(new URL(OVERSIGHT_FINDING_PAGES_PATH, root), "utf8")).pages;
+const pages = new Map(PROCUREMENT_OVERSIGHT_INDICATORS.map((id) => (
+  [id, findingPages[PROCUREMENT_OVERSIGHT_PAGE_SLUGS[id]].html]
+)));
 
 function visibleText(html) {
   return html
@@ -29,53 +36,39 @@ function visibleText(html) {
     .replace(/\s+/g, " ");
 }
 
-function sections(html) {
-  const found = new Map();
-  for (const match of html.matchAll(/<section class="oversight-measure" id="([^"]+)"[\s\S]*?<\/section>/g)) {
-    found.set(match[1], match[0]);
-  }
-  return found;
-}
-
-test("the committed page is what the builder writes from the committed figures", () => {
-  assert.equal(committed, renderOversightPage(indicators));
-});
-
-test("the page describes every indicator, each with what it measures and what it does not prove", () => {
-  const all = sections(committed);
-  const measures = [...all.values()].filter((html) => html.includes("<h3>What this measures</h3>"));
-  assert.equal(measures.length, PROCUREMENT_OVERSIGHT_INDICATORS.length);
-  for (const html of measures) {
-    assert.match(html, /<h3>What this measures<\/h3>\s*<p>[^<]{80,}<\/p>/);
-    assert.match(html, /<h3>What this does not prove<\/h3>\s*<ul>\s*(?:<li>[^<]{40,}<\/li>\s*){2,}<\/ul>/);
-    assert.match(html, /<p class="oversight-source">Source: [^<]+<\/p>/);
+test("every finding says how it was counted and what it does not prove", () => {
+  for (const [id, html] of pages) {
+    assert.match(html, /<h2>How it was counted<\/h2>\s*<p>[^<]{80,}<\/p>/, id);
+    assert.match(html, /<h2>What this does not prove<\/h2>\s*<ul>\s*(?:<li>[^<]{40,}<\/li>\s*){2,}<\/ul>/, id);
   }
 });
 
 test("reader copy carries no build vocabulary and no machine ids", () => {
-  const text = visibleText(committed);
-  for (const word of [
-    /\bjoin(?:s|ed|ing)?\b/i, /\bpipeline\b/i, /\breceipts?\b/i, /\bread model\b/i, /\breplay\b/i,
-    /\bsnapshot\b/i, /\bsha-?256\b/i, /\bschema\b/i, /\bprojection\b/i, /\bingest/i, /\bparser?\b/i,
-    /\bstrands?\b/i, /\bscreening indicator\b/i, /\bevidentiary\b/i,
-  ]) {
-    assert.doesNotMatch(text, word);
+  for (const html of [committed, ...pages.values()]) {
+    const text = visibleText(html);
+    for (const word of [
+      /\bjoin(?:s|ed|ing)?\b/i, /\bpipeline\b/i, /\breceipts?\b/i, /\bread model\b/i, /\breplay\b/i,
+      /\bsnapshot\b/i, /\bsha-?256\b/i, /\bschema\b/i, /\bprojection\b/i, /\bingest/i, /\bparser?\b/i,
+      /\bstrands?\b/i, /\bscreening indicator\b/i, /\bevidentiary\b/i,
+    ]) {
+      assert.doesNotMatch(text, word);
+    }
+    // No snake_case id reaches the reader (the API address is the one code-like string).
+    const withoutAddress = text.replaceAll("api.cityscroll.org/procurement/oversight", "");
+    assert.doesNotMatch(withoutAddress, /\b[a-z]+_[a-z_]+\b/);
+    for (const id of PROCUREMENT_OVERSIGHT_INDICATORS) assert.ok(!html.includes(id), id);
   }
-  // No snake_case id reaches the reader (the API address is the one code-like string).
-  const withoutAddress = text.replaceAll("api.cityscroll.org/procurement/oversight", "");
-  assert.doesNotMatch(withoutAddress, /\b[a-z]+_[a-z_]+\b/);
-  for (const id of PROCUREMENT_OVERSIGHT_INDICATORS) assert.ok(!committed.includes(id), id);
 });
 
 test("every match count is printed with its status, and candidate measures say so", () => {
-  const all = sections(committed);
   const statusRows = (html, label) =>
     [...html.matchAll(/<dt>([^<]+)<\/dt><dd>([^<]+) <span class="oversight-status oversight-status-([a-z]+)">([^<]+)<\/span><\/dd>/g)]
       .filter((row) => row[4] === label)
       .map((row) => `${row[1]} = ${row[2]}`);
 
-  const exclusions = all.get("exclusion-lists");
-  assert.match(exclusions, /<p class="oversight-kind">Possible matches<\/p>/);
+  const exclusions = pages.get("vendor_exclusion_overlaps");
+  assert.match(exclusions, /<p class="oversight-kind">Possible matches\. <a href="\/oversight\/#reading-the-labels">/);
+  assert.match(exclusions, /<table class="oversight-table"><caption>[^<]+ <span class="oversight-status oversight-status-candidate">Candidate<\/span><\/caption>/);
   assert.deepEqual(statusRows(exclusions, "Candidate"), [
     "Possible matches = 12",
     "Same name, exclusion in force during a City contract = 4",
@@ -83,16 +76,16 @@ test("every match count is printed with its status, and candidate measures say s
     "Exclusion already ended = 4",
   ]);
 
-  const parcels = all.get("leased-property-owners");
-  assert.match(parcels, /<p class="oversight-kind">Possible matches<\/p>/);
+  const parcels = pages.get("parcel_ownership_and_city_leases");
+  assert.match(parcels, /<p class="oversight-kind">Possible matches\. /);
   assert.equal(statusRows(parcels, "Candidate").length, 3);
-  const captions = [...parcels.matchAll(/<caption>[^<]+(?: <span[^>]*>([^<]+)<\/span>)?<\/caption>/g)];
+  const captions = [...parcels.slice(parcels.indexOf('<details class="oversight-more">')).matchAll(/<caption>[^<]+(?: <span[^>]*>([^<]+)<\/span>)?<\/caption>/g)];
   assert.equal(captions.length, 2);
   for (const caption of captions) {
     assert.equal(caption[1], "Candidate", "a table of named owners or vendors is labelled a candidate");
   }
 
-  const vendors = all.get("vendor-connections");
+  const vendors = pages.get("vendor_registry_connections");
   const figures = projectProcurementOversightIndicator(indicators, "vendor_registry_connections").figures;
   const links = Object.fromEntries(figures.register_links.by_status.map((row) => [row.evidentiary_status, row.links]));
   const printed = (count) => count.toLocaleString("en-US");
@@ -121,7 +114,7 @@ test("a figure whose candidate status has been stripped stops the build", () => 
       }
       return indicator;
     };
-    assert.throws(() => renderOversightPage(indicators, { project }), /must be labelled|carry no/, id);
+    assert.throws(() => oversightOutputs(indicators, { project }), /must be labelled|carry no/, id);
   }
   // A candidate measure relabelled as a plain count is refused as well.
   const relabelled = (document, wanted) => {
@@ -129,11 +122,11 @@ test("a figure whose candidate status has been stripped stops the build", () => 
     if (wanted === "vendor_exclusion_overlaps") indicator.evidence.evidentiary_status = "screening_indicator";
     return indicator;
   };
-  assert.throws(() => renderOversightPage(indicators, { project: relabelled }), /must stay labelled candidate/);
+  assert.throws(() => oversightOutputs(indicators, { project: relabelled }), /must stay labelled candidate/);
 });
 
 test("a control that opens a table is a short label with no status in it", () => {
-  const summaries = [...committed.matchAll(/<summary>([\s\S]*?)<\/summary>/g)].map((match) => match[1]);
+  const summaries = [...[...pages.values()].join("").matchAll(/<summary>([\s\S]*?)<\/summary>/g)].map((match) => match[1]);
   assert.equal(summaries.length, 5);
   for (const summary of summaries) {
     assert.doesNotMatch(summary, /</);
@@ -144,12 +137,12 @@ test("a control that opens a table is a short label with no status in it", () =>
 test("names are printed as the public source prints them, and no tax number is printed", () => {
   const detail = projectProcurementOversightIndicator(indicators, "bid_competition").detail;
   const first = detail.most_frequent_bidders.listed[0].name;
-  assert.ok(visibleText(committed).includes(first), first);
+  assert.ok(visibleText(pages.get("bid_competition")).includes(first), first);
   const owners = projectProcurementOversightIndicator(indicators, "parcel_ownership_and_city_leases").detail.examples;
   const owner = owners.lease_vendors_named_on_a_deed_or_lease_other_than_city_or_state[0].vendor;
-  assert.ok(visibleText(committed).includes(owner), owner);
+  assert.ok(visibleText(pages.get("parcel_ownership_and_city_leases")).includes(owner), owner);
   // A federal tax number is nine digits, printed bare or as NN-NNNNNNN.
-  assert.doesNotMatch(visibleText(committed), /\b\d{2}-\d{7}\b|\b\d{9}\b/);
+  for (const html of [committed, ...pages.values()]) assert.doesNotMatch(visibleText(html), /\b\d{2}-\d{7}\b|\b\d{9}\b/);
 });
 
 test("the page is a CityScroll document with one canonical address and a way onward", () => {
@@ -159,7 +152,4 @@ test("the page is a CityScroll document with one canonical address and a way onw
   assert.match(committed, /href="\/use-with-ai\/"/);
   assert.match(committed, /href="\/api\.html"/);
   assert.doesNotMatch(committed, /<script/);
-  const anchors = [...committed.matchAll(/<li><a href="#([^"]+)">/g)].map((match) => match[1]);
-  assert.equal(anchors.length, PROCUREMENT_OVERSIGHT_INDICATORS.length);
-  for (const anchor of anchors) assert.ok(committed.includes(`id="${anchor}"`), anchor);
 });

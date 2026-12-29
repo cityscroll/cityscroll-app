@@ -1,25 +1,34 @@
 #!/usr/bin/env node
-// Builds the public /oversight page from the committed oversight indicators.
+// Builds the public oversight pages from the committed oversight indicators:
+// one page per finding with its table as a download, the /oversight/ list that
+// links to them, and /llms.txt, which names them for a reading assistant.
+// The finding pages are written into one data file, which the Pages edge serves
+// at each page's own address, so a new finding adds no deployed file.
 //
-// The page is a static document. Every figure on it is read from
+// The pages are static documents. Every figure on them is read from
 // site/data/procurement_oversight_indicators.json through the same projection
-// the capability serves, so the page, GET /procurement/oversight and the MCP
+// the capability serves, so the pages, GET /procurement/oversight and the MCP
 // tool cannot disagree. The reader copy (what each measure counts and what it
-// does not prove) is written here, once per measure.
+// does not prove) is written here, once per measure. A title or a sentence that
+// states a figure computes it, so a new read model moves the words with it.
 //
-//   node tools/build_oversight_page.mjs --write   rebuild site/oversight/index.html
-//   node tools/build_oversight_page.mjs --check   fail when the committed page is stale
+//   node tools/build_oversight_page.mjs --write   rebuild every page
+//   node tools/build_oversight_page.mjs --check   fail when a committed page is stale
 
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   PROCUREMENT_OVERSIGHT_INDICATORS,
+  PROCUREMENT_OVERSIGHT_PAGE_SLUGS,
+  procurementOversightPageUrl,
   projectProcurementOversightIndicator,
 } from "../capabilities/procurement_oversight.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const OVERSIGHT_PAGE_PATH = "site/oversight/index.html";
+export const OVERSIGHT_FINDING_PAGES_PATH = "site/data/procurement_oversight_pages.json";
+export const LLMS_TEXT_PATH = "site/llms.txt";
 export const OVERSIGHT_PAGE_SOURCE = "site/data/procurement_oversight_indicators.json";
 
 const MONTHS = [
@@ -73,6 +82,25 @@ function of(part, all) {
   return `${whole(part)} of ${whole(all)}`;
 }
 
+// "One in seven", from the share itself.
+const SMALL_WORDS = ["two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+function oneIn(share) {
+  const word = SMALL_WORDS[Math.round(1 / Number(share)) - 2];
+  if (!word) throw new Error(`no "one in" wording for a share of ${share}`);
+  return word;
+}
+
+function wholePercent(value) {
+  return `${Math.round(Number(value) * 100)}%`;
+}
+
+// A table cell that prints one way for a reader and another in the download.
+function cell(text, value) {
+  return { text, value };
+}
+const count = (value) => cell(whole(value), Number(value));
+const share = (part, all) => cell(percent(part / all), Number((part / all).toFixed(6)));
+
 const COUNT_WORDS = { 10: "Ten", 11: "Eleven", 12: "Twelve", 13: "Thirteen", 14: "Fourteen" };
 
 // A row of the figure list: [label, value, status?]. The status names how far
@@ -92,15 +120,43 @@ function requireStatus(holder, expected, where) {
   return expected;
 }
 
+const BID_AGENCIES = { DCAS: "Citywide Administrative Services", DEP: "Environmental Protection", DOT: "Transportation" };
+
+function orderComparison(figures, code) {
+  const row = figures.comparisons.find((entry) => entry.document_code === code);
+  if (!row) throw new Error(`no comparison for ${code} orders`);
+  return row;
+}
+
 const MEASURES = [
   {
     id: "purchase_order_threshold_bunching",
     anchor: "small-purchases-at-the-limit",
-    title: "Small purchases priced right at the limit",
-    finding: (f) => {
-      const goods = f.comparisons.find((row) => row.document_code === "POD").order_level;
-      return `${whole(goods.target.at_or_within_below)} small-purchase orders for goods and services came in at or within $100 below the $20,000 limit, and ${whole(goods.target.within_window_above)} came in just above it.`;
+    title: () => "Small purchase orders bunch at the $20,000 limit",
+    answer: (f, d, v) => {
+      const level = orderComparison(f, "POC").order_level.target;
+      return `${whole(level.exactly_at)} purchase orders of one kind (POC) were for exactly $20,000 in fiscal year ${v.fiscal_years.join(", ")}, ${whole(level.within_window_below)} came in within $100 below it and ${level.within_window_above ? whole(level.within_window_above) : "none"} within $100 above.`;
     },
+    table: (f) => {
+      const row = (label, limit, level) => [label, limit, count(level.exactly_at), count(level.within_window_below), count(level.within_window_above)];
+      const poc = orderComparison(f, "POC");
+      const pod = orderComparison(f, "POD");
+      const pcc1 = orderComparison(f, "PCC1");
+      return {
+        caption: "Purchase orders by how close they came to the limit",
+        head: ["Kind of order", "Limit", "Exactly at it", "Within $100 below", "Within $100 above"],
+        rows: [
+          row("POC, goods and most services", "$20,000", poc.order_level.target),
+          row("POD, goods and most services", "$20,000", pod.order_level.target),
+          row("PCC1, construction", "$35,000", pcc1.order_level.target),
+          row("PON, for comparison", "None, read at $20,000", poc.order_level.control),
+          row("PON, for comparison", "None, read at $35,000", pcc1.order_level.control),
+        ],
+      };
+    },
+    note: (f) => `Orders with no such limit (${f.control_document_code}) fall on both sides of the same amounts. The letters are the codes Checkbook NYC prints for each kind of order.`,
+    read: (v, document) => ({ label: "Counted", on: document.generated_at }),
+    sources: [["Checkbook NYC", "https://www.checkbooknyc.com/"]],
     measures: "City rules let an agency make a small purchase with less competition when the price stays at or under a ceiling: $20,000 for goods and most services, $35,000 for construction. This counts purchase orders priced within $100 below each ceiling and sets them beside orders priced within $100 above it. Orders of a kind that has no such ceiling are the comparison.",
     figures: (f) => {
       const rows = [];
@@ -127,8 +183,24 @@ const MEASURES = [
   {
     id: "sub_vendor_reporting",
     anchor: "subcontractor-payments",
-    title: "Subcontractor payments that go unreported",
-    finding: (f) => `${whole(f.reporting_gaps.no_payments_submitted_rows)} subcontract records (${percent(f.reporting_gaps.no_payments_submitted_row_share)}) show no payment reported.`,
+    title: (f) => `One contract in ${oneIn(f.reporting_gaps.declared_yes_missing_row_rate)} marked as having subcontractors lists none`,
+    answer: (f) => `${of(f.reporting_gaps.declared_yes_without_sub_rows, f.reporting_gaps.declared_yes_total_primes)} contracts marked as having subcontractors list none.`,
+    table: (f) => {
+      const all = f.reporting_gaps.declared_yes_total_primes;
+      const none = f.reporting_gaps.declared_yes_without_sub_rows;
+      return {
+        caption: "Contracts marked as having subcontractors",
+        head: ["What the contract lists", "Contracts", "Share"],
+        rows: [
+          ["At least one subcontractor", count(all - none), share(all - none, all)],
+          ["No subcontractor", count(none), share(none, all)],
+          ["All marked as having subcontractors", count(all), share(all, all)],
+        ],
+      };
+    },
+    note: (f) => `Of the subcontract records that are listed, ${of(f.reporting_gaps.no_payments_submitted_rows, f.reporting_gaps.total_sub_contract_rows)} (${percent(f.reporting_gaps.no_payments_submitted_row_share)}) show no payment reported.`,
+    read: (v, document) => ({ label: "Counted", on: document.generated_at }),
+    sources: [["Checkbook NYC", "https://www.checkbooknyc.com/"]],
     measures: "Prime contractors on many City contracts report their subcontractors and what they pay them, and Checkbook NYC publishes those reports. This counts subcontract records with no payment reported, prime contracts that say they use subcontractors and list none, and prime contracts where the reported subcontractor payments in a year come to more than half of what the prime itself was paid.",
     figures: (f) => [
       ["Subcontract records", whole(f.reporting_gaps.total_sub_contract_rows)],
@@ -146,8 +218,16 @@ const MEASURES = [
   {
     id: "renewal_chains",
     anchor: "contract-renewals",
-    title: "Contracts renewed again and again",
-    finding: (f) => `${whole(f.renewal_chains)} chains of renewals were traced, ${whole(f.chains_three_or_more_terms)} of them three terms or longer.`,
+    title: (f) => `${whole(f.chains_three_or_more_terms)} City contracts were renewed at least twice`,
+    answer: (f) => `${whole(f.renewal_chains)} City contracts can be followed through at least one renewal, and ${whole(f.chains_three_or_more_terms)} of them through two or more.`,
+    table: (f, d) => ({
+      caption: "Contracts by the number of terms that can be followed",
+      head: ["Terms, the first included", "Contracts"],
+      rows: Object.entries(d.full_window.renewal_chain_terms).map(([terms, chains]) => [cell(terms, terms), count(chains)]),
+    }),
+    note: (f) => `Another ${whole(f.lower_bound.renewal_awards_not_linked)} renewal awards could not be followed back to an earlier term, so the true counts are higher.`,
+    read: (v, document) => ({ label: "Counted", on: document.generated_at }),
+    sources: [["Checkbook NYC", "https://www.checkbooknyc.com/"]],
     measures: "Some contracts are renewed in place of a new competition. This follows each renewal back to the contract it renews, using the contract number the City prints, and counts how long each chain of renewals runs.",
     figures: (f) => [
       ["Contracts read", whole(f.contracts)],
@@ -166,8 +246,19 @@ const MEASURES = [
   {
     id: "capital_project_overruns",
     anchor: "capital-projects",
-    title: "Capital projects that grew or slipped",
-    finding: (f) => `${of(f.budget.budget_units_increased, f.budget.budget_units_measured)} project budgets grew (${percent(f.budget.budget_increase_rate)}), and ${of(f.schedule.schedule_units_slipped_later, f.schedule.schedule_units_measured)} completion dates moved later (${percent(f.schedule.schedule_slip_rate)}).`,
+    title: (f) => `${wholePercent(f.schedule.schedule_slip_rate)} of capital project completion dates moved later`,
+    answer: (f) => `${of(f.schedule.schedule_units_slipped_later, f.schedule.schedule_units_measured)} completion dates moved later and ${of(f.budget.budget_units_increased, f.budget.budget_units_measured)} budgets grew between a capital project's earliest and latest reports.`,
+    table: (f) => ({
+      caption: "Earliest report against latest report",
+      head: ["Compared", "Number", "Later or larger", "Earlier or smaller", "The same", "Share"],
+      rows: [
+        ["Completion dates", count(f.schedule.schedule_units_measured), count(f.schedule.schedule_units_slipped_later), count(f.schedule.schedule_units_earlier), count(f.schedule.schedule_units_same), share(f.schedule.schedule_units_slipped_later, f.schedule.schedule_units_measured)],
+        ["Budgets", count(f.budget.budget_units_measured), count(f.budget.budget_units_increased), count(f.budget.budget_units_decreased), count(f.budget.budget_units_unchanged), share(f.budget.budget_units_increased, f.budget.budget_units_measured)],
+      ],
+    }),
+    note: (f) => `Another ${whole(f.schedule.unforecasted_schedule_units)} projects give no forecast completion date and are not counted.`,
+    read: (v, document) => ({ label: "Counted", on: document.generated_at }),
+    sources: [["Capital Projects Dashboard, NYC Open Data", "https://data.cityofnewyork.us/d/fb86-vt7u"]],
     measures: "The City publishes a report on its capital projects several times a year. This compares each project's earliest and latest reported budget and completion date.",
     figures: (f) => [
       ["Budgets compared", whole(f.budget.budget_units_measured)],
@@ -187,9 +278,37 @@ const MEASURES = [
   {
     id: "vendor_exclusion_overlaps",
     anchor: "exclusion-lists",
-    title: "Vendor names that also appear on exclusion lists",
     status: CANDIDATE,
-    finding: (f) => `${whole(f.candidate_pairs.total)} possible matches between ${whole(f.vendor_names.evaluated)} City vendor names and ${whole(f.registers.total_records)} listed parties. Each one rests on a name alone.`,
+    title: (f) => `${whole(f.candidate_pairs.total)} possible matches between City vendors and exclusion lists`,
+    answer: (f) => `${whole(f.candidate_pairs.total)} possible matches turned up between ${whole(f.vendor_names.evaluated)} City vendor names and ${whole(f.registers.total_records)} parties on five federal and State exclusion lists, and each rests on a name alone.`,
+    table: (f) => {
+      const status = requireStatus(f.candidate_pairs, CANDIDATE, "exclusion pairs");
+      const tier = (name) => {
+        const row = f.candidate_pairs.tiers.find((entry) => entry.tier === name);
+        requireStatus(row, CANDIDATE, `exclusion tier ${name}`);
+        return count(row.pairs);
+      };
+      return {
+        caption: "Possible matches by how close the names are",
+        status,
+        head: ["What matches", "Possible matches", "Label"],
+        rows: [
+          ["Same name, exclusion in force during a City contract", tier("exact_name_in_force_overlapping_contract"), STATUS_LABELS[status]],
+          ["Similar name, exclusion in force during a City contract", tier("stem_only_in_force_overlapping_contract"), STATUS_LABELS[status]],
+          ["Exclusion already ended", tier("ended_historical"), STATUS_LABELS[status]],
+        ],
+      };
+    },
+    note: () => "A candidate is a lead to check. No shared number confirms any of these matches.",
+    read: (v) => ({ label: "Lists read", on: v.as_of }),
+    sources: [
+      ["Federal exclusions, SAM.gov", "https://sam.gov/data-services/Exclusions"],
+      ["Medicaid exclusions, State Medicaid Inspector General", "https://apps.omig.ny.gov/exclusions/ex_search.aspx"],
+      ["Debarment list, State Department of Labor", "https://apps.labor.ny.gov/EDList/searchPage.do"],
+      ["Contractor registry, State Department of Labor", "https://data.ny.gov/d/i4jv-zkey"],
+      ["State Office of General Services", "https://ogs.ny.gov/"],
+      ["City contract vendors, Checkbook NYC", "https://www.checkbooknyc.com/"],
+    ],
     measures: "Federal and State agencies publish lists of people and firms barred from certain government work. This compares the names of City contract vendors with five of those lists and sorts each possible match by how close the names are and whether the exclusion was in force during a City contract.",
     figures: (f) => {
       const status = requireStatus(f.candidate_pairs, CANDIDATE, "exclusion pairs");
@@ -219,8 +338,25 @@ const MEASURES = [
   {
     id: "audit_recommendation_accountability",
     anchor: "audit-recommendations",
-    title: "What became of the Comptroller's audit recommendations",
-    finding: (f) => `${of(f.implementation.unresolved_total, f.implementation.total_recommendations)} recommendations are open or were not implemented (${percent(f.implementation.unresolved_share_of_total)}).`,
+    title: (f) => `${wholePercent(f.implementation.unresolved_share_of_applicable)} of the Comptroller's audit recommendations are not fully implemented`,
+    answer: (f) => `${of(f.implementation.unresolved_total, f.implementation.applicable_recommendations)} audit recommendations that still apply are not fully implemented.`,
+    table: (f) => {
+      const all = f.implementation.applicable_recommendations;
+      const row = (label, value) => [label, count(value), share(value, all)];
+      return {
+        caption: "Audit recommendations that still apply, by outcome",
+        head: ["Outcome", "Recommendations", "Share"],
+        rows: [
+          row("Implemented", f.implementation.implemented),
+          row("Open", f.implementation.open),
+          row("Not implemented", f.implementation.not_implemented),
+          row("All that still apply", all),
+        ],
+      };
+    },
+    note: (f) => `Another ${whole(f.implementation.total_recommendations - f.implementation.applicable_recommendations)} recommendations no longer apply or have no outcome listed and are not counted.`,
+    read: (v, document) => ({ label: "Counted", on: document.generated_at }),
+    sources: [["Audit Recommendations Tracker, NYC Comptroller", "https://comptroller.nyc.gov/services/for-the-public/audit/audit-recommendations-tracker/"]],
     measures: "The City Comptroller audits agencies and publishes each recommendation with the agency's response and whether it was carried out. This counts them by outcome.",
     figures: (f) => [
       ["Recommendations", whole(f.implementation.total_recommendations)],
@@ -241,8 +377,24 @@ const MEASURES = [
   {
     id: "city_record_notice_timing",
     anchor: "notice-deadlines",
-    title: "Notices that left little time to respond",
-    finding: (f) => `${whole(f.due_date_flags.short_window)} notices gave ${whole(f.thresholds.short_window_days)} days or fewer between publication and the due date.`,
+    title: (f) => `${whole(f.due_date_flags.short_window)} City notices gave ${whole(f.thresholds.short_window_days)} days or fewer to respond`,
+    answer: (f) => `${of(f.due_date_flags.short_window, f.notices.with_a_due_date)} City Record buying notices that state a due date gave ${whole(f.thresholds.short_window_days)} days or fewer to respond.`,
+    table: (f) => {
+      const all = f.notices.with_a_due_date;
+      const row = (label, value) => [label, count(value), share(value, all)];
+      return {
+        caption: "Notices that state a due date, by when it fell",
+        head: ["When the response was due", "Notices", "Share"],
+        rows: [
+          row(`${whole(f.thresholds.short_window_days)} days or fewer after publication`, f.due_date_flags.short_window),
+          row("On or before the day of publication", f.due_date_flags.expired_or_same_day),
+          row("More than two years after publication", f.due_date_flags.far_future_deadline),
+        ],
+      };
+    },
+    note: (f) => `Another ${whole(f.notices.read - f.notices.with_a_due_date)} notices state no due date and are not counted.`,
+    read: (v) => ({ label: "Notices read", on: v.snapshot_date }),
+    sources: [["City Record Online, NYC Open Data", "https://data.cityofnewyork.us/d/dg92-zbpx"]],
     measures: "The City Record is the City's official daily notice of what it buys. This reads every procurement notice, sets the day each was published beside its due date, and counts notices that state a special-case reason or a purchasing method without open competition.",
     figures: (f) => [
       ["Notices read", whole(f.notices.read)],
@@ -274,8 +426,28 @@ const MEASURES = [
   {
     id: "solicitation_changes_and_mwbe_goals",
     anchor: "bid-document-changes",
-    title: "Bid documents that changed and M/WBE goals against results",
-    finding: (f) => `${whole(f.solicitation_changes.documents)} follow-up documents hold ${whole(f.solicitation_changes.deadline_changes)} deadline changes, and ${of(f.mwbe_goal_tables.arithmetic_audit.identities_failed, f.mwbe_goal_tables.arithmetic_audit.identities_checked)} printed sums in M/WBE reports do not add up.`,
+    title: (f) => `${whole(f.solicitation_changes.documents)} follow-up bid documents hold ${whole(f.solicitation_changes.deadline_changes)} deadline changes`,
+    answer: (f) => `${whole(f.solicitation_changes.documents)} follow-up documents to City solicitations hold ${whole(f.solicitation_changes.deadline_changes)} deadline changes, and ${of(f.mwbe_goal_tables.arithmetic_audit.identities_failed, f.mwbe_goal_tables.arithmetic_audit.identities_checked)} printed sums in M/WBE reports do not add up.`,
+    table: (f) => ({
+      caption: "What the documents hold",
+      head: ["What was counted", "Number"],
+      rows: [
+        ["Addenda", count(f.solicitation_changes.listed_as.addendum)],
+        ["Postponement notices", count(f.solicitation_changes.listed_as.postponement_notice)],
+        ["Question-and-answer sheets", count(f.solicitation_changes.listed_as.questions_and_answers)],
+        ["Deadline changes", count(f.solicitation_changes.deadline_changes)],
+        ["Revisions to the specification", count(f.solicitation_changes.specification_revisions)],
+        ["Printed sums checked in M/WBE reports", count(f.mwbe_goal_tables.arithmetic_audit.identities_checked)],
+        ["Printed sums that do not add up", count(f.mwbe_goal_tables.arithmetic_audit.identities_failed)],
+      ],
+    }),
+    note: (f) => `${of(f.solicitation_changes.read_cleanly, f.solicitation_changes.documents)} follow-up documents could be read in full. Changes on the scanned pages of the others are not counted.`,
+    read: (v, document) => ({ label: "Counted", on: document.generated_at }),
+    sources: [
+      ["Solicitation documents, City Record Online", "https://a856-cityrecord.nyc.gov/"],
+      ["M/WBE reports, Small Business Services", "https://www.nyc.gov/site/sbs/businesses/mwbe-reports.page"],
+      ["Annual report on M/WBE procurement, NYC Comptroller", "https://comptroller.nyc.gov/reports/annual-report-on-mwbe-procurement/"],
+    ],
     measures: "Two sets of documents. Addenda, postponement notices and question-and-answer sheets show how a solicitation changed after it was published. Utilization plans, agency compliance reports and the Comptroller's annual reports show the goals set for minority- and women-owned businesses beside what was reached, and each printed table is checked to see that its rows add up to its totals.",
     figures: (f) => {
       const s = f.solicitation_changes;
@@ -302,8 +474,29 @@ const MEASURES = [
   {
     id: "bid_competition",
     anchor: "bid-competition",
-    title: "How many bidders showed up",
-    finding: (f) => `${of(f.competition.single_bidder_solicitations, f.competition.solicitations_with_a_known_bidder_list)} solicitations drew one bidder (${percent(f.competition.single_bidder_rate)}). The median drew ${whole(f.competition.median_bidders_per_solicitation)}.`,
+    title: (f) => `One solicitation in ${oneIn(f.competition.single_bidder_rate)} drew a single bid`,
+    answer: (f) => `${of(f.competition.single_bidder_solicitations, f.competition.solicitations_with_a_known_bidder_list)} solicitations drew a single bidder, across the results DOT, DEP and DCAS post online.`,
+    table: (f) => ({
+      caption: "Solicitations with a complete bidder list, by agency",
+      head: ["Agency", "Solicitations", "One bidder", "Share"],
+      rows: [...f.by_agency]
+        .sort((left, right) => Number(right.single_bidder_rate) - Number(left.single_bidder_rate))
+        .map((row) => {
+          const name = BID_AGENCIES[row.agency];
+          if (!name) throw new Error(`no name for bid agency ${row.agency}`);
+          const all = row.solicitations_with_a_known_bidder_list;
+          return [name, count(all), count(row.single_bidder_solicitations), all < 20 ? cell("Too few to compare", "") : share(row.single_bidder_solicitations, all)];
+        }),
+    }),
+    note: (f) => `Another ${whole(f.competition.solicitations - f.competition.solicitations_with_a_known_bidder_list)} solicitations had no complete bidder list and are not counted. One bid does not show that only one company could compete.`,
+    read: (v) => ({ label: "Files read", on: v.pinned_on }),
+    sources: [
+      ["Closed solicitations, Transportation", "https://a841-dotwebpcard01.nyc.gov/OnlineBids/Solicitations/Closed"],
+      ["Bid results, Environmental Protection", "https://www.nyc.gov/site/dep/about/bid-results.page"],
+      ["Citywide bid tabulations, Citywide Administrative Services", "https://www.nyc.gov/site/dcas/business/recent-citywide-bid-tabulations.page"],
+      ["Citywide bid tabulations of 2024", "https://www.nyc.gov/site/dcas/business/citywide-bid-tabulations-2024.page"],
+      ["DCAS bid tabulations", "https://www.nyc.gov/site/dcas/business/recent-dcas-bid-tabulations.page"],
+    ],
     measures: "When sealed bids are opened, the agency publishes who bid and how much. This reads the bid sheets of three agencies (Transportation, Environmental Protection and Citywide Administrative Services), counts the bidders on each solicitation, and marks price patterns worth a closer read. Bidders are told apart by the name on the sheet and by a tax number where the sheet prints one. Tax numbers are left off this page.",
     figures: (f) => {
       const rows = [
@@ -353,9 +546,31 @@ const MEASURES = [
   {
     id: "parcel_ownership_and_city_leases",
     anchor: "leased-property-owners",
-    title: "Who owns the property the City leases",
     status: CANDIDATE,
-    finding: (f) => `The latest deed names an owner for ${of(f.leased_lots.owner_named_by_latest_deed, f.leased_lots.lots)} lots the City leases. ${whole(f.leased_lots.no_owner_named)} have no owner named in any file read.`,
+    title: (f) => `Deeds name an owner for ${of(f.leased_lots.owner_named_by_latest_deed, f.leased_lots.lots)} lots the City leases`,
+    answer: (f) => `The latest deed names an owner for ${of(f.leased_lots.owner_named_by_latest_deed, f.leased_lots.lots)} lots the City leases, and ${whole(f.leased_lots.no_owner_named)} lots have no owner named in any file read.`,
+    table: (f) => {
+      const all = f.leased_lots.lots;
+      const row = (label, value) => [label, count(value), share(value, all)];
+      return {
+        caption: "Lots marked leased, by where an owner is named",
+        head: ["Where an owner is named", "Lots", "Share"],
+        rows: [
+          row("The latest recorded deed", f.leased_lots.owner_named_by_latest_deed),
+          row("The City's parcel file only", f.leased_lots.owner_from_parcel_file_only),
+          row("Neither", f.leased_lots.no_owner_named),
+          row("All lots marked leased", all),
+        ],
+      };
+    },
+    note: () => "The City's list marks a lot leased and names no landlord, so an owner here may not be the party the City pays.",
+    read: (v, document) => ({ label: "Counted", on: document.generated_at }),
+    sources: [
+      ["City Owned and Leased Property, NYC Open Data", "https://data.cityofnewyork.us/d/fn4k-qyk2"],
+      ["Recorded deeds (ACRIS), NYC Open Data", "https://data.cityofnewyork.us/d/bnx9-e6tj"],
+      ["Parcel file (MapPLUTO), City Planning", "https://www.nyc.gov/content/planning/pages/resources/datasets/mappluto-pluto-change"],
+      ["Lease contracts, Checkbook NYC", "https://www.checkbooknyc.com/"],
+    ],
     measures: "The City publishes a list of the property it owns and leases. For each lot marked leased or not City-owned, this looks up the owner on the latest recorded deed and in the City's parcel file, groups owners whose deeds give the same mailing address, and compares the names of vendors on lease contracts with the names of those owners.",
     figures: (f) => {
       const groups = requireStatus(f.owner_groups, CANDIDATE, "owner groups");
@@ -413,9 +628,31 @@ const MEASURES = [
   {
     id: "vendor_registry_connections",
     anchor: "vendor-connections",
-    title: "Vendors on corporate registers and in Doing Business filings",
     status: CANDIDATE,
-    finding: (f) => `${whole(f.connection_leads.total)} pairs of City vendors share a published fact such as a principal, a phone number or an address. Every pair is a lead to check.`,
+    title: (f) => `${whole(f.connection_leads.total)} pairs of City vendors share a published fact`,
+    answer: (f) => `${whole(f.connection_leads.total)} pairs of City vendors share a published fact such as a principal, a phone number or an address, and every pair is a lead to check.`,
+    table: (f) => {
+      const row = (label, name) => {
+        const entry = f.connection_leads.by_shared_facts.find((item) => item.shared_facts === name);
+        const status = requireStatus(entry, CANDIDATE, `leads with ${name}`);
+        return [label, count(entry.leads), STATUS_LABELS[status]];
+      };
+      return {
+        caption: "Pairs of vendors by how many facts they share",
+        status: CANDIDATE,
+        head: ["Facts shared", "Pairs", "Label"],
+        rows: [row("One", "one_strand"), row("Two", "two_strands"), row("Three or more", "three_or_more_strands")],
+      };
+    },
+    note: () => "Unrelated firms share a building, a law firm or a registered agent. A candidate is a lead to check.",
+    read: (v) => ({ label: "Records read", on: v.leads_as_of }),
+    sources: [
+      ["Doing Business Database, NYC Open Data", "https://data.cityofnewyork.us/d/72mk-a8z7"],
+      ["Active corporations, New York State", "https://data.ny.gov/d/n9v6-gdp6"],
+      ["Tax-exempt organizations, IRS", "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf"],
+      ["Federal exclusions, SAM.gov", "https://sam.gov/data-services/Exclusions"],
+      ["Campaign contributions, NYC Campaign Finance Board", "https://www.nyccfb.info/"],
+    ],
     measures: "This compares City vendor names with four public registers (the State's active corporations, the IRS list of tax-exempt organizations, the federal exclusions list and City campaign contributions) and with the City's Doing Business Database, where firms that deal with the City name their officers and owners. It then lists pairs of vendors that share a published fact.",
     figures: (f) => {
       const links = f.register_links;
@@ -483,34 +720,162 @@ ${body}
 </tbody></table></div></details>`;
 }
 
-function measureSection(document, measure, project) {
+/** Everything a finding's page prints, computed once and read by the page, the list and llms.txt. */
+function finding(document, measure, project) {
   const indicator = project(document, measure.id);
-  const figures = indicator.figures;
-  const detail = indicator.detail;
+  const { figures, detail } = indicator;
+  const vintage = indicator.vintage || {};
   if (measure.status && indicator.evidence.evidentiary_status !== measure.status) {
     throw new Error(`${measure.id} must stay labelled ${measure.status}`);
   }
   if (!measure.status && indicator.evidence.evidentiary_status === CANDIDATE) {
     throw new Error(`${measure.id} is a candidate measure and the page does not say so`);
   }
-  const kind = measure.status ? "Possible matches" : "Counts";
-  const limits = typeof measure.limits === "function" ? measure.limits(figures, detail) : measure.limits;
-  const dated = measure.dated(indicator.vintage || {});
-  const source = `Source: ${indicator.source.publisher}.${dated ? ` ${dated}` : ""}`;
-  return `<section class="oversight-measure" id="${measure.anchor}" aria-labelledby="${measure.anchor}-title">
-<p class="oversight-kind">${kind}</p>
-<h2 id="${measure.anchor}-title">${escapeHtml(measure.title)}</h2>
-<p class="oversight-finding">${escapeHtml(measure.finding(figures, detail))}</p>
-${figureList(measure.figures(figures, detail))}
-<h3>What this measures</h3>
-<p>${escapeHtml(measure.measures)}</p>
-<h3>What this does not prove</h3>
+  const slug = PROCUREMENT_OVERSIGHT_PAGE_SLUGS[measure.id];
+  return {
+    slug,
+    anchor: measure.anchor,
+    href: `/oversight/${slug}/`,
+    url: procurementOversightPageUrl(measure.id),
+    status: measure.status || null,
+    title: measure.title(figures),
+    answer: measure.answer(figures, detail, vintage),
+    table: measure.table(figures, detail),
+    note: measure.note(figures),
+    read: measure.read(vintage, document),
+    dated: measure.dated(vintage),
+    measures: measure.measures,
+    figures: measure.figures(figures, detail),
+    limits: typeof measure.limits === "function" ? measure.limits(figures, detail) : measure.limits,
+    more: [measure.more, measure.alsoMore].filter(Boolean).map((make) => make(figures, detail)),
+    sources: measure.sources,
+  };
+}
+
+const cellText = (value) => (typeof value === "object" ? value.text : value);
+const cellValue = (value) => (typeof value === "object" ? value.value : value);
+
+function answerTable(table) {
+  const tag = table.status
+    ? ` <span class="oversight-status oversight-status-${table.status}">${escapeHtml(STATUS_LABELS[table.status])}</span>`
+    : "";
+  const numeric = table.head.map((_, index) => index > 0 && table.rows.some((row) => typeof row[index] === "object"));
+  const mark = (index) => (numeric[index] ? ' class="num"' : "");
+  const head = table.head.map((text, index) => `<th scope="col"${mark(index)}>${escapeHtml(text)}</th>`).join("");
+  const body = table.rows.map((row) => `<tr>${row.map((value, index) => (index === 0
+    ? `<th scope="row">${escapeHtml(cellText(value))}</th>`
+    : `<td${mark(index)}>${escapeHtml(cellText(value))}</td>`)).join("")}</tr>`).join("\n");
+  return `<div class="oversight-scroll" tabindex="0" role="region" aria-label="${escapeHtml(table.caption)}"><table class="oversight-table"><caption>${escapeHtml(table.caption)}${tag}</caption><thead><tr>${head}</tr></thead><tbody>
+${body}
+</tbody></table></div>`;
+}
+
+function csvCell(value) {
+  const text = String(value);
+  return /[",\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
+}
+
+function renderCsv(table) {
+  return `${[table.head, ...table.rows.map((row) => row.map(cellValue))].map((row) => row.map(csvCell).join(",")).join("\n")}\n`;
+}
+
+function readLine(item) {
+  return `${item.read.label} ${longDate(item.read.on)}.`;
+}
+
+// The period the records cover, and the day they were read when the period does not already say it.
+function datesLine(item) {
+  if (item.dated.includes(longDate(item.read.on))) return item.dated;
+  return [item.dated, readLine(item)].filter(Boolean).join(" ");
+}
+
+function structuredData(item) {
+  const dataset = {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name: item.title,
+    description: `${item.answer} ${item.note}`,
+    url: item.url,
+    isAccessibleForFree: true,
+    creator: { "@type": "Organization", name: "CityScroll", url: "https://cityscroll.org/" },
+    dateModified: item.read.on.slice(0, 10),
+    spatialCoverage: "New York City",
+    measurementTechnique: item.measures,
+    variableMeasured: item.table.head.slice(1),
+    isBasedOn: item.sources.map(([, href]) => href),
+    distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${item.url}table.csv` }],
+  };
+  return JSON.stringify(dataset).replaceAll("<", "\\u003c");
+}
+
+function pageHead({ title, description, url, extra = "" }) {
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escapeHtml(title)} · CityScroll</title>
+<meta name="description" content="${escapeHtml(description)}">
+<link rel="canonical" href="${url}">
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/brand.css"><link rel="stylesheet" href="/civic-documents.css">
+<style>
+${STYLE}
+</style>${extra}
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="document-mast"><div class="document-mast-inner"><a class="document-brand brand-lockup home" href="/" aria-label="CityScroll home"><span>CityScroll</span></a><nav class="document-nav" aria-label="Primary"><a href="/now/">Now</a> <a href="/near-you/">Near you</a> <a href="/following/">Following</a> <a href="/browse/">Browse</a></nav></div></header>
+<div class="oversight">`;
+}
+
+const PAGE_FOOT = `<footer class="oversight-foot">CityScroll is an unofficial reading aid. <a href="/guide/">Guide</a> · <a class="ask-with-ai-link" href="/use-with-ai/">Ask with AI</a> · <a href="/about.html">About the data</a> · <a href="/api.html">API and feeds</a></footer>
+</div>
+</body></html>
+`;
+
+function renderFindingPage(item) {
+  const social = `
+<meta property="og:type" content="article"><meta property="og:site_name" content="CityScroll">
+<meta property="og:title" content="${escapeHtml(item.title)}">
+<meta property="og:description" content="${escapeHtml(item.answer)}">
+<meta property="og:url" content="${item.url}">
+<meta property="og:image" content="https://cityscroll.org/assets/brand/cityscroll-social-card.png">
+<script type="application/ld+json">${structuredData(item)}</script>`;
+  const label = item.status
+    ? `\n<p class="oversight-kind">Possible matches. <a href="/oversight/#reading-the-labels">How to read the labels</a></p>`
+    : "";
+  return `${pageHead({ title: item.title, description: item.answer, url: item.url, extra: social })}
+<main id="main" tabindex="-1">
+<p class="node-kicker"><a href="/oversight/">City contracting</a></p>
+<h1>${escapeHtml(item.title)}</h1>
+<p class="oversight-answer">${escapeHtml(item.answer)}</p>${label}
+${answerTable(item.table)}
+<p>${escapeHtml(item.note)}</p>
+<p class="oversight-links"><a href="${item.href}table.csv" download="cityscroll-${item.slug}.csv">Download the table</a> · <a href="${item.href}#how-it-was-counted">How it was counted</a> · <a href="${item.href}#sources">Sources</a></p>
+<h2>Cite it</h2>
+<p class="oversight-cite">CityScroll. "${escapeHtml(item.title)}." ${escapeHtml(readLine(item))} ${escapeHtml(item.url.replace("https://", ""))}</p>
+<section id="how-it-was-counted" class="oversight-measure">
+<h2>How it was counted</h2>
+<p>${escapeHtml(item.measures)}</p>
+<p class="oversight-read">${escapeHtml(datesLine(item))}</p>
+${figureList(item.figures)}
+${item.more.map(namedTable).join("\n")}
+<h2>What this does not prove</h2>
 <ul>
-${limits.map((line) => `<li>${escapeHtml(line)}</li>`).join("\n")}
+${item.limits.map((line) => `<li>${escapeHtml(line)}</li>`).join("\n")}
 </ul>
-${[measure.more, measure.alsoMore].map((make) => (make ? namedTable(make(figures, detail)) : "")).filter(Boolean).join("\n")}
-<p class="oversight-source">${escapeHtml(source)}</p>
-</section>`;
+</section>
+<section id="sources" class="oversight-measure">
+<h2>Sources</h2>
+<ul class="oversight-sources">
+${item.sources.map(([name, href]) => `<li><a href="${escapeHtml(href)}">${escapeHtml(name)}</a></li>`).join("\n")}
+</ul>
+<p>See <a href="/oversight/">all the findings about City contracting</a>.</p>
+</section>
+</main>
+${PAGE_FOOT}`;
 }
 
 const STYLE = `
@@ -524,11 +889,19 @@ body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--font-
 .oversight a{color:var(--oxblood)}
 .oversight-lede{max-width:62ch;color:var(--ink-soft)}
 .oversight-asof,.oversight-source{font:13px/1.5 var(--ui);color:var(--muted)}
-.oversight-contents{columns:2;column-gap:32px;padding-left:1.2em;margin:.6em 0 0}
-.oversight-contents li{margin:.3em 0;break-inside:avoid}
+.oversight-answer{font-size:1.18rem;line-height:1.55;color:var(--ink-soft);max-width:34em;margin:.6em 0 1.1em}
+.oversight-table{border-collapse:collapse;width:100%;background:var(--card);font:15px/1.45 var(--font-body)}
+.oversight-table caption{text-align:left;font:13px/1.5 var(--ui);color:var(--muted);padding:0 0 8px}
+.oversight-table th,.oversight-table td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--rule)}
+.oversight-table thead th{border-bottom:2px solid var(--oxblood);font-size:13.5px}
+.oversight-table .num{text-align:right;font-variant-numeric:tabular-nums}
+.oversight code{overflow-wrap:anywhere}.oversight-measure ul+h2,.oversight-measure dl+h2,.oversight-measure details+h2{margin-top:1.4em}
+.oversight-links{margin:1em 0 1.6em}.oversight-cite{overflow-wrap:anywhere}
+.oversight-list{list-style:none;padding:0;margin:1.4em 0 0}
+.oversight-list li{border-top:1px solid var(--rule);padding:16px 0}
+.oversight-list h2{font-size:1.25rem;margin:0 0 .25em}.oversight-list p{margin:0}
 .oversight-measure{border-top:1px solid var(--rule-strong);padding-top:22px;margin-top:38px}
 .oversight-kind{font:700 12px/1.3 var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0}
-.oversight-finding{font-size:1.12rem;line-height:1.5;margin:.2em 0 1em}
 .oversight-figures{margin:0;border-top:1px solid var(--rule)}
 .oversight-figures div{display:flex;justify-content:space-between;gap:18px;padding:8px 0;border-bottom:1px solid var(--rule)}
 .oversight-figures dt{color:var(--ink-soft);flex:1 1 55%}
@@ -542,50 +915,32 @@ body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--font-
 .oversight-more caption{text-align:left;color:var(--ink-soft);padding:2px 0 6px}
 .oversight-more thead th{color:var(--muted);font-weight:600}.oversight-more tbody th{font-weight:600}
 .oversight-foot{border-top:1px solid var(--rule);margin-top:44px;padding-top:16px;font:13px/1.5 var(--ui);color:var(--muted)}
-@media (max-width:560px){.oversight-contents{columns:1}.oversight-figures div{flex-direction:column;gap:2px}.oversight-figures dd{text-align:left}}
+@media (max-width:560px){.oversight-table,.oversight-table thead th{font-size:13px}.oversight-table th,.oversight-table td{padding:9px 5px}.oversight-figures div{flex-direction:column;gap:2px}.oversight-figures dd{text-align:left}}
 `.trim();
 
-// `project` is the capability's own projection. A caller may pass another
-// only to show that a figure which has lost its status stops the build.
-export function renderOversightPage(document, { project = projectProcurementOversightIndicator } = {}) {
+function oversightFindings(document, project) {
   if (MEASURES.length !== PROCUREMENT_OVERSIGHT_INDICATORS.length
     || MEASURES.some((measure, index) => measure.id !== PROCUREMENT_OVERSIGHT_INDICATORS[index])) {
-    throw new Error("the page must describe every oversight indicator, in order");
+    throw new Error("the pages must describe every oversight indicator, in order");
   }
-  const sections = MEASURES.map((measure) => measureSection(document, measure, project));
-  const contents = MEASURES.map((measure) => `<li><a href="#${measure.anchor}">${escapeHtml(measure.title)}</a></li>`).join("\n");
-  const count = MEASURES.length;
-  const countWord = COUNT_WORDS[count];
-  if (!countWord) throw new Error(`no word for ${count} measures`);
-  const description = `${countWord} measures of New York City contracting, counted from records that City, State and federal agencies publish, with what each one does and does not show.`;
-  return `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contracting oversight measures · CityScroll</title>
-<meta name="description" content="${escapeHtml(description)}">
-<link rel="canonical" href="https://cityscroll.org/oversight/">
-<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/brand.css"><link rel="stylesheet" href="/civic-documents.css">
-<style>
-${STYLE}
-</style>
-</head>
-<body><a class="skip" href="#main">Skip to content</a>
-<header class="document-mast"><div class="document-mast-inner"><a class="document-brand brand-lockup home" href="/" aria-label="CityScroll home"><span>CityScroll</span></a><nav class="document-nav" aria-label="Primary"><a href="/now/">Now</a> <a href="/near-you/">Near you</a> <a href="/following/">Following</a> <a href="/browse/">Browse</a></nav></div></header>
-<div class="oversight">
-<main id="main" tabindex="-1" data-oversight-measures="${count}">
+  return MEASURES.map((measure) => finding(document, measure, project));
+}
+
+function renderOversightList(document, findings) {
+  const countWord = COUNT_WORDS[findings.length];
+  if (!countWord) throw new Error(`no word for ${findings.length} measures`);
+  const description = `${countWord} findings about New York City contracting, counted from records that City, State and federal agencies publish, each with its table, its sources and a line to cite.`;
+  const items = findings.map((item) => `<li id="${item.anchor}"><h2><a href="${item.href}">${escapeHtml(item.title)}</a></h2>
+<p>${escapeHtml(item.answer)}${item.status ? ` <span class="oversight-status oversight-status-${item.status}">${escapeHtml(STATUS_LABELS[item.status])}</span>` : ""}</p></li>`);
+  return `${pageHead({ title: "Contracting oversight measures", description, url: "https://cityscroll.org/oversight/" })}
+<main id="main" tabindex="-1" data-oversight-measures="${findings.length}">
 <p class="node-kicker">City contracting</p>
 <h1>Where City contracting is worth a closer look</h1>
-<p class="oversight-lede">${countWord} measures counted from records that City, State and federal agencies publish. Each one shows where to start reading. The contracts, notices and filings behind a number settle what happened.</p>
+<p class="oversight-lede">${countWord} findings counted from records that City, State and federal agencies publish. Each one shows where to start reading. The contracts, notices and filings behind a number settle what happened.</p>
 <p class="oversight-asof">Figures as of ${longDate(document.generated_at)}.</p>
-<nav aria-labelledby="oversight-contents-title"><h2 id="oversight-contents-title">On this page</h2>
-<ol class="oversight-contents">
-${contents}
-</ol></nav>
+<ol class="oversight-list">
+${items.join("\n")}
+</ol>
 <section class="oversight-measure" id="reading-the-labels" aria-labelledby="reading-the-labels-title">
 <h2 id="reading-the-labels-title">How to read the labels</h2>
 <p>Most figures here are plain counts of published records. Where two records are matched by name, the match carries one of four labels, and the label stays with it everywhere on CityScroll.</p>
@@ -596,49 +951,97 @@ ${contents}
 <dt>Shared name</dt><dd>One name belongs to more than one person. Those rows are held back so that two people are never merged.</dd>
 </dl>
 </section>
-${sections.join("\n")}
 <section class="oversight-measure" id="use-these-figures" aria-labelledby="use-these-figures-title">
 <h2 id="use-these-figures-title">Use these figures</h2>
 <p>The same figures, with fuller breakdowns, are open to programs at <a href="https://api.cityscroll.org/procurement/oversight"><code>api.cityscroll.org/procurement/oversight</code></a> and are described in the <a href="/api.html">API and feeds reference</a>. An assistant connected to CityScroll can answer questions about them; see <a class="ask-with-ai-link" href="/use-with-ai/">Ask with AI</a>.</p>
 <p>To read the records themselves, start from <a href="/browse/">Browse</a>.</p>
 </section>
 </main>
-<footer class="oversight-foot">CityScroll is an unofficial reading aid. <a href="/guide/">Guide</a> · <a class="ask-with-ai-link" href="/use-with-ai/">Ask with AI</a> · <a href="/about.html">About the data</a> · <a href="/api.html">API and feeds</a></footer>
-</div>
-</body></html>
+${PAGE_FOOT}`;
+}
+
+function renderLlmsText(findings) {
+  return `# CityScroll
+
+> CityScroll reads New York City's published records (City Record notices, contracts, public meetings, rules, land-use projects and civil service exams) and links each fact to its source. It is an unofficial reading aid.
+
+An assistant can search and count the records through the read-only connector at https://api.cityscroll.org/mcp. No account is needed.
+
+## Findings about City contracting
+
+Each page gives the answer, the table, how it was counted, the date the records were read, the sources and a line to cite.
+
+${findings.map((item) => `- [${item.title}](${item.url}): ${item.answer}`).join("\n")}
+
+## Records
+
+- [Contracts](https://cityscroll.org/browse/contracts/): City contracts and open solicitations
+- [Meetings](https://cityscroll.org/browse/meetings/): public meetings and hearings
+- [Rules](https://cityscroll.org/browse/rules/): proposed and adopted City rules
+- [Land use](https://cityscroll.org/browse/zoning/): land-use projects and their next steps
+- [Exams](https://cityscroll.org/browse/exams/): civil service exams
+
+## Reference
+
+- [Ask with AI](https://cityscroll.org/use-with-ai/): how to connect an assistant
+- [API and feeds](https://cityscroll.org/api.html): every public endpoint and its limits
+- [Sources and coverage](https://cityscroll.org/guide/reference/sources-and-coverage/): what is read and how far back
+- [Sitemap](https://cityscroll.org/sitemap.xml)
 `;
+}
+
+/**
+ * Every file this builder owns, by path. `project` is the capability's own
+ * projection. A caller may pass another only to show that a figure which has
+ * lost its status stops the build.
+ */
+export function oversightOutputs(document, { project = projectProcurementOversightIndicator } = {}) {
+  const findings = oversightFindings(document, project);
+  const pages = Object.fromEntries(findings.map((item) => [
+    item.slug,
+    { html: renderFindingPage(item), table_csv: renderCsv(item.table) },
+  ]));
+  return new Map([
+    [OVERSIGHT_PAGE_PATH, renderOversightList(document, findings)],
+    [OVERSIGHT_FINDING_PAGES_PATH, `${JSON.stringify({ schema: "cityscroll.procurement_oversight_pages.v1", pages }, null, 1)}\n`],
+    [LLMS_TEXT_PATH, renderLlmsText(findings)],
+  ]);
 }
 
 function readDocument() {
   return JSON.parse(readFileSync(resolve(ROOT, OVERSIGHT_PAGE_SOURCE), "utf8"));
 }
 
+function committedText(path) {
+  try {
+    return readFileSync(resolve(ROOT, path), "utf8");
+  } catch {
+    return null;
+  }
+}
+
 function main(argv) {
   const mode = argv[2];
-  const target = resolve(ROOT, OVERSIGHT_PAGE_PATH);
-  const html = renderOversightPage(readDocument());
+  if (mode !== "--write" && mode !== "--check") {
+    console.error("usage: node tools/build_oversight_page.mjs --write | --check");
+    return 2;
+  }
+  const outputs = oversightOutputs(readDocument());
   if (mode === "--write") {
-    mkdirSync(dirname(target), { recursive: true });
-    writeFileSync(target, html);
-    console.log(`written: ${OVERSIGHT_PAGE_PATH} (${Buffer.byteLength(html)} bytes)`);
+    for (const [path, content] of outputs) {
+      mkdirSync(dirname(resolve(ROOT, path)), { recursive: true });
+      writeFileSync(resolve(ROOT, path), content);
+    }
+    console.log(`written: ${outputs.size} oversight files`);
     return 0;
   }
-  if (mode === "--check") {
-    let committed = "";
-    try {
-      committed = readFileSync(target, "utf8");
-    } catch {
-      committed = "";
-    }
-    if (committed !== html) {
-      console.error(`${OVERSIGHT_PAGE_PATH} is stale: run node tools/build_oversight_page.mjs --write`);
-      return 1;
-    }
-    console.log(`${OVERSIGHT_PAGE_PATH} is current`);
-    return 0;
+  const stale = [...outputs].filter(([path, content]) => committedText(path) !== content).map(([path]) => path);
+  if (stale.length) {
+    console.error(`stale: ${stale.join(", ")}. Run node tools/build_oversight_page.mjs --write`);
+    return 1;
   }
-  console.error("usage: node tools/build_oversight_page.mjs --write | --check");
-  return 2;
+  console.log(`${outputs.size} oversight files are current`);
+  return 0;
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

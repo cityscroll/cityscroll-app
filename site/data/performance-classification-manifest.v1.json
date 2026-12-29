@@ -2,7 +2,7 @@
   "schema": "cityscroll.performance.browser_manifest.v1",
   "manifest_version": "rum-surfaces-v1",
   "registry_version": "1.0.0",
-  "registry_hash": "4856e0d0584d9c218ff070debf037c005e5b28f647ad6e810a6ef3a0b1b0c549",
+  "registry_hash": "524966db7d61edd9445ff364857c9432cd449f009051183da1e4e7f23829ac1d",
   "collector": {
     "collector_version": "rum-browser-v1",
     "library_name": "web-vitals",
@@ -1042,6 +1042,31 @@
         {
           "kind": "exact",
           "pathname": "/oversight"
+        }
+      ],
+      "delivery_class": "static",
+      "applicable_metric_ids": [
+        "cls_score",
+        "content_ready_ms",
+        "fcp_ms",
+        "inp_ms",
+        "lcp_ms",
+        "ttfb_ms"
+      ],
+      "semantic_readiness_contract": "page-content-ready-v1",
+      "lifecycle_state": "planned",
+      "aliases": [],
+      "introduced_version": "1.0.0"
+    },
+    {
+      "surface_id": "oversight-finding",
+      "kind": "surface",
+      "parent": null,
+      "route_family": "information-oversight",
+      "public_safe_matcher": [
+        {
+          "kind": "segment_template",
+          "pathname": "/oversight/{finding}"
         }
       ],
       "delivery_class": "static",

@@ -1,0 +1,196 @@
+// Each counted finding has its own page: the answer in its title and first
+// sentence, its table, how it was counted, the date, its sources, a download
+// and a line to cite.
+
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { test } from "node:test";
+import edge, { edgeRequestKind } from "../site/pages_edge.mjs";
+import { OVERSIGHT_FINDING_PAGES_PATH, OVERSIGHT_PAGE_SOURCE, oversightOutputs } from "../tools/build_oversight_page.mjs";
+import {
+  PROCUREMENT_OVERSIGHT_INDICATORS,
+  PROCUREMENT_OVERSIGHT_PAGE_SLUGS,
+  procurementOversightPageUrl,
+} from "../capabilities/procurement_oversight.mjs";
+
+const root = new URL("../", import.meta.url);
+const read = (path) => readFileSync(new URL(path, root), "utf8");
+const indicators = JSON.parse(read(OVERSIGHT_PAGE_SOURCE));
+const outputs = oversightOutputs(indicators);
+const decode = (text) => text.replace(/<[^>]+>/g, "").replaceAll("&quot;", '"').replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&amp;", "&").trim();
+const published = JSON.parse(read(OVERSIGHT_FINDING_PAGES_PATH)).pages;
+const pageFor = (id) => published[PROCUREMENT_OVERSIGHT_PAGE_SLUGS[id]].html;
+const heading = (html) => decode(/<h1>([\s\S]*?)<\/h1>/.exec(html)[1]);
+const answer = (html) => decode(/<p class="oversight-answer">([\s\S]*?)<\/p>/.exec(html)[1]);
+const tableRows = (html) => [...(/<table class="oversight-table">([\s\S]*?)<\/table>/.exec(html)[1].matchAll(/<tr>([\s\S]*?)<\/tr>/g))]
+  .map((row) => [...row[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map((cell) => decode(cell[1])));
+
+test("the four published figures open their pages", () => {
+  assert.equal(PROCUREMENT_OVERSIGHT_PAGE_SLUGS.bid_competition, "one-bidder");
+  assert.equal(PROCUREMENT_OVERSIGHT_PAGE_SLUGS.purchase_order_threshold_bunching, "20000-dollar-orders");
+  assert.equal(PROCUREMENT_OVERSIGHT_PAGE_SLUGS.audit_recommendation_accountability, "audit-follow-up");
+  assert.equal(PROCUREMENT_OVERSIGHT_PAGE_SLUGS.sub_vendor_reporting, "missing-subcontractors");
+
+  const bids = pageFor("bid_competition");
+  assert.equal(heading(bids), "One solicitation in seven drew a single bid");
+  assert.equal(answer(bids), "81 of 574 solicitations drew a single bidder, across the results DOT, DEP and DCAS post online.");
+  assert.deepEqual(tableRows(bids), [
+    ["Agency", "Solicitations", "One bidder", "Share"],
+    ["Citywide Administrative Services", "170", "41", "24.1%"],
+    ["Transportation", "398", "40", "10.1%"],
+    ["Environmental Protection", "6", "0", "Too few to compare"],
+  ]);
+  assert.ok(decode(bids).includes("Another 60 solicitations had no complete bidder list and are not counted."));
+  assert.ok(decode(bids).includes('CityScroll. "One solicitation in seven drew a single bid." Files read December 26, 2026. cityscroll.org/oversight/one-bidder/'));
+
+  const orders = pageFor("purchase_order_threshold_bunching");
+  assert.match(answer(orders), /\b277\b.*exactly \$20,000.*\b209\b.*within \$100 below.*none.*within \$100 above/);
+  // The figure is for one kind of order, and the page names it and shows the others.
+  assert.match(answer(orders), /\(POC\)/);
+  assert.deepEqual(tableRows(orders).map((row) => row.slice(1)), [
+    ["Limit", "Exactly at it", "Within $100 below", "Within $100 above"],
+    ["$20,000", "277", "209", "0"],
+    ["$20,000", "139", "382", "6"],
+    ["$35,000", "9", "4", "0"],
+    ["None, read at $20,000", "78", "41", "31"],
+    ["None, read at $35,000", "8", "18", "15"],
+  ]);
+
+  assert.match(answer(pageFor("audit_recommendation_accountability")), /^305 of 796 audit recommendations that still apply are not fully implemented/);
+  assert.match(answer(pageFor("sub_vendor_reporting")), /^1,648 of 11,180 contracts marked as having subcontractors list none/);
+});
+
+test("the committed pages, tables, list and llms.txt are what the builder writes", () => {
+  assert.equal(outputs.size, 3);
+  assert.deepEqual(Object.keys(published), Object.values(PROCUREMENT_OVERSIGHT_PAGE_SLUGS));
+  for (const [path, content] of outputs) assert.equal(read(path), content, path);
+});
+
+test("every finding has a page that carries its whole answer", () => {
+  assert.deepEqual(Object.keys(PROCUREMENT_OVERSIGHT_PAGE_SLUGS), [...PROCUREMENT_OVERSIGHT_INDICATORS]);
+  assert.equal(new Set(Object.values(PROCUREMENT_OVERSIGHT_PAGE_SLUGS)).size, PROCUREMENT_OVERSIGHT_INDICATORS.length);
+  const titles = new Set();
+  for (const id of PROCUREMENT_OVERSIGHT_INDICATORS) {
+    const slug = PROCUREMENT_OVERSIGHT_PAGE_SLUGS[id];
+    const url = procurementOversightPageUrl(id);
+    assert.match(slug, /^[a-z0-9]+(-[a-z0-9]+)*$/);
+    assert.equal(url, `https://cityscroll.org/oversight/${slug}/`);
+    const html = pageFor(id);
+    const title = heading(html);
+    titles.add(title);
+    assert.ok(decode(/<title>([\s\S]*?)<\/title>/.exec(html)[1]).startsWith(title), id);
+    assert.match(answer(html), /\d/, id);
+    assert.ok(html.includes(`<link rel="canonical" href="${url}">`), id);
+    const rows = tableRows(html);
+    assert.ok(rows.length >= 2 && rows.every((row) => row.length === rows[0].length), id);
+    assert.match(html, /<section id="how-it-was-counted"/);
+    assert.match(html, /<h2>What this does not prove<\/h2>/);
+    assert.match(decode(/<p class="oversight-read">([\s\S]*?)<\/p>/.exec(html)[1]), /[A-Z][a-z]+ \d{1,2}, 202\d\./, id);
+    const sources = [.../<ul class="oversight-sources">([\s\S]*?)<\/ul>/.exec(html)[1].matchAll(/href="(https:\/\/[^"]+)"/g)].map((match) => match[1]);
+    assert.ok(sources.length >= 1, id);
+    assert.ok(html.includes(`href="/oversight/${slug}/table.csv" download="cityscroll-${slug}.csv"`), id);
+    assert.ok(decode(/<p class="oversight-cite">([\s\S]*?)<\/p>/.exec(html)[1]).endsWith(`cityscroll.org/oversight/${slug}/`), id);
+
+    const dataset = JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)[1]);
+    assert.equal(dataset["@type"], "Dataset");
+    assert.equal(dataset.url, url);
+    assert.equal(dataset.name, title);
+    assert.ok(dataset.description.startsWith(answer(html)), id);
+    assert.deepEqual(dataset.isBasedOn, sources);
+    assert.match(dataset.dateModified, /^202\d-\d{2}-\d{2}$/);
+    assert.equal(dataset.distribution[0].contentUrl, `${url}table.csv`);
+
+    const csv = published[slug].table_csv.trimEnd().split("\n");
+    assert.equal(csv.length, rows.length, id);
+  }
+  assert.equal(titles.size, PROCUREMENT_OVERSIGHT_INDICATORS.length);
+});
+
+test("the list links to every page, says each answer, and keeps the old section addresses", () => {
+  const html = read("site/oversight/index.html");
+  for (const id of PROCUREMENT_OVERSIGHT_INDICATORS) {
+    const page = pageFor(id);
+    assert.ok(html.includes(`href="/oversight/${PROCUREMENT_OVERSIGHT_PAGE_SLUGS[id]}/"`), id);
+    assert.ok(decode(html).includes(answer(page)), id);
+  }
+  for (const anchor of [
+    "small-purchases-at-the-limit", "subcontractor-payments", "contract-renewals", "capital-projects", "exclusion-lists",
+    "audit-recommendations", "notice-deadlines", "bid-document-changes", "bid-competition", "leased-property-owners",
+    "vendor-connections", "reading-the-labels",
+  ]) assert.ok(html.includes(`id="${anchor}"`), anchor);
+});
+
+test("the sitemap and llms.txt name every page", () => {
+  const sitemap = read("site/sitemap.xml");
+  const llms = read("site/llms.txt");
+  assert.match(llms, /^# CityScroll\n/);
+  assert.match(llms, /https:\/\/api\.cityscroll\.org\/mcp/);
+  for (const id of PROCUREMENT_OVERSIGHT_INDICATORS) {
+    const url = procurementOversightPageUrl(id);
+    assert.ok(sitemap.includes(`<loc>${url}</loc>`), url);
+    assert.ok(llms.includes(`](${url}): ${answer(pageFor(id))}`), url);
+  }
+  // Every address of ours that llms.txt names is a page this site serves.
+  for (const [, path] of llms.matchAll(/https:\/\/cityscroll\.org(\/[^)\s]*)/g)) {
+    if (path.startsWith("/oversight/")) continue;
+    const file = path.endsWith("/") ? `site${path}index.html` : `site${path}`;
+    assert.ok(existsSync(new URL(file, root)) || sitemap.includes(`https://cityscroll.org${path}<`), path);
+  }
+});
+
+test("a title that states a share follows the figures", () => {
+  const moved = structuredClone(indicators);
+  for (const form of ["overview", "detail"]) {
+    const { competition } = moved.indicators.bid_competition[form].figures;
+    competition.single_bidder_solicitations = 115;
+    competition.single_bidder_rate = "0.200348";
+  }
+  const { html } = JSON.parse(oversightOutputs(moved).get(OVERSIGHT_FINDING_PAGES_PATH)).pages["one-bidder"];
+  assert.equal(heading(html), "One solicitation in five drew a single bid");
+  assert.match(answer(html), /^115 of 574 /);
+});
+
+const assets = {
+  async fetch(input) {
+    const { pathname } = new URL(input.url || input);
+    const file = new URL(`site${pathname.endsWith("/") ? `${pathname}index.html` : pathname}`, root);
+    if (!existsSync(file)) return new Response("missing", { status: 404 });
+    return new Response(readFileSync(file), { headers: { "Content-Type": pathname.endsWith(".json") ? "application/json" : "text/html; charset=utf-8" } });
+  },
+};
+const visit = (path, init) => edge.fetch(new Request(`https://cityscroll.org${path}`, init), { ASSETS: assets }, {});
+
+test("the site serves every finding and its table at the address given out", async () => {
+  const routes = JSON.parse(read("site/_routes.json"));
+  assert.ok(routes.include.includes("/oversight/*"));
+  for (const id of PROCUREMENT_OVERSIGHT_INDICATORS) {
+    const { pathname } = new URL(procurementOversightPageUrl(id));
+    assert.equal(edgeRequestKind(`https://cityscroll.org${pathname}`), "oversight-finding");
+    const page = await visit(pathname);
+    assert.equal(page.status, 200, pathname);
+    assert.match(page.headers.get("Content-Type"), /^text\/html/);
+    assert.equal(page.headers.get("X-Robots-Tag"), null);
+    assert.equal(answer(await page.text()), answer(pageFor(id)));
+    const table = await visit(`${pathname}table.csv`);
+    assert.equal(table.status, 200, pathname);
+    assert.equal(table.headers.get("Content-Type"), "text/csv; charset=utf-8");
+    assert.equal(await table.text(), published[PROCUREMENT_OVERSIGHT_PAGE_SLUGS[id]].table_csv);
+  }
+});
+
+test("an address without its slash moves, an unknown finding is a real 404, and the list stays a static page", async () => {
+  const bare = await visit("/oversight/one-bidder");
+  assert.equal(bare.status, 301);
+  assert.equal(bare.headers.get("Location"), "https://cityscroll.org/oversight/one-bidder/");
+  for (const path of ["/oversight/no-such-finding/", "/oversight/constructor/", "/oversight/one-bidder/other.csv"]) {
+    const missing = await visit(path);
+    assert.equal(missing.status, 404, path);
+    assert.equal(missing.headers.get("X-Robots-Tag"), "noindex", path);
+    assert.match(await missing.text(), /href="\/oversight\/"/);
+  }
+  const head = await visit("/oversight/one-bidder/", { method: "HEAD" });
+  assert.equal(head.status, 200);
+  assert.equal(await head.text(), "");
+  for (const path of ["/oversight/", "/oversight/index.html"]) assert.equal(edgeRequestKind(`https://cityscroll.org${path}`), "asset", path);
+  assert.match(await (await visit("/oversight/")).text(), /Where City contracting is worth a closer look/);
+});

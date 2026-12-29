@@ -53,6 +53,9 @@ function healthyFetch(url) {
   if (parsed.pathname === "/robots.txt") {
     return Promise.resolve(response(200, "Sitemap: https://cityscroll.org/sitemap.xml", pagesHeaders));
   }
+  if (parsed.pathname === "/llms.txt") {
+    return Promise.resolve(response(200, "# CityScroll\n", pagesHeaders));
+  }
   if (parsed.pathname === "/sitemap.xml") {
     return Promise.resolve(response(200, "<urlset><url /></urlset>", pagesHeaders));
   }

@@ -187,7 +187,7 @@ test("pages-parity request budget covers the configured retry window", () => {
 test("a spent request budget stops retrying and preserves the last complete mismatch report", async (t) => {
   const previousExitCode = process.exitCode;
   const planned = plannedParityFetch({ failingCandidatePaths: new Set(["/"]) });
-  const fetchImpl = network.countedFetch((request) => planned(request.url), "pages-parity", 100);
+  const fetchImpl = network.countedFetch((request) => planned(request.url), "pages-parity", REQUESTS_PER_ATTEMPT + 18);
   t.after(() => { process.exitCode = previousExitCode; });
 
   let clock = 0;

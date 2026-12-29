@@ -3100,7 +3100,7 @@
       },
       "evidence_digest": "f248dd2af3f8a7581b4daae43688a231173bdfc52e0e50cefefecdaf8d405661",
       "expires_at": "2027-12-31",
-      "code_digest": "b13113e2bcbc729ec57b74ab71c17df810662a56c8be313597ac4cb1c5d5913f"
+      "code_digest": "6439bc4e7b5abab0377730c2559c52064fc7b9138f982dac06135c18b164a6c7"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -9376,7 +9376,7 @@
       },
       "evidence_digest": "d139f5457b0153a7317ade149ab8dab4612d44fb5e298a0a9ff37d475c2d9363",
       "expires_at": "2027-06-30",
-      "code_digest": "41c77d3d7b01ed187c7b34526e155b35438db85e385aab7e1c63ab63f0edc58d"
+      "code_digest": "b12a26ee4daf9d063078fb1746d87b22a3c96e2d22ef93494828e6508ecd4f69"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -11485,6 +11485,104 @@
       "evidence_digest": "198321f725b209e044b18a592b40637c4e33107f52513550dd96cd6757f8fcb1",
       "expires_at": "2027-12-31",
       "code_digest": "a2b40ac4c4cbfc6fbb1889b9905795196b6f5610615297d93e3add1809b17f8d"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_oversight_page.mjs",
+      "symbol": "answerTable",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_items": 11,
+        "unit": "findings per build"
+      },
+      "budget": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "rationale": "It prints one finding's table, of at most seven rows and six columns. The measurement is the whole build that calls it. It runs offline, never on a visitor's request. Seven builds measured a 2.862 ms median, under a 100 ms budget.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "Seven timed builds of all pages after one warm-up, from the committed figures.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "ef19b402f597cb5be0030de99240f8604f09a4f8b447e1ff4415563bc1ebcdf3",
+          "revisions": {
+            "incumbent": "main",
+            "candidate": "oversight-answer-pages"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 22,
+            "unit": "MB RSS of the benchmark process"
+          },
+          "samples": [
+            6.81,
+            2.484,
+            2.862,
+            3.35,
+            2.067,
+            46.602,
+            2.611
+          ],
+          "median": 2.862
+        }
+      },
+      "evidence_digest": "a056512b7ecc46274988cd8a3082b9ca02319e63824f461679a071f022219dd0",
+      "expires_at": "2027-12-31",
+      "code_digest": "b87d1e954840477ee7e2722f1707fca1ac8c26905a49af443d33cc6d3f76f6ea"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_oversight_page.mjs",
+      "symbol": "<module>",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_items": 11,
+        "unit": "findings per build"
+      },
+      "budget": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "rationale": "One finding sorts its three agencies by share. The measurement is the whole build that calls it. It runs offline, never on a visitor's request. Seven builds measured a 2.862 ms median, under a 100 ms budget.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "Seven timed builds of all pages after one warm-up, from the committed figures.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "ef19b402f597cb5be0030de99240f8604f09a4f8b447e1ff4415563bc1ebcdf3",
+          "revisions": {
+            "incumbent": "main",
+            "candidate": "oversight-answer-pages"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 22,
+            "unit": "MB RSS of the benchmark process"
+          },
+          "samples": [
+            6.81,
+            2.484,
+            2.862,
+            3.35,
+            2.067,
+            46.602,
+            2.611
+          ],
+          "median": 2.862
+        }
+      },
+      "evidence_digest": "a056512b7ecc46274988cd8a3082b9ca02319e63824f461679a071f022219dd0",
+      "expires_at": "2027-12-31",
+      "code_digest": "e042803411efaa5540eab87e873e54406f99ba2c0e96755503075215834849d5"
     }
   ]
 }

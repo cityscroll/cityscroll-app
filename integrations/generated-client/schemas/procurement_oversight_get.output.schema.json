@@ -58,7 +58,8 @@
           "evidence",
           "vintage",
           "figures",
-          "source"
+          "source",
+          "page_url"
         ],
         "properties": {
           "id": {
@@ -76,6 +77,11 @@
               "parcel_ownership_and_city_leases",
               "vendor_registry_connections"
             ]
+          },
+          "page_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Public page with this finding, its table, sources and a line to cite."
           },
           "title": {
             "type": "string"

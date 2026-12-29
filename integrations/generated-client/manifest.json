@@ -536,7 +536,7 @@
     {
       "reference": "procurement.oversight.get@1",
       "id": "procurement.oversight.get",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "family": "procurement",
       "method": "procurementOversightGet",
       "tool": "get_procurement_oversight",
@@ -557,7 +557,9 @@
         "complete",
         "unavailable"
       ],
-      "canonical_link_fields": [],
+      "canonical_link_fields": [
+        "indicators[].page_url"
+      ],
       "canonical_link_policy": "Validated responses are returned without projection; canonical links remain in their public response fields."
     }
   ]

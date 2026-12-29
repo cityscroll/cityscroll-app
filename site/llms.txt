@@ -1,0 +1,36 @@
+# CityScroll
+
+> CityScroll reads New York City's published records (City Record notices, contracts, public meetings, rules, land-use projects and civil service exams) and links each fact to its source. It is an unofficial reading aid.
+
+An assistant can search and count the records through the read-only connector at https://api.cityscroll.org/mcp. No account is needed.
+
+## Findings about City contracting
+
+Each page gives the answer, the table, how it was counted, the date the records were read, the sources and a line to cite.
+
+- [Small purchase orders bunch at the $20,000 limit](https://cityscroll.org/oversight/20000-dollar-orders/): 277 purchase orders of one kind (POC) were for exactly $20,000 in fiscal year 2026, 209 came in within $100 below it and none within $100 above.
+- [One contract in seven marked as having subcontractors lists none](https://cityscroll.org/oversight/missing-subcontractors/): 1,648 of 11,180 contracts marked as having subcontractors list none.
+- [111 City contracts were renewed at least twice](https://cityscroll.org/oversight/repeat-renewals/): 1,510 City contracts can be followed through at least one renewal, and 111 of them through two or more.
+- [57% of capital project completion dates moved later](https://cityscroll.org/oversight/capital-project-delays/): 1,544 of 2,710 completion dates moved later and 3,173 of 7,565 budgets grew between a capital project's earliest and latest reports.
+- [12 possible matches between City vendors and exclusion lists](https://cityscroll.org/oversight/exclusion-lists/): 12 possible matches turned up between 6,675 City vendor names and 179,385 parties on five federal and State exclusion lists, and each rests on a name alone.
+- [38% of the Comptroller's audit recommendations are not fully implemented](https://cityscroll.org/oversight/audit-follow-up/): 305 of 796 audit recommendations that still apply are not fully implemented.
+- [6,012 City notices gave 7 days or fewer to respond](https://cityscroll.org/oversight/short-deadlines/): 6,012 of 51,932 City Record buying notices that state a due date gave 7 days or fewer to respond.
+- [155 follow-up bid documents hold 113 deadline changes](https://cityscroll.org/oversight/bid-document-changes/): 155 follow-up documents to City solicitations hold 113 deadline changes, and 124 of 57,356 printed sums in M/WBE reports do not add up.
+- [One solicitation in seven drew a single bid](https://cityscroll.org/oversight/one-bidder/): 81 of 574 solicitations drew a single bidder, across the results DOT, DEP and DCAS post online.
+- [Deeds name an owner for 549 of 666 lots the City leases](https://cityscroll.org/oversight/leased-property-owners/): The latest deed names an owner for 549 of 666 lots the City leases, and 18 lots have no owner named in any file read.
+- [10,032 pairs of City vendors share a published fact](https://cityscroll.org/oversight/vendor-connections/): 10,032 pairs of City vendors share a published fact such as a principal, a phone number or an address, and every pair is a lead to check.
+
+## Records
+
+- [Contracts](https://cityscroll.org/browse/contracts/): City contracts and open solicitations
+- [Meetings](https://cityscroll.org/browse/meetings/): public meetings and hearings
+- [Rules](https://cityscroll.org/browse/rules/): proposed and adopted City rules
+- [Land use](https://cityscroll.org/browse/zoning/): land-use projects and their next steps
+- [Exams](https://cityscroll.org/browse/exams/): civil service exams
+
+## Reference
+
+- [Ask with AI](https://cityscroll.org/use-with-ai/): how to connect an assistant
+- [API and feeds](https://cityscroll.org/api.html): every public endpoint and its limits
+- [Sources and coverage](https://cityscroll.org/guide/reference/sources-and-coverage/): what is read and how far back
+- [Sitemap](https://cityscroll.org/sitemap.xml)
