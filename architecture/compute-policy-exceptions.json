@@ -13043,6 +13043,63 @@
       "evidence_digest": "e3babaa3d72043e92a034ca35fa4413bb9aea507cb6fc5b2aae8ae96ddc1c201",
       "expires_at": "2027-12-31",
       "code_digest": "7bd6f9ac3e5ec5e0160d99978af5f70df901631f73d2d6ccdf776589e992d77e"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "path": "tools/merge_refresh_json.mjs",
+      "symbol": "mergeJsonValues",
+      "input_scale": {
+        "max_bytes": 62000000,
+        "unit": "base, ancestor and data JSON bytes merged in one refresh replay"
+      },
+      "budget": {
+        "value": 2000,
+        "unit": "ms"
+      },
+      "rationale": "Merge, once per replay, the few generated JSON files that both a nightly data commit and main changed, so neither side's change is lost; it runs in the delivery tail, never on a resident request.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "scope": "Five offline runs on Node 26.15.1. Each run reads the base, ancestor and data versions of every JSON file a nightly warehouse data commit rewrote and calls mergeJsonTexts on each of them, whether or not a line merge would already have merged it, so the measured work is a superset of what one replay does. File reads are excluded. Peak memory is the Node process high-water mark.",
+        "input": "The 161 JSON paths that the warehouse data commit for the 2026-12-28 night rewrote and that exist on all three sides: the data commit, the commit it was built on (5ab45412bc), and main at f2cae0356d, onto which it was replayed. The digest covers each path followed by its base, ancestor and data bytes, in diff order.",
+        "output": {
+          "json_files": 161,
+          "merged": 157,
+          "left_to_whole_file_rule": 4,
+          "input_bytes": 61582122
+        },
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "revisions": {
+            "candidate_tree": "a9763abc23893907e685155cc4cec7ad6dcde7b4"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "samples": [
+            385.5,
+            393.1,
+            412.3,
+            519.3,
+            471.7
+          ],
+          "median": 412.3,
+          "peak_memory": {
+            "value": 660336,
+            "unit": "KiB"
+          },
+          "input_digest": "69641aad1a0542d36cdbcb9b2d00095710c1cd0a0dc4bac11daee1f78da127e2"
+        }
+      },
+      "evidence_digest": "e2e14f4184d7df1eeb167081b359be0937ca5092efbb65e57fbda1ce90be2436",
+      "recheck_trigger": {
+        "metric": "merged_json_bytes",
+        "threshold": 62000000,
+        "action": "Repeat the five-run merge measurement when the JSON a replay merges exceeds the measured bytes."
+      },
+      "code_digest": "8d7a6b569a3cdc0857bcec5fad8dd08882fdb17226be4a87c533033f67372f5a"
     }
   ]
 }
