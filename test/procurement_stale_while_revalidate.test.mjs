@@ -146,7 +146,7 @@ test("hydrateProcurementRelease fails closed on >36h expiry by default and succe
   }
 });
 
-test("unified R2 hydrator covers all 4 pinned cohorts and is wired into run-warehouse-refresh.sh and build_cloudflare_pages.mjs uses --allow-stale for code deploys", () => {
+test("unified R2 hydrator covers all 4 pinned cohorts and build_cloudflare_pages.mjs uses --allow-stale for code deploys", () => {
   const plan = buildHydrationPlan({
     sourceDir: REPO,
     includeProcurement: true,
@@ -157,10 +157,6 @@ test("unified R2 hydrator covers all 4 pinned cohorts and is wired into run-ware
     [...PINNED_R2_COHORTS.map((c) => c.id), "procurement"],
   );
   assert.ok(plan.at(-1).args.includes("--allow-stale"));
-
-  const warehouseScript = readFileSync(path.join(REPO, "ops/first-class-refresh/run-warehouse-refresh.sh"), "utf8");
-  assert.match(warehouseScript, /tools\/hydrate_r2_inputs\.mjs/);
-  assert.doesNotMatch(warehouseScript, /--(?:include|allow-stale)-procurement/);
 
   const pagesBuild = readFileSync(path.join(REPO, "tools/build_cloudflare_pages.mjs"), "utf8");
   assert.match(pagesBuild, /if \(!refreshResidentSnapshots\) hydrateArgs\.push\("--allow-stale"\)/);

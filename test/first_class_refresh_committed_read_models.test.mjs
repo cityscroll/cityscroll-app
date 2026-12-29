@@ -57,7 +57,6 @@ import { parseWorkflowText } from "../tools/check_github_workflows_yaml.mjs";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const WORKFLOW = path.join(REPO_ROOT, ".github/workflows/first-class-refresh.yml");
-const WAREHOUSE_SCRIPT = path.join(REPO_ROOT, "ops/first-class-refresh/run-warehouse-refresh.sh");
 const PR_SCRIPT = path.join(REPO_ROOT, "tools/open_first_class_refresh_pr.sh");
 const DERIVED_MANIFEST = path.join(REPO_ROOT, "warehouse/derived_json_build_manifest.json");
 
@@ -220,14 +219,6 @@ test("both halves of the refresh run the rebuild", () => {
   const publishAt = workflow.indexOf("open_first_class_refresh_pr.sh");
   assert.ok(rebuildAt > 0 && publishAt > rebuildAt, "the rebuild must run before the pull request is opened");
 
-  const warehouse = readFileSync(WAREHOUSE_SCRIPT, "utf8");
-  assert.match(warehouse, /rebuild-committed-read-models\.mjs/);
-  const warehouseRebuildAt = warehouse.indexOf("rebuild-committed-read-models.mjs");
-  const warehouseCommitAt = warehouse.indexOf("git commit");
-  assert.ok(
-    warehouseRebuildAt > 0 && warehouseCommitAt > warehouseRebuildAt,
-    "the warehouse-held refresh must rebuild before it commits",
-  );
 });
 
 test("the staffing-exams first-class artifact's rebuild steps are registered and ordered", () => {
@@ -551,10 +542,10 @@ test("the publish guard reports only what the rebuild itself wrote", () => {
   assert.equal(coveredByPublishedPaths("sitemap.xml", paths), false);
 });
 
-test("both commit scripts stage the registry's list rather than their own", () => {
+test("the hosted commit script stages the registry's list rather than its own", () => {
   // Two hand-kept copies of the path list is how a rebuilt read model got
   // dropped between the builder that wrote it and the commit that published it.
-  for (const script of [PR_SCRIPT, WAREHOUSE_SCRIPT]) {
+  for (const script of [PR_SCRIPT]) {
     const text = readFileSync(script, "utf8");
     assert.match(text, /rebuild-committed-read-models\.mjs[^\n]*--published-paths/, `${script} must read the declared paths`);
     assert.doesNotMatch(text, /^\s*(commit_)?paths=\((?!\)).*$/m, `${script} must not restate the path list`);
@@ -1214,12 +1205,8 @@ test("a release-group member may stop its Git commits; other derived datasets ma
   }
 });
 
-test("both refresh rails omit retired paths even when R2 publication fails", () => {
-  const warehouse = readFileSync(WAREHOUSE_SCRIPT, "utf8");
+test("the hosted refresh rail omits retired paths even when R2 publication fails", () => {
   const hosted = readFileSync(PR_SCRIPT, "utf8");
-  assert.match(warehouse, /published_path_extra_flags=\(--exclude-r2-retired\)/);
-  assert.doesNotMatch(warehouse, /r2_published/);
-  assert.match(warehouse, /Retired paths stay out of Git/);
   assert.match(hosted, /--published-paths --exclude-r2-retired/);
 });
 

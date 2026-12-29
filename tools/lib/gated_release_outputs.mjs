@@ -599,7 +599,7 @@ export function namedHostedPinPublishers(root = MODULE_ROOT) {
   rememberOutputs(
     publishers,
     listPinnedReleaseDatasets(root),
-    "ops/first-class-refresh/run-warehouse-refresh.sh",
+    "warehouse-data-plane-refresh",
     false,
   );
   return publishers;

@@ -385,11 +385,3 @@ test("every offline CI job restores the shared pin cache once before hydration",
   }
   assert.ok(checked >= 12, `expected offline hydrating jobs, saw ${checked}`);
 });
-
-test("scheduled warehouse jobs acquire live pins outside GitHub Actions", () => {
-  for (const script of ["ops/first-class-refresh/run-warehouse-refresh.sh"]) {
-    const text = readFileSync(join(REPO, script), "utf8");
-    const mode = text.indexOf('export CITYSCROLL_PIN_MODE="${CITYSCROLL_PIN_MODE:-live}"');
-    assert.ok(mode >= 0 && mode < text.indexOf("tools/hydrate_"), script);
-  }
-});

@@ -40,10 +40,7 @@ export const CHECKBOOK_RECEIPT_PATH = "warehouse/receipts/proof/checkbook_contra
 // The runner files an installed warehouse refresh executes. Their bytes must
 // equal the default branch's for the outcome to say the runners match main.
 export const WAREHOUSE_RUNNER_FILES = Object.freeze([
-  "ops/first-class-refresh/bootstrap-warehouse-refresh.sh",
-  "ops/first-class-refresh/preflight.sh",
   "ops/first-class-refresh/rebuild-committed-read-models.mjs",
-  "ops/first-class-refresh/run-warehouse-refresh.sh",
 ]);
 
 // The public procurement release: one head naming every member of the

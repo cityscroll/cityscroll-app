@@ -1284,15 +1284,11 @@ test("open-notice document listings are skipped on the hosted rail and refreshed
   const population = registry.first_class_artifacts.find((row) => row.id === "contracts-open-population");
   assert.notEqual(population.hosted_refresh_required, false);
 
-  // Every hosted acquisition surface passes the hosted rail, and the
-  // warehouse-backed rail keeps the full default selection.
+  // Every hosted acquisition surface passes the hosted rail.
   const workflow = readFileSync(new URL("../.github/workflows/first-class-refresh.yml", import.meta.url), "utf8");
   assert.match(workflow, /first_class_refresh\.mjs "\$mode" --rail hosted/);
   const build = readFileSync(new URL("../tools/build_cloudflare_pages.mjs", import.meta.url), "utf8");
   assert.match(build, /"--run-due",\s*\n\s*"--rail", "hosted",/);
-  const warehouseRail = readFileSync(new URL("../ops/first-class-refresh/run-warehouse-refresh.sh", import.meta.url), "utf8");
-  assert.match(warehouseRail, /node tools\/first_class_refresh\.mjs --run-due/);
-  assert.doesNotMatch(warehouseRail, /--rail/);
 });
 
 test("sharded shared meeting index still counts population through rows", async () => {

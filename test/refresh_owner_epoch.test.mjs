@@ -158,30 +158,22 @@ test("owners stay put until an explicit transfer, and rollback restores them at 
   assert.equal(old.ok, false);
 });
 
-test("the hosted and legacy entry points call the gate before acquisition and before publication", () => {
+test("the hosted entry point calls the gate before acquisition and before publication", () => {
   const workflow = readFileSync(path.join(REPO, ".github/workflows/first-class-refresh.yml"), "utf8");
   assert.match(workflow, /--entry "\$entry"\s*\\\n\s+--phase acquire/);
   assert.match(workflow, /--phase publish\s*\\\n\s+--ticket-file \.artifacts\/refresh-owner-epoch-ticket\.json/);
   assert.match(workflow, /entry=hosted-all-tier/);
   assert.match(workflow, /entry=action-dispatch/);
-  const legacy = readFileSync(path.join(REPO, "ops/first-class-refresh/run-warehouse-refresh.sh"), "utf8");
-  const acquireAt = legacy.indexOf("node tools/refresh_owner_epoch.mjs --entry legacy-hook --phase acquire");
-  const fetchAt = legacy.indexOf("node tools/priority_source_warehouse_acquire.mjs --bounded");
-  assert.ok(acquireAt > 0 && acquireAt < fetchAt);
-  assert.ok(legacy.indexOf("node tools/refresh_owner_epoch.mjs --entry legacy-hook --phase publish", fetchAt) > fetchAt);
-  for (const entry of ENTRY_POINTS.filter((id) => id !== "warehouse-job")) {
-    assert.match(`${workflow}\n${legacy}`, new RegExp(entry));
+  for (const entry of ENTRY_POINTS.filter((id) => id !== "warehouse-job" && id !== "legacy-hook")) {
+    assert.match(workflow, new RegExp(entry));
   }
 });
 
-test("the shipped schedules match the hosted cron and the legacy hook", () => {
+test("the shipped schedule matches the hosted cron", () => {
   const workflow = readFileSync(path.join(REPO, ".github/workflows/first-class-refresh.yml"), "utf8");
-  const plist = readFileSync(path.join(REPO, "ops/first-class-refresh/com.cityscroll.first-class-refresh.plist"), "utf8");
   const cron = (id) => shipped.schedules.find((row) => row.id === id);
   const quoted = (value) => new RegExp(String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
   assert.match(workflow, quoted(`cron: "${cron("hosted-all-tier").cron}"`));
-  assert.match(plist, new RegExp(`<key>Hour</key>\\s*<integer>${cron("legacy-hook").hour}</integer>`));
-  assert.match(plist, new RegExp(`<key>Minute</key>\\s*<integer>${cron("legacy-hook").minute}</integer>`));
 });
 
 test("the command refuses an outage and writes a ticket only when acquisition is admitted", () => {

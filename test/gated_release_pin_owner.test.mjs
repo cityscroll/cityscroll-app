@@ -60,15 +60,9 @@ test("pinned outputs are derived from the release-pin manifests", () => {
 test("every pinned output has hosted deferral or a named hosted publisher", () => {
   const registry = JSON.parse(readFileSync(path.join(ROOT, "ops/first-class-refresh/r2-data-plane-datasets.json"), "utf8"));
   const committed = JSON.parse(readFileSync(path.join(ROOT, "ops/first-class-refresh/committed-read-models.json"), "utf8"));
-  const runner = readFileSync(path.join(ROOT, "ops/first-class-refresh/run-warehouse-refresh.sh"), "utf8");
   const publisher = readFileSync(path.join(ROOT, GATED_OUTPUT_PIN_OWNER), "utf8");
   const workflow = readFileSync(path.join(ROOT, ".github/workflows/first-class-refresh.yml"), "utf8");
   const refresh = readFileSync(path.join(ROOT, "tools/first_class_refresh.mjs"), "utf8");
-  const publishAt = runner.lastIndexOf("node tools/publish_data_release.mjs");
-  const proposeAt = runner.indexOf("tools/refresh_gated_output_pins.mjs --propose");
-  const checkAt = runner.indexOf("tools/refresh_gated_output_pins.mjs --check");
-  const commitAt = runner.indexOf("git commit --quiet");
-  assert.ok(publishAt > 0 && proposeAt > publishAt && checkAt > proposeAt && commitAt > checkAt);
   assert.match(publisher, /manifest_files/);
   assert.match(publisher, /show-release/);
   assert.match(workflow, new RegExp(`${DEFER_GATED_PIN_INPUTS}: "1"`));
@@ -79,8 +73,6 @@ test("every pinned output has hosted deferral or a named hosted publisher", () =
   assert.match(refresh, /restoreHostedHold\(hostedRoot, holdSnaps\)/);
   assert.match(refresh, /deferred_pin_inputs/);
   assert.match(refresh, /deferred_rebuild_inputs/);
-  assert.match(runner, /lookup-tail-release-pin\.json/);
-  assert.match(runner, /org-entity-geo-release-pin\.json/);
 
   const advanceable = new Set(derivedReleaseOutputs(ROOT));
   for (const step of committed.rebuild_sequence || []) {

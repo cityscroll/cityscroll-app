@@ -353,10 +353,10 @@ test("drifted runners are measured as not matching main", () => {
     const root = path.join(s.dir, "tree");
     for (const file of WAREHOUSE_RUNNER_FILES) { mkdirSync(path.dirname(path.join(root, file)), { recursive: true }); writeFileSync(path.join(root, file), "x"); }
     const main = blobs("a");
-    const drifted = { ...main, [WAREHOUSE_RUNNER_FILES[2]]: "b".repeat(40) };
+    const drifted = { ...main, [WAREHOUSE_RUNNER_FILES[0]]: "b".repeat(40) };
     const result = warehouseRunnersMatchMain(root, { gitRun: fakeGit({ installed: drifted, main }) });
     assert.equal(result.match, false);
-    assert.deepEqual(result.runners.filter((row) => !row.matches).map((row) => row.path), [WAREHOUSE_RUNNER_FILES[2]]);
+    assert.deepEqual(result.runners.filter((row) => !row.matches).map((row) => row.path), [WAREHOUSE_RUNNER_FILES[0]]);
     // An unresolvable main is a mismatch, never a match.
     assert.equal(warehouseRunnersMatchMain(root, { gitRun: fakeGit({ installed: main, main: {} }) }).match, false);
   } finally { s.done(); }
