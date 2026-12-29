@@ -1387,10 +1387,12 @@ async function agencyDirectoryDocument(request, env) {
   const headers = new Headers(asset.headers);
   headers.delete("content-length");
   headers.set("content-type", "text/html; charset=utf-8");
-  const withCollector = html.includes("</body>")
-    ? html.replace("</body>", '<script type="module" src="/analytics.js?v=1.4.0"></script></body>')
-    : `${html}<script type="module" src="/analytics.js?v=1.4.0"></script>`;
-  return new Response(withCollector, { status: asset.status, headers });
+  return new Response(attachDocumentCollector(html), { status: asset.status, headers });
+}
+
+export function attachDocumentCollector(html) {
+  const tag = '<script type="module" src="/analytics.js?v=1.4.0"></script>';
+  return html.includes("</body>") ? html.replace("</body>", `${tag}</body>`) : `${html}${tag}`;
 }
 
 function assetRequest(request, pathname) {

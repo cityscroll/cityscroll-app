@@ -27,6 +27,8 @@ import {
   resolveAnalyticsSurface,
 } from "../site/analytics_surface_taxonomy.mjs";
 import { collectorDocuments } from "../tools/build_measurement_review.mjs";
+import { renderNoticeDocument } from "../site/pages_edge.mjs";
+import { normalizeUsageEvent } from "../worker/src/lib/analytics.mjs";
 
 const manifest = JSON.parse(readFileSync(new URL(`../${ANALYTICS_ROUTE_MANIFEST_PATH}`, import.meta.url), "utf8"));
 
@@ -129,4 +131,41 @@ test("resolution reads a pathname and nothing else", () => {
   // page that measures anything.
   assert.doesNotMatch(source, /\bfetch\(|Date\.now|new Date\(|localStorage|document\./);
   assert.doesNotMatch(source, /^import /m);
+});
+
+/** Run the real page script at one pathname and return the body it would post. */
+async function pageViewPayload(pathname) {
+  const names = ["window", "location", "document", "navigator"];
+  const saved = names.map((name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)]);
+  const sent = [];
+  const stubs = {
+    window: { addEventListener() {} },
+    location: { pathname, hostname: "cityscroll.org", hash: "" },
+    document: { addEventListener() {}, querySelectorAll: () => [], readyState: "loading" },
+    navigator: { sendBeacon: (_url, body) => { sent.push(body); return true; } },
+  };
+  for (const name of names) Object.defineProperty(globalThis, name, { value: stubs[name], configurable: true });
+  try {
+    await import(`../site/analytics.js?pathname=${encodeURIComponent(pathname)}`);
+  } finally {
+    for (const [name, descriptor] of saved) {
+      if (descriptor) Object.defineProperty(globalThis, name, descriptor);
+      else delete globalThis[name];
+    }
+  }
+  assert.equal(sent.length, 1, `${pathname} posts one page view`);
+  return JSON.parse(await sent[0].text());
+}
+
+test("the page view an edge-rendered document posts is one the Worker accepts", async () => {
+  // These two documents are rendered at request time, so no file in the site tree shows
+  // that they ship the collector.
+  const notice = renderNoticeDocument({
+    title: "t", canonical: "https://cityscroll.org/notices/20240515016", id: "20240515016", bodyHtml: "",
+  });
+  assert.match(notice, /analytics\.js\?v=/);
+  for (const pathname of ["/notices/20240515016", "/agencies/"]) {
+    const payload = await pageViewPayload(pathname);
+    assert.ok(normalizeUsageEvent(payload), `the Worker refuses ${JSON.stringify(payload)}`);
+  }
 });
