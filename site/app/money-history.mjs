@@ -1129,6 +1129,15 @@ function renderDetail(r, chain, stats, loadContext = true){
   // visually subordinated (smaller figures) so notice-specific facts read first.
   if(!pending) html += noticeAgencyBar(stats, r.agency_name, "agencybar sub");
   $("#detail").innerHTML = html;
+  const clockStamp = String(r.pin || r.epin || r.contract_id || r.request_id || "");
+  if (clockStamp) {
+    $("#detail").dataset.clockStamp = clockStamp;
+    import("./contract-clock.mjs").then((mod) => {
+      const host = $("#detail");
+      if (!host || host.dataset.clockStamp !== clockStamp) return;
+      mod.mountContractClockRail(host, r);
+    }).catch(() => {});
+  }
   const pursuitMount = $("#detail")?.querySelector?.("[data-pursuit-controls-mount]");
   if (pursuitMount && r.request_id) {
     import("../procurement_pursuit_controls.mjs").then(async (controls) => {

@@ -18,6 +18,8 @@ import {
   projectProcurementOversightIndicator,
 } from "../capabilities/procurement_oversight.mjs";
 import { proposedStartBeforeCommentClose } from "../capabilities/procurement_contract_signals.mjs";
+import { milestonesForContract } from "../worker/src/contract.mjs";
+import { contractMilestoneRailHtml } from "../site/app/contract-clock.mjs";
 
 const root = new URL("../", import.meta.url);
 const indicators = JSON.parse(readFileSync(new URL(OVERSIGHT_PAGE_SOURCE, root), "utf8"));
@@ -157,6 +159,11 @@ test("the page is a CityScroll document with one canonical address and a way onw
   assert.match(committed, /id="proposed-contracts-already-started"/);
   assert.match(committed, /href="#proposed-contracts-already-started">Proposed contracts already started/);
   assert.match(committed, /data-proposed-retroactive-status/);
+  assert.match(committed, /id="contract-stage-clock"/);
+  assert.match(committed, /href="#contract-stage-clock">Pending registration and the stage clock/);
+  assert.match(committed, /data-contract-clock-status/);
+  assert.match(committed, /Pending registration past start date/);
+  assert.match(committed, /Contract stage clock/);
   assert.equal([...committed.matchAll(/<script>/g)].length, 1);
   assert.match(committed, /scope="col">Days retroactive/);
   assert.match(committed, /Standard procurements only/);
@@ -184,4 +191,27 @@ test("a public comment award shows the proposed-start gap only when the start is
   assert.match(source, /Proposed start already passed — \$\{n\} \$\{unit\} before comment closes/);
   const noticePage = readFileSync(new URL("../site/app/money-history.mjs", import.meta.url), "utf8");
   assert.match(noticePage, /proposedStartCommentChipHtml/);
+});
+
+test("a contract milestone rail lists only dated stages", () => {
+  const milestones = milestonesForContract({
+    pending_past_start: {
+      by_stratum: {
+        standard: {
+          top: [{ pin: "84626P0001", received_date: "2026-11-02" }],
+        },
+      },
+    },
+  }, { pin: "84626P0001", registration_date: "2026-12-01" });
+  assert.deepEqual(milestones.map((item) => item.id), ["comptroller_pending", "registered"]);
+  const html = contractMilestoneRailHtml(milestones, {
+    title: "Dates on record",
+    note: "Stages without a date on this record are left off. That does not mean they did not happen.",
+  });
+  assert.match(html, /<time datetime="2026-11-02">2026-11-02</);
+  assert.match(html, /Comptroller pending receipt/);
+  assert.match(html, /Registered/);
+  assert.match(html, /does not mean they did not happen/);
+  assert.doesNotMatch(html, /Solicitation/);
+  assert.equal(contractMilestoneRailHtml([]), "");
 });

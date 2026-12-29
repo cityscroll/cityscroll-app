@@ -16,6 +16,7 @@ import {
 } from "../../capabilities/procurement_oversight.mjs";
 import { publishedBidCompetition } from "./bid_openings.mjs";
 import { readDataPlaneJson } from "./lib/data_plane_json.mjs";
+import { CONTRACT_MILESTONE_NOTE, CONTRACT_MILESTONE_TITLE, milestonesForContract } from "./contract.mjs";
 
 export const PROPOSED_RETROACTIVE_SCHEMA = "cityscroll.retroactive_proposed_contracts.v1";
 export const PROPOSED_RETROACTIVE_PATH = "data/retroactive-proposed-contracts/live.json";
@@ -153,6 +154,84 @@ async function readProposedRetroactiveDocument(env) {
   }
   const { payload } = await readDataPlaneJson(env, PROPOSED_RETROACTIVE_URL);
   return payload;
+}
+
+export const CONTRACT_CLOCK_SCHEMA = "cityscroll.contract_lifecycle_clock.v1";
+export const CONTRACT_CLOCK_PATH = "data/retroactive-proposed-contracts/pending-clock.json";
+const CONTRACT_CLOCK_URL = `https://cityscroll.org/${CONTRACT_CLOCK_PATH}`;
+const CONTRACT_CLOCK_CACHE = "public, max-age=300, stale-while-revalidate=600";
+
+function wholeNumber(value) {
+  if (value == null || value === "") return null;
+  const number = Number(value);
+  return Number.isInteger(number) ? number : null;
+}
+
+function stratumCount(document, name) {
+  return wholeNumber(document?.pending_past_start?.by_stratum?.[name]?.count) ?? 0;
+}
+
+/**
+ * Public view of the published lifecycle clock. Counts keep standard
+ * contracts apart from discretionary awards and master-agreement pools.
+ * The stratum lists stay in the order the file published. Returns null
+ * when the document is not the published schema.
+ */
+export function projectContractClock(document) {
+  if (!document || typeof document !== "object") return null;
+  if (document.schema && document.schema !== CONTRACT_CLOCK_SCHEMA) return null;
+  if (!document.pending_past_start || !Array.isArray(document.stages)) return null;
+  const asOf = isoDay(document.as_of || document.pending_past_start.as_of);
+  if (!asOf) return null;
+  const standard = stratumCount(document, "standard");
+  const discretionary = stratumCount(document, "council_or_borough_discretionary");
+  const pool = stratumCount(document, "master_agreement_pool");
+  return {
+    ok: true,
+    schema: CONTRACT_CLOCK_SCHEMA,
+    asOf,
+    source: CONTRACT_CLOCK_PATH,
+    pendingPastStart: {
+      citywide: { standard, discretionary, pool, total: standard + discretionary + pool },
+      byStratum: document.pending_past_start.by_stratum || {},
+    },
+    stages: document.stages,
+    note: "An observed percentile beside a City Comptroller benchmark is a comparison with that published line. It is not a finding that a contract met or missed a legal deadline.",
+  };
+}
+
+async function readContractClockDocument(env) {
+  if (env?.CONTRACT_CLOCK_LIVE && typeof env.CONTRACT_CLOCK_LIVE === "object") return env.CONTRACT_CLOCK_LIVE;
+  const { payload } = await readDataPlaneJson(env, CONTRACT_CLOCK_URL);
+  return payload;
+}
+
+export async function handleContractClock(request, env) {
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders() });
+  if (request.method !== "GET") return json({ ok: false, reason: "method" }, 405);
+  try {
+    const document = await readContractClockDocument(env);
+    const projected = projectContractClock(document);
+    if (!projected) return json({ ok: false, reason: "unavailable" }, 503);
+    const url = new URL(request.url);
+    const pin = url.searchParams.get("pin") || url.searchParams.get("epin");
+    const contractId = url.searchParams.get("contract_id") || url.searchParams.get("contractId");
+    if (pin || contractId) {
+      const milestones = milestonesForContract(document, { pin, contractId, epin: pin });
+      return json({
+        ok: true,
+        schema: CONTRACT_CLOCK_SCHEMA,
+        asOf: projected.asOf,
+        milestones,
+        title: milestones.length ? CONTRACT_MILESTONE_TITLE : null,
+        note: milestones.length ? CONTRACT_MILESTONE_NOTE : null,
+      }, 200, CONTRACT_CLOCK_CACHE);
+    }
+    return json(projected, 200, CONTRACT_CLOCK_CACHE);
+  } catch (error) {
+    console.error("Contract lifecycle clock was not read:", String(error?.message || error));
+    return json({ ok: false, reason: "unavailable" }, 503);
+  }
 }
 
 export async function handleProposedRetroactive(request, env) {
