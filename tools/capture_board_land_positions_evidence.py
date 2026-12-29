@@ -34,17 +34,18 @@ from __future__ import annotations
 
 from repository_revision import resolve_repository_revision
 
+import functools
 import hashlib
 import json
 import subprocess
 import sys
 import threading
 from datetime import datetime, timezone
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
 
 from cityscroll_browser import sync_playwright
+from local_site_server import QuietHandler, _RobustThreadingHTTPServer
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / ".artifacts" / "board-land-positions"
@@ -92,21 +93,24 @@ CASES = [
 ]
 
 
-class RepoHandler(SimpleHTTPRequestHandler):
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, directory=str(ROOT), **kwargs)
+def repository_server():
+    """The repository, served on a free loopback port, not yet accepting.
 
-    def log_message(self, format, *args):  # noqa: A003
-        return
+    A board page asks for its stylesheets and scripts at once. This is the
+    shared local server, whose listen backlog queues that burst: with the
+    standard library's default of five, a loaded host's accept loop fell behind,
+    the operating system reset the overflow, the page's boot module never
+    arrived and the inspect control stayed hidden (the nightly refresh of
+    2026-12-29).
+    """
+    server = _RobustThreadingHTTPServer(
+        ("127.0.0.1", 0), functools.partial(QuietHandler, directory=str(ROOT)))
+    server.daemon_threads = True
+    return server
 
 
-class QuietServer(ThreadingHTTPServer):
-    def handle_error(self, request, client_address):  # noqa: D102
-        return
-
-
-def serve(handler):
-    server = QuietServer(("127.0.0.1", 0), handler)
+def serve():
+    server = repository_server()
     threading.Thread(target=server.serve_forever, daemon=True).start()
     return server, server.server_address[1]
 
@@ -560,7 +564,7 @@ def main() -> int:
     # no longer consulted for those shapes: a scheduled refresh rotates the live
     # index past the pinned shared-date and waiver boards, which is the exact
     # failure mode that hung scroll_into_view_if_needed on an empty locator.
-    repo_server, repo_port = serve(RepoHandler)
+    repo_server, repo_port = serve()
     receipts: list[dict] = []
     try:
         with sync_playwright() as playwright:
