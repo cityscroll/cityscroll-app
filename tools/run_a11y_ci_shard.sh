@@ -100,25 +100,42 @@ case "$shard" in
     python3 test/functional/11_accessibility.py
     ;;
   routes-focus)
-    tools/run_a11y_functional_check.sh hash-route-focus python3 test/functional/19_hash_route_focus.py
-    tools/run_a11y_functional_check.sh root-hash-deeplinks python3 test/functional/57_root_hash_deeplinks.py
-    tools/run_a11y_functional_check.sh exams-route python3 test/functional/29_exams_route.py
-    # Inline-to-module rendered DOM equivalence gate
-    tools/run_a11y_functional_check.sh module-dom-equivalence python3 test/functional/21_module_dom_equivalence.py
-    tools/run_a11y_functional_check.sh notice-document-features python3 test/functional/24_notice_document_features.py
-    tools/run_a11y_functional_check.sh focus-visible python3 test/functional/14_focus_visible.py
-    tools/run_a11y_functional_check.sh affordance-roles python3 test/functional/affordance_roles.py
-    tools/run_a11y_functional_check.sh demo-links python3 test/functional/20_demo_links.py
-    tools/run_a11y_functional_check.sh staffing-consolidation python3 test/functional/22_same_consolidation.py
-    tools/run_a11y_functional_check.sh property-facet-parity python3 test/functional/25_property_facet_count_parity.py
-    tools/run_a11y_functional_check.sh vendor-footprint-scope python3 test/functional/26_vendor_footprint_scope_count.py
-    tools/run_a11y_functional_check.sh agency-scope-links python3 test/functional/28_agency_scope_links.py
-    tools/run_a11y_functional_check.sh snapshot-only-resident-reads python3 test/functional/29_snapshot_only_resident_reads.py
-    tools/run_a11y_functional_check.sh external-links python3 test/functional/16_external_links.py
-    tools/run_a11y_functional_check.sh browse-interaction-grammar python3 test/functional/30_browse_interaction_grammar.py
-    tools/run_a11y_functional_check.sh sitewide-visual-hygiene python3 test/functional/visual_hygiene_sitewide.py
-    python3 tools/capture_browse_interaction_grammar.py --verify-only
-    tools/run_a11y_functional_check.sh default-examples python3 test/functional/17_default_examples.py
+    # Run the 18 read-only routes-focus checks across 2 parallel lanes against the
+    # shared local site server so this 4-vCPU shard cuts wall time ~45% without
+    # consuming an extra runner slot.
+    (
+      tools/run_a11y_functional_check.sh hash-route-focus python3 test/functional/19_hash_route_focus.py
+      tools/run_a11y_functional_check.sh root-hash-deeplinks python3 test/functional/57_root_hash_deeplinks.py
+      tools/run_a11y_functional_check.sh exams-route python3 test/functional/29_exams_route.py
+      # Inline-to-module rendered DOM equivalence gate
+      tools/run_a11y_functional_check.sh module-dom-equivalence python3 test/functional/21_module_dom_equivalence.py
+      tools/run_a11y_functional_check.sh notice-document-features python3 test/functional/24_notice_document_features.py
+      tools/run_a11y_functional_check.sh focus-visible python3 test/functional/14_focus_visible.py
+      tools/run_a11y_functional_check.sh affordance-roles python3 test/functional/affordance_roles.py
+      tools/run_a11y_functional_check.sh demo-links python3 test/functional/20_demo_links.py
+      tools/run_a11y_functional_check.sh staffing-consolidation python3 test/functional/22_same_consolidation.py
+    ) &
+    lane_a_pid=$!
+    (
+      tools/run_a11y_functional_check.sh property-facet-parity python3 test/functional/25_property_facet_count_parity.py
+      tools/run_a11y_functional_check.sh vendor-footprint-scope python3 test/functional/26_vendor_footprint_scope_count.py
+      tools/run_a11y_functional_check.sh agency-scope-links python3 test/functional/28_agency_scope_links.py
+      tools/run_a11y_functional_check.sh snapshot-only-resident-reads python3 test/functional/29_snapshot_only_resident_reads.py
+      tools/run_a11y_functional_check.sh external-links python3 test/functional/16_external_links.py
+      tools/run_a11y_functional_check.sh browse-interaction-grammar python3 test/functional/30_browse_interaction_grammar.py
+      tools/run_a11y_functional_check.sh sitewide-visual-hygiene python3 test/functional/visual_hygiene_sitewide.py
+      python3 tools/capture_browse_interaction_grammar.py --verify-only
+      tools/run_a11y_functional_check.sh default-examples python3 test/functional/17_default_examples.py
+    ) &
+    lane_b_pid=$!
+    lane_a_status=0
+    lane_b_status=0
+    wait "$lane_a_pid" || lane_a_status=$?
+    wait "$lane_b_pid" || lane_b_status=$?
+    if [[ "$lane_a_status" -ne 0 || "$lane_b_status" -ne 0 ]]; then
+      echo "routes-focus parallel lanes failed: lane_a=$lane_a_status lane_b=$lane_b_status" >&2
+      exit 1
+    fi
     ;;
   language-layout)
     tools/run_a11y_functional_check.sh language python3 test/functional/12_language.py

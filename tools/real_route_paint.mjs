@@ -193,6 +193,30 @@ with sync_playwright() as playwright:
     browser = playwright.chromium.launch(headless=True)
     try:
         for route in spec["routes"]:
+            # Prime cold post-deploy Worker isolates / edge caches with one unmeasured
+            # warmup visit (telemetry blocked) so transient cold-start TTFB spikes do
+            # not cause false paint regressions immediately after deploy.
+            warm_ctx = browser.new_context(
+                viewport={"width": spec["viewportWidth"], "height": spec["viewportHeight"]},
+                device_scale_factor=1,
+            )
+            try:
+                warm_page = warm_ctx.new_page()
+                warm_session = warm_ctx.new_cdp_session(warm_page)
+                warm_session.send("Network.enable")
+                warm_session.send("Network.setBlockedURLs", {"urls": [
+                    "*performance-events*",
+                    "*cloudflareinsights.com*",
+                    "*clarity.ms*",
+                    "*google-analytics.com*",
+                    "*googletagmanager.com*",
+                ]})
+                print(f"warming {route}", file=sys.stderr, flush=True)
+                warm_page.goto(spec["origin"].rstrip("/") + route, wait_until="domcontentloaded", timeout=60000)
+            except Exception as err:
+                print(f"warmup note for {route}: {err}", file=sys.stderr, flush=True)
+            finally:
+                warm_ctx.close()
             samples = []
             for run_index in range(spec["runs"]):
                 blocked = {"n": 0}
