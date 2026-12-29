@@ -7741,12 +7741,16 @@ select {
   text-align: end;
 }
 
-.vendor-paid-table th:first-child {
-  text-align: start;
+/* Amounts keep their full width; the name takes what is left and breaks a word only when it must. */
+.vendor-paid-table td,
+.vendor-paid-table thead th {
+  white-space: nowrap;
 }
 
-.vendor-paid-table a {
-  overflow-wrap: break-word;
+.vendor-paid-table th:first-child {
+  text-align: start;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 
 .vendor-paid-table thead th {
@@ -7830,6 +7834,25 @@ select {
     font-size: .875rem;
     overflow-wrap: normal;
     white-space: nowrap;
+  }
+}
+
+@media (max-width: 420px) {
+  .vendor-paid-table {
+    font-size: .875rem;
+  }
+
+  .vendor-paid-table th,
+  .vendor-paid-table td {
+    padding-inline: var(--space-1);
+  }
+
+  .vendor-paid-table thead th {
+    font-size: .8125rem;
+  }
+
+  .vendor-paid-table .ui-navigate-scent {
+    display: none;
   }
 }
 
