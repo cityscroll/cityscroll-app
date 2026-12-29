@@ -26,10 +26,13 @@ RUM_MIN_SAMPLED_ROWS=30 \
 node tools/read_rum_drift.mjs --out <output-dir>
 ```
 
-The committed snappiness read-backs are refreshed by the read-only producer
-below. It reads the deployed Worker's authenticated `/admin/performance` model
-for the three existing gate identities and writes only local evidence files;
-it does not post to the Worker or alter production data. The credential is
+The snappiness read-backs are produced by the read-only producer below. It
+reads the deployed Worker's authenticated `/admin/performance` model for the
+three existing gate identities and writes only local scratch files — under the
+operating system's temporary directory by default, or the directory given with
+`--out` — which are not tracked in this repository; the dated results are
+recorded in this document. It does not post to the Worker or alter production
+data. The credential is
 accepted only through a mode-0600 `CITYSCROLL_ADMIN_KEY_FILE` path. Each output
 carries `production field` provenance, the served route, deployed code revision,
 retained dataset vintage, exact observation window, and the true retained row
@@ -38,7 +41,7 @@ reconstructed or padded.
 
 ```bash
 CITYSCROLL_ADMIN_KEY_FILE=<mode-0600-key-file> \
-node tools/capture_field_rum_evidence.mjs
+node tools/capture_field_rum_evidence.mjs --out <output-dir>
 ```
 
 A read-back is retained as evidence only when the window is complete and at
@@ -155,8 +158,8 @@ and `docs/evidence/notice-context-readiness/read-back.json`.
   30-observation floor.
 
 The deterministic fixture comparison remains available through
-`node tools/build_notice_context_readiness_evidence.mjs --fixture`; the committed
-field artifact is refreshed by `tools/capture_field_rum_evidence.mjs`.
+`node tools/build_notice_context_readiness_evidence.mjs --fixture`; the field
+read-back is produced on demand by `tools/capture_field_rum_evidence.mjs`.
 
 ### 2026-09-14 bounded production field capture
 
@@ -286,9 +289,9 @@ Evidence and provenance: `docs/evidence/notice-primary-readiness/read-back.json`
 ## Browse Contracts
 
 Page-level content readiness: `content_ready_ms`, surface `browse-contracts`,
-component `none`. Cited by
-`docs/evidence/browse-contracts-first-page-read-back/README.md` and
-`docs/evidence/browse-contracts-first-page-read-back/read-back.json`.
+component `none`. The machine-readable read-back snapshot formerly kept under
+`docs/evidence/` is retired; the dated results below are the record, and
+`tools/capture_field_rum_evidence.mjs` reproduces a current read-back on demand.
 
 ### Pre-intervention field snapshot
 
@@ -311,8 +314,6 @@ component `none`. Cited by
   (`2026-09-05T21:09:25Z` – `2026-09-06T14:10:07Z`): 4 retained observations —
   `insufficient_sample`; percentiles withheld.
 
-Evidence: `docs/evidence/browse-contracts-first-page-read-back/read-back.json`.
-
 ### 2026-09-14 bounded production field capture
 
 - Window: `2026-09-07T09:14:24Z` – `2026-09-14T09:14:24Z` (complete seven-day window)
@@ -320,6 +321,3 @@ Evidence: `docs/evidence/browse-contracts-first-page-read-back/read-back.json`.
   withheld and the gate is not evaluable from this window.
 - Result: `insufficient_sample`; the capture records 29, never pads to 30.
 - Read endpoint revision: `4736ae3ed1ff`.
-
-Evidence and its machine-readable provenance are in
-`docs/evidence/browse-contracts-first-page-read-back/read-back.json`.

@@ -5,13 +5,18 @@
  *   CITYSCROLL_ADMIN_KEY_FILE=<key-file> node tools/digest_owed_drain_observation.mjs --phase before
  *   CITYSCROLL_ADMIN_KEY_FILE=<key-file> node tools/digest_owed_drain_observation.mjs --phase after
  *
+ * The before/after envelope is kept in a scratch file under the operating
+ * system's temporary directory, or at the path given with --out; it is not a
+ * tracked repository file. Pass the same --out to both phases and to --check.
+ *
  * The admin credential is read in-process and is never printed. The observation
  * identifies the subscriber by opaque subscriber_id only.
  */
 
 import { spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { resolveRepositoryRevision } from "./repository_revision.mjs";
 
@@ -23,13 +28,13 @@ import {
 
 export const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 export const SCHEMA = "cityscroll.digest_owed_drain_observation.v1";
-export const EVIDENCE_RELATIVE = "docs/evidence/digest-owed-drain/district-owed-drain-read.json";
+export const EVIDENCE_SCRATCH_RELATIVE = "cityscroll-digest-owed-drain/district-owed-drain-read.json";
 export const DEFAULT_API_BASE = "https://api.cityscroll.org";
 export const PHASES = Object.freeze(["before", "after"]);
 export const OBSERVER_TOOL = "tools/digest_owed_drain_observation.mjs";
 
-export function evidencePath(root = ROOT) {
-  return join(root, EVIDENCE_RELATIVE);
+export function evidencePath(scratchRoot = tmpdir()) {
+  return join(scratchRoot, EVIDENCE_SCRATCH_RELATIVE);
 }
 
 export function gitRevision(root = ROOT) {
@@ -222,12 +227,17 @@ export async function fetchProductionWorkerHealth({ apiBase = DEFAULT_API_BASE, 
 }
 
 export function parseArgs(argv = process.argv.slice(2)) {
-  const out = { phase: "before", check: false, write: true };
+  const out = { phase: "before", check: false, write: true, out: null };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === "--check") out.check = true;
     else if (arg === "--phase") out.phase = argv[++i];
     else if (arg === "--dry-run") out.write = false;
+    else if (arg === "--out") {
+      const value = argv[++i];
+      if (!value) throw new Error("--out requires a path");
+      out.out = resolve(value);
+    }
     else throw new Error(`unknown argument: ${arg}`);
   }
   if (out.check) return out;
@@ -256,7 +266,7 @@ export function readEnvelope(path) {
 export async function main(argv = process.argv.slice(2), options = {}) {
   const args = parseArgs(argv);
   const root = options.root || ROOT;
-  const path = options.evidencePath || evidencePath(root);
+  const path = options.evidencePath || args.out || evidencePath();
   if (args.check) {
     return assertOwedDrainEnvelope(readEnvelope(path), { requireAfter: true });
   }
