@@ -11,7 +11,7 @@ import { join } from "node:path";
 
 import { createHash } from "node:crypto";
 
-import { validateResearchRelease } from "../site/research_reads.mjs";
+import { RESEARCH_READ_LIMITS, validateResearchRelease } from "../site/research_reads.mjs";
 import {
   admitRelationObservation,
   buildRelationEvidence,
@@ -176,6 +176,17 @@ test("the public evidence vector is admitted in both directions with both halves
   assert.deepEqual(item.citations.map((cite) => cite.published_on), ["2026-05-12", "2026-06-30"]);
 });
 
+test("the contract's ceilings are the release reader's own, and a larger release is refused whole", () => {
+  const { contract } = loadEvidenceContract(ROOT);
+  assert.equal(contract.limits.maxReleaseRows, RESEARCH_READ_LIMITS.maxReleaseRows);
+  assert.equal(contract.limits.maxEvidence * 2, contract.limits.maxReleaseRows);
+  const { release, projection } = contract.vector;
+  const [row] = release.rows;
+  const rows = Array.from({ length: contract.limits.maxReleaseRows + 1 }, (_, at) => ({ ...row, row_id: `r${at}` }));
+  const refused = validateRelationEvidence(projection, { ...release, rows }, contract);
+  assert.deepEqual([refused.reason, refused.resource, refused.limit, refused.required], ["resource_limit", "release_rows", 5000, 5001]);
+});
+
 test("the negative vector and every boundary change are refused with a named reason", () => {
   const { contract } = loadEvidenceContract(ROOT);
   const replay = replayRelationHandoff(ROOT);
@@ -208,6 +219,8 @@ test("the negative vector and every boundary change are refused with a named rea
     ["citation_after_knowledge_date", (v) => { first(v).citations[1].published_on = "2026-07-01"; }],
     ["citation_digest_mismatch", (v) => { first(v).citations[1].excerpt = "The avenue will be resurfaced."; }],
     ["citation_excerpt_invalid", (v) => { first(v).citations[1].excerpt = "x".repeat(281); }],
+    ["citation_excerpt_invalid", (v) => { first(v).citations[1].excerpt = `on ${String.fromCharCode(26)}as needed${String.fromCharCode(26)} basis`; }],
+    ["citation_excerpt_invalid", (v) => { first(v).citations[1].excerpt = "see <b>this</b>"; }],
     ["mixed_generations", (v) => { v.projection.release_id = "20260701T000000Z-0123456789ab"; }],
     ["release_digest_mismatch", (v) => { v.projection.release_content_sha256 = "0".repeat(64); }],
     ["method_version_mismatch", (v) => { v.projection.method_version = 2; }],
