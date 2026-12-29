@@ -328,6 +328,7 @@ export function runKeywordMatcherReplay({
   wasmMatcher,
   jsSearch = searchKeywordDocuments,
   resolve = resolveKeywordQuery,
+  onReferenceHits = null,
 }) {
   const differences = {};
   const perQuery = [];
@@ -342,6 +343,7 @@ export function runKeywordMatcherReplay({
     const jsHits = jsSearch(documents, resolved, { limit });
     const jsElapsed = performance.now() - tJs;
     jsMs += jsElapsed;
+    if (onReferenceHits) onReferenceHits(entry, jsHits);
 
     const tRust = performance.now();
     const wasmHits = wasmMatcher.searchKeywordDocumentsCached(documents, resolved, { limit });
@@ -403,6 +405,10 @@ export async function runSearchIndexReplay({
   jsSearch = searchKeywordDocuments,
   resolve = resolveKeywordQuery,
   limit = SEARCH_RESULT_LIMIT,
+  // Map from query text to the object refs of every reference hit, in order,
+  // as the keyword replay found them with the same resolver over the same
+  // documents. A query it holds is not searched again.
+  referenceRefs = null,
 }) {
   const differences = {};
   const perQuery = [];
@@ -489,17 +495,18 @@ export async function runSearchIndexReplay({
     }
 
     const tRef = performance.now();
-    const referenceHits = jsSearch(documents, resolved, { limit });
+    const referenceRefsForQuery = referenceRefs?.has(entry.query)
+      ? referenceRefs.get(entry.query).slice(0, limit)
+      : jsSearch(documents, resolved, { limit }).map((hit) => hit.object_ref);
     referenceMs += performance.now() - tRef;
-    const referenceRefs = referenceHits.map((hit) => hit.object_ref);
 
     perQuery.push({
       query: entry.query,
       module_results: moduleRefs.length,
       module_total_hits: Number(first?.total_hits) || moduleRefs.length,
-      reference_results: referenceRefs.length,
-      overlap_at_10: overlapCount(moduleRefs, referenceRefs, 10),
-      overlap_at_100: overlapCount(moduleRefs, referenceRefs, 100),
+      reference_results: referenceRefsForQuery.length,
+      overlap_at_10: overlapCount(moduleRefs, referenceRefsForQuery, 10),
+      overlap_at_100: overlapCount(moduleRefs, referenceRefsForQuery, 100),
       results_in_input: resultsInInput,
     });
   }
@@ -515,6 +522,9 @@ export async function runSearchIndexReplay({
       index_bin_bytes: indexBin.byteLength,
       index_bin_sha256: sha256Hex(indexBin),
       index_build_ms: Number(buildMs.toFixed(1)),
+      reference_source: referenceRefs
+        ? "keyword_matcher_wasm javascript reference run"
+        : "reference keyword search run by this module",
     },
     differences,
     ranking_note: "The compact index ranks with BM25 while the reference search keeps document order; "
@@ -670,12 +680,24 @@ export async function main(argv = process.argv.slice(2)) {
     loadDefaultSearchIndexWasm(),
   ]);
 
-  const keywordReport = runKeywordMatcherReplay({ documents, queries, wasmMatcher: keywordWasm });
+  // The search module's reference is the same JavaScript search the keyword
+  // module runs over every document, cut to its first SEARCH_RESULT_LIMIT
+  // hits; reading it from that run halves the replay's time.
+  const referenceRefs = new Map();
+  const keywordReport = runKeywordMatcherReplay({
+    documents,
+    queries,
+    wasmMatcher: keywordWasm,
+    onReferenceHits: (entry, hits) => {
+      referenceRefs.set(entry.query, hits.slice(0, SEARCH_RESULT_LIMIT).map((hit) => hit.object_ref));
+    },
+  });
   const searchReport = await runSearchIndexReplay({
     documents,
     familyIndexes,
     queries,
     adapter: searchAdapter,
+    referenceRefs,
   });
 
   const receipt = buildReceipt({
