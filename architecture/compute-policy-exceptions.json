@@ -815,32 +815,35 @@
       "rationale": "Deterministic key ordering sorts one bounded per-agency aggregate object before serialization.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up run, then five timed runs of the whole build on full-size inputs. Each sample is the slowest call of the function in one run. Inputs are the published files the agency hierarchy build reads.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "03e98e4f38901c70319a50fd9b9d925955535afd980ba40952f6c9e59eee8503",
+          "input_digest": "6164dceb2445aa5ee82b6994ffecbacf305ede7ca31c869aee9113c365aef459",
           "revisions": {
-            "incumbent": "origin/main",
-            "candidate": "convoy/di-engine-small-purchase-marker"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 81.902,
+          "peak_memory": {
+            "value": 531853,
+            "unit": "KiB process rss"
+          },
           "samples": [
-            0.091792,
-            0.056958,
-            0.016916,
-            0.016292,
-            0.03075
+            0.0115,
+            0.008125,
+            0.005167,
+            0.00525,
+            0.005167
           ],
-          "median": 0.03075
+          "median": 0.00525
         }
       },
-      "evidence_digest": "0897ded2a3e57da02e663b270ad90162e7417a78a525de3771b5dace43399aba",
+      "evidence_digest": "01959dd2d470ae86b12a196e66446b75d8e0bf75dec85c1d90cd3783a00bdc04",
       "expires_at": "2027-12-31",
-      "code_digest": "82f102ce5f111bf790d7d2c83e8b7a6e8e6b23b6df917f2f80818dae3362c636"
+      "code_digest": "4e2862a1588b817dead202b2cb11ef342bb08b6ff0fccc272f95b5b6b6b9eb43"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -858,32 +861,35 @@
       "rationale": "Picks the latest of the fixed set of declared source vintage timestamps for one deterministic generated_at.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up run, then five timed runs of the whole build on full-size inputs. Each sample is the slowest call of the function in one run. Inputs are the published files the agency hierarchy build reads.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "03e98e4f38901c70319a50fd9b9d925955535afd980ba40952f6c9e59eee8503",
+          "input_digest": "6164dceb2445aa5ee82b6994ffecbacf305ede7ca31c869aee9113c365aef459",
           "revisions": {
-            "incumbent": "origin/main",
-            "candidate": "convoy/di-engine-small-purchase-marker"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 81.925,
+          "peak_memory": {
+            "value": 531853,
+            "unit": "KiB process rss"
+          },
           "samples": [
-            0.562708,
-            0.009167,
-            0.005,
-            0.0045,
-            0.004708
+            0.011667,
+            0.011459,
+            0.012667,
+            0.011417,
+            0.012917
           ],
-          "median": 0.005
+          "median": 0.011667
         }
       },
-      "evidence_digest": "873260c42c15b155ee547c084a40386df851f08a41a4f33ed4040bb8441dd5f3",
+      "evidence_digest": "2882103d8a0c6efb4b9a03ec5ffa6d1297371b37aff40d74dbafe4a7c6e683da",
       "expires_at": "2027-12-31",
-      "code_digest": "37a70518bc8c208e62b611d3bfe9ab3b3380c511d7edfa0450b253566e5cf144"
+      "code_digest": "9998105a63cba1f3c7aacef2c945e34010e8289b28a488da375c66c14cbd7e8a"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -901,32 +907,35 @@
       "rationale": "Classifies one open notice into one of six bidder disciplines using constant-size rule tables and explicit guards.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up run, then five timed runs of the whole build on full-size inputs. Each sample is the slowest call of the function in one run. Inputs are the published files the agency hierarchy build reads.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "03e98e4f38901c70319a50fd9b9d925955535afd980ba40952f6c9e59eee8503",
+          "input_digest": "6164dceb2445aa5ee82b6994ffecbacf305ede7ca31c869aee9113c365aef459",
           "revisions": {
-            "incumbent": "origin/main",
-            "candidate": "convoy/di-engine-small-purchase-marker"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 82.423,
+          "peak_memory": {
+            "value": 531853,
+            "unit": "KiB process rss"
+          },
           "samples": [
-            1.733084,
-            1.117875,
-            0.033542,
-            0.021208,
-            0.015291
+            0.346334,
+            0.278,
+            0.215084,
+            0.277958,
+            0.305375
           ],
-          "median": 0.033542
+          "median": 0.278
         }
       },
-      "evidence_digest": "2ce892501a21364b1a5003b6808d4dd56a20eefab924dbacd2c4dd368e862952",
+      "evidence_digest": "14e74e70e891096372f3f9f220e55460c43c649892f24318a66113668aa95c54",
       "expires_at": "2027-12-31",
-      "code_digest": "042d5625cef5e805575c71927fa09a9583c269bd124197b667612f0c1f7c5716"
+      "code_digest": "5cf6f29f364c18caa492ae2c13fed7070c0342b3b987722fb38aebe0f99fad0f"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -944,32 +953,35 @@
       "rationale": "Builds one exact-key alias index over the bounded agency crosswalk, history and plan spellings for a single precompute run.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up run, then five timed runs of the whole build on full-size inputs. Each sample is the slowest call of the function in one run. Inputs are the published files the agency hierarchy build reads.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "03e98e4f38901c70319a50fd9b9d925955535afd980ba40952f6c9e59eee8503",
+          "input_digest": "6164dceb2445aa5ee82b6994ffecbacf305ede7ca31c869aee9113c365aef459",
           "revisions": {
-            "incumbent": "origin/main",
-            "candidate": "convoy/di-engine-small-purchase-marker"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 85.052,
+          "peak_memory": {
+            "value": 531853,
+            "unit": "KiB process rss"
+          },
           "samples": [
-            0.412208,
-            0.309209,
-            0.254666,
-            0.261666,
-            0.228792
+            0.487125,
+            0.409209,
+            0.371625,
+            0.432417,
+            0.412083
           ],
-          "median": 0.261666
+          "median": 0.412083
         }
       },
-      "evidence_digest": "2ec455c2d821107df9bb5de446afd54ea7f1b4d711f5df5d80bd466de76c92ad",
+      "evidence_digest": "0cfa8e8a8f39f58c3a48c8b1dac4ace9af59ba9d286b1032e289046097ce9d8d",
       "expires_at": "2027-12-31",
-      "code_digest": "5b97ed6499d68ae2d504ac9e89c1ae457f3b6cee3fd969ebf2f867ed176a70a7"
+      "code_digest": "cdcc7d78b2efc4c88242e1c2e464a305001b1482eb89efbf1ea1c5d3d1763f60"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -989,32 +1001,174 @@
       "rationale": "One deterministic precompute pass reconciles at most 500 open notices (flagging standing lists), 24-month City Record award notices, and the fixed plan/history populations into the compact hierarchy artifact.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up run, then five timed runs of the whole build on full-size inputs. Each sample is the slowest call of the function in one run. Inputs are the published files the agency hierarchy build reads.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "03e98e4f38901c70319a50fd9b9d925955535afd980ba40952f6c9e59eee8503",
+          "input_digest": "6164dceb2445aa5ee82b6994ffecbacf305ede7ca31c869aee9113c365aef459",
           "revisions": {
-            "incumbent": "origin/main",
-            "candidate": "convoy/di-engine-small-purchase-marker"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 92.935,
+          "peak_memory": {
+            "value": 531853,
+            "unit": "KiB process rss"
+          },
           "samples": [
-            72.189791,
-            64.412542,
-            59.41725,
-            59.298,
-            56.438167
+            106.8845,
+            98.647041,
+            99.753291,
+            98.369959,
+            96.502417
           ],
-          "median": 59.41725
+          "median": 98.647041
         }
       },
-      "evidence_digest": "a0577da36783ef56c2c9894fd10841a75029d8a30631df8b41b78471724e73c2",
+      "evidence_digest": "f0b25ad2ec40c44635702b00c46f47cc10e6e6943e3422be73519703f4ea72c3",
       "expires_at": "2027-12-31",
-      "code_digest": "f4f6cd4bce5ef351996db3d3b47cc1a888a2a8a6299b8228a3de504bd63c0725"
+      "code_digest": "8aa97bd259b63807248586f0209e02f04a3de2cfd2ba5e8ad3f5f7294ec3e860"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/agency_procurement_history.mjs",
+      "symbol": "reduceNotices",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_rows": 8000,
+        "unit": "solicitation notices of one agency"
+      },
+      "budget": {
+        "value": 50,
+        "unit": "ms"
+      },
+      "rationale": "Checks each notice's dates and title once, then sorts its request ids. Runs in the daily build, never in a reader request.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up run, then five timed runs of the whole build on full-size inputs. Each sample is the slowest call of the function in one run. Inputs are 1876 City Record solicitation notices read for 2024-12-28 to 2026-12-28 and 30450 registered contracts.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "e99e45402d39d07f495abec18bb97723a83cfcca5fe2ef195f6066e0248cfe1f",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 531853,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            0.593875,
+            0.564833,
+            0.570625,
+            0.568625,
+            0.574167
+          ],
+          "median": 0.570625
+        }
+      },
+      "evidence_digest": "0f41d7b3a867bd93a66e2e733aa39cbfd506f577828a22f780093bb5b320e0e1",
+      "expires_at": "2027-12-31",
+      "code_digest": "a9c8c75bc57bc11b4d2a16c6f9af0c41fbc168b8be218fde66525bc70da5ff2f"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/agency_procurement_history.mjs",
+      "symbol": "<module>",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_rows": 80000,
+        "unit": "values behind one agency median"
+      },
+      "budget": {
+        "value": 50,
+        "unit": "ms"
+      },
+      "rationale": "Sorts one agency's day counts or contract amounts to take the median. Runs in the daily build, never in a reader request.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up run, then five timed runs of the whole build on full-size inputs. Each sample is the slowest call of the function in one run. Inputs are 1876 City Record solicitation notices read for 2024-12-28 to 2026-12-28 and 30450 registered contracts.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "e99e45402d39d07f495abec18bb97723a83cfcca5fe2ef195f6066e0248cfe1f",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 531853,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            1.019459,
+            1.016792,
+            1.061042,
+            1.019375,
+            1.014166
+          ],
+          "median": 1.019375
+        }
+      },
+      "evidence_digest": "7a8298cf44c6c235591e6148d110e21dbee816560b59cdadfb17772db2f7f057",
+      "expires_at": "2027-12-31",
+      "code_digest": "6d519c535193a1a18471cda0508a7cd8348e5b097321287f9f13188365cfe78a"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/lib/agency_procurement_history_by_agency.mjs",
+      "symbol": "buildAgencyHistorySnapshot",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_notices": 8000,
+        "max_contracts": 80000,
+        "unit": "solicitation notices and registered contracts"
+      },
+      "budget": {
+        "value": 2000,
+        "unit": "ms"
+      },
+      "rationale": "One pass over the bounded notice read and the registered contracts writes the per-agency history file. Runs once in the daily build.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up run, then five timed runs of the whole build on full-size inputs. Each sample is the slowest call of the function in one run. Inputs are 1876 City Record solicitation notices read for 2024-12-28 to 2026-12-28 and 30450 registered contracts.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "e99e45402d39d07f495abec18bb97723a83cfcca5fe2ef195f6066e0248cfe1f",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 531853,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            171.418625,
+            170.324791,
+            168.972666,
+            167.846792,
+            169.00575
+          ],
+          "median": 169.00575
+        }
+      },
+      "evidence_digest": "a42c3783deda2574b60223be767f9dd5198d43be7cb7260c1d8da4ac0f767134",
+      "expires_at": "2027-12-31",
+      "code_digest": "1a2e73e61983cc0ba6390f6f8af874a8ace7d7ffdc45581f49516aa1151f4d8b"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
