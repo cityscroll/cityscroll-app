@@ -876,7 +876,7 @@ const MCP_REGISTERED_AND_PILOT_TOOLS = [
   },
   {
     name: "browse_organizations",
-    description: "Browse the bounded typed People and organizations snapshot with exact row-kind and token filters. Results retain published, empty, or unknown relation states and read-model freshness. Vendor rows cover every company the City has paid in the fiscal years held or that is named on a contract record. payments on a row is money the City paid, not contract value, and contract_record_count counts records, not dollars.",
+    description: "Browse the bounded typed People and organizations snapshot with exact row-kind and token filters. Results retain published, empty, or unknown relation states and read-model freshness. Vendor rows cover every company the City has paid in the fiscal years held or that is named on a contract record. Payments on a row are money the City paid, not contract value. The number of contract records is a count, not dollars.",
     inputSchema: { type: "object", additionalProperties: false, properties: { query: { type: "string", maxLength: ORGANIZATIONS_BROWSE_LIMITS.queryMaximumLength }, kind: { type: "string", enum: [...PEOPLE_ORGANIZATION_ROW_KINDS] }, limit: { type: "integer", minimum: 1, maximum: ORGANIZATIONS_BROWSE_LIMITS.maximum, default: ORGANIZATIONS_BROWSE_LIMITS.default }, cursor: { type: "string", maxLength: ORGANIZATIONS_BROWSE_LIMITS.cursorMaximumLength } } },
     outputSchema: ORGANIZATIONS_BROWSE_OUTPUT_SCHEMA,
     annotations: MCP_PUBLIC_READ_ANNOTATIONS,

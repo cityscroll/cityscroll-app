@@ -3166,7 +3166,7 @@
         "overflow": "An explicit tool error asks for a smaller page or narrower filters; civic facts are never silently removed."
       },
       "authority_class": "public_read",
-      "description": "Browse the bounded typed People and organizations snapshot with exact row-kind and token filters. Results retain published, empty, or unknown relation states and read-model freshness. Vendor rows cover every company the City has paid in the fiscal years held or that is named on a contract record. payments on a row is money the City paid, not contract value, and contract_record_count counts records, not dollars.",
+      "description": "Browse the bounded typed People and organizations snapshot with exact row-kind and token filters. Results retain published, empty, or unknown relation states and read-model freshness. Vendor rows cover every company the City has paid in the fiscal years held or that is named on a contract record. Payments on a row are money the City paid, not contract value. The number of contract records is a count, not dollars.",
       "schema_reference": "organizations.browse@1",
       "capability_reference": "organizations.browse@1",
       "input_schema": {
