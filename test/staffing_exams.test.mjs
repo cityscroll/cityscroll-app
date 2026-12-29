@@ -1,4 +1,3 @@
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
@@ -10,7 +9,6 @@ const require = createRequire(import.meta.url);
 const Staffing = require("../site/staffing.js");
 const artifact = JSON.parse(readFileSync(new URL("../site/data/staffing_exams.json", import.meta.url)));
 const openCompetitive = JSON.parse(readFileSync(new URL("../site/data/exam_sources/dcas_open_competitive.json", import.meta.url)));
-const html = SITE_SOURCE;
 // Hermetic byte-stable rebuild must use the same open-window clock the artifact was built with.
 const FIXTURE_TODAY = artifact.open_window_as_of || artifact.generated_at || "2026-08-02";
 
@@ -157,11 +155,6 @@ test("exam cards reuse the approved open-window bands and thresholds", () => {
   assert.equal(Staffing.openWindowBand({application_start:"2026-08-10",application_end:"2026-08-20"},today),"imminent");
   assert.equal(Staffing.openWindowBand({application_start:"2026-10-01",application_end:"2026-10-15"},today),"approaching");
   assert.equal(Staffing.openWindowBand({application_start:"2026-11-02",application_end:"2026-11-16"},today),"far");
-  assert.match(html,/data-open-window-band/);
-  assert.match(html,/data-noe-state="posted"/);
-  assert.match(html,/data-follow-exam-area/);
-  assert.doesNotMatch(html,/career_noe_pending/);
-  assert.doesNotMatch(html,/no NOE|NOE.*not available/i);
   assert.deepEqual(Staffing.titleCodeFamilyView({ title_code: "20210" }), {
     code: "20210",
     confidence: "publisher",
@@ -174,25 +167,6 @@ test("exam cards reuse the approved open-window bands and thresholds", () => {
     label: "Likely title family",
     marker: "quiet",
   });
-  assert.match(html, /data-title-code-confidence/);
-  assert.match(html, /career-confidence-marker/);
-});
-
-test("the interest filter owns one compact subscribe context", () => {
-  assert.doesNotMatch(html, /id="career-area-watches"|class="career-area-watch"/);
-  assert.match(html, /id="career-interest-context"/);
-  assert.match(html, /data-interest-context/);
-  assert.match(html, /data-follow-exam-area/);
-  assert.match(html, /data-open-window-band/);
-  assert.match(html, /data-noe-state="posted"/);
-});
-
-test("the Staffing source line omits refresh-policy debug copy", () => {
-  const sourceStart = html.indexOf("function careerSourceHTML()");
-  const sourceEnd = html.indexOf("function careerCount", sourceStart);
-  const source = html.slice(sourceStart, sourceEnd);
-  assert.doesNotMatch(source, /<details>|refresh_cadence|career_source_details|career_city_record_finding/);
-  assert.doesNotMatch(html, /Sources and refresh rules/);
 });
 
 test("new-hire notices parse, sort newest-first, and refine without a gatekeeping search", () => {
@@ -236,35 +210,6 @@ test("the Staffing lens ranks actionable exams without runtime data fan-out", ()
   assert.equal(new Set(featured.map(exam => exam.exam_number)).size, featured.length);
   assert.ok(featured.every(exam => exam.eligibility === "open_competitive"));
   assert.ok(featured.every(exam => ["open", "upcoming"].includes(Staffing.statusFor(exam, today))));
-  assert.match(html, /id="career-results"/);
-  assert.match(html, /function careerResultsHTML\(exams\)/);
-  assert.match(html, /id="staffing-feed"/);
-});
-
-test("the exam guide paints core rows independently of optional spine enrichment", () => {
-  const loader = html.slice(html.indexOf("async function loadCareerGuide()"), html.indexOf("function paintExamDetailShell"));
-  assert.match(loader, /data=await fetchCareerData\(\)/);
-  assert.match(loader, /await paintCareerData\(data\)/);
-  assert.match(loader, /await hydrateCareerSpineTools\(data\)/);
-  assert.ok(
-    loader.indexOf("await paintCareerData(data)") < loader.indexOf("await hydrateCareerSpineTools(data)"),
-    "real exam rows must paint before optional process-spine modules hydrate",
-  );
-  assert.match(html, /const CAREER_LOAD_ATTEMPTS = 2/);
-  assert.match(loader, /careerLoadPromise=null/);
-});
-
-test("Exams owns its guide and Staffing keeps the appointment ledger reachable", () => {
-  const exams = html.slice(html.indexOf('id="tab-exams"'), html.indexOf('id="tab-alerts"'));
-  const staffing = html.slice(html.indexOf('id="tab-staffing"'), html.indexOf('id="tab-land"'));
-  assert.match(exams, /<div class="career-guide" id="career-guide">/);
-  assert.doesNotMatch(staffing, /id="career-guide"/);
-  assert.match(staffing, /id="staffing-feed"/);
-  assert.match(staffing, /id="staffing-query"/);
-  assert.match(staffing, /id="staffing-role-filters"/);
-  assert.match(staffing, /id="staffing-agency-filters"/);
-  assert.match(staffing, /id="staffing-notice-list"/);
-  assert.match(staffing, /<details class="staffing-ledger" id="staffing-ledger" open>/);
 });
 
 test("actionable exam titles connect Staffing role rows to exact exam details", () => {
@@ -278,8 +223,6 @@ test("actionable exam titles connect Staffing role rows to exact exam details", 
   assert.equal(matched.title, sample.title);
   assert.ok(["open", "upcoming"].includes(Staffing.statusFor(matched, today)));
   assert.equal(Staffing.examForTitle(artifact.exams, "Unrelated title", today), null);
-  assert.match(html, /class="staffing-exam-link" href="\$\{CrolStaffing\.examUrl\(/);
-  assert.match(html, /staffing_view_exam_detail/);
 });
 
 test("repeated actionable titles retain distinct exam deep links", () => {

@@ -2,6 +2,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { COMPILED_RUNTIME_RETIRED_MODULE_DIRECTORY } from "./lib/compiled_runtime_retirement.mjs";
+
 import { validateFirstClassRefreshContracts } from "./first_class_refresh.mjs";
 import {
   OBSERVED_SNAPSHOT_ARTIFACTS,
@@ -589,7 +591,13 @@ export function renderSourceDocument(registry, coverage) {
   ].join("\n");
 }
 
-const RETIRED_ACQUISITION_PREFIXES = ["warehouse/scripts", "warehouse/datasets.v0.json"];
+// Paths a retirement left in registries without keeping the file: offline
+// acquisition code, and the browser modules now shipped in the compiled runtime.
+const RETIRED_ACQUISITION_PREFIXES = [
+  "warehouse/scripts",
+  "warehouse/datasets.v0.json",
+  COMPILED_RUNTIME_RETIRED_MODULE_DIRECTORY,
+];
 
 function trimTrailingSlash(value) {
   let out = String(value);

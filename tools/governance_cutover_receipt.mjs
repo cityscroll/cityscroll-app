@@ -23,6 +23,7 @@
  */
 
 import { createHash } from "node:crypto";
+import { COMPILED_RUNTIME_PIN_PATH, isRetiredWithCompiledRuntime } from "./lib/compiled_runtime_retirement.mjs";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -412,7 +413,7 @@ export function commitReachable(commit, { root = ROOT } = {}) {
 /* Retained evidence and private access                                       */
 /* -------------------------------------------------------------------------- */
 
-/** Every retained architecture-evidence projection must still resolve at the tip (or via R2 retirement). */
+/** Every retained architecture-evidence projection must still resolve at the tip (or via R2 or compiled-runtime retirement). */
 export function retainedShardFindings({ root = ROOT, projections }) {
   const findings = [];
   const checked = [];
@@ -421,11 +422,19 @@ export function retainedShardFindings({ root = ROOT, projections }) {
     const clean = String(rel || "").replace(/^\/+/, "");
     return retiredPaths.some((prefix) => clean === prefix || clean.startsWith(`${prefix}/`));
   };
+  const runtimePinPresent = existsSync(resolve(root, COMPILED_RUNTIME_PIN_PATH));
   for (const row of projections) {
     const onDisk = existsSync(resolve(root, row.path));
     const viaR2 = !onDisk && isRetiredR2Path(row.path);
-    const resolves = onDisk || viaR2;
-    checked.push({ card: row.card ?? row.id, path: row.path, resolves, ...(viaR2 ? { data_plane: "r2" } : {}) });
+    const viaRuntime = !onDisk && !viaR2 && runtimePinPresent && isRetiredWithCompiledRuntime(row.path);
+    const resolves = onDisk || viaR2 || viaRuntime;
+    checked.push({
+      card: row.card ?? row.id,
+      path: row.path,
+      resolves,
+      ...(viaR2 ? { data_plane: "r2" } : {}),
+      ...(viaRuntime ? { retired_with: "compiled-application-runtime" } : {}),
+    });
     if (!resolves) findings.push(`${row.path}: retained evidence projection for ${row.card ?? row.id} does not resolve`);
   }
   return { checked, findings };

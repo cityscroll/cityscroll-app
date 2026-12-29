@@ -1,4 +1,3 @@
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 // Pure subsidy phase spine: stage-as-phase group, current/next, future collapse.
 //
 //   node --test test/subsidy_phase_spine.test.mjs
@@ -139,13 +138,6 @@ test("buildSubsidyPhaseView: ontology-complete when timeline only has hearing", 
   assert.equal(view.phases.length, 5);
   assert.equal(view.current.phase_id, "hearing");
   assert.ok(view.future_empty_count >= 3);
-});
-
-test("public Land/Money surface files exist for subsidy phase module", () => {
-  const index = SITE_SOURCE;
-  assert.match(index, /subsidy_phase_spine|buildSubsidyPhaseView|subsidyPhaseTimelineHTML/);
-  assert.doesNotMatch(index, /subsidy_phase_not_yet_reached/);
-  assert.match(index, /subsidyMatchedFactsHTML|data-subsidy-matched-facts/);
 });
 
 test("shortPlaceFromSubsidy: matched short address only", () => {

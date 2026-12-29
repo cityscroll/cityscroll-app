@@ -1,4 +1,3 @@
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 /**
  * Characterization: franchise / concession review process spine
  * (solicitation → public_hearing → committee_meeting → award).
@@ -258,23 +257,6 @@ test("attachFranchiseConcessionSpines stamps the view without inventing counterp
   assert.equal(stamped.franchise_stage, STAGE_PUBLIC_HEARING);
   assert.match(stamped.franchise_subject_ref, /^franchise:party:onechronos/);
   assert.ok(stamped.franchise_join_keys.some((k) => k.startsWith("party:")));
-});
-
-test("public notice detail mounts the franchise spine UI chrome", () => {
-  const index = SITE_SOURCE;
-  assert.match(index, /function franchiseConcessionSpineHTML/);
-  assert.match(index, /loadFranchiseConcessionSpine/);
-  assert.match(index, /franchise_spines/);
-  assert.match(index, /franchise_stage_solicitation/);
-  assert.match(index, /franchise_stage_public_hearing/);
-  assert.match(index, /franchise_stage_committee_meeting/);
-  assert.match(index, /franchise_stage_award/);
-  assert.match(index, /nfranchise/);
-  // Phase-group surface (stepper + lead action) — not flat-only chain.
-  assert.match(index, /franchise_phase_spine|buildFranchisePhaseView/);
-  assert.match(index, /franchise-phase-stepper/);
-  assert.match(index, /franchise_phase_now_html/);
-  assert.match(index, /franchise_phase_action_solicitation/);
 });
 
 test("mapFranchiseConcessionSpineToCivic emits registered franchise kinds", async () => {

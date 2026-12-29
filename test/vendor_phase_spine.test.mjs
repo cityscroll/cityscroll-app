@@ -1,4 +1,3 @@
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 // Pure vendor profile phase spine: award → registration → payments.
 //
 //   node --test test/vendor_phase_spine.test.mjs
@@ -153,14 +152,6 @@ test("buildVendorPhaseView: empty rows still returns three-phase shell", () => {
   assert.equal(view.phases.length, 3);
   assert.equal(view.notice_count, 0);
   assert.equal(view.current.phase_id, "award");
-});
-
-test("index.html wires vendor phase spine module and timeline render", () => {
-  const index = SITE_SOURCE;
-  assert.match(index, /vendor_phase_spine\.mjs/);
-  assert.match(index, /buildVendorPhaseView|vendorPhaseTimelineHTML/);
-  // Flat-only rowItems dump for "On the record" must not be the sole path.
-  assert.match(index, /vendorPhaseTimelineHTML|vendor-phase-timeline/);
 });
 
 test("i18n carries vendor_phase keys", () => {

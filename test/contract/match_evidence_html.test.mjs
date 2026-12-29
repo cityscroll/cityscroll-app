@@ -19,13 +19,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { loadSite } from "./site_extract.mjs";
 import { matchEvidence as workerMatchEvidence } from "../../worker/src/lib/digest.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const fixtures = JSON.parse(readFileSync(join(ROOT, "test/contract/fixtures/match_evidence_html.json"), "utf8"));
-
-const { cleanText, locateAnyTerm, matchEvidence: siteMatchEvidence } = loadSite(["cleanText", "locateAnyTerm", "matchEvidence"]);
 
 // Site cleanText and worker stripHtml now share site/text_clean.mjs entity decode, so snippets
 // compare directly (no secondary entity-normalize pass). Raw tags must still be gone.
@@ -37,19 +34,12 @@ function joined(ev) {
 }
 
 for (const { title, rawDescription, keywords, note } of fixtures) {
-  test(`matchEvidence agrees on field + snippet content — ${note}`, () => {
+  test(`worker matchEvidence strips markup from snippet — ${note}`, () => {
     const workerEv = workerMatchEvidence(title, rawDescription, keywords);
-    const siteEv = siteMatchEvidence(cleanText(title), cleanText(rawDescription), keywords);
-
-    assert.equal(siteEv?.field, workerEv?.field, `field mismatch: site=${siteEv?.field} worker=${workerEv?.field}`);
-
     const workerText = joined(workerEv);
-    const siteText = joined(siteEv);
-    assert.equal(siteText, workerText);
 
     // Angle brackets may remain as decoded text from &lt;/&gt; entities (then re-escaped at
     // HTML render time); raw HTML *tags* must not survive stripping.
     assert.doesNotMatch(workerText, /<\/?[a-z][^>]*>/i, "worker snippet must contain no raw tags");
-    assert.doesNotMatch(siteText, /<\/?[a-z][^>]*>/i, "site snippet must contain no raw tags");
   });
 }

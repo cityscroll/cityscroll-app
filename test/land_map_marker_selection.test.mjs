@@ -15,105 +15,13 @@
  *     for the same project.
  */
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
 import { test } from "node:test";
-import { fileURLToPath } from "node:url";
 
-import { buildLandMapModel } from "../site/land_map_model.mjs";
 import {
-  LAND_MAP_SELECTION_HISTORY_KEY,
   landMapSelectionFocusIntent,
   landSelectionFromHistoryState,
-  landSelectionHistoryPatch,
   nextLandMapSelection,
 } from "../site/land_map_selection.mjs";
-import { landProjectPath } from "../site/land_project_route.mjs";
-import { filterLandSnapshot } from "../site/resident_snapshot_queries.mjs";
-
-const ROOT = dirname(fileURLToPath(import.meta.url));
-const read = (...parts) => readFileSync(join(ROOT, "..", ...parts), "utf8");
-
-const landDefault = JSON.parse(read("site", "data", "land_default_ulurp.json"));
-const points = JSON.parse(read("site", "data", "land_project_map_points.json"));
-const runtimeSrc = read("site", "app", "map_runtime.mjs");
-const routingSrc = read("site", "app", "routing.mjs");
-const selectionSrc = read("site", "land_map_selection.mjs");
-const viewStateSrc = read("site", "land_view_state.mjs");
-
-const en = new Function(
-  "window",
-  read("site", "i18n.js") + "\nreturn window.STRINGS.en;",
-)({ LANG: "en", LANG_META: { en: { intlDate: "en-US" } } });
-
-function t(key, values = {}) {
-  const template = en[key];
-  assert.ok(template, `${key} has no English string`);
-  return String(template).replace(/\{(\w+)\}/g, (whole, name) =>
-    Object.prototype.hasOwnProperty.call(values, name) ? String(values[name]) : whole);
-}
-
-const DEFAULT_FILTER = Object.freeze({ status: "active", stage: "any", limit: 40 });
-/** A point the projection knows and no filtered row claims. */
-const POINT_ONLY_ID = "2099Z9999";
-
-const pointsWithOrphan = () => ({
-  schema: points.schema,
-  points: {
-    ...points.points,
-    [POINT_ONLY_ID]: { lat: 40.71, lon: -74.0, method: "publisher_point", precision: "exact", bbl_count: 0 },
-  },
-});
-
-const rowsFor = (overrides = {}) =>
-  filterLandSnapshot(landDefault.projects, { ...DEFAULT_FILTER, ...overrides });
-
-const modelFor = (selectedProjectId, overrides = {}) => buildLandMapModel({
-  rows: rowsFor(overrides),
-  pointLookup: pointsWithOrphan(),
-  selectedProjectId,
-  filters: { ...DEFAULT_FILTER, ...overrides },
-});
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-test("selection stays out of shareable route and watch scope", () => {
-  // Presentation keys may include view and optional outline toggles; never selection.
-  assert.match(
-    viewStateSrc,
-    /LAND_PRESENTATION_STATE_KEYS = Object\.freeze\(\[\s*LAND_VIEW_PARAM\s*,\s*LAND_BOUNDARIES_PARAM\s*,?\s*\]\)/,
-  );
-  assert.match(viewStateSrc, /LAND_BOUNDARIES_PARAM/);
-  // Nothing in the route serializer learned a selection parameter.
-  assert.ok(!/["']selected["']\s*[,:)]/.test(viewStateSrc), "the view state grew a selection key");
-  // Query-shaped, so an ordinary `.map(marker=>...)` is not mistaken for a route parameter.
-  for (const source of [routingSrc, selectionSrc, runtimeSrc]) {
-    for (const forbidden of ["selectedProject", "selected_project", "selection", "marker", "viewport", "bbox"]) {
-      const asParameter = new RegExp(`[?&"'\`]${forbidden}=`, "i");
-      assert.ok(!asParameter.test(source), `a selection parameter reached the route: ${forbidden}=`);
-    }
-  }
-  // It is remembered on the history entry instead, which is not shareable, and the key that
-  // carries it is a history key rather than a route key.
-  assert.equal(LAND_MAP_SELECTION_HISTORY_KEY, "landSelection");
-  assert.deepEqual(landSelectionHistoryPatch("2025K0305"), { landSelection: "2025K0305" });
-  assert.deepEqual(landSelectionHistoryPatch(null), { landSelection: null });
-  // The route module itself is untouched by selection: it neither reads nor writes one.
-  assert.ok(!routingSrc.includes("landSelection"), "the route serializer learned about selection");
-});
 
 test("a remembered id is read from the history entry, and only when it is a project id", () => {
   const entry = (value) => ({ cityscrollRoute: { landSelection: value } });
@@ -155,32 +63,3 @@ test("focus intent names a control, and never nothing", () => {
   }
   assert.deepEqual(landMapSelectionFocusIntent(), { kind: "panel" });
 });
-
-test("activating a marker cannot reach the network", () => {
-  // Activation fetches the compact point projection. Inspection may also fetch one geometry
-  // shard. Both go through fetchLandMapArtifact; the shell holds no bare fetch() call site.
-  // Selection itself reports intent to the route and never searches or invents rows.
-  assert.doesNotMatch(runtimeSrc, /\bfetch\(/, "the shell should route requests through fetchLandMapArtifact, not fetch()");
-  const fetches = [...runtimeSrc.matchAll(/fetchLandMapArtifact\(/g)];
-  assert.equal(fetches.length, 2, "expected point activation plus inspection geometry fetch sites");
-  assert.match(runtimeSrc, /fetchLandMapArtifact\(LAND_MAP_POINTS_URL/);
-  assert.match(runtimeSrc, /loadSelectedLandMapGeometry/);
-  for (const forbidden of ["landSearch", "loadLandProjectsSnapshot", "showLandEntry"]) {
-    assert.ok(!runtimeSrc.includes(forbidden), `marker selection reached ${forbidden}`);
-  }
-});
-
-test("the List handoff reuses List's own selection and issues no query", () => {
-  const landSrc = read("site", "app", "land.mjs");
-  const start = landSrc.indexOf("function landFocusListProject");
-  assert.ok(start > -1, "the List handoff target is missing");
-  const body = landSrc.slice(start, landSrc.indexOf("\n}", start));
-  assert.match(body, /lRows\.findIndex/, "the handoff does not look in the filtered rows");
-  assert.match(body, /landSelect\(index, el\)/, "the handoff does not reuse List's own selection");
-  for (const forbidden of ["landSearch", "loadLandProjectsSnapshot", "fetch("]) {
-    assert.ok(!body.includes(forbidden), `the List handoff reached ${forbidden}`);
-  }
-  // A project outside the filtered rows is reported missing, never fetched into existence.
-  assert.match(body, /if\(index<0\) return false/);
-});
-

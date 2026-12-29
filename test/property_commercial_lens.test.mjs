@@ -38,7 +38,6 @@ import {
   alertScopeFromNotice,
   alertsHref,
 } from "../site/alerts_context_carry.mjs";
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const fixture = JSON.parse(
@@ -340,7 +339,6 @@ test("property watch context carries neighborhood and disposition stage through 
     borough: "Brooklyn",
     neighborhood: "Greenpoint",
   });
-  assert.match(SITE_SOURCE, /propertyWatchExtra/);
 });
 
 test("alert scope from sale notice prefers commercial asset", () => {
@@ -351,14 +349,4 @@ test("alert scope from sale notice prefers commercial asset", () => {
   });
   assert.equal(scope.lens, "property");
   assert.equal(scope.filter.asset, "vehicle");
-});
-
-test("list/export/watch wiring present in site surface", () => {
-  const src = SITE_SOURCE;
-  assert.match(src, /id="salerail"/);
-  assert.match(src, /id="pricerail"/);
-  assert.match(src, /id="propsort"/);
-  assert.match(src, /propSaleMethod|saleMethod/);
-  assert.match(src, /csv_sale_method|csv_primary_price|csv_commercial_item/);
-  assert.match(src, /property-export-overflow|data-export-csv="property"/);
 });

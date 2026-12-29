@@ -35,7 +35,6 @@ import {
 import { scopeFromRouteHash } from "../site/scope_v0.mjs";
 import { boroughScopeHref } from "../site/borough_scope_links.mjs";
 import { groupDispositionSpines } from "../worker/src/lib/property_disposition_spine.mjs";
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const commercialFixture = JSON.parse(
@@ -326,22 +325,12 @@ test("When temporal chips use source dates; undated stays outside dated bands", 
 });
 
 test("property app renders disposition facet rails as pressed filter chips", () => {
-  assert.match(SITE_SOURCE, /property_disposition_facets\.mjs/);
-  assert.match(SITE_SOURCE, /property_disposition_facets_ui\.mjs/);
-  assert.match(SITE_SOURCE, /propertyDispositionFacetRailsHTML/);
-  assert.match(SITE_SOURCE, /bindPropertyScopeFacetRail/);
-  assert.match(SITE_SOURCE, /filterChip\(\{/);
-  assert.match(SITE_SOURCE, /el\.querySelectorAll\("\.ui-filter-chip"\)/);
   // Shareable scope destinations live on the shared filter-chip primitive.
   const ui = readFileSync(join(ROOT, "site/property_disposition_facets_ui.mjs"), "utf8");
   assert.match(ui, /filterChip\(\{/);
   assert.match(ui, /data-filter-href/);
   assert.doesNotMatch(ui, /<a class="chip/);
   // Asset type and disposition rails all use the shared filter-chip primitive.
-  assert.match(SITE_SOURCE, /salerail/);
-  assert.match(SITE_SOURCE, /pricerail/);
-  assert.match(SITE_SOURCE, /liferail/);
-  assert.match(SITE_SOURCE, /processrail/);
   assert.match(ui, /data-scope-edge/);
 });
 

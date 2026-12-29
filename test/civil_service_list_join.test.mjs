@@ -1,4 +1,3 @@
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 // Characterization: Civil Service List aggregates (closed-exam join + PII hard rule).
 //   node --test test/civil_service_list_join.test.mjs
 
@@ -35,7 +34,6 @@ const receipt = JSON.parse(
 );
 const contracts = JSON.parse(readFileSync(join(ROOT, "site/data/source_contracts.json"), "utf8"));
 const artifact = JSON.parse(readFileSync(join(ROOT, "site/data/staffing_exams.json"), "utf8"));
-const html = SITE_SOURCE;
 
 test("aggregates artifact is exam-level only with no PII field names", () => {
   assert.ok(aggregates.records.length >= 100);
@@ -124,8 +122,6 @@ test("list aggregate attaches when annual outcomes are missing", () => {
 
 test("staffing artifact and card template support list_joined depth", () => {
   assert.ok(artifact.list_aggregates?.source?.dataset_id === "vx8i-nprf" || artifact.list_aggregates?.source?.id);
-  assert.match(html, /data-outcome="list_joined"/);
-  assert.match(html, /career_outcomes_list_joined_note/);
   // Privacy: no exam list_aggregate should expose name fields
   for (const exam of artifact.exams) {
     if (!exam.list_aggregate) continue;

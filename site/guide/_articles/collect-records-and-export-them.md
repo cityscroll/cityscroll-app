@@ -9,7 +9,7 @@ purpose: Pin records, save notes, and choose between a local export and a shared
 description: Pin real records into one investigation, annotate them, take them away as a file, and learn exactly where each copy lives and who can read it.
 last_reviewed: 2026-12-22
 depends_on:
-  - site/app/workspace.mjs
+  - site/research_package.mjs
 return_to_task: Open your investigation | /app/#investigation
 related:
   - Trace an award and keep the trail | /guide/start/trace-an-award-and-keep-the-trail/

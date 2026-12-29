@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -140,4 +140,18 @@ test("extractors and coupling scanner parse representative inputs cleanly", () =
     countCouplingsInText("See /wincitywork/live and /wcw/start"),
     { "external-product-route": 2 },
   );
+});
+
+test("no unbundled browser module is kept under site/app", () => {
+  // Public pages load the compiled application runtime. A module placed back
+  // under site/app would be a second, unpublished copy of that code.
+  const appDir = path.join(ROOT, "site/app");
+  const modules = existsSync(appDir)
+    ? readdirSync(appDir, { recursive: true }).filter((name) => String(name).endsWith(".mjs"))
+    : [];
+  assert.deepEqual(modules, []);
+  const tracked = spawnSync("git", ["ls-files", "--", "site/app"], { cwd: ROOT, encoding: "utf8" });
+  if (tracked.status === 0) {
+    assert.deepEqual(tracked.stdout.split("\n").filter((name) => name.endsWith(".mjs")), []);
+  }
 });

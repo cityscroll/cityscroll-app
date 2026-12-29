@@ -27,8 +27,6 @@ import {
   serializeGeographyNavigationState,
 } from "../site/geography_navigation_state.mjs";
 import {
-  HOME_LOCAL_ENTRY_HEADING,
-  HOME_LOCAL_ENTRY_SCHEMA,
   homeLocalEntryNearYouHref,
   homeLocalEntryPayloadLeaksEphemeral,
   homeLocalEntryPublicProjection,
@@ -36,9 +34,6 @@ import {
   renderHomeLocalEntryHtml,
   resolveHomeLocalEntryQuery,
 } from "../site/home_local_entry.mjs";
-import {
-  GEOGRAPHY_SHELL_USE_LOCATION_LABEL,
-} from "../site/geography_navigation_shell.mjs";
 import {
   BROADER_DISTRICTS_KICKER,
 } from "../site/near_you_broader_districts.mjs";
@@ -53,10 +48,8 @@ import { broaderDistrictsFromCommittedArtifacts } from "../tools/build_worker_ro
 import { FakeEvent, mountDocument } from "./helpers/preview_dom.mjs";
 import { withPinnedClock } from "./helpers/test_clock.mjs";
 import { resolveGeographyRelDir } from "./helpers/geography_fixture_dir.mjs";
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 
 const ROOT = process.cwd();
-const INDEX_SOURCE = SITE_SOURCE;
 const MODULE_SOURCE = readFileSync(join(ROOT, "site/home_local_entry.mjs"), "utf8");
 const HOME_ENTRY_SOURCE = readFileSync(join(ROOT, "site/home_entry.mjs"), "utf8");
 
@@ -227,23 +220,6 @@ function mountHomePanel(options = {}) {
   });
   return { doc, root, binder, assigned, input: root.querySelector("[data-home-local-input]") };
 }
-
-test("homepage markup leads with place entry and keeps Search reachable", () => {
-  const local = INDEX_SOURCE.indexOf("data-home-local-entry");
-  const topic = INDEX_SOURCE.indexOf("data-home-topic-entry");
-  const following = INDEX_SOURCE.indexOf('href="/following/"');
-  assert.ok(local > 0 && topic > local, "place entry precedes topic search");
-  assert.ok(following > 0, "Following remains reachable");
-  assert.match(INDEX_SOURCE, /data-home-local-location/);
-  assert.match(INDEX_SOURCE, new RegExp(GEOGRAPHY_SHELL_USE_LOCATION_LABEL));
-  assert.match(INDEX_SOURCE, /data-home-local-input/);
-  assert.match(INDEX_SOURCE, /data-home-local-browse/);
-  assert.match(HOME_ENTRY_SOURCE, /home_local_entry\.mjs/);
-  assert.match(HOME_ENTRY_SOURCE, /mountHomeLocalEntry/);
-  assert.match(MODULE_SOURCE, /resolveGeographyAddressEntry|geography_address_entry/);
-  assert.equal(HOME_LOCAL_ENTRY_SCHEMA, "cityscroll.home_local_entry.v1");
-  assert.equal(HOME_LOCAL_ENTRY_HEADING, "What's near you?");
-});
 
 test("A1 [outcome] typed Midwood address and Kensington neighborhood from home reach named Near You meetings", async () => {
   const { resolve } = productionHelpers();

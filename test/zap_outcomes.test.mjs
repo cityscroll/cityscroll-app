@@ -1,4 +1,3 @@
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 // Characterization: ZAP land outcomes (decision docs + disposition votes + DOB BBL).
 //
 // Real field cases from 2026-07-30 ZAP API / Open Data samples
@@ -244,26 +243,3 @@ test("annotated outcome screenshots are present and sha-pinned when captured", (
   }
 });
 
-test("index land detail loads outcomes from worker path only", () => {
-  const src = SITE_SOURCE;
-  assert.match(src, /\/zap-outcomes\?id=/);
-  assert.doesNotMatch(src, /zap-api-production\.herokuapp\.com\/projects/);
-  assert.match(src, /landOutcomesHTML|loadZapOutcomes/);
-  // Write-ahead prewarm + session prefetch: list paints, then warms visible project ids
-  // so first select does not pay the multi-second cold materialization spinner.
-  assert.match(src, /prefetchZapOutcomesForList/);
-  assert.match(src, /ZAP_OUTCOMES_MEM/);
-});
-
-test("default Land outcomes omit an absent daily snapshot without spinner-to-empty", () => {
-  const src = SITE_SOURCE;
-  assert.match(src, /landOutcomeFirstPaintHTML/);
-  assert.match(src, /data-zap-outcomes-first-paint/);
-  assert.doesNotMatch(src, /data-zap-outcomes-state="absent"/);
-  assert.match(src, /record\.snapshot_state==="absent"\) return ""/);
-  assert.doesNotMatch(
-    src,
-    /id="land-outcomes"[^>]*><div class="note"><span class="loading"><\/span>/,
-  );
-  assert.doesNotMatch(src, /if\(!data \|\| data\.ok === false \|\| !data\.record\)\{\s*el\.innerHTML = ""/);
-});

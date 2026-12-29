@@ -22,7 +22,6 @@ import { mountDocument } from "./helpers/preview_dom.mjs";
 import { withPinnedClock } from "./helpers/test_clock.mjs";
 
 const ROOT = process.cwd();
-const MAP_PATH = join("site", "app", "map.mjs");
 const ADOPTION_PATH = join("site", "near_you_scope_adoption.mjs");
 const ROUTE = "/near-you/?v=0&level=community_district&lens=people&boro=Brooklyn&cd=K15";
 const MEETINGS_ROUTE = "/near-you/?v=0&level=community_district&lens=meetings&boro=Brooklyn&cd=K15";
@@ -300,11 +299,7 @@ test("region ownership includes resolved result and bag selectors", () => {
   assert.ok(NEAR_YOU_SCOPE_REGION_SELECTORS.includes(".near-scope"));
   assert.ok(NEAR_YOU_SCOPE_REGION_SELECTORS.includes(".near-results"));
   assert.ok(NEAR_YOU_SCOPE_REGION_SELECTORS.includes(".near-bags"));
-  const mapSource = readFileSync(join(ROOT, MAP_PATH), "utf8");
   const adoptionSource = readFileSync(join(ROOT, ADOPTION_PATH), "utf8");
-  assert.match(mapSource, /adoptNearYouDocumentScope/);
-  assert.match(mapSource, /applyNearYouDeferredPayload|isNearYouDeferredGenerationCurrent/);
-  assert.doesNotMatch(mapSource, /hydrateNearYouDeferredData/);
   assert.match(adoptionSource, /adoptNearYouDocumentScope/);
 });
 

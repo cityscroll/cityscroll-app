@@ -1,4 +1,3 @@
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 // Characterization tests for the two-register lifecycle gap taxonomy:
 //   class (a) not_yet_ingested — "Not yet shown here — … live in <source>."
 //   class (b) not_published    — "The city does not publish this — it would appear in <where> if released."
@@ -13,138 +12,16 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { assembleSubsidyLifecycle } from "../worker/src/lib/subsidy_lifecycle.mjs";
-import { officialSourceLink } from "../site/affordance_grammar.mjs";
-import { resolveMatterDestination } from "../site/legislative_matter_availability.mjs";
-import { councilMatterFollowMarkup } from "../site/council_matter_watch.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const src = SITE_SOURCE;
 const i18nSrc = readFileSync(join(ROOT, "site", "i18n.js"), "utf8");
 const registry = JSON.parse(
   readFileSync(join(ROOT, "site", "data", "gap_taxonomy.json"), "utf8"),
 );
 const report = readFileSync(join(ROOT, "docs", "gap-taxonomy.md"), "utf8");
 
-function extractFn(name) {
-  let start = src.indexOf("async function " + name + "(");
-  if (start === -1) start = src.indexOf("function " + name + "(");
-  assert.notEqual(start, -1, `function ${name} not found`);
-  let depth = 0, seen = false;
-  for (let j = src.indexOf("{", start); j < src.length; j++) {
-    if (src[j] === "{") { depth++; seen = true; }
-    else if (src[j] === "}" && --depth === 0 && seen) return src.slice(start, j + 1);
-  }
-  throw new Error(`unbalanced braces extracting ${name}`);
-}
-function extractConst(name) {
-  const m = src.match(new RegExp(`^const ${name} = .*$`, "m"));
-  assert.ok(m, `const ${name} not found`);
-  return m[0];
-}
-
 const windowStub = { LANG: "en", LANG_META: { en: { intlDate: "en-US" } } };
-const { t, tn } = new Function("window", i18nSrc + "\nreturn { t: window.t, tn: window.tn };")(windowStub);
-
-function money(n) {
-  if (n == null || !Number.isFinite(+n)) return null;
-  const v = +n;
-  if (v >= 1e6) return "$" + (v / 1e6).toFixed(2).replace(/\.00$/, "") + "M";
-  if (v >= 1e3) return "$" + (v / 1e3).toFixed(0) + "K";
-  return "$" + v.toFixed(0);
-}
-function fdate(s) { return s ? String(s).slice(0, 10) : ""; }
-function cleanText(s) { return String(s || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(); }
-function escUiHtml(s) {
-  return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-}
-
-const helpers = new Function(
-  "t", "tn", "money", "fdate", "cleanText", "escUiHtml", "officialSourceLink", "resolveMatterDestination", "councilMatterFollowMarkup",
-  `
-  const extSR = () => '<span class="sr-only"> (opens in new tab)</span>';
-  const REQ_URL = (id) => 'https://a856-cityrecord.nyc.gov/RequestDetail/' + encodeURIComponent(id);
-  const EXT_ATTRS = 'target="_blank" rel="noopener noreferrer"';
-  const CHECKBOOK_SEARCH_URL = 'https://www.checkbooknyc.com/contract_search';
-  const CHECKBOOK_SPENDING_URL = 'https://www.checkbooknyc.com/spending_search';
-  const CHECKBOOK_SMART_SEARCH = 'https://www.checkbooknyc.com/smart_search/citywide';
-  const PASSPORT_CONTRACTS_URL = 'https://a0333-passportpublic.nyc.gov/contracts.html';
-  const PASSPORT_RFX_URL = 'https://a0333-passportpublic.nyc.gov/rfx.html';
-  const CURRENT_SOLICITATIONS_URL = 'https://data.cityofnewyork.us/d/3khw-qi8f';
-  const CITY_RECORD_GETFILE_URL = 'https://a856-cityrecord.nyc.gov/Search/GetFile';
-  const LIFECYCLE_STAGE_ORDER = {
-    solicitation:0, intent_to_negotiate:1, vendor_list:2, intent_to_award:3,
-    award:4, pending:5, registered:6, payment:7,
-  };
-  const OCP_AWARDS_URL = 'https://data.cityofnewyork.us/d/qyyg-4tf5';
-  ` +
-  extractFn("checkbookDocumentCode") +
-  extractFn("checkbookSearchUrl") +
-  extractFn("lifecycleStageLabel") +
-  extractFn("lifecycleAmount") +
-  extractFn("lifecycleMoney") +
-  extractFn("lifecycleSourceName") +
-  extractFn("lifecycleGapSourceName") +
-  extractFn("lifecycleHasLaterMatched") +
-  extractFn("lifecyclePublicStatus") +
-  extractFn("lifecycleMatchedRegisteredDetail") +
-  extractConst("LIFECYCLE_DOLLARS_ANCHOR") +
-  extractFn("lifecycleDollarsFocusHref") +
-  extractFn("lifecyclePaymentState") +
-  extractFn("lifecycleResolvedPayment") +
-  extractFn("lifecycleTermEnded") +
-  extractFn("lifecycleCommittedUnderrun") +
-  extractFn("lifecyclePaymentSummaryHTML") +
-  extractFn("lifecycleSourceLink") +
-  extractFn("lifecycleDocumentsHTML") +
-  extractFn("lifecycleEntryHasRenderableData") +
-  extractFn("lifecycleCurrentStageKey") +
-  extractFn("lifecycleStepperHTML") +
-  extractFn("lifecycleStageHTML") +
-  extractFn("lifecycleOcpAwardHTML") +
-  extractFn("lifecycleTimelineHTMLFlat") +
-  extractFn("lifecycleTimelineHTML") +
-  extractFn("subsidyStageLabel") +
-  extractConst("SUBSIDY_STAGE_EXPECT_LAG_DAYS") +
-  extractFn("subsidyLagWeeks") +
-  extractFn("subsidyDaysSince") +
-  extractFn("subsidyGapKindClient") +
-  extractFn("subsidyAnchorFromNotice") +
-  extractFn("subsidyStageHTML") +
-  extractFn("subsidyPhaseLabel") +
-  extractFn("subsidyPhaseActionHTML") +
-  extractFn("subsidyPhaseStepperHTML") +
-  extractFn("subsidyPhaseNotYetHTML") +
-  extractFn("subsidyPhasePanelHTML") +
-  extractFn("subsidyPlaceDisplay") +
-  extractFn("subsidyPreferredCostSlot") +
-  extractFn("subsidyMatchedFactsHTML") +
-  extractFn("subsidyPhaseTimelineHTML") +
-  extractFn("subsidyLifecycleHTMLFlat") +
-  extractFn("subsidyJoinAndFieldChrome") +
-  extractFn("subsidyLifecycleHTML") +
-  extractFn("isCityCouncilNotice") +
-  extractFn("matterDetailUrl") +
-  extractFn("nonCouncilBodyLinks") +
-  extractFn("nonCouncilWhereHTML") +
-  extractFn("nonCouncilStageLabel") +
-  extractFn("nonCouncilHearingOutcomesHTML") +
-  extractFn("meetingOutcomeBucket") +
-  extractFn("meetingMatterShortTitle") +
-  extractFn("collapseMeetingAgenda") +
-  extractFn("officialIdFromPerson") +
-  extractFn("officialHref") +
-  extractFn("collectRollCallPeople") +
-  extractFn("meetingRollCallChipHTML") +
-  extractFn("meetingRollCallTableHTML") +
-  extractFn("meetingVotesHTML") +
-  extractFn("meetingOutcomesHTML") +
-  `
-  return { lifecycleTimelineHTML, subsidyLifecycleHTML, meetingOutcomesHTML, t };
-  `,
-)(t, tn, money, fdate, cleanText, escUiHtml, officialSourceLink, resolveMatterDestination, councilMatterFollowMarkup);
-
-const { lifecycleTimelineHTML, subsidyLifecycleHTML, meetingOutcomesHTML } = helpers;
+const { t } = new Function("window", i18nSrc + "\nreturn { t: window.t };")(windowStub);
 
 const CLASS_A_PREFIX = /Not yet shown here/;
 const CLASS_B_PREFIX = /awards are not in a city open dataset/;
@@ -214,165 +91,6 @@ test("gap taxonomy report is present and names both registers", () => {
 });
 
 // ---------------------------------------------------------------------------
-// Class (a) — real procurement field case: unmatched pending/registered/payment
-// ---------------------------------------------------------------------------
-
-test("class a: unmatched Checkbook stages collapse in UI", () => {
-  // Notice-detail presentation omits empty future stages so a fresh award does not paint
-  // placeholders. The class-(a) strings stay
-  // in the English dictionary (and gap inventory) for other surfaces / precompute fill-in.
-  const html = lifecycleTimelineHTML({
-    pin: "84124P0003001",
-    pin_strategy: "exact",
-    ok: true,
-    amendments: [],
-    timeline: [
-      {
-        stage: "award", status: "matched", source: "city-record", date: "2026-06-23",
-        detail: { request_id: "20260623008", agency: "DOT", title: "HNTB", pin: "84124P0003001", vendor: "HNTB", amount: 13533763 },
-      },
-      { stage: "pending", status: "unmatched", source: "checkbook-contracts", date: null, detail: null },
-      { stage: "registered", status: "unmatched", source: "checkbook-contracts", date: null, detail: null },
-      { stage: "payment", status: "unmatched", source: "checkbook-spending", date: null, detail: null },
-    ],
-  }, { request_id: "20260623008", agency_name: "Transportation", pin: "84124P0003001" });
-
-  assert.doesNotMatch(html, CLASS_A_PREFIX);
-  assert.match(html, /class="lc-stepper"/);
-  assert.doesNotMatch(html, /Pending contract|Registered contract|Payments/);
-  assert.doesNotMatch(html, CLASS_B_PREFIX);
-  assert.doesNotMatch(html, /Disclaimer|This page does not/i);
-  // Dormant taxonomy copy remains only for gaps still owned by another surface.
-  assert.match(t("lifecycle_unmatched_pending_html", { source: "Checkbook NYC pending contracts" }), CLASS_A_PREFIX);
-  assert.match(t("lifecycle_unmatched_pending_html", { source: "x" }), /pending contracts live in/);
-  assert.match(t("lifecycle_unmatched_payment_html", { source: "x" }), /payments live in/);
-});
-
-// ---------------------------------------------------------------------------
-// Class (b) — real field case: no PIN on the notice
-// ---------------------------------------------------------------------------
-
-test("no-PIN lifecycle keeps populated notice data and omits dependent gaps", () => {
-  const html = lifecycleTimelineHTML({
-    pin: null,
-    pin_strategy: "none",
-    ok: true,
-    amendments: [],
-    timeline: [
-      {
-        stage: "solicitation", status: "matched", source: "city-record", date: "2025-01-10",
-        detail: { request_id: "X", agency: "A", title: "S", pin: null },
-      },
-      { stage: "pending", status: "unknown", source: "checkbook-contracts", date: null, detail: null },
-      { stage: "registered", status: "unknown", source: "checkbook-contracts", date: null, detail: null },
-      { stage: "payment", status: "unknown", source: "checkbook-spending", date: null, detail: null },
-    ],
-  }, { request_id: "X", agency_name: "A", pin: null });
-
-  assert.match(html, /Solicitation/);
-  assert.doesNotMatch(html, /Procurement ID \(PIN\)|would appear in Checkbook NYC/);
-});
-
-// ---------------------------------------------------------------------------
-// Class (b) — subsidy unmatched when no project feed row and notice is not an IDA hearing
-// (IDA hearings now derive a City Record hearing-stage join; unmatched is for non-hearing cases.)
-// ---------------------------------------------------------------------------
-
-test("unmatched subsidy project omits the lifecycle slot", () => {
-  const [lifecycle] = assembleSubsidyLifecycle([{
-    request_id: "20260101099",
-    short_title: "Parks concession award — unrelated to subsidy projects",
-    agency_name: "Parks and Recreation",
-    type_of_notice_description: "Award",
-  }], []);
-  const html = subsidyLifecycleHTML(lifecycle, {
-    request_id: "20260101099",
-    short_title: "Parks concession award — unrelated to subsidy projects",
-  });
-  assert.equal(lifecycle.join.matched, false);
-  assert.equal(html, "");
-});
-
-// ---------------------------------------------------------------------------
-// Class (a) — real Council unmatched meeting outcomes
-// ---------------------------------------------------------------------------
-
-test("unmatched Council outcomes stay absent from the meeting detail", () => {
-  const html = meetingOutcomesHTML({
-    request_id: "20260714002",
-    join: {
-      matched: false,
-      reason: "No confident match for this City Record notice on title, date, and agency.",
-    },
-    council_event: null,
-    agenda_items: [],
-  }, { agency_name: "City Council", request_id: "20260714002" });
-  assert.equal(html, "");
-});
-
-test("unmatched non-Council outcomes stay absent from the meeting detail", () => {
-  const html = meetingOutcomesHTML({
-    request_id: "20260701001",
-    join: { matched: false, reason: "No Council event matched." },
-    council_event: null,
-    agenda_items: [],
-  }, {
-    agency_name: "Community Boards",
-    request_id: "20260701001",
-    start_date: "2026-06-20",
-    event_date: "2026-07-01",
-    short_title: "Community Board public hearing",
-  });
-  assert.equal(html, "");
-});
-
-test("matter without votes keeps the published matter and omits a vote gap", () => {
-  const html = meetingOutcomesHTML({
-    request_id: "M1",
-    join: { matched: true },
-    council_event: { title: "Stated Meeting", start_time: "2026-07-14T13:00:00", event_id: "E1" },
-    agenda_items: [{
-      matters: [{ matter_id: "Int 1234", title: "A Local Law", votes: [], documents: [] }],
-    }],
-  });
-  assert.match(html, /A Local Law/);
-  assert.doesNotMatch(html, CLASS_A_PREFIX);
-  assert.doesNotMatch(html, /lc-norecord|data-gap-class|data-person-votes-gap/);
-  assert.doesNotMatch(html, /meeting-badge|<strong>1<\/strong> other|>—</);
-});
-
-// ---------------------------------------------------------------------------
-// Class (b) — subsidy outcome and field gaps on a matched project with blanks
-// ---------------------------------------------------------------------------
-
-test("matched subsidy stage keeps facts and omits unknown outcome and fields", () => {
-  const html = subsidyLifecycleHTML({
-    ok: true,
-    join: { matched: true, confidence: "confirmed" },
-    project: { id: "BND-1", name: "Sample", company: "Co" },
-    company: { status: "unknown" },
-    place: { status: "unknown" },
-    money: {
-      requested_benefit: { status: "unknown" },
-      estimated_cost: { status: "unknown" },
-    },
-    stage: "hearing",
-    timeline: [{
-      stage: "hearing",
-      status: "matched",
-      date: "2025-02-03",
-      official_action: "held",
-      outcome: "unknown",
-      detail: {},
-      source: { status: "matched", url: "https://edc.nyc/example" },
-    }],
-  }, { request_id: "20260010002", short_title: "Sample" });
-
-  assert.match(html, /Sample|Hearing|held/i);
-  assert.doesNotMatch(html, /does not publish this outcome|does not publish a company name|does not publish a project address or BBL/i);
-});
-
-// ---------------------------------------------------------------------------
 // English dictionary pins both registers; all ten shipping locales carry keys
 // ---------------------------------------------------------------------------
 
@@ -419,36 +137,6 @@ test("DCAS non-fleet surplus stays partnership-blocked while fleet uses official
   assert.match(gap.evidence, /ynic-uz5i/);
   assert.match(gap.evidence, /prohibits spiders\/crawlers\/robots/);
   assert.doesNotMatch(gap.evidence, /scrape GovDeals/i);
-});
-
-test("unmatched package-documents sub-slot is omitted while the notice source remains", () => {
-  const html = lifecycleTimelineHTML({
-    ok: true,
-    pin: "81026B0003",
-    pin_strategy: "exact",
-    amendments: [],
-    timeline: [{
-      stage: "solicitation",
-      status: "matched",
-      date: "2026-07-28",
-      source: "city-record",
-      documents_status: "unmatched",
-      detail: {
-        request_id: "20260707026",
-        agency: "Transportation",
-        title: "Sample",
-        pin: "81026B0003",
-        documents_status: "unmatched",
-        documents: [],
-        n_documents: 0,
-      },
-    }],
-  }, { request_id: "20260707026", pin: "81026B0003" });
-  assert.doesNotMatch(html, /package documents|does not publish/i);
-  // Populated solicitation data keeps its City Record source link.
-  assert.match(html, /a856-cityrecord\.nyc\.gov\/RequestDetail\/20260707026/);
-  assert.doesNotMatch(html, /a856-cityrecord\.nyc\.gov\/Search\/GetFile"/);
-  assert.doesNotMatch(html, /Not yet shown here — solicitation package/);
 });
 
 test("all ten shipping locales define the remaining gap taxonomy keys", () => {

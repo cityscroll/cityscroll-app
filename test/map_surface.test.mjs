@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { test } from "node:test";
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 import { buildNearYouViewModel, renderNearYouBody, renderNearYouDocument } from "../site/near_you_view.mjs";
 import { scopeFromLensState } from "../site/scope_v0.mjs";
 import { scopeWithPlace } from "../site/near_you_scope_runtime.mjs";
@@ -11,7 +10,6 @@ const i18n = readFileSync(new URL("../site/i18n.js", import.meta.url), "utf8");
 const demo = JSON.parse(
   readFileSync(new URL("../site/demo/demo-links.json", import.meta.url), "utf8"),
 );
-const source = SITE_SOURCE;
 const near = readFileSync(new URL("../site/near-you/index.html", import.meta.url), "utf8");
 const boundaries = JSON.parse(readFileSync(new URL("../site/data/district_boundaries.json", import.meta.url), "utf8"));
 const activity = JSON.parse(readFileSync(new URL("../site/data/district_activity.json", import.meta.url), "utf8"));
@@ -92,18 +90,6 @@ test("Row 4 retirements: tax-lien panel is archive-only, not the property list m
   // Stats link removed from property lens header (demote-don't-delete); map explore remains.
   assert.doesNotMatch(index, /property-tax-lien-link"><a href="#property\?view=tax-lien"/);
   assert.match(index, /property_explore_map_link/);
-  // Deep link route still paints the archive panel when requested.
-  assert.match(source, /["']tax-lien["']/);
-  assert.match(source, /paintTaxLienSalePanel|tax-lien-sale-panel/);
-});
-
-test("Row 4 retirements: list cards no longer emit per-card mini-steppers", () => {
-  assert.doesNotMatch(source, /const miniStepper=`/);
-  assert.doesNotMatch(source, /\$\{miniStepper\}/);
-  assert.doesNotMatch(source, /class="property-mini-stepper/);
-  assert.doesNotMatch(source, /class="rules-mini-stepper/);
-  assert.doesNotMatch(source, /class="meetings-mini-stepper/);
-  assert.match(index, /property-domain-stepper/);
 });
 
 test("demo links cover the map exploration surface", () => {

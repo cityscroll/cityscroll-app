@@ -16,7 +16,6 @@ import {
 import { ROUTE_INVENTORY } from "../tools/pages_route_parity.mjs";
 import { PUBLIC_STATS_SCHEMA, buildPublicStatsBody } from "../worker/src/stats.mjs";
 import pagesEdge from "../site/_worker.js";
-import { extractFn } from "./contract/site_extract.mjs";
 
 const publicStats = () => buildPublicStatsBody(null, new Date("2026-09-09T00:00:00Z"));
 const statsResult = (body) => ({
@@ -203,7 +202,7 @@ test("Following uses its Worker cache profile while the Pages home targets retai
   // Exercise the owner's pure header function without importing Worker npm
   // dependencies into the independently provisioned site unit family.
   const source = readFileSync(new URL("../worker/src/following.mjs", import.meta.url), "utf8");
-  const ownedHeaders = new Function("SITE_ORIGIN", `${extractFn("publicHeaders", source)}; return publicHeaders();`)("https://cityscroll.org");
+  const ownedHeaders = new Function("SITE_ORIGIN", `${source.match(/^function publicHeaders\(\) \{[\s\S]*?^\}$/m)[0]}; return publicHeaders();`)("https://cityscroll.org");
   const followingHeaders = new Headers(ownedHeaders);
   assert.equal(followingHeaders.get("cache-control"), "public, max-age=120, s-maxage=300, stale-while-revalidate=3600");
   assert.equal(followingHeaders.get("x-content-type-options"), "nosniff");

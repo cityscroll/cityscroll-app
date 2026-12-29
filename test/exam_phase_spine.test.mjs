@@ -1,4 +1,3 @@
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 /**
  * Exam process phase presentation (compact stepper + current/next).
  *
@@ -92,13 +91,4 @@ test("dedupePhaseSourceLinks collapses identical URLs", () => {
   assert.equal(out.count, 2);
   assert.equal(out.candidates, 3);
   assert.ok(out.url);
-});
-
-test("public exam detail uses exam phase spine surface", () => {
-  const index = SITE_SOURCE;
-  assert.match(index, /buildExamPhaseView|exam_phase_spine/);
-  assert.match(index, /exam-phase-stepper|exam_phase_now_html/);
-  assert.match(index, /function examProcessSpineHTML/);
-  // Empty future phases collapse to stepper chips — not per-stage gap cards only.
-  assert.match(index, /data-exam-phase="1"/);
 });

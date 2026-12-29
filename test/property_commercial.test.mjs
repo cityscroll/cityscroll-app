@@ -23,7 +23,6 @@ import {
   PROPERTY_COMMERCIAL_SCHEMA,
 } from "../site/property_commercial.mjs";
 import { renderPropertyCommercialDetail } from "../site/property_commercial_ui.mjs";
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 
 const fixture = JSON.parse(
   readFileSync(new URL("./fixtures/property_commercial/real_notices.json", import.meta.url)),
@@ -362,11 +361,8 @@ test("measureDispositionSaleClassSplit reports non-sale vs sale classes", () => 
 
 // Direct characterization of render gate via source contracts (avoids full index sandbox).
 test("property commercial detail source gates on sale_eligible and omits apology boxes", () => {
-  const src = SITE_SOURCE;
   const detailSrc = commercialUiSource;
   assert.match(detailSrc, /sale_eligible/);
-  assert.match(src, /function commercialSaleSignalsFallback/);
-  assert.match(src, /renderPropertyCommercialDetail/);
   // Absent-means-absent: price none / deal insufficient / bid none / comparables / persona not inline.
   assert.doesNotMatch(detailSrc, /property_commercial_price_none_html/);
   assert.doesNotMatch(detailSrc, /property_commercial_deal_insufficient_html/);
@@ -375,10 +371,4 @@ test("property commercial detail source gates on sale_eligible and omits apology
   assert.doesNotMatch(detailSrc, /property_commercial_persona_html/);
   // Internal extraction methodology does not render on the notice.
   assert.doesNotMatch(detailSrc, /inline-disclose|property_commercial_provenance_html/);
-  // Disposition spine no longer emits empty-stage not-yet-ingested cards in the detail path.
-  const spineSrc = src.slice(
-    src.indexOf("function propertyDispositionSpineHTML"),
-    src.indexOf("function propertyCommercialDetailHTML"),
-  );
-  assert.doesNotMatch(spineSrc, /disposition_stage_not_yet_ingested_html/);
 });

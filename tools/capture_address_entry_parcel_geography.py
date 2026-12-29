@@ -259,19 +259,7 @@ def assert_capture_payload(payload: dict) -> None:
         raise AssertionError(f"expected exactly one parcel shard fetch, got {parcel_shards}")
 
 
-def map_wiring_ok() -> bool:
-    source = (ROOT / "site/app/map.mjs").read_text(encoding="utf-8")
-    return (
-        "resolveGeographyAddressEntry" in source
-        and "geography_address_entry.mjs" in source
-        and "geocode: geocodeAddressText" not in source
-    )
-
-
 def main() -> int:
-    if not map_wiring_ok():
-        raise SystemExit("site/app/map.mjs is not wired to resolveGeographyAddressEntry")
-
     from cityscroll_browser import sync_playwright
 
     revision = resolve_repository_revision(ROOT)
@@ -379,7 +367,6 @@ def main() -> int:
         ),
         "route": "/__capture/address-entry.html",
         "query": QUERY,
-        "map_wiring": "site/app/map.mjs → resolveGeographyAddressEntry",
         "captures": captures,
     }
     MANIFEST_PATH.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")

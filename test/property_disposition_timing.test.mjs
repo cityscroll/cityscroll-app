@@ -1,4 +1,3 @@
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 /**
  * Characterization: property civic-time registration + disposition-timing ECDFs.
  *
@@ -45,7 +44,6 @@ const model = JSON.parse(
 const multiFixture = JSON.parse(
   readFileSync(join(ROOT, "test/fixtures/property_disposition/multi_notice_bbl.json"), "utf8"),
 );
-const indexHtml = SITE_SOURCE;
 const i18n = readFileSync(join(ROOT, "site/i18n.js"), "utf8");
 
 test("property disposition event kinds are registered (fail-closed vocabulary)", () => {
@@ -202,11 +200,7 @@ test("phase view attaches cohort estimate when hearing matched and auction empty
   assert.ok(workerAttached.disposition_timing_estimate?.pattern_line);
 });
 
-test("product surface wires estimate chrome, formula, and cohort copy keys", () => {
-  assert.match(indexHtml, /data-property-disposition-timing="1"/);
-  assert.match(indexHtml, /data-prediction-subject="property-sale-timing"/);
-  assert.match(indexHtml, /disposition_timing_estimate/);
-  assert.match(indexHtml, /flags-and-historical-patterns\/\?lang=.*#property-sale-timing/);
+test("timing estimate copy keys and guide wording are published", () => {
   assert.match(i18n, /disposition_timing_estimate_html/);
   const guide = readFileSync(new URL("../site/guide/_articles/flags-and-historical-patterns.md", import.meta.url), "utf8");
   assert.match(guide, /auction publication to the scheduled event, not hearing to sale/);

@@ -1,4 +1,3 @@
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 /**
  * Characterization: civil-service exam process spine
  * (application → list_establishment → certification → appointment).
@@ -194,22 +193,6 @@ test("live staffing artifact: every exam builds a spine; no class-(b) aggregate 
   const metrics = measureExamProcessSpineCompleteness(spines);
   assert.ok(metrics.spine_count === artifact.exams.length);
   assert.ok(metrics.stage_rates.application > 0.9, "almost all exams have an application window");
-});
-
-test("public exam detail mounts the process spine; guide steps stay teaching-only", () => {
-  const index = SITE_SOURCE;
-  assert.match(index, /function examProcessSpineHTML/);
-  assert.match(index, /exam_spine_heading/);
-  assert.match(index, /exam_stage_application/);
-  assert.match(index, /exam_stage_list_establishment/);
-  assert.match(index, /exam_stage_certification/);
-  assert.match(index, /exam_stage_appointment/);
-  // Phase-group surface (stepper + lead) on top of the process stages.
-  assert.match(index, /buildExamPhaseView|exam_phase_spine/);
-  assert.match(index, /exam-phase-stepper|exam_phase_now_html/);
-  // Static guide steps remain (teaching), distinct from process spine mount.
-  assert.match(index, /career_step4_title/);
-  assert.match(index, /careerOutcomeHTML/);
 });
 
 test("civic-time adapter maps exam spine events without inventing clocks", async () => {

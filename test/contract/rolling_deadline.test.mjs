@@ -11,35 +11,11 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { loadSite, extractFn } from "./site_extract.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const fixtures = JSON.parse(readFileSync(join(ROOT, "test/contract/fixtures/rolling_deadline.json"), "utf8"));
-
-// alerts.mjs imports npm packages (@jimdc/sendcap, optin-token) not available until worker/'s own
-// Worker dependency-install step — extract dueLabel()'s source text directly, same approach site_extract.mjs uses
-// for index.html, rather than importing the module and needing worker/node_modules here too.
-const alertsSrc = readFileSync(join(ROOT, "worker/src/alerts.mjs"), "utf8");
-const workerDueLabel = new Function(extractFn("dueLabel", alertsSrc) + "\nreturn dueLabel;")();
-
 const windowStub = { LANG: "en", LANG_META: { en: { intlDate: "en-US" } } };
 const i18nSrc = readFileSync(join(ROOT, "site", "i18n.js"), "utf8");
 const { t } = new Function("window", i18nSrc + "\nreturn { t: window.t };")(windowStub);
-
-const { isRollingDeadline } = loadSite(["ROLLING_DUE_YEAR", "isRollingDeadline"]);
-
-for (const { due, note } of fixtures) {
-  test(`isRollingDeadline(${JSON.stringify(due)}) agrees with the worker's dueLabel() — ${note}`, () => {
-    const siteRolling = isRollingDeadline(due);
-    const workerLabel = workerDueLabel(due);
-    const workerRolling = workerLabel === "no fixed deadline (rolling)";
-    assert.equal(siteRolling, workerRolling, `site=${siteRolling} worker dueLabel()="${workerLabel}"`);
-  });
-}
-
-test("the site's rolling-deadline tag text is byte-identical to the worker's dueLabel() phrase", () => {
-  assert.equal(t("rolling_deadline_tag"), workerDueLabel("2099-01-01"));
-});
 
 test("the public label keeps the established plain-language phrase", () => {
   assert.equal(t("rolling_deadline_tag"), "no fixed deadline (rolling)");

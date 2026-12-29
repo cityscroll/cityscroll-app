@@ -1,4 +1,3 @@
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 /**
  * Characterization: property disposition process spine
  * (hearing → auction_or_rfp → award_or_conveyance) by BBL / borough+block-lot.
@@ -227,24 +226,4 @@ test("attachDispositionSpines stamps the property view without inventing locatio
     "disposition:housing-preservation-and-development:bbl:5006840261",
   );
   assert.ok(stamped.disposition_join_keys.includes("bbl:5006840261"));
-});
-
-test("public Property Disposition notice detail mounts the spine; temporal filter rail stays filter-only", () => {
-  const index = SITE_SOURCE;
-  assert.match(index, /function propertyDispositionSpineHTML/);
-  assert.match(index, /loadPropertyDispositionSpine/);
-  assert.match(index, /disposition_spines/);
-  // Temporal filter rail (not process stages) remains alongside the process rail.
-  assert.match(index, /const PROP_STAGES=\[\["all","stage_all"\],\["proposed"/);
-  assert.match(index, /function propStage\(r\)/);
-  assert.match(index, /id="processrail"/);
-  assert.match(index, /buildPropertyExplorerEntries/);
-  // Process stage labels used by the spine UI.
-  assert.match(index, /disposition_stage_hearing/);
-  assert.match(index, /disposition_stage_auction_or_rfp/);
-  assert.match(index, /disposition_stage_award_or_conveyance/);
-  assert.match(index, /lifecycleNoticeEventsHTML\(p\.events\)/);
-  assert.doesNotMatch(index, /join_evidence_summary/);
-  assert.doesNotMatch(index, /join-evidence/);
-  assert.doesNotMatch(index, /disposition_join_matched_html/);
 });

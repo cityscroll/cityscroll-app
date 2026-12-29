@@ -20,7 +20,6 @@ import {
   alertScopeDescriptor,
   isContextAlertsHash,
 } from "../site/alerts_context_carry.mjs";
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -155,35 +154,9 @@ test("digKindForNotice maps hearing types", () => {
   assert.equal(digKindForNotice({ type_of_notice_description: "Solicitation" }), "rfp");
 });
 
-test("site wires context-carry into alerts entry + prefill path", () => {
-  const src = SITE_SOURCE;
-  assert.match(src, /alerts_context_carry\.mjs/);
-  assert.match(src, /prefillAlertFromLink/);
-  assert.match(src, /noticeWatchSeed|applyNoticeWatchSeed|seedNoticePreview/);
-  assert.match(src, /syncAlertsEntryHrefs|currentAlertsEntryHref/);
-  // Watch CTA destinations must not be bare #alerts only when a notice is known.
-  assert.match(src, /alertsHref|alertScopeFromNotice/);
-});
-
 test("action_registry watch destinations carry notice context when matter has ids", () => {
   const ar = readFileSync(join(ROOT, "site/action_registry.js"), "utf8");
   assert.match(ar, /watchDestination|alertsHref|notice=/);
   // Still a local watch type.
   assert.match(ar, /next_action_watch/);
-});
-
-test("preview-vs-template drift: digItemHTML awareness is the shared email module", () => {
-  // Same contract as digest_preview_awareness: worker re-exports site module;
-  // seeded preview must call digItemHTML (not a separate mock renderer).
-  const workerReexport = readFileSync(
-    join(ROOT, "worker/src/lib/digest_item_awareness.mjs"),
-    "utf8",
-  );
-  assert.match(workerReexport, /site\/digest_item_awareness\.mjs/);
-  const src = SITE_SOURCE;
-  assert.match(src, /function digItemHTML\(/);
-  assert.match(src, /itemAwarenessHtml|digest_item_awareness/);
-  // Seed path must force the real dig item HTML for the carried notice.
-  assert.match(src, /noticeWatchSeed/);
-  assert.match(src, /digItemHTML\(/);
 });

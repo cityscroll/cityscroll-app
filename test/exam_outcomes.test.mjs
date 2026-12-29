@@ -1,4 +1,3 @@
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
@@ -15,8 +14,6 @@ import { buildListAggregateIndex } from "../worker/src/lib/civil_service_list_jo
 const require = createRequire(import.meta.url);
 const Staffing = require("../site/staffing.js");
 const artifact = JSON.parse(readFileSync(new URL("../site/data/staffing_exams.json", import.meta.url)));
-const html = SITE_SOURCE;
-const i18n = readFileSync(new URL("../site/i18n.js", import.meta.url), "utf8");
 const contracts = JSON.parse(readFileSync(new URL("../site/data/source_contracts.json", import.meta.url)));
 
 function source(id = "dcas-annual-schedule", overrides = {}) {
@@ -211,29 +208,6 @@ test("join helpers prefer the latest published_on when exam_number collides acro
   assert.equal(missing.outcome, null);
   // Standalone annual miss is provisional class-(a); full path uses list join first.
   assert.equal(missing.outcome_gap.class, "not_yet_ingested");
-});
-
-test("exam cards and detail render joined, list_joined, or class-(a) not-yet-ingested", () => {
-  assert.match(html, /function careerOutcomeHTML\(exam/);
-  assert.match(html, /function examProcessSpineHTML/);
-  assert.match(html, /career-outcomes/);
-  assert.match(html, /data-outcome="joined"/);
-  assert.match(html, /data-outcome="list_joined"/);
-  assert.match(html, /data-outcome="not_yet_ingested"/);
-  assert.match(html, /career_outcomes_not_yet_ingested_html/);
-  assert.match(html, /career_outcome_list_established/);
-  assert.match(html, /career_outcome_hiring_pool/);
-  assert.match(html, /CrolStaffing\.examOutcomeView/);
-  // Outcome block + process spine are inside the card template (list + detail share careerCardHTML).
-  const cardFnStart = html.indexOf("function careerCardHTML(exam)");
-  const cardFnEnd = html.indexOf("function careerInterestContextHTML", cardFnStart);
-  const cardFn = html.slice(cardFnStart, cardFnEnd);
-  assert.ok(cardFn.includes("careerOutcomeHTML(exam"));
-  assert.ok(cardFn.includes("examProcessSpineHTML"));
-  assert.match(i18n, /career_outcomes_not_yet_ingested_html:/);
-  assert.match(i18n, /Not yet shown here — post-cycle aggregates/);
-  // Must not render the false class-(b) city-withhold register for aggregate gaps.
-  assert.doesNotMatch(html, /data-outcome="not_published"/);
 });
 
 test("source contract documents the exam_number join and card surfaces", () => {

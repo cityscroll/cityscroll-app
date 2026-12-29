@@ -448,7 +448,6 @@ test/helpers/near_you_place_suggestions_fixture.mjs
 test/helpers/near_you_section_isolation_fixture.mjs
 test/helpers/parks_meetings_window.mjs
 test/helpers/parks_rules_window.mjs
-test/helpers/site_source.mjs
 test/helpers/test_clock.mjs
 test/support/document_corpus_fixture.mjs
 tools/agents_router_guard.mjs
