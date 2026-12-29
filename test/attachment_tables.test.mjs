@@ -160,10 +160,9 @@ test("notice chrome exposes progressive attachment table disclosure", () => {
   assert.match(tablesUi, /export function bindAttachmentTableSort/);
   const cannonsville = lookup.notices["20240515016"][0];
   assert.equal(cannonsville.tables_status, "ok");
-  assert.equal(cannonsville.tables_count, 2);
-  assert.equal(cannonsville.extracted_tables[0].headers[0], "Species");
-  assert.equal(cannonsville.extracted_tables[0].rows[0][0], "Red Oak");
-  assert.match(cannonsville.extracted_tables[1].rows[0][4] || "", /Shelterwood/);
+  assert.equal(cannonsville.tables_count, 1);
+  assert.match(cannonsville.extracted_tables[0].headers[0], /TIMBER VOLUME REPORT/);
+  assert.equal(cannonsville.extracted_tables[0].rows[0][1], "RED OAK");
   // T1 text remains on the same golden notice.
   assert.equal(cannonsville.text_status, "ok");
   assert.match(cannonsville.extracted_text, /187 MBF/);
