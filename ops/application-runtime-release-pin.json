@@ -2,8 +2,8 @@
   "schema": "cityscroll.application_runtime_release_pin.v1",
   "origin": "https://cityscroll.org",
   "public_asset_prefix": "/wincitywork/assets/application-runtime",
-  "bundle_sha256": "98c63ff284814360a966ec353a62df02ad3958d7f71d7543601f47e201edf6ab",
-  "source_inventory_sha256": "e37153ee148de63532246262ec514d534182ffba96b24ee8223cceede7537fdf",
+  "bundle_sha256": "42e03ce46de5867867a933d33eb9cffb7f88f97fb28b00ce6f6ac787207bdd98",
+  "source_inventory_sha256": "1f9a66b9e88ca8ecbf82bf67521096eb7e1cf4e02351da5977ab45d7a6e52755",
   "entrypoint_count": 12,
   "chunk_count": 35,
   "entrypoints": {
@@ -33,8 +33,8 @@
     },
     "main": {
       "legacy_url": "/app/main.mjs",
-      "bundle_url": "/wincitywork/assets/application-runtime/chunks/main-IYHQ6FW4.mjs",
-      "sha256": "f8cdbca69f2c9800e25533f4cb43640b5b321ecddcd32a3ce6091a79f1065f54",
+      "bundle_url": "/wincitywork/assets/application-runtime/chunks/main-2FB44EVX.mjs",
+      "sha256": "89b7ba3dc7cd9c4fc55acc15a2a876f5788cb73f7a1e64a00f9540b8c34e4d1d",
       "bytes": 4940
     },
     "map": {
@@ -82,7 +82,7 @@
   },
   "boot_chains": {
     "notice": [
-      "/wincitywork/assets/application-runtime/chunks/main-IYHQ6FW4.mjs",
+      "/wincitywork/assets/application-runtime/chunks/main-2FB44EVX.mjs",
       "/home_default_watch.mjs",
       "/notice_document_composition.mjs",
       "/wincitywork/assets/application-runtime/chunks/chunk-core-F7PVLZ5J.mjs",
@@ -111,7 +111,7 @@
       "/wincitywork/assets/application-runtime/chunks/chunk-boot-6CC274AV.mjs"
     ],
     "other": [
-      "/wincitywork/assets/application-runtime/chunks/main-IYHQ6FW4.mjs",
+      "/wincitywork/assets/application-runtime/chunks/main-2FB44EVX.mjs",
       "/home_default_watch.mjs",
       "/wincitywork/assets/application-runtime/chunks/chunk-core-F7PVLZ5J.mjs",
       "/scope_v0.mjs",
@@ -140,7 +140,7 @@
       "/wincitywork/assets/application-runtime/chunks/chunk-boot-6CC274AV.mjs"
     ],
     "home": [
-      "/wincitywork/assets/application-runtime/chunks/main-IYHQ6FW4.mjs",
+      "/wincitywork/assets/application-runtime/chunks/main-2FB44EVX.mjs",
       "/home_default_watch.mjs",
       "/home_entry.mjs"
     ]
@@ -149,7 +149,7 @@
     {
       "path": "wincitywork/assets/application-runtime/manifest.json",
       "url": "/wincitywork/assets/application-runtime/manifest.json",
-      "sha256": "6bc242c6cd55f54f4f5ebdc30a93f4a7c59bce68533f59eeb0bf21e67a62aaff",
+      "sha256": "c6f6bcb4b01212682ceb466ca105e4d6f2fec1b51563f5d411764ea8e62c03bc",
       "bytes": 32161
     },
     {
@@ -244,10 +244,10 @@
       "static_imports": []
     },
     {
-      "path": "wincitywork/assets/application-runtime/chunks/chunk-money-history-NSWTESCU.mjs",
-      "url": "/wincitywork/assets/application-runtime/chunks/chunk-money-history-NSWTESCU.mjs",
-      "sha256": "c830ab4ba42397fd55f739a233df89298de41db73b35463a6c5803d552e2dea7",
-      "bytes": 42222,
+      "path": "wincitywork/assets/application-runtime/chunks/chunk-money-history-IELN6S3L.mjs",
+      "url": "/wincitywork/assets/application-runtime/chunks/chunk-money-history-IELN6S3L.mjs",
+      "sha256": "521aafa7a0e75823e6d819bbc8ea9ee2eace8053ff09a3f69f6c7297fb757099",
+      "bytes": 43533,
       "static_imports": []
     },
     {
@@ -342,9 +342,9 @@
       "static_imports": []
     },
     {
-      "path": "wincitywork/assets/application-runtime/chunks/main-IYHQ6FW4.mjs",
-      "url": "/wincitywork/assets/application-runtime/chunks/main-IYHQ6FW4.mjs",
-      "sha256": "f8cdbca69f2c9800e25533f4cb43640b5b321ecddcd32a3ce6091a79f1065f54",
+      "path": "wincitywork/assets/application-runtime/chunks/main-2FB44EVX.mjs",
+      "url": "/wincitywork/assets/application-runtime/chunks/main-2FB44EVX.mjs",
+      "sha256": "89b7ba3dc7cd9c4fc55acc15a2a876f5788cb73f7a1e64a00f9540b8c34e4d1d",
       "bytes": 4940,
       "static_imports": []
     },
