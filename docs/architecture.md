@@ -39,7 +39,7 @@ updated: 2026-11-09
 sources:
   - README.md
   - site/index.html
-  - /wincitywork/assets/application-runtime/chunks/main-IYHQ6FW4.mjs
+  - /wincitywork/assets/application-runtime/chunks/main-2FB44EVX.mjs
   - docs/module-map.md
   - docs/evidence/index-module-split.json
   - site/external_awards.js
@@ -207,7 +207,7 @@ Reader on cityscroll.org / www.cityscroll.org
               /browse, /now, /agencies/*, guide and constellation documents)
 
 Browser (site/index.html: inline CSS + static markup)
-  /wincitywork/assets/application-runtime/chunks/main-IYHQ6FW4.mjs → compiled application runtime
+  /wincitywork/assets/application-runtime/chunks/main-2FB44EVX.mjs → compiled application runtime
         ├──►  site/data/* + page-specific materialized read models (resident reads)
         ├──►  api.cityscroll.org (D1/KV projections; snapshot-only public GET handlers)
         │
@@ -592,7 +592,7 @@ Check: `node --test test/facility-search-handoff.test.mjs test/facility-release-
 
 1 static site (`site/index.html` + the compiled application runtime + `site/data.html`) + 1 Cloudflare Worker, 7 lenses, public and operator API routes plus an inbound-email handler and queue consumer, 4 daily cron triggers (the 13:00 UTC chain is ingest → normalization/materialization → edge prewarm → queue fan-out), 4 KV namespaces + 1 D1 database (notices mirror + prior-cycle cache) + 2 Analytics Engine datasets + 2 queues, 6 secrets, 2 hard send caps; current visitor-state and collection paths are inventoried in [Collection and publication boundary](collection-and-publication-boundary.md). CityScroll-owned materialized read models serve ordinary views, while public-source access and durable snapshots provide graceful degradation and reproducibility.
 
-1. A visitor's request to canonical `cityscroll.org` is matched first against Worker zone routes: the site root `/` and `/near-you*` serve the Near You local discovery shell from the Worker; `/following*` and `/prefs*` are the other bounded reader documents. Remaining paths enter the Pages edge handler (`site/_worker.js` → `site/pages_edge.mjs`). A bounded set of canonical document routes is rendered there from static assets plus Worker projections; every other path is passed to `env.ASSETS`, which serves static artifacts including `site/index.html` (inline CSS + markup) and the compiled application runtime from `/wincitywork/assets/application-runtime/chunks/main-IYHQ6FW4.mjs` for hash and Browse surfaces. The deployed tree is a build output: the Pages release runs the build contract in `docs/release/cloudflare-native-builds.json` and generates `/browse`, `/now`, per-agency and per-community-board documents, and the i18n cache stamp.
+1. A visitor's request to canonical `cityscroll.org` is matched first against Worker zone routes: the site root `/` and `/near-you*` serve the Near You local discovery shell from the Worker; `/following*` and `/prefs*` are the other bounded reader documents. Remaining paths enter the Pages edge handler (`site/_worker.js` → `site/pages_edge.mjs`). A bounded set of canonical document routes is rendered there from static assets plus Worker projections; every other path is passed to `env.ASSETS`, which serves static artifacts including `site/index.html` (inline CSS + markup) and the compiled application runtime from `/wincitywork/assets/application-runtime/chunks/main-2FB44EVX.mjs` for hash and Browse surfaces. The deployed tree is a build output: the Pages release runs the build contract in `docs/release/cloudflare-native-builds.json` and generates `/browse`, `/now`, per-agency and per-community-board documents, and the i18n cache stamp.
 2. Picking a lens consumes page-specific materialized read models and snapshot-only Worker projections. Publisher APIs are confined to scheduled/manual acquisition and non-required source-contract monitors; request-dependent search executes over retained indexes.
 3. Server-only features route to `api.cityscroll.org`: `/nl` (plain English → filters via Claude Haiku, metered by `NL_METER`), `/subscribe`→`/unsubscribe` (immediate enrollment with welcome/manage links; rate-limited and fail-closed without token/send secrets), feeds, `/batch`, `/agencies`, `/inv`, `/stats`, `/feedback` (rate-limited; notifies `feedback@cityscroll.org`), keyed `/admin/*` and `/usage`.
 4. The forecasting layer (`/checkbook` + `/forecast`) parses historical Checkbook NYC contract terms into estimated expirations (`fc:<stem>` in `ALERT_STATE`) and renders them in the profile timeline. Official procurement-plan rows are disabled; the cleanup job removes stale `plan:` keys.
