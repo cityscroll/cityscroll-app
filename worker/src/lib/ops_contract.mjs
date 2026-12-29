@@ -745,6 +745,15 @@ export const AUTH_CLASSES = Object.freeze([
       + "(min 32 chars). Never commit the secret.",
   },
   {
+    id: "MCP_DEVELOPER_KEY",
+    presentation: ["HMAC token via X-CityScroll-MCP-Developer"],
+    fail_closed: "Off until a value of at least 32 characters is set; an invalid token is ignored and the request meters by address",
+    description:
+      "Signs short-lived tokens for internal testing of POST /mcp. A valid token gives the request the "
+      + "developer daily limit and the developer observation class, and nothing else. Configure with "
+      + "wrangler secret put MCP_DEVELOPER_KEY. Never commit the secret.",
+  },
+  {
     id: "Access",
     presentation: ["Cloudflare Access (or equivalent) in front of private desk"],
     fail_closed: "Desk-side only; this worker does not enforce Access JWTs on /admin/*",

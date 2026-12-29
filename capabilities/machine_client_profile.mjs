@@ -45,6 +45,9 @@ export const MACHINE_CLIENT_METER = "mcpclient";
 /** Meter name the endpoint uses for anonymous callers (unchanged pre-existing behavior). */
 export const ANONYMOUS_ADDRESS_METER = "mcpip";
 
+/** Meter name for internal testing: a request with a valid MCP developer token, by address. */
+export const DEVELOPER_TOKEN_METER = "mcpdev";
+
 /** Resolution states returned by `resolveMachineClientProfile`. */
 export const MACHINE_CLIENT_RESOLUTIONS = Object.freeze([
   "anonymous",
@@ -328,11 +331,15 @@ export function anyProfileSecretConfigured(env, profiles = MACHINE_CLIENT_PROFIL
 /**
  * The quota identity for a request. A profile meters by its own stable id, so a gateway
  * that collapses many users onto one address no longer shares one address bucket; an
- * anonymous caller keeps the pre-existing per-address meter.
+ * anonymous caller keeps the pre-existing per-address meter. `developer` is true only when
+ * the endpoint verified an MCP developer token on the request; a named profile still wins.
  */
-export function machineClientMeterIdentity(profile, connectingAddress) {
+export function machineClientMeterIdentity(profile, connectingAddress, { developer = false } = {}) {
   if (profile) {
     return { meter: MACHINE_CLIENT_METER, actor: profile.id, limit: profile.dailyRequestLimit, keyedBy: "client_profile" };
+  }
+  if (developer) {
+    return { meter: DEVELOPER_TOKEN_METER, actor: String(connectingAddress || "developer"), limit: null, keyedBy: "developer_token" };
   }
   return { meter: ANONYMOUS_ADDRESS_METER, actor: String(connectingAddress || ""), limit: null, keyedBy: "connecting_address" };
 }

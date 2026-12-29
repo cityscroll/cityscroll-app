@@ -4,7 +4,12 @@
 // the same Analytics Engine dataset but a different taxonomy_version allowlist, so these
 // rows never enter Site totals. Measurement failures never reject the MCP response.
 
-import { hasValidDeveloperExclusion, ANALYTICS_DEV_HEADER } from "../events.mjs";
+import {
+  ANALYTICS_DEV_HEADER,
+  createSignedToken,
+  hasValidDeveloperExclusion,
+  isValidSignedToken,
+} from "../events.mjs";
 import { DEFAULT_ANALYTICS_DATASET } from "./analytics.mjs";
 import {
   MCP_USAGE_COVERAGE_GAPS,
@@ -22,6 +27,14 @@ export const MCP_USAGE_MEASURED_SINCE_DEFAULT = "2026-09-16";
 export const MCP_USAGE_INGEST_VAR = "MCP_USAGE_INGEST_ENABLED";
 export const MCP_USAGE_OBSERVATION_CLASS_HEADER = "X-CityScroll-MCP-Observation-Class";
 export const MCP_USAGE_OBSERVATION_CLASS_QUERY = "observation_class";
+
+/** Header for internal testing of the tool endpoint. Its key, MCP_DEVELOPER_KEY, grants the developer meter and nothing else. */
+export const MCP_DEVELOPER_HEADER = "X-CityScroll-MCP-Developer";
+const MCP_DEVELOPER_TOKEN_CONTEXT = "cityscroll-mcp-developer";
+
+export function createMcpDeveloperToken(secret, nowMs = Date.now()) {
+  return createSignedToken(secret, MCP_DEVELOPER_TOKEN_CONTEXT, nowMs);
+}
 
 const MARKED_OBSERVATION_CLASSES = Object.freeze(["canary", "probe"]);
 
@@ -76,7 +89,7 @@ export function mcpUsageCollectionStatus(env) {
 
 /**
  * Resolve observation class from trusted exclusion mechanisms only.
- * - Valid developer-exclusion HMAC → developer
+ * - Valid developer-exclusion HMAC, or valid MCP developer token → developer
  * - Non-production ANALYTICS_ENVIRONMENT → developer
  * - Explicit canary/probe marking via header or query → canary|probe
  * - Everything else → production
@@ -86,14 +99,31 @@ export function mcpUsageCollectionStatus(env) {
  * product totals and never become verified external adoption on their own.
  */
 export async function resolveMcpObservationClass(req, env, nowMs = Date.now()) {
-  if (env?.ANALYTICS_ENVIRONMENT && env.ANALYTICS_ENVIRONMENT !== "production") {
-    return "developer";
-  }
+  return (await resolveMcpCallerClass(req, env, nowMs)).observationClass;
+}
+
+/**
+ * The observation class, and whether the request carried a valid MCP developer token. The
+ * class alone cannot say so: a non-production environment and a valid analytics exclusion
+ * token are also "developer", and neither grants the developer meter.
+ */
+export async function resolveMcpCallerClass(req, env, nowMs = Date.now()) {
+  let developerTokenValid = false;
+  let excluded = false;
   try {
-    if (await hasValidDeveloperExclusion(req, env, nowMs)) return "developer";
+    developerTokenValid = await isValidSignedToken(
+      req.headers.get(MCP_DEVELOPER_HEADER), env?.MCP_DEVELOPER_KEY, MCP_DEVELOPER_TOKEN_CONTEXT, nowMs,
+    );
+    excluded = developerTokenValid || await hasValidDeveloperExclusion(req, env, nowMs);
   } catch {
     // Exclusion failures count as production; never throw into the request path.
   }
+  return { observationClass: observationClassOf(req, env, excluded), developerTokenValid };
+}
+
+function observationClassOf(req, env, excluded) {
+  if (env?.ANALYTICS_ENVIRONMENT && env.ANALYTICS_ENVIRONMENT !== "production") return "developer";
+  if (excluded) return "developer";
 
   let declared = "";
   try {

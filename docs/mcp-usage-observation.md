@@ -29,7 +29,7 @@ client cached that catalog.
 | Class | How it is reached | Product totals |
 | --- | --- | --- |
 | `production` | Default for ordinary requests | Included |
-| `developer` | Valid `X-CROL-Analytics-Dev` HMAC, or non-production `ANALYTICS_ENVIRONMENT` | Excluded |
+| `developer` | Valid `X-CROL-Analytics-Dev` HMAC, valid `X-CityScroll-MCP-Developer` HMAC, or non-production `ANALYTICS_ENVIRONMENT` | Excluded |
 | `canary` / `probe` | Explicit operator marking via header or query | Excluded |
 
 Anonymous or unknown provenance never becomes verified external adoption. Spoofed developer

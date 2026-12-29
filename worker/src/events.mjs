@@ -15,7 +15,12 @@ const DEV_TOKEN_CONTEXT = "crol-analytics-dev-exclusion";
 const DEV_TOKEN_MAX_AGE_SECONDS = 5 * 60;
 const DEV_TOKEN_FUTURE_SKEW_SECONDS = 30;
 
-export async function createDeveloperExclusionToken(secret, nowMs = Date.now()) {
+export function createDeveloperExclusionToken(secret, nowMs = Date.now()) {
+  return createSignedToken(secret, DEV_TOKEN_CONTEXT, nowMs);
+}
+
+/** A five-minute token for one purpose. `context` is signed, so a token for one purpose is not valid for another. */
+export async function createSignedToken(secret, context, nowMs = Date.now()) {
   if (String(secret || "").length < 32) return null;
   const timestamp = String(Math.floor(nowMs / 1000));
   const encoder = new TextEncoder();
@@ -30,7 +35,7 @@ export async function createDeveloperExclusionToken(secret, nowMs = Date.now()) 
     const signature = new Uint8Array(await crypto.subtle.sign(
       "HMAC",
       key,
-      encoder.encode(`${DEV_TOKEN_CONTEXT}\n${timestamp}`),
+      encoder.encode(`${context}\n${timestamp}`),
     ));
     const encoded = btoa(String.fromCharCode(...signature))
       .replace(/\+/g, "-")
@@ -59,8 +64,13 @@ function decodeBase64Url(value) {
  * than inventing a second, drifting notion of "developer".
  */
 export async function hasValidDeveloperExclusion(req, env, nowMs) {
-  const secret = String(env?.ANALYTICS_DEV_KEY || "");
-  const token = req.headers.get(ANALYTICS_DEV_HEADER) || "";
+  return isValidSignedToken(req.headers.get(ANALYTICS_DEV_HEADER), env?.ANALYTICS_DEV_KEY, DEV_TOKEN_CONTEXT, nowMs);
+}
+
+/** Verify a token from createSignedToken. An unset or short secret accepts nothing. */
+export async function isValidSignedToken(presented, signingKey, context, nowMs) {
+  const secret = String(signingKey || "");
+  const token = String(presented || "");
   if (secret.length < 32 || token.length > 160) return false;
 
   const [version, timestampRaw, signatureRaw, ...extra] = token.split(".");
@@ -90,7 +100,7 @@ export async function hasValidDeveloperExclusion(req, env, nowMs) {
       "HMAC",
       key,
       signature,
-      encoder.encode(`${DEV_TOKEN_CONTEXT}\n${timestampRaw}`),
+      encoder.encode(`${context}\n${timestampRaw}`),
     );
   } catch {
     // A malformed token or unavailable secret counts normally; exclusion always fails closed.

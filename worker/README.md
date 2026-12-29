@@ -473,7 +473,9 @@ CROL_WORKER_URL=https://api.cityscroll.org npm run test:live   # live e2e over e
 
 Secrets (set outside the repository via Wrangler): `ANTHROPIC_API_KEY`, `RESEND_API_KEY`,
 `TOKEN_SECRET`, `TURNSTILE_SECRET`, `USAGE_KEY`, `ADMIN_KEY`, `SHADOW_STATUS_KEY`,
-`ANALYTICS_READ_TOKEN`, `ANALYTICS_DEV_KEY`, and `DEPRECATED_OPT_IN_RECOVERY_MANIFEST_JSON`.
+`ANALYTICS_READ_TOKEN`, `ANALYTICS_DEV_KEY`, `MCP_DEVELOPER_KEY`, and
+`DEPRECATED_OPT_IN_RECOVERY_MANIFEST_JSON`. `MCP_DEVELOPER_KEY` signs tokens for
+[internal testing of `/mcp`](../docs/machine-client-profiles.md#internal-testing) and grants nothing else.
 `SHADOW_STATUS_KEY`
 is an optional read-only secret accepted **only** on `GET /admin/digest-shadow`; when absent, that
 route falls back to `ADMIN_KEY` as before.

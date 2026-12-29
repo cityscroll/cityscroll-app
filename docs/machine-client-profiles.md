@@ -1,14 +1,16 @@
 # Machine-client profiles for the tool endpoint
 
-`POST /mcp` accepts three kinds of caller. This page is the operator contract for the third.
+`POST /mcp` accepts four kinds of caller. This page is the operator contract for the named
+profile, and says how to test the endpoint without using up a public caller's limit.
 
 | Caller | Credential | Inventory | Quota key |
 | --- | --- | --- | --- |
 | Anonymous | none | full | connecting address |
 | Endpoint-wide bearer | `MCP_BEARER_TOKEN` | full | connecting address |
 | Named profile | a profile secret binding | the profile's allowlist | the profile id |
+| Internal testing | a token signed with `MCP_DEVELOPER_KEY` | full | the developer bucket for that address |
 
-The first two are unchanged. Adding a profile does not alter them. Unmatched bearers follow
+Adding a profile does not alter the first two. Unmatched bearers follow
 the fail-closed rule under [Rotation](#rotation).
 
 `capabilities/machine_client_profile.mjs` owns the declarations, the resolution rules, and the
@@ -74,6 +76,47 @@ the grant.
 
 Actor identifiers are hashed before they become KV keys (`worker/src/lib/meter.mjs`), so neither
 a profile id nor an address appears directly in a key name.
+
+## Internal testing
+
+Our own tests must not spend the anonymous limit. In order of preference:
+
+1. **The local server.** It runs the real handler over this checkout's data, sends nothing to
+   Cloudflare, and has no daily limit. At the start it lists the tools it can answer.
+   `--data-plane-dir <dir>` adds bid openings, vendor payments and capital projects from a copy of
+   their published files, such as `<dir>/data/bid-ledger/index.json`.
+
+   ```
+   make prepare-offline
+   node tools/serve_local_mcp.mjs
+   ```
+
+   `make prepare-offline` writes generated files, so use a disposable checkout.
+
+2. **The live endpoint with a developer token**, only when the question is about the deployed
+   system.
+
+   ```
+   node tools/mcp_developer_call.mjs --tool browse_rules --args '{"limit":1}'
+   ```
+
+   The tool reads the signing key from `MCP_DEVELOPER_KEY`, or from the file named by
+   `CITYSCROLL_MCP_DEVELOPER_KEY_FILE`, which must have mode 0600. It makes a token that lasts five minutes
+   and never prints the key or the token. `--dry-run` shows the request without sending it.
+
+3. **Never the anonymous bucket.**
+
+A valid token in `X-CityScroll-MCP-Developer` meters the request under `mcpdev`, in the developer
+bucket for that address: 20,000 a day, or `MCP_DEVELOPER_MAX_PER_DAY` when that is set. Over the
+limit it gets the same `429` as anyone else. Tools, answers and the plain-English limit are those
+of an anonymous caller, and the request is recorded as developer use, not public use. A missing,
+expired or invalid token is ignored, and the request counts in the public bucket for its address.
+A named profile keeps its own meter even with a token.
+
+`MCP_DEVELOPER_KEY` grants this bucket and nothing else. `ANALYTICS_DEV_KEY` does not grant it: that
+key's token only marks a request as developer use. Set the key, at least 32 characters, with
+`wrangler secret put MCP_DEVELOPER_KEY`; to rotate it, put a new value and replace the local copies.
+Tokens signed with the old value stop working at once. While the binding is unset, the path is off.
 
 ## Credentials
 
