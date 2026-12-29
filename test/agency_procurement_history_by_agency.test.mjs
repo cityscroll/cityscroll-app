@@ -96,6 +96,45 @@ test('rolling placeholders are counted as exclusions and lower the usable share'
   assert.equal(a.response_window.usable_due_date_share, 0.905);
 });
 
+// When a deadline moves, the City Record usually keeps one notice, retitled "Bid Extension: ...", whose due date
+// is the moved one. Publication to that date is not the time bidders were first given.
+const titled = (id, start, due, short_title) => ({
+  request_id: id, start_date: `${start}T00:00:00.000`, due_date: due && `${due}T00:00:00.000`, agency_name: 'Correction',
+  type_of_notice_description: 'Solicitation', section_name: 'Procurement', short_title,
+});
+
+test('a deadline that had already moved stays out of the median and is counted beside it', () => {
+  const rows = [
+    titled('20260101001', '2026-01-01', '2026-01-21', 'Boiler repair'),
+    titled('20260101002', '2026-01-01', '2026-01-31', 'Roof work, Bid Extension: see addendum'),
+    titled('20260101003', '2026-01-01', '2026-06-30', 'Bid Extension: Elevator repair'),
+    titled('20260101004', '2026-01-01', '2026-07-30', '  BID EXTENSION : Laundry equipment'),
+    titled('20260101005', '2026-01-01', null, 'Bid Extension: Kitchen repair'),
+  ];
+  const w = reducer.noticeMetrics(rows, { ...WINDOW, agencyId: 'correction' }).response_window;
+  assert.equal(w.median_calendar_days, 25);
+  assert.equal(w.eligible_notices, 2);
+  assert.deepEqual(w.excluded, { extended_deadline: 2, missing_or_invalid_due_date: 1 });
+  const published = build({ notices: rows, noticeCount: rows.length }).agencies.find((a) => a.agency_id === 'correction');
+  assert.equal(published.solicitations.notices, 5);
+  assert.equal(published.response_window.median_calendar_days, 25);
+  // An extended due date is still a printed due date, so the coverage share keeps counting it.
+  assert.equal(published.response_window.usable_due_date_share, 0.8);
+});
+
+test('an agency with only moved deadlines says so instead of blaming blank due dates', () => {
+  const rows = [titled('20260101003', '2026-01-01', '2026-06-30', 'Bid Extension: Elevator repair')];
+  const w = build({ notices: rows, noticeCount: 1 }).agencies.find((a) => a.agency_id === 'correction').response_window;
+  assert.equal(w.state, 'missing');
+  assert.equal(w.reason, 'only_extended_deadlines');
+  assert.equal(w.median_calendar_days, null);
+  assert.ok(h.AGENCY_HISTORY_REASONS[w.reason].text.length > 20);
+});
+
+test('the City Record query reads the title the extension rule needs', () => {
+  assert.ok(h.agencyHistoryQuery('2024-01-01', '2026-01-01', { limit: 1 }).$select.split(',').includes('short_title'));
+});
+
 test('a sparse agency publishes its small counts and says the sample is small', () => {
   const pension = rec('new-york-city-police-pension-fund');
   assert.equal(pension.solicitations.notices, 7);
