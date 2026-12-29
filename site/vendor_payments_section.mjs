@@ -117,16 +117,27 @@ function relatedPayees(payments, year) {
   return `<h3 id="vendor-related-payees">Paid under similar names</h3>${table("Payees with a similar name", "Payee", yearLabel(year), rows)}<p>Each is a separate payee and is not counted in the total above. A shared name does not prove shared ownership.</p>`;
 }
 
+/** Finished years in one table. The year still running is set apart, because part of a year is not comparable to a whole one. */
+function yearList(payments) {
+  const finished = payments.by_year.filter((held) => held.complete);
+  const running = payments.by_year.find((held) => !held.complete);
+  if (!finished.length) return "";
+  const years = table("What the City paid, by finished fiscal year", "Fiscal year", "Paid", finished.map((held) => figuresRow(esc(yearLabel(held)), held)));
+  const soFar = running
+    ? `<h3 id="vendor-paid-so-far">Fiscal ${esc(running.fiscal_year)} so far</h3><p>${esc(paidMoney(running.amount_usd))} in ${esc(plural(running.payments, "payment"))}, read ${esc(humanDateText(running.read_at))}. This year ends June 30, ${esc(running.fiscal_year)}.</p>`
+    : "";
+  return `<h3 id="vendor-paid-years">By fiscal year</h3>${years}<p>The City's fiscal year runs from July 1 to June 30.</p>${soFar}`;
+}
+
 export function renderVendorPayments(payments) {
   const year = leadYear(payments);
   const search = `${CHECKBOOK_SEARCH}?${new URLSearchParams({ search_term: payments.name })}`;
-  const years = table("What the City paid, by fiscal year", "Fiscal year", "Paid", payments.by_year.map((held) => figuresRow(esc(yearLabel(held)), held)));
   return renderNodeSection({
     heading: "What the City paid",
     headingId: "vendor-payments",
     extraClass: "vendor-payments",
     exportClass: "vendor_payments",
-    body: `${agencyTables(year)}<p>Payments to ${esc(payments.name)} as the main contractor. Money it received through another contractor is not included. <a href="${CHECKBOOK_HOME}">Checkbook NYC</a>, read ${esc(humanDateText(year.read_at))}. <a href="${esc(search)}">Search Checkbook NYC for this company</a>.</p><h3 id="vendor-paid-years">By fiscal year</h3>${years}<p>The City's fiscal year runs from July 1 to June 30.</p>${relatedPayees(payments, year)}`,
+    body: `${agencyTables(year)}<p>Payments to ${esc(payments.name)} as the main contractor. Money it received through another contractor is not included. <a href="${CHECKBOOK_HOME}">Checkbook NYC</a>, read ${esc(humanDateText(year.read_at))}. <a href="${esc(search)}">Search Checkbook NYC for this company</a>.</p>${yearList(payments)}${relatedPayees(payments, year)}`,
   });
 }
 

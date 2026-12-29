@@ -132,13 +132,14 @@ test("a year still running is never called complete and never leads a finished o
   const body = await readApi("AECOM", deployment());
   const [year] = body.vendor_payments.by_year;
   const running = { ...structuredClone(year), fiscal_year: 2027, complete: false, payments: 3, amount_usd: "5.00" };
-  body.vendor_payments.by_year.unshift(running);
+  body.vendor_payments.by_year.push(running);
   const view = buildVendorDocumentView("AECOM", body);
   const text = textOf(renderVendorCapabilityPage(view));
   assert.match(text, /paid this company \$108,535,490 in fiscal year 2026/);
-  assert.match(text, /Fiscal 2027 so far \$5 3/);
+  assert.match(text, /By fiscal year Fiscal year Paid Payments Fiscal 2026 \$108,535,490 11,835 The City's/);
+  assert.match(text, /Fiscal 2027 so far \$5 in 3 payments, read Dec 25, 2026\. This year ends June 30, 2027\./);
   assert.equal(vendorPageXmlPayload(view).city_payments.by_year.length, 2);
-  body.vendor_payments.by_year.pop();
+  body.vendor_payments.by_year.shift();
   body.vendor_payments.lead_year = { ...running, agency_count: 1 };
   assert.match(textOf(renderVendorCapabilityPage(buildVendorDocumentView("AECOM", body))), /paid this company \$5 so far in fiscal year 2027/);
 });
