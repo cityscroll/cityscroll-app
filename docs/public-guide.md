@@ -217,11 +217,10 @@ translations and records unresolved rejections. Import rejects unresolved entrie
 and writes into the existing dictionary blocks, so the normal i18n key, glossary,
 placeholder, reference and fallback checks cover the guide too.
 
-Rebuild with `node tools/build_guide_documents.mjs`. Its committed
-[`coverage matrix`](evidence/guide-language/coverage.json) contains one row per
-article and shipping locale. A missing or unchanged English paragraph is incomplete;
-protected identifiers and bound control labels are tracked as intentional source
-content. The complete rendered sweep is `python3 tools/capture_guide_languages.py`.
+Rebuild with `node tools/build_guide_documents.mjs`. The build and its `--check`
+mode evaluate every article in every shipping locale and stop on an incomplete pair.
+A missing or unchanged English paragraph is incomplete; protected identifiers and
+bound control labels are tracked as intentional source content. The complete rendered sweep is `python3 tools/capture_guide_languages.py`.
 It checks every page without JavaScript at phone and desktop widths, then exercises
 Spanish, Chinese and Arabic contextual-help and return journeys.
 

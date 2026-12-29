@@ -214,18 +214,6 @@
       ]
     },
     {
-      "id": "council-land-bridge",
-      "command": [
-        "tools/build_council_land_bridge.mjs"
-      ],
-      "covers": [
-        "tools/build_council_land_bridge.mjs"
-      ],
-      "after": [
-        "legislative-matters"
-      ]
-    },
-    {
       "id": "council-land-links",
       "command": [
         "tools/build_council_land_matter_links.mjs"
@@ -234,7 +222,7 @@
         "tools/build_council_land_matter_links.mjs"
       ],
       "after": [
-        "council-land-bridge"
+        "legislative-matters"
       ]
     },
     {
@@ -286,7 +274,6 @@
         "board-land-positions",
         "board-budget-requests-lookup",
         "board-graph-census",
-        "council-land-bridge",
         "council-land-links",
         "property-cohort",
         "council-committee-proceedings",
@@ -840,7 +827,6 @@
     "tools/build_community_board_land_positions.mjs",
     "tools/build_community_board_payroll_staff_count.mjs",
     "tools/build_council_committee_proceedings.mjs",
-    "tools/build_council_land_bridge.mjs",
     "tools/build_council_land_matter_links.mjs",
     "tools/build_cross_spine_shadow_census.mjs",
     "tools/build_data_health_page.mjs",

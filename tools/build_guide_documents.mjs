@@ -382,7 +382,6 @@ function main(argv) {
     const coverage = guideCoverageMatrix();
     const incomplete = coverage.rows.filter(row => row.status !== 'complete');
     if (incomplete.length) throw new GuideSourceError(`${incomplete.length} incomplete article-language pairs`);
-    documents.set(join(ROOT, 'docs/evidence/guide-language/coverage.json'), JSON.stringify(coverage, null, 2) + '\n');
   } catch (error) {
     if (!(error instanceof GuideSourceError) && !(error instanceof GuideSourceCoverageError)) throw error;
     console.error(error.message);

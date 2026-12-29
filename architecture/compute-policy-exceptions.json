@@ -9352,7 +9352,7 @@
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "f74faf874d43dcbe397b0685b3dbd3f8570893df9688a0ccbaae630e08266be8",
+          "input_digest": "45ce7a55b977ef46db24d1f3ab1adbd7bc524e8b2e13f26d5e3767836da3ce1b",
           "revisions": {
             "base": "origin/main"
           },
@@ -9361,22 +9361,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 514672,
+            "value": 427618,
             "unit": "KiB process rss"
           },
           "samples": [
-            7750.352709000001,
-            7649.055291000001,
-            5484.708959,
-            5853.162207999998,
-            6144.2093749999985
+            4551.221624999991,
+            4776.675458000012,
+            4510.369792000012,
+            5353.076916000005,
+            4580.622042000003
           ],
-          "median": 6144.2093749999985
+          "median": 4580.622042000003
         }
       },
-      "evidence_digest": "f2328ad67f214668226ceb60099cd4b13ca324a133b71a3cdbf62b0479239f08",
+      "evidence_digest": "d139f5457b0153a7317ade149ab8dab4612d44fb5e298a0a9ff37d475c2d9363",
       "expires_at": "2027-06-30",
-      "code_digest": "b6fbe3bced4d509340a9b695bfa8727b608f818d88c07677485a18e1c5cdca38"
+      "code_digest": "41c77d3d7b01ed187c7b34526e155b35438db85e385aab7e1c63ab63f0edc58d"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -11103,6 +11103,52 @@
         "action": "Repeat the benchmark when the input exceeds this row count."
       },
       "code_digest": "4340b157e38ec182ca9bdf0ab0a8ab28b427dd5a5a54a3f22864dc7027b6954b"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_council_land_matter_links.mjs",
+      "symbol": "buildCouncilLandMatterLinksLookup",
+      "owner": "land-records",
+      "input_scale": {
+        "max_rows": 2000,
+        "unit": "land use projects and Council matter rows in one offline build"
+      },
+      "budget": {
+        "value": 250,
+        "unit": "ms"
+      },
+      "rationale": "Runs once per data refresh, offline, over a few hundred projects and Council matters. No reader request runs it.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up build, then five timed builds from the published inputs: 237 land use projects and 313 meeting outcome records.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "9628972d73a84ae7c4fa5be0407902e558185b01d7aefbd7d97e450b641632b8",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 62198,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            21.12383299999999,
+            21.807625,
+            14.823709000000008,
+            17.702167000000003,
+            16.117208000000005
+          ],
+          "median": 17.702167000000003
+        }
+      },
+      "expires_at": "2027-12-31",
+      "code_digest": "115a63f9d35871ba506015470b62d81607e6b08efeba664a45b7befde635fd29",
+      "evidence_digest": "cffa7a0883fefb62909999f85747f953f9bce9b1b59daf6bdcc5fee277c764d2"
     }
   ]
 }
