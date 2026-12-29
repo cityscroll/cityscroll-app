@@ -514,32 +514,35 @@
       "rationale": "Browse-record assembly reads bounded observation snapshots for one procurement and adds the published budget field without a new index.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "Five new processes, each calling it for every one of the published contracts built from the 37,679 source records behind the 21,853 contracts published on December 29, 2026. The slowest single call of each is given.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "6d367ef9126056721b44eb74ea0dc5d305e95e9ba88b34dbc9bce9bbc1ebaea1",
+          "input_digest": "a8c580e05882fc0972814aa790fa9ac828b3af3a99965d58de1873d0d6bf37ae",
           "revisions": {
-            "incumbent": "origin/main@c18e0d9c480d20013fb66318e3acc69f1f54a2a1",
-            "candidate": "convoy/printed-identifiers"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 38.239,
+          "peak_memory": {
+            "value": 685072,
+            "unit": "KiB process rss"
+          },
           "samples": [
-            0.164791,
-            0.1365,
-            0.121084,
-            0.12475,
-            0.117209
+            0.7847079999996822,
+            0.9218329999998787,
+            0.8551659999998265,
+            0.8879590000001372,
+            1.199583999999959
           ],
-          "median": 0.12475
+          "median": 0.8879590000001372
         }
       },
-      "evidence_digest": "bd2fa835c2a0d41c3f91ca8d7843c3eadeca2e9abc0bac785104abb6e09fd2f4",
+      "evidence_digest": "50ce3510de791d7dd3220fdfff8c316728b47ffd5770a881183fd8ad07aa3692",
       "expires_at": "2027-12-31",
-      "code_digest": "44eb1603118e8a2c458ff48072e35870922d7cb92cf111de7b71821f6a387b18"
+      "code_digest": "4cc100adb5af2cb809eb7ac780e0a05ffde3579e4b39fa83fec888c800dfb193"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12654,7 +12657,7 @@
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "767a684c3b1226c44600e5087d9e8665f1b17b6429b34146d7fd564565559f0b",
+          "input_digest": "fe78b8ae9657226688481cfbe94fd2c903878316567369134facbaef92aac500",
           "revisions": {
             "base": "origin/main"
           },
@@ -12663,22 +12666,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 65898,
+            "value": 94128,
             "unit": "KiB process rss"
           },
           "samples": [
-            0.02641700000000924,
-            0.024166000000008125,
-            0.024124999999997954,
-            0.024041999999994346,
-            0.024540999999999258
+            0.020625000000023874,
+            0.019709000000005972,
+            0.02045900000001666,
+            0.019624999999990678,
+            0.019333999999986418
           ],
-          "median": 0.024166000000008125
+          "median": 0.019709000000005972
         }
       },
-      "evidence_digest": "f7d46d8d5c4251c9715e1d77848226106d62710fe73805be6e29e6ce3afe6b48",
+      "evidence_digest": "d47fb222a00c04c124e616be4da4c56f4c53358c9ab07d9773babdb4ee77ca41",
       "expires_at": "2027-12-31",
-      "code_digest": "d5c544ef172c454bf40ea642a688a8ab63cb33ad6df4260bdd8bf3d0ca8ad10e"
+      "code_digest": "30a69bb41244ba3083dcff66aae0f0e5f83e7da9bcb2021e842bb6a0321e657f"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -13804,6 +13807,98 @@
       "evidence_digest": "234bcf35a20759fa0623ca1b5c99b75ffa46e96cc201439fee88f4e63a055f55",
       "expires_at": "2027-12-31",
       "code_digest": "1e68452a07ea350961ed49ee9c011b57a9dd0a67ba6d37bf2d07cd562c950e54"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/procurement_object_contract.mjs",
+      "symbol": "buildProcurementObjects",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_rows": 60000,
+        "unit": "source records"
+      },
+      "budget": {
+        "value": 3000,
+        "unit": "ms"
+      },
+      "rationale": "Builds the contracts model once in each refresh, not in a request. The change adds one lookup by record reference.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "A warm-up run, then five new processes, each building once from the 37,679 source records behind the 21,853 contracts published on December 29, 2026.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "a8c580e05882fc0972814aa790fa9ac828b3af3a99965d58de1873d0d6bf37ae",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 520128,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            369.03599999999994,
+            366.21900000000005,
+            360.797958,
+            364.96025,
+            367.212542
+          ],
+          "median": 366.21900000000005
+        }
+      },
+      "evidence_digest": "24dac190ee3ab854fe60770ffc1570b0d0d7f217bea1883c0ebd628bf5fb12ff",
+      "expires_at": "2027-12-31",
+      "code_digest": "7a5fb5f5eb88c1db383c5a30ac3acbb5e6d06b360b5825e99bc98875ce8a6496"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/procurement_object_contract.mjs",
+      "symbol": "attachCityRecordObservations",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_rows": 60000,
+        "unit": "source records"
+      },
+      "budget": {
+        "value": 3000,
+        "unit": "ms"
+      },
+      "rationale": "Attaches award notices once in each refresh, not in a request. The samples time the whole build that calls it.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "A warm-up run, then five new processes, each building once from the 37,679 source records behind the 21,853 contracts published on December 29, 2026.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "a8c580e05882fc0972814aa790fa9ac828b3af3a99965d58de1873d0d6bf37ae",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 520128,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            369.03599999999994,
+            366.21900000000005,
+            360.797958,
+            364.96025,
+            367.212542
+          ],
+          "median": 366.21900000000005
+        }
+      },
+      "evidence_digest": "24dac190ee3ab854fe60770ffc1570b0d0d7f217bea1883c0ebd628bf5fb12ff",
+      "expires_at": "2027-12-31",
+      "code_digest": "4124243ebd35fc052ab7120a6a1d84b354be8579ef0722062ecae1f60bff00ab"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
