@@ -1978,3 +1978,64 @@ test("bsa-calendar skips hosted refresh without a document reader and is deliver
   assert.equal(skipped?.status, "skipped");
   assert.match(skipped?.reason || "", /hosted_refresh_required: false/);
 });
+
+test("keyword search gets the shared procurement read model from pinned inputs when a calendar refresh runs alone", () => {
+  const KEYWORD = "tools/build_keyword_search_index.mjs";
+  const MODEL = "site/data/shared_procurement_read_model.json";
+  const ROWS = "site/data/procurement_browse_rows.json";
+  for (const mode of ["absent", "present", "build-fails"]) {
+    withTempDirSync("calendar-keyword-input", (root) => {
+      const registry = canonical();
+      registry.first_class_artifacts = registry.first_class_artifacts.filter(({ id }) => id === "bsa-calendar");
+      fixtureJson(root, "ops/first-class-refresh/committed-read-models.json",
+        JSON.parse(readFileSync(join(ROOT, "ops/first-class-refresh/committed-read-models.json"), "utf8")));
+      fixtureJson(root, ROWS, { fixture: "tracked browse rows" });
+      if (mode === "present") fixtureJson(root, MODEL, { fixture: "retained model" });
+      const hydrate = pinnedInputs(root, {
+        "procurement-spine-sources": { [SPINE]: seed },
+        "ocp-awards-warehouse-lookup": { [AWARDS_INPUT]: { rows: [] } },
+        "analytics-payments": { [PAYMENTS_INPUT]: { rows: [] } },
+        "analytics-registered-contracts": { [REGISTERED_INPUT]: { rows: [] } },
+      });
+      const calls = [];
+      const receipt = runRefreshCommands(registry, {
+        root, now: WAREHOUSE_RUN_AT, deliveryOwners: new Map(),
+        spawn(executable, [file, ...args]) {
+          const tool = file.slice(root.length + 1);
+          calls.push(tool);
+          if (tool === HYDRATE) return hydrate(executable, [file, ...args]);
+          if (tool === SHARED) {
+            for (const input of [SPINE, AWARDS_INPUT, PAYMENTS_INPUT, REGISTERED_INPUT]) {
+              assert.ok(existsSync(join(root, input)), `${input} must be staged before the read model builds`);
+            }
+            if (mode === "build-fails") return { status: 9 };
+            fixtureJson(root, MODEL, { fixture: "built model" });
+            fixtureJson(root, ROWS, { rows: [] });
+            fixtureJson(root, "site/data/shared_procurement_read_model/shard-000.json", { rows: [] });
+          }
+          if (tool === KEYWORD) assert.ok(existsSync(join(root, MODEL)), "keyword search reads the procurement read model");
+          return { status: 0 };
+        },
+      });
+      const keyword = receipt.commands.find(({ command }) => command[1] === KEYWORD);
+      if (mode === "build-fails") {
+        assert.equal(receipt.status, "partial");
+        assert.equal(calls.includes(KEYWORD), false);
+        assert.equal(keyword.status, "skipped");
+        assert.equal(keyword.blocked_by, "contracts-procurement-rows");
+      } else {
+        assert.equal(receipt.status, "succeeded", mode);
+        assert.equal(keyword.status, "succeeded", mode);
+        assert.equal(calls.includes(SHARED), mode === "absent", mode);
+        if (mode === "absent") assert.ok(calls.indexOf(SHARED) < calls.indexOf(KEYWORD));
+      }
+      // A staged read input never reaches publication; a retained one stays.
+      assert.equal(existsSync(join(root, MODEL)), mode === "present", mode);
+      assert.deepEqual(JSON.parse(readFileSync(join(root, ROWS), "utf8")), { fixture: "tracked browse rows" }, mode);
+      assert.equal(existsSync(join(root, "site/data/shared_procurement_read_model")), false, mode);
+      for (const input of [SPINE, AWARDS_INPUT, PAYMENTS_INPUT, REGISTERED_INPUT]) {
+        assert.equal(existsSync(join(root, input)), false, `${mode}: ${input}`);
+      }
+    });
+  }
+});

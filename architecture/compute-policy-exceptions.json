@@ -3756,27 +3756,28 @@
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "38bfd31b7de70b874f5dc235b7664a64e3b12f7b91efe51dc89e3ff553c4a2b1",
+          "input_digest": "b9713106ef04cbda83a7321729d07580b470b0dda6dd781bcdb4a1d35646a658",
           "revisions": {
-            "candidate": "saved refresh progress"
+            "base": "origin/main@30fb97dfa82eb826e0c85875c37e9e86fff01141",
+            "candidate": "keyword-index-procurement-input"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 269,
+          "peak_memory": 292,
           "samples": [
-            33.151,
-            17.533,
-            15.6,
-            15.622,
-            15.279
+            54.51,
+            18.157,
+            21.359,
+            20.177,
+            20.328
           ],
-          "median": 15.622
+          "median": 20.328
         }
       },
-      "evidence_digest": "c08d1746e243b75dbd6e106feb3769b9dc636f336d0043e59008294816538dc5",
-      "code_digest": "30849d545f4b903bc52db67930ae1a6e7d4dbdbab8f82d71d54355f6485e34c3",
+      "evidence_digest": "109efd7af089b200b841aab3e19719183ae59a9aade72015f284690664419027",
+      "code_digest": "6fb9ed309fd8117703a524296d6c35eaa534dc33e2d7543c7b124e5889008ae6",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
         "threshold": 80,
@@ -7453,37 +7454,85 @@
         "value": 60000,
         "unit": "ms"
       },
-      "rationale": "The runner orders and waits for child commands that take seconds to an hour each. Its own work was measured over the whole registry with stub children, including two listings of the output tree around every command.",
+      "rationale": "The runner orders and waits for child commands that take seconds to an hour each. Its own work was measured over the whole registry with stub children against a hydrated checkout.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "38bfd31b7de70b874f5dc235b7664a64e3b12f7b91efe51dc89e3ff553c4a2b1",
+          "input_digest": "b9713106ef04cbda83a7321729d07580b470b0dda6dd781bcdb4a1d35646a658",
           "revisions": {
-            "candidate": "saved refresh progress"
+            "base": "origin/main@30fb97dfa82eb826e0c85875c37e9e86fff01141",
+            "candidate": "keyword-index-procurement-input"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 269,
+          "peak_memory": 292,
           "samples": [
-            14497.587,
-            13929.671,
-            14151.161,
-            14053.982,
-            14468.548
+            286.051,
+            237.037,
+            258.839,
+            254.063,
+            420.757
           ],
-          "median": 14151.161
+          "median": 258.839
         }
       },
-      "evidence_digest": "b035a77f979f7772b4d9761163d4f5e463745e7ef7d554bbfc450fab3d6d1c6a",
-      "code_digest": "6c78a6ba8331039bbb24f627787b609ec742b1600f629a4311215ae00b5ceb41",
+      "evidence_digest": "f5b2904c7cd7fc6e3e153365b7e03f5d476cc8cec89eb4b99198a441ec244139",
+      "code_digest": "c45762e3518e5a7b6be67b9b0de4bf285268922ebefb7d900bb66e6270792f03",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
         "threshold": 80,
         "action": "Measure again when the registry exceeds this count."
+      }
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/first_class_refresh.mjs",
+      "symbol": "warehouseInputs",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_files": 2000,
+        "unit": "files in the shared procurement read model's registered outputs"
+      },
+      "budget": {
+        "value": 10000,
+        "unit": "ms"
+      },
+      "rationale": "Stages read-only inputs for one refresh and removes them before publication. When keyword search needs the shared procurement read model and procurement is not in the run, it lists the builder's registered outputs before and after the build, removes what the build created and restores what it overwrote. Measured as a calendar-only refresh in a clean checkout whose stub builder linked the real output tree (1,524 files).",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "b9713106ef04cbda83a7321729d07580b470b0dda6dd781bcdb4a1d35646a658",
+          "revisions": {
+            "base": "origin/main@30fb97dfa82eb826e0c85875c37e9e86fff01141",
+            "candidate": "keyword-index-procurement-input"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 304,
+          "samples": [
+            691.69,
+            586.448,
+            613.643,
+            684.337,
+            818.833
+          ],
+          "median": 684.337
+        }
+      },
+      "evidence_digest": "032b6840ea0f322839d825b56af3de1c4a44aa1360a74cd1dda1905d730442dd",
+      "code_digest": "0ed8e7f41ab66a875ed47aed62056e7a4f9a04c6ddb1586fefcbc152ed318662",
+      "recheck_trigger": {
+        "metric": "files in the shared procurement read model's registered outputs",
+        "threshold": 2000,
+        "action": "Measure again when the output tree exceeds this count."
       }
     },
     {
@@ -7505,27 +7554,28 @@
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "38bfd31b7de70b874f5dc235b7664a64e3b12f7b91efe51dc89e3ff553c4a2b1",
+          "input_digest": "b9713106ef04cbda83a7321729d07580b470b0dda6dd781bcdb4a1d35646a658",
           "revisions": {
-            "candidate": "saved refresh progress"
+            "base": "origin/main@30fb97dfa82eb826e0c85875c37e9e86fff01141",
+            "candidate": "keyword-index-procurement-input"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 269,
+          "peak_memory": 292,
           "samples": [
-            0.255,
-            0.104,
-            0.102,
-            0.09,
-            0.314
+            0.656,
+            0.271,
+            0.46,
+            0.258,
+            0.309
           ],
-          "median": 0.104
+          "median": 0.309
         }
       },
-      "evidence_digest": "e5513e46807e852471b23dfb80fcdfe5e864269735db5e6069cddf13169e8971",
-      "code_digest": "fe85044cd67dcbc5836ca7770b684d6d8ca1a2b10837a632cbae9f6d20ab5d4a",
+      "evidence_digest": "9e2ebb10619c65d2db2a8b091a7dde074a92a089ebc250b8835ae5f611eb1238",
+      "code_digest": "14e3b2e1a58b756466b0e2ad2ddaaf1853fefed8af3ce79ce432075eaaec234f",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
         "threshold": 80,
