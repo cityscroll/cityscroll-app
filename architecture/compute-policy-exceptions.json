@@ -2178,7 +2178,7 @@
       },
       "evidence_digest": "04d80dd6115346094edf0f1dd1d635244275db3309592a39896d1f839f9170d0",
       "expires_at": "2027-12-31",
-      "code_digest": "5c63a3da9d24c0dcba1bd9fb3e2d59d6b05cbc309cd22cbe00443965f0b87988"
+      "code_digest": "43bf36e883d7b9c309195e4aa19955d05c1aa6b211f9d8941d449a939086403a"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2984,7 +2984,7 @@
       },
       "evidence_digest": "98ee5bf1ef7bbba17e1770d59003270a1077371ed23d80bc472afcb2a580997e",
       "expires_at": "2027-12-31",
-      "code_digest": "cab6fa1c1d19a3bf4479e1e5563bb40da7f1b3b60351793bf797b10cd949c5e1"
+      "code_digest": "cd8446f6ab7093a2a52027cf86697cbc66a96f8a3631ce2ea94d50b19851e17d"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3032,7 +3032,7 @@
       },
       "evidence_digest": "6dc6bf50b214d2d86f05c0bf4fffcc2ea7e7b8fe2a9ac73a4fd193d6b9c1584f",
       "expires_at": "2027-12-31",
-      "code_digest": "a7791699927b893eb0d24bddfc01eaf528996a9a8d116f13fb26e75d1317e730"
+      "code_digest": "4ddc12c22f7ef8b644660a66b3546a5fa5683e1dd7fba73b61ee4f992884e725"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -13706,6 +13706,98 @@
       "evidence_digest": "234bcf35a20759fa0623ca1b5c99b75ffa46e96cc201439fee88f4e63a055f55",
       "expires_at": "2027-12-31",
       "code_digest": "1e68452a07ea350961ed49ee9c011b57a9dd0a67ba6d37bf2d07cd562c950e54"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/serve_local_mcp.mjs",
+      "symbol": "localDataPlane",
+      "owner": "product-desk",
+      "input_scale": {
+        "max_rows": 2000,
+        "unit": "files in a local copy of the published data store"
+      },
+      "budget": {
+        "value": 2000,
+        "unit": "ms"
+      },
+      "rationale": "List and hash the files of one local directory once, when a developer starts the local tool server. It never runs in the Worker or in a reader request.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up call of localDataPlane, then five timed calls in one process, over a generated directory of 1,096 files at the published file counts (562 bid openings, 256 payment shards, 256 capital project shards). The figure includes reading and hashing every file and the storeStates call it ends with.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "8fc5cfc92ff16ab4fbd13802ee4f3058cb27d5c8d388a80028fe7d186b2dbd7c",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 161680,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            112.22016700000006,
+            110.09079099999997,
+            112.42545800000005,
+            123.17287499999998,
+            91.22816599999999
+          ],
+          "median": 112.22016700000006
+        }
+      },
+      "evidence_digest": "bcf8b4da09305524df7743bde7fc9f8e30affcff0317d5a59bd3223b54a64166",
+      "expires_at": "2027-12-31",
+      "code_digest": "6b2f12b576b36c24199b7935f7f06b325fe67c714c90ead206db905ef069939a"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/serve_local_mcp.mjs",
+      "symbol": "storeStates",
+      "owner": "product-desk",
+      "input_scale": {
+        "max_rows": 2000,
+        "unit": "files in a local copy of the published data store"
+      },
+      "budget": {
+        "value": 2000,
+        "unit": "ms"
+      },
+      "rationale": "Count the listed files for three tools once, for the local tool server's startup line. It never runs in the Worker or in a reader request.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up call of localDataPlane, then five timed calls in one process, over a generated directory of 1,096 files at the published file counts (562 bid openings, 256 payment shards, 256 capital project shards). The figure includes reading and hashing every file and the storeStates call it ends with.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "8fc5cfc92ff16ab4fbd13802ee4f3058cb27d5c8d388a80028fe7d186b2dbd7c",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 161680,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            112.22016700000006,
+            110.09079099999997,
+            112.42545800000005,
+            123.17287499999998,
+            91.22816599999999
+          ],
+          "median": 112.22016700000006
+        }
+      },
+      "evidence_digest": "bcf8b4da09305524df7743bde7fc9f8e30affcff0317d5a59bd3223b54a64166",
+      "expires_at": "2027-12-31",
+      "code_digest": "75a081d0c04d84896c109a31d5ae096dd74bd9a1d0106004cf185ced39655253"
     }
   ]
 }
