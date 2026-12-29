@@ -83,6 +83,21 @@ describe("WH-05 pure Doing Business materialization", () => {
     assert.equal(doingBusinessServeGateFindings(okDoc).length, 0);
     assert.equal(assertDoingBusinessServeGate(okDoc), true);
   });
+
+  it("measures the rows against the count the City reported in the same read", () => {
+    // The City listed 11,148 organizations on 2026-12-29, 361 more than in August.
+    const read = (rows, publisherRowCount) => buildDbDoc(
+      Array.from({ length: rows }, (_, i) => ({
+        organization_name: i === 0 ? "CAMBA  INC" : `Vendor ${String(i).padStart(5, "0")}`,
+        ownership_structure_code: "COR",
+      })),
+      { mode: "bulk_soda", now: "2026-12-29T00:00:00.000Z", publisherRowCount },
+    );
+    const now = "2026-12-29T00:00:00.000Z";
+    assert.deepEqual(doingBusinessServeGateFindings(read(11122, 11148), { now }), []);
+    const short = doingBusinessServeGateFindings(read(10770, 11148), { now });
+    assert.ok(short.some((f) => /drifts 378 from publisher 11148/.test(f)), "a read that lost rows is still refused");
+  });
 });
 
 describe("WH-05 committed Doing Business materialization + speed receipt", () => {

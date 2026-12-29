@@ -691,7 +691,7 @@ itself should move.
 | Land default Active ULURP rebuild | `fetchLandDefaultProjects` prefers DuckDB when `zap_projects` is packed |
 
 Doing Business serve gate (`doingBusinessServeGateFindings`): row_count within
-±250 of publisher ~10 787, mode full-catalog, canary `CAMBA  INC` present, and
+±250 of the row count the City reported in the same read, mode full-catalog, canary `CAMBA  INC` present, and
 `materialized_at` younger than 180 days. `--check` fails closed so the lookup
 cannot re-freeze as `live_fallback`. Weekly workflow
 `.github/workflows/doing-business-warehouse-lookup.yml` republishes via

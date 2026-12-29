@@ -96,7 +96,11 @@ export function exportDoingBusinessRowsFromWarehouse(opts = {}) {
   }
 }
 
-/** Publisher census for SODA 72mk-a8z7 (scout 2026-08-17: 10 787). */
+/**
+ * Publisher census for SODA 72mk-a8z7 on 2026-08-17. Used only for a document
+ * that records no count of its own: the City adds and removes organizations,
+ * so a refresh is measured against the count it read that day.
+ */
 export const DOING_BUSINESS_PUBLISHER_ROW_COUNT = 10787;
 /** Absolute drift allowed vs publisher after org-name dedupe (±). */
 export const DOING_BUSINESS_ROW_COUNT_DRIFT_ABS = 250;
@@ -131,9 +135,9 @@ export function doingBusinessServeGateFindings(doc, opts = {}) {
   const rows = Array.isArray(doc?.rows) ? doc.rows : [];
   const rowCount =
     Number.isFinite(Number(doc?.row_count)) ? Number(doc.row_count) : rows.length;
-  const publisher = Number.isFinite(Number(opts.publisherRowCount))
-    ? Number(opts.publisherRowCount)
-    : DOING_BUSINESS_PUBLISHER_ROW_COUNT;
+  const publisher = [opts.publisherRowCount, doc?.publisher_row_count, DOING_BUSINESS_PUBLISHER_ROW_COUNT]
+    .map(Number)
+    .find((count) => Number.isFinite(count) && count > 0);
   const mode = String(doc?.mode || "");
 
   if (mode === "live_fallback" || rowCount === 0) {
