@@ -301,7 +301,7 @@
     },
     {
       "adapter_id": "mcp.get_capital_project@1",
-      "adapter_semantic_sha256": "4886c649f1729801044ccc14582a1c0d7f36a2e71befa12f9c91c8de7c246776",
+      "adapter_semantic_sha256": "385bb374c1ef5465d4e280359c715ac68881388743db406e90d6bbc9ba607e4f",
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -318,7 +318,7 @@
       },
       "calls": 1,
       "capability_reference": "capital.projects.get@1",
-      "direct_semantic_sha256": "4886c649f1729801044ccc14582a1c0d7f36a2e71befa12f9c91c8de7c246776",
+      "direct_semantic_sha256": "385bb374c1ef5465d4e280359c715ac68881388743db406e90d6bbc9ba607e4f",
       "name": "get_capital_project",
       "operation_class": "read",
       "parity": "pass",

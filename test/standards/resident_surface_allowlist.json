@@ -5,7 +5,6 @@
       "id": "use-with-ai-tool-bindings-disclosure",
       "category": "implementation_schema",
       "terms": [
-        "get_capital_project",
         "get_contract",
         "get_land_decision_path",
         "get_land_project",
@@ -44,6 +43,7 @@
         "get_land_decision_path",
         "get_procurement_oversight",
         "get_vendor_payments",
+        "get_capital_project",
         "list_capability_gaps",
         "max_amount",
         "min_amount",

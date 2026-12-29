@@ -365,6 +365,11 @@ in process ([`worker/src/vendor_payments.mjs`](worker/src/vendor_payments.mjs)),
 public address serves and no call waits on Checkbook. The names index is held in the isolate until its release
 changes. [`worker/test/vendor_payments_lookup.test.mjs`](worker/test/vendor_payments_lookup.test.mjs) checks the
 totals, the joined spellings, the separate joint venture and the missing-release answer on real published records.
+The vendor page leads with the same block ([`site/vendor_payments_section.mjs`](site/vendor_payments_section.mjs)):
+its Contracts read carries the payments and the SHA-256 of the exact record they came from, and the page sends that
+as `input-sha256` beside the deployed `build-commit`. That read also returns every matching contract, because the size
+cap a tool answer needs had cut long vendor lists and the totals under them
+([`test/vendor_page_payments.test.mjs`](test/vendor_page_payments.test.mjs)).
 
 A City capital project is one registered read, one page and one search, all over the published project histories.
 `capital.projects.get@1` ([`capabilities/capital_projects.mjs`](capabilities/capital_projects.mjs)) finds a project by

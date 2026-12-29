@@ -77,10 +77,20 @@ async function publishedMeetingModel(env, input) {
   }
 }
 
+/**
+ * The stored view keeps its rows once. Written under both names they came to
+ * 25.5 MiB on December 29, 2026, past the 25 MiB one KV value can hold, so the
+ * second name is put back here.
+ */
+export function storedHearingView(view) {
+  if (!view || typeof view !== "object" || Array.isArray(view.hearings) || !Array.isArray(view.rows)) return view;
+  return { ...view, hearings: view.rows };
+}
+
 async function dailyHearingViewModel(env) {
   try {
     const raw = env?.ALERT_STATE ? await env.ALERT_STATE.get(HEARINGS_KV_KEY) : null;
-    return raw ? JSON.parse(raw) : null;
+    return raw ? storedHearingView(JSON.parse(raw)) : null;
   } catch {
     return null;
   }
@@ -119,14 +129,7 @@ export function workerMeetingsBrowse(env, modelOverride = null, { fitPage = null
     providerId: MEETINGS_BROWSE_PROVIDER_ID,
     async execute(input) {
       let model = modelOverride;
-      if (!model) {
-        try {
-          const raw = env?.ALERT_STATE ? await env.ALERT_STATE.get(HEARINGS_KV_KEY) : null;
-          model = raw ? JSON.parse(raw) : null;
-        } catch {
-          model = null;
-        }
-      }
+      if (!model) model = await dailyHearingViewModel(env);
       return meetingsBrowseFromModel(model, input, { fitPage });
     },
   });
@@ -263,8 +266,8 @@ export async function buildHearingView(fetchImpl = fetch, now = new Date(), opti
   // The only reader of `read_model` (the admin council-discovery health probe)
   // already falls back to the top-level model (`shared?.read_model || shared`),
   // which carries the same rows, so dropping the nested copy halves the blob with
-  // no behavior change. The top-level `rows`/`hearings` pair is retained for its
-  // existing consumers.
+  // no behavior change. refreshHearings stores the rows under `rows` alone and
+  // storedHearingView gives readers both names.
   return {
     ...readModel,
     schema_version: 1,
@@ -306,7 +309,7 @@ export async function refreshHearings(env, fetchImpl = fetch, now = new Date(), 
     communityBoardIndex,
     nycLegistarEventsIndex,
   });
-  await env.ALERT_STATE.put(HEARINGS_KV_KEY, JSON.stringify(view));
+  await env.ALERT_STATE.put(HEARINGS_KV_KEY, JSON.stringify({ ...view, hearings: undefined }));
   return { status: "success", ...view.counts };
 }
 
@@ -336,7 +339,7 @@ export async function handleHearings(request, env, _ctx) {
 
   let raw = await env.ALERT_STATE.get(HEARINGS_KV_KEY);
   let parsed = null;
-  try { parsed = raw ? JSON.parse(raw) : null; } catch { parsed = null; }
+  try { parsed = raw ? storedHearingView(JSON.parse(raw)) : null; } catch { parsed = null; }
   const age = parsed?.generated_at ? Date.now() - new Date(parsed.generated_at).getTime() : Infinity;
   const url = new URL(request.url);
   const params = url.searchParams;

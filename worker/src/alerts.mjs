@@ -108,7 +108,7 @@ import {
 import { prefsLink } from "./prefs.mjs";
 import { CUTOVER_COPY, UNSUB_IMMEDIATE_COPY } from "./lib/prefs.mjs";
 import { RULES_KV_KEY } from "./rules.mjs";
-import { buildHearingView, HEARINGS_KV_KEY } from "./hearings.mjs";
+import { buildHearingView, HEARINGS_KV_KEY, storedHearingView } from "./hearings.mjs";
 import { reconcileTemporalCandidates, seenIdsForDeliveredRows } from "./lib/alert_temporal.mjs";
 import { evaluateProcurementProcessWatch } from "../../site/procurement_process_watch.mjs";
 import { renderCivicOutcomeTransition } from "../../site/civic_outcome_transition.mjs";
@@ -3173,7 +3173,7 @@ function attachMaterializedHearing(rows, hearingView) {
 }
 
 async function hearingViewForAlertRows(env, rows) {
-  const cached = await readJsonKv(env.ALERT_STATE, HEARINGS_KV_KEY);
+  const cached = storedHearingView(await readJsonKv(env.ALERT_STATE, HEARINGS_KV_KEY));
   const cachedIds = new Set((cached?.hearings || []).map((hearing) => String(hearing.request_id)));
   const missingRuleHearing = (rows || []).some((row) => (
     row?.section_name === "Agency Rules"
