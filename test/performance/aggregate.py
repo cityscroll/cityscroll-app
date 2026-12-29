@@ -22,10 +22,10 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--budgets", type=Path, default=DEFAULT_BUDGETS)
     parser.add_argument("--shards-dir", type=Path, required=True)
-    parser.add_argument("--serial-results", type=Path, required=True)
-    parser.add_argument("--serial-timing", type=Path, required=True)
+    parser.add_argument("--serial-results", type=Path, default=None)
+    parser.add_argument("--serial-timing", type=Path, default=None)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
-    parser.add_argument("--pilot-output", type=Path, default=DEFAULT_PILOT_OUTPUT)
+    parser.add_argument("--pilot-output", type=Path, default=None)
     parser.add_argument("--summary-file", type=Path)
     parser.add_argument("--assert", dest="assert_metric")
     return parser.parse_args()
@@ -260,6 +260,22 @@ def pilot_summary(pilot: dict[str, Any]) -> str:
     )
 
 
+def parallel_summary(results: dict[str, Any], shards: list[dict[str, Any]]) -> str:
+    shard_starts = [float(item["timing"]["started_epoch"]) for item in shards]
+    shard_finishes = [float(item["timing"]["finished_epoch"]) for item in shards]
+    parallel_wall_span = max(shard_finishes) - min(shard_starts)
+    return (
+        "### Performance budgets (sharded 20-sample p95)\n\n"
+        "| Measure | Result |\n"
+        "| --- | ---: |\n"
+        f"| Shards | {len(shards)} |\n"
+        f"| Parallel wall span | {parallel_wall_span:.1f}s |\n"
+        f"| Status | {results.get('status', 'UNKNOWN')} |\n\n"
+        f"The aggregate reduced all {results['statistics']['samples']} deterministic raw samples before "
+        "calculating p95.\n"
+    )
+
+
 def main() -> int:
     args = parse_args()
     budgets = load_object(args.budgets.resolve())
@@ -273,21 +289,30 @@ def main() -> int:
         args.assert_metric,
         report=True,
     )
-    serial_results = load_object(args.serial_results.resolve())
-    serial_timing = load_object(args.serial_timing.resolve())
-    pilot = build_pilot(serial_results, serial_timing, results, shards)
-
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(results, indent=2, allow_nan=False) + "\n")
-    args.pilot_output.parent.mkdir(parents=True, exist_ok=True)
-    args.pilot_output.write_text(json.dumps(pilot, indent=2, allow_nan=False) + "\n")
-    summary = pilot_summary(pilot)
-    print(summary)
-    if args.summary_file:
-        with args.summary_file.open("a", encoding="utf-8") as destination:
-            destination.write(summary)
-    print(f"Aggregated results: {args.output}")
-    print(f"Pilot receipt: {args.pilot_output}")
+
+    if args.serial_results and args.serial_timing:
+        serial_results = load_object(args.serial_results.resolve())
+        serial_timing = load_object(args.serial_timing.resolve())
+        pilot = build_pilot(serial_results, serial_timing, results, shards)
+        pilot_path = args.pilot_output or DEFAULT_PILOT_OUTPUT
+        pilot_path.parent.mkdir(parents=True, exist_ok=True)
+        pilot_path.write_text(json.dumps(pilot, indent=2, allow_nan=False) + "\n")
+        summary = pilot_summary(pilot)
+        print(summary)
+        if args.summary_file:
+            with args.summary_file.open("a", encoding="utf-8") as destination:
+                destination.write(summary)
+        print(f"Aggregated results: {args.output}")
+        print(f"Pilot receipt: {pilot_path}")
+    else:
+        summary = parallel_summary(results, shards)
+        print(summary)
+        if args.summary_file:
+            with args.summary_file.open("a", encoding="utf-8") as destination:
+                destination.write(summary)
+        print(f"Aggregated results: {args.output}")
     return 1 if results["failures"] else 0
 
 

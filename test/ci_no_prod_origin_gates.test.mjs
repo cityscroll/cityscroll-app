@@ -41,7 +41,6 @@ const PR_GATE_JOBS = [
   "a11y-routes-focus-primary",
   "a11y-routes-focus-retry",
   "reading-level",
-  "performance-serial",
   "performance-shard",
   "performance",
   "functional",

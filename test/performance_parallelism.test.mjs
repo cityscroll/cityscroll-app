@@ -98,14 +98,30 @@ test("performance workflow fans out raw samples and retains a non-required aggre
   assert.match(workflow, /performance-shard:\n[\s\S]*?shard: \[0, 1, 2, 3\]/);
   assert.match(workflow, /--samples 20[\s\S]*?--shard-index "\$\{\{ matrix\.shard \}\}"[\s\S]*?--shard-count 4/);
   assert.match(workflow, /performance:\n[\s\S]*?test\/performance\/aggregate\.py/);
-  assert.match(workflow, /performance-serial:\n[\s\S]*?--samples 20/);
-  assert.match(workflow, /--pilot-output test\/performance\/artifacts\/pilot\.json/);
+  assert.doesNotMatch(workflow, /^\s+performance-serial:/m);
   assert.match(workflow, /browser-pr-site:\n[\s\S]*?outputs\.perf == 'true'/);
 
   const policy = JSON.parse(read("tools/merge_queue_policy.json"));
   assert.ok(!policy.required_status_checks.includes("Performance budgets (20-sample p95)"));
   const budgets = JSON.parse(read("performance-budgets.json"));
   assert.equal(budgets.statistics.samples, 20);
+});
+
+test("one reducer calculates p95 from shards alone after the serial pilot is retired", (t) => {
+  const root = mkdtempSync(path.join(tmpdir(), "performance-parallelism-only-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const inputs = fixtureSet(root);
+  const resultsPath = path.join(root, "results.json");
+  execFileSync("python3", [
+    "test/performance/aggregate.py",
+    "--budgets", inputs.budgetsPath,
+    "--shards-dir", inputs.shardsDir,
+    "--output", resultsPath,
+  ], { cwd: ROOT, stdio: "pipe" });
+  const results = JSON.parse(readFileSync(resultsPath, "utf8"));
+  assert.equal(results.statistics.samples, 20);
+  assert.equal(results.runs[0].samples.length, 20);
+  assert.equal(results.runs[0].p95.ttfbMs, 20.05);
 });
 
 test("one reducer calculates p95 from exactly 20 ordered raw samples", (t) => {

@@ -11,6 +11,9 @@ on:
     paths-ignore:
       - "docs/**"
       - "*.md"
+      - "site/changelog-data.json"
+      - "architecture-evidence/**"
+      - "site/data/**"
   workflow_dispatch:
     inputs:
       dry_run:

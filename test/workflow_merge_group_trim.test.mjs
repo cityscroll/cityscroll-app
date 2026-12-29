@@ -28,7 +28,6 @@ function jobIf(source, jobId) {
 const MERGE_GROUP_SKIP = "always() && github.event_name != 'merge_group'";
 
 const TRIMMED_JOBS = [
-  "performance-serial",
   "performance-shard",
   "performance",
   "browser-journeys-pr",

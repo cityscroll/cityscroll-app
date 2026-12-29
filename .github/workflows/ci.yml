@@ -556,6 +556,8 @@ jobs:
       # downloading ~2.4 GB of historical blobs on every shard).
       # Keep the shared procurement read model and the registered-contract shards:
       # worker tests read every shard those indexes name. Skip the admin-code corpus.
+      - name: Enable parallel git checkout workers
+        run: git config --global checkout.workers 0
       - uses: actions/checkout@v4
         if: matrix.family == 'worker' || matrix.family == 'contract'
         with:
@@ -925,33 +927,33 @@ jobs:
             exit 1
           fi
           echo "Running ${#shard_files[@]} of ${#test_files[@]} site-node test files (shard ${{ matrix.shard }}/${{ matrix.shard_count }})"
-          node --test --test-concurrency=2 "${shard_files[@]}"
+          node --test --test-concurrency=4 "${shard_files[@]}"
       - name: Community Board ontology regression gates
-        if: matrix.family == 'site-node' && matrix.shard == 1
+        if: matrix.family == 'site-node' && matrix.shard == 4
         # Keep this family named and independently visible in CI as the contract
         # guard for board-local identity, provenance, coverage, rendering, and UI.
         env:
           NODE_OPTIONS: --require=${{ github.workspace }}/tools/test_network.cjs
         run: node --test test/community_board*.test.mjs test/people_organizations_community_boards.test.mjs
       - name: Resident-read zero-egress architecture gate
-        if: matrix.family == 'site-node' && matrix.shard == 1
+        if: matrix.family == 'site-node' && matrix.shard == 4
         run: node tools/no_live_external_reads.mjs --check
       - name: Civic-engine open-core boundary gate
-        if: matrix.family == 'site-node' && matrix.shard == 1
+        if: matrix.family == 'site-node' && matrix.shard == 4
         run: node tools/civic_engine_boundary_guard.mjs --check
       - name: Tiered monorepo service contract gate
-        if: matrix.family == 'site-node' && matrix.shard == 1
+        if: matrix.family == 'site-node' && matrix.shard == 4
         run: node tools/service_tiers_guard.mjs --check
       - name: Compute language policy gate
-        if: matrix.family == 'site-node' && matrix.shard == 1
+        if: matrix.family == 'site-node' && matrix.shard == 4
         env:
           COMPUTE_POLICY_BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || (github.event_name == 'merge_group' && github.event.merge_group.base_sha || 'origin/main') }}
         run: node tools/compute-policy.mjs --check
       - name: Pages Function Node built-in import gate
-        if: matrix.family == 'site-node' && matrix.shard == 1
+        if: matrix.family == 'site-node' && matrix.shard == 4
         run: node tools/check_pages_bundle_node_builtins.mjs
       - name: Citywide address snapshot integrity
-        if: matrix.family == 'site-node' && matrix.shard == 1
+        if: matrix.family == 'site-node' && matrix.shard == 4
         run: node tools/build_geocoder_address_index.mjs --check
 
       - name: Site/worker contract tests (drift guard — see docs/drift-inventory.md)
@@ -1234,86 +1236,12 @@ jobs:
         if: always() && needs.changes.outputs.unit_full == 'true' && needs.unit-family.result == 'success'
         run: echo "All Unit families passed."
 
-  # The serial control and deterministic raw-sample matrix consume the same verified
-  # site artifact. The control is evidence only; the aggregate below owns the budget gate.
-  performance-serial:
-    name: Performance serial baseline (pilot)
-    needs: [changes, unit, browser-pr-site]
-    # Merge-queue builds keep merge-base-sensitive gates only; PR and main push keep the full set.
-    if: always() && github.event_name != 'merge_group'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - name: Performance serial fast path
-        if: needs.changes.outputs.unit_full != 'true' || needs.changes.outputs.perf != 'true' || needs.unit.result != 'success'
-        run: echo "No serial performance baseline is needed for this path set."
-      - name: Fail when the shared site artifact is unavailable
-        if: needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.perf == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result != 'success'
-        run: |
-          echo "The shared verified browser site artifact job did not succeed: ${{ needs.browser-pr-site.result }}"
-          exit 1
-      - uses: actions/checkout@v4
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.perf == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
-        with:
-          persist-credentials: false
-      - name: Restore offline release inputs
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.perf == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
-        uses: actions/cache/restore@v4
-        with:
-          path: ~/.cache/cityscroll-pins/v1
-          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json') }}
-      - name: Restore and verify exact-input site artifact
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.perf == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
-        uses: ./.github/actions/use-site-artifact
-        with:
-          artifact-name: browser-pr-site-${{ github.run_id }}
-      - uses: ./.github/actions/setup-playwright
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.perf == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
-      - name: Run serial 20-sample control
-        id: serial-control
-        continue-on-error: true
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.perf == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
-        run: |
-          set -euo pipefail
-          receipt_dir="$RUNNER_TEMP/performance-serial"
-          mkdir -p "$receipt_dir"
-          started_epoch="$(date +%s)"
-          status=0
-          python3 test/performance/verify.py \
-            --budgets performance-budgets.json \
-            --fixtures test/performance/fixtures \
-            --site-root _site \
-            --samples 20 \
-            --output "$receipt_dir/serial-results.json" || status=$?
-          finished_epoch="$(date +%s)"
-          python3 - "$receipt_dir/serial-timing.json" "$started_epoch" "$finished_epoch" <<'PY'
-          import json
-          import pathlib
-          import sys
-
-          path = pathlib.Path(sys.argv[1])
-          started = int(sys.argv[2])
-          finished = int(sys.argv[3])
-          path.write_text(json.dumps({
-              "started_epoch": started,
-              "finished_epoch": finished,
-              "duration_seconds": finished - started,
-          }, indent=2) + "\n", encoding="utf-8")
-          PY
-          exit "$status"
-      - name: Preserve serial baseline and wall span
-        if: always() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.perf == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
-        uses: actions/upload-artifact@v4
-        with:
-          name: performance-serial-${{ github.run_id }}
-          path: ${{ runner.temp }}/performance-serial
-          if-no-files-found: error
-          overwrite: true
-          retention-days: 1
-
+  # Deterministic 4-shard raw-sample matrix consumes the shared verified site
+  # artifact immediately once browser-pr-site finishes (running in parallel with
+  # unit-family); the final performance aggregate below enforces unit parity.
   performance-shard:
     name: Performance raw samples (shard ${{ matrix.shard }})
-    needs: [changes, unit, browser-pr-site]
+    needs: [changes, browser-pr-site]
     # Merge-queue builds keep merge-base-sensitive gates only; PR and main push keep the full set.
     if: always() && github.event_name != 'merge_group'
     runs-on: ubuntu-24.04
@@ -1324,32 +1252,35 @@ jobs:
         shard: [0, 1, 2, 3]
     steps:
       - name: Performance shard fast path
-        if: needs.changes.outputs.unit_full != 'true' || needs.changes.outputs.perf != 'true' || needs.unit.result != 'success'
+        if: needs.changes.outputs.unit_full != 'true' || needs.changes.outputs.perf != 'true'
         run: echo "No performance samples are needed for this path set."
       - name: Fail when the shared site artifact is unavailable
-        if: needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.perf == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result != 'success'
+        if: needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.perf == 'true' && needs.browser-pr-site.result != 'success'
         run: |
           echo "The shared verified browser site artifact job did not succeed: ${{ needs.browser-pr-site.result }}"
           exit 1
+      - name: Enable parallel git checkout workers
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.perf == 'true' && needs.browser-pr-site.result == 'success'
+        run: git config --global checkout.workers 0
       - uses: actions/checkout@v4
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.perf == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.perf == 'true' && needs.browser-pr-site.result == 'success'
         with:
           persist-credentials: false
       - name: Restore offline release inputs
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.perf == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.perf == 'true' && needs.browser-pr-site.result == 'success'
         uses: actions/cache/restore@v4
         with:
           path: ~/.cache/cityscroll-pins/v1
           key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json') }}
       - name: Restore and verify exact-input site artifact
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.perf == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.perf == 'true' && needs.browser-pr-site.result == 'success'
         uses: ./.github/actions/use-site-artifact
         with:
           artifact-name: browser-pr-site-${{ github.run_id }}
       - uses: ./.github/actions/setup-playwright
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.perf == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.perf == 'true' && needs.browser-pr-site.result == 'success'
       - name: Collect deterministic raw sample shard
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.perf == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.perf == 'true' && needs.browser-pr-site.result == 'success'
         run: |
           set -euo pipefail
           receipt_dir="$RUNNER_TEMP/performance-shard-${{ matrix.shard }}"
@@ -1363,7 +1294,7 @@ jobs:
             --shard-count 4 \
             --output "$receipt_dir/shard-${{ matrix.shard }}.json"
       - name: Preserve raw sample shard
-        if: always() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.perf == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        if: always() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.perf == 'true' && needs.browser-pr-site.result == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: performance-raw-${{ matrix.shard }}-${{ github.run_id }}
@@ -1377,8 +1308,8 @@ jobs:
     # This aggregate remains outside merge rules (see tools/merge_queue_policy.json).
     # It reports a conclusion on every path set and calculates p95 only after all 20
     # raw samples are present; shard percentiles are never calculated or averaged.
-    # Skipped on merge_group with its serial/shard inputs so a missing pilot does not fail red.
-    needs: [changes, unit, browser-pr-site, performance-serial, performance-shard]
+    # Skipped on merge_group with its shard inputs so a missing run does not fail red.
+    needs: [changes, unit, browser-pr-site, performance-shard]
     if: always() && github.event_name != 'merge_group'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -1394,10 +1325,10 @@ jobs:
             echo "Skipping 20-sample performance budget (unit_full=${{ needs.changes.outputs.unit_full }}, perf=${{ needs.changes.outputs.perf }}, frontend=${{ needs.changes.outputs.frontend }})."
           fi
           echo "Reporting success for 'Performance budgets (20-sample p95)' without measuring."
-      - name: Fail when performance pilot inputs are unavailable
-        if: needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.perf == 'true' && needs.unit.result == 'success' && (needs.browser-pr-site.result != 'success' || needs.performance-serial.result != 'success' || needs.performance-shard.result != 'success')
+      - name: Fail when performance shard inputs are unavailable
+        if: needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.perf == 'true' && needs.unit.result == 'success' && (needs.browser-pr-site.result != 'success' || needs.performance-shard.result != 'success')
         run: |
-          echo "Performance inputs are incomplete: site=${{ needs.browser-pr-site.result }}, serial=${{ needs.performance-serial.result }}, shards=${{ needs.performance-shard.result }}"
+          echo "Performance inputs are incomplete: site=${{ needs.browser-pr-site.result }}, shards=${{ needs.performance-shard.result }}"
           exit 1
       - uses: actions/checkout@v4
         if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.perf == 'true' && needs.unit.result == 'success'
@@ -1410,22 +1341,13 @@ jobs:
           pattern: performance-raw-*-${{ github.run_id }}
           path: ${{ runner.temp }}/performance-shards
           merge-multiple: true
-      - name: Download serial baseline
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.perf == 'true' && needs.unit.result == 'success'
-        uses: actions/download-artifact@v4
-        with:
-          name: performance-serial-${{ github.run_id }}
-          path: ${{ runner.temp }}/performance-serial
       - name: Aggregate the complete raw sample set
         if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.perf == 'true' && needs.unit.result == 'success'
         run: |
           python3 test/performance/aggregate.py \
             --budgets performance-budgets.json \
             --shards-dir "$RUNNER_TEMP/performance-shards" \
-            --serial-results "$RUNNER_TEMP/performance-serial/serial-results.json" \
-            --serial-timing "$RUNNER_TEMP/performance-serial/serial-timing.json" \
             --output test/performance/artifacts/results.json \
-            --pilot-output test/performance/artifacts/pilot.json \
             --summary-file "$GITHUB_STEP_SUMMARY"
       - name: Preserve aggregated performance samples
         if: always() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.perf == 'true' && needs.unit.result == 'success'
@@ -1433,14 +1355,6 @@ jobs:
         with:
           name: performance-samples
           path: test/performance/artifacts/results.json
-          if-no-files-found: error
-          overwrite: true
-      - name: Preserve parallelism pilot receipt
-        if: always() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.perf == 'true' && needs.unit.result == 'success'
-        uses: actions/upload-artifact@v4
-        with:
-          name: performance-parallelism-pilot
-          path: test/performance/artifacts/pilot.json
           if-no-files-found: error
           overwrite: true
 
@@ -1752,7 +1666,7 @@ jobs:
   # remains visible. On merge_group both the shards and a11y-pr are skipped (see docs/ci.md).
   a11y-pr-shard:
     name: Accessibility + language shard (${{ matrix.shard }})
-    needs: [changes, unit, browser-pr-site]
+    needs: [changes, browser-pr-site]
     # Merge-queue builds keep merge-base-sensitive gates only; PR and main push keep the full set.
     if: always() && github.event_name != 'merge_group'
     runs-on: ubuntu-24.04
@@ -1763,51 +1677,54 @@ jobs:
         shard: [browser-a11y, language-layout]
     steps:
       - name: Accessibility shard fast path
-        if: always() && (needs.changes.outputs.unit_full != 'true' || needs.changes.outputs.frontend != 'true' || needs.unit.result != 'success')
+        if: always() && (needs.changes.outputs.unit_full != 'true' || needs.changes.outputs.frontend != 'true')
         run: echo "No frontend accessibility shard is needed for this path set."
       - name: Fail when the shared site artifact is unavailable
-        if: always() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result != 'success'
+        if: always() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result != 'success'
         run: |
           echo "The shared verified browser site artifact job did not succeed: ${{ needs.browser-pr-site.result }}"
           exit 1
+      - name: Enable parallel git checkout workers
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
+        run: git config --global checkout.workers 0
       - uses: actions/checkout@v4
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
         with:
           persist-credentials: false
       - name: Restore offline release inputs
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
         uses: actions/cache/restore@v4
         with:
           path: ~/.cache/cityscroll-pins/v1
           key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json') }}
       - name: Restore and verify exact-input site artifact
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
         uses: ./.github/actions/use-site-artifact
         with:
           artifact-name: browser-pr-site-${{ github.run_id }}
       - name: Restore the pinned organization and geography release
         # Reverse navigation renders the K15 constellation from district activity
         # in the checkout. The same bytes are what the browser site serves.
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success' && matrix.shard == 'browser-a11y'
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success' && matrix.shard == 'browser-a11y'
         uses: ./.github/actions/ensure-org-entity-geo-release
         with:
           overlay-site-dir: _site
       - name: Restore the pinned lookup tail release
         # Accessibility checks read the served site, so the pin is copied there.
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success' && matrix.shard == 'browser-a11y'
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success' && matrix.shard == 'browser-a11y'
         uses: ./.github/actions/ensure-lookup-tail-release
         with:
           overlay-site-dir: _site
       - uses: ./.github/actions/setup-playwright
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
       - name: Run isolated accessibility shard
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
         env:
           # The resident-surface sweep is clean, so new unreviewed disclaimer copy fails closed.
           NO_DISCLAIMER_SLOP_MODE: ${{ vars.NO_DISCLAIMER_SLOP_MODE || 'block' }}
         run: tools/run_a11y_ci_shard.sh "${{ matrix.shard }}" primary
       - name: Upload shard result evidence
-        if: always() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        if: always() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
         uses: actions/upload-artifact@v4
         with:
           # Evidence publication is part of the shard result. Stable run-scoped names
@@ -1822,7 +1739,7 @@ jobs:
   # crashes. The primary job remains strict for real test and axe failures.
   a11y-rendered-census-primary:
     name: Accessibility + language shard (rendered-census primary)
-    needs: [changes, unit, browser-pr-site]
+    needs: [changes, browser-pr-site]
     # Merge-queue builds keep merge-base-sensitive gates only; PR and main push keep the full set.
     if: always() && github.event_name != 'merge_group'
     runs-on: ubuntu-24.04
@@ -1833,26 +1750,29 @@ jobs:
       rendered_census_browser_crashed: ${{ steps.rendered-census-result.outputs.browser_crashed }}
     steps:
       - name: Rendered-census fast path
-        if: always() && (needs.changes.outputs.unit_full != 'true' || needs.changes.outputs.frontend != 'true' || needs.unit.result != 'success')
+        if: always() && (needs.changes.outputs.unit_full != 'true' || needs.changes.outputs.frontend != 'true')
         run: |
           echo "No frontend rendered-census shard is needed for this path set."
       - name: Fail when the shared site artifact is unavailable
-        if: always() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result != 'success'
+        if: always() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result != 'success'
         run: |
           echo "The shared verified browser site artifact job did not succeed: ${{ needs.browser-pr-site.result }}"
           exit 1
+      - name: Enable parallel git checkout workers
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
+        run: git config --global checkout.workers 0
       - uses: actions/checkout@v4
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
         with:
           persist-credentials: false
       - name: Restore offline release inputs
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
         uses: actions/cache/restore@v4
         with:
           path: ~/.cache/cityscroll-pins/v1
           key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json') }}
       - name: Restore and verify exact-input site artifact
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
         uses: ./.github/actions/use-site-artifact
         with:
           artifact-name: browser-pr-site-${{ github.run_id }}
@@ -1860,16 +1780,16 @@ jobs:
         # The census opens agency_constellation_lookup.json from the checkout
         # and reads route states from the served site. Pages does not upload
         # this cohort, so both locations get the same pinned bytes.
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
         uses: ./.github/actions/ensure-lookup-tail-release
         with:
           overlay-site-dir: _site
       - uses: ./.github/actions/setup-playwright
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
       - name: Run rendered-census primary
         id: rendered-census-check
         continue-on-error: true
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
         env:
           NO_DISCLAIMER_SLOP_MODE: ${{ vars.NO_DISCLAIMER_SLOP_MODE || 'block' }}
         run: tools/run_a11y_ci_shard.sh rendered-census primary
@@ -1879,7 +1799,7 @@ jobs:
         env:
           NO_DISCLAIMER_SLOP_MODE: ${{ vars.NO_DISCLAIMER_SLOP_MODE || 'block' }}
         run: |
-          if [[ "${{ needs.changes.outputs.unit_full }}" != "true" || "${{ needs.changes.outputs.frontend }}" != "true" || "${{ needs.unit.result }}" != "success" ]]; then
+          if [[ "${{ needs.changes.outputs.unit_full }}" != "true" || "${{ needs.changes.outputs.frontend }}" != "true" ]]; then
             echo "passed=true" >> "$GITHUB_OUTPUT"
             echo "browser_crashed=false" >> "$GITHUB_OUTPUT"
             exit 0
@@ -1902,7 +1822,7 @@ jobs:
           echo "browser_crashed=false" >> "$GITHUB_OUTPUT"
           exit 1
       - name: Upload rendered-census primary evidence
-        if: always() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        if: always() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: a11y-pr-shard-rendered-census-primary-logs-${{ github.run_id }}
@@ -1913,8 +1833,8 @@ jobs:
 
   a11y-rendered-census-retry:
     name: Accessibility + language shard (rendered-census fresh-runner retry)
-    needs: [changes, unit, browser-pr-site, a11y-rendered-census-primary]
-    if: always() && github.event_name != 'merge_group' && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success' && needs.a11y-rendered-census-primary.outputs.rendered_census_browser_crashed == 'true'
+    needs: [changes, browser-pr-site, a11y-rendered-census-primary]
+    if: always() && github.event_name != 'merge_group' && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success' && needs.a11y-rendered-census-primary.outputs.rendered_census_browser_crashed == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -1951,7 +1871,7 @@ jobs:
 
   a11y-routes-focus-primary:
     name: Accessibility + language shard (routes-focus primary)
-    needs: [changes, unit, browser-pr-site]
+    needs: [changes, browser-pr-site]
     # Merge-queue builds keep merge-base-sensitive gates only; PR and main push keep the full set.
     if: always() && github.event_name != 'merge_group'
     runs-on: ubuntu-24.04
@@ -1964,56 +1884,59 @@ jobs:
       routes_focus_primary_passed: ${{ steps.routes-focus-primary-check.outcome == 'success' }}
     steps:
       - name: Routes-focus fast path
-        if: always() && (needs.changes.outputs.unit_full != 'true' || needs.changes.outputs.frontend != 'true' || needs.unit.result != 'success')
+        if: always() && (needs.changes.outputs.unit_full != 'true' || needs.changes.outputs.frontend != 'true')
         run: echo "No frontend routes-focus shard is needed for this path set."
       - name: Fail when the shared site artifact is unavailable
-        if: always() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result != 'success'
+        if: always() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result != 'success'
         run: |
           echo "The shared verified browser site artifact job did not succeed: ${{ needs.browser-pr-site.result }}"
           exit 1
+      - name: Enable parallel git checkout workers
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
+        run: git config --global checkout.workers 0
       - uses: actions/checkout@v4
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
         with:
           persist-credentials: false
       - name: Restore offline release inputs
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
         uses: actions/cache/restore@v4
         with:
           path: ~/.cache/cityscroll-pins/v1
           key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json') }}
       - name: Restore and verify exact-input site artifact
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
         uses: ./.github/actions/use-site-artifact
         with:
           artifact-name: browser-pr-site-${{ github.run_id }}
       - name: Overlay the pinned meetings release onto the browser site
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
         uses: ./.github/actions/ensure-meetings-release
         with:
           overlay-site-dir: _site
       - name: Overlay the pinned contracts and awards release onto the browser site
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
         uses: ./.github/actions/ensure-contracts-awards-release
         with:
           overlay-site-dir: _site
       - name: Overlay the pinned organization and geography release onto the browser site
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
         uses: ./.github/actions/ensure-org-entity-geo-release
         with:
           overlay-site-dir: _site
       - name: Overlay the pinned lookup tail release onto the browser site
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
         uses: ./.github/actions/ensure-lookup-tail-release
         with:
           overlay-site-dir: _site
       - uses: ./.github/actions/setup-playwright
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
       - name: Run routes-focus primary
         id: routes-focus-primary-check
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
         run: tools/run_a11y_ci_shard.sh routes-focus primary
       - name: Upload routes-focus primary evidence
-        if: always() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        if: always() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: a11y-pr-shard-routes-focus-primary-logs-${{ github.run_id }}
@@ -2026,8 +1949,8 @@ jobs:
   # same-runner browser-process retries cannot clear. It runs at most once.
   a11y-routes-focus-retry:
     name: Accessibility + language shard (routes-focus fresh-runner retry)
-    needs: [changes, unit, browser-pr-site, a11y-routes-focus-primary]
-    if: always() && github.event_name != 'merge_group' && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success' && needs.a11y-routes-focus-primary.outputs.routes_focus_primary_passed != 'true'
+    needs: [changes, browser-pr-site, a11y-routes-focus-primary]
+    if: always() && github.event_name != 'merge_group' && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success' && needs.a11y-routes-focus-primary.outputs.routes_focus_primary_passed != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
