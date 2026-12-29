@@ -1,0 +1,293 @@
+// The date each connector answer carries: when the source behind it was last read
+// successfully, taken from the store that answered. One entry per kind of record.
+// When a copy is older than its limit, the answer opens by saying so and links to
+// the City's own page.
+
+const DAY_MS = 86_400_000;
+
+function kind(label, limitDays, cityPage, cityUpdates, sourceContractId) {
+  return Object.freeze({ label, limit_days: limitDays, city_page: cityPage, city_updates: cityUpdates, source_contract_id: sourceContractId });
+}
+
+const CHECKBOOK = "https://www.checkbooknyc.com/";
+const COMMUNITY_BOARDS = "https://www.nyc.gov/site/cau/community-boards/community-boards.page";
+const COUNCIL_MEMBERS = "https://council.nyc.gov/districts/";
+const CITY_RECORD = "https://a856-cityrecord.nyc.gov/";
+const PASSPORT_CONTRACTS = "https://a0333-passportpublic.nyc.gov/contracts.html";
+const MTA_CONTRACTING = "https://www.mta.info/agency/construction-and-development/contracting";
+const ZAP = "https://zap.planning.nyc.gov/projects";
+
+/** limit_days is never looser than the limit the source's own contract sets. */
+export const RECORD_KINDS = Object.freeze({
+  notices: kind("City Record notices", 2, CITY_RECORD, "Every weekday", "city-record"),
+  hearings: kind("City Record hearings", 2, CITY_RECORD, "Every weekday", "city-record"),
+  community_board_meetings: kind("Community board meetings", 1.5, COMMUNITY_BOARDS, "When a board changes its calendar", "non-council-board-minutes"),
+  council_meetings: kind("City Council meetings", 1.5, "https://legistar.council.nyc.gov/Calendar.aspx", "Daily", "nyc-council-legistar"),
+  other_meetings: kind("Other public meetings", 7, "https://www.nyc.gov/events/", "When an agency changes its calendar", "pdc-calendar"),
+  rules: kind("City rulemaking notices", 7, "https://rules.cityofnewyork.us/", "Every weekday", "city-record"),
+  exams: kind("City exam schedules", 35, "https://www.nyc.gov/site/dcas/employment/exam-schedules-open-competitive-exams.page", "Monthly", null),
+  rezonings: kind("Land projects under review", 2, ZAP, "Daily", "zap-projects"),
+  completed_land_projects: kind("Completed land projects", 120, ZAP, "Monthly", "zap-projects"),
+  registered_contracts: kind("Contracts registered with the Comptroller", 45, CHECKBOOK, "Daily", "checkbook-contracts"),
+  contract_totals: kind("Contracts counted in agency and company totals", 45, CHECKBOOK, "Daily", "checkbook-contracts"),
+  payments: kind("City payments", 45, CHECKBOOK, "Daily", "checkbook-spending"),
+  contract_payments: kind("Payments shown on contract records", 45, CHECKBOOK, "Daily", "checkbook-spending"),
+  nycha_contracts: kind("Housing Authority contracts", 45, CHECKBOOK, "Daily", "checkbook-nycha-contracts"),
+  passport_contracts: kind("PASSPort contracts", 3, PASSPORT_CONTRACTS, "Daily", "passport-public-contracts"),
+  passport_solicitations: kind("PASSPort solicitations", 3, "https://a0333-passportpublic.nyc.gov/rfx.html", "Daily", "passport-public-rfx"),
+  award_notices: kind("City Record award notices", 14, CITY_RECORD, "Every weekday", "ocp-recent-contract-awards"),
+  state_contract_notices: kind("State Contract Reporter notices", 7, "https://www.nyscr.ny.gov/Ads/Search", "Daily", "nys-contract-reporter"),
+  mta_solicitations: kind("MTA solicitations", 7, `${MTA_CONTRACTING}/current-opportunities`, "Weekly", "mta-current-opportunities"),
+  mta_bids: kind("MTA bid results", 7, `${MTA_CONTRACTING}/bid-results`, "Weekly", "mta-bid-results"),
+  mta_awards: kind("MTA contract awards", 7, `${MTA_CONTRACTING}/bid-results`, "Weekly", "mta-bid-results"),
+  mta_annual_contracts: kind("MTA yearly contract list", 400, "https://data.ny.gov/d/twsw-2mqa", "Yearly", null),
+  bid_openings: kind("Bid openings", 3, "https://www.nyc.gov/site/dcas/business/recent-dcas-bid-tabulations.page", "When an agency opens bids", null),
+  procurement_indicators: kind("Contracting indicators", 45, CHECKBOOK, "As each City source is updated", "checkbook-contracts"),
+  organizations: kind("People and organizations", 45, "https://www.nyc.gov/nyc-resources/agencies.page", "As each City source is updated", null),
+  council_members: kind("City Council members", 90, COUNCIL_MEMBERS, "When membership changes", "nyc-council-members"),
+  council_committees: kind("City Council committees", 90, "https://council.nyc.gov/committees/", "When membership changes", "city-council-committee-membership"),
+  agencies: kind("City agencies", 45, "https://www.nyc.gov/nyc-resources/agencies.page", "When an agency changes", "nyc-agencies"),
+  vendors: kind("Vendors in award notices", 14, CITY_RECORD, "Every weekday", "ocp-recent-contract-awards"),
+  community_boards: kind("Community boards", 45, COMMUNITY_BOARDS, "When a board changes", "non-council-board-minutes"),
+  appointments: kind("City job appointments", 7, CITY_RECORD, "Every weekday", "city-record"),
+  passages: kind("Quoted source passages", 45, CITY_RECORD, "Every weekday", null),
+  legal_code: kind("Administrative Code", 60, "https://codelibrary.amlegal.com/codes/newyorkcity/latest/overview", "Several times a year", "nyc-administrative-code"),
+  parcels: kind("Tax lots", 120, "https://zola.planning.nyc.gov/", "Several times a year", "mappluto"),
+  consultations: kind("City consultations", 7, "https://www.nyc.gov/", "When an agency opens one", "public-consultations"),
+  campaign_committees: kind("Campaign committees", 90, "https://www.nyccfb.info/follow-the-money/", "Several times a year", "cfb-campaign-contributions"),
+});
+
+const CONTRACT_SOURCES = Object.freeze({
+  checkbook_contracts: "registered_contracts",
+  checkbook_spending: "contract_payments",
+  checkbook_nycha_contracts: "nycha_contracts",
+  passport_public_contracts: "passport_contracts",
+  passport_public_rfx: "passport_solicitations",
+  city_record: "award_notices",
+  nys_contract_reporter: "state_contract_notices",
+  mta_current_opportunities: "mta_solicitations",
+  mta_bid_results: "mta_bids",
+  mta_cd_awards: "mta_awards",
+  mta_annual_contracts: "mta_annual_contracts",
+});
+
+const MEETING_SOURCES = Object.freeze({
+  city_record: "hearings",
+  community_board: "community_board_meetings",
+  nyc_legistar_events: "council_meetings",
+});
+
+const ORGANIZATION_INPUTS = Object.freeze({
+  "council-members": "council_members",
+  "council-committees": "council_committees",
+  agencies: "agencies",
+  vendors: "vendors",
+  "community-board-places": "community_boards",
+  "community-board-people": "community_boards",
+  "community-board-committees": "community_boards",
+  appointments: "appointments",
+});
+
+const LINKED_RECORD_SOURCES = Object.freeze({
+  city_record: "notices",
+  checkbook: "registered_contracts",
+  checkbook_contracts: "registered_contracts",
+  passport: "passport_contracts",
+  passport_public_contracts: "passport_contracts",
+});
+
+const SEARCH_LENSES = Object.freeze({
+  notices: "notices",
+  people: "council_members",
+  agencies: "agencies",
+  vendors: "vendors",
+  committees: "council_committees",
+  community_boards: "community_boards",
+  exams: "exams",
+  consultations: "consultations",
+  parcels: "parcels",
+  land: "rezonings",
+  meetings: "community_board_meetings",
+  rules: "rules",
+  legal_code: "legal_code",
+});
+
+const instant = (value) => {
+  const at = typeof value === "string" ? value.trim() : "";
+  return /^\d{4}-\d{2}-\d{2}/.test(at) && Number.isFinite(Date.parse(at)) ? at : null;
+};
+
+/** One kind of record, the day it was last read, and whether that is recent enough. */
+export function recordDate(id, readAt, { nowMs = Date.now(), behind = null } = {}) {
+  const definition = RECORD_KINDS[id];
+  if (!definition) throw new TypeError(`unknown kind of record: ${id}`);
+  const at = instant(readAt);
+  const old = behind ?? (at && nowMs - Date.parse(at) > definition.limit_days * DAY_MS);
+  return { kind: id, label: definition.label, last_read_at: at, state: !at ? "unknown" : old ? "behind" : "current", city_page: definition.city_page };
+}
+
+/** Several readings of one kind count as the oldest of them. */
+function oldestPerKind(dates) {
+  const byKind = new Map();
+  for (const date of dates) {
+    const held = byKind.get(date.kind);
+    if (!held || !date.last_read_at || (held.last_read_at && Date.parse(date.last_read_at) < Date.parse(held.last_read_at))) byKind.set(date.kind, date);
+  }
+  return [...byKind.values()];
+}
+
+const fromSources = (sources, kinds, options, use = () => true) => Object.entries(sources || {})
+  .filter(([source, entry]) => kinds[source] && use(entry, source))
+  .map(([source, entry]) => recordDate(kinds[source], entry?.generated_at, options));
+
+function contractDates(contracts, options) {
+  const observed = new Map();
+  for (const contract of contracts) {
+    for (const [source, entry] of Object.entries(contract?.coverage?.source_envelopes || {})) {
+      if (entry?.state === "observed") observed.set(source, entry);
+    }
+  }
+  return fromSources(Object.fromEntries(observed), CONTRACT_SOURCES, options);
+}
+
+function linkedRecordDates(records, options, noticesReadAt) {
+  const newest = new Map();
+  for (const { source, observed_at: at } of records) {
+    const id = LINKED_RECORD_SOURCES[source?.system];
+    if (id && instant(at) && (!newest.has(id) || Date.parse(at) > Date.parse(newest.get(id)))) newest.set(id, at);
+  }
+  return [...newest].map(([id, at]) => recordDate(id, id === "notices" ? noticesReadAt || at : at, options));
+}
+
+/** The dates of the organizations model: every input it is made from, by kind. */
+function organizationDates(freshness, options) {
+  if (!freshness) return [];
+  const inputs = (freshness.input_dates || []).filter((input) => ORGANIZATION_INPUTS[input.id]);
+  if (!inputs.length) return [recordDate("organizations", freshness.as_of, options)];
+  return oldestPerKind(inputs.map((input) => recordDate(ORGANIZATION_INPUTS[input.id], input.read_at, options)));
+}
+
+/** Payments are dated by the newest year read. A finished year does not change, so it does not go out of date. */
+function paymentDate(years, options) {
+  const readAt = years.map((year) => year.read_at).filter(instant).sort().at(-1);
+  return recordDate("payments", readAt, { ...options, behind: years.every((year) => year.complete) ? false : null });
+}
+
+function landProjectDates(freshness, options) {
+  if (!freshness) return [];
+  const id = freshness.population === "warehouse_floor" ? "completed_land_projects" : "rezonings";
+  return [recordDate(id, freshness.as_of, { ...options, behind: freshness.stale })];
+}
+
+const DATED_ANSWERS = Object.freeze({
+  search_notices: (_result, options, { noticesReadAt }) => [recordDate("notices", noticesReadAt, options)],
+  get_notice: (result, options, { noticesReadAt }) => (result.availability !== "available" ? [] : [
+    recordDate("notices", result.source === "materialized" ? result.generated_at || noticesReadAt : new Date(options.nowMs).toISOString(), options),
+  ]),
+  get_entity_dossier: (result, options, { noticesReadAt }) => [
+    ...linkedRecordDates(result.dossier?.linked_records || [], options, noticesReadAt),
+    ...(result.dossier?.payments ? [paymentDate(result.dossier.payments.by_year, options)] : []),
+  ],
+  get_entity_relationships: (result, options, { noticesReadAt }) => linkedRecordDates(
+    (result.graph?.nodes || []).map((node) => node.provenance || {}), options, noticesReadAt,
+  ),
+  retrieve_cited_passages: (result, options) => [recordDate("passages", result.retrieval?.corpus?.observed_on, options)],
+  get_contract: (result, options) => contractDates([result.contract], options),
+  browse_contracts: (result, options) => (result.coverage?.population === "registered"
+    ? [recordDate("contract_totals", result.freshness?.as_of, options)]
+    : result.results?.length
+      ? contractDates(result.results, options)
+      : fromSources(result.coverage?.sources, CONTRACT_SOURCES, options, (entry) => entry?.row_count > 1)),
+  // Each agency's bid files are read on their own, so the oldest reading dates them all.
+  browse_bid_openings: (result, options) => {
+    const sources = result.coverage?.sources || [];
+    return sources.length ? oldestPerKind(sources.map((source) => recordDate("bid_openings", source.read_on, options))) : [];
+  },
+  analyze_contracts: (result, options) => [recordDate("contract_totals", result.population?.source_population?.observed_at || result.freshness?.as_of, options)],
+  get_vendor_payments: (result, options) => (result.coverage?.fiscal_years?.length ? [paymentDate(result.coverage.fiscal_years, options)] : []),
+  get_procurement_oversight: (result, options) => [recordDate("procurement_indicators", result.freshness?.as_of, options)],
+  get_person_or_organization: (result, options) => organizationDates(result.freshness, options),
+  browse_organizations: (result, options) => organizationDates(result.freshness, options),
+  get_meeting: (result, options) => {
+    const source = result.coverage?.source_system || result.source?.source_system;
+    if (!source) return [];
+    // Each board's calendar is read on its own, so a board's meeting has its own date.
+    const own = source === "community_board" ? result.meeting?.source_observation?.observed_at : null;
+    const entry = result.coverage?.sources?.[source];
+    return [recordDate(MEETING_SOURCES[source] || "other_meetings", own || entry?.generated_at || result.freshness?.as_of, options)];
+  },
+  browse_meetings: (result, options) => {
+    const board = result.applied_filters?.community_board
+      && (result.results || []).filter((row) => row.source_system === "community_board")
+        .map((row) => row.source_receipt?.observed_at).filter(instant).sort().at(-1);
+    return fromSources(result.coverage?.sources, MEETING_SOURCES, options)
+      .map((date) => (board && date.kind === "community_board_meetings" ? recordDate(date.kind, board, options) : date));
+  },
+  browse_rules: (result, options) => [recordDate("rules", result.freshness?.observed_at || result.freshness?.as_of, options)],
+  browse_exams: (result, options) => [recordDate("exams", result.source_check?.checked_on, { ...options, behind: result.source_check?.stale ?? null })],
+  get_land_project: (result, options) => landProjectDates(result.project?.freshness, options),
+  get_land_decision_path: (result, options) => landProjectDates(result.freshness, options),
+  browse_land_projects: (result, options) => {
+    const sources = result.coverage?.sources;
+    return [
+      ...(sources?.active_lookup ? [recordDate("rezonings", sources.active_lookup.materialized_at, options)] : []),
+      ...(sources?.warehouse_floor ? [recordDate("completed_land_projects", sources.warehouse_floor.materialized_at, options)] : []),
+    ];
+  },
+  search_federated: (result, options, { noticesReadAt }) => {
+    const searched = Object.values(result.coverage?.by_lens || {}).filter((lens) => SEARCH_LENSES[lens.lens]);
+    const matched = searched.filter((lens) => lens.matched_count > 0);
+    // Finding nothing in an old copy says little, so an empty search dates everything it looked in.
+    return oldestPerKind((matched.length ? matched : searched.filter((lens) => lens.state === "empty"))
+      .map((lens) => recordDate(SEARCH_LENSES[lens.lens], lens.lens === "notices" ? noticesReadAt || lens.as_of : lens.as_of, options)));
+  },
+});
+
+export const DATED_TOOLS = Object.freeze(Object.keys(DATED_ANSWERS));
+
+export function recordDatesForAnswer(tool, result, context = {}) {
+  const answer = DATED_ANSWERS[tool];
+  if (!answer || !result || result.availability === "unavailable") return [];
+  return answer(result, { nowMs: context.nowMs ?? Date.now() }, context);
+}
+
+const plainDate = (at) => new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "America/New_York" })
+  .format(new Date(at.length === 10 ? `${at}T12:00:00Z` : at));
+
+/** What the reader is told before the answer, when part of it comes from an old copy. */
+export function oldCopyNotice(dates) {
+  return dates.filter((date) => date.state === "behind").map((date) => (
+    `Out of date: ${date.label}. We last read these on ${plainDate(date.last_read_at)}. Check the City's page: ${date.city_page}`
+  )).join("\n");
+}
+
+/** The closing line that dates the kinds that are current. */
+export function recordDatesLine(dates) {
+  const known = dates.filter((date) => date.state === "current");
+  return known.length ? `Last read from the City: ${known.map((date) => `${date.label} ${plainDate(date.last_read_at)}`).join("; ")}.` : "";
+}
+
+/** A finished tool answer with its dates: in the structured result, and in the text. */
+export function withRecordDates(answer, dates) {
+  if (!dates.length || answer?.isError || !answer?.structuredContent) return answer;
+  const [first, ...rest] = answer.content || [];
+  const text = [oldCopyNotice(dates), first?.text, recordDatesLine(dates)].filter(Boolean).join("\n\n");
+  return { ...answer, content: [{ type: "text", text }, ...rest], structuredContent: { ...answer.structuredContent, record_dates: dates } };
+}
+
+export const RECORD_DATES_OUTPUT_SCHEMA = Object.freeze({
+  type: "array",
+  description: "When each kind of record behind this answer was last read from the City. state is behind when the copy is older than CityScroll allows; check city_page then.",
+  items: {
+    type: "object",
+    additionalProperties: false,
+    required: ["kind", "label", "last_read_at", "state", "city_page"],
+    properties: {
+      kind: { type: "string" },
+      label: { type: "string" },
+      last_read_at: { type: ["string", "null"] },
+      state: { type: "string", enum: ["current", "behind", "unknown"] },
+      city_page: { type: "string" },
+    },
+  },
+});

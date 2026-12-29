@@ -1,6 +1,7 @@
 import { corsHeaders, isAllowedRequestOrigin } from "./lib/cors.mjs";
 import { readSearchDataJson } from "./lib/search_data_files.mjs";
 import { workerD1NoticeSearch, toRecord } from "./lib/notices.mjs";
+import { noticesLastReadAt } from "./lib/notices_last_read.mjs";
 import {
   executeFederatedSearch,
   FEDERATED_SEARCH_CAPABILITY_REFERENCE,
@@ -439,8 +440,7 @@ export async function noticeMirrorAsOf(db) {
   const cached = noticeMirrorAsOfCache.get(db);
   if (cached && now < cached.expiresAt) return cached.value;
   try {
-    const row = await db.prepare("SELECT MAX(ingested_at) AS as_of FROM notices").first();
-    const value = row?.as_of || null;
+    const value = await noticesLastReadAt(db);
     noticeMirrorAsOfCache.set(db, { value, expiresAt: now + NOTICE_MIRROR_AS_OF_TTL_MS });
     return value;
   } catch {

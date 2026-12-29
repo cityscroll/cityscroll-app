@@ -8,7 +8,7 @@
       "source_system": "passport_public_contracts",
       "status": "available",
       "available": true,
-      "generated_at": "2026-12-19T11:59:45.428Z",
+      "generated_at": "2026-08-06",
       "reason": null,
       "source_row_count": 12795
     },
@@ -16,7 +16,7 @@
       "source_system": "passport_public_rfx",
       "status": "available",
       "available": true,
-      "generated_at": "2026-12-19T11:59:45.428Z",
+      "generated_at": "2026-08-06",
       "reason": null,
       "source_row_count": 0
     },
@@ -32,7 +32,7 @@
       "source_system": "checkbook_nycha_contracts",
       "status": "available",
       "available": true,
-      "generated_at": "2026-12-19T11:59:45.428Z",
+      "generated_at": "2026-08-28T15:26:36.048Z",
       "reason": null,
       "source_row_count": 1
     },
@@ -40,7 +40,7 @@
       "source_system": "checkbook_spending",
       "status": "available",
       "available": true,
-      "generated_at": "2026-12-19T11:59:45.428Z",
+      "generated_at": "2026-08-11T19:25:33.574Z",
       "reason": null,
       "source_row_count": 0
     },
@@ -48,7 +48,7 @@
       "source_system": "nys_contract_reporter",
       "status": "available",
       "available": true,
-      "generated_at": "2026-12-19T11:59:45.428Z",
+      "generated_at": "2026-08-28T14:00:00.000Z",
       "reason": null,
       "source_row_count": 1
     },
@@ -56,7 +56,7 @@
       "source_system": "mta_current_opportunities",
       "status": "available",
       "available": true,
-      "generated_at": "2026-12-19T11:59:45.428Z",
+      "generated_at": "2026-08-28T14:00:00.000Z",
       "reason": null,
       "source_row_count": 1
     },
@@ -64,7 +64,7 @@
       "source_system": "mta_bid_results",
       "status": "available",
       "available": true,
-      "generated_at": "2026-12-19T11:59:45.428Z",
+      "generated_at": "2026-08-28T14:00:00.000Z",
       "reason": null,
       "source_row_count": 1
     },
@@ -72,7 +72,7 @@
       "source_system": "mta_annual_contracts",
       "status": "available",
       "available": true,
-      "generated_at": "2026-12-19T11:59:45.428Z",
+      "generated_at": "2026-08-28T15:58:00.000Z",
       "reason": null,
       "source_row_count": 1
     },
@@ -80,7 +80,7 @@
       "source_system": "mta_cd_awards",
       "status": "available",
       "available": true,
-      "generated_at": "2026-12-19T11:59:45.428Z",
+      "generated_at": "2026-08-28T15:59:00.000Z",
       "reason": null,
       "source_row_count": 1
     },
@@ -88,7 +88,7 @@
       "source_system": "city_record",
       "status": "available",
       "available": true,
-      "generated_at": "2026-12-19T11:59:45.428Z",
+      "generated_at": "2026-12-18",
       "reason": null,
       "source_row_count": 12989
     }

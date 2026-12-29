@@ -8,6 +8,7 @@ import {
 import { federateUniversalSearch } from "../../site/universal_search_federator.mjs";
 import { handleMcp } from "../src/mcp.mjs";
 import { executeFederatedSearchPage } from "../src/search.mjs";
+import { answeredRecords } from "./remote_mcp_fixture.mjs";
 
 function document() {
   return {
@@ -87,7 +88,7 @@ test("MCP adapter delegates to the same capability provider result", async () =>
     { federatedProvider: explicit },
   );
   const body = await mcp.json();
-  assert.deepEqual(body.result.structuredContent, direct);
+  assert.deepEqual(answeredRecords(body.result.structuredContent), direct);
 });
 
 test("MCP adapter preserves scoped federation through the same capability envelope", async () => {
@@ -108,7 +109,7 @@ test("MCP adapter preserves scoped federation through the same capability envelo
     { federatedProvider: explicit },
   );
   const body = await mcp.json();
-  assert.deepEqual(body.result.structuredContent, direct);
+  assert.deepEqual(answeredRecords(body.result.structuredContent), direct);
   assert.equal(direct.requested_scope.omitted, false);
   assert.equal(direct.coverage.by_lens.notices.state, "out_of_scope");
 });

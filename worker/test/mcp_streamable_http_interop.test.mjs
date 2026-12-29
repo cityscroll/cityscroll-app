@@ -70,7 +70,6 @@ test("current Streamable HTTP client initializes, discovers, and calls all publi
     assert.deepEqual(calls, CAPABILITY_TOOL_CASES.map(({ name }) => name));
     assert.deepEqual(remoteFixture.reads.map(({ capability_reference: reference }) => reference), [
       "notice.search@1",
-      "notice.get@1",
       "notice.search@1",
       "notice.search@1",
       "notice.get@1",

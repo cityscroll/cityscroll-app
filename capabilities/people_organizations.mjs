@@ -3,7 +3,7 @@
 // this contract only bounds inputs and validates public identity/coverage.
 
 export const PEOPLE_GET_CAPABILITY_ID = "people.get";
-export const PEOPLE_GET_CAPABILITY_VERSION = "1.0.0";
+export const PEOPLE_GET_CAPABILITY_VERSION = "1.1.0";
 export const PEOPLE_GET_CAPABILITY_REFERENCE = "people.get@1";
 export const PEOPLE_GET_PROVIDER_ID = "worker-static.people-organizations.get";
 export const PEOPLE_GET_LIMITS = Object.freeze({ entityIdMaximumLength: 320, maximum: 1 });
@@ -74,7 +74,7 @@ export const PEOPLE_GET_CAPABILITY = deepFreeze({
   ...COMMON,
   bounds: { input: PEOPLE_GET_LIMITS, output: { oneRow: true } },
   input: { schema: "cityscroll.capability.people_get.input.v1", identity: "exact canonical people/organization row id", limits: PEOPLE_GET_LIMITS },
-  output: { schema: "cityscroll.capability.people_get.output.v1", fields: ["capability_reference", "availability", "person_or_organization", "error"], availability: PEOPLE_GET_AVAILABILITY, representations: PEOPLE_REPRESENTATIONS, privateFieldsForbidden: [...PRIVATE_FIELDS], presentationOnlyOmitted: ["search_text"] },
+  output: { schema: "cityscroll.capability.people_get.output.v1", fields: ["capability_reference", "availability", "person_or_organization", "freshness", "error"], availability: PEOPLE_GET_AVAILABILITY, representations: PEOPLE_REPRESENTATIONS, privateFieldsForbidden: [...PRIVATE_FIELDS], presentationOnlyOmitted: ["search_text"] },
   examples: [
     { input: { entityId: "official:example" }, output: { availability: "available", exactIdentity: true } },
     { input: { entityId: "agency:id:not-published" }, output: { availability: "not_yet_public", error: "not-found" } },

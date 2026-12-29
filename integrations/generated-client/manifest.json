@@ -286,7 +286,7 @@
     {
       "reference": "people.get@1",
       "id": "people.get",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "family": "people-organizations",
       "method": "peopleGet",
       "tool": "get_person_or_organization",
@@ -423,7 +423,7 @@
     {
       "reference": "land.decision_path.get@1",
       "id": "land.decision_path.get",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "family": "land",
       "method": "landDecisionPathGet",
       "tool": "get_land_decision_path",

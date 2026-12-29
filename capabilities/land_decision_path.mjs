@@ -3,7 +3,7 @@
 // owned by the resident Land resolution modules.
 
 export const LAND_DECISION_PATH_GET_CAPABILITY_ID = "land.decision_path.get";
-export const LAND_DECISION_PATH_GET_CAPABILITY_VERSION = "1.0.0";
+export const LAND_DECISION_PATH_GET_CAPABILITY_VERSION = "1.1.0";
 export const LAND_DECISION_PATH_GET_CAPABILITY_REFERENCE = "land.decision_path.get@1";
 export const LAND_DECISION_PATH_GET_PROVIDER_ID = "worker-static.land-decision-path.get";
 export const LAND_DECISION_PATH_GET_LIMITS = Object.freeze({
@@ -72,7 +72,7 @@ export const LAND_DECISION_PATH_GET_CAPABILITY = deepFreeze({
   },
   output: {
     schema: "cityscroll.capability.land_decision_path_get.output.v1",
-    fields: ["capability_reference", "availability", "project_id", "decision_path", "error"],
+    fields: ["capability_reference", "availability", "project_id", "decision_path", "freshness", "error"],
     availability: LAND_DECISION_PATH_AVAILABILITY,
     resolutions: LAND_DECISION_PATH_RESOLUTIONS,
     representations: LAND_DECISION_PATH_REPRESENTATIONS,

@@ -139,6 +139,46 @@
         "string",
         "null"
       ]
+    },
+    "record_dates": {
+      "type": "array",
+      "description": "When each kind of record behind this answer was last read from the City. state is behind when the copy is older than CityScroll allows; check city_page then.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "label",
+          "last_read_at",
+          "state",
+          "city_page"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "last_read_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "current",
+              "behind",
+              "unknown"
+            ]
+          },
+          "city_page": {
+            "type": "string"
+          }
+        }
+      }
     }
   }
 }

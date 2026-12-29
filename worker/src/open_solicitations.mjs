@@ -11,6 +11,7 @@ import {
   projectToMoneyRow,
 } from "../../tools/lib/money_open_solicitations_contract.mjs";
 import { attachEstimatedCategoryToNotice } from "../../tools/lib/title_category.mjs";
+import { noticesLastReadAt } from "./lib/notices_last_read.mjs";
 import { readSearchDataJson } from "./lib/search_data_files.mjs";
 
 const STATIC_OPEN_SOLICITATIONS_PATH = "/data/money_open_solicitations.json";
@@ -26,7 +27,6 @@ export const OPEN_SOLICITATIONS_MAX_OFFSET = 100_000;
 const FILTER_SQL = "type_of_notice = 'Solicitation' AND due_date > ?";
 const INTENT_FILTER_SQL = "type_of_notice = 'Intent to Award' AND due_date > ?";
 const COUNT_SQL = `SELECT COUNT(*) AS n FROM notices WHERE ${FILTER_SQL}`;
-const FRESHNESS_SQL = `SELECT MAX(ingested_at) AS mirror_ingested_at FROM notices WHERE ${FILTER_SQL}`;
 const PAGE_COLUMNS = `request_id, pin, start_date, due_date, agency, type_of_notice, category,
   short_title, selection_method, contract_amount, vendor_name, ingested_at`;
 const PAGE_SQL = `SELECT ${PAGE_COLUMNS}
@@ -339,7 +339,7 @@ export async function handleOpenSolicitations(request, env, now = new Date()) {
   }
   const openAsOf = nyCalendarDay(now);
   const countRow = await db.prepare(COUNT_SQL).bind(openAsOf).first();
-  const freshRow = await db.prepare(FRESHNESS_SQL).bind(openAsOf).first();
+  const mirrorIngestedAt = await noticesLastReadAt(db);
   let staticSnapshot = null;
   try {
     staticSnapshot = await readSearchDataJson(env, STATIC_OPEN_SOLICITATIONS_PATH);
@@ -356,7 +356,7 @@ export async function handleOpenSolicitations(request, env, now = new Date()) {
   let document = buildOpenSolicitationsDocument(pageRows, {
     now,
     sourceCount: combined ? Math.max(mirrorCount, combined.length) : mirrorCount,
-    mirrorIngestedAt: freshRow?.mirror_ingested_at ?? null,
+    mirrorIngestedAt,
     limit: page.limit,
     offset: page.offset,
   });

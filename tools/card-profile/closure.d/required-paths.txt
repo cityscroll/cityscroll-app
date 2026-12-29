@@ -105,6 +105,7 @@ capabilities/procurement_browse_capability_read.mjs
 capabilities/procurement_detail_index.mjs
 capabilities/procurement_lifecycle_spine_read.mjs
 capabilities/procurement_oversight.mjs
+capabilities/record_dates.mjs
 capabilities/registry.mjs
 capabilities/research_response_limits.mjs
 capabilities/rules.mjs
@@ -451,6 +452,7 @@ tools/build_city_record_pin_chain_lookup.mjs
 tools/build_legislative_matter_documents.mjs
 tools/build_ocp_warehouse_lookup.mjs
 tools/build_primary_documents.mjs
+tools/build_shared_procurement_read_model.mjs
 tools/build_worker_route_read_models.mjs
 tools/build_zap_bbl_warehouse_lookup.mjs
 tools/card_reconciliation_guard.mjs
@@ -739,6 +741,7 @@ worker/src/lib/noe_fee_salary.mjs
 worker/src/lib/normalize.mjs
 worker/src/lib/notice_facts.mjs
 worker/src/lib/notices.mjs
+worker/src/lib/notices_last_read.mjs
 worker/src/lib/ocp_awards.mjs
 worker/src/lib/ocp_warehouse_lookup.mjs
 worker/src/lib/ontology_delta_alert.mjs

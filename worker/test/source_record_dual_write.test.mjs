@@ -9,9 +9,8 @@ import { computeSourceRecordHash, ingestNotices } from "../src/ingest.mjs";
 
 function withMockedFetch(rows, fn) {
   const original = globalThis.fetch;
-  globalThis.fetch = async (url) => {
-    return Response.json(rows);
-  };
+  // The second request asks for notices changed since the last run; none are here.
+  globalThis.fetch = async (url) => Response.json(String(url).includes("$select=") ? [] : rows);
   return Promise.resolve().then(fn).finally(() => {
     globalThis.fetch = original;
   });
@@ -92,7 +91,7 @@ function fakeDb() {
             return { success: true };
           }
           if (/INSERT OR REPLACE INTO ingest_state/.test(query)) {
-            state.ingest_cursor = this._args[1];
+            state[this._args[0]] = this._args[1];
             return { success: true };
           }
           return { success: true };

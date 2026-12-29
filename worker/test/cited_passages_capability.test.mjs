@@ -22,6 +22,7 @@ import {
   workerCitedPassages,
 } from "../src/cited_retrieval.mjs";
 import { SEMANTIC_SOURCE_FAMILIES } from "../src/semantic_candidates.mjs";
+import { answeredRecords } from "./remote_mcp_fixture.mjs";
 
 const EVIDENCE_RECEIPT = JSON.parse(readFileSync(
   new URL("../../artifacts/capability-spine/cited-passages.json", import.meta.url),
@@ -197,7 +198,7 @@ test("MCP structured content is byte-compatible with the direct provider", async
     SUBS: new MockKV(),
     NL_METER: new MockKV(),
   })).json();
-  assert.equal(JSON.stringify(mcp.result.structuredContent), JSON.stringify(direct));
+  assert.equal(JSON.stringify(answeredRecords(mcp.result.structuredContent)), JSON.stringify(direct));
   assert.match(mcp.result.content[0].text, /Returned 1 source passage.*Corpus observed on 2026-08-04; coverage partial/);
   assertEvidenceOnly(mcp.result.structuredContent);
 });

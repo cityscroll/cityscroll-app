@@ -2117,22 +2117,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 188085,
+            "value": 186501,
             "unit": "KiB process rss"
           },
           "samples": [
-            3.939958000000047,
-            3.654584,
-            4.684958999999992,
-            3.9978340000000117,
-            3.6588749999999663
+            2.1093330000000208,
+            2.127541000000008,
+            2.21954199999999,
+            2.1073749999999905,
+            2.2386669999999924
           ],
-          "median": 3.939958000000047
+          "median": 2.127541000000008
         }
       },
-      "evidence_digest": "9002cca497b2a2762a62f0f96648d71b0c3df04b45e5a26ac08648b42f7fcc84",
+      "evidence_digest": "04d80dd6115346094edf0f1dd1d635244275db3309592a39896d1f839f9170d0",
       "expires_at": "2027-12-31",
-      "code_digest": "c2c3ddb0e3bbeaf7e187b72fbde2ffaf1a76f8077152ea390ca849d6c2158903"
+      "code_digest": "5c63a3da9d24c0dcba1bd9fb3e2d59d6b05cbc309cd22cbe00443965f0b87988"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2243,34 +2243,35 @@
       "rationale": "The search handler sorts and de-duplicates the request's own scope parameters to build an edge-cache key and copies cached response headers; both are bounded by one request's query string. The printed contract-number probe and the Latin diacritic query fold are pure string transforms on the single query and add no lookup or round trip.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "Five independent runs of worker/test/search_request_reuse.test.mjs after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "04341d61e47cb89b4028ddd71e6c7bce63a7148fc76a3f915b2ec7c643dbf678",
+          "input_digest": "e37f34cb02f5d3bcacd17a46ae153241d9d62911c6a106c7bbb900eb2b3c365f",
           "revisions": {
-            "incumbent": "main",
-            "candidate": "legal-code-search-d1"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 65.547,
+          "peak_memory": {
+            "value": 37525,
+            "unit": "KiB process rss"
+          },
           "samples": [
-            14.455041,
-            0.591708,
-            0.429625,
-            0.359208,
-            0.321875,
-            0.699917,
-            0.316125
+            9.599415999999998,
+            9.640374999999999,
+            9.500084000000001,
+            9.711541999999994,
+            9.713000000000001
           ],
-          "median": 0.429625
+          "median": 9.640374999999999
         }
       },
-      "evidence_digest": "fd73b52b738b63fc3b6d2388ca59f6a0cf01244e564dc7a3952453e530ae5920",
+      "evidence_digest": "367c10e5581e6ad67a52ed3a8c6562b54ea669b55bd32f69b08f11489a5b8e48",
       "expires_at": "2027-12-31",
-      "code_digest": "a3375a1489486fcb402d1d74139aceda30c44f118b57d177b2f1f94848e4a2c0"
+      "code_digest": "502f5fec1d48914fdd337ad755d5d92391b5b3b9d45bd169f2b8c86f9408613d"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2922,22 +2923,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 158801,
+            "value": 158113,
             "unit": "KiB process rss"
           },
           "samples": [
-            0.6879170000000272,
-            1.0163330000000315,
-            0.9224159999999983,
-            1.6936249999999973,
-            0.90625
+            0.3867089999999962,
+            0.38279099999999744,
+            0.39154199999998696,
+            0.3908749999999941,
+            0.39179099999998357
           ],
-          "median": 0.9224159999999983
+          "median": 0.3908749999999941
         }
       },
-      "evidence_digest": "4c8b7883ced7526f8829db1b76234597745142b8c952907561e8fe0bdf1e566a",
+      "evidence_digest": "98ee5bf1ef7bbba17e1770d59003270a1077371ed23d80bc472afcb2a580997e",
       "expires_at": "2027-12-31",
-      "code_digest": "5f04577e03831c414ff184c9d319c3e4a48feb1ca7d6a236ef589d47adfdd7dd"
+      "code_digest": "cab6fa1c1d19a3bf4479e1e5563bb40da7f1b3b60351793bf797b10cd949c5e1"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2970,22 +2971,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 158801,
+            "value": 158113,
             "unit": "KiB process rss"
           },
           "samples": [
-            25.27991700000001,
-            23.533083999999974,
-            19.354041999999993,
-            18.66754199999997,
-            20.771708999999987
+            8.743625000000009,
+            8.736000000000018,
+            8.878790999999978,
+            8.693457999999993,
+            8.754708000000022
           ],
-          "median": 20.771708999999987
+          "median": 8.743625000000009
         }
       },
-      "evidence_digest": "0673b08904492ab55f3c36bc83fb1d41123be5ea43d0a483bbaba9d4bf70a670",
+      "evidence_digest": "6dc6bf50b214d2d86f05c0bf4fffcc2ea7e7b8fe2a9ac73a4fd193d6b9c1584f",
       "expires_at": "2027-12-31",
-      "code_digest": "f17c2eea5da8bc0aeb2f42bda9a62e4fd54c0c1f082a330c1ca33307d563669d"
+      "code_digest": "a7791699927b893eb0d24bddfc01eaf528996a9a8d116f13fb26e75d1317e730"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4734,22 +4735,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 61992,
+            "value": 62632,
             "unit": "KiB process rss"
           },
           "samples": [
-            7.0038339999999835,
-            7.075749999999999,
-            14.674125000000004,
-            9.167082999999991,
-            6.676625000000001
+            2.9174580000000105,
+            2.750583000000006,
+            2.7924170000000004,
+            3.5099580000000117,
+            2.7792500000000047
           ],
-          "median": 7.075749999999999
+          "median": 2.7924170000000004
         }
       },
-      "evidence_digest": "9fd0f78be6c7d357d536a5d9d36f62e4ffc05c6a5e89d3822cec6aae9b1ebdb6",
+      "evidence_digest": "af1931b8a551ceb8d46d78ec31f4309f392632e6b5ac41e403142b8600b0ba25",
       "expires_at": "2027-12-31",
-      "code_digest": "7ab83dedbeb0749e3a20321d55f0e2334d8a37cf9e5d9ed90fbf2bae752baff5"
+      "code_digest": "bd4fa46c6b697f2429161a0084123aa50dcfb93ac47c3b6c8c08d50af848e030"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4780,22 +4781,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 61992,
+            "value": 62632,
             "unit": "KiB process rss"
           },
           "samples": [
-            2.3990830000000187,
-            3.050167000000016,
-            2.2817909999999983,
-            3.0241250000000264,
-            2.3704999999999927
+            1.3166669999999954,
+            1.249332999999993,
+            1.3257910000000095,
+            1.3695830000000058,
+            1.3194579999999974
           ],
-          "median": 2.3990830000000187
+          "median": 1.3194579999999974
         }
       },
-      "evidence_digest": "fa6e33cacc0473678ca6ad21098ffc070e73521170057d270c5212779ad92b62",
+      "evidence_digest": "5a3d7c33b9e57176683b07cb973eaff0f29add802d27d33a4a2318e297c65936",
       "expires_at": "2027-12-31",
-      "code_digest": "36c3050f65fdad30434c36e74c8900217ab010092518017e398781840ae82edf"
+      "code_digest": "faa41e448abf81cf6018d8d9b095817ccb8eb4005e9fcea847fbf8e32c71aa76"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -7176,36 +7177,35 @@
       "rationale": "It shapes at most three provisions from one indexed read. The measurement is that read.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "Five independent runs of worker/test/legal_code_search.test.mjs after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "ffe2da9cada690147c39491116ff52eea2b4e59979ed4f2c18982e90850e4b7f",
+          "input_digest": "749a1fdc40479c8d140de3093b8ccd57c908e81ce7a201aba0bba6d11b3faba1",
           "revisions": {
-            "candidate": "legal-code-search-d1"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 468,
-            "unit": "MB RSS, including the test database of the whole code"
+            "value": 525859,
+            "unit": "KiB process rss"
           },
           "samples": [
-            3.172875,
-            2.700708,
-            2.846792,
-            3.236,
-            2.649625,
-            2.476833,
-            3.20375
+            0.012958000000253378,
+            0.014375000000200089,
+            0.01295799999979863,
+            0.01304100000015751,
+            0.013708000000406173
           ],
-          "median": 2.846792
+          "median": 0.01304100000015751
         }
       },
-      "evidence_digest": "ead2b769d9086c8f758bec705599d41a9ddcaee01f3d9ce682deb58ddf8ab787",
+      "evidence_digest": "ba85267464850e1e04f4243ef518285e819e67151da0c8f816023919b646787f",
       "expires_at": "2027-12-31",
-      "code_digest": "5a416acf7849232a47ad03ca8e88346b31d3fa31f7b2b71f55f6c56802b22599"
+      "code_digest": "1f85b3ffa0cbaa58f9f31a9ef466171ea0eafcf461857b4989582e866bcc3833"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -7693,12 +7693,11 @@
       "rationale": "Build the pre-rendered Documents route once per document build. It renders the Browse directory with no collection payloads, so the imported directory helpers loop only over the fixed list of six record families, then swaps that directory for the Documents landing by exact string.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "test/corpus-hub.test.mjs",
         "sampling": "Five timed calls after three warm-up calls on the tracked site shell.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "8f9ddb57f12e5457a7a629832f2e941bff813236f7c840aa3980bd80d080ecda",
+          "input_digest": "d726638ccf79dac402ff9822644b62f8714e10830bfa76d59831ce062267c20f",
           "revisions": {
             "base": "origin/main"
           },
@@ -7707,22 +7706,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 119153,
+            "value": 481133,
             "unit": "KiB process rss"
           },
           "samples": [
-            0.7833329999999705,
-            0.7912910000000011,
-            0.8107499999999845,
-            0.7289160000000265,
-            0.7728329999999914
+            0.4851670000000041,
+            0.6041670000000039,
+            0.4336669999999998,
+            0.49774999999999636,
+            0.41037500000000193
           ],
-          "median": 0.7833329999999705
+          "median": 0.4851670000000041
         }
       },
-      "evidence_digest": "7feb3ec30afeb5666493dc97db669f8c9678525afec3b42150e70d1fd3f1fc9a",
+      "evidence_digest": "a27fbe24e453a6cf4b1c6ffcbbe54fba54ba46569b878472696a9d0d526ed571",
       "expires_at": "2027-12-31",
-      "code_digest": "7c4f413f9949b9f97fdad620d9957c4a5065eea312d9d3e4278314d1a0138919"
+      "code_digest": "af78ce511cfb6c38cb784059ea5883ee402db1acdf92fc14f17836befaa88cf1"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8772,22 +8771,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 72153,
+            "value": 71417,
             "unit": "KiB process rss"
           },
           "samples": [
-            32.646625,
-            31.30408300000002,
-            36.899,
-            35.64150000000001,
-            45.55195800000001
+            15.932791999999992,
+            17.092166000000006,
+            16.499875000000003,
+            16.033457999999996,
+            16.246165999999988
           ],
-          "median": 35.64150000000001
+          "median": 16.246165999999988
         }
       },
-      "evidence_digest": "5e83dc05c5deda6ef2a216f63b8797ef82e446a1632c1041bb970c12b9282dca",
+      "evidence_digest": "457992841a3ed1e80ca4541424fad5c0870941b2063df48718af123fba0c4d4c",
       "expires_at": "2027-12-31",
-      "code_digest": "ad5c846ecac82935b7234f4dd1cbe7c3dab4199236c935a201000b55beef9d46"
+      "code_digest": "ba4ba41dae6b08d4734fa06283a8121750c1ae59beba68ff0f987670329759ff"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8819,22 +8818,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 68056,
+            "value": 68216,
             "unit": "KiB process rss"
           },
           "samples": [
-            42.68658300000001,
-            37.55683299999998,
-            42.318625000000026,
-            38.7885,
-            40.803207999999984
+            10.461540999999997,
+            10.416207999999997,
+            10.515124999999998,
+            10.569333999999998,
+            10.258667000000003
           ],
-          "median": 40.803207999999984
+          "median": 10.461540999999997
         }
       },
-      "evidence_digest": "a4de038f69a03cdc949b33198e34980a7e6f28d655a846182b11bb933e3031e7",
+      "evidence_digest": "c64621f7e83a88f0bc8e71dee616594d8b5328932329a5c857e82d4d58d73277",
       "expires_at": "2027-12-31",
-      "code_digest": "6a3e48c75f5688a12fbed7b3a29b43bcba91db0410abd4adcc8f8eb7d2edf0c2"
+      "code_digest": "9ac7fe6a172e5853c301e2c7b6ec0ec50190d8c74a48694829a8643101f0c1fc"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8865,22 +8864,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 84347,
+            "value": 86539,
             "unit": "KiB process rss"
           },
           "samples": [
-            18.999708,
-            14.637750000000011,
-            19.48441699999998,
-            14.552875,
-            19.70387500000001
+            7.283708000000004,
+            6.950582999999995,
+            7.055166999999997,
+            7.963125000000005,
+            7.272874999999999
           ],
-          "median": 18.999708
+          "median": 7.272874999999999
         }
       },
-      "evidence_digest": "b9f6481437a505e510dd11e3ee1b6ea39498682f0922d9eb1971308977e41802",
+      "evidence_digest": "087945a9fe850778338bf5613eda7438312eae3d0a5a9b193f4f3eb0ed6a61d3",
       "expires_at": "2027-12-31",
-      "code_digest": "74de9f4545648a4b695ade5b66ba0f870cbedbf8d95466b3f7dcc9ad00020f63"
+      "code_digest": "f954a071c62a1ca7edc84531e26b36601125111a56bcb881d6cc29c3d6498e6c"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8911,22 +8910,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 72153,
+            "value": 71417,
             "unit": "KiB process rss"
           },
           "samples": [
-            16.506332999999984,
-            12.71591699999999,
-            15.055915999999996,
-            16.295084000000003,
-            19.361541999999986
+            5.779916,
+            6.182041999999996,
+            5.903749999999988,
+            5.856082999999998,
+            5.9380840000000035
           ],
-          "median": 16.295084000000003
+          "median": 5.903749999999988
         }
       },
-      "evidence_digest": "9b1e93d91b975ea9248be319812fc9a690cdb12b50661580d6998dd883c1b5ee",
+      "evidence_digest": "d6a5360230c5decf3128ff6eb842055085f40412b33c9e6bd02ad396a1d7ac87",
       "expires_at": "2027-12-31",
-      "code_digest": "1f5b609ae44f75c6d94b16fdbdf5dc1f06eebe8f682b2ce498703337ab54c369"
+      "code_digest": "57c0aa75aceeb235a8830326e286d49003fc5676b398e744ed6039f3e19483b9"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8957,22 +8956,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 72153,
+            "value": 71417,
             "unit": "KiB process rss"
           },
           "samples": [
-            0.05445900000000847,
-            0.05283400000001848,
-            0.05462499999998727,
-            0.10008299999998371,
-            0.5747499999999945
+            0.03008400000000222,
+            0.03204100000000665,
+            0.03200000000001069,
+            0.030041999999994573,
+            0.03187499999999943
           ],
-          "median": 0.05462499999998727
+          "median": 0.03187499999999943
         }
       },
-      "evidence_digest": "96792712fdeac833237f08e3168b9fb61d63f42cb904b4a2ef05f016d44136bf",
+      "evidence_digest": "14b3f4d2d6327e9b473802a2f508d90af353c77b58222e53b9585970c53fff12",
       "expires_at": "2027-12-31",
-      "code_digest": "eb1309ddc83982bde864e35cb2120b270f05ad9fcac7e25bfab96a18ac7d8c51"
+      "code_digest": "1d5de30530a28add8137d7dce1240729a867c220eb46a9c6780c65946c3a1501"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -9003,22 +9002,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 72153,
+            "value": 71417,
             "unit": "KiB process rss"
           },
           "samples": [
-            0.017083000000013726,
-            0.013666999999998097,
-            0.014250000000004093,
-            0.013790999999997666,
-            0.014207999999996446
+            0.007791999999994914,
+            0.00841599999999687,
+            0.007916999999991958,
+            0.008041000000005738,
+            0.007999999999995566
           ],
-          "median": 0.014207999999996446
+          "median": 0.007999999999995566
         }
       },
-      "evidence_digest": "673d8a835060faf6279afb7c26117f1d20298d1a1986b6d90dbb2452070effd6",
+      "evidence_digest": "aafedabf9546c758045fd102563a2b4b9bea6bfca7fab0a7aa0bc106c10d9284",
       "expires_at": "2027-12-31",
-      "code_digest": "52f621f3f9e7a1ad4c6f7a4ea786543e04eebd2ed42c8743b5b456ed544b80b4"
+      "code_digest": "70a8d677587cf09e158872c0b12a907b36a3174b3a4bf65fea41144f1b1aed1e"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -10413,22 +10412,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 61527,
+            "value": 61351,
             "unit": "KiB process rss"
           },
           "samples": [
-            16.944582999999994,
-            18.84537499999999,
-            21.76766599999999,
-            23.579125000000005,
-            21.678833999999995
+            9.085583999999997,
+            8.695374999999999,
+            8.82783400000001,
+            8.722541000000007,
+            8.885958000000002
           ],
-          "median": 21.678833999999995
+          "median": 8.82783400000001
         }
       },
-      "evidence_digest": "53828c16fc6d32defd779d8112cddd9438f5b752809d884f74f7bad0c511ce38",
+      "evidence_digest": "f3832c79dfab5b06a48cb38923f893bcffdd538eeb038c9ee53b4abdfa1c2661",
       "expires_at": "2027-12-31",
-      "code_digest": "193d51029b2ed7109bfbca0f942186730b9952591f16997c555b14eda448b570"
+      "code_digest": "a3cd1d96fd9aad86ac478b8881c4b4537a7c9769e253263168443cdd1ac6784d"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -11481,11 +11480,11 @@
       "rationale": "One browse request parses the stored meeting list, filters and sorts its rows once and keeps one page. 2,000 rows of today's size are the most one stored value can hold.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "sampling": "One warm-up, then five timed calls for one day over 2,000 stored rows (25.1 MiB), repeated from a real list of 1,003.",
+        "sampling": "One warm-up, then five timed calls for one day over 2,000 stored rows (25.3 MiB), repeated from a real list of 1,003.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "434a5d3db63c9de315c0f9ede00891306bf7350a936896454fcf6e213e59b3cb",
+          "input_digest": "de57ce72c38805b68092d1bdb9106a49ce96db357bf9feaff1278a3a89a81303",
           "revisions": {
             "base": "origin/main"
           },
@@ -11494,22 +11493,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 627859,
+            "value": 625651,
             "unit": "KiB process rss"
           },
           "samples": [
-            90.903,
-            88.708,
-            94.394,
-            95.305,
-            93.813
+            39.81129200000004,
+            39.84558299999992,
+            39.958875000000035,
+            44.13291700000002,
+            40.04141600000003
           ],
-          "median": 93.813
+          "median": 39.958875000000035
         }
       },
-      "evidence_digest": "46fe46cd0edb09caa07aa55742edb2b182ba2c8304f802e60c3d43fbd1c8d3a0",
+      "evidence_digest": "e5cf9ee42131a865dd7070fb7ca382634f8e9645837b0e8acd949bc705d05c65",
       "expires_at": "2027-12-31",
-      "code_digest": "f06af1d1efb1ce5436c1c4332833e1fa8c8acbf5ba1b6c941b337e1ccf5d38c7"
+      "code_digest": "aa7f42b1aa54ff3971825563256bdc21e11b5a5b62207bfefc4c3ee49304a6ce"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -11527,11 +11526,11 @@
       "rationale": "One request to the public meetings route parses the stored list and filters it once. 2,000 rows of today's size are the most one stored value can hold.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "sampling": "One warm-up, then five timed calls for one day over 2,000 stored rows (25.1 MiB), repeated from a real list of 1,003.",
+        "sampling": "One warm-up, then five timed calls for one day over 2,000 stored rows (25.3 MiB), repeated from a real list of 1,003.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "434a5d3db63c9de315c0f9ede00891306bf7350a936896454fcf6e213e59b3cb",
+          "input_digest": "de57ce72c38805b68092d1bdb9106a49ce96db357bf9feaff1278a3a89a81303",
           "revisions": {
             "base": "origin/main"
           },
@@ -11540,22 +11539,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 627859,
+            "value": 625651,
             "unit": "KiB process rss"
           },
           "samples": [
-            85.541,
-            100.2,
-            97.099,
-            115.558,
-            116.067
+            39.495542,
+            39.60029200000008,
+            39.870000000000005,
+            40.45012499999996,
+            40.05733399999997
           ],
-          "median": 100.2
+          "median": 39.870000000000005
         }
       },
-      "evidence_digest": "ce3891185550d776ceedad043ff94c09a30ec2d906de0914d81d2a98e694cb67",
+      "evidence_digest": "960ecb8e3ed2ce4c9cf7a6cb75cca100076aac07f46062ac1246a37282fadd3d",
       "expires_at": "2027-12-31",
-      "code_digest": "14d8f403279dd4c124858f8de03d447a9360acb303be4b3923fff1b2449d9fbc"
+      "code_digest": "0dc554097af8a99e799a5fa51d2fa179eca48e03c088ed45ce057718cee79f2b"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -11577,7 +11576,7 @@
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "434a5d3db63c9de315c0f9ede00891306bf7350a936896454fcf6e213e59b3cb",
+          "input_digest": "de57ce72c38805b68092d1bdb9106a49ce96db357bf9feaff1278a3a89a81303",
           "revisions": {
             "base": "origin/main"
           },
@@ -11586,22 +11585,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 627859,
+            "value": 625651,
             "unit": "KiB process rss"
           },
           "samples": [
-            94.264,
-            93.661,
-            107.97,
-            94.68,
-            91.432
+            42.036749999999984,
+            39.761875,
+            39.089875000000006,
+            37.70633300000003,
+            38.642583
           ],
-          "median": 94.264
+          "median": 39.089875000000006
         }
       },
-      "evidence_digest": "03614e640f2481d20d35127ca7821140d99045f41fb8c91a91b81dee7786956e",
+      "evidence_digest": "69619b46e21449ae29549ddda80f0328cb04d5c74d94e8e0f7d8f0e107d75a4b",
       "expires_at": "2027-12-31",
-      "code_digest": "45e22205514da28056624697ffcb4d66bcab72fd224da3c0f8105c61a385902e"
+      "code_digest": "30fbd99e2bfaecb8abb50cb085b585c4dd31761e119e1e96086034aac51d7473"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -11665,41 +11664,38 @@
         "value": 100,
         "unit": "ms"
       },
-      "rationale": "It reads the attachments of one notice and cuts their text to what one response can hold. The attachment reader indexes that one notice's rows. Seven calls at that scale measured a 45.879 ms median, under a 100 ms budget.",
+      "rationale": "It reads the attachments of one notice and cuts their text to what one response can hold. The attachment reader indexes that one notice's rows.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "sampling": "Seven timed runs of the whole call after one warm-up, over synthetic input at the stated scale.",
+        "sampling": "One warm-up, then five timed runs of the whole call over ten synthetic attachments of 210,000 characters each.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "7f3aa1edf211633f2c335a4d4e84e137e57a488457ea52271a2db4f34fe61180",
+          "input_digest": "5ecff9260313e392f312018157464902a32e8924c3b0014c34bc83f3a45c921f",
           "revisions": {
-            "incumbent": "main",
-            "candidate": "notice-type-and-date-filters"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 255,
-            "unit": "MB RSS of the benchmark process"
+            "value": 134193,
+            "unit": "KiB process rss"
           },
           "samples": [
-            50.798,
-            48.846,
-            44.858,
-            44.421,
-            42.874,
-            53.555,
-            45.879
+            22.120459000000004,
+            21.603333000000006,
+            19.70541700000001,
+            20.257250000000013,
+            19.49908400000001
           ],
-          "median": 45.879
+          "median": 20.257250000000013
         }
       },
-      "evidence_digest": "198321f725b209e044b18a592b40637c4e33107f52513550dd96cd6757f8fcb1",
+      "evidence_digest": "e8762cde098785a77a1f2cdf0669bb3044a27dd94384647f1bb112e187a46b18",
       "expires_at": "2027-12-31",
-      "code_digest": "a2b40ac4c4cbfc6fbb1889b9905795196b6f5610615297d93e3add1809b17f8d"
+      "code_digest": "74752afbe63ded82c9030555704285c9ea338c6f70abcc8c884ca98029bf8b71"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -11893,9 +11889,9 @@
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
-      "owner": "procurement-records",
       "path": "worker/src/lib/vendor_directory.mjs",
       "symbol": "contractCounts",
+      "owner": "procurement-records",
       "input_scale": {
         "max_rows": 60000,
         "unit": "published payee names, plus the published contract index"
@@ -11907,42 +11903,41 @@
       "rationale": "Counts contract records under each company name once per isolate every ten minutes; the published index is read whole by every contract browse already.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "the full fiscal 2026 payee list (33,462 names) and 21,000 contract index entries, served from memory; each sample is a first read in a new isolate: parse, index by company name and one two-word query",
-        "sampling": "One warm-up pass, then five timed passes with performance.now().",
+        "sampling": "A warm-up run, then five new processes, each making a first read of the 37,296 published payee names and 21,000 contract entries naming 5,326 companies, served from memory.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "cccaaaf3030924e82be86c6ed288d5af89f3e8144edd3a7224e6778af1ac023f",
+          "input_digest": "bd1d9578678614aa9600c600b0cd7852f77fb33f7e1de692b02f5771a36f74a7",
           "revisions": {
-            "candidate": "vendor-payment-lookup"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 290,
-            "unit": "MiB process rss"
+            "value": 94939,
+            "unit": "KiB process rss"
           },
           "samples": [
-            164.48012499999993,
-            159.32212500000003,
-            142.8459580000001,
-            135.3207910000001,
-            132.28270800000018
+            22.234209,
+            22.522708,
+            21.955334,
+            21.723416999999998,
+            23.200249999999997
           ],
-          "median": 142.8459580000001
+          "median": 22.234209
         }
       },
+      "evidence_digest": "6b3b43811dd03e496a77e50fca5602f2e2ac5de538b81bd76846b638a0954739",
       "expires_at": "2027-12-31",
-      "code_digest": "be364bfacc3c784a56bf933331520f72691d2556f01f13ad1bfeca97a0d6d9eb",
-      "evidence_digest": "c64d40e83140f766032435fc855e8b6064b81b925984d3f1fc7e2d5c1529ad79"
+      "code_digest": "3bf82aa9c7b009c3bfd78613ce9e89e68b01f1f371c2bfec057ad8c8ccf1d6a2"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
-      "owner": "procurement-records",
       "path": "worker/src/lib/vendor_directory.mjs",
       "symbol": "payeesByKey",
+      "owner": "procurement-records",
       "input_scale": {
         "max_rows": 60000,
         "unit": "published payee names, plus the published contract index"
@@ -11954,42 +11949,41 @@
       "rationale": "Groups the published payee names by company name once per release in an isolate; later calls reuse it.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "the full fiscal 2026 payee list (33,462 names) and 21,000 contract index entries, served from memory; each sample is a first read in a new isolate: parse, index by company name and one two-word query",
-        "sampling": "One warm-up pass, then five timed passes with performance.now().",
+        "sampling": "A warm-up run, then five new processes, each making a first read of the 37,296 published payee names and 21,000 contract entries naming 5,326 companies, served from memory.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "cccaaaf3030924e82be86c6ed288d5af89f3e8144edd3a7224e6778af1ac023f",
+          "input_digest": "bd1d9578678614aa9600c600b0cd7852f77fb33f7e1de692b02f5771a36f74a7",
           "revisions": {
-            "candidate": "vendor-payment-lookup"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 290,
-            "unit": "MiB process rss"
+            "value": 94939,
+            "unit": "KiB process rss"
           },
           "samples": [
-            164.48012499999993,
-            159.32212500000003,
-            142.8459580000001,
-            135.3207910000001,
-            132.28270800000018
+            39.026875000000004,
+            43.78354200000001,
+            38.47,
+            36.900208000000006,
+            40.91737500000001
           ],
-          "median": 142.8459580000001
+          "median": 39.026875000000004
         }
       },
+      "evidence_digest": "6070e488e60f6195aab8ec06f9b9eb38feaacfbcd7e296d26136489fc595d352",
       "expires_at": "2027-12-31",
-      "code_digest": "e13c642fad29fda4f6eae9fa30e9bb37ffc1014cb98e4d183acea354069a7e85",
-      "evidence_digest": "c64d40e83140f766032435fc855e8b6064b81b925984d3f1fc7e2d5c1529ad79"
+      "code_digest": "662607dfe44152139d8b2daec8fdd81decfe0a54db3c1130c1ad38c15132d20a"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
-      "owner": "procurement-records",
       "path": "worker/src/lib/vendor_directory.mjs",
       "symbol": "readVendorDirectorySources",
+      "owner": "procurement-records",
       "input_scale": {
         "max_rows": 60000,
         "unit": "published payee names, plus the published contract index"
@@ -12001,42 +11995,41 @@
       "rationale": "Scans the grouped company names once per vendor query to find the words asked for; a page of at most 100 rows is returned.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "the full fiscal 2026 payee list (33,462 names) and 21,000 contract index entries, served from memory; each sample is a first read in a new isolate: parse, index by company name and one two-word query",
-        "sampling": "One warm-up pass, then five timed passes with performance.now().",
+        "sampling": "A warm-up run, then five new processes, each making a first read of the 37,296 published payee names and 21,000 contract entries naming 5,326 companies, served from memory.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "cccaaaf3030924e82be86c6ed288d5af89f3e8144edd3a7224e6778af1ac023f",
+          "input_digest": "bd1d9578678614aa9600c600b0cd7852f77fb33f7e1de692b02f5771a36f74a7",
           "revisions": {
-            "candidate": "vendor-payment-lookup"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 290,
-            "unit": "MiB process rss"
+            "value": 94939,
+            "unit": "KiB process rss"
           },
           "samples": [
-            164.48012499999993,
-            159.32212500000003,
-            142.8459580000001,
-            135.3207910000001,
-            132.28270800000018
+            83.31,
+            91.735416,
+            81.779667,
+            79.066166,
+            86.13662500000001
           ],
-          "median": 142.8459580000001
+          "median": 83.31
         }
       },
+      "evidence_digest": "896c46b2cd9fe873697959a8d1f2d27a4a4eee04c548ed23093b529d2b7826eb",
       "expires_at": "2027-12-31",
-      "code_digest": "788702f684a7b5b0e275e6a37f60e765be99416998ed40c0c4d5d39d33cc04d6",
-      "evidence_digest": "c64d40e83140f766032435fc855e8b6064b81b925984d3f1fc7e2d5c1529ad79"
+      "code_digest": "3e4255de472dfb31b457d4a7c27d48f162675af50fced03087529ecc33a88236"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
-      "owner": "procurement-records",
       "path": "worker/src/people_organizations.mjs",
       "symbol": "vendorSources",
+      "owner": "procurement-records",
       "input_scale": {
         "max_rows": 60000,
         "unit": "published payee names, plus the published contract index"
@@ -12048,36 +12041,35 @@
       "rationale": "Only calls readVendorDirectorySources, whose measured work this is.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "the full fiscal 2026 payee list (33,462 names) and 21,000 contract index entries, served from memory; each sample is a first read in a new isolate: parse, index by company name and one two-word query",
-        "sampling": "One warm-up pass, then five timed passes with performance.now().",
+        "sampling": "A warm-up run, then five new processes, each making a first read of the 37,296 published payee names and 21,000 contract entries naming 5,326 companies, served from memory.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "cccaaaf3030924e82be86c6ed288d5af89f3e8144edd3a7224e6778af1ac023f",
+          "input_digest": "bd1d9578678614aa9600c600b0cd7852f77fb33f7e1de692b02f5771a36f74a7",
           "revisions": {
-            "candidate": "vendor-payment-lookup"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 290,
-            "unit": "MiB process rss"
+            "value": 94939,
+            "unit": "KiB process rss"
           },
           "samples": [
-            164.48012499999993,
-            159.32212500000003,
-            142.8459580000001,
-            135.3207910000001,
-            132.28270800000018
+            83.31,
+            91.735416,
+            81.779667,
+            79.066166,
+            86.13662500000001
           ],
-          "median": 142.8459580000001
+          "median": 83.31
         }
       },
+      "evidence_digest": "896c46b2cd9fe873697959a8d1f2d27a4a4eee04c548ed23093b529d2b7826eb",
       "expires_at": "2027-12-31",
-      "code_digest": "c2e2089a053b98ee34f6db1f9a024ee63597075479417b80ead3ee98ca1376d3",
-      "evidence_digest": "c64d40e83140f766032435fc855e8b6064b81b925984d3f1fc7e2d5c1529ad79"
+      "code_digest": "f01aee870190b311d148e8c311e775077124f0c287c14dd13f422ada4da6bf3f"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12175,9 +12167,9 @@
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
-      "owner": "procurement-records",
       "path": "site/vendor_capability_page.mjs",
       "symbol": "buildVendorDirectoryView",
+      "owner": "procurement-records",
       "input_scale": {
         "max_rows": 500,
         "unit": "vendor rows one directory page reads"
@@ -12189,36 +12181,35 @@
       "rationale": "Groups and orders at most the 500 vendor rows one directory page reads.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "500 synthetic vendor rows and 90 agencies",
-        "sampling": "One warm-up pass, then five timed passes with performance.now().",
+        "sampling": "One warm-up pass, then five timed passes with performance.now(). 500 synthetic vendor rows and 90 agencies. 500 synthetic vendor rows and 90 agencies.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "7d6f56b0f98db9cdde50a0dab942d6dc50868924b4fdc3d261972342fde26901",
+          "input_digest": "9592e69082612cf4eb60ff3c8e15c99afd57432c879afcc794326d59cc4d41a4",
           "revisions": {
-            "candidate": "vendor-payment-lookup"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 290,
-            "unit": "MiB process rss"
+            "value": 41925,
+            "unit": "KiB process rss"
           },
           "samples": [
-            1.065417000000025,
-            0.6947089999998752,
-            0.6674160000000029,
-            0.6613330000000133,
-            0.7746250000000146
+            0.7288330000000087,
+            0.5702079999999938,
+            0.5478749999999906,
+            0.5422920000000033,
+            0.5619999999999976
           ],
-          "median": 0.6947089999998752
+          "median": 0.5619999999999976
         }
       },
+      "evidence_digest": "2b80f2e85a3a0f5769c0102dac0e69c8d5ef46a7f69978a783ee9883fc54efcd",
       "expires_at": "2027-12-31",
-      "code_digest": "9c13d705d2686caf7b35b74f9d079c4e79bf0732c466a2ce607dc51b4a9b3539",
-      "evidence_digest": "2aa9985bdbe3e9acafcb30a8a7a6e4957d7858f64bd803c26a58a8c54b532230"
+      "code_digest": "c89c41b3a8ac0a44ac13c71eacabe1f75f2acc8d2ac2d89965b4b8eecb8f4def"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12316,9 +12307,55 @@
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
-      "owner": "procurement-records",
+      "path": "site/people_organizations_read_model.mjs",
+      "symbol": "buildPeopleOrganizationsReadModel",
+      "owner": "cityscroll-engineering",
+      "input_scale": {
+        "max_rows": 5000,
+        "unit": "people and organization rows in one build"
+      },
+      "budget": {
+        "value": 250,
+        "unit": "ms"
+      },
+      "rationale": "The scheduled build joins the published people, committee, agency, board and appointment files into one model and orders its rows. No reader waits for it.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up, then five timed builds from the committed source files.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "d726638ccf79dac402ff9822644b62f8714e10830bfa76d59831ce062267c20f",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 481133,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            46.96100000000001,
+            40.625958000000026,
+            37.609459000000015,
+            36.208458000000064,
+            40.908874999999966
+          ],
+          "median": 40.625958000000026
+        }
+      },
+      "evidence_digest": "65870df910288b0e9633802060942361172b978bfef8c5993f0ca8d2c052dd89",
+      "expires_at": "2027-12-31",
+      "code_digest": "744bfcc6376d66b9daf2f5e4a29b4174241216bd760fc106a7fdd37f128af9c6"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
       "path": "worker/src/contracts.mjs",
       "symbol": "workerContractsBrowse",
+      "owner": "procurement-records",
       "input_scale": {
         "max_rows": 60000,
         "unit": "published contract index entries"
@@ -12330,36 +12367,127 @@
       "rationale": "Filters the published contract index once per call and returns at most 100 rows; the registered population is sorted for paging as before.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "19027 published index entries held in memory, filtered to one vendor",
-        "sampling": "One warm-up pass, then five timed passes with performance.now().",
+        "sampling": "One warm-up, then five timed pages of 100 rows from a list of 35,000 synthetic registered contracts held in memory.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "689216ca28eb6d9a20e17d440485539ecebbb1d7573fc264c72238dc209e83d7",
+          "input_digest": "a531254b0dd25fe5a86a0e875b60dffe817294ae1e9a614c419e5e2f7990f4e7",
           "revisions": {
-            "candidate": "vendor-page-payments"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 260,
-            "unit": "MiB process rss"
+            "value": 108189,
+            "unit": "KiB process rss"
           },
           "samples": [
-            38.827917000000014,
-            34.79991699999999,
-            34.61470899999995,
-            33.56804199999999,
-            35.26308299999994
+            41.31929200000002,
+            43.640833999999984,
+            45.21837499999998,
+            35.05837500000001,
+            39.188499999999976
           ],
-          "median": 34.79991699999999
+          "median": 41.31929200000002
         }
       },
+      "evidence_digest": "d31f7c1648b8ef11d8e3dbee13429006e13d05ba3c4126fe201ed84bcc247aad",
       "expires_at": "2027-12-31",
-      "code_digest": "ec8a17e52de816d79fd48d13e6609ab60e5742b336cddc940cd3729eb0c56c4d",
-      "evidence_digest": "0b29f454dc7482e535116939b37b080c5746f0389b74d186fcfa03e6719c7f6c"
+      "code_digest": "5b3e5019de548a5d6f3bd65192164b8d6aed4c92747b63a9326e82988d2cc5f5"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/ingest.mjs",
+      "symbol": "ingestNotices",
+      "owner": "universal-search",
+      "input_scale": {
+        "max_rows": 30000,
+        "unit": "City Record rows in one run"
+      },
+      "budget": {
+        "value": 2000,
+        "unit": "ms"
+      },
+      "rationale": "The scheduled run maps and stores at most 20 pages of new notices and 10 pages of changed ones, 1,000 rows each. No reader waits for it.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up, then five timed runs over 900 new and 10,000 changed synthetic notices, with the publisher and the database answered from memory.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "1d2ab81a423e4bd3800d9cffcacb1949e4fb5d6ab9cef67093199e0344e2489c",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 455830,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            327.53775,
+            322.1607080000001,
+            327.871625,
+            324.47299999999996,
+            322.65020900000013
+          ],
+          "median": 324.47299999999996
+        }
+      },
+      "evidence_digest": "636bdeacb6927dc89268d581116f291530e722be36432e95824d9f238d4965a6",
+      "expires_at": "2027-12-31",
+      "code_digest": "d0e9dddb0633b57fb053d12421e8c0d823e829c15c1fac940f400f22740ae9a3"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/land_projects.mjs",
+      "symbol": "completeLandProjectPopulation",
+      "owner": "cityscroll-engineering",
+      "input_scale": {
+        "max_rows": 2000,
+        "unit": "land projects in the prepared lists"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "One land project request joins the two prepared project lists by project number. Both are lists of City projects held in memory or in the key-value store.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up, then five timed calls over the committed project files: 237 completed-project rows, 40 default rows and 237 active rows.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "c81759b6ab5b69701b8d535fb3bf5a4ea7ff798cadf63f4698348758dd8f52f4",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 98442,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            1.136125000000007,
+            1.0622089999999957,
+            1.1124999999999972,
+            1.1398340000000076,
+            1.1493329999999986
+          ],
+          "median": 1.136125000000007
+        }
+      },
+      "evidence_digest": "e098343bef83df67085d087f641f9ea97d42a6bc980db7ba6df7ae485b47e3c4",
+      "expires_at": "2027-12-31",
+      "code_digest": "53c588c6e465342779cddffeac6068f4abeb73583ae60f9517263417671ba240"
     }
   ]
 }

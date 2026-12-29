@@ -8,9 +8,14 @@
 // Fail-soft by design: no D1 binding → skipped; any error is the caller's to log,
 // never to let block the alerts run. Cursor (max ingested start_date) lives in the
 // ingest_state table; first run backfills 30 days.
+//
+// Each run makes two passes. The first reads notices from the newest start date on.
+// The second reads the notices the publisher has changed, or added late, since the
+// last one it reached, in the order of the publisher's own update time.
 
 import { shadowWriteExactStemAutoLinks } from "./lib/entity_link.mjs";
 import { extractNoticeFacts, noticeFactsFallbacks } from "./lib/notice_facts.mjs";
+import { INGEST_LAST_SUCCESS_KEY } from "./lib/notices_last_read.mjs";
 import {
   computeSourceRecordHash,
   SOURCE_RECORD_INSERT_SQL,
@@ -19,6 +24,9 @@ import {
 
 const PAGE = 1000;
 const MAX_PAGES = 20; // safety cap per run
+const CORRECTION_PAGES = 10; // per run; a longer list of changes continues in the next run
+const CORRECTION_START_MS = 40_000; // no further page of changes is begun this long into a run
+const CORRECTIONS_CURSOR_KEY = "ingest_corrections_cursor";
 const ROLLING_YEAR = 2090; // due dates >= this are rolling placeholders, not real deadlines
 const AMOUNT_CAP = 1e10;   // EDA: 3 rows >= $10B are data-entry errors (max legit ≈ $6.68B)
 const SOURCE_RECORD_SYSTEM = "city_record";
@@ -149,6 +157,7 @@ export async function ingestNotices(env, {
   fetchFn = fetch,
   signal,
   computeHashFn = computeSourceRecordHash,
+  correctionPages = CORRECTION_PAGES,
 } = {}) {
   if (!env.DB) return { skipped: "no-d1-binding" };
   const dataset = env.SOCRATA_DATASET || "dg92-zbpx";
@@ -175,7 +184,7 @@ export async function ingestNotices(env, {
   const noticeRequestIds = [];
   const NOTICE_IDS_CAP = 200;
 
-  const insert = env.DB.prepare(
+  const upsertSql =
     `INSERT INTO notices
        (request_id, section, agency, type_of_notice, category, short_title,
         selection_method, special_case_reason, pin, vendor_name, description,
@@ -199,18 +208,17 @@ export async function ingestNotices(env, {
        event_city=excluded.event_city, event_state=excluded.event_state,
        event_zip=excluded.event_zip, document_urls=excluded.document_urls,
        n_documents=excluded.n_documents, structured_facts=excluded.structured_facts,
-       haystack=excluded.haystack, raw=excluded.raw, ingested_at=excluded.ingested_at`,
-  );
+       haystack=excluded.haystack, raw=excluded.raw, ingested_at=excluded.ingested_at`;
+  const insert = env.DB.prepare(upsertSql);
   const sourceRecordInsert = dualWriteEnabled(env)
     ? env.DB.prepare(SOURCE_RECORD_INSERT_SQL)
     : null;
-  const nowISO = new Date().toISOString();
+  const startedAt = Date.now();
+  const nowISO = new Date(startedAt).toISOString();
 
-  for (let page = 0; page < MAX_PAGES; page++) {
+  async function readRows(query) {
     signal?.throwIfAborted();
-    const where = encodeURIComponent(`start_date >= '${cursor}T00:00:00'`);
-    const url = `${base}?$where=${where}&$order=start_date&$limit=${PAGE}&$offset=${page * PAGE}`;
-    const r = await fetchFn(url, { signal });
+    const r = await fetchFn(`${base}?${query}`, { signal });
     signal?.throwIfAborted();
     if (!r.ok) {
       const detail = await r.text();
@@ -219,18 +227,36 @@ export async function ingestNotices(env, {
     }
     const rows = await r.json();
     signal?.throwIfAborted();
-    if (rows.length === 0) break;
     fetched += rows.length;
+    return rows;
+  }
 
-    const noticeStmts = [];
-    const sourceStmts = [];
-    const entityObservations = [];
+  /** Write one page of publisher rows. With onlyChanged, a row we already hold word for word is left alone. */
+  async function storeRows(rows, statement, { onlyChanged = false } = {}) {
+    const linkEntities = String(env?.[ENTITY_LINK_DUAL_WRITE_FLAG] || "").toLowerCase() === "true";
+    let pageRows = [];
     for (const row of rows) {
       signal?.throwIfAborted();
       const m = mapRow(row);
       if (!m.request_id) continue;
+      pageRows.push({ m, hash: sourceRecordInsert || linkEntities ? await computeHashFn(row) : null });
+    }
+    signal?.throwIfAborted();
+    if (!pageRows.length) return 0;
+    const written = await env.DB.batch(pageRows.map(({ m }) => statement.bind(
+      m.request_id, m.section, m.agency, m.type_of_notice, m.category, m.short_title,
+      m.selection_method, m.special_case_reason, m.pin, m.vendor_name, m.description,
+      m.other_info, m.printout, m.contract_amount, m.contract_amount_valid, m.start_date,
+      m.due_date, m.due_year, m.event_date, m.event_building, m.event_addr1, m.event_city,
+      m.event_state, m.event_zip, m.document_urls, m.n_documents, m.structured_facts,
+      m.haystack, m.raw, nowISO,
+    )));
+    if (onlyChanged) pageRows = pageRows.filter((_row, index) => written?.[index]?.meta?.changes !== 0);
+
+    const sourceStmts = [];
+    const entityObservations = [];
+    for (const { m, hash } of pageRows) {
       if (noticeRequestIds.length < NOTICE_IDS_CAP) noticeRequestIds.push(m.request_id);
-      if (m.start_date && m.start_date > maxStart) maxStart = m.start_date;
       if (m.type_of_notice === "Award" && awardRequestIds.length < AWARD_IDS_CAP) {
         awardRequestIds.push(m.request_id);
       }
@@ -238,40 +264,22 @@ export async function ingestNotices(env, {
           && nychaRequestIds.length < NYCHA_IDS_CAP) {
         nychaRequestIds.push(m.request_id);
       }
-      noticeStmts.push(
-        insert.bind(
-          m.request_id, m.section, m.agency, m.type_of_notice, m.category, m.short_title,
-          m.selection_method, m.special_case_reason, m.pin, m.vendor_name, m.description,
-          m.other_info, m.printout, m.contract_amount, m.contract_amount_valid, m.start_date,
-          m.due_date, m.due_year, m.event_date, m.event_building, m.event_addr1, m.event_city,
-          m.event_state, m.event_zip, m.document_urls, m.n_documents, m.structured_facts,
-          m.haystack, m.raw, nowISO,
-        ),
-      );
-      if (sourceRecordInsert || String(env?.[ENTITY_LINK_DUAL_WRITE_FLAG] || "").toLowerCase() === "true") {
-        const sourceRecordHash = await computeHashFn(row);
-        signal?.throwIfAborted();
-        if (sourceRecordInsert) {
-          sourceStmts.push(sourceRecordInsert.bind(
-            SOURCE_RECORD_SYSTEM,
-            pickSourceSystemId(m),
-            sourceRecordHash,
-            m.raw,
-            JSON.stringify(m),
-            nowISO,
-          ));
-        }
-        if (String(env?.[ENTITY_LINK_DUAL_WRITE_FLAG] || "").toLowerCase() === "true") {
-          entityObservations.push({
-            source_record_id: `${SOURCE_RECORD_SYSTEM}:${m.request_id}:${sourceRecordHash}`,
-            vendor_name: m.vendor_name,
-          });
-        }
+      if (sourceRecordInsert) {
+        sourceStmts.push(sourceRecordInsert.bind(
+          SOURCE_RECORD_SYSTEM,
+          pickSourceSystemId(m),
+          hash,
+          m.raw,
+          JSON.stringify(m),
+          nowISO,
+        ));
       }
-    }
-    signal?.throwIfAborted();
-    if (noticeStmts.length) {
-      await env.DB.batch(noticeStmts);
+      if (linkEntities) {
+        entityObservations.push({
+          source_record_id: `${SOURCE_RECORD_SYSTEM}:${m.request_id}:${hash}`,
+          vendor_name: m.vendor_name,
+        });
+      }
     }
     signal?.throwIfAborted();
     if (sourceStmts.length) {
@@ -282,7 +290,7 @@ export async function ingestNotices(env, {
       }
     }
     signal?.throwIfAborted();
-    if (entityObservations.length && String(env?.[ENTITY_LINK_DUAL_WRITE_FLAG] || "").toLowerCase() === "true") {
+    if (entityObservations.length) {
       try {
         const entityResult = await shadowWriteExactStemAutoLinks(env, entityObservations, {
           scope_note: "city-record ingest",
@@ -300,13 +308,61 @@ export async function ingestNotices(env, {
       }
     }
     signal?.throwIfAborted();
-    if (noticeStmts.length) {
-      upserted += noticeStmts.length;
+    upserted += pageRows.length;
+    return pageRows.length;
+  }
+
+  for (let page = 0; page < MAX_PAGES; page++) {
+    const where = encodeURIComponent(`start_date >= '${cursor}T00:00:00'`);
+    const rows = await readRows(`$where=${where}&$order=start_date&$limit=${PAGE}&$offset=${page * PAGE}`);
+    if (rows.length === 0) break;
+    for (const row of rows) {
+      const start = toDateISO(pick(row, ["start_date"]));
+      if (start && start > maxStart) maxStart = start;
     }
+    await storeRows(rows, insert);
     if (rows.length < PAGE) break;
   }
 
   signal?.throwIfAborted();
   await stateSet(env.DB, "ingest_cursor", maxStart);
-  return { fetched, upserted, cursor: maxStart, noticeRequestIds, awardRequestIds, nychaRequestIds };
+
+  // The publisher changes notices after they appear, and adds some weeks after their
+  // start date. Neither is reachable by start date, so follow its update time instead.
+  async function readCorrections() {
+    const floor = (await env.DB.prepare("SELECT MIN(start_date) AS v FROM notices").first())?.v || cursor;
+    let [updatedAt, requestId] = String(await stateGet(env.DB, CORRECTIONS_CURSOR_KEY) || `${floor}T00:00:00.000Z|0`).split("|");
+    const onlyChanged = env.DB.prepare(`${upsertSql} WHERE notices.raw IS NOT excluded.raw`);
+    const result = { read: 0, changed: 0, complete: false };
+    for (let page = 0; page < correctionPages && Date.now() - startedAt < CORRECTION_START_MS; page++) {
+      const where = encodeURIComponent(
+        `(:updated_at > '${updatedAt}' OR (:updated_at = '${updatedAt}' AND request_id > ${requestId})) AND start_date >= '${floor}T00:00:00'`,
+      );
+      const read = await readRows(`$select=${encodeURIComponent("*,:updated_at")}&$where=${where}&$order=${encodeURIComponent(":updated_at,request_id")}&$limit=${PAGE}`);
+      const last = read.at(-1);
+      if (last && !/^\d+$/.test(String(last.request_id || ""))) throw new Error("City Record change list has no request number to continue from");
+      result.read += read.length;
+      // The update time is the publisher's bookkeeping, not part of the notice.
+      result.changed += await storeRows(read.map(({ ":updated_at": _updatedAt, ...row }) => row), onlyChanged, { onlyChanged: true });
+      if (last?.[":updated_at"]) {
+        [updatedAt, requestId] = [last[":updated_at"], last.request_id];
+        await stateSet(env.DB, CORRECTIONS_CURSOR_KEY, `${updatedAt}|${requestId}`);
+      }
+      if (read.length < PAGE) { result.complete = true; break; }
+    }
+    return result;
+  }
+
+  let corrections;
+  try {
+    corrections = await readCorrections();
+    // Written only here: a run that read less than both lists is not a successful read.
+    if (corrections.complete) await stateSet(env.DB, INGEST_LAST_SUCCESS_KEY, nowISO);
+  } catch (error) {
+    signal?.throwIfAborted();
+    // The new notices are already stored, so the rest of the day's work can use them.
+    corrections = { error: String(error?.message || error).slice(0, 200) };
+    console.error("notices corrections:", corrections.error);
+  }
+  return { fetched, upserted, cursor: maxStart, corrections, noticeRequestIds, awardRequestIds, nychaRequestIds };
 }

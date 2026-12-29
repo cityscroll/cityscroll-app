@@ -25,8 +25,13 @@ export function modelRows(model) {
   return model.rows;
 }
 
-function freshness(model) {
-  return { as_of: model.generated_at || "unknown", generated_at: model.generated_at || null };
+/** The model's own date, and the date of each input it was made from. */
+export function freshness(model) {
+  return {
+    as_of: model.generated_at || "unknown",
+    generated_at: model.generated_at || null,
+    ...(Array.isArray(model.input_dates) ? { input_dates: model.input_dates } : {}),
+  };
 }
 
 /** An empty page is a statement about this corpus, never a count of the world. */

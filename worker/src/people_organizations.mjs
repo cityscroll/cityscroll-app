@@ -15,6 +15,7 @@ import {
   PEOPLE_ORGANIZATIONS_READ_MODEL_SCHEMAS,
 } from "../../capabilities/people_organizations.mjs";
 import {
+  freshness,
   modelRows,
   organizationsBrowseFromModel,
 } from "../../capabilities/people_organizations_provider.mjs";
@@ -40,7 +41,6 @@ async function readModel(env) {
   return payload;
 }
 
-function freshness(model) { return { as_of: model.generated_at || "unknown", generated_at: model.generated_at || null }; }
 function coverage(model) { return { state: model.generated_at ? "published" : "unknown", read_model_schema: model.schema, row_kinds: model.row_kinds, relation_states: model.relation_states, counts: model.counts }; }
 function publicModelRow(row) {
   // The materialized search_text is a presentation/index field, not public row meaning.
@@ -90,7 +90,7 @@ export function workerPeopleOrganizations(env) {
           const held = modelRows(model).find((candidate) => candidate.id === entityId);
           const other = held ? null : vendors?.get(vendorKeyOfRef(entityId));
           const row = held && vendors ? vendors.describe(held) : held || (other?.id === entityId ? other : null);
-          return { capability_reference: PEOPLE_GET_CAPABILITY_REFERENCE, availability: row ? "available" : "not_yet_public", person_or_organization: row ? publicModelRow(row) : null, error: row ? null : "not-found" };
+          return { capability_reference: PEOPLE_GET_CAPABILITY_REFERENCE, availability: row ? "available" : "not_yet_public", person_or_organization: row ? publicModelRow(row) : null, freshness: freshness(model), error: row ? null : "not-found" };
         } catch (error) {
           console.error("people organizations read model unavailable:", String(error?.message || error));
           return { capability_reference: PEOPLE_GET_CAPABILITY_REFERENCE, availability: "unavailable", person_or_organization: null, error: "unavailable" };

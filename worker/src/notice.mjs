@@ -1,6 +1,8 @@
 // Daily City Record notice read model.
 //
-// D1 is the durable last-known-good snapshot. The browser and document edge use this
+// D1 is the durable last-known-good snapshot. A copy is as new as the last time the
+// whole source was read, not as the day this one row was written: most notices never
+// change after they are published. The browser and document edge use this
 // endpoint for ordinary notice reads; Socrata is reserved for a cache miss or an
 // unavailable/partial mirror. A stale D1 row is still preferable to paying upstream
 // latency or turning a refresh failure into a blank notice.
@@ -16,6 +18,7 @@ import {
 import { researchResponseBytes, RESEARCH_STRUCTURED_MAX_BYTES } from "../../capabilities/research_response_limits.mjs";
 import { loadAttachmentMetadata } from "./attachment_metadata.mjs";
 import { toRecord } from "./lib/notices.mjs";
+import { noticesLastReadAt } from "./lib/notices_last_read.mjs";
 import { readNoticeProcurementSubjects, readProcurementLifecycleSpine } from "../../capabilities/procurement_lifecycle_spine_read.mjs";
 
 const CITY_RECORD_SODA = "https://data.cityofnewyork.us/resource/dg92-zbpx.json";
@@ -163,13 +166,13 @@ async function readMaterialized(env, id, nowMs = Date.now()) {
     "SELECT request_id, section, agency, type_of_notice, category, short_title, selection_method, special_case_reason, pin, vendor_name, description, other_info, printout, contract_amount, start_date, due_date, event_date, event_building, event_addr1, event_city, event_state, event_zip, raw, ingested_at FROM notices WHERE request_id = ?",
   ).bind(id).first();
   if (!record) return null;
-  const ingestedAt = record.ingested_at || null;
-  const age = ingestedAt ? nowMs - new Date(ingestedAt).getTime() : Infinity;
+  const readAt = await noticesLastReadAt(env.DB).catch(() => null) || record.ingested_at || null;
+  const age = readAt ? nowMs - new Date(readAt).getTime() : Infinity;
   return {
     row: rowFromD1(record),
     civic_time: await readCivicTimeHistory(env, id),
-    generated_at: ingestedAt,
-    stale: !ingestedAt || !Number.isFinite(age) || age > MATERIALIZED_MAX_AGE_MS,
+    generated_at: readAt,
+    stale: !readAt || !Number.isFinite(age) || age > MATERIALIZED_MAX_AGE_MS,
   };
 }
 

@@ -244,6 +244,46 @@
                 ]
               }
             }
+          },
+          "record_dates": {
+            "type": "array",
+            "description": "When each kind of record behind this answer was last read from the City. state is behind when the copy is older than CityScroll allows; check city_page then.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "label",
+                "last_read_at",
+                "state",
+                "city_page"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "last_read_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "current",
+                    "behind",
+                    "unknown"
+                  ]
+                },
+                "city_page": {
+                  "type": "string"
+                }
+              }
+            }
           }
         }
       },
@@ -601,6 +641,46 @@
             "items": {
               "type": "object"
             }
+          },
+          "record_dates": {
+            "type": "array",
+            "description": "When each kind of record behind this answer was last read from the City. state is behind when the copy is older than CityScroll allows; check city_page then.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "label",
+                "last_read_at",
+                "state",
+                "city_page"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "last_read_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "current",
+                    "behind",
+                    "unknown"
+                  ]
+                },
+                "city_page": {
+                  "type": "string"
+                }
+              }
+            }
           }
         }
       },
@@ -811,6 +891,46 @@
               "string",
               "null"
             ]
+          },
+          "record_dates": {
+            "type": "array",
+            "description": "When each kind of record behind this answer was last read from the City. state is behind when the copy is older than CityScroll allows; check city_page then.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "label",
+                "last_read_at",
+                "state",
+                "city_page"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "last_read_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "current",
+                    "behind",
+                    "unknown"
+                  ]
+                },
+                "city_page": {
+                  "type": "string"
+                }
+              }
+            }
           }
         }
       },
@@ -941,6 +1061,46 @@
               "string",
               "null"
             ]
+          },
+          "record_dates": {
+            "type": "array",
+            "description": "When each kind of record behind this answer was last read from the City. state is behind when the copy is older than CityScroll allows; check city_page then.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "label",
+                "last_read_at",
+                "state",
+                "city_page"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "last_read_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "current",
+                    "behind",
+                    "unknown"
+                  ]
+                },
+                "city_page": {
+                  "type": "string"
+                }
+              }
+            }
           }
         }
       },
@@ -1122,6 +1282,46 @@
               "string",
               "null"
             ]
+          },
+          "record_dates": {
+            "type": "array",
+            "description": "When each kind of record behind this answer was last read from the City. state is behind when the copy is older than CityScroll allows; check city_page then.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "label",
+                "last_read_at",
+                "state",
+                "city_page"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "last_read_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "current",
+                    "behind",
+                    "unknown"
+                  ]
+                },
+                "city_page": {
+                  "type": "string"
+                }
+              }
+            }
           }
         }
       },
@@ -1655,6 +1855,46 @@
                 }
               }
             }
+          },
+          "record_dates": {
+            "type": "array",
+            "description": "When each kind of record behind this answer was last read from the City. state is behind when the copy is older than CityScroll allows; check city_page then.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "label",
+                "last_read_at",
+                "state",
+                "city_page"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "last_read_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "current",
+                    "behind",
+                    "unknown"
+                  ]
+                },
+                "city_page": {
+                  "type": "string"
+                }
+              }
+            }
           }
         }
       },
@@ -1782,6 +2022,46 @@
               "string",
               "null"
             ]
+          },
+          "record_dates": {
+            "type": "array",
+            "description": "When each kind of record behind this answer was last read from the City. state is behind when the copy is older than CityScroll allows; check city_page then.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "label",
+                "last_read_at",
+                "state",
+                "city_page"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "last_read_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "current",
+                    "behind",
+                    "unknown"
+                  ]
+                },
+                "city_page": {
+                  "type": "string"
+                }
+              }
+            }
           }
         }
       },
@@ -2016,6 +2296,46 @@
           "bid_openings": {
             "type": "object",
             "description": "Present only when nothing matched and a bid opening has the number searched for; names the tool and arguments that read it."
+          },
+          "record_dates": {
+            "type": "array",
+            "description": "When each kind of record behind this answer was last read from the City. state is behind when the copy is older than CityScroll allows; check city_page then.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "label",
+                "last_read_at",
+                "state",
+                "city_page"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "last_read_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "current",
+                    "behind",
+                    "unknown"
+                  ]
+                },
+                "city_page": {
+                  "type": "string"
+                }
+              }
+            }
           }
         }
       },
@@ -2220,6 +2540,46 @@
               "string",
               "null"
             ]
+          },
+          "record_dates": {
+            "type": "array",
+            "description": "When each kind of record behind this answer was last read from the City. state is behind when the copy is older than CityScroll allows; check city_page then.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "label",
+                "last_read_at",
+                "state",
+                "city_page"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "last_read_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "current",
+                    "behind",
+                    "unknown"
+                  ]
+                },
+                "city_page": {
+                  "type": "string"
+                }
+              }
+            }
           }
         }
       },
@@ -2576,6 +2936,46 @@
               "string",
               "null"
             ]
+          },
+          "record_dates": {
+            "type": "array",
+            "description": "When each kind of record behind this answer was last read from the City. state is behind when the copy is older than CityScroll allows; check city_page then.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "label",
+                "last_read_at",
+                "state",
+                "city_page"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "last_read_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "current",
+                    "behind",
+                    "unknown"
+                  ]
+                },
+                "city_page": {
+                  "type": "string"
+                }
+              }
+            }
           }
         }
       },
@@ -2877,6 +3277,46 @@
               "string",
               "null"
             ]
+          },
+          "record_dates": {
+            "type": "array",
+            "description": "When each kind of record behind this answer was last read from the City. state is behind when the copy is older than CityScroll allows; check city_page then.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "label",
+                "last_read_at",
+                "state",
+                "city_page"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "last_read_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "current",
+                    "behind",
+                    "unknown"
+                  ]
+                },
+                "city_page": {
+                  "type": "string"
+                }
+              }
+            }
           }
         }
       },
@@ -3183,6 +3623,46 @@
               "string",
               "null"
             ]
+          },
+          "record_dates": {
+            "type": "array",
+            "description": "When each kind of record behind this answer was last read from the City. state is behind when the copy is older than CityScroll allows; check city_page then.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "label",
+                "last_read_at",
+                "state",
+                "city_page"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "last_read_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "current",
+                    "behind",
+                    "unknown"
+                  ]
+                },
+                "city_page": {
+                  "type": "string"
+                }
+              }
+            }
           }
         }
       },
@@ -3319,11 +3799,57 @@
               "null"
             ]
           },
+          "freshness": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
           "error": {
             "type": [
               "string",
               "null"
             ]
+          },
+          "record_dates": {
+            "type": "array",
+            "description": "When each kind of record behind this answer was last read from the City. state is behind when the copy is older than CityScroll allows; check city_page then.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "label",
+                "last_read_at",
+                "state",
+                "city_page"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "last_read_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "current",
+                    "behind",
+                    "unknown"
+                  ]
+                },
+                "city_page": {
+                  "type": "string"
+                }
+              }
+            }
           }
         }
       },
@@ -3496,6 +4022,46 @@
               "string",
               "null"
             ]
+          },
+          "record_dates": {
+            "type": "array",
+            "description": "When each kind of record behind this answer was last read from the City. state is behind when the copy is older than CityScroll allows; check city_page then.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "label",
+                "last_read_at",
+                "state",
+                "city_page"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "last_read_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "current",
+                    "behind",
+                    "unknown"
+                  ]
+                },
+                "city_page": {
+                  "type": "string"
+                }
+              }
+            }
           }
         }
       },
@@ -3731,6 +4297,46 @@
               "string",
               "null"
             ]
+          },
+          "record_dates": {
+            "type": "array",
+            "description": "When each kind of record behind this answer was last read from the City. state is behind when the copy is older than CityScroll allows; check city_page then.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "label",
+                "last_read_at",
+                "state",
+                "city_page"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "last_read_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "current",
+                    "behind",
+                    "unknown"
+                  ]
+                },
+                "city_page": {
+                  "type": "string"
+                }
+              }
+            }
           }
         }
       },
@@ -4026,6 +4632,46 @@
               "string",
               "null"
             ]
+          },
+          "record_dates": {
+            "type": "array",
+            "description": "When each kind of record behind this answer was last read from the City. state is behind when the copy is older than CityScroll allows; check city_page then.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "label",
+                "last_read_at",
+                "state",
+                "city_page"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "last_read_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "current",
+                    "behind",
+                    "unknown"
+                  ]
+                },
+                "city_page": {
+                  "type": "string"
+                }
+              }
+            }
           }
         }
       },
@@ -4268,6 +4914,46 @@
               "string",
               "null"
             ]
+          },
+          "record_dates": {
+            "type": "array",
+            "description": "When each kind of record behind this answer was last read from the City. state is behind when the copy is older than CityScroll allows; check city_page then.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "label",
+                "last_read_at",
+                "state",
+                "city_page"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "last_read_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "current",
+                    "behind",
+                    "unknown"
+                  ]
+                },
+                "city_page": {
+                  "type": "string"
+                }
+              }
+            }
           }
         }
       },
@@ -4497,6 +5183,46 @@
               "string",
               "null"
             ]
+          },
+          "record_dates": {
+            "type": "array",
+            "description": "When each kind of record behind this answer was last read from the City. state is behind when the copy is older than CityScroll allows; check city_page then.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "label",
+                "last_read_at",
+                "state",
+                "city_page"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "last_read_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "current",
+                    "behind",
+                    "unknown"
+                  ]
+                },
+                "city_page": {
+                  "type": "string"
+                }
+              }
+            }
           }
         }
       },
@@ -4626,6 +5352,46 @@
               "string",
               "null"
             ]
+          },
+          "record_dates": {
+            "type": "array",
+            "description": "When each kind of record behind this answer was last read from the City. state is behind when the copy is older than CityScroll allows; check city_page then.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "label",
+                "last_read_at",
+                "state",
+                "city_page"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "last_read_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "current",
+                    "behind",
+                    "unknown"
+                  ]
+                },
+                "city_page": {
+                  "type": "string"
+                }
+              }
+            }
           }
         }
       },
@@ -4879,6 +5645,46 @@
               "string",
               "null"
             ]
+          },
+          "record_dates": {
+            "type": "array",
+            "description": "When each kind of record behind this answer was last read from the City. state is behind when the copy is older than CityScroll allows; check city_page then.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "label",
+                "last_read_at",
+                "state",
+                "city_page"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "last_read_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "current",
+                    "behind",
+                    "unknown"
+                  ]
+                },
+                "city_page": {
+                  "type": "string"
+                }
+              }
+            }
           }
         }
       },
@@ -5008,11 +5814,57 @@
               "null"
             ]
           },
+          "freshness": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
           "error": {
             "type": [
               "string",
               "null"
             ]
+          },
+          "record_dates": {
+            "type": "array",
+            "description": "When each kind of record behind this answer was last read from the City. state is behind when the copy is older than CityScroll allows; check city_page then.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "label",
+                "last_read_at",
+                "state",
+                "city_page"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "last_read_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "current",
+                    "behind",
+                    "unknown"
+                  ]
+                },
+                "city_page": {
+                  "type": "string"
+                }
+              }
+            }
           }
         }
       },

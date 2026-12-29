@@ -24,7 +24,8 @@ function openD1(rows) {
     contract_amount REAL,
     vendor_name TEXT,
     ingested_at TEXT
-  )`);
+  );
+  CREATE TABLE ingest_state (k TEXT PRIMARY KEY, v TEXT)`);
   const insert = sqlite.prepare(`INSERT INTO notices (
     request_id, pin, start_date, due_date, agency, type_of_notice, category,
     short_title, selection_method, contract_amount, vendor_name, ingested_at
@@ -34,6 +35,7 @@ function openD1(rows) {
     prepare(sql) {
       const statement = sqlite.prepare(sql);
       return {
+        async first() { return statement.get() ?? null; },
         bind(...args) {
           return {
             async first() { return statement.get(...args) ?? null; },

@@ -5,6 +5,7 @@ import { executeNoticeGet } from "../../capabilities/notice_get.mjs";
 import { handleMcp, mcpNoticeGetInput } from "../src/mcp.mjs";
 import worker from "../src/worker.mjs";
 import { NOTICE_SUBJECT_BUCKET_SCHEMA, noticeSubjectBucketPath } from "../../capabilities/procurement_lifecycle_spine_read.mjs";
+import { answeredRecords } from "./remote_mcp_fixture.mjs";
 
 const notice = {
   request_id: "20260807001",
@@ -113,7 +114,7 @@ test("notice.get HTTP and MCP adapters preserve one direct provider result", asy
     NL_METER: new MockKV(),
   });
   const mcpBody = await mcpResponse.json();
-  const { extracted, ...published } = mcpBody.result.structuredContent;
+  const { extracted, ...published } = answeredRecords(mcpBody.result.structuredContent);
   assert.deepEqual(published, direct);
   assert.deepEqual(extracted, (await executeNoticeGet(workerNoticeGet(env, { includeExtracted: true }), input)).extracted);
 
