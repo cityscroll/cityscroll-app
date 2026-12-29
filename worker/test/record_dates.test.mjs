@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { DATED_TOOLS, RECORD_KINDS, recordDate, recordDatesForAnswer, withRecordDates } from "../../capabilities/record_dates.mjs";
+import { DATED_TOOLS, RECORD_KINDS, oldCopyNotice, recordDate, recordDatesForAnswer, withRecordDates } from "../../capabilities/record_dates.mjs";
 import { MCP_TOOLS } from "../../capabilities/mcp_tool_declarations.mjs";
 import { procurementSourceReadDates } from "../../tools/build_shared_procurement_read_model.mjs";
 import { executeContractsBrowse } from "../../capabilities/contracts.mjs";
@@ -125,7 +125,7 @@ test("a search that finds nothing says how old the copies it looked in are", () 
   const lens = (id, count, at, state = "empty") => ({ lens: id, matched_count: count, as_of: at, state });
   const search = (...lenses) => dates("search_federated", { coverage: { by_lens: Object.fromEntries(lenses.map((entry) => [entry.lens, entry])) } });
   assert.deepEqual(search(lens("consultations", 0, "2026-09-14T00:00:00.000Z"), lens("exams", 0, "2026-11-01", "out_of_scope")),
-    [["consultations", "2026-09-14T00:00:00.000Z", "behind"]]);
+    [["consultations", "2026-09-14", "behind"]]);
   assert.deepEqual(search(lens("consultations", 0, "2026-09-14T00:00:00.000Z"), lens("exams", 2, "2026-12-23", "matched")),
     [["exams", "2026-12-23", "current"]]);
 });
@@ -136,4 +136,12 @@ test("a list of registered contracts is dated by the day its source was read, no
     ANALYTICAL_PROJECTION: { rows: [], generated_at: "2026-12-29T05:28:29.114Z", source_population: { observed_at: "2026-11-01T04:00:00.000Z" } },
   }), { population: "registered", limit: 1 });
   assert.deepEqual(dates("browse_contracts", result), [["contract_totals", "2026-11-01T04:00:00.000Z", "behind"]]);
+});
+
+test("a read recorded by day alone keeps its day", () => {
+  // City consultations were last read September 14. The file stores that as midnight UTC, which is still September 13 in New York.
+  const date = recordDate("consultations", "2026-09-14T00:00:00.000Z", { nowMs: Date.parse("2026-12-29T08:50:00Z") });
+  assert.equal(date.last_read_at, "2026-09-14");
+  assert.match(oldCopyNotice([date]), /September 14, 2026/);
+  assert.equal(recordDate("payments", "2026-12-29T04:35:39.293Z").last_read_at, "2026-12-29T04:35:39.293Z");
 });

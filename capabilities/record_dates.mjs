@@ -122,7 +122,9 @@ const instant = (value) => {
 export function recordDate(id, readAt, { nowMs = Date.now(), behind = null } = {}) {
   const definition = RECORD_KINDS[id];
   if (!definition) throw new TypeError(`unknown kind of record: ${id}`);
-  const at = instant(readAt);
+  // Some sources record the day of a read and not the hour, stored as midnight UTC.
+  // It stays a day, because midnight UTC is the evening before in New York.
+  const at = instant(readAt)?.replace(/T00:00:00(?:\.0+)?Z$/, "") ?? null;
   const old = behind ?? (at && nowMs - Date.parse(at) > definition.limit_days * DAY_MS);
   return { kind: id, label: definition.label, last_read_at: at, state: !at ? "unknown" : old ? "behind" : "current", city_page: definition.city_page };
 }
