@@ -126,10 +126,10 @@ test("the registry is frozen, versioned, owned, and contains the federated searc
   assert.equal(CAPABILITY_REGISTRY[13], LAND_PROJECTS_BROWSE_CAPABILITY);
   assert.equal(CAPABILITY_REGISTRY[14], LAND_DECISION_PATH_GET_CAPABILITY);
   assert.equal(NOTICE_SEARCH_CAPABILITY.reference, "notice.search@1");
-  assert.equal(NOTICE_SEARCH_CAPABILITY.version, "1.0.0");
+  assert.equal(NOTICE_SEARCH_CAPABILITY.version, "1.1.0");
   assert.equal(NOTICE_SEARCH_CAPABILITY.owner, "notices");
   assert.equal(NOTICE_GET_CAPABILITY.reference, NOTICE_GET_CAPABILITY_REFERENCE);
-  assert.equal(NOTICE_GET_CAPABILITY.version, "1.0.0");
+  assert.equal(NOTICE_GET_CAPABILITY.version, "1.1.0");
   assert.equal(NOTICE_GET_CAPABILITY.owner, "notices");
   assert.equal(ENTITY_DOSSIER_CAPABILITY.reference, "entity.dossier.get@1");
   assert.equal(ENTITY_DOSSIER_CAPABILITY.version, "1.0.0");
@@ -141,7 +141,7 @@ test("the registry is frozen, versioned, owned, and contains the federated searc
   assert.equal(CITED_PASSAGES_CAPABILITY.version, "1.1.0");
   assert.equal(CITED_PASSAGES_CAPABILITY.owner, "semantic-retrieval");
   assert.equal(FEDERATED_SEARCH_CAPABILITY.reference, FEDERATED_SEARCH_CAPABILITY_REFERENCE);
-  assert.equal(FEDERATED_SEARCH_CAPABILITY.version, "1.1.0");
+  assert.equal(FEDERATED_SEARCH_CAPABILITY.version, "1.2.0");
   assert.equal(FEDERATED_SEARCH_CAPABILITY.owner, "universal-search");
   assert.equal(CONTRACT_GET_CAPABILITY.reference, CONTRACT_GET_CAPABILITY_REFERENCE);
   assert.equal(CONTRACTS_BROWSE_CAPABILITY.reference, CONTRACTS_BROWSE_CAPABILITY_REFERENCE);

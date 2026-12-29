@@ -16,7 +16,7 @@
     {
       "reference": "notice.search@1",
       "id": "notice.search",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "family": "notices",
       "method": "noticeSearch",
       "tool": "search_notices",
@@ -27,6 +27,8 @@
           "maximumTermGroups": 64,
           "maximumTermsPerGroup": 64,
           "maximumTermLength": 500,
+          "maximumOffset": 100000,
+          "maximumCountGroups": 200,
           "minimum": 1,
           "maximum": 100
         },
@@ -45,7 +47,7 @@
     {
       "reference": "notice.get@1",
       "id": "notice.get",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "family": "notices",
       "method": "noticeGet",
       "tool": "get_notice",
@@ -161,7 +163,7 @@
     {
       "reference": "search.federated@1",
       "id": "search.federated",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "family": "universal-search",
       "method": "searchFederated",
       "tool": "search_federated",
@@ -447,7 +449,7 @@
     {
       "reference": "meetings.browse@1",
       "id": "meetings.browse",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "family": "meetings",
       "method": "meetingsBrowse",
       "tool": "browse_meetings",

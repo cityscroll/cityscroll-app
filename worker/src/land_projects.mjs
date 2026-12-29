@@ -403,6 +403,11 @@ function decodeCursor(cursor) {
   return decoded || null;
 }
 
+/** The browse cursor that resumes after one project. */
+export function landProjectsBrowseCursor(project) {
+  return encodeCursor(project.project_id);
+}
+
 export function workerLandProjectsBrowse(env, { nowMs = Date.now() } = {}) {
   return Object.freeze({
     capabilityReference: LAND_PROJECTS_BROWSE_CAPABILITY_REFERENCE,

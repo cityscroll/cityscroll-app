@@ -404,6 +404,15 @@ existing `haystack LIKE` query; unrelated database errors still surface. Each ro
 count—never query text, IP, or notice identifiers. Before another route adopts ranked search,
 retain a dated production sample and report p95 `duration_ms` plus the rows-read distribution.
 
+`search_notices` returns `total_matches`, the exact count for its filters, with every page, and
+`count_by` groups that count by month, agency or type. Its rows leave attachment text and extracted
+facts to `get_notice`. The site's own search asks for no total and runs no count.
+
+A list tool never answers with a size error. `fitResearchToolPage` in
+`capabilities/research_response_limits.mjs` returns the most rows that fit in one response with a
+cursor for the next, and `worker/test/list_tool_page_fit.test.mjs` calls every list tool at every
+limit it accepts. A new list tool belongs in that test.
+
 D1 cannot export a database containing virtual tables. The recovery rehearsal is:
 
 ```bash

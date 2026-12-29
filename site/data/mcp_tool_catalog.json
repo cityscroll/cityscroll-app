@@ -53,7 +53,13 @@
             "type": "integer",
             "minimum": 1,
             "maximum": 100,
-            "default": 40
+            "default": 40,
+            "description": "Most results to return; a page may hold fewer."
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "pagination.next_cursor from the previous page; repeat the same query and scope."
           },
           "scope": {
             "description": "Closed allowlist of registered federation lenses. Omit to search every registered lens.",
@@ -202,6 +208,40 @@
           },
           "requested_scope": {
             "type": "object"
+          },
+          "pagination": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "limit",
+              "offset",
+              "returned",
+              "truncated",
+              "next_cursor"
+            ],
+            "properties": {
+              "limit": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "offset": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "returned": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "truncated": {
+                "type": "boolean"
+              },
+              "next_cursor": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
           }
         }
       },
@@ -301,7 +341,7 @@
         "overflow": "An explicit tool error asks for a smaller page or narrower filters; civic facts are never silently removed."
       },
       "authority_class": "public_read",
-      "description": "Search NYC City Record notices (the daily-refreshed mirror). Keyword terms are OR-matched; add structured filters to narrow. Amounts are validity-filtered (data-entry errors excluded); rolling placeholder deadlines are labeled, never shown as dates.",
+      "description": "Search, list or count NYC City Record notices (the daily-refreshed mirror). Every answer states the exact number of notices matching the filters, whatever the page size, and the first and last publication dates searched. To list awards or solicitations, filter by notice type, not by a query word. Ask for counts to get totals by month, agency or type instead of rows. Keyword terms are OR-matched; add structured filters to narrow. A page holds as many rows as fit in one response; repeat the same filters with the returned cursor for the rest. Rows carry a short snippet; get_notice returns the full text and attachments. Amounts are validity-filtered (data-entry errors excluded); rolling placeholder deadlines are labeled, never shown as dates.",
       "schema_reference": "notice.search@1",
       "capability_reference": "notice.search@1",
       "input_schema": {
@@ -320,6 +360,24 @@
             "type": "string",
             "description": "Agency name substring."
           },
+          "notice_type": {
+            "type": "string",
+            "description": "Exact notice type: 'Award', 'Intent to Award', 'Meeting', 'Notice', 'Public Comment', 'Public Hearings', 'Sale', 'Solicitation', 'Vendor List'."
+          },
+          "category": {
+            "type": "string",
+            "description": "Exact category, e.g. 'Goods', 'Human Services/Client Services', 'Construction/Construction Services'."
+          },
+          "published_from": {
+            "type": "string",
+            "format": "date",
+            "description": "First publication date to include, YYYY-MM-DD."
+          },
+          "published_to": {
+            "type": "string",
+            "format": "date",
+            "description": "Last publication date to include, YYYY-MM-DD."
+          },
           "min_amount": {
             "type": "number",
             "description": "Minimum contract amount in dollars (Award notices only carry amounts)."
@@ -336,9 +394,26 @@
             "type": "boolean",
             "description": "Drop pre-qualified-list placeholders (year-2090 'deadlines')."
           },
+          "count_by": {
+            "type": "string",
+            "enum": [
+              "month",
+              "agency",
+              "type"
+            ],
+            "description": "Return counts by month, agency or type, with the total, and no rows."
+          },
           "limit": {
-            "type": "number",
-            "description": "Max results (default 15, cap 100)."
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 15,
+            "description": "Most rows to return; a page may hold fewer."
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "pagination.next_cursor from the previous page; repeat the same filters."
           },
           "identifier_path": {
             "type": "string",
@@ -377,7 +452,109 @@
           },
           "total_matches": {
             "type": "integer",
-            "minimum": 0
+            "minimum": 0,
+            "description": "Every notice matching the filters, not only the rows on this page."
+          },
+          "counts": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "by",
+              "groups",
+              "groups_total"
+            ],
+            "properties": {
+              "by": {
+                "type": "string",
+                "enum": [
+                  "month",
+                  "agency",
+                  "type"
+                ]
+              },
+              "groups": {
+                "type": "array",
+                "maxItems": 200,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "label",
+                    "count"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "count": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  }
+                }
+              },
+              "groups_total": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "coverage": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "published_from",
+              "published_to"
+            ],
+            "description": "First and last publication dates the search covers.",
+            "properties": {
+              "published_from": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "published_to": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "pagination": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "limit",
+              "offset",
+              "returned",
+              "truncated",
+              "next_cursor"
+            ],
+            "properties": {
+              "limit": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "offset": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "returned": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "truncated": {
+                "type": "boolean"
+              },
+              "next_cursor": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
           },
           "retrieval": {
             "type": "object",
@@ -430,6 +607,8 @@
           "maximumTermGroups": 64,
           "maximumTermsPerGroup": 64,
           "maximumTermLength": 500,
+          "maximumOffset": 100000,
+          "maximumCountGroups": 200,
           "minimum": 1,
           "maximum": 100
         },
@@ -455,6 +634,18 @@
           "output": {
             "availability": "empty",
             "maximumResults": 1
+          }
+        },
+        {
+          "input": {
+            "agency": "Environmental Protection",
+            "notice_type": "Award",
+            "count_by": "type"
+          },
+          "output": {
+            "availability": "complete",
+            "results": 0,
+            "counts": "one row for each notice type"
           }
         }
       ],
@@ -608,6 +799,10 @@
                 "pattern": "^https://a856-cityrecord\\.nyc\\.gov/RequestDetail/"
               }
             }
+          },
+          "extracted": {
+            "type": "object",
+            "description": "Attachments, attachment text and extracted facts. truncated_fields names any text cut to fit."
           },
           "error": {
             "type": [

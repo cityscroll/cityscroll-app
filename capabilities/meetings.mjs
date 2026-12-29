@@ -27,7 +27,7 @@ export const MEETING_GET_REPRESENTATIONS = Object.freeze([
 ]);
 
 export const MEETINGS_BROWSE_CAPABILITY_ID = "meetings.browse";
-export const MEETINGS_BROWSE_CAPABILITY_VERSION = "1.0.0";
+export const MEETINGS_BROWSE_CAPABILITY_VERSION = "1.0.1";
 export const MEETINGS_BROWSE_CAPABILITY_REFERENCE = "meetings.browse@1";
 export const MEETINGS_BROWSE_PROVIDER_ID = "worker-static.shared-meetings.browse";
 export const MEETINGS_BROWSE_LIMITS = Object.freeze({
@@ -520,7 +520,11 @@ function browseResult(result, input) {
   return result;
 }
 
-export function meetingsBrowseFromModel(model, input = {}, { today = null } = {}) {
+/**
+ * `fitPage(result, cursorAfter)` lets an adapter with a response size limit keep
+ * fewer rows; `cursorAfter(returned)` is the cursor for the row after them.
+ */
+export function meetingsBrowseFromModel(model, input = {}, { today = null, fitPage = null } = {}) {
   const normalized = normalizeMeetingsBrowseInput(input);
   let rows;
   try { rows = browseModelRows(model); } catch {
@@ -597,7 +601,8 @@ export function meetingsBrowseFromModel(model, input = {}, { today = null } = {}
     freshness: { ...(model.freshness || {}), as_of: model.generated_at || model.freshness?.generated_at || "unknown" },
     error: null,
   };
-  return browseResult(result, normalized);
+  const cursorAfter = (returned) => encodeCursor({ version: 1, query_key: queryKey, offset: offset + returned });
+  return browseResult(fitPage ? fitPage(result, cursorAfter) : result, normalized);
 }
 
 export async function executeMeetingsBrowse(provider, input = {}) {

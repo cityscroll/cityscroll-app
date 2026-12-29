@@ -57,6 +57,11 @@ function withLeadership(row) {
   const leadership = agencyLeadershipAnswer(row.id);
   return leadership ? { ...row, leadership } : row;
 }
+/** The browse cursor that resumes after one row. */
+export function organizationsBrowseCursor(row) {
+  return btoa(row.id).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
+}
+
 export function workerPeopleOrganizations(env) {
   return Object.freeze({
     get: Object.freeze({
@@ -83,7 +88,7 @@ export function workerPeopleOrganizations(env) {
           if (!PEOPLE_ORGANIZATIONS_READ_MODEL_SCHEMAS.includes(model?.schema)) throw new Error("people organizations read model is unavailable");
           const browsed = organizationsBrowseFromModel(model, input);
           return Array.isArray(browsed?.results)
-            ? fitResearchBrowsePage({ ...browsed, results: browsed.results.map(withLeadership) }, (row) => btoa(row.id).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", ""))
+            ? fitResearchBrowsePage({ ...browsed, results: browsed.results.map(withLeadership) }, organizationsBrowseCursor)
             : browsed;
         } catch (error) {
           console.error("people organizations browse unavailable:", String(error?.message || error));

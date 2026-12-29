@@ -16,7 +16,109 @@
     },
     "total_matches": {
       "type": "integer",
-      "minimum": 0
+      "minimum": 0,
+      "description": "Every notice matching the filters, not only the rows on this page."
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "by",
+        "groups",
+        "groups_total"
+      ],
+      "properties": {
+        "by": {
+          "type": "string",
+          "enum": [
+            "month",
+            "agency",
+            "type"
+          ]
+        },
+        "groups": {
+          "type": "array",
+          "maxItems": 200,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label",
+              "count"
+            ],
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "groups_total": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "published_from",
+        "published_to"
+      ],
+      "description": "First and last publication dates the search covers.",
+      "properties": {
+        "published_from": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "published_to": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "pagination": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "limit",
+        "offset",
+        "returned",
+        "truncated",
+        "next_cursor"
+      ],
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "returned": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "truncated": {
+          "type": "boolean"
+        },
+        "next_cursor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
     },
     "retrieval": {
       "type": "object",

@@ -171,7 +171,7 @@ test("HTTP notice lane and MCP tool declare the same provider and preserve adapt
       retrieval_groups: [["scaffolding"]],
       structured_filters: { agency: null },
     }),
-    { termGroups: [["scaffolding"]], agency: null, limit: 100 },
+    { termGroups: [["scaffolding"]], agency: null, limit: 100, includeTotal: false },
   );
 
   const { sqlite, DB } = database();

@@ -13,8 +13,11 @@ import {
 } from "./federated_search.mjs";
 import {
   NOTICE_SEARCH_CAPABILITY_REFERENCE,
+  NOTICE_SEARCH_COUNT_GROUPS,
+  NOTICE_SEARCH_INPUT_BOUNDS,
   NOTICE_SEARCH_LIMITS,
   NOTICE_SEARCH_PROVIDER_ID,
+  NOTICE_SEARCH_TYPES,
 } from "./notice_search.mjs";
 import {
   NOTICE_GET_CAPABILITY_REFERENCE,
@@ -246,7 +249,43 @@ const NOTICE_SEARCH_OUTPUT_SCHEMA = Object.freeze({
   required: ["terms_used", "total_matches", "retrieval", "results"],
   properties: {
     terms_used: { type: "array", items: { type: "string" } },
-    total_matches: { type: "integer", minimum: 0 },
+    total_matches: { type: "integer", minimum: 0, description: "Every notice matching the filters, not only the rows on this page." },
+    counts: {
+      type: "object",
+      additionalProperties: false,
+      required: ["by", "groups", "groups_total"],
+      properties: {
+        by: { type: "string", enum: [...NOTICE_SEARCH_COUNT_GROUPS] },
+        groups: {
+          type: "array",
+          maxItems: NOTICE_SEARCH_INPUT_BOUNDS.maximumCountGroups,
+          items: {
+            type: "object", additionalProperties: false, required: ["label", "count"],
+            properties: { label: { type: "string" }, count: { type: "integer", minimum: 1 } },
+          },
+        },
+        groups_total: { type: "integer", minimum: 0 },
+      },
+    },
+    coverage: {
+      type: "object",
+      additionalProperties: false,
+      required: ["published_from", "published_to"],
+      description: "First and last publication dates the search covers.",
+      properties: { published_from: { type: ["string", "null"] }, published_to: { type: ["string", "null"] } },
+    },
+    pagination: {
+      type: "object",
+      additionalProperties: false,
+      required: ["limit", "offset", "returned", "truncated", "next_cursor"],
+      properties: {
+        limit: { type: "integer", minimum: 1 },
+        offset: { type: "integer", minimum: 0 },
+        returned: { type: "integer", minimum: 0 },
+        truncated: { type: "boolean" },
+        next_cursor: { type: ["string", "null"] },
+      },
+    },
     retrieval: {
       type: "object",
       additionalProperties: false,
@@ -285,6 +324,7 @@ const NOTICE_GET_OUTPUT_SCHEMA = Object.freeze({
     generated_at: { type: ["string", "null"] },
     stale: { type: ["boolean", "null"] },
     citation: NOTICE_GET_CITATION_OUTPUT_SCHEMA,
+    extracted: { type: "object", description: "Attachments, attachment text and extracted facts. truncated_fields names any text cut to fit." },
     error: { type: ["string", "null"] },
   },
 });
@@ -534,7 +574,8 @@ const MCP_REGISTERED_AND_PILOT_TOOLS = [
       type: "object", additionalProperties: false,
       properties: {
         query: { type: "string", minLength: 1, maxLength: FEDERATED_SEARCH_LIMITS.queryMaximumLength, description: "Resident search terms, up to 240 characters." },
-        limit: { type: "integer", minimum: 1, maximum: FEDERATED_SEARCH_LIMITS.maximumResults, default: FEDERATED_SEARCH_LIMITS.defaultResults },
+        limit: { type: "integer", minimum: 1, maximum: FEDERATED_SEARCH_LIMITS.maximumResults, default: FEDERATED_SEARCH_LIMITS.defaultResults, description: "Most results to return; a page may hold fewer." },
+        cursor: { type: "string", maxLength: 32, description: "pagination.next_cursor from the previous page; repeat the same query and scope." },
         scope: {
           description: "Closed allowlist of registered federation lenses. Omit to search every registered lens.",
           anyOf: [
@@ -561,18 +602,24 @@ const MCP_REGISTERED_AND_PILOT_TOOLS = [
   },
   {
     name: "search_notices",
-    description: "Search NYC City Record notices (the daily-refreshed mirror). Keyword terms are OR-matched; add structured filters to narrow. Amounts are validity-filtered (data-entry errors excluded); rolling placeholder deadlines are labeled, never shown as dates.",
+    description: "Search, list or count NYC City Record notices (the daily-refreshed mirror). Every answer states the exact number of notices matching the filters, whatever the page size, and the first and last publication dates searched. To list awards or solicitations, filter by notice type, not by a query word. Ask for counts to get totals by month, agency or type instead of rows. Keyword terms are OR-matched; add structured filters to narrow. A page holds as many rows as fit in one response; repeat the same filters with the returned cursor for the rest. Rows carry a short snippet; get_notice returns the full text and attachments. Amounts are validity-filtered (data-entry errors excluded); rolling placeholder deadlines are labeled, never shown as dates.",
     inputSchema: {
       type: "object", additionalProperties: false,
       properties: {
         query: { type: "string", description: "Keyword terms, space-separated (e.g. 'affordable housing')." },
         section: { type: "string", description: "Exact section, e.g. 'Procurement', 'Public Hearings and Meetings', 'Agency Rules'." },
         agency: { type: "string", description: "Agency name substring." },
+        notice_type: { type: "string", description: `Exact notice type: ${NOTICE_SEARCH_TYPES.map((type) => `'${type}'`).join(", ")}.` },
+        category: { type: "string", description: "Exact category, e.g. 'Goods', 'Human Services/Client Services', 'Construction/Construction Services'." },
+        published_from: { type: "string", format: "date", description: "First publication date to include, YYYY-MM-DD." },
+        published_to: { type: "string", format: "date", description: "Last publication date to include, YYYY-MM-DD." },
         min_amount: { type: "number", description: "Minimum contract amount in dollars (Award notices only carry amounts)." },
         max_amount: { type: "number", description: "Maximum contract amount in dollars." },
         open_only: { type: "boolean", description: "Only notices whose due date hasn't passed." },
         exclude_rolling: { type: "boolean", description: "Drop pre-qualified-list placeholders (year-2090 'deadlines')." },
-        limit: { type: "number", description: `Max results (default ${MCP_NOTICE_SEARCH_DEFAULT_LIMIT}, cap ${NOTICE_SEARCH_LIMITS.maximum}).` },
+        count_by: { type: "string", enum: [...NOTICE_SEARCH_COUNT_GROUPS], description: "Return counts by month, agency or type, with the total, and no rows." },
+        limit: { type: "integer", minimum: NOTICE_SEARCH_LIMITS.minimum, maximum: NOTICE_SEARCH_LIMITS.maximum, default: MCP_NOTICE_SEARCH_DEFAULT_LIMIT, description: "Most rows to return; a page may hold fewer." },
+        cursor: { type: "string", maxLength: 32, description: "pagination.next_cursor from the previous page; repeat the same filters." },
       },
     },
     outputSchema: NOTICE_SEARCH_OUTPUT_SCHEMA,

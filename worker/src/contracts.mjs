@@ -200,6 +200,11 @@ function encodeCursor(id) {
   return btoa(id).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
 }
 
+/** The browse cursor that resumes after one contract row, in either population. */
+export function contractsBrowseCursor(row, input) {
+  return encodeCursor(input.population === "registered" ? `registered:${row.id}` : row.procurement_id);
+}
+
 function decodeCursor(cursor) {
   if (!cursor) return null;
   const padded = cursor.replaceAll("-", "+").replaceAll("_", "/") + "=".repeat((4 - cursor.length % 4) % 4);

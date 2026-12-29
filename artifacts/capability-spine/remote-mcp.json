@@ -8,7 +8,7 @@
   "evidence_class": "local_protocol_interop",
   "evidence_notes": "Exercises the current MCP SDK client against handleMcp() with the client transport's fetch overridden to dispatch in-process. It proves protocol and semantic parity, not that a deployed https://api.cityscroll.org/mcp endpoint is reachable.",
   "execution_environment": "node-intercepted-transport-fixture",
-  "fixture_sha256": "5afb3a6ce5483dc87975ae6c470cd03ae46dcd8467dd6e847485b7031f4a6ec8",
+  "fixture_sha256": "7ee58db101af36b0887a97c9b40fd525b4d816b840712b093333e6f97799db61",
   "layers": {
     "adapter_policy": "worker/src/mcp.mjs plus capabilities/mcp_tool_declarations.mjs",
     "cloudflare_os_runtime": "downstream and not built by cs-06",
@@ -31,7 +31,7 @@
   "public_tool_inventory": [
     {
       "adapter_id": "mcp.search_federated@1",
-      "adapter_semantic_sha256": "fd533ea1bfd7057a07ef51834f6e34012dad264fa22fa43ddb012282cee9fdec",
+      "adapter_semantic_sha256": "a334f6fc44f19125335fb1ad944f4db09aedebec972b18c7bb25ee606a898adc",
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -47,7 +47,7 @@
       },
       "calls": 1,
       "capability_reference": "search.federated@1",
-      "direct_semantic_sha256": "fd533ea1bfd7057a07ef51834f6e34012dad264fa22fa43ddb012282cee9fdec",
+      "direct_semantic_sha256": "a334f6fc44f19125335fb1ad944f4db09aedebec972b18c7bb25ee606a898adc",
       "name": "search_federated",
       "operation_class": "read",
       "parity": "pass",
@@ -58,7 +58,7 @@
     },
     {
       "adapter_id": "mcp.search_notices@1",
-      "adapter_semantic_sha256": "fdfce907e1f111d1842275b129afe24ec8c2633c6ea20d9e7aed6fe139dc7b3a",
+      "adapter_semantic_sha256": "12b26d9f64f34fb3aae1185a1a7adc2ea9e3a633f42d9799a9280ce6bd83fb9a",
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -72,18 +72,18 @@
       },
       "calls": 1,
       "capability_reference": "notice.search@1",
-      "direct_semantic_sha256": "fdfce907e1f111d1842275b129afe24ec8c2633c6ea20d9e7aed6fe139dc7b3a",
+      "direct_semantic_sha256": "12b26d9f64f34fb3aae1185a1a7adc2ea9e3a633f42d9799a9280ce6bd83fb9a",
       "name": "search_notices",
       "operation_class": "read",
       "parity": "pass",
       "provider_id": "worker-d1.notice-search",
       "store_access": "provider-only",
-      "store_read_operations": 2,
-      "store_rows_read": 4
+      "store_read_operations": 3,
+      "store_rows_read": 5
     },
     {
       "adapter_id": "mcp.get_notice@1",
-      "adapter_semantic_sha256": "4914fc2a9aa0d70a8f33a173bb55dfaac9a7f35f3e2c0139b5ece0e2b00b7f1c",
+      "adapter_semantic_sha256": "1ca1de17a7701ae0ea448a21f1c569cbc6ef02ed81d57f8164dff2aff1976b84",
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -97,14 +97,14 @@
       },
       "calls": 1,
       "capability_reference": "notice.get@1",
-      "direct_semantic_sha256": "4914fc2a9aa0d70a8f33a173bb55dfaac9a7f35f3e2c0139b5ece0e2b00b7f1c",
+      "direct_semantic_sha256": "1ca1de17a7701ae0ea448a21f1c569cbc6ef02ed81d57f8164dff2aff1976b84",
       "name": "get_notice",
       "operation_class": "read",
       "parity": "pass",
       "provider_id": "worker-notices.notice-get",
       "store_access": "provider-only",
-      "store_read_operations": 2,
-      "store_rows_read": 2
+      "store_read_operations": 3,
+      "store_rows_read": 3
     },
     {
       "adapter_id": "mcp.get_entity_dossier@1",

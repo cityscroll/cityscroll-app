@@ -5,7 +5,7 @@
     {
       "reference": "notice.search@1",
       "id": "notice.search",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "owner": "notices",
       "operation": "read",
       "authority": {
@@ -24,6 +24,8 @@
           "maximumTermGroups": 64,
           "maximumTermsPerGroup": 64,
           "maximumTermLength": 500,
+          "maximumOffset": 100000,
+          "maximumCountGroups": 200,
           "minimum": 1,
           "maximum": 100
         },
@@ -56,6 +58,20 @@
           "output": {
             "availability": "empty",
             "maximumResults": 1
+          }
+        },
+        {
+          "input": {
+            "agency": "Environmental Protection",
+            "noticeType": "Award",
+            "sinceDate": "2026-11-01",
+            "untilDate": "2026-11-30",
+            "countBy": "type"
+          },
+          "output": {
+            "availability": "complete",
+            "results": 0,
+            "counts": "one row for each notice type"
           }
         }
       ],
@@ -101,7 +117,7 @@
     {
       "reference": "notice.get@1",
       "id": "notice.get",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "owner": "notices",
       "operation": "read",
       "authority": {
@@ -553,7 +569,7 @@
     {
       "reference": "search.federated@1",
       "id": "search.federated",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "owner": "universal-search",
       "operation": "read",
       "authority": {
@@ -1723,7 +1739,7 @@
     {
       "reference": "meetings.browse@1",
       "id": "meetings.browse",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "owner": "meetings",
       "operation": "read",
       "authority": {
@@ -2345,6 +2361,8 @@
             "maximumTermGroups": 64,
             "maximumTermsPerGroup": 64,
             "maximumTermLength": 500,
+            "maximumOffset": 100000,
+            "maximumCountGroups": 200,
             "minimum": 1,
             "maximum": 100
           },
@@ -2377,6 +2395,20 @@
             "output": {
               "availability": "empty",
               "maximumResults": 1
+            }
+          },
+          {
+            "input": {
+              "agency": "Environmental Protection",
+              "noticeType": "Award",
+              "sinceDate": "2026-11-01",
+              "untilDate": "2026-11-30",
+              "countBy": "type"
+            },
+            "output": {
+              "availability": "complete",
+              "results": 0,
+              "counts": "one row for each notice type"
             }
           }
         ],

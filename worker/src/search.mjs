@@ -7,7 +7,9 @@ import {
   FEDERATED_SEARCH_LIMITS,
   FEDERATED_SEARCH_PRESENTATION_SCOPES,
   FEDERATED_SEARCH_PROVIDER_ID,
+  validateFederatedSearchInput,
 } from "../../capabilities/federated_search.mjs";
+import { decodeOffsetCursor, encodeOffsetCursor } from "../../capabilities/research_response_limits.mjs";
 import {
   executeNoticeSearch,
   NOTICE_SEARCH_CAPABILITY_REFERENCE,
@@ -451,6 +453,8 @@ export function noticeSearchInputFromKeywordResolution(resolved) {
     termGroups: resolved.retrieval_groups,
     agency: resolved.structured_filters.agency,
     limit: RESULT_LIMIT,
+    // The merged lanes count their own documents, so the search needs no total.
+    includeTotal: false,
   };
 }
 
@@ -826,6 +830,38 @@ export function workerFederatedSearch(env, { ctx = null, lenses = null } = {}) {
       });
     },
   });
+}
+
+/** What a page cursor belongs to: the question asked, never the size of the page. */
+export function federatedSearchCursorScope({ cursor: _cursor, ...input }) {
+  const { query, scope } = validateFederatedSearchInput(input);
+  return { query, scope: scope.lenses };
+}
+
+/**
+ * One page of the same ranked result set. The ranking always covers the largest
+ * bounded set, so a page's order never depends on how the pages were cut.
+ */
+export async function executeFederatedSearchPage(provider, { cursor = null, ...input }) {
+  const normalized = validateFederatedSearchInput(input);
+  const limit = normalized.limit ?? FEDERATED_SEARCH_LIMITS.defaultResults;
+  const cursorScope = federatedSearchCursorScope(input);
+  const offset = cursor ? decodeOffsetCursor(cursor, cursorScope) : 0;
+  const ranked = await executeFederatedSearch(provider, { ...input, limit: FEDERATED_SEARCH_LIMITS.maximumResults });
+  const results = ranked.results.slice(offset, offset + limit);
+  const truncated = results.length > 0 && offset + results.length < ranked.results.length;
+  return {
+    ...ranked,
+    results,
+    coverage: { ...ranked.coverage, returned_count: results.length },
+    pagination: {
+      limit,
+      offset,
+      returned: results.length,
+      truncated,
+      next_cursor: truncated ? encodeOffsetCursor(cursorScope, offset + results.length) : null,
+    },
+  };
 }
 
 function landFederatedProvider(env, ctx = null) {

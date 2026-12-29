@@ -13,6 +13,9 @@ import {
   NOTICE_GET_REPRESENTATIONS,
   NOTICE_GET_REQUEST_ID_PATTERN,
 } from "../../capabilities/notice_get.mjs";
+import { researchResponseBytes, RESEARCH_STRUCTURED_MAX_BYTES } from "../../capabilities/research_response_limits.mjs";
+import { loadAttachmentMetadata } from "./attachment_metadata.mjs";
+import { toRecord } from "./lib/notices.mjs";
 import { readNoticeProcurementSubjects, readProcurementLifecycleSpine } from "../../capabilities/procurement_lifecycle_spine_read.mjs";
 
 const CITY_RECORD_SODA = "https://data.cityofnewyork.us/resource/dg92-zbpx.json";
@@ -170,6 +173,45 @@ async function readMaterialized(env, id, nowMs = Date.now()) {
   };
 }
 
+/**
+ * What a notice list leaves out: the notice's attachments, the text and tables
+ * read from them, and the facts extracted from its body. Long text is cut to
+ * what one response can hold, and says so.
+ */
+async function readExtracted(env, id, budgetBytes) {
+  try {
+    const row = await env.DB.prepare("SELECT request_id, document_urls, structured_facts FROM notices WHERE request_id = ?").bind(id).first();
+    if (!row) return null;
+    const record = toRecord(row, (await loadAttachmentMetadata(env.DB, [id])).get(id) || []);
+    const extracted = {
+      attachments: record.attachments.map((item) => Object.fromEntries(
+        ["document_id", "title", "url", "content_type", "bytes", "text_status", "tables_status", "tables_count"].map((field) => [field, item[field] ?? null]),
+      )),
+      structured_facts: record.structured_facts,
+      attachment_text: record.attachment_text,
+      attachment_tables_text: record.attachment_tables_text,
+      truncated_fields: [],
+    };
+    for (const field of ["attachment_tables_text", "attachment_text", "structured_facts", "attachments"]) {
+      const over = researchResponseBytes(extracted) - budgetBytes;
+      if (over <= 0 || !extracted[field]) continue;
+      if (typeof extracted[field] !== "string") {
+        extracted[field] = null;
+        extracted.truncated_fields.push(field);
+        continue;
+      }
+      const bytes = researchResponseBytes(extracted[field]);
+      const kept = Math.floor(extracted[field].length * Math.max(0, bytes - over - 64) / bytes);
+      extracted[field] = kept ? extracted[field].slice(0, kept) : null;
+      extracted.truncated_fields.push(field);
+    }
+    return extracted;
+  } catch (_error) {
+    // The published notice stands on its own, and says its derived fields are missing.
+    return { error: "Attachment text and extracted facts could not be read for this notice." };
+  }
+}
+
 async function readUpstream(id) {
   if (!CITY_RECORD_REQUEST_ID_RE.test(id)) return null;
   const url = new URL(CITY_RECORD_SODA);
@@ -191,7 +233,7 @@ async function putEdgeCache(request, response) {
 }
 
 /** Explicit provider for the transport-neutral notice.get@1 contract. */
-export function workerNoticeGet(env, { nowMs = Date.now() } = {}) {
+export function workerNoticeGet(env, { nowMs = Date.now(), includeExtracted = false } = {}) {
   return Object.freeze({
     capabilityReference: NOTICE_GET_CAPABILITY_REFERENCE,
     providerId: NOTICE_GET_PROVIDER_ID,
@@ -199,9 +241,13 @@ export function workerNoticeGet(env, { nowMs = Date.now() } = {}) {
       try {
         const materialized = await readMaterialized(env, requestId, nowMs);
         if (materialized?.row) {
+          const extracted = includeExtracted
+            ? await readExtracted(env, requestId, RESEARCH_STRUCTURED_MAX_BYTES - researchResponseBytes(materialized.row) - 2048)
+            : null;
           return {
             capability_reference: NOTICE_GET_CAPABILITY_REFERENCE,
             availability: "available",
+            ...(extracted ? { extracted } : {}),
             notice: materialized.row,
             source: "materialized",
             generated_at: materialized.generated_at,

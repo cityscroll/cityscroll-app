@@ -1,5 +1,5 @@
 {
-  "actual_semantic_sha256": "ec41f6aaab48e8ea57193bee5dda901449c4d1f5056db613b74bab753f5fe6bf",
+  "actual_semantic_sha256": "9714884b9c70e935443a4bb7fd9d8db682c43a1ed3b19c6b7070883e25f59d6a",
   "checks": [
     {
       "actual_projection": {
@@ -49,7 +49,7 @@
           "forbidden_paths": [],
           "passed": true
         },
-        "semantic_output_sha256": "fdfce907e1f111d1842275b129afe24ec8c2633c6ea20d9e7aed6fe139dc7b3a"
+        "semantic_output_sha256": "b5dabe6740ee0144e75e124d99a4ae3784abf15def400f0abe46ac7d257d7322"
       },
       "capability_reference": "notice.search@1",
       "expected_projection": {
@@ -99,7 +99,7 @@
           "forbidden_paths": [],
           "passed": true
         },
-        "semantic_output_sha256": "fdfce907e1f111d1842275b129afe24ec8c2633c6ea20d9e7aed6fe139dc7b3a"
+        "semantic_output_sha256": "b5dabe6740ee0144e75e124d99a4ae3784abf15def400f0abe46ac7d257d7322"
       },
       "id": "notice-search-acme",
       "input": {
@@ -116,9 +116,9 @@
       },
       "provider_id": "worker-d1.notice-search",
       "provider_parity": {
-        "static_projection_sha256": "4e1d460d23d8c35cf0b03a172a306e4d717a1b9d4a1a651643aba753f036ff15",
+        "static_projection_sha256": "ce69072188a367e06b0ec07a5f2d9d1729840fa23a59bafdb782d4dd3754849c",
         "status": "pass",
-        "worker_projection_sha256": "4e1d460d23d8c35cf0b03a172a306e4d717a1b9d4a1a651643aba753f036ff15"
+        "worker_projection_sha256": "ce69072188a367e06b0ec07a5f2d9d1729840fa23a59bafdb782d4dd3754849c"
       }
     },
     {
@@ -949,11 +949,11 @@
       }
     }
   ],
-  "expected_semantic_sha256": "ec41f6aaab48e8ea57193bee5dda901449c4d1f5056db613b74bab753f5fe6bf",
+  "expected_semantic_sha256": "9714884b9c70e935443a4bb7fd9d8db682c43a1ed3b19c6b7070883e25f59d6a",
   "fixture": {
     "id": "cs-05-acme-constellation-v1",
     "schema": "cityscroll.capability_semantic_scout_fixture.v1",
-    "sha256": "5afb3a6ce5483dc87975ae6c470cd03ae46dcd8467dd6e847485b7031f4a6ec8"
+    "sha256": "7ee58db101af36b0887a97c9b40fd525b4d816b840712b093333e6f97799db61"
   },
   "generated_at": "2026-08-19T00:00:00.000Z",
   "registry": [

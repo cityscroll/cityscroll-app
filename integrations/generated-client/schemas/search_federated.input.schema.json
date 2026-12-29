@@ -12,7 +12,13 @@
       "type": "integer",
       "minimum": 1,
       "maximum": 100,
-      "default": 40
+      "default": 40,
+      "description": "Most results to return; a page may hold fewer."
+    },
+    "cursor": {
+      "type": "string",
+      "maxLength": 32,
+      "description": "pagination.next_cursor from the previous page; repeat the same query and scope."
     },
     "scope": {
       "description": "Closed allowlist of registered federation lenses. Omit to search every registered lens.",
