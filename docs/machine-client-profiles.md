@@ -83,8 +83,8 @@ Our own tests must not spend the anonymous limit. In order of preference:
 
 1. **The local server.** It runs the real handler over this checkout's data, sends nothing to
    Cloudflare, and has no daily limit. At the start it lists the tools it can answer.
-   `--data-plane-dir <dir>` adds bid openings, vendor payments and capital projects from a copy of
-   their published files, such as `<dir>/data/bid-ledger/index.json`.
+   `--data-plane-dir <dir>` adds bid openings, contracts by end date, vendor payments and capital
+   projects from a copy of their published files, such as `<dir>/data/bid-ledger/index.json`.
 
    ```
    make prepare-offline

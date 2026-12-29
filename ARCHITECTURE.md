@@ -467,6 +467,19 @@ empty list. When a contracts search finds nothing and a bid opening has the numb
 `browse_contracts` names the tool that reads it. The checks are in
 [`worker/test/bid_openings_route.test.mjs`](worker/test/bid_openings_route.test.mjs).
 
+Contracts by end date are one registered read over published files. `contracts.ending.browse@1`
+([`capabilities/contracts_ending.mjs`](capabilities/contracts_ending.mjs)) answers `GET /contracts-ending` and the
+public read-only MCP tool `browse_contracts_ending`. It lists the registered contracts in PASSPort Public that end
+within 1 to 12 months, with the vendor that holds each, for every agency or for one agency, one industry or both. It
+reads the index under `data/contracts-ending/` and at most two of the month, agency or industry files. The index
+counts the entries of every file, so a page opens only the files that hold it. The capability computes no figure: it
+selects published entries, counts them, and repeats the index's own totals, which cover all twelve months. An
+agency or industry that is not in the index is refused with the ones that are. An amount that is not in the file is
+null, and an index or file that is missing or not valid makes the answer `unavailable`. The list does not show
+whether a contract will be renewed or extended, when a solicitation will appear, or contracts never handled in
+PASSPort. Each answer says so. The checks are in
+[`worker/test/contracts_ending_route.test.mjs`](worker/test/contracts_ending_route.test.mjs).
+
 The Meetings list at `/browse/meetings/` is a server-rendered document projected from one
 `meetings.browse@1` read over the committed shared meeting read model
 ([`site/meetings_capability_page.mjs`](site/meetings_capability_page.mjs)). The capability owns every

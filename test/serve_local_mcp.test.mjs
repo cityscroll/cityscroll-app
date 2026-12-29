@@ -10,6 +10,7 @@ import { capitalProjectFiles } from "../worker/test/capital_projects_fixture.mjs
 import { vendorPaymentsDataPlane } from "../worker/test/vendor_payments_fixture.mjs";
 
 const BID_FILES = JSON.parse(readFileSync(new URL("../worker/test/fixtures/bid-ledger/release-slice.json", import.meta.url), "utf8"));
+const ENDING_FILES = JSON.parse(readFileSync(new URL("../worker/test/fixtures/contracts-ending/release-slice.json", import.meta.url), "utf8"));
 
 async function withFolder(run) {
   const folder = mkdtempSync(join(tmpdir(), "local-mcp-"));
@@ -71,10 +72,10 @@ test("missing data stops the start and names the build step", () => withFolder((
   assert.throws(() => assertLocalData(empty), /site\/data\/staffing_exams\.json.*make prepare-offline/);
 }));
 
-test("a data store directory answers the three store tools, in either layout", async () => {
+test("a data store directory answers the store tools, in either layout", async () => {
   const request = globalThis.fetch;
   const { DATA_PLANE, DATA_PLANE_CHANNEL } = vendorPaymentsDataPlane({
-    files: { ...capitalProjectFiles(), ...Object.fromEntries(Object.entries(BID_FILES).map(([name, document]) => [`bid-ledger/${name}`, document])) },
+    files: { ...capitalProjectFiles(), ...Object.fromEntries(Object.entries(ENDING_FILES).map(([name, document]) => [`contracts-ending/${name}`, document])), ...Object.fromEntries(Object.entries(BID_FILES).map(([name, document]) => [`bid-ledger/${name}`, document])) },
   });
   const manifest = await (await DATA_PLANE.get(`channels/${DATA_PLANE_CHANNEL}.json`)).json();
   const routes = await Promise.all(Object.entries(manifest.routes).map(async ([path, { object_key }]) => [path, object_key, (await DATA_PLANE.get(object_key)).body]));
@@ -99,11 +100,12 @@ test("a data store directory answers the three store tools, in either layout", a
         assert.equal(bids.results[0].bids.length, 3, layout);
         assert.equal((await call("get_vendor_payments", { company: "AECOM USA Inc" })).availability, "available", layout);
         assert.equal((await call("get_capital_project", { project: "RED-366" })).availability, "available", layout);
+        assert.equal((await call("browse_contracts_ending", { months: 12, industry: "construction" })).matched, 1, layout);
         // The tools that do not read the store still answer from the checkout.
         assert.equal((await call("browse_contracts", { population: "registered", limit: 1 })).results.length, 1, layout);
         assert.equal((await call("browse_organizations", { limit: 1 })).results.length, 1, layout);
         const [local, unavailable] = availabilityLine(server.toolNames, server.stores).split(" Unavailable locally: ");
-        for (const tool of ["browse_bid_openings", "get_vendor_payments", "get_capital_project"]) {
+        for (const tool of ["browse_bid_openings", "browse_contracts_ending", "get_vendor_payments", "get_capital_project"]) {
           assert.match(local, new RegExp(`${tool} \\(files present: `), layout);
           assert.doesNotMatch(unavailable, new RegExp(tool), layout);
         }

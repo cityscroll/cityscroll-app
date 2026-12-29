@@ -656,6 +656,42 @@
         "entry.url"
       ],
       "canonical_link_policy": "Validated responses are returned without projection; canonical links remain in their public response fields."
+    },
+    {
+      "reference": "contracts.ending.browse@1",
+      "id": "contracts.ending.browse",
+      "version": "1.0.0",
+      "family": "procurement",
+      "method": "contractsEndingBrowse",
+      "tool": "browse_contracts_ending",
+      "input_schema_file": "schemas/contracts_ending_browse.input.schema.json",
+      "output_schema_file": "schemas/contracts_ending_browse.output.schema.json",
+      "bounds": {
+        "input": {
+          "filterMaximumLength": 240,
+          "monthsMinimum": 1,
+          "monthsMaximum": 12,
+          "monthsDefault": 3,
+          "minimum": 1,
+          "maximum": 50,
+          "default": 20,
+          "offsetMaximum": 100000,
+          "filesPerRequest": 2,
+          "summaryAgencies": 10,
+          "namesInRefusal": 80
+        },
+        "output": {
+          "maximumResults": 50
+        }
+      },
+      "availability": [
+        "complete",
+        "unavailable"
+      ],
+      "canonical_link_fields": [
+        "contracts[].source_url"
+      ],
+      "canonical_link_policy": "Validated responses are returned without projection; canonical links remain in their public response fields."
     }
   ]
 }

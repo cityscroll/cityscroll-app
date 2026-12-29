@@ -3922,6 +3922,174 @@ rate-limited and cached, and none touches a paid service. Base URL: <code>https:
           ]
         }
       ]
+    },
+    {
+      "reference": "contracts.ending.browse@1",
+      "id": "contracts.ending.browse",
+      "version": "1.0.0",
+      "title": "Contracts Ending Browse",
+      "description": "List registered City contracts by their registered end date: which end in the next 1 to 12 months, at which agency, in which industry, and which vendor holds each. Give months (default 3), and agency or industry by slug or whole printed name to narrow the list. A name that is not listed is refused, with the slugs that are. Each contract has its end date, vendor, title, contract amount, contract id, whether it was registered as a renewal, and how many registered contracts the vendor has with that agency. The rows come from PASSPort Public, which lists contracts from about late 2020 on. An end date is not a bid opportunity, and it does not say whether the City will renew, extend or bid the work again. An amount that is not in the file is null. For the next page, repeat the request with next_offset as offset.",
+      "owner": "procurement",
+      "operation": "read",
+      "authority": {
+        "class": "public-read",
+        "sideEffect": "none",
+        "approval": "none"
+      },
+      "cost": {
+        "class": "bounded-materialized-read",
+        "machineFanOut": "one-index-and-at-most-two-files"
+      },
+      "input_schema": "cityscroll.capability.contracts_ending_browse.input.v1",
+      "input_contract": {
+        "schema": "cityscroll.capability.contracts_ending_browse.input.v1",
+        "filters": "months until the registered end date, one agency and one industry, each by its slug or its whole printed name",
+        "pagination": "offset into the matching contracts, in the order of end date, agency and contract id",
+        "limits": {
+          "filterMaximumLength": 240,
+          "monthsMinimum": 1,
+          "monthsMaximum": 12,
+          "monthsDefault": 3,
+          "minimum": 1,
+          "maximum": 50,
+          "default": 20,
+          "offsetMaximum": 100000,
+          "filesPerRequest": 2,
+          "summaryAgencies": 10,
+          "namesInRefusal": 80
+        }
+      },
+      "output_schema": "cityscroll.capability.contracts_ending_browse.output.v1",
+      "output_contract": {
+        "schema": "cityscroll.capability.contracts_ending_browse.output.v1",
+        "fields": [
+          "capability_reference",
+          "availability",
+          "request",
+          "contracts",
+          "matched",
+          "matched_note",
+          "next_offset",
+          "summary",
+          "coverage",
+          "source",
+          "freshness",
+          "error"
+        ],
+        "availability": [
+          "complete",
+          "unavailable"
+        ],
+        "representations": [
+          {
+            "id": "json",
+            "mediaType": "application/json",
+            "projection": "registered contracts in the order of their end date, with the vendor, the contract amount and the number that match"
+          },
+          {
+            "id": "text-summary",
+            "mediaType": "text/plain",
+            "projection": "one line for each contract, then how many match and what the list does not show"
+          }
+        ],
+        "recordStates": "amounts are exact decimal strings as published; contract_amount is null when the file holds only changes to the contract, and is never zero-filled; matched is null, with the reason in matched_note, when counting would open more files; the figures of summary are for the whole twelve months"
+      },
+      "bounds": {
+        "input": {
+          "filterMaximumLength": 240,
+          "monthsMinimum": 1,
+          "monthsMaximum": 12,
+          "monthsDefault": 3,
+          "minimum": 1,
+          "maximum": 50,
+          "default": 20,
+          "offsetMaximum": 100000,
+          "filesPerRequest": 2,
+          "summaryAgencies": 10,
+          "namesInRefusal": 80
+        },
+        "output": {
+          "maximumResults": 50
+        }
+      },
+      "examples": [
+        {
+          "input": {
+            "months": 6,
+            "agency": "department-of-parks-and-recreation"
+          },
+          "output": {
+            "availability": "complete"
+          }
+        },
+        {
+          "input": {
+            "months": 3,
+            "industry": "Construction",
+            "limit": 50
+          },
+          "output": {
+            "availability": "complete"
+          }
+        }
+      ],
+      "provenance": {
+        "identity": "contract_id, with the EPIN where the source prints one",
+        "sourceObservation": "source: the file PASSPort Public serves, with its size, its SHA-256 and the day it was read",
+        "coverage": "coverage: what the list holds, the rows set aside by reason, and what it does not show"
+      },
+      "freshness": {
+        "owner": "published contracts file, refreshed once a day",
+        "projection": "as_of, the day the months are counted from, and read_on, the day the source was read"
+      },
+      "provider": {
+        "id": "worker-r2.contracts-ending.browse",
+        "module": "worker/src/contracts_ending.mjs",
+        "export": "workerContractsEndingBrowse",
+        "store": "published data store (R2)",
+        "readModel": "cityscroll.contracts_ending_index.v1"
+      },
+      "transports": [
+        {
+          "id": "worker-http.contracts-ending@1",
+          "module": "worker/src/contracts_ending.mjs",
+          "kind": "http-route",
+          "route": "GET /contracts-ending",
+          "surface": "Contracts by end date",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "registered contracts in the order of their end date, with the vendor, the contract amount and the number that match"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "one line for each contract, then how many match and what the list does not show"
+            }
+          ]
+        },
+        {
+          "id": "mcp.browse_contracts_ending@1",
+          "module": "worker/src/mcp.mjs",
+          "kind": "mcp-tool",
+          "tool": "browse_contracts_ending",
+          "route": "POST /mcp",
+          "surface": "MCP",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "registered contracts in the order of their end date, with the vendor, the contract amount and the number that match"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "one line for each contract, then how many match and what the list does not show"
+            }
+          ]
+        }
+      ]
     }
   ]
 }</script>
@@ -4015,6 +4183,7 @@ Per-IP and daily model-call ceilings apply. Machine-readable catalog: <code>JSON
   <li><code>get_contract</code> <span aria-hidden="true">·</span> read — Get one public contract by its exact ID. Uses the same Contracts record as CityScroll. Includes source links, coverage, freshness, amount validity, and lifecycle facts when available.</li>
   <li><code>browse_contracts</code> <span aria-hidden="true">·</span> read — List contracts in bounded pages. Each row keeps its exact identity, even when records share a PIN. Follow an analysis group to page through every registration, including those with no individual detail record.</li>
   <li><code>browse_bid_openings</code> <span aria-hidden="true">·</span> read — See who bid on a City solicitation and what each bidder asked, from the bid sheets DOT, DEP and DCAS publish. Search by contract number, PIN or e-PIN, by company, by agency, or by opening date. A company search also gives its record: how many openings it was in, how often it was lowest, and how many of the sheets were read only in part. Each opening links to the agency's own file. The lowest bid is not an award.</li>
+  <li><code>browse_contracts_ending</code> <span aria-hidden="true">·</span> read — List registered City contracts by their end date. Choose how many months ahead to look, from 1 to 12, and an agency or an industry. Each line gives the end date, agency, vendor, title, contract amount and contract number. It also says when a contract was registered as a renewal, and how many registered contracts the vendor has with that agency. The list comes from PASSPort Public, which holds contracts from about late 2020 on. An end date is not a bid opportunity. It does not say whether the City will renew, extend or bid the work again.</li>
   <li><code>analyze_contracts</code> <span aria-hidden="true">·</span> read — Rank agencies, vendors, fiscal years, or amount bands by registered contract value or count. Each group links to its contracts when held. Start with no agency filter to get the accepted labels. An unknown label gets suggestions. The fiscal year uses the registration date, from July 1 through June 30. These totals do not measure payments or spending.</li>
   <li><code>get_vendor_payments</code> <span aria-hidden="true">·</span> read — See how much the City paid one company. Give the company's name in any spelling. You get the total for the latest finished fiscal year, each year held, the split by agency, the number of payments, and the date we read them. Joint ventures and similar names are listed on their own, with their own totals. These figures are money paid. They are not contract value.</li>
   <li><code>get_mta_contracts</code> <span aria-hidden="true">·</span> read — Look up MTA contracts since 2018. Give a company, words from the description, or a contract number. For a company, you get what the MTA reported spending with it each year, and its contracts. For a contract number, you get each year's amount, spending and bids received, and how it was awarded. The State's list lost the contract number on most rows. Those rows are yearly records, counted apart from contracts. These are past awards, not open bids.</li>

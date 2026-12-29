@@ -2243,6 +2243,23 @@
         "tools/serve_local_mcp.mjs",
         "worker/src/bid_openings.mjs"
       ]
+    },
+    {
+      "dataset_id": "contracts-ending",
+      "tier": "wave3",
+      "git_commit": false,
+      "paths": [
+        "site/data/contracts-ending"
+      ],
+      "owner_files": [
+        "ops/dagster/cityscroll_dagster/assets.py"
+      ],
+      "served_reader_files": [
+        "capabilities/contracts_ending.mjs",
+        "tools/serve_local_mcp.mjs",
+        "worker/src/contracts_ending.mjs",
+        "worker/src/worker.mjs"
+      ]
     }
   ]
 }

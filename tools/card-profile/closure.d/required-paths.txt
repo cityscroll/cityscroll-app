@@ -84,6 +84,7 @@ capabilities/cited_passages.mjs
 capabilities/contracts.mjs
 capabilities/contracts_analysis.mjs
 capabilities/contracts_analysis_projection.mjs
+capabilities/contracts_ending.mjs
 capabilities/entity_dossier.mjs
 capabilities/entity_relationships.mjs
 capabilities/exams.mjs
@@ -583,6 +584,7 @@ worker/src/cited_retrieval.mjs
 worker/src/confirm.mjs
 worker/src/contract.mjs
 worker/src/contracts.mjs
+worker/src/contracts_ending.mjs
 worker/src/data/agency_crosswalk.json
 worker/src/data/attachment_metadata_lookup.json
 worker/src/data/attachment_related_notices.json
@@ -908,6 +910,7 @@ worker/test/fixtures/capital_projects_slice.json
 worker/test/fixtures/city-record-hearing/20260713006.html
 worker/test/fixtures/civic-time/money_award.json
 worker/test/fixtures/claim-layer/ocp_joined_awards.json
+worker/test/fixtures/contracts-ending/release-slice.json
 worker/test/fixtures/delivery-reconciliation/synthetic_ledger.v1.json
 worker/test/fixtures/digest-recovery-proof/synthetic_scenario.v1.json
 worker/test/fixtures/digest_context_line_inputs.json

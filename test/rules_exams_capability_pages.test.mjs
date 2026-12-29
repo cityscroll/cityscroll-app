@@ -73,10 +73,10 @@ const exam = (number, fields = {}) => ({
 // ---------------------------------------------------------------------------
 // Registry and MCP binding
 
-test("both capabilities are registered and exposed as read-only MCP tools in the public set of 22", () => {
+test("both capabilities are registered and exposed as read-only MCP tools in the public set of 23", () => {
   const references = CAPABILITY_REGISTRY.map(({ reference }) => reference);
   assert.ok(references.includes("rules.browse@1") && references.includes("exams.browse@1"));
-  assert.equal(MCP_PUBLIC_CAPABILITY_TOOL_BINDINGS.length, 22);
+  assert.equal(MCP_PUBLIC_CAPABILITY_TOOL_BINDINGS.length, 23);
   const names = MCP_PUBLIC_CAPABILITY_TOOL_BINDINGS.map(({ name }) => name);
   assert.ok(names.includes("browse_rules") && names.includes("browse_exams"));
   assert.equal(RULES_BROWSE_LIMITS.maximum, 25);
