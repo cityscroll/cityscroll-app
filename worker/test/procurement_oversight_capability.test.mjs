@@ -22,6 +22,7 @@ import {
 import worker from "../src/worker.mjs";
 
 const COMMITTED = JSON.parse(readFileSync(new URL("../../site/data/procurement_oversight_indicators.json", import.meta.url), "utf8"));
+const { pages: PAGES } = JSON.parse(readFileSync(new URL("../../site/data/procurement_oversight_pages.json", import.meta.url), "utf8"));
 const ORIGIN = "https://api.cityscroll.org";
 
 function get(path, headers = {}) {
@@ -64,7 +65,11 @@ test("GET /procurement/oversight answers every indicator from the committed read
   assert.deepEqual(body.indicators.map(({ id }) => id), [...PROCUREMENT_OVERSIGHT_INDICATORS]);
   assert.equal(body.freshness.as_of, COMMITTED.generated_at);
   for (const indicator of body.indicators) {
-    assert.deepEqual(indicator, COMMITTED.indicators[indicator.id].overview);
+    const { page_url: pageUrl, ...published } = indicator;
+    assert.deepEqual(published, COMMITTED.indicators[indicator.id].overview);
+    // Every finding names a page this site serves.
+    const [, , slug] = new URL(pageUrl).pathname.split("/");
+    assert.ok(PAGES[slug].html.includes(`<link rel="canonical" href="${pageUrl}">`));
     assert.equal(indicator.source.receipt_sha256, indicator.source.receipts[0].sha256);
   }
 });

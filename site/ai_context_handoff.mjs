@@ -139,6 +139,7 @@ export const PAGE_FAMILY_AI_CONTEXT = Object.freeze([
   Object.freeze({ surface_id: "now", handoff: "general", family: null, reason: "Now is a timed reading surface without one exact MCP identity." }),
   Object.freeze({ surface_id: "official", handoff: "exact", family: "entities", kind: "entity", tools: Object.freeze(["get_entity_dossier", "get_person_or_organization"]) }),
   Object.freeze({ surface_id: "oversight", handoff: "general", family: null, reason: "Oversight measures are citywide counts without an exact record identity." }),
+  Object.freeze({ surface_id: "oversight-finding", handoff: "general", family: null, reason: "A finding is a citywide count without an exact record identity." }),
   Object.freeze({ surface_id: "parcel", handoff: "unsupported", family: "property" }),
   Object.freeze({ surface_id: "procurement", handoff: "exact", family: "contracts", kind: "contract", tools: Object.freeze(["get_contract"]) }),
   Object.freeze({ surface_id: "public-stats", handoff: "general", family: null, reason: "Public stats are aggregates without an exact record tool." }),

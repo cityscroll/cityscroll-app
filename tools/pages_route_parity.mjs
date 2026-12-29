@@ -54,6 +54,17 @@ export const ROUTE_INVENTORY = Object.freeze([
   { path: "/guide/reference/controls-and-outputs/", id: "guide-reference-controls", kind: "html", marker: CONTENT_MARKER },
   { path: "/guide/reference/sources-and-coverage/", id: "guide-reference-sources", kind: "html", marker: CONTENT_MARKER },
   { path: "/oversight/", id: "oversight", kind: "html", marker: CONTENT_MARKER },
+  { path: "/oversight/20000-dollar-orders/", id: "oversight-20000-dollar-orders", kind: "html", marker: CONTENT_MARKER },
+  { path: "/oversight/missing-subcontractors/", id: "oversight-missing-subcontractors", kind: "html", marker: CONTENT_MARKER },
+  { path: "/oversight/repeat-renewals/", id: "oversight-repeat-renewals", kind: "html", marker: CONTENT_MARKER },
+  { path: "/oversight/capital-project-delays/", id: "oversight-capital-project-delays", kind: "html", marker: CONTENT_MARKER },
+  { path: "/oversight/exclusion-lists/", id: "oversight-exclusion-lists", kind: "html", marker: CONTENT_MARKER },
+  { path: "/oversight/audit-follow-up/", id: "oversight-audit-follow-up", kind: "html", marker: CONTENT_MARKER },
+  { path: "/oversight/short-deadlines/", id: "oversight-short-deadlines", kind: "html", marker: CONTENT_MARKER },
+  { path: "/oversight/bid-document-changes/", id: "oversight-bid-document-changes", kind: "html", marker: CONTENT_MARKER },
+  { path: "/oversight/one-bidder/", id: "oversight-one-bidder", kind: "html", marker: CONTENT_MARKER },
+  { path: "/oversight/leased-property-owners/", id: "oversight-leased-property-owners", kind: "html", marker: CONTENT_MARKER },
+  { path: "/oversight/vendor-connections/", id: "oversight-vendor-connections", kind: "html", marker: CONTENT_MARKER },
   { path: "/investigate/", id: "investigate", kind: "html", marker: CONTENT_MARKER },
   { path: "/about.html", id: "about", kind: "html", marker: CONTENT_MARKER, externalSameOrigin: true },
   { path: "/api.html", id: "api", kind: "html", marker: CONTENT_MARKER },
@@ -63,6 +74,7 @@ export const ROUTE_INVENTORY = Object.freeze([
   { path: "/stats.html", id: "stats", kind: "html", marker: CONTENT_MARKER },
   { path: "/robots.txt", id: "robots", kind: "text", marker: /Sitemap:\s*https:\/\/cityscroll\.org\/sitemap\.xml/i },
   { path: "/sitemap.xml", id: "sitemap", kind: "xml", marker: /<urlset\b/i },
+  { path: "/llms.txt", id: "llms", kind: "text", marker: /^# CityScroll\n/ },
 ]);
 
 export const DEFAULT_REFERENCE_ORIGIN = "https://cityscroll.org";
@@ -70,8 +82,8 @@ export const DEFAULT_CANDIDATE_ORIGIN = "https://cityscroll.pages.dev";
 
 // One full attempt probes the inventory on both origins. Deploy pipelines run a
 // 720s timeout with a 20s interval, so at most floor(720000 / 20000) + 1 = 37
-// attempts can run (t = 0s through t = 720s). 37 * 82 = 3034 external requests;
-// tools/test_network.json budgets 3100 for the retry window plus redirect headroom.
+// attempts can run (t = 0s through t = 720s). 37 * 108 = 3996 external requests;
+// tools/test_network.json budgets 4100 for the retry window plus redirect headroom.
 export const REQUESTS_PER_ATTEMPT = ROUTE_INVENTORY.length * 2;
 
 export function joinOrigin(origin, path) {

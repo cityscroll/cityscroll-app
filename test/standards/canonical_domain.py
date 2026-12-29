@@ -50,6 +50,17 @@ PROMOTED_DOCUMENTS = [
     "https://cityscroll.org/guide/reference/controls-and-outputs/",
     "https://cityscroll.org/guide/reference/sources-and-coverage/",
     "https://cityscroll.org/oversight/",
+    "https://cityscroll.org/oversight/20000-dollar-orders/",
+    "https://cityscroll.org/oversight/missing-subcontractors/",
+    "https://cityscroll.org/oversight/repeat-renewals/",
+    "https://cityscroll.org/oversight/capital-project-delays/",
+    "https://cityscroll.org/oversight/exclusion-lists/",
+    "https://cityscroll.org/oversight/audit-follow-up/",
+    "https://cityscroll.org/oversight/short-deadlines/",
+    "https://cityscroll.org/oversight/bid-document-changes/",
+    "https://cityscroll.org/oversight/one-bidder/",
+    "https://cityscroll.org/oversight/leased-property-owners/",
+    "https://cityscroll.org/oversight/vendor-connections/",
     "https://cityscroll.org/investigate/",
 ]
 RETIRED_DESTINATIONS = {

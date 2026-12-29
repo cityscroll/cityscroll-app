@@ -35,6 +35,7 @@
     "/following/packs/*",
     "/districts/council/*",
     "/browse/*",
+    "/oversight/*",
     "/guide/*",
     "/about",
     "/about.html",

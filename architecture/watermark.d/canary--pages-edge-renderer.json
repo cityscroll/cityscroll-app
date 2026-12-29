@@ -2,11 +2,11 @@
   "schema": "cityscroll.architecture.watermark-shard.v1",
   "id": "canary:pages-edge-renderer",
   "owner": "canary:pages-edge-renderer",
-  "updated_at": "2026-12-24T18:35:06-05:00",
-  "commit": "ac09bed5f5140a8a878f2df5834beb734afc04bf",
+  "updated_at": "2026-12-28T23:55:15-05:00",
+  "commit": "89e8780f16",
   "value": {
     "path": "site/pages_edge.mjs",
-    "count": 25,
-    "fingerprint": "97f7f5fe8d95b623af7c24ce738556b72a6991c13bf751cc30646d379dde8678"
+    "count": 26,
+    "fingerprint": "8f6829f169c12478eaaf67fc825614e438b1579f1274db0fd62af5b43da6266e"
   }
 }

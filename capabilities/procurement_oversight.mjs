@@ -26,6 +26,30 @@ export const PROCUREMENT_OVERSIGHT_INDICATORS = Object.freeze([
   "vendor_registry_connections",
 ]);
 
+/** The public page of each indicator, by its address under /oversight/. An address never changes once published. */
+export const PROCUREMENT_OVERSIGHT_PAGE_SLUGS = Object.freeze({
+  purchase_order_threshold_bunching: "20000-dollar-orders",
+  sub_vendor_reporting: "missing-subcontractors",
+  renewal_chains: "repeat-renewals",
+  capital_project_overruns: "capital-project-delays",
+  vendor_exclusion_overlaps: "exclusion-lists",
+  audit_recommendation_accountability: "audit-follow-up",
+  city_record_notice_timing: "short-deadlines",
+  solicitation_changes_and_mwbe_goals: "bid-document-changes",
+  bid_competition: "one-bidder",
+  parcel_ownership_and_city_leases: "leased-property-owners",
+  vendor_registry_connections: "vendor-connections",
+});
+
+export function procurementOversightPageUrl(id) {
+  requireDeclared(id);
+  return `https://cityscroll.org/oversight/${PROCUREMENT_OVERSIGHT_PAGE_SLUGS[id]}/`;
+}
+
+function withPageUrl(id, indicator) {
+  return { ...structuredClone(indicator), page_url: procurementOversightPageUrl(id) };
+}
+
 // A screening indicator describes a population pattern that warrants a closer
 // read. A candidate is a possible match between two public records that no
 // identifier has confirmed. Neither is an accepted finding.
@@ -104,7 +128,7 @@ function requireDeclared(id) {
 /** One indicator with its detail, read from a validated read model. */
 export function projectProcurementOversightIndicator(document, id) {
   requireDeclared(id);
-  return structuredClone(validateProcurementOversightDocument(document).indicators[id].detail);
+  return withPageUrl(id, validateProcurementOversightDocument(document).indicators[id].detail);
 }
 
 /**
@@ -118,7 +142,7 @@ export function projectProcurementOversight(document, { indicator = null } = {})
   const form = indicator === null ? "overview" : "detail";
   return {
     indicator,
-    indicators: selected.map((id) => structuredClone(document.indicators[id][form])),
+    indicators: selected.map((id) => withPageUrl(id, document.indicators[id][form])),
     coverage: {
       state: "observed",
       indicator_count: PROCUREMENT_OVERSIGHT_INDICATORS.length,
@@ -141,7 +165,7 @@ export function procurementOversightHeadline(indicator) {
 }
 
 export const PROCUREMENT_OVERSIGHT_CAPABILITY_ID = "procurement.oversight.get";
-export const PROCUREMENT_OVERSIGHT_CAPABILITY_VERSION = "1.1.0";
+export const PROCUREMENT_OVERSIGHT_CAPABILITY_VERSION = "1.2.0";
 export const PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE = "procurement.oversight.get@1";
 export const PROCUREMENT_OVERSIGHT_PROVIDER_ID = "worker-static.procurement-oversight.get";
 export const PROCUREMENT_OVERSIGHT_LIMITS = Object.freeze({
@@ -191,7 +215,7 @@ export const PROCUREMENT_OVERSIGHT_CAPABILITY = deepFreeze({
     evidentiaryStatuses: PROCUREMENT_OVERSIGHT_EVIDENTIARY_STATUSES,
     matchStatuses: PROCUREMENT_OVERSIGHT_MATCH_STATUSES,
     representations: PROCUREMENT_OVERSIGHT_REPRESENTATIONS,
-    recordStates: "every indicator is measured over a whole published population and carries the source's scope note; counts are whole numbers and dollar amounts are exact decimal strings; vendor_exclusion_overlaps, parcel_ownership_and_city_leases and vendor_registry_connections keep an evidentiary status on every count of matched records, because no identifier confirms a name match: register links are counted apart as accepted, candidate and contradicted, one name carried by more than one person is counted as homonym and never merged, and a lead between two vendors stays a candidate; renewal_chains publishes its stated links as a lower bound and counts renewals it could not link; bid_competition carries no tax number; names of agencies, bidders, owners of record and addresses are carried as the source prints them, in detail only; every indicator carries headline, one published sentence of its headline figures; detail and evidence.does_not_establish are present only when one indicator is requested",
+    recordStates: "every indicator is measured over a whole published population and carries the source's scope note; counts are whole numbers and dollar amounts are exact decimal strings; vendor_exclusion_overlaps, parcel_ownership_and_city_leases and vendor_registry_connections keep an evidentiary status on every count of matched records, because no identifier confirms a name match: register links are counted apart as accepted, candidate and contradicted, one name carried by more than one person is counted as homonym and never merged, and a lead between two vendors stays a candidate; renewal_chains publishes its stated links as a lower bound and counts renewals it could not link; bid_competition carries no tax number; names of agencies, bidders, owners of record and addresses are carried as the source prints them, in detail only; every indicator carries headline, one published sentence of its headline figures, and the public page to cite for it; detail and evidence.does_not_establish are present only when one indicator is requested",
   },
   provenance: {
     readModel: "site/data/procurement_oversight_indicators.json",
@@ -309,6 +333,7 @@ export function validateProcurementOversightOutput(result, input = {}) {
     if (!PROCUREMENT_OVERSIGHT_EVIDENTIARY_STATUSES.includes(indicator.evidence?.evidentiary_status)
         || typeof indicator.evidence.scope_note !== "string" || !indicator.evidence.scope_note
         || typeof indicator.headline !== "string" || !indicator.headline
+        || indicator.page_url !== procurementOversightPageUrl(id)
         || !indicator.figures || typeof indicator.figures !== "object"
         || !/^[0-9a-f]{64}$/.test(String(indicator.source?.receipt_sha256 || ""))) {
       throw new TypeError(`procurement.oversight.get indicator is incomplete: ${id}`);
@@ -366,7 +391,7 @@ export function procurementOversightProvider(loadModel) {
 export function formatProcurementOversightText(result) {
   if (result.availability === "unavailable") return "Procurement oversight indicators are unavailable right now.";
   const lines = result.indicators.map((indicator, index) => (
-    `${index + 1}. ${indicator.title} (${indicator.id}; ${indicator.evidence.evidentiary_status.replaceAll("_", " ")}) — ${procurementOversightHeadline(indicator)}\n   Scope: ${indicator.evidence.scope_note}`
+    `${index + 1}. ${indicator.title} (${indicator.id}; ${indicator.evidence.evidentiary_status.replaceAll("_", " ")}) — ${procurementOversightHeadline(indicator)}\n   Page: ${indicator.page_url}\n   Scope: ${indicator.evidence.scope_note}`
   ));
   const more = result.indicator === null
     ? "Name one indicator for its detail."

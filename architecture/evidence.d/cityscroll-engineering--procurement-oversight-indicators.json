@@ -2,8 +2,8 @@
   "schema": "cityscroll.architecture-evidence-entry.v1",
   "id": "cityscroll-engineering/procurement-oversight-indicators",
   "status": "implemented",
-  "fingerprint": "procurement-oversight-indicators.v2",
-  "updated_at": "2026-12-26T00:00:00.000Z",
+  "fingerprint": "procurement-oversight-indicators.v3",
+  "updated_at": "2026-12-28T00:00:00.000Z",
   "projections": [
     {
       "id": "procurement-oversight-capability",
@@ -30,12 +30,20 @@
       "path": "site/oversight/index.html"
     },
     {
+      "id": "procurement-oversight-finding-pages",
+      "path": "site/data/procurement_oversight_pages.json"
+    },
+    {
       "id": "procurement-oversight-page-builder",
       "path": "tools/build_oversight_page.mjs"
     },
     {
       "id": "procurement-oversight-page-test",
       "path": "test/oversight_page.test.mjs"
+    },
+    {
+      "id": "procurement-oversight-finding-pages-test",
+      "path": "test/oversight_finding_pages.test.mjs"
     }
   ]
 }

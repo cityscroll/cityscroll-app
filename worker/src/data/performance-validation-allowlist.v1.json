@@ -2,7 +2,7 @@
   "schema": "cityscroll.performance.worker_allowlist.v1",
   "manifest_version": "rum-surfaces-v1",
   "registry_version": "1.0.0",
-  "registry_hash": "4856e0d0584d9c218ff070debf037c005e5b28f647ad6e810a6ef3a0b1b0c549",
+  "registry_hash": "524966db7d61edd9445ff364857c9432cd449f009051183da1e4e7f23829ac1d",
   "collector": {
     "collector_version": "rum-browser-v1",
     "library_name": "web-vitals",
@@ -176,6 +176,7 @@
     "now",
     "official",
     "oversight",
+    "oversight-finding",
     "parcel",
     "procurement",
     "program-history",
@@ -249,6 +250,7 @@
     "now",
     "official",
     "oversight",
+    "oversight-finding",
     "parcel",
     "procurement",
     "program-history",
@@ -843,6 +845,20 @@
       "lifecycle_state": "planned"
     },
     "oversight": {
+      "parent": null,
+      "delivery_class": "static",
+      "applicable_metric_ids": [
+        "cls_score",
+        "content_ready_ms",
+        "fcp_ms",
+        "inp_ms",
+        "lcp_ms",
+        "ttfb_ms"
+      ],
+      "allowed_component_ids": [],
+      "lifecycle_state": "planned"
+    },
+    "oversight-finding": {
       "parent": null,
       "delivery_class": "static",
       "applicable_metric_ids": [

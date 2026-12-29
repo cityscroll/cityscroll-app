@@ -448,6 +448,7 @@
 /site/data/people_examples.json
 /site/data/performance-classification-manifest.v1.json
 /site/data/procurement_oversight_indicators.json
+/site/data/procurement_oversight_pages.json
 /site/data/procurement_plan_index.json
 /site/data/property_domain_observations.json
 /site/data/regulatory_agenda.json
@@ -632,6 +633,7 @@
 /site/legislative_matter_document.mjs
 /site/list_entity_pivots.mjs
 /site/list_window.mjs
+/site/llms.txt
 /site/lobbying_awards_view.mjs
 /site/local_constellation.css
 /site/local_constellation.mjs

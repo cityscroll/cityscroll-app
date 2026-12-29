@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import test from "node:test";
 
 import { primaryDocumentOutputs } from "../tools/build_primary_documents.mjs";
+import { OVERSIGHT_FINDING_PAGES_PATH } from "../tools/build_oversight_page.mjs";
 import { ROUTE_INVENTORY } from "../tools/pages_route_parity.mjs";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
@@ -18,6 +19,12 @@ test("every HTML route is placeholder-free after the production asset stamping s
   const artifact = mkdtempSync(join(tmpdir(), "served-route-html-"));
   t.after(() => rmSync(artifact, { recursive: true, force: true }));
   const generated = new Map(primaryDocumentOutputs());
+  // The edge serves each finding page from one published file, so no HTML file
+  // exists for it. Its built document is held to the same contract.
+  const findings = JSON.parse(readFileSync(join(ROOT, OVERSIGHT_FINDING_PAGES_PATH), "utf8")).pages;
+  for (const [slug, page] of Object.entries(findings)) {
+    generated.set(join(ROOT, `site/oversight/${slug}/index.html`), page.html);
+  }
   // Organization pages served outside this repository stay in the inventory so
   // production can still be checked, but this build does not contain their files.
   for (const route of ROUTE_INVENTORY.filter((entry) => entry.kind === "html" && entry.externalSameOrigin !== true)) {

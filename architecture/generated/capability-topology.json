@@ -2122,7 +2122,7 @@
     {
       "reference": "procurement.oversight.get@1",
       "id": "procurement.oversight.get",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "owner": "procurement",
       "operation": "read",
       "authority": {
@@ -3679,6 +3679,13 @@
         "route_family": "information-oversight",
         "disposition": "standalone_link",
         "render_owner": "site/oversight/index.html",
+        "ai_entry": "body"
+      },
+      {
+        "surface_id": "oversight-finding",
+        "route_family": "information-oversight",
+        "disposition": "standalone_link",
+        "render_owner": "tools/build_oversight_page.mjs",
         "ai_entry": "body"
       },
       {

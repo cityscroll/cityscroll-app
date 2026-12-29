@@ -15,6 +15,7 @@ import {
   normalizeProcurementOversightInput,
   procurementOversightFromModel,
   procurementOversightHeadline,
+  procurementOversightPageUrl,
   procurementOversightProvider,
   projectProcurementOversight,
   projectProcurementOversightIndicator,
@@ -53,7 +54,7 @@ test("the committed read model is whole, canonical, small and declares the indic
 test("the headline answer selects every overview form, inside the research budget", () => {
   const result = projectProcurementOversight(MODEL);
   assert.equal(result.indicator, null);
-  assert.deepEqual(result.indicators, PROCUREMENT_OVERSIGHT_INDICATORS.map((id) => MODEL.indicators[id].overview));
+  assert.deepEqual(result.indicators, PROCUREMENT_OVERSIGHT_INDICATORS.map((id) => ({ ...MODEL.indicators[id].overview, page_url: procurementOversightPageUrl(id) })));
   assert.deepEqual(result.coverage, {
     state: "observed",
     indicator_count: 11,
@@ -73,7 +74,7 @@ test("the headline answer selects every overview form, inside the research budge
   for (const id of PROCUREMENT_OVERSIGHT_INDICATORS) {
     const one = projectProcurementOversight(MODEL, { indicator: id });
     assert.equal(one.coverage.returned, 1);
-    assert.deepEqual(one.indicators[0], MODEL.indicators[id].detail);
+    assert.deepEqual(one.indicators[0], { ...MODEL.indicators[id].detail, page_url: procurementOversightPageUrl(id) });
     assert.ok(researchResponseBytes(one) < RESEARCH_STRUCTURED_MAX_BYTES, `${id} fits the research budget`);
     assert.deepEqual(one.indicators[0], projectProcurementOversightIndicator(MODEL, id));
   }

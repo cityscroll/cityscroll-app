@@ -314,6 +314,13 @@ export const ANALYTICS_ROUTE_SURFACES = Object.freeze([
     served_aliases: Object.freeze([]),
   }),
   Object.freeze({
+    surface: "oversight-finding",
+    route_surface_id: "oversight-finding",
+    route_family: "information-oversight",
+    patterns: Object.freeze(["/oversight/{finding}"]),
+    served_aliases: Object.freeze([]),
+  }),
+  Object.freeze({
     surface: "parcel",
     route_surface_id: "parcel",
     route_family: "record-parcel",
@@ -436,6 +443,7 @@ export const ANALYTICS_SURFACES = Object.freeze([
   "now",
   "official",
   "oversight",
+  "oversight-finding",
   "parcel",
   "procurement",
   "program-history",

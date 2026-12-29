@@ -351,6 +351,12 @@ function cityYearReviewRoute(pathname) {
   return match ? { year: match[1], share: match[2] === "share.svg" } : null;
 }
 
+// A finding about City contracting, or its table. The list at /oversight/ is a static document.
+function oversightFindingRoute(pathname) {
+  const match = String(pathname || "").match(/^\/oversight\/(?!index\.html$)([^/]{1,80})(\/(.*))?$/);
+  return match ? { slug: match[1], slash: Boolean(match[2]), file: match[3] || "" } : null;
+}
+
 export function edgeRequestKind(urlValue) {
   const url = new URL(urlValue);
   if (assertionTarget(url)) return "assertion";
@@ -370,6 +376,7 @@ export function edgeRequestKind(urlValue) {
   if (safeAdminCode(url.pathname)) return "legal-code";
   if (safeConsultations(url.pathname)) return "consultation";
   if (browseFacet(url.pathname) || browseConcept(url.pathname) || browseObject(url.pathname) || browseRoute(url.pathname).kind === "landing") return "browse";
+  if (oversightFindingRoute(url.pathname)) return "oversight-finding";
   if (cityYearReviewRoute(url.pathname)) return "city-year-review";
   if (agencyYearReviewRoute(url.pathname)) return "agency-year-review";
   if (entityDocument(url.pathname)) return "entity";
@@ -2686,14 +2693,35 @@ export function wwwApexOrganizationRedirect(requestUrl) {
 }
 
 function agencyYearReviewNotFound(request) {
+  return pageNotFound(request, "/agencies/", "Agencies");
+}
+
+function pageNotFound(request, href, label) {
   const headers = {
     "Content-Type": "text/html; charset=utf-8",
     "Cache-Control": "public, max-age=60",
     "X-Content-Type-Options": "nosniff",
     "X-Robots-Tag": "noindex",
   };
-  const body = "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Page not found · CityScroll</title><link rel=\"stylesheet\" href=\"/brand.css\"></head><body><main><h1>Page not found</h1><p>CityScroll has no page at this address.</p><p><a href=\"/agencies/\">Agencies</a></p></main></body></html>";
+  const body = "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Page not found · CityScroll</title><link rel=\"stylesheet\" href=\"/brand.css\"></head><body><main><h1>Page not found</h1><p>CityScroll has no page at this address.</p><p><a href=\"" + href + "\">" + label + "</a></p></main></body></html>";
   return request.method === "HEAD" ? new Response(null, { status: 404, headers }) : new Response(body, { status: 404, headers });
+}
+
+async function handleOversightFinding(request, env, route) {
+  const readRequest = request.method === "HEAD" ? new Request(request, { method: "GET" }) : request;
+  const response = await staticAsset(env, readRequest, "/data/procurement_oversight_pages.json");
+  const document = response.ok ? await response.json().catch(() => null) : null;
+  if (!document?.pages) return new Response("This page could not be read. Please try again.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8", "Retry-After": "60" } });
+  const page = Object.hasOwn(document.pages, route.slug) ? document.pages[route.slug] : null;
+  const body = route.file === "" ? page?.html : route.file === "table.csv" ? page?.table_csv : null;
+  if (!body) return pageNotFound(request, "/oversight/", "Findings about City contracting");
+  if (!route.slash) return Response.redirect(`${new URL(request.url).origin}/oversight/${route.slug}/`, 301);
+  const headers = {
+    "Content-Type": route.file ? "text/csv; charset=utf-8" : "text/html; charset=utf-8",
+    "Cache-Control": "public, max-age=300",
+    "X-Content-Type-Options": "nosniff",
+  };
+  return new Response(request.method === "HEAD" ? null : body, { status: 200, headers });
 }
 
 async function handleAgencyYearReview(request, env, route) {
@@ -2930,6 +2958,8 @@ const routes = {
       }
       return handleVendorDirectory(request, env, ctx);
     }
+    const oversightFinding = oversightFindingRoute(url.pathname);
+    if (oversightFinding) return handleOversightFinding(request, env, oversightFinding);
     const cityReview = cityYearReviewRoute(url.pathname);
     if (cityReview) return handleCityYearReview(request, env, cityReview);
     const yearReview = agencyYearReviewRoute(url.pathname);

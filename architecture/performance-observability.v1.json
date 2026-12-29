@@ -2039,6 +2039,40 @@
       ]
     },
     {
+      "surface_id": "oversight-finding",
+      "operator_label": "Contracting oversight finding",
+      "kind": "surface",
+      "parent": null,
+      "route_family": "information-oversight",
+      "public_safe_matcher": [
+        {
+          "kind": "segment_template",
+          "pathname": "/oversight/{finding}"
+        }
+      ],
+      "architecture_container_ref": "browser_site",
+      "delivery_class": "static",
+      "applicable_metric_ids": [
+        "ttfb_ms",
+        "fcp_ms",
+        "lcp_ms",
+        "cls_score",
+        "inp_ms",
+        "content_ready_ms"
+      ],
+      "semantic_readiness_contract": "page-content-ready-v1",
+      "lifecycle_state": "planned",
+      "aliases": [],
+      "supersedes": [],
+      "introduced_version": "1.0.0",
+      "owner_source_path": "tools/build_oversight_page.mjs",
+      "projections": [
+        "browser",
+        "worker",
+        "operator"
+      ]
+    },
+    {
       "surface_id": "parcel",
       "operator_label": "Parcel document",
       "kind": "surface",
