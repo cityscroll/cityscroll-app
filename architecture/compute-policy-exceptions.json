@@ -7721,7 +7721,7 @@
       },
       "evidence_digest": "7531ef1b01aa79be1266a0a4bcf653348ad9cb2cf847f9dd000502edb2ba3493",
       "expires_at": "2027-12-31",
-      "code_digest": "ef00277ae3bf352b934e2c129ef817bad495a78ec4cde0f13ce15888db609508"
+      "code_digest": "02b86e828b028d7a0b91a3c044e17965a33801c61554b3cd9838be787cff9dff"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12347,7 +12347,7 @@
       },
       "evidence_digest": "f7d46d8d5c4251c9715e1d77848226106d62710fe73805be6e29e6ce3afe6b48",
       "expires_at": "2027-12-31",
-      "code_digest": "fab298418faf2c0e833126a270b4877a64998d3ce37becd5d3b13d8f7cdb016e"
+      "code_digest": "afa8208a9eb9da6c82a4902180056b8ce3f4096a5eae54f2923b24471dcc52dd"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12509,7 +12509,7 @@
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "4e2bfd4c7c9f18b5b6ebb8c1fe3f824316d57e2bdad6bfcfb9a6045963caecb9",
+          "input_digest": "1df88492715867c92085d6ac6b29848f8770ebc138540d861c61eb12acba9a7c",
           "revisions": {
             "base": "origin/main"
           },
@@ -12518,22 +12518,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 71643,
+            "value": 48806,
             "unit": "KiB process rss"
           },
           "samples": [
-            0.3400829999999928,
-            0.34620900000000177,
-            0.33533299999999144,
-            0.27866699999999867,
-            0.2775829999999928
+            0.686458000000016,
+            0.9979169999999726,
+            0.7382499999999936,
+            0.7755419999999731,
+            0.5799999999999841
           ],
-          "median": 0.33533299999999144
+          "median": 0.7382499999999936
         }
       },
-      "evidence_digest": "09381850bcff3edaf79be476ebbd14d9e780e948031e2b652c8c46cf492eb76c",
+      "evidence_digest": "18a378da7cc64f4c3fd02216add7c8c18796e9469f655af33732456a150e25e7",
       "expires_at": "2027-12-31",
-      "code_digest": "15987af7af194f6ff23b25f54a867d43cb4b20f700b582987ba09a31f12861df"
+      "code_digest": "98d07684ec1a0118fedb74ef936dbd3b2316e7fdb42ee3f4e598d81c94f997d9"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12601,7 +12601,7 @@
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "bcdb2786fa2990877ae5e01e046b56d07e2dfd3cfa9c06d1b141d9f075b4642e",
+          "input_digest": "9b3f980015eaa0bc740442298d6f5b8d3e343a6378813c05eaeecb482855f1ed",
           "revisions": {
             "base": "origin/main"
           },
@@ -12610,22 +12610,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 77643,
+            "value": 49030,
             "unit": "KiB process rss"
           },
           "samples": [
-            0.2791249999999934,
-            0.25183300000000486,
-            0.15108399999999733,
-            0.18658299999999883,
-            0.16395800000000804
+            0.7453750000000241,
+            0.7667089999999916,
+            0.704667000000029,
+            0.7700829999999996,
+            0.40349999999995134
           ],
-          "median": 0.18658299999999883
+          "median": 0.7453750000000241
         }
       },
-      "evidence_digest": "8d74857333d33d67bde393b21a304df05dceef2fb20ccabe7cc89ab4fafc58a4",
+      "evidence_digest": "a9c29bd0e42873590cd05986738095248d8f3cfa07c1e7ca530f42c80c17b363",
       "expires_at": "2027-12-31",
-      "code_digest": "f9d1891332db1379e5f8d61d3450818f27200445aeacace55532e6cd6a8ff0f8"
+      "code_digest": "ebaf028ad043b92ca8de57745b76b06fd0a252669dd963dfb146d17f1f960d13"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -13100,6 +13100,52 @@
         "action": "Repeat the five-run merge measurement when the JSON a replay merges exceeds the measured bytes."
       },
       "code_digest": "8d7a6b569a3cdc0857bcec5fad8dd08882fdb17226be4a87c533033f67372f5a"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/consultation_acquisition.mjs",
+      "symbol": "acquireExtendedConsultations",
+      "owner": "product-desk",
+      "input_scale": {
+        "max_rows": 10,
+        "unit": "extended public consultation rounds refreshed in one scheduled batch"
+      },
+      "budget": {
+        "value": 50,
+        "unit": "ms"
+      },
+      "rationale": "Network I/O orchestration over two fixed public consultation rounds using the shared bounded transport; runs only in scheduled or manual refresh, never in a reader request.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up run, then five timed offline runs over the two extended consultation rounds with a bounded mock transport.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "2ad86dae619eb2f15681d7407fb3992c6347f7d4ae9298839cb35965d05087ce",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 48230,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            2.8594999999999686,
+            2.4756249999999795,
+            1.0480830000000196,
+            0.8737499999999727,
+            0.7571249999999736
+          ],
+          "median": 1.0480830000000196
+        }
+      },
+      "evidence_digest": "e3fbb124a49051dfbe9f8d68f94bf4168a060498c594858489413e540972ed21",
+      "expires_at": "2027-12-31",
+      "code_digest": "125ff9dd4aae7eb07f987e97ee6fc038a9f0ea1c6cf876671491429a2b19e558"
     }
   ]
 }

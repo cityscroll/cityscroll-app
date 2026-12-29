@@ -335,3 +335,30 @@ test("an organizer page that no longer names its consultation does not count as 
     assert.equal(read.materialization.observed_at, DAY_TWO);
   });
 });
+
+test("extended consultations refresh CB14 and Bloomingdale Formstack surveys directly", async () => {
+  const root = mkdtempSync(join(tmpdir(), "consultation-extended-"));
+  try {
+    mkdirSync(join(root, "site/data"), { recursive: true });
+    const fetchImpl = async (url) => {
+      if (url.includes("cb14brooklyn.com")) return response(200, "<h1>Community Budget Recommendations Survey</h1>");
+      if (url.includes("formstack.com")) {
+        return response(200, '<script>FSForm.render({formResponse:{"error":{"type":"formClosed"},"form":{"id":"6220403"}}})</script>');
+      }
+      return response(200, ORGANIZER_PAGE);
+    };
+    const result = await runConsultationRefresh({ root, asOf: DAY_TWO, fetchImpl, transportOptions: TRANSPORT });
+    assert.equal(result.status, "succeeded");
+    const written = JSON.parse(readFileSync(join(root, "site/data/consultations.json"), "utf8"));
+    assert.equal(written.observed_at, DAY_TWO);
+    assert.equal(written.extended_consultations.length, 2);
+    const cb14 = written.extended_consultations.find((row) => row.id === "cb14-community-budget-fy2028");
+    const bloomingdale = written.extended_consultations.find((row) => row.id === "bloomingdale-library-and-housing");
+    assert.equal(cb14.observed_at, DAY_TWO);
+    assert.equal(bloomingdale.observed_at, DAY_TWO);
+    assert.equal(bloomingdale.lifecycle.current, "form_closed");
+    assert.equal(bloomingdale.lifecycle.response_action, "removed");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});

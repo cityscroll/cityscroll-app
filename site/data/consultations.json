@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.consultation_materialization.v1",
-  "observed_at": "2026-12-28T19:41:06.136Z",
+  "observed_at": "2026-12-29T13:22:07.920Z",
   "source_policy": "fixed-organizer-seeds-only",
   "consultations": [
     {
@@ -251,6 +251,135 @@
         "current": "unresolved",
         "open_now": false,
         "response_action": "view_channel"
+      }
+    }
+  ],
+  "extended_consultations": [
+    {
+      "id": "cb14-community-budget-fy2028",
+      "title": "Brooklyn CB14 district needs, FY2028",
+      "category": "Community budget",
+      "organizer": "Brooklyn Community Board 14",
+      "purpose": "Share district needs and budget recommendations for the next fiscal year.",
+      "place": "Community Board 14",
+      "geography": {
+        "kind": "community_board",
+        "labels": [
+          "CB14"
+        ],
+        "evidence": "board_identity",
+        "method": "community_board_ontology"
+      },
+      "deadline": {
+        "value": "2026-09-04",
+        "precision": "day",
+        "historical": true
+      },
+      "sources": [
+        {
+          "id": "cb14-budget-page",
+          "role": "organizer_invitation",
+          "url": "https://cb14brooklyn.com/city-budget/community-budget-recommendations/",
+          "source_hash": "ccce86d8f0f0831b11acf3331a51471d0e8cd7baad068c4378834710435a26c7",
+          "field_locator": "organizer budget recommendations page",
+          "max_bytes": null,
+          "observation": "cb14-community-budget-fy2028:cb14-budget-page"
+        }
+      ],
+      "channels": [
+        {
+          "id": "cb14-google-form",
+          "kind": "google_form",
+          "label": "View the published form",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSde52JfdijqUs_dGI678yM1jvL0aJqLw_7TRoYhEubt9mgyrQ/viewform?usp=send_form",
+          "state": "listed",
+          "open_now": false
+        },
+        {
+          "id": "cb14-offline-pdf",
+          "kind": "offline_pdf",
+          "label": "View the paper form",
+          "url": "https://cb14brooklyn.com/wp-content/uploads/2026/06/FY28-Budget-Recommendation-Form-with-QR.pdf",
+          "state": "listed",
+          "open_now": false
+        }
+      ],
+      "observed_at": "2026-12-29T13:22:07.920Z",
+      "lifecycle": {
+        "invitation": "listed",
+        "current": "deadline_passed",
+        "open_now": false,
+        "response_action": "removed"
+      }
+    },
+    {
+      "id": "bloomingdale-library-and-housing",
+      "title": "Bloomingdale Library and Housing",
+      "category": "Library redevelopment",
+      "organizer": "NYCEDC",
+      "purpose": "Share feedback about the Bloomingdale library and housing project.",
+      "place": "Bloomingdale",
+      "geography": {
+        "labels": [
+          "Bloomingdale"
+        ],
+        "evidence": "accepted_address_geocoding",
+        "community_districts": [
+          "M10"
+        ],
+        "method": "civic_address_pip"
+      },
+      "deadline": null,
+      "sources": [
+        {
+          "id": "bloomingdale-survey-en",
+          "role": "formstack_survey",
+          "url": "https://nycedc.formstack.com/forms/bloomingdale_library_and_housing_survey",
+          "source_hash": "8e69a6bfa661e96d4038cd4c95b80cbdead6c49c2496a5e3a1654129cb18848e",
+          "field_locator": "Formstack embedded formResponse JSON",
+          "max_bytes": null,
+          "observation": "bloomingdale-library-and-housing:bloomingdale-survey-en"
+        },
+        {
+          "id": "bloomingdale-survey-es",
+          "role": "formstack_survey",
+          "url": "https://nycedc.formstack.com/forms/bloomingdale_library_and_housing_survey_sp",
+          "source_hash": "2774906a16c347987ef84f3586f47f5427c3ba7982556eced5a906716740ab5d",
+          "field_locator": "Formstack embedded formResponse JSON",
+          "max_bytes": null,
+          "observation": "bloomingdale-library-and-housing:bloomingdale-survey-es"
+        },
+        {
+          "role": "organizer project page",
+          "url": "https://edc.nyc/project/bloomingdale-library"
+        }
+      ],
+      "channels": [
+        {
+          "id": "bloomingdale-survey-en",
+          "kind": "survey",
+          "language": "en",
+          "label": "View the English survey",
+          "url": "https://nycedc.formstack.com/forms/bloomingdale_library_and_housing_survey",
+          "state": "listed",
+          "open_now": false
+        },
+        {
+          "id": "bloomingdale-survey-es",
+          "kind": "survey",
+          "language": "es",
+          "label": "View the Spanish survey",
+          "url": "https://nycedc.formstack.com/forms/bloomingdale_library_and_housing_survey_sp",
+          "state": "listed",
+          "open_now": false
+        }
+      ],
+      "observed_at": "2026-12-29T13:22:07.920Z",
+      "lifecycle": {
+        "invitation": "listed",
+        "current": "form_closed",
+        "open_now": false,
+        "response_action": "removed"
       }
     }
   ]

@@ -26,9 +26,12 @@ test("collection and safe detail documents expose resident-facing consultation f
 });
 
 test("undated and unresolved channels remain source-view actions", () => {
+  const unresolved = renderConsultationDetailDocument(buildConsultationDetail("bloomingdale-library-and-housing", { materialization: reading("2026-09-14T00:00:00.000Z") }));
+  assert.match(unresolved, /No response date published/);
+  assert.doesNotMatch(unresolved, /Open now/);
   const bloomingdale = renderConsultationDetailDocument(buildConsultationDetail("bloomingdale-library-and-housing"));
-  assert.match(bloomingdale, /No response date published/);
-  assert.doesNotMatch(bloomingdale, /Open now/);
+  assert.match(bloomingdale, /Survey closed/);
+  assert.doesNotMatch(bloomingdale, /<ul class="consultation-actions">/);
   const microsoft = buildConsultationDetail("dot-public-ebike-charging");
   assert.ok(microsoft.channels.some((channel) => channel.kind === "survey"));
   assert.ok(microsoft.channels.every((channel) => channel.open_now === false));
