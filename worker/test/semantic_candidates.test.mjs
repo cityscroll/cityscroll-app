@@ -130,8 +130,13 @@ test("hard source, geography, and date filters apply before candidate ranking", 
     filters: { source_family: "attachment_text" },
     limit: 5,
   });
-  assert.equal(attachmentOnly.candidates.length, 2);
-  assert.ok(attachmentOnly.candidates.every((candidate) => candidate.source.family === "attachment_text"));
+  // The published timber attachment's title contains both terms, so each of its
+  // five retained passages is in scope. The reader's shorter test document is not.
+  assert.equal(attachmentOnly.candidates.length, 5);
+  assert.ok(attachmentOnly.candidates.every((candidate) => (
+    candidate.source.family === "attachment_text"
+    && candidate.source.id === "attachment_text:20240515016%23attachment-37470"
+  )));
 });
 
 test("GET /search/candidates stays separate from the registered keyword response", async () => {
