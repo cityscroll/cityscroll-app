@@ -1,0 +1,196 @@
+{
+  "note": "Synthetic. The hosts, ids and words are invented and name no record.",
+  "release": {
+    "schema": "cityscroll.research_release.v1",
+    "schema_major": 1,
+    "release_id": "20260701T000000Z-cd43ac91541d",
+    "owner": "data",
+    "access": "public",
+    "history": {
+      "composed_graph_snapshots": false
+    },
+    "vintage": {
+      "produced_at": "2026-07-01T00:00:00Z",
+      "knowledge_from": "2026-01-05",
+      "knowledge_through": "2026-06-30"
+    },
+    "families": [
+      {
+        "id": "ri_purchase",
+        "relation": "follows",
+        "directions": [
+          "out",
+          "in"
+        ],
+        "coverage": {
+          "status": "partial",
+          "effective_from": "2026-01-05",
+          "effective_to": null
+        },
+        "row_count": 2
+      },
+      {
+        "id": "ri_response",
+        "relation": "answers",
+        "directions": [
+          "out",
+          "in"
+        ],
+        "coverage": {
+          "status": "partial",
+          "effective_from": "2026-05-12",
+          "effective_to": null
+        },
+        "row_count": 2
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "content_sha256": "37ff9f7c9f2aad95a44a113a5a7067faf8e887202493f6a8fbaca6dfb0ebbf4f",
+      "row_count": 4
+    },
+    "rows": [
+      {
+        "row_id": "ev2.in",
+        "release_id": "20260701T000000Z-cd43ac91541d",
+        "family": "ri_purchase",
+        "direction": "in",
+        "entity_id": "awd1",
+        "counterpart_id": "sol1",
+        "effective_from": "2026-01-05",
+        "effective_to": null,
+        "known_from": "2026-04-20",
+        "known_to": null,
+        "version": 1,
+        "source_id": "src2",
+        "root_id": "root2",
+        "value": "ev2"
+      },
+      {
+        "row_id": "ev2.out",
+        "release_id": "20260701T000000Z-cd43ac91541d",
+        "family": "ri_purchase",
+        "direction": "out",
+        "entity_id": "sol1",
+        "counterpart_id": "awd1",
+        "effective_from": "2026-01-05",
+        "effective_to": null,
+        "known_from": "2026-04-20",
+        "known_to": null,
+        "version": 1,
+        "source_id": "src2",
+        "root_id": "root2",
+        "value": "ev2"
+      },
+      {
+        "row_id": "ev1.in",
+        "release_id": "20260701T000000Z-cd43ac91541d",
+        "family": "ri_response",
+        "direction": "in",
+        "entity_id": "ans1",
+        "counterpart_id": "req1",
+        "effective_from": "2026-05-12",
+        "effective_to": null,
+        "known_from": "2026-06-30",
+        "known_to": null,
+        "version": 1,
+        "source_id": "src1",
+        "root_id": "root1",
+        "value": "ev1"
+      },
+      {
+        "row_id": "ev1.out",
+        "release_id": "20260701T000000Z-cd43ac91541d",
+        "family": "ri_response",
+        "direction": "out",
+        "entity_id": "req1",
+        "counterpart_id": "ans1",
+        "effective_from": "2026-05-12",
+        "effective_to": null,
+        "known_from": "2026-06-30",
+        "known_to": null,
+        "version": 1,
+        "source_id": "src1",
+        "root_id": "root1",
+        "value": "ev1"
+      }
+    ]
+  },
+  "projection": {
+    "schema": "cityscroll.relation_evidence.v1",
+    "release_id": "20260701T000000Z-cd43ac91541d",
+    "release_content_sha256": "37ff9f7c9f2aad95a44a113a5a7067faf8e887202493f6a8fbaca6dfb0ebbf4f",
+    "method_version": 1,
+    "verification": {
+      "status": "verified",
+      "content_sha256": "9bed2e83f272fbe2947f3071551de8a09ce49bbbab76c1b605a4ee8ba1f3a088",
+      "evidence_count": 2
+    },
+    "evidence": [
+      {
+        "token": "ev1",
+        "kind": "answers_part",
+        "family": "ri_response",
+        "out_id": "req1",
+        "in_id": "ans1",
+        "row_ids": [
+          "ev1.out",
+          "ev1.in"
+        ],
+        "scope": "The answer addresses the resurfacing part of the request.",
+        "coverage": "partial",
+        "method_version": 1,
+        "citations": [
+          {
+            "endpoint": "out",
+            "source_url": "https://records.example.org/req1",
+            "page": 3,
+            "published_on": "2026-05-12",
+            "excerpt": "Resurface the avenue and repair the street lighting.",
+            "content_sha256": "9167a27e0c40bac623976880d485af4413a9d343fc4c7e191ce6c44f7207927f"
+          },
+          {
+            "endpoint": "in",
+            "source_url": "https://records.example.org/ans1",
+            "row": 12,
+            "published_on": "2026-06-30",
+            "excerpt": "The avenue was resurfaced last summer.",
+            "content_sha256": "e63afb7958f322c9a24bf40494bfc3246d3956966ce0d5c9d211f326a65c7a09"
+          }
+        ]
+      },
+      {
+        "token": "ev2",
+        "kind": "documented_predecessor",
+        "family": "ri_purchase",
+        "out_id": "sol1",
+        "in_id": "awd1",
+        "row_ids": [
+          "ev2.out",
+          "ev2.in"
+        ],
+        "scope": "The award and the earlier solicitation print the same number.",
+        "coverage": "partial",
+        "method_version": 1,
+        "citations": [
+          {
+            "endpoint": "out",
+            "source_url": "https://records.example.org/sol1",
+            "page": 1,
+            "published_on": "2026-01-05",
+            "excerpt": "P-7 Repair of garden benches",
+            "content_sha256": "038858a5e226d36a5dc3e53db7a97a3988ae38681baa1120051729d28ce176a5"
+          },
+          {
+            "endpoint": "in",
+            "source_url": "https://records.example.org/awd1",
+            "page": 1,
+            "published_on": "2026-04-20",
+            "excerpt": "P-7 Repair of garden benches",
+            "content_sha256": "038858a5e226d36a5dc3e53db7a97a3988ae38681baa1120051729d28ce176a5"
+          }
+        ]
+      }
+    ]
+  }
+}
