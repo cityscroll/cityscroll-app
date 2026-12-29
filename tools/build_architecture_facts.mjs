@@ -232,17 +232,23 @@ function walkFiles(repoPath, extensions) {
   return files.sort();
 }
 
+function detectWarehouseEngines() {
+  const viewsSqlPath = "warehouse/sql/register_views.sql";
+  const queryPath = "warehouse/lib/query.mjs";
+  const engines = [];
+  if (existsSync(absolute(viewsSqlPath)) && /read_parquet|parquet/i.test(text(viewsSqlPath))) {
+    engines.push({ name: "parquet", source: source(viewsSqlPath) });
+  }
+  if (existsSync(absolute(queryPath)) && /duckdb/i.test(text(queryPath))) {
+    engines.push({ name: "duckdb", source: source(queryPath) });
+  }
+  return engines;
+}
+
 function buildWarehouseFacts() {
   const registryPath = "warehouse/datasets.v0.json";
   const registry = json(registryPath);
-  const ingest = text("warehouse/scripts/ingest.py");
-  const engines = [];
-  if (/csv_to_parquet|parquet_dir/.test(ingest) && existsSync(absolute("warehouse/scripts/convert_parquet.py"))) {
-    engines.push({ name: "parquet", source: source("warehouse/scripts/ingest.py") });
-  }
-  if (/register_table|duckdb/.test(ingest) && existsSync(absolute("warehouse/scripts/register_duckdb.py"))) {
-    engines.push({ name: "duckdb", source: source("warehouse/scripts/ingest.py") });
-  }
+  const engines = detectWarehouseEngines();
   const lookupAdapters = walkFiles("warehouse/lib", ["_lookup.mjs"]);
   const adapters = [
     existsSync(absolute("warehouse/lib/catalog.mjs")) ? { name: "catalog", source: source("warehouse/lib/catalog.mjs") } : null,
@@ -253,7 +259,7 @@ function buildWarehouseFacts() {
     registry: {
       schema_version: registry.schema_version ?? null,
       dataset_count: Object.keys(registry.datasets || {}).length,
-      dataset_ids: Object.keys(registry.datasets || {}).sort(),
+      dataset_ids: Object.keys(registry.datasets || {}).toSorted(),
       source: source(registryPath),
     },
     engines,
@@ -497,7 +503,7 @@ function buildPagesEdgeFacts() {
     : [];
   const fetchStart = renderer.search(/export\s+default\s*\{[\s\S]*?async\s+fetch\s*\(/);
   const fetchSlice = fetchStart >= 0 ? renderer.slice(fetchStart) : "";
-  const handlers = [...new Set([...fetchSlice.matchAll(/return\s+(handle[A-Za-z]+)/g)].map((item) => item[1]))].sort();
+  const handlers = [...new Set([...fetchSlice.matchAll(/return\s+(handle[A-Za-z]+)/g)].map((item) => item[1]))].toSorted();
   return {
     sources: [rendererPath, routesPath],
     renderer: {
@@ -851,9 +857,7 @@ function buildFacts({
     "worker/wrangler.toml",
     "worker/src/worker.mjs",
     "warehouse/datasets.v0.json",
-    "warehouse/scripts/ingest.py",
-    "warehouse/scripts/convert_parquet.py",
-    "warehouse/scripts/register_duckdb.py",
+    "warehouse/sql/register_views.sql",
     "warehouse/lib/catalog.mjs",
     "warehouse/lib/query.mjs",
     "worker/migrations",

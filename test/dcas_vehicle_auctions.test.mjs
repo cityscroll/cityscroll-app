@@ -5,14 +5,12 @@ import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 
 import {
-  DCAS_VEHICLE_AUCTION_MAX_ROWS,
   buildDcasVehicleAuctionSnapshot,
   dcasVehicleAuctionFreshness,
   detectDcasVehicleAuctionSnapshot,
   normalizeDcasVehicleAuction,
   selectDcasVehicleAuctionSurface,
 } from "../site/dcas_vehicle_auctions.mjs";
-import { dcasVehicleAuctionQuery } from "../warehouse/scripts/dcas_vehicle_auctions.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const ROWS = JSON.parse(readFileSync(join(ROOT, "test/fixtures/dcas_vehicle_auctions/rows.json"), "utf8"));
@@ -83,14 +81,6 @@ test("fleet freshness distinguishes a weekly snapshot from a stale one", () => {
   assert.equal(dcasVehicleAuctionFreshness(snapshot, { today: "2026-08-05" }).status, "fresh");
   assert.equal(dcasVehicleAuctionFreshness(snapshot, { today: "2026-08-12" }).status, "stale");
   assert.equal(dcasVehicleAuctionFreshness(snapshot, { today: "2026-08-12" }).age_days, 11);
-});
-
-test("collector query is date-bounded and hard-capped", () => {
-  const query = dcasVehicleAuctionQuery({ asOf: "2026-08-04", windowDays: 90, limit: 500 });
-  assert.equal(query.window_start, "2026-05-06");
-  assert.match(query.where, /auction_close_date >= '2026-05-06/);
-  assert.equal(query.limit, DCAS_VEHICLE_AUCTION_MAX_ROWS);
-  assert.match(query.select, /auction_close_date,year,make,model,vin/);
 });
 
 test("committed snapshot and receipt preserve the terms gate", () => {

@@ -44,10 +44,6 @@ const lookup = JSON.parse(readFileSync(
   new URL("../site/data/non_council_outcome_lookup.json", import.meta.url),
   "utf8",
 ));
-const collectorSource = readFileSync(
-  new URL("../warehouse/scripts/non_council_outcomes.mjs", import.meta.url),
-  "utf8",
-);
 
 test("registry inventories all 59 boards and five borough presidents without citywide claims", () => {
   assert.equal(registry.schema, "cityscroll.non_council_outcome_source_registry.v1");
@@ -255,15 +251,4 @@ test("payload builder is board-scoped, while the committed killed bridge stays e
   assert.equal(lookup.coverage.notices_matched, 0);
   assert.equal(lookup.coverage.join_bridge_enabled, false);
   assert.deepEqual(lookup.notices, {});
-});
-
-test("collector enforces polite, checkpointed, bounded collection", () => {
-  assert.match(collectorSource, /User-Agent/);
-  assert.match(collectorSource, /1200/);
-  assert.match(collectorSource, /checkpoint/i);
-  assert.match(collectorSource, /HTTP 403/);
-  assert.match(collectorSource, /binaries_stored:\s*false/);
-  assert.match(collectorSource, /join_bridge_enabled/);
-  assert.match(collectorSource, /publisher ULURP|extractUlurpKeys/);
-  assert.match(collectorSource, /PRECISION|precision_promotion|precision_review/);
 });

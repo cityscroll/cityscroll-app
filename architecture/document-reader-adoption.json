@@ -95,36 +95,6 @@
       "status": "stays",
       "order": 6,
       "reason": "This counts pages with pdfinfo under a short deadline and does not read page text. Using the shared reader would extract every page to learn the count and would change that deadline."
-    },
-    {
-      "path": "warehouse/scripts/attachment_tables.mjs",
-      "symbol": "runExtractor",
-      "family": "rule and City Record attachments",
-      "reads": [
-        "pdf",
-        "word"
-      ],
-      "operations": {
-        "attachment_tables_extract.py": 1
-      },
-      "drops": {
-        "scan": "Only reader text-layer lines reach the extractor; OCR text is never a table source, so a scan yields the honest no-tables reason.",
-        "oversized": "The caller enforces the attachment byte limit before the document is read.",
-        "word": "Word tables come from the reader's DOCX tier; this extractor never opens a document."
-      },
-      "status": "stays",
-      "order": 4,
-      "reason": "The shared reader does not recover table rows. This kept extractor only groups the reader's text-layer lines into tables and never opens the document itself.",
-      "measured_loss": {
-        "corpus": "The retained City Record attachment fixture, a publisher DOCX.",
-        "documents": 1,
-        "pages": 1,
-        "pages_text_layer": 1,
-        "pages_needing_ocr": 0,
-        "files_refused": 0,
-        "refusal_reasons": [],
-        "sheets": 0
-      }
     }
   ]
 }

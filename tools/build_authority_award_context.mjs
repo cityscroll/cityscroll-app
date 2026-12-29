@@ -3,7 +3,6 @@
 // awards it does not, from the State procurement reports the collector already caches.
 //
 // Usage:
-//   node warehouse/scripts/abo_awards.mjs --registry-sources      # collect (the only fetch path)
 //   node tools/build_authority_award_context.mjs                  # cache -> site/data/authority_award_context.json
 //   node tools/build_authority_award_context.mjs --fixture        # offline: committed fixture rows, writes under .artifacts
 //   node tools/build_authority_award_context.mjs --out <file>     # write somewhere else
@@ -15,8 +14,8 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { AWARD_SOURCE_REGISTRY } from "../worker/src/lib/external_award.mjs";
-import { ABO_STAGE_DIR, readCachedRegistrySources } from "../warehouse/scripts/abo_awards.mjs";
+import { AWARD_SOURCE_REGISTRY, aboSources } from "../worker/src/lib/external_award.mjs";
+import { ABO_STAGE_DIR, readCachedRegistrySources } from "./lib/abo_award_cache.mjs";
 import {
   AUTHORITY_AWARD_CONTEXT_MAX_BYTES,
   buildAuthorityAwardContext,
@@ -41,7 +40,7 @@ async function main() {
     generatedAt = body.generated_at;
   } else {
     const stageDir = flag("--stage-dir") ? path.resolve(flag("--stage-dir")) : ABO_STAGE_DIR;
-    sources = await readCachedRegistrySources({ stageDir });
+    sources = await readCachedRegistrySources({ stageDir, sources: aboSources() });
     generatedAt = new Date().toISOString();
   }
   const built = buildAuthorityAwardContext({ sources }, { registry: AWARD_SOURCE_REGISTRY, generatedAt });

@@ -11,6 +11,8 @@ import {
   resolveAgencyIdentity,
 } from "../../site/agency_identity.mjs";
 
+const CANONICAL_KEYS = new Set(Object.keys(AGENCY_GROUPS).map((name) => agencyComparisonKey(name)));
+
 const labels = JSON.parse(readFileSync(0, "utf8"));
 if (!Array.isArray(labels)) throw new TypeError("agency labels must be an array");
 
@@ -28,11 +30,7 @@ function decision(sourceAgencyName) {
   }
 
   const key = agencyComparisonKey(raw);
-  const group = Object.entries(AGENCY_GROUPS).find(([canonical, variants]) => {
-    const surfaces = [canonical, ...variants];
-    return surfaces.some((surface) => agencyComparisonKey(surface) === key);
-  });
-  const isExact = group && agencyComparisonKey(group[0]) === key;
+  const isExact = CANONICAL_KEYS.has(key);
   return {
     source_agency_name: raw,
     status: isExact ? "exact" : "alias",
