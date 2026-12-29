@@ -291,6 +291,12 @@ test("A2: a projection for another release, a stale digest or a missing half is 
   const reissued = halves();
   reissued.projection.evidence[0].scope = "Another scope.";
   assert.equal(refusal(reseal(reissued)), "evidence_changed_for_release");
+  // A damaged copy that still declares the held digest is checked, not waved through as unchanged.
+  const damaged = halves();
+  damaged.projection.evidence[0].citations.pop();
+  const kept = refreshRelationReads(good, damaged);
+  assert.deepEqual([kept.receipt.status, kept.receipt.reason], ["refused", "citation_pair_incomplete"]);
+  assert.equal(readRelationProjection(kept.state, REQ_OUT).read.ok, true);
 });
 
 test("A2: withdrawn evidence is not served after a failed refresh, from a retained release or after a rollback", () => {

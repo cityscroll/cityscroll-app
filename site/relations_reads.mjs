@@ -164,15 +164,18 @@ export function refreshRelationReads(state, { release, projection } = {}) {
   if (step.receipt.status === "refused") {
     return { state: Object.freeze({ ...current, reads: step.state }), receipt: { ...step.receipt, detail: {} } };
   }
-  if (step.receipt.status === "unchanged" && projection?.release_id === current.active?.release_id
-    && projection?.verification?.content_sha256 === current.active?.content_sha256) {
-    return { state: current, receipt: { ...step.receipt, detail: {} } };
-  }
+  // The evidence half is checked every time. Its declared digest alone would
+  // let a damaged copy of the same release pass as unchanged.
   const admitted = admitCompanion(release, projection);
   if (!admitted.ok) return keepPrior(current, step.receipt, admitted);
-  // One release has one evidence half. A second one needs a new release.
-  if (step.receipt.status === "unchanged") return keepPrior(current, step.receipt, refuse("evidence_changed_for_release"));
   const { companion } = admitted;
+  if (step.receipt.status === "unchanged") {
+    if ((companion?.content_sha256 ?? null) === (current.active?.content_sha256 ?? null)) {
+      return { state: current, receipt: { ...step.receipt, detail: {} } };
+    }
+    // One release has one evidence half. A second one needs a new release.
+    return keepPrior(current, step.receipt, refuse("evidence_changed_for_release"));
+  }
   const outgoing = [...(current.active?.records.keys() ?? [])];
   const withdrawn = new Set(outgoing.filter((token) => !companion?.standing.has(token)));
   return {
