@@ -43,7 +43,6 @@ import {
   mergeContractSearchRows,
 } from "../contract_search_bridge.mjs";
 import { renderProcurementRowCoverageHtml } from "../procurement_coverage_labels.mjs";
-import { mountContractClockRail } from "./contract-clock.mjs";
 import {
   ANALYTICAL_PROJECTION_URL,
   analyticalDrillThroughHref,
@@ -1816,7 +1815,6 @@ function paintSharedContractInspectionDetail(r, { failed=false, detailStatus=nul
     failed,
     detailStatus,
   });
-  mountContractClockRail(detail, r);
 }
 
 async function select(i, el, planningDetailRequested=false, precomputedRows=null){

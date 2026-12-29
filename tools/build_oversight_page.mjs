@@ -182,9 +182,80 @@ export const CONTRACT_CLOCK_CLIENT = `
   }
 
   function kind(stratum) {
-    if (stratum === "discretionary") return "Discretionary";
-    if (stratum === "pool") return "Pool control";
+    if (stratum === "discretionary" || stratum === "council_or_borough_discretionary") return "Discretionary";
+    if (stratum === "pool" || stratum === "master_agreement_pool") return "Pool control";
     return "Standard contract";
+  }
+
+  function amountOf(row) {
+    if (row.amountUsd != null) return row.amountUsd;
+    if (row.current_amount_usd == null || row.current_amount_usd === "") return null;
+    var number = Number(String(row.current_amount_usd).replace(/[$,]/g, ""));
+    return number === number ? number : null;
+  }
+
+  function stageLabel(stage) {
+    if (stage.label) return stage.label;
+    var labels = {
+      solicitation_open_window: "Solicitation open",
+      solicitation_close_to_comment_or_award: "Award / public comment",
+      comment_or_award_to_pending_receipt: "Comptroller pending",
+      pending_receipt_to_registration: "Registered",
+      start_date_to_registration: "Start date to registration"
+    };
+    return labels[stage.id] || stage.statutory_name || stage.id || "Stage";
+  }
+
+  function contractsOf(pending) {
+    if (pending.contracts && pending.contracts.length) return pending.contracts;
+    var strata = pending.byStratum || {};
+    var names = ["standard", "council_or_borough_discretionary", "master_agreement_pool"];
+    var rows = [];
+    names.forEach(function (name) {
+      var top = (strata[name] && strata[name].top) || [];
+      top.forEach(function (row) {
+        if (!row) return;
+        rows.push({
+          pin: row.pin,
+          agency: row.agency,
+          vendor: row.vendor,
+          amountUsd: amountOf(row),
+          startDate: row.start_date || row.startDate,
+          daysPastStart: row.days_past_start != null ? row.days_past_start : row.daysPastStart,
+          stratum: row.stratum || name,
+          checkbookUrl: row.checkbookUrl || (row.contract_id || row.pin ? "https://www.checkbooknyc.com/smart_search/citywide?search_term=" + encodeURIComponent(row.contract_id || row.pin) : ""),
+          epinUrl: row.epinUrl || (row.pin ? "/browse/contracts/?q=" + encodeURIComponent(row.pin) : "")
+        });
+      });
+    });
+    rows.sort(function (a, b) {
+      return (b.amountUsd || 0) - (a.amountUsd || 0) || (b.daysPastStart || 0) - (a.daysPastStart || 0);
+    });
+    return rows.slice(0, 25);
+  }
+
+  function agenciesOf(pending) {
+    if (pending.agencies && pending.agencies.length) return pending.agencies;
+    var strata = pending.byStratum || {};
+    var order = [
+      ["standard", "standard"],
+      ["council_or_borough_discretionary", "discretionary"],
+      ["master_agreement_pool", "pool"]
+    ];
+    var seen = {};
+    var list = [];
+    order.forEach(function (pair) {
+      var rows = (strata[pair[0]] && strata[pair[0]].by_agency) || [];
+      rows.forEach(function (row) {
+        var name = row.agency || "Agency not named";
+        if (!seen[name]) {
+          seen[name] = { agency: name, standard: 0, discretionary: 0, pool: 0 };
+          list.push(seen[name]);
+        }
+        seen[name][pair[1]] += row.count || 0;
+      });
+    });
+    return list;
   }
 
   function paint(payload) {
@@ -200,9 +271,18 @@ export const CONTRACT_CLOCK_CLIENT = `
     }
     var pending = payload.pendingPastStart;
     var city = pending.citywide || {};
-    var agencies = pending.agencies || [];
-    var contracts = pending.contracts || [];
-    var stages = payload.stages || [];
+    var agencies = agenciesOf(pending);
+    var contracts = contractsOf(pending);
+    var stages = (payload.stages || []).map(function (stage) {
+      return {
+        label: stageLabel(stage),
+        medianDays: stage.medianDays != null ? stage.medianDays : stage.p50,
+        p75Days: stage.p75Days != null ? stage.p75Days : stage.p75,
+        p90Days: stage.p90Days != null ? stage.p90Days : stage.p90,
+        benchmarkDays: stage.benchmarkDays != null ? stage.benchmarkDays : stage.coge_benchmark_days,
+        matched: stage.matched != null ? stage.matched : stage.count
+      };
+    });
     note.hidden = true;
     live.hidden = false;
     var agencyBody = agencies.map(function (row) {
@@ -240,7 +320,9 @@ export const CONTRACT_CLOCK_CLIENT = `
 `;
 
 export function injectContractClock(html) {
-  if (html.includes('id="contract-stage-clock"')) return html;
+  const withoutSection = html.replace(/\n<section class="oversight-measure" id="contract-stage-clock"[\s\S]*?<\/section>\n/, "\n");
+  const stripped = withoutSection.replace(/\n\(function \(\) \{\n {2}var root = document\.getElementById\("contract-stage-clock"\);[\s\S]*?\n\}\)\(\);\n/, "\n");
+  html = stripped.replace('<p><a href="#contract-stage-clock">Pending registration and the stage clock</a></p>', "");
   const marker = 'href="#proposed-contracts-already-started">Proposed contracts already started</a></p></li>';
   if (!html.includes(marker)) return html;
   const linked = html.replace(
