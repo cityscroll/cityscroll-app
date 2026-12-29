@@ -44,6 +44,15 @@ function serializedBytes(value) {
   return new TextEncoder().encode(`${JSON.stringify(value, null, 2)}\n`).byteLength;
 }
 
+/**
+ * The query rows as published: one document a reader fetches whole and parses,
+ * so indentation is only bytes. Written compact, it keeps its headroom under
+ * the Pages per-file guard as the population grows.
+ */
+export function serializeProcurementBrowseQueryRows(artifact) {
+  return `${JSON.stringify(artifact)}\n`;
+}
+
 function queryOptions(options = {}) {
   return {
     mode: options.mode || "award",
@@ -164,7 +173,7 @@ export function buildProcurementBrowseQueryArtifacts(
     row_count: fullRows.length,
     query_fields: PROCUREMENT_BROWSE_QUERY_FIELDS,
     query_rows_path: PROCUREMENT_BROWSE_QUERY_ROWS_PATH,
-    query_rows_bytes: serializedBytes(queryRowsArtifact),
+    query_rows_bytes: new TextEncoder().encode(serializeProcurementBrowseQueryRows(queryRowsArtifact)).byteLength,
     first_pages: firstPages,
     shards: shards.map((shard, index) => ({
       path: shardPath(index),

@@ -21,7 +21,10 @@ import {
   buildSharedProcurementReadModelShardArtifacts,
   combineSharedProcurementReadModel,
 } from "../site/procurement_read_model_shards.mjs";
-import { buildProcurementBrowseQueryArtifacts } from "../site/procurement_browse_query.mjs";
+import {
+  buildProcurementBrowseQueryArtifacts,
+  serializeProcurementBrowseQueryRows,
+} from "../site/procurement_browse_query.mjs";
 import { buildProcurementBrowsePopulationShardArtifacts } from "../site/procurement_browse_population_shards.mjs";
 import {
   buildProcurementBrowseCapabilityIndexArtifacts,
@@ -588,7 +591,7 @@ function browseQueryGroup(browse, sourceModelFingerprint, paths = DEFAULT_PATHS)
     expectedNames: new Set(artifacts.manifest.shards.map((descriptor) => descriptor.path.split("/").at(-1))),
     outputs: [
       [paths.browseQueryOut, `${JSON.stringify(artifacts.manifest)}\n`],
-      [paths.browseQueryRowsOut, serialized(artifacts.queryRowsArtifact)],
+      [paths.browseQueryRowsOut, serializeProcurementBrowseQueryRows(artifacts.queryRowsArtifact)],
       ...artifacts.manifest.shards.map((descriptor, index) => [
         browseQueryShardPath(descriptor, paths),
         serialized(artifacts.shards[index]),
