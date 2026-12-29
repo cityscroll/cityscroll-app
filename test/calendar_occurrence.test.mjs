@@ -223,6 +223,25 @@ test("explicit cancellation language is retained when the source has no typed st
   assert.equal(occurrence.lifecycle, "cancelled");
 });
 
+test("a record's status in the City's own words never stops its calendar entry", () => {
+  const entry = (status) => calendarOccurrencesForRecord({
+    project_id: "2022M0258", project_name: "Timbale Terrace", event_date: "2027-02-03", status,
+  }, { as_of: "2026-12-29" })[0];
+  // These describe where the project stands, not whether the dated event is on.
+  for (const status of ["Active", "Filed", "In Public Review", "Noticed", "On Hold"]) {
+    assert.equal(entry(status).status, "scheduled", status);
+  }
+  assert.equal(entry("Completed").status, "completed");
+  for (const status of ["Cancelled", "Canceled", "CANCELLED"]) {
+    assert.equal(entry(status).status, "cancelled", status);
+    assert.equal(entry(status).lifecycle, "cancelled", status);
+  }
+  // A producer that builds an entry directly still has to name a known status.
+  assert.throws(() => createCalendarOccurrence({
+    uid: "u", scope_ref: "s", kind: "event", date: "2027-02-03", status: "Active",
+  }), /unsupported calendar occurrence status/);
+});
+
 test("same-UID rows collapse to the latest source state", () => {
   const occurrences = projectCalendarOccurrences([
     fixture.lifecycle.scheduled,
