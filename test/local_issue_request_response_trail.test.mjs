@@ -91,3 +91,25 @@ test("unlinked, resurfaced, and cross-year requests retain their own identities"
   assert.notEqual(first.request.fiscal_year, resurfaced.request.fiscal_year, "A5: cross-cycle requests retain distinct fiscal years");
   assert.equal(resurfaced.events.at(-1).text, "Resurfaced", "A5: the later-cycle response remains in the resurfaced trail");
 });
+
+test("a response whose position went unprinted is marked as that, never as a changed response", () => {
+  const trail = buildLocalIssueRequestResponseTrail(request({ answers: [
+    { publication: "initial", publication_date: "2026-05-12", response: "Agency does not support this request.", changed: null },
+    {
+      publication: "revision",
+      publication_date: "2026-06-30",
+      response: "OMB supports the agency’s position.",
+      changed: false,
+      wrapper_only: false,
+      position_not_printed: true,
+    },
+  ] }));
+  assert.equal(trail.events[2].position_not_printed, true);
+  assert.equal(trail.events[2].changed, false);
+  assert.equal(trail.events[1].position_not_printed, false);
+  const rendered = renderLocalIssueRequestResponseTrail(trail);
+  assert.match(rendered, /Position not printed in this publication/);
+  assert.doesNotMatch(rendered, /Response changed/);
+  // The published text stays whole beside the marker.
+  assert.match(rendered, /OMB supports the agency’s position\./);
+});

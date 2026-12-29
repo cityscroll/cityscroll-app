@@ -66,6 +66,7 @@ export function buildLocalIssueRequestResponseTrail(request, options = {}) {
     text: clean(version.response || version.response_text || version.answer, 20000) || null,
     changed: version.changed === true,
     wrapper_only: version.wrapper_only === true,
+    position_not_printed: version.position_not_printed === true,
     status: status(version.status || version.stage, {
       date: day(version.publication_date || version.response_date || version.date),
       source: sourceUrl(version, request.source_url || request.source?.url),
@@ -109,7 +110,7 @@ export function renderLocalIssueRequestResponseTrail(trail) {
   const events = trail.events.map((event) => `<li class="local-issue-request-response-event" data-event-kind="${esc(event.kind)}"${event.status ? ` data-status="${esc(event.status)}"` : ""}>`
     + `<strong>${esc(eventText(event))}</strong>${event.date ? ` <time datetime="${esc(event.date)}">${esc(event.date)}</time>` : ""}`
     + (event.publication ? ` <span class="local-issue-request-response-publication">${esc(event.publication)}</span>` : "")
-    + (event.changed ? " <span class=\"local-issue-request-response-changed\">Response changed</span>" : event.wrapper_only ? " <span class=\"local-issue-request-response-wrapper\">Publication wording changed</span>" : "")
+    + (event.changed ? " <span class=\"local-issue-request-response-changed\">Response changed</span>" : event.position_not_printed ? " <span class=\"local-issue-request-response-position-not-printed\">Position not printed in this publication</span>" : event.wrapper_only ? " <span class=\"local-issue-request-response-wrapper\">Publication wording changed</span>" : "")
     + (event.status ? ` <span class="local-issue-request-response-status">${esc(event.status)}</span>` : "")
     + (event.text ? `<p>${esc(event.text)}</p>` : "")
     + (event.source_url ? `<a href="${esc(event.source_url)}">Source</a>` : "") + `</li>`).join("");

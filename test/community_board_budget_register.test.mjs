@@ -28,6 +28,7 @@ import {
   parseTrackingCode,
   publicationDay,
   resolveRegisterAgency,
+  responsePrintsPosition,
   selectPublications,
   validateCommunityBoardBudgetRegister,
 } from "../warehouse/lib/community_board_budget_register.mjs";
@@ -293,6 +294,106 @@ test("response comparison is published as source text and after boilerplate, and
     assert.ok(!Object.hasOwn(request, "funded"));
     assert.ok(!Object.hasOwn(request, "delivered"));
   }
+});
+
+test("a later answer that prints no position is not reported as a changed answer", () => {
+  // The publisher sometimes replaces a printed position with its wrapper
+  // sentence alone. The text differs, and it differs after the boilerplate is
+  // removed, but no second position was printed to compare the first against.
+  const printed = "OMB supports the agency's position as follows: Agency does not support and cannot accommodate.";
+  const wrapperAlone = "OMB supports the agency’s position.";
+  assert.equal(responsePrintsPosition(printed), true);
+  assert.equal(responsePrintsPosition("Further study by the agency of this request is needed."), true);
+  assert.equal(responsePrintsPosition(wrapperAlone), false);
+  assert.equal(responsePrintsPosition("OMB supports the agency's position"), false);
+  assert.equal(responsePrintsPosition("OMB supports the agency's position as follows:"), false);
+  assert.equal(responsePrintsPosition(""), false);
+  assert.equal(responsePrintsPosition(null), false);
+
+  const built = buildCommunityBoardBudgetRegister({
+    publications: [
+      {
+        publication: EXECUTIVE,
+        rows: [
+          publisherRow({ publication: EXECUTIVE, response: printed }),
+          publisherRow({ publication: EXECUTIVE, tracking_code: "214202702C", response: printed }),
+          publisherRow({ publication: EXECUTIVE, tracking_code: "214202703C", response: wrapperAlone }),
+          publisherRow({ publication: EXECUTIVE, tracking_code: "214202704C", response: wrapperAlone }),
+        ],
+      },
+      {
+        publication: ADOPTED,
+        rows: [
+          publisherRow({ response: wrapperAlone }),
+          publisherRow({ tracking_code: "214202702C", response: "Agency supports this request." }),
+          publisherRow({ tracking_code: "214202703C", response: "Agency supports this request." }),
+          publisherRow({ tracking_code: "214202704C", response: wrapperAlone }),
+        ],
+      },
+    ],
+    boardIds: ["brooklyn-cb-14"],
+    agencyIds: ["transportation"],
+    asOf: "2026-09-07",
+  });
+  const comparison = (code) => built.requests.find((row) => row.tracking_code === code).response_comparisons[0];
+
+  // The position went unprinted: the text differs, and that is all it does.
+  assert.deepEqual(comparison("214202701C"), {
+    from_publication: EXECUTIVE,
+    to_publication: ADOPTED,
+    source_text_differs: true,
+    differs_after_boilerplate_removed: true,
+    earlier_position_not_printed: false,
+    later_position_not_printed: true,
+  });
+  // Two printed positions that differ: the one case that is a changed answer.
+  assert.equal(comparison("214202702C").differs_after_boilerplate_removed, true);
+  assert.equal(comparison("214202702C").later_position_not_printed, false);
+  assert.equal(comparison("214202702C").earlier_position_not_printed, false);
+  // A position printed where the earlier publication printed none has nothing
+  // before it to have changed from.
+  assert.equal(comparison("214202703C").earlier_position_not_printed, true);
+  assert.equal(comparison("214202703C").later_position_not_printed, false);
+  // The same wrapper sentence twice is no difference of any kind.
+  assert.equal(comparison("214202704C").differs_after_boilerplate_removed, false);
+  assert.equal(comparison("214202704C").later_position_not_printed, false);
+
+  assert.equal(built.counts.responses_differing_after_boilerplate_removed, 3);
+  assert.equal(built.counts.responses_with_later_position_not_printed, 1);
+  assert.equal(built.counts.responses_with_earlier_position_not_printed, 1);
+  assert.equal(built.counts.responses_differing_with_position_printed_in_both, 1);
+  assert.match(built.comparison_semantics.position_not_printed, /not a changed answer/);
+});
+
+test("the retained publications hold 87 answers whose later position went unprinted", () => {
+  // Counted over the answers themselves, so the figure holds for a register
+  // materialized before the comparison carried this state as well as after.
+  let differing = 0;
+  let laterNotPrinted = 0;
+  let earlierNotPrinted = 0;
+  for (const request of requests) {
+    const served = request.versions.filter((version) => version.servable);
+    for (const comparison of request.response_comparisons) {
+      if (!comparison.differs_after_boilerplate_removed) continue;
+      differing += 1;
+      const before = served.find((version) => version.publication === comparison.from_publication);
+      const after = served.find((version) => version.publication === comparison.to_publication);
+      const laterMissing = !responsePrintsPosition(after.response);
+      const earlierMissing = !responsePrintsPosition(before.response);
+      if (laterMissing) laterNotPrinted += 1;
+      if (earlierMissing) earlierNotPrinted += 1;
+      for (const [field, expected] of [
+        ["later_position_not_printed", laterMissing],
+        ["earlier_position_not_printed", earlierMissing],
+      ]) {
+        if (Object.hasOwn(comparison, field)) assert.equal(comparison[field], expected, `${request.tracking_code} ${field}`);
+      }
+    }
+  }
+  assert.equal(differing, 293);
+  assert.equal(laterNotPrinted, 87);
+  assert.equal(earlierNotPrinted, 0);
+  assert.equal(differing - laterNotPrinted - earlierNotPrinted, 206);
 });
 
 test("a reused rank or a similar name never carries a request into another fiscal cycle", () => {

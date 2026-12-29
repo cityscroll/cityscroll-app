@@ -540,6 +540,28 @@ test("A5: every supported board's projection matches its own servable register p
   assert.doesNotMatch(productionSource, /queens-cb-04/);
 });
 
+test("a view read from the lookup states no count of changed answers", () => {
+  // The lookup's figure is the register's own: every request whose answer text
+  // differs after boilerplate removal. That includes a later answer that prints
+  // no position, which the board page reports apart from a changed answer. A
+  // bounded preview cannot separate them, so its reader claims neither count.
+  const boardId = "bronx-cb-03";
+  const canonical = communityBoardBudgetRequestsForBoard(
+    REGISTER_INDEX,
+    readJson(`site/data/community_board_budget_register/${boardId}.json`),
+    boardId,
+  );
+  assert.ok(canonical.position_not_printed_answer_count > 0, "the named board holds unprinted positions");
+  assert.equal(
+    LOOKUP.by_board[boardId].changed_answer_count,
+    canonical.changed_answer_count + canonical.position_not_printed_answer_count,
+  );
+  const fromLookup = boardBudgetRequestsViewFromLookup(LOOKUP, boardId);
+  assert.equal(fromLookup.changed_answer_count, null);
+  assert.equal(fromLookup.position_not_printed_answer_count, null);
+  assert.equal(fromLookup.request_count, canonical.request_count);
+});
+
 test("A5b: the committed lookup is current with the retained register", () => {
   const rebuilt = buildCommunityBoardBudgetRequestsLookup();
   assert.deepEqual(rebuilt, LOOKUP);

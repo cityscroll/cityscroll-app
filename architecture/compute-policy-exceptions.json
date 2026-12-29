@@ -6026,7 +6026,7 @@
       },
       "evidence_digest": "4e922539f2b7e871b1c6211527611e08fe0d6f384e325f3b55b71545260ee318",
       "expires_at": "2027-06-30",
-      "code_digest": "06e3f8cae7c1e3ce47eec69dbe80a4c17dd5caad0eb778813f00213306b470dd"
+      "code_digest": "449efd52cbe16994fc699551f7cf5d569e99d753c82ecb2ccbb99be267b0ce9b"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -9310,7 +9310,7 @@
       },
       "expires_at": "2027-12-31",
       "evidence_digest": "0d3bc63db42b73fc01cc4896a04a40ad6eabba22fc68ee42b79f55f8ab3179de",
-      "code_digest": "4151b3a420d1305178b79c2aef493f537145d00fc64d2cb308fe7eb6510c6c72"
+      "code_digest": "fefe729ae5c909e742d837604b83e2b1ccfd0a982e7ae89e7c73cedbdcd6523d"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -10479,7 +10479,7 @@
       },
       "evidence_digest": "6d819a381c658d33adaa7cdcb77eceb8c9c96dd320a281ca34baa38b9befa2a5",
       "expires_at": "2027-12-31",
-      "code_digest": "d7c49e83f584ffe87cf2fe5293e17adb1aa84ad50a2465b402d294e4670cc106"
+      "code_digest": "6e9bdd2d4c38dbe55934f093411f0bdfafcbe110ac7a34df29ceab2a622f5584"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -10526,7 +10526,7 @@
       },
       "evidence_digest": "5a137e9c697ead3342aaabd84a96ae970332b363c93f5fb21a332b9f0dd0ded2",
       "expires_at": "2027-12-31",
-      "code_digest": "f6346d43413a11285b9395f5cc0330abff9cc7d7a0fb9825dfcded290a014d80"
+      "code_digest": "ecf62a6e30c0a0cbf77e24b4a9da935209873af251d1d8e2eb0e7dc8ca325324"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -13152,6 +13152,287 @@
       "evidence_digest": "e3fbb124a49051dfbe9f8d68f94bf4168a060498c594858489413e540972ed21",
       "expires_at": "2027-12-31",
       "code_digest": "125ff9dd4aae7eb07f987e97ee6fc038a9f0ea1c6cf876671491429a2b19e558"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/community_board_budget_requests.mjs",
+      "symbol": "communityBoardBudgetRequestsForBoard",
+      "owner": "community-boards",
+      "input_scale": {
+        "max_requests": 200,
+        "unit": "budget requests in one community board's register document"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "One board's requests are grouped by the agency that answers them and kept in the board's own priority order. A board document holds at most a few hundred requests, and the reading runs once per board page.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "test/community_board_request_responses.test.mjs",
+        "sampling": "One warm-up call, then five timed calls over the largest board document in the pinned register release (134 requests).",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "52770dff1329cf302cc22a9f0cde52de070e9300a5b64b8d3ed50c4a4ba2f8f4",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 110368,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            3.961500000000001,
+            2.8727499999999964,
+            3.9134579999999914,
+            3.095124999999996,
+            2.548082999999991
+          ],
+          "median": 3.095124999999996
+        }
+      },
+      "evidence_digest": "b92ae037c7df5b9ae521bc76419e60ab8b09ca5f59c847ac1b2a60be18bb1e42",
+      "expires_at": "2027-12-31",
+      "code_digest": "4b66cd8b8b2ecd27867d5a5f050af4587c1152e55dec7d4338bf7557d39afc72"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/community_board_budget_requests.mjs",
+      "symbol": "agencyBudgetRequestsForAgency",
+      "owner": "community-boards",
+      "input_scale": {
+        "max_requests": 5000,
+        "unit": "budget requests across every board document read for one agency page"
+      },
+      "budget": {
+        "value": 200,
+        "unit": "ms"
+      },
+      "rationale": "One agency page reads every board document once, keeps the requests that name the agency, and lists them under the board that made them. The register holds a few thousand requests in one fiscal cycle, and the reading runs once per agency page at build time.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "test/community_board_request_responses.test.mjs",
+        "sampling": "One warm-up call, then five timed calls over all 59 board documents in the pinned register release (3809 requests), for the agency that answers the most of them (818).",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "f5b9380a5d66bbfd62e6ef249c326572481e92fc82dba7d94d24b30e4c6a833f",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 174096,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            58.98587500000002,
+            78.71674999999999,
+            55.933875,
+            56.205040999999994,
+            59.14512499999995
+          ],
+          "median": 58.98587500000002
+        }
+      },
+      "evidence_digest": "33dd1afbc976e1918d943374ffaaed11511427267f71ecb5cec07b2b2b9c0acb",
+      "expires_at": "2027-12-31",
+      "code_digest": "e4d7209c89bf893af3e68ee342e453303ff83091c3214ce1ed30d692ebc4b033"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "warehouse/lib/community_board_budget_register.mjs",
+      "symbol": "buildCommunityBoardBudgetRegister",
+      "owner": "community-boards",
+      "input_scale": {
+        "max_rows": 20000,
+        "unit": "publisher rows across the retained publications of one fiscal cycle"
+      },
+      "budget": {
+        "value": 2000,
+        "unit": "ms"
+      },
+      "rationale": "The register is materialized offline from the retained publications: each row is keyed on its full tracking code, and each request's served versions are compared once. It runs when a publication is acquired, never on a resident request.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up build, then five timed builds from the 3 retained publications (11427 publisher rows), each checked against the digest its fixture manifest records.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "dedcc5613bd6efdfd632d9aa1221fc4a42a3c021391e1a0afc196614c2d9c723",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 294144,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            343.803625,
+            436.17270899999994,
+            515.2060410000001,
+            394.5169579999997,
+            394.512917
+          ],
+          "median": 394.5169579999997
+        }
+      },
+      "evidence_digest": "ace2730f67b72f9a8b56087dae86a1e6837eacae1bb212541986bf658aa1f04a",
+      "expires_at": "2027-12-31",
+      "code_digest": "f7c36700a23dda8422fa7167a0c6a513155718da7d5ae4e21f70fb065b4b0e9b"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_community_board_budget_requests_lookup.mjs",
+      "symbol": "buildCommunityBoardBudgetRequestsLookup",
+      "owner": "community-boards",
+      "input_scale": {
+        "max_requests": 5000,
+        "unit": "budget requests across every board document projected into one lookup"
+      },
+      "budget": {
+        "value": 500,
+        "unit": "ms"
+      },
+      "rationale": "The Near You lookup is built offline: each board's register document is read once into the board reading, and a bounded preview of it is kept. It runs when the register is refreshed, never on a resident request.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "test/near_you_board_budget_requests.test.mjs",
+        "sampling": "One warm-up build, then five timed builds of the whole lookup from the 59 board documents in the pinned register release (3809 requests), with the inputs already read.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "0886a321d16d954dbc02c2f5bbc6fd92784fb46a3f840855afe2788a22c52cca",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 112688,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            76.52358300000003,
+            80.78470800000002,
+            97.42595800000004,
+            59.28491699999995,
+            90.57279200000005
+          ],
+          "median": 80.78470800000002
+        }
+      },
+      "evidence_digest": "198827cb07b5722239cec95c1985c986369d96eb361e9d61fef9b896d6bb03e4",
+      "expires_at": "2027-12-31",
+      "code_digest": "f65aad97e78f5263d0aa8dc31bd32eb6d56a50703eb80c5582b543e63c49fba2"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_community_board_budget_requests_lookup.mjs",
+      "symbol": "differingAnswerRequestCount",
+      "owner": "community-boards",
+      "input_scale": {
+        "max_requests": 200,
+        "unit": "budget requests in one community board's reading"
+      },
+      "budget": {
+        "value": 500,
+        "unit": "ms"
+      },
+      "rationale": "Counting one board's requests whose answer text differs walks that board's requests and the two or three answers each one carries. It runs once per board inside the offline lookup build.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "test/near_you_board_budget_requests.test.mjs",
+        "sampling": "Timed inside the whole lookup build, which calls it once for each of the 59 boards: one warm-up build, then five timed builds over 3809 requests. The figure is the whole build, so it bounds this count from above.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "0886a321d16d954dbc02c2f5bbc6fd92784fb46a3f840855afe2788a22c52cca",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 112688,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            76.52358300000003,
+            80.78470800000002,
+            97.42595800000004,
+            59.28491699999995,
+            90.57279200000005
+          ],
+          "median": 80.78470800000002
+        }
+      },
+      "evidence_digest": "3042c6ab4ec2ab66f5675faf6d93d78e87a701313baed2adca02852e7c8a79c7",
+      "expires_at": "2027-12-31",
+      "code_digest": "55aa1c1c2e5b31fee9502f1ec282a3e93dfb92ae007c0aa6d07f4dfb75276126"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/community_board_budget_requests.mjs",
+      "symbol": "boardBudgetRequestsViewFromLookup",
+      "owner": "community-boards",
+      "input_scale": {
+        "max_requests": 3,
+        "unit": "preview requests one board carries in the Near You lookup"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "Reading one board out of the lookup maps the two or three servable publications and the board's bounded preview of at most three requests. It runs once per Near You document.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "test/near_you_board_budget_requests.test.mjs",
+        "sampling": "One warm-up pass, then five timed passes that each read all 59 boards out of the pinned lookup, so one sample covers 59 calls.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "ada6a3999122d14e77f4d3728be61b73cb32d26b123e5c559cbd9e1f314f2ddc",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 54944,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            0.6605830000000026,
+            1.5234160000000045,
+            0.9858340000000041,
+            1.0068330000000003,
+            1.1723339999999993
+          ],
+          "median": 1.0068330000000003
+        }
+      },
+      "evidence_digest": "234bcf35a20759fa0623ca1b5c99b75ffa46e96cc201439fee88f4e63a055f55",
+      "expires_at": "2027-12-31",
+      "code_digest": "1e68452a07ea350961ed49ee9c011b57a9dd0a67ba6d37bf2d07cd562c950e54"
     }
   ]
 }

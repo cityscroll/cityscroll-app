@@ -19,7 +19,7 @@
  * inside one fiscal cycle — and a board page and an agency page that disagreed
  * about which requests exist would be two answers to one question.
  *
- * Four distinctions the copy holds open, because collapsing any of them is how
+ * Five distinctions the copy holds open, because collapsing any of them is how
  * a list like this starts lying:
  *
  *  - a request is what the board asked for; a response is the written answer
@@ -31,6 +31,9 @@
  *  - an answer whose text changed only because the publisher's wrapper sentence
  *    moved is not a changed answer. The register measures both, and this
  *    reading says which one happened.
+ *  - an answer whose later publication prints the wrapper sentence and no
+ *    position after it is not a changed answer either. Nothing was printed to
+ *    compare, so it is reported as a position that was not printed.
  *  - a publication the publisher dated after the day it was read is not a
  *    resident-facing answer. Only the servable publications are read here.
  *
@@ -173,6 +176,59 @@ function budgetRequestRank(rank) {
   });
 }
 
+const BUDGET_REQUEST_WRAPPER_BEFORE_A_POSITION = /^omb supports the agency.s position as follows:\s*/;
+const BUDGET_REQUEST_ROUND_LABEL = /\b(?:executive|adopted)\b/g;
+const BUDGET_REQUEST_WRAPPER_WITHOUT_A_POSITION = /^omb supports the agency.s position[.:]?$/;
+
+/**
+ * Whether a published answer prints a position at all.
+ *
+ * The publisher sometimes prints its wrapper sentence — "OMB supports the
+ * agency's position." — and nothing after it. That answer says a position
+ * exists without saying what it is. This is the register's own rule, applied to
+ * the published text so a register materialized before it stated the result on
+ * each comparison is read the same way as one that does.
+ */
+function budgetRequestPrintsPosition(response) {
+  const remainder = String(response ?? "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase()
+    .replace(BUDGET_REQUEST_WRAPPER_BEFORE_A_POSITION, "")
+    .replace(BUDGET_REQUEST_ROUND_LABEL, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  return remainder !== "" && !BUDGET_REQUEST_WRAPPER_WITHOUT_A_POSITION.test(remainder);
+}
+
+/**
+ * What one comparison establishes about the answer it ends on.
+ *
+ * Four findings and they never overlap: two printed positions that differ, a
+ * publisher wrapper that moved around the same words, a later publication that
+ * prints no position, and an earlier one that printed none. Only the first is a
+ * changed answer. The last two have one side missing, so there is nothing to
+ * call a change.
+ */
+function budgetRequestComparisonState(comparison, previous, version) {
+  if (!comparison) {
+    return { changed: null, wrapper_only: null, position_not_printed: null, earlier_position_not_printed: null };
+  }
+  const differs = comparison.differs_after_boilerplate_removed === true;
+  const laterNotPrinted = differs && (typeof comparison.later_position_not_printed === "boolean"
+    ? comparison.later_position_not_printed
+    : !budgetRequestPrintsPosition(version?.response));
+  const earlierNotPrinted = differs && !laterNotPrinted && (typeof comparison.earlier_position_not_printed === "boolean"
+    ? comparison.earlier_position_not_printed
+    : !budgetRequestPrintsPosition(previous?.response));
+  return {
+    changed: differs && !laterNotPrinted && !earlierNotPrinted,
+    wrapper_only: comparison.source_text_differs === true && !differs,
+    position_not_printed: laterNotPrinted,
+    earlier_position_not_printed: earlierNotPrinted,
+  };
+}
+
 /**
  * One request, read from the register's retained versions.
  *
@@ -206,14 +262,14 @@ function budgetRequestRow(request, { source, projectLinks = null }) {
       // answer's meaning is as often the last one as the first.
       response: budgetRequestClean(version?.response, BUDGET_REQUEST_TEXT_LIMIT) || null,
       previous_publication_date: previous ? budgetRequestIsoDay(previous?.publication_date) : null,
-      // "Changed" means the answer reads differently once the publisher's own
-      // wrapper sentence and round label are set aside. A publication where
-      // only that wrapper moved is reported as exactly that, because reading it
-      // as a new answer would invent a civic event out of a budget stage label.
-      changed: comparison ? comparison.differs_after_boilerplate_removed === true : null,
-      wrapper_only: comparison
-        ? comparison.source_text_differs === true && comparison.differs_after_boilerplate_removed !== true
-        : null,
+      // "Changed" means both publications print a position and the two read
+      // differently once the publisher's own wrapper sentence and round label
+      // are set aside. A publication where only that wrapper moved is reported
+      // as exactly that, because reading it as a new answer would invent a
+      // civic event out of a budget stage label. A publication that prints no
+      // position is reported as that, because a position nobody printed cannot
+      // be shown to have changed.
+      ...budgetRequestComparisonState(comparison, previous, version),
     });
   });
 
@@ -242,6 +298,7 @@ function budgetRequestRow(request, { source, projectLinks = null }) {
     project_links: projectLinks?.forRequest(request?.board_id, code) || null,
     latest_answer: answers[answers.length - 1],
     changed_answer: answers.some((answer) => answer.changed === true),
+    position_not_printed_answer: answers.some((answer) => answer.position_not_printed === true),
     source_url: source.source_url,
   });
 }
@@ -281,6 +338,7 @@ function budgetRequestBase(schema) {
     state: BUDGET_REQUEST_STATES.UNAVAILABLE,
     request_count: 0,
     changed_answer_count: 0,
+    position_not_printed_answer_count: 0,
     fiscal_years: Object.freeze([]),
     publications: Object.freeze([]),
     source: Object.freeze({ publisher: null, name: null, source_url: null, dataset_id: null, as_of: null }),
@@ -349,6 +407,7 @@ export function communityBoardBudgetRequestsForBoard(index, document, bodyId, { 
       agency: group.agency,
       request_count: group.requests.length,
       changed_answer_count: group.requests.filter((row) => row.changed_answer).length,
+      position_not_printed_answer_count: group.requests.filter((row) => row.position_not_printed_answer).length,
       collapsed: position >= BUDGET_REQUEST_VISIBLE_GROUPS,
       requests: group.requests,
     })));
@@ -360,6 +419,7 @@ export function communityBoardBudgetRequestsForBoard(index, document, bodyId, { 
     request_count: rows.length,
     agency_count: groups.length,
     changed_answer_count: rows.filter((row) => row.changed_answer).length,
+    position_not_printed_answer_count: rows.filter((row) => row.position_not_printed_answer).length,
     fiscal_years: Object.freeze([...new Set(rows.map((row) => row.fiscal_year).filter(Number.isInteger))].sort()),
   });
 }
@@ -388,6 +448,7 @@ export function agencyBudgetRequestsForAgency(index, documents, agencyId, { boar
   const fiscalYears = [];
   let requestCount = 0;
   let changedCount = 0;
+  let positionNotPrintedCount = 0;
   for (const document of documentList) {
     const boardId = budgetRequestClean(document?.board_id, 80);
     if (!BUDGET_REQUEST_BODY_ID.test(boardId)) continue;
@@ -398,6 +459,7 @@ export function agencyBudgetRequestsForAgency(index, documents, agencyId, { boar
     if (!rows.length) continue;
     requestCount += rows.length;
     changedCount += rows.filter((row) => row.changed_answer).length;
+    positionNotPrintedCount += rows.filter((row) => row.position_not_printed_answer).length;
     for (const row of rows) fiscalYears.push(row.fiscal_year);
     boards.push({
       board_id: boardId,
@@ -405,6 +467,7 @@ export function agencyBudgetRequestsForAgency(index, documents, agencyId, { boar
       href: communityBoardPageHref(boardId),
       request_count: rows.length,
       changed_answer_count: rows.filter((row) => row.changed_answer).length,
+      position_not_printed_answer_count: rows.filter((row) => row.position_not_printed_answer).length,
       requests: Object.freeze(rows),
     });
   }
@@ -437,6 +500,7 @@ export function agencyBudgetRequestsForAgency(index, documents, agencyId, { boar
     board_count: ordered.length,
     request_count: requestCount,
     changed_answer_count: changedCount,
+    position_not_printed_answer_count: positionNotPrintedCount,
     fiscal_years: Object.freeze([...new Set(fiscalYears.filter(Number.isInteger))].sort()),
   });
 }
@@ -503,6 +567,8 @@ const BUDGET_REQUEST_STRINGS = {
     cbbr_changed_none: "No request here carries an answer that reads differently between the two publications.",
     cbbr_changed_one: "One request carries an answer that reads differently in the later publication.",
     cbbr_changed: "{count} requests carry an answer that reads differently in the later publication.",
+    cbbr_position_not_printed_one: "One request carries a later answer that does not print the agency's position. That is not counted as a changed answer.",
+    cbbr_position_not_printed: "{count} requests carry a later answer that does not print the agency's position. Those are not counted as changed answers.",
     cbbr_scope_lead: "Choose an agency:",
     cbbr_group_count_one: "1 request",
     cbbr_group_count: "{count} requests",
@@ -522,6 +588,7 @@ const BUDGET_REQUEST_STRINGS = {
     cbbr_answer_on: "Published {date}",
     cbbr_answer_changed: "This answer reads differently from the one published {date}.",
     cbbr_answer_wrapper_only: "Between {date} and this publication only the publisher's wrapper sentence changed. The answer itself reads the same.",
+    cbbr_answer_position_not_printed: "This publication does not print the agency's position. That is not a change from the answer published {date}.",
     cbbr_answer_same: "This answer reads the same as the one published {date}.",
     cbbr_explanation_heading: "What the board wrote",
     cbbr_location: "Location the board gave: {location}",
@@ -564,6 +631,8 @@ const BUDGET_REQUEST_STRINGS = {
     cbbr_changed_none: "Ninguna solicitud de aquí tiene una respuesta que se lea distinta entre las dos publicaciones.",
     cbbr_changed_one: "Una solicitud tiene una respuesta que se lee distinta en la publicación posterior.",
     cbbr_changed: "{count} solicitudes tienen una respuesta que se lee distinta en la publicación posterior.",
+    cbbr_position_not_printed_one: "Una solicitud tiene una respuesta posterior que no imprime la postura de la agencia. No se cuenta como respuesta cambiada.",
+    cbbr_position_not_printed: "{count} solicitudes tienen una respuesta posterior que no imprime la postura de la agencia. No se cuentan como respuestas cambiadas.",
     cbbr_scope_lead: "Elija una agencia:",
     cbbr_group_count_one: "1 solicitud",
     cbbr_group_count: "{count} solicitudes",
@@ -583,6 +652,7 @@ const BUDGET_REQUEST_STRINGS = {
     cbbr_answer_on: "Publicada el {date}",
     cbbr_answer_changed: "Esta respuesta se lee distinta de la publicada el {date}.",
     cbbr_answer_wrapper_only: "Entre el {date} y esta publicación solo cambió la frase envolvente del publicador. La respuesta en sí se lee igual.",
+    cbbr_answer_position_not_printed: "Esta publicación no imprime la postura de la agencia. Eso no es un cambio respecto de la respuesta publicada el {date}.",
     cbbr_answer_same: "Esta respuesta se lee igual que la publicada el {date}.",
     cbbr_explanation_heading: "Lo que escribió la junta",
     cbbr_location: "Ubicación indicada por la junta: {location}",
@@ -625,6 +695,8 @@ const BUDGET_REQUEST_STRINGS = {
     cbbr_changed_none: "Aucune demande ici ne porte une réponse qui se lise différemment entre les deux publications.",
     cbbr_changed_one: "Une demande porte une réponse qui se lit différemment dans la publication ultérieure.",
     cbbr_changed: "{count} demandes portent une réponse qui se lit différemment dans la publication ultérieure.",
+    cbbr_position_not_printed_one: "Une demande porte une réponse ultérieure qui n'imprime pas la position de l'agence. Elle n'est pas comptée comme une réponse modifiée.",
+    cbbr_position_not_printed: "{count} demandes portent une réponse ultérieure qui n'imprime pas la position de l'agence. Elles ne sont pas comptées comme des réponses modifiées.",
     cbbr_scope_lead: "Choisissez une agence :",
     cbbr_group_count_one: "1 demande",
     cbbr_group_count: "{count} demandes",
@@ -644,6 +716,7 @@ const BUDGET_REQUEST_STRINGS = {
     cbbr_answer_on: "Publiée le {date}",
     cbbr_answer_changed: "Cette réponse se lit différemment de celle publiée le {date}.",
     cbbr_answer_wrapper_only: "Entre le {date} et cette publication, seule la phrase d'encadrement de l'éditeur a changé. La réponse elle-même se lit à l'identique.",
+    cbbr_answer_position_not_printed: "Cette publication n'imprime pas la position de l'agence. Ce n'est pas un changement par rapport à la réponse publiée le {date}.",
     cbbr_answer_same: "Cette réponse se lit comme celle publiée le {date}.",
     cbbr_explanation_heading: "Ce que le conseil a écrit",
     cbbr_location: "Emplacement indiqué par le conseil : {location}",
@@ -686,6 +759,8 @@ const BUDGET_REQUEST_STRINGS = {
     cbbr_changed_none: "Okenn demann isit la pa gen yon repons ki li diferan ant de piblikasyon yo.",
     cbbr_changed_one: "Yon demann gen yon repons ki li diferan nan piblikasyon ki vin apre a.",
     cbbr_changed: "{count} demann gen yon repons ki li diferan nan piblikasyon ki vin apre a.",
+    cbbr_position_not_printed_one: "Yon demann gen yon repons ki vin apre ki pa enprime pozisyon ajans lan. Yo pa konte l kòm yon repons ki chanje.",
+    cbbr_position_not_printed: "{count} demann gen yon repons ki vin apre ki pa enprime pozisyon ajans lan. Yo pa konte yo kòm repons ki chanje.",
     cbbr_scope_lead: "Chwazi yon ajans:",
     cbbr_group_count_one: "1 demann",
     cbbr_group_count: "{count} demann",
@@ -705,6 +780,7 @@ const BUDGET_REQUEST_STRINGS = {
     cbbr_answer_on: "Pibliye {date}",
     cbbr_answer_changed: "Repons sa a li diferan de sa yo te pibliye {date} a.",
     cbbr_answer_wrapper_only: "Ant {date} ak piblikasyon sa a, se sèlman fraz ankadreman piblikatè a ki chanje. Repons lan menm li menm jan.",
+    cbbr_answer_position_not_printed: "Piblikasyon sa a pa enprime pozisyon ajans lan. Sa pa yon chanjman parapò ak repons yo te pibliye {date} a.",
     cbbr_answer_same: "Repons sa a li menm jan ak sa yo te pibliye {date} a.",
     cbbr_explanation_heading: "Sa konsèy la te ekri",
     cbbr_location: "Kote konsèy la te bay: {location}",
@@ -747,6 +823,8 @@ const BUDGET_REQUEST_STRINGS = {
     cbbr_changed_none: "Ни один запрос здесь не имеет ответа, который читался бы иначе в двух публикациях.",
     cbbr_changed_one: "Один запрос имеет ответ, который читается иначе в более поздней публикации.",
     cbbr_changed: "Запросов с ответом, который читается иначе в более поздней публикации: {count}.",
+    cbbr_position_not_printed_one: "Один запрос имеет более поздний ответ, в котором позиция ведомства не напечатана. Он не считается изменённым ответом.",
+    cbbr_position_not_printed: "Запросов с более поздним ответом, в котором позиция ведомства не напечатана: {count}. Они не считаются изменёнными ответами.",
     cbbr_scope_lead: "Выберите ведомство:",
     cbbr_group_count_one: "1 запрос",
     cbbr_group_count: "запросов: {count}",
@@ -766,6 +844,7 @@ const BUDGET_REQUEST_STRINGS = {
     cbbr_answer_on: "Опубликовано {date}",
     cbbr_answer_changed: "Этот ответ читается иначе, чем опубликованный {date}.",
     cbbr_answer_wrapper_only: "Между {date} и этой публикацией изменилась только обрамляющая фраза издателя. Сам ответ читается так же.",
+    cbbr_answer_position_not_printed: "В этой публикации позиция ведомства не напечатана. Это не изменение по сравнению с ответом, опубликованным {date}.",
     cbbr_answer_same: "Этот ответ читается так же, как опубликованный {date}.",
     cbbr_explanation_heading: "Что написал совет",
     cbbr_location: "Место, указанное советом: {location}",
@@ -808,6 +887,8 @@ const BUDGET_REQUEST_STRINGS = {
     cbbr_changed_none: "এখানে কোনো অনুরোধের উত্তর দুই প্রকাশনার মধ্যে ভিন্নভাবে পড়া যায় না।",
     cbbr_changed_one: "একটি অনুরোধের উত্তর পরবর্তী প্রকাশনায় ভিন্নভাবে পড়া যায়।",
     cbbr_changed: "{count}টি অনুরোধের উত্তর পরবর্তী প্রকাশনায় ভিন্নভাবে পড়া যায়।",
+    cbbr_position_not_printed_one: "একটি অনুরোধের পরবর্তী উত্তরে সংস্থার অবস্থান ছাপা হয়নি। এটিকে পরিবর্তিত উত্তর হিসেবে গণনা করা হয় না।",
+    cbbr_position_not_printed: "{count}টি অনুরোধের পরবর্তী উত্তরে সংস্থার অবস্থান ছাপা হয়নি। এগুলোকে পরিবর্তিত উত্তর হিসেবে গণনা করা হয় না।",
     cbbr_scope_lead: "একটি সংস্থা বেছে নিন:",
     cbbr_group_count_one: "১টি অনুরোধ",
     cbbr_group_count: "{count}টি অনুরোধ",
@@ -827,6 +908,7 @@ const BUDGET_REQUEST_STRINGS = {
     cbbr_answer_on: "প্রকাশিত {date}",
     cbbr_answer_changed: "এই উত্তরটি {date} তারিখে প্রকাশিত উত্তর থেকে ভিন্নভাবে পড়া যায়।",
     cbbr_answer_wrapper_only: "{date} ও এই প্রকাশনার মধ্যে শুধু প্রকাশকের মোড়ক বাক্যটি বদলেছে। উত্তরটি নিজে একইভাবে পড়া যায়।",
+    cbbr_answer_position_not_printed: "এই প্রকাশনায় সংস্থার অবস্থান ছাপা হয়নি। এটি {date} তারিখে প্রকাশিত উত্তর থেকে কোনো পরিবর্তন নয়।",
     cbbr_answer_same: "এই উত্তরটি {date} তারিখে প্রকাশিত উত্তরের মতোই পড়া যায়।",
     cbbr_explanation_heading: "বোর্ড যা লিখেছে",
     cbbr_location: "বোর্ডের দেওয়া অবস্থান: {location}",
@@ -869,6 +951,8 @@ const BUDGET_REQUEST_STRINGS = {
     cbbr_changed_none: "此处没有任何请求的答复在两次公布之间读起来有所不同。",
     cbbr_changed_one: "有 1 项请求的答复在较晚一次公布中读起来有所不同。",
     cbbr_changed: "有 {count} 项请求的答复在较晚一次公布中读起来有所不同。",
+    cbbr_position_not_printed_one: "有 1 项请求的较晚答复没有印出该机构的立场，不计为答复有变化。",
+    cbbr_position_not_printed: "有 {count} 项请求的较晚答复没有印出该机构的立场，不计为答复有变化。",
     cbbr_scope_lead: "选择一个机构：",
     cbbr_group_count_one: "1 项请求",
     cbbr_group_count: "{count} 项请求",
@@ -888,6 +972,7 @@ const BUDGET_REQUEST_STRINGS = {
     cbbr_answer_on: "公布于 {date}",
     cbbr_answer_changed: "该答复与 {date} 公布的那份读起来不同。",
     cbbr_answer_wrapper_only: "在 {date} 与本次公布之间，只有发布方的外层套语发生了变化，答复本身读起来相同。",
+    cbbr_answer_position_not_printed: "本次公布没有印出该机构的立场。这并不是相对于 {date} 公布的答复的变化。",
     cbbr_answer_same: "该答复与 {date} 公布的那份读起来相同。",
     cbbr_explanation_heading: "委员会写下的内容",
     cbbr_location: "委员会给出的地点：{location}",
@@ -930,6 +1015,8 @@ const BUDGET_REQUEST_STRINGS = {
     cbbr_changed_none: "여기에는 두 차례 공개 사이에 다르게 읽히는 답변을 가진 요청이 없습니다.",
     cbbr_changed_one: "요청 1건의 답변이 나중 공개본에서 다르게 읽힙니다.",
     cbbr_changed: "요청 {count}건의 답변이 나중 공개본에서 다르게 읽힙니다.",
+    cbbr_position_not_printed_one: "요청 1건의 나중 답변에는 기관의 입장이 실려 있지 않습니다. 바뀐 답변으로 세지 않습니다.",
+    cbbr_position_not_printed: "요청 {count}건의 나중 답변에는 기관의 입장이 실려 있지 않습니다. 바뀐 답변으로 세지 않습니다.",
     cbbr_scope_lead: "기관을 선택하세요:",
     cbbr_group_count_one: "요청 1건",
     cbbr_group_count: "요청 {count}건",
@@ -949,6 +1036,7 @@ const BUDGET_REQUEST_STRINGS = {
     cbbr_answer_on: "{date} 공개",
     cbbr_answer_changed: "이 답변은 {date}에 공개된 답변과 다르게 읽힙니다.",
     cbbr_answer_wrapper_only: "{date}과 이번 공개 사이에는 발행 기관의 감싸는 문장만 바뀌었습니다. 답변 자체는 같게 읽힙니다.",
+    cbbr_answer_position_not_printed: "이번 공개본에는 기관의 입장이 실려 있지 않습니다. 이는 {date}에 공개된 답변에서 바뀐 것이 아닙니다.",
     cbbr_answer_same: "이 답변은 {date}에 공개된 답변과 같게 읽힙니다.",
     cbbr_explanation_heading: "위원회가 쓴 내용",
     cbbr_location: "위원회가 밝힌 위치: {location}",
@@ -991,6 +1079,8 @@ const BUDGET_REQUEST_STRINGS = {
     cbbr_changed_none: "لا يحمل أي طلب هنا جوابًا يُقرأ بصورة مختلفة بين النشرتين.",
     cbbr_changed_one: "يحمل طلب واحد جوابًا يُقرأ بصورة مختلفة في النشرة الأحدث.",
     cbbr_changed: "تحمل {count} طلبات جوابًا يُقرأ بصورة مختلفة في النشرة الأحدث.",
+    cbbr_position_not_printed_one: "يحمل طلب واحد جوابًا أحدث لا يطبع موقف الوكالة. ولا يُحتسب جوابًا متغيّرًا.",
+    cbbr_position_not_printed: "تحمل {count} طلبات جوابًا أحدث لا يطبع موقف الوكالة. ولا تُحتسب أجوبة متغيّرة.",
     cbbr_scope_lead: "اختر وكالة:",
     cbbr_group_count_one: "طلب واحد",
     cbbr_group_count: "{count} طلبًا",
@@ -1010,6 +1100,7 @@ const BUDGET_REQUEST_STRINGS = {
     cbbr_answer_on: "نُشر في {date}",
     cbbr_answer_changed: "يُقرأ هذا الجواب بصورة مختلفة عن الجواب المنشور في {date}.",
     cbbr_answer_wrapper_only: "بين {date} وهذه النشرة تغيّرت جملة الإطار الخاصة بالناشر فقط، أما الجواب نفسه فيُقرأ كما هو.",
+    cbbr_answer_position_not_printed: "لا تطبع هذه النشرة موقف الوكالة. وليس ذلك تغييرًا عن الجواب المنشور في {date}.",
     cbbr_answer_same: "يُقرأ هذا الجواب كما الجواب المنشور في {date}.",
     cbbr_explanation_heading: "ما كتبه المجلس",
     cbbr_location: "الموقع الذي ذكره المجلس: {location}",
@@ -1052,6 +1143,8 @@ const BUDGET_REQUEST_STRINGS = {
     cbbr_changed_none: "یہاں کسی درخواست کا جواب دونوں اشاعتوں کے درمیان مختلف نہیں پڑھا جاتا۔",
     cbbr_changed_one: "ایک درخواست کا جواب بعد کی اشاعت میں مختلف پڑھا جاتا ہے۔",
     cbbr_changed: "{count} درخواستوں کا جواب بعد کی اشاعت میں مختلف پڑھا جاتا ہے۔",
+    cbbr_position_not_printed_one: "ایک درخواست کے بعد کے جواب میں ادارے کا مؤقف نہیں چھاپا گیا۔ اسے بدلا ہوا جواب شمار نہیں کیا جاتا۔",
+    cbbr_position_not_printed: "{count} درخواستوں کے بعد کے جواب میں ادارے کا مؤقف نہیں چھاپا گیا۔ انہیں بدلے ہوئے جواب شمار نہیں کیا جاتا۔",
     cbbr_scope_lead: "ایک ادارہ منتخب کریں:",
     cbbr_group_count_one: "1 درخواست",
     cbbr_group_count: "{count} درخواستیں",
@@ -1071,6 +1164,7 @@ const BUDGET_REQUEST_STRINGS = {
     cbbr_answer_on: "{date} کو شائع ہوا",
     cbbr_answer_changed: "یہ جواب {date} کو شائع ہونے والے جواب سے مختلف پڑھا جاتا ہے۔",
     cbbr_answer_wrapper_only: "{date} اور اس اشاعت کے درمیان صرف ناشر کا احاطہ کرنے والا جملہ بدلا۔ جواب خود ویسا ہی پڑھا جاتا ہے۔",
+    cbbr_answer_position_not_printed: "اس اشاعت میں ادارے کا مؤقف نہیں چھاپا گیا۔ یہ {date} کو شائع ہونے والے جواب سے کوئی تبدیلی نہیں ہے۔",
     cbbr_answer_same: "یہ جواب {date} کو شائع ہونے والے جواب جیسا ہی پڑھا جاتا ہے۔",
     cbbr_explanation_heading: "بورڈ نے کیا لکھا",
     cbbr_location: "بورڈ کا بتایا ہوا مقام: {location}",
@@ -1113,6 +1207,8 @@ const BUDGET_REQUEST_STRINGS = {
     cbbr_changed_none: "Żaden wniosek tutaj nie ma odpowiedzi, która czyta się inaczej między dwiema publikacjami.",
     cbbr_changed_one: "Jeden wniosek ma odpowiedź, która czyta się inaczej w późniejszej publikacji.",
     cbbr_changed: "Wniosków z odpowiedzią, która czyta się inaczej w późniejszej publikacji: {count}.",
+    cbbr_position_not_printed_one: "Jeden wniosek ma późniejszą odpowiedź, która nie drukuje stanowiska agencji. Nie jest liczona jako zmieniona odpowiedź.",
+    cbbr_position_not_printed: "Wniosków z późniejszą odpowiedzią, która nie drukuje stanowiska agencji: {count}. Nie są liczone jako zmienione odpowiedzi.",
     cbbr_scope_lead: "Wybierz agencję:",
     cbbr_group_count_one: "1 wniosek",
     cbbr_group_count: "wnioski: {count}",
@@ -1132,6 +1228,7 @@ const BUDGET_REQUEST_STRINGS = {
     cbbr_answer_on: "Opublikowano {date}",
     cbbr_answer_changed: "Ta odpowiedź czyta się inaczej niż ta opublikowana {date}.",
     cbbr_answer_wrapper_only: "Między {date} a tą publikacją zmieniło się wyłącznie zdanie ramowe wydawcy. Sama odpowiedź czyta się tak samo.",
+    cbbr_answer_position_not_printed: "Ta publikacja nie drukuje stanowiska agencji. To nie jest zmiana względem odpowiedzi opublikowanej {date}.",
     cbbr_answer_same: "Ta odpowiedź czyta się tak samo jak ta opublikowana {date}.",
     cbbr_explanation_heading: "Co napisała rada",
     cbbr_location: "Lokalizacja podana przez radę: {location}",
@@ -1224,27 +1321,42 @@ function budgetRequestRankSentence(request, t) {
 /**
  * One published answer, with what changed since the answer before it.
  *
- * The three notes are three different findings and never collapse into one: the
- * answer reads differently, only the publisher's wrapper sentence moved, or
- * nothing changed at all. The middle case is the one that would otherwise be
- * reported as a new civic outcome when a budget stage label moved.
+ * The four notes are four different findings and never collapse into one: the
+ * answer reads differently, this publication prints no position, only the
+ * publisher's wrapper sentence moved, or nothing changed at all. The second and
+ * third are the ones that would otherwise be reported as a new civic outcome,
+ * when a position went unprinted or a budget stage label moved.
  */
+function budgetRequestAnswerState(answer) {
+  if (answer.changed === true) return "changed";
+  if (answer.position_not_printed === true) return "position_not_printed";
+  if (answer.earlier_position_not_printed === true) return "earlier_position_not_printed";
+  return answer.wrapper_only === true ? "wrapper_only" : "same";
+}
+
 function budgetRequestAnswerNote(answer, t, lang, { compact = false } = {}) {
   if (answer.changed === null) return null;
-  // A compact row reports only a difference. An unchanged answer is stated once
-  // in the section header, not again on every row.
-  if (compact && answer.changed !== true) return null;
+  const state = budgetRequestAnswerState(answer);
+  // A compact row reports only a difference or a position that went unprinted,
+  // because the one answer it shows is then the bare wrapper sentence. An
+  // unchanged answer is stated once in the section header, not on every row.
+  if (compact && state !== "changed" && state !== "position_not_printed") return null;
   const previous = budgetRequestFormatDay(answer.previous_publication_date, lang);
   if (!previous) return null;
-  if (answer.changed) return t("cbbr_answer_changed", { date: previous });
-  if (answer.wrapper_only) return t("cbbr_answer_wrapper_only", { date: previous });
+  if (state === "changed") return t("cbbr_answer_changed", { date: previous });
+  if (state === "position_not_printed") return t("cbbr_answer_position_not_printed", { date: previous });
+  // A position printed where the earlier publication printed none has nothing
+  // before it to compare, and no retained publication holds one. It is given
+  // no sentence rather than one written for a different finding.
+  if (state === "earlier_position_not_printed") return null;
+  if (state === "wrapper_only") return t("cbbr_answer_wrapper_only", { date: previous });
   return t("cbbr_answer_same", { date: previous });
 }
 
 function budgetRequestAnswerMarkup(answer, t, lang, { compact = false } = {}) {
   const day = budgetRequestFormatDay(answer.publication_date, lang);
   const note = budgetRequestAnswerNote(answer, t, lang, { compact });
-  const state = answer.changed === true ? "changed" : (answer.wrapper_only === true ? "wrapper_only" : "same");
+  const state = budgetRequestAnswerState(answer);
   return `<li class="board-budget-request-answer" data-publication="${budgetRequestEsc(answer.publication)}"`
     + ` data-answer-state="${budgetRequestEsc(state)}">`
     + (day ? `<span class="board-budget-request-answer-date">${budgetRequestEsc(t("cbbr_answer_on", { date: day }))}</span> ` : "")
@@ -1387,7 +1499,24 @@ function budgetRequestChangedLine(view, t, lang, className) {
     : (view.changed_answer_count === 1
       ? t("cbbr_changed_one")
       : t("cbbr_changed", { count: budgetRequestFormatCount(view.changed_answer_count, lang) }));
-  return `<p class="muted node-muted ${budgetRequestEsc(className)}-changed" data-changed-answer-count="${budgetRequestEsc(String(view.changed_answer_count))}">${budgetRequestEsc(text)}</p>`;
+  return `<p class="muted node-muted ${budgetRequestEsc(className)}-changed" data-changed-answer-count="${budgetRequestEsc(String(view.changed_answer_count))}">${budgetRequestEsc(text)}</p>`
+    + budgetRequestPositionNotPrintedLine(view, t, lang, className);
+}
+
+/**
+ * How many requests carry a later answer that prints no position.
+ *
+ * Said beside the changed-answer count and never inside it, so a reader who
+ * sees fewer changed answers than differing texts is told where the rest went.
+ * A surface with none says nothing.
+ */
+function budgetRequestPositionNotPrintedLine(view, t, lang, className) {
+  const count = Number.isInteger(view.position_not_printed_answer_count) ? view.position_not_printed_answer_count : 0;
+  if (count === 0) return "";
+  const text = count === 1
+    ? t("cbbr_position_not_printed_one")
+    : t("cbbr_position_not_printed", { count: budgetRequestFormatCount(count, lang) });
+  return `<p class="muted node-muted ${budgetRequestEsc(className)}-position-not-printed" data-position-not-printed-count="${budgetRequestEsc(String(count))}">${budgetRequestEsc(text)}</p>`;
 }
 
 function budgetRequestLabels(t) {
@@ -1900,7 +2029,12 @@ export function boardBudgetRequestsViewFromLookup(lookup, boardId) {
       : BUDGET_REQUEST_STATES.UNAVAILABLE,
     request_count: Number.isInteger(row.request_count) ? row.request_count : 0,
     agency_count: Number.isInteger(row.agency_count) ? row.agency_count : 0,
-    changed_answer_count: Number.isInteger(row.changed_answer_count) ? row.changed_answer_count : 0,
+    // The lookup carries the register's own measure under this key: every
+    // request whose answer text differs after boilerplate removal, which
+    // includes a later answer that prints no position. A bounded preview
+    // cannot tell those apart, so a view read from it states neither count.
+    changed_answer_count: null,
+    position_not_printed_answer_count: null,
     fiscal_years: Object.freeze((Array.isArray(row.fiscal_years) ? row.fiscal_years : []).filter(Number.isInteger)),
     publications: Object.freeze(publications),
     source: Object.freeze({
