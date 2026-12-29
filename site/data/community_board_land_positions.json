@@ -2,7 +2,7 @@
   "schema": "cityscroll.community_board_land_positions.v1",
   "method": "retained_board_identity_reverse_index_v1",
   "negative_rule": "A recorded position is one board's advisory recommendation on one application, read back from the identity the retained record already carries. It is never a decision on the project, never a count of meetings, and a recorded tally is the vote on the recommendation motion rather than a count of support for the development.",
-  "generated_at": "2026-12-23T00:00:00.000Z",
+  "generated_at": "2026-12-28T00:00:00.000Z",
   "source": {
     "publisher": "NYC Department of City Planning, Zoning Application Portal",
     "dataset_id": "hgx4-8ukb",
@@ -13,14 +13,14 @@
     "retained_projects": 40,
     "projects_with_observed_recommendations": 12,
     "board_recommendations": 10,
-    "board_positions": 67,
+    "board_positions": 68,
     "boards_with_positions": 32,
-    "projects_with_board_positions": 66,
+    "projects_with_board_positions": 67,
     "undated_board_recommendations": 1,
     "unsubmitted_board_recommendations": 0,
     "unresolved_board_recommendations": 0,
     "waivers": 0,
-    "positions_without_recorded_tally": 0,
+    "positions_without_recorded_tally": 1,
     "disposition_projects_observed": 234,
     "projects_schema_drift": 0,
     "projects_unavailable": 0
@@ -2203,10 +2203,28 @@
     },
     "queens-cb-07": {
       "body_id": "queens-cb-07",
-      "position_count": 3,
-      "project_count": 3,
-      "recorded_date_count": 2,
+      "position_count": 4,
+      "project_count": 4,
+      "recorded_date_count": 3,
       "positions": [
+        {
+          "project_id": "2025Q0403",
+          "project_name": "Willets Point Non-ULURP Modification",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2025Q0403",
+          "position": "Favorable",
+          "position_class": "favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-11-18",
+          "recorded_tally": {
+            "recorded": false,
+            "votes_for": null,
+            "votes_against": null,
+            "votes_abstain": null
+          },
+          "source_record_id": "dd6d9aa8-45a6-f111-b8de-001dd80dc452",
+          "other_positions": []
+        },
         {
           "project_id": "2023Q0328",
           "project_name": "35-20 College Point Blvd SFWD Expansion",

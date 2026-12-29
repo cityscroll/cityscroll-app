@@ -14,6 +14,7 @@
  */
 
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
@@ -33,6 +34,13 @@ const tutorialHtml = readFileSync(
   new URL("../site/guide/start/explore-housing-across-city-records/index.html", import.meta.url),
   "utf8",
 );
+
+test("the committed guide passes the builder's own check", () => {
+  const output = execFileSync(process.execPath, ["tools/build_guide_documents.mjs", "--check"], {
+    cwd: new URL("..", import.meta.url), encoding: "utf8",
+  });
+  assert.match(output, /^Guide documents ok/);
+});
 
 function textOf(html) {
   // Restore the entities an author actually wrote, so a contract can be stated in
