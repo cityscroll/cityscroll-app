@@ -311,14 +311,24 @@ const closingDates = (record) => Object.fromEntries(
 );
 const EXTENDED = { 7020: "2027-01-12", 7308: "2027-01-12" };
 
-test("an older annual snapshot does not overwrite a filing window DCAS has since extended", () => {
-  const overlaid = overlayStaffingExams(floorWithWindow("2027-01-12"), {
+/** Run the scheduled refresh over stubbed publishers and return what it stored. */
+async function storedAfterRefresh({ annualRows, ...options }) {
+  const kv = memoryKV();
+  const result = await refreshStaffingExams(
+    { ALERT_STATE: kv },
+    { fetchImpl: staffingFetch({ annual: annualRows }), currentSchedule: AMENDED_SCHEDULE, ...options },
+  );
+  assert.equal(result.status, "success");
+  return parseStaffingExamsRecord(kv.values.get(STAFFING_EXAMS_KV_KEY));
+}
+
+test("an older annual snapshot does not overwrite a filing window DCAS has since extended", async () => {
+  const stored = await storedAfterRefresh({
+    floor: floorWithWindow("2027-01-12"),
     annualRows: SUPERSEDED_ANNUAL_ROWS,
-    listRecords: listRecords(),
-    currentSchedule: AMENDED_SCHEDULE,
     now: new Date("2026-12-28T08:01:47.796Z"),
   });
-  assert.deepEqual(closingDates(overlaid), EXTENDED);
+  assert.deepEqual(closingDates(stored), EXTENDED);
 });
 
 test("a stored record holding the superseded window is corrected when it is read", async () => {
@@ -339,30 +349,29 @@ test("a stored record holding the superseded window is corrected when it is read
   );
 });
 
-test("a cancellation on the current schedule outranks the older annual window", () => {
-  const overlaid = overlayStaffingExams(floorWithWindow("2026-12-22"), {
+test("a cancellation on the current schedule outranks the older annual window", async () => {
+  const stored = await storedAfterRefresh({
+    floor: floorWithWindow("2026-12-22"),
     annualRows: SUPERSEDED_ANNUAL_ROWS,
-    listRecords: listRecords(),
     currentSchedule: {
       ...AMENDED_SCHEDULE,
       records: [{ exam_number: "7020", title: "Civil Engineer", application_notes: "CANCELLED" }],
     },
     now: new Date("2026-12-28T08:00:00.000Z"),
   });
-  const exam = overlaid.exams.find((row) => row.exam_number === "7020");
+  const exam = stored.exams.find((row) => row.exam_number === "7020");
   assert.equal(exam.schedule_status, "canceled");
   assert.equal(exam.application_end, "2026-12-22", "a row with no dates keeps the published ones");
 });
 
 test("a newer annual snapshot or a newer stored schedule check still wins", async () => {
-  const newerAnnual = overlayStaffingExams(floorWithWindow("2027-01-12"), {
+  const newerAnnual = await storedAfterRefresh({
+    floor: floorWithWindow("2027-01-12"),
     annualRows: SUPERSEDED_ANNUAL_ROWS.map((row) => ({
       ...row,
       application_period_end_date: "2027-01-26T00:00:00.000",
       data_current_as_of: "2026-12-30T00:00:00.000",
     })),
-    listRecords: listRecords(),
-    currentSchedule: AMENDED_SCHEDULE,
     now: new Date("2026-12-31T08:00:00.000Z"),
   });
   assert.deepEqual(closingDates(newerAnnual), { 7020: "2027-01-26", 7308: "2027-01-26" });

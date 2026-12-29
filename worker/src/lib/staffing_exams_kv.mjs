@@ -240,7 +240,6 @@ export function overlayStaffingExams(floor, {
   annualRows = [],
   listRecords = [],
   oasysPayload = null,
-  currentSchedule = committedCurrentExamSchedule(),
   now = new Date(),
 } = {}) {
   const today = (now instanceof Date ? now : new Date(now)).toISOString().slice(0, 10);
@@ -304,7 +303,7 @@ export function overlayStaffingExams(floor, {
     .at(-1) || floor?.annual_schedule_current_as_of || null;
   const refreshedAt = (now instanceof Date ? now : new Date(now)).toISOString();
 
-  return applyCurrentExamSchedule({
+  return {
     ...floor,
     schema_version: STAFFING_EXAMS_SCHEMA_VERSION,
     generated_at: today,
@@ -322,7 +321,7 @@ export function overlayStaffingExams(floor, {
         total_list_rows_sum: totalListRows,
       },
     },
-  }, currentSchedule);
+  };
 }
 
 async function fetchJson(url, fetchImpl, timeoutMs = 20000) {
@@ -407,6 +406,7 @@ export async function refreshStaffingExams(env, {
   fetchImpl = fetch,
   now = new Date(),
   floor = committedStaffingExamsFloor(),
+  currentSchedule = committedCurrentExamSchedule(),
 } = {}) {
   if (!env?.ALERT_STATE || typeof env.ALERT_STATE.put !== "function") {
     return { status: "skipped", reason: "no-kv" };
@@ -416,12 +416,12 @@ export async function refreshStaffingExams(env, {
     fetchCivilServiceListAggregateRecords(fetchImpl),
     fetchOasysActiveExams(fetchImpl).catch(() => null),
   ]);
-  const doc = overlayStaffingExams(floor, {
+  const doc = applyCurrentExamSchedule(overlayStaffingExams(floor, {
     annualRows,
     listRecords,
     oasysPayload,
     now,
-  });
+  }), currentSchedule);
   if (!staffingExamsKvAcceptable(doc)) {
     return {
       status: "skipped",
