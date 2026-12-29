@@ -222,7 +222,7 @@ test("HTTP JSON and text adapters preserve the direct cited-passages semantics",
     "https://api.cityscroll.org/cited-passages?q=energy%20conservation&source_family=city_record_notice&limit=5&format=text",
   ), {});
   assert.equal(textResponse.status, 200);
-  assert.match(await textResponse.text(), /Returned 1 source passage.*Corpus observed on 2026-08-04; coverage partial/);
+  assert.match(await textResponse.text(), /Returned 1 source passage.*Corpus observed on 2026-12-29; coverage partial/);
 });
 
 
