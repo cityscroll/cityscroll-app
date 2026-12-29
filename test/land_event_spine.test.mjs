@@ -182,3 +182,26 @@ test("a step in progress starts when it began, not on its scheduled meeting", ()
   const older = JSON.parse(JSON.stringify(spine, (key, value) => (key === "started_on" ? undefined : value)));
   assert.equal(buildLandPhaseView(older, record).current.since, null);
 });
+
+// The City's milestones as last read on December 29, 2026.
+test("a step that has not begun has no start day, and a finished step keeps its name", () => {
+  const { projects } = JSON.parse(readFileSync(
+    join(ROOT, "test/fixtures/land_project_current_step/answers_2026-12-29.json"), "utf8",
+  ));
+  const phase = (id, openData) => {
+    const events = projects[id].decision_path.observed.events.map((event) => ({ ...event, detail: event.status }));
+    return buildLandPhaseView({ events }, { project_id: id, open_data: { project_id: id, public_status: "In Public Review", ...openData } }).current;
+  };
+  // The Planning Commission voted December 16. The Council's review is planned for February 22.
+  const council = phase("2022K0416", { current_milestone: "EAS - Borough President Referral", current_milestone_date: "2026-10-06" });
+  assert.deepEqual([council.phase_id, council.milestone_label, council.since], ["city_council", "City Council Review", null]);
+  // The City's table names no step for this one.
+  const unlabelled = phase("2025K0497", {});
+  assert.deepEqual([unlabelled.phase_id, unlabelled.milestone_label], ["cpc", "City Planning Commission Review"]);
+  // The mayor's review follows the Council's. It is not a filing step.
+  const mayor = phase("2026R0319", { current_milestone: "ZR - City Council Review", current_milestone_date: "2026-09-26" });
+  assert.deepEqual([mayor.phase_id, mayor.milestone_label, mayor.since], ["mayoral_appeals", "Mayoral Review", "2026-11-17"]);
+  // The closing letter's day is not the day the community board began.
+  const board = phase("2026M0382", { current_milestone: "Ad-hoc - Community Board Referral", current_milestone_date: "2026-09-16" });
+  assert.deepEqual([board.phase_id, board.since], ["community_board", "2026-09-16"]);
+});

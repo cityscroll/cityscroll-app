@@ -163,6 +163,7 @@ import { landProjectHref } from "./land_project_route.mjs";
 const CITY_RECORD_SODA = "https://data.cityofnewyork.us/resource/dg92-zbpx.json";
 const NOTICE_READ_MODEL = "https://api.cityscroll.org/notice";
 const RULES_READ_MODEL = "https://api.cityscroll.org/rules";
+const LAND_PROJECT_READ_MODEL = "https://api.cityscroll.org/land-project";
 // The Worker serves the content-addressed R2 data plane on its API host. A release
 // published there can be newer than the static copy this Pages deployment ships.
 const SHARED_MEETING_DATA_ORIGIN = "https://api.cityscroll.org";
@@ -2509,6 +2510,23 @@ function landProjectUnavailableResponse() {
   });
 }
 
+/** The stored latest read of one project. Null sends the page to its committed list. */
+async function latestLandProjectRead(id) {
+  try {
+    const readModel = new URL(LAND_PROJECT_READ_MODEL);
+    readModel.searchParams.set("id", id);
+    const response = await fetch(readModel, {
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(4_000),
+      cf: { cacheTtl: 300, cacheEverything: true },
+    });
+    const answer = response.ok ? await response.json() : null;
+    return answer?.availability === "available" ? answer.project : null;
+  } catch {
+    return null;
+  }
+}
+
 async function handleLandProject(request, env, id) {
   const snapshotRequest = request.method === "HEAD" ? new Request(request, { method: "GET" }) : request;
   const loadJson = async (path) => {
@@ -2519,7 +2537,7 @@ async function handleLandProject(request, env, id) {
       return null;
     }
   };
-  const [catalog, defaultUlurp, placeMembership, boardPositions, landMatterLinks, matterIndex, crossDomain, upcomingHearings] = await Promise.all([
+  const [catalog, defaultUlurp, placeMembership, boardPositions, landMatterLinks, matterIndex, crossDomain, upcomingHearings, latestRead] = await Promise.all([
     loadJson("/data/land_project_catalog.json"),
     loadJson("/data/land_default_ulurp.json"),
     loadJson("/data/land_place_membership.json"),
@@ -2528,6 +2546,7 @@ async function handleLandProject(request, env, id) {
     loadJson("/data/legislative_matter_index.json"),
     loadJson("/data/property_cross_domain_lookup.json"),
     loadJson("/data/land_upcoming_hearings.json"),
+    latestLandProjectRead(id),
   ]);
   const view = buildLandProjectDocumentView(id, {
     catalog,
@@ -2538,6 +2557,7 @@ async function handleLandProject(request, env, id) {
     matterIndex,
     crossDomain,
     upcomingHearings,
+    latestRead,
   });
   // A retired `#land/<id>` address arrives here marked by the browser forwarder.
   // A served record drops the marker; only an id this page cannot serve goes

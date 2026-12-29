@@ -126,6 +126,63 @@ test("Pages resolves catalog-only projects and exact parcel links from published
   assert.doesNotMatch(html, /1006440002/);
 });
 
+// The City's milestones as last read on December 29, 2026. The committed list is from December 10
+// and still had each project at an earlier step.
+const LIVE_STEPS = JSON.parse(readFileSync(resolve(ROOT, "test/fixtures/land_project_current_step/answers_2026-12-29.json"), "utf8")).projects;
+
+async function projectPage(id, answer) {
+  const asked = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (input) => {
+    asked.push(String(input?.url || input));
+    return answer();
+  };
+  try {
+    const response = await edgeWorker.fetch(new Request(`https://cityscroll.org/projects/${id}/`), { ASSETS: siteAssets() });
+    const html = await response.text();
+    const facts = Object.fromEntries([...html.matchAll(/<dt>([^<]*)<\/dt><dd>([^<]*)<\/dd>/g)].map((m) => [m[1], m[2]]));
+    return { status: response.status, facts, asked: asked.filter((url) => url.includes("/land-project")) };
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+}
+const readToday = (id) => () => Response.json({ availability: "available", project: LIVE_STEPS[id] });
+
+test("a project page shows the step from the latest read of the City, not from the committed list", async () => {
+  const { facts, asked } = await projectPage("2025X0283", readToday("2025X0283"));
+  assert.equal(facts["Current step"], "Review Session - Pre-Hearing Review / Post Referral · since Dec 21, 2026");
+  assert.equal(facts["Last read from the City"], "Dec 29, 2026");
+  assert.deepEqual(asked, ["https://api.cityscroll.org/land-project?id=2025X0283"]);
+});
+
+test("a finished step is called the latest step, with the day it was completed", async () => {
+  // The City lists nothing in progress for these three.
+  const council = await projectPage("2022K0416", readToday("2022K0416"));
+  assert.equal(council.facts["Current step"], undefined);
+  assert.equal(council.facts["Latest step"], "City Planning Commission Vote · completed Dec 16, 2026");
+  const appeals = await projectPage("2023Q0125", readToday("2023Q0125"));
+  assert.equal(appeals.facts["Latest step"], "Request for Appeals Board Review · completed Oct 13, 2026");
+  const unlabelled = await projectPage("2025K0497", readToday("2025K0497"));
+  assert.equal(unlabelled.facts["Latest step"], "City Planning Commission Review · completed Aug 12, 2026");
+});
+
+test("a leftover row and the letter that closes the file are not the current step", async () => {
+  // Community board review was left in progress in March. The Council voted in October.
+  const leftover = await projectPage("2022K0430", readToday("2022K0430"));
+  assert.equal(leftover.facts["Latest step"], "Request for Appeals Board Review · completed Oct 14, 2026");
+  const letter = await projectPage("2026M0382", readToday("2026M0382"));
+  assert.equal(letter.facts["Latest step"], "Community Board Review · completed Nov 16, 2026");
+});
+
+test("when the latest read cannot be reached, the page says how old its step is", async () => {
+  for (const answer of [() => new Response("no", { status: 503 }), () => { throw new Error("down"); }]) {
+    const { status, facts } = await projectPage("2025X0283", answer);
+    assert.equal(status, 200);
+    assert.equal(facts["Current step"], undefined);
+    assert.equal(facts["Step on Dec 10, 2026"], "EAS - Community Board Referral · Oct 2, 2026");
+  }
+});
+
 test("traversal paths accept canonical /projects/<id>/ routes", () => {
   const hop = appendTraversalHop("/projects/2023M0452/", {
     source: { kind: "browse", id: "zoning", name: "Land", href: "/browse/zoning/" },

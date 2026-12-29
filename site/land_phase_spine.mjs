@@ -151,7 +151,7 @@ export function mapMilestoneToPhase(title, hint = null) {
   if (/community board/.test(t)) return "community_board";
   if (/borough president|borough board/.test(t)) return "borough_president";
   if (/city council/.test(t)) return "city_council";
-  if (/appeals board|request for appeals|\bmayor\b/.test(t)) return "mayoral_appeals";
+  if (/appeals board|request for appeals|\bmayor(?:al)?\b/.test(t)) return "mayoral_appeals";
 
   // This exact review-session milestone is the certification gate, not CPC review.
   if (/application reviewed at city planning commission review session/.test(t)) {
@@ -574,18 +574,19 @@ export function buildLandPhaseView(spine, opts = {}) {
 
   // Display label: prefer a milestone that belongs to the derived current phase.
   // Open Data current_milestone often lags (stranded CB referral after CPC vote).
-  let currentMilestoneLabel = openDataMilestoneLabel || clean(inProgress?.title) || null;
+  // A step running in another phase, such as the closing letter, does not date this one.
+  const runningHere = (byPhase[currentPhaseId] || []).find(eventIsInProgress);
+  let currentMilestoneLabel = openDataMilestoneLabel || clean(runningHere?.title) || null;
   let currentMilestoneDate =
-    eventStartedOn(inProgress) || isoDate(openData?.current_milestone_date) || null;
+    eventStartedOn(runningHere) || isoDate(openData?.current_milestone_date) || null;
   const openDataPhase = openDataMilestoneLabel
     ? mapMilestoneToPhase(openDataMilestoneLabel)
     : null;
   const openDataPhaseIdx = openDataPhase ? LAND_ULURP_PHASES.indexOf(openDataPhase) : -1;
   const curIdxForLabel = LAND_ULURP_PHASES.indexOf(currentPhaseId);
   if (
-    openDataPhaseIdx >= 0 &&
     curIdxForLabel >= 0 &&
-    openDataPhaseIdx < curIdxForLabel
+    (!currentMilestoneLabel || (openDataPhaseIdx >= 0 && openDataPhaseIdx < curIdxForLabel))
   ) {
     const curEvents = (byPhase[currentPhaseId] || []).slice().sort((a, b) =>
       String(isoDate(a.time?.value) || "").localeCompare(String(isoDate(b.time?.value) || "")),
@@ -598,9 +599,10 @@ export function buildLandPhaseView(spine, opts = {}) {
     if (preferred) {
       currentMilestoneLabel = clean(preferred.title) || currentMilestoneLabel;
       // Open Data's date belongs to the earlier milestone, so it cannot stand in here.
+      // A step that has not started has a planned date, which is not a start either.
       currentMilestoneDate = eventIsInProgress(preferred)
         ? eventStartedOn(preferred)
-        : isoDate(preferred.time?.value) || currentMilestoneDate;
+        : eventIsActualProgress(preferred) ? isoDate(preferred.time?.value) : null;
     }
   }
 
