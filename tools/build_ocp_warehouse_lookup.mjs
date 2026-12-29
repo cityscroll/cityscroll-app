@@ -41,6 +41,8 @@ import {
   warehouseRoot,
   WAREHOUSE_DIR,
   REPO_ROOT,
+  warehouseScriptEnv,
+  warehouseScriptPath,
 } from "../warehouse/lib/catalog.mjs";
 import {
   buildMaterializationDoc,
@@ -206,9 +208,9 @@ async function refreshOcpCatalogIfPublisherAhead() {
   const python = resolveWarehousePython();
   // determinism-lint: allow network bulk ingest when the publisher is ahead of the catalog
   const result = spawnSync(python, [
-    path.join(WAREHOUSE_DIR, "scripts", "ingest.py"),
+    warehouseScriptPath("ingest.py"),
     ...OCP_BULK_INGEST_ARGS,
-  ], { cwd: ROOT, encoding: "utf8" });
+  ], { cwd: ROOT, encoding: "utf8", env: warehouseScriptEnv() });
   if (result.status !== 0) {
     const detail = (result.stderr || result.stdout || result.error?.message || "").trim();
     throw new Error(`OCP bulk ingest failed: ${detail.slice(0, 2000)}`);
@@ -226,7 +228,7 @@ function ensureFixtureCatalog() {
   const r = spawnSync(
     py,
     [
-      path.join(WAREHOUSE_DIR, "scripts", "ingest.py"),
+      warehouseScriptPath("ingest.py"),
       "--dataset",
       "ocp-recent-contract-awards",
       "--from-fixture",
@@ -234,7 +236,7 @@ function ensureFixtureCatalog() {
       "5",
       "--force-headroom",
     ],
-    { cwd: ROOT, encoding: "utf8" }
+    { cwd: ROOT, encoding: "utf8", env: warehouseScriptEnv() }
   );
   if (r.status !== 0) {
     throw new Error(`fixture ingest failed: ${(r.stderr || r.stdout || "").trim()}`);
