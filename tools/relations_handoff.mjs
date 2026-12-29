@@ -577,6 +577,13 @@ export function loadEvidenceContract(root) {
   return { ok: true, ...file, contract: file.value };
 }
 
+/** A day that exists: the pattern alone would admit the thirty-first of February. */
+function isCalendarDay(value) {
+  if (typeof value !== "string" || !EVIDENCE_DAY.test(value)) return false;
+  const day = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(day.getTime()) && day.toISOString().slice(0, 10) === value;
+}
+
 function evidenceCitationRefusal(cite, contract, knownFrom) {
   if (!isPlainObject(cite)) return "citation_not_object";
   if (extraKey(cite, contract.citationFields)) return "citation_field_not_published";
@@ -587,7 +594,7 @@ function evidenceCitationRefusal(cite, contract, knownFrom) {
   if (hasPage === hasRow) return "citation_locator_invalid";
   if (hasPage && !(Number.isInteger(cite.page) && cite.page >= 1)) return "citation_locator_invalid";
   if (hasRow && !(isToken(cite.row) || (Number.isInteger(cite.row) && cite.row >= 1))) return "citation_locator_invalid";
-  if (typeof cite.published_on !== "string" || !EVIDENCE_DAY.test(cite.published_on)) return "citation_date_invalid";
+  if (!isCalendarDay(cite.published_on)) return "citation_date_invalid";
   if (cite.published_on > knownFrom) return "citation_after_knowledge_date";
   if (!plainText(cite.excerpt, contract.limits.maxExcerptLength)) return "citation_excerpt_invalid";
   if (!EVIDENCE_SHA256.test(String(cite.content_sha256 || "")) || sha256Hex(cite.excerpt) !== cite.content_sha256) return "citation_digest_mismatch";
@@ -598,7 +605,7 @@ function evidenceItemRefusal(item, contract, rowsById) {
   if (!isPlainObject(item)) return "evidence_not_object";
   if (extraKey(item, contract.evidenceFields)) return "evidence_field_not_published";
   if (!isToken(item.token)) return "evidence_token_invalid";
-  if (!Object.hasOwn(contract.kinds, item.kind)) return "evidence_kind_not_allowed";
+  if (typeof item.kind !== "string" || !Object.hasOwn(contract.kinds, item.kind)) return "evidence_kind_not_allowed";
   if (contract.kinds[item.kind] !== item.family) return "evidence_family_mismatch";
   if (!isToken(item.out_id) || !isToken(item.in_id) || item.out_id === item.in_id) return "evidence_endpoint_invalid";
   if (item.method_version !== contract.methodVersion) return "evidence_method_version_mismatch";
@@ -670,6 +677,10 @@ export function validateRelationEvidence(projection, release, contract) {
   const tokens = new Set(evidence.map((item) => item.token));
   for (const value of tokensInRows) {
     if (!tokens.has(value)) return evidenceRefusal("row_without_evidence", { token: typeof value === "string" ? value.slice(0, 120) : null });
+  }
+  // Each record names its own two rows, so any further row borrows a citation.
+  if (relationRows.length !== evidence.length * 2) {
+    return evidenceRefusal("row_not_in_evidence", { required: evidence.length * 2, rows: relationRows.length });
   }
   if (!EVIDENCE_SHA256.test(String(verification.content_sha256 || "")) || relationEvidenceDigest(evidence) !== verification.content_sha256) {
     return evidenceRefusal("content_digest_mismatch");
