@@ -20,11 +20,11 @@ test("bundled Cannonsville metadata remains a visible acceptance exemplar", () =
   assert.match(items[0].title, /Description, maps, and volume report/);
   assert.equal(items[0].text_status, "ok");
   assert.match(items[0].extracted_text, /187 MBF/);
-  // T2 structured tables (species + stand) on the same golden attachment.
+  // The City's timber volume report, the one table in its document.
   assert.equal(items[0].tables_status, "ok");
-  assert.equal(items[0].tables_count, 2);
-  assert.equal(items[0].extracted_tables[0].headers[0], "Species");
-  assert.equal(items[0].extracted_tables[0].rows[0][0], "Red Oak");
+  assert.equal(items[0].tables_count, 1);
+  assert.match(items[0].extracted_tables[0].headers[0], /TIMBER VOLUME REPORT/);
+  assert.equal(items[0].extracted_tables[0].rows[0][1], "RED OAK");
   const record = toRecord({
     request_id: "20240515016",
     document_urls: JSON.stringify([CANNONSVILLE_URL]),
@@ -34,7 +34,7 @@ test("bundled Cannonsville metadata remains a visible acceptance exemplar", () =
   assert.deepEqual(record.documents, [CANNONSVILLE_URL]);
   assert.match(record.attachments[0].title, /Cannonsville watershed basin/);
   assert.match(record.attachment_text, /187 MBF/);
-  assert.match(record.attachment_tables_text || "", /Red Oak|Shelterwood/);
+  assert.match(record.attachment_tables_text || "", /RED OAK/i);
 });
 
 test("search results label attachment-text provenance when the hit is only in the extract", () => {
@@ -115,13 +115,10 @@ test("public metadata endpoint serves precomputed rows without a portal fetch", 
   assert.equal(body.n_attachments, 1);
   assert.equal(body.attachments[0].document_id, "37470");
   assert.equal(body.n_with_tables, 1);
-  assert.equal(body.attachments[0].tables_count, 2);
+  assert.equal(body.attachments[0].tables_count, 1);
   assert.match(response.headers.get("cache-control"), /stale-while-revalidate/);
-  // T3: precomputed related edges ride along (no request-time embedding).
-  assert.ok(body.related_by_attachment);
-  assert.equal(body.related_by_attachment.request_id, "20240515016");
-  assert.ok(body.related_by_attachment.related.length >= 1);
-  assert.match(body.related_by_attachment.related[0].title || "", /Ashokan|timber|forest|reservoir/i);
+  // No related notices until they are built from published attachments.
+  assert.deepEqual(body.related_by_attachment?.related ?? [], []);
 });
 
 test("scheduled production detector can require the latest batch receipt", async () => {
