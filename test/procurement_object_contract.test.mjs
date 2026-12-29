@@ -135,6 +135,38 @@ test("one EPIN spanning multiple contract IDs stays split and holds EPIN-only st
   );
 });
 
+test("an award notice that names a fiscal year goes to that year's contract when two share its number", () => {
+  // Published records of the Education Department, as read December 29, 2026.
+  const contract = (id, pin, vendor, from, amount) => sourceRecord("passport_public_contracts", `contract:${pin}:${id}`, {
+    contract_id: id, epin: pin, epin_norm: pin, vendor, agency: "Education", status: "Registered",
+    award_amount: amount, start_date: `07/01/${from}`, end_date: `06/30/${from + 1}`,
+  });
+  const notice = (id, pin, title, extra = {}) => sourceRecord("city_record", id, {
+    request_id: id, pin, short_title: title, agency_name: "Education", type_of_notice_description: "Award", ...extra,
+  });
+  const chess = "04022L1093001R001";
+  const wnet = "04021L0327001R001";
+  const contracts = [
+    contract("CT104020238806633", chess, "CHESS-IN-THE-SCHOOLS INC", 2021, 424000),
+    contract("CT104020248802409", chess, "CHESS-IN-THE-SCHOOLS INC", 2022, 415500),
+    contract("CT104020228803458", wnet, "WNET", 2020, 125000),
+    contract("CT104020238804828", wnet, "WNET", 2021, 125000),
+  ];
+  const holders = (record) => buildProcurementObjects({ sourceRecords: [...contracts, record] }).objects
+    .filter((object) => object.source_observation_refs.includes(`city_record:${record.source_system_id}`))
+    .map((object) => object.identity_keys.contract_ids[0]);
+
+  assert.deepEqual(holders(notice("20231023116", chess, "FY23 Discretionary Award - Chess In The Schools")), ["CT104020248802409"]);
+  assert.deepEqual(holders(notice("20231023116", chess, "Fiscal Year 2022 award")), ["CT104020238806633"]);
+  // The WNET title names no year and both contracts are for $125,000, so nothing
+  // published says which one the notice is for. It stays with neither.
+  assert.deepEqual(holders(notice("20230203108", wnet, "LGBT Curriculum Collection", { contract_amount: 125000 })), []);
+  for (const title of ["FY24 award", "FY22 and FY23 awards", "FY22-23 award", "FY 2022 through 2023 award", "NOTIFY23 award"]) {
+    assert.deepEqual(holders(notice("20231023116", chess, title)), [], title);
+  }
+  assert.deepEqual(holders(notice("20231023116", chess, "FY23 award", { type_of_notice_description: "Solicitation" })), []);
+});
+
 test("City Record compatibility is evidence only and never constructs identity", () => {
   const cityRecord = sourceRecord("city_record", "20260723001", {
     request_id: "20260723001",

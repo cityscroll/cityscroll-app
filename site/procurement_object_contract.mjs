@@ -4,7 +4,9 @@
  * PASSPort and Checkbook source_records construct objects from publisher-stable
  * identifiers. Contract ids are strong cross-source keys. PIN/EPIN may attach a
  * stage only when it identifies at most one contract; a PIN shared by multiple
- * contracts is deliberately ambiguous. City Record can add stage evidence and
+ * contracts is deliberately ambiguous. The one exception is an award notice
+ * whose title names a single fiscal year: it goes to the contract that runs for
+ * exactly that year, when there is one. City Record can add stage evidence and
  * compatibility links to an already-constructed object, but never constructs
  * one or changes its identity. PASSPort-only objects may carry a Checkbook
  * corroboration sidecar; that lookup is evidence only and never a constructor.
@@ -702,13 +704,45 @@ function addStageRef(object, stage, ref) {
   }
 }
 
-function attachCityRecordObservations(objects, cityRecords, objectIndex = null) {
+const NAMED_FISCAL_YEAR = /\b(?:FY|fiscal\s+year)\s*'?(?:20)?(\d{2})\b(\s*(?:[-–—/&]|to|through|and)\s*(?:FY\s*)?'?\d)?/gi;
+
+/** The one fiscal year a title names, or null when it names none, several or a range. */
+function namedFiscalYear(title) {
+  const named = [...String(title || "").matchAll(NAMED_FISCAL_YEAR)];
+  const years = new Set(named.map(([, year]) => 2000 + Number(year)));
+  return years.size === 1 && !named.some(([, , range]) => range) ? [...years][0] : null;
+}
+
+/** Every PASSPort record of the contract runs July 1 to June 30 of the fiscal year. */
+function runsForFiscalYear(object, year, recordsByRef) {
+  const rows = object.source_observation_refs.map((ref) => recordsByRef.get(ref))
+    .filter((record) => sourceSystem(record) === "passport_public_contracts").map(snapshot);
+  return rows.length > 0 && rows.every((row) => (
+    row.start_date === `07/01/${year - 1}` && row.end_date === `06/30/${year}`
+  ));
+}
+
+/**
+ * A yearly renewal can reuse the number of the year before, so one number names
+ * two contracts. The award notice says which it is for when its title names the
+ * year. A title without a year, or a year no single contract runs for, decides nothing.
+ */
+function contractForNamedYear(candidates, record, recordsByRef) {
+  if (candidates.length < 2 || stageFor(record) !== "award") return null;
+  const row = snapshot(record);
+  const year = namedFiscalYear(row.short_title || row.title);
+  if (!year) return null;
+  const matches = candidates.filter((object) => runsForFiscalYear(object, year, recordsByRef));
+  return matches.length === 1 ? matches[0] : null;
+}
+
+function attachCityRecordObservations(objects, cityRecords, objectIndex = null, recordsByRef = new Map()) {
   const index = objectIndex || buildObjectLookupIndex(objects);
   for (const record of cityRecords) {
     if (!hasStableSourceId(record)) continue;
     const candidates = objectCandidatesForKeys(index, identityKeys(record));
-    if (candidates.length !== 1) continue;
-    const object = candidates[0];
+    const object = candidates.length === 1 ? candidates[0] : contractForNamedYear(candidates, record, recordsByRef);
+    if (!object) continue;
     addStageRef(object, stageFor(record), observationRef(record));
     const href = cityRecordHref(record);
     if (href && !object.compatibility.city_record_notice_hrefs.includes(href)) {
@@ -820,6 +854,7 @@ export function buildProcurementObjects({
     objects,
     latest.filter((record) => CITY_RECORD_SOURCES.has(sourceSystem(record))),
     objectIndex,
+    new Map(latest.map((record) => [observationRef(record), record])),
   );
   attachLifecycles(objects, lifecycleRows, objectIndex);
   attachCheckbookPassportCorroboration(objects, {
