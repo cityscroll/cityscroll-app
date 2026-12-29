@@ -279,6 +279,7 @@
 /site/capability-ui.css
 /site/capability_discovery_contract.mjs
 /site/capability_ui_shell.mjs
+/site/capital_project_page.mjs
 /site/cardinality_adaptive_facets.mjs
 /site/carto_basemap.mjs
 /site/ccrb_board_calendar.mjs
@@ -1091,6 +1092,7 @@
 /worker/src/alerts.mjs
 /worker/src/attachment_metadata.mjs
 /worker/src/batch.mjs
+/worker/src/capital_projects.mjs
 /worker/src/checkbook.mjs
 /worker/src/checkbook_lifecycle.mjs
 /worker/src/cited_retrieval.mjs

@@ -2,7 +2,7 @@
   "schema": "cityscroll.performance.browser_manifest.v1",
   "manifest_version": "rum-surfaces-v1",
   "registry_version": "1.0.0",
-  "registry_hash": "524966db7d61edd9445ff364857c9432cd449f009051183da1e4e7f23829ac1d",
+  "registry_hash": "6a9207344d119b8ab298d4d217d1e73e21707fde1b9f82af4fc709218df80107",
   "collector": {
     "collector_version": "rum-browser-v1",
     "library_name": "web-vitals",
@@ -513,6 +513,56 @@
         }
       ],
       "delivery_class": "static",
+      "applicable_metric_ids": [
+        "cls_score",
+        "content_ready_ms",
+        "fcp_ms",
+        "inp_ms",
+        "lcp_ms",
+        "ttfb_ms"
+      ],
+      "semantic_readiness_contract": "page-content-ready-v1",
+      "lifecycle_state": "planned",
+      "aliases": [],
+      "introduced_version": "1.0.0"
+    },
+    {
+      "surface_id": "capital-project",
+      "kind": "surface",
+      "parent": null,
+      "route_family": "record-capital-project",
+      "public_safe_matcher": [
+        {
+          "kind": "segment_template",
+          "pathname": "/capital-projects/{record}"
+        }
+      ],
+      "delivery_class": "pages_edge",
+      "applicable_metric_ids": [
+        "cls_score",
+        "content_ready_ms",
+        "fcp_ms",
+        "inp_ms",
+        "lcp_ms",
+        "ttfb_ms"
+      ],
+      "semantic_readiness_contract": "page-content-ready-v1",
+      "lifecycle_state": "planned",
+      "aliases": [],
+      "introduced_version": "1.0.0"
+    },
+    {
+      "surface_id": "capital-projects",
+      "kind": "surface",
+      "parent": null,
+      "route_family": "information-capital-projects",
+      "public_safe_matcher": [
+        {
+          "kind": "exact",
+          "pathname": "/capital-projects"
+        }
+      ],
+      "delivery_class": "pages_edge",
       "applicable_metric_ids": [
         "cls_score",
         "content_ready_ms",

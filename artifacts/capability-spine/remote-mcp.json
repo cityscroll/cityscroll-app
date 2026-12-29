@@ -18,7 +18,7 @@
   "policy_boundary": {
     "mutation_capabilities": 0,
     "raw_store_bindings_exposed": 0,
-    "registered_public_tools": 20,
+    "registered_public_tools": 21,
     "unregistered_public_tools": 0
   },
   "protocol": {
@@ -300,6 +300,34 @@
       "store_rows_read": 0
     },
     {
+      "adapter_id": "mcp.get_capital_project@1",
+      "adapter_semantic_sha256": "4886c649f1729801044ccc14582a1c0d7f36a2e71befa12f9c91c8de7c246776",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "authority_class": "public_read",
+      "bounds": {
+        "maximumMatches": 8,
+        "maximumOtherBudgets": 10,
+        "maximumResponseBytes": 57344,
+        "maximumWorks": 10,
+        "projectMaximumLength": 200
+      },
+      "calls": 1,
+      "capability_reference": "capital.projects.get@1",
+      "direct_semantic_sha256": "4886c649f1729801044ccc14582a1c0d7f36a2e71befa12f9c91c8de7c246776",
+      "name": "get_capital_project",
+      "operation_class": "read",
+      "parity": "pass",
+      "provider_id": "worker-r2.capital-projects.get",
+      "store_access": "provider-only",
+      "store_read_operations": 0,
+      "store_rows_read": 0
+    },
+    {
       "adapter_id": "mcp.get_procurement_oversight@1",
       "adapter_semantic_sha256": "ce150386ba6b69261c694ce1b7651f5cc48d0597d9dd20b883a88568c27c4009",
       "annotations": {
@@ -568,11 +596,11 @@
     }
   ],
   "request_counts": {
-    "capability_calls": 20,
+    "capability_calls": 21,
     "initialize": 1,
     "list_tools": 1,
     "optional_get_probe": 1,
-    "post_requests": 23
+    "post_requests": 24
   },
   "schema": "cityscroll.remote_mcp_public_adapter_receipt.v1",
   "source_scan": {

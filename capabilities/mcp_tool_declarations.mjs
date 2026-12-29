@@ -77,6 +77,14 @@ import {
   VENDOR_PAYMENTS_REPRESENTATIONS,
 } from "./vendor_payments.mjs";
 import {
+  CAPITAL_PROJECT_AVAILABILITY,
+  CAPITAL_PROJECT_CAPABILITY_REFERENCE,
+  CAPITAL_PROJECT_LIMITS,
+  CAPITAL_PROJECT_MATCHES,
+  CAPITAL_PROJECT_PROVIDER_ID,
+  CAPITAL_PROJECT_REPRESENTATIONS,
+} from "./capital_projects.mjs";
+import {
   PEOPLE_GET_CAPABILITY_REFERENCE,
   PEOPLE_GET_LIMITS,
   PEOPLE_GET_PROVIDER_ID,
@@ -241,6 +249,7 @@ export const MCP_CONTRACTS_ANALYSIS_ADAPTER = Object.freeze({
 });
 
 export const MCP_VENDOR_PAYMENTS_ADAPTER = Object.freeze({ id: "mcp.get_vendor_payments@1", capabilityReference: VENDOR_PAYMENTS_CAPABILITY_REFERENCE, providerId: VENDOR_PAYMENTS_PROVIDER_ID, route: "POST /mcp", tool: "get_vendor_payments", surface: "MCP", representations: VENDOR_PAYMENTS_REPRESENTATIONS });
+export const MCP_CAPITAL_PROJECT_ADAPTER = Object.freeze({ id: "mcp.get_capital_project@1", capabilityReference: CAPITAL_PROJECT_CAPABILITY_REFERENCE, providerId: CAPITAL_PROJECT_PROVIDER_ID, route: "POST /mcp", tool: "get_capital_project", surface: "MCP", representations: CAPITAL_PROJECT_REPRESENTATIONS });
 export const MCP_PROCUREMENT_OVERSIGHT_ADAPTER = Object.freeze({ id: "mcp.get_procurement_oversight@1", capabilityReference: PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE, providerId: PROCUREMENT_OVERSIGHT_PROVIDER_ID, route: "POST /mcp", tool: "get_procurement_oversight", surface: "MCP", representations: PROCUREMENT_OVERSIGHT_REPRESENTATIONS });
 export const MCP_PEOPLE_GET_ADAPTER = Object.freeze({ id: "mcp.get_person_or_organization@1", capabilityReference: PEOPLE_GET_CAPABILITY_REFERENCE, providerId: PEOPLE_GET_PROVIDER_ID, route: "POST /mcp", tool: "get_person_or_organization", surface: "MCP" });
 export const MCP_ORGANIZATIONS_BROWSE_ADAPTER = Object.freeze({ id: "mcp.browse_organizations@1", capabilityReference: ORGANIZATIONS_BROWSE_CAPABILITY_REFERENCE, providerId: ORGANIZATIONS_BROWSE_PROVIDER_ID, route: "POST /mcp", tool: "browse_organizations", surface: "MCP" });
@@ -483,6 +492,45 @@ const VENDOR_PAYMENTS_OUTPUT_SCHEMA = Object.freeze({
     matches: {
       type: ["array", "null"], maxItems: VENDOR_PAYMENTS_LIMITS.maximumMatches,
       items: { type: "object", required: ["name", "slug", "by_year"], properties: { name: { type: "string" }, slug: { type: "string" }, by_year: VENDOR_PAYMENT_YEARS_SCHEMA } },
+    },
+    coverage: { type: ["object", "null"] },
+    freshness: { type: ["object", "null"] },
+    error: { type: ["string", "null"] },
+  },
+});
+const CAPITAL_PROJECT_BUDGETS_SCHEMA = Object.freeze({
+  type: "array",
+  items: {
+    type: "object", required: ["label", "reports", "managing_agency", "total_budget_usd"],
+    properties: {
+      label: { type: "string", description: "The City reports that gave this figure, in words." },
+      reports: { type: "array", items: { type: "string", pattern: "^[0-9]{6}$" }, description: "The same reports as year and month: 202609 is the September 2026 report." },
+      managing_agency: { type: "string" },
+      total_budget_usd: { type: "integer", description: "Total budget in whole dollars." },
+    },
+  },
+});
+const CAPITAL_PROJECT_OUTPUT_SCHEMA = Object.freeze({
+  type: "object", additionalProperties: false,
+  required: ["capability_reference", "availability", "project", "matched_by", "history", "matches", "coverage", "freshness", "error"],
+  properties: {
+    capability_reference: { type: "string", const: CAPITAL_PROJECT_CAPABILITY_REFERENCE },
+    availability: { type: "string", enum: [...CAPITAL_PROJECT_AVAILABILITY] },
+    project: { type: "string" },
+    matched_by: { type: ["string", "null"], enum: [...CAPITAL_PROJECT_MATCHES, null] },
+    history: {
+      type: ["object", "null"],
+      properties: {
+        fms_id: { type: "string", description: "The City's budget number for the project." }, name: { type: "string" }, url: { type: "string" },
+        change: { type: "object", description: "First, latest and highest budget, with the report each came from." },
+        budgets: CAPITAL_PROJECT_BUDGETS_SCHEMA,
+        works: { type: "array", maxItems: CAPITAL_PROJECT_LIMITS.maximumWorks, description: "The projects this budget pays for, each with every completion date the City gave and its other budgets." },
+        source: { type: "object" }, record: { type: "object" },
+      },
+    },
+    matches: {
+      type: ["array", "null"], maxItems: CAPITAL_PROJECT_LIMITS.maximumMatches,
+      items: { type: "object", required: ["fms_id", "name", "url", "budgets"], properties: { fms_id: { type: "string" }, name: { type: "string" }, url: { type: "string" }, budgets: CAPITAL_PROJECT_BUDGETS_SCHEMA } },
     },
     coverage: { type: ["object", "null"] },
     freshness: { type: ["object", "null"] },
@@ -856,6 +904,22 @@ const MCP_REGISTERED_AND_PILOT_TOOLS = [
     annotations: MCP_PUBLIC_READ_ANNOTATIONS,
   },
   {
+    name: "get_capital_project",
+    description: "What is the budget of this City construction or capital project, how has it changed, and when is it due to finish? Give a budget number (FMS id, for example RED-366), a project id, or words from the name, for example Arthur Kill Road. You get every total budget and completion date New York City has reported for the project since May 2023, the change from the first report to the latest, the peak, the other budgets of the same project, the date read, and the source. A name that fits several projects returns each one with its own budget history. Budgets are what the City plans to spend, not payments or contract value.",
+    inputSchema: {
+      type: "object", additionalProperties: false,
+      properties: {
+        project: {
+          type: "string", minLength: 1, maxLength: CAPITAL_PROJECT_LIMITS.projectMaximumLength,
+          description: "Budget number (FMS id), project id, or words from the project's name. Road and Rd, Avenue and Ave count as the same word.",
+        },
+      },
+      required: ["project"],
+    },
+    outputSchema: CAPITAL_PROJECT_OUTPUT_SCHEMA,
+    annotations: MCP_PUBLIC_READ_ANNOTATIONS,
+  },
+  {
     name: "get_procurement_oversight",
     description: "Read eleven procurement oversight indicators, each measured over a whole published population: purchase orders clustered at the $20,000 and $35,000 micropurchase ceilings against the PON control; sub-vendor reporting gaps, paid-to-date discrepancies and pass-through concentration; multi-year renewal chains, published as a lower bound with the renewals that could not be linked; capital project budget growth, schedule slippage and stale reporting periods; City vendor names on five exclusion and debarment registers, counted by tier and always as candidates; Comptroller audit recommendations left unresolved, disagreed with or not addressed; City Record notices with short, expired or far-off due dates and notices that state a special-case reason or a non-competitive method; solicitation addenda, postponements and question sheets, with M/WBE goal tables and the printed sums in them that do not add up; bid openings at DOT, DEP and DCAS, with single-bidder rates and how bidders were told apart; owners of record for lots the City leases or does not own, and owners that share a deed mailing address; and City vendor names on corporate registers and Doing Business filings, with pairs of vendors that publish a value in common. Omit indicator for every headline; name one for its detail. Each finding names its public page, to link or cite. Counts are whole numbers; dollar amounts are exact decimal strings. Indicators describe population patterns and carry the source's scope note. A count of matched records always states its status: accepted, candidate, contradicted or homonym. Names appear only in detail, as the source prints them; no tax number is returned.",
     inputSchema: {
@@ -1155,6 +1219,7 @@ const MCP_REGISTERED_AND_PILOT_TOOL_BINDINGS = Object.freeze([
     annotations: MCP_PUBLIC_READ_ANNOTATIONS,
   }),
   Object.freeze({ name: "get_vendor_payments", operationClass: "read", schemaReference: VENDOR_PAYMENTS_CAPABILITY_REFERENCE, capabilityReference: VENDOR_PAYMENTS_CAPABILITY_REFERENCE, adapterId: MCP_VENDOR_PAYMENTS_ADAPTER.id, authorityClass: "public_read", storeAccess: "provider-only", bounds: VENDOR_PAYMENTS_LIMITS, annotations: MCP_PUBLIC_READ_ANNOTATIONS }),
+  Object.freeze({ name: "get_capital_project", operationClass: "read", schemaReference: CAPITAL_PROJECT_CAPABILITY_REFERENCE, capabilityReference: CAPITAL_PROJECT_CAPABILITY_REFERENCE, adapterId: MCP_CAPITAL_PROJECT_ADAPTER.id, authorityClass: "public_read", storeAccess: "provider-only", bounds: CAPITAL_PROJECT_LIMITS, annotations: MCP_PUBLIC_READ_ANNOTATIONS }),
   Object.freeze({ name: "get_procurement_oversight", operationClass: "read", schemaReference: PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE, capabilityReference: PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE, adapterId: MCP_PROCUREMENT_OVERSIGHT_ADAPTER.id, authorityClass: "public_read", storeAccess: "provider-only", bounds: PROCUREMENT_OVERSIGHT_LIMITS, annotations: MCP_PUBLIC_READ_ANNOTATIONS }),
   Object.freeze({ name: "get_person_or_organization", operationClass: "read", schemaReference: PEOPLE_GET_CAPABILITY_REFERENCE, capabilityReference: PEOPLE_GET_CAPABILITY_REFERENCE, adapterId: MCP_PEOPLE_GET_ADAPTER.id, authorityClass: "public_read", storeAccess: "provider-only", bounds: PEOPLE_GET_LIMITS, annotations: MCP_PUBLIC_READ_ANNOTATIONS }),
   Object.freeze({ name: "browse_organizations", operationClass: "read", schemaReference: ORGANIZATIONS_BROWSE_CAPABILITY_REFERENCE, capabilityReference: ORGANIZATIONS_BROWSE_CAPABILITY_REFERENCE, adapterId: MCP_ORGANIZATIONS_BROWSE_ADAPTER.id, authorityClass: "public_read", storeAccess: "provider-only", bounds: ORGANIZATIONS_BROWSE_LIMITS, annotations: MCP_PUBLIC_READ_ANNOTATIONS }),

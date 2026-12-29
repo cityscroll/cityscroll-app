@@ -5,6 +5,7 @@
       "id": "use-with-ai-tool-bindings-disclosure",
       "category": "implementation_schema",
       "terms": [
+        "get_capital_project",
         "get_contract",
         "get_land_decision_path",
         "get_land_project",

@@ -27,6 +27,9 @@ import { mcpProcurementOversightInput, workerProcurementOversight } from "../src
 import { executeVendorPayments } from "../../capabilities/vendor_payments.mjs";
 import { mcpVendorPaymentsInput, workerVendorPayments } from "../src/vendor_payments.mjs";
 import { vendorPaymentsDataPlane } from "./vendor_payments_fixture.mjs";
+import { executeCapitalProject } from "../../capabilities/capital_projects.mjs";
+import { mcpCapitalProjectInput, workerCapitalProjects } from "../src/capital_projects.mjs";
+import { capitalProjectFiles } from "./capital_projects_fixture.mjs";
 import { workerNoticeGet } from "../src/notice.mjs";
 import { workerD1EntityRelationships } from "../src/public_relationship_graph.mjs";
 import { executeFederatedSearchPage, workerFederatedSearch } from "../src/search.mjs";
@@ -99,6 +102,12 @@ export const CAPABILITY_TOOL_CASES = Object.freeze([
     capabilityReference: "vendor.payments.get@1",
     name: "get_vendor_payments",
     arguments: Object.freeze({ company: "AECOM USA Inc" }),
+  }),
+  // Answered from a published slice of the capital project histories.
+  Object.freeze({
+    capabilityReference: "capital.projects.get@1",
+    name: "get_capital_project",
+    arguments: Object.freeze({ project: "RED-366" }),
   }),
   // Answered from the committed oversight read model the Worker bundles, so the
   // receipt's hash is the hash of the published answer.
@@ -367,7 +376,7 @@ export function createRemoteMcpFixtureEnv() {
 
   return {
     env: {
-      ...vendorPaymentsDataPlane(),
+      ...vendorPaymentsDataPlane({ files: capitalProjectFiles() }),
       DB,
       SUBS: new MockKV(),
       NL_METER: new MockKV(),
@@ -449,6 +458,10 @@ export async function directCapabilityResults(env) {
   results.set("get_vendor_payments", await executeVendorPayments(
     workerVendorPayments(env),
     mcpVendorPaymentsInput(argsFor("get_vendor_payments")),
+  ));
+  results.set("get_capital_project", await executeCapitalProject(
+    workerCapitalProjects(env),
+    mcpCapitalProjectInput(argsFor("get_capital_project")),
   ));
   results.set("get_procurement_oversight", await executeProcurementOversight(
     workerProcurementOversight(env),

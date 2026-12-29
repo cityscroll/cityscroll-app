@@ -18,7 +18,7 @@ export function vendorPaymentsDataPlane({ payments = true, files = {} } = {}) {
     objects.set(`objects/${sha(text)}`, text);
     routes[`data/${path}`] = { dataset_id: dataset, release_id: "r1", object_key: `objects/${sha(text)}`, sha256: sha(text), content_type: "application/json" };
   };
-  for (const [path, document] of Object.entries(files)) put(path, "fixture", document);
+  for (const [path, document] of Object.entries(files)) put(path, path.split("/")[0], document);
   if (payments) {
     const { index, names, payees } = SLICE;
     const at = (name, document) => put(`vendor-payments/${name}`, "vendor-payments", document);

@@ -2367,6 +2367,123 @@
           ]
         }
       ]
+    },
+    {
+      "reference": "capital.projects.get@1",
+      "id": "capital.projects.get",
+      "version": "1.0.0",
+      "owner": "procurement",
+      "operation": "read",
+      "authority": {
+        "class": "public-read",
+        "sideEffect": "none",
+        "approval": "none"
+      },
+      "cost": {
+        "class": "bounded-object-read",
+        "machineFanOut": "low"
+      },
+      "input_schema": "cityscroll.capability.capital_projects_get.input.v1",
+      "output_schema": "cityscroll.capability.capital_projects_get.output.v1",
+      "bounds": {
+        "input": {
+          "projectMaximumLength": 200
+        },
+        "output": {
+          "maximumMatches": 8,
+          "maximumWorks": 10,
+          "maximumOtherBudgets": 10,
+          "maximumBytes": 57344
+        }
+      },
+      "examples": [
+        {
+          "input": {
+            "project": "RED-366"
+          },
+          "output": {
+            "availability": "available",
+            "matched_by": "fms_id",
+            "latest_period": "202609",
+            "latest_budget_usd": 38400822,
+            "first_period": "202305",
+            "first_budget_usd": 27895366
+          }
+        },
+        {
+          "input": {
+            "project": "Arthur Kill Road"
+          },
+          "output": {
+            "availability": "several_matches",
+            "maximumMatches": 8
+          }
+        }
+      ],
+      "availability": [
+        "available",
+        "several_matches",
+        "not_found",
+        "unavailable"
+      ],
+      "provenance": {
+        "readModel": "capital-project-history release in the data store",
+        "identity": "history.fms_id, the City's budget number for the project",
+        "sourceObservation": "history.record.url and history.record.sha256, the published record the answer was read from",
+        "coverage": "every project in the City's capital project reports since May 2023, including projects that have left the newest report"
+      },
+      "freshness": {
+        "owner": "capital-project-history release",
+        "projection": "freshness.as_of is when the reports were read; freshness.latest_report names the newest report held"
+      },
+      "provider": {
+        "id": "worker-r2.capital-projects.get",
+        "module": "worker/src/capital_projects.mjs",
+        "export": "workerCapitalProjects",
+        "store": "published capital project histories in the data store",
+        "readModel": "cityscroll.capital_project_history.v1"
+      },
+      "adapters": [
+        {
+          "id": "worker-http.capital-projects@1",
+          "module": "worker/src/capital_projects.mjs",
+          "kind": "http-route",
+          "route": "GET /capital-projects",
+          "surface": "Capital project budgets",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "one capital project's reported budgets and completion dates"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "the budget history in sentences, with the source"
+            }
+          ]
+        },
+        {
+          "id": "mcp.get_capital_project@1",
+          "module": "worker/src/mcp.mjs",
+          "kind": "mcp-tool",
+          "tool": "get_capital_project",
+          "route": "POST /mcp",
+          "surface": "MCP",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "one capital project's reported budgets and completion dates"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "the budget history in sentences, with the source"
+            }
+          ]
+        }
+      ]
     }
   ],
   "mcp": {
@@ -2953,6 +3070,58 @@
             "output": {
               "availability": "several_matches",
               "maximumMatches": 10
+            }
+          }
+        ],
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "store_access": "provider-only"
+      },
+      {
+        "name": "get_capital_project",
+        "operation_class": "read",
+        "authority_class": "public_read",
+        "schema_reference": "capital.projects.get@1",
+        "capability_reference": "capital.projects.get@1",
+        "adapter_id": "mcp.get_capital_project@1",
+        "contract_reference": null,
+        "pilot_exception": null,
+        "bounds": {
+          "input": {
+            "projectMaximumLength": 200
+          },
+          "output": {
+            "maximumMatches": 8,
+            "maximumWorks": 10,
+            "maximumOtherBudgets": 10,
+            "maximumBytes": 57344
+          }
+        },
+        "examples": [
+          {
+            "input": {
+              "project": "RED-366"
+            },
+            "output": {
+              "availability": "available",
+              "matched_by": "fms_id",
+              "latest_period": "202609",
+              "latest_budget_usd": 38400822,
+              "first_period": "202305",
+              "first_budget_usd": 27895366
+            }
+          },
+          {
+            "input": {
+              "project": "Arthur Kill Road"
+            },
+            "output": {
+              "availability": "several_matches",
+              "maximumMatches": 8
             }
           }
         ],
@@ -3858,6 +4027,20 @@
         "route_family": "information-oversight",
         "disposition": "standalone_link",
         "render_owner": "tools/build_oversight_page.mjs",
+        "ai_entry": "body"
+      },
+      {
+        "surface_id": "capital-project",
+        "route_family": "record-capital-project",
+        "disposition": "standalone_link",
+        "render_owner": "site/capital_project_page.mjs",
+        "ai_entry": "body"
+      },
+      {
+        "surface_id": "capital-projects",
+        "route_family": "information-capital-projects",
+        "disposition": "standalone_link",
+        "render_owner": "site/capital_project_page.mjs",
         "ai_entry": "body"
       },
       {

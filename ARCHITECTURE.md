@@ -366,6 +366,19 @@ public address serves and no call waits on Checkbook. The names index is held in
 changes. [`worker/test/vendor_payments_lookup.test.mjs`](worker/test/vendor_payments_lookup.test.mjs) checks the
 totals, the joined spellings, the separate joint venture and the missing-release answer on real published records.
 
+A City capital project is one registered read, one page and one search, all over the published project histories.
+`capital.projects.get@1` ([`capabilities/capital_projects.mjs`](capabilities/capital_projects.mjs)) finds a project by
+budget number, project id or words from its name, and answers `GET /capital-projects?project=<number or name>` and the
+public read-only MCP tool `get_capital_project` with every budget and completion date the City has reported since May
+2023. Reports in a row that repeat a figure are one row. Budgets that two agencies report under one number, and the
+separate budgets of one project, are listed apart and never added. The edge renders `/capital-projects/<number>/`, the
+search at `/capital-projects/` and a sitemap of every project from the same view
+([`site/capital_project_page.mjs`](site/capital_project_page.mjs)). A page names the SHA-256 of the record it was made
+from and the commit that made it. The store says which number it does not hold, so an unknown project is a 404 and a
+store that did not answer is a 503. No page is committed, because the record changes with each City report.
+[`test/capital_project_pages.test.mjs`](test/capital_project_pages.test.mjs) and
+[`worker/test/capital_project_lookup.test.mjs`](worker/test/capital_project_lookup.test.mjs) check both on real records.
+
 Procurement oversight indicators are one registered read over one small committed read model, and one public
 page built from it.
 `procurement.oversight.get@1` ([`capabilities/procurement_oversight.mjs`](capabilities/procurement_oversight.mjs))

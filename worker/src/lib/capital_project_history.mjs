@@ -7,17 +7,16 @@
  * one file that holds it, so the bytes are the same for every reader of the
  * same release.
  */
-import { sha256Hex } from "./vendor_payments.mjs";
+import {
+  CAPITAL_PROJECT_RECORD_SCHEMA,
+  capitalProjectIndex,
+  capitalProjectSlug,
+} from "../../../capabilities/capital_projects.mjs";
+import { readPublished, sha256Hex } from "./vendor_payments.mjs";
 
 const PREFIX = "data/capital-project-history/";
 const DATASET = "capital-project-history";
-const PROJECT_SCHEMA = "cityscroll.capital_project_history.v1";
 const PROJECT_PATH = /^data\/capital-project-history\/([A-Za-z0-9]+(?:-[A-Za-z0-9]+)*)\.json$/;
-
-/** The producer's address for a budget number: upper case, anything but letters and digits as one hyphen. */
-export function capitalProjectSlug(id) {
-  return String(id ?? "").toUpperCase().replace(/[^A-Z0-9]+/g, "-").replace(/^-|-$/g, "");
-}
 
 async function readMember(bucket, manifest, name) {
   const route = manifest?.routes?.[PREFIX + name];
@@ -35,7 +34,7 @@ export async function readCapitalProjectRecord(bucket, manifest, id) {
   if (!member) return null;
   const { projects, ...header } = member.document;
   if (!projects || !Object.hasOwn(projects, slug)) return null;
-  const document = { ...header, schema: PROJECT_SCHEMA, ...projects[slug] };
+  const document = { ...header, schema: CAPITAL_PROJECT_RECORD_SCHEMA, ...projects[slug] };
   const text = `${JSON.stringify(document)}\n`;
   return { text, document, sha256: await sha256Hex(text), release: `${DATASET}@${member.route.release_id}` };
 }
@@ -64,4 +63,28 @@ export async function handleCapitalProjectRequest(request, env, servedPath, mani
     return new Response(null, { status: 304, headers });
   }
   return new Response(request.method === "HEAD" ? null : record.text, { status: 200, headers });
+}
+
+/** One project's published record by its number: `{ document, url, sha256 }` or null. */
+export async function fetchCapitalProjectRecord(env, id) {
+  const slug = capitalProjectSlug(id);
+  const path = `/${PREFIX}${slug}.json`;
+  const response = slug ? await readPublished(env, path) : null;
+  if (!response) return null;
+  const text = await response.text();
+  return { document: JSON.parse(text), url: `https://api.cityscroll.org${path}`, sha256: await sha256Hex(text) };
+}
+
+let heldIndex = null;
+
+/** The searchable list of every project, held in the isolate and checked against the release on each call. */
+export async function fetchCapitalProjectIndex(env) {
+  const store = env?.DATA_PLANE;
+  const known = heldIndex?.store === store ? heldIndex : null;
+  const response = await readPublished(env, `/${PREFIX}names.json`, known ? { "if-none-match": known.etag } : {});
+  if (!response) throw new Error("published capital project histories hold no names");
+  if (response.status === 304) return known.index;
+  const index = capitalProjectIndex(await response.json());
+  heldIndex = { store, etag: response.headers.get("etag"), index };
+  return index;
 }

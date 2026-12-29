@@ -30,6 +30,7 @@ import { stampAgendaSegmentIds } from "./meeting_agenda_segments.mjs";
 import { renderProcurementDocument } from "./procurement_document.mjs";
 import { buildVendorDocumentView, primeVendorDosLookup, readVendorContracts } from "./vendor_document.mjs";
 import { handleVendorDirectory, vendorPageResponse } from "./vendor_capability_page.mjs";
+import { capitalProjectRoute, handleCapitalProjectPage } from "./capital_project_page.mjs";
 import { procurementCanonicalHref } from "./procurement_object_contract.mjs";
 import { vendorStem } from "./vendor_stem.mjs";
 import {
@@ -376,6 +377,7 @@ export function edgeRequestKind(urlValue) {
   if (safeAdminCode(url.pathname)) return "legal-code";
   if (safeConsultations(url.pathname)) return "consultation";
   if (browseFacet(url.pathname) || browseConcept(url.pathname) || browseObject(url.pathname) || browseRoute(url.pathname).kind === "landing") return "browse";
+  if (capitalProjectRoute(url.pathname)) return capitalProjectRoute(url.pathname).kind === "project" ? "capital-project" : "capital-projects";
   if (oversightFindingRoute(url.pathname)) return "oversight-finding";
   if (cityYearReviewRoute(url.pathname)) return "city-year-review";
   if (agencyYearReviewRoute(url.pathname)) return "agency-year-review";
@@ -2707,6 +2709,38 @@ function pageNotFound(request, href, label) {
   return request.method === "HEAD" ? new Response(null, { status: 404, headers }) : new Response(body, { status: 404, headers });
 }
 
+/** The commit of the deployed build, or null when the build did not name one. */
+async function deployedBuildCommit(env, request) {
+  try {
+    const report = await (await staticAsset(env, request, "/data/first_class_freshness_report.json")).json();
+    return /^[a-f0-9]{40}$/.test(String(report?.deployment_identity || "")) ? report.deployment_identity : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Reads one published file from the data store, keeping its status and exact bytes. */
+async function publishedFile(env, path) {
+  const fetchImpl = typeof env?.DATA_PLANE_FETCH === "function" ? env.DATA_PLANE_FETCH : (...args) => fetch(...args);
+  try {
+    return await fetchImpl(new URL(path, env?.DATA_PLANE_ORIGIN || SHARED_MEETING_DATA_ORIGIN).toString(), {
+      headers: { Accept: "application/json" },
+      cf: { cacheTtl: 300, cacheEverything: true },
+    });
+  } catch {
+    return null;
+  }
+}
+
+async function handleCapitalProject(request, env, route) {
+  const readRequest = request.method === "HEAD" ? new Request(request, { method: "GET" }) : request;
+  return handleCapitalProjectPage(request, route, {
+    read: (path) => publishedFile(env, path),
+    buildCommit: () => deployedBuildCommit(env, readRequest),
+    notFound: () => pageNotFound(request, "/capital-projects/", "Look up a capital project"),
+  });
+}
+
 async function handleOversightFinding(request, env, route) {
   const readRequest = request.method === "HEAD" ? new Request(request, { method: "GET" }) : request;
   const response = await staticAsset(env, readRequest, "/data/procurement_oversight_pages.json");
@@ -2819,14 +2853,7 @@ async function handleCityYearReview(request, env, route) {
   if (route.share) {
     return new Response(renderCityYearReviewShareImage(year), { status: 200, headers });
   }
-  let buildCommit = null;
-  const reportBytes = await readBytes("/data/first_class_freshness_report.json");
-  if (reportBytes) {
-    try {
-      const report = JSON.parse(new TextDecoder().decode(reportBytes));
-      if (/^[a-f0-9]{40}$/.test(String(report?.deployment_identity || ""))) buildCommit = report.deployment_identity;
-    } catch { buildCommit = null; }
-  }
+  const buildCommit = await deployedBuildCommit(env, readRequest);
   const digest = await crypto.subtle.digest("SHA-256", loaded.indexBytes);
   const inputSha256 = [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
   const html = renderCityYearReviewDocument({
@@ -2958,6 +2985,8 @@ const routes = {
       }
       return handleVendorDirectory(request, env, ctx);
     }
+    const capitalProject = capitalProjectRoute(url.pathname);
+    if (capitalProject) return handleCapitalProject(request, env, capitalProject);
     const oversightFinding = oversightFindingRoute(url.pathname);
     if (oversightFinding) return handleOversightFinding(request, env, oversightFinding);
     const cityReview = cityYearReviewRoute(url.pathname);

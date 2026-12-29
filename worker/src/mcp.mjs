@@ -72,6 +72,8 @@ import { executeProcurementOversight, formatProcurementOversightText } from "../
 import { mcpProcurementOversightInput, workerProcurementOversight } from "./procurement_oversight.mjs";
 import { executeVendorPayments, formatVendorPaymentsBlock, formatVendorPaymentsText } from "../../capabilities/vendor_payments.mjs";
 import { mcpVendorPaymentsInput, workerVendorPayments } from "./vendor_payments.mjs";
+import { executeCapitalProject, formatCapitalProjectText } from "../../capabilities/capital_projects.mjs";
+import { mcpCapitalProjectInput, workerCapitalProjects } from "./capital_projects.mjs";
 import { executeRulesBrowse, rulesBrowseProvider, RULES_BROWSE_LIMITS } from "../../capabilities/rules.mjs";
 import { executeExamsBrowse, examsBrowseProvider, EXAMS_BROWSE_LIMITS } from "../../capabilities/exams.mjs";
 import {
@@ -618,6 +620,14 @@ async function callTool(env, req, name, args, { federatedProvider = null } = {})
         return structuredResult(result, formatVendorPaymentsText(result));
       } catch (error) {
         return toolError(error?.message || "Vendor payment request is invalid.");
+      }
+    }
+    case "get_capital_project": {
+      try {
+        const result = await executeCapitalProject(workerCapitalProjects(env), mcpCapitalProjectInput(args));
+        return structuredResult(result, formatCapitalProjectText(result));
+      } catch (error) {
+        return toolError(error?.message || "Capital project request is invalid.");
       }
     }
     case "get_procurement_oversight": {

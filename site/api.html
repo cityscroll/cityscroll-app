@@ -3586,6 +3586,170 @@ rate-limited and cached, and none touches a paid service. Base URL: <code>https:
           ]
         }
       ]
+    },
+    {
+      "reference": "capital.projects.get@1",
+      "id": "capital.projects.get",
+      "version": "1.0.0",
+      "title": "Capital Projects Get",
+      "description": "What is the budget of this City construction or capital project, how has it changed, and when is it due to finish? Give a budget number (FMS id, for example RED-366), a project id, or words from the name, for example Arthur Kill Road. You get every total budget and completion date New York City has reported for the project since May 2023, the change from the first report to the latest, the peak, the other budgets of the same project, the date read, and the source. A name that fits several projects returns each one with its own budget history. Budgets are what the City plans to spend, not payments or contract value.",
+      "owner": "procurement",
+      "operation": "read",
+      "authority": {
+        "class": "public-read",
+        "sideEffect": "none",
+        "approval": "none"
+      },
+      "cost": {
+        "class": "bounded-object-read",
+        "machineFanOut": "low"
+      },
+      "input_schema": "cityscroll.capability.capital_projects_get.input.v1",
+      "input_contract": {
+        "schema": "cityscroll.capability.capital_projects_get.input.v1",
+        "filters": {
+          "project": "a budget number (FMS id), a project id, or words from the project's name"
+        },
+        "limits": {
+          "projectMaximumLength": 200,
+          "maximumMatches": 8,
+          "maximumWorks": 10,
+          "maximumOtherBudgets": 10,
+          "maximumResponseBytes": 57344
+        }
+      },
+      "output_schema": "cityscroll.capability.capital_projects_get.output.v1",
+      "output_contract": {
+        "schema": "cityscroll.capability.capital_projects_get.output.v1",
+        "fields": [
+          "capability_reference",
+          "availability",
+          "project",
+          "matched_by",
+          "history",
+          "matches",
+          "coverage",
+          "freshness",
+          "error"
+        ],
+        "availability": [
+          "available",
+          "several_matches",
+          "not_found",
+          "unavailable"
+        ],
+        "matchedBy": [
+          "fms_id",
+          "project_id",
+          "name"
+        ],
+        "representations": [
+          {
+            "id": "json",
+            "mediaType": "application/json",
+            "projection": "one capital project's reported budgets and completion dates"
+          },
+          {
+            "id": "text-summary",
+            "mediaType": "text/plain",
+            "projection": "the budget history in sentences, with the source"
+          }
+        ],
+        "recordStates": "budgets are whole dollars as the City reported them; a report is named by the year and month it was published, six digits; one row covers reports in a row that repeat a figure; amounts from two agencies under one number stay separate and are never added; several_matches gives each project's own budget history"
+      },
+      "bounds": {
+        "input": {
+          "projectMaximumLength": 200
+        },
+        "output": {
+          "maximumMatches": 8,
+          "maximumWorks": 10,
+          "maximumOtherBudgets": 10,
+          "maximumBytes": 57344
+        }
+      },
+      "examples": [
+        {
+          "input": {
+            "project": "RED-366"
+          },
+          "output": {
+            "availability": "available",
+            "matched_by": "fms_id",
+            "latest_period": "202609",
+            "latest_budget_usd": 38400822,
+            "first_period": "202305",
+            "first_budget_usd": 27895366
+          }
+        },
+        {
+          "input": {
+            "project": "Arthur Kill Road"
+          },
+          "output": {
+            "availability": "several_matches",
+            "maximumMatches": 8
+          }
+        }
+      ],
+      "provenance": {
+        "readModel": "capital-project-history release in the data store",
+        "identity": "history.fms_id, the City's budget number for the project",
+        "sourceObservation": "history.record.url and history.record.sha256, the published record the answer was read from",
+        "coverage": "every project in the City's capital project reports since May 2023, including projects that have left the newest report"
+      },
+      "freshness": {
+        "owner": "capital-project-history release",
+        "projection": "freshness.as_of is when the reports were read; freshness.latest_report names the newest report held"
+      },
+      "provider": {
+        "id": "worker-r2.capital-projects.get",
+        "module": "worker/src/capital_projects.mjs",
+        "export": "workerCapitalProjects",
+        "store": "published capital project histories in the data store",
+        "readModel": "cityscroll.capital_project_history.v1"
+      },
+      "transports": [
+        {
+          "id": "worker-http.capital-projects@1",
+          "module": "worker/src/capital_projects.mjs",
+          "kind": "http-route",
+          "route": "GET /capital-projects",
+          "surface": "Capital project budgets",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "one capital project's reported budgets and completion dates"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "the budget history in sentences, with the source"
+            }
+          ]
+        },
+        {
+          "id": "mcp.get_capital_project@1",
+          "module": "worker/src/mcp.mjs",
+          "kind": "mcp-tool",
+          "tool": "get_capital_project",
+          "route": "POST /mcp",
+          "surface": "MCP",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "one capital project's reported budgets and completion dates"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "the budget history in sentences, with the source"
+            }
+          ]
+        }
+      ]
     }
   ]
 }</script>
@@ -3681,6 +3845,7 @@ Per-IP and daily model-call ceilings apply. Machine-readable catalog: <code>JSON
   <li><code>browse_contracts</code> <span aria-hidden="true">·</span> read — List contracts in bounded pages. Each row keeps its exact identity, even when records share a PIN. Follow an analysis group to page through every registration, including those with no individual detail record.</li>
   <li><code>analyze_contracts</code> <span aria-hidden="true">·</span> read — Rank agencies, vendors, fiscal years, or amount bands by registered contract value or count. Each group links to its contracts when held. Start with no agency filter to get the accepted labels. An unknown label gets suggestions. The fiscal year uses the registration date, from July 1 through June 30. These totals do not measure payments or spending.</li>
   <li><code>get_vendor_payments</code> <span aria-hidden="true">·</span> read — See how much the City paid one company. Give the company's name in any spelling. You get the total for the latest finished fiscal year, each year held, the split by agency, the number of payments, and the date we read them. Joint ventures and similar names are listed on their own, with their own totals. These figures are money paid. They are not contract value.</li>
+  <li><code>get_capital_project</code> <span aria-hidden="true">·</span> read — Look up a City construction or capital project. Give its budget number, project id, or words from its name. You get every total budget and completion date the City has reported since May 2023, the change since the first report, the project's other budgets, and the date we read them. If several projects fit, you get each one. A budget is what the City plans to spend, not what it has paid.</li>
   <li><code>get_procurement_oversight</code> <span aria-hidden="true">·</span> read — Read eleven procurement oversight indicators, each measured over a whole published population. They cover purchase orders at the micropurchase ceiling, sub-vendor reporting, renewal chains, capital project budgets and schedules, vendor names on exclusion registers, audit recommendations, City Record notice deadlines, solicitation changes and M/WBE goal tables, bid openings, owners of lots the City leases, and vendor names on corporate registers. Each one states its scope and its source. A match that rests on a name is a candidate, and says so. Renewal chains are a lower bound. Detail shows names only as the source prints them.</li>
   <li><code>get_person_or_organization</code> <span aria-hidden="true">·</span> read — Get one exact typed person or organization row from the published People and organizations read model. Display names never create identity. Relation states and source fields are preserved.</li>
   <li><code>browse_organizations</code> <span aria-hidden="true">·</span> read — Browse the bounded typed People and organizations snapshot with exact row-kind and token filters. Results retain published, empty, or unknown relation states and read-model freshness. Vendor rows cover every company the City has paid in the fiscal years held or that is named on a contract record. Payments on a row are money the City paid, not contract value. The number of contract records is a count, not dollars.</li>
