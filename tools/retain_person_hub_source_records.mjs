@@ -60,6 +60,7 @@ function parseArgs(argv) {
     receipt: DEFAULT_RECEIPT,
     sourceRecords: DEFAULT_SOURCE_RECORDS,
     verificationReceipt: VERIFICATION_RECEIPT,
+    proof: PUBLIC_PROOF,
   };
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
@@ -71,7 +72,7 @@ function parseArgs(argv) {
     else if (a === "--source-records") out.sourceRecords = path.resolve(argv[++i]);
     else if (a === "--verification-receipt") {
       out.verificationReceipt = path.resolve(argv[++i]);
-    }
+    } else if (a === "--proof") out.proof = path.resolve(argv[++i]);
   }
   return out;
 }
@@ -261,7 +262,7 @@ async function main() {
 
   if (args.publish || result.gates.materialize) {
     writeJson(args.verificationReceipt, verification);
-    writeJson(PUBLIC_PROOF, {
+    writeJson(args.proof, {
       schema: "cityscroll.person_hub_source_records_proof.v1",
       observed_on: observedOn,
       materialize: result.gates.materialize,

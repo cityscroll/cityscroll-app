@@ -5,7 +5,8 @@
  */
 
 import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import { describe, it } from "node:test";
@@ -28,6 +29,7 @@ const RECEIPT = join(
   ROOT,
   "site/data/person_hub_sources/verification_receipts/person_hub_source_records_2026-08-11.json",
 );
+const PROOF = join(ROOT, "warehouse/receipts/proof/person_hub_source_records_latest.json");
 
 function loadFixture(name) {
   return JSON.parse(readFileSync(join(FIXTURE_DIR, name), "utf8"));
@@ -107,20 +109,34 @@ describe("person-hub source_records retention", () => {
     assert.equal(councilMeasure.precision.rate, 1);
   });
 
-  it("fixture collector --from-fixture --publish writes a materialize receipt", () => {
+  it("fixture collector publishes to the paths it is given and leaves the dated records alone", (t) => {
+    // The dated records hold the August 11 run over 80 lobby rows. The fixture is now a
+    // two-row slice, so a test run must never write over them.
+    const recorded = [RECEIPT, PROOF].map((file) => readFileSync(file, "utf8"));
+    const dir = mkdtempSync(join(tmpdir(), "cs-person-hub-"));
+    t.after(() => rmSync(dir, { recursive: true, force: true }));
+    const written = join(dir, "verification.json");
+    const proof = join(dir, "proof.json");
     const run = spawnSync(
       process.execPath,
       [
         "tools/retain_person_hub_source_records.mjs",
         "--from-fixture",
         "--publish",
+        "--stage-dir", dir,
+        "--receipt", join(dir, "receipt.json"),
+        "--source-records", join(dir, "source_records.jsonl"),
+        "--verification-receipt", written,
+        "--proof", proof,
       ],
       { cwd: ROOT, encoding: "utf8" },
     );
     assert.equal(run.status, 0, run.stderr || run.stdout);
     assert.match(run.stdout, /materialize=true/);
-    assert.ok(existsSync(RECEIPT), "verification receipt missing");
-    const receipt = JSON.parse(readFileSync(RECEIPT, "utf8"));
+    assert.deepEqual([RECEIPT, PROOF].map((file) => readFileSync(file, "utf8")), recorded);
+    assert.ok(existsSync(written), "verification receipt missing");
+    assert.equal(JSON.parse(readFileSync(proof, "utf8")).materialize, true);
+    const receipt = JSON.parse(readFileSync(written, "utf8"));
     assert.equal(receipt.materialize, true);
     assert.ok(receipt.streams.council.usefulness.rate >= USEFULNESS_FLOOR);
     assert.ok(receipt.streams.lobby.usefulness.rate >= USEFULNESS_FLOOR);
