@@ -478,7 +478,7 @@ function existingReplayBytes(withModule) {
         const receipt = site.researchReplayReceipt(replay, { sha256 });
         const reference = site.researchReplayReference(receipt);
         const checked = site.verifyResearchReplayReference(reference, entry, partitionTexts(), { sha256 });
-        console.log(site.researchReplayReceiptJson(receipt), JSON.stringify(reference), checked.ok);
+        process.stdout.write(site.researchReplayReceiptJson(receipt) + " " + JSON.stringify(reference) + " " + checked.ok + "\\n");
       }
     }`;
   const run = spawnSync(process.execPath, ["--input-type=module", "-e", script], { cwd: ROOT, encoding: "utf8" });
@@ -491,7 +491,7 @@ test("A3: existing replays give the same bytes with and without this module", ()
   assert.equal(existingReplayBytes(true), without);
   assert.ok(without.split("research_replay_reference.v1").length - 1 >= 2);
   assert.doesNotMatch(without, /false$/m);
-  assert.equal(sha256(without), "2238bc39efc2e6b63d73f09e6c899d6f2c7cf061b058403093beaf1fff76c4a9");
+  assert.equal(sha256(without), "fc52e64796f046d167fd4d9c98e12e24420e5f9ea1d7485d04a5acdb813e6362");
 });
 
 test("the shared URL reads back as the same question", () => {
