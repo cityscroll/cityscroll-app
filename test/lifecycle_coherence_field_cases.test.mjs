@@ -31,11 +31,6 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 
 
-// Wire payment-row island deps used by lifecycleDollarsHTML via global bridge.
-globalThis.lifecycleMoney = lifecycleMoney;
-globalThis.cleanText = cleanText;
-installPaymentRowsBridge();
-
 // Live-shaped fixture: HNTB award #notice/20260623008 (registered matched, payment was unknown)
 const HNTB_NOTICE = {
   request_id: "20260623008",

@@ -225,7 +225,7 @@
       "detail_host": "selection_panel",
       "detail_host_module": "site/land_map_selection.mjs",
       "restoration_adapter": "site/browse_return_context.mjs",
-      "journey_owner": "test/land_map_marker_selection.test.mjs",
+      "journey_owner": "test/land_selection_readable_authority.test.mjs",
       "baseline_id": null,
       "positive_fixture": "land-map-selection-panel",
       "route": "/browse/zoning/?view=map",

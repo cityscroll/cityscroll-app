@@ -24,10 +24,6 @@ import {
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
-
-const windowStub = { LANG: "en", LANG_META: { en: { intlDate: "en-US" } } };
-const { t, tn } = new Function("window", i18nSrc + "\nreturn { t: window.t, tn: window.tn };")(windowStub);
-
 // Browser hearing normalizer (same contract as worker normalizeHearing)
 
 const EXT_ATTRS = 'target="_blank" rel="noopener noreferrer"';

@@ -23,6 +23,7 @@ import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
+import { landMapMarkerLayer } from "../site/app/map_runtime.mjs";
 import {
   LAND_MAP_ACCEPTED_POINT_METHODS,
   LAND_MAP_UNMAPPED_REASONS,
@@ -94,8 +95,13 @@ const attr = (html, name) => [...html.matchAll(new RegExp(`${name}="([^"]*)"`, "
 // fixed total/mapped/unmapped triple -- is what keeps this file from
 // needing to be re-pinned every time either one moves.
 const DEFAULT_MODEL = modelFor();
+const DEFAULT_LAYER = landMapMarkerLayer(DEFAULT_MODEL, { t, sourceVintage: points.schema });
 const DEFAULT_COUNTS = DEFAULT_MODEL.counts;
 /** A currently-mapped project demonstrating the multi_bbl_anchor placement method. */
+const MAPPED_SPECIMEN = [...DEFAULT_LAYER]
+  .filter((marker) => marker.method === "multi_bbl_anchor")
+  .map((marker) => marker.projectId)
+  .sort()[0];
 /** A currently-filtered project with no published point. */
 const UNMAPPED_SPECIMEN = [...DEFAULT_MODEL.unmapped].map((item) => item.projectId).sort()[0];
 /** A currently-mapped project whose point artifact carries a committed, renderable geometry shape. */

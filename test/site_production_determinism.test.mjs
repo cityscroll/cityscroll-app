@@ -393,8 +393,8 @@ test("A4 a new production clock turns the required check red end to end", () => 
     );
     mkdirSync(path.join(repo, "tools"), { recursive: true });
     writeFileSync(path.join(repo, "tools", "gate.mjs"), "export const gate = () => true;\n");
-    mkdirSync(path.join(repo, "site", "app"), { recursive: true });
-    writeFileSync(path.join(repo, "site", "app", "list.mjs"), "export const openOn = (rows, today) => rows.filter((r) => r.due > today);\n");
+    mkdirSync(path.join(repo, "site"), { recursive: true });
+    writeFileSync(path.join(repo, "site", "list.mjs"), "export const openOn = (rows, today) => rows.filter((r) => r.due > today);\n");
     mkdirSync(path.join(repo, "architecture"), { recursive: true });
     writeFileSync(
       path.join(repo, SITE_INVENTORY_PATH),
@@ -409,7 +409,7 @@ test("A4 a new production clock turns the required check red end to end", () => 
 
     // The change a reviewer must not be able to miss.
     writeFileSync(
-      path.join(repo, "site", "app", "list.mjs"),
+      path.join(repo, "site", "list.mjs"),
       `export const openOn = (rows) => rows.filter((r) => r.due > ${NEW_DATE}.toISOString().slice(0, 10));\n`,
     );
     const red = spawnSync(process.execPath, [TOOL, "--check", "--fixture", fixture], { cwd: ROOT, encoding: "utf8", env: isolatedGitEnv() });
@@ -418,7 +418,7 @@ test("A4 a new production clock turns the required check red end to end", () => 
 
     const report = lintSiteProduction({ root: repo });
     assert.deepEqual(report.findings.map((finding) => [finding.path, finding.line, finding.category]), [
-      ["site/app/list.mjs", 1, "clock"],
+      ["site/list.mjs", 1, "clock"],
     ]);
     assert.match(report.findings[0].remediation, /determinism-lint: allow clock/);
   } finally {
