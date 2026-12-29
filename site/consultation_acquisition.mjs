@@ -6,6 +6,7 @@
  * owns its channels; a channel URL is not an identity.
  */
 import { createBoundedCommunityBoardTransport, COMMUNITY_BOARD_TRANSPORT_DEFAULTS } from "./community_board_source_adapters.mjs";
+import { decodeFormstackResponse } from "./consultation_publisher_adapters.mjs";
 
 export const CONSULTATION_SCHEMA = "cityscroll.consultation_materialization.v1";
 export const CONSULTATION_SOURCE_SCHEMA = "cityscroll.consultation_source_observation.v1";
@@ -215,6 +216,137 @@ export async function acquireConsultationSources({ fetchImpl = globalThis.fetch,
       last_good_preserved: preserveLastGood,
     },
   };
+}
+
+/**
+ * Additional consultation rounds whose public publisher pages or hosted survey
+ * endpoints answer HTTP 200 directly and are refreshed alongside the DOT pilot.
+ * For Bloomingdale Library and Housing, the NYCEDC project page sits behind a
+ * measured Radware bot manager wall, so the refresh reads the public Formstack
+ * survey endpoints directly without bypassing Radware.
+ */
+export const EXTENDED_CONSULTATION_SEEDS = Object.freeze([
+  {
+    id: "cb14-community-budget-fy2028",
+    title: "Brooklyn CB14 district needs, FY2028",
+    page_heading_match: "Community Budget",
+    category: "Community budget",
+    organizer: "Brooklyn Community Board 14",
+    purpose: "Share district needs and budget recommendations for the next fiscal year.",
+    place: "Community Board 14",
+    geography: { kind: "community_board", labels: ["CB14"], evidence: "board_identity", method: "community_board_ontology" },
+    deadline: { value: "2026-09-04", precision: "day", historical: true },
+    sources: [
+      source("cb14-budget-page", "organizer_invitation", "https://cb14brooklyn.com/city-budget/community-budget-recommendations/", "organizer budget recommendations page"),
+    ],
+    channels: [
+      { id: "cb14-google-form", kind: "google_form", label: "View the published form", url: "https://docs.google.com/forms/d/e/1FAIpQLSde52JfdijqUs_dGI678yM1jvL0aJqLw_7TRoYhEubt9mgyrQ/viewform?usp=send_form", state: "listed", open_now: false },
+      { id: "cb14-offline-pdf", kind: "offline_pdf", label: "View the paper form", url: "https://cb14brooklyn.com/wp-content/uploads/2026/06/FY28-Budget-Recommendation-Form-with-QR.pdf", state: "listed", open_now: false },
+    ],
+  },
+  {
+    id: "bloomingdale-library-and-housing",
+    title: "Bloomingdale Library and Housing",
+    category: "Library redevelopment",
+    organizer: "NYCEDC",
+    purpose: "Share feedback about the Bloomingdale library and housing project.",
+    place: "Bloomingdale",
+    geography: { labels: ["Bloomingdale"], evidence: "accepted_address_geocoding", community_districts: ["M10"], method: "civic_address_pip" },
+    deadline: null,
+    sources: [
+      source("bloomingdale-survey-en", "formstack_survey", "https://nycedc.formstack.com/forms/bloomingdale_library_and_housing_survey", "Formstack embedded formResponse JSON"),
+      source("bloomingdale-survey-es", "formstack_survey", "https://nycedc.formstack.com/forms/bloomingdale_library_and_housing_survey_sp", "Formstack embedded formResponse JSON"),
+    ],
+    reference_sources: [
+      { role: "organizer project page", url: "https://edc.nyc/project/bloomingdale-library" },
+    ],
+    channels: [
+      { id: "bloomingdale-survey-en", kind: "survey", language: "en", label: "View the English survey", url: "https://nycedc.formstack.com/forms/bloomingdale_library_and_housing_survey", state: "listed", open_now: false },
+      { id: "bloomingdale-survey-es", kind: "survey", language: "es", label: "View the Spanish survey", url: "https://nycedc.formstack.com/forms/bloomingdale_library_and_housing_survey_sp", state: "listed", open_now: false },
+    ],
+  },
+]);
+
+export async function acquireExtendedConsultations({ fetchImpl = globalThis.fetch, asOf = new Date().toISOString(), previous = null, transportOptions = {} } = {}) {
+  const config = { ...CONSULTATION_TRANSPORT_DEFAULTS, ...transportOptions };
+  const request = createBoundedCommunityBoardTransport(fetchImpl, config);
+  const previousById = new Map((previous?.extended_consultations || []).map((row) => [row.id, row]));
+  const observations = [];
+  const rounds = [];
+  for (const record of EXTENDED_CONSULTATION_SEEDS) {
+    const roundObservations = [];
+    for (const item of record.sources) {
+      const response = await request(item.url, { method: "GET" }, { maxBytes: Math.min(item.max_bytes || config.responseCapBytes, config.responseCapBytes) });
+      const bytes = response.bytes || new Uint8Array();
+      const html = new TextDecoder().decode(bytes);
+      let ok = response.ok;
+      let failure = ok ? null : response.receipt.reason;
+      let formstack = null;
+      if (ok && item.role === "organizer_invitation") {
+        const expectedHeading = record.page_heading_match || record.title;
+        const named = pageNames(bytes, expectedHeading);
+        if (!named) {
+          ok = false;
+          failure = "consultation_not_named_on_page";
+        }
+      } else if (ok && item.role === "formstack_survey") {
+        formstack = decodeFormstackResponse(html);
+        if (!formstack.readable) {
+          ok = false;
+          failure = "formstack_response_unreadable";
+        }
+      }
+      const obs = {
+        observation_id: `${record.id}:${item.id}`,
+        consultation_id: record.id,
+        source_id: item.id,
+        source_role: item.role,
+        url: item.url,
+        observed_at: asOf,
+        ok,
+        status: response.status,
+        source_hash: response.ok ? `sha256:${await sha256(bytes)}` : null,
+        formstack_closed: formstack ? Boolean(formstack.closed) : null,
+        formstack_accepted: formstack ? Boolean(formstack.accepted) : null,
+        receipt: response.receipt,
+        failure,
+        blocks_refresh: false,
+      };
+      observations.push(obs);
+      roundObservations.push(obs);
+    }
+    const allOk = roundObservations.length > 0 && roundObservations.every((item) => item.ok);
+    const formstackObs = roundObservations.filter((item) => item.source_role === "formstack_survey");
+    const allFormstackClosed = formstackObs.length > 0 && formstackObs.every((item) => item.formstack_closed === true);
+    if (!allOk && previousById.has(record.id)) {
+      rounds.push(previousById.get(record.id));
+      continue;
+    }
+    const baseLifecycle = consultationLifecycle(record, asOf);
+    const closedByForm = allFormstackClosed || Boolean(record.deadline?.historical);
+    const lifecycle = closedByForm
+      ? { invitation: "listed", current: allFormstackClosed ? "form_closed" : "deadline_passed", open_now: false, response_action: "removed" }
+      : baseLifecycle;
+    const { page_heading_match: _ignored, reference_sources: refSources = [], ...rest } = record;
+    const obsByUrl = new Map(roundObservations.map((item) => [item.url, item]));
+    rounds.push({
+      ...rest,
+      observed_at: allOk ? asOf : (previousById.get(record.id)?.observed_at || "2026-09-14"),
+      sources: [
+        ...record.sources.map((item) => {
+          const observedHash = obsByUrl.get(item.url)?.source_hash;
+          return {
+            ...item,
+            source_hash: observedHash ? (observedHash.startsWith("sha256:") ? observedHash.slice(7) : observedHash) : item.source_hash,
+            observation: obsByUrl.get(item.url)?.observation_id || null,
+          };
+        }),
+        ...refSources,
+      ],
+      lifecycle,
+    });
+  }
+  return { extended_consultations: rounds, observations };
 }
 
 validateConsultationMaterialization();

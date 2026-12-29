@@ -24,6 +24,7 @@ export const CONSULTATION_STRINGS = Object.freeze({
       location_suggestion: "Location suggestion",
       feedback_landing: "Feedback information",
       microsoft_form: "Response form",
+      formstack_survey: "Survey",
     }),
   }),
   es: Object.freeze({
@@ -43,6 +44,7 @@ export const CONSULTATION_STRINGS = Object.freeze({
       location_suggestion: "Sugerencia de ubicación",
       feedback_landing: "Información para enviar comentarios",
       microsoft_form: "Formulario de respuesta",
+      formstack_survey: "Encuesta",
     }),
   }),
 });
@@ -56,8 +58,8 @@ function consultationLabel(kind, value, locale = "en") {
 }
 
 /**
- * Two invitations the daily refresh does not read: one closed on September 4,
- * and the other's page refuses automated readers. They keep the day they were read.
+ * Fallback date when a reading predates extended consultation refresh (CB14
+ * and Bloomingdale Formstack surveys). Live daily readings refresh all six.
  */
 export const RETAINED_CONSULTATIONS_READ_ON = "2026-09-14";
 const RETAINED_CONSULTATIONS = Object.freeze([
@@ -79,13 +81,16 @@ const RETAINED_CONSULTATIONS = Object.freeze([
   },
 ]);
 
-/** The latest daily reading, with the invitations it does not cover. Each row carries its own read date. */
+/** The latest daily reading, including refreshed extended consultations when present. */
 export function currentConsultations(reading = dailyReading) {
+  const extended = Array.isArray(reading?.extended_consultations) && reading.extended_consultations.length
+    ? reading.extended_consultations.map((record) => ({ ...record, observed_at: record.observed_at || reading.observed_at }))
+    : RETAINED_CONSULTATIONS.map((record) => ({ ...record, observed_at: RETAINED_CONSULTATIONS_READ_ON }));
   return {
     ...reading,
     consultations: [
       ...reading.consultations.map((record) => ({ ...record, observed_at: reading.observed_at })),
-      ...RETAINED_CONSULTATIONS.map((record) => ({ ...record, observed_at: RETAINED_CONSULTATIONS_READ_ON })),
+      ...extended,
     ],
   };
 }
@@ -127,7 +132,8 @@ function normalizeRecord(record) {
   const deadline = record.deadline || null;
   const channels = Array.isArray(record.channels) ? record.channels : [];
   const sources = Array.isArray(record.sources) ? record.sources : [];
-  const expired = record.lifecycle?.current === "deadline_passed" || Boolean(deadline?.historical);
+  const formClosed = record.lifecycle?.current === "form_closed";
+  const expired = formClosed || record.lifecycle?.current === "deadline_passed" || Boolean(deadline?.historical);
   return {
     ...record,
     title: clean(record.title),
@@ -136,7 +142,7 @@ function normalizeRecord(record) {
     geography: record.geography?.labels?.join(", ") || clean(record.place) || null,
     deadline,
     deadlineLabel: dateLabel(deadline),
-    lifecycleLabel: expired ? "Deadline passed" : deadline ? "Response date published" : "No response date published",
+    lifecycleLabel: formClosed ? "Survey closed" : expired ? "Deadline passed" : deadline ? "Response date published" : "No response date published",
     channels: channels.map((channel) => ({ ...channel, url: clean(channel.url), open_now: false })),
     sources,
     responseChannels: expired ? [] : channels,
@@ -157,7 +163,7 @@ export function buildConsultationCollection({ materialization = currentConsultat
       const membershipHit = placeScope ? consultationMatchesScope(raw, placeScope) : false;
       if (!labelHit && !membershipHit) return false;
     }
-    if (lifecycle === "closed" && record.lifecycleLabel !== "Deadline passed") return false;
+    if (lifecycle === "closed" && record.lifecycleLabel !== "Deadline passed" && record.lifecycleLabel !== "Survey closed") return false;
     if (lifecycle === "undated" && record.deadline) return false;
     if (lifecycle === "dated" && !record.deadline) return false;
     return true;
@@ -175,7 +181,12 @@ function chrome(title, description, body, canonical) {
 }
 
 function actionHTML(record, locale) {
-  if (!record.responseChannels.length) return `<p class="consultation-passed" role="status">The published response date has passed. Response links are retained below as source details.</p>`;
+  if (!record.responseChannels.length) {
+    if (record.lifecycle?.current === "form_closed") {
+      return `<p class="consultation-passed" role="status">The published survey is closed. Links are retained below as source details.</p>`;
+    }
+    return `<p class="consultation-passed" role="status">The published response date has passed. Response links are retained below as source details.</p>`;
+  }
   return `<ul class="consultation-actions">${record.responseChannels.map((channel) => `<li><a href="${esc(channel.url)}" rel="noopener noreferrer">${esc(channel.label || consultationLabel("channel", channel.kind, locale))}</a>${channel.language ? ` <span lang="en">(${esc(channel.language)})</span>` : ""}</li>`).join("")}</ul>`;
 }
 

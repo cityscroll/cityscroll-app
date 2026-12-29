@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { acquireConsultationSources } from "../site/consultation_acquisition.mjs";
+import { acquireConsultationSources, acquireExtendedConsultations } from "../site/consultation_acquisition.mjs";
 
 const defaultRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 
@@ -17,11 +17,18 @@ export async function runConsultationRefresh({ root = defaultRoot, asOf = new Da
     return { status: "skipped", reason: "kill_switch", materialization: previous, observations: [], receipt: { schema: "cityscroll.consultation_source_observation.v1", observed_at: asOf, failures: 0, last_good_preserved: true, kill_switch: true } };
   }
   const result = await acquireConsultationSources({ fetchImpl, asOf, previous, transportOptions });
-  if (result.materialization) writeFileSync(output, `${JSON.stringify(result.materialization, null, 2)}\n`);
+  let materialization = result.materialization;
+  let observations = result.observations;
+  if (materialization && !result.receipt.last_good_preserved) {
+    const extended = await acquireExtendedConsultations({ fetchImpl, asOf, previous, transportOptions });
+    materialization = { ...materialization, extended_consultations: extended.extended_consultations };
+    observations = [...observations, ...extended.observations];
+  }
+  if (materialization) writeFileSync(output, `${JSON.stringify(materialization, null, 2)}\n`);
   // Soft-only failures (Microsoft Forms loading shells) rematerialize and stay
   // green; blocking publisher failures preserve last-good and fail visibly.
   const status = (result.receipt.blocking_failures || 0) > 0 ? "degraded" : "succeeded";
-  return { status, ...result };
+  return { status, ...result, materialization, observations };
 }
 
 /**

@@ -83,10 +83,11 @@ function embeddedJson(html) {
 
 export function decodeFormstackResponse(html) {
   const payload = embeddedJson(html);
-  if (!payload) return { readable: false, accepted: false, payload: null };
+  if (!payload) return { readable: false, accepted: false, closed: false, payload: null };
   const formResponse = payload.formResponse ?? payload;
-  const disabled = formResponse.disableSubmission === true || formResponse.disable_submission === true;
-  return { readable: true, accepted: !disabled, payload: formResponse };
+  const closed = String(formResponse.error?.type || "").toLowerCase() === "formclosed";
+  const disabled = closed || formResponse.disableSubmission === true || formResponse.disable_submission === true;
+  return { readable: true, accepted: !disabled, closed, payload: formResponse };
 }
 
 export const parseFormstackHtml = decodeFormstackResponse;

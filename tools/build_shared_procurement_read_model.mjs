@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -51,7 +51,9 @@ import { readHydratedInput } from "./lib/procurement_release_input.mjs";
 
 const SPINE = new URL("../site/data/procurement_spine_sources.json", import.meta.url);
 const RETAINED_FAMILIES = new URL("../site/data/passport_sources/retained_contract_families.json", import.meta.url);
+const LIVE_NATIVE_PROCUREMENT = new URL("../site/data/authority_native_procurement.json", import.meta.url);
 const MTA_FIXTURES = new URL("../warehouse/fixtures/authority-native-procurement/mta-opportunities.v1.json", import.meta.url);
+const activeNativeProcurementUrl = () => (existsSync(LIVE_NATIVE_PROCUREMENT) ? LIVE_NATIVE_PROCUREMENT : MTA_FIXTURES);
 const AWARDS = new URL("../site/data/ocp_awards_warehouse_lookup.json", import.meta.url);
 const MTA_SOURCES = new URL("../site/data/mta_procurement_sources.json", import.meta.url);
 const ANALYTICS_REGISTERED = new URL("../site/data/analytics_registered_contracts.json", import.meta.url);
@@ -354,7 +356,7 @@ export function procurementSourceReadDates({ spine, awards, mta, nativeFixtures,
 export function buildProcurementArtifacts(spine, awards, options = {}) {
   const nativeFixtures = options.nativeFixtures ?? (
     Array.isArray(spine?.rows?.passport_contracts) && spine.rows.passport_contracts.length
-      ? JSON.parse(readFileSync(MTA_FIXTURES, "utf8"))
+      ? JSON.parse(readFileSync(activeNativeProcurementUrl(), "utf8"))
       : { fixtures: [] }
   );
   // Apply retained families only for real spine populations. Empty fixture
@@ -654,7 +656,8 @@ function generatorFingerprint() {
 }
 
 function inputDigests() {
-  return Object.fromEntries(INPUTS.map((url) => [repoRelative(url), sha256Bytes(readFileSync(url))]));
+  const inputs = [SPINE, RETAINED_FAMILIES, AWARDS, activeNativeProcurementUrl(), MTA_SOURCES, ANALYTICS_REGISTERED, ANALYTICS_PAYMENTS];
+  return Object.fromEntries(inputs.map((url) => [repoRelative(url), sha256Bytes(readFileSync(url))]));
 }
 
 
@@ -776,7 +779,7 @@ export function derivePinnedInputsFromHydratedGroup(rootDir, { check = false } =
 function buildAndEmit() {
   const spineBytes = readFileSync(SPINE);
   const awardsBytes = readFileSync(AWARDS);
-  const nativeFixturesBytes = readFileSync(MTA_FIXTURES);
+  const nativeFixturesBytes = readFileSync(activeNativeProcurementUrl());
   const mtaBytes = readFileSync(MTA_SOURCES);
   const analyticsRegisteredBytes = readFileSync(ANALYTICS_REGISTERED);
   const analyticsPaymentsBytes = readFileSync(ANALYTICS_PAYMENTS);

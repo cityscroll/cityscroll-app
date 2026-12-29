@@ -67,3 +67,10 @@ test("A4: aliases, language channels, and an unavailable deadline remain fixture
     },
   );
 });
+
+test("Formstack formClosed responses decode as readable, closed, and not accepted", () => {
+  const closed = decodeFormstackResponse('FSForm.render({formResponse:{"error":{"type":"formClosed"},"form":{"id":"6220403"}}})');
+  assert.equal(closed.readable, true);
+  assert.equal(closed.closed, true);
+  assert.equal(closed.accepted, false);
+});

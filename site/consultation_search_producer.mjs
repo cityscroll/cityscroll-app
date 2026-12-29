@@ -23,7 +23,7 @@ export function projectConsultationSearchDocument(record = {}) {
   if (!refs.length) return { outcome: "not_indexed", document: null, reason: "missing_consultation_source_observation" };
   const geography = record.geography?.labels || [record.place];
   const deadline = record.deadline?.value ? `deadline ${record.deadline.value}` : "no response date published";
-  const lifecycle = record.deadline?.historical || record.lifecycle?.current === "deadline_passed" ? "closed" : "current";
+  const lifecycle = record.deadline?.historical || record.lifecycle?.current === "deadline_passed" || record.lifecycle?.current === "form_closed" ? "closed" : "current";
   const fields = uniqueSearchText([title, record.category, record.organizer, record.purpose, ...geography, deadline]);
   return admitProjectedSearchDocument({
     object_ref: `consultation:${id}`, object_type: CONSULTATION_SEARCH_OBJECT_TYPE, domain: CONSULTATION_SEARCH_DOMAIN,
@@ -39,8 +39,17 @@ export function projectConsultationSearchDocument(record = {}) {
   }, "retained_consultation_round");
 }
 
-/** The rounds of one daily reading, with the two invitations it does not cover. */
+/** The rounds of one daily reading, using refreshed extended rounds when present. */
 export function consultationSearchRecords(reading) {
+  if (Array.isArray(reading?.extended_consultations) && reading.extended_consultations.length) {
+    return currentConsultations(reading).consultations;
+  }
+  if (!reading) {
+    const current = currentConsultations();
+    if (Array.isArray(current?.extended_consultations) && current.extended_consultations.length) {
+      return current.consultations;
+    }
+  }
   return [
     ...currentConsultations(reading).consultations.filter((record) => record.id.startsWith("dot-")),
     ...CONSULTATION_PILOT_SEEDS.filter((record) => ["cb14-community-budget-fy2028", "bloomingdale-library-and-housing"].includes(record.id))
