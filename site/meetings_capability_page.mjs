@@ -74,7 +74,9 @@ const SOURCE_LABELS = Object.freeze({
   community_board: "Community board calendar",
   nyc_legistar_events: "Council Legistar",
   pdc_calendar: "Public Design Commission",
+  bsa_calendar: "Board of Standards and Appeals calendar",
   oath_trial_calendar: "OATH trial calendar",
+  public_body_calendar: "Public body calendar",
 });
 
 // Parameters the page applies, plus the ones that carry no filter: the document
@@ -500,7 +502,7 @@ function renderSourceNote(result) {
   const sources = result?.coverage?.sources || {};
   const stale = Object.entries(sources)
     .filter(([, source]) => source && source.status && source.status !== "available")
-    .map(([id]) => SOURCE_LABELS[id] || id);
+    .map(([id]) => SOURCE_LABELS[id] || "Another calendar");
   return stale.length
     ? `<p class="cap-note" role="status" data-meetings-freshness="stale">${esc(stale.join(" and "))} ${stale.length === 1 ? "is" : "are"} out of date, so some meetings from ${stale.length === 1 ? "it" : "them"} may be missing.</p>`
     : "";
