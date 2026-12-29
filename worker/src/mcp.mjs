@@ -130,6 +130,7 @@ import { describeFilter } from "./lib/confirm_email.mjs";
 import { isValidEmail, buildSubscription } from "./lib/subscriptions.mjs";
 import { overSurfaceCap, overActorLimit } from "./lib/meter.mjs";
 import {
+  DEVELOPER_TOKEN_METER,
   filterToolsForProfile,
   machineClientMeterIdentity,
   machineClientTelemetry,
@@ -144,7 +145,7 @@ import {
 } from "../../capabilities/mcp_usage_observation.mjs";
 import {
   deploymentIdentityFromEnv,
-  resolveMcpObservationClass,
+  resolveMcpCallerClass,
   scheduleMcpUsageObservation,
 } from "./lib/mcp_usage.mjs";
 import { workerCitedPassages, formatCitedPassagesText } from "./cited_retrieval.mjs";
@@ -160,6 +161,7 @@ import { workerMeetingGet, workerMeetingsBrowse } from "./hearings.mjs";
 const PROTOCOL_VERSION = "2025-06-18";
 export const MCP_DEFAULT_LLM_CALLS_PER_DAY = 200;
 export const MCP_DEFAULT_PER_IP_DAY = 300;
+export const MCP_DEFAULT_DEVELOPER_PER_DAY = 20000;
 const SUBSCRIBABLE = new Set(["money", "people", "land", "property", "rules", "meetings"]);
 // Every public read accepts these three: the continuation of a sampled identifier array.
 const IDENTIFIER_FIELDS = Object.freeze(["identifier_path", "identifier_offset", "identifier_limit"]);
@@ -890,7 +892,7 @@ function rpc(id, result, error) {
 
 export async function handleMcp(req, env, { federatedProvider = null } = {}) {
   const startedAt = Date.now();
-  const observationClass = await resolveMcpObservationClass(req, env);
+  const { observationClass, developerTokenValid } = await resolveMcpCallerClass(req, env);
   const deploymentIdentity = deploymentIdentityFromEnv(env);
   const baseObservation = {
     observation_class: observationClass,
@@ -927,9 +929,12 @@ export async function handleMcp(req, env, { federatedProvider = null } = {}) {
   // Cheap daily ceiling before any work (public endpoint, no Turnstile here). An
   // authenticated profile meters on its own stable id, so one gateway's users are no
   // longer each other's noisy neighbours; anonymous callers keep the per-address meter.
+  // Internal testing with a valid developer token has one shared bucket of its own.
   const ip = req.headers.get("CF-Connecting-IP") || "";
-  const { meter, actor, limit } = machineClientMeterIdentity(profile, ip);
-  const cap = limit ?? (Number(env.MCP_MAX_PER_IP_DAY) || MCP_DEFAULT_PER_IP_DAY);
+  const { meter, actor, limit } = machineClientMeterIdentity(profile, ip, { developer: developerTokenValid });
+  const cap = limit ?? (meter === DEVELOPER_TOKEN_METER
+    ? Number(env.MCP_DEVELOPER_MAX_PER_DAY) || MCP_DEFAULT_DEVELOPER_PER_DAY
+    : Number(env.MCP_MAX_PER_IP_DAY) || MCP_DEFAULT_PER_IP_DAY);
   if (await overActorLimit(env.SUBS, meter, actor, cap)) {
     recordMcpObservation(env, {
       ...baseObservation,

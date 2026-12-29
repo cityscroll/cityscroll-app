@@ -86,14 +86,26 @@ export function mcpUsageCollectionStatus(env) {
  * product totals and never become verified external adoption on their own.
  */
 export async function resolveMcpObservationClass(req, env, nowMs = Date.now()) {
-  if (env?.ANALYTICS_ENVIRONMENT && env.ANALYTICS_ENVIRONMENT !== "production") {
-    return "developer";
-  }
+  return (await resolveMcpCallerClass(req, env, nowMs)).observationClass;
+}
+
+/**
+ * The observation class, and whether the request itself carried a valid developer token.
+ * The class alone cannot say so: a non-production environment is also "developer".
+ */
+export async function resolveMcpCallerClass(req, env, nowMs = Date.now()) {
+  let developerTokenValid = false;
   try {
-    if (await hasValidDeveloperExclusion(req, env, nowMs)) return "developer";
+    developerTokenValid = await hasValidDeveloperExclusion(req, env, nowMs);
   } catch {
     // Exclusion failures count as production; never throw into the request path.
   }
+  return { observationClass: observationClassOf(req, env, developerTokenValid), developerTokenValid };
+}
+
+function observationClassOf(req, env, developerTokenValid) {
+  if (env?.ANALYTICS_ENVIRONMENT && env.ANALYTICS_ENVIRONMENT !== "production") return "developer";
+  if (developerTokenValid) return "developer";
 
   let declared = "";
   try {

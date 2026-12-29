@@ -9,6 +9,7 @@ import {
   MCP_CITED_PASSAGES_ADAPTER,
   MCP_NOTICE_SEARCH_ADAPTER,
   MCP_DEFAULT_LLM_CALLS_PER_DAY,
+  MCP_DEFAULT_DEVELOPER_PER_DAY,
   MCP_DEFAULT_PER_IP_DAY,
   MCP_TOOL_BINDINGS,
   MCP_TOOLS,
@@ -18,6 +19,7 @@ import {
   MACHINE_CLIENT_PROFILES,
   validateMachineClientProfiles,
 } from "../../capabilities/machine_client_profile.mjs";
+import { ANALYTICS_DEV_HEADER, createDeveloperExclusionToken } from "../src/events.mjs";
 
 class MockKV {
   constructor() { this.store = new Map(); }
@@ -534,6 +536,84 @@ test("profile quota is keyed by profile, not by the connecting address", async (
   await handleMcp(post({ jsonrpc: "2.0", id: 25, method: "ping" }), env);
   const anonymous = await handleMcp(post({ jsonrpc: "2.0", id: 26, method: "ping" }), env);
   assert.equal(anonymous.status, 429);
+});
+
+const DEV_SECRET = "developer-exclusion-secret-at-least-32-chars";
+
+/** A production-like environment whose per-address bucket is already spent. */
+async function spentAddressEnv(overrides = {}) {
+  const env = {
+    SUBS: new MockKV(), NL_METER: new MockKV(), ANALYTICS_ENVIRONMENT: "production",
+    ANALYTICS_DEV_KEY: DEV_SECRET, MCP_MAX_PER_IP_DAY: "1", ...overrides,
+  };
+  assert.equal((await handleMcp(post({ jsonrpc: "2.0", id: 30, method: "ping" }), env)).status, 200);
+  return env;
+}
+const withToken = (token, headers = {}) => post(
+  { jsonrpc: "2.0", id: 31, method: "tools/list" }, { [ANALYTICS_DEV_HEADER]: token, ...headers },
+);
+const metersIn = (env) => [...new Set([...env.SUBS.store.keys()].map((key) => key.split(":")[1]))].sort();
+
+test("a valid developer token uses the shared developer bucket when the address bucket is spent", async () => {
+  const env = await spentAddressEnv();
+  const token = await createDeveloperExclusionToken(DEV_SECRET);
+  const served = await handleMcp(withToken(token), env);
+  assert.equal(served.status, 200);
+  assert.deepEqual((await served.json()).result.tools.map((t) => t.name), MCP_TOOLS.map((t) => t.name));
+  assert.equal((await handleMcp(withToken(token, { "CF-Connecting-IP": "198.51.100.4" }), env)).status, 200);
+  assert.deepEqual(metersIn(env), ["mcpdev", "mcpip"]);
+  // Two addresses, one developer bucket.
+  const developerKeys = [...env.SUBS.store].filter(([key]) => key.startsWith("rl:mcpdev:"));
+  assert.deepEqual(developerKeys.map(([, count]) => count), ["2"]);
+  assert.equal((await handleMcp(post({ jsonrpc: "2.0", id: 32, method: "ping" }), env)).status, 429);
+});
+
+test("an invalid, expired or malformed developer token stays on the address bucket", async () => {
+  const env = await spentAddressEnv();
+  const plain = await handleMcp(post({ jsonrpc: "2.0", id: 33, method: "ping" }), env);
+  const plainBody = await plain.text();
+  for (const token of [
+    await createDeveloperExclusionToken("another-secret-that-is-at-least-32-chars"),
+    await createDeveloperExclusionToken(DEV_SECRET, 0),
+    "v1.not-a-token",
+  ]) {
+    const refused = await handleMcp(withToken(token), env);
+    assert.equal(refused.status, 429);
+    assert.equal(await refused.text(), plainBody);
+    assert.deepEqual([...refused.headers], [...plain.headers]);
+  }
+  assert.deepEqual(metersIn(env), ["mcpip"]);
+});
+
+test("the developer bucket has its own ceiling and the same refusal", async () => {
+  assert.equal(MCP_DEFAULT_DEVELOPER_PER_DAY, 20000);
+  const env = await spentAddressEnv({ MCP_DEVELOPER_MAX_PER_DAY: "2" });
+  const token = await createDeveloperExclusionToken(DEV_SECRET);
+  assert.equal((await handleMcp(withToken(token), env)).status, 200);
+  assert.equal((await handleMcp(withToken(token), env)).status, 200);
+  const refused = await handleMcp(withToken(token), env);
+  assert.equal(refused.status, 429);
+  assert.deepEqual(await refused.json(), {
+    jsonrpc: "2.0", id: null, error: { code: -32000, message: "Daily request limit reached." },
+  });
+});
+
+test("a named profile with a developer token still meters as the profile", async () => {
+  const env = {
+    SUBS: new MockKV(), NL_METER: new MockKV(), ANALYTICS_ENVIRONMENT: "production",
+    ANALYTICS_DEV_KEY: DEV_SECRET, [PROFILE_BINDING]: PROFILE_SECRET,
+  };
+  const token = await createDeveloperExclusionToken(DEV_SECRET);
+  assert.equal((await handleMcp(withToken(token, { authorization: `Bearer ${PROFILE_SECRET}` }), env)).status, 200);
+  assert.deepEqual(metersIn(env), ["mcpclient"]);
+  // A rejected credential is still rejected, whatever token comes with it.
+  assert.equal((await handleMcp(withToken(token, { authorization: "Bearer wrong" }), env)).status, 401);
+});
+
+test("a non-production environment alone does not get the developer bucket", async () => {
+  const env = await spentAddressEnv({ ANALYTICS_ENVIRONMENT: "preview" });
+  assert.equal((await handleMcp(post({ jsonrpc: "2.0", id: 34, method: "ping" }), env)).status, 429);
+  assert.deepEqual(metersIn(env), ["mcpip"]);
 });
 
 test("profile telemetry is emitted content-free", async () => {
