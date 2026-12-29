@@ -12,6 +12,7 @@ import {
   noticeEvidenceTarget,
   projectNoticeObjectTarget,
 } from "./notice_object_links.mjs";
+import { nyNaiveTimestampToInstantMs } from "./resident_snapshot_queries.mjs";
 import { cityRecordRuleStageRecord } from "./rule_stage.mjs";
 import {
   SEARCH_DOCUMENT_SCHEMA,
@@ -214,6 +215,8 @@ function procurementBrowseRecord(observation, produced, id, title) {
   };
 }
 
+const ZONELESS_DUE_TIME = /^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?$/;
+
 function cityRecordLifecycle(observation = {}, { nowMs = null } = {}) {
   const noticeType = compactText([
     observation.type_of_notice_description || observation.notice_type,
@@ -222,8 +225,15 @@ function cityRecordLifecycle(observation = {}, { nowMs = null } = {}) {
   if (observation.deadline_note) return null;
   const dueRaw = compactText([observation.due_date], 40);
   if (!dueRaw) return null;
-  const dueMs = Date.parse(dueRaw);
-  if (!Number.isFinite(dueMs)) return null;
+  const parsedMs = Date.parse(dueRaw);
+  if (!Number.isFinite(parsedMs)) return null;
+  // The publisher prints due times as New York wall-clock time with no zone
+  // ("2026-11-19 14:00:00"). Date.parse would read that in the runtime's own
+  // zone (UTC on the worker), closing the notice hours early on its due day.
+  // A due date that names its own zone is kept as written.
+  const dueMs = ZONELESS_DUE_TIME.test(dueRaw)
+    ? nyNaiveTimestampToInstantMs(dueRaw) ?? parsedMs
+    : parsedMs;
   const titleAndDesc = `${observation.title || observation.short_title || ""} ${observation.description || observation.snippet || ""}`;
   if (/\b(?:cancelled|canceled)\b/i.test(titleAndDesc)) {
     return { state: "closed", due_date: dueRaw };
