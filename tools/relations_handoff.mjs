@@ -19,22 +19,6 @@ import {
   approveSpanReference,
 } from "./research_handoff.mjs";
 
-// Same comparison basis the publisher uses for an agency answer: case and
-// whitespace do not count, and neither does the wrapper sentence or the
-// publication-round label. What remains is the words about the request.
-function comparableResponseText(value) {
-  return String(value ?? "").replace(/\s+/g, " ").trim().toLowerCase();
-}
-
-function boilerplateNormalizedResponseText(value) {
-  return comparableResponseText(value)
-    .split(/^omb supports the agency.s position as follows:\s*/).join("")
-    .split(/\bexecutive\b/).join("")
-    .split(/\badopted\b/).join("")
-    .split(/\s+/).join(" ")
-    .trim();
-}
-
 export const OBSERVATION_SCHEMA = "cityscroll.relation_observation.v1";
 export const EXPORT_SCHEMA = "cityscroll.relation_observation_export.v1";
 export const REPLAY_SCHEMA = "cityscroll.relation_handoff_replay.v1";
@@ -67,18 +51,18 @@ function readJson(root, relativePath) {
   }
 }
 
-function decodePointerPart(part) {
+/** One part of a JSON pointer with its two escapes read back. */
+function pointerPart(part) {
   return part.split("~1").join("/").split("~0").join("~");
 }
 
 function pointerGet(value, pointer) {
   if (pointer === "" || pointer === "/") return value;
-  const parts = String(pointer).split("/").slice(1);
+  const parts = String(pointer).split("/").slice(1).map(pointerPart);
   let current = value;
   for (const part of parts) {
     if (current == null) return undefined;
-    const decoded = decodePointerPart(part);
-    const index = Array.isArray(current) ? Number(decoded) : decoded;
+    const index = Array.isArray(current) ? Number(part) : part;
     current = current[index];
   }
   return current;
@@ -99,6 +83,21 @@ function findTrackingPassage(node, trackingCode) {
     if (found) return found;
   }
   return null;
+}
+
+/**
+ * An answer with the publisher's moving parts gone: the wrapper sentence put
+ * in front of an agency position and the label of the publication round. The
+ * contract lists both. Case and spacing do not count. A difference that
+ * survives is a difference in the words about the request.
+ */
+export function wrapperFreeText(value, contract) {
+  let text = String(value ?? "").replaceAll("\u2019", "'").replace(/\s+/g, " ").trim().toLowerCase();
+  const wrapper = (contract.publisherWrappers || []).map((entry) => entry.toLowerCase()).find((entry) => text.startsWith(entry));
+  if (wrapper) text = text.slice(wrapper.length);
+  const labels = contract.roundLabels || [];
+  if (labels.length) text = text.replace(new RegExp(`\\b(?:${labels.join("|")})\\b`, "g"), "");
+  return text.replace(/\s+/g, " ").trim();
 }
 
 function loadContract(root) {
@@ -174,8 +173,8 @@ function boardObservations(root, contract) {
   const later = quotes["cb14-bus-stop-later"];
   const wrapEarlier = quotes["cb14-wrapper-earlier"];
   const wrapLater = quotes["cb14-wrapper-later"];
-  const sameMeaning = boilerplateNormalizedResponseText(wrapEarlier.text) === boilerplateNormalizedResponseText(wrapLater.text);
-  const busMeaning = boilerplateNormalizedResponseText(earlier.text) !== boilerplateNormalizedResponseText(later.text);
+  const sameMeaning = wrapperFreeText(wrapEarlier.text, contract) === wrapperFreeText(wrapLater.text, contract);
+  const busMeaning = wrapperFreeText(earlier.text, contract) !== wrapperFreeText(later.text, contract);
   const rows = [
     observation({
       family: "board_answers",
@@ -301,13 +300,12 @@ function priorPurchases(contract) {
   }));
 }
 
-function pricedRowCount(rows) {
-  const list = Array.isArray(rows) ? rows : [];
-  let count = 0;
-  for (const row of list) {
-    if (row?.kind === "priced") count += 1;
-  }
-  return count;
+const isPriced = (row) => row?.kind === "priced";
+
+/** The number of priced rows of one class of an opening. */
+function pricedEntry(entry) {
+  const rows = Array.isArray(entry?.rows) ? entry.rows : [];
+  return { class_id: String(entry.class_id), count: rows.filter(isPriced).length };
 }
 
 function classEvidence(root, contract) {
@@ -317,10 +315,7 @@ function classEvidence(root, contract) {
   const opening = openings.find((row) => row?.opening_id === TRUCK_OPENING_ID) || null;
   if (!opening) return { ok: false, reason: "absent_truck_opening" };
   const classes = opening.independent_tally?.classes || [];
-  const priced = [];
-  for (const entry of classes) {
-    priced.push({ class_id: String(entry.class_id), count: pricedRowCount(entry?.rows) });
-  }
+  const priced = classes.map(pricedEntry);
   return {
     ok: true,
     bytes: batch.bytes,
@@ -432,19 +427,15 @@ function forbiddenKey(value, forbidden, path) {
 
 // The first nested key the contract does not list, as a path, or null.
 // A span may carry its text inside this repository. The export drops it.
-function firstDisallowedKey(value, allowed) {
-  for (const key of Object.keys(value)) {
-    if (!allowed.has(key)) return key;
-  }
-  return null;
+function unlistedKey(value, allowed) {
+  if (!isPlainObject(value)) return null;
+  return Object.keys(value).find((key) => !allowed.has(key)) || null;
 }
 
-function extraInGroup(name, values, allowed) {
-  const list = Array.isArray(values) ? values : [];
-  for (const value of list) {
-    if (!isPlainObject(value)) continue;
-    const extra = firstDisallowedKey(value, allowed);
-    if (extra) return `${name}/${extra}`;
+function firstUnlistedKey(values, allowed) {
+  for (const value of Array.isArray(values) ? values : []) {
+    const extra = unlistedKey(value, allowed);
+    if (extra) return extra;
   }
   return null;
 }
@@ -462,8 +453,8 @@ function unapprovedNestedField(input, contract) {
     ["spans/availability", (Array.isArray(input.spans) ? input.spans : []).map((span) => span?.availability), listed("spanAvailabilityFields")],
   ];
   for (const [name, values, allowed] of groups) {
-    const found = extraInGroup(name, values, allowed);
-    if (found) return found;
+    const extra = firstUnlistedKey(values, allowed);
+    if (extra) return `${name}/${extra}`;
   }
   return null;
 }
@@ -523,10 +514,8 @@ export function admitRelationObservation(input, contract) {
   return { ok: true, reason: null, reasons: [], id: input.id };
 }
 
-function recordAdmission(rejected, row, admitted) {
-  for (const reason of admitted.reasons) {
-    rejected.push({ id: row?.id || null, reason, field: admitted.field || null });
-  }
+function rejectionRows(row, admitted) {
+  return admitted.reasons.map((reason) => ({ id: row?.id || null, reason, field: admitted.field || null }));
 }
 
 export function validateRelationObservations(vector, contract) {
@@ -535,7 +524,7 @@ export function validateRelationObservations(vector, contract) {
   const rejected = [];
   for (const row of observations) {
     const admitted = admitRelationObservation(row, contract);
-    if (!admitted.ok) recordAdmission(rejected, row, admitted);
+    if (!admitted.ok) rejected.push(...rejectionRows(row, admitted));
   }
   const families = new Set(observations.map((row) => row?.family));
   for (const family of COMPARISON_FAMILIES) {
@@ -605,13 +594,6 @@ function evidenceCitationRefusal(cite, contract, knownFrom) {
   return null;
 }
 
-function findReleaseRow(rows, id) {
-  for (const row of rows) {
-    if (row.row_id === id) return row;
-  }
-  return undefined;
-}
-
 function evidenceItemRefusal(item, contract, rowsById) {
   if (!isPlainObject(item)) return "evidence_not_object";
   if (extraKey(item, contract.evidenceFields)) return "evidence_field_not_published";
@@ -623,8 +605,8 @@ function evidenceItemRefusal(item, contract, rowsById) {
   if (!plainText(item.scope, contract.limits.maxScopeLength)) return "evidence_scope_invalid";
   if (!contract.coverage.includes(item.coverage)) return "evidence_coverage_invalid";
   if (!Array.isArray(item.row_ids) || item.row_ids.length !== 2 || item.row_ids[0] === item.row_ids[1]) return "evidence_rows_invalid";
-  const rows = [findReleaseRow(rowsById, item.row_ids[0]), findReleaseRow(rowsById, item.row_ids[1])];
-  if (!rows[0] || !rows[1]) return "evidence_row_missing";
+  const rows = item.row_ids.map((id) => rowsById.get(id));
+  if (rows.some((row) => !row)) return "evidence_row_missing";
   const out = rows.find((row) => row.direction === "out");
   const back = rows.find((row) => row.direction === "in");
   if (!out || !back) return "evidence_direction_unpaired";
@@ -670,27 +652,24 @@ export function validateRelationEvidence(projection, release, contract) {
     return evidenceRefusal("resource_limit", { resource: "evidence", limit: contract.limits.maxEvidence, required: evidence.length });
   }
   if (verification.evidence_count !== evidence.length) return evidenceRefusal("evidence_count_mismatch");
-  const families = Object.values(contract.kinds);
-  const rowsById = [];
-  const tokensInRows = [];
-  for (const row of release.rows) {
-    if (!isPlainObject(row) || !families.includes(row.family)) continue;
-    rowsById.push(row);
-    tokensInRows.push(row.value);
-  }
-  const tokens = [];
+  const families = new Set(Object.values(contract.kinds));
+  const relationRows = release.rows.filter((row) => isPlainObject(row) && families.has(row.family));
+  const rowsById = new Map(relationRows.map((row) => [row.row_id, row]));
+  const tokensInRows = new Set(relationRows.map((row) => row.value));
+  // The tokens must rise strictly, so a repeated token is always next to its
+  // first use or out of order.
   let previous = null;
   for (let position = 0; position < evidence.length; position += 1) {
     const item = evidence[position];
     const refused = evidenceItemRefusal(item, contract, rowsById);
     if (refused) return evidenceRefusal(refused, { evidence: position });
-    if (tokens.includes(item.token)) return evidenceRefusal("evidence_token_repeated", { evidence: position });
+    if (previous === item.token) return evidenceRefusal("evidence_token_repeated", { evidence: position });
     if (previous !== null && !(previous < item.token)) return evidenceRefusal("evidence_order_invalid", { evidence: position });
     previous = item.token;
-    tokens.push(item.token);
   }
+  const tokens = new Set(evidence.map((item) => item.token));
   for (const value of tokensInRows) {
-    if (!tokens.includes(value)) return evidenceRefusal("row_without_evidence", { token: typeof value === "string" ? value.slice(0, 120) : null });
+    if (!tokens.has(value)) return evidenceRefusal("row_without_evidence", { token: typeof value === "string" ? value.slice(0, 120) : null });
   }
   if (!EVIDENCE_SHA256.test(String(verification.content_sha256 || "")) || relationEvidenceDigest(evidence) !== verification.content_sha256) {
     return evidenceRefusal("content_digest_mismatch");
@@ -698,7 +677,8 @@ export function validateRelationEvidence(projection, release, contract) {
   return { ok: true, reason: null, evidence_count: evidence.length, tokens: [...tokens] };
 }
 
-function strippedObservation(row) {
+/** Offline adapter payload. Locators stay inside this repository. */
+function withoutSpanText(row) {
   const spans = [];
   for (const span of row.spans || []) {
     const stripped = stripText(span);
@@ -708,30 +688,13 @@ function strippedObservation(row) {
   return { ...row, spans };
 }
 
-function countFamily(observations, family) {
-  let count = 0;
-  for (const row of observations) {
-    if (row.family === family) count += 1;
-  }
-  return count;
+function familyCount(observations, family) {
+  return observations.filter((row) => row.family === family).length;
 }
 
-/** Offline adapter payload. Locators stay inside this repository. */
 export function exportRelationEvidence(built) {
-  const observations = [];
-  for (const row of built.observations || []) {
-    const stripped = strippedObservation(row);
-    if (!stripped) return { ok: false, reason: "missing_locator", export: null };
-    observations.push(stripped);
-  }
-  const coverage = [];
-  for (const family of COMPARISON_FAMILIES) {
-    coverage.push({
-      family,
-      version: built.contract?.version || null,
-      included: countFamily(observations, family),
-    });
-  }
+  const observations = (built.observations || []).map(withoutSpanText);
+  if (observations.some((row) => row == null)) return { ok: false, reason: "missing_locator", export: null };
   return {
     ok: true,
     export: {
@@ -740,17 +703,13 @@ export function exportRelationEvidence(built) {
       contractVersion: built.contract?.version || null,
       asOf: built.contract?.asOf || null,
       observations,
-      coverage,
+      coverage: COMPARISON_FAMILIES.map((family) => ({
+        family,
+        version: built.contract?.version || null,
+        included: familyCount(observations, family),
+      })),
     },
   };
-}
-
-function reviewExportedRow(root, row, differences) {
-  for (const span of row.spans) {
-    if (Object.hasOwn(span, "text")) differences.push({ check: "export_copied_text", id: row.id });
-    const recovered = recoverSpanText(root, span);
-    if (!recovered.ok) differences.push({ check: "recover", id: row.id, reason: recovered.reason, pointer: span.locator.pointer });
-  }
 }
 
 export function recoverSpanText(root, span) {
@@ -793,17 +752,10 @@ function replayEvidenceVector(root) {
   const { release, projection, negative } = contract.vector;
   const admitted = validateRelationEvidence(projection, release, contract);
   if (!admitted.ok) differences.push({ check: "evidence_vector", reason: admitted.reason });
-  let directionIn = false;
-  let directionOut = false;
-  let directionCount = 0;
-  for (const row of release.rows) {
-    if (row.value !== "ev1") continue;
-    directionCount += 1;
-    if (row.direction === "in") directionIn = true;
-    if (row.direction === "out") directionOut = true;
-  }
-  if (!(directionIn && directionOut && directionCount === 2)) {
-    differences.push({ check: "evidence_directions", actual: directionCount });
+  const paired = release.rows.filter((row) => row.value === "ev1").map((row) => row.direction);
+  const directions = new Set(paired);
+  if (paired.length !== 2 || !directions.has("in") || !directions.has("out")) {
+    differences.push({ check: "evidence_directions", actual: paired.join(",") });
   }
   const parts = String(negative.remove).split("/").slice(1);
   const last = parts.pop();
@@ -823,6 +775,17 @@ function replayEvidenceVector(root) {
     inputs: [{ path: EVIDENCE_CONTRACT_REL, sha256: sha256Hex(loaded.text), bytes: loaded.bytes }],
     differences,
   };
+}
+
+/** An exported row must carry no copied text, and each span must be recoverable here. */
+function exportedSpanDifferences(root, row) {
+  const differences = [];
+  for (const span of row.spans) {
+    if (Object.hasOwn(span, "text")) differences.push({ check: "export_copied_text", id: row.id });
+    const recovered = recoverSpanText(root, span);
+    if (!recovered.ok) differences.push({ check: "recover", id: row.id, reason: recovered.reason, pointer: span.locator.pointer });
+  }
+  return differences;
 }
 
 export function replayRelationHandoff(root, options = {}) {
@@ -893,7 +856,7 @@ export function replayRelationHandoff(root, options = {}) {
     const exported = exportRelationEvidence(built);
     if (!exported.ok) differences.push({ check: "export", reason: exported.reason });
     else {
-      for (const row of exported.export.observations) reviewExportedRow(root, row, differences);
+      for (const row of exported.export.observations) differences.push(...exportedSpanDifferences(root, row));
     }
   }
 

@@ -23,8 +23,10 @@ import {
   relationEvidenceDigest,
   replayRelationHandoff,
   validateRelationEvidence,
+  wrapperFreeText,
 } from "../tools/relations_handoff.mjs";
 import { approveSpanReference, readResearchDescriptor, HANDOFF_SCHEMA } from "../tools/research_handoff.mjs";
+import { boilerplateNormalizedResponseText } from "../warehouse/lib/community_board_budget_register.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
 
@@ -249,4 +251,16 @@ test("an observation with a nested field the contract does not list is refused",
     assert.ok(refused.reasons.includes("unapproved_field"), refused.reasons.join(","));
   }
   assert.equal(admitRelationObservation(base, built.contract).ok, true);
+});
+
+test("the wrapper rule of the contract reads an answer as the register's own comparison does", () => {
+  const { contract } = buildRelationEvidence(ROOT);
+  const texts = [
+    ...contract.approvedQuotes.map((row) => row.text),
+    "OMB supports the agency\u2019s position as follows:  This request has  already been completed",
+    "Funding was included in the Executive budget and kept in the Adopted budget.",
+    "The agency adopted a new schedule; executive staff will respond.",
+    "",
+  ];
+  for (const text of texts) assert.equal(wrapperFreeText(text, contract), boilerplateNormalizedResponseText(text), text);
 });
