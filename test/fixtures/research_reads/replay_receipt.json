@@ -66,7 +66,7 @@
   "verdict": "pass",
   "resource": {
     "limits": {
-      "maxReleaseRows": 5000,
+      "maxReleaseRows": 40000,
       "maxFamilies": 16,
       "maxRowsPerEntity": 200,
       "maxPageSize": 50,
@@ -85,7 +85,7 @@
     }
   },
   "cost": {
-    "elapsed_ms": 1.842,
+    "elapsed_ms": 4.281,
     "input_bytes": 22728,
     "network_requests": 0,
     "dollar_cost": 0

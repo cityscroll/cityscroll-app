@@ -7584,22 +7584,22 @@
       "symbol": "validateResearchRelease",
       "owner": "data-plane",
       "input_scale": {
-        "max_rows": 5000,
+        "max_rows": 40000,
         "unit": "rows in one research release"
       },
       "budget": {
-        "value": 25,
+        "value": 500,
         "unit": "ms"
       },
-      "rationale": "One pass checks each row of a candidate release and records one offset range per entity, because the rows arrive already in read-key order. A release over 5,000 rows is refused before the pass. Seven runs at that ceiling measured a 5.624542 ms median, under a 25 ms budget.",
+      "rationale": "One pass checks each row of a candidate release and records one offset range per entity, because the rows arrive already in read-key order. A release over 40,000 rows is refused before the pass. The pass runs once when a release is offered, at build time or on a server, and never while a request is answered. Seven runs at that ceiling, each checking the release digest, measured a 115.615 ms median and 343,012 KiB of process memory, under a 500 ms budget.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "fixture": "test/research-reads.test.mjs",
-        "sampling": "Seven timed calls after one warm-up call on a synthetic release at the shared ceiling: 5,000 rows, 25 entities of 200 rows each, every row of an entity on one counterpart with open intervals so each pair overlaps.",
+        "sampling": "Seven timed calls after one warm-up call on a synthetic release at the shared ceiling: 40,000 rows, 200 entities of 200 rows each, every row of an entity on one counterpart with open intervals so each pair overlaps. Each call checks the declared SHA-256 of the rows. The machine was under other load when it was measured.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "038a5200ed2aa5c6b0fe12707a835e3162a9ce421b06e6feea0491379fe11c8a",
+          "input_digest": "5b17d8bc666cd212948b20a3fb7fc83ae984e365d07c3716ca0fbd4b1ca6292e",
           "revisions": {
             "base": "origin/main"
           },
@@ -7608,24 +7608,24 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 100240,
+            "value": 343012,
             "unit": "KiB process rss"
           },
           "samples": [
-            6.115791999999999,
-            5.580375000000004,
-            4.899832999999994,
-            5.15475,
-            5.131333999999995,
-            4.717375000000004,
-            4.997374999999991
+            148.281834,
+            156.18016599999993,
+            128.29208400000005,
+            112.27441599999997,
+            115.19466699999998,
+            115.61545899999999,
+            104.91924999999992
           ],
-          "median": 5.131333999999995
+          "median": 115.61545899999999
         }
       },
-      "evidence_digest": "9e35f3e1732cbd958ec49d53d73e83e0f75ebacabd1d506fe6ef20047eabfd00",
+      "evidence_digest": "1ee6222725b116d015ea6e9e9cccc6d7d84dec2ae70c179b713070e1b9e74422",
       "expires_at": "2027-12-31",
-      "code_digest": "e96b626255162f3f649bc74f830f1a41c67a0254dbe41d6caf9d2005b61b5cf0"
+      "code_digest": "70e37330d8a74c55b35ff5afcf4c6624bc6ecdffe10f60758300072a9fa28cb0"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -7674,7 +7674,7 @@
       },
       "evidence_digest": "66fba65edcc6ec198f16abd38de17dc1fbf9bcdb409cae8011963099b997bf0a",
       "expires_at": "2027-12-31",
-      "code_digest": "59fd147ec99b0c5328ffc9bfe0d7bdc1e03f6b26631085162cfa5a48e455852c"
+      "code_digest": "607c33c6560e79afa04c4eb8a31006cac1c772a4760dde481f000ef35f234cfe"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
