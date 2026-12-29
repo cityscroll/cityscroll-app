@@ -1,0 +1,77 @@
+{
+  "data": {
+    "type": "projects",
+    "id": "2025X0283",
+    "attributes": {
+      "dcp-name": "2025X0283",
+      "dcp-projectname": "Fordham Landing South Rezoning",
+      "dcp-publicstatus": "In Public Review"
+    }
+  },
+  "included": [
+    {
+      "type": "milestones",
+      "id": "f7acb038-2563-f011-bec2-001dd80c29f4",
+      "attributes": {
+        "dcp-name": "EAS - Community Board Referral  ",
+        "milestonename": "Community Board Referral",
+        "display-name": "Community Board Review",
+        "statuscode": "Completed",
+        "outcome": "Approved",
+        "dcp-milestonesequence": 48,
+        "dcp-actualstartdate": "2026-10-02T04:00:00.000Z",
+        "dcp-actualenddate": "2026-11-29T05:00:00.000Z",
+        "dcp-plannedcompletiondate": "2026-11-30T04:00:00.000Z",
+        "dcp-reviewmeetingdate": null
+      }
+    },
+    {
+      "type": "milestones",
+      "id": "13adb038-2563-f011-bec2-001dd80c29f4",
+      "attributes": {
+        "dcp-name": "EAS - Borough President Referral  ",
+        "milestonename": "Borough President Referral",
+        "display-name": "Borough President Review",
+        "statuscode": "Completed",
+        "outcome": "Favorable",
+        "dcp-milestonesequence": 49,
+        "dcp-actualstartdate": "2026-11-30T14:01:14.000Z",
+        "dcp-actualenddate": "2026-12-30T05:00:00.000Z",
+        "dcp-plannedcompletiondate": "2026-12-30T14:01:14.000Z",
+        "dcp-reviewmeetingdate": null
+      }
+    },
+    {
+      "type": "milestones",
+      "id": "a7aba63e-2563-f011-bec2-001dd80c29f4",
+      "attributes": {
+        "dcp-name": "EAS - Review Session - Pre-Hearing Review / Post Referral  ",
+        "milestonename": "Review Session - Pre-Hearing Review / Post Referral",
+        "display-name": "Review Session - Pre-Hearing Review / Post Referral",
+        "statuscode": "In Progress",
+        "outcome": null,
+        "dcp-milestonesequence": 53,
+        "dcp-actualstartdate": "2026-12-22T01:09:57.000Z",
+        "dcp-actualenddate": null,
+        "dcp-plannedcompletiondate": "2026-12-28T01:09:57.000Z",
+        "dcp-reviewmeetingdate": "2027-01-04T05:00:00.000Z"
+      }
+    },
+    {
+      "type": "milestones",
+      "id": "dcaba63e-2563-f011-bec2-001dd80c29f4",
+      "attributes": {
+        "dcp-name": "EAS - CPC Public Meeting - Vote  ",
+        "milestonename": "CPC Public Meeting - Vote",
+        "display-name": "City Planning Commission Vote",
+        "statuscode": "Not Started",
+        "outcome": null,
+        "dcp-milestonesequence": 57,
+        "dcp-actualstartdate": null,
+        "dcp-actualenddate": null,
+        "dcp-plannedcompletiondate": "2027-01-11T01:09:57.000Z",
+        "dcp-reviewmeetingdate": "2026-08-26T04:00:00.000Z"
+      }
+    }
+  ]
+}
