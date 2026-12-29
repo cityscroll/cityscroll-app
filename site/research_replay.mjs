@@ -41,7 +41,7 @@ export const RESEARCH_REPLAY_QUERY_KEYS = Object.freeze([
 /** Shared resource and publication limits. Past a limit the work is refused, never truncated. */
 export const RESEARCH_REPLAY_LIMITS = Object.freeze({
   maxPartitions: 16,
-  maxPartitionRows: 5000,
+  maxPartitionRows: 40000,
   maxFilters: 8,
   maxFilterValues: 12,
   maxListedMembers: 200,

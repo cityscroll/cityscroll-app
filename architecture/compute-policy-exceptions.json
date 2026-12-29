@@ -8509,7 +8509,7 @@
       },
       "evidence_digest": "0cccdf59792c92ff18e800e2e96e81a5d28f49d3dda9a9d53aec84abbdff8602",
       "expires_at": "2027-12-31",
-      "code_digest": "b1c68c57c529a84caf732b3553b38aafaa3a20c52a2988605524d84136ad93b4"
+      "code_digest": "0f2ef0995283758a845f31bf4908b7fb891810144ce30e478838317d87efe3c8"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8554,7 +8554,7 @@
       },
       "evidence_digest": "5824f63e29938c1c6798e40238e1b9e360ee0d2d7917708755a93b6dedfbf530",
       "expires_at": "2027-12-31",
-      "code_digest": "b576570db017ef1cb44b91072cd86b825d4e4dec39d72fb3dfdbce3b93b7b428"
+      "code_digest": "4e9a2cbb2c751bd5bc2b29e6903dd4eea00110bb10fb8de4649ac06139e599d3"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8562,44 +8562,47 @@
       "symbol": "parsePartition",
       "owner": "research-surfaces",
       "input_scale": {
-        "max_rows": 5000,
+        "max_rows": 40000,
         "unit": "partition rows across at most 16 partitions, each checked against declared fields"
       },
       "budget": {
         "value": 250,
         "unit": "ms"
       },
-      "rationale": "One parse and field check per row over at most 5,000 rows in at most 16 partitions, measured through replayResearchQuery at that ceiling. Measured median 8.425 ms over seven runs at that ceiling.",
+      "rationale": "One parse and field check per row over at most 40,000 rows in at most 16 partitions, measured through replayResearchQuery at that ceiling. Measured median 47.104 ms over seven runs at that ceiling.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "Seven timed calls of replayResearchQuery after one warm-up call, on one synthetic relation release at the row ceiling: 20,000 relations of two rows each in one partition of 40,000 rows, asked for the relations of one record. The machine was under other load when it was measured.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "c271844fa617e62109b3906bc2d7d11979d029ecbc470f5d590d08041f411eca",
+          "input_digest": "cc34cfda267ed869473aededb12a5546bf6ea551fcebfd96a2b31cfe1677faac",
           "revisions": {
-            "incumbent": "origin/main@3ce73b893",
-            "candidate": "convoy/replay"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 46.43,
+          "peak_memory": {
+            "value": 393495,
+            "unit": "KiB process rss"
+          },
           "samples": [
-            8.70675,
-            8.608457999999999,
-            9.111334,
-            8.064792000000011,
-            8.391082999999995,
-            7.966459,
-            8.425375000000003
+            45.722582999999986,
+            50.21900000000005,
+            47.313582999999994,
+            47.251959000000056,
+            46.57841700000006,
+            47.10429099999999,
+            44.696500000000015
           ],
-          "median": 8.425375000000003
+          "median": 47.10429099999999
         }
       },
-      "evidence_digest": "47aff94ebc1dd4deeaf94a64fecbb238e1e37b0d2366507be04d619ed251b075",
+      "evidence_digest": "9bdeaf0b0a3c9ae7cf4ac1cfa4901b7181b66b444d61c63c02dc54b5589c6d2d",
       "expires_at": "2027-12-31",
-      "code_digest": "ce0ff9db8f0c79048156fce8ef75992c5eec1b89b0452284d8466f457c6d592c"
+      "code_digest": "ac8cc19e3bbcd8d5aa07182e481cd159e7a44300f582821db765be83017e5567"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8607,44 +8610,47 @@
       "symbol": "replayResearchQuery",
       "owner": "research-surfaces",
       "input_scale": {
-        "max_rows": 5000,
+        "max_rows": 40000,
         "unit": "partition rows across at most 16 partitions"
       },
       "budget": {
         "value": 250,
         "unit": "ms"
       },
-      "rationale": "Digest check, parse, one filter pass and one sort of at most 5,000 rows across 16 partitions; past the row ceiling the replay is refused. Measured median 8.281 ms over seven runs at that ceiling.",
+      "rationale": "Digest check, parse, one filter pass and one sort of at most 40,000 rows across 16 partitions; past the row ceiling the replay is refused. Measured median 47.104 ms over seven runs at that ceiling.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "Seven timed calls of replayResearchQuery after one warm-up call, on one synthetic relation release at the row ceiling: 20,000 relations of two rows each in one partition of 40,000 rows, asked for the relations of one record. The machine was under other load when it was measured.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "c271844fa617e62109b3906bc2d7d11979d029ecbc470f5d590d08041f411eca",
+          "input_digest": "cc34cfda267ed869473aededb12a5546bf6ea551fcebfd96a2b31cfe1677faac",
           "revisions": {
-            "incumbent": "origin/main@3ce73b893",
-            "candidate": "convoy/replay"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 46.44,
+          "peak_memory": {
+            "value": 393495,
+            "unit": "KiB process rss"
+          },
           "samples": [
-            8.172249999999991,
-            8.89029099999999,
-            8.685333000000014,
-            8.280833999999999,
-            7.971749999999986,
-            8.033792000000005,
-            8.562166999999988
+            45.722582999999986,
+            50.21900000000005,
+            47.313582999999994,
+            47.251959000000056,
+            46.57841700000006,
+            47.10429099999999,
+            44.696500000000015
           ],
-          "median": 8.280833999999999
+          "median": 47.10429099999999
         }
       },
-      "evidence_digest": "b556692bc7f86d655f84efb4e2617cb4aaef9894956fbe9af314ed833fa5e237",
+      "evidence_digest": "9bdeaf0b0a3c9ae7cf4ac1cfa4901b7181b66b444d61c63c02dc54b5589c6d2d",
       "expires_at": "2027-12-31",
-      "code_digest": "10172e33c656b12887da042ccd75ea0471f2ac743ed17a49f2c05cb5b3d86f21"
+      "code_digest": "2dc4cb57e28f162cfe7b3fe4442a981df40f9b6e15676b281a0e32746ecdbc30"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",

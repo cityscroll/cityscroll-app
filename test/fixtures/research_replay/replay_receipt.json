@@ -113,13 +113,13 @@
   "differences": [],
   "verdict": "pass",
   "cost": {
-    "elapsed_ms": 1.395,
+    "elapsed_ms": 1.733,
     "input_bytes": 40555,
     "network_requests": 0,
     "dollar_cost": 0
   },
   "resources": {
-    "partition_row_ceiling": 5000,
+    "partition_row_ceiling": 40000,
     "partition_ceiling": 16,
     "listed_member_ceiling": 200,
     "receipt_byte_ceiling": 32768,
