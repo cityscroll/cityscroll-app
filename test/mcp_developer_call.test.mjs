@@ -21,14 +21,14 @@ function dryRun(args, env) {
 }
 
 test("a dry run prints the request body and header names only", () => {
-  const { status, stdout } = dryRun(["--tool", "browse_rules", "--args", '{"limit":1}'], { ANALYTICS_DEV_KEY: FAKE_KEY });
+  const { status, stdout } = dryRun(["--tool", "browse_rules", "--args", '{"limit":1}'], { MCP_DEVELOPER_KEY: FAKE_KEY });
   assert.equal(status, 0);
   assert.deepEqual(JSON.parse(stdout), {
     endpoint: "https://api.cityscroll.org/mcp",
-    header_names: ["content-type", "accept", "X-CROL-Analytics-Dev"],
+    header_names: ["content-type", "accept", "X-CityScroll-MCP-Developer"],
     body: { jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "browse_rules", arguments: { limit: 1 } } },
   });
-  assert.equal(JSON.parse(dryRun(["--list"], { ANALYTICS_DEV_KEY: FAKE_KEY }).stdout).body.method, "tools/list");
+  assert.equal(JSON.parse(dryRun(["--list"], { MCP_DEVELOPER_KEY: FAKE_KEY }).stdout).body.method, "tools/list");
 });
 
 test("a key file is read only with mode 0600", () => {
@@ -36,9 +36,9 @@ test("a key file is read only with mode 0600", () => {
   const file = join(folder, "key");
   try {
     writeFileSync(file, `${FAKE_KEY}\n`, { mode: 0o600 });
-    assert.equal(dryRun(["--list"], { CITYSCROLL_DEV_KEY_FILE: file }).status, 0);
+    assert.equal(dryRun(["--list"], { CITYSCROLL_MCP_DEVELOPER_KEY_FILE: file }).status, 0);
     chmodSync(file, 0o644);
-    const refused = dryRun(["--list"], { CITYSCROLL_DEV_KEY_FILE: file });
+    const refused = dryRun(["--list"], { CITYSCROLL_MCP_DEVELOPER_KEY_FILE: file });
     assert.equal(refused.status, 1);
     assert.match(refused.stderr, /mode 0600/);
   } finally {
@@ -47,8 +47,8 @@ test("a key file is read only with mode 0600", () => {
 });
 
 test("a missing key, bad arguments and a plain http address are refused", () => {
-  assert.match(dryRun(["--list"], {}).stderr, /Set ANALYTICS_DEV_KEY/);
-  const env = { ANALYTICS_DEV_KEY: FAKE_KEY };
+  assert.match(dryRun(["--list"], {}).stderr, /Set MCP_DEVELOPER_KEY/);
+  const env = { MCP_DEVELOPER_KEY: FAKE_KEY };
   for (const [args, message] of [
     [[], /Usage/], [["--list", "--tool", "x"], /Usage/], [["--tool", "x", "--args", "[1]"], /JSON object/],
     [["--list", "--endpoint", "http://example.com/mcp"], /https/],

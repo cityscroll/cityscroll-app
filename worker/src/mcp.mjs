@@ -929,7 +929,7 @@ export async function handleMcp(req, env, { federatedProvider = null } = {}) {
   // Cheap daily ceiling before any work (public endpoint, no Turnstile here). An
   // authenticated profile meters on its own stable id, so one gateway's users are no
   // longer each other's noisy neighbours; anonymous callers keep the per-address meter.
-  // Internal testing with a valid developer token has one shared bucket of its own.
+  // Internal testing with a valid MCP developer token has its own bucket for that address.
   const ip = req.headers.get("CF-Connecting-IP") || "";
   const { meter, actor, limit } = machineClientMeterIdentity(profile, ip, { developer: developerTokenValid });
   const cap = limit ?? (meter === DEVELOPER_TOKEN_METER

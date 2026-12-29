@@ -76,6 +76,7 @@ test("buildOpsContract: stable id/version and required sections", () => {
   });
   assert.ok(doc.auth_classes.some((a) => a.id === "USAGE_KEY"));
   assert.ok(doc.auth_classes.some((a) => a.id === "ANALYTICS_DEV_KEY"));
+  assert.ok(doc.auth_classes.some((a) => a.id === "MCP_DEVELOPER_KEY"));
   assert.ok(doc.auth_classes.some((a) => a.id === "Access"));
   assert.ok(doc.kv_namespaces.some((n) => n.binding === "ALERT_STATE"));
   assert.ok(doc.kv_namespaces.some((n) => n.binding === "SUBS"));

@@ -1,19 +1,19 @@
 #!/usr/bin/env node
 // Send one request to the deployed tool endpoint as internal testing, so it counts in the
-// shared developer bucket and not against this machine's address. For a question the
+// developer bucket for this address and not against the public one. For a question the
 // checkout can answer, use tools/serve_local_mcp.mjs instead.
 //
 //   node tools/mcp_developer_call.mjs --list [--dry-run]
 //   node tools/mcp_developer_call.mjs --tool browse_rules --args '{"limit":1}' [--endpoint <url>] [--dry-run]
 //
-// The signing key comes from ANALYTICS_DEV_KEY, or from the file named by
-// CITYSCROLL_DEV_KEY_FILE (mode 0600). Neither the key nor the token is ever printed.
+// The signing key comes from MCP_DEVELOPER_KEY, or from the file named by
+// CITYSCROLL_MCP_DEVELOPER_KEY_FILE (mode 0600). Neither the key nor the token is ever printed.
 
 import { closeSync, fstatSync, openSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 
-import { ANALYTICS_DEV_HEADER, createDeveloperExclusionToken } from "../worker/src/events.mjs";
+import { createMcpDeveloperToken, MCP_DEVELOPER_HEADER } from "../worker/src/lib/mcp_usage.mjs";
 
 export const DEFAULT_ENDPOINT = "https://api.cityscroll.org/mcp";
 const USAGE = "Usage: node tools/mcp_developer_call.mjs (--list | --tool <name> [--args '<json object>']) [--endpoint <url>] [--dry-run]";
@@ -47,28 +47,28 @@ export function requestFrom(argv) {
 }
 
 export function developerKey(env = process.env) {
-  let key = String(env.ANALYTICS_DEV_KEY || "").trim();
-  if (!key && env.CITYSCROLL_DEV_KEY_FILE) {
+  let key = String(env.MCP_DEVELOPER_KEY || "").trim();
+  if (!key && env.CITYSCROLL_MCP_DEVELOPER_KEY_FILE) {
     // The mode is read from the opened file, so it is the file whose text is used.
-    const file = openSync(env.CITYSCROLL_DEV_KEY_FILE, "r");
+    const file = openSync(env.CITYSCROLL_MCP_DEVELOPER_KEY_FILE, "r");
     try {
       const stat = fstatSync(file);
-      if (!stat.isFile() || (stat.mode & 0o777) !== 0o600) throw new Error("The file named by CITYSCROLL_DEV_KEY_FILE must have mode 0600.");
+      if (!stat.isFile() || (stat.mode & 0o777) !== 0o600) throw new Error("The file named by CITYSCROLL_MCP_DEVELOPER_KEY_FILE must have mode 0600.");
       key = readFileSync(file, "utf8").trim();
     } finally {
       closeSync(file);
     }
   }
-  if (!key) throw new Error("Set ANALYTICS_DEV_KEY, or CITYSCROLL_DEV_KEY_FILE to a file with mode 0600.");
+  if (!key) throw new Error("Set MCP_DEVELOPER_KEY, or CITYSCROLL_MCP_DEVELOPER_KEY_FILE to a file with mode 0600.");
   if (key.length < 32) throw new Error("The developer key must have at least 32 characters.");
   return key;
 }
 
 export async function main(argv, { env = process.env, print = console.log, send = fetch } = {}) {
   const { endpoint, body, dryRun } = requestFrom(argv);
-  const token = await createDeveloperExclusionToken(developerKey(env));
+  const token = await createMcpDeveloperToken(developerKey(env));
   if (!token) throw new Error("A developer token could not be made from that key.");
-  const headers = { "content-type": "application/json", accept: "application/json", [ANALYTICS_DEV_HEADER]: token };
+  const headers = { "content-type": "application/json", accept: "application/json", [MCP_DEVELOPER_HEADER]: token };
   if (dryRun) {
     print(JSON.stringify({ endpoint, header_names: Object.keys(headers), body }, null, 2));
     return 0;
