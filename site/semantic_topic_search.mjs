@@ -11,8 +11,8 @@ export const SEMANTIC_CANDIDATE_RESPONSE_SCHEMA = "cityscroll.semantic_retrieval
 export const SEMANTIC_CANDIDATE_METHOD = "lexical_fallback_v1";
 export const SEMANTIC_CORPUS_SCHEMA = "cityscroll.semantic_retrieval.corpus_manifest.v1";
 export const SEMANTIC_PASSAGE_INDEX_SCHEMA = "cityscroll.semantic_retrieval.source_passage_map.v1";
-export const SEMANTIC_CORPUS_MANIFEST_SHA256 = "a165242ef6be685a00d58a9637bbb17327a3eab14e93ab70efd191ed38997154";
-export const SEMANTIC_PASSAGE_INDEX_VERSION = "2abbd0ed53d0e17fc9e43f616354b40bfb2ff35d4e8d5142d30beaeb558051fa";
+export const SEMANTIC_CORPUS_MANIFEST_SHA256 = "1affcdff15d4d539599a2213d77dc9413a58b4bb375fe05e15bce82af04e38c1";
+export const SEMANTIC_PASSAGE_INDEX_VERSION = "c561906584b72322047195e8fec84126798bd0c9ee0dbb57bb2d32b1f0112d63";
 export const SEMANTIC_TOPIC_FAMILIES = Object.freeze([
   "city_record_notice",
   "attachment_text",

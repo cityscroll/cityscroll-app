@@ -38,13 +38,13 @@
     "corpus": {
       "schema": "cityscroll.semantic_retrieval.corpus_manifest.v1",
       "manifest_version": 1,
-      "manifest_sha256": "a165242ef6be685a00d58a9637bbb17327a3eab14e93ab70efd191ed38997154",
-      "content_sha256": "f0efb4dc29768e7e23f18381cdd72e25735bed131b22b8abb07cf4d9c8404338"
+      "manifest_sha256": "1affcdff15d4d539599a2213d77dc9413a58b4bb375fe05e15bce82af04e38c1",
+      "content_sha256": "ac484e5d92319dac876c8fc3083ae75ed394b87747b3c99aee5b5ec73a8f2f45"
     },
     "passage_map": {
       "schema": "cityscroll.semantic_retrieval.source_passage_map.v1",
-      "version": "2abbd0ed53d0e17fc9e43f616354b40bfb2ff35d4e8d5142d30beaeb558051fa",
-      "corpus_sha256": "c9de37c9156b1480b71a5f329c21c35a6cfb743629f5ff5cad3eddef3a9f2b66"
+      "version": "c561906584b72322047195e8fec84126798bd0c9ee0dbb57bb2d32b1f0112d63",
+      "corpus_sha256": "e19edd5f3b4a2165ef5aa9a499b585b715c9c72b66b140a4e8e198a7a94364b8"
     }
   },
   "fixtures": [
@@ -53,20 +53,20 @@
       "query": "forest management",
       "limit": 5,
       "coverage_state": "partial",
-      "corpus_manifest_sha256": "a165242ef6be685a00d58a9637bbb17327a3eab14e93ab70efd191ed38997154",
-      "corpus_content_sha256": "f0efb4dc29768e7e23f18381cdd72e25735bed131b22b8abb07cf4d9c8404338",
-      "passage_map_sha256": "2abbd0ed53d0e17fc9e43f616354b40bfb2ff35d4e8d5142d30beaeb558051fa",
-      "response_sha256": "766ab45547541f427ec38579156de7330042e4d809c50e36f17ca2945d157109",
+      "corpus_manifest_sha256": "1affcdff15d4d539599a2213d77dc9413a58b4bb375fe05e15bce82af04e38c1",
+      "corpus_content_sha256": "ac484e5d92319dac876c8fc3083ae75ed394b87747b3c99aee5b5ec73a8f2f45",
+      "passage_map_sha256": "c561906584b72322047195e8fec84126798bd0c9ee0dbb57bb2d32b1f0112d63",
+      "response_sha256": "eb62ec1f72512568c35d76279239155eae4df9568ee2c9a566ac9e0887ed413f",
       "citations": [
         {
           "citation_id": "attachment_text:20240515016%23attachment-37470:p0001",
           "source_id": "attachment_text:20240515016%23attachment-37470",
           "source_url": "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=3&requestId=20240515016&requestStatus=Archived&documentId=37470",
-          "passage_text_sha256": "b75be323723e67c51f7e17334c68380d972c5e124d8c0e3b693e782cfbd57a8e",
+          "passage_text_sha256": "9782596305937132c0b1cccccbf6b86571d097b08a207c2d54fd157ceb83c9f3",
           "coverage_state": "partial",
           "freshness": {
             "state": "observed",
-            "observed_on": "2026-08-04",
+            "observed_on": "2026-12-29",
             "source_published_at": "2024-05-15"
           },
           "exact_join_evidence": {
@@ -81,11 +81,11 @@
           "citation_id": "attachment_text:20240515016%23attachment-37470:p0002",
           "source_id": "attachment_text:20240515016%23attachment-37470",
           "source_url": "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=3&requestId=20240515016&requestStatus=Archived&documentId=37470",
-          "passage_text_sha256": "8fb914ef71d7bf17b7a66061116387f62021ccbb19015d48b7a7b5d594fc0cc6",
+          "passage_text_sha256": "f8e16ae666353431a7d25889fb51a6bae2e9c83a8da137cab51408ce6d23ba29",
           "coverage_state": "partial",
           "freshness": {
             "state": "observed",
-            "observed_on": "2026-08-04",
+            "observed_on": "2026-12-29",
             "source_published_at": "2024-05-15"
           },
           "exact_join_evidence": {
@@ -95,6 +95,63 @@
             "source_record_id": "attachment_text:20240515016%23attachment-37470",
             "passage_id": "attachment_text:20240515016%23attachment-37470:p0002"
           }
+        },
+        {
+          "citation_id": "attachment_text:20240515016%23attachment-37470:p0003",
+          "source_id": "attachment_text:20240515016%23attachment-37470",
+          "source_url": "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=3&requestId=20240515016&requestStatus=Archived&documentId=37470",
+          "passage_text_sha256": "d484f63b08673668452e1d70a5e3a9776506757ec5478e8529afcdc53057a868",
+          "coverage_state": "partial",
+          "freshness": {
+            "state": "observed",
+            "observed_on": "2026-12-29",
+            "source_published_at": "2024-05-15"
+          },
+          "exact_join_evidence": {
+            "state": "matched",
+            "method": "candidate_source_passage_manifest_exact_id_v1",
+            "candidate_id": "attachment_text:20240515016%23attachment-37470:p0003",
+            "source_record_id": "attachment_text:20240515016%23attachment-37470",
+            "passage_id": "attachment_text:20240515016%23attachment-37470:p0003"
+          }
+        },
+        {
+          "citation_id": "attachment_text:20240515016%23attachment-37470:p0004",
+          "source_id": "attachment_text:20240515016%23attachment-37470",
+          "source_url": "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=3&requestId=20240515016&requestStatus=Archived&documentId=37470",
+          "passage_text_sha256": "a34f36c00de8bd947d9f1b0ed096f0ff7ce89177fd08180d5ff89f4dc8c95ef1",
+          "coverage_state": "partial",
+          "freshness": {
+            "state": "observed",
+            "observed_on": "2026-12-29",
+            "source_published_at": "2024-05-15"
+          },
+          "exact_join_evidence": {
+            "state": "matched",
+            "method": "candidate_source_passage_manifest_exact_id_v1",
+            "candidate_id": "attachment_text:20240515016%23attachment-37470:p0004",
+            "source_record_id": "attachment_text:20240515016%23attachment-37470",
+            "passage_id": "attachment_text:20240515016%23attachment-37470:p0004"
+          }
+        },
+        {
+          "citation_id": "attachment_text:20240515016%23attachment-37470:p0005",
+          "source_id": "attachment_text:20240515016%23attachment-37470",
+          "source_url": "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=3&requestId=20240515016&requestStatus=Archived&documentId=37470",
+          "passage_text_sha256": "79b35ab1672dc749438458366d39039ce2101cee12a498ad0e4bfec08fc16444",
+          "coverage_state": "partial",
+          "freshness": {
+            "state": "observed",
+            "observed_on": "2026-12-29",
+            "source_published_at": "2024-05-15"
+          },
+          "exact_join_evidence": {
+            "state": "matched",
+            "method": "candidate_source_passage_manifest_exact_id_v1",
+            "candidate_id": "attachment_text:20240515016%23attachment-37470:p0005",
+            "source_record_id": "attachment_text:20240515016%23attachment-37470",
+            "passage_id": "attachment_text:20240515016%23attachment-37470:p0005"
+          }
         }
       ]
     },
@@ -103,10 +160,10 @@
       "query": "energy conservation",
       "limit": 5,
       "coverage_state": "partial",
-      "corpus_manifest_sha256": "a165242ef6be685a00d58a9637bbb17327a3eab14e93ab70efd191ed38997154",
-      "corpus_content_sha256": "f0efb4dc29768e7e23f18381cdd72e25735bed131b22b8abb07cf4d9c8404338",
-      "passage_map_sha256": "2abbd0ed53d0e17fc9e43f616354b40bfb2ff35d4e8d5142d30beaeb558051fa",
-      "response_sha256": "47bdc9d7ce0dd8ec9059da4a5b8b1d0d8291d9fe8fc6275d220b62d98b0cbfac",
+      "corpus_manifest_sha256": "1affcdff15d4d539599a2213d77dc9413a58b4bb375fe05e15bce82af04e38c1",
+      "corpus_content_sha256": "ac484e5d92319dac876c8fc3083ae75ed394b87747b3c99aee5b5ec73a8f2f45",
+      "passage_map_sha256": "c561906584b72322047195e8fec84126798bd0c9ee0dbb57bb2d32b1f0112d63",
+      "response_sha256": "a5481b2c50f3b2d20debd394ab478eedded1b4f926852dd8ffcc1b1f6c23d606",
       "citations": [
         {
           "citation_id": "city_record_notice:20260715041:p0001",
@@ -116,7 +173,7 @@
           "coverage_state": "partial",
           "freshness": {
             "state": "observed",
-            "observed_on": "2026-08-04",
+            "observed_on": "2026-12-29",
             "source_published_at": "2026-07-23T00:00:00.000"
           },
           "exact_join_evidence": {
@@ -134,10 +191,10 @@
       "query": "mountain bike trail",
       "limit": 5,
       "coverage_state": "partial",
-      "corpus_manifest_sha256": "a165242ef6be685a00d58a9637bbb17327a3eab14e93ab70efd191ed38997154",
-      "corpus_content_sha256": "f0efb4dc29768e7e23f18381cdd72e25735bed131b22b8abb07cf4d9c8404338",
-      "passage_map_sha256": "2abbd0ed53d0e17fc9e43f616354b40bfb2ff35d4e8d5142d30beaeb558051fa",
-      "response_sha256": "65342ba60a016de302a8a935c6d9428b6b2e65a39f1b59b7ccfb3da2b11fe188",
+      "corpus_manifest_sha256": "1affcdff15d4d539599a2213d77dc9413a58b4bb375fe05e15bce82af04e38c1",
+      "corpus_content_sha256": "ac484e5d92319dac876c8fc3083ae75ed394b87747b3c99aee5b5ec73a8f2f45",
+      "passage_map_sha256": "c561906584b72322047195e8fec84126798bd0c9ee0dbb57bb2d32b1f0112d63",
+      "response_sha256": "eba897b6cabd47f53f69423b0ba4d0027dbd3a457e4574450276c8d6b6f148da",
       "citations": [
         {
           "citation_id": "community_board_minutes:queens-cb-08%3A2026-06-10%3Aminutes:p0003",
@@ -147,7 +204,7 @@
           "coverage_state": "partial",
           "freshness": {
             "state": "observed",
-            "observed_on": "2026-08-04",
+            "observed_on": "2026-12-29",
             "source_published_at": "2026-06-10"
           },
           "exact_join_evidence": {
@@ -166,7 +223,7 @@
           "coverage_state": "partial",
           "freshness": {
             "state": "observed",
-            "observed_on": "2026-08-04",
+            "observed_on": "2026-12-29",
             "source_published_at": "2026-06-10"
           },
           "exact_join_evidence": {

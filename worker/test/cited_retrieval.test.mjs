@@ -97,17 +97,25 @@ test("artifact-version drift cannot produce matched citation evidence", () => {
   assert.equal(response.citations[0].exact_join_evidence.method, null);
 });
 
+test("quoted attachment passages are the City's document, never the reader's test document", () => {
+  // Lines written for the test document. The published timber document has none of them.
+  for (const line of ["Stand summary by unit", "White Ash / Red Oak", "Sealed bids must be received by the date stated"]) {
+    const quoted = retrieveCitedPassages({ query: line, limit: 10 }).citations.map(({ passage }) => passage.text);
+    assert.ok(!quoted.some((text) => text.includes(line)), `quotes "${line}"`);
+  }
+});
+
 test("empty and nonempty retrieval preserve each retained family's date and coverage bounds", () => {
   for (const query of ["energy conservation", "unmatchedxylophonezz"]) {
     const candidates = retrieveTypedCandidates({ query });
     const response = projectCitedRetrievalResponse(candidates);
     const corpus = response.hard_scope.corpus;
     assert.deepEqual(corpus, candidates.hard_scope.corpus);
-    assert.equal(corpus.observed_on, "2026-08-04");
+    assert.equal(corpus.observed_on, "2026-12-29");
     assert.notEqual(corpus.observed_on, "2024-08-04");
     assert.equal(corpus.coverage.state, "partial");
     assert.equal(corpus.record_count, 3);
-    assert.equal(corpus.passage_count, 5);
+    assert.equal(corpus.passage_count, 8);
     assert.deepEqual(corpus.source_families.map((family) => family.source_family), ["attachment_text", "city_record_notice", "community_board_minutes"]);
     assert.equal(corpus.source_families.reduce((sum, family) => sum + family.record_count, 0), corpus.record_count);
     for (const family of corpus.source_families) {
