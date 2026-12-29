@@ -1096,6 +1096,7 @@ test("a release-group member may stop its Git commits; other derived datasets ma
       "award-registration-dwell-observations",
       "bbl-mappluto-centroids-lookup",
       "bid-openings",
+      "capital-project-history",
       "committee-graph-lookup",
       "community-board-activity-lookup",
       "community-board-budget-register",
