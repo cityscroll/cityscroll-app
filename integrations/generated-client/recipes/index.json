@@ -789,7 +789,7 @@
         "availability": "complete",
         "indicator": null,
         "coverage": {
-          "returned": 11,
+          "returned": 12,
           "population_basis": "full_population_receipt"
         }
       },

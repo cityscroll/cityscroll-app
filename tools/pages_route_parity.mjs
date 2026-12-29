@@ -85,8 +85,8 @@ export const DEFAULT_CANDIDATE_ORIGIN = "https://cityscroll.pages.dev";
 
 // One full attempt probes the inventory on both origins. Deploy pipelines run a
 // 720s timeout with a 20s interval, so at most floor(720000 / 20000) + 1 = 37
-// attempts can run (t = 0s through t = 720s). 37 * 110 = 4070 external requests;
-// tools/test_network.json budgets 4200 for the retry window plus redirect headroom.
+// attempts can run (t = 0s through t = 720s). 37 * 114 = 4218 external requests;
+// tools/test_network.json budgets 4350 for the retry window plus redirect headroom.
 export const REQUESTS_PER_ATTEMPT = ROUTE_INVENTORY.length * 2;
 
 export function joinOrigin(origin, path) {
