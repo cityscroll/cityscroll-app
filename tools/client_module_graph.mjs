@@ -3,7 +3,11 @@ import { join, relative, resolve, sep, posix } from "node:path";
 
 const MODULE_SCRIPT_RE = /<script\b(?=[^>]*\btype\s*=\s*["']module["'])(?=[^>]*\bsrc\s*=\s*["']([^"']+)["'])[^>]*>/gi;
 const BASE_HREF_RE = /<base\b[^>]*\bhref\s*=\s*["']([^"']+)["'][^>]*>/i;
-const STATIC_IMPORT_RE = /^\s*(?:import|export)\s+(?:(?:[\w$*\s{},]+?)\s+from\s+)?["']([^"']+)["']/gm;
+// Compiled chunks keep static imports on one line (`import{x as y}from"./a.mjs"`).
+// A start-of-line pattern misses every specifier after the first. The binding
+// shape stays in the clause so `import.meta` cannot swallow a later string.
+const STATIC_IMPORT_RE = /(?:^|[^\w$])(?:import|export)\s*(?:\*\s*(?:as\s+[\w$]+)?|\{[^}]*\}|[\w$]+)\s*from\s*["']([^"']+)["']/g;
+const SIDE_EFFECT_IMPORT_RE = /(?:^|[^\w$])import\s*["']([^"']+)["']/g;
 const DYNAMIC_IMPORT_RE = /\bimport\s*\(\s*["']([^"']+)["']\s*\)/g;
 
 function walkFiles(root, extension) {
@@ -52,6 +56,7 @@ export function moduleScriptUrls(html, htmlUrlPath) {
 export function moduleImportUrls(source, importerUrlPath) {
   const imports = [];
   for (const match of source.matchAll(STATIC_IMPORT_RE)) imports.push(match[1]);
+  for (const match of source.matchAll(SIDE_EFFECT_IMPORT_RE)) imports.push(match[1]);
   for (const match of source.matchAll(DYNAMIC_IMPORT_RE)) imports.push(match[1]);
   return [...new Set(imports
     .map((specifier) => urlPathFromSpecifier(importerUrlPath, specifier))
