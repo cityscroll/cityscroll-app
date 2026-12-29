@@ -23,7 +23,8 @@
     "procurement.oversight.get@1",
     "vendor.payments.get@1",
     "bid_openings.browse@1",
-    "capital.projects.get@1"
+    "capital.projects.get@1",
+    "mta.contracts.get@1"
   ],
   "tools": [
     {
@@ -2781,6 +2782,349 @@
           "output": {
             "availability": "several_matches",
             "maximumMatches": 10
+          }
+        }
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "store_access": "provider-only"
+    },
+    {
+      "name": "get_mta_contracts",
+      "operation_class": "read",
+      "research_response": {
+        "maximum_bytes": 65536,
+        "byte_basis": "UTF-8 JSON tool result, including content and structuredContent",
+        "identifier_default": 10,
+        "identifier_maximum": 50,
+        "continuation": "Analysis: group.browse and filters.pagination. Other identifier arrays: counts and replay arguments in content, with identifier_offset/identifier_limit.",
+        "overflow": "An explicit tool error asks for a smaller page or narrower filters; civic facts are never silently removed."
+      },
+      "authority_class": "public_read",
+      "description": "What contracts has the MTA (subways, buses, commuter railroads, bridges and tunnels) had with this company, or for this kind of work, since 2018, and what has it spent? Give a company name, words from the description, both, or a contract number. A company returns what the MTA reported spending with it in each year, and its contracts. A contract number returns each year's contract amount, spending, spending to date, bids received and how it was awarded. The State damaged or left out the contract number on most rows, so those are yearly records, counted apart from contracts. Past awards only, not open bids. Contract amounts repeat each year, so do not add them.",
+      "schema_reference": "mta.contracts.get@1",
+      "capability_reference": "mta.contracts.get@1",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "company": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Company name, or words from it. Spellings are not merged, so a short name finds more."
+          },
+          "words": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Words from the description of the work, for example escalator or bus tires."
+          },
+          "contract": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "A contract number, for example S48004-2, or the id of a yearly record. Use it on its own."
+          },
+          "identifier_path": {
+            "type": "string",
+            "maxLength": 1024,
+            "description": "JSON Pointer to the identifier array named by a continuation."
+          },
+          "identifier_offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Offset for identifier arrays only; use the returned continuation with unchanged result filters."
+          },
+          "identifier_limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10,
+            "description": "Maximum identifiers per array; counts and replay continuations accompany sampled arrays."
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "capability_reference",
+          "availability",
+          "asked",
+          "entry",
+          "companies",
+          "results",
+          "coverage",
+          "freshness",
+          "error"
+        ],
+        "properties": {
+          "capability_reference": {
+            "type": "string",
+            "const": "mta.contracts.get@1"
+          },
+          "availability": {
+            "type": "string",
+            "enum": [
+              "available",
+              "not_found",
+              "unavailable"
+            ]
+          },
+          "asked": {
+            "type": "object"
+          },
+          "entry": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "numbered",
+                  "number_not_intact",
+                  "several_orders",
+                  "label_only"
+                ]
+              },
+              "number": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The contract number as the State printed it."
+              },
+              "company": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "note": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Why a yearly record has no usable contract number."
+              },
+              "lines": {
+                "type": "array",
+                "maxItems": 40,
+                "items": {
+                  "type": "object"
+                },
+                "description": "One line for each year the State listed it, newest first. dates_read_as is our reading of a date printed with a year such as 0017."
+              },
+              "same_number": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                },
+                "description": "Contracts of other companies under the same number."
+              },
+              "other_years": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                },
+                "description": "Records of other years that may be the same contract. A lead, never counted."
+              },
+              "source": {
+                "type": "object"
+              },
+              "record": {
+                "type": "object"
+              }
+            }
+          },
+          "companies": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "matching": {
+                "type": "integer"
+              },
+              "items": {
+                "type": "array",
+                "maxItems": 5,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "name",
+                    "url",
+                    "contracts",
+                    "records_without_number",
+                    "by_year"
+                  ],
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string"
+                    },
+                    "contracts": {
+                      "type": "integer"
+                    },
+                    "records_without_number": {
+                      "type": "integer"
+                    },
+                    "by_year": {
+                      "type": "array",
+                      "description": "What the MTA reported spending with the company in each year, over every row of that year.",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "fiscal_year",
+                          "spent_usd",
+                          "rows"
+                        ],
+                        "properties": {
+                          "fiscal_year": {
+                            "type": "integer"
+                          },
+                          "spent_usd": {
+                            "type": "number"
+                          },
+                          "rows": {
+                            "type": "integer"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "results": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "contracts": {
+                "type": "integer",
+                "description": "Contracts with a number that match."
+              },
+              "records_without_number": {
+                "type": "integer",
+                "description": "Yearly records without one that match. Not contracts, so never add the two."
+              },
+              "items": {
+                "type": "array",
+                "maxItems": 10,
+                "items": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "coverage": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "freshness": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "record_dates": {
+            "type": "array",
+            "description": "When each kind of record behind this answer was last read from the City. state is behind when the copy is older than CityScroll allows; check city_page then.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "label",
+                "last_read_at",
+                "state",
+                "city_page"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "last_read_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "current",
+                    "behind",
+                    "unknown"
+                  ]
+                },
+                "city_page": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "bounds": {
+        "input": {
+          "textMaximumLength": 200
+        },
+        "output": {
+          "maximumCompanies": 5,
+          "maximumResults": 10,
+          "maximumLines": 40,
+          "maximumBytes": 57344
+        }
+      },
+      "examples": [
+        {
+          "input": {
+            "contract": "C3PSC-96-2439"
+          },
+          "output": {
+            "availability": "available",
+            "company": "NYC FIRE DEPT",
+            "latest_fiscal_year": 2025,
+            "spent_in_year_usd": 7029.12
+          }
+        },
+        {
+          "input": {
+            "words": "locomotive spare parts"
+          },
+          "output": {
+            "availability": "available",
+            "maximumResults": 10
           }
         }
       ],

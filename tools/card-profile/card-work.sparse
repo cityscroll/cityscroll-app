@@ -698,6 +698,7 @@
 /site/money_scope_consistency.mjs
 /site/money_scope_links.mjs
 /site/money_watch_min_remaining_days.mjs
+/site/mta_contract_page.mjs
 /site/mwbe_goal_surface.mjs
 /site/mwbe_requirement_state.mjs
 /site/navigation_controller.mjs
@@ -1179,6 +1180,7 @@
 /worker/src/mirror.mjs
 /worker/src/mocs_plan.mjs
 /worker/src/monitor_packs.mjs
+/worker/src/mta_contracts.mjs
 /worker/src/near_you.mjs
 /worker/src/nl.mjs
 /worker/src/notice.mjs

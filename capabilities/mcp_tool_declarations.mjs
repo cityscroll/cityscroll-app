@@ -87,6 +87,14 @@ import {
   CAPITAL_PROJECT_REPRESENTATIONS,
 } from "./capital_projects.mjs";
 import {
+  MTA_CONTRACTS_AVAILABILITY,
+  MTA_CONTRACTS_CAPABILITY_REFERENCE,
+  MTA_CONTRACTS_LIMITS,
+  MTA_CONTRACTS_PROVIDER_ID,
+  MTA_CONTRACTS_REPRESENTATIONS,
+  MTA_ENTRY_KINDS,
+} from "./mta_contracts.mjs";
+import {
   PEOPLE_GET_CAPABILITY_REFERENCE,
   PEOPLE_GET_LIMITS,
   PEOPLE_GET_PROVIDER_ID,
@@ -243,6 +251,7 @@ export const MCP_CONTRACTS_ANALYSIS_ADAPTER = Object.freeze({
 export const MCP_VENDOR_PAYMENTS_ADAPTER = Object.freeze({ id: "mcp.get_vendor_payments@1", capabilityReference: VENDOR_PAYMENTS_CAPABILITY_REFERENCE, providerId: VENDOR_PAYMENTS_PROVIDER_ID, route: "POST /mcp", tool: "get_vendor_payments", surface: "MCP", representations: VENDOR_PAYMENTS_REPRESENTATIONS });
 export const MCP_BID_OPENINGS_BROWSE_ADAPTER = Object.freeze({ id: "mcp.browse_bid_openings@1", capabilityReference: BID_OPENINGS_BROWSE_CAPABILITY_REFERENCE, providerId: BID_OPENINGS_BROWSE_PROVIDER_ID, route: "POST /mcp", tool: "browse_bid_openings", surface: "MCP", representations: BID_OPENINGS_BROWSE_REPRESENTATIONS });
 export const MCP_CAPITAL_PROJECT_ADAPTER = Object.freeze({ id: "mcp.get_capital_project@1", capabilityReference: CAPITAL_PROJECT_CAPABILITY_REFERENCE, providerId: CAPITAL_PROJECT_PROVIDER_ID, route: "POST /mcp", tool: "get_capital_project", surface: "MCP", representations: CAPITAL_PROJECT_REPRESENTATIONS });
+export const MCP_MTA_CONTRACTS_ADAPTER = Object.freeze({ id: "mcp.get_mta_contracts@1", capabilityReference: MTA_CONTRACTS_CAPABILITY_REFERENCE, providerId: MTA_CONTRACTS_PROVIDER_ID, route: "POST /mcp", tool: "get_mta_contracts", surface: "MCP", representations: MTA_CONTRACTS_REPRESENTATIONS });
 export const MCP_PROCUREMENT_OVERSIGHT_ADAPTER = Object.freeze({ id: "mcp.get_procurement_oversight@1", capabilityReference: PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE, providerId: PROCUREMENT_OVERSIGHT_PROVIDER_ID, route: "POST /mcp", tool: "get_procurement_oversight", surface: "MCP", representations: PROCUREMENT_OVERSIGHT_REPRESENTATIONS });
 export const MCP_PEOPLE_GET_ADAPTER = Object.freeze({ id: "mcp.get_person_or_organization@1", capabilityReference: PEOPLE_GET_CAPABILITY_REFERENCE, providerId: PEOPLE_GET_PROVIDER_ID, route: "POST /mcp", tool: "get_person_or_organization", surface: "MCP" });
 export const MCP_ORGANIZATIONS_BROWSE_ADAPTER = Object.freeze({ id: "mcp.browse_organizations@1", capabilityReference: ORGANIZATIONS_BROWSE_CAPABILITY_REFERENCE, providerId: ORGANIZATIONS_BROWSE_PROVIDER_ID, route: "POST /mcp", tool: "browse_organizations", surface: "MCP" });
@@ -503,6 +512,49 @@ const BID_OPENINGS_BROWSE_OUTPUT_SCHEMA = Object.freeze({
     company: { type: ["object", "null"] },
     pagination: { type: ["object", "null"] },
     filters: { type: ["object", "null"] },
+    coverage: { type: ["object", "null"] },
+    freshness: { type: ["object", "null"] },
+    error: { type: ["string", "null"] },
+  },
+});
+const MTA_CONTRACTS_OUTPUT_SCHEMA = Object.freeze({
+  type: "object", additionalProperties: false,
+  required: ["capability_reference", "availability", "asked", "entry", "companies", "results", "coverage", "freshness", "error"],
+  properties: {
+    capability_reference: { type: "string", const: MTA_CONTRACTS_CAPABILITY_REFERENCE },
+    availability: { type: "string", enum: [...MTA_CONTRACTS_AVAILABILITY] },
+    asked: { type: "object" },
+    entry: {
+      type: ["object", "null"],
+      properties: {
+        id: { type: "string" }, url: { type: "string" }, kind: { type: "string", enum: [...MTA_ENTRY_KINDS] },
+        number: { type: ["string", "null"], description: "The contract number as the State printed it." },
+        company: { type: "string" }, description: { type: "string" },
+        note: { type: ["string", "null"], description: "Why a yearly record has no usable contract number." },
+        lines: { type: "array", maxItems: MTA_CONTRACTS_LIMITS.maximumLines, items: { type: "object" }, description: "One line for each year the State listed it, newest first. dates_read_as is our reading of a date printed with a year such as 0017." },
+        same_number: { type: "array", items: { type: "object" }, description: "Contracts of other companies under the same number." },
+        other_years: { type: "array", items: { type: "object" }, description: "Records of other years that may be the same contract. A lead, never counted." },
+        source: { type: "object" }, record: { type: "object" },
+      },
+    },
+    companies: {
+      type: ["object", "null"],
+      properties: {
+        matching: { type: "integer" },
+        items: { type: "array", maxItems: MTA_CONTRACTS_LIMITS.maximumCompanies, items: { type: "object", required: ["name", "url", "contracts", "records_without_number", "by_year"], properties: {
+          name: { type: "string" }, url: { type: "string" }, contracts: { type: "integer" }, records_without_number: { type: "integer" },
+          by_year: { type: "array", description: "What the MTA reported spending with the company in each year, over every row of that year.", items: { type: "object", required: ["fiscal_year", "spent_usd", "rows"], properties: { fiscal_year: { type: "integer" }, spent_usd: { type: "number" }, rows: { type: "integer" } } } },
+        } } },
+      },
+    },
+    results: {
+      type: ["object", "null"],
+      properties: {
+        contracts: { type: "integer", description: "Contracts with a number that match." },
+        records_without_number: { type: "integer", description: "Yearly records without one that match. Not contracts, so never add the two." },
+        items: { type: "array", maxItems: MTA_CONTRACTS_LIMITS.maximumResults, items: { type: "object" } },
+      },
+    },
     coverage: { type: ["object", "null"] },
     freshness: { type: ["object", "null"] },
     error: { type: ["string", "null"] },
@@ -928,6 +980,20 @@ const MCP_REGISTERED_AND_PILOT_TOOLS = [
     annotations: MCP_PUBLIC_READ_ANNOTATIONS,
   },
   {
+    name: "get_mta_contracts",
+    description: "What contracts has the MTA (subways, buses, commuter railroads, bridges and tunnels) had with this company, or for this kind of work, since 2018, and what has it spent? Give a company name, words from the description, both, or a contract number. A company returns what the MTA reported spending with it in each year, and its contracts. A contract number returns each year's contract amount, spending, spending to date, bids received and how it was awarded. The State damaged or left out the contract number on most rows, so those are yearly records, counted apart from contracts. Past awards only, not open bids. Contract amounts repeat each year, so do not add them.",
+    inputSchema: {
+      type: "object", additionalProperties: false,
+      properties: {
+        company: { type: "string", minLength: 1, maxLength: MTA_CONTRACTS_LIMITS.textMaximumLength, description: "Company name, or words from it. Spellings are not merged, so a short name finds more." },
+        words: { type: "string", minLength: 1, maxLength: MTA_CONTRACTS_LIMITS.textMaximumLength, description: "Words from the description of the work, for example escalator or bus tires." },
+        contract: { type: "string", minLength: 1, maxLength: MTA_CONTRACTS_LIMITS.textMaximumLength, description: "A contract number, for example S48004-2, or the id of a yearly record. Use it on its own." },
+      },
+    },
+    outputSchema: MTA_CONTRACTS_OUTPUT_SCHEMA,
+    annotations: MCP_PUBLIC_READ_ANNOTATIONS,
+  },
+  {
     name: "get_capital_project",
     description: "What is the budget of this City construction or capital project, how has it changed, and when is it due to finish? Give a budget number (FMS id, for example RED-366), a project id, or words from the name, for example Arthur Kill Road. You get every total budget and completion date New York City has reported for the project since May 2023, the change from the first report to the latest, the peak, the other budgets of the same project, the date read, and the source. A name that fits several projects returns each one with its own budget history. Budgets are what the City plans to spend, not payments or contract value.",
     inputSchema: {
@@ -1234,6 +1300,7 @@ const MCP_REGISTERED_AND_PILOT_TOOL_BINDINGS = Object.freeze([
     annotations: MCP_PUBLIC_READ_ANNOTATIONS,
   }),
   Object.freeze({ name: "get_vendor_payments", operationClass: "read", schemaReference: VENDOR_PAYMENTS_CAPABILITY_REFERENCE, capabilityReference: VENDOR_PAYMENTS_CAPABILITY_REFERENCE, adapterId: MCP_VENDOR_PAYMENTS_ADAPTER.id, authorityClass: "public_read", storeAccess: "provider-only", bounds: VENDOR_PAYMENTS_LIMITS, annotations: MCP_PUBLIC_READ_ANNOTATIONS }),
+  Object.freeze({ name: "get_mta_contracts", operationClass: "read", schemaReference: MTA_CONTRACTS_CAPABILITY_REFERENCE, capabilityReference: MTA_CONTRACTS_CAPABILITY_REFERENCE, adapterId: MCP_MTA_CONTRACTS_ADAPTER.id, authorityClass: "public_read", storeAccess: "provider-only", bounds: MTA_CONTRACTS_LIMITS, annotations: MCP_PUBLIC_READ_ANNOTATIONS }),
   Object.freeze({ name: "get_capital_project", operationClass: "read", schemaReference: CAPITAL_PROJECT_CAPABILITY_REFERENCE, capabilityReference: CAPITAL_PROJECT_CAPABILITY_REFERENCE, adapterId: MCP_CAPITAL_PROJECT_ADAPTER.id, authorityClass: "public_read", storeAccess: "provider-only", bounds: CAPITAL_PROJECT_LIMITS, annotations: MCP_PUBLIC_READ_ANNOTATIONS }),
   Object.freeze({ name: "get_procurement_oversight", operationClass: "read", schemaReference: PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE, capabilityReference: PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE, adapterId: MCP_PROCUREMENT_OVERSIGHT_ADAPTER.id, authorityClass: "public_read", storeAccess: "provider-only", bounds: PROCUREMENT_OVERSIGHT_LIMITS, annotations: MCP_PUBLIC_READ_ANNOTATIONS }),
   Object.freeze({ name: "get_person_or_organization", operationClass: "read", schemaReference: PEOPLE_GET_CAPABILITY_REFERENCE, capabilityReference: PEOPLE_GET_CAPABILITY_REFERENCE, adapterId: MCP_PEOPLE_GET_ADAPTER.id, authorityClass: "public_read", storeAccess: "provider-only", bounds: PEOPLE_GET_LIMITS, annotations: MCP_PUBLIC_READ_ANNOTATIONS }),

@@ -153,6 +153,7 @@ import { handleContractClock, handleProcurementOversight, handleProposedRetroact
 import { handleVendorPayments } from "./vendor_payments.mjs";
 import { handleBidOpenings } from "./bid_openings.mjs";
 import { handleCapitalProjects } from "./capital_projects.mjs";
+import { handleMtaContracts } from "./mta_contracts.mjs";
 import { handleRecordDates } from "./record_dates.mjs";
 import "../../site/land_projects_attach.mjs";
 import { handleLandDecisionPath, handleLandProject, handleLandProjectsBrowse } from "./land_projects.mjs";
@@ -651,6 +652,7 @@ const worker = {
     if (pathname === "/procurement/oversight") return handleProcurementOversight(request, env);
     if (pathname === "/vendor-payments") return handleVendorPayments(request, env);
     if (pathname === "/capital-projects") return handleCapitalProjects(request, env);
+    if (pathname === "/mta-contracts") return handleMtaContracts(request, env);
     if (pathname === "/land-project") return handleLandProject(request, env);
     if (pathname === "/land-decision-path") return handleLandDecisionPath(request, env);
     if (pathname === "/land-steps") return handleLandSteps(request, env);

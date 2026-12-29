@@ -392,6 +392,18 @@ store that did not answer is a 503. No page is committed, because the record cha
 [`test/capital_project_pages.test.mjs`](test/capital_project_pages.test.mjs) and
 [`worker/test/capital_project_lookup.test.mjs`](worker/test/capital_project_lookup.test.mjs) check both on real records.
 
+MTA contracts since 2018 are one registered read, one search and two kinds of page, all over the published copy of the
+State's yearly list. `mta.contracts.get@1` ([`capabilities/mta_contracts.mjs`](capabilities/mta_contracts.mjs)) finds a
+company, words from a description or a contract number, and answers `GET /mta-contracts` and the public read-only MCP
+tool `get_mta_contracts`. A row with a real number belongs to one contract, kept apart by company when a number is
+shared. The State damaged, left out or replaced the number on the other rows, so each is one year's record with its
+reason, counted apart from contracts. Records of other years that agree on company, dates, amount and description are
+shown as leads and enter no count. A company's yearly spending adds every row of that year; contract amounts repeat each
+year and are never added. The edge renders `/mta-contracts/`, `/mta-contracts/<id>/`, `/mta-contracts/companies/<name>/`
+and a sitemap from the same view ([`site/mta_contract_page.mjs`](site/mta_contract_page.mjs)), and commits no page.
+[`test/mta_contract_pages.test.mjs`](test/mta_contract_pages.test.mjs) and
+[`worker/test/mta_contracts_lookup.test.mjs`](worker/test/mta_contracts_lookup.test.mjs) check both on real rows.
+
 Procurement oversight indicators are one registered read over one small committed read model, and one public
 page built from it.
 `procurement.oversight.get@1` ([`capabilities/procurement_oversight.mjs`](capabilities/procurement_oversight.mjs))

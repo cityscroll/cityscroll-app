@@ -41,8 +41,8 @@ export const RECORD_KINDS = Object.freeze({
   state_contract_notices: kind("State Contract Reporter notices", 7, "https://www.nyscr.ny.gov/Ads/Search", "Daily", "nys-contract-reporter"),
   mta_solicitations: kind("MTA solicitations", 7, `${MTA_CONTRACTING}/current-opportunities`, "Weekly", "mta-current-opportunities"),
   mta_bids: kind("MTA bid results", 7, `${MTA_CONTRACTING}/bid-results`, "Weekly", "mta-bid-results"),
-  mta_awards: kind("MTA contract awards", 7, `${MTA_CONTRACTING}/bid-results`, "Weekly", "mta-bid-results"),
-  mta_annual_contracts: kind("MTA yearly contract list", 400, "https://data.ny.gov/d/twsw-2mqa", "Yearly", null),
+  mta_awards: kind("MTA contract awards", 7, `${MTA_CONTRACTING}/recent-awards`, "Weekly", "mta-bid-results"),
+  mta_annual_contracts: kind("MTA yearly contract list", 45, "https://data.ny.gov/d/twsw-2mqa", "Yearly", null),
   bid_openings: kind("Bid openings", 3, "https://www.nyc.gov/site/dcas/business/recent-dcas-bid-tabulations.page", "When an agency opens bids", null),
   capital_projects: kind("Capital project budgets", 10, "https://data.cityofnewyork.us/d/fb86-vt7u", "Three times a year", null),
   procurement_indicators: kind("Contracting indicators", 45, CHECKBOOK, "As each City source is updated", "checkbook-contracts"),
@@ -208,7 +208,9 @@ const DATED_ANSWERS = Object.freeze({
     ? [recordDate("contract_totals", result.freshness?.as_of, options)]
     : result.results?.length
       ? contractDates(result.results, options)
-      : fromSources(result.coverage?.sources, CONTRACT_SOURCES, options, (entry) => entry?.row_count >= 1)),
+      : fromSources(result.coverage?.sources, CONTRACT_SOURCES, options, (entry, source) => entry?.row_count >= 1 && source !== "mta_annual_contracts")),
+  // Contracts hold one row of the State's yearly MTA list. The list itself is dated by its own lookup.
+  get_mta_contracts: (result, options) => [recordDate("mta_annual_contracts", result.freshness?.as_of, options)],
   // Each agency's bid files are read on their own, so the oldest reading dates them all.
   browse_bid_openings: (result, options) => {
     const sources = result.coverage?.sources || [];

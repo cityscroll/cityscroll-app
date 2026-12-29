@@ -3763,6 +3763,165 @@ rate-limited and cached, and none touches a paid service. Base URL: <code>https:
           ]
         }
       ]
+    },
+    {
+      "reference": "mta.contracts.get@1",
+      "id": "mta.contracts.get",
+      "version": "1.0.0",
+      "title": "Mta Contracts Get",
+      "description": "What contracts has the MTA (subways, buses, commuter railroads, bridges and tunnels) had with this company, or for this kind of work, since 2018, and what has it spent? Give a company name, words from the description, both, or a contract number. A company returns what the MTA reported spending with it in each year, and its contracts. A contract number returns each year's contract amount, spending, spending to date, bids received and how it was awarded. The State damaged or left out the contract number on most rows, so those are yearly records, counted apart from contracts. Past awards only, not open bids. Contract amounts repeat each year, so do not add them.",
+      "owner": "procurement",
+      "operation": "read",
+      "authority": {
+        "class": "public-read",
+        "sideEffect": "none",
+        "approval": "none"
+      },
+      "cost": {
+        "class": "bounded-object-read",
+        "machineFanOut": "low"
+      },
+      "input_schema": "cityscroll.capability.mta_contracts_get.input.v1",
+      "input_contract": {
+        "schema": "cityscroll.capability.mta_contracts_get.input.v1",
+        "filters": {
+          "company": "a company name, or words from it",
+          "words": "words from the description of the work",
+          "contract": "a contract number, or the id of a yearly record"
+        },
+        "limits": {
+          "textMaximumLength": 200,
+          "maximumCompanies": 5,
+          "maximumResults": 10,
+          "maximumLines": 40,
+          "maximumLinked": 10,
+          "maximumResponseBytes": 57344
+        }
+      },
+      "output_schema": "cityscroll.capability.mta_contracts_get.output.v1",
+      "output_contract": {
+        "schema": "cityscroll.capability.mta_contracts_get.output.v1",
+        "fields": [
+          "capability_reference",
+          "availability",
+          "asked",
+          "entry",
+          "companies",
+          "results",
+          "coverage",
+          "freshness",
+          "error"
+        ],
+        "availability": [
+          "available",
+          "not_found",
+          "unavailable"
+        ],
+        "representations": [
+          {
+            "id": "json",
+            "mediaType": "application/json",
+            "projection": "MTA contracts, yearly records and spending from the State's yearly list"
+          },
+          {
+            "id": "text-summary",
+            "mediaType": "text/plain",
+            "projection": "the same in sentences, with the source"
+          }
+        ],
+        "recordStates": "numbered entries are contracts; the other kinds are one year's record each, because the State did not publish a usable contract number, and are counted apart; a company's yearly spending adds every row of that year; contract amounts repeat each year and are never added; other_years are leads that match on company, dates, amount and description, not findings; dates printed with a year below 100 stay as published beside our reading"
+      },
+      "bounds": {
+        "input": {
+          "textMaximumLength": 200
+        },
+        "output": {
+          "maximumCompanies": 5,
+          "maximumResults": 10,
+          "maximumLines": 40,
+          "maximumBytes": 57344
+        }
+      },
+      "examples": [
+        {
+          "input": {
+            "contract": "C3PSC-96-2439"
+          },
+          "output": {
+            "availability": "available",
+            "company": "NYC FIRE DEPT",
+            "latest_fiscal_year": 2025,
+            "spent_in_year_usd": 7029.12
+          }
+        },
+        {
+          "input": {
+            "words": "locomotive spare parts"
+          },
+          "output": {
+            "availability": "available",
+            "maximumResults": 10
+          }
+        }
+      ],
+      "provenance": {
+        "readModel": "mta-yearly-contracts release in the data store",
+        "identity": "entry.id, made from the State's contract number, or from the row when there is none",
+        "sourceObservation": "entry.record.url and entry.record.sha256, the published record the answer was read from",
+        "coverage": "every row of MTA Procurements: Beginning 2018 on New York State Open Data"
+      },
+      "freshness": {
+        "owner": "mta-yearly-contracts release",
+        "projection": "freshness.as_of is when the State's list was read; freshness.latest_fiscal_year is the newest year in it"
+      },
+      "provider": {
+        "id": "worker-r2.mta-contracts.get",
+        "module": "worker/src/mta_contracts.mjs",
+        "export": "workerMtaContracts",
+        "store": "published MTA contract list in the data store",
+        "readModel": "cityscroll.mta_yearly_contract.v1"
+      },
+      "transports": [
+        {
+          "id": "worker-http.mta-contracts@1",
+          "module": "worker/src/mta_contracts.mjs",
+          "kind": "http-route",
+          "route": "GET /mta-contracts",
+          "surface": "MTA contracts since 2018",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "MTA contracts, yearly records and spending from the State's yearly list"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "the same in sentences, with the source"
+            }
+          ]
+        },
+        {
+          "id": "mcp.get_mta_contracts@1",
+          "module": "worker/src/mcp.mjs",
+          "kind": "mcp-tool",
+          "tool": "get_mta_contracts",
+          "route": "POST /mcp",
+          "surface": "MCP",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "MTA contracts, yearly records and spending from the State's yearly list"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "the same in sentences, with the source"
+            }
+          ]
+        }
+      ]
     }
   ]
 }</script>
@@ -3858,6 +4017,7 @@ Per-IP and daily model-call ceilings apply. Machine-readable catalog: <code>JSON
   <li><code>browse_bid_openings</code> <span aria-hidden="true">·</span> read — See who bid on a City solicitation and what each bidder asked, from the bid sheets DOT, DEP and DCAS publish. Search by contract number, PIN or e-PIN, by company, by agency, or by opening date. A company search also gives its record: how many openings it was in, how often it was lowest, and how many of the sheets were read only in part. Each opening links to the agency's own file. The lowest bid is not an award.</li>
   <li><code>analyze_contracts</code> <span aria-hidden="true">·</span> read — Rank agencies, vendors, fiscal years, or amount bands by registered contract value or count. Each group links to its contracts when held. Start with no agency filter to get the accepted labels. An unknown label gets suggestions. The fiscal year uses the registration date, from July 1 through June 30. These totals do not measure payments or spending.</li>
   <li><code>get_vendor_payments</code> <span aria-hidden="true">·</span> read — See how much the City paid one company. Give the company's name in any spelling. You get the total for the latest finished fiscal year, each year held, the split by agency, the number of payments, and the date we read them. Joint ventures and similar names are listed on their own, with their own totals. These figures are money paid. They are not contract value.</li>
+  <li><code>get_mta_contracts</code> <span aria-hidden="true">·</span> read — Look up MTA contracts since 2018. Give a company, words from the description, or a contract number. For a company, you get what the MTA reported spending with it each year, and its contracts. For a contract number, you get each year's amount, spending and bids received, and how it was awarded. The State's list lost the contract number on most rows. Those rows are yearly records, counted apart from contracts. These are past awards, not open bids.</li>
   <li><code>get_capital_project</code> <span aria-hidden="true">·</span> read — Look up a City construction or capital project. Give its budget number, project id, or words from its name. You get every total budget and completion date the City has reported since May 2023, the change since the first report, the project's other budgets, and the date we read them. If several projects fit, you get each one. A budget is what the City plans to spend, not what it has paid.</li>
   <li><code>get_procurement_oversight</code> <span aria-hidden="true">·</span> read — Read sixteen procurement oversight indicators, each measured over a whole published population. They cover purchase orders at the micropurchase ceiling, sub-vendor reporting, renewal chains, capital project budgets and schedules, vendor names on exclusion registers, audit recommendations, City Record notice deadlines, solicitation changes and M/WBE goal tables, bid openings, owners of lots the City leases, vendor names on corporate registers, contracts registered after work began, contracts awarded without sealed competition, how concentrated contract value is among vendors, lobbying clients whose names match vendors, and government grants in nonprofit revenue. Headline figures come twelve at a time. Each answer names the ones it leaves out and how to ask for them. Each one states its scope and its source. A match that rests on a name is a candidate, and says so. Renewal chains are a lower bound. Detail shows names only as the source prints them.</li>
   <li><code>get_person_or_organization</code> <span aria-hidden="true">·</span> read — Get one exact typed person or organization row from the published People and organizations read model. Display names never create identity. Relation states and source fields are preserved.</li>

@@ -67,6 +67,7 @@ PROMOTED_DOCUMENTS = [
     "https://cityscroll.org/oversight/lobbying-and-awards/",
     "https://cityscroll.org/oversight/nonprofit-government-grants/",
     "https://cityscroll.org/capital-projects/",
+    "https://cityscroll.org/mta-contracts/",
     "https://cityscroll.org/investigate/",
     "https://cityscroll.org/data-health/",
 ]

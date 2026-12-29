@@ -39,6 +39,8 @@
     "/oversight/*",
     "/capital-projects",
     "/capital-projects/*",
+    "/mta-contracts",
+    "/mta-contracts/*",
     "/guide/*",
     "/about",
     "/about.html",

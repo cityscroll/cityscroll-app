@@ -32,6 +32,7 @@ Each page gives the answer, the table, how it was counted, the date the records 
 - [Rules](https://cityscroll.org/browse/rules/): proposed and adopted City rules
 - [Land use](https://cityscroll.org/browse/zoning/): land-use projects and their next steps
 - [Capital projects](https://cityscroll.org/capital-projects/): every budget and completion date the City has reported for each construction project
+- [MTA contracts](https://cityscroll.org/mta-contracts/): what the MTA has bought and from whom since 2018, with each year's spending
 - [Exams](https://cityscroll.org/browse/exams/): civil service exams
 
 ## Reference

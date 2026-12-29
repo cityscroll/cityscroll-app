@@ -949,7 +949,8 @@ function renderProvenance(state, result) {
   const source = state.mode === "award"
     ? "Registered contracts from Checkbook NYC, the Comptroller's contract registry."
     : "Open solicitations from City Record Online.";
-  return `<p class="cap-provenance">${esc(source)}${asOf ? ` As of ${esc(asOf)}.` : ""}</p>`;
+  const mta = state.mode === "award" ? ' See also <a href="/mta-contracts/">MTA contracts since 2018</a>.' : "";
+  return `<p class="cap-provenance">${esc(source)}${asOf ? ` As of ${esc(asOf)}.` : ""}${mta}</p>`;
 }
 
 function renderStaleNote(result, opts) {

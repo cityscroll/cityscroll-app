@@ -3627,6 +3627,165 @@
           ]
         }
       ]
+    },
+    {
+      "reference": "mta.contracts.get@1",
+      "id": "mta.contracts.get",
+      "version": "1.0.0",
+      "title": "Mta Contracts Get",
+      "description": "What contracts has the MTA (subways, buses, commuter railroads, bridges and tunnels) had with this company, or for this kind of work, since 2018, and what has it spent? Give a company name, words from the description, both, or a contract number. A company returns what the MTA reported spending with it in each year, and its contracts. A contract number returns each year's contract amount, spending, spending to date, bids received and how it was awarded. The State damaged or left out the contract number on most rows, so those are yearly records, counted apart from contracts. Past awards only, not open bids. Contract amounts repeat each year, so do not add them.",
+      "owner": "procurement",
+      "operation": "read",
+      "authority": {
+        "class": "public-read",
+        "sideEffect": "none",
+        "approval": "none"
+      },
+      "cost": {
+        "class": "bounded-object-read",
+        "machineFanOut": "low"
+      },
+      "input_schema": "cityscroll.capability.mta_contracts_get.input.v1",
+      "input_contract": {
+        "schema": "cityscroll.capability.mta_contracts_get.input.v1",
+        "filters": {
+          "company": "a company name, or words from it",
+          "words": "words from the description of the work",
+          "contract": "a contract number, or the id of a yearly record"
+        },
+        "limits": {
+          "textMaximumLength": 200,
+          "maximumCompanies": 5,
+          "maximumResults": 10,
+          "maximumLines": 40,
+          "maximumLinked": 10,
+          "maximumResponseBytes": 57344
+        }
+      },
+      "output_schema": "cityscroll.capability.mta_contracts_get.output.v1",
+      "output_contract": {
+        "schema": "cityscroll.capability.mta_contracts_get.output.v1",
+        "fields": [
+          "capability_reference",
+          "availability",
+          "asked",
+          "entry",
+          "companies",
+          "results",
+          "coverage",
+          "freshness",
+          "error"
+        ],
+        "availability": [
+          "available",
+          "not_found",
+          "unavailable"
+        ],
+        "representations": [
+          {
+            "id": "json",
+            "mediaType": "application/json",
+            "projection": "MTA contracts, yearly records and spending from the State's yearly list"
+          },
+          {
+            "id": "text-summary",
+            "mediaType": "text/plain",
+            "projection": "the same in sentences, with the source"
+          }
+        ],
+        "recordStates": "numbered entries are contracts; the other kinds are one year's record each, because the State did not publish a usable contract number, and are counted apart; a company's yearly spending adds every row of that year; contract amounts repeat each year and are never added; other_years are leads that match on company, dates, amount and description, not findings; dates printed with a year below 100 stay as published beside our reading"
+      },
+      "bounds": {
+        "input": {
+          "textMaximumLength": 200
+        },
+        "output": {
+          "maximumCompanies": 5,
+          "maximumResults": 10,
+          "maximumLines": 40,
+          "maximumBytes": 57344
+        }
+      },
+      "examples": [
+        {
+          "input": {
+            "contract": "C3PSC-96-2439"
+          },
+          "output": {
+            "availability": "available",
+            "company": "NYC FIRE DEPT",
+            "latest_fiscal_year": 2025,
+            "spent_in_year_usd": 7029.12
+          }
+        },
+        {
+          "input": {
+            "words": "locomotive spare parts"
+          },
+          "output": {
+            "availability": "available",
+            "maximumResults": 10
+          }
+        }
+      ],
+      "provenance": {
+        "readModel": "mta-yearly-contracts release in the data store",
+        "identity": "entry.id, made from the State's contract number, or from the row when there is none",
+        "sourceObservation": "entry.record.url and entry.record.sha256, the published record the answer was read from",
+        "coverage": "every row of MTA Procurements: Beginning 2018 on New York State Open Data"
+      },
+      "freshness": {
+        "owner": "mta-yearly-contracts release",
+        "projection": "freshness.as_of is when the State's list was read; freshness.latest_fiscal_year is the newest year in it"
+      },
+      "provider": {
+        "id": "worker-r2.mta-contracts.get",
+        "module": "worker/src/mta_contracts.mjs",
+        "export": "workerMtaContracts",
+        "store": "published MTA contract list in the data store",
+        "readModel": "cityscroll.mta_yearly_contract.v1"
+      },
+      "transports": [
+        {
+          "id": "worker-http.mta-contracts@1",
+          "module": "worker/src/mta_contracts.mjs",
+          "kind": "http-route",
+          "route": "GET /mta-contracts",
+          "surface": "MTA contracts since 2018",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "MTA contracts, yearly records and spending from the State's yearly list"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "the same in sentences, with the source"
+            }
+          ]
+        },
+        {
+          "id": "mcp.get_mta_contracts@1",
+          "module": "worker/src/mcp.mjs",
+          "kind": "mcp-tool",
+          "tool": "get_mta_contracts",
+          "route": "POST /mcp",
+          "surface": "MCP",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "MTA contracts, yearly records and spending from the State's yearly list"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "the same in sentences, with the source"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -17,7 +17,7 @@
     "schema": "cityscroll.performance.operator_inventory.v1",
     "manifest_version": "rum-surfaces-v1",
     "registry_version": "1.0.0",
-    "registry_hash": "9d86cde8c319a67ef451c6828bede2ab4d0ee1d06b16e1986542994ac865c679",
+    "registry_hash": "431b9326484028c91fb83e54147a1818d978339c5e80409b1d74edae91912407",
     "metrics": [
       {
         "metric_id": "cls_score",
@@ -1216,6 +1216,72 @@
         "owner_source_path": "site/meeting_document.mjs"
       },
       {
+        "surface_id": "mta-contract",
+        "operator_label": "MTA contract page",
+        "kind": "surface",
+        "parent": null,
+        "route_family": "record-mta-contract",
+        "architecture_container_ref": "browser_site",
+        "delivery_class": "pages_edge",
+        "applicable_metric_ids": [
+          "cls_score",
+          "content_ready_ms",
+          "fcp_ms",
+          "inp_ms",
+          "lcp_ms",
+          "ttfb_ms"
+        ],
+        "semantic_readiness": {
+          "contract_id": "page-content-ready-v1",
+          "metric_id": "content_ready_ms",
+          "terminal_result_states": [
+            "content",
+            "empty",
+            "unavailable",
+            "error"
+          ],
+          "definition": "The surface has meaningful primary content or an honest empty, unavailable, or error state. DOM presence and spinner removal alone are insufficient."
+        },
+        "lifecycle_state": "planned",
+        "aliases": [],
+        "supersedes": [],
+        "introduced_version": "1.0.0",
+        "owner_source_path": "site/mta_contract_page.mjs"
+      },
+      {
+        "surface_id": "mta-contracts",
+        "operator_label": "MTA contract search",
+        "kind": "surface",
+        "parent": null,
+        "route_family": "information-mta-contracts",
+        "architecture_container_ref": "browser_site",
+        "delivery_class": "pages_edge",
+        "applicable_metric_ids": [
+          "cls_score",
+          "content_ready_ms",
+          "fcp_ms",
+          "inp_ms",
+          "lcp_ms",
+          "ttfb_ms"
+        ],
+        "semantic_readiness": {
+          "contract_id": "page-content-ready-v1",
+          "metric_id": "content_ready_ms",
+          "terminal_result_states": [
+            "content",
+            "empty",
+            "unavailable",
+            "error"
+          ],
+          "definition": "The surface has meaningful primary content or an honest empty, unavailable, or error state. DOM presence and spinner removal alone are insufficient."
+        },
+        "lifecycle_state": "planned",
+        "aliases": [],
+        "supersedes": [],
+        "introduced_version": "1.0.0",
+        "owner_source_path": "site/mta_contract_page.mjs"
+      },
+      {
         "surface_id": "near-you",
         "operator_label": "Near You",
         "kind": "surface",
@@ -2274,10 +2340,10 @@
   "coverage": {
     "status": "available",
     "registered": {
-      "surface_count": 47,
+      "surface_count": 49,
       "component_count": 20,
       "surfaces_by_state": {
-        "planned": 41,
+        "planned": 43,
         "instrumented": 6
       },
       "components_by_state": {
