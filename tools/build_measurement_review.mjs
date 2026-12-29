@@ -43,6 +43,7 @@ import {
   serializeMeasurementReviewReport,
   validateMeasurementReviewReport,
 } from "../site/measurement_review_source.mjs";
+import { attachDocumentCollector, renderNoticeDocument } from "../site/pages_edge.mjs";
 import { persistScheduleResult, replayOutbox } from "./external_schedule_outbox.mjs";
 import { primaryDocumentOutputs } from "./build_primary_documents.mjs";
 import { resolveRepositoryRevision } from "./repository_revision.mjs";
@@ -93,7 +94,7 @@ export function documentRoute(sitePath) {
  *
  * Tracked documents are read from the working tree; the primary documents are built the same
  * way the site build builds them, so a route that only exists as build output is still part of
- * this answer.
+ * this answer. Documents rendered at request time are rendered here the same way.
  */
 export function collectorDocuments() {
   const documents = new Map();
@@ -109,6 +110,13 @@ export function collectorDocuments() {
     if (!COLLECTOR_TAG.test(html)) continue;
     const route = documentRoute(path);
     documents.set(route, { path: relative(ROOT, path), route });
+  }
+  for (const [route, html] of [
+    ["/notices/{record}", renderNoticeDocument({ title: "", canonical: "", id: "", bodyHtml: "" })],
+    ["/agencies", attachDocumentCollector("<body></body>")],
+  ]) {
+    if (!COLLECTOR_TAG.test(html)) continue;
+    documents.set(route, { path: "site/pages_edge.mjs", route });
   }
   return [...documents.values()].sort((left, right) => (left.route < right.route ? -1 : 1));
 }

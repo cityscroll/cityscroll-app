@@ -300,7 +300,7 @@ test("the surface a producer can emit is exactly the surface the validator accep
   }
   // A registered route whose document does not ship the collector is not an accepted page-view
   // dimension: nothing produces it, so nothing may report it.
-  for (const surface of ["notice", "vendor", "mandate", "guide-article"]) {
+  for (const surface of ["vendor", "mandate", "guide-article"]) {
     assert.ok(!ANALYTICS_COLLECTOR_SURFACES.includes(surface), `${surface} ships no collector`);
     assert.equal(normalizeUsageEvent({ event: "page_view", surface }), null, surface);
   }

@@ -3299,7 +3299,7 @@
       },
       "evidence_digest": "9dc223c4e5df7fbd346a6facd2d782d809fea02e0f0dc426e16263c6aab8c7be",
       "expires_at": "2027-12-31",
-      "code_digest": "8a557979c85c9f43eb3351e93bafc43dcc9caa7c425550ea30180fcb53fafc23"
+      "code_digest": "c639a0c9aba73bad5e0726c7e948235697bc747d1938a65cef9d8d46db1967fb"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12673,7 +12673,7 @@
       },
       "evidence_digest": "cb4244fe1281c7d7f14ace420dfaeb819a45e6af271c2dd8c4640461d412f19e",
       "expires_at": "2027-12-31",
-      "code_digest": "b3fc23fe56efa3497650fded5078720631ba5f4c6b523f158a6c23ea8a01c3b1"
+      "code_digest": "36abf0187e99d5d36801ad325ebf3ea65b6b011188ea6212f9d0eb7055b64eaf"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -14075,6 +14075,52 @@
       "evidence_digest": "3bd68ddc12e5f45a8a9982031a3adecddeae19215ac96c4260d9ab2275d24580",
       "expires_at": "2027-12-31",
       "code_digest": "6749bd472657e77c317510fbd40c25768e646d290e25b806c29f951b951c5eca"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_measurement_review.mjs",
+      "symbol": "collectorDocuments",
+      "owner": "deployment-release",
+      "input_scale": {
+        "max_files": 2000,
+        "unit": "tracked and generated documents in the site tree"
+      },
+      "budget": {
+        "value": 30000,
+        "unit": "ms"
+      },
+      "rationale": "A build-time check that reads each tracked HTML document once, builds the primary documents, renders the two request-time documents and sorts the few dozen that ship the collector. No resident request runs it.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "Three warm-up runs, then five timed runs on the site tree (60 collector documents).",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "8143802fdb35e4a433e6aec5cf41d650f813bd7d3b5c74fb68c3baeb21d19359",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 772896,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            9354.226374999998,
+            10101.558417,
+            10481.967749999996,
+            10294.942541000004,
+            10542.006957999998
+          ],
+          "median": 10294.942541000004
+        }
+      },
+      "evidence_digest": "893861a43d97140c66067d6d60d1ce724e2debee190fa4b32d59ada19da973c6",
+      "expires_at": "2027-12-31",
+      "code_digest": "4fef2ab257de9fd5db49989a93e40b29bb6faca7c69b4b8032d0487b19c26454"
     }
   ]
 }

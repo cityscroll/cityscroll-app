@@ -518,6 +518,7 @@ export const ANALYTICS_SURFACES = Object.freeze([
  * so they are not surfaces a producer here can name.
  */
 export const ANALYTICS_COLLECTOR_SURFACES = Object.freeze([
+  "agency",
   "api",
   "browse",
   "browse-contracts",
@@ -537,6 +538,7 @@ export const ANALYTICS_COLLECTOR_SURFACES = Object.freeze([
   "following",
   "home",
   "near-you",
+  "notice",
   "now",
   "search",
   "stats",
