@@ -3,7 +3,8 @@
 // For each canonical agency id (site/agency_identity.mjs), over the last 24 months:
 //   - City Record solicitation notices, counted once per request_id;
 //   - the response window, publication date to printed due date, as a median in calendar days with
-//     the notices it rests on and the share that carried a usable due date;
+//     the notices it rests on and the share that carried a usable due date. A notice titled
+//     "Bid Extension:" carries only the moved date, so it is counted beside the median, not in it;
 //   - registered contracts (Checkbook NYC, the engine's normalized projection), counted once per
 //     prime contract id, with the median original registered amount and the count behind it.
 // Every block carries its source and as-of date. A block with too little behind it is published with
@@ -24,7 +25,7 @@ import {
 import { CITY_RECORD_DATASET, fetchJson, sodaUrl } from "./batch_precompute_snapshots.mjs";
 
 export const AGENCY_HISTORY_SCHEMA = "cityscroll.agency_procurement_history_by_agency.v1";
-export const AGENCY_HISTORY_RULE_VERSION = "agency-history-v1";
+export const AGENCY_HISTORY_RULE_VERSION = "agency-history-v2";
 export const AGENCY_HISTORY_WINDOW_MONTHS = 24;
 export const AGENCY_HISTORY_MAX_ROWS = 8000;
 export const AGENCY_HISTORY_MAX_BYTES = 512 * 1024;
@@ -36,6 +37,7 @@ export const AGENCY_HISTORY_NOTICE_FIELDS = Object.freeze([
   "agency_name",
   "type_of_notice_description",
   "section_name",
+  "short_title",
 ]);
 
 const CITY_RECORD_SOURCE = Object.freeze({ name: "City Record Online" });
@@ -50,6 +52,10 @@ export const AGENCY_HISTORY_REASONS = Object.freeze({
   no_usable_due_date: {
     state: "missing",
     text: "This agency's solicitation notices in this window carry no usable due date (blank, a rolling placeholder, or before publication), so no response window can be read.",
+  },
+  only_extended_deadlines: {
+    state: "missing",
+    text: "Every usable due date on this agency's solicitation notices in this window had already been moved, and the original dates are not published there, so no response window can be read.",
   },
   no_registered_contracts: {
     state: "missing",
@@ -94,15 +100,16 @@ function solicitationBlock(entry, asOf) {
   const m = entry.metrics;
   const w = m.response_window;
   const hasWindow = w.eligible_notices > 0;
+  const extended = w.excluded.extended_deadline || 0;
   return {
     solicitations: { state: "available", reason: null, notices: m.solicitation_notices, source: CITY_RECORD_SOURCE, as_of: asOf },
     response_window: {
       state: hasWindow ? "available" : "missing",
-      reason: hasWindow ? null : "no_usable_due_date",
+      reason: hasWindow ? null : extended > 0 ? "only_extended_deadlines" : "no_usable_due_date",
       median_calendar_days: w.median_calendar_days,
       eligible_notices: w.eligible_notices,
       total_notices: w.total_notices,
-      usable_due_date_share: share(w.eligible_notices, w.total_notices),
+      usable_due_date_share: share(w.eligible_notices + extended, w.total_notices),
       excluded: w.excluded,
       small_sample: hasWindow && w.eligible_notices < AGENCY_HISTORY_SMALL_SAMPLE_BELOW,
       source: CITY_RECORD_SOURCE,
@@ -213,8 +220,8 @@ export function buildAgencyHistorySnapshot(
     },
     definitions: {
       solicitation_notice: "One City Record Solicitation notice, counted once per request_id, by its publication (start) date.",
-      response_window: "Calendar days from the notice's publication date to its printed due date. Blank or invalid due dates, rolling placeholders (year 2090 or later) and due dates before publication are left out and counted in `excluded`.",
-      usable_due_date_share: "Notices with a usable due date divided by all the agency's solicitation notices in the window.",
+      response_window: "Calendar days from the notice's publication date to its printed due date. Blank or invalid due dates, rolling placeholders (year 2090 or later) and due dates before publication are left out and counted in `excluded`. So are notices titled \"Bid Extension:\" (`extended_deadline`), because the City Record then prints the moved due date and not the original one.",
+      usable_due_date_share: "Notices with a usable due date, original or extended, divided by all the agency's solicitation notices in the window.",
       registered_contract: "One Checkbook NYC registered contract, counted once per prime contract id, by its registration date. The amount is the original registered amount, not an award and not a payment.",
       median_original_registered_amount: "Median of the original registered amounts of the contracts counted in amount_eligible.",
       agency_identity: "Agencies are named by the engine's canonical agency id. A name the engine has not reviewed keeps its own id and is marked identity not_reviewed.",
