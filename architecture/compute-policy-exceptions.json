@@ -11149,6 +11149,190 @@
       "expires_at": "2027-12-31",
       "code_digest": "115a63f9d35871ba506015470b62d81607e6b08efeba664a45b7befde635fd29",
       "evidence_digest": "cffa7a0883fefb62909999f85747f953f9bce9b1b59daf6bdcc5fee277c764d2"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/zap_outcomes.mjs",
+      "symbol": "listPrewarmProjectRoster",
+      "owner": "land-records",
+      "input_scale": {
+        "max_rows": 500,
+        "unit": "land use projects in one refresh run"
+      },
+      "budget": {
+        "value": 50,
+        "unit": "ms"
+      },
+      "rationale": "Reads four short project lists and joins them into one roster. Runs in the daily refresh, never in a reader request.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up run, then five timed runs of the whole refresh with network and storage answered from memory: 300 projects and 600 stored keys. The time covers all four functions of this refresh together.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "c8e585d58f9597a8767da296dd2efca366e755963c9961ed6450be7fca76ce00",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 109052,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            2.110167000000004,
+            2.0365000000000038,
+            2.002875000000003,
+            1.9511249999999905,
+            2.409917000000007
+          ],
+          "median": 2.0365000000000038
+        }
+      },
+      "evidence_digest": "747dda2044db0aeda550940027f803e6454b6a166442cc64273dcbb855ae0ed1",
+      "expires_at": "2027-12-31",
+      "code_digest": "6a9bf589957291cf26f9e7c2b425963334cf3eeed101fd227c8b61a5b544bd32"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/zap_outcomes.mjs",
+      "symbol": "readZapOutcomeAttemptTimes",
+      "owner": "land-records",
+      "input_scale": {
+        "max_rows": 500,
+        "unit": "land use projects in one refresh run"
+      },
+      "budget": {
+        "value": 50,
+        "unit": "ms"
+      },
+      "rationale": "Indexes the last-attempt times from one key listing. Runs in the daily refresh, never in a reader request.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up run, then five timed runs of the whole refresh with network and storage answered from memory: 300 projects and 600 stored keys. The time covers all four functions of this refresh together.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "c8e585d58f9597a8767da296dd2efca366e755963c9961ed6450be7fca76ce00",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 109052,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            2.110167000000004,
+            2.0365000000000038,
+            2.002875000000003,
+            1.9511249999999905,
+            2.409917000000007
+          ],
+          "median": 2.0365000000000038
+        }
+      },
+      "evidence_digest": "747dda2044db0aeda550940027f803e6454b6a166442cc64273dcbb855ae0ed1",
+      "expires_at": "2027-12-31",
+      "code_digest": "642731d0df9cc46fd3df797584f379fc1ac51d4732d9442edfc8ac6698bb15a9"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/zap_outcomes.mjs",
+      "symbol": "orderZapPrewarmRoster",
+      "owner": "land-records",
+      "input_scale": {
+        "max_rows": 500,
+        "unit": "land use projects in one refresh run"
+      },
+      "budget": {
+        "value": 50,
+        "unit": "ms"
+      },
+      "rationale": "Orders one roster of at most 500 projects once per run. Runs in the daily refresh, never in a reader request.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up run, then five timed runs of the whole refresh with network and storage answered from memory: 300 projects and 600 stored keys. The time covers all four functions of this refresh together.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "c8e585d58f9597a8767da296dd2efca366e755963c9961ed6450be7fca76ce00",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 109052,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            2.110167000000004,
+            2.0365000000000038,
+            2.002875000000003,
+            1.9511249999999905,
+            2.409917000000007
+          ],
+          "median": 2.0365000000000038
+        }
+      },
+      "evidence_digest": "747dda2044db0aeda550940027f803e6454b6a166442cc64273dcbb855ae0ed1",
+      "expires_at": "2027-12-31",
+      "code_digest": "74271088e2d89346e4facd597071f5bc1e398fa4e88ea2505202833321c2b31a"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/zap_outcomes.mjs",
+      "symbol": "prewarmZapOutcomes",
+      "owner": "land-records",
+      "input_scale": {
+        "max_rows": 500,
+        "unit": "land use projects in one refresh run"
+      },
+      "budget": {
+        "value": 50,
+        "unit": "ms"
+      },
+      "rationale": "Walks the roster two projects at a time and counts results; nearly all of its time is waiting on publishers. Runs in the daily refresh, never in a reader request.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up run, then five timed runs of the whole refresh with network and storage answered from memory: 300 projects and 600 stored keys. The time covers all four functions of this refresh together.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "c8e585d58f9597a8767da296dd2efca366e755963c9961ed6450be7fca76ce00",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 109052,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            2.110167000000004,
+            2.0365000000000038,
+            2.002875000000003,
+            1.9511249999999905,
+            2.409917000000007
+          ],
+          "median": 2.0365000000000038
+        }
+      },
+      "evidence_digest": "747dda2044db0aeda550940027f803e6454b6a166442cc64273dcbb855ae0ed1",
+      "expires_at": "2027-12-31",
+      "code_digest": "ab721fb05838f76c25a00c0df24419200bfba6cc52385c1a1e841e7f544dffc8"
     }
   ]
 }
