@@ -1,5 +1,5 @@
 // Transport-neutral contract and read-model reader for the procurement oversight
-// indicators: twelve full-population indicators read from one published read
+// indicators: sixteen full-population indicators read from one published read
 // model (site/data/procurement_oversight_indicators.json), in which each
 // indicator arrives already shaped in its overview and detail forms with its
 // headline sentence. The bid figures are replaced by the ones published with
@@ -26,7 +26,15 @@ export const PROCUREMENT_OVERSIGHT_INDICATORS = Object.freeze([
   "parcel_ownership_and_city_leases",
   "vendor_registry_connections",
   "registration_retroactivity",
+  "award_method_drift",
+  "market_concentration",
+  "lobbying_and_awards",
+  "nonprofit_funding_dependence",
 ]);
+
+export const PROCUREMENT_OVERSIGHT_INDICATOR_COUNT = PROCUREMENT_OVERSIGHT_INDICATORS.length;
+/** The most overview forms one answer carries, so that it stays inside the response budget. */
+export const PROCUREMENT_OVERSIGHT_PAGE_SIZE = 12;
 
 /** The public page of each indicator, by its address under /oversight/. An address never changes once published. */
 export const PROCUREMENT_OVERSIGHT_PAGE_SLUGS = Object.freeze({
@@ -42,6 +50,10 @@ export const PROCUREMENT_OVERSIGHT_PAGE_SLUGS = Object.freeze({
   parcel_ownership_and_city_leases: "leased-property-owners",
   vendor_registry_connections: "vendor-connections",
   registration_retroactivity: "retroactive-registration",
+  award_method_drift: "awards-without-competition",
+  market_concentration: "concentrated-markets",
+  lobbying_and_awards: "lobbying-and-awards",
+  nonprofit_funding_dependence: "nonprofit-government-grants",
 });
 
 export function procurementOversightPageUrl(id) {
@@ -148,22 +160,48 @@ export function projectProcurementOversightIndicator(document, id) {
   return withPageUrl(id, validateProcurementOversightDocument(document).indicators[id].detail);
 }
 
+function selectedIndicators({ indicator, offset }) {
+  return indicator === null
+    ? PROCUREMENT_OVERSIGHT_INDICATORS.slice(offset, offset + PROCUREMENT_OVERSIGHT_PAGE_SIZE)
+    : [indicator];
+}
+
+/** The offset of the page after this one, or null when no indicator follows it. */
+function nextOffset({ indicator, offset }) {
+  const next = offset + PROCUREMENT_OVERSIGHT_PAGE_SIZE;
+  return indicator === null && next < PROCUREMENT_OVERSIGHT_INDICATOR_COUNT ? next : null;
+}
+
+function notReturnedIds(request) {
+  if (request.indicator !== null) return [];
+  const selected = selectedIndicators(request);
+  return PROCUREMENT_OVERSIGHT_INDICATORS.filter((id) => !selected.includes(id));
+}
+
 /**
- * The bounded answer: every indicator's overview form, or one indicator's detail
- * form when `indicator` names it.
+ * The bounded answer: one page of overview forms in the declared order, starting
+ * at `offset`, or one indicator's detail form when `indicator` names it.
+ * Coverage names every indicator an overview page leaves out.
  */
-export function projectProcurementOversight(document, { indicator = null } = {}) {
+export function projectProcurementOversight(document, input = {}) {
+  const request = normalizeProcurementOversightInput(input);
+  const { indicator } = request;
   validateProcurementOversightDocument(document);
-  if (indicator !== null) requireDeclared(indicator);
-  const selected = indicator === null ? PROCUREMENT_OVERSIGHT_INDICATORS : [indicator];
+  const selected = selectedIndicators(request);
   const form = indicator === null ? "overview" : "detail";
   return {
     indicator,
     indicators: selected.map((id) => withPageUrl(id, document.indicators[id][form])),
     coverage: {
       state: "observed",
-      indicator_count: PROCUREMENT_OVERSIGHT_INDICATORS.length,
+      indicator_count: PROCUREMENT_OVERSIGHT_INDICATOR_COUNT,
       returned: selected.length,
+      next_offset: nextOffset(request),
+      not_returned: notReturnedIds(request).map((id) => ({
+        id,
+        title: document.indicators[id].overview.title,
+        page_url: procurementOversightPageUrl(id),
+      })),
       population_basis: "full_population_receipt",
       statement: document.coverage_statement,
     },
@@ -182,12 +220,13 @@ export function procurementOversightHeadline(indicator) {
 }
 
 export const PROCUREMENT_OVERSIGHT_CAPABILITY_ID = "procurement.oversight.get";
-export const PROCUREMENT_OVERSIGHT_CAPABILITY_VERSION = "1.3.0";
+export const PROCUREMENT_OVERSIGHT_CAPABILITY_VERSION = "1.4.0";
 export const PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE = "procurement.oversight.get@1";
 export const PROCUREMENT_OVERSIGHT_PROVIDER_ID = "worker-static.procurement-oversight.get";
 export const PROCUREMENT_OVERSIGHT_LIMITS = Object.freeze({
   indicatorMaximumLength: 64,
-  maximumIndicators: PROCUREMENT_OVERSIGHT_INDICATORS.length,
+  maximumIndicators: PROCUREMENT_OVERSIGHT_PAGE_SIZE,
+  maximumOffset: PROCUREMENT_OVERSIGHT_INDICATOR_COUNT - 1,
   maximumResponseBytes: RESEARCH_STRUCTURED_MAX_BYTES,
 });
 export const PROCUREMENT_OVERSIGHT_AVAILABILITY = Object.freeze(["complete", "unavailable"]);
@@ -196,7 +235,7 @@ export const PROCUREMENT_OVERSIGHT_REPRESENTATIONS = Object.freeze([
   Object.freeze({ id: "text-summary", mediaType: "text/plain", projection: "one headline sentence and scope note per indicator" }),
 ]);
 
-const PROCUREMENT_OVERSIGHT_INPUT_FIELDS = new Set(["indicator"]);
+const PROCUREMENT_OVERSIGHT_INPUT_FIELDS = new Set(["indicator", "offset"]);
 const OUTPUT_FIELDS = Object.freeze(["capability_reference", "availability", "indicator", "indicators", "coverage", "freshness", "error"]);
 
 function deepFreeze(value) {
@@ -221,7 +260,8 @@ export const PROCUREMENT_OVERSIGHT_CAPABILITY = deepFreeze({
     schema: "cityscroll.capability.procurement_oversight_get.input.v1",
     indicators: PROCUREMENT_OVERSIGHT_INDICATORS,
     filters: {
-      indicator: "exact indicator id; omit it for the headline figures of every indicator, name one for that indicator with its detail",
+      indicator: "exact indicator id; omit it for headline figures, twelve indicators at a time, name one for that indicator with its detail",
+      offset: "whole number, default 0: where in the declared indicator order the headline figures start; coverage.next_offset gives the next one; not accepted with indicator",
     },
     limits: PROCUREMENT_OVERSIGHT_LIMITS,
   },
@@ -232,13 +272,13 @@ export const PROCUREMENT_OVERSIGHT_CAPABILITY = deepFreeze({
     evidentiaryStatuses: PROCUREMENT_OVERSIGHT_EVIDENTIARY_STATUSES,
     matchStatuses: PROCUREMENT_OVERSIGHT_MATCH_STATUSES,
     representations: PROCUREMENT_OVERSIGHT_REPRESENTATIONS,
-    recordStates: "every indicator is measured over a whole published population and carries the source's scope note; counts are whole numbers and dollar amounts are exact decimal strings; vendor_exclusion_overlaps, parcel_ownership_and_city_leases and vendor_registry_connections keep an evidentiary status on every count of matched records, because no identifier confirms a name match: register links are counted apart as accepted, candidate and contradicted, one name carried by more than one person is counted as homonym and never merged, and a lead between two vendors stays a candidate; renewal_chains publishes its stated links as a lower bound and counts renewals it could not link; bid_competition carries no tax number; names of agencies, bidders, owners of record and addresses are carried as the source prints them, in detail only; every indicator carries headline, one published sentence of its headline figures, and the public page to cite for it; detail and evidence.does_not_establish are present only when one indicator is requested",
+    recordStates: "every indicator is measured over a whole published population and carries the source's scope note; counts are whole numbers and dollar amounts are exact decimal strings; vendor_exclusion_overlaps, parcel_ownership_and_city_leases, vendor_registry_connections and lobbying_and_awards keep an evidentiary status on every count of matched records, because no identifier confirms a name match: register links are counted apart as accepted, candidate and contradicted, one name carried by more than one person is counted as homonym and never merged, and a lead between two vendors stays a candidate; renewal_chains publishes its stated links as a lower bound and counts renewals it could not link; bid_competition carries no tax number; names of agencies, bidders, owners of record and addresses are carried as the source prints them, in detail only; every indicator carries headline, one published sentence of its headline figures, and the public page to cite for it; detail and evidence.does_not_establish are present only when one indicator is requested; an answer without indicator carries at most twelve indicators, coverage.next_offset is where the rest start or null, and coverage.not_returned names every indicator left out",
   },
   provenance: {
     readModel: "site/data/procurement_oversight_indicators.json",
     identity: "indicator.id",
     sourceObservation: "indicator.source.receipts, the schema and content digest of every full-population receipt the summary was read from; receipt_schema and receipt_sha256 repeat the first of them",
-    coverage: "twelve declared indicators, reconciled and shaped where the read model is built; the reader accepts it only when its shape and indicator ids are the declared ones",
+    coverage: "sixteen declared indicators, reconciled and shaped where the read model is built; the reader accepts it only when its shape and indicator ids are the declared ones",
   },
   freshness: {
     owner: "committed procurement oversight read model",
@@ -254,7 +294,11 @@ export const PROCUREMENT_OVERSIGHT_CAPABILITY = deepFreeze({
   examples: [
     {
       input: {},
-      output: { availability: "complete", indicator: null, coverage: { returned: 12, population_basis: "full_population_receipt" } },
+      output: { availability: "complete", indicator: null, coverage: { returned: 12, population_basis: "full_population_receipt", next_offset: 12 } },
+    },
+    {
+      input: { offset: 12 },
+      output: { availability: "complete", indicator: null, coverage: { returned: 4, population_basis: "full_population_receipt", next_offset: null } },
     },
     {
       input: { indicator: "vendor_exclusion_overlaps" },
@@ -291,13 +335,18 @@ export function normalizeProcurementOversightInput(input = {}) {
   for (const field of Object.keys(input)) {
     if (!PROCUREMENT_OVERSIGHT_INPUT_FIELDS.has(field)) throw new TypeError(`procurement.oversight.get does not accept field: ${field}`);
   }
-  const { indicator } = input;
-  if (indicator === undefined || indicator === null || indicator === "") return { indicator: null };
+  const { indicator, offset } = input;
+  const hasOffset = offset !== undefined && offset !== null;
+  if (hasOffset && (!Number.isInteger(offset) || offset < 0 || offset > PROCUREMENT_OVERSIGHT_LIMITS.maximumOffset)) {
+    throw new TypeError(`offset must be a whole number from 0 through ${PROCUREMENT_OVERSIGHT_LIMITS.maximumOffset}`);
+  }
+  if (indicator === undefined || indicator === null || indicator === "") return { indicator: null, offset: hasOffset ? offset : 0 };
   if (typeof indicator !== "string" || indicator.length > PROCUREMENT_OVERSIGHT_LIMITS.indicatorMaximumLength
       || !PROCUREMENT_OVERSIGHT_INDICATORS.includes(indicator)) {
     throw new TypeError(`indicator must be one of: ${PROCUREMENT_OVERSIGHT_INDICATORS.join(", ")}`);
   }
-  return { indicator };
+  if (hasOffset) throw new TypeError("offset cannot be used with indicator");
+  return { indicator, offset: null };
 }
 
 function unavailable(indicator) {
@@ -314,8 +363,7 @@ function unavailable(indicator) {
 
 /** The capability answer for one validated read model. */
 export function procurementOversightFromModel(model, input = {}) {
-  const normalized = normalizeProcurementOversightInput(input);
-  const projected = projectProcurementOversight(model, normalized);
+  const projected = projectProcurementOversight(model, input);
   return {
     capability_reference: PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE,
     availability: "complete",
@@ -342,7 +390,7 @@ export function validateProcurementOversightOutput(result, input = {}) {
     }
     return result;
   }
-  const expected = normalized.indicator === null ? PROCUREMENT_OVERSIGHT_INDICATORS : [normalized.indicator];
+  const expected = selectedIndicators(normalized);
   if (!Array.isArray(result.indicators) || result.indicators.length !== expected.length) throw new TypeError("procurement.oversight.get returned the wrong indicators");
   result.indicators.forEach((indicator, index) => {
     const id = expected[index];
@@ -369,6 +417,15 @@ export function validateProcurementOversightOutput(result, input = {}) {
       || !result.freshness || typeof result.freshness.as_of !== "string") {
     throw new TypeError("procurement.oversight.get coverage or freshness is incomplete");
   }
+  const left = notReturnedIds(normalized);
+  const { not_returned: named } = result.coverage;
+  if (result.coverage.indicator_count !== PROCUREMENT_OVERSIGHT_INDICATOR_COUNT
+      || result.coverage.next_offset !== nextOffset(normalized)
+      || !Array.isArray(named) || named.length !== left.length
+      || named.some((entry, index) => entry?.id !== left[index] || typeof entry.title !== "string" || !entry.title
+        || entry.page_url !== procurementOversightPageUrl(left[index]))) {
+    throw new TypeError("procurement.oversight.get coverage does not name the indicators left out");
+  }
   if (result.error !== null) throw new TypeError("available procurement oversight output cannot carry an error");
   if (researchResponseBytes(result) > RESEARCH_STRUCTURED_MAX_BYTES) throw new TypeError("procurement.oversight.get output exceeds the research response budget");
   return result;
@@ -393,18 +450,26 @@ export function procurementOversightProvider(loadModel) {
     capabilityReference: PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE,
     providerId: PROCUREMENT_OVERSIGHT_PROVIDER_ID,
     async execute(input = {}) {
-      const { indicator } = normalizeProcurementOversightInput(input);
+      const request = normalizeProcurementOversightInput(input);
       try {
-        return procurementOversightFromModel(await loadModel(), { indicator });
+        return procurementOversightFromModel(await loadModel(), request);
       } catch (error) {
         console.error("Procurement oversight read model unavailable:", String(error?.message || error));
-        return unavailable(indicator);
+        return unavailable(request.indicator);
       }
     },
   });
 }
 
-/** The plain-text representation: one headline sentence and scope note per indicator. */
+function notReturnedText({ next_offset: next, not_returned: left }) {
+  if (!left.length) return "";
+  // A page that starts partway through leaves indicators out before it as well as after it.
+  const first = PROCUREMENT_OVERSIGHT_INDICATORS.indexOf(left[0].id);
+  const offsets = [...new Set([first < (next ?? PROCUREMENT_OVERSIGHT_INDICATOR_COUNT) ? 0 : null, next])].filter((offset) => offset !== null);
+  return `\n\nNot in this answer: ${left.map(({ id, title }) => `${id} — ${title}`).join("; ")}. Call again with offset ${offsets.join(" and offset ")} for their headline figures, or name one for its detail.`;
+}
+
+/** The plain-text representation: one headline sentence and scope note per indicator, then the indicators left out. */
 export function formatProcurementOversightText(result) {
   if (result.availability === "unavailable") return "Procurement oversight indicators are unavailable right now.";
   const lines = result.indicators.map((indicator, index) => (
@@ -413,5 +478,5 @@ export function formatProcurementOversightText(result) {
   const more = result.indicator === null
     ? "Name one indicator for its detail."
     : "Omit indicator for the headline figures of every indicator.";
-  return `${result.coverage.statement} Pinned ${result.freshness.as_of}. ${more}\n\n${lines.join("\n")}`;
+  return `${result.coverage.statement} Pinned ${result.freshness.as_of}. ${more}\n\n${lines.join("\n")}${notReturnedText(result.coverage)}`;
 }

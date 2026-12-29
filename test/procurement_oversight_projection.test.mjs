@@ -7,6 +7,7 @@ import {
   PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE,
   PROCUREMENT_OVERSIGHT_EVIDENTIARY_STATUSES,
   PROCUREMENT_OVERSIGHT_INDICATORS,
+  PROCUREMENT_OVERSIGHT_LIMITS,
   PROCUREMENT_OVERSIGHT_MATCH_STATUSES,
   PROCUREMENT_OVERSIGHT_SCHEMA,
   PROCUREMENT_OVERSIGHT_URL,
@@ -28,7 +29,11 @@ const TEXT = readFileSync(new URL(`../site/${PROCUREMENT_OVERSIGHT_URL}`, import
 const MODEL = JSON.parse(TEXT);
 const clone = (value) => structuredClone(value);
 // The published read model stays a small committed document, never a bulk dataset.
-const READ_MODEL_MAX_BYTES = 256 * 1024;
+const READ_MODEL_MAX_BYTES = 384 * 1024;
+const FIRST_PAGE = PROCUREMENT_OVERSIGHT_INDICATORS.slice(0, 12);
+const SECOND_PAGE = ["award_method_drift", "market_concentration", "lobbying_and_awards", "nonprofit_funding_dependence"];
+const overviews = (ids) => ids.map((id) => ({ ...MODEL.indicators[id].overview, page_url: procurementOversightPageUrl(id) }));
+const named = (ids) => ids.map((id) => ({ id, title: MODEL.indicators[id].overview.title, page_url: procurementOversightPageUrl(id) }));
 
 function edited(edit) {
   const model = clone(MODEL);
@@ -41,24 +46,32 @@ test("the committed read model is whole, canonical, small and declares the indic
   assert.equal(TEXT, `${JSON.stringify(MODEL, null, 2)}\n`);
   assert.ok(Buffer.byteLength(TEXT) <= READ_MODEL_MAX_BYTES);
   assert.equal(MODEL.schema, PROCUREMENT_OVERSIGHT_SCHEMA);
-  assert.equal(PROCUREMENT_OVERSIGHT_INDICATORS.length, 12);
+  assert.equal(PROCUREMENT_OVERSIGHT_INDICATORS.length, 16);
   assert.deepEqual(MODEL.indicator_ids, [...PROCUREMENT_OVERSIGHT_INDICATORS]);
   assert.deepEqual(Object.keys(MODEL.indicators), [...PROCUREMENT_OVERSIGHT_INDICATORS]);
   assert.deepEqual(MODEL.evidentiary_statuses, [...PROCUREMENT_OVERSIGHT_EVIDENTIARY_STATUSES]);
   assert.deepEqual(MODEL.match_statuses, [...PROCUREMENT_OVERSIGHT_MATCH_STATUSES]);
   const digests = PROCUREMENT_OVERSIGHT_INDICATORS.flatMap((id) => MODEL.indicators[id].overview.source.receipts.map(({ sha256 }) => sha256));
-  assert.equal(digests.length, 19);
+  assert.equal(digests.length, 24);
   assert.equal(new Set(digests).size, digests.length, "no receipt is pinned twice");
 });
 
-test("the headline answer selects every overview form, inside the research budget", () => {
+test("the headline answer is the first twelve overview forms, inside the research budget", () => {
   const result = projectProcurementOversight(MODEL);
   assert.equal(result.indicator, null);
-  assert.deepEqual(result.indicators, PROCUREMENT_OVERSIGHT_INDICATORS.map((id) => ({ ...MODEL.indicators[id].overview, page_url: procurementOversightPageUrl(id) })));
+  assert.deepEqual(result.indicators.map(({ id }) => id), [
+    "purchase_order_threshold_bunching", "sub_vendor_reporting", "renewal_chains", "capital_project_overruns",
+    "vendor_exclusion_overlaps", "audit_recommendation_accountability", "city_record_notice_timing",
+    "solicitation_changes_and_mwbe_goals", "bid_competition", "parcel_ownership_and_city_leases",
+    "vendor_registry_connections", "registration_retroactivity",
+  ]);
+  assert.deepEqual(result.indicators, overviews(FIRST_PAGE));
   assert.deepEqual(result.coverage, {
     state: "observed",
-    indicator_count: 12,
+    indicator_count: 16,
     returned: 12,
+    next_offset: 12,
+    not_returned: named(SECOND_PAGE),
     population_basis: "full_population_receipt",
     statement: MODEL.coverage_statement,
   });
@@ -70,11 +83,13 @@ test("the headline answer selects every overview form, inside the research budge
     assert.ok(procurementOversightHeadline(indicator).length > 40);
     assert.doesNotMatch(procurementOversightHeadline(indicator), /undefined|NaN/);
   }
-  // Twelve overview forms are 37,653 bytes, about two-thirds of the 56 KiB research budget.
+  // Twelve overview forms are about two-thirds of the 56 KiB research budget.
   assert.ok(researchResponseBytes(result) < RESEARCH_STRUCTURED_MAX_BYTES * 0.7);
   for (const id of PROCUREMENT_OVERSIGHT_INDICATORS) {
     const one = projectProcurementOversight(MODEL, { indicator: id });
     assert.equal(one.coverage.returned, 1);
+    assert.equal(one.coverage.next_offset, null);
+    assert.deepEqual(one.coverage.not_returned, []);
     assert.deepEqual(one.indicators[0], { ...MODEL.indicators[id].detail, page_url: procurementOversightPageUrl(id) });
     assert.ok(researchResponseBytes(one) < RESEARCH_STRUCTURED_MAX_BYTES, `${id} fits the research budget`);
     assert.deepEqual(one.indicators[0], projectProcurementOversightIndicator(MODEL, id));
@@ -84,6 +99,54 @@ test("the headline answer selects every overview form, inside the research budge
   assert.equal(Object.hasOwn(MODEL.indicators[PROCUREMENT_OVERSIGHT_INDICATORS[0]].overview.figures, "changed"), false);
   assert.throws(() => projectProcurementOversight(MODEL, { indicator: "vendor_fraud" }), /indicator must be one of/);
   assert.throws(() => projectProcurementOversightIndicator(MODEL, "vendor_fraud"), /indicator must be one of/);
+});
+
+test("the second page carries the rest, and each page names what it leaves out", async () => {
+  const second = projectProcurementOversight(MODEL, { offset: 12 });
+  assert.deepEqual(second.indicators, overviews(SECOND_PAGE));
+  assert.equal(second.coverage.indicator_count, 16);
+  assert.equal(second.coverage.returned, 4);
+  assert.equal(second.coverage.next_offset, null);
+  assert.deepEqual(second.coverage.not_returned, named(FIRST_PAGE));
+
+  const provider = procurementOversightProvider(async () => MODEL);
+  for (let offset = 0; offset < PROCUREMENT_OVERSIGHT_INDICATORS.length; offset += 1) {
+    const page = await executeProcurementOversight(provider, { offset });
+    assert.ok(researchResponseBytes(page) < RESEARCH_STRUCTURED_MAX_BYTES * 0.7, `offset ${offset}`);
+    assert.equal(page.indicators[0].id, PROCUREMENT_OVERSIGHT_INDICATORS[offset]);
+    assert.equal(page.coverage.next_offset, offset + 12 < 16 ? offset + 12 : null);
+    assert.equal(page.indicators.length + page.coverage.not_returned.length, 16);
+  }
+  assert.deepEqual(await executeProcurementOversight(provider, {}), await executeProcurementOversight(provider, { offset: 0 }));
+});
+
+test("an offset that is not a place in the order is refused", async () => {
+  const provider = procurementOversightProvider(async () => MODEL);
+  assert.equal(PROCUREMENT_OVERSIGHT_LIMITS.maximumOffset, 15);
+  assert.equal(PROCUREMENT_OVERSIGHT_LIMITS.maximumIndicators, 12);
+  for (const offset of [-1, 1.5, 16, 100, NaN, Infinity, "12", "", true, []]) {
+    await assert.rejects(executeProcurementOversight(provider, { offset }), /offset must be a whole number from 0 through 15/, String(offset));
+  }
+  for (const offset of [0, 12]) {
+    await assert.rejects(executeProcurementOversight(provider, { indicator: "renewal_chains", offset }), /offset cannot be used with indicator/);
+  }
+  assert.throws(() => projectProcurementOversight(MODEL, { offset: 16 }), /offset must be a whole number/);
+});
+
+test("the output contract rejects an answer that hides an indicator it left out", () => {
+  const good = procurementOversightFromModel(MODEL);
+  for (const edit of [
+    (coverage) => { coverage.next_offset = null; },
+    (coverage) => { coverage.not_returned.pop(); },
+    (coverage) => { coverage.not_returned.reverse(); },
+    (coverage) => { coverage.not_returned[0].title = ""; },
+    (coverage) => { delete coverage.not_returned; },
+  ]) {
+    const changed = clone(good);
+    edit(changed.coverage);
+    assert.throws(() => validateProcurementOversightOutput(changed, {}), /does not name the indicators left out/);
+  }
+  assert.throws(() => validateProcurementOversightOutput(good, { offset: 12 }), /returned the wrong indicators/);
 });
 
 test("the reader refuses a read model whose shape or indicator ids are not the declared ones", () => {
@@ -122,7 +185,8 @@ test("the capability answers through its registered provider and refuses anythin
   assert.deepEqual(one.indicators.map(({ id }) => id), ["renewal_chains"]);
   assert.deepEqual(one, procurementOversightFromModel(MODEL, { indicator: "renewal_chains" }));
 
-  assert.deepEqual(normalizeProcurementOversightInput({ indicator: "" }), { indicator: null });
+  assert.deepEqual(normalizeProcurementOversightInput({ indicator: "" }), { indicator: null, offset: 0 });
+  assert.deepEqual(normalizeProcurementOversightInput({ indicator: "renewal_chains" }), { indicator: "renewal_chains", offset: null });
   await assert.rejects(executeProcurementOversight(provider, { indicator: "bid_rigging" }), /indicator must be one of/);
   await assert.rejects(executeProcurementOversight(provider, { vendor: "Example" }), /does not accept field: vendor/);
   await assert.rejects(executeProcurementOversight({ ...provider, providerId: "another-provider" }, {}), /registered explicit provider/);
@@ -179,6 +243,16 @@ test("the text summary gives one headline and scope note per indicator", () => {
   assert.match(lines[11], /registration_retroactivity; screening indicator/);
   assert.doesNotMatch(text, /undefined|NaN|\[object/);
   assert.match(text, /Name one indicator for its detail\./);
+  const left = text.split("\n").at(-1);
+  for (const id of SECOND_PAGE) assert.ok(left.includes(`${id} — ${MODEL.indicators[id].overview.title}`), id);
+  assert.match(left, /Call again with offset 12 for their headline figures, or name one for its detail\.$/);
+  const second = formatProcurementOversightText(procurementOversightFromModel(MODEL, { offset: 12 }));
+  assert.equal(second.split("\n").filter((line) => /^\d+\. /.test(line)).length, 4);
+  assert.match(second, /lobbying_and_awards; candidate/);
+  for (const id of FIRST_PAGE) assert.ok(second.split("\n").at(-1).includes(`${id} — `), id);
+  assert.match(second, /Call again with offset 0 for/);
+  assert.match(formatProcurementOversightText(procurementOversightFromModel(MODEL, { offset: 2 })), /Call again with offset 0 and offset 14 for/);
+  assert.doesNotMatch(formatProcurementOversightText(procurementOversightFromModel(MODEL, { indicator: "renewal_chains" })), /Not in this answer/);
   assert.match(lines[4], /vendor_exclusion_overlaps; candidate/);
   assert.match(formatProcurementOversightText(procurementOversightFromModel(MODEL, { indicator: "sub_vendor_reporting" })), /Omit indicator for the headline figures/);
 });
