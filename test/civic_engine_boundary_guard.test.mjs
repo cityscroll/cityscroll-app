@@ -133,7 +133,7 @@ test("extractors and coupling scanner parse representative inputs cleanly", () =
     { "external-product-route": 1, "org-outreach-identity": 1 },
   );
   assert.deepEqual(
-    countCouplingsInText('<script type="module" src="/wincitywork/assets/application-runtime/chunks/main-IYHQ6FW4.mjs"></script>'),
+    countCouplingsInText('<script type="module" src="/wincitywork/assets/application-runtime/chunks/main-2FB44EVX.mjs"></script>'),
     {},
   );
   assert.deepEqual(
