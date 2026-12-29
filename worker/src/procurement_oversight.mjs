@@ -1,6 +1,7 @@
 // Worker provider and HTTP adapter for procurement.oversight.get@1. The read
-// model is a small committed document bundled with the Worker, so a read never
-// leaves the isolate and never reaches a publisher.
+// model is a small committed document bundled with the Worker. Its bid figures
+// come from the data store, where every refresh of the bid records publishes
+// them. A read never reaches a publisher.
 
 import committedReadModel from "../../site/data/procurement_oversight_indicators.json" with { type: "json" };
 import {
@@ -11,7 +12,9 @@ import {
   executeProcurementOversight,
   formatProcurementOversightText,
   procurementOversightProvider,
+  withPublishedBidCompetition,
 } from "../../capabilities/procurement_oversight.mjs";
+import { publishedBidCompetition } from "./bid_openings.mjs";
 
 export const PROCUREMENT_OVERSIGHT_HTTP_ADAPTER = Object.freeze({
   id: "worker-http.procurement-oversight@1",
@@ -22,19 +25,26 @@ export const PROCUREMENT_OVERSIGHT_HTTP_ADAPTER = Object.freeze({
   representations: PROCUREMENT_OVERSIGHT_REPRESENTATIONS,
 });
 
-// The read model changes only when a new one is committed and deployed.
-const CACHE_CONTROL = "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400";
+// The bid figures change twice a day.
+const CACHE_CONTROL = "public, max-age=300, stale-while-revalidate=600";
 const MCP_INPUT_FIELDS = new Set(["indicator", "identifier_path", "identifier_offset", "identifier_limit"]);
 
 /**
- * Explicit provider for the oversight indicators over the committed read model,
- * or over a model a caller injects.
+ * Explicit provider for the oversight indicators over the committed read model
+ * with the published bid figures, or over a model a caller injects. The
+ * committed figures stand in, under their own date, when the published ones
+ * cannot be read.
  */
 export function workerProcurementOversight(env, modelOverride = null) {
   return procurementOversightProvider(async () => {
     if (modelOverride) return modelOverride;
     if (env?.PROCUREMENT_OVERSIGHT_READ_MODEL && typeof env.PROCUREMENT_OVERSIGHT_READ_MODEL === "object") return env.PROCUREMENT_OVERSIGHT_READ_MODEL;
-    return committedReadModel;
+    try {
+      return withPublishedBidCompetition(committedReadModel, await publishedBidCompetition(env));
+    } catch (error) {
+      console.error("Published bid competition figures were not read:", String(error?.message || error));
+      return committedReadModel;
+    }
   });
 }
 

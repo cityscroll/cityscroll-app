@@ -33,14 +33,14 @@ test("the four published figures open their pages", () => {
 
   const bids = pageFor("bid_competition");
   assert.equal(heading(bids), "One solicitation in seven drew a single bid");
-  assert.equal(answer(bids), "81 of 574 solicitations drew a single bidder, across the results DOT, DEP and DCAS post online.");
+  assert.equal(answer(bids), "81 of 583 solicitations drew a single bidder, across the results DOT, DEP and DCAS post online.");
   assert.deepEqual(tableRows(bids), [
     ["Agency", "Solicitations", "One bidder", "Share"],
     ["Citywide Administrative Services", "170", "41", "24.1%"],
-    ["Transportation", "398", "40", "10.1%"],
+    ["Transportation", "407", "40", "9.8%"],
     ["Environmental Protection", "6", "0", "Too few to compare"],
   ]);
-  assert.ok(decode(bids).includes("Another 60 solicitations had no complete bidder list and are not counted."));
+  assert.ok(decode(bids).includes("Another 56 solicitations had no complete bidder list and are not counted."));
   assert.ok(decode(bids).includes('CityScroll. "One solicitation in seven drew a single bid." Files read December 26, 2026. cityscroll.org/oversight/one-bidder/'));
 
   const orders = pageFor("purchase_order_threshold_bunching");
@@ -147,7 +147,7 @@ test("a title that states a share follows the figures", () => {
   }
   const { html } = JSON.parse(oversightOutputs(moved).get(OVERSIGHT_FINDING_PAGES_PATH)).pages["one-bidder"];
   assert.equal(heading(html), "One solicitation in five drew a single bid");
-  assert.match(answer(html), /^115 of 574 /);
+  assert.match(answer(html), /^115 of 583 /);
 });
 
 const assets = {
@@ -158,7 +158,27 @@ const assets = {
     return new Response(readFileSync(file), { headers: { "Content-Type": pathname.endsWith(".json") ? "application/json" : "text/html; charset=utf-8" } });
   },
 };
-const visit = (path, init) => edge.fetch(new Request(`https://cityscroll.org${path}`, init), { ASSETS: assets }, {});
+const notPublished = async () => new Response("missing", { status: 404 });
+const visit = (path, init, published = notPublished) => edge.fetch(new Request(`https://cityscroll.org${path}`, init), { ASSETS: assets, DATA_PLANE_FETCH: published }, {});
+
+/** What a refresh of the bid records publishes: the bid entry of the read model, counted again on a later day. */
+function refreshedBids(change = () => {}) {
+  const indicator = structuredClone(indicators.indicators.bid_competition);
+  for (const form of ["overview", "detail"]) {
+    const { competition, by_agency: agencies } = indicator[form].figures;
+    competition.solicitations += 2;
+    competition.solicitations_with_a_known_bidder_list += 1;
+    competition.single_bidder_solicitations += 1;
+    const dot = agencies.find((row) => row.agency === "DOT");
+    dot.solicitations_with_a_known_bidder_list += 1;
+    dot.single_bidder_solicitations += 1;
+    indicator[form].vintage = { ...indicator[form].vintage, read_on: "2027-01-04" };
+  }
+  const document = { schema: "cityscroll.bid_ledger_competition.v1", build_commit: "example-commit", indicator };
+  change(document);
+  return document;
+}
+const publishes = (document) => async (url) => (new URL(url).pathname === "/data/bid-ledger/competition.json" ? Response.json(document) : notPublished());
 
 test("the site serves every finding and its table at the address given out", async () => {
   const routes = JSON.parse(read("site/_routes.json"));
@@ -178,7 +198,7 @@ test("the site serves every finding and its table at the address given out", asy
   }
 });
 
-test("an address without its slash moves, an unknown finding is a real 404, and the list stays a static page", async () => {
+test("an address without its slash moves, an unknown finding is a real 404, and the list is served", async () => {
   const bare = await visit("/oversight/one-bidder");
   assert.equal(bare.status, 301);
   assert.equal(bare.headers.get("Location"), "https://cityscroll.org/oversight/one-bidder/");
@@ -193,4 +213,45 @@ test("an address without its slash moves, an unknown finding is a real 404, and 
   assert.equal(await head.text(), "");
   for (const path of ["/oversight/", "/oversight/index.html"]) assert.equal(edgeRequestKind(`https://cityscroll.org${path}`), "asset", path);
   assert.match(await (await visit("/oversight/")).text(), /Where City contracting is worth a closer look/);
+});
+
+test("after a refresh of the bid records the page, its table, the list and llms.txt state the new figures", async () => {
+  const committed = indicators.indicators.bid_competition.overview.figures;
+  const one = committed.competition.single_bidder_solicitations + 1;
+  const known = committed.competition.solicitations_with_a_known_bidder_list + 1;
+  const sentence = `${one} of ${known} solicitations drew a single bidder`;
+  const now = publishes(refreshedBids());
+  const html = await (await visit("/oversight/one-bidder/", {}, now)).text();
+  assert.ok(answer(html).startsWith(sentence));
+  assert.ok(decode(html).includes("Files read January 4, 2027."));
+  assert.ok(decode(html).includes(`Another ${committed.competition.solicitations + 2 - known} solicitations had no complete bidder list`));
+  const dot = committed.by_agency.find((row) => row.agency === "DOT");
+  const csv = await (await visit("/oversight/one-bidder/table.csv", {}, now)).text();
+  assert.ok(csv.includes(`Transportation,${dot.solicitations_with_a_known_bidder_list + 1},${dot.single_bidder_solicitations + 1},`));
+  const list = await visit("/oversight/", {}, now);
+  assert.match(list.headers.get("Content-Type"), /^text\/html/);
+  assert.ok(decode(await list.text()).includes(sentence));
+  const llms = await visit("/llms.txt", {}, now);
+  assert.equal(llms.headers.get("Content-Type"), "text/plain; charset=utf-8");
+  assert.ok((await llms.text()).includes(sentence));
+  assert.ok(JSON.parse(read("site/_routes.json")).include.includes("/llms.txt"));
+  // The other findings are the ones built with the site.
+  assert.equal(await (await visit("/oversight/repeat-renewals/", {}, now)).text(), published["repeat-renewals"].html);
+});
+
+test("published bid figures that cannot be read or used leave every page as it was built", async () => {
+  const bad = [
+    notPublished,
+    async () => { throw new Error("unreachable"); },
+    publishes({ schema: "other" }),
+    publishes(refreshedBids((document) => { delete document.indicator.overview.headline; })),
+    publishes(refreshedBids((document) => { delete document.indicator.overview.vintage.read_on; })),
+    publishes(refreshedBids((document) => { delete document.indicator.detail.detail; })),
+    publishes(refreshedBids((document) => { delete document.indicator.overview.figures.competition; delete document.indicator.detail.figures.competition; })),
+  ];
+  for (const [index, answerWith] of bad.entries()) {
+    assert.equal(await (await visit("/oversight/one-bidder/", {}, answerWith)).text(), published["one-bidder"].html, `case ${index}`);
+    assert.equal(await (await visit("/oversight/", {}, answerWith)).text(), read("site/oversight/index.html"), `case ${index}`);
+    assert.equal(await (await visit("/llms.txt", {}, answerWith)).text(), read("site/llms.txt"), `case ${index}`);
+  }
 });

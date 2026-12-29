@@ -35,6 +35,7 @@
     "/following/packs/*",
     "/districts/council/*",
     "/browse/*",
+    "/llms.txt",
     "/oversight/*",
     "/capital-projects",
     "/capital-projects/*",

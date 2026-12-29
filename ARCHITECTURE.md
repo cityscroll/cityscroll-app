@@ -406,7 +406,12 @@ read from (one to five per indicator, eighteen in all), reconciled and shaped wh
 this repository, and each indicator arrives in its overview form and its detail form with one headline
 sentence. It is a 211 KB document of counts, exact decimal strings and short bounded lists of names as the
 public source prints them, with no tax number and no record-level rows, so it stays in Git and the Worker
-bundles it rather than fetching it. The reader
+bundles it rather than fetching it. The bid competition indicator is the exception: every refresh of the bid
+records publishes it again, counted from the bids it has just read, as `data/bid-ledger/competition.json` in the
+data store. The Worker and the Pages edge put that entry in place of the committed one
+(`withPublishedBidCompetition`), so the route, the tool, the page, its table, the list and `/llms.txt` move with
+the bid records. The committed entry, under its own date, stands in when the published one cannot be read or does
+not have its shape. The reader
 ([`capabilities/procurement_oversight.mjs`](capabilities/procurement_oversight.mjs))
 computes no figure: it accepts the read model only when its shape and indicator ids are the declared ones and
 selects the forms a request asks for, or the capability answers `unavailable`. An indicator is a population
@@ -414,8 +419,9 @@ pattern, not a finding about a party. Each one carries a scope note, a list of w
 an evidentiary status: `screening_indicator`, or `candidate` where a name is the only tie. A name match keeps
 the status its source gave it (`accepted`, `candidate`, `contradicted` or `homonym`), and the read model is
 refused before it is published if any match count has lost its status. Renewal chains are published as a
-lower bound beside the renewal awards that could not be linked. The public pages are static documents that
-[`tools/build_oversight_page.mjs`](tools/build_oversight_page.mjs) writes through the same reader: one page
+lower bound beside the renewal awards that could not be linked. The public pages are rendered by
+[`site/oversight_pages.mjs`](site/oversight_pages.mjs), and
+[`tools/build_oversight_page.mjs`](tools/build_oversight_page.mjs) writes them through the same reader: one page
 per indicator at a fixed address (`PROCUREMENT_OVERSIGHT_PAGE_SLUGS`) with the answer in its title and first
 sentence, its table and a CSV of it, how it was counted, what it does not prove, its sources, a line to cite
 and `Dataset` structured data. The builder writes them into one data file

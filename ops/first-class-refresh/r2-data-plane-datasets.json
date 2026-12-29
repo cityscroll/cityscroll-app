@@ -2211,6 +2211,7 @@
       ],
       "served_reader_files": [
         "capabilities/bid_openings.mjs",
+        "capabilities/procurement_oversight.mjs",
         "worker/src/bid_openings.mjs"
       ]
     }
