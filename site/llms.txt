@@ -16,7 +16,7 @@ Each page gives the answer, the table, how it was counted, the date the records 
 - [38% of the Comptroller's audit recommendations are not fully implemented](https://cityscroll.org/oversight/audit-follow-up/): 305 of 796 audit recommendations that still apply are not fully implemented.
 - [6,012 City notices gave 7 days or fewer to respond](https://cityscroll.org/oversight/short-deadlines/): 6,012 of 51,932 City Record buying notices that state a due date gave 7 days or fewer to respond.
 - [155 follow-up bid documents hold 113 deadline changes](https://cityscroll.org/oversight/bid-document-changes/): 155 follow-up documents to City solicitations hold 113 deadline changes, and 124 of 57,356 printed sums in M/WBE reports do not add up.
-- [One solicitation in seven drew a single bid](https://cityscroll.org/oversight/one-bidder/): 81 of 574 solicitations drew a single bidder, across the results DOT, DEP and DCAS post online.
+- [One solicitation in seven drew a single bid](https://cityscroll.org/oversight/one-bidder/): 81 of 583 solicitations drew a single bidder, across the results DOT, DEP and DCAS post online.
 - [Deeds name an owner for 549 of 666 lots the City leases](https://cityscroll.org/oversight/leased-property-owners/): The latest deed names an owner for 549 of 666 lots the City leases, and 18 lots have no owner named in any file read.
 - [10,032 pairs of City vendors share a published fact](https://cityscroll.org/oversight/vendor-connections/): 10,032 pairs of City vendors share a published fact such as a principal, a phone number or an address, and every pair is a lead to check.
 

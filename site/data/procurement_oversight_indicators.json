@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.procurement_oversight_indicators.v3",
   "version": 3,
-  "generated_at": "2026-12-26",
+  "generated_at": "2026-12-28",
   "indicator_ids": [
     "purchase_order_threshold_bunching",
     "sub_vendor_reporting",
@@ -3109,9 +3109,9 @@
               "DEP",
               "DOT"
             ],
-            "solicitations": 634,
-            "bids": 3655,
-            "bids_with_an_amount": 3619,
+            "solicitations": 639,
+            "bids": 3902,
+            "bids_with_an_amount": 3866,
             "bidders": 810
           },
           "screen": {
@@ -3120,25 +3120,25 @@
             "losing_cv_under": "0.050000"
           },
           "competition": {
-            "solicitations": 634,
-            "solicitations_with_a_known_bidder_list": 574,
+            "solicitations": 639,
+            "solicitations_with_a_known_bidder_list": 583,
             "single_bidder_solicitations": 81,
-            "lots": 851,
-            "lots_with_a_known_bidder_list": 775,
+            "lots": 903,
+            "lots_with_a_known_bidder_list": 813,
             "single_bidder_lots": 127,
             "tied_low_bids": 2,
-            "single_bidder_rate": "0.141115",
-            "single_bidder_lot_rate": "0.163871",
+            "single_bidder_rate": "0.138937",
+            "single_bidder_lot_rate": "0.156212",
             "median_bidders_per_solicitation": "3.000000",
-            "lots_with_a_spread": 618,
-            "median_low_to_second_spread": "0.111785",
-            "lots_with_a_spread_under_1_percent": 41,
-            "lots_with_a_spread_under_5_percent": 153,
+            "lots_with_a_spread": 654,
+            "median_low_to_second_spread": "0.105398",
+            "lots_with_a_spread_under_1_percent": 43,
+            "lots_with_a_spread_under_5_percent": 160,
             "lots_by_flag": {
-              "cover_bid_pattern": 24,
+              "cover_bid_pattern": 28,
               "identical_amounts": 9,
-              "losing_bids_clustered": 31,
-              "low_bid_isolated": 81
+              "losing_bids_clustered": 36,
+              "low_bid_isolated": 87
             },
             "bidders": 810
           },
@@ -3159,9 +3159,9 @@
             },
             {
               "agency": "DOT",
-              "solicitations_with_a_known_bidder_list": 398,
+              "solicitations_with_a_known_bidder_list": 407,
               "single_bidder_solicitations": 40,
-              "single_bidder_rate": "0.100503",
+              "single_bidder_rate": "0.098280",
               "median_bidders_per_solicitation": "4.000000"
             }
           ],
@@ -3171,9 +3171,9 @@
             "bidders_by_name": 955,
             "names_merged_by_tax_number": 146,
             "bidders_added_by_tax_number": 1,
-            "bids_with_a_tax_number": 2275,
-            "bids_without_a_tax_number": 1380,
-            "bids_without_a_tax_number_given_one_by_name": 370,
+            "bids_with_a_tax_number": 2520,
+            "bids_without_a_tax_number": 1382,
+            "bids_without_a_tax_number_given_one_by_name": 372,
             "tax_numbers_with_two_names": 103
           }
         },
@@ -3181,11 +3181,11 @@
           "publisher": "NYC DOT online bids, NYC DEP bid results and NYC DCAS bid tabulations",
           "summary_schema": "cityscroll.procurement_oversight.bid_competition.v1",
           "receipt_schema": "cityscroll.bid_results_population_replay.v1",
-          "receipt_sha256": "0753eb11cbc5805f9c89a060adcfe25b7ac8ffefce8552910fc52fe5ca8504dd",
+          "receipt_sha256": "bb709d2abe69284d6902f5ea0b713d79682c30821f06680ef2f906cf9330df3d",
           "receipts": [
             {
               "schema": "cityscroll.bid_results_population_replay.v1",
-              "sha256": "0753eb11cbc5805f9c89a060adcfe25b7ac8ffefce8552910fc52fe5ca8504dd"
+              "sha256": "bb709d2abe69284d6902f5ea0b713d79682c30821f06680ef2f906cf9330df3d"
             },
             {
               "schema": "cityscroll.bid_openings_capture_replay.v1",
@@ -3193,7 +3193,7 @@
             }
           ]
         },
-        "headline": "636 bid-opening files from DCAS, DEP, DOT hold 634 solicitations and 3,655 bids. 81 of 574 solicitations with a whole bidder list drew one bidder (14.1%); the median is 3 bidders. 810 bidders are told apart, 388 of them by a printed tax number."
+        "headline": "636 bid-opening files from DCAS, DEP, DOT hold 639 solicitations and 3,902 bids. 81 of 583 solicitations with a whole bidder list drew one bidder (13.9%); the median is 3 bidders. 810 bidders are told apart, 388 of them by a printed tax number."
       },
       "detail": {
         "id": "bid_competition",
@@ -3226,9 +3226,9 @@
               "DEP",
               "DOT"
             ],
-            "solicitations": 634,
-            "bids": 3655,
-            "bids_with_an_amount": 3619,
+            "solicitations": 639,
+            "bids": 3902,
+            "bids_with_an_amount": 3866,
             "bidders": 810
           },
           "screen": {
@@ -3237,25 +3237,25 @@
             "losing_cv_under": "0.050000"
           },
           "competition": {
-            "solicitations": 634,
-            "solicitations_with_a_known_bidder_list": 574,
+            "solicitations": 639,
+            "solicitations_with_a_known_bidder_list": 583,
             "single_bidder_solicitations": 81,
-            "lots": 851,
-            "lots_with_a_known_bidder_list": 775,
+            "lots": 903,
+            "lots_with_a_known_bidder_list": 813,
             "single_bidder_lots": 127,
             "tied_low_bids": 2,
-            "single_bidder_rate": "0.141115",
-            "single_bidder_lot_rate": "0.163871",
+            "single_bidder_rate": "0.138937",
+            "single_bidder_lot_rate": "0.156212",
             "median_bidders_per_solicitation": "3.000000",
-            "lots_with_a_spread": 618,
-            "median_low_to_second_spread": "0.111785",
-            "lots_with_a_spread_under_1_percent": 41,
-            "lots_with_a_spread_under_5_percent": 153,
+            "lots_with_a_spread": 654,
+            "median_low_to_second_spread": "0.105398",
+            "lots_with_a_spread_under_1_percent": 43,
+            "lots_with_a_spread_under_5_percent": 160,
             "lots_by_flag": {
-              "cover_bid_pattern": 24,
+              "cover_bid_pattern": 28,
               "identical_amounts": 9,
-              "losing_bids_clustered": 31,
-              "low_bid_isolated": 81
+              "losing_bids_clustered": 36,
+              "low_bid_isolated": 87
             },
             "bidders": 810
           },
@@ -3276,9 +3276,9 @@
             },
             {
               "agency": "DOT",
-              "solicitations_with_a_known_bidder_list": 398,
+              "solicitations_with_a_known_bidder_list": 407,
               "single_bidder_solicitations": 40,
-              "single_bidder_rate": "0.100503",
+              "single_bidder_rate": "0.098280",
               "median_bidders_per_solicitation": "4.000000"
             }
           ],
@@ -3288,9 +3288,9 @@
             "bidders_by_name": 955,
             "names_merged_by_tax_number": 146,
             "bidders_added_by_tax_number": 1,
-            "bids_with_a_tax_number": 2275,
-            "bids_without_a_tax_number": 1380,
-            "bids_without_a_tax_number_given_one_by_name": 370,
+            "bids_with_a_tax_number": 2520,
+            "bids_without_a_tax_number": 1382,
+            "bids_without_a_tax_number_given_one_by_name": 372,
             "tax_numbers_with_two_names": 103
           }
         },
@@ -3342,33 +3342,33 @@
             },
             {
               "agency": "DOT",
-              "solicitations": 430,
-              "solicitations_with_a_known_bidder_list": 398,
+              "solicitations": 435,
+              "solicitations_with_a_known_bidder_list": 407,
               "single_bidder_solicitations": 40,
-              "lots": 540,
-              "lots_with_a_known_bidder_list": 484,
+              "lots": 592,
+              "lots_with_a_known_bidder_list": 522,
               "single_bidder_lots": 60,
               "tied_low_bids": 0,
-              "single_bidder_rate": "0.100503",
-              "single_bidder_lot_rate": "0.123967",
+              "single_bidder_rate": "0.098280",
+              "single_bidder_lot_rate": "0.114943",
               "median_bidders_per_solicitation": "4.000000",
-              "lots_with_a_spread": 403,
-              "median_low_to_second_spread": "0.099241",
-              "lots_with_a_spread_under_1_percent": 28,
-              "lots_with_a_spread_under_5_percent": 111,
+              "lots_with_a_spread": 439,
+              "median_low_to_second_spread": "0.097893",
+              "lots_with_a_spread_under_1_percent": 30,
+              "lots_with_a_spread_under_5_percent": 118,
               "lots_by_flag": {
-                "cover_bid_pattern": 21,
-                "losing_bids_clustered": 28,
-                "low_bid_isolated": 59
+                "cover_bid_pattern": 25,
+                "losing_bids_clustered": 33,
+                "low_bid_isolated": 65
               }
             }
           ],
           "left_out": {
-            "bidder_list_incomplete": 51,
+            "bidder_list_incomplete": 47,
             "solicitations_without_a_bidder": 9,
             "lots_with_incomplete_amounts": 28,
             "lots_ranked_highest_first": 7,
-            "lots_printed_on_another_sheet": 170,
+            "lots_printed_on_another_sheet": 198,
             "rows_without_a_bidder_name": 0,
             "zero_amount_rows": 10,
             "duplicate_solicitation_ids": 0,
@@ -3380,46 +3380,45 @@
               "files_by_state": {
                 "clean": 254,
                 "empty": 6,
-                "partial": 371,
-                "unreadable": 5
+                "partial": 376
               },
               "files_by_reader": {
                 "agency_bid_results": 476,
                 "bid_tabulation": 160
               },
-              "solicitations": 634,
-              "solicitations_with_a_whole_bidder_list": 583,
-              "solicitations_with_a_bidder": 608,
-              "lots": 1021,
-              "lots_repeating_another_sheet": 170,
-              "bids": 3655,
-              "bids_with_an_amount": 3619,
-              "bids_with_a_tax_number": 2275,
+              "solicitations": 639,
+              "solicitations_with_a_whole_bidder_list": 592,
+              "solicitations_with_a_bidder": 613,
+              "lots": 1101,
+              "lots_repeating_another_sheet": 198,
+              "bids": 3902,
+              "bids_with_an_amount": 3866,
+              "bids_with_a_tax_number": 2520,
               "amounts": {
-                "read": 3619,
-                "confirmed_by_the_page_text": 3591,
+                "read": 3866,
+                "confirmed_by_the_page_text": 3838,
                 "single_reading": 28,
                 "not_in_the_page_text": 0
               },
               "names": {
-                "read": 3655,
-                "found_in_the_page_text": 3583,
+                "read": 3902,
+                "found_in_the_page_text": 3824,
                 "found_across_lines_of_the_page_text": 34,
-                "found_on_another_page_of_the_file": 10,
+                "found_on_another_page_of_the_file": 16,
                 "single_reading": 28,
                 "not_found": 0
               },
               "text_lines": {
-                "checked": 2730,
-                "agree": 2723
+                "checked": 2977,
+                "agree": 2970
               },
               "ranks": {
-                "checked": 2522,
-                "agree": 2518
+                "checked": 2769,
+                "agree": 2765
               },
               "tax_numbers": {
-                "checked": 2260,
-                "agree": 2256
+                "checked": 2507,
+                "agree": 2501
               }
             },
             "DCAS": {
@@ -3516,45 +3515,44 @@
               "files_by_state": {
                 "clean": 86,
                 "empty": 3,
-                "partial": 343,
-                "unreadable": 5
+                "partial": 348
               },
               "files_by_reader": {
                 "agency_bid_results": 437
               },
-              "solicitations": 430,
-              "solicitations_with_a_whole_bidder_list": 404,
-              "solicitations_with_a_bidder": 424,
-              "lots": 710,
-              "lots_repeating_another_sheet": 170,
-              "bids": 2588,
-              "bids_with_an_amount": 2554,
-              "bids_with_a_tax_number": 2275,
+              "solicitations": 435,
+              "solicitations_with_a_whole_bidder_list": 413,
+              "solicitations_with_a_bidder": 429,
+              "lots": 790,
+              "lots_repeating_another_sheet": 198,
+              "bids": 2835,
+              "bids_with_an_amount": 2801,
+              "bids_with_a_tax_number": 2520,
               "amounts": {
-                "read": 2554,
-                "confirmed_by_the_page_text": 2554,
+                "read": 2801,
+                "confirmed_by_the_page_text": 2801,
                 "single_reading": 0,
                 "not_in_the_page_text": 0
               },
               "names": {
-                "read": 2588,
-                "found_in_the_page_text": 2585,
+                "read": 2835,
+                "found_in_the_page_text": 2826,
                 "found_across_lines_of_the_page_text": 3,
-                "found_on_another_page_of_the_file": 0,
+                "found_on_another_page_of_the_file": 6,
                 "single_reading": 0,
                 "not_found": 0
               },
               "text_lines": {
-                "checked": 2556,
-                "agree": 2549
+                "checked": 2803,
+                "agree": 2796
               },
               "ranks": {
-                "checked": 2442,
-                "agree": 2438
+                "checked": 2689,
+                "agree": 2685
               },
               "tax_numbers": {
-                "checked": 2260,
-                "agree": 2256
+                "checked": 2507,
+                "agree": 2501
               }
             }
           },
@@ -3617,82 +3615,102 @@
             "listed": [
               {
                 "name": "EJ Electric Installation Co.",
-                "solicitations": 101,
-                "lots": 155,
-                "low_lots": 70
+                "solicitations": 115,
+                "solicitations_with_an_incomplete_list": 12,
+                "lots": 222,
+                "low_solicitations": 55,
+                "low_lots": 87
               },
               {
                 "name": "Hellman Electric Corp.",
-                "solicitations": 100,
-                "lots": 143,
-                "low_lots": 25
+                "solicitations": 114,
+                "solicitations_with_an_incomplete_list": 12,
+                "lots": 210,
+                "low_solicitations": 33,
+                "low_lots": 29
               },
               {
                 "name": "Welsbach Electric Corp.",
-                "solicitations": 92,
-                "lots": 113,
-                "low_lots": 38
+                "solicitations": 106,
+                "solicitations_with_an_incomplete_list": 12,
+                "lots": 180,
+                "low_solicitations": 54,
+                "low_lots": 79
               },
               {
                 "name": "Hylan Datacom & Electrical, LLC",
-                "solicitations": 48,
-                "lots": 70,
-                "low_lots": 14
+                "solicitations": 55,
+                "solicitations_with_an_incomplete_list": 6,
+                "lots": 93,
+                "low_solicitations": 10,
+                "low_lots": 17
               },
               {
                 "name": "Denville Line Painting, Inc.",
-                "solicitations": 43,
-                "lots": 48,
+                "solicitations": 49,
+                "solicitations_with_an_incomplete_list": 6,
+                "lots": 58,
+                "low_solicitations": 7,
                 "low_lots": 7
               },
               {
                 "name": "Metro Express Services, Inc.",
-                "solicitations": 31,
-                "lots": 42,
-                "low_lots": 23
+                "solicitations": 37,
+                "solicitations_with_an_incomplete_list": 6,
+                "lots": 58,
+                "low_solicitations": 17,
+                "low_lots": 26
               },
               {
                 "name": "Tully Construction Co., Inc.",
-                "solicitations": 29,
-                "lots": 37,
-                "low_lots": 7
+                "solicitations": 31,
+                "solicitations_with_an_incomplete_list": 1,
+                "lots": 45,
+                "low_solicitations": 6,
+                "low_lots": 12
               },
               {
                 "name": "Daidone Electric, Inc.",
-                "solicitations": 27,
-                "lots": 34,
+                "solicitations": 28,
+                "solicitations_with_an_incomplete_list": 1,
+                "lots": 41,
+                "low_solicitations": 0,
                 "low_lots": 0
               },
               {
                 "name": "Beaver Concrete Construction Co., Inc.",
-                "solicitations": 25,
-                "lots": 25,
+                "solicitations": 27,
+                "solicitations_with_an_incomplete_list": 2,
+                "lots": 27,
+                "low_solicitations": 7,
                 "low_lots": 7
               },
               {
                 "name": "FINESSE CREATIONS INC",
-                "solicitations": 24,
-                "lots": 30,
+                "solicitations": 25,
+                "solicitations_with_an_incomplete_list": 0,
+                "lots": 31,
+                "low_solicitations": 3,
                 "low_lots": 4
               }
             ]
           },
           "bidders_most_often_on_the_same_solicitations": {
-            "total": 614,
+            "total": 632,
             "listed": [
               {
                 "bidders": [
                   "EJ Electric Installation Co.",
                   "Hellman Electric Corp."
                 ],
-                "shared_solicitations": 97,
-                "shared_lots": 140,
+                "shared_solicitations": 99,
+                "shared_lots": 164,
                 "solicitations_of_each": [
-                  101,
-                  100
+                  103,
+                  102
                 ],
-                "overlap_share": "0.970000",
-                "shared_lots_where_one_of_them_was_low": 81,
+                "overlap_share": "0.970588",
+                "shared_lots_where_one_of_them_was_low": 91,
                 "agencies": [
                   "DOT"
                 ]
@@ -3702,14 +3720,14 @@
                   "Hellman Electric Corp.",
                   "Welsbach Electric Corp."
                 ],
-                "shared_solicitations": 91,
-                "shared_lots": 112,
+                "shared_solicitations": 93,
+                "shared_lots": 136,
                 "solicitations_of_each": [
-                  100,
-                  92
+                  102,
+                  94
                 ],
-                "overlap_share": "0.989130",
-                "shared_lots_where_one_of_them_was_low": 61,
+                "overlap_share": "0.989362",
+                "shared_lots_where_one_of_them_was_low": 75,
                 "agencies": [
                   "DOT"
                 ]
@@ -3719,14 +3737,14 @@
                   "EJ Electric Installation Co.",
                   "Welsbach Electric Corp."
                 ],
-                "shared_solicitations": 90,
-                "shared_lots": 111,
+                "shared_solicitations": 92,
+                "shared_lots": 135,
                 "solicitations_of_each": [
-                  101,
-                  92
+                  103,
+                  94
                 ],
-                "overlap_share": "0.978261",
-                "shared_lots_where_one_of_them_was_low": 74,
+                "overlap_share": "0.978723",
+                "shared_lots_where_one_of_them_was_low": 98,
                 "agencies": [
                   "DOT"
                 ]
@@ -3734,32 +3752,32 @@
               {
                 "bidders": [
                   "EJ Electric Installation Co.",
+                  "Hylan Datacom & Electrical, LLC"
+                ],
+                "shared_solicitations": 49,
+                "shared_lots": 77,
+                "solicitations_of_each": [
+                  103,
+                  49
+                ],
+                "overlap_share": "1.000000",
+                "shared_lots_where_one_of_them_was_low": 50,
+                "agencies": [
+                  "DOT"
+                ]
+              },
+              {
+                "bidders": [
+                  "Hellman Electric Corp.",
                   "Hylan Datacom & Electrical, LLC"
                 ],
                 "shared_solicitations": 48,
-                "shared_lots": 70,
+                "shared_lots": 76,
                 "solicitations_of_each": [
-                  101,
-                  48
+                  102,
+                  49
                 ],
-                "overlap_share": "1.000000",
-                "shared_lots_where_one_of_them_was_low": 45,
-                "agencies": [
-                  "DOT"
-                ]
-              },
-              {
-                "bidders": [
-                  "Hellman Electric Corp.",
-                  "Hylan Datacom & Electrical, LLC"
-                ],
-                "shared_solicitations": 47,
-                "shared_lots": 69,
-                "solicitations_of_each": [
-                  100,
-                  48
-                ],
-                "overlap_share": "0.979167",
+                "overlap_share": "0.979592",
                 "shared_lots_where_one_of_them_was_low": 22,
                 "agencies": [
                   "DOT"
@@ -3824,11 +3842,11 @@
           "publisher": "NYC DOT online bids, NYC DEP bid results and NYC DCAS bid tabulations",
           "summary_schema": "cityscroll.procurement_oversight.bid_competition.v1",
           "receipt_schema": "cityscroll.bid_results_population_replay.v1",
-          "receipt_sha256": "0753eb11cbc5805f9c89a060adcfe25b7ac8ffefce8552910fc52fe5ca8504dd",
+          "receipt_sha256": "bb709d2abe69284d6902f5ea0b713d79682c30821f06680ef2f906cf9330df3d",
           "receipts": [
             {
               "schema": "cityscroll.bid_results_population_replay.v1",
-              "sha256": "0753eb11cbc5805f9c89a060adcfe25b7ac8ffefce8552910fc52fe5ca8504dd"
+              "sha256": "bb709d2abe69284d6902f5ea0b713d79682c30821f06680ef2f906cf9330df3d"
             },
             {
               "schema": "cityscroll.bid_openings_capture_replay.v1",
@@ -3836,7 +3854,7 @@
             }
           ]
         },
-        "headline": "636 bid-opening files from DCAS, DEP, DOT hold 634 solicitations and 3,655 bids. 81 of 574 solicitations with a whole bidder list drew one bidder (14.1%); the median is 3 bidders. 810 bidders are told apart, 388 of them by a printed tax number."
+        "headline": "636 bid-opening files from DCAS, DEP, DOT hold 639 solicitations and 3,902 bids. 81 of 583 solicitations with a whole bidder list drew one bidder (13.9%); the median is 3 bidders. 810 bidders are told apart, 388 of them by a printed tax number."
       }
     },
     "parcel_ownership_and_city_leases": {

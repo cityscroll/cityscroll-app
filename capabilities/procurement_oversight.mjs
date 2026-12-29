@@ -2,7 +2,8 @@
 // indicators: eleven full-population indicators read from one published read
 // model (site/data/procurement_oversight_indicators.json), in which each
 // indicator arrives already shaped in its overview and detail forms with its
-// headline sentence. The HTTP route, the MCP tool, their text summaries and the
+// headline sentence. The bid figures are replaced by the ones published with
+// the bid records (withPublishedBidCompetition). The HTTP route, the MCP tool, their text summaries and the
 // public /oversight page all read it through this module; none of them computes
 // a figure or reaches a publisher at request time.
 
@@ -119,6 +120,20 @@ export function validateProcurementOversightDocument(document) {
     checkForm(entry.detail, id, true);
   }
   return document;
+}
+
+// The bid ledger publishes its own bid_competition entry after every run, from
+// the bids it has just read. A reader takes it in place of the committed one.
+export const PUBLISHED_BID_COMPETITION_SCHEMA = "cityscroll.bid_ledger_competition.v1";
+export const PUBLISHED_BID_COMPETITION_PATH = "data/bid-ledger/competition.json";
+
+/** The read model with the published bid figures in place of the committed ones, refused when they do not have the shape of that entry. */
+export function withPublishedBidCompetition(document, published) {
+  if (!isObject(published) || published.schema !== PUBLISHED_BID_COMPETITION_SCHEMA || !isObject(published.indicator)) {
+    throw new TypeError("published bid competition figures have an unexpected schema");
+  }
+  if (!CIVIL_DAY.test(String(published.indicator.overview?.vintage?.read_on || ""))) throw new TypeError("published bid competition figures do not say when they were read");
+  return validateProcurementOversightDocument({ ...document, indicators: { ...document.indicators, bid_competition: published.indicator } });
 }
 
 function requireDeclared(id) {

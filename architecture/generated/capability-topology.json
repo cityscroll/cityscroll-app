@@ -4197,7 +4197,7 @@
         "surface_id": "oversight-finding",
         "route_family": "information-oversight",
         "disposition": "standalone_link",
-        "render_owner": "tools/build_oversight_page.mjs",
+        "render_owner": "site/oversight_pages.mjs",
         "ai_entry": "body"
       },
       {

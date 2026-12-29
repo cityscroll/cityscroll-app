@@ -30,6 +30,8 @@ import { stampAgendaSegmentIds } from "./meeting_agenda_segments.mjs";
 import { renderProcurementDocument } from "./procurement_document.mjs";
 import { buildVendorDocumentView, primeVendorDosLookup, readVendorContracts } from "./vendor_document.mjs";
 import { handleVendorDirectory, vendorPageResponse } from "./vendor_capability_page.mjs";
+import { BID_COMPETITION_SLUG, bidCompetitionPage, oversightIndexes } from "./oversight_pages.mjs";
+import { PROCUREMENT_OVERSIGHT_URL, PUBLISHED_BID_COMPETITION_PATH, withPublishedBidCompetition } from "../capabilities/procurement_oversight.mjs";
 import { capitalProjectRoute, handleCapitalProjectPage } from "./capital_project_page.mjs";
 import { procurementCanonicalHref } from "./procurement_object_contract.mjs";
 import { vendorStem } from "./vendor_stem.mjs";
@@ -349,7 +351,7 @@ function cityYearReviewRoute(pathname) {
   return match ? { year: match[1], share: match[2] === "share.svg" } : null;
 }
 
-// A finding about City contracting, or its table. The list at /oversight/ is a static document.
+// A finding about City contracting, or its table.
 function oversightFindingRoute(pathname) {
   const match = String(pathname || "").match(/^\/oversight\/(?!index\.html$)([^/]{1,80})(\/(.*))?$/);
   return match ? { slug: match[1], slash: Boolean(match[2]), file: match[3] || "" } : null;
@@ -2732,12 +2734,60 @@ async function handleCapitalProject(request, env, route) {
   });
 }
 
+/**
+ * The oversight read model with the bid figures that the last refresh of the
+ * bid records published, or null when they cannot be read. The pages built
+ * with the site then stand in, under their own date.
+ */
+async function currentOversightModel(env, request) {
+  try {
+    const [committed, published] = await Promise.all([staticAsset(env, request, `/${PROCUREMENT_OVERSIGHT_URL}`), publishedFile(env, `/${PUBLISHED_BID_COMPETITION_PATH}`)]);
+    if (!committed.ok || !published?.ok) return null;
+    return withPublishedBidCompetition(await committed.json(), await published.json());
+  } catch {
+    return null;
+  }
+}
+
+/** The pages that state a figure of every finding: the list at /oversight/ and /llms.txt. */
+const OVERSIGHT_INDEXES = Object.freeze({
+  "/oversight/": Object.freeze({ page: "list", type: "text/html; charset=utf-8" }),
+  "/oversight/index.html": Object.freeze({ page: "list", type: "text/html; charset=utf-8" }),
+  "/llms.txt": Object.freeze({ page: "llms", type: "text/plain; charset=utf-8" }),
+});
+
+async function handleOversightIndex(request, env, { page, type }) {
+  const readRequest = request.method === "HEAD" ? new Request(request, { method: "GET" }) : request;
+  const model = await currentOversightModel(env, readRequest);
+  let body = null;
+  try {
+    if (model) body = oversightIndexes(model)[page];
+  } catch {
+    // A figure the page has no words for: the page built with the site stands.
+  }
+  if (body === null) return env.ASSETS.fetch(request);
+  return new Response(request.method === "HEAD" ? null : body, {
+    status: 200, headers: { "Content-Type": type, "Cache-Control": "public, max-age=300", "X-Content-Type-Options": "nosniff" },
+  });
+}
+
+/** The bid finding with the figures of the last refresh, or null to serve the page built with the site. */
+async function currentBidCompetitionPage(env, request) {
+  const model = await currentOversightModel(env, request);
+  try {
+    return model && bidCompetitionPage(model);
+  } catch {
+    return null;
+  }
+}
+
 async function handleOversightFinding(request, env, route) {
   const readRequest = request.method === "HEAD" ? new Request(request, { method: "GET" }) : request;
   const response = await staticAsset(env, readRequest, "/data/procurement_oversight_pages.json");
   const document = response.ok ? await response.json().catch(() => null) : null;
   if (!document?.pages) return new Response("This page could not be read. Please try again.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8", "Retry-After": "60" } });
-  const page = Object.hasOwn(document.pages, route.slug) ? document.pages[route.slug] : null;
+  const built = Object.hasOwn(document.pages, route.slug) ? document.pages[route.slug] : null;
+  const page = route.slug === BID_COMPETITION_SLUG ? await currentBidCompetitionPage(env, readRequest) ?? built : built;
   const body = route.file === "" ? page?.html : route.file === "table.csv" ? page?.table_csv : null;
   if (!body) return pageNotFound(request, "/oversight/", "Findings about City contracting");
   if (!route.slash) return Response.redirect(`${new URL(request.url).origin}/oversight/${route.slug}/`, 301);
@@ -2980,6 +3030,7 @@ const routes = {
     if (capitalProject) return handleCapitalProject(request, env, capitalProject);
     const oversightFinding = oversightFindingRoute(url.pathname);
     if (oversightFinding) return handleOversightFinding(request, env, oversightFinding);
+    if (Object.hasOwn(OVERSIGHT_INDEXES, url.pathname)) return handleOversightIndex(request, env, OVERSIGHT_INDEXES[url.pathname]);
     const cityReview = cityYearReviewRoute(url.pathname);
     if (cityReview) return handleCityYearReview(request, env, cityReview);
     const yearReview = agencyYearReviewRoute(url.pathname);

@@ -95,7 +95,7 @@ export const PAGE_FAMILY_DISCOVERY = Object.freeze([
   Object.freeze({ surface_id: "data-guide", route_family: "information-data", disposition: "standalone_link", render_owner: "site/data.html", ai_entry: "body" }),
   Object.freeze({ surface_id: "data-health", route_family: "information-data-health", disposition: "inherited_chrome", render_owner: "site/civic_document_chrome.mjs", ai_entry: "mast" }),
   Object.freeze({ surface_id: "oversight", route_family: "information-oversight", disposition: "standalone_link", render_owner: "site/oversight/index.html", ai_entry: "body" }),
-  Object.freeze({ surface_id: "oversight-finding", route_family: "information-oversight", disposition: "standalone_link", render_owner: "tools/build_oversight_page.mjs", ai_entry: "body" }),
+  Object.freeze({ surface_id: "oversight-finding", route_family: "information-oversight", disposition: "standalone_link", render_owner: "site/oversight_pages.mjs", ai_entry: "body" }),
   Object.freeze({ surface_id: "capital-project", route_family: "record-capital-project", disposition: "standalone_link", render_owner: "site/capital_project_page.mjs", ai_entry: "body" }),
   Object.freeze({ surface_id: "capital-projects", route_family: "information-capital-projects", disposition: "standalone_link", render_owner: "site/capital_project_page.mjs", ai_entry: "body" }),
   Object.freeze({ surface_id: "investigate", route_family: "information-investigate", disposition: "inherited_chrome", render_owner: "site/civic_document_chrome.mjs", ai_entry: "mast" }),

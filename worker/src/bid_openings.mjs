@@ -13,6 +13,7 @@ import {
   formatBidOpeningsText,
   openingsForNumber,
 } from "../../capabilities/bid_openings.mjs";
+import { PUBLISHED_BID_COMPETITION_SCHEMA } from "../../capabilities/procurement_oversight.mjs";
 import { RESEARCH_STRUCTURED_MAX_BYTES } from "../../capabilities/research_response_limits.mjs";
 import { handleDataPlaneRequest } from "./lib/data_plane_origin.mjs";
 import { sha256Hex } from "./lib/vendor_payments.mjs";
@@ -28,7 +29,7 @@ export const BID_OPENINGS_HTTP_ADAPTER = Object.freeze({
 
 const ORIGIN = "https://api.cityscroll.org";
 const PREFIX = "/data/bid-ledger/";
-const INDEX_SCHEMAS = Object.freeze({ "index.json": "cityscroll.bid_ledger.v1", "bidders.json": "cityscroll.bid_ledger_bidders.v1" });
+const INDEX_SCHEMAS = Object.freeze({ "index.json": "cityscroll.bid_ledger.v1", "bidders.json": "cityscroll.bid_ledger_bidders.v1", "competition.json": PUBLISHED_BID_COMPETITION_SCHEMA });
 const OPENING_SCHEMA = "cityscroll.bid_ledger_opening.v1";
 // The records change twice a day.
 const CACHE_CONTROL = "public, max-age=60, stale-while-revalidate=300";
@@ -54,6 +55,7 @@ export function createBidLedgerStore(env, { read = handleDataPlaneRequest, held 
   return {
     index: () => indexFile("index.json"),
     bidders: () => indexFile("bidders.json"),
+    competition: () => indexFile("competition.json"),
     async opening(path) {
       if (!/^openings\/[A-Z0-9-]+\.json$/.test(path)) throw new Error("not the path of an opening");
       const text = await (await fetchFile(path)).text();
@@ -65,6 +67,9 @@ export function createBidLedgerStore(env, { read = handleDataPlaneRequest, held 
 }
 
 const heldIndexes = new Map();
+
+/** The competition figures published with the records. */
+export const publishedBidCompetition = (env) => (env?.BID_LEDGER_STORE ?? createBidLedgerStore(env, { held: heldIndexes })).competition();
 
 /** Explicit provider over the published records, or over a store a caller injects. */
 export function workerBidOpeningsBrowse(env, options = {}) {

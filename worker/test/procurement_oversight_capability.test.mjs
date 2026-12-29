@@ -19,6 +19,7 @@ import {
   mcpProcurementOversightInput,
   workerProcurementOversight,
 } from "../src/procurement_oversight.mjs";
+import { createBidLedgerStore } from "../src/bid_openings.mjs";
 import worker from "../src/worker.mjs";
 import { answeredRecords } from "./remote_mcp_fixture.mjs";
 
@@ -167,4 +168,36 @@ test("tools/call refuses an unknown indicator or field instead of answering some
   assert.match(extra.content[0].text, /does not accept field: vendor/);
   assert.throws(() => mcpProcurementOversightInput({ agency: "Example" }), /does not accept field: agency/);
   assert.deepEqual(mcpProcurementOversightInput({ indicator: " renewal_chains ", identifier_limit: 10 }), { indicator: "renewal_chains" });
+});
+
+test("the bid figures are the ones published with the bid records, in the route and in the tool", async () => {
+  const indicator = structuredClone(COMMITTED.indicators.bid_competition);
+  for (const form of ["overview", "detail"]) {
+    indicator[form].figures.competition.single_bidder_solicitations += 1;
+    indicator[form].vintage = { read_on: "2027-01-04" };
+  }
+  const env = { BID_LEDGER_STORE: { competition: async () => ({ schema: "cityscroll.bid_ledger_competition.v1", indicator }) } };
+  const expected = COMMITTED.indicators.bid_competition.overview.figures.competition.single_bidder_solicitations + 1;
+  const all = await (await handleProcurementOversight(get("/procurement/oversight"), env)).json();
+  const bids = all.indicators.find(({ id }) => id === "bid_competition");
+  assert.deepEqual([bids.figures.competition.single_bidder_solicitations, bids.vintage.read_on], [expected, "2027-01-04"]);
+  const others = all.indicators.filter(({ id }) => id !== "bid_competition");
+  for (const { page_url: _, ...other } of others) assert.deepEqual(other, COMMITTED.indicators[other.id].overview);
+  const tool = (await callTool({ indicator: "bid_competition" }, env)).structuredContent;
+  assert.equal(tool.indicators[0].figures.competition.single_bidder_solicitations, expected);
+
+  for (const store of [{ competition: async () => { throw new Error("unavailable"); } }, { competition: async () => ({ schema: "other" }) }]) {
+    const kept = await quietly(async () => (await handleProcurementOversight(get("/procurement/oversight?indicator=bid_competition"), { BID_LEDGER_STORE: store })).json());
+    const { page_url: _, ...detail } = kept.indicators[0];
+    assert.deepEqual(detail, COMMITTED.indicators.bid_competition.detail);
+  }
+});
+
+test("the published bid figures are read from the data store under their own schema", async () => {
+  const asked = [];
+  const read = (body) => async (request) => { asked.push(new URL(request.url).pathname); return Response.json(body, { headers: { etag: "one" } }); };
+  const document = { schema: "cityscroll.bid_ledger_competition.v1", indicator: {} };
+  assert.deepEqual(await createBidLedgerStore({}, { read: read(document) }).competition(), document);
+  assert.deepEqual(asked, ["/data/bid-ledger/competition.json"]);
+  await assert.rejects(createBidLedgerStore({}, { read: read({ schema: "cityscroll.bid_ledger.v1" }) }).competition(), /unknown shape in competition\.json/);
 });
