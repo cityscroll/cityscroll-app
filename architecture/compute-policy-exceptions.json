@@ -10131,37 +10131,85 @@
         "value": 2000,
         "unit": "ms"
       },
-      "rationale": "File I/O and native SHA-256 dominate this offline release copy. Five fresh processes each restored the pinned org-entity-geo release from verified local objects into an empty temporary directory with network access blocked.",
+      "rationale": "File I/O and native SHA-256 dominate this offline release copy. Five fresh processes each restored the pinned org-entity-geo release (20 files, 82.8 MB) from verified local objects into an empty temporary directory with network access blocked; samples are whole-process wall times.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
           "revisions": {
-            "candidate": "3bc447e74ad1dc42fe85018b847abc90ab32f0867faee630c3e81f838bddaea9"
+            "base": "origin/main@a992456be9edb3a29aa3c9b7a2acae4a7f774d63",
+            "candidate": "land-gap-restores-retained-generation"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "samples": [
-            204.7,
-            151.861,
-            204.804,
-            131.895,
-            138.513
+            576.866,
+            314.831,
+            320.266,
+            316.563,
+            273.814
           ],
-          "median": 151.861,
+          "median": 316.563,
           "peak_memory": {
-            "value": 134304,
+            "value": 131968,
             "unit": "KiB process rss"
           },
-          "input_digest": "54af5d72b0cea5eb5d6614479370a27931f606514e2ff4696abc7b40eb7cbcac"
+          "input_digest": "401df151400475c635a01fe243e9ef033e38edf1105620a7e7f7741290fa7fc9"
         }
       },
-      "evidence_digest": "bde2ced3be19dba0dc8f8b03606c93a01e43aaa253f68927a3baba4f83dd2de3",
+      "evidence_digest": "613adb64c7069a2a4b75199474543b39bea9917190965c65b7f238177498adcf",
       "expires_at": "2027-12-31",
-      "code_digest": "059a8c7c032fc1fb6bbd47c784fd79aaf479a09aa35d11c8797fa0f78a13e061"
+      "code_digest": "f6d306b61b22b290a57a8236caaf6658185759f78c762ac3c9c7e74baee61667"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/refresh_linked_land_generation.mjs",
+      "symbol": "proposeOnce",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_files": 64,
+        "unit": "Land Git paths, linked sources and derived geometry files per proposal"
+      },
+      "budget": {
+        "value": 5000,
+        "unit": "ms"
+      },
+      "rationale": "Publishes three linked datasets through child commands, rewrites two pin files, runs the consumer checks as child commands, and on a gap restores the Land Git paths and geometry files before the pinned sources are hydrated back. Its own work was measured over the real Land set (pins, catalog, both ZAP lookups, defaults, map files and four geometry files) with stub children taking the gap path.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "1bcf4abae8c2fec4daf90c6fbbb8ad69da873c265bf485a159a9cee794b6670c",
+          "revisions": {
+            "base": "origin/main@a992456be9edb3a29aa3c9b7a2acae4a7f774d63",
+            "candidate": "land-gap-restores-retained-generation"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 155,
+          "samples": [
+            62.852,
+            32.502,
+            35.409,
+            37.48,
+            39.378
+          ],
+          "median": 37.48
+        }
+      },
+      "evidence_digest": "adbd0e064e0756bc16fb5d1c3993a3fdf086f4b1bcdda264c7c4fef5455e8619",
+      "code_digest": "dd0deab985e19cdcd4e4b0235143b82a84c17358276f571660a961da44c9028a",
+      "recheck_trigger": {
+        "metric": "files under site/data/land-project-geometry",
+        "threshold": 48,
+        "action": "Measure again when the geometry directory exceeds this count."
+      }
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",

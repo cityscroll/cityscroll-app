@@ -5,7 +5,7 @@
 // previous bytes and asks the publisher to roll the set back. Git pins change
 // only after the whole set is bound and checked.
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync, unlinkSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, unlinkSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -27,6 +27,10 @@ import {
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCE_PATHS = [LAND_DEFAULT_PATH, ZAP_BBL_PATH, ZAP_PROJECTS_PATH, LAND_CATALOG_PATH];
+// Verification derives the tracked files here from the proposed catalog. A set
+// that is not proposed must leave none of them behind.
+const DERIVED_DIR = "site/data/land-project-geometry";
+const HYDRATE_PINNED_INPUTS = ["tools/hydrate_r2_inputs.mjs", "--disposable-tree"];
 
 function datasetForBuilder(command) {
   const script = command[0];
@@ -45,7 +49,26 @@ function snapshot(root, paths) {
   return saved;
 }
 
+function filesUnder(root, dir) {
+  if (!dir || !existsSync(join(root, dir))) return [];
+  const absolute = join(root, dir);
+  return readdirSync(absolute, { withFileTypes: true, recursive: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => join(entry.parentPath, entry.name).slice(root.length + 1));
+}
+
+// The tracked Land files and every file under the derived directory, so a
+// restore also removes what verification added there.
+function snapshotGitState(root) {
+  const saved = snapshot(root, [...LAND_GIT_PATHS, ...filesUnder(root, DERIVED_DIR)]);
+  saved.derivedDir = DERIVED_DIR;
+  return saved;
+}
+
 function restore(root, saved) {
+  for (const rel of filesUnder(root, saved.derivedDir)) {
+    if (!saved.has(rel)) unlinkSync(join(root, rel));
+  }
   for (const [rel, bytes] of saved) {
     const file = join(root, rel);
     if (bytes == null) {
@@ -169,12 +192,31 @@ function rollbackChanged(decision, { spawn, env, cwd, r2 }) {
   }
 }
 
-export function runLandLinkedPropose({
+/**
+ * Publish, bind and check the Land set, or leave the worktree on the pinned
+ * generation. The cohort builds the catalog and both ZAP inputs in place, so a
+ * set that is not proposed hydrates the pinned bytes back over them: whatever
+ * runs next derives from the generation the pins name, never from a mix.
+ */
+export function runLandLinkedPropose(options) {
+  const { worktree, spawn = defaultSpawn, env = process.env, receiptPath = null } = options;
+  const decision = proposeOnce({ ...options, spawn, env, receiptPath });
+  if (decision.propose) return decision;
+  const result = spawn(process.execPath, [join(worktree, HYDRATE_PINNED_INPUTS[0]), ...HYDRATE_PINNED_INPUTS.slice(1)], {
+    cwd: worktree,
+    env,
+  });
+  const retained = { ...decision, retained_sources: (result.status ?? 1) === 0 ? "hydrated" : "failed" };
+  writeReceipt(receiptPath, retained);
+  return retained;
+}
+
+function proposeOnce({
   sourceRoot,
   worktree,
-  spawn = defaultSpawn,
-  env = process.env,
-  receiptPath = null,
+  spawn,
+  env,
+  receiptPath,
 }) {
   const bindingResult = readBound(sourceRoot);
   const { pins, texts } = loadPins(worktree);
@@ -233,7 +275,7 @@ export function runLandLinkedPropose({
     writeReceipt(receiptPath, decision);
     return decision;
   }
-  const saved = snapshot(worktree, LAND_GIT_PATHS);
+  const saved = snapshotGitState(worktree);
   let pinText = { ...texts };
   for (const dataset of LAND_LINKED_DATASETS) {
     const expected = expectedOf(bindingResult.binding, dataset.dataset_id);

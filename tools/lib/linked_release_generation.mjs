@@ -119,7 +119,8 @@ export const LAND_LINKED_DATASETS = Object.freeze([
 // Rehydrate, then prove the catalog, place membership, map, search, and evidence
 // still describe this generation. A failing check keeps the previous generation.
 export const LAND_VERIFICATION = Object.freeze([
-  Object.freeze(["tools/hydrate_r2_inputs.mjs", "--disposable-tree"]),
+  // Keyword search below reads the shared procurement read model.
+  Object.freeze(["tools/hydrate_r2_inputs.mjs", "--disposable-tree", "--include-procurement"]),
   Object.freeze(["tools/build_land_project_catalog.mjs", "--check"]),
   Object.freeze(["tools/land_place_refresh.mjs", "--check"]),
   Object.freeze(["tools/build_land_project_map_points.mjs"]),
