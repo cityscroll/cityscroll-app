@@ -2310,14 +2310,18 @@ async function handleVendor(request, env, id) {
     });
   }
   const snapshotRequest = request.method === "HEAD" ? new Request(request, { method: "GET" }) : request;
-  const [browse, dosLookup] = await Promise.all([
+  const [browse, buildCommit, dosLookup] = await Promise.all([
     readVendorContracts(env, stem),
+    staticAsset(env, snapshotRequest, "/artifact-manifest.json")
+      .then((res) => (res?.ok ? res.json() : null))
+      .then((manifest) => manifest?.source_commit_sha)
+      .catch(() => null),
     staticAsset(env, snapshotRequest, "/data/dos_entities_vendor_lookup.json")
       .then((res) => (res?.ok ? res.json() : null))
       .catch(() => null),
   ]);
   primeVendorDosLookup(dosLookup);
-  return vendorPageResponse(request, buildVendorDocumentView(stem, browse), env);
+  return vendorPageResponse(request, buildVendorDocumentView(stem, browse), env, { buildCommit });
 }
 
 async function handleEntity(request, env, entity) {

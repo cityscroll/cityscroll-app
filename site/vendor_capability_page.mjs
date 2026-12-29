@@ -31,6 +31,7 @@ import {
   vendorMoney,
   vendorSubtitle,
 } from "./vendor_document.mjs";
+import { renderVendorPayments, vendorPaidText } from "./vendor_payments_section.mjs";
 import { vendorStem } from "./vendor_stem.mjs";
 import { recordCardHTML } from "./record_card.mjs";
 import { readDataPlaneJson } from "../worker/src/lib/data_plane_json.mjs";
@@ -355,6 +356,7 @@ export function vendorPageXmlPayload(view) {
     registered_total: view.registered_total ?? null,
     award_total: view.award_total ?? null,
     as_of: view.as_of || "",
+    ...(view.payments ? { city_payments: view.payments } : {}),
     ...(view.corporate_entity ? { corporate_entity: view.corporate_entity } : {}),
     ...(view.checkbook_spending ? { checkbook_spending: view.checkbook_spending } : {}),
     ...(view.checkbook_mwbe ? { checkbook_mwbe: view.checkbook_mwbe } : {}),
@@ -498,22 +500,39 @@ export function renderVendorDirectoryPage(view, options = {}) {
   });
 }
 
+/** The exact payment record the page was made from, and the build that made the page. */
+function provenanceMeta(view, buildCommit) {
+  const input = String(view.payments?.record?.sha256 || "");
+  if (!/^[0-9a-f]{64}$/.test(input)) return "";
+  const build = /^[0-9a-f]{40}$/.test(String(buildCommit || "")) ? `\n  <meta name="build-commit" content="${buildCommit}">` : "";
+  return `\n  <meta name="input-sha256" content="${input}">${build}`;
+}
+
+/** Payments come first when the City has paid the company, then its contracts. */
+function vendorPageSections(view) {
+  const facts = `${renderVendorCorporateEntity(view)}${renderVendorEvidence(view)}`;
+  return view.payments
+    ? `${renderVendorPayments(view.payments)}${renderVendorContracts(view)}${facts}`
+    : `${renderVendorKpis(view)}${facts}${renderVendorContracts(view)}`;
+}
+
 /**
  * @param {object} view from buildVendorDocumentView (site/vendor_document.mjs)
  */
 export function renderVendorCapabilityPage(view, options = {}) {
   const { currentHref = "" } = options;
   if (!view || view.schema !== VENDOR_DOCUMENT_SCHEMA) return "";
-  const description = view.state === "available"
+  const contractsText = view.state === "available"
     ? `${vendorSubtitle(view)} published under the vendor name ${view.name}.`
     : `Contracts and awards published under the vendor name ${view.name}.`;
+  const description = view.payments ? `${view.name}: ${vendorPaidText(view.payments)}` : contractsText;
   const body = view.state === "available"
-    ? `${renderVendorKpis(view)}${renderVendorCorporateEntity(view)}${renderVendorEvidence(view)}${renderVendorContracts(view)}${renderVendorProvenance(view)}${renderHowThisComparesSection(options.howThisCompares || view.how_this_compares || {})}${renderConnectedRecordsSection({
+    ? `${vendorPageSections(view)}${renderVendorProvenance(view)}${renderHowThisComparesSection(options.howThisCompares || view.how_this_compares || {})}${renderConnectedRecordsSection({
       links: options.reviewedLinks || view.reviewed_links || null,
       subjectRef: options.subjectRef || view.subject_ref || null,
       pagePath: view.canonical_href,
     })}${renderVendorCiteOrReproduce(view)}`
-    : `${renderVendorEvidence(view)}${renderVendorStateBody(view)}`;
+    : `${view.payments ? renderVendorPayments(view.payments) : ""}${renderVendorEvidence(view)}${renderVendorStateBody(view)}`;
   return renderCapabilityPageShell({
     route: view.canonical_href,
     title: `${view.name} · Vendor`,
@@ -525,7 +544,7 @@ export function renderVendorCapabilityPage(view, options = {}) {
     fallbackBackHref: "/vendors/",
     fallbackBackLabel: "All vendors",
     externalReturn: externalReturnSpec(currentHref, options),
-    extraHeadHtml: view.state === "available" ? '\n  <script type="module" src="/cite_or_reproduce_client.mjs"></script>' : "",
+    extraHeadHtml: `${provenanceMeta(view, options.buildCommit)}${view.state === "available" ? '\n  <script type="module" src="/cite_or_reproduce_client.mjs"></script>' : ""}`,
     bodyHtml: `<div class="vendor-document" data-civic-object-kind="vendor" data-vendor-stem="${esc(view.stem)}" data-vendor-state="${esc(view.state)}">${renderVendorHero(view)}${body}</div>`,
     xmlHref: `${view.canonical_href}?format=xml`,
   });
@@ -545,10 +564,10 @@ function respond(request, { html, xml, unavailable }) {
   return new Response(asXml ? xml() : html(), { status, headers });
 }
 
-export function vendorPageResponse(request, view, env = null) {
+export function vendorPageResponse(request, view, env = null, { buildCommit = "" } = {}) {
   return respond(request, {
     unavailable: view.state === "unavailable",
-    html: () => renderVendorCapabilityPage(view, { currentHref: request.url, env }),
+    html: () => renderVendorCapabilityPage(view, { currentHref: request.url, env, buildCommit }),
     xml: () => serializeCapabilityXml("contracts.browse@1", vendorPageXmlPayload(view), { route: view.canonical_href }),
   });
 }
