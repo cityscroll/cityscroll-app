@@ -123,9 +123,9 @@ test("a company the City paid has a page even with no contract record", async (t
 test("a company without payments keeps the page it has", async (t) => {
   const { html } = await servedPage(t, "/vendors/ABM%20INDUSTRY%20GROUPS/", deployment({ vendor: "ABM INDUSTRY GROUPS LLC", contracts: 2 }));
   assert.match(html, /<dt>Registered total<\/dt>/);
-  assert.doesNotMatch(html, /City paid|input-sha256|vendor-payments/);
+  assert.doesNotMatch(html, /City paid|input-sha256|vendor-paid/);
   const plain = renderVendorCapabilityPage(buildVendorDocumentView("ABM INDUSTRY GROUPS", browse));
-  assert.doesNotMatch(plain, /City paid|input-sha256|vendor-payments/);
+  assert.doesNotMatch(plain, /City paid|input-sha256|vendor-paid/);
 });
 
 test("a year still running is never called complete and never leads a finished one", async () => {

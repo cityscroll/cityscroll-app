@@ -7718,7 +7718,7 @@ select {
 }
 
 .vendor-contracts,
-.vendor-payments {
+.vendor-paid {
   margin-block-start: var(--space-5);
 }
 

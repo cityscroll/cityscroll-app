@@ -134,8 +134,8 @@ export function renderVendorPayments(payments) {
   const search = `${CHECKBOOK_SEARCH}?${new URLSearchParams({ search_term: payments.name })}`;
   return renderNodeSection({
     heading: "What the City paid",
-    headingId: "vendor-payments",
-    extraClass: "vendor-payments",
+    headingId: "vendor-paid",
+    extraClass: "vendor-paid",
     exportClass: "vendor_payments",
     body: `${agencyTables(year)}<p>Payments to ${esc(payments.name)} as the main contractor. Money it received through another contractor is not included. <a href="${CHECKBOOK_HOME}">Checkbook NYC</a>, read ${esc(humanDateText(year.read_at))}. <a href="${esc(search)}">Search Checkbook NYC for this company</a>.</p>${yearList(payments)}${relatedPayees(payments, year)}`,
   });
