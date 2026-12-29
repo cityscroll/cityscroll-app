@@ -10,6 +10,8 @@ import {
   joinCityRecordLandNotices,
   parseZapApiProject,
 } from "../worker/src/lib/zap_outcomes.mjs";
+import { buildLandPhaseView } from "../site/land_phase_spine.mjs";
+import { resolveStatutoryPhaseStart } from "../site/ulurp_statutory_clock.mjs";
 import { buildZapOutcomeRecord } from "../worker/src/zap_outcomes.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -151,4 +153,32 @@ test("public Land detail renders the phase-grouped spine", () => {
   assert.match(index, /land-phase-stepper|land-spine-lead/);
   assert.match(index, /land-spine-event/);
   assert.match(index, /record\.spine/);
+});
+
+// Fordham Landing South on December 28, 2026: the City shows the pre-hearing
+// review in progress since the evening of December 21, with a meeting on January 4.
+test("a step in progress starts when it began, not on its scheduled meeting", () => {
+  const upcoming = JSON.parse(readFileSync(
+    join(ROOT, "test/fixtures/zap_outcomes/scheduled_review_meeting_2025X0283.json"), "utf8",
+  ));
+  const record = parseZapApiProject(upcoming);
+  record.open_data = {
+    project_id: "2025X0283", public_status: "In Public Review",
+    current_milestone: "EAS - Community Board Referral", current_milestone_date: "2026-10-02",
+  };
+  const spine = buildLandEventSpine(record);
+  const { current } = buildLandPhaseView(spine, record);
+  assert.equal(current.phase_id, "cpc");
+  assert.equal(current.milestone_label, "Review Session - Pre-Hearing Review / Post Referral");
+  assert.equal(current.since, "2026-12-21");
+  assert.deepEqual(
+    { ...resolveStatutoryPhaseStart({ ...record, spine }, "cpc"), evidence_id: null },
+    { start_date: "2026-12-21", start_basis: "milestone_actual_start", evidence_id: null },
+  );
+  // The meeting itself keeps its own date for calendars.
+  assert.ok(record.milestones.some((row) => row.review_meeting_at === "2027-01-04T05:00:00.000Z"));
+
+  // A stored record from before the start day was kept says nothing, not the meeting date.
+  const older = JSON.parse(JSON.stringify(spine, (key, value) => (key === "started_on" ? undefined : value)));
+  assert.equal(buildLandPhaseView(older, record).current.since, null);
 });

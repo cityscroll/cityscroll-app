@@ -115,6 +115,17 @@ function eventTime(value, basis, certainty = "actual") {
   return date ? { value: date, precision: "day", basis, certainty } : null;
 }
 
+// The publisher stamps starts in UTC, so an evening in New York reads as the next day.
+const newYorkDay = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit",
+});
+function startedOn(value) {
+  const s = String(value || "").trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  const t = Date.parse(s);
+  return Number.isFinite(t) ? newYorkDay.format(t) : null;
+}
+
 function parseMilestone(item) {
   const a = item?.attributes || {};
   const actualEnd = eventTime(a["dcp-actualenddate"], "actual_end");
@@ -127,6 +138,8 @@ function parseMilestone(item) {
   // A published meeting date is the event itself; actual-end is the workflow close date.
   const time = reviewMeeting || actualEnd || actualStart || plannedEnd;
   if (!time) return null;
+  // `time` may be a scheduled meeting; the day the step itself began is separate.
+  const started = startedOn(a["dcp-actualstartdate"]);
   const sourceTitle = clean(a.milestonename) || clean(a["dcp-name"]);
   const sourceTitleField = clean(a.milestonename)
     ? "milestonename"
@@ -145,6 +158,7 @@ function parseMilestone(item) {
     sequence: Number.isFinite(Number(a["dcp-milestonesequence"]))
       ? Number(a["dcp-milestonesequence"])
       : null,
+    ...(started ? { started_on: started } : {}),
     time,
   };
 }
@@ -461,6 +475,7 @@ function milestoneEvent(milestone, record) {
     detail: milestone.outcome || milestone.status || null,
     status: milestone.status,
     outcome: milestone.outcome,
+    ...(milestone.started_on ? { started_on: milestone.started_on } : {}),
     time: milestone.time,
     source: source("zap-project-api", "Zoning Application Portal", record.portal_url),
     source_observation: milestone.source_observation || null,

@@ -196,6 +196,12 @@ function eventIsInProgress(event) {
   return status.includes("in progress");
 }
 
+/** The day a step began. A scheduled review meeting is not a start. */
+function eventStartedOn(event) {
+  return isoDate(event?.started_on)
+    || (event?.time?.basis === "review_meeting" ? null : isoDate(event?.time?.value));
+}
+
 function eventIsActualProgress(event) {
   if (event?._synthetic && event.kind === "open_data_status") return true;
   if (eventIsPlanned(event) || event?.kind === "city_record_notice_published") return false;
@@ -570,7 +576,7 @@ export function buildLandPhaseView(spine, opts = {}) {
   // Open Data current_milestone often lags (stranded CB referral after CPC vote).
   let currentMilestoneLabel = openDataMilestoneLabel || clean(inProgress?.title) || null;
   let currentMilestoneDate =
-    isoDate(inProgress?.time?.value) || isoDate(openData?.current_milestone_date) || null;
+    eventStartedOn(inProgress) || isoDate(openData?.current_milestone_date) || null;
   const openDataPhase = openDataMilestoneLabel
     ? mapMilestoneToPhase(openDataMilestoneLabel)
     : null;
@@ -591,7 +597,10 @@ export function buildLandPhaseView(spine, opts = {}) {
       null;
     if (preferred) {
       currentMilestoneLabel = clean(preferred.title) || currentMilestoneLabel;
-      currentMilestoneDate = isoDate(preferred.time?.value) || currentMilestoneDate;
+      // Open Data's date belongs to the earlier milestone, so it cannot stand in here.
+      currentMilestoneDate = eventIsInProgress(preferred)
+        ? eventStartedOn(preferred)
+        : isoDate(preferred.time?.value) || currentMilestoneDate;
     }
   }
 
