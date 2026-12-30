@@ -3,6 +3,8 @@
 // When a copy is older than its limit, the answer opens by saying so and links to
 // the City's own page.
 
+import { readingDay } from "./reading_day.mjs";
+
 const DAY_MS = 86_400_000;
 
 function kind(label, limitDays, cityPage, cityUpdates, sourceContractId) {
@@ -278,20 +280,17 @@ export function recordDatesForAnswer(tool, result, context = {}) {
   return answer(result, { nowMs: context.nowMs ?? Date.now() }, context);
 }
 
-const plainDate = (at) => new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "America/New_York" })
-  .format(new Date(at.length === 10 ? `${at}T12:00:00Z` : at));
-
 /** What the reader is told before the answer, when part of it comes from an old copy. */
 export function oldCopyNotice(dates) {
   return dates.filter((date) => date.state === "behind").map((date) => (
-    `Out of date: ${date.label}. We last read these on ${plainDate(date.last_read_at)}. Check the City's page: ${date.city_page}`
+    `Out of date: ${date.label}. We last read these on ${readingDay(date.last_read_at)}. Check the City's page: ${date.city_page}`
   )).join("\n");
 }
 
 /** The closing line that dates the kinds that are current. */
 export function recordDatesLine(dates) {
   const known = dates.filter((date) => date.state === "current");
-  return known.length ? `Last read from the City: ${known.map((date) => `${date.label} ${plainDate(date.last_read_at)}`).join("; ")}.` : "";
+  return known.length ? `Last read from the City: ${known.map((date) => `${date.label} ${readingDay(date.last_read_at)}`).join("; ")}.` : "";
 }
 
 /** A finished tool answer with its dates: in the structured result, and in the text. */
