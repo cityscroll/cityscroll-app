@@ -32,8 +32,10 @@ const checkOnly = process.argv.includes("--check");
 const history = JSON.parse(readFileSync(HISTORY, "utf8"));
 const notices = Array.isArray(history.notices) ? history.notices : [];
 const report = buildPropertyDispositionTimingReport(notices, {
-  // The pattern is as old as the notices it was worked out from.
-  generatedAt: `${history.observed_at}T12:00:00Z`,
+  // The pattern is as old as the notices it was worked out from. The day they were read is dated
+  // from its start in New York: noon was still to come on a morning read, and the release of the
+  // building and property files refuses a file dated in the future.
+  generatedAt: `${history.observed_at}T05:00:00Z`,
 });
 
 const evidence = {
