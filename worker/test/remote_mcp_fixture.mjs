@@ -416,6 +416,7 @@ export function createRemoteMcpFixtureEnv() {
           "official-lobby-influence-lookup": "20261229T235300Z-fixture00018",
           "agency-lobbying-funding": "20261225T015426Z-fixture00019",
           "legal-code": "20261229T235400Z-fixture00020",
+          "agency-fiscal-context": "20261230T004500Z-fixture00024",
           "official-committee-memberships-lookup": "20261229T235500Z-fixture00021",
           "ulurp-recommendations-lookup": "20261229T235600Z-fixture00022",
         },

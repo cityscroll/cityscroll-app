@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.source_vintage_observations.v1",
-  "generated_at": "2026-12-29T09:03:53.623Z",
+  "generated_at": "2026-12-30T00:07:00.000Z",
   "contract_count": 77,
   "observations": [
     {
@@ -1160,22 +1160,22 @@
         ]
       },
       "observed_coverage": {
-        "max_fiscal_year": 2022,
+        "max_fiscal_year": 2024,
         "max_date": null,
-        "fiscal_year_count": 43,
-        "row_count": 26101,
+        "fiscal_year_count": 45,
+        "row_count": 28125,
         "basis": "ibo_fiscal_history_receipt.coverage.fiscal_years"
       },
-      "publisher_vintage": "FY2022",
+      "publisher_vintage": "FY2024",
       "publisher_vintage_basis": "ibo_fiscal_history_source_manifest.publisher_vintage",
-      "publisher_last_updated_at": "2023-06-14T13:40:02.000Z",
+      "publisher_last_updated_at": "2025-09-30T14:25:33.000Z",
       "publisher_last_update_basis": "workbook http_last_modified (latest retained component)",
       "cityscroll_retrieval": {
         "status": "succeeded",
-        "retrieved_at": "2026-08-27T17:59:48.000Z",
+        "retrieved_at": "2026-12-30T00:07:00.000Z",
         "receipt_ref": "warehouse/sources/ibo-fiscal-history/materialized/receipt.json",
         "receipt_schema": "cityscroll.ibo_fiscal_history_receipt.v1",
-        "run_id": "ibo-fiscal-history:2026-08-27T17:59:48.000Z"
+        "run_id": "ibo-fiscal-history:2026-12-30T00:07:00.000Z"
       },
       "expected_cadence": "Annual fiscal-history workbook releases",
       "expected_lag_tolerance_days": 550,

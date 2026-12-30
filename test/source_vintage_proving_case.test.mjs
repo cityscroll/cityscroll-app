@@ -105,22 +105,22 @@ test("positive proof recomputes the real IBO corpus and matches the deterministi
     workbook_ids: ["ibo_agency_expenditures", "ibo_full_time_positions"],
   });
   assert.deepEqual(result.measured, {
-    row_count: 26101,
-    fiscal_years: Array.from({ length: 43 }, (_, index) => 1980 + index),
+    row_count: 28125,
+    fiscal_years: Array.from({ length: 45 }, (_, index) => 1980 + index),
     fiscal_year_min: 1980,
-    fiscal_year_max: 2022,
-    fiscal_year_count: 43,
+    fiscal_year_max: 2024,
+    fiscal_year_count: 45,
     fiscal_years_contiguous: true,
     row_count_by_workbook: {
-      ibo_agency_expenditures: 21801,
-      ibo_full_time_positions: 4300,
+      ibo_agency_expenditures: 23490,
+      ibo_full_time_positions: 4635,
     },
     malformed: [],
   });
   assert.equal(result.receipt.materialization_health.retrieval.status, "succeeded");
-  assert.equal(result.receipt.materialization_health.retrieval.retrieved_at, "2026-08-27T17:59:48.000Z");
+  assert.equal(result.receipt.materialization_health.retrieval.retrieved_at, "2026-12-30T00:07:00.000Z");
   assert.equal(result.receipt.materialization_health.ingestion_stale, false);
-  assert.equal(result.receipt.publisher_vintage.label, "FY2022");
+  assert.equal(result.receipt.publisher_vintage.label, "FY2024");
   assert.equal(result.receipt.classification.status, "source-vintage-stale");
   assert.equal(result.receipt.classification.ingestion_stale, false);
   assert.equal(result.receipt.newer_context_alternates[0].alternate_source_id, "comptroller-acfr");
@@ -185,7 +185,7 @@ test("failed retrieval is not reported as healthy and is distinct from publisher
   assert.ok(result.findings.includes("retrieval-not-materialized"));
   assert.ok(result.findings.includes("ingestion-failure-classified"));
   assert.equal(result.receipt.materialization_health.retrieval.status, "not-materialized");
-  assert.equal(result.receipt.publisher_vintage.label, "FY2022");
+  assert.equal(result.receipt.publisher_vintage.label, "FY2024");
 });
 
 test("missing and non-newer alternate evidence cannot prove semantic staleness", () => {
@@ -194,7 +194,7 @@ test("missing and non-newer alternate evidence cannot prove semantic staleness",
   assert.deepEqual(missing.receipt.newer_context_alternates, []);
 
   const notNewerAlternates = cloneAlternates();
-  notNewerAlternates.alternates[0].observed_coverage.max_fiscal_year = 2022;
+  notNewerAlternates.alternates[0].observed_coverage.max_fiscal_year = 2024;
   const notNewer = audit({ alternates: notNewerAlternates });
   assert.ok(notNewer.findings.includes("alternate-not-newer"));
   assert.deepEqual(notNewer.receipt.newer_context_alternates, []);
@@ -203,11 +203,11 @@ test("missing and non-newer alternate evidence cannot prove semantic staleness",
 test("an attempted cross-series extension fails without changing the IBO corpus", () => {
   const before = digest(OBSERVATIONS_PATH);
   const firstRow = JSON.parse(observationsText.split("\n").find(Boolean));
-  firstRow.fiscal_year = 2023;
+  firstRow.fiscal_year = 2025;
   const extension = `${JSON.stringify(firstRow)}\n`;
   const result = audit({ observationsText: `${observationsText}${extension}${extension}` });
   assert.ok(result.findings.includes("cross-series-extension"));
-  assert.equal(result.measured.fiscal_year_max, 2023);
+  assert.equal(result.measured.fiscal_year_max, 2025);
   // Two rows share one fiscal year beyond the vintage: the boundary counts
   // observation rows, not distinct fiscal years.
   assert.equal(result.receipt.boundary.observations_beyond_publisher_vintage, 2);

@@ -1,17 +1,17 @@
 # IBO fiscal-history source contract
 
-This warehouse source retains the two Excel files linked from the Independent Budget Office fiscal-history tables. The office now publishes those tables from its [data center](https://www.ibo.nyc.gov/content/data-center). The direct files are checkpointed under `warehouse/sources/ibo-fiscal-history/`; their hashes, retrieval timestamp, and source metadata are in `source_manifest.json`.
+This warehouse source retains the two Excel files linked from the Independent Budget Office fiscal-history tables. The office now publishes those tables from its [data center](https://www.ibo.nyc.gov/content/data-center). The direct files are checkpointed under `warehouse/sources/ibo-fiscal-history/`; their hashes, retrieval timestamp, and source metadata are in `source_manifest.json`. The daily background read asks whether either file changed. When one has, it reads both again, describes them with `--read-at`, and publishes the agency fiscal files. The checkpoint here is the edition read on 2026-12-30 and is moved by hand.
 
 ## Publisher artifacts
 
 | Workbook | Canonical download | Vintage and coverage | Selected sheet | Publisher unit / definition |
 | --- | --- | --- | --- | --- |
-| Agency Expenditures | `https://www.ibo.nyc.gov/assets/ibo/downloads/pdf/fiscal-history/data-fiscal-history/agency-expenditures.xlsx` | FY1980–FY2022 in the checkpoint; the publisher file checked on 2026-12-10 does not match that checkpoint | `In $000's` (the workbook also contains `DETAIL`) | Thousands of US dollars; Personal Services, Other Than Personal Services, intra-city deduction, prior-year adjustments, and total department expenditures |
-| Actual Full-Time Positions | `https://www.ibo.nyc.gov/assets/ibo/downloads/pdf/fiscal-history/data-fiscal-history/actual-full-time-positions.xlsx` | FY1980–FY2022 in the checkpoint; the publisher file checked on 2026-12-10 does not match that checkpoint | `ALL FUNDS` | Actual full-time positions reported as of June 30 for each year |
+| Agency Expenditures | `https://www.ibo.nyc.gov/assets/ibo/downloads/pdf/fiscal-history/data-fiscal-history/agency-expenditures.xlsx` | FY1980–FY2024; changed by the publisher on 2025-09-30 | `In $000's` (the workbook also contains `DETAIL`) | Thousands of US dollars; Personal Services, Other Than Personal Services, intra-city deduction, prior-year adjustments, and total department expenditures |
+| Actual Full-Time Positions | `https://www.ibo.nyc.gov/assets/ibo/downloads/pdf/fiscal-history/data-fiscal-history/actual-full-time-positions.xlsx` | FY1980–FY2024; changed by the publisher on 2025-03-26 | `ALL FUNDS` | Actual full-time positions reported as of June 30 for each year |
 
-On 2026-12-10 the previous page `https://ns2.ibo.nyc.ny.us/fiscalhistory.html` returned 403, and the previous workbook paths on that host returned 404. The same paths on `www.ibo.nyc.ny.us` redirected to the office homepage. The data center lists the two workbooks at the URLs above. Those current files do not match the checkpoint hashes from the 2026-08-27 retrieval, so the served series remains that last verified release. The manifest keeps the old download URLs as `checkpoint_download_url`.
+On 2026-12-10 the previous page `https://ns2.ibo.nyc.ny.us/fiscalhistory.html` returned 403, and the previous workbook paths on that host returned 404. The same paths on `www.ibo.nyc.ny.us` redirected to the office homepage. The data center lists the two workbooks at the URLs above.
 
-New York City's fiscal year begins July 1 and ends June 30; the year label is the calendar year in which it ends. The current workbook files stop at FY2022. No FY2023 or later number is inferred.
+New York City's fiscal year begins July 1 and ends June 30; the year label is the calendar year in which it ends. The current workbook files stop at FY2024. No later number is inferred.
 
 ## Expenditure semantics
 
@@ -27,7 +27,7 @@ The staffing workbook's title is `Actual Full-Time Positions`, its cell A2 says 
 
 The staffing rows include components such as DOE pedagogical/non-pedagogical, Police uniform/civilian/transit/housing, Fire uniform/civilian/EMS, Correction uniform/civilian, and Sanitation uniform/civilian. Those source rows remain separate. The ingestion does not silently merge them into a parent agency or sum overlapping components. The publisher's `Total` row is retained as the staffing reconciliation measure.
 
-Blank cells are null observations, while numeric zero is preserved as zero. For example, the Veterans' Services row has values only for its published later-year span. The parser recognizes publisher missing/suppressed markers and numeric cells with currency, comma, parentheses, or footnote formatting without discarding the original spelling; any other non-empty non-numeric cell fails the run.
+Blank cells are null observations, while numeric zero is preserved as zero. For example, the Veterans' Services row has values only for its published later-year span. The parser recognizes publisher missing/suppressed markers and numeric cells with currency, comma, parentheses, or footnote formatting without discarding the original spelling; a spreadsheet error such as `#VALUE!` becomes a null with the status `publisher_formula_error`; any other non-empty non-numeric cell fails the run. The FY2024 edition has one such cell, the Mayoralty's FY2019 prior-year adjustment.
 
 ## Identity and execution
 
@@ -52,4 +52,4 @@ The read-only source-vintage audit recomputes coverage from the committed JSONL 
 node tools/audit_source_vintage.mjs --source ibo-fiscal-history
 ```
 
-Its tracked receipt at `warehouse/sources/ibo-fiscal-history/audit/source_vintage_audit.json` records the measured FY1980–FY2022 frontier, 26,101 observations, the FY2022 publisher vintage, retrieval health, and the verified Comptroller ACFR FY2025 context pointer. Successful retrieval and newer publisher context are separate facts: this audit classifies the IBO artifact as `source-vintage-stale` with `ingestion_stale=false`. It never writes the observation corpus; extending the IBO series is a separate follow-on.
+Its tracked receipt at `warehouse/sources/ibo-fiscal-history/audit/source_vintage_audit.json` records the measured FY1980–FY2024 frontier, 28,125 observations, the FY2024 publisher vintage, retrieval health, and the verified Comptroller ACFR FY2025 context pointer. Successful retrieval and newer publisher context are separate facts: this audit classifies the IBO artifact as `source-vintage-stale` with `ingestion_stale=false`. It never writes the observation corpus; extending the IBO series is a separate follow-on.

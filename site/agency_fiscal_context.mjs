@@ -7,10 +7,11 @@ import {
 export const AGENCY_FISCAL_CONTEXT_SCHEMA = "cityscroll.agency_fiscal_context.v1";
 export const AGENCY_FISCAL_CONTEXT_METHOD = "agency_fiscal_context_ibo_authoritative_exact_id_join_v2";
 export const AGENCY_FISCAL_CONTEXT_URL = "data/agency_fiscal_context.json";
+/** The smaller document the agency pages are built from. */
+export const AGENCY_FISCAL_INDEX_URL = "data/agency_fiscal_agency_index.json";
 export const IBO_FISCAL_HISTORY_SOURCE = Object.freeze({
   publisher: "New York City Independent Budget Office",
   source_page_url: "https://www.ibo.nyc.gov/content/data-center",
-  publisher_vintage: "FY2022",
   fiscal_year_convention: "NYC fiscal year is named for the calendar year in which it ends; each column is the fiscal year ending June 30.",
   expenditure_workbook: "AgencyExpenditures.xlsx",
   staffing_workbook: "FullTimePositions.xlsx",
@@ -52,7 +53,7 @@ function addMeasure(target, key, row) {
     source_system: "ibo-fiscal-history",
     source_workbook: clean(row.source_workbook),
     source_sheet: clean(row.source_sheet),
-    source_vintage: clean(row.source_vintage) || IBO_FISCAL_HISTORY_SOURCE.publisher_vintage,
+    source_vintage: clean(row.source_vintage),
     source_cell: clean(row.source_cell),
     publisher_measure: clean(row.publisher_measure),
     unit: clean(row.unit),
@@ -97,7 +98,7 @@ function fiscalHistoryByAgency(rows) {
           source_system: "ibo-fiscal-history",
           source_workbook: clean(row.source_workbook),
           source_sheet: clean(row.source_sheet),
-          source_vintage: clean(row.source_vintage) || IBO_FISCAL_HISTORY_SOURCE.publisher_vintage,
+          source_vintage: clean(row.source_vintage),
           source_cell: clean(row.source_cell),
           publisher_measure: clean(row.publisher_measure),
           unit: clean(row.unit),
@@ -294,6 +295,22 @@ function contextStatus(fiscal) {
   return fiscal.history_source === "ibo_authoritative" ? "matched" : "fallback";
 }
 
+const INDEX_LEAVES_OUT = new Set(["original_registered_value", "payment_contract_count", "measure_provenance"]);
+
+/** The agency pages' document: every agency, without cell references and empty year values. */
+export function agencyFiscalIndex(context, sourceSha256) {
+  return {
+    source_sha256: sourceSha256,
+    generated_at: context.generated_at,
+    by_agency: Object.fromEntries(Object.entries(context.by_agency).map(([id, agency]) => [id, {
+      ...agency,
+      years: agency.years.map((year) => Object.fromEntries(
+        Object.entries(year).filter(([key, value]) => value != null && !INDEX_LEAVES_OUT.has(key)),
+      )),
+    }])),
+  };
+}
+
 export function buildAgencyFiscalContext({
   fiscalRows = [],
   fallbackFiscalRows = [],
@@ -305,6 +322,9 @@ export function buildAgencyFiscalContext({
   paymentProjection = {},
   generatedAt = null,
 } = {}) {
+  // The edition is the one the receipt names, so a page never states a year
+  // the workbook behind it does not hold.
+  const iboSource = { ...IBO_FISCAL_HISTORY_SOURCE, publisher_vintage: clean(iboReceipt?.publisher_vintage) };
   const fiscal = fiscalHistoryByAgency(fiscalRows);
   const legacyFiscal = legacyFiscalHistoryByAgency(fallbackFiscalRows, fallbackFiscalContext);
   for (const [agencyId, agency] of legacyFiscal) {
@@ -405,7 +425,7 @@ export function buildAgencyFiscalContext({
         identity_resolver: "site/agency_identity.mjs",
         fiscal_history_status: fiscalStatus,
         fiscal_history_source: fiscalAgency?.history_source || null,
-        fiscal_source: fiscalStatus === "matched" ? IBO_FISCAL_HISTORY_SOURCE : null,
+        fiscal_source: fiscalStatus === "matched" ? iboSource : null,
         fallback_source: fiscalStatus === "fallback" ? LEGACY_FISCAL_CONTEXT_SOURCE : null,
         fiscal_receipt_schema: iboReceipt.schema || null,
         registered_contract_source: {
@@ -436,7 +456,7 @@ export function buildAgencyFiscalContext({
     generated_at: generatedAt,
     sources: {
       fiscal_history: {
-        ...IBO_FISCAL_HISTORY_SOURCE,
+        ...iboSource,
         receipt_schema: iboReceipt.schema || null,
         retrieval_timestamp: iboReceipt.retrieval_timestamp || null,
       },
@@ -518,10 +538,11 @@ export function renderAgencyFiscalContextSection(context) {
     ...(context.provenance?.payment_years || []),
   ].sort((left, right) => left - right))];
   const agency = context.procurement_agency_name || context.agency_name || context.agency_id || "this agency";
+  const vintage = context.provenance?.fiscal_source?.publisher_vintage || null;
   const unknownNotice = context.status === "unknown"
     ? `<p class="agency-fiscal-context-status" data-fiscal-context-status="unknown"><strong>Fiscal context: Unknown.</strong> No exact IBO agency identifier matched a fiscal-history record for this agency.</p>`
     : context.status === "matched"
-      ? `<p class="agency-fiscal-context-status" data-fiscal-context-status="matched">IBO fiscal history: ${esc(yearsLabel(context.fiscal_history?.years || []))}; publisher vintage FY2022.</p>`
+      ? `<p class="agency-fiscal-context-status" data-fiscal-context-status="matched">IBO fiscal history: ${esc(yearsLabel(context.fiscal_history?.years || []))}${vintage ? `; publisher vintage ${esc(vintage)}` : ""}.</p>`
       : `<p class="agency-fiscal-context-status" data-fiscal-context-status="fallback">Fiscal history: ${esc(yearsLabel(context.fiscal_history?.years || []))}.</p>`;
   const renderTable = (tableRows, era, heading, caption, columns) => `<section class="agency-fiscal-context-era" data-fiscal-era="${era}" aria-labelledby="agency-fiscal-context-${era}-heading"><h3 id="agency-fiscal-context-${era}-heading">${heading}</h3><div class="agency-fiscal-context-table-wrap" tabindex="0" aria-label="${caption}"><table class="agency-fiscal-context-table"><caption>${caption}</caption><thead><tr><th scope="col">FY</th>${columns.map((column) => `<th scope="col">${column.label}</th>`).join("")}</tr></thead><tbody>${tableRows.map((row) => {
     const contractHref = row.registered_contract_count != null
@@ -541,7 +562,7 @@ export function renderAgencyFiscalContextSection(context) {
     { key: "registered_contract_count", label: "Registered contracts", kind: "integer" },
     { key: "actual_payment_amount", label: "Actual payments", kind: "currency" },
   ]) : ""}</div><p class="agency-fiscal-context-status agency-fiscal-context-footnote">Current snapshots cover IBO fiscal years ${esc(yearsLabel(context.fiscal_history?.years || []))} and procurement/payment years ${esc(yearsLabel(procurementPaymentYears))}. A dash means the publisher does not report that measure for that year.</p><p class="agency-fiscal-context-status">Showing the latest ten IBO fiscal years plus every current procurement/payment year; the full IBO history remains in the materialized source.</p>` : `<p class="agency-fiscal-context-status" data-fiscal-context-status="unknown">No fiscal-year observations are available for this agency.</p>`;
-  const provenance = `<div class="agency-fiscal-context-provenance"><h3>Sources and measure definitions</h3><ul><li><a href="${esc(IBO_FISCAL_HISTORY_SOURCE.source_page_url)}">IBO New York City Fiscal History</a>: actual department expenditures in publisher $000s, shown here in USD; staffing is actual full-time positions reported as of June 30. Publisher vintage FY2022.</li><li><a href="https://a0333-passportpublic.nyc.gov/contracts.html">PASSPort Public procurement records</a>: registered contract values and counts are a point-in-time snapshot of current registered value, not actual spending.</li><li><a href="https://www.checkbooknyc.com/">Checkbook NYC</a>, the Comptroller's spending ledger: actual payment amounts and transaction counts, not registered contract values.</li></ul><p>These sources use different accounting scopes.</p></div>`;
+  const provenance = `<div class="agency-fiscal-context-provenance"><h3>Sources and measure definitions</h3><ul><li><a href="${esc(IBO_FISCAL_HISTORY_SOURCE.source_page_url)}">IBO New York City Fiscal History</a>: actual department expenditures in publisher $000s, shown here in USD; staffing is actual full-time positions reported as of June 30.${vintage ? ` Publisher vintage ${esc(vintage)}.` : ""}</li><li><a href="https://a0333-passportpublic.nyc.gov/contracts.html">PASSPort Public procurement records</a>: registered contract values and counts are a point-in-time snapshot of current registered value, not actual spending.</li><li><a href="https://www.checkbooknyc.com/">Checkbook NYC</a>, the Comptroller's spending ledger: actual payment amounts and transaction counts, not registered contract values.</li></ul><p>These sources use different accounting scopes.</p></div>`;
   const rankingEntries = [
     ["ibo_actual_expenditures", "IBO actual expenditures"],
     ["ibo_staffing", "IBO staffing measure"],

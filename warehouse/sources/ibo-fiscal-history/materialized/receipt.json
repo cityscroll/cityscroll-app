@@ -1,7 +1,7 @@
 {
   "coverage": {
-    "alias_matched_label_count": 25,
-    "exact_matched_label_count": 33,
+    "alias_matched_label_count": 26,
+    "exact_matched_label_count": 37,
     "fiscal_years": [
       1980,
       1981,
@@ -45,7 +45,9 @@
       2019,
       2020,
       2021,
-      2022
+      2022,
+      2023,
+      2024
     ],
     "mapping_decisions": [
       {
@@ -154,6 +156,13 @@
         "status": "exact"
       },
       {
+        "basis": "shared_agency_identity_canonical_surface",
+        "canonical_agency_id": "commission-on-racial-equity",
+        "canonical_agency_name": "Commission on Racial Equity",
+        "source_agency_name": "COMMISSION ON RACIAL EQUITY",
+        "status": "exact"
+      },
+      {
         "basis": "shared_agency_identity_unmatched",
         "canonical_agency_id": null,
         "canonical_agency_name": null,
@@ -243,6 +252,13 @@
         "canonical_agency_name": null,
         "source_agency_name": "Commission on Public Information",
         "status": "unresolved"
+      },
+      {
+        "basis": "shared_agency_identity_canonical_surface",
+        "canonical_agency_id": "commission-on-racial-equity",
+        "canonical_agency_name": "Commission on Racial Equity",
+        "source_agency_name": "Commission on Racial Equity",
+        "status": "exact"
       },
       {
         "basis": "shared_agency_identity_unmatched",
@@ -728,6 +744,13 @@
         "status": "unresolved"
       },
       {
+        "basis": "shared_agency_identity_canonical_surface",
+        "canonical_agency_id": "office-of-racial-equity",
+        "canonical_agency_name": "Office of Racial Equity",
+        "source_agency_name": "OFFICE OF RACIAL EQUITY",
+        "status": "exact"
+      },
+      {
         "basis": "shared_agency_identity_unmatched",
         "canonical_agency_id": null,
         "canonical_agency_name": null,
@@ -749,6 +772,13 @@
         "status": "exact"
       },
       {
+        "basis": "shared_agency_identity_explicit_alias_or_successor_surface",
+        "canonical_agency_id": "criminal-justice-coordinator",
+        "canonical_agency_name": "Criminal Justice Coordinator",
+        "source_agency_name": "Office of Criminal Justice",
+        "status": "alias"
+      },
+      {
         "basis": "shared_agency_identity_unmatched",
         "canonical_agency_id": null,
         "canonical_agency_name": null,
@@ -761,6 +791,13 @@
         "canonical_agency_name": null,
         "source_agency_name": "Office of Prosecution - Special Narcotics",
         "status": "unresolved"
+      },
+      {
+        "basis": "shared_agency_identity_canonical_surface",
+        "canonical_agency_id": "office-of-racial-equity",
+        "canonical_agency_name": "Office of Racial Equity",
+        "source_agency_name": "Office of Racial Equity",
+        "status": "exact"
       },
       {
         "basis": "shared_agency_identity_canonical_surface",
@@ -912,62 +949,62 @@
     ],
     "null_rates_by_measure": {
       "full_time_positions": {
-        "null_count": 53,
-        "null_rate": 0.01245,
-        "row_count": 4257
+        "null_count": 54,
+        "null_rate": 0.011765,
+        "row_count": 4590
       },
       "interfund_agreements": {
         "null_count": 0,
         "null_rate": 0.0,
-        "row_count": 43
+        "row_count": 45
       },
       "less_intra_city": {
-        "null_count": 0,
-        "null_rate": 0.0,
-        "row_count": 4343
+        "null_count": 133,
+        "null_rate": 0.028419,
+        "row_count": 4680
       },
       "other_than_personal_services": {
-        "null_count": 0,
-        "null_rate": 0.0,
-        "row_count": 4343
+        "null_count": 132,
+        "null_rate": 0.028205,
+        "row_count": 4680
       },
       "personal_services": {
-        "null_count": 0,
-        "null_rate": 0.0,
-        "row_count": 4343
+        "null_count": 132,
+        "null_rate": 0.028205,
+        "row_count": 4680
       },
       "prior_year_adjustments": {
-        "null_count": 0,
-        "null_rate": 0.0,
-        "row_count": 4343
+        "null_count": 134,
+        "null_rate": 0.028632,
+        "row_count": 4680
       },
       "total_citywide_expenditures": {
         "null_count": 0,
         "null_rate": 0.0,
-        "row_count": 43
+        "row_count": 45
       },
       "total_citywide_expenditures_less_interfund": {
         "null_count": 0,
         "null_rate": 0.0,
-        "row_count": 43
+        "row_count": 45
       },
       "total_department_expenditures": {
-        "null_count": 0,
-        "null_rate": 0.0,
-        "row_count": 4300
+        "null_count": 132,
+        "null_rate": 0.028479,
+        "row_count": 4635
       },
       "total_full_time_positions": {
         "null_count": 0,
         "null_rate": 0.0,
-        "row_count": 43
+        "row_count": 45
       }
     },
-    "row_count": 26101,
+    "row_count": 28125,
     "row_count_by_workbook": {
-      "ibo_agency_expenditures": 21801,
-      "ibo_full_time_positions": 4300
+      "ibo_agency_expenditures": 23490,
+      "ibo_full_time_positions": 4635
     },
-    "source_label_count": 123,
+    "source_label_count": 128,
     "source_labels": [
       "Administration for Children's Services",
       "Board of Correction",
@@ -984,6 +1021,7 @@
       "Borough President - Staten Island",
       "Brooklyn Public Library",
       "Business Integrity Commission",
+      "COMMISSION ON RACIAL EQUITY",
       "CUNY - Community Colleges non-pedagogical",
       "CUNY - Community Colleges pedagogical",
       "CUNY - Senior Colleges",
@@ -997,6 +1035,7 @@
       "Civilian Complaint Review Board",
       "Commission on Human Rights",
       "Commission on Public Information",
+      "Commission on Racial Equity",
       "Community Boards",
       "Conflicts of Interest Board",
       "Criminal Justice Coordinating Council",
@@ -1066,11 +1105,14 @@
       "NYC Health and Hospital Corporation",
       "NYC Taxi and Limousine Commission",
       "New York Public Library",
+      "OFFICE OF RACIAL EQUITY",
       "Office of Administrative Trials & Hearings",
       "Office of Administrative Trials and Hearings",
       "Office of Collective Bargaining",
+      "Office of Criminal Justice",
       "Office of Payroll Administration",
       "Office of Prosecution - Special Narcotics",
+      "Office of Racial Equity",
       "Office of the Actuary",
       "Office of the Comptroller",
       "Payroll Administration",
@@ -1097,8 +1139,8 @@
   },
   "generated_from": {
     "source_hashes": {
-      "ibo_agency_expenditures": "d2b8b8c464567c5a25b16e2c35123536cf24eb6f1163dd5d336205b68f199f30",
-      "ibo_full_time_positions": "0f226adeb38dd5cedc94386da0bbfeb274faabed81f081217dca0b2d191043c2"
+      "ibo_agency_expenditures": "15d416a752f06fb07d014e2390c79157cc9d8a84fa1ad50e6b53a1d2939ec436",
+      "ibo_full_time_positions": "8c76889e6b4b0280b70c080c5bf29699fa6ab454c5f12c983be64dd5f1b93f25"
     },
     "source_manifest": "warehouse/sources/ibo-fiscal-history/source_manifest.json"
   },
@@ -1131,14 +1173,14 @@
         "value_in_usd_status",
         "conversion_factor"
       ],
-      "row_count": 26101,
+      "row_count": 28125,
       "status": "materialized",
       "table": "ibo_fiscal_history"
     },
     "observations_csv": "warehouse/sources/ibo-fiscal-history/materialized/observations.csv",
     "observations_jsonl": "warehouse/sources/ibo-fiscal-history/materialized/observations.jsonl"
   },
-  "publisher_vintage": "FY2022",
+  "publisher_vintage": "FY2024",
   "reconciliation": {
     "expenditures": {
       "meaning": "sum of source agency TOTAL DEPT. rows should equal publisher Total Citywide Expenditures; the less-interfund line is a separate publisher measure",
@@ -1182,10 +1224,12 @@
         "2016": 79981286.599,
         "2017": 83463147.659,
         "2018": 87931291.041,
-        "2019": 91779218.989,
+        "2019": 91779354.434,
         "2020": 95098950.646,
         "2021": 100000809.393,
-        "2022": 105924835.894
+        "2022": 105924835.894,
+        "2023": 108177068.391,
+        "2024": 112972983.346
       },
       "publisher_citywide_total": {
         "1980": 13548031.432,
@@ -1227,10 +1271,12 @@
         "2016": 80538508.607,
         "2017": 84095875.859,
         "2018": 88568143.054,
-        "2019": 92431090.079,
+        "2019": 92431225.524,
         "2020": 95748857.591,
         "2021": 100635150.092,
-        "2022": 106579498.112
+        "2022": 106579498.112,
+        "2023": 108875591.897,
+        "2024": 113715191.583
       },
       "sum_minus_publisher_total": {
         "1980": 0.0,
@@ -1272,10 +1318,12 @@
         "2016": 0.0,
         "2017": 0.0,
         "2018": 0.0,
-        "2019": 0.0,
+        "2019": -135.445,
         "2020": 0.0,
         "2021": 0.0,
-        "2022": 0.0
+        "2022": 0.0,
+        "2023": 0.0,
+        "2024": 0.51
       },
       "sum_source_agency_total": {
         "1980": 13548031.432,
@@ -1320,7 +1368,9 @@
         "2019": 92431090.079,
         "2020": 95748857.591,
         "2021": 100635150.092,
-        "2022": 106579498.112
+        "2022": 106579498.112,
+        "2023": 108875591.897,
+        "2024": 113715192.093
       },
       "unit": "USD_thousands"
     },
@@ -1369,11 +1419,13 @@
         "2019": 300442.0,
         "2020": 300446.0,
         "2021": 291101.0,
-        "2022": 282498.0
+        "2022": 282498.0,
+        "2023": 281917.0,
+        "2024": 283971.0
       },
       "unit": "positions"
     }
   },
-  "retrieval_timestamp": "2026-08-27T17:59:48Z",
+  "retrieval_timestamp": "2026-12-30T00:07:00Z",
   "schema": "cityscroll.ibo_fiscal_history_receipt.v1"
 }

@@ -1691,12 +1691,12 @@
         "reason_codes": [],
         "clocks": {
           "publisher_updated": {
-            "at": "2023-06-14T13:40:02.000Z",
+            "at": "2025-09-30T14:25:33.000Z",
             "state": "KNOWN",
             "basis": "publisher_record"
           },
           "cityscroll_checked_acquired": {
-            "at": "2026-08-27T17:59:48.000Z",
+            "at": "2026-12-30T00:07:00.000Z",
             "state": "KNOWN",
             "basis": "cityscroll_acquisition"
           },
@@ -1714,14 +1714,14 @@
       },
       "source_vintage": {
         "observed_coverage": {
-          "max_fiscal_year": 2022,
+          "max_fiscal_year": 2024,
           "max_date": null
         },
-        "publisher_vintage": "FY2022",
-        "retrieved_at": "2026-08-27T17:59:48.000Z",
+        "publisher_vintage": "FY2024",
+        "retrieved_at": "2026-12-30T00:07:00.000Z",
         "expected_lag_tolerance_days": 550,
         "current_lag": {
-          "value": 3,
+          "value": 1,
           "unit": "fiscal_years"
         },
         "status": "source-vintage-stale",

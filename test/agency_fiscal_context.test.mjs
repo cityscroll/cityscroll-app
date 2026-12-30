@@ -29,7 +29,7 @@ function build(options = {}) {
     fiscalRows,
     registeredRows: contractRows,
     paymentRows,
-    iboReceipt: { schema: "cityscroll.ibo_fiscal_history_receipt.v1", retrieval_timestamp: "2026-08-27T00:00:00Z" },
+    iboReceipt: { schema: "cityscroll.ibo_fiscal_history_receipt.v1", publisher_vintage: "FY2022", retrieval_timestamp: "2026-08-27T00:00:00Z" },
     contractProjection: { schema: "cityscroll.analytics_registered_contracts.v1", snapshot_date: "2026-08-26", population_definition: "one row per exact contract" },
     paymentProjection: { schema: "cityscroll.analytics_payments.v1", snapshot_date: "2026-08-26", population_definition: "independent Checkbook Spending population" },
     generatedAt: "fixture",

@@ -281,6 +281,7 @@ test("fiscal strip cites IBO measures and does not label them as an expense budg
     fiscal_context: {
       status: "matched",
       fiscal_history: { years: [2021, 2022] },
+      provenance: { fiscal_source: { publisher_vintage: "FY2022" } },
       years: [
         { fiscal_year: 2021, ibo_actual_expenditures: 10, ibo_staffing: 3 },
         { fiscal_year: 2022, ibo_actual_expenditures: 2500, ibo_staffing: 40 },

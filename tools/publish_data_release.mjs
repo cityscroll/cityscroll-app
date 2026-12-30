@@ -342,6 +342,22 @@ export function registryDatasetSkipReason(entry, { rootDir = ROOT, channelDoc = 
   return null;
 }
 
+/**
+ * When a file says its source was read, for datasets whose registry row names
+ * the field (`*` is the first entry of a map). A release is named by its read
+ * time, and Data health shows that time, so publishing an August copy in
+ * December must not date it December.
+ */
+export function documentReadAt(entry, rootDir = ROOT, readText = (file) => readFileSync(file, "utf8")) {
+  if (!entry.read_date) return null;
+  const document = JSON.parse(readText(path.resolve(rootDir, entry.read_date.document)));
+  const said = entry.read_date.field.split(".")
+    .reduce((value, key) => (key === "*" ? Object.values(value || {})[0] : value?.[key]), document);
+  const at = Date.parse(said);
+  if (typeof said !== "string" || !Number.isFinite(at)) throw new Error(`${entry.dataset_id} does not say when it was read (${entry.read_date.field})`);
+  return new Date(at).toISOString();
+}
+
 export function duplicatePublishedRoutes(registry) {
   const owners = new Map();
   const duplicates = [];
@@ -920,6 +936,14 @@ async function main() {
           out.push({ dataset_id: entry.dataset_id, changed: false, skipped: skip });
           continue;
         }
+        let readAt = null;
+        try {
+          readAt = documentReadAt(entry, rootDir);
+        } catch (error) {
+          console.error(`registry pass kept the served release of ${entry.dataset_id}: ${error.message}`);
+          out.push({ dataset_id: entry.dataset_id, changed: false, skipped: "read_date_unknown" });
+          continue;
+        }
         out.push(await publishDatasetRelease({
           datasetId: entry.dataset_id,
           paths: entry.paths,
@@ -927,7 +951,7 @@ async function main() {
           rootDir,
           store,
           channel: opts.channel,
-          observedAt: opts.observedAt || new Date().toISOString(),
+          observedAt: opts.observedAt || readAt || new Date().toISOString(),
           concurrency: opts.concurrency,
           dryRun: opts.dryRun,
         }));

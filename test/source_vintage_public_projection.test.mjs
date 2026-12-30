@@ -81,17 +81,17 @@ function iboClassification() {
   return { ibo, alternate, classification };
 }
 
-test("IBO public vintage keeps FY2022 coverage beside a FY2025 ACFR pointer", () => {
+test("IBO public vintage keeps FY2024 coverage beside a FY2025 ACFR pointer", () => {
   const { ibo, alternate, classification } = iboClassification();
   assert.equal(classification.status, "source-vintage-stale");
   assert.equal(classification.ingestion_stale, false);
   const vintage = publicSourceVintage({ observation: ibo, classification, alternate });
   assert.equal(vintage.status, "source-vintage-stale");
   assert.equal(vintage.observed_coverage.max_fiscal_year, FIXTURE.observed_coverage.max_fiscal_year);
-  assert.equal(vintage.publisher_vintage, "FY2022");
-  assert.equal(vintage.retrieved_at, "2026-08-27T17:59:48.000Z");
+  assert.equal(vintage.publisher_vintage, "FY2024");
+  assert.equal(vintage.retrieved_at, "2026-12-30T00:07:00.000Z");
   assert.equal(vintage.expected_lag_tolerance_days, 550);
-  assert.deepEqual(vintage.current_lag, { value: 3, unit: "fiscal_years" });
+  assert.deepEqual(vintage.current_lag, { value: 1, unit: "fiscal_years" });
   assert.equal(vintage.newer_source.url, "https://comptroller.nyc.gov/reports/annual-comprehensive-financial-reports/");
   assert.equal(vintage.newer_source.artifact_url, "https://comptroller.nyc.gov/wp-content/uploads/documents/ACFR-2025-7-28-2026.pdf");
   assert.equal(vintage.newer_source.observed_coverage.max_fiscal_year, 2025);
@@ -185,7 +185,7 @@ test("public health projection allowlists vintage beside ingestion clocks", () =
   }), []);
   assert.deepEqual(publicSourceHealthProjectionLeaks(projection), []);
   const text = JSON.stringify(projection);
-  assert.doesNotMatch(text, /receipt_ref|warehouse\/sources|agency-fiscal-context|row_count|26101/);
+  assert.doesNotMatch(text, /receipt_ref|warehouse\/sources|agency-fiscal-context|row_count|28125/);
   assert.doesNotMatch(text, /CURRENT|MISSING|facts generated/);
 });
 
@@ -206,7 +206,7 @@ test("backstage vintage retains receipts and consumers without replacing IBO ser
   });
   assert.equal(backstage.status, "source-vintage-stale");
   assert.equal(backstage.ingestion_stale, false);
-  assert.equal(backstage.observed_coverage.row_count, 26101);
+  assert.equal(backstage.observed_coverage.row_count, 28125);
   assert.match(backstage.retrieval.receipt_ref, /warehouse\/sources\/ibo-fiscal-history/);
   assert.deepEqual(backstage.downstream_consumer_ids, ["agency-fiscal-context"]);
   assert.equal(backstage.newer_alternates[0].replacement_eligible, false);
@@ -245,15 +245,15 @@ test("Data health HTML keeps vintage labels off the ingestion clocks", () => {
   );
   const html = renderDataHealthDocument(buildDataHealthView(projection));
   assert.match(html, /NYC Independent Budget Office fiscal history/);
-  assert.match(html, /Observed through FY2022/);
+  assert.match(html, /Observed through FY2024/);
   assert.match(html, /Publisher vintage/);
-  assert.match(html, /FY2022/);
-  assert.match(html, /August 27, 2026/);
+  assert.match(html, /FY2024/);
+  assert.match(html, /December 30, 2026/);
   assert.match(html, /source-vintage-stale/);
   assert.match(html, /https:\/\/comptroller\.nyc\.gov\/reports\/annual-comprehensive-financial-reports\//);
   assert.match(html, /FY2025/);
   assert.match(html, /Publisher updated/);
   assert.match(html, /CityScroll last checked/);
   assert.ok(html.indexOf("data-health-condition") < html.indexOf("data-health-vintage"));
-  assert.doesNotMatch(html, /26101|receipt_ref|agency-fiscal-context|CURRENT|MISSING/);
+  assert.doesNotMatch(html, /28125|receipt_ref|agency-fiscal-context|CURRENT|MISSING/);
 });

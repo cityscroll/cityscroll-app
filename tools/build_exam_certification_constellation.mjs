@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -14,6 +15,7 @@ import {
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUTPUT = join(ROOT, "site/data/exam_certification_constellation.json");
+const AGENCY_REFS_OUTPUT = join(ROOT, "site/data/exam_certification_agency_refs.json");
 const DATASET_URL = `https://data.cityofnewyork.us/resource/${CERTIFICATION_SOURCE_DATASET}.json`;
 const LANDING_PAGE = `https://data.cityofnewyork.us/d/${CERTIFICATION_SOURCE_DATASET}`;
 const GROUP_SELECT = [
@@ -103,6 +105,25 @@ export function buildExamCertificationMaterialization({ groupedRows, sourceRowCo
   };
 }
 
+/**
+ * The document the agency pages are built from: every agency, and the edges of
+ * the exams that have a page here.
+ */
+export function certificationAgencyRefs(artifact, examNumbers, sourceSha256) {
+  const edges = artifact.edges.filter((edge) => examNumbers.has(edge.from.slice("exam:".length)))
+    .map(({ type, from, to, method, evidence, confidence, counts, observed, source_agency_labels: labels }) =>
+      ({ type, from, to, method, evidence, confidence, counts, observed, source_agency_labels: labels }));
+  const listed = new Set(edges.map((edge) => edge.from));
+  return {
+    source_sha256: sourceSha256,
+    generated_at: artifact.generated_at,
+    by_agency: artifact.by_agency.map(({ agency_id: id, agency_name: name, ref, edge_count: count }) =>
+      ({ agency_id: id, agency_name: name, ref, edge_count: count })),
+    edges,
+    by_exam: artifact.by_exam.filter((exam) => listed.has(exam.ref)).map(({ exam_no: number, title }) => ({ exam_no: number, title })),
+  };
+}
+
 export function validateExamCertificationMaterialization(artifact) {
   const errors = [];
   if (artifact?.schema_version !== 1) errors.push("schema_version must be 1");
@@ -147,7 +168,10 @@ async function main() {
   }
   const { sourceRowCount, groupedRows } = await fetchRows();
   const artifact = buildExamCertificationMaterialization({ groupedRows, sourceRowCount, observedOn });
-  writeFileSync(OUTPUT, stableJson(artifact));
+  const text = stableJson(artifact);
+  writeFileSync(OUTPUT, text);
+  const refs = certificationAgencyRefs(artifact, new Set(staffingTitles().keys()), createHash("sha256").update(text).digest("hex"));
+  writeFileSync(AGENCY_REFS_OUTPUT, stableJson(refs));
   console.log(`wrote ${OUTPUT}: ${artifact.coverage.published_edges} edges from ${sourceRowCount} source rows; blocked ${artifact.coverage.blocked_total}`);
 }
 
