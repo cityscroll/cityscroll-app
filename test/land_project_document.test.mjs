@@ -22,10 +22,11 @@ function readJson(rel) {
   return JSON.parse(readFileSync(resolve(SITE, rel), "utf8"));
 }
 
-function siteAssets() {
+function siteAssets(overrides = {}) {
   return {
     async fetch(request) {
       const pathname = decodeURIComponent(new URL(request.url).pathname);
+      if (overrides[pathname]) return new Response(readFileSync(overrides[pathname]), { status: 200 });
       const file = resolve(SITE, `.${pathname}`);
       if (file.startsWith(`${SITE}${sep}`) && existsSync(file) && statSync(file).isFile()) {
         return new Response(readFileSync(file), { status: 200 });
@@ -127,8 +128,10 @@ test("Pages resolves catalog-only projects and exact parcel links from published
 });
 
 // The City's milestones as last read on December 29, 2026. The committed list is from December 10
-// and still had each project at an earlier step.
+// and still had each project at an earlier step. These pages read that list from a fixture: the
+// nightly refresh rewrites the site's copy, and its read date is what the fallback label prints.
 const LIVE_STEPS = JSON.parse(readFileSync(resolve(ROOT, "test/fixtures/land_project_current_step/answers_2026-12-29.json"), "utf8")).projects;
+const COMMITTED_LIST = { "/data/land_default_ulurp.json": resolve(ROOT, "test/fixtures/land_project_current_step/committed_list_2026-12-10.json") };
 
 async function projectPage(id, answer, now = "2026-12-29T15:00:00Z") {
   const asked = [];
@@ -139,7 +142,7 @@ async function projectPage(id, answer, now = "2026-12-29T15:00:00Z") {
     return answer();
   };
   try {
-    const response = await edgeWorker.fetch(new Request(`https://cityscroll.org/projects/${id}/`), { ASSETS: siteAssets() });
+    const response = await edgeWorker.fetch(new Request(`https://cityscroll.org/projects/${id}/`), { ASSETS: siteAssets(COMMITTED_LIST) });
     const html = await response.text();
     const facts = Object.fromEntries([...html.matchAll(/<dt>([^<]*)<\/dt><dd>([^<]*)<\/dd>/g)].map((m) => [m[1], m[2]]));
     return { status: response.status, facts, asked: asked.filter((url) => url.includes("/land-project")) };
