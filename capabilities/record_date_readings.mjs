@@ -62,6 +62,13 @@ export const RECORD_DATE_READINGS = Object.freeze([
     "nys-dol-contractor-registry": "state_contractors",
     "dos-entities": "state_entities",
   }),
+  groupReading("land-lot-files", "residual_buildings_dob_parcels", {
+    "e-designation-project-digest": "environmental_designations",
+    "later-housing-activity": "later_housing",
+  }),
+  groupReading("neighborhood-names", "residual_geography_boundaries", {
+    "neighborhood-gazetteer": "neighborhoods",
+  }),
   datasetReading("background-files", {
     "dob-cofo-lookup": "certificates_of_occupancy",
     "tax-lien-sale-bbl": "tax_lien_sales",

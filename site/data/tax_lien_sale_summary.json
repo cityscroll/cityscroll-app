@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-08-03T04:27:32Z",
+  "generated_at": "2026-12-30T01:25:01.355Z",
   "source": {
     "id": "dof-tax-lien-sale-lists",
     "dataset_id": "9rz4-mjek",
@@ -1028,11 +1028,11 @@
         "code": "BK0302",
         "name": "Bedford-Stuyvesant (East)",
         "borough": "Brooklyn",
-        "listed_90": 617,
-        "sold_lien": 90,
-        "left_before_sale": 527,
-        "sold_share": 0.1459,
-        "left_before_sale_share": 0.8541
+        "listed_90": 615,
+        "sold_lien": 89,
+        "left_before_sale": 526,
+        "sold_share": 0.1447,
+        "left_before_sale_share": 0.8553
       },
       {
         "code": "BK1803",
@@ -1048,21 +1048,21 @@
         "code": "BK0301",
         "name": "Bedford-Stuyvesant (West)",
         "borough": "Brooklyn",
-        "listed_90": 533,
+        "listed_90": 532,
         "sold_lien": 51,
-        "left_before_sale": 482,
-        "sold_share": 0.0957,
-        "left_before_sale_share": 0.9043
+        "left_before_sale": 481,
+        "sold_share": 0.0959,
+        "left_before_sale_share": 0.9041
       },
       {
         "code": "BK0802",
         "name": "Crown Heights (North)",
         "borough": "Brooklyn",
-        "listed_90": 530,
+        "listed_90": 528,
         "sold_lien": 62,
-        "left_before_sale": 468,
-        "sold_share": 0.117,
-        "left_before_sale_share": 0.883
+        "left_before_sale": 466,
+        "sold_share": 0.1174,
+        "left_before_sale_share": 0.8826
       },
       {
         "code": "BX1201",
@@ -1078,11 +1078,11 @@
         "code": "BK0402",
         "name": "Bushwick (East)",
         "borough": "Brooklyn",
-        "listed_90": 453,
+        "listed_90": 452,
         "sold_lien": 61,
-        "left_before_sale": 392,
-        "sold_share": 0.1347,
-        "left_before_sale_share": 0.8653
+        "left_before_sale": 391,
+        "sold_share": 0.135,
+        "left_before_sale_share": 0.865
       },
       {
         "code": "BK0503",
@@ -1108,21 +1108,21 @@
         "code": "BK0502",
         "name": "East New York (North)",
         "borough": "Brooklyn",
-        "listed_90": 422,
-        "sold_lien": 80,
-        "left_before_sale": 342,
-        "sold_share": 0.1896,
-        "left_before_sale_share": 0.8104
+        "listed_90": 419,
+        "sold_lien": 79,
+        "left_before_sale": 340,
+        "sold_share": 0.1885,
+        "left_before_sale_share": 0.8115
       },
       {
         "code": "BK0401",
         "name": "Bushwick (West)",
         "borough": "Brooklyn",
-        "listed_90": 389,
+        "listed_90": 387,
         "sold_lien": 34,
-        "left_before_sale": 355,
-        "sold_share": 0.0874,
-        "left_before_sale_share": 0.9126
+        "left_before_sale": 353,
+        "sold_share": 0.0879,
+        "left_before_sale_share": 0.9121
       },
       {
         "code": "QN1205",
@@ -1148,41 +1148,41 @@
         "code": "BX1202",
         "name": "Eastchester-Edenwald-Baychester",
         "borough": "Bronx",
-        "listed_90": 360,
+        "listed_90": 359,
         "sold_lien": 52,
-        "left_before_sale": 308,
-        "sold_share": 0.1444,
-        "left_before_sale_share": 0.8556
+        "left_before_sale": 307,
+        "sold_share": 0.1448,
+        "left_before_sale_share": 0.8552
       },
       {
         "code": "BK1202",
         "name": "Borough Park",
         "borough": "Brooklyn",
-        "listed_90": 359,
-        "sold_lien": 29,
+        "listed_90": 358,
+        "sold_lien": 28,
         "left_before_sale": 330,
-        "sold_share": 0.0808,
-        "left_before_sale_share": 0.9192
+        "sold_share": 0.0782,
+        "left_before_sale_share": 0.9218
       },
       {
         "code": "BK1801",
         "name": "Flatlands",
         "borough": "Brooklyn",
-        "listed_90": 349,
-        "sold_lien": 57,
+        "listed_90": 348,
+        "sold_lien": 56,
         "left_before_sale": 292,
-        "sold_share": 0.1633,
-        "left_before_sale_share": 0.8367
+        "sold_share": 0.1609,
+        "left_before_sale_share": 0.8391
       },
       {
         "code": "BK1601",
         "name": "Ocean Hill",
         "borough": "Brooklyn",
-        "listed_90": 348,
+        "listed_90": 347,
         "sold_lien": 43,
-        "left_before_sale": 305,
-        "sold_share": 0.1236,
-        "left_before_sale_share": 0.8764
+        "left_before_sale": 304,
+        "sold_share": 0.1239,
+        "left_before_sale_share": 0.8761
       },
       {
         "code": "BX1203",
@@ -1278,11 +1278,11 @@
         "code": "BK0505",
         "name": "East New York-City Line",
         "borough": "Brooklyn",
-        "listed_90": 282,
+        "listed_90": 281,
         "sold_lien": 39,
-        "left_before_sale": 243,
-        "sold_share": 0.1383,
-        "left_before_sale_share": 0.8617
+        "left_before_sale": 242,
+        "sold_share": 0.1388,
+        "left_before_sale_share": 0.8612
       },
       {
         "code": "QN1203",
@@ -1298,11 +1298,11 @@
         "code": "QN1201",
         "name": "Jamaica",
         "borough": "Queens",
-        "listed_90": 268,
+        "listed_90": 267,
         "sold_lien": 42,
-        "left_before_sale": 226,
-        "sold_share": 0.1567,
-        "left_before_sale_share": 0.8433
+        "left_before_sale": 225,
+        "sold_share": 0.1573,
+        "left_before_sale_share": 0.8427
       },
       {
         "code": "MN1002",
@@ -1328,11 +1328,11 @@
         "code": "BK0702",
         "name": "Sunset Park (West)",
         "borough": "Brooklyn",
-        "listed_90": 236,
+        "listed_90": 235,
         "sold_lien": 39,
-        "left_before_sale": 197,
-        "sold_share": 0.1653,
-        "left_before_sale_share": 0.8347
+        "left_before_sale": 196,
+        "sold_share": 0.166,
+        "left_before_sale_share": 0.834
       },
       {
         "code": "BK0902",
@@ -1435,16 +1435,6 @@
         "left_before_sale_share": 0.8542
       },
       {
-        "code": "BK0104",
-        "name": "East Williamsburg",
-        "borough": "Brooklyn",
-        "listed_90": 188,
-        "sold_lien": 10,
-        "left_before_sale": 178,
-        "sold_share": 0.0532,
-        "left_before_sale_share": 0.9468
-      },
-      {
         "code": "QN1204",
         "name": "Springfield Gardens (North)-Rochdale Village",
         "borough": "Queens",
@@ -1453,6 +1443,16 @@
         "left_before_sale": 161,
         "sold_share": 0.139,
         "left_before_sale_share": 0.861
+      },
+      {
+        "code": "BK0104",
+        "name": "East Williamsburg",
+        "borough": "Brooklyn",
+        "listed_90": 186,
+        "sold_lien": 10,
+        "left_before_sale": 176,
+        "sold_share": 0.0538,
+        "left_before_sale_share": 0.9462
       },
       {
         "code": "QN0302",
@@ -1498,11 +1498,11 @@
         "code": "BK1501",
         "name": "Gravesend (East)-Homecrest",
         "borough": "Brooklyn",
-        "listed_90": 171,
+        "listed_90": 170,
         "sold_lien": 18,
-        "left_before_sale": 153,
-        "sold_share": 0.1053,
-        "left_before_sale_share": 0.8947
+        "left_before_sale": 152,
+        "sold_share": 0.1059,
+        "left_before_sale_share": 0.8941
       },
       {
         "code": "BK1001",
@@ -1555,16 +1555,6 @@
         "left_before_sale_share": 0.8944
       },
       {
-        "code": "BK1401",
-        "name": "Flatbush",
-        "borough": "Brooklyn",
-        "listed_90": 158,
-        "sold_lien": 20,
-        "left_before_sale": 138,
-        "sold_share": 0.1266,
-        "left_before_sale_share": 0.8734
-      },
-      {
         "code": "BX0902",
         "name": "Soundview-Clason Point",
         "borough": "Bronx",
@@ -1573,6 +1563,16 @@
         "left_before_sale": 134,
         "sold_share": 0.1519,
         "left_before_sale_share": 0.8481
+      },
+      {
+        "code": "BK1401",
+        "name": "Flatbush",
+        "borough": "Brooklyn",
+        "listed_90": 157,
+        "sold_lien": 20,
+        "left_before_sale": 137,
+        "sold_share": 0.1274,
+        "left_before_sale_share": 0.8726
       },
       {
         "code": "BK1802",
@@ -1638,11 +1638,11 @@
         "code": "BK0102",
         "name": "Williamsburg",
         "borough": "Brooklyn",
-        "listed_90": 145,
+        "listed_90": 144,
         "sold_lien": 10,
-        "left_before_sale": 135,
-        "sold_share": 0.069,
-        "left_before_sale_share": 0.931
+        "left_before_sale": 134,
+        "sold_share": 0.0694,
+        "left_before_sale_share": 0.9306
       },
       {
         "code": "BK0101",
@@ -1675,16 +1675,6 @@
         "left_before_sale_share": 0.8732
       },
       {
-        "code": "BX0301",
-        "name": "Morrisania",
-        "borough": "Bronx",
-        "listed_90": 141,
-        "sold_lien": 15,
-        "left_before_sale": 126,
-        "sold_share": 0.1064,
-        "left_before_sale_share": 0.8936
-      },
-      {
         "code": "QN0402",
         "name": "Corona",
         "borough": "Queens",
@@ -1705,6 +1695,16 @@
         "left_before_sale_share": 0.8489
       },
       {
+        "code": "BX0301",
+        "name": "Morrisania",
+        "borough": "Bronx",
+        "listed_90": 138,
+        "sold_lien": 15,
+        "left_before_sale": 123,
+        "sold_share": 0.1087,
+        "left_before_sale_share": 0.8913
+      },
+      {
         "code": "SI0202",
         "name": "New Dorp-Midland Beach",
         "borough": "Staten Island",
@@ -1718,21 +1718,11 @@
         "code": "BX0401",
         "name": "Concourse-Concourse Village",
         "borough": "Bronx",
-        "listed_90": 134,
-        "sold_lien": 8,
-        "left_before_sale": 126,
-        "sold_share": 0.0597,
-        "left_before_sale_share": 0.9403
-      },
-      {
-        "code": "BX0602",
-        "name": "Tremont",
-        "borough": "Bronx",
         "listed_90": 133,
-        "sold_lien": 17,
-        "left_before_sale": 116,
-        "sold_share": 0.1278,
-        "left_before_sale_share": 0.8722
+        "sold_lien": 8,
+        "left_before_sale": 125,
+        "sold_share": 0.0602,
+        "left_before_sale_share": 0.9398
       },
       {
         "code": "QN0103",
@@ -1743,16 +1733,6 @@
         "left_before_sale": 120,
         "sold_share": 0.0909,
         "left_before_sale_share": 0.9091
-      },
-      {
-        "code": "QN0501",
-        "name": "Maspeth",
-        "borough": "Queens",
-        "listed_90": 132,
-        "sold_lien": 14,
-        "left_before_sale": 118,
-        "sold_share": 0.1061,
-        "left_before_sale_share": 0.8939
       },
       {
         "code": "BX1101",
@@ -1775,6 +1755,16 @@
         "left_before_sale_share": 0.9008
       },
       {
+        "code": "QN0501",
+        "name": "Maspeth",
+        "borough": "Queens",
+        "listed_90": 131,
+        "sold_lien": 14,
+        "left_before_sale": 117,
+        "sold_share": 0.1069,
+        "left_before_sale_share": 0.8931
+      },
+      {
         "code": "QN0904",
         "name": "Ozone Park (North)",
         "borough": "Queens",
@@ -1785,14 +1775,24 @@
         "left_before_sale_share": 0.8092
       },
       {
+        "code": "BX0602",
+        "name": "Tremont",
+        "borough": "Bronx",
+        "listed_90": 130,
+        "sold_lien": 17,
+        "left_before_sale": 113,
+        "sold_share": 0.1308,
+        "left_before_sale_share": 0.8692
+      },
+      {
         "code": "BX0102",
         "name": "Melrose",
         "borough": "Bronx",
-        "listed_90": 130,
-        "sold_lien": 16,
-        "left_before_sale": 114,
-        "sold_share": 0.1231,
-        "left_before_sale_share": 0.8769
+        "listed_90": 128,
+        "sold_lien": 15,
+        "left_before_sale": 113,
+        "sold_share": 0.1172,
+        "left_before_sale_share": 0.8828
       },
       {
         "code": "QN0903",
@@ -1898,21 +1898,21 @@
         "code": "BX0501",
         "name": "University Heights (South)-Morris Heights",
         "borough": "Bronx",
-        "listed_90": 122,
+        "listed_90": 121,
         "sold_lien": 17,
-        "left_before_sale": 105,
-        "sold_share": 0.1393,
-        "left_before_sale_share": 0.8607
+        "left_before_sale": 104,
+        "sold_share": 0.1405,
+        "left_before_sale_share": 0.8595
       },
       {
         "code": "BK0204",
         "name": "Clinton Hill",
         "borough": "Brooklyn",
-        "listed_90": 121,
+        "listed_90": 118,
         "sold_lien": 15,
-        "left_before_sale": 106,
-        "sold_share": 0.124,
-        "left_before_sale_share": 0.876
+        "left_before_sale": 103,
+        "sold_share": 0.1271,
+        "left_before_sale_share": 0.8729
       },
       {
         "code": "QN0503",
@@ -1968,11 +1968,11 @@
         "code": "QN0701",
         "name": "College Point",
         "borough": "Queens",
-        "listed_90": 113,
+        "listed_90": 112,
         "sold_lien": 18,
-        "left_before_sale": 95,
-        "sold_share": 0.1593,
-        "left_before_sale_share": 0.8407
+        "left_before_sale": 94,
+        "sold_share": 0.1607,
+        "left_before_sale_share": 0.8393
       },
       {
         "code": "QN1206",
@@ -2015,16 +2015,6 @@
         "left_before_sale_share": 0.9533
       },
       {
-        "code": "BK1103",
-        "name": "Gravesend (West)",
-        "borough": "Brooklyn",
-        "listed_90": 106,
-        "sold_lien": 14,
-        "left_before_sale": 92,
-        "sold_share": 0.1321,
-        "left_before_sale_share": 0.8679
-      },
-      {
         "code": "MN0903",
         "name": "Hamilton Heights-Sugar Hill",
         "borough": "Manhattan",
@@ -2065,6 +2055,16 @@
         "left_before_sale_share": 0.8113
       },
       {
+        "code": "BK1103",
+        "name": "Gravesend (West)",
+        "borough": "Brooklyn",
+        "listed_90": 105,
+        "sold_lien": 14,
+        "left_before_sale": 91,
+        "sold_share": 0.1333,
+        "left_before_sale_share": 0.8667
+      },
+      {
         "code": "BX1104",
         "name": "Allerton",
         "borough": "Bronx",
@@ -2098,11 +2098,11 @@
         "code": "BX0702",
         "name": "Bedford Park",
         "borough": "Bronx",
-        "listed_90": 97,
+        "listed_90": 96,
         "sold_lien": 10,
-        "left_before_sale": 87,
-        "sold_share": 0.1031,
-        "left_before_sale_share": 0.8969
+        "left_before_sale": 86,
+        "sold_share": 0.1042,
+        "left_before_sale_share": 0.8958
       },
       {
         "code": "QN0504",
@@ -2145,16 +2145,6 @@
         "left_before_sale_share": 0.8947
       },
       {
-        "code": "BK1303",
-        "name": "Brighton Beach",
-        "borough": "Brooklyn",
-        "listed_90": 91,
-        "sold_lien": 15,
-        "left_before_sale": 76,
-        "sold_share": 0.1648,
-        "left_before_sale_share": 0.8352
-      },
-      {
         "code": "SI0204",
         "name": "New Springville-Willowbrook-Bulls Head-Travis",
         "borough": "Staten Island",
@@ -2168,11 +2158,11 @@
         "code": "QN0707",
         "name": "Flushing-Willets Point",
         "borough": "Queens",
-        "listed_90": 89,
-        "sold_lien": 18,
+        "listed_90": 88,
+        "sold_lien": 17,
         "left_before_sale": 71,
-        "sold_share": 0.2022,
-        "left_before_sale_share": 0.7978
+        "sold_share": 0.1932,
+        "left_before_sale_share": 0.8068
       },
       {
         "code": "QN0602",
@@ -2213,6 +2203,16 @@
         "left_before_sale": 81,
         "sold_share": 0.069,
         "left_before_sale_share": 0.931
+      },
+      {
+        "code": "BK1303",
+        "name": "Brighton Beach",
+        "borough": "Brooklyn",
+        "listed_90": 86,
+        "sold_lien": 15,
+        "left_before_sale": 71,
+        "sold_share": 0.1744,
+        "left_before_sale_share": 0.8256
       },
       {
         "code": "BK1002",
@@ -2295,16 +2295,6 @@
         "left_before_sale_share": 0.8889
       },
       {
-        "code": "BK1201",
-        "name": "Sunset Park (East)-Borough Park (West)",
-        "borough": "Brooklyn",
-        "listed_90": 79,
-        "sold_lien": 7,
-        "left_before_sale": 72,
-        "sold_share": 0.0886,
-        "left_before_sale_share": 0.9114
-      },
-      {
         "code": "BX1102",
         "name": "Morris Park",
         "borough": "Bronx",
@@ -2333,6 +2323,16 @@
         "left_before_sale": 66,
         "sold_share": 0.1429,
         "left_before_sale_share": 0.8571
+      },
+      {
+        "code": "BK1201",
+        "name": "Sunset Park (East)-Borough Park (West)",
+        "borough": "Brooklyn",
+        "listed_90": 77,
+        "sold_lien": 6,
+        "left_before_sale": 71,
+        "sold_share": 0.0779,
+        "left_before_sale_share": 0.9221
       },
       {
         "code": "QN0704",
@@ -2425,16 +2425,6 @@
         "left_before_sale_share": 0.9692
       },
       {
-        "code": "BX0503",
-        "name": "Fordham Heights",
-        "borough": "Bronx",
-        "listed_90": 62,
-        "sold_lien": 4,
-        "left_before_sale": 58,
-        "sold_share": 0.0645,
-        "left_before_sale_share": 0.9355
-      },
-      {
         "code": "MN0702",
         "name": "Upper West Side (Central)",
         "borough": "Manhattan",
@@ -2443,6 +2433,16 @@
         "left_before_sale": 59,
         "sold_share": 0.0484,
         "left_before_sale_share": 0.9516
+      },
+      {
+        "code": "BX0503",
+        "name": "Fordham Heights",
+        "borough": "Bronx",
+        "listed_90": 61,
+        "sold_lien": 4,
+        "left_before_sale": 57,
+        "sold_share": 0.0656,
+        "left_before_sale_share": 0.9344
       },
       {
         "code": "QN1102",
@@ -2488,21 +2488,21 @@
         "code": "QN1101",
         "name": "Auburndale",
         "borough": "Queens",
-        "listed_90": 56,
+        "listed_90": 55,
         "sold_lien": 5,
-        "left_before_sale": 51,
-        "sold_share": 0.0893,
-        "left_before_sale_share": 0.9107
+        "left_before_sale": 50,
+        "sold_share": 0.0909,
+        "left_before_sale_share": 0.9091
       },
       {
         "code": "MN1202",
         "name": "Washington Heights (North)",
         "borough": "Manhattan",
-        "listed_90": 56,
-        "sold_lien": 6,
+        "listed_90": 55,
+        "sold_lien": 5,
         "left_before_sale": 50,
-        "sold_share": 0.1071,
-        "left_before_sale_share": 0.8929
+        "sold_share": 0.0909,
+        "left_before_sale_share": 0.9091
       },
       {
         "code": "BK1301",
@@ -2938,9 +2938,9 @@
         "code": "MN0101",
         "name": "Financial District-Battery Park City",
         "borough": "Manhattan",
-        "listed_90": 11,
+        "listed_90": 10,
         "sold_lien": 0,
-        "left_before_sale": 11,
+        "left_before_sale": 10,
         "sold_share": 0,
         "left_before_sale_share": 1
       },
@@ -3036,9 +3036,9 @@
       }
     ],
     "nta_coverage": {
-      "matched": 27073,
+      "matched": 27021,
       "total": 29972,
-      "rate": 0.9033
+      "rate": 0.9015
     }
   },
   "cycles": [
@@ -3108,11 +3108,11 @@
           "code": "BK0301",
           "name": "Bedford-Stuyvesant (West)",
           "borough": "Brooklyn",
-          "listed_90": 463,
+          "listed_90": 461,
           "sold_lien": 70,
-          "left_before_sale": 393,
-          "sold_share": 0.1512,
-          "left_before_sale_share": 0.8488
+          "left_before_sale": 391,
+          "sold_share": 0.1518,
+          "left_before_sale_share": 0.8482
         },
         {
           "code": "BK1803",
@@ -3128,31 +3128,31 @@
           "code": "BK0802",
           "name": "Crown Heights (North)",
           "borough": "Brooklyn",
-          "listed_90": 397,
+          "listed_90": 396,
           "sold_lien": 57,
-          "left_before_sale": 340,
-          "sold_share": 0.1436,
-          "left_before_sale_share": 0.8564
+          "left_before_sale": 339,
+          "sold_share": 0.1439,
+          "left_before_sale_share": 0.8561
         },
         {
           "code": "BK0402",
           "name": "Bushwick (East)",
           "borough": "Brooklyn",
-          "listed_90": 385,
+          "listed_90": 384,
           "sold_lien": 56,
-          "left_before_sale": 329,
-          "sold_share": 0.1455,
-          "left_before_sale_share": 0.8545
+          "left_before_sale": 328,
+          "sold_share": 0.1458,
+          "left_before_sale_share": 0.8542
         },
         {
           "code": "BK0502",
           "name": "East New York (North)",
           "borough": "Brooklyn",
-          "listed_90": 375,
+          "listed_90": 371,
           "sold_lien": 65,
-          "left_before_sale": 310,
-          "sold_share": 0.1733,
-          "left_before_sale_share": 0.8267
+          "left_before_sale": 306,
+          "sold_share": 0.1752,
+          "left_before_sale_share": 0.8248
         },
         {
           "code": "QN1205",
@@ -3188,11 +3188,11 @@
           "code": "BK1202",
           "name": "Borough Park",
           "borough": "Brooklyn",
-          "listed_90": 341,
-          "sold_lien": 44,
-          "left_before_sale": 297,
-          "sold_share": 0.129,
-          "left_before_sale_share": 0.871
+          "listed_90": 339,
+          "sold_lien": 43,
+          "left_before_sale": 296,
+          "sold_share": 0.1268,
+          "left_before_sale_share": 0.8732
         },
         {
           "code": "QN1001",
@@ -3208,11 +3208,11 @@
           "code": "BK1601",
           "name": "Ocean Hill",
           "borough": "Brooklyn",
-          "listed_90": 297,
+          "listed_90": 296,
           "sold_lien": 62,
-          "left_before_sale": 235,
-          "sold_share": 0.2088,
-          "left_before_sale_share": 0.7912
+          "left_before_sale": 234,
+          "sold_share": 0.2095,
+          "left_before_sale_share": 0.7905
         },
         {
           "code": "BX1202",
@@ -3278,11 +3278,11 @@
           "code": "BK0501",
           "name": "Cypress Hills",
           "borough": "Brooklyn",
-          "listed_90": 235,
+          "listed_90": 234,
           "sold_lien": 38,
-          "left_before_sale": 197,
-          "sold_share": 0.1617,
-          "left_before_sale_share": 0.8383
+          "left_before_sale": 196,
+          "sold_share": 0.1624,
+          "left_before_sale_share": 0.8376
         },
         {
           "code": "BX1203",
@@ -3318,21 +3318,21 @@
           "code": "BK0401",
           "name": "Bushwick (West)",
           "borough": "Brooklyn",
-          "listed_90": 220,
+          "listed_90": 219,
           "sold_lien": 27,
-          "left_before_sale": 193,
-          "sold_share": 0.1227,
-          "left_before_sale_share": 0.8773
+          "left_before_sale": 192,
+          "sold_share": 0.1233,
+          "left_before_sale_share": 0.8767
         },
         {
           "code": "BK1701",
           "name": "East Flatbush-Erasmus",
           "borough": "Brooklyn",
-          "listed_90": 212,
+          "listed_90": 211,
           "sold_lien": 26,
-          "left_before_sale": 186,
-          "sold_share": 0.1226,
-          "left_before_sale_share": 0.8774
+          "left_before_sale": 185,
+          "sold_share": 0.1232,
+          "left_before_sale_share": 0.8768
         },
         {
           "code": "QN1303",
@@ -3388,11 +3388,11 @@
           "code": "BK0103",
           "name": "South Williamsburg",
           "borough": "Brooklyn",
-          "listed_90": 171,
+          "listed_90": 170,
           "sold_lien": 11,
-          "left_before_sale": 160,
-          "sold_share": 0.0643,
-          "left_before_sale_share": 0.9357
+          "left_before_sale": 159,
+          "sold_share": 0.0647,
+          "left_before_sale_share": 0.9353
         },
         {
           "code": "BK1702",
@@ -3585,16 +3585,6 @@
           "left_before_sale_share": 0.8296
         },
         {
-          "code": "BK1501",
-          "name": "Gravesend (East)-Homecrest",
-          "borough": "Brooklyn",
-          "listed_90": 132,
-          "sold_lien": 15,
-          "left_before_sale": 117,
-          "sold_share": 0.1136,
-          "left_before_sale_share": 0.8864
-        },
-        {
           "code": "BK1001",
           "name": "Bay Ridge",
           "borough": "Brooklyn",
@@ -3603,6 +3593,16 @@
           "left_before_sale": 107,
           "sold_share": 0.1832,
           "left_before_sale_share": 0.8168
+        },
+        {
+          "code": "BK1501",
+          "name": "Gravesend (East)-Homecrest",
+          "borough": "Brooklyn",
+          "listed_90": 131,
+          "sold_lien": 15,
+          "left_before_sale": 116,
+          "sold_share": 0.1145,
+          "left_before_sale_share": 0.8855
         },
         {
           "code": "QN0301",
@@ -3635,24 +3635,24 @@
           "left_before_sale_share": 0.8819
         },
         {
-          "code": "BK0102",
-          "name": "Williamsburg",
-          "borough": "Brooklyn",
-          "listed_90": 127,
-          "sold_lien": 9,
-          "left_before_sale": 118,
-          "sold_share": 0.0709,
-          "left_before_sale_share": 0.9291
-        },
-        {
           "code": "BK1401",
           "name": "Flatbush",
           "borough": "Brooklyn",
-          "listed_90": 125,
+          "listed_90": 124,
           "sold_lien": 18,
-          "left_before_sale": 107,
-          "sold_share": 0.144,
-          "left_before_sale_share": 0.856
+          "left_before_sale": 106,
+          "sold_share": 0.1452,
+          "left_before_sale_share": 0.8548
+        },
+        {
+          "code": "BK0102",
+          "name": "Williamsburg",
+          "borough": "Brooklyn",
+          "listed_90": 124,
+          "sold_lien": 9,
+          "left_before_sale": 115,
+          "sold_share": 0.0726,
+          "left_before_sale_share": 0.9274
         },
         {
           "code": "BK0104",
@@ -3775,16 +3775,6 @@
           "left_before_sale_share": 0.8131
         },
         {
-          "code": "BX0301",
-          "name": "Morrisania",
-          "borough": "Bronx",
-          "listed_90": 107,
-          "sold_lien": 17,
-          "left_before_sale": 90,
-          "sold_share": 0.1589,
-          "left_before_sale_share": 0.8411
-        },
-        {
           "code": "MN1001",
           "name": "Harlem (South)",
           "borough": "Manhattan",
@@ -3795,14 +3785,24 @@
           "left_before_sale_share": 0.8571
         },
         {
+          "code": "BX0301",
+          "name": "Morrisania",
+          "borough": "Bronx",
+          "listed_90": 105,
+          "sold_lien": 17,
+          "left_before_sale": 88,
+          "sold_share": 0.1619,
+          "left_before_sale_share": 0.8381
+        },
+        {
           "code": "SI0204",
           "name": "New Springville-Willowbrook-Bulls Head-Travis",
           "borough": "Staten Island",
-          "listed_90": 105,
+          "listed_90": 104,
           "sold_lien": 8,
-          "left_before_sale": 97,
-          "sold_share": 0.0762,
-          "left_before_sale_share": 0.9238
+          "left_before_sale": 96,
+          "sold_share": 0.0769,
+          "left_before_sale_share": 0.9231
         },
         {
           "code": "SI0202",
@@ -3838,11 +3838,11 @@
           "code": "BK1204",
           "name": "Mapleton-Midwood (West)",
           "borough": "Brooklyn",
-          "listed_90": 93,
+          "listed_90": 92,
           "sold_lien": 9,
-          "left_before_sale": 84,
-          "sold_share": 0.0968,
-          "left_before_sale_share": 0.9032
+          "left_before_sale": 83,
+          "sold_share": 0.0978,
+          "left_before_sale_share": 0.9022
         },
         {
           "code": "BX1103",
@@ -3905,16 +3905,6 @@
           "left_before_sale_share": 0.8182
         },
         {
-          "code": "BX0602",
-          "name": "Tremont",
-          "borough": "Bronx",
-          "listed_90": 86,
-          "sold_lien": 14,
-          "left_before_sale": 72,
-          "sold_share": 0.1628,
-          "left_before_sale_share": 0.8372
-        },
-        {
           "code": "BK0203",
           "name": "Fort Greene",
           "borough": "Brooklyn",
@@ -3933,6 +3923,16 @@
           "left_before_sale": 69,
           "sold_share": 0.1882,
           "left_before_sale_share": 0.8118
+        },
+        {
+          "code": "BX0602",
+          "name": "Tremont",
+          "borough": "Bronx",
+          "listed_90": 85,
+          "sold_lien": 14,
+          "left_before_sale": 71,
+          "sold_share": 0.1647,
+          "left_before_sale_share": 0.8353
         },
         {
           "code": "SI0201",
@@ -3955,16 +3955,6 @@
           "left_before_sale_share": 0.8193
         },
         {
-          "code": "QN0701",
-          "name": "College Point",
-          "borough": "Queens",
-          "listed_90": 83,
-          "sold_lien": 14,
-          "left_before_sale": 69,
-          "sold_share": 0.1687,
-          "left_before_sale_share": 0.8313
-        },
-        {
           "code": "QN0503",
           "name": "Glendale",
           "borough": "Queens",
@@ -3983,6 +3973,16 @@
           "left_before_sale": 67,
           "sold_share": 0.1829,
           "left_before_sale_share": 0.8171
+        },
+        {
+          "code": "QN0701",
+          "name": "College Point",
+          "borough": "Queens",
+          "listed_90": 82,
+          "sold_lien": 14,
+          "left_before_sale": 68,
+          "sold_share": 0.1707,
+          "left_before_sale_share": 0.8293
         },
         {
           "code": "QN0401",
@@ -4005,16 +4005,6 @@
           "left_before_sale_share": 0.8537
         },
         {
-          "code": "BX0401",
-          "name": "Concourse-Concourse Village",
-          "borough": "Bronx",
-          "listed_90": 80,
-          "sold_lien": 11,
-          "left_before_sale": 69,
-          "sold_share": 0.1375,
-          "left_before_sale_share": 0.8625
-        },
-        {
           "code": "QN1003",
           "name": "Howard Beach-Lindenwood",
           "borough": "Queens",
@@ -4033,6 +4023,16 @@
           "left_before_sale": 71,
           "sold_share": 0.1125,
           "left_before_sale_share": 0.8875
+        },
+        {
+          "code": "BX0401",
+          "name": "Concourse-Concourse Village",
+          "borough": "Bronx",
+          "listed_90": 79,
+          "sold_lien": 10,
+          "left_before_sale": 69,
+          "sold_share": 0.1266,
+          "left_before_sale_share": 0.8734
         },
         {
           "code": "MN0303",
@@ -4085,16 +4085,6 @@
           "left_before_sale_share": 0.8462
         },
         {
-          "code": "BX0603",
-          "name": "Belmont",
-          "borough": "Bronx",
-          "listed_90": 77,
-          "sold_lien": 10,
-          "left_before_sale": 67,
-          "sold_share": 0.1299,
-          "left_before_sale_share": 0.8701
-        },
-        {
           "code": "BK1403",
           "name": "Midwood",
           "borough": "Brooklyn",
@@ -4115,14 +4105,24 @@
           "left_before_sale_share": 0.8701
         },
         {
+          "code": "BX0603",
+          "name": "Belmont",
+          "borough": "Bronx",
+          "listed_90": 76,
+          "sold_lien": 10,
+          "left_before_sale": 66,
+          "sold_share": 0.1316,
+          "left_before_sale_share": 0.8684
+        },
+        {
           "code": "QN0105",
           "name": "Queensbridge-Ravenswood-Dutch Kills",
           "borough": "Queens",
-          "listed_90": 77,
+          "listed_90": 76,
           "sold_lien": 13,
-          "left_before_sale": 64,
-          "sold_share": 0.1688,
-          "left_before_sale_share": 0.8312
+          "left_before_sale": 63,
+          "sold_share": 0.1711,
+          "left_before_sale_share": 0.8289
         },
         {
           "code": "BK1103",
@@ -4268,11 +4268,11 @@
           "code": "BX0102",
           "name": "Melrose",
           "borough": "Bronx",
-          "listed_90": 60,
+          "listed_90": 59,
           "sold_lien": 13,
-          "left_before_sale": 47,
-          "sold_share": 0.2167,
-          "left_before_sale_share": 0.7833
+          "left_before_sale": 46,
+          "sold_share": 0.2203,
+          "left_before_sale_share": 0.7797
         },
         {
           "code": "QN0704",
@@ -4465,16 +4465,6 @@
           "left_before_sale_share": 0.9333
         },
         {
-          "code": "BK0801",
-          "name": "Prospect Heights",
-          "borough": "Brooklyn",
-          "listed_90": 45,
-          "sold_lien": 6,
-          "left_before_sale": 39,
-          "sold_share": 0.1333,
-          "left_before_sale_share": 0.8667
-        },
-        {
           "code": "QN0705",
           "name": "East Flushing",
           "borough": "Queens",
@@ -4493,6 +4483,16 @@
           "left_before_sale": 33,
           "sold_share": 0.25,
           "left_before_sale_share": 0.75
+        },
+        {
+          "code": "BK0801",
+          "name": "Prospect Heights",
+          "borough": "Brooklyn",
+          "listed_90": 44,
+          "sold_lien": 6,
+          "left_before_sale": 38,
+          "sold_share": 0.1364,
+          "left_before_sale_share": 0.8636
         },
         {
           "code": "QN0602",
@@ -4525,16 +4525,6 @@
           "left_before_sale_share": 0.881
         },
         {
-          "code": "QN1101",
-          "name": "Auburndale",
-          "borough": "Queens",
-          "listed_90": 40,
-          "sold_lien": 9,
-          "left_before_sale": 31,
-          "sold_share": 0.225,
-          "left_before_sale_share": 0.775
-        },
-        {
           "code": "BK0701",
           "name": "Windsor Terrace-South Slope",
           "borough": "Brooklyn",
@@ -4543,6 +4533,16 @@
           "left_before_sale": 32,
           "sold_share": 0.2,
           "left_before_sale_share": 0.8
+        },
+        {
+          "code": "QN1101",
+          "name": "Auburndale",
+          "borough": "Queens",
+          "listed_90": 39,
+          "sold_lien": 8,
+          "left_before_sale": 31,
+          "sold_share": 0.2051,
+          "left_before_sale_share": 0.7949
         },
         {
           "code": "QN1302",
@@ -4563,16 +4563,6 @@
           "left_before_sale": 29,
           "sold_share": 0.2368,
           "left_before_sale_share": 0.7632
-        },
-        {
-          "code": "MN0203",
-          "name": "West Village",
-          "borough": "Manhattan",
-          "listed_90": 37,
-          "sold_lien": 2,
-          "left_before_sale": 35,
-          "sold_share": 0.0541,
-          "left_before_sale_share": 0.9459
         },
         {
           "code": "MN0401",
@@ -4605,6 +4595,16 @@
           "left_before_sale_share": 0.8611
         },
         {
+          "code": "MN0203",
+          "name": "West Village",
+          "borough": "Manhattan",
+          "listed_90": 36,
+          "sold_lien": 2,
+          "left_before_sale": 34,
+          "sold_share": 0.0556,
+          "left_before_sale_share": 0.9444
+        },
+        {
           "code": "QN0804",
           "name": "Jamaica Estates-Holliswood",
           "borough": "Queens",
@@ -4613,16 +4613,6 @@
           "left_before_sale": 29,
           "sold_share": 0.1471,
           "left_before_sale_share": 0.8529
-        },
-        {
-          "code": "MN1202",
-          "name": "Washington Heights (North)",
-          "borough": "Manhattan",
-          "listed_90": 34,
-          "sold_lien": 7,
-          "left_before_sale": 27,
-          "sold_share": 0.2059,
-          "left_before_sale_share": 0.7941
         },
         {
           "code": "BK0202",
@@ -4648,6 +4638,16 @@
           "code": "BX0803",
           "name": "Riverdale-Spuyten Duyvil",
           "borough": "Bronx",
+          "listed_90": 33,
+          "sold_lien": 6,
+          "left_before_sale": 27,
+          "sold_share": 0.1818,
+          "left_before_sale_share": 0.8182
+        },
+        {
+          "code": "MN1202",
+          "name": "Washington Heights (North)",
+          "borough": "Manhattan",
           "listed_90": 33,
           "sold_lien": 6,
           "left_before_sale": 27,
@@ -4695,16 +4695,6 @@
           "left_before_sale_share": 0.5357
         },
         {
-          "code": "QN0706",
-          "name": "Queensboro Hill",
-          "borough": "Queens",
-          "listed_90": 28,
-          "sold_lien": 5,
-          "left_before_sale": 23,
-          "sold_share": 0.1786,
-          "left_before_sale_share": 0.8214
-        },
-        {
           "code": "BX0601",
           "name": "West Farms",
           "borough": "Bronx",
@@ -4723,6 +4713,16 @@
           "left_before_sale": 26,
           "sold_share": 0.037,
           "left_before_sale_share": 0.963
+        },
+        {
+          "code": "QN0706",
+          "name": "Queensboro Hill",
+          "borough": "Queens",
+          "listed_90": 27,
+          "sold_lien": 4,
+          "left_before_sale": 23,
+          "sold_share": 0.1481,
+          "left_before_sale_share": 0.8519
         },
         {
           "code": "BX0302",
@@ -5126,9 +5126,9 @@
         }
       ],
       "nta_coverage": {
-        "matched": 20250,
+        "matched": 20215,
         "total": 22019,
-        "rate": 0.9197
+        "rate": 0.9181
       }
     },
     {
@@ -5187,9 +5187,9 @@
           "code": "BK0302",
           "name": "Bedford-Stuyvesant (East)",
           "borough": "Brooklyn",
-          "listed_90": 447,
+          "listed_90": 445,
           "sold_lien": 0,
-          "left_before_sale": 447,
+          "left_before_sale": 445,
           "sold_share": 0,
           "left_before_sale_share": 1
         },
@@ -5207,16 +5207,6 @@
           "code": "BK0802",
           "name": "Crown Heights (North)",
           "borough": "Brooklyn",
-          "listed_90": 368,
-          "sold_lien": 0,
-          "left_before_sale": 368,
-          "sold_share": 0,
-          "left_before_sale_share": 1
-        },
-        {
-          "code": "BK0301",
-          "name": "Bedford-Stuyvesant (West)",
-          "borough": "Brooklyn",
           "listed_90": 367,
           "sold_lien": 0,
           "left_before_sale": 367,
@@ -5224,12 +5214,22 @@
           "left_before_sale_share": 1
         },
         {
+          "code": "BK0301",
+          "name": "Bedford-Stuyvesant (West)",
+          "borough": "Brooklyn",
+          "listed_90": 365,
+          "sold_lien": 0,
+          "left_before_sale": 365,
+          "sold_share": 0,
+          "left_before_sale_share": 1
+        },
+        {
           "code": "BK0502",
           "name": "East New York (North)",
           "borough": "Brooklyn",
-          "listed_90": 327,
+          "listed_90": 323,
           "sold_lien": 0,
-          "left_before_sale": 327,
+          "left_before_sale": 323,
           "sold_share": 0,
           "left_before_sale_share": 1
         },
@@ -5237,9 +5237,9 @@
           "code": "BK0402",
           "name": "Bushwick (East)",
           "borough": "Brooklyn",
-          "listed_90": 301,
+          "listed_90": 300,
           "sold_lien": 0,
-          "left_before_sale": 301,
+          "left_before_sale": 300,
           "sold_share": 0,
           "left_before_sale_share": 1
         },
@@ -5277,9 +5277,9 @@
           "code": "BK1202",
           "name": "Borough Park",
           "borough": "Brooklyn",
-          "listed_90": 277,
+          "listed_90": 275,
           "sold_lien": 0,
-          "left_before_sale": 277,
+          "left_before_sale": 275,
           "sold_share": 0,
           "left_before_sale_share": 1
         },
@@ -5367,9 +5367,9 @@
           "code": "BK0401",
           "name": "Bushwick (West)",
           "borough": "Brooklyn",
-          "listed_90": 207,
+          "listed_90": 206,
           "sold_lien": 0,
-          "left_before_sale": 207,
+          "left_before_sale": 206,
           "sold_share": 0,
           "left_before_sale_share": 1
         },
@@ -5377,9 +5377,9 @@
           "code": "BK0501",
           "name": "Cypress Hills",
           "borough": "Brooklyn",
-          "listed_90": 203,
+          "listed_90": 202,
           "sold_lien": 0,
-          "left_before_sale": 203,
+          "left_before_sale": 202,
           "sold_share": 0,
           "left_before_sale_share": 1
         },
@@ -5477,9 +5477,9 @@
           "code": "BK0702",
           "name": "Sunset Park (West)",
           "borough": "Brooklyn",
-          "listed_90": 153,
+          "listed_90": 152,
           "sold_lien": 0,
-          "left_before_sale": 153,
+          "left_before_sale": 152,
           "sold_share": 0,
           "left_before_sale_share": 1
         },
@@ -5524,19 +5524,19 @@
           "left_before_sale_share": 1
         },
         {
-          "code": "MN1002",
-          "name": "Harlem (North)",
-          "borough": "Manhattan",
-          "listed_90": 135,
+          "code": "BK0104",
+          "name": "East Williamsburg",
+          "borough": "Brooklyn",
+          "listed_90": 133,
           "sold_lien": 0,
-          "left_before_sale": 135,
+          "left_before_sale": 133,
           "sold_share": 0,
           "left_before_sale_share": 1
         },
         {
-          "code": "BK0104",
-          "name": "East Williamsburg",
-          "borough": "Brooklyn",
+          "code": "MN1002",
+          "name": "Harlem (North)",
+          "borough": "Manhattan",
           "listed_90": 133,
           "sold_lien": 0,
           "left_before_sale": 133,
@@ -5697,9 +5697,9 @@
           "code": "BK1501",
           "name": "Gravesend (East)-Homecrest",
           "borough": "Brooklyn",
-          "listed_90": 108,
+          "listed_90": 107,
           "sold_lien": 0,
-          "left_before_sale": 108,
+          "left_before_sale": 107,
           "sold_share": 0,
           "left_before_sale_share": 1
         },
@@ -5757,9 +5757,9 @@
           "code": "QN0501",
           "name": "Maspeth",
           "borough": "Queens",
-          "listed_90": 98,
+          "listed_90": 97,
           "sold_lien": 0,
-          "left_before_sale": 98,
+          "left_before_sale": 97,
           "sold_share": 0,
           "left_before_sale_share": 1
         },
@@ -5774,9 +5774,9 @@
           "left_before_sale_share": 1
         },
         {
-          "code": "BX0603",
-          "name": "Belmont",
-          "borough": "Bronx",
+          "code": "BK1204",
+          "name": "Mapleton-Midwood (West)",
+          "borough": "Brooklyn",
           "listed_90": 96,
           "sold_lien": 0,
           "left_before_sale": 96,
@@ -5784,12 +5784,12 @@
           "left_before_sale_share": 1
         },
         {
-          "code": "BK1204",
-          "name": "Mapleton-Midwood (West)",
-          "borough": "Brooklyn",
-          "listed_90": 96,
+          "code": "BX0603",
+          "name": "Belmont",
+          "borough": "Bronx",
+          "listed_90": 95,
           "sold_lien": 0,
-          "left_before_sale": 96,
+          "left_before_sale": 95,
           "sold_share": 0,
           "left_before_sale_share": 1
         },
@@ -5810,16 +5810,6 @@
           "listed_90": 91,
           "sold_lien": 0,
           "left_before_sale": 91,
-          "sold_share": 0,
-          "left_before_sale_share": 1
-        },
-        {
-          "code": "BX0301",
-          "name": "Morrisania",
-          "borough": "Bronx",
-          "listed_90": 90,
-          "sold_lien": 0,
-          "left_before_sale": 90,
           "sold_share": 0,
           "left_before_sale_share": 1
         },
@@ -5860,6 +5850,16 @@
           "listed_90": 89,
           "sold_lien": 0,
           "left_before_sale": 89,
+          "sold_share": 0,
+          "left_before_sale_share": 1
+        },
+        {
+          "code": "BX0301",
+          "name": "Morrisania",
+          "borough": "Bronx",
+          "listed_90": 88,
+          "sold_lien": 0,
+          "left_before_sale": 88,
           "sold_share": 0,
           "left_before_sale_share": 1
         },
@@ -5944,16 +5944,6 @@
           "left_before_sale_share": 1
         },
         {
-          "code": "BX0602",
-          "name": "Tremont",
-          "borough": "Bronx",
-          "listed_90": 84,
-          "sold_lien": 0,
-          "left_before_sale": 84,
-          "sold_share": 0,
-          "left_before_sale_share": 1
-        },
-        {
           "code": "MN1001",
           "name": "Harlem (South)",
           "borough": "Manhattan",
@@ -5964,12 +5954,22 @@
           "left_before_sale_share": 1
         },
         {
-          "code": "BK0103",
-          "name": "South Williamsburg",
-          "borough": "Brooklyn",
+          "code": "BX0602",
+          "name": "Tremont",
+          "borough": "Bronx",
           "listed_90": 83,
           "sold_lien": 0,
           "left_before_sale": 83,
+          "sold_share": 0,
+          "left_before_sale_share": 1
+        },
+        {
+          "code": "BK0103",
+          "name": "South Williamsburg",
+          "borough": "Brooklyn",
+          "listed_90": 82,
+          "sold_lien": 0,
+          "left_before_sale": 82,
           "sold_share": 0,
           "left_before_sale_share": 1
         },
@@ -6224,9 +6224,9 @@
           "left_before_sale_share": 1
         },
         {
-          "code": "QN0701",
-          "name": "College Point",
-          "borough": "Queens",
+          "code": "BX1003",
+          "name": "Pelham Bay-Country Club-City Island",
+          "borough": "Bronx",
           "listed_90": 61,
           "sold_lien": 0,
           "left_before_sale": 61,
@@ -6234,12 +6234,12 @@
           "left_before_sale_share": 1
         },
         {
-          "code": "BX1003",
-          "name": "Pelham Bay-Country Club-City Island",
-          "borough": "Bronx",
-          "listed_90": 61,
+          "code": "QN0701",
+          "name": "College Point",
+          "borough": "Queens",
+          "listed_90": 60,
           "sold_lien": 0,
-          "left_before_sale": 61,
+          "left_before_sale": 60,
           "sold_share": 0,
           "left_before_sale_share": 1
         },
@@ -6324,16 +6324,6 @@
           "left_before_sale_share": 1
         },
         {
-          "code": "BX0102",
-          "name": "Melrose",
-          "borough": "Bronx",
-          "listed_90": 53,
-          "sold_lien": 0,
-          "left_before_sale": 53,
-          "sold_share": 0,
-          "left_before_sale_share": 1
-        },
-        {
           "code": "SI0103",
           "name": "Rosebank-Shore Acres-Park Hill",
           "borough": "Staten Island",
@@ -6360,6 +6350,16 @@
           "listed_90": 52,
           "sold_lien": 0,
           "left_before_sale": 52,
+          "sold_share": 0,
+          "left_before_sale_share": 1
+        },
+        {
+          "code": "BX0102",
+          "name": "Melrose",
+          "borough": "Bronx",
+          "listed_90": 51,
+          "sold_lien": 0,
+          "left_before_sale": 51,
           "sold_share": 0,
           "left_before_sale_share": 1
         },
@@ -6507,9 +6507,9 @@
           "code": "QN0707",
           "name": "Flushing-Willets Point",
           "borough": "Queens",
-          "listed_90": 41,
+          "listed_90": 40,
           "sold_lien": 0,
-          "left_before_sale": 41,
+          "left_before_sale": 40,
           "sold_share": 0,
           "left_before_sale_share": 1
         },
@@ -6530,16 +6530,6 @@
           "listed_90": 39,
           "sold_lien": 0,
           "left_before_sale": 39,
-          "sold_share": 0,
-          "left_before_sale_share": 1
-        },
-        {
-          "code": "QN1101",
-          "name": "Auburndale",
-          "borough": "Queens",
-          "listed_90": 37,
-          "sold_lien": 0,
-          "left_before_sale": 37,
           "sold_share": 0,
           "left_before_sale_share": 1
         },
@@ -6584,6 +6574,16 @@
           "left_before_sale_share": 1
         },
         {
+          "code": "QN1101",
+          "name": "Auburndale",
+          "borough": "Queens",
+          "listed_90": 36,
+          "sold_lien": 0,
+          "left_before_sale": 36,
+          "sold_share": 0,
+          "left_before_sale_share": 1
+        },
+        {
           "code": "MN0801",
           "name": "Upper East Side-Lenox Hill-Roosevelt Island",
           "borough": "Manhattan",
@@ -6614,9 +6614,9 @@
           "left_before_sale_share": 1
         },
         {
-          "code": "QN0602",
-          "name": "Forest Hills",
-          "borough": "Queens",
+          "code": "BX0803",
+          "name": "Riverdale-Spuyten Duyvil",
+          "borough": "Bronx",
           "listed_90": 34,
           "sold_lien": 0,
           "left_before_sale": 34,
@@ -6624,12 +6624,12 @@
           "left_before_sale_share": 1
         },
         {
-          "code": "BX0803",
-          "name": "Riverdale-Spuyten Duyvil",
-          "borough": "Bronx",
-          "listed_90": 34,
+          "code": "QN0602",
+          "name": "Forest Hills",
+          "borough": "Queens",
+          "listed_90": 33,
           "sold_lien": 0,
-          "left_before_sale": 34,
+          "left_before_sale": 33,
           "sold_share": 0,
           "left_before_sale_share": 1
         },
@@ -6644,9 +6644,9 @@
           "left_before_sale_share": 1
         },
         {
-          "code": "BX0601",
-          "name": "West Farms",
-          "borough": "Bronx",
+          "code": "BK0701",
+          "name": "Windsor Terrace-South Slope",
+          "borough": "Brooklyn",
           "listed_90": 33,
           "sold_lien": 0,
           "left_before_sale": 33,
@@ -6654,12 +6654,12 @@
           "left_before_sale_share": 1
         },
         {
-          "code": "BK0701",
-          "name": "Windsor Terrace-South Slope",
-          "borough": "Brooklyn",
-          "listed_90": 33,
+          "code": "BX0601",
+          "name": "West Farms",
+          "borough": "Bronx",
+          "listed_90": 32,
           "sold_lien": 0,
-          "left_before_sale": 33,
+          "left_before_sale": 32,
           "sold_share": 0,
           "left_before_sale_share": 1
         },
@@ -6714,16 +6714,6 @@
           "left_before_sale_share": 1
         },
         {
-          "code": "MN1202",
-          "name": "Washington Heights (North)",
-          "borough": "Manhattan",
-          "listed_90": 29,
-          "sold_lien": 0,
-          "left_before_sale": 29,
-          "sold_share": 0,
-          "left_before_sale_share": 1
-        },
-        {
           "code": "MN1201",
           "name": "Washington Heights (South)",
           "borough": "Manhattan",
@@ -6746,6 +6736,16 @@
         {
           "code": "MN0603",
           "name": "Murray Hill-Kips Bay",
+          "borough": "Manhattan",
+          "listed_90": 28,
+          "sold_lien": 0,
+          "left_before_sale": 28,
+          "sold_share": 0,
+          "left_before_sale_share": 1
+        },
+        {
+          "code": "MN1202",
+          "name": "Washington Heights (North)",
           "borough": "Manhattan",
           "listed_90": 28,
           "sold_lien": 0,
@@ -6814,9 +6814,9 @@
           "left_before_sale_share": 1
         },
         {
-          "code": "BX0503",
-          "name": "Fordham Heights",
-          "borough": "Bronx",
+          "code": "MN0201",
+          "name": "SoHo-Little Italy-Hudson Square",
+          "borough": "Manhattan",
           "listed_90": 24,
           "sold_lien": 0,
           "left_before_sale": 24,
@@ -6824,12 +6824,12 @@
           "left_before_sale_share": 1
         },
         {
-          "code": "MN0201",
-          "name": "SoHo-Little Italy-Hudson Square",
-          "borough": "Manhattan",
-          "listed_90": 24,
+          "code": "BX0503",
+          "name": "Fordham Heights",
+          "borough": "Bronx",
+          "listed_90": 23,
           "sold_lien": 0,
-          "left_before_sale": 24,
+          "left_before_sale": 23,
           "sold_share": 0,
           "left_before_sale_share": 1
         },
@@ -6884,16 +6884,6 @@
           "left_before_sale_share": 1
         },
         {
-          "code": "MN0302",
-          "name": "Lower East Side",
-          "borough": "Manhattan",
-          "listed_90": 20,
-          "sold_lien": 0,
-          "left_before_sale": 20,
-          "sold_share": 0,
-          "left_before_sale_share": 1
-        },
-        {
           "code": "MN0702",
           "name": "Upper West Side (Central)",
           "borough": "Manhattan",
@@ -6906,6 +6896,16 @@
         {
           "code": "MN0604",
           "name": "East Midtown-Turtle Bay",
+          "borough": "Manhattan",
+          "listed_90": 19,
+          "sold_lien": 0,
+          "left_before_sale": 19,
+          "sold_share": 0,
+          "left_before_sale_share": 1
+        },
+        {
+          "code": "MN0302",
+          "name": "Lower East Side",
           "borough": "Manhattan",
           "listed_90": 19,
           "sold_lien": 0,
@@ -7195,9 +7195,9 @@
         }
       ],
       "nta_coverage": {
-        "matched": 17308,
+        "matched": 17274,
         "total": 18907,
-        "rate": 0.9154
+        "rate": 0.9136
       }
     },
     {
@@ -7276,21 +7276,21 @@
           "code": "BK0802",
           "name": "Crown Heights (North)",
           "borough": "Brooklyn",
-          "listed_90": 178,
+          "listed_90": 177,
           "sold_lien": 49,
-          "left_before_sale": 129,
-          "sold_share": 0.2753,
-          "left_before_sale_share": 0.7247
+          "left_before_sale": 128,
+          "sold_share": 0.2768,
+          "left_before_sale_share": 0.7232
         },
         {
           "code": "BK0502",
           "name": "East New York (North)",
           "borough": "Brooklyn",
-          "listed_90": 163,
+          "listed_90": 161,
           "sold_lien": 46,
-          "left_before_sale": 117,
-          "sold_share": 0.2822,
-          "left_before_sale_share": 0.7178
+          "left_before_sale": 115,
+          "sold_share": 0.2857,
+          "left_before_sale_share": 0.7143
         },
         {
           "code": "BK0402",
@@ -7306,21 +7306,11 @@
           "code": "BK0401",
           "name": "Bushwick (West)",
           "borough": "Brooklyn",
-          "listed_90": 135,
-          "sold_lien": 28,
-          "left_before_sale": 107,
-          "sold_share": 0.2074,
-          "left_before_sale_share": 0.7926
-        },
-        {
-          "code": "BK1601",
-          "name": "Ocean Hill",
-          "borough": "Brooklyn",
           "listed_90": 134,
-          "sold_lien": 26,
-          "left_before_sale": 108,
-          "sold_share": 0.194,
-          "left_before_sale_share": 0.806
+          "sold_lien": 28,
+          "left_before_sale": 106,
+          "sold_share": 0.209,
+          "left_before_sale_share": 0.791
         },
         {
           "code": "QN1205",
@@ -7343,14 +7333,24 @@
           "left_before_sale_share": 0.812
         },
         {
+          "code": "BK1601",
+          "name": "Ocean Hill",
+          "borough": "Brooklyn",
+          "listed_90": 133,
+          "sold_lien": 26,
+          "left_before_sale": 107,
+          "sold_share": 0.1955,
+          "left_before_sale_share": 0.8045
+        },
+        {
           "code": "BK1202",
           "name": "Borough Park",
           "borough": "Brooklyn",
-          "listed_90": 128,
+          "listed_90": 127,
           "sold_lien": 26,
-          "left_before_sale": 102,
-          "sold_share": 0.2031,
-          "left_before_sale_share": 0.7969
+          "left_before_sale": 101,
+          "sold_share": 0.2047,
+          "left_before_sale_share": 0.7953
         },
         {
           "code": "BK1703",
@@ -7413,16 +7413,6 @@
           "left_before_sale_share": 0.7845
         },
         {
-          "code": "BK0104",
-          "name": "East Williamsburg",
-          "borough": "Brooklyn",
-          "listed_90": 110,
-          "sold_lien": 15,
-          "left_before_sale": 95,
-          "sold_share": 0.1364,
-          "left_before_sale_share": 0.8636
-        },
-        {
           "code": "QN0502",
           "name": "Ridgewood",
           "borough": "Queens",
@@ -7431,6 +7421,16 @@
           "left_before_sale": 86,
           "sold_share": 0.2182,
           "left_before_sale_share": 0.7818
+        },
+        {
+          "code": "BK0104",
+          "name": "East Williamsburg",
+          "borough": "Brooklyn",
+          "listed_90": 109,
+          "sold_lien": 15,
+          "left_before_sale": 94,
+          "sold_share": 0.1376,
+          "left_before_sale_share": 0.8624
         },
         {
           "code": "QN1202",
@@ -7506,11 +7506,11 @@
           "code": "BK0702",
           "name": "Sunset Park (West)",
           "borough": "Brooklyn",
-          "listed_90": 92,
+          "listed_90": 91,
           "sold_lien": 22,
-          "left_before_sale": 70,
-          "sold_share": 0.2391,
-          "left_before_sale_share": 0.7609
+          "left_before_sale": 69,
+          "sold_share": 0.2418,
+          "left_before_sale_share": 0.7582
         },
         {
           "code": "BK1801",
@@ -7823,16 +7823,6 @@
           "left_before_sale_share": 0.8103
         },
         {
-          "code": "BK0103",
-          "name": "South Williamsburg",
-          "borough": "Brooklyn",
-          "listed_90": 57,
-          "sold_lien": 13,
-          "left_before_sale": 44,
-          "sold_share": 0.2281,
-          "left_before_sale_share": 0.7719
-        },
-        {
           "code": "QN1305",
           "name": "Laurelton",
           "borough": "Queens",
@@ -7873,6 +7863,16 @@
           "left_before_sale_share": 0.7778
         },
         {
+          "code": "BK0103",
+          "name": "South Williamsburg",
+          "borough": "Brooklyn",
+          "listed_90": 54,
+          "sold_lien": 13,
+          "left_before_sale": 41,
+          "sold_share": 0.2407,
+          "left_before_sale_share": 0.7593
+        },
+        {
           "code": "SI0104",
           "name": "West New Brighton-Silver Lake-Grymes Hill",
           "borough": "Staten Island",
@@ -7903,16 +7903,6 @@
           "left_before_sale_share": 0.6731
         },
         {
-          "code": "BK0602",
-          "name": "Park Slope",
-          "borough": "Brooklyn",
-          "listed_90": 51,
-          "sold_lien": 8,
-          "left_before_sale": 43,
-          "sold_share": 0.1569,
-          "left_before_sale_share": 0.8431
-        },
-        {
           "code": "BK1501",
           "name": "Gravesend (East)-Homecrest",
           "borough": "Brooklyn",
@@ -7921,16 +7911,6 @@
           "left_before_sale": 40,
           "sold_share": 0.2,
           "left_before_sale_share": 0.8
-        },
-        {
-          "code": "BK0204",
-          "name": "Clinton Hill",
-          "borough": "Brooklyn",
-          "listed_90": 49,
-          "sold_lien": 14,
-          "left_before_sale": 35,
-          "sold_share": 0.2857,
-          "left_before_sale_share": 0.7143
         },
         {
           "code": "QN0302",
@@ -7943,14 +7923,24 @@
           "left_before_sale_share": 0.8163
         },
         {
-          "code": "QN0501",
-          "name": "Maspeth",
-          "borough": "Queens",
+          "code": "BK0204",
+          "name": "Clinton Hill",
+          "borough": "Brooklyn",
           "listed_90": 48,
-          "sold_lien": 16,
-          "left_before_sale": 32,
-          "sold_share": 0.3333,
-          "left_before_sale_share": 0.6667
+          "sold_lien": 13,
+          "left_before_sale": 35,
+          "sold_share": 0.2708,
+          "left_before_sale_share": 0.7292
+        },
+        {
+          "code": "BK0602",
+          "name": "Park Slope",
+          "borough": "Brooklyn",
+          "listed_90": 48,
+          "sold_lien": 7,
+          "left_before_sale": 41,
+          "sold_share": 0.1458,
+          "left_before_sale_share": 0.8542
         },
         {
           "code": "QN1306",
@@ -7973,14 +7963,14 @@
           "left_before_sale_share": 0.8085
         },
         {
-          "code": "BK1403",
-          "name": "Midwood",
-          "borough": "Brooklyn",
+          "code": "QN0501",
+          "name": "Maspeth",
+          "borough": "Queens",
           "listed_90": 47,
-          "sold_lien": 11,
-          "left_before_sale": 36,
-          "sold_share": 0.234,
-          "left_before_sale_share": 0.766
+          "sold_lien": 16,
+          "left_before_sale": 31,
+          "sold_share": 0.3404,
+          "left_before_sale_share": 0.6596
         },
         {
           "code": "QN0704",
@@ -8001,6 +7991,16 @@
           "left_before_sale": 33,
           "sold_share": 0.2979,
           "left_before_sale_share": 0.7021
+        },
+        {
+          "code": "BK1403",
+          "name": "Midwood",
+          "borough": "Brooklyn",
+          "listed_90": 46,
+          "sold_lien": 11,
+          "left_before_sale": 35,
+          "sold_share": 0.2391,
+          "left_before_sale_share": 0.7609
         },
         {
           "code": "QN1307",
@@ -8033,16 +8033,6 @@
           "left_before_sale_share": 0.8182
         },
         {
-          "code": "BX0301",
-          "name": "Morrisania",
-          "borough": "Bronx",
-          "listed_90": 44,
-          "sold_lien": 9,
-          "left_before_sale": 35,
-          "sold_share": 0.2045,
-          "left_before_sale_share": 0.7955
-        },
-        {
           "code": "MN0903",
           "name": "Hamilton Heights-Sugar Hill",
           "borough": "Manhattan",
@@ -8073,14 +8063,14 @@
           "left_before_sale_share": 0.5814
         },
         {
-          "code": "QN0701",
-          "name": "College Point",
-          "borough": "Queens",
+          "code": "BX0301",
+          "name": "Morrisania",
+          "borough": "Bronx",
           "listed_90": 42,
-          "sold_lien": 5,
-          "left_before_sale": 37,
-          "sold_share": 0.119,
-          "left_before_sale_share": 0.881
+          "sold_lien": 9,
+          "left_before_sale": 33,
+          "sold_share": 0.2143,
+          "left_before_sale_share": 0.7857
         },
         {
           "code": "BX1003",
@@ -8091,6 +8081,16 @@
           "left_before_sale": 28,
           "sold_share": 0.3333,
           "left_before_sale_share": 0.6667
+        },
+        {
+          "code": "QN0701",
+          "name": "College Point",
+          "borough": "Queens",
+          "listed_90": 41,
+          "sold_lien": 5,
+          "left_before_sale": 36,
+          "sold_share": 0.122,
+          "left_before_sale_share": 0.878
         },
         {
           "code": "BX0603",
@@ -8123,16 +8123,6 @@
           "left_before_sale_share": 0.7949
         },
         {
-          "code": "BK1103",
-          "name": "Gravesend (West)",
-          "borough": "Brooklyn",
-          "listed_90": 39,
-          "sold_lien": 11,
-          "left_before_sale": 28,
-          "sold_share": 0.2821,
-          "left_before_sale_share": 0.7179
-        },
-        {
           "code": "BK1204",
           "name": "Mapleton-Midwood (West)",
           "borough": "Brooklyn",
@@ -8161,6 +8151,16 @@
           "left_before_sale": 31,
           "sold_share": 0.2051,
           "left_before_sale_share": 0.7949
+        },
+        {
+          "code": "BK1103",
+          "name": "Gravesend (West)",
+          "borough": "Brooklyn",
+          "listed_90": 38,
+          "sold_lien": 11,
+          "left_before_sale": 27,
+          "sold_share": 0.2895,
+          "left_before_sale_share": 0.7105
         },
         {
           "code": "MN0402",
@@ -8233,16 +8233,6 @@
           "left_before_sale_share": 0.8286
         },
         {
-          "code": "BX0102",
-          "name": "Melrose",
-          "borough": "Bronx",
-          "listed_90": 35,
-          "sold_lien": 3,
-          "left_before_sale": 32,
-          "sold_share": 0.0857,
-          "left_before_sale_share": 0.9143
-        },
-        {
           "code": "QN0303",
           "name": "North Corona",
           "borough": "Queens",
@@ -8311,6 +8301,16 @@
           "left_before_sale": 26,
           "sold_share": 0.2121,
           "left_before_sale_share": 0.7879
+        },
+        {
+          "code": "BX0102",
+          "name": "Melrose",
+          "borough": "Bronx",
+          "listed_90": 33,
+          "sold_lien": 3,
+          "left_before_sale": 30,
+          "sold_share": 0.0909,
+          "left_before_sale_share": 0.9091
         },
         {
           "code": "BX0602",
@@ -8483,16 +8483,6 @@
           "left_before_sale_share": 0.7143
         },
         {
-          "code": "MN1202",
-          "name": "Washington Heights (North)",
-          "borough": "Manhattan",
-          "listed_90": 28,
-          "sold_lien": 7,
-          "left_before_sale": 21,
-          "sold_share": 0.25,
-          "left_before_sale_share": 0.75
-        },
-        {
           "code": "QN0707",
           "name": "Flushing-Willets Point",
           "borough": "Queens",
@@ -8511,6 +8501,16 @@
           "left_before_sale": 25,
           "sold_share": 0.0741,
           "left_before_sale_share": 0.9259
+        },
+        {
+          "code": "MN1202",
+          "name": "Washington Heights (North)",
+          "borough": "Manhattan",
+          "listed_90": 27,
+          "sold_lien": 6,
+          "left_before_sale": 21,
+          "sold_share": 0.2222,
+          "left_before_sale_share": 0.7778
         },
         {
           "code": "MN0301",
@@ -8553,16 +8553,6 @@
           "left_before_sale_share": 0.8846
         },
         {
-          "code": "QN1302",
-          "name": "Bellerose",
-          "borough": "Queens",
-          "listed_90": 25,
-          "sold_lien": 6,
-          "left_before_sale": 19,
-          "sold_share": 0.24,
-          "left_before_sale_share": 0.76
-        },
-        {
           "code": "SI0301",
           "name": "Oakwood-Richmondtown",
           "borough": "Staten Island",
@@ -8571,6 +8561,16 @@
           "left_before_sale": 20,
           "sold_share": 0.2,
           "left_before_sale_share": 0.8
+        },
+        {
+          "code": "QN1302",
+          "name": "Bellerose",
+          "borough": "Queens",
+          "listed_90": 24,
+          "sold_lien": 6,
+          "left_before_sale": 18,
+          "sold_share": 0.25,
+          "left_before_sale_share": 0.75
         },
         {
           "code": "BX1103",
@@ -8601,16 +8601,6 @@
           "left_before_sale": 15,
           "sold_share": 0.375,
           "left_before_sale_share": 0.625
-        },
-        {
-          "code": "BK0202",
-          "name": "Downtown Brooklyn-DUMBO-Boerum Hill",
-          "borough": "Brooklyn",
-          "listed_90": 23,
-          "sold_lien": 2,
-          "left_before_sale": 21,
-          "sold_share": 0.087,
-          "left_before_sale_share": 0.913
         },
         {
           "code": "QN0602",
@@ -8653,6 +8643,16 @@
           "left_before_sale_share": 0.8636
         },
         {
+          "code": "BK0202",
+          "name": "Downtown Brooklyn-DUMBO-Boerum Hill",
+          "borough": "Brooklyn",
+          "listed_90": 22,
+          "sold_lien": 2,
+          "left_before_sale": 20,
+          "sold_share": 0.0909,
+          "left_before_sale_share": 0.9091
+        },
+        {
           "code": "QN0804",
           "name": "Jamaica Estates-Holliswood",
           "borough": "Queens",
@@ -8666,11 +8666,11 @@
           "code": "BX0502",
           "name": "Mount Hope",
           "borough": "Bronx",
-          "listed_90": 22,
+          "listed_90": 21,
           "sold_lien": 4,
-          "left_before_sale": 18,
-          "sold_share": 0.1818,
-          "left_before_sale_share": 0.8182
+          "left_before_sale": 17,
+          "sold_share": 0.1905,
+          "left_before_sale_share": 0.8095
         },
         {
           "code": "QN0802",
@@ -8743,16 +8743,6 @@
           "left_before_sale_share": 0.85
         },
         {
-          "code": "MN0603",
-          "name": "Murray Hill-Kips Bay",
-          "borough": "Manhattan",
-          "listed_90": 20,
-          "sold_lien": 6,
-          "left_before_sale": 14,
-          "sold_share": 0.3,
-          "left_before_sale_share": 0.7
-        },
-        {
           "code": "BX0703",
           "name": "Norwood",
           "borough": "Bronx",
@@ -8811,6 +8801,16 @@
           "left_before_sale": 12,
           "sold_share": 0.3684,
           "left_before_sale_share": 0.6316
+        },
+        {
+          "code": "MN0603",
+          "name": "Murray Hill-Kips Bay",
+          "borough": "Manhattan",
+          "listed_90": 19,
+          "sold_lien": 6,
+          "left_before_sale": 13,
+          "sold_share": 0.3158,
+          "left_before_sale_share": 0.6842
         },
         {
           "code": "QN1002",
@@ -8973,16 +8973,6 @@
           "left_before_sale_share": 0.8571
         },
         {
-          "code": "MN0203",
-          "name": "West Village",
-          "borough": "Manhattan",
-          "listed_90": 14,
-          "sold_lien": 1,
-          "left_before_sale": 13,
-          "sold_share": 0.0714,
-          "left_before_sale_share": 0.9286
-        },
-        {
           "code": "QN0102",
           "name": "Old Astoria-Hallets Point",
           "borough": "Queens",
@@ -8991,6 +8981,16 @@
           "left_before_sale": 10,
           "sold_share": 0.2308,
           "left_before_sale_share": 0.7692
+        },
+        {
+          "code": "MN0203",
+          "name": "West Village",
+          "borough": "Manhattan",
+          "listed_90": 13,
+          "sold_lien": 1,
+          "left_before_sale": 12,
+          "sold_share": 0.0769,
+          "left_before_sale_share": 0.9231
         },
         {
           "code": "MN0604",
@@ -9254,9 +9254,9 @@
         }
       ],
       "nta_coverage": {
-        "matched": 9247,
+        "matched": 9218,
         "total": 11194,
-        "rate": 0.8261
+        "rate": 0.8235
       }
     },
     {
@@ -9315,11 +9315,11 @@
           "code": "BK0302",
           "name": "Bedford-Stuyvesant (East)",
           "borough": "Brooklyn",
-          "listed_90": 617,
-          "sold_lien": 90,
-          "left_before_sale": 527,
-          "sold_share": 0.1459,
-          "left_before_sale_share": 0.8541
+          "listed_90": 615,
+          "sold_lien": 89,
+          "left_before_sale": 526,
+          "sold_share": 0.1447,
+          "left_before_sale_share": 0.8553
         },
         {
           "code": "BK1803",
@@ -9335,21 +9335,21 @@
           "code": "BK0301",
           "name": "Bedford-Stuyvesant (West)",
           "borough": "Brooklyn",
-          "listed_90": 533,
+          "listed_90": 532,
           "sold_lien": 51,
-          "left_before_sale": 482,
-          "sold_share": 0.0957,
-          "left_before_sale_share": 0.9043
+          "left_before_sale": 481,
+          "sold_share": 0.0959,
+          "left_before_sale_share": 0.9041
         },
         {
           "code": "BK0802",
           "name": "Crown Heights (North)",
           "borough": "Brooklyn",
-          "listed_90": 530,
+          "listed_90": 528,
           "sold_lien": 62,
-          "left_before_sale": 468,
-          "sold_share": 0.117,
-          "left_before_sale_share": 0.883
+          "left_before_sale": 466,
+          "sold_share": 0.1174,
+          "left_before_sale_share": 0.8826
         },
         {
           "code": "BX1201",
@@ -9365,11 +9365,11 @@
           "code": "BK0402",
           "name": "Bushwick (East)",
           "borough": "Brooklyn",
-          "listed_90": 453,
+          "listed_90": 452,
           "sold_lien": 61,
-          "left_before_sale": 392,
-          "sold_share": 0.1347,
-          "left_before_sale_share": 0.8653
+          "left_before_sale": 391,
+          "sold_share": 0.135,
+          "left_before_sale_share": 0.865
         },
         {
           "code": "BK0503",
@@ -9395,21 +9395,21 @@
           "code": "BK0502",
           "name": "East New York (North)",
           "borough": "Brooklyn",
-          "listed_90": 422,
-          "sold_lien": 80,
-          "left_before_sale": 342,
-          "sold_share": 0.1896,
-          "left_before_sale_share": 0.8104
+          "listed_90": 419,
+          "sold_lien": 79,
+          "left_before_sale": 340,
+          "sold_share": 0.1885,
+          "left_before_sale_share": 0.8115
         },
         {
           "code": "BK0401",
           "name": "Bushwick (West)",
           "borough": "Brooklyn",
-          "listed_90": 389,
+          "listed_90": 387,
           "sold_lien": 34,
-          "left_before_sale": 355,
-          "sold_share": 0.0874,
-          "left_before_sale_share": 0.9126
+          "left_before_sale": 353,
+          "sold_share": 0.0879,
+          "left_before_sale_share": 0.9121
         },
         {
           "code": "QN1205",
@@ -9435,41 +9435,41 @@
           "code": "BX1202",
           "name": "Eastchester-Edenwald-Baychester",
           "borough": "Bronx",
-          "listed_90": 360,
+          "listed_90": 359,
           "sold_lien": 52,
-          "left_before_sale": 308,
-          "sold_share": 0.1444,
-          "left_before_sale_share": 0.8556
+          "left_before_sale": 307,
+          "sold_share": 0.1448,
+          "left_before_sale_share": 0.8552
         },
         {
           "code": "BK1202",
           "name": "Borough Park",
           "borough": "Brooklyn",
-          "listed_90": 359,
-          "sold_lien": 29,
+          "listed_90": 358,
+          "sold_lien": 28,
           "left_before_sale": 330,
-          "sold_share": 0.0808,
-          "left_before_sale_share": 0.9192
+          "sold_share": 0.0782,
+          "left_before_sale_share": 0.9218
         },
         {
           "code": "BK1801",
           "name": "Flatlands",
           "borough": "Brooklyn",
-          "listed_90": 349,
-          "sold_lien": 57,
+          "listed_90": 348,
+          "sold_lien": 56,
           "left_before_sale": 292,
-          "sold_share": 0.1633,
-          "left_before_sale_share": 0.8367
+          "sold_share": 0.1609,
+          "left_before_sale_share": 0.8391
         },
         {
           "code": "BK1601",
           "name": "Ocean Hill",
           "borough": "Brooklyn",
-          "listed_90": 348,
+          "listed_90": 347,
           "sold_lien": 43,
-          "left_before_sale": 305,
-          "sold_share": 0.1236,
-          "left_before_sale_share": 0.8764
+          "left_before_sale": 304,
+          "sold_share": 0.1239,
+          "left_before_sale_share": 0.8761
         },
         {
           "code": "BX1203",
@@ -9565,11 +9565,11 @@
           "code": "BK0505",
           "name": "East New York-City Line",
           "borough": "Brooklyn",
-          "listed_90": 282,
+          "listed_90": 281,
           "sold_lien": 39,
-          "left_before_sale": 243,
-          "sold_share": 0.1383,
-          "left_before_sale_share": 0.8617
+          "left_before_sale": 242,
+          "sold_share": 0.1388,
+          "left_before_sale_share": 0.8612
         },
         {
           "code": "QN1203",
@@ -9585,11 +9585,11 @@
           "code": "QN1201",
           "name": "Jamaica",
           "borough": "Queens",
-          "listed_90": 268,
+          "listed_90": 267,
           "sold_lien": 42,
-          "left_before_sale": 226,
-          "sold_share": 0.1567,
-          "left_before_sale_share": 0.8433
+          "left_before_sale": 225,
+          "sold_share": 0.1573,
+          "left_before_sale_share": 0.8427
         },
         {
           "code": "MN1002",
@@ -9615,11 +9615,11 @@
           "code": "BK0702",
           "name": "Sunset Park (West)",
           "borough": "Brooklyn",
-          "listed_90": 236,
+          "listed_90": 235,
           "sold_lien": 39,
-          "left_before_sale": 197,
-          "sold_share": 0.1653,
-          "left_before_sale_share": 0.8347
+          "left_before_sale": 196,
+          "sold_share": 0.166,
+          "left_before_sale_share": 0.834
         },
         {
           "code": "BK0902",
@@ -9722,16 +9722,6 @@
           "left_before_sale_share": 0.8542
         },
         {
-          "code": "BK0104",
-          "name": "East Williamsburg",
-          "borough": "Brooklyn",
-          "listed_90": 188,
-          "sold_lien": 10,
-          "left_before_sale": 178,
-          "sold_share": 0.0532,
-          "left_before_sale_share": 0.9468
-        },
-        {
           "code": "QN1204",
           "name": "Springfield Gardens (North)-Rochdale Village",
           "borough": "Queens",
@@ -9740,6 +9730,16 @@
           "left_before_sale": 161,
           "sold_share": 0.139,
           "left_before_sale_share": 0.861
+        },
+        {
+          "code": "BK0104",
+          "name": "East Williamsburg",
+          "borough": "Brooklyn",
+          "listed_90": 186,
+          "sold_lien": 10,
+          "left_before_sale": 176,
+          "sold_share": 0.0538,
+          "left_before_sale_share": 0.9462
         },
         {
           "code": "QN0302",
@@ -9785,11 +9785,11 @@
           "code": "BK1501",
           "name": "Gravesend (East)-Homecrest",
           "borough": "Brooklyn",
-          "listed_90": 171,
+          "listed_90": 170,
           "sold_lien": 18,
-          "left_before_sale": 153,
-          "sold_share": 0.1053,
-          "left_before_sale_share": 0.8947
+          "left_before_sale": 152,
+          "sold_share": 0.1059,
+          "left_before_sale_share": 0.8941
         },
         {
           "code": "BK1001",
@@ -9842,16 +9842,6 @@
           "left_before_sale_share": 0.8944
         },
         {
-          "code": "BK1401",
-          "name": "Flatbush",
-          "borough": "Brooklyn",
-          "listed_90": 158,
-          "sold_lien": 20,
-          "left_before_sale": 138,
-          "sold_share": 0.1266,
-          "left_before_sale_share": 0.8734
-        },
-        {
           "code": "BX0902",
           "name": "Soundview-Clason Point",
           "borough": "Bronx",
@@ -9860,6 +9850,16 @@
           "left_before_sale": 134,
           "sold_share": 0.1519,
           "left_before_sale_share": 0.8481
+        },
+        {
+          "code": "BK1401",
+          "name": "Flatbush",
+          "borough": "Brooklyn",
+          "listed_90": 157,
+          "sold_lien": 20,
+          "left_before_sale": 137,
+          "sold_share": 0.1274,
+          "left_before_sale_share": 0.8726
         },
         {
           "code": "BK1802",
@@ -9925,11 +9925,11 @@
           "code": "BK0102",
           "name": "Williamsburg",
           "borough": "Brooklyn",
-          "listed_90": 145,
+          "listed_90": 144,
           "sold_lien": 10,
-          "left_before_sale": 135,
-          "sold_share": 0.069,
-          "left_before_sale_share": 0.931
+          "left_before_sale": 134,
+          "sold_share": 0.0694,
+          "left_before_sale_share": 0.9306
         },
         {
           "code": "BK0101",
@@ -9962,16 +9962,6 @@
           "left_before_sale_share": 0.8732
         },
         {
-          "code": "BX0301",
-          "name": "Morrisania",
-          "borough": "Bronx",
-          "listed_90": 141,
-          "sold_lien": 15,
-          "left_before_sale": 126,
-          "sold_share": 0.1064,
-          "left_before_sale_share": 0.8936
-        },
-        {
           "code": "QN0402",
           "name": "Corona",
           "borough": "Queens",
@@ -9992,6 +9982,16 @@
           "left_before_sale_share": 0.8489
         },
         {
+          "code": "BX0301",
+          "name": "Morrisania",
+          "borough": "Bronx",
+          "listed_90": 138,
+          "sold_lien": 15,
+          "left_before_sale": 123,
+          "sold_share": 0.1087,
+          "left_before_sale_share": 0.8913
+        },
+        {
           "code": "SI0202",
           "name": "New Dorp-Midland Beach",
           "borough": "Staten Island",
@@ -10005,21 +10005,11 @@
           "code": "BX0401",
           "name": "Concourse-Concourse Village",
           "borough": "Bronx",
-          "listed_90": 134,
-          "sold_lien": 8,
-          "left_before_sale": 126,
-          "sold_share": 0.0597,
-          "left_before_sale_share": 0.9403
-        },
-        {
-          "code": "BX0602",
-          "name": "Tremont",
-          "borough": "Bronx",
           "listed_90": 133,
-          "sold_lien": 17,
-          "left_before_sale": 116,
-          "sold_share": 0.1278,
-          "left_before_sale_share": 0.8722
+          "sold_lien": 8,
+          "left_before_sale": 125,
+          "sold_share": 0.0602,
+          "left_before_sale_share": 0.9398
         },
         {
           "code": "QN0103",
@@ -10030,16 +10020,6 @@
           "left_before_sale": 120,
           "sold_share": 0.0909,
           "left_before_sale_share": 0.9091
-        },
-        {
-          "code": "QN0501",
-          "name": "Maspeth",
-          "borough": "Queens",
-          "listed_90": 132,
-          "sold_lien": 14,
-          "left_before_sale": 118,
-          "sold_share": 0.1061,
-          "left_before_sale_share": 0.8939
         },
         {
           "code": "BX1101",
@@ -10062,6 +10042,16 @@
           "left_before_sale_share": 0.9008
         },
         {
+          "code": "QN0501",
+          "name": "Maspeth",
+          "borough": "Queens",
+          "listed_90": 131,
+          "sold_lien": 14,
+          "left_before_sale": 117,
+          "sold_share": 0.1069,
+          "left_before_sale_share": 0.8931
+        },
+        {
           "code": "QN0904",
           "name": "Ozone Park (North)",
           "borough": "Queens",
@@ -10072,14 +10062,24 @@
           "left_before_sale_share": 0.8092
         },
         {
+          "code": "BX0602",
+          "name": "Tremont",
+          "borough": "Bronx",
+          "listed_90": 130,
+          "sold_lien": 17,
+          "left_before_sale": 113,
+          "sold_share": 0.1308,
+          "left_before_sale_share": 0.8692
+        },
+        {
           "code": "BX0102",
           "name": "Melrose",
           "borough": "Bronx",
-          "listed_90": 130,
-          "sold_lien": 16,
-          "left_before_sale": 114,
-          "sold_share": 0.1231,
-          "left_before_sale_share": 0.8769
+          "listed_90": 128,
+          "sold_lien": 15,
+          "left_before_sale": 113,
+          "sold_share": 0.1172,
+          "left_before_sale_share": 0.8828
         },
         {
           "code": "QN0903",
@@ -10185,21 +10185,21 @@
           "code": "BX0501",
           "name": "University Heights (South)-Morris Heights",
           "borough": "Bronx",
-          "listed_90": 122,
+          "listed_90": 121,
           "sold_lien": 17,
-          "left_before_sale": 105,
-          "sold_share": 0.1393,
-          "left_before_sale_share": 0.8607
+          "left_before_sale": 104,
+          "sold_share": 0.1405,
+          "left_before_sale_share": 0.8595
         },
         {
           "code": "BK0204",
           "name": "Clinton Hill",
           "borough": "Brooklyn",
-          "listed_90": 121,
+          "listed_90": 118,
           "sold_lien": 15,
-          "left_before_sale": 106,
-          "sold_share": 0.124,
-          "left_before_sale_share": 0.876
+          "left_before_sale": 103,
+          "sold_share": 0.1271,
+          "left_before_sale_share": 0.8729
         },
         {
           "code": "QN0503",
@@ -10255,11 +10255,11 @@
           "code": "QN0701",
           "name": "College Point",
           "borough": "Queens",
-          "listed_90": 113,
+          "listed_90": 112,
           "sold_lien": 18,
-          "left_before_sale": 95,
-          "sold_share": 0.1593,
-          "left_before_sale_share": 0.8407
+          "left_before_sale": 94,
+          "sold_share": 0.1607,
+          "left_before_sale_share": 0.8393
         },
         {
           "code": "QN1206",
@@ -10302,16 +10302,6 @@
           "left_before_sale_share": 0.9533
         },
         {
-          "code": "BK1103",
-          "name": "Gravesend (West)",
-          "borough": "Brooklyn",
-          "listed_90": 106,
-          "sold_lien": 14,
-          "left_before_sale": 92,
-          "sold_share": 0.1321,
-          "left_before_sale_share": 0.8679
-        },
-        {
           "code": "MN0903",
           "name": "Hamilton Heights-Sugar Hill",
           "borough": "Manhattan",
@@ -10352,6 +10342,16 @@
           "left_before_sale_share": 0.8113
         },
         {
+          "code": "BK1103",
+          "name": "Gravesend (West)",
+          "borough": "Brooklyn",
+          "listed_90": 105,
+          "sold_lien": 14,
+          "left_before_sale": 91,
+          "sold_share": 0.1333,
+          "left_before_sale_share": 0.8667
+        },
+        {
           "code": "BX1104",
           "name": "Allerton",
           "borough": "Bronx",
@@ -10385,11 +10385,11 @@
           "code": "BX0702",
           "name": "Bedford Park",
           "borough": "Bronx",
-          "listed_90": 97,
+          "listed_90": 96,
           "sold_lien": 10,
-          "left_before_sale": 87,
-          "sold_share": 0.1031,
-          "left_before_sale_share": 0.8969
+          "left_before_sale": 86,
+          "sold_share": 0.1042,
+          "left_before_sale_share": 0.8958
         },
         {
           "code": "QN0504",
@@ -10432,16 +10432,6 @@
           "left_before_sale_share": 0.8947
         },
         {
-          "code": "BK1303",
-          "name": "Brighton Beach",
-          "borough": "Brooklyn",
-          "listed_90": 91,
-          "sold_lien": 15,
-          "left_before_sale": 76,
-          "sold_share": 0.1648,
-          "left_before_sale_share": 0.8352
-        },
-        {
           "code": "SI0204",
           "name": "New Springville-Willowbrook-Bulls Head-Travis",
           "borough": "Staten Island",
@@ -10455,11 +10445,11 @@
           "code": "QN0707",
           "name": "Flushing-Willets Point",
           "borough": "Queens",
-          "listed_90": 89,
-          "sold_lien": 18,
+          "listed_90": 88,
+          "sold_lien": 17,
           "left_before_sale": 71,
-          "sold_share": 0.2022,
-          "left_before_sale_share": 0.7978
+          "sold_share": 0.1932,
+          "left_before_sale_share": 0.8068
         },
         {
           "code": "QN0602",
@@ -10500,6 +10490,16 @@
           "left_before_sale": 81,
           "sold_share": 0.069,
           "left_before_sale_share": 0.931
+        },
+        {
+          "code": "BK1303",
+          "name": "Brighton Beach",
+          "borough": "Brooklyn",
+          "listed_90": 86,
+          "sold_lien": 15,
+          "left_before_sale": 71,
+          "sold_share": 0.1744,
+          "left_before_sale_share": 0.8256
         },
         {
           "code": "BK1002",
@@ -10582,16 +10582,6 @@
           "left_before_sale_share": 0.8889
         },
         {
-          "code": "BK1201",
-          "name": "Sunset Park (East)-Borough Park (West)",
-          "borough": "Brooklyn",
-          "listed_90": 79,
-          "sold_lien": 7,
-          "left_before_sale": 72,
-          "sold_share": 0.0886,
-          "left_before_sale_share": 0.9114
-        },
-        {
           "code": "BX1102",
           "name": "Morris Park",
           "borough": "Bronx",
@@ -10620,6 +10610,16 @@
           "left_before_sale": 66,
           "sold_share": 0.1429,
           "left_before_sale_share": 0.8571
+        },
+        {
+          "code": "BK1201",
+          "name": "Sunset Park (East)-Borough Park (West)",
+          "borough": "Brooklyn",
+          "listed_90": 77,
+          "sold_lien": 6,
+          "left_before_sale": 71,
+          "sold_share": 0.0779,
+          "left_before_sale_share": 0.9221
         },
         {
           "code": "QN0704",
@@ -10712,16 +10712,6 @@
           "left_before_sale_share": 0.9692
         },
         {
-          "code": "BX0503",
-          "name": "Fordham Heights",
-          "borough": "Bronx",
-          "listed_90": 62,
-          "sold_lien": 4,
-          "left_before_sale": 58,
-          "sold_share": 0.0645,
-          "left_before_sale_share": 0.9355
-        },
-        {
           "code": "MN0702",
           "name": "Upper West Side (Central)",
           "borough": "Manhattan",
@@ -10730,6 +10720,16 @@
           "left_before_sale": 59,
           "sold_share": 0.0484,
           "left_before_sale_share": 0.9516
+        },
+        {
+          "code": "BX0503",
+          "name": "Fordham Heights",
+          "borough": "Bronx",
+          "listed_90": 61,
+          "sold_lien": 4,
+          "left_before_sale": 57,
+          "sold_share": 0.0656,
+          "left_before_sale_share": 0.9344
         },
         {
           "code": "QN1102",
@@ -10775,21 +10775,21 @@
           "code": "QN1101",
           "name": "Auburndale",
           "borough": "Queens",
-          "listed_90": 56,
+          "listed_90": 55,
           "sold_lien": 5,
-          "left_before_sale": 51,
-          "sold_share": 0.0893,
-          "left_before_sale_share": 0.9107
+          "left_before_sale": 50,
+          "sold_share": 0.0909,
+          "left_before_sale_share": 0.9091
         },
         {
           "code": "MN1202",
           "name": "Washington Heights (North)",
           "borough": "Manhattan",
-          "listed_90": 56,
-          "sold_lien": 6,
+          "listed_90": 55,
+          "sold_lien": 5,
           "left_before_sale": 50,
-          "sold_share": 0.1071,
-          "left_before_sale_share": 0.8929
+          "sold_share": 0.0909,
+          "left_before_sale_share": 0.9091
         },
         {
           "code": "BK1301",
@@ -11225,9 +11225,9 @@
           "code": "MN0101",
           "name": "Financial District-Battery Park City",
           "borough": "Manhattan",
-          "listed_90": 11,
+          "listed_90": 10,
           "sold_lien": 0,
-          "left_before_sale": 11,
+          "left_before_sale": 10,
           "sold_share": 0,
           "left_before_sale_share": 1
         },
@@ -11323,9 +11323,9 @@
         }
       ],
       "nta_coverage": {
-        "matched": 27073,
+        "matched": 27021,
         "total": 29972,
-        "rate": 0.9033
+        "rate": 0.9015
       }
     }
   ],

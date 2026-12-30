@@ -5,7 +5,8 @@
     "dataset_id": "9nt8-h7nd",
     "dataset_name": "2020 Neighborhood Tabulation Areas (NTAs)",
     "url": "https://data.cityofnewyork.us/d/9nt8-h7nd",
-    "updated_at": "2026-05-28T15:11:19.000Z"
+    "updated_at": "2026-12-28T22:21:15.000Z",
+    "read_at": "2026-12-30T01:23:34.269Z"
   },
   "source_row_count": 262,
   "residential_nta_count": 197,
