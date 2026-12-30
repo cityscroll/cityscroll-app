@@ -70,7 +70,7 @@
         "threshold": 70000,
         "action": "Repeat the offline acquisition and index benchmark when the input exceeds the measured range."
       },
-      "code_digest": "fa3168030ee3c5213ee6c6dff6ca55504acbb4faaf6acd1c45d262b08a667d87"
+      "code_digest": "3172d7f600b1d0ace38c46e520d61fd517b426f3d02e44369aa9655d3ecd47ef"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -93,7 +93,7 @@
         "threshold": 70000,
         "action": "Repeat the offline acquisition and index benchmark when the input exceeds the measured range."
       },
-      "code_digest": "1ec8932410a763f54e0cfb11178a158367791310359cde6a1acd4b518d2001d9"
+      "code_digest": "6d7faa36f3c2767ea306b18196d85f98807e00a09d5635f0940bd2c9ed6a83d4"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -116,7 +116,7 @@
         "threshold": 70000,
         "action": "Repeat the offline acquisition and index benchmark when the input exceeds the measured range."
       },
-      "code_digest": "c5d7cf2e0c8f2a98df4891ddadc029d5db018a772d810d07c210560c0da55614"
+      "code_digest": "4cec7376328301de72ab0e3a53126abd67c0968c25f11e4f0754f6312aeabf6b"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -139,7 +139,7 @@
         "threshold": 70000,
         "action": "Repeat the offline acquisition and index benchmark when the input exceeds the measured range."
       },
-      "code_digest": "d7f97d321360d807cb580878ca35f10266e29ae9be6462f27dc28a9b029c9af1"
+      "code_digest": "95f7fded11bdae98a8824ab526574504f79e92cca906b405701ee7c028907949"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
