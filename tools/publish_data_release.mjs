@@ -6,6 +6,7 @@
  *
  * Upload order guarantees atomic visibility:
  *   1. Upload only missing content-addressed blobs under objects/<sha256>.
+ *      Files the live release already holds are not asked about again.
  *   2. Verify every referenced blob exists in the store.
  *   3. Write immutable releases/<dataset_id>/<release_id>.json.
  *   4. Flip channels/<channel>.json atomically for that dataset only.
@@ -514,7 +515,12 @@ export async function publishDatasetRelease({
     if (!uniqueBlobs.has(item.objectKey)) uniqueBlobs.set(item.objectKey, item);
   }
   const uniqueList = [...uniqueBlobs.values()];
-  const presenceFlags = await runWithConcurrency(uniqueList, concurrency, (item) => store.has(item.objectKey));
+  // The live release was checked file by file when it was published, and a stored file never changes.
+  // Asking again would spend the store's allowance, 1,200 requests in five minutes, on files that did not.
+  const live = new Set(Object.values(existingChannel?.routes || {})
+    .filter((route) => previous && route.dataset_id === datasetId && route.release_id === previous.release_id)
+    .map((route) => route.object_key));
+  const presenceFlags = await runWithConcurrency(uniqueList, concurrency, (item) => live.has(item.objectKey) || store.has(item.objectKey));
   const presentKeys = new Set();
   uniqueList.forEach((item, idx) => {
     if (presenceFlags[idx]) presentKeys.add(item.objectKey);

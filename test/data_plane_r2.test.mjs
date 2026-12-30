@@ -335,6 +335,37 @@ test("publishDatasetRelease refuses channel flip if an uploaded object fails ver
   }
 });
 
+test("a changed release asks the store only about files the live release does not hold", async () => {
+  const rootDir = mkdtempSync(path.join(os.tmpdir(), "cityscroll-r2-asked-"));
+  try {
+    const store = createLocalObjectStore(path.join(rootDir, "store"));
+    const asked = [];
+    const counting = { ...store, has: (key) => { asked.push(key); return store.has(key); } };
+    const folder = path.join(rootDir, "site/data/leads");
+    mkdirSync(folder, { recursive: true });
+    for (let n = 0; n < 40; n += 1) writeFileSync(path.join(folder, `${n}.json`), `{"n":${n}}\n`);
+    const publish = () => publishDatasetRelease({ datasetId: "lead-cases", paths: ["site/data/leads"], rootDir, store: counting });
+    // The first release asks about every file, and again after each upload.
+    assert.equal((await publish()).uploaded_objects, 40);
+    assert.equal(asked.length, 80);
+
+    asked.length = 0;
+    writeFileSync(path.join(folder, "0.json"), "{\"n\":\"changed\"}\n");
+    const second = await publish();
+    assert.deepEqual([second.uploaded_objects, second.deduplicated_objects, second.file_count], [1, 39, 40]);
+    assert.equal(asked.length, 2);
+
+    // A file another dataset holds is not this dataset's to vouch for.
+    asked.length = 0;
+    mkdirSync(path.join(rootDir, "site/data/other"), { recursive: true });
+    writeFileSync(path.join(rootDir, "site/data/other/1.json"), "{\"n\":1}\n");
+    const other = await publishDatasetRelease({ datasetId: "other", paths: ["site/data/other"], rootDir, store: counting });
+    assert.deepEqual([other.uploaded_objects, other.deduplicated_objects, asked.length], [0, 1, 1]);
+  } finally {
+    rmSync(rootDir, { recursive: true, force: true });
+  }
+});
+
 test("createCloudflareR2ApiStore performs authenticated ranged-GET/GET/PUT against the R2 REST API", async () => {
   const objects = new Map();
   const seen = [];

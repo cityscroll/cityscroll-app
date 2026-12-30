@@ -316,6 +316,7 @@ export const LEAD_CASES_INDEX_PATH = `${LEAD_CASES_DATA_PREFIX}index.json`;
 export const LEAD_CASES_INDEX_SCHEMA = "cityscroll.lead_cases_index.v1";
 export const LEAD_CASE_PAGE_SCHEMA = "cityscroll.lead_case_page.v1";
 export const LEAD_CASE_SCHEMA = "cityscroll.lead_case.v1";
+export const LEAD_CASE_GROUP_SCHEMA = "cityscroll.lead_case_group.v1";
 /** A case is published under one of these. A contradicted or shared-name row is counted in the lead and is never a case. */
 export const LEAD_CASE_LABELS = Object.freeze(["accepted", "candidate"]);
 

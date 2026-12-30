@@ -1,4 +1,4 @@
-import { test } from "node:test";
+import { mock, test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
@@ -9,6 +9,9 @@ import { researchResponseBytes, RESEARCH_RESPONSE_MAX_BYTES } from "../../capabi
 const SCHEMAS = ["0001_notices", "0010_notice_facts", "0016_notice_fts"]
   .map((name) => readFileSync(new URL(`../migrations/${name}.sql`, import.meta.url), "utf8"));
 const LONG_TEXT = "Published attachment wording. ".repeat(400);
+
+// The notices were read on this day. Two days later an answer over them opens with an out-of-date line.
+mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-12-28T18:00:00Z") });
 
 class MockKV {
   constructor() { this.store = new Map(); }
