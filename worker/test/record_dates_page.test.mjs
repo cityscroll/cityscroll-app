@@ -6,7 +6,7 @@ import { RECORD_DATE_READINGS } from "../../capabilities/record_date_readings.mj
 import { MCP_TOOLS } from "../../capabilities/mcp_tool_declarations.mjs";
 import { handleRecordDatesPage, readRecordDates, recordDateRows, renderRecordDatesPage } from "../../site/record_dates_page.mjs";
 import { callTool } from "../src/mcp.mjs";
-import { handleRecordDates } from "../src/record_dates.mjs";
+import { handleRecordDates, readServedFile } from "../src/record_dates.mjs";
 import { createRemoteMcpFixtureEnv } from "./remote_mcp_fixture.mjs";
 import { vendorPaymentsDataPlane } from "./vendor_payments_fixture.mjs";
 import { committedPayrollTitleMartFloor } from "../src/lib/payroll_title_mart_kv.mjs";
@@ -135,6 +135,19 @@ test("payroll by job title is dated by the daily read, not by the copy built int
   const response = await handleRecordDates(new Request("https://api.cityscroll.org/record-dates?of=payroll-titles"),
     { ALERT_STATE: { get: async () => JSON.stringify(record) } }, { nowMs: Date.parse("2026-12-30T00:00:00Z") });
   assert.deepEqual((await response.json()).record_dates.map(({ last_read_at: read, state }) => [read, state]), [["2026-12-29T13:00:05.000Z", "current"]]);
+});
+
+test("a published file is dated from the data store, and any other from the site", async () => {
+  const asked = [];
+  const fetchImpl = async (url) => { asked.push(url); return Response.json({ as_of: "2026-09-06" }); };
+  const readReleased = async (_env, url) => {
+    if (url.endsWith("/data/award_registration_dwell_lookup.json")) return { payload: { generated_at: "2026-08-04T02:27:32.315Z" } };
+    throw new Error("not published");
+  };
+  assert.equal((await readServedFile("/data/award_registration_dwell_lookup.json", {}, { readReleased, fetchImpl })).generated_at, "2026-08-04T02:27:32.315Z");
+  assert.deepEqual(asked, [], "the site does not hold it");
+  assert.equal((await readServedFile("/data/community_board_minutes_gap.json", {}, { readReleased, fetchImpl })).as_of, "2026-09-06");
+  assert.deepEqual(asked, ["https://cityscroll.org/data/community_board_minutes_gap.json"]);
 });
 
 test("a file kept with the site gives the date written in it, and one that is missing stays unchecked", async () => {

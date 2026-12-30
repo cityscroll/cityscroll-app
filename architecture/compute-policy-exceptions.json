@@ -12013,7 +12013,7 @@
       },
       "evidence_digest": "f4272fcc044c51c911b93e1dcebdc801e80a3d6c29476a011cfa6534fd9ee921",
       "expires_at": "2027-12-31",
-      "code_digest": "facba9e98de42c5352f8fd8010446d91b8e8f6d6a109dd6a393e51151d4b9196"
+      "code_digest": "e8ead0a7809873a6247d9e74be8a28150b901170bd157464c5bde74ad5fdfd99"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12062,7 +12062,7 @@
       },
       "evidence_digest": "f4272fcc044c51c911b93e1dcebdc801e80a3d6c29476a011cfa6534fd9ee921",
       "expires_at": "2027-12-31",
-      "code_digest": "ac80898508be0501c2e13ffd258192aa6d1c4fc479d90f2833c5fbbe664f2a92"
+      "code_digest": "b9f48ec16535d994a0fc9ecc371237a2091e2e8821622e73ba936ddb26b1e57f"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12110,7 +12110,7 @@
       },
       "evidence_digest": "f4272fcc044c51c911b93e1dcebdc801e80a3d6c29476a011cfa6534fd9ee921",
       "expires_at": "2027-12-31",
-      "code_digest": "648a04f3a701e31ed1a85852db7ceda633ac8459101306a81cf9203e8d117266"
+      "code_digest": "66f86b664989264525ee720271342b0be636aad049dc05a32251844da0a526a1"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12529,7 +12529,7 @@
       },
       "evidence_digest": "3f296aad529660c645b1d22dbdbd55baf0ced9969afac9e6319e5c4c84f0af0c",
       "expires_at": "2027-12-31",
-      "code_digest": "92a7d6e67e3616e26bc144250d3588bc391d335c40939c4a08afe1b4f3741dd6"
+      "code_digest": "b04a743f03038d919943845239ab4cead14956ca43a8a735caeeb52ac50f83aa"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -14390,7 +14390,7 @@
       },
       "evidence_digest": "9528ab6a9c13edaa7a373f7ecc1023069a456c6cbd2ae78d47ea32e5a7627b10",
       "expires_at": "2027-12-31",
-      "code_digest": "afb93bdc84bb205a5f43da8e1372aed4ff3e0eaa20b79b4d8fd3b39ac5827506"
+      "code_digest": "1fd131fe83ea3b558b0941e8ee92d04aca319fac295dc4bc9684a506573048a8"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -14436,7 +14436,7 @@
       },
       "evidence_digest": "bbbe96c721d042770f871d305a275fc69aa62a9c9622a2f4f54dfc3550fa16d1",
       "expires_at": "2027-12-31",
-      "code_digest": "650f55a9d31e0fae842eec40dee462e078793ccd5396d3977fe045ed9f7a239c"
+      "code_digest": "4af4819d2a1c768c11938696950ac98ab9b4a32639a03761bc57cad28f5aa78c"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -14482,7 +14482,7 @@
       },
       "evidence_digest": "62c048266b521e4e592d60bbe6eea13f0bd848de4d620b31234bf00371bd578a",
       "expires_at": "2027-12-31",
-      "code_digest": "d98d213b7caef95489ef9634385f118bb013141e5bbf27c9bb4de78c28329191"
+      "code_digest": "600ebf8cfab210c1c7943ee69123ef7c399d66b135005611afc96bba423acf74"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -14575,6 +14575,52 @@
       "evidence_digest": "7cd8a53b76b45d42fad3ce0f84bc28f21a2ad63a83b9a34e42285725f2839c4a",
       "expires_at": "2027-12-31",
       "code_digest": "57a1901a54bad2b822dac4aed8a351bd8917ded6e1b09fdd22b3720e8997582f"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/record_dates.mjs",
+      "symbol": "handleRecordDates",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_rows": 100,
+        "unit": "dated kinds of record in one reading"
+      },
+      "budget": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "rationale": "Keeps the oldest date of each kind of record across the pages of one answer. No reading names more than a few dozen kinds.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up, then five timed requests for the oversight dates: two pages of findings merged into ten kinds of record.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "6b961d034c98fb6fe97579db0cea3c197a6cd23167264a2aad301181e0692e60",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 84859,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            0.8489159999999742,
+            0.8327920000000404,
+            0.8903329999999983,
+            0.79849999999999,
+            0.7446669999999926
+          ],
+          "median": 0.8327920000000404
+        }
+      },
+      "evidence_digest": "9b4f1c286be876e4689c63df7266b7ce790a3b534981e9ec2691e5a6352c1275",
+      "expires_at": "2027-12-31",
+      "code_digest": "31b6129122a8b85f365256524771f5e3500038e603d22486691b7dbecb096cfa"
     }
   ]
 }

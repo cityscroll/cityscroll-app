@@ -666,7 +666,7 @@ const PROCUREMENT_OVERSIGHT_OUTPUT_SCHEMA = Object.freeze({
       type: ["array", "null"], maxItems: PROCUREMENT_OVERSIGHT_LIMITS.maximumIndicators,
       items: {
         type: "object", additionalProperties: false,
-        required: ["id", "title", "headline", "evidence", "vintage", "figures", "source", "page_url"],
+        required: ["id", "title", "headline", "evidence", "vintage", "figures", "source", "records_read", "page_url"],
         properties: {
           id: { type: "string", enum: [...PROCUREMENT_OVERSIGHT_INDICATORS] },
           page_url: { type: "string", format: "uri", description: "Public page with this finding, its table, sources and a line to cite." },
@@ -683,6 +683,7 @@ const PROCUREMENT_OVERSIGHT_OUTPUT_SCHEMA = Object.freeze({
               does_not_establish: { type: "array", items: { type: "string" } },
             },
           },
+          records_read: { type: "object", minProperties: 1, additionalProperties: { type: "string" }, description: "Each source behind this finding with the day it was read, or its edition when it has no day." },
           vintage: { type: "object" },
           figures: { type: "object" },
           detail: { type: "object" },
@@ -738,7 +739,10 @@ const PROCUREMENT_OVERSIGHT_OUTPUT_SCHEMA = Object.freeze({
         },
       },
     },
-    freshness: { type: ["object", "null"] },
+    freshness: { type: ["object", "null"], properties: {
+      as_of: { type: "string", description: "The oldest day a source behind these findings was read." },
+      published_on: { type: "string", description: "The day the figures were published." },
+    } },
     error: { type: ["string", "null"] },
   },
 });

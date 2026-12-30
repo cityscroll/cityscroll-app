@@ -4,6 +4,8 @@
 // page still lists when that source cannot be checked.
 
 const reading = (id, tool, args, kinds) => Object.freeze({ id, tool, arguments: Object.freeze(args), kinds: Object.freeze(kinds) });
+// An answer that comes in pages is asked for all of them, and a kind takes its oldest date.
+const pagedReading = (id, tool, pages, kinds) => Object.freeze({ ...reading(id, tool, pages[0], kinds), pages: Object.freeze(pages.map((page) => Object.freeze(page))) });
 const groupReading = (id, group, members) => Object.freeze({
   id,
   group,
@@ -57,7 +59,18 @@ export const RECORD_DATE_READINGS = Object.freeze([
   reading("bids", "browse_bid_openings", { agency: "DOT", limit: 1 }, ["bid_openings"]),
   reading("capital-projects", "get_capital_project", { project: "RED-366" }, ["capital_projects"]),
   reading("mta-contracts", "get_mta_contracts", { contract: "C3PSC-96-2439" }, ["mta_annual_contracts"]),
-  reading("oversight", "get_procurement_oversight", {}, ["procurement_indicators"]),
+  pagedReading("oversight", "get_procurement_oversight", [{}, { offset: 12 }], [
+    "oversight_contracts",
+    "oversight_notices",
+    "oversight_bids",
+    "oversight_bid_documents",
+    "oversight_registers",
+    "oversight_capital",
+    "oversight_property",
+    "oversight_audits",
+    "oversight_lobbying",
+    "oversight_nonprofits",
+  ]),
   reading("organizations", "browse_organizations", { kind: "agency", limit: 1 }, ["organizations"]),
   groupReading("civic-filings", "civic", {
     "official-cfb-influence": "campaign_committees",
