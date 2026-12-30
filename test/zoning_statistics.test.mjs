@@ -4,7 +4,10 @@
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 
 import {
   MIN_ZONING_COHORT,
@@ -151,7 +154,9 @@ test("committed materialization passes the ship bar and attaches an unconditione
     "utf8",
   ));
   assert.equal(materialization.backtest.ship_bar.status, "pass");
-  assert.equal(materialization.backtest.resolved_backtest_predictions, 63);
+  // 63 when it was first built. The City's rows are read again every few days, and decided projects only add to it.
+  assert.ok(materialization.backtest.resolved_backtest_predictions >= 63);
+  assert.equal(materialization.backtest.resolution_rate, 1);
   assert.equal(materialization.conditioned_on_applicant, false);
   assert.ok(materialization.cohorts.every((cohort) => cohort.n >= MIN_ZONING_COHORT));
 
@@ -359,4 +364,23 @@ test("Guide and the land UI state applicant-history constraints", () => {
   assert.match(guide, /descriptive history or no display/);
   assert.match(i18n, /land_applicant_conditioned_predict_html/);
   assert.match(i18n, /compared with \{p0\}% overall/);
+});
+
+test("one dated reading gives the rows, their dates and how each project ended", () => {
+  const dir = mkdtempSync(join(tmpdir(), "land-reading-"));
+  const run = (rows, outcomes) => {
+    writeFileSync(join(dir, "rows.json"), JSON.stringify(rows));
+    writeFileSync(join(dir, "outcomes.json"), JSON.stringify({ projects: outcomes }));
+    return spawnSync(process.execPath, ["tools/build_zoning_statistics.mjs", "--rows", join(dir, "rows.json"), "--outcomes", join(dir, "outcomes.json")], { encoding: "utf8" });
+  };
+  try {
+    const row = { project_id: "2024K0001", actions: "ZM", borough: "Brooklyn", certified_referred: "2024-01-08", approval_date: "2024-07-08" };
+    const missing = run([row, { ...row, project_id: "2024K0002" }], { "2024K0001": { statuses: ["Approved"] } });
+    assert.notEqual(missing.status, 0);
+    assert.match(missing.stderr, /1 projects have no outcome reading, 2024K0002 first/);
+    const half = spawnSync(process.execPath, ["tools/build_zoning_statistics.mjs", "--rows", join(dir, "rows.json")], { encoding: "utf8" });
+    assert.match(half.stderr, /--rows and --outcomes go together/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
