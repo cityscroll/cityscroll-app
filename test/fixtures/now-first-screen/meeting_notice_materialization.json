@@ -1,0 +1,103 @@
+{
+  "schema": "cityscroll.city_record_meeting_notice_materialization.v1",
+  "generated_at": "2026-12-10T22:52:06.314Z",
+  "as_of": "2026-12-10",
+  "source": {
+    "system": "city_record",
+    "dataset_id": "dg92-zbpx",
+    "url": "https://data.cityofnewyork.us/City-Government/City-Record-Online/dg92-zbpx",
+    "detail_url_template": "https://a856-cityrecord.nyc.gov/RequestDetail/{request_id}",
+    "delivery": "build-time"
+  },
+  "predicate": {
+    "sections": [
+      "Public Hearings and Meetings",
+      "Agency Rules"
+    ],
+    "agency_rules_type": "Public Hearings",
+    "requires_event_date": true
+  },
+  "row_count": 5,
+  "rows": [
+    {
+      "request_id": "20261124018",
+      "start_date": "2026-12-02T00:00:00.000",
+      "event_date": "2027-01-04T11:30:00.000",
+      "agency_name": "Environmental Protection",
+      "type_of_notice_description": "Public Hearings",
+      "section_name": "Agency Rules",
+      "short_title": "Asbestos Variance Rule",
+      "additional_description_1": "Title: Asbestos Variance Rule Agency Rules Section Environmental Protection (DEP) Agency Name Legal Agency Division 1/4/2027 11:30 AM Event Date and Time Archived Status 12/2/2026 Publication Date Public Hearings Notice Type Attachments 1 Asbestos Variance Rule",
+      "source_links": [
+        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=4&requestId=20261124018&requestStatus=Archived&documentId=45004"
+      ],
+      "document_links": [
+        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=4&requestId=20261124018&requestStatus=Archived&documentId=45004"
+      ]
+    },
+    {
+      "request_id": "20261123015",
+      "start_date": "2026-12-01T00:00:00.000",
+      "event_date": "2027-01-05T10:00:00.000",
+      "agency_name": "Sanitation",
+      "type_of_notice_description": "Public Hearings",
+      "section_name": "Agency Rules",
+      "short_title": "DSNY Proposed Rule Relating to Commercial Organics",
+      "additional_description_1": "Title: DSNY Proposed Rule Relating to Commercial Organics Agency Rules Section Sanitation (DSNY) Agency Name Legal Affairs Agency Division 1/5/2027 10:00 AM Event Date and Time Accessibility questions: Edna Luna, 646-884-4996, eluna@dsny.nyc.gov, by Tuesday, December 29, 2026 5:00 PM Accessibility Archived Status 12/1/2026 Publication Date Public Hearings Notice Type Attachments 1 DSNY Proposed Rule Relating to Commercial Organics",
+      "source_links": [
+        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=4&requestId=20261123015&requestStatus=Archived&documentId=44956"
+      ],
+      "document_links": [
+        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=4&requestId=20261123015&requestStatus=Archived&documentId=44956"
+      ]
+    },
+    {
+      "request_id": "20261124045",
+      "start_date": "2026-12-02T00:00:00.000",
+      "event_date": "2027-01-05T11:00:00.000",
+      "agency_name": "Buildings",
+      "type_of_notice_description": "Public Hearings",
+      "section_name": "Agency Rules",
+      "short_title": "Proposed Rule - Establishment of Temporary Residence Program for Eligible Basement or Cellar Residences",
+      "additional_description_1": "Title: Proposed Rule - Establishment of Temporary Residence Program for Eligible Basement or Cellar Residences Agency Rules Section Buildings (DOB) Agency Name LEGAL AND REGULATORY AFFAIRS Agency Division 1/5/2027 11:00 AM Event Date and Time Accessibility questions: Anthony Ceccato, 212-393-2021, dobrules@buildings.nyc.gov, by Tuesday, December 22, 2026 5:00 PM Accessibility Archived Status 12/2/2026 Publication Date Public Hearings Notice Type Attachments 1 Proposed Rule - Establishment of Temporary Residence Program for Eligible Basement or Cellar Residences",
+      "source_links": [
+        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=4&requestId=20261124045&requestStatus=Archived&documentId=44993"
+      ],
+      "document_links": [
+        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=4&requestId=20261124045&requestStatus=Archived&documentId=44993"
+      ]
+    },
+    {
+      "request_id": "20261118031",
+      "start_date": "2026-12-09T00:00:00.000",
+      "event_date": "2027-01-08T11:00:00.000",
+      "agency_name": "Consumer and Worker Protection",
+      "type_of_notice_description": "Public Hearings",
+      "section_name": "Agency Rules",
+      "short_title": "DCWP NOH Disclosures of Digitally Altered Listings for Rental Property",
+      "additional_description_1": "Title: DCWP NOH Disclosures of Digitally Altered Listings for Rental Property Agency Rules Section Consumer and Worker Protection (DCWP) Agency Name External Affairs Agency Division 1/8/2027 11:00 AM Event Date and Time Accessibility questions: Karline Jung, 212-436-0210, kjung@dcwp.nyc.gov, by Friday, January 1, 2027 11:59 PM Accessibility Archived Status 12/9/2026 Publication Date Public Hearings Notice Type Attachments 1 DCWP NOH Disclosures of Digitally Altered Listings for Rental Property",
+      "source_links": [
+        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=4&requestId=20261118031&requestStatus=Archived&documentId=45012"
+      ],
+      "document_links": [
+        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=4&requestId=20261118031&requestStatus=Archived&documentId=45012"
+      ]
+    },
+    {
+      "request_id": "20261203003",
+      "start_date": "2026-12-10T00:00:00.000",
+      "event_date": "2027-01-11T11:00:00.000",
+      "agency_name": "Consumer and Worker Protection",
+      "type_of_notice_description": "Public Hearings",
+      "section_name": "Agency Rules",
+      "short_title": "DCWP NOH License Application and Renewal",
+      "additional_description_1": "Title: DCWP NOH License Application and Renewal Agency Rules Section Consumer and Worker Protection (DCWP) Agency Name External Affairs Agency Division 1/11/2027 11:00 AM Event Date and Time Accessibility questions: Karline Jung, 212-436-0210, rulecomments@dcwp.nyc.gov, by Monday, January 4, 2027 11:59 PM Accessibility Current Status 12/10/2026 Publication Date Public Hearings Notice Type Attachments 1 DCWP NOH License Application and Renewal",
+      "source_links": [
+        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=4&requestId=20261203003&requestStatus=Current&documentId=45017"
+      ],
+      "document_links": [
+        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=4&requestId=20261203003&requestStatus=Current&documentId=45017"
+      ]
+    }
+  ]
+}
