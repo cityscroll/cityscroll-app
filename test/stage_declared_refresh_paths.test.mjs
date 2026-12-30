@@ -103,6 +103,30 @@ test("declared refresh staging keeps ignored and excluded paths out and stages t
   }
 });
 
+test("a refresh updates an evidence file main keeps and never adds one back", () => {
+  const repo = initRepo();
+  try {
+    mkdirSync(join(repo.root, "docs/evidence/coverage"), { recursive: true });
+    mkdirSync(join(repo.root, "site/data"), { recursive: true });
+    writeFileSync(join(repo.root, "docs/evidence/coverage/census.json"), "1\n");
+    writeFileSync(join(repo.root, "docs/evidence/density.json"), "1\n");
+    repo.git("add", "-A");
+    repo.git("commit", "-q", "-m", "seed");
+    repo.git("rm", "-q", "docs/evidence/density.json");
+    repo.git("commit", "-q", "-m", "retire");
+
+    // The rebuild writes both files again, and one new served file.
+    writeFileSync(join(repo.root, "docs/evidence/coverage/census.json"), "2\n");
+    writeFileSync(join(repo.root, "docs/evidence/density.json"), "2\n");
+    writeFileSync(join(repo.root, "site/data/new.json"), "1\n");
+    const result = stage(repo.root, ["site", "docs"]);
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(stagedEntries(repo.root), { "docs/evidence/coverage/census.json": "M", "site/data/new.json": "A" });
+  } finally {
+    repo.cleanup();
+  }
+});
+
 test("a file pathspec does not stage a sibling, and an empty enumeration is a no-op", () => {
   const repo = initRepo();
   try {
