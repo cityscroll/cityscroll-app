@@ -45,7 +45,7 @@ test("source-vintage projection is versioned, canonical, and preserves unknowns"
   assert.deepEqual(validateSourceVintageProjection(registry, projection), []);
 });
 
-test("IBO source family records measured FY2022 coverage and both component artifact IDs", () => {
+test("IBO source family records measured FY2024 coverage and both component artifact IDs", () => {
   const projection = generateSourceVintageObservations();
   const row = projection.observations.find((entry) => entry.source_id === "ibo-fiscal-history");
   assert.ok(row);
@@ -54,22 +54,22 @@ test("IBO source family records measured FY2022 coverage and both component arti
     component_artifact_ids: ["ibo_agency_expenditures", "ibo_full_time_positions"],
   });
   assert.deepEqual(row.observed_coverage, {
-    max_fiscal_year: 2022,
+    max_fiscal_year: 2024,
     max_date: null,
-    fiscal_year_count: 43,
-    row_count: 26101,
+    fiscal_year_count: 45,
+    row_count: 28125,
     basis: "ibo_fiscal_history_receipt.coverage.fiscal_years",
   });
-  assert.equal(row.publisher_vintage, "FY2022");
+  assert.equal(row.publisher_vintage, "FY2024");
   assert.equal(row.cityscroll_retrieval.status, "succeeded");
-  assert.equal(row.cityscroll_retrieval.retrieved_at, "2026-08-27T17:59:48.000Z");
+  assert.equal(row.cityscroll_retrieval.retrieved_at, "2026-12-30T00:07:00.000Z");
   assert.equal(row.cityscroll_retrieval.receipt_schema, "cityscroll.ibo_fiscal_history_receipt.v1");
   assert.deepEqual(row.downstream_consumer_ids, ["agency-fiscal-context"]);
   assert.deepEqual(row.alternate_source_ids, ["comptroller-acfr"]);
   assert.equal(row.current_lag.value, null, "SV-0 records lag without classifying it");
 });
 
-test("the proving fixture pairs IBO FY2022 with official-context FY2025 without an alternate registry", () => {
+test("the proving fixture pairs IBO FY2024 with official-context FY2025 without an alternate registry", () => {
   const fixture = JSON.parse(readFileSync(new URL("./fixtures/source_vintage/ibo-acfr-pair.json", import.meta.url)));
   const registry = loadSourceContracts();
   const row = generateSourceVintageObservations().observations.find((entry) => entry.source_id === fixture.source_id);
@@ -121,7 +121,7 @@ test("the IBO retrieval receipt also remains visible on the source-health clock"
   const row = health.observations.find((entry) => entry.source_id === "ibo-fiscal-history");
   assert.equal(row.operator.acquisition_receipts[0].status, "succeeded");
   assert.equal(row.operator.acquisition_receipts[0].source_contract_id, "ibo-fiscal-history");
-  assert.equal(row.operator.clocks.acquired.at, "2026-08-27T17:59:48.000Z");
+  assert.equal(row.operator.clocks.acquired.at, "2026-12-30T00:07:00.000Z");
 });
 
 test("committed source-vintage artifact is reproducible", () => {

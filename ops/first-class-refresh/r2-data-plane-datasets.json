@@ -1264,6 +1264,7 @@
         "site/data/agency_fiscal_agency_index.json"
       ],
       "owner_files": [
+        "site/agency_fiscal_context.mjs",
         "tools/build_agency_constellation_documents.mjs"
       ]
     },
@@ -1499,7 +1500,8 @@
         "site/data/exam_certification_agency_refs.json"
       ],
       "owner_files": [
-        "tools/build_agency_constellation_documents.mjs"
+        "tools/build_agency_constellation_documents.mjs",
+        "tools/build_exam_certification_constellation.mjs"
       ],
       "served_reader_files": [
         "site/agency_source_identity_contract.mjs"

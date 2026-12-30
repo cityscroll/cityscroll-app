@@ -71,6 +71,7 @@ export const RECORD_KINDS = Object.freeze({
   council_committee_memberships: kind("Council committee membership history", 45, "https://data.cityofnewyork.us/d/aabe-yfm9", "Several times a year", "city-council-committee-membership"),
   borough_president_recommendations: kind("Borough President land use recommendations", 45, "https://data.cityofnewyork.us/d/4j6i-9rmr", "Not since 2021", "ulurp-recommendations"),
   payroll_titles: kind("City payroll by job title", 7, "https://data.cityofnewyork.us/d/k397-673e", "Yearly", "citywide-payroll"),
+  agency_finances: kind("Agency spending and staffing history", 14, "https://www.ibo.nyc.gov/content/data-center", "Yearly", "ibo-fiscal-history"),
   legal_code: kind("Administrative Code", 60, "https://codelibrary.amlegal.com/codes/newyorkcity/latest/overview", "Several times a year", "nyc-administrative-code"),
   parcels: kind("Tax lots", 120, "https://zola.planning.nyc.gov/", "Several times a year", "mappluto"),
   consultations: kind("City consultations", 7, "https://www.nyc.gov/", "When an agency opens one", "public-consultations"),

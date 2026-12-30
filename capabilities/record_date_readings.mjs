@@ -69,6 +69,7 @@ export const RECORD_DATE_READINGS = Object.freeze([
     "exam-certification-constellation": "exam_certifications",
     "official-lobby-influence-lookup": "lobbying_reports",
     "agency-lobbying-funding": "council_funding",
+    "agency-fiscal-context": "agency_finances",
     "legal-code": "legal_code",
     "official-committee-memberships-lookup": "council_committee_memberships",
     "ulurp-recommendations-lookup": "borough_president_recommendations",

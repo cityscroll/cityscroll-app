@@ -3775,12 +3775,12 @@
         "reason_codes": [],
         "clocks": {
           "publisher_updated": {
-            "at": "2023-06-14T13:40:02.000Z",
+            "at": "2025-09-30T14:25:33.000Z",
             "state": "KNOWN",
             "basis": "ibo_workbook_http_last_modified"
           },
           "cityscroll_checked_acquired": {
-            "at": "2026-08-27T17:59:48.000Z",
+            "at": "2026-12-30T00:07:00.000Z",
             "state": "KNOWN",
             "basis": "acquired_at"
           },
@@ -3802,7 +3802,7 @@
         {
           "kind": "warehouse-acquisition-receipt",
           "path": "warehouse/sources/ibo-fiscal-history/materialized/receipt.json",
-          "at": "2026-08-27T17:59:48.000Z",
+          "at": "2026-12-30T00:07:00.000Z",
           "status": "succeeded"
         }
       ],
@@ -3812,7 +3812,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "ibo-fiscal-history",
-        "observed_at": "2026-12-29T09:03:53.623Z",
+        "observed_at": "2026-12-30T00:22:56.314Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -3821,17 +3821,17 @@
           "expected_slots": 2
         },
         "acquisition": {
-          "observed_at": "2026-08-27T17:59:48.000Z",
+          "observed_at": "2026-12-30T00:07:00.000Z",
           "cadence_days": null,
-          "age_days": 123.6278428587963
+          "age_days": 0.011068449074074074
         },
         "receipts": [
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "ibo-fiscal-history",
-            "observed_at": "2026-12-29T09:03:53.623Z",
+            "observed_at": "2026-12-30T00:22:56.314Z",
             "status": "failed",
-            "run_id": "missing:ibo-fiscal-history:2026-12-29T09-03",
+            "run_id": "missing:ibo-fiscal-history:2026-12-30T00-22",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -3843,8 +3843,8 @@
         "runs": [
           {
             "adapter": "ibo-fiscal-history-receipt",
-            "run_id": "ibo-fiscal-history:2026-08-27T17:59:48.000Z",
-            "at": "2026-08-27T17:59:48.000Z",
+            "run_id": "ibo-fiscal-history:2026-12-30T00:07:00.000Z",
+            "at": "2026-12-30T00:07:00.000Z",
             "status": "succeeded",
             "receipt_ref": "warehouse/sources/ibo-fiscal-history/materialized/receipt.json",
             "exact_error": null
@@ -3854,22 +3854,22 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "ibo-fiscal-history",
-            "observed_at": "2026-08-27T17:59:48.000Z",
+            "observed_at": "2026-12-30T00:07:00.000Z",
             "status": "succeeded",
-            "run_id": "ibo-fiscal-history:2026-08-27T17:59:48.000Z",
+            "run_id": "ibo-fiscal-history:2026-12-30T00:07:00.000Z",
             "publisher_clock_basis": "ibo_workbook_http_last_modified",
-            "publisher_updated_at": "2023-06-14T13:40:02.000Z",
+            "publisher_updated_at": "2025-09-30T14:25:33.000Z",
             "clock_kind": "acquisition"
           }
         ],
         "clocks": {
           "checked": {
-            "at": "2026-08-27T17:59:48.000Z",
+            "at": "2026-12-30T00:07:00.000Z",
             "state": "KNOWN",
             "basis": "checked_at"
           },
           "acquired": {
-            "at": "2026-08-27T17:59:48.000Z",
+            "at": "2026-12-30T00:07:00.000Z",
             "state": "KNOWN",
             "basis": "acquired_at"
           },

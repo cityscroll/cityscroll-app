@@ -130,17 +130,7 @@
         }
       ]
     },
-    {
-      "dataset_id": "mih-project-lookup",
-      "release_id": "20261213T152018Z-a7455df21816",
-      "files": [
-        {
-          "path": "site/data/mih_project_lookup.json",
-          "sha256": "2d8034ff137ba3352a336afc817b40b3b7578d7b1d0c036f8b791e03177efbed",
-          "bytes": 287328
-        }
-      ]
-    },
+    {"dataset_id":"mih-project-lookup","release_id":"20261230T003836Z-7232909cc7c3","files":[{"path":"site/data/mih_project_lookup.json","sha256":"0f2a4a77f16481c0568b01d841a22cec4a50bc3e22b808c5d5b30e607850ce50","bytes":304280}]},
     {
       "dataset_id": "mta-plan-holders",
       "release_id": "20261213T152023Z-67490c31f14f",
@@ -523,17 +513,7 @@
         }
       ]
     },
-    {
-      "dataset_id": "official-lobby-influence-lookup",
-      "release_id": "20261213T152051Z-1fedde1091d2",
-      "files": [
-        {
-          "path": "site/data/official_lobby_influence_lookup.json",
-          "sha256": "180bff23725dd7609abcfdefa9e8f1206e080586c9dc2e479bc68b1c53c48898",
-          "bytes": 1501451
-        }
-      ]
-    },
+    {"dataset_id":"official-lobby-influence-lookup","release_id":"20261230T003848Z-3d2467aa47d5","files":[{"path":"site/data/official_lobby_influence_lookup.json","sha256":"2e5c8cbdecb0b4ba3b1c9741b84ece51e9573b5ab0c5081e76638c3055f0da88","bytes":5519301}]},
     {
       "dataset_id": "payroll-title-warehouse-lookup",
       "release_id": "20261213T152056Z-c43b30ac7987",
@@ -593,17 +573,7 @@
       ]
     },
     {"dataset_id":"staffing-exams","release_id":"20261229T103531Z-060b5ecfea65","files":[{"path":"site/data/staffing_exams.json","sha256":"56c9a9af119d06f72b6f49f4699ff699c7e2d7402c602587a735adb9f8ebcc14","bytes":1281713}]},
-    {
-      "dataset_id": "ulurp-recommendations-lookup",
-      "release_id": "20261213T152139Z-52c7fd32b567",
-      "files": [
-        {
-          "path": "site/data/ulurp_recommendations_lookup.json",
-          "sha256": "2447122d63207130dea2100e7105dcee3e1bcbbdf7718426c743c2202e253436",
-          "bytes": 190270
-        }
-      ]
-    },
+    {"dataset_id":"ulurp-recommendations-lookup","release_id":"20261230T004131Z-fbb0dc61d36d","files":[{"path":"site/data/ulurp_recommendations_lookup.json","sha256":"290de0b6cc7402748ea18ad415adde5bec31f3d050cf1bf7a2f02f097e25bacf","bytes":190270}]},
     {
       "dataset_id": "zap-projects-warehouse-lookup",
       "release_id": "20261229T014043Z-27eddf9bc635",
