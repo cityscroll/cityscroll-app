@@ -5,7 +5,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { oversightFindingPage } from "../site/oversight_pages.mjs";
+import { OVERSIGHT_TO_LEAD_SLUGS, oversightFindingPage } from "../site/oversight_pages.mjs";
 import edge, { edgeRequestKind } from "../site/pages_edge.mjs";
 import { OVERSIGHT_FINDING_PAGES_PATH, OVERSIGHT_PAGE_SOURCE, oversightOutputs } from "../tools/build_oversight_page.mjs";
 import {
@@ -14,10 +14,12 @@ import {
   PROCUREMENT_OVERSIGHT_PAGE_SLUGS,
   procurementOversightPageUrl,
 } from "../capabilities/procurement_oversight.mjs";
+import { projectLeadsOverview } from "../capabilities/leads.mjs";
 
 const root = new URL("../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), "utf8");
 const indicators = JSON.parse(read(OVERSIGHT_PAGE_SOURCE));
+const leadsDocument = JSON.parse(read("site/data/leads.json"));
 const outputs = oversightOutputs(indicators);
 const decode = (text) => text.replace(/<[^>]+>/g, "").replaceAll("&quot;", '"').replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&amp;", "&").trim();
 const published = JSON.parse(read(OVERSIGHT_FINDING_PAGES_PATH)).pages;
@@ -115,8 +117,11 @@ test("the four findings show every printed agency with connected column help and
       }
     });
     for (const note of notes) assert.ok(decode(section[1]).includes(note), id);
-    assert.equal(await (await visit(new URL(procurementOversightPageUrl(id)).pathname)).text(), html, id);
-    assert.ok(read("site/oversight/index.html").includes(`href="/oversight/${PROCUREMENT_OVERSIGHT_PAGE_SLUGS[id]}/#every-agency"`), id);
+    const slug = PROCUREMENT_OVERSIGHT_PAGE_SLUGS[id];
+    if (!Object.hasOwn(OVERSIGHT_TO_LEAD_SLUGS, slug)) {
+      assert.equal(await (await visit(new URL(procurementOversightPageUrl(id)).pathname)).text(), html, id);
+    }
+    assert.ok(read("site/oversight/index.html").includes(`href="/oversight/${slug}/#every-agency"`), id);
   }
 });
 
@@ -178,19 +183,35 @@ test("the list links to every page, says each answer, and keeps the old section 
   ]) assert.ok(html.includes(`id="${anchor}"`), anchor);
 });
 
-test("the sitemap and llms.txt name every page", () => {
+test("the sitemap and llms.txt name every lead, the three connector tools, and remaining oversight pages", () => {
   const sitemap = read("site/sitemap.xml");
   const llms = read("site/llms.txt");
+  const overview = projectLeadsOverview(leadsDocument);
   assert.match(llms, /^# CityScroll\n/);
   assert.match(llms, /https:\/\/api\.cityscroll\.org\/mcp/);
+  for (const tool of ["list_leads", "get_lead", "get_case"]) {
+    assert.ok(llms.includes(tool), `llms.txt must name ${tool}`);
+  }
+  assert.ok(sitemap.includes("<loc>https://cityscroll.org/leads/</loc>"));
+  assert.ok(!sitemap.includes("<loc>https://cityscroll.org/oversight/</loc>"));
+  for (const lead of Object.values(overview.leads)) {
+    assert.ok(sitemap.includes(`<loc>${lead.page_url}</loc>`), lead.page_url);
+    assert.ok(llms.includes(`](${lead.page_url}):`), lead.page_url);
+  }
   for (const id of PROCUREMENT_OVERSIGHT_INDICATORS) {
+    const slug = PROCUREMENT_OVERSIGHT_PAGE_SLUGS[id];
     const url = procurementOversightPageUrl(id);
-    assert.ok(sitemap.includes(`<loc>${url}</loc>`), url);
-    assert.ok(llms.includes(`](${url}): ${answer(pageFor(id))}`), url);
+    if (Object.hasOwn(OVERSIGHT_TO_LEAD_SLUGS, slug)) {
+      assert.ok(!sitemap.includes(`<loc>${url}</loc>`), `${url} moved to /leads/`);
+      assert.ok(!llms.includes(url), `${url} moved to /leads/`);
+    } else {
+      assert.ok(sitemap.includes(`<loc>${url}</loc>`), url);
+      assert.ok(llms.includes(`](${url}): ${answer(pageFor(id))}`), url);
+    }
   }
   // Every address of ours that llms.txt names is a page this site serves.
   for (const [, path] of llms.matchAll(/https:\/\/cityscroll\.org(\/[^)\s]*)/g)) {
-    if (path.startsWith("/oversight/")) continue;
+    if (path.startsWith("/oversight/") || path.startsWith("/leads/")) continue;
     const file = path.endsWith("/") ? `site${path}index.html` : `site${path}`;
     assert.ok(existsSync(new URL(file, root)) || sitemap.includes(`https://cityscroll.org${path}<`), path);
   }
@@ -238,63 +259,78 @@ function refreshedBids(change = () => {}) {
 }
 const publishes = (document) => async (url) => (new URL(url).pathname === "/data/bid-ledger/competition.json" ? Response.json(document) : notPublished());
 
-test("the site serves every finding and its table at the address given out", async () => {
+test("the sixteen legacy oversight pages redirect 301 to rendering lead pages while all 28 CSV tables keep serving", async () => {
   const routes = JSON.parse(read("site/_routes.json"));
+  assert.ok(routes.include.includes("/oversight"));
   assert.ok(routes.include.includes("/oversight/*"));
+  assert.equal(Object.keys(OVERSIGHT_TO_LEAD_SLUGS).length, 16);
+
+  for (const oldList of ["/oversight", "/oversight/", "/oversight/index.html"]) {
+    const redirected = await visit(oldList);
+    assert.equal(redirected.status, 301, oldList);
+    assert.equal(redirected.headers.get("Location"), "https://cityscroll.org/leads/", oldList);
+  }
+
+  for (const [oldSlug, leadSlug] of Object.entries(OVERSIGHT_TO_LEAD_SLUGS)) {
+    for (const path of [`/oversight/${oldSlug}/`, `/oversight/${oldSlug}`]) {
+      const redirected = await visit(path);
+      assert.equal(redirected.status, 301, path);
+      assert.equal(redirected.headers.get("Location"), `https://cityscroll.org/leads/${leadSlug}`, path);
+    }
+    const target = await visit(`/leads/${leadSlug}`);
+    assert.equal(target.status, 200, `/leads/${leadSlug}`);
+    assert.match(target.headers.get("Content-Type"), /^text\/html/);
+    assert.match(await target.text(), new RegExp(`data-lead-page="${leadSlug}"`));
+  }
+
   for (const id of PROCUREMENT_OVERSIGHT_INDICATORS) {
+    const slug = PROCUREMENT_OVERSIGHT_PAGE_SLUGS[id];
     const { pathname } = new URL(procurementOversightPageUrl(id));
     assert.equal(edgeRequestKind(`https://cityscroll.org${pathname}`), "oversight-finding");
-    const page = await visit(pathname);
-    assert.equal(page.status, 200, pathname);
-    assert.match(page.headers.get("Content-Type"), /^text\/html/);
-    assert.equal(page.headers.get("X-Robots-Tag"), null);
-    assert.equal(answer(await page.text()), answer(pageFor(id)));
+    if (!Object.hasOwn(OVERSIGHT_TO_LEAD_SLUGS, slug)) {
+      const page = await visit(pathname);
+      assert.equal(page.status, 200, pathname);
+      assert.match(page.headers.get("Content-Type"), /^text\/html/);
+      assert.equal(page.headers.get("X-Robots-Tag"), null);
+      assert.equal(answer(await page.text()), answer(pageFor(id)));
+    }
     const table = await visit(`${pathname}table.csv`);
-    assert.equal(table.status, 200, pathname);
+    assert.equal(table.status, 200, `${pathname}table.csv`);
     assert.equal(table.headers.get("Content-Type"), "text/csv; charset=utf-8");
-    assert.equal(await table.text(), published[PROCUREMENT_OVERSIGHT_PAGE_SLUGS[id]].table_csv);
+    assert.equal(await table.text(), published[slug].table_csv);
   }
 });
 
-test("an address without its slash moves, an unknown finding is a real 404, and the list is served", async () => {
-  const bare = await visit("/oversight/one-bidder");
+test("an unredirected finding without its slash moves, an unknown finding is a real 404, and HEAD works on CSV", async () => {
+  const bare = await visit("/oversight/registered-value-growth");
   assert.equal(bare.status, 301);
-  assert.equal(bare.headers.get("Location"), "https://cityscroll.org/oversight/one-bidder/");
+  assert.equal(bare.headers.get("Location"), "https://cityscroll.org/oversight/registered-value-growth/");
   for (const path of ["/oversight/no-such-finding/", "/oversight/constructor/", "/oversight/one-bidder/other.csv"]) {
     const missing = await visit(path);
     assert.equal(missing.status, 404, path);
     assert.equal(missing.headers.get("X-Robots-Tag"), "noindex", path);
-    assert.match(await missing.text(), /href="\/oversight\/"/);
+    assert.match(await missing.text(), /href="\/leads\/"/);
   }
-  const head = await visit("/oversight/one-bidder/", { method: "HEAD" });
+  const head = await visit("/oversight/one-bidder/table.csv", { method: "HEAD" });
   assert.equal(head.status, 200);
   assert.equal(await head.text(), "");
-  for (const path of ["/oversight/", "/oversight/index.html"]) assert.equal(edgeRequestKind(`https://cityscroll.org${path}`), "asset", path);
-  assert.match(await (await visit("/oversight/")).text(), /Where City contracting is worth a closer look/);
+  const remainingHead = await visit("/oversight/registered-value-growth/", { method: "HEAD" });
+  assert.equal(remainingHead.status, 200);
+  assert.equal(await remainingHead.text(), "");
 });
 
-test("after a refresh of the bid records the page, its table, the list and llms.txt state the new figures", async () => {
+test("after a refresh of the bid records the table download states the new figures and llms.txt serves leads", async () => {
   const committed = indicators.indicators.bid_competition.overview.figures;
-  const one = committed.competition.single_bidder_solicitations + 1;
-  const known = committed.competition.solicitations_with_a_known_bidder_list + 1;
-  const sentence = `${one} of ${known} solicitations drew a single bidder`;
   const now = publishes(refreshedBids());
-  const html = await (await visit("/oversight/one-bidder/", {}, now)).text();
-  assert.ok(answer(html).startsWith(sentence));
-  assert.ok(decode(html).includes("Files read January 4, 2027."));
-  assert.ok(decode(html).includes(`Another ${committed.competition.solicitations + 2 - known} solicitations had no complete bidder list`));
   const dot = committed.by_agency.find((row) => row.agency === "DOT");
   const csv = await (await visit("/oversight/one-bidder/table.csv", {}, now)).text();
   assert.ok(csv.includes(`Transportation,${dot.solicitations_with_a_known_bidder_list + 1},${dot.single_bidder_solicitations + 1},`));
-  const list = await visit("/oversight/", {}, now);
-  assert.match(list.headers.get("Content-Type"), /^text\/html/);
-  assert.ok(decode(await list.text()).includes(sentence));
   const llms = await visit("/llms.txt", {}, now);
-  assert.equal(llms.headers.get("Content-Type"), "text/plain; charset=utf-8");
-  assert.ok((await llms.text()).includes(sentence));
+  assert.equal(llms.status, 200);
+  assert.ok((await llms.text()).includes("https://cityscroll.org/leads/one-bidder"));
   assert.ok(JSON.parse(read("site/_routes.json")).include.includes("/llms.txt"));
-  // The other findings are the ones built with the site.
-  assert.equal(await (await visit("/oversight/repeat-renewals/", {}, now)).text(), published["repeat-renewals"].html);
+  // Non-redirected findings still serve their built page.
+  assert.equal(await (await visit("/oversight/registered-value-growth/", {}, now)).text(), published["registered-value-growth"].html);
 });
 
 /** What the daily reading of the City Record publishes: the notice timing entry, counted again. */
@@ -315,30 +351,24 @@ const publishesBoth = (notices, bids) => async (url) => {
   return pathname === "/data/bid-ledger/competition.json" && bids ? Response.json(bids) : notPublished();
 };
 
-test("after a reading of the City Record the notice page, its table and the lists state the new figures", async () => {
+test("after a reading of the City Record the table download states the new figures", async () => {
   const short = indicators.indicators.city_record_notice_timing.overview.figures.due_date_flags.short_window + 21;
-  const sentence = `${short.toLocaleString("en-US")} City notices gave`;
   for (const bids of [null, refreshedBids(), { schema: "other" }]) {
     const now = publishesBoth(refreshedNotices(), bids);
-    const html = decode(await (await visit("/oversight/short-deadlines/", {}, now)).text());
-    assert.ok(html.includes(sentence));
-    assert.ok(html.includes("December 29, 2026"));
     assert.ok((await (await visit("/oversight/short-deadlines/table.csv", {}, now)).text()).includes(`,${short},`));
-    assert.ok(decode(await (await visit("/oversight/", {}, now)).text()).includes(sentence));
-    assert.ok((await (await visit("/llms.txt", {}, now)).text()).includes(sentence));
   }
-  const both = decode(await (await visit("/oversight/", {}, publishesBoth(refreshedNotices(), refreshedBids()))).text());
-  assert.ok(both.includes(`${indicators.indicators.bid_competition.overview.figures.competition.single_bidder_solicitations + 1} of `));
   for (const bad of [{ schema: "other" }, refreshedNotices((document) => { delete document.indicators.city_record_notice_timing.source_reads; })]) {
-    assert.equal(await (await visit("/oversight/short-deadlines/", {}, publishesBoth(bad))).text(), published["short-deadlines"].html);
+    assert.equal(await (await visit("/oversight/short-deadlines/table.csv", {}, publishesBoth(bad))).text(), published["short-deadlines"].table_csv);
   }
 });
 
 /** The dates a finding gives for one named source, which its job publishes with the figures. */
 const READING_DATES = ["as_of", "snapshot_date", "captured_on", "pinned_on", "read_on", "contract_release_observed_on", "returns_retrieved_on"];
 
-test("every finding page states the day of the last reading published for it", async () => {
+test("every unredirected finding page states the day of the last reading published for it", async () => {
   for (const id of Object.keys(indicators.indicators)) {
+    const slug = PROCUREMENT_OVERSIGHT_PAGE_SLUGS[id];
+    if (Object.hasOwn(OVERSIGHT_TO_LEAD_SLUGS, slug)) continue;
     const entry = structuredClone(indicators.indicators[id]);
     entry.source_reads = { read_on: "2027-01-04", sources: entry.source_reads.sources.map((row) => ({ ...row, read_on: "2027-01-04" })) };
     for (const { vintage } of [entry.overview, entry.detail]) {
@@ -359,7 +389,7 @@ test("a page that dates its records gives the oldest reading behind it", () => {
   }
 });
 
-test("published bid figures that cannot be read or used leave every page as it was built", async () => {
+test("published bid figures that cannot be read or used leave table downloads and llms.txt as built", async () => {
   const bad = [
     notPublished,
     async () => { throw new Error("unreachable"); },
@@ -370,8 +400,7 @@ test("published bid figures that cannot be read or used leave every page as it w
     publishes(refreshedBids((document) => { delete document.indicator.overview.figures.competition; delete document.indicator.detail.figures.competition; })),
   ];
   for (const [index, answerWith] of bad.entries()) {
-    assert.equal(await (await visit("/oversight/one-bidder/", {}, answerWith)).text(), published["one-bidder"].html, `case ${index}`);
-    assert.equal(await (await visit("/oversight/", {}, answerWith)).text(), read("site/oversight/index.html"), `case ${index}`);
+    assert.equal(await (await visit("/oversight/one-bidder/table.csv", {}, answerWith)).text(), published["one-bidder"].table_csv, `case ${index}`);
     assert.equal(await (await visit("/llms.txt", {}, answerWith)).text(), read("site/llms.txt"), `case ${index}`);
   }
 });

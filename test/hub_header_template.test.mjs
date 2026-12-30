@@ -63,6 +63,7 @@ const leadsDocument = JSON.parse(read("site/data/leads.json"));
 const PAGES = [
   ["/leads/", renderLeadsFrontPage(leadsDocument), 1],
   ["/leads/comment-under-7-days", renderLeadDetailPage(leadsDocument, "comment-under-7-days"), 1],
+  ["/leads/retroactive-registration", renderLeadDetailPage(leadsDocument, "retroactive-registration"), 1],
   ["/now/", builtDocument("/now/"), 11],
   ["/browse/", builtDocument("/browse/"), 11],
   ["/browse/contracts/", builtDocument("/browse/contracts/"), 11],
@@ -74,8 +75,7 @@ const PAGES = [
   ["/following/", read("site/following/index.html"), 11],
   ["/guide/", read("site/guide/index.html"), 11],
   ["/exams/", read("site/exams/7067/index.html"), 1],
-  ["/oversight/", read("site/oversight/index.html"), 1],
-  ["/oversight/one-bidder/", oversightFindings["one-bidder"].html, 1],
+  ["/oversight/registered-value-growth/", oversightFindings["registered-value-growth"].html, 1],
   ["/capital-projects/", renderCapitalProjectSearch(capitalProjectIndex(capitalFiles["capital-project-history/names.json"])), 1],
   ["/capital-projects/RED-366/", renderCapitalProjectPage(capitalProjectView(capitalRecord, { record: { url: "https://api.cityscroll.org/data/capital-project-history/RED-366.json", sha256: "a".repeat(64) } })), 1],
   ["/mta-contracts/", renderMtaContractSearch(mtaContractIndex(MTA_CONTRACTS_SLICE.list, MTA_CONTRACTS_SLICE.companies)), 1],

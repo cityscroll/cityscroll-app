@@ -5,13 +5,14 @@
 
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { fileURLToPath } from "node:url";
+import { renderLeadDetailPage } from "../../site/lead_page.mjs";
 
-const PAGE = fileURLToPath(new URL("../../site/oversight/index.html", import.meta.url));
+const LEADS_DOC = JSON.parse(readFileSync(new URL("../../site/data/leads.json", import.meta.url), "utf8"));
+const RENDERED_LEAD_HTML = renderLeadDetailPage(LEADS_DOC, "retroactive-registration");
 
 const OPEN = {
   requestId: "20261201001",
@@ -56,8 +57,10 @@ const STALE = {
 };
 
 function render(body, { clickStandard = false } = {}) {
-  const dir = mkdtempSync(join(tmpdir(), "proposed-retro-oversight-"));
+  const dir = mkdtempSync(join(tmpdir(), "proposed-retro-lead-"));
+  const pagePath = join(dir, "retroactive-registration.html");
   const payloadPath = join(dir, "payload.json");
+  writeFileSync(pagePath, RENDERED_LEAD_HTML, "utf8");
   writeFileSync(payloadPath, JSON.stringify(body));
   const script = `
 from playwright.sync_api import sync_playwright
@@ -95,7 +98,7 @@ with sync_playwright() as pw:
     print(json.dumps(report))
     browser.close()
 `;
-  const raw = execFileSync("python3", ["-c", script, `file://${PAGE}`, payloadPath, clickStandard ? "1" : "0"], { encoding: "utf8" });
+  const raw = execFileSync("python3", ["-c", script, `file://${pagePath}`, payloadPath, clickStandard ? "1" : "0"], { encoding: "utf8" });
   return JSON.parse(raw.trim().split("\n").at(-1));
 }
 

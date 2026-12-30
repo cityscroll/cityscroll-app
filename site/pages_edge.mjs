@@ -30,7 +30,7 @@ import { stampAgendaSegmentIds } from "./meeting_agenda_segments.mjs";
 import { renderProcurementDocument } from "./procurement_document.mjs";
 import { buildVendorDocumentView, primeVendorDosLookup, readVendorContracts } from "./vendor_document.mjs";
 import { handleVendorDirectory, vendorPageResponse } from "./vendor_capability_page.mjs";
-import { oversightFindingPage, oversightIndexes } from "./oversight_pages.mjs";
+import { OVERSIGHT_TO_LEAD_SLUGS, oversightFindingPage } from "./oversight_pages.mjs";
 import { PROCUREMENT_OVERSIGHT_URL, PUBLISHED_BID_COMPETITION_PATH, PUBLISHED_FINDINGS_PATH, withPublishedBidCompetition, withPublishedFindings } from "../capabilities/procurement_oversight.mjs";
 import { capitalProjectRoute, handleCapitalProjectPage } from "./capital_project_page.mjs";
 import { handleMtaContractPage, mtaContractRoute } from "./mta_contract_page.mjs";
@@ -2841,27 +2841,8 @@ async function currentOversightModel(env, request) {
   return used ? model : null;
 }
 
-/** The pages that state a figure of every finding: the list at /oversight/ and /llms.txt. */
-const OVERSIGHT_INDEXES = Object.freeze({
-  "/oversight/": Object.freeze({ page: "list", type: "text/html; charset=utf-8" }),
-  "/oversight/index.html": Object.freeze({ page: "list", type: "text/html; charset=utf-8" }),
-  "/llms.txt": Object.freeze({ page: "llms", type: "text/plain; charset=utf-8" }),
-});
-
-async function handleOversightIndex(request, env, { page, type }) {
-  const readRequest = request.method === "HEAD" ? new Request(request, { method: "GET" }) : request;
-  const model = await currentOversightModel(env, readRequest);
-  let body = null;
-  try {
-    if (model) body = oversightIndexes(model)[page];
-  } catch {
-    // A figure the page has no words for: the page built with the site stands.
-  }
-  if (body === null) return env.ASSETS.fetch(request);
-  return new Response(request.method === "HEAD" ? null : body, {
-    status: 200, headers: { "Content-Type": type, "Cache-Control": "public, max-age=300", "X-Content-Type-Options": "nosniff" },
-  });
-}
+/** Legacy /oversight index paths that permanently moved to /leads/. */
+const OVERSIGHT_LIST_PATHS = new Set(["/oversight", "/oversight/", "/oversight/index.html"]);
 
 /** A finding with the figures published last, or null to serve the page built with the site. */
 async function currentFindingPage(env, request, slug) {
@@ -2874,6 +2855,10 @@ async function currentFindingPage(env, request, slug) {
 }
 
 async function handleOversightFinding(request, env, route) {
+  const origin = new URL(request.url).origin;
+  if (route.file === "" && Object.hasOwn(OVERSIGHT_TO_LEAD_SLUGS, route.slug)) {
+    return Response.redirect(`${origin}/leads/${OVERSIGHT_TO_LEAD_SLUGS[route.slug]}`, 301);
+  }
   const readRequest = request.method === "HEAD" ? new Request(request, { method: "GET" }) : request;
   const response = await staticAsset(env, readRequest, "/data/procurement_oversight_pages.json");
   const document = response.ok ? await response.json().catch(() => null) : null;
@@ -2881,8 +2866,8 @@ async function handleOversightFinding(request, env, route) {
   const built = Object.hasOwn(document.pages, route.slug) ? document.pages[route.slug] : null;
   const page = built && (await currentFindingPage(env, readRequest, route.slug) ?? built);
   const body = route.file === "" ? page?.html : route.file === "table.csv" ? page?.table_csv : null;
-  if (!body) return pageNotFound(request, "/oversight/", "Findings about City contracting");
-  if (!route.slash) return Response.redirect(`${new URL(request.url).origin}/oversight/${route.slug}/`, 301);
+  if (!body) return pageNotFound(request, "/leads/", "All leads");
+  if (!route.slash) return Response.redirect(`${origin}/oversight/${route.slug}/`, 301);
   const headers = {
     "Content-Type": route.file ? "text/csv; charset=utf-8" : "text/html; charset=utf-8",
     "Cache-Control": "public, max-age=300",
@@ -3128,7 +3113,7 @@ const routes = {
     if (datedCase) return handleCase(request, env, datedCase);
     const oversightFinding = oversightFindingRoute(url.pathname);
     if (oversightFinding) return handleOversightFinding(request, env, oversightFinding);
-    if (Object.hasOwn(OVERSIGHT_INDEXES, url.pathname)) return handleOversightIndex(request, env, OVERSIGHT_INDEXES[url.pathname]);
+    if (OVERSIGHT_LIST_PATHS.has(url.pathname)) return Response.redirect(`${url.origin}/leads/`, 301);
     const cityReview = cityYearReviewRoute(url.pathname);
     if (cityReview) return handleCityYearReview(request, env, cityReview);
     const yearReview = agencyYearReviewRoute(url.pathname);

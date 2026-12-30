@@ -4,26 +4,52 @@
 
 An assistant can search and count the records through the read-only connector at https://api.cityscroll.org/mcp. No account is needed.
 
-## Findings about City contracting
+## Leads
 
-Each page gives the answer, the table, how it was counted, the date the records were read, the sources and a line to cite.
+Where the City's published records disagree. Each lead states what was read, how many, the ordinary explanation, and what the count does not show.
 
-- [Small purchase orders bunch at the $20,000 limit](https://cityscroll.org/oversight/20000-dollar-orders/): 277 purchase orders of one kind (POC) were for exactly $20,000 in fiscal year 2026, 209 came in within $100 below it and none within $100 above.
-- [One contract in seven marked as having subcontractors lists none](https://cityscroll.org/oversight/missing-subcontractors/): 1,648 of 11,180 contracts marked as having subcontractors list none.
-- [111 City contracts were renewed at least twice](https://cityscroll.org/oversight/repeat-renewals/): 1,510 City contracts can be followed through at least one renewal, and 111 of them through two or more.
-- [57% of capital project completion dates moved later](https://cityscroll.org/oversight/capital-project-delays/): 1,544 of 2,710 completion dates moved later and 3,173 of 7,565 budgets grew between a capital project's earliest and latest reports.
-- [12 possible matches between City vendors and exclusion lists](https://cityscroll.org/oversight/exclusion-lists/): 12 possible matches turned up between 6,675 City vendor names and 179,385 parties on five federal and State exclusion lists, and each rests on a name alone.
-- [38% of the Comptroller's audit recommendations are not fully implemented](https://cityscroll.org/oversight/audit-follow-up/): 305 of 796 audit recommendations that still apply are not fully implemented.
-- [6,012 City notices gave 7 days or fewer to respond](https://cityscroll.org/oversight/short-deadlines/): 6,012 of 51,932 City Record buying notices that state a due date gave 7 days or fewer to respond.
-- [155 follow-up bid documents hold 113 deadline changes](https://cityscroll.org/oversight/bid-document-changes/): 155 follow-up documents to City solicitations hold 113 deadline changes, and 124 of 57,356 printed sums in M/WBE reports do not add up.
-- [One solicitation in seven drew a single bid](https://cityscroll.org/oversight/one-bidder/): 81 of 583 solicitations drew a single bidder, across the results DOT, DEP and DCAS post online.
-- [Deeds name an owner for 549 of 666 lots the City leases](https://cityscroll.org/oversight/leased-property-owners/): The latest deed names an owner for 549 of 666 lots the City leases, and 18 lots have no owner named in any file read.
-- [10,032 pairs of City vendors share a published fact](https://cityscroll.org/oversight/vendor-connections/): 10,032 pairs of City vendors share a published fact such as a principal, a phone number or an address, and every pair is a lead to check.
-- [Contracts registered after work began](https://cityscroll.org/oversight/retroactive-registration/): 94,463 prime contracts outside master-agreement pools were registered more than 30 days after the start date, and 17,197 were registered after the end date.
-- [The share of contracts awarded without sealed competition went from 34% to 41%](https://cityscroll.org/oversight/awards-without-competition/): Agencies award contracts by sealed bids or proposals, or without them by sole source, emergency or negotiation. The share without them went from 34.0% in fiscal years 2015-2017 to 41.0% in 2022-2024.
-- [Contract value sits with a few vendors in 78 of 247 markets](https://cityscroll.org/oversight/concentrated-markets/): In 78 of 247 markets, contract value is at least as concentrated as if four vendors split it evenly. A market here is one agency's contracts for one type of work.
-- [In 340 cases a lobbying client has the same name as a vendor of the agency it lobbied](https://cityscroll.org/oversight/lobbying-and-awards/): Among 21,666 contract awards in one release, a lobbying client's name matches a vendor that the lobbied agency gave an award in 328 accepted cases and 12 candidate ones. In 29 more the name belongs to more than one company, and those are set apart.
-- [106 of 452 nonprofit vendors get over 80% of their revenue from government grants](https://cityscroll.org/oversight/nonprofit-government-grants/): 106 of 452 nonprofit City vendors whose tax returns list government grants separately get more than 80% of their revenue from those grants, and 53 of them get more than 95%.
+Connector tools on https://api.cityscroll.org/mcp:
+- `list_leads` (GET https://api.cityscroll.org/leads): list published leads and filter by record kinds or mismatch kind.
+- `get_lead` (GET https://api.cityscroll.org/leads/{slug}): read one lead's breakdown, sources, rule, and limits.
+- `get_case` (GET https://api.cityscroll.org/leads/{slug}/cases and GET https://api.cityscroll.org/cases/{id}): read published cases behind a lead or one case in full.
+
+- [Leads](https://cityscroll.org/leads/): all published leads and the crossings grid
+- [127 contract notices left less than seven days to comment](https://cityscroll.org/leads/comment-under-7-days): 127 out of 2,402 public comment notices on proposed contract awards.
+- [290 awards carry one amount in the City Record and another in Checkbook NYC](https://cityscroll.org/leads/notice-and-checkbook-amounts): 290 out of 16,180 award notices matched one to one with a registered contract.
+- [92 contract numbers are competitive in the City Record and non-competitive in Checkbook NYC](https://cityscroll.org/leads/two-award-methods): 92 out of 102 contract numbers listed under two different kinds of award method.
+- [7 contracts were registered before their solicitation was printed](https://cityscroll.org/leads/registered-before-solicitation): 7 out of 3,802 registered contracts matched to a solicitation notice.
+- [226 contracts were paid more in one fiscal year than the contract allows](https://cityscroll.org/leads/paid-over-the-limit): 226 out of 26,897 contracts whose payments exceed the contract's current amount on any reading.
+- [2,694 contracts drew repeated payments more than 180 days after their end date](https://cityscroll.org/leads/paid-long-after-end): 2,694 out of 5,728 contracts with any payment more than 180 days after the end date.
+- [772 contract and payee pairs show a payment cancelled and issued again for the same amount](https://cityscroll.org/leads/reversed-and-repaid): 772 out of 961 contract and payee pairs with a negative payment line.
+- [10,032 pairs of City vendors share a principal, a phone number, an address or another published fact](https://cityscroll.org/leads/vendor-connections): 10,032 out of 10,032 pairs of vendors that share a published fact.
+- [81 solicitations drew a single bidder](https://cityscroll.org/leads/one-bidder): 81 out of 583 solicitations of DOT, DEP and DCAS with a whole list of bidders.
+- [10 losing bidders were later named as a subcontractor under the winner](https://cityscroll.org/leads/loser-then-subcontractor): 10 out of 10 matches found between a losing bidder and a subcontractor of the winner.
+- [416 micropurchase orders were for exactly $20,000](https://cityscroll.org/leads/20000-dollar-orders): 416 out of 1,013 micropurchase orders within $100 of $20,000.
+- [18 lots the City leases have no owner named in any file](https://cityscroll.org/leads/leased-lots-no-owner): 18 out of 666 lots the City property file marks as leased.
+- [310 times a deed was recorded in the year before a lease, or another City action, on the same lot](https://cityscroll.org/leads/sold-before-the-lease): 310 out of 371 times a deed was recorded close to a lease or another City action on the same lot.
+- [288 City lease contracts name a vendor whose name is also a lot owner's name](https://cityscroll.org/leads/landlord-also-owner): 288 out of 999 lease contracts registered in Checkbook NYC.
+- [64 lots the City leases are vacant land, or hold no building, in the parcel file](https://cityscroll.org/leads/leased-and-vacant): 64 out of 113 leased lots that another file calls vacant, unused or unoccupied.
+- [46 lots the City leases have an open hazardous housing violation](https://cityscroll.org/leads/leased-with-hazard-violations): 46 out of 666 lots the City property file marks as leased.
+- [41 City-funded child care sites are on a lot with an active unsafe-building violation](https://cityscroll.org/leads/child-care-unsafe-building): 41 out of 1,359 child care sites that City money reaches, by contract or by lease.
+- [149 City-funded child care sites show an expired permit in the inspection register](https://cityscroll.org/leads/child-care-expired-permit): 149 out of 1,359 child care sites that City money reaches, by contract or by lease.
+- [22 matches tie a nonprofit vendor, its officer or a related organization to the owner of a lot the City leases](https://cityscroll.org/leads/nonprofit-owns-leased-lot): 22 out of 31 name matches examined between nonprofit filings and owners of leased lots.
+- [106 nonprofit vendors draw more than four fifths of their revenue from government grants](https://cityscroll.org/leads/nonprofit-government-grants): 106 out of 452 nonprofit vendors whose tax return states government grants apart.
+- [369 pairs of a lobbying client and an agency it lobbied show an award by that agency to a vendor of the same name](https://cityscroll.org/leads/lobbying-and-awards): 369 out of 17,830 pairs of a lobbying client and an agency it lobbied.
+- [20 name matches tie a former senior City employee to a principal of a City vendor, with an agency and a later date that agree](https://cityscroll.org/leads/former-managers-as-principals): 20 out of 1,217 name matches and shared names between senior City payroll records and vendor principals.
+- [11 City-leased lots have an owner of record whose name is also a lobbying client's, where the client's reports name the lease agency or an agency on the lot](https://cityscroll.org/leads/landlords-who-lobby): 11 out of 648 City-leased lots with a named owner of record.
+- [1,648 contracts declared as having subcontractors report none](https://cityscroll.org/leads/missing-subcontractors): 1,648 out of 11,180 prime contracts declared as having subcontractors.
+- [111 chains of renewals run to three or more terms](https://cityscroll.org/leads/repeat-renewals): 111 out of 1,510 chains of contracts linked by a stated renewal.
+- [1,544 capital project completion dates moved later](https://cityscroll.org/leads/capital-project-delays): 1,544 out of 2,710 capital project completion dates stated in more than one report.
+- [10 City vendor names also appear on an exclusion or debarment list](https://cityscroll.org/leads/exclusion-lists): 10 out of 6,675 City vendor names compared with the lists.
+- [305 audit recommendations are open or not implemented](https://cityscroll.org/leads/audit-follow-up): 305 out of 810 audit recommendations in the Comptroller's tracker.
+- [6,012 City Record notices gave a week or less before their due date](https://cityscroll.org/leads/short-deadlines): 6,012 out of 51,932 City Record notices that state a due date.
+- [113 deadline changes are recorded in addenda and postponement notices for open solicitations](https://cityscroll.org/leads/bid-document-changes): 113 out of 1,507 records read from addenda, postponement notices and question sheets.
+- [17,197 contracts were registered after their stated end date](https://cityscroll.org/leads/retroactive-registration): 17,197 out of 211,121 prime contracts outside master-agreement pools.
+- [25 agencies show a rising or sustained share of contracts awarded without competition](https://cityscroll.org/leads/awards-without-competition): 25 out of 103 agencies with registered contracts in the years compared.
+- [78 agency markets are highly concentrated in a few vendors](https://cityscroll.org/leads/concentrated-markets): 78 out of 247 markets of one agency and one industry with enough contracts to measure.
+
+## Additional contracting counts
+
 - [6,563 standard prime contracts grew in registered value](https://cityscroll.org/oversight/registered-value-growth/): The registered maximum grew for 6,563 of 139,776 standard prime contracts. Checkbook NYC lists 170,743 registered expense contracts in the same years.
 - [The median time from registration to first payment was 58 days](https://cityscroll.org/oversight/days-to-first-payment/): Among 4,565 initial contracts registered and paid in one fiscal year, the median time from registration to the first payment was 58 days. For 1,358 of them it took more than 90 days.
 - [12,109 City agency solicitations have no recorded resolution](https://cityscroll.org/oversight/solicitations-without-a-resolution/): Among 21,255 City agency solicitations at least 180 days past their due date, 12,109 had no award notice, cancellation notice or registered contract in the records read. Another 13,401 solicitations are under other procurement law and are counted apart.

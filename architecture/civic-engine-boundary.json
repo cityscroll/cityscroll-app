@@ -48,6 +48,7 @@
       "/browse",
       "/browse/*",
       "/llms.txt",
+      "/oversight",
       "/oversight/*",
       "/capital-projects",
       "/capital-projects/*",
