@@ -1,3 +1,4 @@
+import openExamSchedule from "../../site/data/exam_sources/dcas_open_competitive.json" with { type: "json" };
 import { SOURCE_CHECKS_PATH } from "../../capabilities/record_date_readings.mjs";
 import { readDataPlaneJson } from "./lib/data_plane_json.mjs";
 import { isMailConfigured } from "./lib/mail_transport.mjs";
@@ -543,6 +544,8 @@ export async function callTool(env, req, name, args, { federatedProvider = null 
   const dates = {
     nowMs: Date.now(),
     noticesReadAt: NOTICE_DATED_TOOLS.has(name) ? await noticeMirrorAsOf(env.DB) : null,
+    // The search index is built with this file, and dates its exams by the City's last change.
+    examsReadOn: openExamSchedule.source.verified_at,
     sourceChecks: name === "search_federated" ? await readSourceChecks(env) : null,
   };
   // Every answer says when its records were last read, and says first when a copy is old.

@@ -32,15 +32,17 @@ export const SOURCE_CHECKS = Object.freeze({
   environmental_designations: "e-designation-project-digest",
   later_housing: "later-housing-activity",
   neighborhoods: "neighborhood-gazetteer",
+  procurement_plans: "procurement-planning-payload",
 });
 
 // Files kept with the site rather than published on their own. Each one says
 // inside when its source was read, and the served copy is the one asked. A
 // published dataset is named by its id when its release is newer than its contents.
+// A third field, where a file has one, is the day its publisher last changed.
 const servedPath = (name) => (name.startsWith("/") ? name : `/data/${name.replaceAll("-", "_")}.json`);
 const fileReading = (id, files) => Object.freeze({
   id,
-  files: Object.freeze(Object.fromEntries(Object.entries(files).map(([kind, [path, field]]) => [kind, Object.freeze({ path: servedPath(path), field })]))),
+  files: Object.freeze(Object.fromEntries(Object.entries(files).map(([kind, [path, field, changed]]) => [kind, Object.freeze({ path: servedPath(path), field, ...(changed ? { changed } : {}) })]))),
   kinds: Object.freeze(Object.keys(files)),
 });
 
@@ -56,16 +58,18 @@ const MATCHES_NOTHING = "zzqx zzqx";
 
 export const RECORD_DATE_READINGS = Object.freeze([
   reading("notices", "search_notices", { limit: 1 }, ["notices"]),
-  reading("meetings", "browse_meetings", { limit: 1 }, ["community_board_meetings", "council_meetings", "hearings", "standards_appeals_hearings"]),
+  reading("meetings", "browse_meetings", { limit: 1 }, ["community_board_meetings", "council_meetings", "hearings"]),
   groupReading("agency-hearings", "meetings", {
     "oath-trial-calendar": "oath_hearings",
     "pdc-calendar": "other_meetings",
+    "bsa-calendar": "standards_appeals_hearings",
   }),
   reading("rules", "browse_rules", { limit: 1 }, ["rules"]),
   reading("exams", "browse_exams", { limit: 1 }, ["exams"]),
   reading("land", "browse_land_projects", { limit: 1 }, ["rezonings", "completed_land_projects"]),
-  groupReading("property-actions", "land_use", {
-    "property-domain": "city_property_actions",
+  // The release of this file is dated by the City Record's last change. The file also says when it was read.
+  fileReading("property-actions", {
+    city_property_actions: ["property-domain-observations", "acquired_at", "source_generated_at"],
   }),
   reading("contracts", "browse_contracts", { query: MATCHES_NOTHING, limit: 1 }, [
     "registered_contracts",

@@ -59,8 +59,10 @@ function statedDate(document, field) {
 }
 
 /** The date a file states. One that cannot be read leaves its own row unchecked. */
-async function fileDate(kind, { path, field }, readFile, env, nowMs) {
-  return recordDate(kind, statedDate(await readFile(path, env).catch(() => null), field), { nowMs });
+async function fileDate(kind, { path, field, changed }, readFile, env, nowMs) {
+  const document = await readFile(path, env).catch(() => null);
+  const readAt = statedDate(document, field);
+  return changed ? checkedDate(kind, readAt, { checked_at: readAt, publisher_changed_at: statedDate(document, changed) }, { nowMs }) : recordDate(kind, readAt, { nowMs });
 }
 
 export async function handleRecordDates(request, env, { call = callTool, readHead = readGroupHead, readFile = readServedFile, nowMs = Date.now() } = {}) {

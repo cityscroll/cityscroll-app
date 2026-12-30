@@ -134,6 +134,26 @@ test("a date that cannot be read is shown as unchecked, never left out, and is n
   assert.equal(rows.length, RECORD_DATE_READINGS.flatMap((reading) => reading.kinds).length);
 });
 
+test("a kind the answer leaves out is listed as unchecked", async () => {
+  const rows = await readRecordDates(async (url) => {
+    const reading = RECORD_DATE_READINGS.find(({ id }) => id === new URL(url).searchParams.get("of"));
+    const kinds = reading.id === "meetings" ? reading.kinds.slice(1) : reading.kinds;
+    return Response.json({ record_dates: kinds.map((kind) => ({ kind, last_read_at: "2026-12-29", state: "current" })) });
+  });
+  assert.deepEqual(rows.filter(({ state }) => state === "unknown").map(({ kind }) => kind), ["community_board_meetings"]);
+});
+
+test("City property actions are dated by our reading, beside the day the City Record last changed", async () => {
+  const at = async (acquired) => (await (await handleRecordDates(new Request("https://api.cityscroll.org/record-dates?of=property-actions"), {}, {
+    nowMs: Date.parse("2027-01-04T15:00:00Z"),
+    readFile: async (path) => (path === "/data/property_domain_observations.json" ? { acquired_at: acquired, source_generated_at: "2026-12-31T13:34:14.000Z" } : null),
+  })).json()).record_dates[0];
+  // A long weekend at the publisher is not a stopped job.
+  const read = await at("2027-01-04T12:38:50.292Z");
+  assert.deepEqual([read.last_read_at, read.state, read.register.publisher_changed_at], ["2027-01-04T12:38:50.292Z", "current", "2026-12-31T13:34:14.000Z"]);
+  assert.equal((await at("2027-01-01T12:38:50.292Z")).state, "behind");
+});
+
 test("the dates address refuses a reading it does not know and never caches a failure", async () => {
   const ask = (id, call, readHead) => handleRecordDates(new Request(`https://api.cityscroll.org/record-dates?of=${id}`), {}, { call, readHead });
   assert.equal((await ask("nothing")).status, 404);

@@ -87,10 +87,10 @@ test("audit recommendations and M/WBE reports are dated apart, so neither read h
 test("a missed weekly read of Checkbook NYC shows, and older contract lists do not hide a fresh one", () => {
   const indicators = [
     { records_read: { "Checkbook NYC contract history": "2026-12-18" } },
-    { records_read: { "Contracts and awards on CityScroll": "2026-12-22", "Checkbook NYC payments of fiscal year 2026": "closed year, read December 29, 2026" } },
+    { records_read: { "Contracts and awards on CityScroll": "2026-12-27", "Checkbook NYC payments of fiscal year 2026": "closed year, read December 29, 2026" } },
   ];
   assert.deepEqual(dates("get_procurement_oversight", { indicators }), [
-    ["oversight_contracts", "2026-12-18", "behind"], ["oversight_contract_lists", "2026-12-22", "current"],
+    ["oversight_contracts", "2026-12-18", "behind"], ["oversight_contract_lists", "2026-12-27", "current"],
   ]);
 });
 
@@ -142,7 +142,9 @@ test("organizations carry the date of each input", () => {
     { id: "community-board-people", read_at: "2026-10-27" },
   ] } }), [
     ["council_members", "2026-12-28T22:00:00.000Z", "current"],
-    ["community_boards", "2026-10-27", "behind"],
+    // The boards are read once a month and their members once a week, so neither hides the other.
+    ["community_boards", "2026-12-15T04:53:48.612Z", "current"],
+    ["community_board_members", "2026-10-27", "behind"],
   ]);
 });
 
@@ -187,7 +189,28 @@ test("a search that finds nothing says how old the copies it looked in are", () 
   assert.deepEqual(search(lens("consultations", 0, "2026-09-14T00:00:00.000Z"), lens("exams", 0, "2026-11-01", "out_of_scope")),
     [["consultations", "2026-09-14", "behind"]]);
   assert.deepEqual(search(lens("consultations", 0, "2026-09-14T00:00:00.000Z"), lens("exams", 2, "2026-12-23", "matched")),
-    [["exams", "2026-12-23", "current"]]);
+    [["exams", "2026-12-23", "behind"]]);
+  // The City's last change is not the day we read the schedule.
+  const exams = { coverage: { by_lens: { exams: lens("exams", 2, "2026-12-23", "matched") } } };
+  assert.deepEqual(dates("search_federated", exams, { examsReadOn: "2026-12-28" }), [["exams", "2026-12-28", "current"]]);
+  // A code the City has not changed since December 14 is dated by the day it was last asked.
+  const code = { coverage: { by_lens: { legal_code: lens("legal_code", 1, "2026-12-20T00:39:28Z", "matched") } } };
+  assert.deepEqual(dates("search_federated", code), [["legal_code", "2026-12-20T00:39:28Z", "behind"]]);
+  const asked = { checked_at: "2026-12-28T16:25:00.000Z", publisher_changed_at: "2026-12-14T10:00:00.000Z" };
+  assert.deepEqual(dates("search_federated", code, { sourceChecks: { "legal-code": asked } }), [["legal_code", "2026-12-28T16:25:00.000Z", "current"]]);
+});
+
+test("a day without an hour lasts until midnight in New York", () => {
+  const at = (now) => recordDate("oversight_notices", "2026-12-27", { nowMs: Date.parse(now) }).state;
+  assert.equal(at("2026-12-30T04:59:00Z"), "current");
+  assert.equal(at("2026-12-30T05:01:00Z"), "behind");
+});
+
+test("a source can say it is behind before its limit, and never that it is current after it", () => {
+  const exams = (checked, stale) => dates("browse_exams", { source_check: { checked_on: checked, stale } })[0][2];
+  assert.deepEqual([exams("2026-12-28", true), exams("2026-12-28", false), exams("2026-12-20", false)], ["behind", "current", "behind"]);
+  const land = (as_of, stale) => dates("get_land_project", { project: { freshness: { population: "warehouse_floor", as_of, stale } } })[0][2];
+  assert.deepEqual([land("2026-12-28T12:00:00Z", true), land("2026-12-10T23:16:39Z", false)], ["behind", "behind"]);
 });
 
 test("a list of registered contracts is dated by the day its source was read, not the day it was built", async () => {

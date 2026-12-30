@@ -20,6 +20,8 @@ const esc = (value) => String(value ?? "").replace(/[<>&"']/g, (ch) => `&#${ch.c
 const plainDate = (at) => new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "America/New_York" })
   .format(new Date(at.length === 10 ? `${at}T12:00:00Z` : at));
 
+const unchecked = (kind) => ({ kind, last_read_at: null, state: "unknown" });
+
 async function readOne(reading, fetchImpl) {
   try {
     const response = await fetchImpl(`${RECORD_DATES_API}?of=${reading.id}`, {
@@ -27,11 +29,12 @@ async function readOne(reading, fetchImpl) {
       signal: AbortSignal.timeout(READ_TIMEOUT_MS),
     });
     const dates = response.ok ? (await response.json()).record_dates : null;
-    if (dates?.length) return dates;
+    // A kind the answer leaves out is a row nobody would miss, so it is shown as unchecked.
+    if (dates?.length) return [...dates, ...reading.kinds.filter((kind) => !dates.some((date) => date.kind === kind)).map(unchecked)];
   } catch (error) {
     console.error(`record dates for ${reading.id}:`, String(error?.message || error));
   }
-  return reading.kinds.map((kind) => ({ kind, last_read_at: null, state: "unknown" }));
+  return reading.kinds.map(unchecked);
 }
 
 /** Every reading's dates, asked at the same time. One that fails leaves its rows, marked unchecked. */
