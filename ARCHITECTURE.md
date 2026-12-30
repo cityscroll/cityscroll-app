@@ -514,12 +514,18 @@ answers did not change. The route and tool checks are in
 The Leads front page, `/leads/`, is made by the edge on each request from the same committed lead file, read through
 `leads.list@1` so the page and the registered read give the same counts
 ([`site/leads_page.mjs`](site/leads_page.mjs)); no page is committed. It prints no figure of its own except a share of
-a whole, worked out from the two numbers beside it. The featured lead is the one with the newest read, and among leads
-read the same day the first published stands. The filters are links, `?mismatch=` for a kind of mismatch and `?cross=`
+a whole, worked out from the two numbers beside it. The featured lead is chosen at request time by a single shared rule
+([`capabilities/lead_changes.mjs`](capabilities/lead_changes.mjs)) used by both `/leads/` and `GET /leads/changes`
+([`worker/src/leads.mjs`](worker/src/leads.mjs)): an active hand-set override in
+[`site/data/lead_featured_override.json`](site/data/lead_featured_override.json) takes precedence until its end date;
+otherwise `data/leads/changes.json` selects the lead with the most new cases in the last seven days, breaking ties by
+newest case date then slug order, and falling back to the lead read most recently when nothing is new in seven days or
+the change file cannot be read. When new cases exist, `/leads/` shows up to three new cases and a mini-timeline on the
+featured card, renders a `New this week` strip below the hero, and individual lead pages print `N new since <date>`.
+The filters are links, `?mismatch=` for a kind of mismatch and `?cross=`
 for two kinds of record, with the eight-lead cut lifted by `?show=all`, so each view is an address that works without a
 script; the script on the page redraws the same view in place and updates the address. A value the list does not
-declare narrows nothing. A lead links to an oversight finding page only where it continues one, and to no lead page,
-because none is served yet. A lead file that cannot be read or does not validate is a 503.
+declare narrows nothing. A lead file that cannot be read or does not validate is a 503.
 [`test/leads_front_page.test.mjs`](test/leads_front_page.test.mjs) compares every printed figure and every view with
 the file, and [the replay receipt](test/fixtures/leads/front-page-replay-receipt.json) records that comparison on the
 file frozen in it.

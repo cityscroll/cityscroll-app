@@ -16,6 +16,7 @@ import {
   parseCivilDay,
   resolveLeadHistoryDay,
 } from "../capabilities/lead_history.mjs";
+import { LEAD_CHANGES_PATH, summarizeLeadChanges } from "../capabilities/lead_changes.mjs";
 import {
   LEAD_LABEL_MEANINGS,
   LEAD_MATCH_STATUSES,
@@ -66,6 +67,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--font-
 .lead-header h1{font-size:clamp(1.85rem,4.4vw,2.75rem);letter-spacing:-.02em;line-height:1.1}
 .lead-out-of{margin-top:14px!important;font-size:1.05rem;line-height:1.5;color:var(--ink-soft)}
 .lead-out-of b{color:var(--ink);font-weight:600}
+.lead-new-since{margin-top:8px!important;font:600 .9rem/1.45 var(--ui);color:var(--color-brand)}
 .lead-section{margin-top:28px}
 .lead-section h2{font-size:1.3rem}
 .lead-section h3{font-size:1rem;margin-top:16px}
@@ -247,7 +249,7 @@ ${dated.change_line ? `<p class="lead-dated-band-change" data-dated-change>${esc
 }
 
 /** Render one lead page from the published lead file, or null when the slug is absent. */
-export function renderLeadDetailPage(document, slug, { inputSha256 = "", dated = null } = {}) {
+export function renderLeadDetailPage(document, slug, { inputSha256 = "", dated = null, changes = null } = {}) {
   let lead;
   try {
     lead = projectLeadDetail(document, slug);
@@ -255,6 +257,15 @@ export function renderLeadDetailPage(document, slug, { inputSha256 = "", dated =
     return null;
   }
   if (!lead) return null;
+
+  let newSinceHtml = "";
+  if (!dated && changes) {
+    const summary = summarizeLeadChanges(document, changes);
+    const entry = summary.by_slug[lead.slug];
+    if (entry && entry.new_count > 0 && entry.since_date) {
+      newSinceHtml = `\n<p class="lead-new-since" data-lead-new-since="${esc(entry.since_date)}" data-lead-new-count="${esc(entry.new_count)}">${esc(number(entry.new_count))} new since ${day(entry.since_date)}</p>`;
+    }
+  }
 
   const overview = projectLeadsOverview(document);
   const pair = crossingPairKey(lead.record_kinds);
@@ -324,7 +335,7 @@ ${datedBandHtml(dated)}
 </nav>
 <header class="lead-header">
 <h1>${esc(lead.title)}</h1>
-<p class="lead-out-of" data-lead-read="${esc(days.join(" "))}"><b data-lead-count="${esc(lead.count)}">${esc(number(lead.count))}</b> out of <b data-lead-out-of="${esc(lead.out_of)}">${esc(number(lead.out_of))}</b> ${esc(lead.out_of_label)}, ${readOnPhrase(days)}.</p>
+<p class="lead-out-of" data-lead-read="${esc(days.join(" "))}"><b data-lead-count="${esc(lead.count)}">${esc(number(lead.count))}</b> out of <b data-lead-out-of="${esc(lead.out_of)}">${esc(number(lead.out_of))}</b> ${esc(lead.out_of_label)}, ${readOnPhrase(days)}.</p>${newSinceHtml}
 </header>
 ${partsSectionHtml(lead)}
 ${nameMatchesSectionHtml(lead)}
@@ -386,7 +397,7 @@ async function readJsonFile(reader, path) {
 }
 
 /** Answers /leads/<slug> and /leads/<slug>@YYYY-MM-DD (plus ?as_of= redirect). */
-export async function handleLeadPage(request, route, { read, readDataPlane = null, notFound }) {
+export async function handleLeadPage(request, route, { read, readDataPlane = null, readChanges = null, notFound }) {
   const url = new URL(request.url);
   const slug = String(route.slug || "");
   const slugValid = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug);
@@ -522,7 +533,12 @@ export async function handleLeadPage(request, route, { read, readDataPlane = nul
     url.pathname = `/leads/${slug}`;
     return Response.redirect(url.toString(), 301);
   }
-  const html = renderLeadDetailPage(currentRes.data, slug, { inputSha256: await sha256Hex(currentRes.text) });
+  let changes = null;
+  if (typeof readChanges === "function") {
+    const changesRes = await readJsonFile(readChanges, `/${LEAD_CHANGES_PATH}`);
+    if (changesRes.ok) changes = changesRes.data;
+  }
+  const html = renderLeadDetailPage(currentRes.data, slug, { inputSha256: await sha256Hex(currentRes.text), changes });
   if (!html) return notFound();
   return new Response(request.method === "HEAD" ? null : html, {
     status: 200,

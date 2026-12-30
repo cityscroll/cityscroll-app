@@ -1576,6 +1576,15 @@
         "kept": "refreshed",
         "job": "past-estimates",
         "record_kind": "land_review_estimate"
+      },
+      "lead_featured_override.json": {
+        "kept": "changed-by-hand",
+        "reason": "Optional hand-set featured lead override with an end date; ignored past its end date."
+      },
+      "leads/changes.json": {
+        "kept": "refreshed",
+        "job": "city-record-findings",
+        "record_kind": "oversight_notices"
       }
     }
   }

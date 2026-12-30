@@ -8,7 +8,9 @@
 // the round trip.
 
 import { LEADS_LIMITS, LEAD_MATCH_STATUSES, listLeads, normalizeLeadsListInput } from "../capabilities/leads.mjs";
+import { LEAD_CHANGES_PATH, summarizeLeadChanges } from "../capabilities/lead_changes.mjs";
 import { parseDatedSegment } from "../capabilities/lead_history.mjs";
+import committedFeaturedOverride from "./data/lead_featured_override.json" with { type: "json" };
 import { officialSourceLink } from "./affordance_grammar.mjs";
 import { renderCivicDocumentAssets, renderCivicDocumentMast, renderNodeFooter } from "./civic_document_chrome.mjs";
 
@@ -152,11 +154,12 @@ function crossingSquares(page, filter) {
 const newestRead = (lead) => lead.what_was_read.map((reading) => reading.read_on).sort().at(-1);
 
 /**
- * Everything the page prints, taken from the list. The featured lead is the
- * one with the newest read; among leads read the same day the first published
- * stands.
+ * Everything the page prints, taken from the list and the shared featured-lead rule.
+ * The featured lead is chosen by `summarizeLeadChanges` (hand-set override if active,
+ * then most new cases in the last seven days with ties by newest case and slug order,
+ * falling back to the lead read most recently).
  */
-export function leadsFrontPageView(document, search = "") {
+export function leadsFrontPageView(document, search = "", { changes = null, override = committedFeaturedOverride, asOfDay = null } = {}) {
   const { leads, page } = everyLead(document);
   const filter = readFilter(search);
   const narrowed = filter.mismatch || filter.cross
@@ -164,6 +167,10 @@ export function leadsFrontPageView(document, search = "") {
     : leads;
   const matching = new Set(narrowed.map((lead) => lead.slug));
   const limit = filter.all ? matching.size : Math.min(LEADS_FEED_SHOWN, matching.size);
+  const changeSummary = summarizeLeadChanges(document, changes, { override, asOfDay });
+  const featuredLead = changeSummary.featured
+    ? leads.find((lead) => lead.slug === changeSummary.featured.slug) || null
+    : (leads.length ? leads.reduce((best, lead) => (newestRead(lead) > newestRead(best) ? lead : best)) : null);
   let seen = 0;
   return {
     generated_at: page.generated_at,
@@ -173,7 +180,10 @@ export function leadsFrontPageView(document, search = "") {
     matching: matching.size,
     shown: limit,
     squares: crossingSquares(page, filter),
-    featured: leads.length ? leads.reduce((best, lead) => (newestRead(lead) > newestRead(best) ? lead : best)) : null,
+    featured: featuredLead,
+    featured_meta: changeSummary.featured,
+    new_this_week: changeSummary.new_this_week,
+    changes_summary: changeSummary,
     chips: page.mismatch_kinds.map((kind) => ({
       kind,
       slug: kindSlug(kind),
@@ -216,6 +226,21 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--font
 .leads-read{font-size:.84rem;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
 .leads-read .ui-official-source-link.ui-official-source-link{display:inline;color:var(--muted)}
 .leads-featured .leads-read{margin-top:12px}
+.leads-featured-cases{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.leads-featured-cases li{padding:8px 10px;background:var(--paper);border:1px solid var(--rule);border-radius:8px;font-size:.86rem;line-height:1.4;color:var(--ink-soft)}
+.leads-featured-cases a{color:var(--ink);font-weight:500;text-decoration:none}
+.leads-featured-cases a:hover{color:var(--color-action);text-decoration:underline}
+.leads-featured-case-date{display:inline-block;margin-left:6px;font:500 .78rem/1.3 var(--ui);color:var(--muted)}
+.leads-mini-timeline{list-style:none;margin:12px 0 0;padding:10px 12px;background:var(--paper-2);border-radius:8px;display:flex;flex-wrap:wrap;gap:8px 14px;font-size:.8rem;line-height:1.35;color:var(--ink-soft)}
+.leads-mini-timeline li{display:inline-flex;align-items:baseline;gap:5px}
+.leads-mini-timeline b{color:var(--ink);font-weight:600}
+.leads-new-strip{margin-top:20px;padding:14px 18px;background:var(--card);border:1px solid var(--rule);border-radius:12px}
+.leads-new-strip-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.leads-new-strip h2{font-size:1.05rem;line-height:1.3}
+.leads-new-strip-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.leads-new-strip-list a{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:5px 12px;background:var(--paper);border:1px solid var(--rule-strong);border-radius:999px;font-size:.875rem;color:var(--ink);text-decoration:none}
+.leads-new-strip-list a:hover{border-color:var(--color-action);color:var(--color-action)}
+.leads-new-pill{font:600 .75rem/1.3 var(--ui);color:var(--card);background:var(--color-brand);border-radius:999px;padding:1px 7px;white-space:nowrap}
 .leads-open{display:inline-block;margin-top:10px;font-weight:600}
 .leads-section{padding-top:44px}
 .leads-section h2{font-size:1.75rem}
@@ -422,16 +447,40 @@ ${readHtml(lead)}
 </li>`;
 }
 
-function featuredHtml(lead) {
+function featuredHtml(lead, meta = null) {
   if (!lead) return "";
   const href = leadHref(lead);
-  return `<article class="leads-card leads-featured" aria-labelledby="leads-featured-title" data-lead-featured="${esc(lead.slug)}">
-<p class="leads-meta"><span class="leads-tag">Newest read</span> ${kindsHtml(lead.record_kinds)}</p>
+  const newCount = Number(meta?.new_count || 0);
+  const reason = meta?.reason || "most_recently_read";
+  const badge = newCount > 0
+    ? `${number(newCount)} new this week`
+    : (meta?.override_active ? "Featured" : "Newest read");
+  const cases = Array.isArray(meta?.new_cases) ? meta.new_cases.slice(0, 3) : [];
+  const casesHtml = cases.length
+    ? `\n<ul class="leads-featured-cases" data-featured-new-cases>${cases.map((item) => `<li><a href="/case/${esc(item.id)}">${esc(item.statement)}</a>${item.date ? `<span class="leads-featured-case-date">${day(item.date)}</span>` : ""}</li>`).join("")}</ul>`
+    : "";
+  const timeline = Array.isArray(meta?.timeline) && meta.timeline.length >= 2 ? meta.timeline : null;
+  const timelineHtml = timeline
+    ? `\n<ol class="leads-mini-timeline" aria-label="Newest case timeline" data-featured-timeline>${timeline.map((step) => `<li><b>${esc(step.label)}</b> ${day(step.date)}</li>`).join("")}</ol>`
+    : "";
+  return `<article class="leads-card leads-featured" aria-labelledby="leads-featured-title" data-lead-featured-reason="${esc(reason)}" data-lead-featured="${esc(lead.slug)}">
+<p class="leads-meta"><span class="leads-tag" data-featured-badge>${esc(badge)}</span> ${kindsHtml(lead.record_kinds)}</p>
 <h2 id="leads-featured-title">${esc(lead.title)}</h2>
-${wholeHtml(lead)}
+${wholeHtml(lead)}${casesHtml}${timelineHtml}
 ${readHtml(lead)}
 <a class="leads-open" href="${esc(href)}">Open this lead <span aria-hidden="true">→</span></a>
 </article>`;
+}
+
+function newThisWeekStripHtml(items) {
+  if (!Array.isArray(items) || !items.length) return "";
+  const list = items.map((item) => `<li><a href="${esc(leadHref(item))}" data-new-week-slug="${esc(item.slug)}" data-new-week-count="${esc(item.new_count)}"><span>${esc(item.title)}</span> <span class="leads-new-pill">${esc(number(item.new_count))} new</span></a></li>`).join("\n");
+  return `<section class="leads-new-strip" aria-labelledby="leads-new-week-title" data-leads-new-week>
+<div class="leads-new-strip-head"><h2 id="leads-new-week-title">New this week</h2></div>
+<ul class="leads-new-strip-list">
+${list}
+</ul>
+</section>`;
 }
 
 const leadWord = (count) => (count === 1 ? "lead" : "leads");
@@ -482,9 +531,9 @@ function statusWords(view) {
   return `Showing ${view.shown} of ${view.total} leads${filter.mismatch ? ` · ${filter.mismatch}` : ""}${filter.cross ? ` · ${filter.cross.join(" × ")}` : ""}`;
 }
 
-/** The page for one address, from the published lead file. */
-export function renderLeadsFrontPage(document, { search = "", inputSha256 = "" } = {}) {
-  const view = leadsFrontPageView(document, search);
+/** The page for one address, from the published lead file and optional changes file. */
+export function renderLeadsFrontPage(document, { search = "", inputSha256 = "", changes = null, override = committedFeaturedOverride, asOfDay = null } = {}) {
+  const view = leadsFrontPageView(document, search, { changes, override, asOfDay });
   const { filter } = view;
   const narrowed = Boolean(filter.mismatch || filter.cross);
   const chips = view.chips.map((chip) => `<li><a class="leads-chip" href="${esc(leadsPageHref({ mismatch: chip.selected ? null : chip.kind, cross: filter.cross }))}#leads"${chip.selected ? ' aria-current="true"' : ""} data-leads-chip="${esc(chip.slug)}" data-leads-label="${esc(chip.kind)}">${esc(chip.kind)} <span data-leads-chip-count="${chip.count}">${esc(number(chip.count))}</span></a></li>`).join("\n");
@@ -515,8 +564,9 @@ ${renderCivicDocumentMast({ current: "leads" })}
 <h1>${esc(HEADLINE)}</h1>
 <p class="leads-sentence">${esc(SENTENCE)}</p>
 </div>
-${featuredHtml(view.featured)}
+${featuredHtml(view.featured, view.featured_meta)}
 </div>
+${newThisWeekStripHtml(view.new_this_week)}
 ${crossingsHtml(view)}
 <section class="leads-section" id="leads" aria-labelledby="leads-title">
 <h2 id="leads-title">Leads</h2>
@@ -554,8 +604,8 @@ async function sha256Hex(text) {
   return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
-/** Answers a Leads address. `read` gives the published lead file. */
-export async function handleLeadsFrontPage(request, route, { read }) {
+/** Answers a Leads address. `read` gives the published lead file; `readChanges` optionally reads data/leads/changes.json. */
+export async function handleLeadsFrontPage(request, route, { read, readChanges = null, override = committedFeaturedOverride } = {}) {
   const url = new URL(request.url);
   if (!route.slash) {
     url.pathname = LEADS_PAGE_PATH;
@@ -563,10 +613,26 @@ export async function handleLeadsFrontPage(request, route, { read }) {
   }
   let html = null;
   try {
-    const answer = await read(LEADS_PAGE_DATA_PATH);
+    const [answer, changesAnswer] = await Promise.all([
+      read(LEADS_PAGE_DATA_PATH),
+      typeof readChanges === "function" ? Promise.resolve(readChanges(`/${LEAD_CHANGES_PATH}`)).catch(() => null) : Promise.resolve(null),
+    ]);
     if (answer?.ok) {
       const text = await answer.text();
-      html = renderLeadsFrontPage(JSON.parse(text), { search: url.search, inputSha256: await sha256Hex(text) });
+      let changes = null;
+      if (changesAnswer?.ok) {
+        try {
+          changes = JSON.parse(await changesAnswer.text());
+        } catch {
+          changes = null;
+        }
+      }
+      html = renderLeadsFrontPage(JSON.parse(text), {
+        search: url.search,
+        inputSha256: await sha256Hex(text),
+        changes,
+        override,
+      });
     }
   } catch {
     html = null;
