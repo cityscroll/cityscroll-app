@@ -30,8 +30,10 @@ import { projectAffectedReviewBodies } from "../site/land_affected_review_body.m
 import { buildLandPhaseView } from "../site/land_phase_spine.mjs";
 
 const requireJson = createRequire(import.meta.url);
-const landDefault = requireJson("../site/data/land_default_ulurp.json");
-const landOutcomesSeed = requireJson("../site/data/land_outcomes_seed.json");
+// Copies of real projects. A refresh moves reviews on, and the live file can hold
+// none in the shape a test needs: on December 30, 2026 the newest City table did.
+const { land_default_ulurp: landDefault, land_outcomes_seed: landOutcomesSeed } =
+  requireJson("./fixtures/land_review_specimens.json");
 const geography = requireJson("../site/data/community_board_geography_lookup.json");
 
 function project(projectId) {
@@ -45,18 +47,15 @@ function dispositions(projectId) {
     || [];
 }
 
-// This file reads committed site/data directly rather than a frozen
-// fixture, so instead of pinning a specific project id (which a refresh can
-// rotate out of land_outcomes_seed.json at any time), each canary is the
-// first project — sorted by id — whose own live dispositions satisfy the
-// documented shape below, found by scanning with the same production
-// functions the rest of this file exercises.
+// Each canary is the first project in the copied set, sorted by id, whose own
+// dispositions satisfy the documented shape below, found by scanning with the
+// same production functions the rest of this file exercises.
 function findCanaryProjectId(predicate) {
   const ids = Object.keys(landOutcomesSeed.by_project || {}).sort();
   const match = ids.find((id) => predicate(dispositions(id), id));
   if (!match) {
     throw new Error(
-      "no live project in land_outcomes_seed.json currently matches a required disposition shape for this test file; it needs a fresh specimen pinned by hand",
+      "no copied project matches a required disposition shape for this test file",
     );
   }
   return match;
