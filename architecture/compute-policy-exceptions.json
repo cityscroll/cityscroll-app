@@ -6076,7 +6076,53 @@
       },
       "evidence_digest": "37fa0ddb877b3b2aff4f7a1c175dcc1d168840cc934337543b792e82e9f475da",
       "expires_at": "2027-06-30",
-      "code_digest": "3845d90d7cee92add88b26a0d6026613bdc7b191ec63e9170638d95c68b02cc5"
+      "code_digest": "d45aea1a902c5b0770bdeb2fedbf02f1974a34b3c16297fb26494302287a9752"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/agency_constellation_model.mjs",
+      "symbol": "buildAgencyConstellationView",
+      "owner": "agency-pages",
+      "input_scale": {
+        "max_printed_names": 600,
+        "unit": "printed agency names across four contracting findings"
+      },
+      "budget": {
+        "value": 50,
+        "unit": "ms"
+      },
+      "rationale": "One agency page resolves printed names in four published findings and keeps each name on its own line. Five calls on a one-name fixture stayed under 50 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "10cad185f2e957a2488df7bce0f74f88558ef29963f4e11a2df586513fa99fb8",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 47862,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            5.286166000000009,
+            3.97204099999999,
+            4.444458000000026,
+            3.9355410000000006,
+            3.4186670000000277
+          ],
+          "median": 3.97204099999999
+        },
+        "sampling": "One warm-up call, then five calls that resolve one printed name from a four-column fixture."
+      },
+      "evidence_digest": "a76b21e69db3d2f1d4c5864e5c8b4454cad4ea523bc3bfac08f89bcf88db3894",
+      "expires_at": "2027-06-30",
+      "code_digest": "ca4ed59c659825f15b3d0c99d11cf317047cfd561834bf91a167d4da23f2c0d0"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -6122,7 +6168,7 @@
       },
       "evidence_digest": "4e922539f2b7e871b1c6211527611e08fe0d6f384e325f3b55b71545260ee318",
       "expires_at": "2027-06-30",
-      "code_digest": "8a4c87bf9d3ed3abe0852941d0e45532a10dccd64758b4ae0c74100619b0c51d"
+      "code_digest": "f3fe85298c0484cdf32989a86cedf20618e965748980db3ac6811841e3bc7c09"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",

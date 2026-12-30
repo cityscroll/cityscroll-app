@@ -16,6 +16,7 @@ import { rulesSection } from "./agency_constellation_sections/rules.mjs";
 import { staffingSection } from "./agency_constellation_sections/staffing.mjs";
 import { vendorsSection } from "./agency_constellation_sections/vendors.mjs";
 import { lobbyingFundingSection } from "./agency_constellation_sections/lobbying_funding.mjs";
+import { contractingFindingsSection } from "./agency_constellation_sections/contracting_findings.mjs";
 import { identitySection } from "./agency_constellation_sections/identity.mjs";
 import { institutionNavigationSection } from "./agency_constellation_sections/institution_navigation.mjs";
 import { leadershipSection } from "./agency_constellation_sections/leadership.mjs";
@@ -37,6 +38,7 @@ const registeredSections = [
   contractsSection,
   vendorsSection,
   lobbyingFundingSection,
+  contractingFindingsSection,
   agencyLifecycleConformanceSection,
   budgetRequestsSection,
   meetingsSection,
