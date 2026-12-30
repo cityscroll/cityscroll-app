@@ -18,7 +18,7 @@
     },
     {
       "path": "docs",
-      "reason": "Several rebuild steps write a committed evidence document rather than a served artifact: the served-coverage census, the geography located-in audit, the data-source graph and the gap taxonomy. A refresh that regenerates one of these and does not stage it publishes the input without the evidence, and the gate that re-derives the document in check mode then fails on the refresh's own pull request."
+      "reason": "Several rebuild steps write a committed evidence document rather than a served artifact: the served-coverage census, the generated source-contract view and the gap taxonomy. Everything under this path is staged, so a rebuild step must not write a document that was retired from the repository here: retire the step with the document, or write it to the ignored scratch area. A refresh that regenerates one of these and does not stage it publishes the input without the evidence, and the gate that re-derives the document in check mode then fails on the refresh's own pull request."
     },
     {
       "path": "test/fixtures/agency_source_identity_compatibility/snapshot.v1.json",
@@ -528,18 +528,6 @@
       ]
     },
     {
-      "id": "land-mapability",
-      "command": [
-        "tools/build_land_mapability_census.mjs"
-      ],
-      "covers": [
-        "tools/build_land_mapability_census.mjs"
-      ],
-      "after": [
-        "derived-json-build-boundary"
-      ]
-    },
-    {
       "id": "land-project-map-points",
       "command": [
         "tools/build_land_project_map_points.mjs"
@@ -548,8 +536,7 @@
         "tools/build_land_project_map_points.mjs"
       ],
       "after": [
-        "derived-json-build-boundary",
-        "land-mapability"
+        "derived-json-build-boundary"
       ],
       "note": "Re-derives the map-point receipt whenever land catalog / default ULURP inputs move. Shared browser site artifact runs this builder in --check mode, so a refresh that advances land_default without restamping the receipt fails its own pull request."
     },
@@ -565,31 +552,6 @@
         "land-project-map-points"
       ],
       "note": "Rebuilds the committed Land authority-summary payload and receipt after the refreshed Land defaults, map points, geography lookup, and upcoming-hearing snapshot settle; the site-node reproducibility test compares both files to a fresh build."
-    },
-    {
-      "id": "land-map-density-receipt",
-      "command": [
-        "tools/build_land_map_density_receipt.mjs"
-      ],
-      "covers": [
-        "tools/build_land_map_density_receipt.mjs"
-      ],
-      "after": [
-        "land-project-map-points"
-      ],
-      "note": "Rebuilds the committed LM-16 marker-density measurement receipt from the refreshed Land defaults and regenerated map points; its site-node reproducibility test compares the receipt to a fresh measurement."
-    },
-    {
-      "id": "land-filter-parity",
-      "command": [
-        "tools/land_filter_parity_receipt.mjs"
-      ],
-      "covers": [
-        "tools/land_filter_parity_receipt.mjs"
-      ],
-      "after": [
-        "derived-json-build-boundary"
-      ]
     },
     {
       "id": "comparative-evaluation",
@@ -683,20 +645,6 @@
       "after": [
         "data-health-page"
       ]
-    },
-    {
-      "id": "assistant-setup-capture",
-      "command": [
-        "tools/capture_assistant_setup_evidence.py"
-      ],
-      "covers": [
-        "tools/capture_assistant_setup_evidence.py"
-      ],
-      "after": [
-        "capture-site"
-      ],
-      "runtime": "python3",
-      "note": "Restamp docs/evidence/assistant-setup/capture-manifest.json (and related digests) against the rebuilt site so capability_discovery A6 digest checks verify the refreshed bytes rather than a stale vintage."
     },
     {
       "id": "official-colleagues-capture",
@@ -872,8 +820,6 @@
     "tools/build_following_page.mjs",
     "tools/build_following_procurement_suggestions.mjs",
     "tools/build_land_authority_summary.mjs",
-    "tools/build_land_map_density_receipt.mjs",
-    "tools/build_land_mapability_census.mjs",
     "tools/build_land_project_map_points.mjs",
     "tools/build_legal_code_search_index.mjs",
     "tools/build_legislative_matter_documents.mjs",
@@ -898,14 +844,12 @@
     "tools/build_source_vintage_observations.mjs",
     "tools/build_staffing_exams.mjs",
     "tools/build_story_signal_projection.mjs",
-    "tools/capture_assistant_setup_evidence.py",
     "tools/capture_board_land_positions_evidence.py",
     "tools/capture_committee_shared_members_evidence.py",
     "tools/capture_official_colleagues.py",
     "tools/check_institution_source_census.mjs",
     "tools/evaluate_comparative_signals.mjs",
     "tools/first_class_refresh.mjs",
-    "tools/land_filter_parity_receipt.mjs",
     "tools/rebuild_list_depth_closed_exams.mjs",
     "tools/render_board_land_position_fixtures.mjs",
     "tools/render_committee_shared_members_fixtures.mjs",

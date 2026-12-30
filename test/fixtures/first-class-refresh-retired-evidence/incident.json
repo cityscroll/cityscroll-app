@@ -1,0 +1,118 @@
+{
+  "schema": "cityscroll.first_class_refresh_retired_evidence_incident.v1",
+  "note": "The evidence documents the scheduled dataset refresh of 2026-12-30 added back after they had been retired from the repository on 2026-12-28. Each row is one file as that refresh commit held it, with the builder confirmed to write it. needs says what the builder must have before it can run: tracked files only, the pinned releases restored, or a browser.",
+  "refresh_commit": "7faa85a93a710b80ae9f71521d4872132fb50b4a",
+  "retirement_commit": "4d8272e027c654ffc3c63152fa292f144f9afe43",
+  "documents": [
+    {
+      "path": "docs/evidence/assistant-setup/capture-manifest.json",
+      "git_blob": "80e67a7b4d5f494f53059e64ffc7be81476572c4",
+      "bytes": 12384,
+      "sha256": "6905b69dc1e7914db5163d775d6f685dd0369407cf1749446a53e3ca816f288d",
+      "same_bytes_as_before_retirement": false,
+      "writer": "tools/capture_assistant_setup_evidence.py",
+      "writer_names_it_as": "\"evidence\" / \"assistant-setup\"",
+      "needs": "browser"
+    },
+    {
+      "path": "docs/evidence/board-land-positions/manifest.json",
+      "git_blob": "f4111b17529fa92770668eaa4bf05b8f7f2d334d",
+      "bytes": 39537,
+      "sha256": "6d0d258f6955c6572eacca0930cdae66a4f24bcd69bb077506fd09fbcac47e27",
+      "same_bytes_as_before_retirement": false,
+      "writer": "tools/capture_board_land_positions_evidence.py",
+      "writer_names_it_as": "\"evidence\" / \"board-land-positions\"",
+      "needs": "browser"
+    },
+    {
+      "path": "docs/evidence/committee-shared-membership/capture-manifest.json",
+      "git_blob": "8a16d5150046cfe85cc37f35e54452bdd8adea92",
+      "bytes": 41979,
+      "sha256": "07a5ee122bdf979a3e01343f57171267d464176458b9945a40b6eef35c0de37a",
+      "same_bytes_as_before_retirement": false,
+      "writer": "tools/capture_committee_shared_members_evidence.py",
+      "writer_names_it_as": "\"evidence\" / \"committee-shared-membership\"",
+      "needs": "browser"
+    },
+    {
+      "path": "docs/evidence/comparative-signal-evaluation.json",
+      "git_blob": "9964362021e3af22b7ec47482afcc1a81ea602af",
+      "bytes": 7770,
+      "sha256": "b7f773380199a9b3ad388ba3dade4b804fc191618df406eebb3edb1cab9a7de8",
+      "same_bytes_as_before_retirement": false,
+      "writer": "tools/evaluate_comparative_signals.mjs",
+      "writer_names_it_as": "docs/evidence/comparative-signal-evaluation.json",
+      "needs": "pinned-release"
+    },
+    {
+      "path": "docs/evidence/comparative-signal-evaluation.md",
+      "git_blob": "3df8685063c22a046123a579ea4b1d008a16b70c",
+      "bytes": 4412,
+      "sha256": "5b9f64b7ad1e9044ad6f9a9e568bf0b5b52e07f6522ea45c85945a61730536ad",
+      "same_bytes_as_before_retirement": false,
+      "writer": "tools/evaluate_comparative_signals.mjs",
+      "writer_names_it_as": "docs/evidence/comparative-signal-evaluation.md",
+      "needs": "pinned-release"
+    },
+    {
+      "path": "docs/evidence/geography-subjects/located-in-audit.json",
+      "git_blob": "707cb3537817b8e5bfbab1ce0fada6842b7c1fe3",
+      "bytes": 5077,
+      "sha256": "f4d768ac3229db886987c5a05f5e836a458ccbb15466f567a8f6fc300ec28fa7",
+      "same_bytes_as_before_retirement": false,
+      "writer": "tools/build_district_activity.mjs",
+      "writer_names_it_as": "docs/evidence/geography-subjects/located-in-audit.json",
+      "needs": "pinned-release"
+    },
+    {
+      "path": "docs/evidence/land-filter-parity.json",
+      "git_blob": "e9e234dc4cc7e2d780580c0be46413676123ff8e",
+      "bytes": 51347,
+      "sha256": "23108da57fe1338463ea040099ef866d22f0ea93b248fa5a656506d829b1e088",
+      "same_bytes_as_before_retirement": false,
+      "writer": "tools/land_filter_parity_receipt.mjs",
+      "writer_names_it_as": "land-filter-parity.json",
+      "needs": "tracked"
+    },
+    {
+      "path": "docs/evidence/land-map-density-measurement.json",
+      "git_blob": "0ad026d82c5ffea792aee707aec398261ba95a1b",
+      "bytes": 2875,
+      "sha256": "b776634a6861fa2e640d2a88eef6e31c0a29e3ccdda0b80afc16ecaac120d398",
+      "same_bytes_as_before_retirement": true,
+      "writer": "tools/build_land_map_density_receipt.mjs",
+      "writer_names_it_as": "docs/evidence/land-map-density-measurement.json",
+      "needs": "tracked"
+    },
+    {
+      "path": "docs/evidence/land-map-view-census.json",
+      "git_blob": "cd18fe3a84f55adac20f1f03b281e6fd60ec2559",
+      "bytes": 59789,
+      "sha256": "226ca6931d7ffcc0dbe01c566bdce5ddbbaf5918f725ef2e2a37d39afda0c87e",
+      "same_bytes_as_before_retirement": true,
+      "writer": "tools/build_land_mapability_census.mjs",
+      "writer_names_it_as": "docs/evidence/land-map-view-census.json",
+      "needs": "pinned-release"
+    },
+    {
+      "path": "docs/evidence/land-map-view-census.md",
+      "git_blob": "994170a1c489eeec81a3b669a5e6e61261888d0b",
+      "bytes": 5157,
+      "sha256": "190cdf4be03d954fc88b111245e935d1cd4f12a1af1ca9a7ceef0a6d48adeacd",
+      "same_bytes_as_before_retirement": true,
+      "writer": "tools/build_land_mapability_census.mjs",
+      "writer_names_it_as": "docs/evidence/land-map-view-census.md",
+      "needs": "pinned-release"
+    },
+    {
+      "path": "docs/evidence/official-committee-co-service/capture-manifest.json",
+      "git_blob": "b98f8ab2f526f253af69ec8a81182e15c24ff8db",
+      "bytes": 36898,
+      "sha256": "ba1141488b4158a89a10ea2bdf5128c8e52fa311dfc55a9bf5f5dc7a7dda9679",
+      "same_bytes_as_before_retirement": false,
+      "writer": "tools/capture_official_colleagues.py",
+      "writer_names_it_as": "\"evidence\" / \"official-committee-co-service\"",
+      "needs": "browser"
+    }
+  ]
+}

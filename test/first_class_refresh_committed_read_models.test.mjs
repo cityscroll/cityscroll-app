@@ -522,7 +522,6 @@ test("every rebuild step writes inside a path the refresh commits", () => {
   const paths = publishedPaths(readRegistry(REPO_ROOT));
   for (const written of [
     "docs/evidence/served-coverage/census.json",
-    "docs/evidence/geography-subjects/located-in-audit.json",
     "docs/gap-taxonomy.md",
     "site/data/served_coverage_snapshot.json",
     "worker/src/data/keyword_search_index_shards/manifest.json",
@@ -839,18 +838,16 @@ test("when every rebuild step fails, nothing is rebuilt and the run reports it r
   }
 });
 
-test("refresh restamps land map-point receipts and assistant-setup digests after site rebuild", () => {
+test("refresh restamps land map-point receipts after the derived data settles", () => {
   const registry = readRegistry(REPO_ROOT);
   const mapPoints = registry.rebuild_sequence.find((step) => step.id === "land-project-map-points");
   assert.ok(mapPoints, "land-project-map-points must restamp the receipt the Shared browser site artifact checks");
   assert.deepEqual(mapPoints.command, ["tools/build_land_project_map_points.mjs"]);
   assert.ok(mapPoints.after.includes("derived-json-build-boundary"));
 
-  const assistant = registry.rebuild_sequence.find((step) => step.id === "assistant-setup-capture");
-  assert.ok(assistant, "assistant-setup-capture must restamp digests capability_discovery verifies");
-  assert.deepEqual(assistant.command, ["tools/capture_assistant_setup_evidence.py"]);
-  assert.equal(assistant.runtime, "python3");
-  assert.ok(assistant.after.includes("capture-site"));
+  // The assistant setup capture restamped a manifest that was retired from the
+  // repository, so the refresh no longer runs it.
+  assert.equal(registry.rebuild_sequence.find((step) => step.id === "assistant-setup-capture"), undefined);
 });
 
 test("async DAG rebuild runs independent waves concurrently, isolates failures, and skips visual captures cleanly when requested", async () => {
@@ -861,7 +858,7 @@ test("async DAG rebuild runs independent waves concurrently, isolates failures, 
       rebuild_sequence: [
         ...fixture.registry.rebuild_sequence,
         { id: "capture-site", command: ["tool.mjs", "capture-site"], after: ["root"] },
-        { id: "assistant-setup-capture", command: ["tool.mjs", "assistant-setup-capture"], after: ["capture-site"] },
+        { id: "official-colleagues-capture", command: ["tool.mjs", "official-colleagues-capture"], after: ["capture-site"] },
       ],
     };
     const { results, stranded } = await runRebuildSequenceAsync(registry, fixture.root, { ...process.env }, {
@@ -876,8 +873,8 @@ test("async DAG rebuild runs independent waves concurrently, isolates failures, 
     assert.equal(byId.dependent.status, "succeeded");
     assert.equal(byId["capture-site"].status, "skipped");
     assert.equal(byId["capture-site"].skip_reason, "visual_captures_skipped");
-    assert.equal(byId["assistant-setup-capture"].status, "skipped");
-    assert.equal(byId["assistant-setup-capture"].skip_reason, "visual_captures_skipped");
+    assert.equal(byId["official-colleagues-capture"].status, "skipped");
+    assert.equal(byId["official-colleagues-capture"].skip_reason, "visual_captures_skipped");
 
     const receipt = writeRebuildReceipt(fixture.root, results, { now: "2026-11-28T22:00:00.000Z" });
     assert.equal(rebuildProcessExitCode(receipt), 0, "opt-in visual capture skips must not fail the rebuild exit code");

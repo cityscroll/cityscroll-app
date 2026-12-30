@@ -114,7 +114,7 @@ const DERIVED_ARTIFACTS = [
   { builder: "tools/build_agency_constellation_documents.mjs", outputs: ["site/agencies"] },
   { builder: "tools/build_keyword_search_index.mjs", outputs: ["worker/src/data/keyword_search_index_shards/manifest.json"] },
   { builder: "worker/scripts/build_remote_mcp_evidence.mjs", outputs: ["artifacts/capability-spine/remote-mcp.json"] },
-  { builder: "tools/evaluate_comparative_signals.mjs", outputs: ["docs/evidence/comparative-signal-evaluation.json", "docs/evidence/comparative-signal-evaluation.md"] },
+  { builder: "tools/evaluate_comparative_signals.mjs", outputs: ["test/fixtures/comparative_signal_evaluation/frozen-cases.json"] },
   { builder: "tools/build_process_conformance.mjs", outputs: ["site/data/process_conformance.json"] },
   { builder: "tools/build_shared_procurement_read_model.mjs", outputs: ["site/data/procurement_browse_rows.json"] },
 ];

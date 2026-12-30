@@ -25,7 +25,6 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE_OUT = join(ROOT, "site/data/district_activity.json");
 const DIGEST_OUT = join(ROOT, "site/data/district_weekly_digests.json");
 const COMMUNITY_DIGEST_OUT = join(ROOT, "site/data/community_district_digests.json");
-const GEOGRAPHY_AUDIT_OUT = join(ROOT, "docs/evidence/geography-subjects/located-in-audit.json");
 
 const PATHS = {
   boundaries: join(ROOT, "site/data/district_boundaries.json"),
@@ -466,21 +465,10 @@ function check(doc) {
   }
 }
 
-function geographyAuditReceipt(doc) {
-  return {
-    ...doc.geography_subjects.audit,
-    boundary_vintage: doc.boundary_vintage,
-    built_at: doc.built_at,
-    subject_counts: subjectCountByKind(doc.geography_subjects.nodes),
-  };
-}
-
 function writeTwin(doc) {
   const text = JSON.stringify(doc) + "\n";
   mkdirSync(dirname(SITE_OUT), { recursive: true });
   writeFileSync(SITE_OUT, text);
-  mkdirSync(dirname(GEOGRAPHY_AUDIT_OUT), { recursive: true });
-  writeFileSync(GEOGRAPHY_AUDIT_OUT, `${JSON.stringify(geographyAuditReceipt(doc), null, 2)}\n`);
 }
 
 function checkDigest(doc) {
@@ -525,10 +513,6 @@ if (isMain) {
       process.exit(1);
     }
     check(existing);
-    const existingAudit = loadJson(GEOGRAPHY_AUDIT_OUT);
-    if (JSON.stringify(existingAudit) !== JSON.stringify(geographyAuditReceipt(existing))) {
-      throw new Error("geography located_in audit receipt drift");
-    }
     // Rebuild and compare shape invariants. built_at is derived from input
     // vintages, so a second rebuild of the same inputs stamps the same instant.
     const existingDigest = loadJson(DIGEST_OUT);

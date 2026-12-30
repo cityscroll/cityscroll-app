@@ -61,7 +61,6 @@ export const R2_REGISTRY_PATH = join(HERE, "r2-data-plane-datasets.json");
 export const EXCLUSIVE_STEP_IDS = new Set(["derived-json-build-boundary"]);
 export const VISUAL_CAPTURE_STEP_IDS = new Set([
   "capture-site",
-  "assistant-setup-capture",
   "official-colleagues-capture",
   "committee-capture-fixtures",
   "committee-members-capture",
