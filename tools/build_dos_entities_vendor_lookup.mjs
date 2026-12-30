@@ -17,7 +17,10 @@
  * not terminal, and the names it read longest ago, in rate-limited batches of
  * exact name matches. A corporation's status changes, so every name is read
  * again in about ten runs, and `collected_at` is the time of the oldest read
- * the file still holds. Request spacing is at least 1,100 ms. Only one_match with a single record is linked.
+ * the file still holds. A name read before the date of the file being replaced
+ * is read again too, so the date never moves backwards. Requests go one at a
+ * time, at least 1,100 ms apart; a Retry-After is waited out, and a refusal
+ * that is not transient stops the run. Only one_match with a single record is linked.
  * On a failed or empty source the last verified artifact is kept.
  */
 
@@ -44,7 +47,16 @@ const SCHEMA = "cityscroll.dos_entities_vendor_lookup.v1";
 const CACHE_SCHEMA = "cityscroll.dos_entities_vendor_name_cache.v1";
 const EXACT_BATCH = 10;
 const MAX_FAILED_BATCHES = 3;
-const MAX_NAMES_PER_RUN = 25_000;
+/**
+ * 1,000 requests, about 18 minutes at the minimum spacing, so one run ends
+ * well inside half an hour. Names it does not reach stay pending, the builder
+ * writes nothing, and the last verified file is kept for the next run.
+ */
+const MAX_NAMES_PER_RUN = 10_000;
+/** A Retry-After longer than this stops the run instead of holding it open. */
+const MAX_RETRY_AFTER_MS = 120_000;
+/** Refusals that are not transient: the run stops at the first one. */
+const WALL = new Set([401, 403, 407, 451]);
 /** Names read again each run, longest ago first: 200 requests, under five minutes. */
 export const REREAD_PER_RUN = 2_000;
 const TRANSIENT = new Set([408, 425, 429, 500, 502, 503, 504, 520, 521, 522, 523, 524]);
@@ -532,9 +544,19 @@ export async function queryExactPopulation({
         throw error;
       }
       if (!response.ok) {
-        if (TRANSIENT.has(response.status) && attempt < 2) {
-          attempt += 1;
-          continue;
+        if (WALL.has(response.status)) throw stopRun(`http_${response.status}`);
+        if (TRANSIENT.has(response.status)) {
+          const retryAfter = retryAfterMs(response, Date.now());
+          if (retryAfter != null && retryAfter > MAX_RETRY_AFTER_MS) {
+            throw stopRun(`retry_after_${Math.ceil(retryAfter / 1000)}s`);
+          }
+          if (attempt < 2) {
+            attempt += 1;
+            if (retryAfter) await waitFn(retryAfter);
+            continue;
+          }
+          // A rate limit that does not clear after two waits is a wall too.
+          if (response.status === 429) throw stopRun("http_429");
         }
         const failure = new Error(`SODA ${response.status}`);
         failure.upstream_status = response.status;
@@ -545,7 +567,8 @@ export async function queryExactPopulation({
   };
 
   let failedBatches = 0;
-  for (let index = 0; index < limited.length && failedBatches < MAX_FAILED_BATCHES; index += EXACT_BATCH) {
+  let stopped = null;
+  for (let index = 0; index < limited.length && failedBatches < MAX_FAILED_BATCHES && !stopped; index += EXACT_BATCH) {
     const batch = limited.slice(index, index + EXACT_BATCH);
     const query = buildExactBatchQuery(batch);
     if (!query.ok) {
@@ -560,7 +583,8 @@ export async function queryExactPopulation({
     let rows;
     try {
       rows = await readRows(query.url);
-    } catch {
+    } catch (error) {
+      if (error?.stopRun) stopped = error.stopRun;
       rows = null;
     }
     if (!Array.isArray(rows) || rows.length >= query.fetch_limit
@@ -607,7 +631,24 @@ export async function queryExactPopulation({
     }),
     cache: entries,
     requests: timestamps.length,
+    stopped,
   };
+}
+
+function stopRun(reason) {
+  const error = new Error(`stopped: ${reason}`);
+  error.stopRun = reason;
+  return error;
+}
+
+/** Milliseconds a response asks to wait, from Retry-After seconds or an HTTP date; null when it asks none. */
+export function retryAfterMs(response, nowMs) {
+  const value = response?.headers?.get?.("retry-after");
+  if (value == null || String(value).trim() === "") return null;
+  const text = String(value).trim();
+  if (/^\d+$/.test(text)) return Number(text) * 1000;
+  const at = Date.parse(text);
+  return Number.isNaN(at) ? null : Math.max(0, at - nowMs);
 }
 
 function isSha256Hex(key) {
@@ -676,11 +717,12 @@ function runCheck() {
 }
 
 /**
- * One newest result per name, without the `count` results read longest ago.
- * Those names are then queried like new ones. Nothing read in the last 20 hours
- * is dropped, so a second run on the same day reads only new names.
+ * One newest result per name, without the `count` results read longest ago and
+ * without any result read before `before`. Those names are then queried like
+ * new ones. Nothing read in the last 20 hours is dropped by `count`, so a second
+ * run on the same day reads only new names.
  */
-export function withoutOldest(entries, { count = REREAD_PER_RUN, now }) {
+export function withoutOldest(entries, { count = REREAD_PER_RUN, now, before = null }) {
   const newest = new Map();
   for (const entry of entries) {
     const held = newest.get(entry.key);
@@ -688,7 +730,23 @@ export function withoutOldest(entries, { count = REREAD_PER_RUN, now }) {
   }
   const today = new Date(Date.parse(now) - 20 * 3_600_000).toISOString();
   const rows = [...newest.values()].sort((a, b) => String(a.queried_at).localeCompare(String(b.queried_at)) || a.key.localeCompare(b.key));
-  return rows.filter((entry, index) => index >= count || String(entry.queried_at) > today);
+  return rows.filter((entry, index) => (index >= count || String(entry.queried_at) > today)
+    && (!before || String(entry.queried_at) >= before));
+}
+
+/**
+ * The cached results a run keeps: the replaced file's and the checkpoint's,
+ * less those due to be read again. A name read before the replaced file's own
+ * date is due, because a file dated by its oldest read must not be dated
+ * earlier than the file it replaces. A file written before that rule was dated
+ * when its collection finished, after its reads; its reads are all due once.
+ */
+export function cacheToKeep({ previous, checkpoint = [], now, count = REREAD_PER_RUN }) {
+  const published = (previous?.exact_name_outcomes || []).map(([key, outcome, queried_at, record]) =>
+    ({ key, outcome, queried_at, record }));
+  const stamp = previous?.collected_at;
+  const before = typeof stamp === "string" && !Number.isNaN(Date.parse(stamp)) ? stamp : null;
+  return withoutOldest([...published, ...checkpoint], { count, now, before });
 }
 
 /** When the result read longest ago was read. */
@@ -730,15 +788,15 @@ async function main(argv = process.argv) {
       if (population.names.length < MIN_ACTIVE_VENDOR_POPULATION) {
         throw new Error("active vendor population is below the coverage floor");
       }
-      const publishedCache = (previous?.exact_name_outcomes || []).map(([key, outcome, queried_at, record]) =>
-        ({ key, outcome, queried_at, record }));
       const checkpoint = ({ cache, collected_at }) => {
         const terminal = cache.filter((entry) => TERMINAL.has(entry.outcome));
         writeJsonAtomic(CACHE, cacheDocument(terminal, collected_at), (value) => JSON.stringify(value));
       };
       const built = await queryExactPopulation({
         population,
-        previousCache: withoutOldest([...publishedCache, ...loadCheckpoint()], {
+        previousCache: cacheToKeep({
+          previous,
+          checkpoint: loadCheckpoint(),
           // determinism-lint: allow clock names due to be read again only outside --check
           now: new Date().toISOString(),
         }),
@@ -754,11 +812,15 @@ async function main(argv = process.argv) {
           vendor_names_considered: built.doc.coverage.vendor_names_considered,
           pending: built.doc.coverage.vendor_names_pending,
           requests: built.requests,
+          stopped: built.stopped,
         }));
         process.exitCode = 1;
         return;
       }
       doc = fitServeDocument({ ...built.doc, collected_at: oldestRead(built.doc.exact_name_outcomes) });
+      if (previous?.collected_at && doc.collected_at < previous.collected_at) {
+        throw new Error(`collected_at ${doc.collected_at} would be earlier than the replaced file's ${previous.collected_at}`);
+      }
       const problems = validateDoc(doc);
       if (problems.length) throw new Error(`Invalid DOS lookup: ${problems.join(", ")}`);
     }
