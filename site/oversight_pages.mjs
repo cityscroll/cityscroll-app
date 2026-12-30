@@ -1768,6 +1768,7 @@ ${items.join("\n")}
 <dt>Contradicted</dt><dd>A name is shared and a published fact conflicts, such as a company formed after the vendor's first award.</dd>
 <dt>Shared name</dt><dd>One name belongs to more than one person. Those rows are held back so that two people are never merged.</dd>
 </dl>
+<p id="featured-lead-rule"><strong>How the featured lead on Leads is chosen.</strong> At request time, CityScroll reads <code>data/leads/changes.json</code> and features the lead with the most cases new in the last seven days. Ties go to the lead whose newest case is most recent, then to slug order; if no lead has new cases in seven days, or the change file cannot be read, the page falls back to the lead read most recently. A small committed override file can pin one known lead through an explicit end date, and is ignored automatically after that date. The API route <code>GET /leads/changes</code> runs the exact same rule and prints the reason.</p>
 </section>
 <section class="oversight-measure" id="use-these-figures" aria-labelledby="use-these-figures-title">
 <h2 id="use-these-figures-title">Use these figures</h2>

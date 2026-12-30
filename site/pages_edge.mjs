@@ -2773,14 +2773,21 @@ async function handleMtaContract(request, env, route) {
 async function handleLeads(request, env, route) {
   const readRequest = request.method === "HEAD" ? new Request(request, { method: "GET" }) : request;
   const read = (path) => staticAsset(env, readRequest, path);
+  const hasDataPlane = typeof env?.DATA_PLANE_FETCH === "function"
+    || Boolean(env?.DATA_PLANE_ORIGIN)
+    || env?.CF_PAGES === "1"
+    || env?.PROCUREMENT_GROUP_READS === "true"
+    || Boolean(request?.headers?.has?.("cf-ray"));
+  const readChanges = hasDataPlane ? (path) => publishedFile(env, path) : null;
   if (route.kind === "lead") {
     return handleLeadPage(request, route, {
       read,
       readDataPlane: (path) => publishedFile(env, path),
+      readChanges,
       notFound: () => pageNotFound(request, "/leads/", "All leads"),
     });
   }
-  return handleLeadsFrontPage(request, route, { read });
+  return handleLeadsFrontPage(request, route, { read, readChanges });
 }
 
 async function handleCase(request, env, route) {

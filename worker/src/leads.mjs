@@ -4,6 +4,13 @@
 // one index, and one page or one case. A read never reaches a publisher.
 
 import committedLeads from "../../site/data/leads.json" with { type: "json" };
+import committedFeaturedOverride from "../../site/data/lead_featured_override.json" with { type: "json" };
+import {
+  LEAD_CHANGES_PATH,
+  formatLeadChangesText,
+  isValidLeadChangesDocument,
+  summarizeLeadChanges,
+} from "../../capabilities/lead_changes.mjs";
 import {
   DATED_PAGE_CACHE_CONTROL,
   LEAD_HISTORY_OBJECTS_PREFIX,
@@ -48,6 +55,7 @@ const CASES_CACHE = "public, max-age=60, stale-while-revalidate=300";
 
 /** The committed lead file, or one a caller injects. */
 const leadFile = (env) => (env?.LEADS_READ_MODEL && typeof env.LEADS_READ_MODEL === "object" ? env.LEADS_READ_MODEL : committedLeads);
+const overrideFile = (env) => (env?.LEAD_FEATURED_OVERRIDE !== undefined ? env.LEAD_FEATURED_OVERRIDE : committedFeaturedOverride);
 
 export function workerLeadsList(env) {
   return Object.freeze({ id: LEADS_LIST_PROVIDER_ID, list: (input) => listLeads(leadFile(env), input) });
@@ -166,10 +174,81 @@ async function readDatedLead(env, slug, requestedAsOf) {
   };
 }
 
+async function readLeadChanges(env) {
+  const read = async () => {
+    try {
+      return await readDataPlaneJson(env, `${SITE}${LEAD_CHANGES_PATH}`, { keepBytes: true });
+    } catch (error) {
+      if (error?.status === null && isDataPlaneEnabled(env)) error.status = 404;
+      throw error;
+    }
+  };
+  let payload;
+  let sha;
+  try {
+    if (env?.LEAD_CHANGES_STORE) {
+      const loaded = await env.LEAD_CHANGES_STORE.changes();
+      payload = loaded.document;
+      sha = loaded.sha256;
+    } else {
+      const { payload: parsed, bytes } = await read();
+      payload = parsed;
+      sha = await sha256Hex(bytes);
+    }
+  } catch (error) {
+    if (error?.status === 404) {
+      return {
+        availability: "not_found",
+        input_path: LEAD_CHANGES_PATH,
+        input_sha256: null,
+        featured: null,
+        leads: [],
+      };
+    }
+    throw error;
+  }
+  if (!isValidLeadChangesDocument(payload)) {
+    throw new Error("lead changes file is unreadable");
+  }
+  const summary = summarizeLeadChanges(leadFile(env), payload, {
+    override: overrideFile(env),
+    asOfDay: env?.LEAD_CHANGES_AS_OF ?? null,
+  });
+  return {
+    availability: "complete",
+    input_path: LEAD_CHANGES_PATH,
+    input_sha256: sha,
+    generated_at: summary.generated_at,
+    compared: summary.compared,
+    read_before: summary.read_before,
+    read_after: summary.read_after,
+    reference_day: summary.reference_day,
+    featured: summary.featured
+      ? {
+        slug: summary.featured.slug,
+        reason: summary.featured.reason,
+        reason_text: summary.featured.reason_text,
+        new_count: summary.featured.new_count,
+        newest_case_date: summary.featured.newest_case_date,
+        override_active: summary.featured.override_active,
+        override_until: summary.featured.override_until,
+      }
+      : null,
+    leads: summary.leads.map(({ slug, new_count, left_count, cases_available, newest_case_date }) => ({
+      slug,
+      new_count,
+      left_count,
+      cases_available,
+      newest_case_date,
+    })),
+  };
+}
+
 /**
- * GET /leads, /leads/{slug}, /leads/{slug}?as_of=YYYY-MM-DD, /leads/{slug}/cases and /cases/{id}.
+ * GET /leads, /leads/changes, /leads/{slug}, /leads/{slug}?as_of=YYYY-MM-DD, /leads/{slug}/cases and /cases/{id}.
  * `build_commit` is the commit of the deployed service that answered. On the
  * cases of a lead, `input_sha256` is the SHA-256 of the case index it read.
+ * On `/leads/changes`, `input_sha256` is the SHA-256 of `data/leads/changes.json`.
  */
 export async function handleLeads(request, env) {
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders() });
@@ -185,6 +264,11 @@ export async function handleLeads(request, env) {
     if (root === "leads" && parts.length === 1) {
       result = workerLeadsList(env).list(onlyParameters(url.searchParams, ["cross", "mismatch", "limit", "offset"]));
       format = formatLeadsListText;
+    } else if (root === "leads" && parts.length === 2 && name === "changes") {
+      onlyParameters(url.searchParams, []);
+      result = await readLeadChanges(env);
+      format = formatLeadChangesText;
+      cache = CASES_CACHE;
     } else if (root === "leads" && parts.length === 2) {
       const { as_of: asOf } = onlyParameters(url.searchParams, ["as_of"]);
       if (asOf !== undefined) {
