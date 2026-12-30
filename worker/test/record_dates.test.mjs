@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { DATED_TOOLS, OVERSIGHT_SOURCES, RECORD_KINDS, oldCopyNotice, recordDate, recordDatesForAnswer, withRecordDates } from "../../capabilities/record_dates.mjs";
+import { DATED_TOOLS, OVERSIGHT_SOURCES, RECORD_KINDS, oversightKind, oldCopyNotice, recordDate, recordDatesForAnswer, withRecordDates } from "../../capabilities/record_dates.mjs";
 import { MCP_TOOLS } from "../../capabilities/mcp_tool_declarations.mjs";
 import { procurementSourceReadDates } from "../../tools/build_shared_procurement_read_model.mjs";
 import { executeContractsBrowse } from "../../capabilities/contracts.mjs";
@@ -51,7 +51,8 @@ test("a kind of record is never allowed to be older than its source's own limit"
 test("every source behind an oversight finding is dated, by a kind no looser than that source's own limit", () => {
   const model = JSON.parse(readFileSync(new URL("../../site/data/procurement_oversight_indicators.json", import.meta.url), "utf8"));
   const named = new Set(Object.values(model.indicators).flatMap(({ source_reads: reads }) => reads.sources).filter(({ read_on: on }) => on).map(({ source }) => source));
-  assert.deepEqual([...named].filter((source) => !RECORD_KINDS[OVERSIGHT_SOURCES[source]]), []);
+  assert.deepEqual([...named].filter((source) => !RECORD_KINDS[oversightKind(source)]), []);
+  assert.equal(oversightKind("DEP bid results"), "oversight_bids", "the bid ledger names each agency");
   const limits = new Map(JSON.parse(readFileSync(new URL("../../site/data/source_contracts.json", import.meta.url), "utf8"))
     .contracts.map((contract) => [contract.id, contract.freshness_contract.max_stale_days]));
   for (const [source, contract] of Object.entries({

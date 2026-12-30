@@ -159,10 +159,13 @@ export const OVERSIGHT_SOURCES = Object.freeze({
   "Council discretionary funding": "oversight_nonprofits",
 });
 
+/** The bid ledger names each agency's own bid files, so its sources are known by their ending. */
+export const oversightKind = (source) => OVERSIGHT_SOURCES[source] ?? (source.endsWith(" bid results") ? "oversight_bids" : null);
+
 /** Each finding's sources were read on their own days. A source known by its edition alone has no day to give. */
 const oversightDates = (indicators, options) => oldestPerKind((indicators || []).flatMap(({ records_read: read }) => Object.entries(read))
-  .filter(([, on]) => instant(on))
-  .map(([source, on]) => recordDate(OVERSIGHT_SOURCES[source], on, options)));
+  .filter(([source, on]) => instant(on) && oversightKind(source))
+  .map(([source, on]) => recordDate(oversightKind(source), on, options)));
 
 const LINKED_RECORD_SOURCES = Object.freeze({
   city_record: "notices",
