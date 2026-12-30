@@ -365,7 +365,7 @@
       "expires_at": "2027-12-31",
       "path": "tools/gated_dataset_release.mjs",
       "symbol": "publishWithManifest",
-      "code_digest": "57b85ced6153c3c3163189edc32496107b86b6eafd78b29ae46591c38cd5b334"
+      "code_digest": "1c88c14e8e044230d84cf5d78d4174a5b59ce77678f5451cdb893fdc7ba66767"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -454,7 +454,7 @@
       "expires_at": "2027-12-31",
       "path": "tools/gated_dataset_release.mjs",
       "symbol": "<module>",
-      "code_digest": "d090fd0556785d88afb9008dea0c9e420e37118c96abc82d0524b067be2bbef0"
+      "code_digest": "6e3c194f0758c157218c36249dbb8aff638efed7d435f0dd76e5e9a27233dd01"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2802,7 +2802,7 @@
       "expires_at": "2027-12-31",
       "path": "tools/publish_data_release.mjs",
       "symbol": "main",
-      "code_digest": "46228f0715cbf99901d8913de4b5b4727f7b8310d41e5fc48fb328ebe0344fa5"
+      "code_digest": "74e70715faf2e3d326c9d704aa8fe3b032b75b64095fc753528648007e02ecdf"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2849,7 +2849,7 @@
       "expires_at": "2027-12-31",
       "path": "tools/publish_data_release.mjs",
       "symbol": "<module>",
-      "code_digest": "d8e106137000cf9bf2531704e1bbb551d215b8bf9d8a104265a36e53e18edcd5"
+      "code_digest": "faa06aaab1e3ca3533597494f7d6003544f6cdae115752f14d42a0410afa359c"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
