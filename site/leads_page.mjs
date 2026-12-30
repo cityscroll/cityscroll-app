@@ -8,6 +8,7 @@
 // the round trip.
 
 import { LEADS_LIMITS, LEAD_MATCH_STATUSES, listLeads, normalizeLeadsListInput } from "../capabilities/leads.mjs";
+import { parseDatedSegment } from "../capabilities/lead_history.mjs";
 import { officialSourceLink } from "./affordance_grammar.mjs";
 import { renderCivicDocumentAssets, renderCivicDocumentMast, renderNodeFooter } from "./civic_document_chrome.mjs";
 
@@ -44,8 +45,21 @@ export function leadsRoute(pathname) {
   const front = /^\/leads(\/)?$/.exec(value);
   if (front) return { kind: "front", slash: Boolean(front[1]) };
   const detail = /^\/leads\/([^/]+?)(\/)?$/.exec(value);
-  if (detail) return { kind: "lead", slug: detail[1], slash: Boolean(detail[2]) };
+  if (detail) {
+    const parsed = parseDatedSegment(detail[1]);
+    if (parsed.hasAt) return { kind: "lead", slug: parsed.id, at: parsed.at, slash: Boolean(detail[2]) };
+    return { kind: "lead", slug: detail[1], slash: Boolean(detail[2]) };
+  }
   return null;
+}
+
+/** What a dated Case address (/case/<id>@YYYY-MM-DD or /case/<id>?as_of=) asks for. */
+export function caseDatedRoute(pathname) {
+  const value = String(pathname || "");
+  const match = /^\/case\/([^/]+?)(\/)?$/.exec(value);
+  if (!match) return null;
+  const parsed = parseDatedSegment(match[1]);
+  return { kind: "case", id: parsed.id, at: parsed.hasAt ? parsed.at : null, slash: Boolean(match[2]) };
 }
 
 /** Every lead the list gives for a filter, in publication order, with the last page read. */
