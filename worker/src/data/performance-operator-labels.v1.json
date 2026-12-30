@@ -2,7 +2,7 @@
   "schema": "cityscroll.performance.operator_inventory.v1",
   "manifest_version": "rum-surfaces-v1",
   "registry_version": "1.0.0",
-  "registry_hash": "fb8a63cbe21887311c61bc553fd3adc1e2a8de119ac858149b6fc532ff1db676",
+  "registry_hash": "e031dee1c6537bac9162851cfb21dfdba19965afa5d63c1567e567e7fd28f52d",
   "surfaces": [
     {
       "surface_id": "about",
@@ -1055,39 +1055,6 @@
       "owner_source_path": "site/index.html"
     },
     {
-      "surface_id": "investigate",
-      "operator_label": "Questions checked against the record",
-      "kind": "surface",
-      "parent": null,
-      "route_family": "information-investigate",
-      "architecture_container_ref": "browser_site",
-      "delivery_class": "static",
-      "applicable_metric_ids": [
-        "cls_score",
-        "content_ready_ms",
-        "fcp_ms",
-        "inp_ms",
-        "lcp_ms",
-        "ttfb_ms"
-      ],
-      "semantic_readiness": {
-        "contract_id": "page-content-ready-v1",
-        "metric_id": "content_ready_ms",
-        "terminal_result_states": [
-          "content",
-          "empty",
-          "unavailable",
-          "error"
-        ],
-        "definition": "The surface has meaningful primary content or an honest empty, unavailable, or error state. DOM presence and spinner removal alone are insufficient."
-      },
-      "lifecycle_state": "planned",
-      "aliases": [],
-      "supersedes": [],
-      "introduced_version": "1.0.0",
-      "owner_source_path": "tools/lib/investigate_page.mjs"
-    },
-    {
       "surface_id": "lead",
       "operator_label": "Lead detail page",
       "kind": "surface",
@@ -1119,6 +1086,48 @@
       "supersedes": [],
       "introduced_version": "1.0.0",
       "owner_source_path": "site/lead_page.mjs"
+    },
+    {
+      "surface_id": "lead-questions",
+      "operator_label": "Suggested questions",
+      "kind": "surface",
+      "parent": null,
+      "route_family": "information-lead-questions",
+      "architecture_container_ref": "browser_site",
+      "delivery_class": "pages_edge",
+      "applicable_metric_ids": [
+        "cls_score",
+        "content_ready_ms",
+        "fcp_ms",
+        "inp_ms",
+        "lcp_ms",
+        "ttfb_ms"
+      ],
+      "semantic_readiness": {
+        "contract_id": "page-content-ready-v1",
+        "metric_id": "content_ready_ms",
+        "terminal_result_states": [
+          "content",
+          "empty",
+          "unavailable",
+          "error"
+        ],
+        "definition": "The surface has meaningful primary content or an honest empty, unavailable, or error state. DOM presence and spinner removal alone are insufficient."
+      },
+      "lifecycle_state": "planned",
+      "aliases": [
+        {
+          "alias_id": "investigate",
+          "introduced_version": "1.0.0",
+          "retired_version": "1.0.0",
+          "reason": "The questions page moved from /investigate/ to /leads/questions/ with a permanent redirect."
+        }
+      ],
+      "supersedes": [
+        "investigate"
+      ],
+      "introduced_version": "1.0.0",
+      "owner_source_path": "site/lead_questions_page.mjs"
     },
     {
       "surface_id": "leads",

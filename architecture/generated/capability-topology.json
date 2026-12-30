@@ -5175,8 +5175,8 @@
         "ai_entry": "mast"
       },
       {
-        "surface_id": "investigate",
-        "route_family": "information-investigate",
+        "surface_id": "lead-questions",
+        "route_family": "information-lead-questions",
         "disposition": "inherited_chrome",
         "render_owner": "site/civic_document_chrome.mjs",
         "ai_entry": "mast"

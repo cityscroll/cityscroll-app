@@ -38,6 +38,7 @@ import { caseDatedRoute, handleLeadsFeed, handleLeadsFrontPage, leadsRoute } fro
 import { handleLeadPage } from "./lead_page.mjs";
 import { handleDatedCasePage } from "./dated_case_page.mjs";
 import { caseRoute, handleCasePage } from "./case_page.mjs";
+import { handleLeadQuestionsPage, LEAD_QUESTIONS_PATH } from "./lead_questions_page.mjs";
 import { procurementCanonicalHref } from "./procurement_object_contract.mjs";
 import { vendorStem } from "./vendor_stem.mjs";
 import {
@@ -386,7 +387,8 @@ export function edgeRequestKind(urlValue) {
   if (capitalProjectRoute(url.pathname)) return capitalProjectRoute(url.pathname).kind === "project" ? "capital-project" : "capital-projects";
   if (mtaContractRoute(url.pathname)) return mtaContractRoute(url.pathname).kind === "contract" ? "mta-contract" : "mta-contracts";
   const leads = leadsRoute(url.pathname);
-  if (leads) return leads.kind === "front" || leads.kind === "feed" ? "leads" : leads.kind;
+  if (leads) return leads.kind === "front" || leads.kind === "feed" ? "leads" : leads.kind === "questions" ? "lead-questions" : leads.kind;
+  if (/^\/investigate(?:\/(?:index\.html?)?)?$/i.test(url.pathname)) return "lead-questions";
   if (caseDatedRoute(url.pathname) || caseRoute(url.pathname)) return "case";
   if (oversightFindingRoute(url.pathname)) return "oversight-finding";
   if (cityYearReviewRoute(url.pathname)) return "city-year-review";
@@ -2771,7 +2773,7 @@ async function handleMtaContract(request, env, route) {
   });
 }
 
-/** The Leads front page, individual lead pages (including dated @YYYY-MM-DD snapshots), Atom feeds, and published case CSVs. */
+/** The Leads front page, suggested questions, individual lead pages (including dated @YYYY-MM-DD snapshots), Atom feeds, and published case CSVs. */
 async function handleLeads(request, env, route) {
   const readRequest = request.method === "HEAD" ? new Request(request, { method: "GET" }) : request;
   const read = (path) => staticAsset(env, readRequest, path);
@@ -2781,6 +2783,9 @@ async function handleLeads(request, env, route) {
     || env?.PROCUREMENT_GROUP_READS === "true"
     || Boolean(request?.headers?.has?.("cf-ray"));
   const readChanges = hasDataPlane ? (path) => publishedFile(env, path) : null;
+  if (route.kind === "questions") {
+    return handleLeadQuestionsPage(request, route, { read });
+  }
   if (route.kind === "feed") {
     return handleLeadsFeed(request, route, {
       read,
@@ -3129,6 +3134,11 @@ const routes = {
     const caseTarget = caseRoute(url.pathname);
     if (caseTarget) return handleCase(request, env, caseTarget);
     if (datedCase) return handleCase(request, env, datedCase);
+    if (/^\/investigate(?:\/(?:index\.html?)?)?$/i.test(url.pathname)) {
+      const target = new URL(LEAD_QUESTIONS_PATH, url.origin);
+      target.search = url.search;
+      return Response.redirect(target.toString(), 301);
+    }
     const oversightFinding = oversightFindingRoute(url.pathname);
     if (oversightFinding) return handleOversightFinding(request, env, oversightFinding);
     if (OVERSIGHT_LIST_PATHS.has(url.pathname)) return Response.redirect(`${url.origin}/leads/`, 301);

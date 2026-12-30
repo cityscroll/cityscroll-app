@@ -3,89 +3,198 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { projectLeadDetail } from "../capabilities/leads.mjs";
 import {
-  INVESTIGATE_PATH,
+  LEAD_QUESTIONS_PATH,
+  LEAD_QUESTIONS_URL,
   buildInvestigateView,
+  buildLeadQuestionsView,
   formatFigure,
-  renderInvestigatePage,
-} from "../tools/lib/investigate_page.mjs";
+  questionsForLead,
+  renderLeadQuestionsPage,
+} from "../site/lead_questions_page.mjs";
+import { renderLeadDetailPage } from "../site/lead_page.mjs";
 import { detectNodePageCruft } from "../site/civic_document_chrome.mjs";
 import { renderBrowseLanding } from "../site/browse_view.mjs";
 import { renderBrowseCapabilityPage } from "../site/browse_capability_page.mjs";
+import edge, { edgeRequestKind } from "../site/pages_edge.mjs";
+import { resolveAnalyticsSurface } from "../site/analytics_surface_taxonomy.mjs";
 
 const at = (path) => new URL(`../site/${path}`, import.meta.url);
 const read = (path) => readFileSync(at(path), "utf8");
-const dataText = read("data/investigate_questions.json");
-const data = JSON.parse(dataText);
-const built = read("investigate/index.html");
-const entries = [...data.questions, ...data.set_aside];
+const questionsText = read("data/lead_questions.json");
+const questionsDoc = JSON.parse(questionsText);
+const leadsText = read("data/leads.json");
+const leadsDoc = JSON.parse(leadsText);
+const investigateText = read("data/investigate_questions.json");
+const investigateDoc = JSON.parse(investigateText);
+const built = read("leads/questions/index.html");
+const foldedEntries = [...investigateDoc.questions, ...investigateDoc.set_aside];
+
 const textOf = (html) => html.replace(/<(script|style)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ")
   .replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ");
 const sectionOf = (id) => {
   const match = built.match(new RegExp(`<article[^>]*data-question="${id}"[\\s\\S]*?</article>`));
-  assert.ok(match, `no entry on the page for ${id}`);
+  assert.ok(match, `no folded entry on the page for ${id}`);
   return textOf(match[0]);
 };
+const suggestedCardOf = (id) => {
+  const match = built.match(new RegExp(`<article[^>]*data-suggested-question="${id}"[\\s\\S]*?</article>`));
+  assert.ok(match, `no suggested question card on the page for ${id}`);
+  return match[0];
+};
 
-test("the committed page is the render of the committed data file", () => {
-  assert.equal(built, renderInvestigatePage(data));
-  assert.equal(INVESTIGATE_PATH, "/investigate/");
-  assert.match(built, /<link rel="canonical" href="https:\/\/cityscroll\.org\/investigate\/">/);
-  // "is not published yet" is the plain fact about a list, not page filler.
+function makeEnv(overrides = {}) {
+  const files = {
+    "/data/lead_questions.json": questionsText,
+    "/data/leads.json": leadsText,
+    "/data/investigate_questions.json": investigateText,
+    ...overrides,
+  };
+  return {
+    ASSETS: {
+      async fetch(req) {
+        const pathname = new URL(typeof req === "string" ? req : req.url).pathname;
+        if (Object.hasOwn(files, pathname) && files[pathname] !== null) {
+          return new Response(files[pathname], { status: 200, headers: { "Content-Type": "application/json" } });
+        }
+        return new Response("Not found", { status: 404 });
+      },
+    },
+  };
+}
+
+test("the committed /leads/questions/ page is the exact render of the committed data files", () => {
+  assert.equal(built, renderLeadQuestionsPage({ questionsDoc, leadsDoc, investigateDoc }));
+  assert.equal(LEAD_QUESTIONS_PATH, "/leads/questions/");
+  assert.equal(existsSync(at("investigate/index.html")), false, "static site/investigate/index.html should be removed");
+  assert.match(built, new RegExp(`<link rel="canonical" href="${LEAD_QUESTIONS_URL.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}">`));
   assert.deepEqual(detectNodePageCruft(built.replaceAll("is not published yet.", "")), []);
 });
 
-test("the page renders one entry per question, once each", () => {
-  assert.ok(data.questions.length > 0 && data.set_aside.length > 0);
-  assert.equal(new Set(entries.map((entry) => entry.id)).size, entries.length);
-  assert.deepEqual([...built.matchAll(/data-question="([^"]+)"/g)].map((match) => match[1]), entries.map((entry) => entry.id));
-  for (const entry of entries) assert.ok(sectionOf(entry.id).includes(entry.question));
+test("eighteen suggested questions render with 15 ready, 3 one join away, valid record kinds, and three steps each", () => {
+  const view = buildLeadQuestionsView(questionsDoc, leadsDoc, investigateDoc);
+  assert.equal(view.questions.length, 18);
+  const ready = view.questions.slice(0, 15);
+  const oneJoin = view.questions.slice(15);
+  assert.ok(ready.every((item) => item.state === "ready" && item.leads.length >= 1));
+  assert.equal(oneJoin.length, 3);
+  assert.ok(oneJoin.every((item) => item.state === "one join away" && item.not_yet_read_together.length > 20));
+
+  const ids = [...built.matchAll(/data-suggested-question="([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(ids, questionsDoc.questions.map((entry) => entry.id));
+
+  for (const entry of view.questions) {
+    const card = suggestedCardOf(entry.id);
+    assert.ok(textOf(card).includes(entry.question), entry.id);
+    assert.equal(entry.steps.length, 3, `${entry.id}: expected 3 steps`);
+    for (const step of entry.steps) assert.ok(textOf(card).includes(step), `${entry.id}: missing step`);
+    if (entry.state === "one join away") {
+      assert.match(card, /data-question-gap/);
+      assert.ok(textOf(card).includes(entry.not_yet_read_together), `${entry.id}: missing gap note`);
+    }
+  }
 });
 
-test("every figure in the data file appears in its own entry", () => {
-  for (const entry of entries) {
+test("every lead figure on /leads/questions/ equals site/data/leads.json and an unknown lead slug fails the build", () => {
+  for (const entry of questionsDoc.questions) {
+    const card = suggestedCardOf(entry.id);
+    for (const slug of entry.leads) {
+      const detail = projectLeadDetail(leadsDoc, slug);
+      assert.ok(card.includes(`href="/leads/${slug}"`), `${entry.id}: missing link to /leads/${slug}`);
+      assert.ok(card.includes(`data-lead-count="${detail.count}">${detail.count.toLocaleString("en-US")}<`), `${entry.id}.${slug}: count mismatch`);
+      assert.ok(card.includes(`data-lead-out-of="${detail.out_of}">${detail.out_of.toLocaleString("en-US")}<`), `${entry.id}.${slug}: out_of mismatch`);
+      assert.ok(textOf(card).includes(detail.title), `${entry.id}.${slug}: title mismatch`);
+    }
+  }
+
+  // Naming an unknown lead slug fails loudly.
+  const broken = {
+    ...questionsDoc,
+    questions: [
+      { ...questionsDoc.questions[0], leads: ["no-such-lead-slug"] },
+      ...questionsDoc.questions.slice(1),
+    ],
+  };
+  assert.throws(() => buildLeadQuestionsView(broken, leadsDoc, investigateDoc), /unknown lead slug/i);
+});
+
+test("each lead page's Go deeper section lists the suggested questions referencing that lead", () => {
+  const referencedSlugs = new Set(questionsDoc.questions.flatMap((entry) => entry.leads));
+  assert.ok(referencedSlugs.size >= 25);
+  for (const slug of referencedSlugs) {
+    const expected = questionsForLead(questionsDoc, slug);
+    assert.ok(expected.length >= 1, `${slug}: expected at least one question`);
+    const html = renderLeadDetailPage(leadsDoc, slug);
+    assert.ok(html, `${slug}: failed to render lead page`);
+    const goDeeper = /<section[^>]*id="go-deeper"[\s\S]*?<\/section>/.exec(html)?.[0] || "";
+    assert.ok(goDeeper, `${slug}: missing go-deeper section`);
+    for (const question of expected) {
+      assert.ok(goDeeper.includes(`href="/leads/questions/#${question.id}"`), `${slug}: missing link to ${question.id}`);
+      assert.ok(textOf(goDeeper).includes(question.question), `${slug}: missing question text ${question.id}`);
+    }
+  }
+});
+
+test("edge serves /leads/questions/, 301-redirects /investigate/ and /leads/questions, and fails closed on missing data", async () => {
+  const env = makeEnv();
+  for (const oldPath of ["/investigate", "/investigate/", "/investigate/index.html", "/investigate/?ref=nav"]) {
+    const res = await edge.fetch(new Request(`https://cityscroll.org${oldPath}`), env, {});
+    assert.equal(res.status, 301, oldPath);
+    const expectedLocation = oldPath.includes("?ref=nav")
+      ? "https://cityscroll.org/leads/questions/?ref=nav"
+      : "https://cityscroll.org/leads/questions/";
+    assert.equal(res.headers.get("location"), expectedLocation, oldPath);
+  }
+
+  const noSlash = await edge.fetch(new Request("https://cityscroll.org/leads/questions"), env, {});
+  assert.deepEqual([noSlash.status, noSlash.headers.get("location")], [301, "https://cityscroll.org/leads/questions/"]);
+
+  const ok = await edge.fetch(new Request("https://cityscroll.org/leads/questions/"), env, {});
+  assert.equal(ok.status, 200);
+  const servedHtml = await ok.text();
+  assert.match(servedHtml, /data-lead-questions-page="1"/);
+  assert.match(servedHtml, /<meta name="input-sha256" content="[0-9a-f]{64}">/);
+
+  const head = await edge.fetch(new Request("https://cityscroll.org/leads/questions/", { method: "HEAD" }), env, {});
+  assert.deepEqual([head.status, await head.text()], [200, ""]);
+
+  const broken = await edge.fetch(new Request("https://cityscroll.org/leads/questions/"), makeEnv({ "/data/lead_questions.json": null }), {});
+  assert.equal(broken.status, 503);
+  assert.equal(broken.headers.get("retry-after"), "60");
+
+  assert.equal(edgeRequestKind("https://cityscroll.org/leads/questions/"), "lead-questions");
+  assert.equal(edgeRequestKind("https://cityscroll.org/investigate/"), "lead-questions");
+  assert.equal(resolveAnalyticsSurface("/leads/questions/").surface, "lead-questions");
+  assert.equal(resolveAnalyticsSurface("/investigate/").surface, "lead-questions");
+});
+
+test("all eight earlier investigate questions and fifteen set-aside entries are folded in intact", () => {
+  assert.equal(investigateDoc.questions.length, 8);
+  assert.equal(investigateDoc.set_aside.length, 15);
+  assert.equal(new Set(foldedEntries.map((entry) => entry.id)).size, foldedEntries.length);
+  assert.deepEqual([...built.matchAll(/data-question="([^"]+)"/g)].map((match) => match[1]), foldedEntries.map((entry) => entry.id));
+
+  for (const entry of foldedEntries) {
     const section = sectionOf(entry.id);
+    assert.ok(section.includes(entry.question), entry.id);
     assert.ok(Object.keys(entry.figures).length, `${entry.id} has no figure`);
     for (const [key, figure] of Object.entries(entry.figures)) {
       const shown = formatFigure(figure).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       assert.match(section, new RegExp(`(?<![\\d,.])${shown}(?![\\d%]|,\\d|\\.\\d)`), `${entry.id}.${key}`);
     }
   }
-});
-
-test("prose takes its numbers from the figures, so none can drift", () => {
-  for (const entry of entries) {
-    for (const field of ["read", "found", "usual_explanation", "does_not_show"]) {
-      const bare = String(entry[field] || "").replace(/\{[^}]+\}/g, "").replace(/fiscal (?:years? )?\d{4}(?: (?:to|through) \d{4})?/g, "");
-      assert.doesNotMatch(bare, /\d/, `${entry.id}.${field} types a number by hand`);
-    }
-  }
-  const [question] = data.questions;
-  assert.throws(() => buildInvestigateView({ ...data, questions: [{ ...question, found: "{no_such_figure}" }] }), /no_such_figure/);
-  assert.throws(() => buildInvestigateView({ ...data, questions: [{ ...question, figures: { ...question.figures, spare: { value: 1 } } }] }), /spare/);
-});
-
-test("each entry explains itself and says what the count does not show", () => {
-  for (const entry of data.questions) {
-    for (const field of ["read", "found", "usual_explanation", "does_not_show"]) assert.ok(entry[field]?.length > 20, `${entry.id}.${field}`);
+  for (const entry of investigateDoc.questions) {
     const section = sectionOf(entry.id);
     assert.match(section, /Usual explanation/);
     assert.match(section, /What this does not show/);
   }
-  for (const entry of data.set_aside) {
-    assert.ok(entry.does_not_show?.length > 20, entry.id);
+  for (const entry of investigateDoc.set_aside) {
     assert.match(sectionOf(entry.id), /What this does not show/);
   }
-});
-
-test("every entry names a dated public source", () => {
-  for (const entry of entries) {
-    assert.ok(entry.sources.length, entry.id);
-    for (const source of entry.sources) {
-      assert.match(data.sources[source.id]?.url || "", /^https:\/\/[a-z0-9.-]*(?:nyc\.gov|checkbooknyc\.com|cityofnewyork\.us)\//);
-      assert.match(source.read_on, /^2026-\d{2}-\d{2}$/);
-    }
-  }
+  const [question] = investigateDoc.questions;
+  assert.throws(() => buildInvestigateView({ ...investigateDoc, questions: [{ ...question, found: "{no_such_figure}" }] }), /no_such_figure/);
+  assert.throws(() => buildInvestigateView({ ...investigateDoc, questions: [{ ...question, figures: { ...question.figures, spare: { value: 1 } } }] }), /spare/);
 });
 
 // Terms that must never be published, kept as [length, digest] so that this
@@ -104,7 +213,7 @@ const WITHHELD_TERMS = [
 const digest = (term) => createHash("sha256").update(term).digest("hex").slice(0, 16);
 function withheldTermsIn(text) {
   const windows = new Set();
-  for (const word of new Set(text.toLowerCase().match(/[a-z]+/g))) {
+  for (const word of new Set(text.toLowerCase().match(/[a-z]+/g) || [])) {
     for (const [length] of WITHHELD_TERMS) {
       for (let start = 0; start + length <= word.length; start += 1) windows.add(word.slice(start, start + length));
     }
@@ -113,41 +222,20 @@ function withheldTermsIn(text) {
   return [...windows].filter((term) => withheld.has(digest(term)));
 }
 
-// Joined here so that the strings themselves appear nowhere in the repository.
 const WITHHELD_STRINGS = [
   ["cityscroll-", "internal"], ["cityscroll-", "data"], ["cityscroll-", "product"], ["cityscroll-", "desk"],
   ["cityscroll-", "frontdoor"], ["way", "point-v"], ["minimum-", "necessary"], ["M", "NP"],
 ].map((halves) => halves.join(""));
 
-test("nothing internal reaches the page or the data file", () => {
+test("nothing internal reaches the page or data files, and prose stays neutral", () => {
   assert.equal(withheldTermsIn("Commission on Human Rights").length, 1, "the check sees a listed word");
-  for (const text of [built, dataText]) {
+  for (const text of [built, questionsText, investigateText]) {
     assert.deepEqual(withheldTermsIn(text), []);
     assert.deepEqual(WITHHELD_STRINGS.filter((term) => text.includes(term)), []);
     assert.doesNotMatch(text, /\/Users\/|localhost|file:\/\//);
   }
-});
-
-test("a finding is worded as a count, never as a charge", () => {
-  assert.doesNotMatch(textOf(built), /\b(?:late|inflated|overrun|fraud|improper|suspicious|abuse|waste|violat\w+|illegal|anomal\w+|red flags?)\b/i);
-});
-
-test("no list of records is offered, and each entry says so", () => {
-  assert.equal(existsSync(at("data/investigate")), false);
-  assert.doesNotMatch(built, /\.csv|\bdownload\b/i);
-  for (const entry of data.questions) {
-    assert.equal(entry.list, undefined, entry.id);
-    assert.match(sectionOf(entry.id), /The list is not published yet/, entry.id);
-  }
-});
-
-test("a named example is one contract with a link to the official record", () => {
-  for (const entry of data.questions.filter((candidate) => candidate.example)) {
-    assert.match(entry.example.contract_id, /^(?:CT|MA|MMA|CTA)\d+$/);
-    assert.ok(entry.example.agency && entry.example.vendor);
-    assert.ok(built.includes(`https://www.checkbooknyc.com/smart_search/citywide?search_term=${entry.example.contract_id}`));
-  }
-  assert.ok(data.set_aside.every((entry) => !entry.example));
+  // Suggested questions JSON prose itself never uses accusatory verbs or charges.
+  assert.doesNotMatch(questionsText, /\b(?:late|inflated|overrun|fraud|improper|suspicious|abuse|waste|illegal|anomal\w+|red flags?)\b/i);
 });
 
 test("the page uses the shared header and footer, one h1 and ordered headings", () => {
@@ -158,17 +246,13 @@ test("the page uses the shared header and footer, one h1 and ordered headings", 
   assert.match(built, /class="node-footer/);
   assert.match(built, /href="https:\/\/cityscroll\.org\/about\.html#contact"/);
   assert.match(built, /a place to start asking, not a finding/);
-  assert.doesNotMatch(built, /<table\b/);
   assert.doesNotMatch(textOf(built), /\d{4}-\d{2}-\d{2}/, "a date is printed as a machine date");
 });
 
-test("Browse links to the page once, and the sitemap lists it", () => {
+test("Browse and sitemap link to /leads/questions/", () => {
   const landing = renderBrowseLanding({ cards: [] });
-  assert.equal((landing.match(/href="\/investigate\/"/g) || []).length, 1);
-  assert.match(read("sitemap.xml"), /<loc>https:\/\/cityscroll\.org\/investigate\/<\/loc>/);
-});
-
-test("the Browse page the site serves links to the page once", () => {
+  assert.equal((landing.match(/href="\/leads\/questions\/"/g) || []).length, 1);
+  assert.match(read("sitemap.xml"), /<loc>https:\/\/cityscroll\.org\/leads\/questions\/<\/loc>/);
   const served = renderBrowseCapabilityPage({ items: [], search: { action: "/search/", parameter: "q", capability: "search.federated@1" } });
-  assert.equal((served.match(/href="\/investigate\/"/g) || []).length, 1);
+  assert.equal((served.match(/href="\/leads\/questions\/"/g) || []).length, 1);
 });

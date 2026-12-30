@@ -2,7 +2,7 @@
   "schema": "cityscroll.performance.browser_manifest.v1",
   "manifest_version": "rum-surfaces-v1",
   "registry_version": "1.0.0",
-  "registry_hash": "fb8a63cbe21887311c61bc553fd3adc1e2a8de119ac858149b6fc532ff1db676",
+  "registry_hash": "e031dee1c6537bac9162851cfb21dfdba19965afa5d63c1567e567e7fd28f52d",
   "collector": {
     "collector_version": "rum-browser-v1",
     "library_name": "web-vitals",
@@ -916,31 +916,6 @@
       "introduced_version": "1.0.0"
     },
     {
-      "surface_id": "investigate",
-      "kind": "surface",
-      "parent": null,
-      "route_family": "information-investigate",
-      "public_safe_matcher": [
-        {
-          "kind": "exact",
-          "pathname": "/investigate"
-        }
-      ],
-      "delivery_class": "static",
-      "applicable_metric_ids": [
-        "cls_score",
-        "content_ready_ms",
-        "fcp_ms",
-        "inp_ms",
-        "lcp_ms",
-        "ttfb_ms"
-      ],
-      "semantic_readiness_contract": "page-content-ready-v1",
-      "lifecycle_state": "planned",
-      "aliases": [],
-      "introduced_version": "1.0.0"
-    },
-    {
       "surface_id": "lead",
       "kind": "surface",
       "parent": null,
@@ -963,6 +938,37 @@
       "semantic_readiness_contract": "page-content-ready-v1",
       "lifecycle_state": "planned",
       "aliases": [],
+      "introduced_version": "1.0.0"
+    },
+    {
+      "surface_id": "lead-questions",
+      "kind": "surface",
+      "parent": null,
+      "route_family": "information-lead-questions",
+      "public_safe_matcher": [
+        {
+          "kind": "exact",
+          "pathname": "/leads/questions"
+        }
+      ],
+      "delivery_class": "pages_edge",
+      "applicable_metric_ids": [
+        "cls_score",
+        "content_ready_ms",
+        "fcp_ms",
+        "inp_ms",
+        "lcp_ms",
+        "ttfb_ms"
+      ],
+      "semantic_readiness_contract": "page-content-ready-v1",
+      "lifecycle_state": "planned",
+      "aliases": [
+        {
+          "alias_id": "investigate",
+          "introduced_version": "1.0.0",
+          "retired_version": "1.0.0"
+        }
+      ],
       "introduced_version": "1.0.0"
     },
     {

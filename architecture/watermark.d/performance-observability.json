@@ -2,14 +2,14 @@
   "schema": "cityscroll.architecture.watermark-shard.v1",
   "id": "performance-observability",
   "owner": "performance-observability",
-  "updated_at": "2026-12-30T17:54:03-05:00",
-  "commit": "fe0d4e1ee21ecc96ad6a6b5e6bcd060a7d4fb49a",
+  "updated_at": "2026-12-30T19:44:25-05:00",
+  "commit": "d56adff776149cc7f71ba44d5ead21e887134368",
   "value": {
     "catalog": {
       "schema": "cityscroll.performance_observability.v1",
       "version": "1.0.0",
       "metric_count": 13,
-      "registry_hash": "fb8a63cbe21887311c61bc553fd3adc1e2a8de119ac858149b6fc532ff1db676"
+      "registry_hash": "e031dee1c6537bac9162851cfb21dfdba19965afa5d63c1567e567e7fd28f52d"
     },
     "registry": {
       "version": "1.0.0",

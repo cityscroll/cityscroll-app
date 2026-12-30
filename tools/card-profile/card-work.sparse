@@ -561,7 +561,6 @@
 /site/index.html
 /site/institution_follow_scope.mjs
 /site/interpret_preview.mjs
-/site/investigate/
 /site/investigation_comparative_signal.mjs
 /site/json_prefer_worker.mjs
 /site/keyword_matcher.mjs
@@ -638,6 +637,8 @@
 /site/land_viewport_feasibility_gate.mjs
 /site/later_housing_activity_view.mjs
 /site/lead_page.mjs
+/site/lead_questions_page.mjs
+/site/leads/
 /site/leads_page.mjs
 /site/legacy_hash_forward.mjs
 /site/legal_change_edges.mjs

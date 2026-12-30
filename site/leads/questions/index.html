@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suggested questions · Leads · CityScroll</title>
+<meta name="description" content="Eighteen questions you can check against New York City public records, paired with live lead counts, record crossings, first steps, and questions already checked and set aside.">
+<link rel="canonical" href="https://cityscroll.org/leads/questions/">
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/brand.css">
+<link rel="stylesheet" href="/civic-documents.css">
+<style>
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--font-body)}
+.questions-doc{max-width:920px;margin:auto;padding:0 28px 72px}
+.questions-doc h1,.questions-doc h2,.questions-doc h3{font-family:var(--font-display);letter-spacing:-.01em;line-height:1.18;margin:0;overflow-wrap:anywhere}
+.questions-doc p{margin:0}
+.questions-doc a{color:var(--color-action);text-underline-offset:3px}
+.questions-doc a:hover{color:var(--color-action-hover)}
+.questions-crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-top:24px;font:500 .875rem/1.4 var(--ui);color:var(--muted)}
+.questions-crumb a{color:var(--ink-soft);text-decoration:none}
+.questions-crumb a:hover{color:var(--color-action);text-decoration:underline}
+.questions-crumb-sep{color:var(--muted)}
+.questions-header{padding:16px 0 8px}
+.questions-header h1{font-size:clamp(1.9rem,4.5vw,2.8rem);letter-spacing:-.02em;line-height:1.1}
+.questions-lede{margin-top:12px!important;max-width:68ch;font-size:1.05rem;line-height:1.55;color:var(--ink-soft)}
+.questions-note{margin-top:20px;padding:16px 20px;background:var(--card);border:1px solid var(--rule);border-radius:12px}
+.questions-note h2{font-size:1.1rem}
+.questions-note p{margin-top:8px;max-width:70ch;color:var(--ink-soft);font-size:.96rem}
+.questions-section{margin-top:36px}
+.questions-section > h2{font-size:1.45rem}
+.questions-section-lede{margin-top:8px!important;max-width:68ch;color:var(--ink-soft);font-size:.96rem}
+.questions-grid{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:16px}
+.question-card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:20px 22px}
+.question-card-one-join{border-style:dashed}
+.question-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;font:500 .82rem/1.3 var(--ui)}
+.question-state{display:inline-block;padding:3px 9px;border-radius:999px;font-weight:600;border:1px solid var(--rule-strong)}
+.question-state-ready{color:var(--color-brand);background:var(--cs-action-tint);border-color:var(--cs-action-tint-border)}
+.question-state-one-join{color:#7c5200;background:#fdf6e3;border-color:#e4c87a}
+.question-crossing{display:inline-flex;align-items:center;gap:5px;color:var(--ink-soft);text-decoration:none;padding:2px 8px;border-radius:6px;background:var(--paper-2)}
+.question-crossing:hover{color:var(--color-action);text-decoration:underline}
+.question-card h3{font-size:1.18rem}
+.question-gap{margin-top:12px;padding:11px 14px;border-left:3px solid #b8841f;background:var(--paper);border-radius:0 8px 8px 0;font-size:.94rem;color:var(--ink-soft)}
+.question-gap b{color:var(--ink)}
+.question-leads{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.question-leads li{padding:11px 14px;background:var(--paper);border:1px solid var(--rule);border-radius:8px;font-size:.94rem}
+.question-lead-title{display:block;font-weight:600}
+.question-lead-figure{display:block;margin-top:3px;color:var(--ink-soft);font-size:.9rem}
+.question-lead-figure b{color:var(--ink);font-weight:600}
+.question-steps-label{margin-top:14px!important;font:600 .88rem/1.4 var(--ui);color:var(--ink-soft)}
+.question-steps{margin:6px 0 0;padding-left:20px;color:var(--ink-soft);font-size:.94rem}
+.question-steps li{margin-top:5px}
+.question-steps li:first-child{margin-top:0}
+.investigate-list{margin:16px 0 0;padding:0;list-style:none}
+.investigate-list > li{padding:20px 0;border-top:1px solid var(--rule)}
+.investigate-entry h3{font-size:1.14rem;margin-bottom:10px}
+.investigate-entry dl{display:grid;gap:9px;margin:0}
+.investigate-entry dl > div{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:2px 20px;align-items:baseline}
+.investigate-entry dt{color:var(--ink-soft);font-weight:600;font-size:.93rem}
+.investigate-entry dd{margin:0;color:var(--ink);font-size:.95rem}
+.investigate-read-on{color:var(--muted)}
+.questions-doc .node-footer{margin-top:48px}
+@media(max-width:720px){
+.questions-doc{padding:0 18px 56px}
+.question-card{padding:16px 18px}
+.investigate-entry dl > div{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+<meta property="og:type" content="website"><meta property="og:site_name" content="CityScroll">
+<meta property="og:title" content="Suggested questions · Leads · CityScroll">
+<meta property="og:description" content="Eighteen questions you can check against New York City public records, paired with live lead counts, record crossings, first steps, and questions already checked and set aside.">
+<meta property="og:url" content="https://cityscroll.org/leads/questions/">
+<meta property="og:image" content="https://cityscroll.org/assets/brand/cityscroll-social-card.png">
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="document-mast"><div class="document-mast-inner">
+    <a class="document-brand brand-lockup home" href="/leads/" aria-label="CityScroll Data Hub" data-i18n-aria="brand_hub_aria"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+    <path d="M14 5h29l8 8v42a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M43 5v10h8M20 23h22M20 31h22M20 49v-9h7v9h5V36h7v13h5v-6h7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg><span>CityScroll</span></a>
+    <nav class="document-nav" aria-label="Primary" data-i18n-aria="guide_text_efe10c80ec8a9f38"><a aria-current="page" href="/leads/" data-i18n="nav_leads">Leads</a> <a href="/now/" data-i18n="now_title">Now</a> <a href="/near-you/" data-i18n="near_you_entry_title">Near you</a> <a href="/following/" data-i18n="tab_alerts">Following</a> <a href="/browse/" data-i18n="nav_records">Records</a> <a href="/search/" class="document-nav-search"><svg class="document-nav-search-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.25"/><path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"/></svg><span data-i18n="search_label">Search</span></a></nav>
+  </div></header>
+<div class="questions-doc">
+<main id="main" tabindex="-1" data-lead-questions-page="1">
+<nav class="questions-crumb" aria-label="Breadcrumb">
+<a href="/leads/">Leads</a><span class="questions-crumb-sep" aria-hidden="true">›</span><span aria-current="page">Suggested questions</span>
+</nav>
+<header class="questions-header">
+<h1>Suggested questions</h1>
+<p class="questions-lede">Questions you can take further across New York City public records. Each question names the two record kinds it reads together, pulls current counts from the published lead file, and gives the first three steps a reader would take. 15 are ready to open now and 3 are one join away.</p>
+</header>
+<section class="questions-note" aria-labelledby="how-to-read">
+<h2 id="how-to-read">How to read this page</h2>
+<p>These are counts from public records. A count is a place to start asking, not a finding about any agency or vendor. Each figure comes from the published lead file on the day it was read, and official records may have changed since.</p>
+<p>See something wrong? <a href="https://cityscroll.org/about.html#contact">Tell us how to fix it</a></p>
+</section>
+<section class="questions-section" aria-labelledby="suggested-questions-heading" data-suggested-questions>
+<h2 id="suggested-questions-heading">Eighteen questions to take further</h2>
+<p class="questions-section-lede">Each ready question links to the leads that answer it today. Questions marked one join away name the records not yet read together.</p>
+<ul class="questions-grid">
+<li><article class="question-card" id="comment-time-and-early-signing" data-suggested-question="comment-time-and-early-signing" data-question-state="ready">
+<div class="question-meta">
+<span class="question-state question-state-ready">Ready</span>
+<a class="question-crossing" href="/leads/?cross=notices,contracts&amp;show=all#leads">Notices × Contracts</a>
+</div>
+<h3>Did an agency leave less than a week for public comment, or register a contract before the comment period ran out?</h3>
+
+<ul class="question-leads" data-question-leads>
+<li data-lead-ref="comment-under-7-days"><a class="question-lead-title" href="/leads/comment-under-7-days">127 contract notices left less than seven days to comment</a><span class="question-lead-figure"><b data-lead-count="127">127</b> out of <b data-lead-out-of="2402">2,402</b> public comment notices on proposed contract awards · read <time datetime="2026-12-04">Dec 4, 2026</time></span></li>
+<li data-lead-ref="short-deadlines"><a class="question-lead-title" href="/leads/short-deadlines">6,012 City Record notices gave a week or less before their due date</a><span class="question-lead-figure"><b data-lead-count="6012">6,012</b> out of <b data-lead-out-of="51932">51,932</b> City Record notices that state a due date · read <time datetime="2026-12-04">Dec 4, 2026</time></span></li>
+</ul>
+<p class="question-steps-label">First three steps</p>
+<ol class="question-steps">
+<li>Compare the City Record publication date against the printed comment closing date and time on the notice.</li>
+<li>Look up the contract number in Checkbook NYC to see whether registration occurred before the comment deadline passed.</li>
+<li>Check for a later corrected notice or addendum that moved the closing date or revised the contract number.</li>
+</ol>
+</article></li>
+<li><article class="question-card" id="comment-after-work-started" data-suggested-question="comment-after-work-started" data-question-state="ready">
+<div class="question-meta">
+<span class="question-state question-state-ready">Ready</span>
+<a class="question-crossing" href="/leads/?cross=notices,contracts&amp;show=all#leads">Notices × Contracts</a>
+</div>
+<h3>Did public comment open after the contract&#39;s stated work term had already started?</h3>
+
+<ul class="question-leads" data-question-leads>
+<li data-lead-ref="registered-before-solicitation"><a class="question-lead-title" href="/leads/registered-before-solicitation">7 contracts were registered before their solicitation was printed</a><span class="question-lead-figure"><b data-lead-count="7">7</b> out of <b data-lead-out-of="3802">3,802</b> registered contracts matched to a solicitation notice · read <time datetime="2026-12-26">Dec 26, 2026</time></span></li>
+<li data-lead-ref="retroactive-registration"><a class="question-lead-title" href="/leads/retroactive-registration">17,197 contracts were registered after their stated end date</a><span class="question-lead-figure"><b data-lead-count="17197">17,197</b> out of <b data-lead-out-of="211121">211,121</b> prime contracts outside master-agreement pools · read <time datetime="2026-12-26">Dec 26, 2026</time></span></li>
+<li data-lead-ref="comment-under-7-days"><a class="question-lead-title" href="/leads/comment-under-7-days">127 contract notices left less than seven days to comment</a><span class="question-lead-figure"><b data-lead-count="127">127</b> out of <b data-lead-out-of="2402">2,402</b> public comment notices on proposed contract awards · read <time datetime="2026-12-04">Dec 4, 2026</time></span></li>
+</ul>
+<p class="question-steps-label">First three steps</p>
+<ol class="question-steps">
+<li>Compare the contract start date printed on the City Record notice with the day the notice was published.</li>
+<li>Check Checkbook NYC for the registration date and award method to see whether the record is a renewal, order, or discretionary award.</li>
+<li>Check whether payments began before registration or whether the start date reflects a later correction.</li>
+</ol>
+</article></li>
+<li><article class="question-card" id="notice-vs-payment-amount" data-suggested-question="notice-vs-payment-amount" data-question-state="ready">
+<div class="question-meta">
+<span class="question-state question-state-ready">Ready</span>
+<a class="question-crossing" href="/leads/?cross=notices,contracts&amp;show=all#leads">Notices × Contracts</a>
+</div>
+<h3>Why does one contract show one amount in the award notice and another amount in the payment system?</h3>
+
+<ul class="question-leads" data-question-leads>
+<li data-lead-ref="notice-and-checkbook-amounts"><a class="question-lead-title" href="/leads/notice-and-checkbook-amounts">290 awards carry one amount in the City Record and another in Checkbook NYC</a><span class="question-lead-figure"><b data-lead-count="290">290</b> out of <b data-lead-out-of="16180">16,180</b> award notices matched one to one with a registered contract · read <time datetime="2026-12-26">Dec 26, 2026</time></span></li>
+<li data-lead-ref="two-award-methods"><a class="question-lead-title" href="/leads/two-award-methods">92 contract numbers are competitive in the City Record and non-competitive in Checkbook NYC</a><span class="question-lead-figure"><b data-lead-count="92">92</b> out of <b data-lead-out-of="102">102</b> contract numbers listed under two different kinds of award method · read <time datetime="2026-12-26">Dec 26, 2026</time></span></li>
+</ul>
+<p class="question-steps-label">First three steps</p>
+<ol class="question-steps">
+<li>Compare the contract number, amount, and selection method printed in the City Record notice with Checkbook NYC.</li>
+<li>Check whether Checkbook NYC records an amendment, renewal, or change order that accounts for the difference.</li>
+<li>Verify whether the notice covered a single phase, a multi-year ceiling, or a separate contract number under the same solicitation.</li>
+</ol>
+</article></li>
+<li><article class="question-card" id="paid-above-contract-limit" data-suggested-question="paid-above-contract-limit" data-question-state="ready">
+<div class="question-meta">
+<span class="question-state question-state-ready">Ready</span>
+<a class="question-crossing" href="/leads/?cross=contracts,payments&amp;show=all#leads">Contracts × Payments</a>
+</div>
+<h3>Which contracts drew more in payments than the contract allows, or kept drawing payments long after their end date?</h3>
+
+<ul class="question-leads" data-question-leads>
+<li data-lead-ref="paid-over-the-limit"><a class="question-lead-title" href="/leads/paid-over-the-limit">226 contracts were paid more in one fiscal year than the contract allows</a><span class="question-lead-figure"><b data-lead-count="226">226</b> out of <b data-lead-out-of="26897">26,897</b> contracts whose payments exceed the contract&#39;s current amount on any reading · read <time datetime="2026-12-26">Dec 26, 2026</time></span></li>
+<li data-lead-ref="paid-long-after-end"><a class="question-lead-title" href="/leads/paid-long-after-end">2,694 contracts drew repeated payments more than 180 days after their end date</a><span class="question-lead-figure"><b data-lead-count="2694">2,694</b> out of <b data-lead-out-of="5728">5,728</b> contracts with any payment more than 180 days after the end date · read <time datetime="2026-12-26">Dec 26, 2026</time></span></li>
+<li data-lead-ref="reversed-and-repaid"><a class="question-lead-title" href="/leads/reversed-and-repaid">772 contract and payee pairs show a payment cancelled and issued again for the same amount</a><span class="question-lead-figure"><b data-lead-count="772">772</b> out of <b data-lead-out-of="961">961</b> contract and payee pairs with a negative payment line · read <time datetime="2026-12-26">Dec 26, 2026</time></span></li>
+</ul>
+<p class="question-steps-label">First three steps</p>
+<ol class="question-steps">
+<li>Compare fiscal-year payments in Checkbook NYC with the contract&#39;s current maximum amount and the amount listed in PASSPort.</li>
+<li>Compare payment issue dates against the contract end date and check for negative or reversed payment lines for the same payee.</li>
+<li>Check whether an amendment raising the limit or extending the end date posted in one system before the other.</li>
+</ol>
+</article></li>
+<li><article class="question-card" id="emergency-duplicating-existing-contracts" data-suggested-question="emergency-duplicating-existing-contracts" data-question-state="ready">
+<div class="question-meta">
+<span class="question-state question-state-ready">Ready</span>
+<a class="question-crossing" href="/leads/?cross=contracts,contracts&amp;show=all#leads">Contracts × Contracts</a>
+</div>
+<h3>When agencies issue emergency or non-competitive awards, are similar contracts already in place?</h3>
+
+<ul class="question-leads" data-question-leads>
+<li data-lead-ref="awards-without-competition"><a class="question-lead-title" href="/leads/awards-without-competition">25 agencies show a rising or sustained share of contracts awarded without competition</a><span class="question-lead-figure"><b data-lead-count="25">25</b> out of <b data-lead-out-of="103">103</b> agencies with registered contracts in the years compared · read <time datetime="2026-12-26">Dec 26, 2026</time></span></li>
+<li data-lead-ref="repeat-renewals"><a class="question-lead-title" href="/leads/repeat-renewals">111 chains of renewals run to three or more terms</a><span class="question-lead-figure"><b data-lead-count="111">111</b> out of <b data-lead-out-of="1510">1,510</b> chains of contracts linked by a stated renewal · read <time datetime="2026-12-26">Dec 26, 2026</time></span></li>
+<li data-lead-ref="20000-dollar-orders"><a class="question-lead-title" href="/leads/20000-dollar-orders">416 micropurchase orders were for exactly $20,000</a><span class="question-lead-figure"><b data-lead-count="416">416</b> out of <b data-lead-out-of="1013">1,013</b> micropurchase orders within $100 of $20,000 · read <time datetime="2026-12-26">Dec 26, 2026</time></span></li>
+</ul>
+<p class="question-steps-label">First three steps</p>
+<ol class="question-steps">
+<li>Read the agency&#39;s non-competitive or emergency awards beside active contracts in the same service category and time window.</li>
+<li>Check whether the same vendors appear across multi-term renewal chains or clustered small orders near the micropurchase threshold.</li>
+<li>Read the published City Record notice to see whether capacity, geography, or scope differed from existing contracts.</li>
+</ol>
+</article></li>
+<li><article class="question-card" id="bidding-together-then-subcontracting" data-suggested-question="bidding-together-then-subcontracting" data-question-state="ready">
+<div class="question-meta">
+<span class="question-state question-state-ready">Ready</span>
+<a class="question-crossing" href="/leads/?cross=contracts,contracts&amp;show=all#leads">Contracts × Contracts</a>
+</div>
+<h3>Do companies that bid against each other later work together as prime contractor and subcontractor?</h3>
+
+<ul class="question-leads" data-question-leads>
+<li data-lead-ref="loser-then-subcontractor"><a class="question-lead-title" href="/leads/loser-then-subcontractor">10 losing bidders were later named as a subcontractor under the winner</a><span class="question-lead-figure"><b data-lead-count="10">10</b> out of <b data-lead-out-of="10">10</b> matches found between a losing bidder and a subcontractor of the winner · read <time datetime="2026-12-26">Dec 26, 2026</time></span></li>
+<li data-lead-ref="one-bidder"><a class="question-lead-title" href="/leads/one-bidder">81 solicitations drew a single bidder</a><span class="question-lead-figure"><b data-lead-count="81">81</b> out of <b data-lead-out-of="583">583</b> solicitations of DOT, DEP and DCAS with a whole list of bidders · read <time datetime="2026-12-26">Dec 26, 2026</time></span></li>
+<li data-lead-ref="vendor-connections"><a class="question-lead-title" href="/leads/vendor-connections">10,032 pairs of City vendors share a principal, a phone number, an address or another published fact</a><span class="question-lead-figure"><b data-lead-count="10032">10,032</b> out of <b data-lead-out-of="10032">10,032</b> pairs of vendors that share a published fact · read <time datetime="2026-12-26">Dec 26, 2026</time></span></li>
+<li data-lead-ref="missing-subcontractors"><a class="question-lead-title" href="/leads/missing-subcontractors">1,648 contracts declared as having subcontractors report none</a><span class="question-lead-figure"><b data-lead-count="1648">1,648</b> out of <b data-lead-out-of="11180">11,180</b> prime contracts declared as having subcontractors · read <time datetime="2026-12-26">Dec 26, 2026</time></span></li>
+</ul>
+<p class="question-steps-label">First three steps</p>
+<ol class="question-steps">
+<li>Read the bid tabulation for the solicitation to list the winning and losing bidders and their quoted prices.</li>
+<li>Check Checkbook NYC subcontractor disclosures on the prime contract to see whether a losing bidder appears as a subcontractor.</li>
+<li>Check whether the prime and subcontractor share a published address, phone number, or principal, keeping each match label.</li>
+</ol>
+</article></li>
+<li><article class="question-card" id="leased-lots-no-owner-or-recent-sale" data-suggested-question="leased-lots-no-owner-or-recent-sale" data-question-state="ready">
+<div class="question-meta">
+<span class="question-state question-state-ready">Ready</span>
+<a class="question-crossing" href="/leads/?cross=land,land&amp;show=all#leads">Land × Land</a>
+</div>
+<h3>Which City-leased lots have no named owner on file, or changed hands just before the lease?</h3>
+
+<ul class="question-leads" data-question-leads>
+<li data-lead-ref="leased-lots-no-owner"><a class="question-lead-title" href="/leads/leased-lots-no-owner">18 lots the City leases have no owner named in any file</a><span class="question-lead-figure"><b data-lead-count="18">18</b> out of <b data-lead-out-of="666">666</b> lots the City property file marks as leased · read <time datetime="2026-12-26">Dec 26, 2026</time></span></li>
+<li data-lead-ref="sold-before-the-lease"><a class="question-lead-title" href="/leads/sold-before-the-lease">310 times a deed was recorded in the year before a lease, or another City action, on the same lot</a><span class="question-lead-figure"><b data-lead-count="310">310</b> out of <b data-lead-out-of="371">371</b> times a deed was recorded close to a lease or another City action on the same lot · read <time datetime="2026-12-26">Dec 26, 2026</time></span></li>
+<li data-lead-ref="landlord-also-owner"><a class="question-lead-title" href="/leads/landlord-also-owner">288 City lease contracts name a vendor whose name is also a lot owner&#39;s name</a><span class="question-lead-figure"><b data-lead-count="288">288</b> out of <b data-lead-out-of="999">999</b> lease contracts registered in Checkbook NYC · read <time datetime="2026-12-26">Dec 26, 2026</time></span></li>
+</ul>
+<p class="question-steps-label">First three steps</p>
+<ol class="question-steps">
+<li>Look up the lot&#39;s borough, block, and lot number in the City leased-property file alongside MapPLUTO and ACRIS deeds.</li>
+<li>Check the recording date and parties on any deed filed in the year before the lease or contract began.</li>
+<li>Trace corporate or LLC owner names through New York State business filings and Checkbook NYC lease contracts.</li>
+</ol>
+</article></li>
+<li><article class="question-card" id="rent-on-vacant-lot" data-suggested-question="rent-on-vacant-lot" data-question-state="ready">
+<div class="question-meta">
+<span class="question-state question-state-ready">Ready</span>
+<a class="question-crossing" href="/leads/?cross=land,payments&amp;show=all#leads">Land × Payments</a>
+</div>
+<h3>Where is the City paying rent on a lot that another official file describes as vacant or unused?</h3>
+
+<ul class="question-leads" data-question-leads>
+<li data-lead-ref="leased-and-vacant"><a class="question-lead-title" href="/leads/leased-and-vacant">64 lots the City leases are vacant land, or hold no building, in the parcel file</a><span class="question-lead-figure"><b data-lead-count="64">64</b> out of <b data-lead-out-of="113">113</b> leased lots that another file calls vacant, unused or unoccupied · read <time datetime="2026-12-26">Dec 26, 2026</time></span></li>
+</ul>
+<p class="question-steps-label">First three steps</p>
+<ol class="question-steps">
+<li>Compare the lot&#39;s leased status in the City property file with its land-use and building-area fields in MapPLUTO.</li>
+<li>Check Checkbook NYC for active lease contracts and rent payments tied to the lot or landlord name.</li>
+<li>Verify whether the lot is used for parking, storage, staging, or an annex whose building sits on an adjacent tax lot.</li>
+</ol>
+</article></li>
+<li><article class="question-card" id="funded-nonprofit-owns-leased-building" data-suggested-question="funded-nonprofit-owns-leased-building" data-question-state="ready">
+<div class="question-meta">
+<span class="question-state question-state-ready">Ready</span>
+<a class="question-crossing" href="/leads/?cross=nonprofit-filings,land&amp;show=all#leads">Nonprofit filings × Land</a>
+</div>
+<h3>When does a City-funded nonprofit, its officer, or a related organization own a building the City leases?</h3>
+
+<ul class="question-leads" data-question-leads>
+<li data-lead-ref="nonprofit-owns-leased-lot"><a class="question-lead-title" href="/leads/nonprofit-owns-leased-lot">22 matches tie a nonprofit vendor, its officer or a related organization to the owner of a lot the City leases</a><span class="question-lead-figure"><b data-lead-count="22">22</b> out of <b data-lead-out-of="31">31</b> name matches examined between nonprofit filings and owners of leased lots · read <time datetime="2026-12-25">Dec 25, 2026</time></span></li>
+</ul>
+<p class="question-steps-label">First three steps</p>
+<ol class="question-steps">
+<li>Check whether the link between the nonprofit filing and the lot owner is an accepted identifier match or a candidate name match.</li>
+<li>Read the organization&#39;s federal tax return related-entity schedules and officer lists alongside ACRIS deeds for the lot.</li>
+<li>Check Checkbook NYC for both lease payments on the building and service contracts held by the nonprofit.</li>
+</ol>
+</article></li>
+<li><article class="question-card" id="child-care-sites-safety-or-permits" data-suggested-question="child-care-sites-safety-or-permits" data-question-state="ready">
+<div class="question-meta">
+<span class="question-state question-state-ready">Ready</span>
+<a class="question-crossing" href="/leads/?cross=buildings,contracts&amp;show=all#leads">Buildings × Contracts</a>
+</div>
+<h3>Which City-funded child care sites sit on lots with open unsafe-building records or show an expired permit?</h3>
+
+<ul class="question-leads" data-question-leads>
+<li data-lead-ref="child-care-unsafe-building"><a class="question-lead-title" href="/leads/child-care-unsafe-building">41 City-funded child care sites are on a lot with an active unsafe-building violation</a><span class="question-lead-figure"><b data-lead-count="41">41</b> out of <b data-lead-out-of="1359">1,359</b> child care sites that City money reaches, by contract or by lease · read <time datetime="2026-12-26">Dec 26, 2026</time></span></li>
+<li data-lead-ref="child-care-expired-permit"><a class="question-lead-title" href="/leads/child-care-expired-permit">149 City-funded child care sites show an expired permit in the inspection register</a><span class="question-lead-figure"><b data-lead-count="149">149</b> out of <b data-lead-out-of="1359">1,359</b> child care sites that City money reaches, by contract or by lease · read <time datetime="2026-12-26">Dec 26, 2026</time></span></li>
+<li data-lead-ref="leased-with-hazard-violations"><a class="question-lead-title" href="/leads/leased-with-hazard-violations">46 lots the City leases have an open hazardous housing violation</a><span class="question-lead-figure"><b data-lead-count="46">46</b> out of <b data-lead-out-of="666">666</b> lots the City property file marks as leased · read <time datetime="2026-12-26">Dec 26, 2026</time></span></li>
+</ul>
+<p class="question-steps-label">First three steps</p>
+<ol class="question-steps">
+<li>Match the child care site&#39;s address and lot number to Department of Buildings unsafe-building records and health inspection permits.</li>
+<li>Confirm whether the open building record applies to the floor or unit used by the program or to another part of a shared building.</li>
+<li>Check the latest inspection date and renewal filing to see whether the permit was renewed after the register snapshot was read.</li>
+</ol>
+</article></li>
+<li><article class="question-card" id="nonprofits-executive-pay-and-city-money" data-suggested-question="nonprofits-executive-pay-and-city-money" data-question-state="ready">
+<div class="question-meta">
+<span class="question-state question-state-ready">Ready</span>
+<a class="question-crossing" href="/leads/?cross=nonprofit-filings,contracts&amp;show=all#leads">Nonprofit filings × Contracts</a>
+</div>
+<h3>Which nonprofits that rely heavily on government grants report executive compensation above peers?</h3>
+
+<ul class="question-leads" data-question-leads>
+<li data-lead-ref="nonprofit-government-grants"><a class="question-lead-title" href="/leads/nonprofit-government-grants">106 nonprofit vendors draw more than four fifths of their revenue from government grants</a><span class="question-lead-figure"><b data-lead-count="106">106</b> out of <b data-lead-out-of="452">452</b> nonprofit vendors whose tax return states government grants apart · read <time datetime="2026-12-25">Dec 25, 2026</time></span></li>
+</ul>
+<p class="question-steps-label">First three steps</p>
+<ol class="question-steps">
+<li>Check the nonprofit&#39;s federal tax return revenue lines to confirm its share of funding from government grants and City contracts.</li>
+<li>Compare officer compensation against peer nonprofits of similar budget size and service area in the same tax year.</li>
+<li>Read supplemental filing notes for deferred payouts, multi-year adjustments, or shared-staff arrangements across related entities.</li>
+</ol>
+</article></li>
+<li><article class="question-card" id="lobbying-agency-then-winning-awards" data-suggested-question="lobbying-agency-then-winning-awards" data-question-state="ready">
+<div class="question-meta">
+<span class="question-state question-state-ready">Ready</span>
+<a class="question-crossing" href="/leads/?cross=lobbying,contracts&amp;show=all#leads">Lobbying × Contracts</a>
+</div>
+<h3>Which organizations lobbied a City agency and then won awards from that same agency?</h3>
+
+<ul class="question-leads" data-question-leads>
+<li data-lead-ref="lobbying-and-awards"><a class="question-lead-title" href="/leads/lobbying-and-awards">369 pairs of a lobbying client and an agency it lobbied show an award by that agency to a vendor of the same name</a><span class="question-lead-figure"><b data-lead-count="369">369</b> out of <b data-lead-out-of="17830">17,830</b> pairs of a lobbying client and an agency it lobbied · read <time datetime="2026-12-26">Dec 26, 2026</time></span></li>
+</ul>
+<p class="question-steps-label">First three steps</p>
+<ol class="question-steps">
+<li>Read the City Clerk eLobbyist filing to confirm the client, the target agency, the filing dates, and the subject reported.</li>
+<li>Compare those filing dates with the agency&#39;s City Record awards and Checkbook NYC registrations, keeping each match label.</li>
+<li>Check whether the vendor already held recurring contracts with that agency in the year before lobbying began.</li>
+</ol>
+</article></li>
+<li><article class="question-card" id="former-city-managers-as-vendor-principals" data-suggested-question="former-city-managers-as-vendor-principals" data-question-state="ready">
+<div class="question-meta">
+<span class="question-state question-state-ready">Ready</span>
+<a class="question-crossing" href="/leads/?cross=people,contracts&amp;show=all#leads">People × Contracts</a>
+</div>
+<h3>Which former senior City managers appear later as principals of City vendors?</h3>
+
+<ul class="question-leads" data-question-leads>
+<li data-lead-ref="former-managers-as-principals"><a class="question-lead-title" href="/leads/former-managers-as-principals">20 name matches tie a former senior City employee to a principal of a City vendor, with an agency and a later date that agree</a><span class="question-lead-figure"><b data-lead-count="20">20</b> out of <b data-lead-out-of="1217">1,217</b> name matches and shared names between senior City payroll records and vendor principals · read <time datetime="2026-12-26">Dec 26, 2026</time></span></li>
+</ul>
+<p class="question-steps-label">First three steps</p>
+<ol class="question-steps">
+<li>Confirm that the payroll record and the vendor principal record refer to the same person, because two people can share a name.</li>
+<li>Compare the final fiscal year on City payroll with the date the vendor registered contracts with the same agency.</li>
+<li>Check whether the former title carried post-employment rules and whether a Conflicts of Interest Board waiver was published.</li>
+</ol>
+</article></li>
+<li><article class="question-card" id="vendors-winning-after-adverse-audit" data-suggested-question="vendors-winning-after-adverse-audit" data-question-state="ready">
+<div class="question-meta">
+<span class="question-state question-state-ready">Ready</span>
+<a class="question-crossing" href="/leads/?cross=contracts,contracts&amp;show=all#leads">Contracts × Contracts</a>
+</div>
+<h3>Which vendors keep winning awards after appearing on an exclusion list or amid open audit recommendations?</h3>
+
+<ul class="question-leads" data-question-leads>
+<li data-lead-ref="exclusion-lists"><a class="question-lead-title" href="/leads/exclusion-lists">10 City vendor names also appear on an exclusion or debarment list</a><span class="question-lead-figure"><b data-lead-count="10">10</b> out of <b data-lead-out-of="6675">6,675</b> City vendor names compared with the lists · read <time datetime="2026-12-19">Dec 19, 2026</time></span></li>
+<li data-lead-ref="audit-follow-up"><a class="question-lead-title" href="/leads/audit-follow-up">305 audit recommendations are open or not implemented</a><span class="question-lead-figure"><b data-lead-count="305">305</b> out of <b data-lead-out-of="810">810</b> audit recommendations in the Comptroller&#39;s tracker · read <time datetime="2026-12-26">Dec 26, 2026</time></span></li>
+</ul>
+<p class="question-steps-label">First three steps</p>
+<ol class="question-steps">
+<li>Confirm whether the vendor match to an exclusion list is an accepted identifier match or a shared name with a different firm.</li>
+<li>Compare the exclusion or audit recommendation dates with subsequent contract registrations and payments in Checkbook NYC.</li>
+<li>Read the Comptroller&#39;s audit follow-up status and the agency&#39;s responsibility determination to see what corrective action was recorded.</li>
+</ol>
+</article></li>
+<li><article class="question-card" id="council-discretionary-concentration" data-suggested-question="council-discretionary-concentration" data-question-state="ready">
+<div class="question-meta">
+<span class="question-state question-state-ready">Ready</span>
+<a class="question-crossing" href="/leads/?cross=contracts,contracts&amp;show=all#leads">Contracts × Contracts</a>
+</div>
+<h3>Does City Council discretionary money and agency contracting concentrate in the same few groups?</h3>
+
+<ul class="question-leads" data-question-leads>
+<li data-lead-ref="concentrated-markets"><a class="question-lead-title" href="/leads/concentrated-markets">78 agency markets are highly concentrated in a few vendors</a><span class="question-lead-figure"><b data-lead-count="78">78</b> out of <b data-lead-out-of="247">247</b> markets of one agency and one industry with enough contracts to measure · read <time datetime="2026-12-26">Dec 26, 2026</time></span></li>
+<li data-lead-ref="bid-document-changes"><a class="question-lead-title" href="/leads/bid-document-changes">113 deadline changes are recorded in addenda and postponement notices for open solicitations</a><span class="question-lead-figure"><b data-lead-count="113">113</b> out of <b data-lead-out-of="1507">1,507</b> records read from addenda, postponement notices and question sheets · read <time datetime="2026-12-25">Dec 25, 2026</time></span></li>
+<li data-lead-ref="capital-project-delays"><a class="question-lead-title" href="/leads/capital-project-delays">1,544 capital project completion dates moved later</a><span class="question-lead-figure"><b data-lead-count="1544">1,544</b> out of <b data-lead-out-of="2710">2,710</b> capital project completion dates stated in more than one report · read <time datetime="2026-12-26">Dec 26, 2026</time></span></li>
+</ul>
+<p class="question-steps-label">First three steps</p>
+<ol class="question-steps">
+<li>Compare the share of contract dollars awarded to the top organizations in each agency market with peers of similar size.</li>
+<li>Check Discretionary Award Tracker listings alongside Checkbook NYC multi-year contract ceilings for the same recipient and agency.</li>
+<li>Separate public bodies, utilities, and mandated providers from private contractors before comparing vendor concentration.</li>
+</ol>
+</article></li>
+<li><article class="question-card question-card-one-join" id="landlord-lobbying-leasing-agency" data-suggested-question="landlord-lobbying-leasing-agency" data-question-state="one join away">
+<div class="question-meta">
+<span class="question-state question-state-one-join">One join away</span>
+<a class="question-crossing" href="/leads/?cross=lobbying,land&amp;show=all#leads">Lobbying × Land</a>
+</div>
+<h3>When does a landlord lobby the agency that leased its building?</h3>
+<p class="question-gap" data-question-gap><b>Not yet read together:</b> Owner-name matches to lobbying clients are counted, but eLobbyist filing dates and subjects are not yet joined directly to lease registration and renewal dates on the same lot.</p>
+<ul class="question-leads" data-question-leads>
+<li data-lead-ref="landlords-who-lobby"><a class="question-lead-title" href="/leads/landlords-who-lobby">11 City-leased lots have an owner of record whose name is also a lobbying client&#39;s, where the client&#39;s reports name the lease agency or an agency on the lot</a><span class="question-lead-figure"><b data-lead-count="11">11</b> out of <b data-lead-out-of="648">648</b> City-leased lots with a named owner of record · read <time datetime="2026-12-26">Dec 26, 2026</time></span></li>
+</ul>
+<p class="question-steps-label">First three steps</p>
+<ol class="question-steps">
+<li>Start from the owner-to-lobbying-client matches and verify each match label against ACRIS deeds and corporate filings.</li>
+<li>Pull the eLobbyist filing periods and reported subjects for that client and agency from the City Clerk register.</li>
+<li>Compare those dates against the lease registration, amendment, and renewal timeline for the lot in Checkbook NYC and COLP.</li>
+</ol>
+</article></li>
+<li><article class="question-card question-card-one-join" id="payments-to-vacated-site" data-suggested-question="payments-to-vacated-site" data-question-state="one join away">
+<div class="question-meta">
+<span class="question-state question-state-one-join">One join away</span>
+<a class="question-crossing" href="/leads/?cross=buildings,payments&amp;show=all#leads">Buildings × Payments</a>
+</div>
+<h3>Did the City keep making payments to a site while an order to vacate was in force?</h3>
+<p class="question-gap" data-question-gap><b>Not yet read together:</b> Department of Buildings and HPD vacate order effective periods are not yet joined to Checkbook NYC payment dates for City-leased and City-funded sites.</p>
+
+<p class="question-steps-label">First three steps</p>
+<ol class="question-steps">
+<li>Pull active and historical vacate order issue and rescind dates for the lot from Buildings and HPD public records.</li>
+<li>Match the lot number to active City leases in COLP and service contracts operating at that address in Checkbook NYC.</li>
+<li>Compare check issue dates and service periods against the window when the vacate order was in force.</li>
+</ol>
+</article></li>
+<li><article class="question-card question-card-one-join" id="donors-holding-overseen-agency-contracts" data-suggested-question="donors-holding-overseen-agency-contracts" data-question-state="one join away">
+<div class="question-meta">
+<span class="question-state question-state-one-join">One join away</span>
+<a class="question-crossing" href="/leads/?cross=people,contracts&amp;show=all#leads">People × Contracts</a>
+</div>
+<h3>Do campaign donors hold contracts with agencies the recipient official oversees?</h3>
+<p class="question-gap" data-question-gap><b>Not yet read together:</b> Campaign Finance Board contribution filings by donor and employer are not yet joined to Checkbook NYC vendor principals and council committee oversight assignments.</p>
+
+<p class="question-steps-label">First three steps</p>
+<ol class="question-steps">
+<li>Match Campaign Finance Board contributor and employer filings to Doing Business Database vendor principals with explicit match labels.</li>
+<li>Link the recipient official&#39;s committee assignments or executive office to the agencies awarding those vendors&#39; contracts.</li>
+<li>Compare contribution dates against solicitation, award, and discretionary funding timelines alongside statutory contribution limits.</li>
+</ol>
+</article></li>
+</ul>
+</section>
+<section class="questions-section" aria-labelledby="to-check">
+<h2 id="to-check">Questions with something to check</h2>
+<p class="questions-section-lede">Earlier record checks kept here with what was read, what was found, the usual explanation, and what the count does not show.</p>
+<ul class="investigate-list">
+<li><article class="investigate-entry" data-question="registered-after-end">
+<h3 id="registered-after-end">Which contracts were registered after their recorded end date?</h3>
+<dl>
+<div><dt>What was read</dt><dd>10,498 contracts that started between Dec 19, 2025 and Dec 18, 2026.</dd></div>
+<div><dt>What was found</dt><dd>69 were registered after the end date on their own record, by 2 to 177 days.</dd></div>
+<div><dt>Usual explanation</dt><dd>The contract was short. 11 of them were registered within 30 days of their start. The City also corrects start and end dates, which can move a contract in or out of this count.</dd></div>
+<div><dt>What this does not show</dt><dd>When the work was done, or whether it was approved in some other way first.</dd></div>
+<div><dt>Source</dt><dd><a href="https://www.checkbooknyc.com/">Checkbook NYC registered contracts</a><span class="investigate-read-on"> read Dec 19, 2026</span></dd></div>
+<div><dt>The records</dt><dd>The list is not published yet.</dd></div>
+</dl>
+</article></li>
+<li><article class="investigate-entry" data-question="registered-year-after-start">
+<h3 id="registered-year-after-start">Which contracts were registered more than a year after they started?</h3>
+<dl>
+<div><dt>What was read</dt><dd>30,700 registered contracts from fiscal years 2025 to 2027.</dd></div>
+<div><dt>What was found</dt><dd>16,886 were registered after their start date. The middle gap across all contracts was 7 days. 3,738 were registered more than 365 days after they started. Leaving out discretionary awards, awards to other governments or required sources, orders under master agreements and renewals, 692 remain. Of those, 287 took more than 730 days.</dd></div>
+<div><dt>Usual explanation</dt><dd>Discretionary awards, orders and renewals are often registered after they start, so they are left out of the smaller count. That count still includes leases and contracts passed from one vendor to another. The start date shown can also be a corrected one.</dd></div>
+<div><dt>What this does not show</dt><dd>Why any one contract took that long, or when its vendor was paid.</dd></div>
+<div><dt>One example</dt><dd>Department of Small Business Services, Brooklyn Navy Yard Development Corporation: this contract started Jul 1, 2025 and was registered Oct 21, 2026.<br><a href="https://www.checkbooknyc.com/smart_search/citywide?search_term=CT180120268807568">Find CT180120268807568 on Checkbook NYC</a></dd></div>
+<div><dt>Source</dt><dd><a href="https://www.checkbooknyc.com/">Checkbook NYC registered contracts</a><span class="investigate-read-on"> read Dec 26, 2026</span></dd></div>
+<div><dt>The records</dt><dd>The list is not published yet.</dd></div>
+</dl>
+</article></li>
+<li><article class="investigate-entry" data-question="grew-after-registration">
+<h3 id="grew-after-registration">Which contracts grew after registration?</h3>
+<dl>
+<div><dt>What was read</dt><dd>30,700 registered contracts, comparing each contract&#39;s original amount with its current amount.</dd></div>
+<div><dt>What was found</dt><dd>746 rose, 107 fell and 29,843 did not change. 4 had no amount to compare. Leaving out master agreements and orders under them, 80 contracts that began at $100,000 or more at least doubled. 10 rose by $10,000,000 or more.</dd></div>
+<div><dt>Usual explanation</dt><dd>A renewal, added work approved later, or a corrected amount. A rise can also be matched by a fall on another contract with the same agency and vendor. That is so for at least 2 of these 10.</dd></div>
+<div><dt>What this does not show</dt><dd>Each step between the two amounts, the reason for the change, or money paid. The amount is a limit on spending.</dd></div>
+<div><dt>One example</dt><dd>Housing Preservation and Development, New York City Housing Authority: this contract went from $41,038,802.39 to $84,497,802.39.<br><a href="https://www.checkbooknyc.com/smart_search/citywide?search_term=CT180620251409887">Find CT180620251409887 on Checkbook NYC</a></dd></div>
+<div><dt>Source</dt><dd><a href="https://www.checkbooknyc.com/">Checkbook NYC registered contracts</a><span class="investigate-read-on"> read Dec 26, 2026</span></dd></div>
+<div><dt>The records</dt><dd>The list is not published yet.</dd></div>
+</dl>
+</article></li>
+<li><article class="investigate-entry" data-question="spent-above-amount">
+<h3 id="spent-above-amount">Where is recorded spending above the contract amount?</h3>
+<dl>
+<div><dt>What was read</dt><dd>10,497 contracts that started between Dec 19, 2025 and Dec 18, 2026 and have an amount above zero.</dd></div>
+<div><dt>What was found</dt><dd>19 show more spent than their current amount, by $1,432,236.12 in all. 6 are also above the amount PASSPort gives.</dd></div>
+<div><dt>Usual explanation</dt><dd>The amount was raised and one source does not show it yet. PASSPort gives a higher amount that covers 2 of them. Another 5 are master agreements, which set terms for later orders.</dd></div>
+<div><dt>What this does not show</dt><dd>A payment error. The two figures may have been updated on different days.</dd></div>
+<div><dt>Source</dt><dd><a href="https://www.checkbooknyc.com/">Checkbook NYC registered contracts</a><span class="investigate-read-on"> read Dec 19, 2026</span><br><a href="https://a0333-passportpublic.nyc.gov/contracts.html">PASSPort Public contracts</a><span class="investigate-read-on"> read Aug 6, 2026</span></dd></div>
+<div><dt>The records</dt><dd>The list is not published yet.</dd></div>
+</dl>
+</article></li>
+<li><article class="investigate-entry" data-question="ended-nothing-spent">
+<h3 id="ended-nothing-spent">Which contracts ended with nothing recorded as spent?</h3>
+<dl>
+<div><dt>What was read</dt><dd>2,775 contracts that ended more than 90 days before the data was read. Master agreements and orders under them are left out.</dd></div>
+<div><dt>What was found</dt><dd>187 show no spending, or 6.7%. Their amounts add up to $19,316,244.</dd></div>
+<div><dt>Usual explanation</dt><dd>Payments had not been posted yet, or the City did not need the work. Registration timing may matter too: 7 of the 46 contracts registered after their end date show no spending, a larger share than for the rest.</dd></div>
+<div><dt>What this does not show</dt><dd>Whether work was done, or whether a payment is still due. The City does not have to spend the full amount of a contract.</dd></div>
+<div><dt>Source</dt><dd><a href="https://www.checkbooknyc.com/">Checkbook NYC registered contracts</a><span class="investigate-read-on"> read Dec 19, 2026</span></dd></div>
+<div><dt>The records</dt><dd>The list is not published yet.</dd></div>
+</dl>
+</article></li>
+<li><article class="investigate-entry" data-question="bid-more-than-once">
+<h3 id="bid-more-than-once">Which purchases were put out to bid more than once before an award?</h3>
+<dl>
+<div><dt>What was read</dt><dd>39,735 rounds of competitive bidding advertised in the City Record through Dec 3, 2026.</dd></div>
+<div><dt>What was found</dt><dd>1,146 rounds call themselves a re-bid or a new advertisement. 83 purchases had two or more such rounds. For 24 of them, award notices can be checked and none was found for an earlier round. 22 of those ended with an award notice, and 2 did not.</dd></div>
+<div><dt>Usual explanation</dt><dd>Bids came in too high or incomplete, nobody bid, or the agency changed what it asked for.</dd></div>
+<div><dt>What this does not show</dt><dd>Why a round closed without an award. An award may also have been made under another number, or never printed.</dd></div>
+<div><dt>Source</dt><dd><a href="https://data.cityofnewyork.us/d/dg92-zbpx">City Record Online</a><span class="investigate-read-on"> read Dec 4, 2026</span></dd></div>
+<div><dt>The records</dt><dd>The list is not published yet.</dd></div>
+</dl>
+</article></li>
+<li><article class="investigate-entry" data-question="emergency-snow">
+<h3 id="emergency-snow">When the City signed emergency snow contracts, were other snow contracts already in place?</h3>
+<dl>
+<div><dt>What was read</dt><dd>5 emergency snow equipment contracts and 10 contracts for extra snow piling and hauling, all at the Department of Sanitation.</dd></div>
+<div><dt>What was found</dt><dd>Yes. All 10 hauling contracts were registered by Jan 20, 2026. The emergency contracts started on or after Jan 27, 2026. They total $52,017,348, with $19,763,595.02 recorded as spent, and were registered 4 to 59 days after their end dates.</dd></div>
+<div><dt>Usual explanation</dt><dd>A storm can call for more equipment, shifts or areas than existing contracts supply. Emergency work can also start before the contract is registered.</dd></div>
+<div><dt>What this does not show</dt><dd>Whether the earlier contracts had equipment to spare that week. Dispatch records would.</dd></div>
+<div><dt>Source</dt><dd><a href="https://www.checkbooknyc.com/">Checkbook NYC registered contracts</a><span class="investigate-read-on"> read Dec 19, 2026</span></dd></div>
+<div><dt>The records</dt><dd>The list is not published yet.</dd></div>
+</dl>
+</article></li>
+<li><article class="investigate-entry" data-question="capital-budgets-and-dates">
+<h3 id="capital-budgets-and-dates">How many capital projects now cost more, or finish later, than earlier reports said?</h3>
+<dl>
+<div><dt>What was read</dt><dd>11 reports from May 2023 to September 2026, covering 7,565 project budgets and 2,710 project schedules that appear more than once.</dd></div>
+<div><dt>What was found</dt><dd>3,173 budgets rose, 1,892 fell and 2,500 did not change. 1,544 finish dates moved later and 358 moved earlier.</dd></div>
+<div><dt>Usual explanation</dt><dd>Work was added or the design changed. Permits, site conditions and funding also move dates, and the City prints reasons like these for some projects.</dd></div>
+<div><dt>What this does not show</dt><dd>How much of a rise is added work and how much is higher cost. No field in the data separates the two.</dd></div>
+<div><dt>Source</dt><dd><a href="https://data.cityofnewyork.us/d/fb86-vt7u">Capital Projects Dashboard</a><span class="investigate-read-on"> read Dec 26, 2026</span></dd></div>
+<div><dt>The records</dt><dd>The list is not published yet.</dd></div>
+</dl>
+</article></li>
+</ul>
+</section>
+<section class="questions-section" aria-labelledby="set-aside">
+<h2 id="set-aside">Checked and set aside</h2>
+<p class="questions-section-lede">These questions were tested and the records did not support a pattern. They are listed so you know what has been checked.</p>
+<ul class="investigate-list">
+<li><article class="investigate-entry" data-question="holiday-deadlines">
+<h3 id="holiday-deadlines">Are bid deadlines timed to holidays?</h3>
+<dl>
+<div><dt>What was read</dt><dd>44,584 bidding periods, from 2003 to Dec 3, 2026.</dd></div>
+<div><dt>What was found</dt><dd>Holidays are no more common in them than on the same calendar shifted by some weeks. 491 periods had a holiday and five or fewer working days. That is a lower rate than on any of the 52 shifted calendars.</dd></div>
+<div><dt>What this does not show</dt><dd>Whether any one deadline was too short for the work being bid.</dd></div>
+<div><dt>Source</dt><dd><a href="https://data.cityofnewyork.us/d/dg92-zbpx">City Record Online</a><span class="investigate-read-on"> read Dec 4, 2026</span></dd></div>
+</dl>
+</article></li>
+<li><article class="investigate-entry" data-question="before-holidays">
+<h3 id="before-holidays">Do agencies publish more notices just before holidays?</h3>
+<dl>
+<div><dt>What was read</dt><dd>500 pairings of an agency and a type of notice with a holiday.</dd></div>
+<div><dt>What was found</dt><dd>35 stood out, where chance alone would give about 25. 3 passed a stricter test. Each had an everyday cause: a busy season, a new fiscal year, or a batch of awards under one title.</dd></div>
+<div><dt>What this does not show</dt><dd>Why any one notice ran on the day it did.</dd></div>
+<div><dt>Source</dt><dd><a href="https://data.cityofnewyork.us/d/dg92-zbpx">City Record Online</a><span class="investigate-read-on"> read Dec 4, 2026</span></dd></div>
+</dl>
+</article></li>
+<li><article class="investigate-entry" data-question="lobbying-then-awards">
+<h3 id="lobbying-then-awards">Do groups win more awards after they start lobbying an agency?</h3>
+<dl>
+<div><dt>What was read</dt><dd>1,205 pairings of a lobbying client and an agency it reported lobbying about buying.</dd></div>
+<div><dt>What was found</dt><dd>38 had a new award from that agency in the year after the first report, and 34 in the year before. Clients who lobby win more often than similar vendors, but they already did a year earlier.</dd></div>
+<div><dt>What this does not show</dt><dd>That lobbying never matters. The counts are small, so a modest effect is possible.</dd></div>
+<div><dt>Source</dt><dd><a href="https://data.cityofnewyork.us/d/fmf3-knd8">City Clerk eLobbyist Data</a><span class="investigate-read-on"> read Dec 25, 2026</span><br><a href="https://data.cityofnewyork.us/d/dg92-zbpx">City Record Online</a><span class="investigate-read-on"> read Dec 4, 2026</span></dd></div>
+</dl>
+</article></li>
+<li><article class="investigate-entry" data-question="discretionary-replacing-ordinary">
+<h3 id="discretionary-replacing-ordinary">Is discretionary funding taking the place of ordinary contracts?</h3>
+<dl>
+<div><dt>What was read</dt><dd>1,872 pairings of a vendor and an agency with a discretionary contract.</dd></div>
+<div><dt>What was found</dt><dd>17 had repeat discretionary funding and an earlier ordinary human services award. 2 of them have no ordinary contract now. That is no more often than for vendors with no discretionary money: 134 of 559.</dd></div>
+<div><dt>What this does not show</dt><dd>A long trend. The contract data covers three fiscal years.</dd></div>
+<div><dt>Source</dt><dd><a href="https://www.checkbooknyc.com/">Checkbook NYC registered contracts</a><span class="investigate-read-on"> read Dec 25, 2026</span><br><a href="https://data.cityofnewyork.us/d/dg92-zbpx">City Record Online</a><span class="investigate-read-on"> read Dec 4, 2026</span></dd></div>
+</dl>
+</article></li>
+<li><article class="investigate-entry" data-question="discretionary-matches-awards">
+<h3 id="discretionary-matches-awards">Do discretionary contracts match what the City Council awarded?</h3>
+<dl>
+<div><dt>What was read</dt><dd>294 groups of contracts, each for one organization, agency and fiscal year from fiscal 2025 to 2027.</dd></div>
+<div><dt>What was found</dt><dd>The City writes these contracts for three years, at up to 3.75 times the first award. 178 groups are exactly at that limit and 256 are within it. Once awards from other years and agencies are counted, 4 remain above it, by $92,160 in all. Without counting other agencies, 12 remain.</dd></div>
+<div><dt>What this does not show</dt><dd>Earlier years. 2,063 of 2,455 discretionary contracts now on record come from fiscal 2022 to 2024, which the award file does not cover.</dd></div>
+<div><dt>Source</dt><dd><a href="https://www.nyc.gov/site/mocs/opportunities/discretionary-award-tracker.page">Discretionary Award Tracker</a><span class="investigate-read-on"> read Dec 25, 2026</span><br><a href="https://www.checkbooknyc.com/">Checkbook NYC registered contracts</a><span class="investigate-read-on"> read Dec 25, 2026</span></dd></div>
+</dl>
+</article></li>
+<li><article class="investigate-entry" data-question="few-suppliers">
+<h3 id="few-suppliers">Do a few suppliers hold an unusual share of an agency&#39;s contracts?</h3>
+<dl>
+<div><dt>What was read</dt><dd>45 agencies with ten or more registered contracts.</dd></div>
+<div><dt>What was found</dt><dd>In 19, one vendor holds a quarter or more of the total amount. In 12 of those, one large contract makes up most of that share. Public bodies and renewals explain much of the rest.</dd></div>
+<div><dt>What this does not show</dt><dd>Who else could have done the work, or how much was paid.</dd></div>
+<div><dt>Source</dt><dd><a href="https://www.checkbooknyc.com/">Checkbook NYC registered contracts</a><span class="investigate-read-on"> read Dec 25, 2026</span></dd></div>
+</dl>
+</article></li>
+<li><article class="investigate-entry" data-question="competed-then-not">
+<h3 id="competed-then-not">Are purchases that were put out to bid later bought without bidding?</h3>
+<dl>
+<div><dt>What was read</dt><dd>6,279 competitive purchases advertised since 2010.</dd></div>
+<div><dt>What was found</dt><dd>64 have a later notice for buying without competition. In 55 of them it extends the same contract. The rest have readings such as a renewal, an unfilled site, or a method label that does not match its number.</dd></div>
+<div><dt>What this does not show</dt><dd>Much after 2021, when extension notices stopped carrying the first contract&#39;s number.</dd></div>
+<div><dt>Source</dt><dd><a href="https://data.cityofnewyork.us/d/dg92-zbpx">City Record Online</a><span class="investigate-read-on"> read Dec 4, 2026</span></dd></div>
+</dl>
+</article></li>
+<li><article class="investigate-entry" data-question="sole-source">
+<h3 id="sole-source">Do the same vendors keep getting sole-source contracts?</h3>
+<dl>
+<div><dt>What was read</dt><dd>279 contracts recorded as sole source.</dd></div>
+<div><dt>What was found</dt><dd>Leaving out orders under master agreements and a set of public bodies and utilities, 177 vendors remain. 20 of them hold more than one.</dd></div>
+<div><dt>What this does not show</dt><dd>Whether another supplier could have done the work.</dd></div>
+<div><dt>Source</dt><dd><a href="https://www.checkbooknyc.com/">Checkbook NYC registered contracts</a><span class="investigate-read-on"> read Dec 26, 2026</span></dd></div>
+</dl>
+</article></li>
+<li><article class="investigate-entry" data-question="spent-early">
+<h3 id="spent-early">Do contracts run through their money early?</h3>
+<dl>
+<div><dt>What was read</dt><dd>7,333 contracts still running, with terms of 90 days or more.</dd></div>
+<div><dt>What was found</dt><dd>488 had spent 90% of their amount before half their term was over. Most are one-time purchases, grants, insurance or software paid up front.</dd></div>
+<div><dt>What this does not show</dt><dd>Older contracts. These all started within the past year.</dd></div>
+<div><dt>Source</dt><dd><a href="https://www.checkbooknyc.com/">Checkbook NYC registered contracts</a><span class="investigate-read-on"> read Dec 19, 2026</span></dd></div>
+</dl>
+</article></li>
+<li><article class="investigate-entry" data-question="vendor-spellings">
+<h3 id="vendor-spellings">Are large vendors hard to see because their names are spelled in different ways?</h3>
+<dl>
+<div><dt>What was read</dt><dd>8,626 vendor names as printed.</dd></div>
+<div><dt>What was found</dt><dd>Ignoring punctuation and endings such as Inc leaves 8,600 names. That combines 26 groups, and only 1 adds up to $10,000,000 or more.</dd></div>
+<div><dt>What this does not show</dt><dd>Companies that are related but have different names.</dd></div>
+<div><dt>Source</dt><dd><a href="https://www.checkbooknyc.com/">Checkbook NYC registered contracts</a><span class="investigate-read-on"> read Dec 26, 2026</span></dd></div>
+</dl>
+</article></li>
+<li><article class="investigate-entry" data-question="two-systems-agree">
+<h3 id="two-systems-agree">Do two City systems disagree about the same contract?</h3>
+<dl>
+<div><dt>What was read</dt><dd>1,585 contracts found in both systems by contract number.</dd></div>
+<div><dt>What was found</dt><dd>1,543 have the same start, end and registration dates. 41 differ on a date and 1 is incomplete. No vendor names conflict.</dd></div>
+<div><dt>What this does not show</dt><dd>That either one is right. Both draw on the same City records, and they were read four months apart.</dd></div>
+<div><dt>Source</dt><dd><a href="https://www.checkbooknyc.com/">Checkbook NYC registered contracts</a><span class="investigate-read-on"> read Dec 19, 2026</span><br><a href="https://a0333-passportpublic.nyc.gov/contracts.html">PASSPort Public contracts</a><span class="investigate-read-on"> read Aug 6, 2026</span></dd></div>
+</dl>
+</article></li>
+<li><article class="investigate-entry" data-question="budgets-keep-rising">
+<h3 id="budgets-keep-rising">Do capital budgets that rose keep rising?</h3>
+<dl>
+<div><dt>What was read</dt><dd>Construction projects compared from one year to the next, first in recent reports and then in one earlier year.</dd></div>
+<div><dt>What was found</dt><dd>In recent years, 89 of 233 budgets that rose by more than 5% did so again, against 70.5 expected from similar projects. The earlier year did not repeat that: 21 of 56, against 21.7 expected.</dd></div>
+<div><dt>What this does not show</dt><dd>Whether a weaker pattern exists. The earlier year is a small set.</dd></div>
+<div><dt>Source</dt><dd><a href="https://data.cityofnewyork.us/d/fb86-vt7u">Capital Projects Dashboard</a><span class="investigate-read-on"> read Dec 25, 2026</span><br><a href="https://data.cityofnewyork.us/d/wa2y-rh4b">Capital Commitment Plan, budgets</a><span class="investigate-read-on"> read Dec 25, 2026</span></dd></div>
+</dl>
+</article></li>
+<li><article class="investigate-entry" data-question="dates-keep-slipping">
+<h3 id="dates-keep-slipping">Do projects whose finish dates moved later keep moving later?</h3>
+<dl>
+<div><dt>What was read</dt><dd>2,282 cases of a project followed over two years in a row.</dd></div>
+<div><dt>What was found</dt><dd>1,175 moved more than 90 days later in the first year, and 739 of those did so again. Similar projects at the same agency would give 712.5. Later dates are common, with no clear group of repeat cases.</dd></div>
+<div><dt>What this does not show</dt><dd>Why any one project&#39;s date moved.</dd></div>
+<div><dt>Source</dt><dd><a href="https://data.cityofnewyork.us/d/fb86-vt7u">Capital Projects Dashboard</a><span class="investigate-read-on"> read Dec 25, 2026</span></dd></div>
+</dl>
+</article></li>
+<li><article class="investigate-entry" data-question="original-budgets">
+<h3 id="original-budgets">Are the original budgets of capital projects rewritten?</h3>
+<dl>
+<div><dt>What was read</dt><dd>7,718 projects in 14 editions of the capital plan, from April 2019 to October 2023.</dd></div>
+<div><dt>What was found</dt><dd>12 projects had a stated original budget replaced. That is as rare as a project changing borough in the same file.</dd></div>
+<div><dt>What this does not show</dt><dd>Changes after October 2023, when the plan&#39;s last edition here was published.</dd></div>
+<div><dt>Source</dt><dd><a href="https://data.cityofnewyork.us/d/wa2y-rh4b">Capital Commitment Plan, budgets</a><span class="investigate-read-on"> read Dec 25, 2026</span></dd></div>
+</dl>
+</article></li>
+<li><article class="investigate-entry" data-question="original-dates">
+<h3 id="original-dates">Are the original finish dates of capital projects reset?</h3>
+<dl>
+<div><dt>What was read</dt><dd>6,923 projects in the capital plan.</dd></div>
+<div><dt>What was found</dt><dd>At first the file seems to show nearly all of them reset. That is a date error in 8 editions, which print the year where the day should be. Once it is corrected, 13 projects changed.</dd></div>
+<div><dt>What this does not show</dt><dd>Resets after October 2023. The newer dashboard does not publish an original finish date.</dd></div>
+<div><dt>Source</dt><dd><a href="https://data.cityofnewyork.us/d/s7yh-frbm">Capital Commitment Plan, dates</a><span class="investigate-read-on"> read Dec 25, 2026</span></dd></div>
+</dl>
+</article></li>
+</ul>
+</section>
+</main>
+<footer class="node-footer">CityScroll is an unofficial reading aid. <a href="/guide/">Guide</a> · <a class="ask-with-ai-link" href="/use-with-ai/">Ask with AI</a> · <a href="/about.html">About the data</a>. <span class="node-footer-developers">For developers: <a href="/api.html">API and feeds</a></span><p class="document-language" data-document-language="only">Language: English</p></footer>
+</div>
+</body></html>
