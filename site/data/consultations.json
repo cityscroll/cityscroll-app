@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.consultation_materialization.v1",
-  "observed_at": "2026-12-30T15:18:59.724Z",
+  "observed_at": "2026-12-30T15:48:10.420Z",
   "source_policy": "fixed-organizer-seeds-only",
   "consultations": [
     {
@@ -304,7 +304,7 @@
           "open_now": false
         }
       ],
-      "observed_at": "2026-12-30T15:18:59.724Z",
+      "observed_at": "2026-12-30T15:48:10.420Z",
       "lifecycle": {
         "invitation": "listed",
         "current": "deadline_passed",
@@ -335,7 +335,7 @@
           "id": "bloomingdale-survey-en",
           "role": "formstack_survey",
           "url": "https://nycedc.formstack.com/forms/bloomingdale_library_and_housing_survey",
-          "source_hash": "0c30daafb9453d770189e27b4504b5a24437fad14c1a7aeb08877230fbf06692",
+          "source_hash": "1e4599c006ba0fcd0312cc715179d589944873c19ff8c08688e6ce392e9003c5",
           "field_locator": "Formstack embedded formResponse JSON",
           "max_bytes": null,
           "observation": "bloomingdale-library-and-housing:bloomingdale-survey-en"
@@ -344,7 +344,7 @@
           "id": "bloomingdale-survey-es",
           "role": "formstack_survey",
           "url": "https://nycedc.formstack.com/forms/bloomingdale_library_and_housing_survey_sp",
-          "source_hash": "c2d34eec9c43f2ecac9c9e53310f5ba4772bafd688510664ac73a2cae400f159",
+          "source_hash": "32d93c7b24dcd5c3aaa04f3eb47e60acc87f36b7b32c98a6aa6d6b64c991629b",
           "field_locator": "Formstack embedded formResponse JSON",
           "max_bytes": null,
           "observation": "bloomingdale-library-and-housing:bloomingdale-survey-es"
@@ -374,7 +374,7 @@
           "open_now": false
         }
       ],
-      "observed_at": "2026-12-30T15:18:59.724Z",
+      "observed_at": "2026-12-30T15:48:10.420Z",
       "lifecycle": {
         "invitation": "listed",
         "current": "form_closed",

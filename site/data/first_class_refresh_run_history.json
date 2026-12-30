@@ -1,14 +1,14 @@
 {
   "schema": "cityscroll.first_class_refresh_run_history.v1",
-  "generated_at": "2026-12-30T15:43:11.445Z",
+  "generated_at": "2026-12-30T16:15:18.778Z",
   "run": {
-    "run_id": "github-actions:52772121626:1",
-    "github_run_id": 52772121626,
-    "run_url": "https://github.com/cityscroll/cityscroll-app/actions/runs/52772121626",
+    "run_id": "github-actions:52778299056:1",
+    "github_run_id": 52778299056,
+    "run_url": "https://github.com/cityscroll/cityscroll-app/actions/runs/52778299056",
     "trigger": "schedule",
-    "started_at": "2026-12-30T15:15:26Z",
-    "finished_at": "2026-12-30T15:43:11.445Z",
-    "code_revision": "d3d6c328698dc61f916404490508a693d50ab18a"
+    "started_at": "2026-12-30T15:45:40Z",
+    "finished_at": "2026-12-30T16:15:18.778Z",
+    "code_revision": "2ee24991afd562dc57c610f06dad727ce2b04afa"
   },
   "total": 63,
   "due_count": 54,
@@ -584,6 +584,15 @@
   ],
   "prior_runs": [
     {
+      "run_id": "github-actions:52772121626:1",
+      "trigger": "workflow_dispatch",
+      "started_at": "2026-12-30T15:15:26Z",
+      "finished_at": "2026-12-30T15:43:11.445Z",
+      "due_count": 54,
+      "published_count": 10,
+      "receipt_sha256": "sha256:36b48557d3a28f9ef52f9d6a6b2c48a2adf80f37f608c6da906406273cded459"
+    },
+    {
       "run_id": "github-actions:52369886117:1",
       "trigger": "workflow_dispatch",
       "started_at": "2026-12-28T19:36:43Z",
@@ -648,7 +657,7 @@
     },
     {
       "run_id": "github-actions:49907301686:1",
-      "trigger": "workflow_dispatch",
+      "trigger": "schedule",
       "started_at": "2026-12-16T21:19:25Z",
       "finished_at": "2026-12-16T21:38:10.045Z",
       "due_count": 41,
@@ -705,7 +714,7 @@
       "trigger": "schedule",
       "started_at": "2026-12-06T15:58:49Z",
       "finished_at": "2026-12-06T16:53:09.834Z",
-      "due_count": 42,
+      "due_count": 43,
       "published_count": 33,
       "receipt_sha256": "sha256:631977a217ecbda8e32260019ea168447e4afc2908b7079db6b482fcdc57ee44"
     },
@@ -792,7 +801,7 @@
     },
     {
       "run_id": "github-actions:45666076764:1",
-      "trigger": "schedule",
+      "trigger": "workflow_dispatch",
       "started_at": "2026-11-25T17:36:44Z",
       "finished_at": "2026-11-25T18:15:45.588Z",
       "due_count": 11,
@@ -813,7 +822,7 @@
       "trigger": "schedule",
       "started_at": "2026-11-24T18:16:11Z",
       "finished_at": "2026-11-24T19:33:54.882Z",
-      "due_count": 53,
+      "due_count": 54,
       "published_count": 45,
       "receipt_sha256": "sha256:f2c0bb7017cbafabfb1e95e386e46bee81c0a2f0ac4d643486b96303bd9dbc08"
     },
@@ -832,7 +841,7 @@
       "started_at": "2026-11-22T14:53:45Z",
       "finished_at": "2026-11-22T15:58:04.248Z",
       "due_count": 53,
-      "published_count": 46,
+      "published_count": 45,
       "receipt_sha256": "sha256:5a4229cd7a24352b64cb7f52e304ceb6835ff6b6df05e7eddf3581181e1e451c"
     },
     {
@@ -954,7 +963,7 @@
     },
     {
       "run_id": "github-actions:42841742545:1",
-      "trigger": "schedule",
+      "trigger": "workflow_dispatch",
       "started_at": "2026-11-10T15:15:04Z",
       "finished_at": "2026-11-10T16:06:06.966Z",
       "due_count": 15,
@@ -963,16 +972,16 @@
     },
     {
       "run_id": "github-actions:42700043196:1",
-      "trigger": "workflow_dispatch",
+      "trigger": "schedule",
       "started_at": "2026-11-09T21:13:44Z",
       "finished_at": "2026-11-09T22:10:57.132Z",
-      "due_count": 34,
+      "due_count": 35,
       "published_count": 29,
       "receipt_sha256": "sha256:d7aa9494ee1e193db11b5c14af2a7f950c8c48b7d831807d51d2a110c2879aeb"
     },
     {
       "run_id": "github-actions:42658457109:1",
-      "trigger": "schedule",
+      "trigger": "workflow_dispatch",
       "started_at": "2026-11-09T18:03:59Z",
       "finished_at": "2026-11-09T19:18:47.263Z",
       "due_count": 35,
@@ -1003,7 +1012,7 @@
       "started_at": "2026-11-07T13:31:26Z",
       "finished_at": "2026-11-07T14:32:15.189Z",
       "due_count": 17,
-      "published_count": 17,
+      "published_count": 22,
       "receipt_sha256": "sha256:7808e24573b055233711dec5559865b4113c591669c01f536e1395249bbe2ec2"
     },
     {
@@ -1074,7 +1083,7 @@
       "trigger": "schedule",
       "started_at": "2026-10-29T13:40:22Z",
       "finished_at": "2026-10-29T14:52:43.311Z",
-      "due_count": 39,
+      "due_count": 38,
       "published_count": 32,
       "receipt_sha256": "sha256:d051fb8f4e0b1ea2eb62ff2d1465b5dc0d225b4a73b1ca80d5d3363ede9963ec"
     },
@@ -1084,7 +1093,7 @@
       "started_at": "2026-10-28T13:29:50Z",
       "finished_at": "2026-10-28T14:41:25.967Z",
       "due_count": 38,
-      "published_count": 32,
+      "published_count": 33,
       "receipt_sha256": "sha256:28c2baffe76052065135815f47f5315d33d93da5a9bfd858a8d0dee3d6f11c79"
     },
     {
@@ -1113,15 +1122,6 @@
       "due_count": 38,
       "published_count": 34,
       "receipt_sha256": "sha256:33719b9a3744c7ba2cd6a75b5a0e9b6dbbaafe36c497db45374c3a4781d89418"
-    },
-    {
-      "run_id": "github-actions:39950213167:1",
-      "trigger": "schedule",
-      "started_at": "2026-10-23T12:02:30Z",
-      "finished_at": "2026-10-23T12:48:24.893Z",
-      "due_count": 13,
-      "published_count": 17,
-      "receipt_sha256": "sha256:e6e5a7b0ee2607b7b28ddb7aa2c78fab1e0df2214102afe641290191cd21073f"
     }
   ]
 }

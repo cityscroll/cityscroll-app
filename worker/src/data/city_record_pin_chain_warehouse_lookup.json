@@ -5,7 +5,7 @@
   "dataset_id": "dg92-zbpx",
   "table_name": "city_record",
   "mode": "verified_seed",
-  "materialized_at": "2026-12-30T15:25:13.895Z",
+  "materialized_at": "2026-12-30T15:53:59.955Z",
   "row_count": 8,
   "pin_count": 7,
   "bulk_snapshot_date": "2026-12-04",

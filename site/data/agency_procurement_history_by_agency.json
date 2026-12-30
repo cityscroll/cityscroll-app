@@ -3,7 +3,7 @@
   "schema_version": 1,
   "delivery_tier": "inline-at-build",
   "rule_version": "agency-history-v2",
-  "generated_at": "2026-12-30T15:18:57.880Z",
+  "generated_at": "2026-12-30T15:48:08.192Z",
   "as_of": "2026-12-30",
   "window": {
     "months": 24,

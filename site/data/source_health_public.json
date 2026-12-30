@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.public_source_health.v1",
-  "generated_at": "2026-12-30T15:25:13.895Z",
+  "generated_at": "2026-12-30T15:53:59.955Z",
   "available": true,
   "source_count": 71,
   "sources": [
@@ -840,7 +840,7 @@
             "basis": "cityscroll_acquisition"
           },
           "cityscroll_serving": {
-            "at": "2026-12-30T15:25:13.895Z",
+            "at": "2026-12-30T15:53:59.955Z",
             "state": "KNOWN",
             "basis": "cityscroll_materialization"
           }
