@@ -1,8 +1,8 @@
 // GET /record-dates?of=<reading>: when the records behind one connector tool
 // or a published release were last read from the City.
 
-import { oldestPerKind, recordDate, registerDate } from "../../capabilities/record_dates.mjs";
-import { RECORD_DATE_READINGS } from "../../capabilities/record_date_readings.mjs";
+import { checkedDate, oldestPerKind, recordDate, registerDate } from "../../capabilities/record_dates.mjs";
+import { RECORD_DATE_READINGS, SOURCE_CHECKS, SOURCE_CHECKS_PATH } from "../../capabilities/record_date_readings.mjs";
 import { readDataPlaneJson } from "./lib/data_plane_json.mjs";
 import { createChannelManifestLoader } from "./lib/data_plane_origin.mjs";
 import { loadEntityIntelligenceMeta } from "./lib/entity_intelligence_read_model.mjs";
@@ -68,6 +68,9 @@ export async function handleRecordDates(request, env, { call = callTool, readHea
   const id = new URL(request.url).searchParams.get("of");
   const reading = RECORD_DATE_READINGS.find((candidate) => candidate.id === id);
   if (!reading) return json({ error: "unknown reading", readings: RECORD_DATE_READINGS.map((candidate) => candidate.id) }, 404, "no-store");
+  // Until the checks are published, or when they cannot be read, a row keeps the day its copy was read.
+  const checks = reading.kinds.some((kind) => SOURCE_CHECKS[kind]) ? (await readFile(SOURCE_CHECKS_PATH, env).catch(() => null))?.checks : null;
+  const releaseDate = (kind, releaseId) => checkedDate(kind, releaseIdTimestamp(releaseId), checks?.[SOURCE_CHECKS[kind]], { nowMs });
   try {
     if (reading.files) {
       const dates = await Promise.all(Object.entries(reading.files).map(([kind, file]) => fileDate(kind, file, readFile, env, nowMs)));
@@ -83,7 +86,7 @@ export async function handleRecordDates(request, env, { call = callTool, readHea
     if (reading.datasets) {
       const published = (await loadChannel(env.DATA_PLANE, channelOf(env)))?.datasets;
       if (!published) throw new Error("published dataset list unavailable");
-      const dates = Object.entries(reading.datasets).map(([dataset, kind]) => recordDate(kind, releaseIdTimestamp(published[dataset]?.release_id), { nowMs }));
+      const dates = Object.entries(reading.datasets).map(([dataset, kind]) => releaseDate(kind, published[dataset]?.release_id));
       return json({ schema: RECORD_DATES_SCHEMA, reading: id, record_dates: dates }, 200, CACHE_CONTROL);
     }
     if (reading.store === "payroll_titles") {
@@ -98,7 +101,7 @@ export async function handleRecordDates(request, env, { call = callTool, readHea
       const head = await readHead(env, reading.group);
       const members = head?.members && typeof head.members === "object" ? head.members : null;
       if (!members) throw new Error(`${reading.group} release head unavailable`);
-      const dates = Object.entries(reading.members).map(([member, kind]) => recordDate(kind, releaseIdTimestamp(members[member]), { nowMs }));
+      const dates = Object.entries(reading.members).map(([member, kind]) => releaseDate(kind, members[member]));
       if (!dates.length) throw new Error(`${reading.group} gave no dates`);
       return json({ schema: RECORD_DATES_SCHEMA, reading: id, group: reading.group, record_dates: dates }, 200, CACHE_CONTROL);
     }

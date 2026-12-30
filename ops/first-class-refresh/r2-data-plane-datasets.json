@@ -2169,6 +2169,18 @@
       ]
     },
     {
+      "dataset_id": "city-table-checks",
+      "tier": "wave3",
+      "git_commit": false,
+      "paths": [
+        "site/data/city-table-checks.json"
+      ],
+      "owner_files": [],
+      "served_reader_files": [
+        "capabilities/record_date_readings.mjs"
+      ]
+    },
+    {
       "dataset_id": "register-reads",
       "tier": "wave3",
       "git_commit": false,
