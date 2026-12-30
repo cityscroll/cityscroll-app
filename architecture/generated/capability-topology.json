@@ -2000,7 +2000,7 @@
     {
       "reference": "procurement.oversight.get@1",
       "id": "procurement.oversight.get",
-      "version": "1.6.0",
+      "version": "1.7.0",
       "owner": "procurement",
       "operation": "read",
       "authority": {
@@ -2019,7 +2019,7 @@
           "indicatorMaximumLength": 64,
           "agencyMaximumLength": 200,
           "maximumIndicators": 12,
-          "maximumOffset": 15,
+          "maximumOffset": 23,
           "maximumAgencyRowsPerPage": 50,
           "maximumResponseBytes": 57344
         },
@@ -2049,7 +2049,7 @@
             "availability": "complete",
             "indicator": null,
             "coverage": {
-              "returned": 4,
+              "returned": 12,
               "population_basis": "full_population_receipt",
               "next_offset": null
             }
@@ -2103,7 +2103,7 @@
         "readModel": "site/data/procurement_oversight_indicators.json",
         "identity": "indicator.id",
         "sourceObservation": "indicator.source.receipts, the schema and content digest of every full-population receipt the summary was read from; receipt_schema and receipt_sha256 repeat the first of them",
-        "coverage": "sixteen declared indicators, reconciled and shaped where the read model is built; the reader accepts it only when its shape and indicator ids are the declared ones"
+        "coverage": "twenty-four declared indicators, reconciled and shaped where the read model is built; the reader accepts it only when its shape and indicator ids are the declared ones"
       },
       "freshness": {
         "owner": "committed procurement oversight read model",
@@ -3511,7 +3511,7 @@
             "indicatorMaximumLength": 64,
             "agencyMaximumLength": 200,
             "maximumIndicators": 12,
-            "maximumOffset": 15,
+            "maximumOffset": 23,
             "maximumAgencyRowsPerPage": 50,
             "maximumResponseBytes": 57344
           },
@@ -3541,7 +3541,7 @@
               "availability": "complete",
               "indicator": null,
               "coverage": {
-                "returned": 4,
+                "returned": 12,
                 "population_basis": "full_population_receipt",
                 "next_offset": null
               }

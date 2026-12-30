@@ -18,7 +18,15 @@
     "award_method_drift",
     "market_concentration",
     "lobbying_and_awards",
-    "nonprofit_funding_dependence"
+    "nonprofit_funding_dependence",
+    "change_order_escalation",
+    "payment_fairness",
+    "solicitation_lifecycle",
+    "procurement_plan_execution",
+    "contract_closeout",
+    "amendment_velocity",
+    "prequalified_pools",
+    "tech_consulting"
   ],
   "evidentiary_statuses": [
     "screening_indicator",
@@ -8410,6 +8418,964 @@
         "headline": "Of 452 nonprofit vendors whose tax return states government grants apart, 106 (23.5%) draw more than 80% of revenue from them and 53 more than 95%. Taken together the grants are 29.7% of revenue. They are federal, state and local, not the City's alone."
       },
       "source_reads": {"read_on":"2026-12-25","sources":[{"source":"IRS nonprofit records","read_on":"2026-12-25"},{"source":"Council discretionary funding","read_on":"2026-12-26"},{"source":"Nonprofit tax returns (Form 990)","read_on":"2026-12-26"}]}
+    },
+    "change_order_escalation": {
+      "overview": {
+        "id": "change_order_escalation",
+        "title": "Growth in registered contract value",
+        "evidence": {
+          "basis": "full_population_receipt",
+          "classification": "measured",
+          "evidentiary_status": "screening_indicator",
+          "scope_note": "Compares original and current registered maximum amounts for Checkbook NYC expense contracts in fiscal years 2015 through 2027. Master agreement pools and their child orders can cover the same dollars, so the table keeps them separate."
+        },
+        "vintage": {
+          "fiscal_years": {
+            "first": 2015,
+            "last": 2027,
+            "count": 13
+          },
+          "captured_on": "2026-12-26"
+        },
+        "figures": {
+          "contracts": 170743,
+          "standard_prime_contracts": 139776,
+          "standard_prime_contracts_that_grew": 6563
+        },
+        "source": {
+          "publisher": "Checkbook NYC registered expense contracts",
+          "summary_schema": "cityscroll.procurement_oversight.change_order_escalation.v1",
+          "receipt_schema": "cityscroll.data.change_order_indicators_replay.v1",
+          "receipt_sha256": "ba5223d6040cf1226fb6775fa9477d3ed33885041d57e0e5f6d98bfcb22a166d",
+          "receipts": [
+            {
+              "schema": "cityscroll.data.change_order_indicators_replay.v1",
+              "sha256": "ba5223d6040cf1226fb6775fa9477d3ed33885041d57e0e5f6d98bfcb22a166d"
+            }
+          ]
+        },
+        "headline": "Checkbook NYC lists 170,743 registered expense contracts in the period. The registered value grew for 6,563 of the 139,776 standard prime contracts."
+      },
+      "detail": {
+        "id": "change_order_escalation",
+        "title": "Growth in registered contract value",
+        "evidence": {
+          "basis": "full_population_receipt",
+          "classification": "measured",
+          "evidentiary_status": "screening_indicator",
+          "scope_note": "Compares original and current registered maximum amounts for Checkbook NYC expense contracts in fiscal years 2015 through 2027. Master agreement pools and their child orders can cover the same dollars, so the table keeps them separate.",
+          "does_not_establish": [
+            "These figures do not show whether an increase was improper, when individual amendments occurred, or how much the City actually paid."
+          ]
+        },
+        "vintage": {
+          "fiscal_years": {
+            "first": 2015,
+            "last": 2027,
+            "count": 13
+          },
+          "captured_on": "2026-12-26"
+        },
+        "figures": {
+          "contracts": 170743,
+          "standard_prime_contracts": 139776,
+          "standard_prime_contracts_that_grew": 6563
+        },
+        "detail": {
+          "by_contract_class": [
+            {
+              "contract_type": "Standard prime contracts",
+              "contracts": 139776,
+              "contracts_grew": 6563,
+              "original_usd": "263169194199.94",
+              "current_usd": "264936935176.38"
+            },
+            {
+              "contract_type": "Master agreement pools",
+              "contracts": 8605,
+              "contracts_grew": 137,
+              "original_usd": "48581248146.22",
+              "current_usd": "48947598794.51"
+            },
+            {
+              "contract_type": "Child orders",
+              "contracts": 9252,
+              "contracts_grew": 389,
+              "original_usd": "9225521946.67",
+              "current_usd": "9320907460.41"
+            },
+            {
+              "contract_type": "Public or intergovernmental contracts",
+              "contracts": 13110,
+              "contracts_grew": 742,
+              "original_usd": "93691490864.16",
+              "current_usd": "96744214224.96"
+            },
+            {
+              "contract_type": "Other contract document types",
+              "contracts": 0,
+              "contracts_grew": 0,
+              "original_usd": "0.00",
+              "current_usd": "0.00"
+            }
+          ]
+        },
+        "source": {
+          "publisher": "Checkbook NYC registered expense contracts",
+          "summary_schema": "cityscroll.procurement_oversight.change_order_escalation.v1",
+          "receipt_schema": "cityscroll.data.change_order_indicators_replay.v1",
+          "receipt_sha256": "ba5223d6040cf1226fb6775fa9477d3ed33885041d57e0e5f6d98bfcb22a166d",
+          "receipts": [
+            {
+              "schema": "cityscroll.data.change_order_indicators_replay.v1",
+              "sha256": "ba5223d6040cf1226fb6775fa9477d3ed33885041d57e0e5f6d98bfcb22a166d"
+            }
+          ]
+        },
+        "headline": "Checkbook NYC lists 170,743 registered expense contracts in the period. The registered value grew for 6,563 of the 139,776 standard prime contracts."
+      },
+      "source_reads": {"read_on":"2026-12-25","sources":[{"source":"Checkbook NYC contract history","read_on":"2026-12-25"},{"source":"Capital project reports","read_on":"2026-12-26"}]}
+    },
+    "payment_fairness": {
+      "overview": {
+        "id": "payment_fairness",
+        "title": "Time from contract registration to first payment",
+        "evidence": {
+          "basis": "full_population_receipt",
+          "classification": "measured",
+          "evidentiary_status": "screening_indicator",
+          "scope_note": "Measures days from registration to the first positive Checkbook NYC payment for initial contract versions registered and paid in fiscal year 2026. Amended versions, earlier registrations and contracts without a payment in the window are outside this comparison. The table groups the same contracts twice, by M/WBE category and nonprofit status."
+        },
+        "vintage": {
+          "fiscal_year": 2026
+        },
+        "figures": {
+          "contracts": 4565,
+          "median_days": 58,
+          "over_90_days": 1358
+        },
+        "source": {
+          "publisher": "Checkbook NYC contracts and spending and the IRS Exempt Organizations Business Master File",
+          "summary_schema": "cityscroll.procurement_oversight.payment_fairness.v1",
+          "receipt_schema": "cityscroll.payment_fairness_indicators_receipt.v1",
+          "receipt_sha256": "36861829a511936073f45a92580f9801d5ea47f260faca3363e86118facc7d97",
+          "receipts": [
+            {
+              "schema": "cityscroll.payment_fairness_indicators_receipt.v1",
+              "sha256": "36861829a511936073f45a92580f9801d5ea47f260faca3363e86118facc7d97"
+            }
+          ]
+        },
+        "headline": "Among the 4,565 initial contracts registered and paid in fiscal year 2026, the median time from registration to first payment was 58 days. For 1,358 contracts it took more than 90 days."
+      },
+      "detail": {
+        "id": "payment_fairness",
+        "title": "Time from contract registration to first payment",
+        "evidence": {
+          "basis": "full_population_receipt",
+          "classification": "measured",
+          "evidentiary_status": "screening_indicator",
+          "scope_note": "Measures days from registration to the first positive Checkbook NYC payment for initial contract versions registered and paid in fiscal year 2026. Amended versions, earlier registrations and contracts without a payment in the window are outside this comparison. The table groups the same contracts twice, by M/WBE category and nonprofit status.",
+          "does_not_establish": [
+            "These figures do not show when invoices arrived, whether payment was legally late, or when subcontractors were paid. Unmatched vendors can include nonprofits."
+          ]
+        },
+        "vintage": {
+          "fiscal_year": 2026
+        },
+        "figures": {
+          "contracts": 4565,
+          "median_days": 58,
+          "over_90_days": 1358
+        },
+        "detail": {
+          "by_group": [
+            {
+              "classification": "M/WBE category",
+              "group": "M/WBE",
+              "contracts": 1881,
+              "median_days": 59,
+              "p90_days": 151
+            },
+            {
+              "classification": "M/WBE category",
+              "group": "Non-M/WBE",
+              "contracts": 2643,
+              "median_days": 58,
+              "p90_days": 162
+            },
+            {
+              "classification": "M/WBE category",
+              "group": "Individuals, other or unclassified",
+              "contracts": 41,
+              "median_days": 20,
+              "p90_days": 128
+            },
+            {
+              "classification": "Nonprofit status",
+              "group": "Confirmed nonprofit",
+              "contracts": 83,
+              "median_days": 69,
+              "p90_days": 147.6
+            },
+            {
+              "classification": "Nonprofit status",
+              "group": "Possible nonprofit",
+              "contracts": 393,
+              "median_days": 70,
+              "p90_days": 194.8
+            },
+            {
+              "classification": "Nonprofit status",
+              "group": "For-profit or unmatched",
+              "contracts": 4089,
+              "median_days": 56,
+              "p90_days": 154
+            }
+          ]
+        },
+        "source": {
+          "publisher": "Checkbook NYC contracts and spending and the IRS Exempt Organizations Business Master File",
+          "summary_schema": "cityscroll.procurement_oversight.payment_fairness.v1",
+          "receipt_schema": "cityscroll.payment_fairness_indicators_receipt.v1",
+          "receipt_sha256": "36861829a511936073f45a92580f9801d5ea47f260faca3363e86118facc7d97",
+          "receipts": [
+            {
+              "schema": "cityscroll.payment_fairness_indicators_receipt.v1",
+              "sha256": "36861829a511936073f45a92580f9801d5ea47f260faca3363e86118facc7d97"
+            }
+          ]
+        },
+        "headline": "Among the 4,565 initial contracts registered and paid in fiscal year 2026, the median time from registration to first payment was 58 days. For 1,358 contracts it took more than 90 days."
+      },
+      "source_reads": {"read_on":"2026-12-25","sources":[{"source":"Checkbook NYC contracts","read_on":"2026-12-25"},{"source":"Checkbook NYC payments","read_on":"2026-12-25"},{"source":"State, IRS, federal and campaign finance registers","read_on":"2026-12-25"}]}
+    },
+    "solicitation_lifecycle": {
+      "overview": {
+        "id": "solicitation_lifecycle",
+        "title": "Solicitations with no recorded resolution",
+        "evidence": {
+          "basis": "full_population_receipt",
+          "classification": "measured",
+          "evidentiary_status": "screening_indicator",
+          "scope_note": "Covers City Record solicitations from 2003-01-02 through the 2026-12-04 snapshot that were at least 180 days past their due date. The headline covers City agencies. Entities under other procurement law are counted separately. Checkbook registrations used here begin on 2024-07-02, so earlier solicitations were checked mainly against City Record notices."
+        },
+        "vintage": {
+          "snapshot_date": "2026-12-04"
+        },
+        "figures": {
+          "closed_eligible_total": 34656,
+          "closed_eligible_city_agencies": 21255,
+          "city_agencies_with_disposition": 9146,
+          "city_agencies_without_disposition": 12109,
+          "closed_eligible_other_procurement_law": 13401,
+          "min_disposition_age_days": 180
+        },
+        "source": {
+          "publisher": "City Record Online and Checkbook NYC registered expense contracts",
+          "summary_schema": "cityscroll.procurement_oversight.solicitation_lifecycle.v1",
+          "receipt_schema": "cityscroll.solicitation_lifecycle_indicators_receipt.v1",
+          "receipt_sha256": "7660c882ef4497a37276b4629adddb0759c597b24205335424b078d014ec20e6",
+          "receipts": [
+            {
+              "schema": "cityscroll.solicitation_lifecycle_indicators_receipt.v1",
+              "sha256": "7660c882ef4497a37276b4629adddb0759c597b24205335424b078d014ec20e6"
+            }
+          ]
+        },
+        "headline": "Among 21,255 City agency solicitations eligible for review, 12,109 had no award notice, cancellation notice or registered contract linked in the available records."
+      },
+      "detail": {
+        "id": "solicitation_lifecycle",
+        "title": "Solicitations with no recorded resolution",
+        "evidence": {
+          "basis": "full_population_receipt",
+          "classification": "measured",
+          "evidentiary_status": "screening_indicator",
+          "scope_note": "Covers City Record solicitations from 2003-01-02 through the 2026-12-04 snapshot that were at least 180 days past their due date. The headline covers City agencies. Entities under other procurement law are counted separately. Checkbook registrations used here begin on 2024-07-02, so earlier solicitations were checked mainly against City Record notices.",
+          "does_not_establish": [
+            "A missing public record does not show that a solicitation was abandoned or secretly awarded. A resolution may appear only in PASSPort or under a different procurement number."
+          ]
+        },
+        "vintage": {
+          "snapshot_date": "2026-12-04"
+        },
+        "figures": {
+          "closed_eligible_total": 34656,
+          "closed_eligible_city_agencies": 21255,
+          "city_agencies_with_disposition": 9146,
+          "city_agencies_without_disposition": 12109,
+          "closed_eligible_other_procurement_law": 13401,
+          "min_disposition_age_days": 180
+        },
+        "detail": {
+          "top_agencies": [
+            {
+              "agency": "Citywide Administrative Services",
+              "closed_eligible": 6937,
+              "with_disposition": 3083,
+              "without_disposition": 3854
+            },
+            {
+              "agency": "Parks and Recreation",
+              "closed_eligible": 3382,
+              "with_disposition": 1003,
+              "without_disposition": 2379
+            },
+            {
+              "agency": "Environmental Protection",
+              "closed_eligible": 2129,
+              "with_disposition": 1032,
+              "without_disposition": 1097
+            },
+            {
+              "agency": "Design and Construction",
+              "closed_eligible": 2511,
+              "with_disposition": 1749,
+              "without_disposition": 762
+            },
+            {
+              "agency": "Transportation",
+              "closed_eligible": 1087,
+              "with_disposition": 447,
+              "without_disposition": 640
+            },
+            {
+              "agency": "Health and Mental Hygiene",
+              "closed_eligible": 438,
+              "with_disposition": 46,
+              "without_disposition": 392
+            },
+            {
+              "agency": "Police Department",
+              "closed_eligible": 603,
+              "with_disposition": 225,
+              "without_disposition": 378
+            },
+            {
+              "agency": "Correction",
+              "closed_eligible": 387,
+              "with_disposition": 121,
+              "without_disposition": 266
+            },
+            {
+              "agency": "Sanitation",
+              "closed_eligible": 360,
+              "with_disposition": 121,
+              "without_disposition": 239
+            },
+            {
+              "agency": "Fire Department",
+              "closed_eligible": 386,
+              "with_disposition": 212,
+              "without_disposition": 174
+            }
+          ]
+        },
+        "source": {
+          "publisher": "City Record Online and Checkbook NYC registered expense contracts",
+          "summary_schema": "cityscroll.procurement_oversight.solicitation_lifecycle.v1",
+          "receipt_schema": "cityscroll.solicitation_lifecycle_indicators_receipt.v1",
+          "receipt_sha256": "7660c882ef4497a37276b4629adddb0759c597b24205335424b078d014ec20e6",
+          "receipts": [
+            {
+              "schema": "cityscroll.solicitation_lifecycle_indicators_receipt.v1",
+              "sha256": "7660c882ef4497a37276b4629adddb0759c597b24205335424b078d014ec20e6"
+            }
+          ]
+        },
+        "headline": "Among 21,255 City agency solicitations eligible for review, 12,109 had no award notice, cancellation notice or registered contract linked in the available records."
+      },
+      "source_reads": {"read_on":"2026-12-04","sources":[{"source":"City Record notices","read_on":"2026-12-04"},{"source":"Registered contracts on CityScroll","read_on":"2026-12-10"},{"source":"Bid results from DOT, DEP and DCAS","read_on":"2026-12-26"}]}
+    },
+    "procurement_plan_execution": {
+      "overview": {
+        "id": "procurement_plan_execution",
+        "title": "Procurement plans and recorded solicitations or awards",
+        "evidence": {
+          "basis": "full_population_receipt",
+          "classification": "measured",
+          "evidentiary_status": "screening_indicator",
+          "scope_note": "Compares all available fiscal year 2025 through 2027 Local Law 63 and Local Law 1 plan rows from the Mayor's Office of Contract Services with City Record procurement notices and Checkbook NYC registrations. Only five fiscal year 2025 plan rows were available. Fiscal year 2027 was still open at the time of the comparison."
+        },
+        "vintage": {
+          "as_of": "2026-12-26"
+        },
+        "figures": {
+          "plans": 24272,
+          "matched_same_method": 474,
+          "matched_method_pivoted": 890,
+          "unmatched_planned": 22908,
+          "unmatched_planned_closed_fy": 11445,
+          "unmatched_planned_open_fy": 11463
+        },
+        "source": {
+          "publisher": "Mayor's Office of Contract Services procurement plans, City Record Online and Checkbook NYC registered expense contracts",
+          "summary_schema": "cityscroll.procurement_oversight.procurement_plan_execution.v1",
+          "receipt_schema": "cityscroll.data.procurement_plan_execution_replay.v1",
+          "receipt_sha256": "68659b246c066fee2175b0ebb702536f1e72c3e3f8de64fe65247672d51e08aa",
+          "receipts": [
+            {
+              "schema": "cityscroll.data.procurement_plan_execution_replay.v1",
+              "sha256": "68659b246c066fee2175b0ebb702536f1e72c3e3f8de64fe65247672d51e08aa"
+            }
+          ]
+        },
+        "headline": "Of 24,272 available procurement plan rows, 474 matched a solicitation or award using the planned method and 890 matched one using a different method. 22,908 had no match in the records, including 11,463 in the still-open fiscal year."
+      },
+      "detail": {
+        "id": "procurement_plan_execution",
+        "title": "Procurement plans and recorded solicitations or awards",
+        "evidence": {
+          "basis": "full_population_receipt",
+          "classification": "measured",
+          "evidentiary_status": "screening_indicator",
+          "scope_note": "Compares all available fiscal year 2025 through 2027 Local Law 63 and Local Law 1 plan rows from the Mayor's Office of Contract Services with City Record procurement notices and Checkbook NYC registrations. Only five fiscal year 2025 plan rows were available. Fiscal year 2027 was still open at the time of the comparison.",
+          "does_not_establish": [
+            "An unmatched plan does not show that the procurement was abandoned or that an agency broke a rule. A procurement could have moved to another year, been folded into another contract, or appeared under a different description."
+          ]
+        },
+        "vintage": {
+          "as_of": "2026-12-26"
+        },
+        "figures": {
+          "plans": 24272,
+          "matched_same_method": 474,
+          "matched_method_pivoted": 890,
+          "unmatched_planned": 22908,
+          "unmatched_planned_closed_fy": 11445,
+          "unmatched_planned_open_fy": 11463
+        },
+        "detail": {
+          "by_fiscal_year": [
+            {
+              "fiscal_year": 2025,
+              "fiscal_year_closed": true,
+              "plan_rows": 5,
+              "covered_agencies": 3,
+              "uncovered_agencies": 60,
+              "planned_competitive_rows": 0,
+              "competitive_matched_same_method": 0,
+              "competitive_pivoted_to_noncompetitive": 0,
+              "competitive_pivoted_to_other": 0,
+              "competitive_unmatched_closed": 0,
+              "competitive_unmatched_open": 0
+            },
+            {
+              "fiscal_year": 2026,
+              "fiscal_year_closed": true,
+              "plan_rows": 12400,
+              "covered_agencies": 38,
+              "uncovered_agencies": 31,
+              "planned_competitive_rows": 2398,
+              "competitive_matched_same_method": 150,
+              "competitive_pivoted_to_noncompetitive": 12,
+              "competitive_pivoted_to_other": 103,
+              "competitive_unmatched_closed": 2133,
+              "competitive_unmatched_open": 0
+            },
+            {
+              "fiscal_year": 2027,
+              "fiscal_year_closed": false,
+              "plan_rows": 11867,
+              "covered_agencies": 42,
+              "uncovered_agencies": 19,
+              "planned_competitive_rows": 2181,
+              "competitive_matched_same_method": 63,
+              "competitive_pivoted_to_noncompetitive": 7,
+              "competitive_pivoted_to_other": 36,
+              "competitive_unmatched_closed": 0,
+              "competitive_unmatched_open": 2075
+            }
+          ]
+        },
+        "source": {
+          "publisher": "Mayor's Office of Contract Services procurement plans, City Record Online and Checkbook NYC registered expense contracts",
+          "summary_schema": "cityscroll.procurement_oversight.procurement_plan_execution.v1",
+          "receipt_schema": "cityscroll.data.procurement_plan_execution_replay.v1",
+          "receipt_sha256": "68659b246c066fee2175b0ebb702536f1e72c3e3f8de64fe65247672d51e08aa",
+          "receipts": [
+            {
+              "schema": "cityscroll.data.procurement_plan_execution_replay.v1",
+              "sha256": "68659b246c066fee2175b0ebb702536f1e72c3e3f8de64fe65247672d51e08aa"
+            }
+          ]
+        },
+        "headline": "Of 24,272 available procurement plan rows, 474 matched a solicitation or award using the planned method and 890 matched one using a different method. 22,908 had no match in the records, including 11,463 in the still-open fiscal year."
+      },
+      "source_reads": {"read_on":"2026-12-04","sources":[{"source":"City Record notices","read_on":"2026-12-04"},{"source":"Checkbook NYC contract history","read_on":"2026-12-25"},{"source":"Agency procurement plans","read_on":null,"edition":"fiscal 2025 to 2027"}]}
+    },
+    "contract_closeout": {
+      "overview": {
+        "id": "contract_closeout",
+        "title": "Expired contracts and payments after the end date",
+        "evidence": {
+          "basis": "full_population_receipt",
+          "classification": "measured",
+          "evidentiary_status": "screening_indicator",
+          "scope_note": "Covers Checkbook NYC prime expense contracts registered in fiscal years 2010 through 2026. The expired group uses recorded end dates as of 2026-06-30 and excludes master agreement pools and contracts below $100.01. The payment count covers fiscal year 2026 only. It counts contracts with at least $100 in payments issued more than 180 days after the recorded end date. The table shows the agencies with the largest unspent balances."
+        },
+        "vintage": {
+          "fiscal_years": {
+            "first": 2010,
+            "last": 2026,
+            "count": 17
+          },
+          "captured_on": "2026-12-26",
+          "as_of": "2026-06-30",
+          "spending_fiscal_year": 2026
+        },
+        "figures": {
+          "prime_contracts": 224807,
+          "expired_contracts": 191568,
+          "post_end_payment_contracts": 5682,
+          "post_end_paid_usd": "4784936088.11",
+          "post_end_grace_days": 180
+        },
+        "source": {
+          "publisher": "Checkbook NYC registered expense contracts and payments",
+          "summary_schema": "cityscroll.procurement_oversight.contract_closeout.v1",
+          "receipt_schema": "cityscroll.checkbook_forensics_population_receipt.v1",
+          "receipt_sha256": "84374363bef7151acdfe039fb7c1ca9a507f18d5f9da098a9afc8aa181e1d903",
+          "receipts": [
+            {
+              "schema": "cityscroll.checkbook_forensics_population_receipt.v1",
+              "sha256": "84374363bef7151acdfe039fb7c1ca9a507f18d5f9da098a9afc8aa181e1d903"
+            }
+          ]
+        },
+        "headline": "Among 191,568 expired prime contracts in the comparison, 5,682 had qualifying payments in fiscal year 2026 more than 180 days after the recorded end date."
+      },
+      "detail": {
+        "id": "contract_closeout",
+        "title": "Expired contracts and payments after the end date",
+        "evidence": {
+          "basis": "full_population_receipt",
+          "classification": "measured",
+          "evidentiary_status": "screening_indicator",
+          "scope_note": "Covers Checkbook NYC prime expense contracts registered in fiscal years 2010 through 2026. The expired group uses recorded end dates as of 2026-06-30 and excludes master agreement pools and contracts below $100.01. The payment count covers fiscal year 2026 only. It counts contracts with at least $100 in payments issued more than 180 days after the recorded end date. The table shows the agencies with the largest unspent balances.",
+          "does_not_establish": [
+            "These records do not show whether a contract was formally closed out or whether a payment was unauthorized. Final invoices, retainage or extensions can explain payments after the recorded end date."
+          ]
+        },
+        "vintage": {
+          "fiscal_years": {
+            "first": 2010,
+            "last": 2026,
+            "count": 17
+          },
+          "captured_on": "2026-12-26",
+          "as_of": "2026-06-30",
+          "spending_fiscal_year": 2026
+        },
+        "figures": {
+          "prime_contracts": 224807,
+          "expired_contracts": 191568,
+          "post_end_payment_contracts": 5682,
+          "post_end_paid_usd": "4784936088.11",
+          "post_end_grace_days": 180
+        },
+        "detail": {
+          "top_agencies": [
+            {
+              "agency": "Department of Sanitation",
+              "expired_contracts": 2860,
+              "post_end_payment_contracts": 60,
+              "unspent_usd": "3672723422.22",
+              "post_end_paid_usd": "28296387.77"
+            },
+            {
+              "agency": "Department of Health and Mental Hygiene",
+              "expired_contracts": 11724,
+              "post_end_payment_contracts": 240,
+              "unspent_usd": "3505246550.22",
+              "post_end_paid_usd": "74287416.91"
+            },
+            {
+              "agency": "Administration for Children's Services",
+              "expired_contracts": 5485,
+              "post_end_payment_contracts": 195,
+              "unspent_usd": "3103125231.60",
+              "post_end_paid_usd": "40123031.86"
+            },
+            {
+              "agency": "Department of Citywide Administrative Services",
+              "expired_contracts": 4277,
+              "post_end_payment_contracts": 146,
+              "unspent_usd": "3097458127.41",
+              "post_end_paid_usd": "209980223.91"
+            }
+          ]
+        },
+        "source": {
+          "publisher": "Checkbook NYC registered expense contracts and payments",
+          "summary_schema": "cityscroll.procurement_oversight.contract_closeout.v1",
+          "receipt_schema": "cityscroll.checkbook_forensics_population_receipt.v1",
+          "receipt_sha256": "84374363bef7151acdfe039fb7c1ca9a507f18d5f9da098a9afc8aa181e1d903",
+          "receipts": [
+            {
+              "schema": "cityscroll.checkbook_forensics_population_receipt.v1",
+              "sha256": "84374363bef7151acdfe039fb7c1ca9a507f18d5f9da098a9afc8aa181e1d903"
+            }
+          ]
+        },
+        "headline": "Among 191,568 expired prime contracts in the comparison, 5,682 had qualifying payments in fiscal year 2026 more than 180 days after the recorded end date."
+      },
+      "source_reads": {"read_on":"2026-12-25","sources":[{"source":"Checkbook NYC contracts","read_on":"2026-12-25"},{"source":"Checkbook NYC payments","read_on":"2026-12-25"}]}
+    },
+    "amendment_velocity": {
+      "overview": {
+        "id": "amendment_velocity",
+        "title": "Large increases in registered contract value",
+        "evidence": {
+          "basis": "full_population_receipt",
+          "classification": "measured",
+          "evidentiary_status": "screening_indicator",
+          "scope_note": "Compares original and latest registered amounts for Checkbook NYC prime expense contracts registered in fiscal years 2010 through 2026, excluding master agreement pools and nominal registrations. An increase is counted as large when the amount at least doubled from an original value of $100,000 or more, or rose by at least $5,000,000. The table shows the two award method groups in the receipt."
+        },
+        "vintage": {
+          "fiscal_years": {
+            "first": 2010,
+            "last": 2026,
+            "count": 17
+          },
+          "captured_on": "2026-12-26"
+        },
+        "figures": {
+          "prime_contracts": 224807,
+          "contracts_compared": 210648,
+          "contracts_with_increases": 10460,
+          "contracts_with_large_increases": 968,
+          "positive_increases_usd": "5998714556.58"
+        },
+        "source": {
+          "publisher": "Checkbook NYC registered expense contracts",
+          "summary_schema": "cityscroll.procurement_oversight.amendment_velocity.v1",
+          "receipt_schema": "cityscroll.checkbook_forensics_population_receipt.v1",
+          "receipt_sha256": "f06f3b80401d3cfaec6ee25e9d525ca0561b13acf4a798790b1c3ff1dc628e96",
+          "receipts": [
+            {
+              "schema": "cityscroll.checkbook_forensics_population_receipt.v1",
+              "sha256": "f06f3b80401d3cfaec6ee25e9d525ca0561b13acf4a798790b1c3ff1dc628e96"
+            }
+          ]
+        },
+        "headline": "Of 210,648 prime contracts compared, 10,460 rose in registered value, including 968 with large increases."
+      },
+      "detail": {
+        "id": "amendment_velocity",
+        "title": "Large increases in registered contract value",
+        "evidence": {
+          "basis": "full_population_receipt",
+          "classification": "measured",
+          "evidentiary_status": "screening_indicator",
+          "scope_note": "Compares original and latest registered amounts for Checkbook NYC prime expense contracts registered in fiscal years 2010 through 2026, excluding master agreement pools and nominal registrations. An increase is counted as large when the amount at least doubled from an original value of $100,000 or more, or rose by at least $5,000,000. The table shows the two award method groups in the receipt.",
+          "does_not_establish": [
+            "The receipt does not show how soon after registration a contract was amended, how many amendments it had, or whether an increase was improper."
+          ]
+        },
+        "vintage": {
+          "fiscal_years": {
+            "first": 2010,
+            "last": 2026,
+            "count": 17
+          },
+          "captured_on": "2026-12-26"
+        },
+        "figures": {
+          "prime_contracts": 224807,
+          "contracts_compared": 210648,
+          "contracts_with_increases": 10460,
+          "contracts_with_large_increases": 968,
+          "positive_increases_usd": "5998714556.58"
+        },
+        "detail": {
+          "by_award_method": [
+            {
+              "award_method": "Competitive or other",
+              "contracts": 186968,
+              "contracts_with_increases": 7744,
+              "positive_increases_usd": "3755750563.09"
+            },
+            {
+              "award_method": "Noncompetitive or renewal",
+              "contracts": 23680,
+              "contracts_with_increases": 2716,
+              "positive_increases_usd": "2242963993.49"
+            }
+          ]
+        },
+        "source": {
+          "publisher": "Checkbook NYC registered expense contracts",
+          "summary_schema": "cityscroll.procurement_oversight.amendment_velocity.v1",
+          "receipt_schema": "cityscroll.checkbook_forensics_population_receipt.v1",
+          "receipt_sha256": "f06f3b80401d3cfaec6ee25e9d525ca0561b13acf4a798790b1c3ff1dc628e96",
+          "receipts": [
+            {
+              "schema": "cityscroll.checkbook_forensics_population_receipt.v1",
+              "sha256": "f06f3b80401d3cfaec6ee25e9d525ca0561b13acf4a798790b1c3ff1dc628e96"
+            }
+          ]
+        },
+        "headline": "Of 210,648 prime contracts compared, 10,460 rose in registered value, including 968 with large increases."
+      },
+      "source_reads": {"read_on":"2026-12-25","sources":[{"source":"Checkbook NYC contracts","read_on":"2026-12-25"}]}
+    },
+    "prequalified_pools": {
+      "overview": {
+        "id": "prequalified_pools",
+        "title": "Awards from prequalified vendor lists",
+        "evidence": {
+          "basis": "full_population_receipt",
+          "classification": "measured",
+          "evidentiary_status": "screening_indicator",
+          "scope_note": "Covers Checkbook NYC registered prime expense contracts from fiscal year 2015 through the available part of fiscal year 2027 at capture. The table shows agency and industry groups with the highest original award value from prequalified lists. Each group can cover more than one list. The largest winner’s share uses only positive original award amounts. Concentration is assessed for groups with at least 5 contracts."
+        },
+        "vintage": {
+          "fiscal_years": {
+            "first": 2015,
+            "last": 2027,
+            "count": 13
+          },
+          "captured_on": "2026-12-26"
+        },
+        "figures": {
+          "prime_contracts": 170743,
+          "prequalified_list_contracts": 7065,
+          "prequalified_list_original_usd": "58818936664.75",
+          "agency_industry_groups": 44,
+          "groups_assessed_for_concentration": 26,
+          "groups_highly_concentrated_by_value": 6
+        },
+        "source": {
+          "publisher": "Checkbook NYC registered expense contracts",
+          "summary_schema": "cityscroll.procurement_oversight.prequalified_pools.v1",
+          "receipt_schema": "cityscroll.data.prequalified_pool_indicators_replay.v1",
+          "receipt_sha256": "c73c73bec587ae05c367e07591eac07268f16562efc22a3b5fcbaf203f3794f2",
+          "receipts": [
+            {
+              "schema": "cityscroll.data.prequalified_pool_indicators_replay.v1",
+              "sha256": "c73c73bec587ae05c367e07591eac07268f16562efc22a3b5fcbaf203f3794f2"
+            }
+          ]
+        },
+        "headline": "Of 170,743 registered prime expense contracts, 7,065 were awarded from prequalified lists. Awards were highly concentrated by value in 6 of the 26 agency and industry groups assessed."
+      },
+      "detail": {
+        "id": "prequalified_pools",
+        "title": "Awards from prequalified vendor lists",
+        "evidence": {
+          "basis": "full_population_receipt",
+          "classification": "measured",
+          "evidentiary_status": "screening_indicator",
+          "scope_note": "Covers Checkbook NYC registered prime expense contracts from fiscal year 2015 through the available part of fiscal year 2027 at capture. The table shows agency and industry groups with the highest original award value from prequalified lists. Each group can cover more than one list. The largest winner’s share uses only positive original award amounts. Concentration is assessed for groups with at least 5 contracts.",
+          "does_not_establish": [
+            "The awards do not show who was eligible, invited, denied entry to a list or bid unsuccessfully. Concentrated awards alone do not show that any award was improper."
+          ]
+        },
+        "vintage": {
+          "fiscal_years": {
+            "first": 2015,
+            "last": 2027,
+            "count": 13
+          },
+          "captured_on": "2026-12-26"
+        },
+        "figures": {
+          "prime_contracts": 170743,
+          "prequalified_list_contracts": 7065,
+          "prequalified_list_original_usd": "58818936664.75",
+          "agency_industry_groups": 44,
+          "groups_assessed_for_concentration": 26,
+          "groups_highly_concentrated_by_value": 6
+        },
+        "detail": {
+          "top_agency_industry_groups": [
+            {
+              "agency": "Department of Homeless Services",
+              "industry": "Human Services",
+              "distinct_winners": 84,
+              "contracts": 329,
+              "original_usd": "23889884215.10",
+              "largest_winner_share_of_positive_original_value": "0.106580"
+            },
+            {
+              "agency": "Department of Education",
+              "industry": "Human Services",
+              "distinct_winners": 1106,
+              "contracts": 1839,
+              "original_usd": "8192756455.16",
+              "largest_winner_share_of_positive_original_value": "0.033550"
+            },
+            {
+              "agency": "Department of Youth and Community Development",
+              "industry": "Human Services",
+              "distinct_winners": 433,
+              "contracts": 1865,
+              "original_usd": "7374925178.00",
+              "largest_winner_share_of_positive_original_value": "0.068439"
+            },
+            {
+              "agency": "Department of Social Services",
+              "industry": "Human Services",
+              "distinct_winners": 176,
+              "contracts": 422,
+              "original_usd": "6291085004.67",
+              "largest_winner_share_of_positive_original_value": "0.119375"
+            },
+            {
+              "agency": "Administration for Children's Services",
+              "industry": "Human Services",
+              "distinct_winners": 110,
+              "contracts": 306,
+              "original_usd": "3654992023.48",
+              "largest_winner_share_of_positive_original_value": "0.098445"
+            }
+          ]
+        },
+        "source": {
+          "publisher": "Checkbook NYC registered expense contracts",
+          "summary_schema": "cityscroll.procurement_oversight.prequalified_pools.v1",
+          "receipt_schema": "cityscroll.data.prequalified_pool_indicators_replay.v1",
+          "receipt_sha256": "c73c73bec587ae05c367e07591eac07268f16562efc22a3b5fcbaf203f3794f2",
+          "receipts": [
+            {
+              "schema": "cityscroll.data.prequalified_pool_indicators_replay.v1",
+              "sha256": "c73c73bec587ae05c367e07591eac07268f16562efc22a3b5fcbaf203f3794f2"
+            }
+          ]
+        },
+        "headline": "Of 170,743 registered prime expense contracts, 7,065 were awarded from prequalified lists. Awards were highly concentrated by value in 6 of the 26 agency and industry groups assessed."
+      },
+      "source_reads": {"read_on":"2026-12-04","sources":[{"source":"City Record notices","read_on":"2026-12-04"},{"source":"Checkbook NYC contract history","read_on":"2026-12-25"}]}
+    },
+    "tech_consulting": {
+      "overview": {
+        "id": "tech_consulting",
+        "title": "Technology and consulting contracts",
+        "evidence": {
+          "basis": "full_population_receipt",
+          "classification": "measured",
+          "evidentiary_status": "screening_indicator",
+          "scope_note": "Covers Checkbook NYC prime expense contracts registered in fiscal years 2010 through 2026. Technology and consulting are two categories that may overlap. The table shows registered amounts by contract type. Repeat consulting excludes public entities and utilities. It counts agency and vendor pairs with at least 4 consulting contracts across at least 4 fiscal years."
+        },
+        "vintage": {
+          "fiscal_years": {
+            "first": 2010,
+            "last": 2026,
+            "count": 17
+          },
+          "captured_on": "2026-12-26"
+        },
+        "figures": {
+          "prime_contracts": 224807,
+          "technology_contracts": 28697,
+          "technology_current_usd": "25943073937.72",
+          "consulting_contracts": 40943,
+          "repeat_consulting_agency_vendor_pairs": 1779
+        },
+        "source": {
+          "publisher": "Checkbook NYC registered expense contracts",
+          "summary_schema": "cityscroll.procurement_oversight.tech_consulting.v1",
+          "receipt_schema": "cityscroll.checkbook_forensics_population_receipt.v1",
+          "receipt_sha256": "7ca200d59f213e34379d38f8eee9b20add7239051fec653071f152625a380e93",
+          "receipts": [
+            {
+              "schema": "cityscroll.checkbook_forensics_population_receipt.v1",
+              "sha256": "7ca200d59f213e34379d38f8eee9b20add7239051fec653071f152625a380e93"
+            }
+          ]
+        },
+        "headline": "Of 224,807 registered prime expense contracts, 28,697 were for technology and 40,943 for consulting. The repeat consulting count covers 1,779 agency and vendor pairs."
+      },
+      "detail": {
+        "id": "tech_consulting",
+        "title": "Technology and consulting contracts",
+        "evidence": {
+          "basis": "full_population_receipt",
+          "classification": "measured",
+          "evidentiary_status": "screening_indicator",
+          "scope_note": "Covers Checkbook NYC prime expense contracts registered in fiscal years 2010 through 2026. Technology and consulting are two categories that may overlap. The table shows registered amounts by contract type. Repeat consulting excludes public entities and utilities. It counts agency and vendor pairs with at least 4 consulting contracts across at least 4 fiscal years.",
+          "does_not_establish": [
+            "Registered amounts do not show how much the City paid. Repeat engagements do not show whether an agency could switch vendors, whether the work was duplicative, or whether a contract was improper."
+          ]
+        },
+        "vintage": {
+          "fiscal_years": {
+            "first": 2010,
+            "last": 2026,
+            "count": 17
+          },
+          "captured_on": "2026-12-26"
+        },
+        "figures": {
+          "prime_contracts": 224807,
+          "technology_contracts": 28697,
+          "technology_current_usd": "25943073937.72",
+          "consulting_contracts": 40943,
+          "repeat_consulting_agency_vendor_pairs": 1779
+        },
+        "detail": {
+          "by_contract_type": [
+            {
+              "contract_type": "Master agreements or delivery order pools",
+              "technology_contracts": 801,
+              "technology_current_usd": "9254876861.39",
+              "consulting_contracts": 406,
+              "consulting_current_usd": "1109447778.13"
+            },
+            {
+              "contract_type": "Public entities or utilities",
+              "technology_contracts": 159,
+              "technology_current_usd": "107673394.83",
+              "consulting_contracts": 1316,
+              "consulting_current_usd": "5701477991.15"
+            },
+            {
+              "contract_type": "Statutory mandates or exemptions",
+              "technology_contracts": 713,
+              "technology_current_usd": "1066207483.36",
+              "consulting_contracts": 904,
+              "consulting_current_usd": "636801296.13"
+            },
+            {
+              "contract_type": "Intergovernmental procurements",
+              "technology_contracts": 6050,
+              "technology_current_usd": "4232718754.84",
+              "consulting_contracts": 1406,
+              "consulting_current_usd": "2463052224.20"
+            },
+            {
+              "contract_type": "Council or borough discretionary awards",
+              "technology_contracts": 1981,
+              "technology_current_usd": "221467194.84",
+              "consulting_contracts": 1312,
+              "consulting_current_usd": "308512530.55"
+            },
+            {
+              "contract_type": "Standard prime contracts",
+              "technology_contracts": 18993,
+              "technology_current_usd": "11060130248.46",
+              "consulting_contracts": 35599,
+              "consulting_current_usd": "26837745385.62"
+            }
+          ]
+        },
+        "source": {
+          "publisher": "Checkbook NYC registered expense contracts",
+          "summary_schema": "cityscroll.procurement_oversight.tech_consulting.v1",
+          "receipt_schema": "cityscroll.checkbook_forensics_population_receipt.v1",
+          "receipt_sha256": "7ca200d59f213e34379d38f8eee9b20add7239051fec653071f152625a380e93",
+          "receipts": [
+            {
+              "schema": "cityscroll.checkbook_forensics_population_receipt.v1",
+              "sha256": "7ca200d59f213e34379d38f8eee9b20add7239051fec653071f152625a380e93"
+            }
+          ]
+        },
+        "headline": "Of 224,807 registered prime expense contracts, 28,697 were for technology and 40,943 for consulting. The repeat consulting count covers 1,779 agency and vendor pairs."
+      },
+      "source_reads": {"read_on":"2026-12-25","sources":[{"source":"Checkbook NYC contracts","read_on":"2026-12-25"}]}
     }
   }
 }

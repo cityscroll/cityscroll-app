@@ -20,7 +20,15 @@
         "award_method_drift",
         "market_concentration",
         "lobbying_and_awards",
-        "nonprofit_funding_dependence"
+        "nonprofit_funding_dependence",
+        "change_order_escalation",
+        "payment_fairness",
+        "solicitation_lifecycle",
+        "procurement_plan_execution",
+        "contract_closeout",
+        "amendment_velocity",
+        "prequalified_pools",
+        "tech_consulting"
       ],
       "description": "One indicator id, returned with its detail. Omit for headline figures, twelve indicators at a time."
     },
@@ -38,7 +46,7 @@
       "type": "integer",
       "minimum": 0,
       "default": 0,
-      "description": "Where headline figures or an agency table page starts. For headlines, use 0 through 15. For either page, use coverage.next_offset to continue."
+      "description": "Where headline figures or an agency table page starts. For headlines, use 0 through 23. For either page, use coverage.next_offset to continue."
     },
     "limit": {
       "type": "integer",

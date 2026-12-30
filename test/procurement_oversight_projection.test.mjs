@@ -31,9 +31,9 @@ const TEXT = readFileSync(new URL(`../site/${PROCUREMENT_OVERSIGHT_URL}`, import
 const MODEL = JSON.parse(TEXT);
 const clone = (value) => structuredClone(value);
 // The published read model stays a small committed document, never a bulk dataset.
-const READ_MODEL_MAX_BYTES = 384 * 1024;
+const READ_MODEL_MAX_BYTES = 420 * 1024;
 const FIRST_PAGE = PROCUREMENT_OVERSIGHT_INDICATORS.slice(0, 12);
-const SECOND_PAGE = ["award_method_drift", "market_concentration", "lobbying_and_awards", "nonprofit_funding_dependence"];
+const SECOND_PAGE = PROCUREMENT_OVERSIGHT_INDICATORS.slice(12);
 const recordsRead = (id) => Object.fromEntries(MODEL.indicators[id].source_reads.sources.map((row) => [row.source, row.read_on ?? row.edition]));
 const overviews = (ids) => ids.map((id) => ({ ...MODEL.indicators[id].overview, records_read: recordsRead(id), page_url: procurementOversightPageUrl(id) }));
 const named = (ids) => ids.map((id) => ({ id, title: MODEL.indicators[id].overview.title, page_url: procurementOversightPageUrl(id) }));
@@ -49,7 +49,7 @@ test("the committed read model is whole, canonical, small and declares the indic
   assert.equal(serializeProcurementOversightDocument(JSON.parse(TEXT)), TEXT);
   assert.ok(Buffer.byteLength(TEXT) <= READ_MODEL_MAX_BYTES);
   assert.equal(MODEL.schema, PROCUREMENT_OVERSIGHT_SCHEMA);
-  assert.equal(PROCUREMENT_OVERSIGHT_INDICATORS.length, 16);
+  assert.equal(PROCUREMENT_OVERSIGHT_INDICATORS.length, 24);
   assert.deepEqual(MODEL.indicator_ids, [...PROCUREMENT_OVERSIGHT_INDICATORS]);
   assert.deepEqual(Object.keys(MODEL.indicators), [...PROCUREMENT_OVERSIGHT_INDICATORS]);
   assert.deepEqual(MODEL.evidentiary_statuses, [...PROCUREMENT_OVERSIGHT_EVIDENTIARY_STATUSES]);
@@ -59,7 +59,7 @@ test("the committed read model is whole, canonical, small and declares the indic
   const otherDigests = receipts.filter((receipt) => !agencyReceipts.includes(receipt)).map(({ sha256 }) => sha256);
   assert.equal(agencyReceipts.length, 4);
   assert.equal(new Set(agencyReceipts.map(({ sha256 }) => sha256)).size, 1, "the four agency tables share a receipt");
-  assert.equal(otherDigests.length, 24);
+  assert.equal(otherDigests.length, 32);
   assert.equal(new Set(otherDigests).size, otherDigests.length, "each other receipt is pinned once");
 });
 
@@ -106,7 +106,7 @@ test("the headline answer is the first twelve overview forms, inside the researc
   assert.deepEqual(result.indicators, overviews(FIRST_PAGE));
   assert.deepEqual(result.coverage, {
     state: "observed",
-    indicator_count: 16,
+    indicator_count: 24,
     returned: 12,
     next_offset: 12,
     not_returned: named(SECOND_PAGE),
@@ -122,8 +122,8 @@ test("the headline answer is the first twelve overview forms, inside the researc
     assert.ok(procurementOversightHeadline(indicator).length > 40);
     assert.doesNotMatch(procurementOversightHeadline(indicator), /undefined|NaN/);
   }
-  // Twelve overview forms are about two-thirds of the 56 KiB research budget.
-  assert.ok(researchResponseBytes(result) < RESEARCH_STRUCTURED_MAX_BYTES * 0.7);
+  // Twelve overview forms, plus the names of the twelve left out, stay inside the 56 KiB research budget.
+  assert.ok(researchResponseBytes(result) < RESEARCH_STRUCTURED_MAX_BYTES);
   for (const id of PROCUREMENT_OVERSIGHT_INDICATORS) {
     const one = projectProcurementOversight(MODEL, { indicator: id });
     assert.equal(one.coverage.returned, 1);
@@ -149,7 +149,7 @@ test("every finding says when each of its sources was read, in the data and in t
   assert.doesNotMatch(text, /Pinned/);
   // A source known by its edition alone says so, and an answer's date is the oldest among its own findings.
   const [first, second] = [0, 12].map((offset) => procurementOversightFromModel(MODEL, { offset }));
-  assert.deepEqual([first.freshness.as_of, second.freshness.as_of], ["2026-11-17", "2026-12-19"]);
+  assert.deepEqual([first.freshness.as_of, second.freshness.as_of], ["2026-11-17", "2026-12-04"]);
   assert.equal(first.indicators.find(({ id }) => id === "parcel_ownership_and_city_leases").records_read["Tax lots"], "MapPLUTO 25v4");
   assert.match(formatProcurementOversightText(first), /Tax lots \(MapPLUTO 25v4\)\./);
   assert.throws(() => validateProcurementOversightDocument(edited((m) => { delete m.indicators.renewal_chains.source_reads; })), /source_reads for renewal_chains is missing/);
@@ -159,33 +159,33 @@ test("every finding says when each of its sources was read, in the data and in t
 test("the second page carries the rest, and each page names what it leaves out", async () => {
   const second = projectProcurementOversight(MODEL, { offset: 12 });
   assert.deepEqual(second.indicators, overviews(SECOND_PAGE));
-  assert.equal(second.coverage.indicator_count, 16);
-  assert.equal(second.coverage.returned, 4);
+  assert.equal(second.coverage.indicator_count, 24);
+  assert.equal(second.coverage.returned, 12);
   assert.equal(second.coverage.next_offset, null);
   assert.deepEqual(second.coverage.not_returned, named(FIRST_PAGE));
 
   const provider = procurementOversightProvider(async () => MODEL);
   for (let offset = 0; offset < PROCUREMENT_OVERSIGHT_INDICATORS.length; offset += 1) {
     const page = await executeProcurementOversight(provider, { offset });
-    assert.ok(researchResponseBytes(page) < RESEARCH_STRUCTURED_MAX_BYTES * 0.7, `offset ${offset}`);
+    assert.ok(researchResponseBytes(page) < RESEARCH_STRUCTURED_MAX_BYTES, `offset ${offset}`);
     assert.equal(page.indicators[0].id, PROCUREMENT_OVERSIGHT_INDICATORS[offset]);
-    assert.equal(page.coverage.next_offset, offset + 12 < 16 ? offset + 12 : null);
-    assert.equal(page.indicators.length + page.coverage.not_returned.length, 16);
+    assert.equal(page.coverage.next_offset, offset + 12 < PROCUREMENT_OVERSIGHT_INDICATORS.length ? offset + 12 : null);
+    assert.equal(page.indicators.length + page.coverage.not_returned.length, PROCUREMENT_OVERSIGHT_INDICATORS.length);
   }
   assert.deepEqual(await executeProcurementOversight(provider, {}), await executeProcurementOversight(provider, { offset: 0 }));
 });
 
 test("an offset that is not a place in the order is refused", async () => {
   const provider = procurementOversightProvider(async () => MODEL);
-  assert.equal(PROCUREMENT_OVERSIGHT_LIMITS.maximumOffset, 15);
+  assert.equal(PROCUREMENT_OVERSIGHT_LIMITS.maximumOffset, 23);
   assert.equal(PROCUREMENT_OVERSIGHT_LIMITS.maximumIndicators, 12);
-  for (const offset of [-1, 1.5, 16, 100, NaN, Infinity, "12", "", true, []]) {
-    await assert.rejects(executeProcurementOversight(provider, { offset }), /offset must be a whole number from 0 through 15/, String(offset));
+  for (const offset of [-1, 1.5, 24, 100, NaN, Infinity, "12", "", true, []]) {
+    await assert.rejects(executeProcurementOversight(provider, { offset }), /offset must be a whole number from 0 through 23/, String(offset));
   }
   for (const offset of [0, 12]) {
     await assert.rejects(executeProcurementOversight(provider, { indicator: "renewal_chains", offset }), /offset cannot be used with indicator/);
   }
-  assert.throws(() => projectProcurementOversight(MODEL, { offset: 16 }), /offset must be a whole number/);
+  assert.throws(() => projectProcurementOversight(MODEL, { offset: 24 }), /offset must be a whole number/);
 });
 
 test("the output contract rejects an answer that hides an indicator it left out", () => {
@@ -302,7 +302,7 @@ test("the text summary gives one headline and scope note per indicator", () => {
   for (const id of SECOND_PAGE) assert.ok(left.includes(`${id} — ${MODEL.indicators[id].overview.title}`), id);
   assert.match(left, /Call again with offset 12 for their headline figures, or name one for its detail\.$/);
   const second = formatProcurementOversightText(procurementOversightFromModel(MODEL, { offset: 12 }));
-  assert.equal(second.split("\n").filter((line) => /^\d+\. /.test(line)).length, 4);
+  assert.equal(second.split("\n").filter((line) => /^\d+\. /.test(line)).length, 12);
   assert.match(second, /lobbying_and_awards; candidate/);
   for (const id of FIRST_PAGE) assert.ok(second.split("\n").at(-1).includes(`${id} — `), id);
   assert.match(second, /Call again with offset 0 for/);

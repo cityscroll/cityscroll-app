@@ -100,7 +100,17 @@ function cell(text, value) {
 const count = (value) => cell(whole(value), Number(value));
 const share = (part, all) => cell(percent(part / all), Number((part / all).toFixed(6)));
 
-const COUNT_WORDS = { 10: "Ten", 11: "Eleven", 12: "Twelve", 13: "Thirteen", 14: "Fourteen", 15: "Fifteen", 16: "Sixteen" };
+function days(value) {
+  const number = Number(value);
+  if (!Number.isFinite(number)) throw new Error(`not a number of days: ${value}`);
+  return Number.isInteger(number) ? whole(number) : number.toFixed(1);
+}
+
+const COUNT_WORDS = {
+  10: "Ten", 11: "Eleven", 12: "Twelve", 13: "Thirteen", 14: "Fourteen", 15: "Fifteen", 16: "Sixteen",
+  17: "Seventeen", 18: "Eighteen", 19: "Nineteen", 20: "Twenty", 21: "Twenty-one", 22: "Twenty-two",
+  23: "Twenty-three", 24: "Twenty-four",
+};
 
 // A row of the figure list: [label, value, status?]. The status names how far
 // a match has been confirmed and is printed beside the value.
@@ -1041,6 +1051,285 @@ const MEASURES = [
         ],
       };
     },
+  },
+  {
+    id: "change_order_escalation",
+    anchor: "registered-value-growth",
+    title: (f) => `${whole(f.standard_prime_contracts_that_grew)} standard prime contracts grew in registered value`,
+    answer: (f) => `The registered maximum grew for ${of(f.standard_prime_contracts_that_grew, f.standard_prime_contracts)} standard prime contracts. Checkbook NYC lists ${whole(f.contracts)} registered expense contracts in the same years.`,
+    table: (f, d) => ({
+      caption: "Original registered maximum against the current one, by kind of contract",
+      head: ["Kind of contract", "Contracts", "Registered value grew", "Original maximum", "Current maximum"],
+      rows: d.by_contract_class.map((row) => [
+        row.contract_type,
+        count(row.contracts),
+        count(row.contracts_grew),
+        cell(dollars(row.original_usd), row.original_usd),
+        cell(dollars(row.current_usd), row.current_usd),
+      ]),
+    }),
+    note: () => "A master-agreement pool and the orders placed under it can describe the same dollars, so this page does not add the rows into one total.",
+    read: (v, reads) => ({ label: "Records read", on: reads.read_on }),
+    sources: [["Checkbook NYC", "https://www.checkbooknyc.com/"]],
+    measures: "Checkbook NYC prints an original maximum and a current maximum for each registered expense contract. This counts how many of those maximums grew, and keeps standard prime contracts, master-agreement pools, the orders under those pools, and public or intergovernmental contracts in separate rows.",
+    figures: (f) => [
+      ["Registered expense contracts", whole(f.contracts)],
+      ["Standard prime contracts", whole(f.standard_prime_contracts)],
+      ["Standard prime contracts whose registered maximum grew", whole(f.standard_prime_contracts_that_grew)],
+    ],
+    limits: [
+      "That an increase was improper, or that the City paid the higher amount. The figures are registered maximums, not payments.",
+      "When the maximum changed, or how many amendments a contract had. Only the original and current amounts are compared.",
+    ],
+    dated: (v) => `Contracts from fiscal years ${v.fiscal_years.first} to ${v.fiscal_years.last}.`,
+  },
+  {
+    id: "payment_fairness",
+    anchor: "days-to-first-payment",
+    title: (f) => `The median time from registration to first payment was ${whole(f.median_days)} days`,
+    answer: (f) => `Among ${whole(f.contracts)} initial contracts registered and paid in one fiscal year, the median time from registration to the first payment was ${whole(f.median_days)} days. For ${whole(f.over_90_days)} of them it took more than 90 days.`,
+    table: (f, d) => ({
+      caption: "Days from registration to the first payment. The two groupings count the same contracts",
+      head: ["Grouping", "Group", "Contracts", "Median days", "Nine in ten were paid within"],
+      rows: d.by_group.map((row) => [
+        row.classification,
+        row.group,
+        count(row.contracts),
+        count(row.median_days),
+        cell(`${days(row.p90_days)} days`, row.p90_days),
+      ]),
+    }),
+    note: (f) => `${whole(f.over_90_days)} of the ${whole(f.contracts)} contracts took more than 90 days. Amended versions, earlier registrations and contracts with no payment in the year are not in this count.`,
+    read: (v, reads) => ({ label: "Records read", on: reads.read_on }),
+    sources: [
+      ["Checkbook NYC", "https://www.checkbooknyc.com/"],
+      ["IRS Exempt Organizations Business Master File", "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf"],
+    ],
+    measures: "This counts days from the day a contract was registered to the first positive payment Checkbook NYC shows for it. It covers initial contract versions that were both registered and paid in one fiscal year. The same contracts are grouped once by M/WBE category and once by whether a nonprofit record was confirmed.",
+    figures: (f) => [
+      ["Initial contracts registered and paid", whole(f.contracts)],
+      ["Median days to the first payment", whole(f.median_days)],
+      ["More than 90 days to the first payment", whole(f.over_90_days)],
+    ],
+    limits: [
+      "That a payment was legally late. The count starts at registration, not at the day an invoice arrived, and it does not apply a prompt-payment rule.",
+      "When a subcontractor was paid. These are payments to the prime contractor.",
+      "That a vendor with no confirmed nonprofit record is a for-profit firm. Some nonprofits are in the unmatched group.",
+    ],
+    dated: (v) => `Fiscal year ${v.fiscal_year}.`,
+  },
+  {
+    id: "solicitation_lifecycle",
+    anchor: "solicitations-without-a-resolution",
+    title: (f) => `${whole(f.city_agencies_without_disposition)} City agency solicitations have no recorded resolution`,
+    answer: (f) => `Among ${whole(f.closed_eligible_city_agencies)} City agency solicitations at least ${whole(f.min_disposition_age_days)} days past their due date, ${whole(f.city_agencies_without_disposition)} had no award notice, cancellation notice or registered contract in the records read. Another ${whole(f.closed_eligible_other_procurement_law)} solicitations are under other procurement law and are counted apart.`,
+    table: (f, d) => ({
+      caption: "Ten agencies named in this count. Other agencies are in the citywide totals and not in this table",
+      head: ["Agency", "Eligible solicitations", "With a recorded resolution", "With none"],
+      rows: d.top_agencies.map((row) => [
+        row.agency,
+        count(row.closed_eligible),
+        count(row.with_disposition),
+        count(row.without_disposition),
+      ]),
+    }),
+    note: (f) => `${whole(f.closed_eligible_total)} solicitations were far enough past their due date to be counted, including ${whole(f.closed_eligible_other_procurement_law)} under other procurement law.`,
+    read: (v, reads) => ({ label: "Records read", on: reads.read_on }),
+    sources: [
+      ["City Record Online, NYC Open Data", "https://data.cityofnewyork.us/d/dg92-zbpx"],
+      ["Checkbook NYC", "https://www.checkbooknyc.com/"],
+    ],
+    measures: "A solicitation is counted as resolved when the records show an award notice, a cancellation notice or a registered contract. This counts City agency solicitations that were at least 180 days past their due date and had none of those. Solicitations under other procurement law are a separate total.",
+    figures: (f) => [
+      ["Solicitations at least 180 days past due", whole(f.closed_eligible_total)],
+      ["Of those, from City agencies", whole(f.closed_eligible_city_agencies)],
+      ["City agency solicitations with a recorded resolution", whole(f.city_agencies_with_disposition)],
+      ["City agency solicitations with none", whole(f.city_agencies_without_disposition)],
+      ["Under other procurement law", whole(f.closed_eligible_other_procurement_law)],
+    ],
+    limits: [
+      "That a solicitation was abandoned or awarded in secret. A resolution can sit in the City's purchasing system, or under a different procurement number, and never appear in these records.",
+      "Every older solicitation against a registered contract. Registrations used here begin on July 2, 2024, so earlier solicitations were checked mainly against City Record notices.",
+      "Every agency. The table names ten agencies. The other agencies are only in the citywide totals.",
+    ],
+    dated: (v) => `City Record notices through ${longDate(v.snapshot_date)}.`,
+  },
+  {
+    id: "procurement_plan_execution",
+    anchor: "planned-procurements",
+    title: (f) => `${whole(f.unmatched_planned)} procurement plan rows match no solicitation or award`,
+    answer: (f) => `Of ${whole(f.plans)} procurement plan rows, ${whole(f.matched_same_method)} matched a solicitation or award that used the planned method and ${whole(f.matched_method_pivoted)} matched one that used a different method. ${whole(f.unmatched_planned)} had no match, including ${whole(f.unmatched_planned_open_fy)} in a fiscal year that was still open.`,
+    table: (f, d) => ({
+      caption: "Plan rows by fiscal year. A competitive row is one the plan marked for competition",
+      head: ["Fiscal year", "Still open", "Plan rows", "Competitive rows", "Matched the planned method", "Moved to a non-competitive method", "Moved to another method", "No match"],
+      rows: d.by_fiscal_year.map((row) => [
+        String(row.fiscal_year),
+        row.fiscal_year_closed ? "No" : "Yes",
+        count(row.plan_rows),
+        count(row.planned_competitive_rows),
+        count(row.competitive_matched_same_method),
+        count(row.competitive_pivoted_to_noncompetitive),
+        count(row.competitive_pivoted_to_other),
+        count(row.competitive_unmatched_closed + row.competitive_unmatched_open),
+      ]),
+    }),
+    note: (f) => `${whole(f.unmatched_planned_closed_fy)} unmatched rows are in a fiscal year that had already closed, and ${whole(f.unmatched_planned_open_fy)} are in one that was still open. Fiscal year 2025 contributes only a handful of rows.`,
+    read: (v, reads) => ({ label: "Records read", on: reads.read_on }),
+    sources: [
+      ["Mayor's Office of Contract Services", "https://www.nyc.gov/site/mocs/index.page"],
+      ["City Record Online, NYC Open Data", "https://data.cityofnewyork.us/d/dg92-zbpx"],
+      ["Checkbook NYC", "https://www.checkbooknyc.com/"],
+    ],
+    measures: "Each year, agencies publish rows describing procurements they plan to make, including the method they expect to use. This compares those rows with City Record notices and Checkbook NYC registrations. A row counts as matched when a solicitation or award lines up with it, either with the planned method or with a different one.",
+    figures: (f) => [
+      ["Plan rows", whole(f.plans)],
+      ["Matched with the planned method", whole(f.matched_same_method)],
+      ["Matched with a different method", whole(f.matched_method_pivoted)],
+      ["No match", whole(f.unmatched_planned)],
+      ["No match, fiscal year already closed", whole(f.unmatched_planned_closed_fy)],
+      ["No match, fiscal year still open", whole(f.unmatched_planned_open_fy)],
+    ],
+    limits: [
+      "That an unmatched plan was dropped or that an agency broke a rule. The purchase can move to another year, fold into another contract, or appear under a different description.",
+      "A full set of fiscal year 2025 plans. Only a few rows from that year were in the files read.",
+      "That a fiscal year still open should already show a match. Work planned for that year may not have started.",
+    ],
+    dated: (v) => `Plans compared as of ${longDate(v.as_of)}.`,
+  },
+  {
+    id: "contract_closeout",
+    anchor: "payments-after-the-end-date",
+    title: (f) => `${whole(f.post_end_payment_contracts)} expired contracts were paid more than ${whole(f.post_end_grace_days)} days after the end date`,
+    answer: (f) => `Among ${whole(f.expired_contracts)} expired prime contracts, ${whole(f.post_end_payment_contracts)} had payments in one fiscal year more than ${whole(f.post_end_grace_days)} days after the recorded end date. Those payments come to ${dollars(f.post_end_paid_usd)}.`,
+    table: (f, d) => ({
+      caption: "Four agencies named in this count. Other agencies are in the citywide totals and not in this table",
+      head: ["Agency", "Expired contracts", "Paid after the end date", "Paid after the end date, dollars", "Registered amount not shown as spent"],
+      rows: d.top_agencies.map((row) => [
+        row.agency,
+        count(row.expired_contracts),
+        count(row.post_end_payment_contracts),
+        cell(dollars(row.post_end_paid_usd), row.post_end_paid_usd),
+        cell(dollars(row.unspent_usd), row.unspent_usd),
+      ]),
+    }),
+    note: (f) => `The comparison starts from ${whole(f.prime_contracts)} prime contracts. Master-agreement pools and contracts of $100 or less are left out of the expired group.`,
+    read: (v, reads) => ({ label: "Records read", on: reads.read_on }),
+    sources: [["Checkbook NYC", "https://www.checkbooknyc.com/"]],
+    measures: "This takes prime expense contracts whose recorded end date was already past, then counts how many of them had at least $100 in payments issued more than 180 days after that date. The payment count is for one fiscal year. The registered amount not shown as spent is the current registered maximum minus payments recorded against the contract.",
+    figures: (f) => [
+      ["Prime contracts", whole(f.prime_contracts)],
+      ["Expired prime contracts in the comparison", whole(f.expired_contracts)],
+      [`Paid more than ${whole(f.post_end_grace_days)} days after the end date`, whole(f.post_end_payment_contracts)],
+      ["Dollars paid after that wait", dollars(f.post_end_paid_usd)],
+    ],
+    limits: [
+      "That a contract was left unclosed, or that a payment was unauthorized. A final invoice, retainage or an extension can explain a payment after the recorded end date.",
+      "Every agency. The table names four agencies. The other agencies are only in the citywide totals.",
+      "Payments in other fiscal years. The payment count covers one fiscal year.",
+    ],
+    dated: (v) => `Contracts from fiscal years ${v.fiscal_years.first} to ${v.fiscal_years.last}. End dates are read as of ${longDate(v.as_of)}. Payments are from fiscal year ${v.spending_fiscal_year}.`,
+  },
+  {
+    id: "amendment_velocity",
+    anchor: "large-registered-increases",
+    title: (f) => `${whole(f.contracts_with_large_increases)} prime contracts had a large increase in registered value`,
+    answer: (f) => `Of ${whole(f.contracts_compared)} prime contracts compared, ${whole(f.contracts_with_increases)} rose in registered value, including ${whole(f.contracts_with_large_increases)} with a large increase. The increases come to ${dollars(f.positive_increases_usd)}.`,
+    table: (f, d) => ({
+      caption: "Registered increases by the award method printed on the contract",
+      head: ["Award method", "Contracts", "Registered value rose", "Dollars added"],
+      rows: d.by_award_method.map((row) => [
+        row.award_method,
+        count(row.contracts),
+        count(row.contracts_with_increases),
+        cell(dollars(row.positive_increases_usd), row.positive_increases_usd),
+      ]),
+    }),
+    note: (f) => `The comparison leaves out master-agreement pools and nominal registrations. It starts from ${whole(f.prime_contracts)} prime contracts.`,
+    read: (v, reads) => ({ label: "Records read", on: reads.read_on }),
+    sources: [["Checkbook NYC", "https://www.checkbooknyc.com/"]],
+    measures: "This compares the original registered amount with the latest one. An increase counts as large when the amount at least doubled and the original was $100,000 or more, or when the amount rose by at least $5,000,000. The two award-method groups are the ones printed in the source.",
+    figures: (f) => [
+      ["Prime contracts", whole(f.prime_contracts)],
+      ["Contracts compared", whole(f.contracts_compared)],
+      ["Registered value rose", whole(f.contracts_with_increases)],
+      ["Large increase", whole(f.contracts_with_large_increases)],
+      ["Dollars added where the value rose", dollars(f.positive_increases_usd)],
+    ],
+    limits: [
+      "How soon after registration the amount changed, or how many amendments the contract had. Only the original and latest amounts are compared.",
+      "That an increase was improper. A larger registered maximum can be new work the City added.",
+    ],
+    dated: (v) => `Contracts from fiscal years ${v.fiscal_years.first} to ${v.fiscal_years.last}.`,
+  },
+  {
+    id: "prequalified_pools",
+    anchor: "prequalified-list-awards",
+    title: (f) => `${whole(f.prequalified_list_contracts)} contracts were awarded from prequalified lists`,
+    answer: (f) => `${whole(f.prequalified_list_contracts)} of ${whole(f.prime_contracts)} registered prime expense contracts were awarded from prequalified lists, with an original registered value of ${dollars(f.prequalified_list_original_usd)}. Of ${whole(f.groups_assessed_for_concentration)} agency and industry groups with at least five such contracts, ${whole(f.groups_highly_concentrated_by_value)} had one recipient's share of that value above the share the count flags.`,
+    table: (f, d) => ({
+      caption: "Five agency and industry groups named in this count. A group can cover more than one list. No vendor is named",
+      head: ["Agency", "Industry", "Contracts", "Recipients", "Original registered value", "One recipient's share"],
+      rows: d.top_agency_industry_groups.map((row) => [
+        row.agency,
+        row.industry,
+        count(row.contracts),
+        count(row.distinct_winners),
+        cell(dollars(row.original_usd), row.original_usd),
+        cell(percent(row.largest_winner_share_of_positive_original_value), row.largest_winner_share_of_positive_original_value),
+      ]),
+    }),
+    note: (f) => `There are ${whole(f.agency_industry_groups)} agency and industry groups in all. The share uses only positive original amounts, and a group is assessed when it has at least five contracts.`,
+    read: (v, reads) => ({ label: "Records read", on: reads.read_on }),
+    sources: [["Checkbook NYC", "https://www.checkbooknyc.com/"]],
+    measures: "Some awards are made from a list of vendors the City has already found qualified. This counts registered prime expense contracts awarded that way, then groups them by agency and industry. The share is the part of the group's positive original value held by the single recipient who holds the most. The page does not print that recipient's name.",
+    figures: (f) => [
+      ["Prime expense contracts", whole(f.prime_contracts)],
+      ["Awarded from a prequalified list", whole(f.prequalified_list_contracts)],
+      ["Original registered value of those awards", dollars(f.prequalified_list_original_usd)],
+      ["Agency and industry groups", whole(f.agency_industry_groups)],
+      ["Groups with at least five contracts", whole(f.groups_assessed_for_concentration)],
+      ["Groups whose one-recipient share is past the flag in this count", whole(f.groups_highly_concentrated_by_value)],
+    ],
+    limits: [
+      "Who was eligible for a list, invited, turned away or bid and lost. The count is of awards, not of the list itself.",
+      "That an award was improper because one recipient holds a large share of the value.",
+      "Every group. The table names five. The other groups are only in the citywide totals.",
+    ],
+    dated: (v) => `Contracts from fiscal year ${v.fiscal_years.first} through the available part of fiscal year ${v.fiscal_years.last}.`,
+  },
+  {
+    id: "tech_consulting",
+    anchor: "technology-and-consulting",
+    title: (f) => `${whole(f.technology_contracts)} technology contracts and ${whole(f.consulting_contracts)} consulting contracts`,
+    answer: (f) => `Of ${whole(f.prime_contracts)} registered prime expense contracts, ${whole(f.technology_contracts)} were for technology and ${whole(f.consulting_contracts)} were for consulting. The two categories can overlap. ${whole(f.repeat_consulting_agency_vendor_pairs)} agency and vendor pairs had repeat consulting work, and this page names none of them.`,
+    table: (f, d) => ({
+      caption: "Registered amounts by kind of contract. Technology and consulting can describe the same contract",
+      head: ["Kind of contract", "Technology contracts", "Technology, current registered amount", "Consulting contracts", "Consulting, current registered amount"],
+      rows: d.by_contract_type.map((row) => [
+        row.contract_type,
+        count(row.technology_contracts),
+        cell(dollars(row.technology_current_usd), row.technology_current_usd),
+        count(row.consulting_contracts),
+        cell(dollars(row.consulting_current_usd), row.consulting_current_usd),
+      ]),
+    }),
+    note: (f) => `The technology contracts have a current registered amount of ${dollars(f.technology_current_usd)}. Repeat consulting leaves out public entities and utilities, and counts a pair only when it has at least four consulting contracts across at least four fiscal years.`,
+    read: (v, reads) => ({ label: "Records read", on: reads.read_on }),
+    sources: [["Checkbook NYC", "https://www.checkbooknyc.com/"]],
+    measures: "Checkbook NYC marks some prime expense contracts as technology and some as consulting. A contract can be both. This counts each category and shows the current registered amount by the kind of contract. Repeat consulting is a count of agency and vendor pairs, not a list of names.",
+    figures: (f) => [
+      ["Prime expense contracts", whole(f.prime_contracts)],
+      ["Technology", whole(f.technology_contracts)],
+      ["Technology, current registered amount", dollars(f.technology_current_usd)],
+      ["Consulting", whole(f.consulting_contracts)],
+      ["Agency and vendor pairs with repeat consulting", whole(f.repeat_consulting_agency_vendor_pairs)],
+    ],
+    limits: [
+      "How much the City paid. These are registered amounts.",
+      "That an agency could not switch vendors, or that the work was duplicative. A pair with several contracts is only a count.",
+      "Any vendor's name. The repeat count does not list the pairs.",
+    ],
+    dated: (v) => `Contracts from fiscal years ${v.fiscal_years.first} to ${v.fiscal_years.last}.`,
   },
 ];
 
