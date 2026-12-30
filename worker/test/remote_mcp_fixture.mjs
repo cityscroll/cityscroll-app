@@ -437,7 +437,7 @@ export function createRemoteMcpFixtureEnv() {
           "entity-intelligence-lookup": "20261229T104451Z-fixture00017",
           "exam-certification-constellation": "20261229T235202Z-fixture00016",
           "official-lobby-influence-lookup": "20261229T235300Z-fixture00018",
-          "agency-lobbying-funding": "20261225T015426Z-fixture00019",
+          "agency-lobbying-funding": "20261228T015426Z-fixture00019",
           "legal-code": "20261229T235400Z-fixture00020",
           "agency-fiscal-context": "20261230T004500Z-fixture00024",
           "official-committee-memberships-lookup": "20261229T235500Z-fixture00021",
@@ -449,6 +449,7 @@ export function createRemoteMcpFixtureEnv() {
             members: {
               "oath-trial-calendar": "20261229T031402Z-fixture00001",
               "pdc-calendar": "20261228T194814Z-fixture00002",
+              "bsa-calendar": "20261228T200000Z-fixture00027",
             },
           },
           land_use: {
@@ -473,7 +474,7 @@ export function createRemoteMcpFixtureEnv() {
             group_name: "civic",
             members: {
               "official-cfb-influence": "20261229T121740Z-fixture00006",
-              "official-roll-call-session": "20261227T153632Z-fixture00007",
+              "official-roll-call-session": "20261228T153632Z-fixture00007",
               "community-board-budget-register": "20261229T121802Z-fixture00008",
             },
           },
@@ -482,8 +483,8 @@ export function createRemoteMcpFixtureEnv() {
             members: {
               "irs-eo-bmf-ny": "20261229T120823Z-fixture00009",
               "sbs-certified-businesses": "20261223T114852Z-fixture00010",
-              "doing-business": "20261210T145250Z-fixture00011",
-              "nyc-sca-prequalified-firms": "20261214T233046Z-fixture00012",
+              "doing-business": "20261227T145250Z-fixture00011",
+              "nyc-sca-prequalified-firms": "20261224T233046Z-fixture00012",
               "nys-dol-contractor-registry": "20261229T120900Z-fixture00017",
               "dos-entities": "20261229T121100Z-fixture00023",
             },

@@ -936,6 +936,18 @@
         "every_hours": 24,
         "reads": "The City, State and federal records behind the oversight findings"
       },
+      "past-estimates": {
+        "every_hours": 120,
+        "reads": "Past notices, land reviews and board pages behind our estimates"
+      },
+      "capital-projects": {
+        "every_hours": 168,
+        "reads": "The City's capital project budgets and dates"
+      },
+      "certified-businesses": {
+        "every_hours": 336,
+        "reads": "The City's list of certified M/WBE businesses"
+      },
       "small-city-files": {
         "every_hours": 24,
         "reads": "City tables that change seldom, asked each day whether they changed"
@@ -1008,7 +1020,7 @@
       },
       "award_registration_dwell_lookup.json": {
         "kept": "refreshed",
-        "job": "small-city-files",
+        "job": "past-estimates",
         "record_kind": "registration_wait_estimate"
       },
       "bbl_mappluto_centroids_lookup.json": {
@@ -1076,12 +1088,12 @@
       },
       "community_board_minutes_gap.json": {
         "kept": "refreshed",
-        "job": "nightly-data-update",
+        "job": "past-estimates",
         "record_kind": "board_minutes_check"
       },
       "community_board_minutes_scorecard.json": {
         "kept": "refreshed",
-        "job": "small-city-files",
+        "job": "past-estimates",
         "record_kind": "board_minutes_check"
       },
       "community_board_money.json": {
@@ -1169,12 +1181,12 @@
       },
       "facility_history_lookup.json": {
         "kept": "refreshed",
-        "job": "full-refresh",
+        "job": "capital-projects",
         "record_kind": "capital_projects"
       },
       "facility_search.json": {
         "kept": "refreshed",
-        "job": "full-refresh",
+        "job": "capital-projects",
         "record_kind": "capital_projects"
       },
       "first_class_freshness_report.json": {
@@ -1445,12 +1457,12 @@
       },
       "property_disposition_timing_model.json": {
         "kept": "refreshed",
-        "job": "nightly-data-update",
+        "job": "past-estimates",
         "record_kind": "property_sale_estimate"
       },
       "property_sources/property_disposition_history.json": {
         "kept": "refreshed",
-        "job": "nightly-data-update",
+        "job": "past-estimates",
         "record_kind": "property_sale_estimate"
       },
       "public_body_calendar_contracts.json": {
@@ -1491,17 +1503,17 @@
       },
       "rules_adoption_lag_model.json": {
         "kept": "refreshed",
-        "job": "nightly-data-update",
+        "job": "past-estimates",
         "record_kind": "rule_timing_estimate"
       },
       "sbs_certified_businesses/facets.json": {
         "kept": "refreshed",
-        "job": "full-refresh",
+        "job": "certified-businesses",
         "record_kind": "mwbe_certified_businesses"
       },
       "sbs_certified_businesses/names.json": {
         "kept": "refreshed",
-        "job": "full-refresh",
+        "job": "certified-businesses",
         "record_kind": "mwbe_certified_businesses"
       },
       "served_coverage_snapshot.json": {
@@ -1557,7 +1569,7 @@
       },
       "zoning_statistics.json": {
         "kept": "refreshed",
-        "job": "nightly-data-update",
+        "job": "past-estimates",
         "record_kind": "land_review_estimate"
       }
     }
