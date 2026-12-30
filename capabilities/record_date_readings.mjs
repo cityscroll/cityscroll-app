@@ -14,6 +14,16 @@ const groupReading = (id, group, members) => Object.freeze({
 // by the time its source was read.
 const datasetReading = (id, datasets) => Object.freeze({ id, datasets: Object.freeze({ ...datasets }), kinds: Object.freeze(Object.values(datasets)) });
 
+// Files kept with the site rather than published on their own. Each one says
+// inside when its source was read, and the served copy is the one asked. A
+// published dataset is named by its id when its release is newer than its contents.
+const servedPath = (name) => (name.startsWith("/") ? name : `/data/${name.replaceAll("-", "_")}.json`);
+const fileReading = (id, files) => Object.freeze({
+  id,
+  files: Object.freeze(Object.fromEntries(Object.entries(files).map(([kind, [path, field]]) => [kind, Object.freeze({ path: servedPath(path), field })]))),
+  kinds: Object.freeze(Object.keys(files)),
+});
+
 // A question that matches nothing dates the whole collection, not one row of it.
 const MATCHES_NOTHING = "zzqx zzqx";
 
@@ -80,6 +90,19 @@ export const RECORD_DATE_READINGS = Object.freeze([
     "legal-code": "legal_code",
     "official-committee-memberships-lookup": "council_committee_memberships",
     "ulurp-recommendations-lookup": "borough_president_recommendations",
+  }),
+  datasetReading("plans-and-companies", {
+    "procurement-planning-payload": "procurement_plans",
+    "entity-intelligence-lookup": "vendors",
+  }),
+  fileReading("site-files", {
+    construction_notice_projects: ["/data/procurement_project_context.json", "source_scope.solicitations.extract_date"],
+    open_contract_addresses: ["/data/contract_action_address_locations.json", "built_at"],
+    board_minutes_check: ["/data/community_board_minutes_gap.json", "as_of"],
+    registration_wait_estimate: ["award-registration-dwell-lookup", "generated_at"],
+    rule_timing_estimate: ["/data/rules_adoption_lag_model.json", "source.observed_at"],
+    property_sale_estimate: ["/data/property_sources/property_disposition_history.json", "observed_at"],
+    land_review_estimate: ["/data/zoning_statistics.json", "generated_at"],
   }),
   Object.freeze({ id: "payroll-titles", store: "payroll_titles", kinds: Object.freeze(["payroll_titles"]) }),
   reading("search", "search_federated", { query: MATCHES_NOTHING, limit: 1, scope: ["consultations", "parcels"] }, ["consultations", "parcels"]),

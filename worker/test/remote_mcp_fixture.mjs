@@ -412,6 +412,8 @@ export function createRemoteMcpFixtureEnv() {
           "dob-cofo-lookup": "20261229T235053Z-fixture00013",
           "tax-lien-sale-bbl": "20261229T235249Z-fixture00014",
           "mih-project-lookup": "20261229T235246Z-fixture00015",
+          "procurement-planning-payload": "20261229T231229Z-fixture00016",
+          "entity-intelligence-lookup": "20261227T164451Z-fixture00017",
           "exam-certification-constellation": "20261229T235202Z-fixture00016",
           "official-lobby-influence-lookup": "20261229T235300Z-fixture00018",
           "agency-lobbying-funding": "20261225T015426Z-fixture00019",

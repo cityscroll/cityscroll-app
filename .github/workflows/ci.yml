@@ -689,6 +689,11 @@ jobs:
         # Pull-request CI is deterministic. The daily source-contract workflow owns live
         # upstream checks and opens an issue when a publisher drifts.
         run: node tools/verify_source_contracts.mjs
+      - name: Every data file read is kept up to date
+        if: matrix.family == 'static-standards'
+        # Refuses a data file that site or connector code reads when no job, data build
+        # or stated reason answers for how old it can get.
+        run: node tools/verify_served_file_refresh.mjs
       - name: Warehouse serve refresh-to-publish contract
         if: matrix.family == 'static-standards'
         run: |

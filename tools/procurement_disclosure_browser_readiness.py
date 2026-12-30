@@ -9,11 +9,26 @@ cannot pass.
 
 from __future__ import annotations
 
+import json
+import pathlib
 import re
 from urllib.parse import parse_qs, urlparse
 
 MUSEUM_NOTICE_ID = "20260810048"
 SEARCH_QUERY = "ACEDCA215"
+
+
+def served_project(notice_id):
+    """The capital project the site's own file relates to this notice.
+
+    The file is read again every night, so a page is held to the figure in it.
+    """
+    path = pathlib.Path(__file__).resolve().parents[1] / "site" / "data" / "procurement_project_context.json"
+    relations = json.loads(path.read_text(encoding="utf-8"))["relations"]
+    return next(row["capital_project"] for row in relations if row["solicitation"]["request_id"] == notice_id)
+
+
+MUSEUM_BUDGET = f"{int(float(served_project(MUSEUM_NOTICE_ID)['project_budget'])):,}"
 
 # Child of the 180s parent collector. Per-step caps stay inside that deadline
 # even when every viewport times out.
@@ -284,7 +299,7 @@ def project_assertions(snapshot, html, notice_id):
         "project_context_visible": bool(project.get("visible")) and owned,
         "has_BCM_HVAC": "BCM-HVAC" in text or "BCM-HVAC" in content,
         "has_ACEDCA215": "ACEDCA215" in text or "ACEDCA215" in content,
-        "has_budget": ("19,905,485" in text) or ("19905485" in content) or ("19,905,485" in content),
+        "has_budget": MUSEUM_BUDGET in text or MUSEUM_BUDGET in content or MUSEUM_BUDGET.replace(",", "") in content,
     }
 
 

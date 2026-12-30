@@ -35,6 +35,7 @@ from cityscroll_browser import sync_playwright
 from procurement_disclosure_browser_readiness import (
     GOTO_TIMEOUT_MS,
     LINK_POLL_TIMEOUT_MS,
+    MUSEUM_BUDGET,
     MUSEUM_NOTICE_ID,
     MUSEUM_READY_TIMEOUT_MS,
     NAVIGATION_TIMEOUT_MS,
@@ -772,7 +773,7 @@ def _project_section(notice_id: str) -> str:
         f'<section class="project-context" data-project-context="1" '
         f'data-project-context-notice-id="{notice_id}">'
         "<h2>The wider project</h2>"
-        "<p>BCM-HVAC Upgrades ACEDCA215 budget 19,905,485</p>"
+        f"<p>BCM-HVAC Upgrades ACEDCA215 budget {MUSEUM_BUDGET}</p>"
         "</section>"
     )
 
