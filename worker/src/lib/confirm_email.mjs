@@ -19,6 +19,7 @@ const LENS_LABEL = {
   mandates: "Mandates",
   obligations: "Mandates",
   legal_code: "Administrative Code provisions",
+  lead: "Lead updates",
   entity: "Agency or vendor",
 };
 const usd = (n) => "$" + Number(n).toLocaleString("en-US");
@@ -86,6 +87,9 @@ export function describeFilter(lens, filter) {
   if (lens === "legal_code") {
     const citation = String(f.provision_id || "").replace(/^nyc-administrative-code:/i, "§ ");
     return `Administrative Code ${citation || "provision"} — exact provision changes`;
+  }
+  if (lens === "lead") {
+    return `Lead ${String(f.lead_slug || "").trim() || "updates"} — new cases`;
   }
   if (lens === "meetings" && f.matter_ref) {
     const matterId = String(f.matter_ref).split(":").at(-1) || f.matter_ref;

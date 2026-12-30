@@ -9,6 +9,7 @@
 // FAIL CLOSED: returns 503 until TOKEN_SECRET + mail + SUBS are configured.
 // Turnstile and rate limits run before any write or email send.
 
+import committedLeads from "../../site/data/leads.json" with { type: "json" };
 import { isMailConfigured } from "./lib/mail_transport.mjs";
 import { prepareWatchFilter, resolveLens } from "./lib/filter.mjs";
 import {
@@ -50,7 +51,7 @@ import {
 
 const SUBSCRIBABLE = new Set([
   "money", "people", "land", "property", "rules", "meetings", "district", "entity", "award",
-  "mandates", "obligations", "legal_code",
+  "mandates", "obligations", "legal_code", "lead",
 ]);
 const UNSUBSCRIBE_TTL_SECONDS = 60 * 24 * 3600;
 const MAX_SUB_PER_IP_DAY = 20;
@@ -119,6 +120,12 @@ export async function handleSubscribe(req, env, { verifyTurnstile = verifySignup
     const filter = prepared.filter;
     if (lens === "legal_code" && !filter.provision_id) {
       return reply(req, { ok: false, reason: "unsupported-scope" }, 400, cors);
+    }
+    if (lens === "lead") {
+      const leadsMap = (env?.LEADS_READ_MODEL || committedLeads)?.leads || {};
+      if (!filter.lead_slug || !Object.hasOwn(leadsMap, filter.lead_slug)) {
+        return reply(req, { ok: false, reason: "unsupported-scope" }, 400, cors);
+      }
     }
     const explicitSource = normalizeSignupSource(body.source, null, env);
     const sub = buildSubscription({

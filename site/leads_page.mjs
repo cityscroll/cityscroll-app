@@ -9,6 +9,7 @@
 
 import { LEADS_LIMITS, LEAD_MATCH_STATUSES, listLeads, normalizeLeadsListInput } from "../capabilities/leads.mjs";
 import { LEAD_CHANGES_PATH, summarizeLeadChanges } from "../capabilities/lead_changes.mjs";
+import { LEAD_FEED_CONTENT_TYPE, renderLeadAtomFeed } from "../capabilities/lead_feed.mjs";
 import { parseDatedSegment } from "../capabilities/lead_history.mjs";
 import committedFeaturedOverride from "./data/lead_featured_override.json" with { type: "json" };
 import { officialSourceLink } from "./affordance_grammar.mjs";
@@ -44,6 +45,9 @@ const day = (civilDay) => `<time datetime="${esc(civilDay)}">${esc(FORMAT_DAY.fo
 /** What a Leads address asks for, or null when it is another page. */
 export function leadsRoute(pathname) {
   const value = String(pathname || "");
+  if (value === "/leads/feed.xml") return { kind: "feed", slug: null, slash: false };
+  const leadFeed = /^\/leads\/([^/]+?)\/feed\.xml$/.exec(value);
+  if (leadFeed) return { kind: "feed", slug: leadFeed[1], slash: false };
   const front = /^\/leads(\/)?$/.exec(value);
   if (front) return { kind: "front", slash: Boolean(front[1]) };
   const card = /^\/leads\/([^/]+?)\/card\.svg$/.exec(value);
@@ -545,6 +549,7 @@ export function renderLeadsFrontPage(document, { search = "", inputSha256 = "", 
 <title>Leads: ${esc(HEADLINE.toLowerCase())} · CityScroll</title>
 <meta name="description" content="${esc(DESCRIPTION)}">
 <link rel="canonical" href="${LEADS_PAGE_URL}">
+<link rel="alternate" type="application/atom+xml" title="CityScroll Leads — New cases" href="/leads/feed.xml">
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 ${renderCivicDocumentAssets("/")}
 <style>${STYLE}</style>${inputSha256 ? `\n<meta name="input-sha256" content="${esc(inputSha256)}">` : ""}
@@ -646,4 +651,44 @@ export async function handleLeadsFrontPage(request, route, { read, readChanges =
     status: 200,
     headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300", "X-Content-Type-Options": "nosniff" },
   });
+}
+
+/** Answers /leads/feed.xml (all leads) and /leads/<slug>/feed.xml (one lead) as Atom XML. */
+export async function handleLeadsFeed(request, route, { read, readChanges = null, notFound }) {
+  try {
+    const [answer, changesAnswer] = await Promise.all([
+      read(LEADS_PAGE_DATA_PATH),
+      typeof readChanges === "function" ? Promise.resolve(readChanges(`/${LEAD_CHANGES_PATH}`)).catch(() => null) : Promise.resolve(null),
+    ]);
+    if (!answer?.ok) {
+      return new Response("This feed could not be read. Please try again.", {
+        status: 503,
+        headers: { "Content-Type": "text/plain; charset=utf-8", "Retry-After": "60", "Cache-Control": "no-store" },
+      });
+    }
+    const leadsDoc = JSON.parse(await answer.text());
+    let changesDoc = null;
+    if (changesAnswer?.ok) {
+      try {
+        changesDoc = JSON.parse(await changesAnswer.text());
+      } catch {
+        changesDoc = null;
+      }
+    }
+    const xml = renderLeadAtomFeed({ leadsDocument: leadsDoc, changesDocument: changesDoc, slug: route.slug || null });
+    if (xml === null) return notFound();
+    return new Response(request.method === "HEAD" ? null : xml, {
+      status: 200,
+      headers: {
+        "Content-Type": LEAD_FEED_CONTENT_TYPE,
+        "Cache-Control": "public, max-age=300",
+        "X-Content-Type-Options": "nosniff",
+      },
+    });
+  } catch {
+    return new Response("This feed could not be read. Please try again.", {
+      status: 503,
+      headers: { "Content-Type": "text/plain; charset=utf-8", "Retry-After": "60", "Cache-Control": "no-store" },
+    });
+  }
 }

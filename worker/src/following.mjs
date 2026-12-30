@@ -1,3 +1,5 @@
+import committedLeads from "../../site/data/leads.json" with { type: "json" };
+import { projectLeadDetail } from "../../capabilities/leads.mjs";
 import { publicDocumentCache, publicDocumentUrl } from "./lib/public_document_cache.mjs";
 import suggestedTemplates from "../../site/data/following_procurement_suggestions.json" with { type: "json" };
 import {
@@ -150,7 +152,52 @@ function previewItemFromRow(row) {
   return { excerpt };
 }
 
+function latestLeadReadDate(lead, fallback) {
+  let latest = "";
+  const readings = Array.isArray(lead?.what_was_read) ? lead.what_was_read : [];
+  for (const r of readings) {
+    if (typeof r?.read_on === "string" && r.read_on > latest) latest = r.read_on;
+  }
+  return latest || fallback;
+}
+
 async function previewFor(watch, fetchImpl, todayISO = new Date().toISOString().slice(0, 10), env = {}, options = {}) {
+  if (watch?.lens === "lead") {
+    const slug = String(watch?.filter?.lead_slug || "").trim();
+    const leadsDoc = env?.LEADS_READ_MODEL || committedLeads;
+    let lead = null;
+    try {
+      lead = slug ? projectLeadDetail(leadsDoc, slug) : null;
+    } catch {
+      lead = null;
+    }
+    if (!lead) {
+      return {
+        items: [],
+        count: 0,
+        error: "That lead is not published. Choose a lead from /leads/ to follow.",
+        status: "not_found",
+        availabilityCounts: null,
+      };
+    }
+    const readOn = latestLeadReadDate(lead, leadsDoc.generated_at || todayISO);
+    const outOf = `${Number(lead.count).toLocaleString("en-US")} of ${Number(lead.out_of).toLocaleString("en-US")} ${lead.out_of_label}`;
+    return {
+      items: [{
+        id: `lead:${lead.slug}`,
+        title: lead.title,
+        url: `${SITE_ORIGIN}/leads/${lead.slug}`,
+        link: `${SITE_ORIGIN}/leads/${lead.slug}`,
+        agency: lead.mismatch_kind,
+        date: readOn,
+        summary: `${outOf}. Usually: ${lead.ordinary_explanations?.[0] || ""}`,
+      }],
+      count: 1,
+      error: null,
+      status: "complete",
+      availabilityCounts: null,
+    };
+  }
   // Money/entity previews read the procurement digest snapshot; load it lazily on
   // first use (off the Worker startup path — error 10021) before compiling or
   // evaluating. Other lenses never trigger the ~11MB parse into the request heap.
