@@ -6,7 +6,6 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import { LEAD_CHANGES_SCHEMA } from "../capabilities/lead_changes.mjs";
-import { projectLeadDetail } from "../capabilities/leads.mjs";
 import {
   LEAD_ALERT_CASES_MAX,
   LEAD_FEED_CONTENT_TYPE,
@@ -15,9 +14,13 @@ import {
 } from "../capabilities/lead_feed.mjs";
 import edge from "../site/pages_edge.mjs";
 import { renderLeadDetailPage } from "../site/lead_page.mjs";
-import { handleFollowing } from "../worker/src/following.mjs";
+// worker/src/following.mjs and worker/src/subscribe.mjs are deliberately not
+// imported here: they pull in worker-only npm dependencies (optin-token) that
+// this root test family does not provision. The /following/ lead preview and
+// the /subscribe lead-slug validation are proven in
+// worker/test/lead_follow.test.mjs. worker/src/lib/filter.mjs is
+// dependency-free, so the filter contract stays here.
 import { prepareWatchFilter } from "../worker/src/lib/filter.mjs";
-import { handleSubscribe } from "../worker/src/subscribe.mjs";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const committedLeadsText = read("site/data/leads.json");
@@ -219,33 +222,8 @@ test("lead alert job sends exactly one message for a followed lead with new case
   assert.equal(sentMessages.length, 1);
 });
 
-test("Following filter validation, /subscribe validation, and /following/ preview support lens=lead", async () => {
+test("Following filter validation supports lens=lead", () => {
   const valid = prepareWatchFilter("lead", { lead_slug: SLUG_CHANGED });
   assert.equal(valid.ok, true);
   assert.deepEqual(valid.filter, { lead_slug: SLUG_CHANGED });
-
-  // /following/ preview shows the lead title, count, and link.
-  const previewRes = await handleFollowing(
-    new Request(`https://cityscroll.org/following/?lens=lead&lead_slug=${SLUG_CHANGED}`),
-    { LEADS_READ_MODEL: committedLeads },
-  );
-  assert.equal(previewRes.status, 200);
-  const previewHtml = await previewRes.text();
-  const projected = projectLeadDetail(committedLeads, SLUG_CHANGED);
-  assert.match(previewHtml, new RegExp(projected.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
-  assert.match(previewHtml, new RegExp(`href="(?:https://cityscroll\\.org)?/leads/${SLUG_CHANGED}"`));
-
-  // /subscribe rejects an unknown lead slug with 400 unsupported-scope.
-  const badSub = await handleSubscribe(
-    new Request("https://api.cityscroll.org/subscribe", {
-      method: "POST",
-      headers: { "content-type": "application/json", origin: "https://cityscroll.org" },
-      body: JSON.stringify({ email: "reader@example.org", lens: "lead", filter: { lead_slug: "not-a-real-lead" } }),
-    }),
-    { TOKEN_SECRET: "test-secret", RESEND_API_KEY: "test-key", SUBS: memoryKv(), ALERT_STATE: memoryKv(), LEADS_READ_MODEL: committedLeads },
-    { verifyTurnstile: async () => ({ ok: true, status: 200 }) },
-  );
-  assert.equal(badSub.status, 400);
-  const badBody = await badSub.json();
-  assert.equal(badBody.reason, "unsupported-scope");
 });
