@@ -465,6 +465,19 @@ export function createRemoteMcpFixtureEnv() {
               "dos-entities": "20261229T121100Z-fixture00023",
             },
           },
+          residual_buildings_dob_parcels: {
+            group_name: "residual_buildings_dob_parcels",
+            members: {
+              "e-designation-project-digest": "20261228T012243Z-fixture00024",
+              "later-housing-activity": "20261228T012309Z-fixture00025",
+            },
+          },
+          residual_geography_boundaries: {
+            group_name: "residual_geography_boundaries",
+            members: {
+              "neighborhood-gazetteer": "20261228T012334Z-fixture00026",
+            },
+          },
         },
       }),
       DB,

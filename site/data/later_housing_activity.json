@@ -1,9 +1,9 @@
 {
   "schema": "cityscroll.later_housing_activity.v1",
-  "generated_at": "2026-08-31T00:00:00.000Z",
+  "generated_at": "2026-12-30T01:23:09.052Z",
   "source_dataset": "br6q-ssj3",
   "source_dataset_name": "Housing Database Project Level Files",
-  "source_vintage": "2026-03-16",
+  "source_vintage": "2026-09-30",
   "match_version": "ldp17_exact_bbl_post_milestone_v1",
   "digests": {
     "2022K0441": {
@@ -28,7 +28,7 @@
       "matched_job_count": 1,
       "pre_milestone_event_count": 26,
       "source_dataset": "br6q-ssj3",
-      "source_vintage": "2026-03-16",
+      "source_vintage": "2026-09-30",
       "match_version": "ldp17_exact_bbl_post_milestone_v1",
       "events": [
         {
@@ -51,9 +51,9 @@
           "ownership": "Private For-Profit: Corporation",
           "source_dataset": "br6q-ssj3",
           "source_dataset_name": "Housing Database Project Level Files",
-          "source_row_id": "row-gc2h.4hkz-wc9y",
-          "source_vintage": "2026-03-16",
-          "source_url": "https://data.cityofnewyork.us/resource/br6q-ssj3.json?$where=:id='row-gc2h.4hkz-wc9y'",
+          "source_row_id": "row-q8gs.r5wj-dpt3",
+          "source_vintage": "2026-09-30",
+          "source_url": "https://data.cityofnewyork.us/resource/br6q-ssj3.json?$where=:id='row-q8gs.r5wj-dpt3'",
           "match_method": "exact_bbl_and_post_milestone_event",
           "match_version": "ldp17_exact_bbl_post_milestone_v1",
           "match_basis": {
@@ -89,7 +89,7 @@
       "matched_job_count": 1,
       "pre_milestone_event_count": 1,
       "source_dataset": "br6q-ssj3",
-      "source_vintage": "2026-03-16",
+      "source_vintage": "2026-09-30",
       "match_version": "ldp17_exact_bbl_post_milestone_v1",
       "events": [
         {
@@ -109,12 +109,12 @@
           "units_proposed": 341,
           "units_net": 341,
           "units_certificate_of_occupancy": null,
-          "ownership": "Government, City: City Agency",
+          "ownership": "Private Non-Profit: Unspecified",
           "source_dataset": "br6q-ssj3",
           "source_dataset_name": "Housing Database Project Level Files",
-          "source_row_id": "row-6m8p.f92y-bnxw",
-          "source_vintage": "2026-03-16",
-          "source_url": "https://data.cityofnewyork.us/resource/br6q-ssj3.json?$where=:id='row-6m8p.f92y-bnxw'",
+          "source_row_id": "row-vna4-euhw-m8qw",
+          "source_vintage": "2026-09-30",
+          "source_url": "https://data.cityofnewyork.us/resource/br6q-ssj3.json?$where=:id='row-vna4-euhw-m8qw'",
           "match_method": "exact_bbl_and_post_milestone_event",
           "match_version": "ldp17_exact_bbl_post_milestone_v1",
           "match_basis": {
@@ -141,7 +141,7 @@
       "matched_job_count": 1,
       "pre_milestone_event_count": 2,
       "source_dataset": "br6q-ssj3",
-      "source_vintage": "2026-03-16",
+      "source_vintage": "2026-09-30",
       "match_version": "ldp17_exact_bbl_post_milestone_v1",
       "events": [
         {
@@ -164,9 +164,9 @@
           "ownership": "Private For-Profit: Corporation",
           "source_dataset": "br6q-ssj3",
           "source_dataset_name": "Housing Database Project Level Files",
-          "source_row_id": "row-bbad.jhhv~bnsr",
-          "source_vintage": "2026-03-16",
-          "source_url": "https://data.cityofnewyork.us/resource/br6q-ssj3.json?$where=:id='row-bbad.jhhv~bnsr'",
+          "source_row_id": "row-6263~bjwb.rk7a",
+          "source_vintage": "2026-09-30",
+          "source_url": "https://data.cityofnewyork.us/resource/br6q-ssj3.json?$where=:id='row-6263~bjwb.rk7a'",
           "match_method": "exact_bbl_and_post_milestone_event",
           "match_version": "ldp17_exact_bbl_post_milestone_v1",
           "match_basis": {
@@ -191,7 +191,7 @@
       "matched_job_count": 0,
       "pre_milestone_event_count": 5,
       "source_dataset": "br6q-ssj3",
-      "source_vintage": "2026-03-16",
+      "source_vintage": "2026-09-30",
       "match_version": "ldp17_exact_bbl_post_milestone_v1",
       "events": []
     },
@@ -210,7 +210,7 @@
       "matched_job_count": 0,
       "pre_milestone_event_count": 2,
       "source_dataset": "br6q-ssj3",
-      "source_vintage": "2026-03-16",
+      "source_vintage": "2026-09-30",
       "match_version": "ldp17_exact_bbl_post_milestone_v1",
       "events": []
     },
@@ -229,7 +229,7 @@
       "matched_job_count": 0,
       "pre_milestone_event_count": 0,
       "source_dataset": "br6q-ssj3",
-      "source_vintage": "2026-03-16",
+      "source_vintage": "2026-09-30",
       "match_version": "ldp17_exact_bbl_post_milestone_v1",
       "events": []
     },
@@ -250,7 +250,7 @@
       "matched_job_count": 1,
       "pre_milestone_event_count": 3,
       "source_dataset": "br6q-ssj3",
-      "source_vintage": "2026-03-16",
+      "source_vintage": "2026-09-30",
       "match_version": "ldp17_exact_bbl_post_milestone_v1",
       "events": [
         {
@@ -273,9 +273,9 @@
           "ownership": "Private For-Profit: Corporation",
           "source_dataset": "br6q-ssj3",
           "source_dataset_name": "Housing Database Project Level Files",
-          "source_row_id": "row-kq4r.2v6i~v9pu",
-          "source_vintage": "2026-03-16",
-          "source_url": "https://data.cityofnewyork.us/resource/br6q-ssj3.json?$where=:id='row-kq4r.2v6i~v9pu'",
+          "source_row_id": "row-u9vw-6rpy.czrs",
+          "source_vintage": "2026-09-30",
+          "source_url": "https://data.cityofnewyork.us/resource/br6q-ssj3.json?$where=:id='row-u9vw-6rpy.czrs'",
           "match_method": "exact_bbl_and_post_milestone_event",
           "match_version": "ldp17_exact_bbl_post_milestone_v1",
           "match_basis": {
@@ -303,9 +303,9 @@
           "ownership": "Private For-Profit: Corporation",
           "source_dataset": "br6q-ssj3",
           "source_dataset_name": "Housing Database Project Level Files",
-          "source_row_id": "row-kq4r.2v6i~v9pu",
-          "source_vintage": "2026-03-16",
-          "source_url": "https://data.cityofnewyork.us/resource/br6q-ssj3.json?$where=:id='row-kq4r.2v6i~v9pu'",
+          "source_row_id": "row-u9vw-6rpy.czrs",
+          "source_vintage": "2026-09-30",
+          "source_url": "https://data.cityofnewyork.us/resource/br6q-ssj3.json?$where=:id='row-u9vw-6rpy.czrs'",
           "match_method": "exact_bbl_and_post_milestone_event",
           "match_version": "ldp17_exact_bbl_post_milestone_v1",
           "match_basis": {
@@ -333,9 +333,9 @@
           "ownership": "Private For-Profit: Corporation",
           "source_dataset": "br6q-ssj3",
           "source_dataset_name": "Housing Database Project Level Files",
-          "source_row_id": "row-kq4r.2v6i~v9pu",
-          "source_vintage": "2026-03-16",
-          "source_url": "https://data.cityofnewyork.us/resource/br6q-ssj3.json?$where=:id='row-kq4r.2v6i~v9pu'",
+          "source_row_id": "row-u9vw-6rpy.czrs",
+          "source_vintage": "2026-09-30",
+          "source_url": "https://data.cityofnewyork.us/resource/br6q-ssj3.json?$where=:id='row-u9vw-6rpy.czrs'",
           "match_method": "exact_bbl_and_post_milestone_event",
           "match_version": "ldp17_exact_bbl_post_milestone_v1",
           "match_basis": {

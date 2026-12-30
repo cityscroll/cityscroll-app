@@ -177,12 +177,14 @@ function compactLookup(model, ntaByBbl) {
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const rows = parseCsv(readFileSync(args.csv, "utf8"));
-  const generatedAt = "2026-08-03T04:27:32Z";
+  const generatedAt = args.check ? JSON.parse(readFileSync(SUMMARY_PATH, "utf8")).generated_at : new Date().toISOString();
   const model = buildTaxLienSaleModel(rows, {
-    holdout_cycle: "2025-02-01",
     generated_at: generatedAt,
     schedules: SCHEDULES,
   });
+  if (!SCHEDULES[model.holdout.cycle_id]) {
+    throw new Error(`the City listed a new sale cycle, ${model.holdout.cycle_id}; add its sale date and deadline to SCHEDULES`);
+  }
   const wanted = new Set(rows.map(taxLienBbl).filter(Boolean));
   const ntaByBbl = args.pluto ? await buildNtaMap(args.pluto, args.ntaTract, wanted) : new Map();
   const areas = buildTaxLienAreaAggregates(rows, ntaByBbl);
