@@ -478,7 +478,7 @@
             "basis": null
           },
           "cityscroll_checked_acquired": {
-            "at": "2026-12-29T09:03:53.623Z",
+            "at": "2026-12-29T13:44:21.097Z",
             "state": "KNOWN",
             "basis": "cityscroll_acquisition"
           },
@@ -500,7 +500,7 @@
           "max_date": null
         },
         "publisher_vintage": null,
-        "retrieved_at": "2026-12-29T09:03:53.623Z",
+        "retrieved_at": "2026-12-29T13:44:21.097Z",
         "expected_lag_tolerance_days": 45,
         "current_lag": {
           "value": null,
@@ -687,7 +687,7 @@
             "basis": null
           },
           "cityscroll_serving": {
-            "at": "2026-08-06T00:03:31.348Z",
+            "at": "2026-12-30T00:57:56.471Z",
             "state": "KNOWN",
             "basis": "cityscroll_materialization"
           }
@@ -1867,7 +1867,7 @@
             "basis": null
           },
           "cityscroll_serving": {
-            "at": "2026-08-05T00:00:00.000Z",
+            "at": "2026-12-30T00:56:31.747Z",
             "state": "KNOWN",
             "basis": "cityscroll_materialization"
           }
@@ -2168,7 +2168,7 @@
             "basis": null
           },
           "cityscroll_checked_acquired": {
-            "at": "2026-12-23T03:17:27.750Z",
+            "at": "2026-12-30T04:55:36.996Z",
             "state": "KNOWN",
             "basis": "cityscroll_acquisition"
           },
