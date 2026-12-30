@@ -100,6 +100,7 @@ export const PAGE_FAMILY_DISCOVERY = Object.freeze([
   Object.freeze({ surface_id: "capital-projects", route_family: "information-capital-projects", disposition: "inherited_chrome", render_owner: "site/civic_document_chrome.mjs", ai_entry: "mast" }),
   Object.freeze({ surface_id: "mta-contract", route_family: "record-mta-contract", disposition: "inherited_chrome", render_owner: "site/civic_document_chrome.mjs", ai_entry: "mast" }),
   Object.freeze({ surface_id: "mta-contracts", route_family: "information-mta-contracts", disposition: "inherited_chrome", render_owner: "site/civic_document_chrome.mjs", ai_entry: "mast" }),
+  Object.freeze({ surface_id: "lead", route_family: "record-lead", disposition: "inherited_chrome", render_owner: "site/civic_document_chrome.mjs", ai_entry: "mast" }),
   Object.freeze({ surface_id: "leads", route_family: "information-leads", disposition: "inherited_chrome", render_owner: "site/civic_document_chrome.mjs", ai_entry: "mast" }),
   Object.freeze({ surface_id: "investigate", route_family: "information-investigate", disposition: "inherited_chrome", render_owner: "site/civic_document_chrome.mjs", ai_entry: "mast" }),
   Object.freeze({ surface_id: "capability-compare", route_family: "information-capability-compare", disposition: "standalone_link", render_owner: "site/contracts-capability-compare.html", ai_entry: "backhome" }),
