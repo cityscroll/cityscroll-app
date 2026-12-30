@@ -67,6 +67,7 @@ export const RECORD_KINDS = Object.freeze({
   community_boards: kind("Community boards", 45, COMMUNITY_BOARDS, "When a board changes", "non-council-board-minutes"),
   appointments: kind("City job appointments", 7, CITY_RECORD, "Every weekday", "city-record"),
   council_votes: kind("City Council roll-call votes", 14, "https://legistar.council.nyc.gov/Legislation.aspx", "After each Council vote", null),
+  council_matters: kind("City Council matter pages", 7, "https://legistar.council.nyc.gov/Legislation.aspx", "After each Council meeting", null),
   board_budget_requests: kind("Community board budget requests", 240, "https://www.nyc.gov/site/omb/publications/community-board-budget-register.page", "Yearly", "omb-community-board-budget-requests"),
   city_property_actions: kind("City property sales and leases", 14, "https://www.nyc.gov/site/dcas/business/real-estate-services.page", "Monthly", null),
   ny_nonprofits: kind("NY tax-exempt nonprofits (IRS)", 30, "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf", "Monthly", "irs-eo-bmf-ny"),

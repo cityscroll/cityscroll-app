@@ -118,6 +118,7 @@ export const RECORD_DATE_READINGS = Object.freeze([
     rule_timing_estimate: ["/data/rules_adoption_lag_model.json", "source.observed_at"],
     property_sale_estimate: ["/data/property_sources/property_disposition_history.json", "observed_at"],
     land_review_estimate: ["/data/zoning_statistics.json", "generated_at"],
+    council_matters: ["legislative-matter-lookup", "generated_at"],
   }),
   Object.freeze({ id: "payroll-titles", store: "payroll_titles", kinds: Object.freeze(["payroll_titles"]) }),
   reading("search", "search_federated", { query: MATCHES_NOTHING, limit: 1, scope: ["consultations", "parcels"] }, ["consultations", "parcels"]),
