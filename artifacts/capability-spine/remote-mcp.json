@@ -8,7 +8,7 @@
   "evidence_class": "local_protocol_interop",
   "evidence_notes": "Exercises the current MCP SDK client against handleMcp() with the client transport's fetch overridden to dispatch in-process. It proves protocol and semantic parity, not that a deployed https://api.cityscroll.org/mcp endpoint is reachable.",
   "execution_environment": "node-intercepted-transport-fixture",
-  "fixture_sha256": "70679a23c9e9bc4f4c9d5f2fe6d91afa8d6050fec040e69858615b236fa0ef98",
+  "fixture_sha256": "9265c20dd6f84fa38ddea0463872af6fd16d9098109dfe783b31a3867b638648",
   "layers": {
     "adapter_policy": "worker/src/mcp.mjs plus capabilities/mcp_tool_declarations.mjs",
     "cloudflare_os_runtime": "downstream and not built by cs-06",
