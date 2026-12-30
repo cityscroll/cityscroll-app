@@ -35,6 +35,7 @@ import { PROCUREMENT_OVERSIGHT_URL, PUBLISHED_BID_COMPETITION_PATH, PUBLISHED_FI
 import { capitalProjectRoute, handleCapitalProjectPage } from "./capital_project_page.mjs";
 import { handleMtaContractPage, mtaContractRoute } from "./mta_contract_page.mjs";
 import { handleLeadsFrontPage, leadsRoute } from "./leads_page.mjs";
+import { handleLeadPage } from "./lead_page.mjs";
 import { procurementCanonicalHref } from "./procurement_object_contract.mjs";
 import { vendorStem } from "./vendor_stem.mjs";
 import {
@@ -382,7 +383,7 @@ export function edgeRequestKind(urlValue) {
   if (browseFacet(url.pathname) || browseConcept(url.pathname) || browseObject(url.pathname) || browseRoute(url.pathname).kind === "landing") return "browse";
   if (capitalProjectRoute(url.pathname)) return capitalProjectRoute(url.pathname).kind === "project" ? "capital-project" : "capital-projects";
   if (mtaContractRoute(url.pathname)) return mtaContractRoute(url.pathname).kind === "contract" ? "mta-contract" : "mta-contracts";
-  if (leadsRoute(url.pathname)) return "leads";
+  if (leadsRoute(url.pathname)) return leadsRoute(url.pathname).kind === "lead" ? "lead" : "leads";
   if (oversightFindingRoute(url.pathname)) return "oversight-finding";
   if (cityYearReviewRoute(url.pathname)) return "city-year-review";
   if (agencyYearReviewRoute(url.pathname)) return "agency-year-review";
@@ -2766,10 +2767,17 @@ async function handleMtaContract(request, env, route) {
   });
 }
 
-/** The Leads front page, from the lead file published with the site. */
+/** The Leads front page and individual lead pages, from the lead file published with the site. */
 async function handleLeads(request, env, route) {
   const readRequest = request.method === "HEAD" ? new Request(request, { method: "GET" }) : request;
-  return handleLeadsFrontPage(request, route, { read: (path) => staticAsset(env, readRequest, path) });
+  const read = (path) => staticAsset(env, readRequest, path);
+  if (route.kind === "lead") {
+    return handleLeadPage(request, route, {
+      read,
+      notFound: () => pageNotFound(request, "/leads/", "All leads"),
+    });
+  }
+  return handleLeadsFrontPage(request, route, { read });
 }
 
 async function handleCapitalProject(request, env, route) {

@@ -18,6 +18,7 @@ import { renderCapabilityPageShell } from "../site/capability_ui_shell.mjs";
 import { renderCapitalProjectPage, renderCapitalProjectSearch } from "../site/capital_project_page.mjs";
 import * as chrome from "../site/civic_document_chrome.mjs";
 import { renderLeadsFrontPage } from "../site/leads_page.mjs";
+import { renderLeadDetailPage } from "../site/lead_page.mjs";
 import { renderMtaContractPage, renderMtaContractSearch } from "../site/mta_contract_page.mjs";
 import { renderNoticeDocument } from "../site/pages_edge.mjs";
 import { SELECTABLE_LANGS } from "../site/route_migration.mjs";
@@ -56,9 +57,12 @@ const mtaRecord = await (await handleDataPlaneRequest(
 )).json();
 const oversightFindings = JSON.parse(read(OVERSIGHT_FINDING_PAGES_PATH)).pages;
 
+const leadsDocument = JSON.parse(read("site/data/leads.json"));
+
 // Route, document, and how many languages that document can really be read in.
 const PAGES = [
-  ["/leads/", renderLeadsFrontPage(JSON.parse(read("site/data/leads.json"))), 1],
+  ["/leads/", renderLeadsFrontPage(leadsDocument), 1],
+  ["/leads/comment-under-7-days", renderLeadDetailPage(leadsDocument, "comment-under-7-days"), 1],
   ["/now/", builtDocument("/now/"), 11],
   ["/browse/", builtDocument("/browse/"), 11],
   ["/browse/contracts/", builtDocument("/browse/contracts/"), 11],

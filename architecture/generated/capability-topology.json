@@ -5154,6 +5154,13 @@
         "ai_entry": "mast"
       },
       {
+        "surface_id": "lead",
+        "route_family": "record-lead",
+        "disposition": "inherited_chrome",
+        "render_owner": "site/civic_document_chrome.mjs",
+        "ai_entry": "mast"
+      },
+      {
         "surface_id": "leads",
         "route_family": "information-leads",
         "disposition": "inherited_chrome",

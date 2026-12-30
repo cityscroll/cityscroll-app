@@ -91,14 +91,12 @@ test("top to bottom: headline, one sentence, a featured lead, six filters, the f
   assert.ok(file.leads[page.featured.slug].what_was_read.some((reading) => reading.read_on === newest));
 });
 
-test("a lead links to a finding page only where one is published", async () => {
+test("every lead links to its lead page at /leads/<slug>", async () => {
   const html = await (await get("/leads/?show=all")).text();
-  const published = new Set(Object.keys(JSON.parse(read("site/data/procurement_oversight_pages.json")).pages));
-  const linked = [...html.matchAll(/href="\/oversight\/([a-z0-9-]+)\/"/g)].map((match) => match[1]);
-  assert.ok(linked.length > 0);
-  for (const slug of linked) assert.ok(published.has(slug) && Object.hasOwn(file.leads, slug), slug);
-  assert.deepEqual([...new Set(linked)].sort(), leads.filter((lead) => lead.oversight_indicator).map((lead) => lead.slug).sort());
-  assert.doesNotMatch(html, /href="(?:https:\/\/cityscroll\.org)?\/leads\/[a-z0-9]/);
+  const linked = [...html.matchAll(/href="\/leads\/([a-z0-9-]+)"/g)].map((match) => match[1]);
+  assert.ok(linked.length >= leads.length);
+  for (const slug of linked) assert.ok(Object.hasOwn(file.leads, slug), slug);
+  assert.deepEqual([...new Set(linked)].sort(), leads.map((lead) => lead.slug).sort());
 });
 
 test("the filters are links that work without a script", async () => {
@@ -176,11 +174,14 @@ test("the address redirects to its slash, answers HEAD, and fails closed without
 });
 
 test("the address is registered as its own surface", () => {
-  assert.deepEqual(leadsRoute("/leads/"), { slash: true });
-  assert.equal(leadsRoute("/leads/short-deadlines"), null);
+  assert.deepEqual(leadsRoute("/leads/"), { kind: "front", slash: true });
+  assert.deepEqual(leadsRoute("/leads/short-deadlines"), { kind: "lead", slug: "short-deadlines", slash: false });
   assert.equal(edgeRequestKind("https://cityscroll.org/leads/"), "leads");
+  assert.equal(edgeRequestKind("https://cityscroll.org/leads/short-deadlines"), "lead");
   assert.equal(resolveAnalyticsSurface("/leads/").surface, "leads");
-  assert.ok(JSON.parse(read("site/_routes.json")).include.includes("/leads/"));
+  assert.equal(resolveAnalyticsSurface("/leads/short-deadlines").surface, "lead");
+  assert.ok(JSON.parse(read("site/_routes.json")).include.includes("/leads/*"));
+  assert.ok(JSON.parse(read("site/_routes.json")).include.includes("/leads/*"));
 });
 
 // The receipt records the comparison made on the file frozen in it. A later

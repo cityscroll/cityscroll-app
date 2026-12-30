@@ -42,7 +42,7 @@
     "/mta-contracts",
     "/mta-contracts/*",
     "/leads",
-    "/leads/",
+    "/leads/*",
     "/guide/*",
     "/about",
     "/about.html",
