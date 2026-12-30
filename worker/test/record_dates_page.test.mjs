@@ -150,6 +150,18 @@ test("a published file is dated from the data store, and any other from the site
   assert.deepEqual(asked, ["https://cityscroll.org/data/community_board_minutes_gap.json"]);
 });
 
+test("the sale estimate is dated by the estimate the site serves, not by the notices behind it", async () => {
+  const request = new Request("https://api.cityscroll.org/record-dates?of=site-files");
+  const readFile = async (path) => {
+    if (path === "/data/property_disposition_timing_model.json") return { generated_at: "2026-08-03T12:00:00Z" };
+    if (path === "/data/property_sources/property_disposition_history.json") return { observed_at: "2026-12-30" };
+    throw new Error("not served");
+  };
+  const response = await handleRecordDates(request, {}, { readFile, nowMs: Date.parse("2026-12-30T12:00:00Z") });
+  const row = (await response.json()).record_dates.find(({ kind }) => kind === "property_sale_estimate");
+  assert.deepEqual([row.last_read_at.slice(0, 10), row.state], ["2026-08-03", "behind"]);
+});
+
 test("a file kept with the site gives the date written in it, and one that is missing stays unchecked", async () => {
   const request = new Request("https://api.cityscroll.org/record-dates?of=site-files");
   const readFile = async (path) => {
