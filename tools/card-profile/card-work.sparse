@@ -234,6 +234,7 @@
 /site/ask_cited_synthesis.mjs
 /site/assertion_inspector.mjs
 /site/assets/
+/site/assistant_prompts.mjs
 /site/attachment_related.mjs
 /site/attachment_tables_ui.mjs
 /site/attendance_scope_links.mjs

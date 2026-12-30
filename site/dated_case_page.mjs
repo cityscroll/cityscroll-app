@@ -16,6 +16,7 @@ import {
 } from "../capabilities/lead_history.mjs";
 import { LEAD_LABEL_MEANINGS, LEAD_CASE_GROUP_SCHEMA, projectLeadDetail } from "../capabilities/leads.mjs";
 import { officialSourceLink } from "./affordance_grammar.mjs";
+import { buildCaseAssistantPrompts, renderAssistantPromptsSection } from "./assistant_prompts.mjs";
 import { renderLeadCiteOrReproduce } from "./cite_or_reproduce.mjs";
 import { renderCivicDocumentAssets, renderCivicDocumentMast, renderNodeFooter } from "./civic_document_chrome.mjs";
 import { LEADS_PAGE_PATH } from "./leads_page.mjs";
@@ -54,6 +55,14 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--font-
 .case-list{margin:10px 0 0;padding-left:20px;color:var(--ink-soft)}
 .case-list li{margin-top:6px}
 .case-doc .cite-reproduce{margin-top:28px}
+.assistant-prompts{margin-top:24px;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px 20px}
+.assistant-prompts-summary{cursor:pointer;font:600 1.05rem/1.4 var(--font-display);color:var(--ink)}
+.assistant-prompts-body{margin-top:14px}
+.assistant-prompts-guide{font-size:.93rem;color:var(--ink-soft)}
+.assistant-prompt-grid{display:grid;gap:16px;margin-top:14px}
+.assistant-prompt-card{padding:14px 16px;background:var(--paper);border:1px solid var(--rule);border-radius:10px}
+.assistant-prompt-card h3{font-size:1rem;margin:0 0 8px}
+.assistant-prompt-text{margin:0 0 10px;padding:12px;border-radius:8px;background:var(--paper-2);border:1px solid var(--rule);font:400 .85rem/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
 .case-doc .node-footer{margin-top:48px}
 @media(max-width:720px){.case-doc{padding:0 18px 56px}.case-card{padding:14px 16px}}
 `;
@@ -121,7 +130,7 @@ ${rows}
 }
 
 /** Render a dated case page from a historical case snapshot and top band model. */
-export function renderDatedCasePage(item, { band, leadTitle = "", inputSha256 = "" }) {
+export function renderDatedCasePage(item, { band, leadTitle = "", leadDetail = null, inputSha256 = "" }) {
   const heading = renderStatement(item.statement, item.sides) || item.id;
   const plainPath = `/case/${item.id}`;
   const canonicalUrl = `https://cityscroll.org${plainPath}`;
@@ -145,6 +154,12 @@ export function renderDatedCasePage(item, { band, leadTitle = "", inputSha256 = 
     downloadStem: item.id,
     headingId: "case-cite-heading",
   });
+  let assistantHtml = "";
+  if (item.would_settle_it && item.ordinary_explanation) {
+    assistantHtml = renderAssistantPromptsSection({
+      prompts: buildCaseAssistantPrompts({ item, lead: leadDetail, datedUrl }),
+    });
+  }
   const timelineHtml = Array.isArray(item.timeline) && item.timeline.length
     ? `<section class="case-card" aria-labelledby="timeline-heading">
 <h2 id="timeline-heading">In order</h2>
@@ -193,6 +208,7 @@ ${timelineHtml}
 <h2 id="settle-heading">What would settle it</h2>
 <p>${esc(item.would_settle_it)}</p>
 </section>
+${assistantHtml}
 ${citeRow}
 </main>
 ${renderNodeFooter({ developerLinks: '<a href="/api.html">API and feeds</a>' })}
@@ -372,6 +388,7 @@ export async function handleDatedCasePage(request, route, { readDataPlane, notFo
   const html = renderDatedCasePage(datedCase, {
     band,
     leadTitle: datedLead?.title || datedCase.lead,
+    leadDetail: datedLead,
     inputSha256: await sha256Hex(JSON.stringify(datedCase)),
   });
   return new Response(request.method === "HEAD" ? null : html, {
