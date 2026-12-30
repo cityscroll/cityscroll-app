@@ -94,17 +94,27 @@ export async function downloadCardPng(button, { fetchImpl = globalThis.fetch, do
   }
 }
 
+/**
+ * The control a click landed on, when it sits inside a cite row or an assistant-prompt block.
+ * ROW and the control lists are both selector lists, so they are matched in two steps: joining
+ * them into one descendant selector would let the bare row match and swallow every click in it.
+ */
+function controlInRow(target, control) {
+  const button = target?.closest?.(control);
+  return button?.closest?.(ROW) ? button : null;
+}
+
 /** Install the delegated listener once per document. */
 export function installCiteOrReproduce(doc = globalThis.document) {
   if (!doc?.addEventListener || doc.__citeOrReproduceInstalled) return false;
   doc.__citeOrReproduceInstalled = true;
   doc.addEventListener("click", (event) => {
-    const copyBtn = event.target?.closest?.(`${ROW} ${COPY_BUTTON}`);
+    const copyBtn = controlInRow(event.target, COPY_BUTTON);
     if (copyBtn) {
       copyCitation(copyBtn);
       return;
     }
-    const pngBtn = event.target?.closest?.(`${ROW} ${PNG_BUTTON}`);
+    const pngBtn = controlInRow(event.target, PNG_BUTTON);
     if (pngBtn) downloadCardPng(pngBtn);
   });
   return true;

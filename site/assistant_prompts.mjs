@@ -13,7 +13,7 @@
 export const ASSISTANT_MCP_URL = "https://api.cityscroll.org/mcp";
 export const ASSISTANT_GUIDE_HREF = "/use-with-ai/";
 
-export const ASSISTANT_FIXED_RULES = Object.freeze([
+export const ASSISTANT_PROMPT_RULES = Object.freeze([
   "Quote every count with its 'out of' whole.",
   "Keep the labels accepted, candidate, contradicted and shared name exactly.",
   "Say what the lead does not show.",
@@ -80,7 +80,7 @@ export function buildLeadAssistantPrompts({ lead, datedUrl }) {
     formatBullets(settle),
     "",
     "Rules:",
-    formatBullets(ASSISTANT_FIXED_RULES),
+    formatBullets(ASSISTANT_PROMPT_RULES),
   ].join("\n");
 
   const oppositeStory = [
@@ -93,7 +93,7 @@ export function buildLeadAssistantPrompts({ lead, datedUrl }) {
     formatBullets(explanations),
     "",
     "Rules:",
-    formatBullets(ASSISTANT_FIXED_RULES),
+    formatBullets(ASSISTANT_PROMPT_RULES),
   ].join("\n");
 
   return { go_deeper: goDeeper, opposite_story: oppositeStory };
@@ -132,7 +132,7 @@ export function buildCaseAssistantPrompts({ item, lead = null, datedUrl }) {
     formatBullets(settle),
     "",
     "Rules:",
-    formatBullets(ASSISTANT_FIXED_RULES),
+    formatBullets(ASSISTANT_PROMPT_RULES),
   ].join("\n");
 
   const oppositeStory = [
@@ -145,7 +145,7 @@ export function buildCaseAssistantPrompts({ item, lead = null, datedUrl }) {
     formatBullets(explanations),
     "",
     "Rules:",
-    formatBullets(ASSISTANT_FIXED_RULES),
+    formatBullets(ASSISTANT_PROMPT_RULES),
   ].join("\n");
 
   return { go_deeper: goDeeper, opposite_story: oppositeStory };

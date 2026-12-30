@@ -5,13 +5,13 @@ import { test } from "node:test";
 import { buildDatedBandModel } from "../capabilities/lead_history.mjs";
 import { projectLeadDetail } from "../capabilities/leads.mjs";
 import {
-  ASSISTANT_FIXED_RULES,
+  ASSISTANT_PROMPT_RULES,
   ASSISTANT_GUIDE_HREF,
   ASSISTANT_MCP_URL,
   buildCaseAssistantPrompts,
   buildLeadAssistantPrompts,
 } from "../site/assistant_prompts.mjs";
-import { copyCitation } from "../site/cite_or_reproduce_client.mjs";
+import { copyCitation, installCiteOrReproduce } from "../site/cite_or_reproduce_client.mjs";
 import { renderDatedCasePage } from "../site/dated_case_page.mjs";
 import { renderLeadDetailPage } from "../site/lead_page.mjs";
 
@@ -59,7 +59,7 @@ test("three published leads render closed Continue with an assistant prompts wit
       assert.ok(text.includes(`get_lead with slug "${slug}"`), `${slug}: missing get_lead call`);
       assert.ok(text.includes(`list_leads with cross "${detail.record_kinds[0]},${detail.record_kinds[1]}"`), `${slug}: missing list_leads call`);
       assert.ok(text.includes(datedUrl), `${slug}: missing dated address`);
-      for (const rule of ASSISTANT_FIXED_RULES) {
+      for (const rule of ASSISTANT_PROMPT_RULES) {
         assert.ok(text.includes(rule), `${slug}: missing rule ${rule}`);
       }
       assertNoInventedFigures(text, allowed);
@@ -122,7 +122,7 @@ test("two cases render closed Continue with an assistant prompts with get_case, 
       assert.ok(text.includes(`get_case with id "${item.id}"`));
       assert.ok(text.includes(`get_lead with slug "${item.lead}"`));
       assert.ok(text.includes(datedUrl));
-      for (const rule of ASSISTANT_FIXED_RULES) assert.ok(text.includes(rule));
+      for (const rule of ASSISTANT_PROMPT_RULES) assert.ok(text.includes(rule));
       assertNoInventedFigures(text, allowed);
     }
     assert.ok(prompts.go_deeper.includes(item.would_settle_it));
@@ -169,4 +169,115 @@ test("a lead or case with no ordinary explanation throws instead of emitting an 
   assert.equal(await copyCitation(button, { copy: async (t) => { copied = t; return true; } }), true);
   assert.equal(copied, "Use the CityScroll connector");
   assert.equal(status.textContent, "Go deeper prompt copied");
+});
+
+// A minimal element tree whose closest() follows selector-list semantics (comma lists,
+// descendant combinators, attribute tests), so the delegated listener is exercised the
+// way a browser resolves it rather than through a stub that accepts any selector.
+function fakeElement(attrs = {}, parent = null) {
+  const matchesCompound = (node, compound) => {
+    const tests = [...compound.matchAll(/\[([\w-]+)(?:="([^"]*)")?\]/g)];
+    assert.equal(tests.map((m) => m[0]).join(""), compound, `unsupported selector ${compound}`);
+    return tests.every(([, name, value]) => name in node.attrs && (value === undefined || node.attrs[name] === value));
+  };
+  const matchesComplex = (node, complex) => {
+    const compounds = complex.trim().split(/\s+/);
+    if (!matchesCompound(node, compounds.at(-1))) return false;
+    let ancestor = node.parent;
+    for (let index = compounds.length - 2; index >= 0; index -= 1) {
+      while (ancestor && !matchesCompound(ancestor, compounds[index])) ancestor = ancestor.parent;
+      if (!ancestor) return false;
+      ancestor = ancestor.parent;
+    }
+    return true;
+  };
+  const node = {
+    attrs,
+    parent,
+    children: [],
+    textContent: "",
+    getAttribute: (name) => (name in attrs ? attrs[name] : null),
+    closest(selector) {
+      const list = selector.split(",");
+      for (let current = node; current; current = current.parent) {
+        if (list.some((complex) => matchesComplex(current, complex))) return current;
+      }
+      return null;
+    },
+    querySelector(selector) {
+      for (const child of node.children) {
+        if (matchesCompound(child, selector)) return child;
+        const nested = child.querySelector(selector);
+        if (nested) return nested;
+      }
+      return null;
+    },
+  };
+  parent?.children.push(node);
+  return node;
+}
+
+test("the delegated listener routes each click to the control that was pressed, in the cite row and the assistant block", async () => {
+  const body = fakeElement();
+  const citeRow = fakeElement({ "data-cite-reproduce": "1" }, body);
+  const citeStatus = fakeElement({ "data-cite-status": "1" }, citeRow);
+  const citation = fakeElement({ "data-cite-control": "citation", "data-citation": "CityScroll citation", "data-cite-copied": "Citation copied" }, citeRow);
+  const datedLink = fakeElement({ "data-cite-control": "dated-link", "data-copy-text": "https://cityscroll.org/leads/a@2026-12-29", "data-cite-copied": "Dated link copied" }, citeRow);
+  const sourcesCsv = fakeElement({ "data-cite-control": "sources-csv" }, citeRow);
+  const cardPng = fakeElement({ "data-cite-control": "card-png", "data-card-svg-href": "/leads/a/card.svg" }, citeRow);
+  const assistant = fakeElement({ "data-assistant-prompts": "1" }, body);
+  const promptCard = fakeElement({}, assistant);
+  const promptText = fakeElement({ "data-assistant-prompt": "go-deeper" }, promptCard);
+  const promptButton = fakeElement({ "data-cite-control": "assistant-prompt", "data-copy-text": "Use the CityScroll connector", "data-cite-copied": "Go deeper prompt copied" }, promptCard);
+  const assistantStatus = fakeElement({ "data-cite-status": "1" }, assistant);
+  const stray = fakeElement({ "data-cite-control": "assistant-prompt", "data-copy-text": "outside any row" }, body);
+
+  const copied = [];
+  const fetched = [];
+  const savedNavigator = Object.getOwnPropertyDescriptor(globalThis, "navigator");
+  const savedFetch = globalThis.fetch;
+  const savedDocument = Object.getOwnPropertyDescriptor(globalThis, "document");
+  // The card download needs a document before it fetches; the failed fetch below ends it there.
+  Object.defineProperty(globalThis, "document", { configurable: true, value: {} });
+  Object.defineProperty(globalThis, "navigator", {
+    configurable: true,
+    value: { clipboard: { writeText: async (text) => { copied.push(text); } } },
+  });
+  globalThis.fetch = async (href) => { fetched.push(href); return { ok: false }; };
+  try {
+    let listener = null;
+    const doc = { addEventListener: (type, handler) => { if (type === "click") listener = handler; } };
+    assert.equal(installCiteOrReproduce(doc), true);
+    const click = async (target) => {
+      listener({ target });
+      await new Promise((resolve) => setImmediate(resolve));
+    };
+
+    await click(citation);
+    assert.deepEqual(copied, ["CityScroll citation"]);
+    assert.equal(citeStatus.textContent, "Citation copied");
+
+    await click(datedLink);
+    assert.deepEqual(copied, ["CityScroll citation", "https://cityscroll.org/leads/a@2026-12-29"]);
+    assert.equal(citeStatus.textContent, "Dated link copied");
+
+    await click(cardPng);
+    assert.deepEqual(fetched, ["/leads/a/card.svg"], "the card button downloads; it must not be read as a copy");
+    assert.equal(copied.length, 2);
+
+    await click(promptButton);
+    assert.equal(copied.at(-1), "Use the CityScroll connector");
+    assert.equal(assistantStatus.textContent, "Go deeper prompt copied");
+    assert.equal(citeStatus.textContent, "Dated link copied", "the cite row status is left alone");
+
+    for (const inert of [sourcesCsv, citeRow, promptText, assistant, stray, body]) await click(inert);
+    assert.equal(copied.length, 3, "plain downloads, row background, prompt text and controls outside a row copy nothing");
+    assert.equal(fetched.length, 1);
+  } finally {
+    globalThis.fetch = savedFetch;
+    if (savedDocument) Object.defineProperty(globalThis, "document", savedDocument);
+    else delete globalThis.document;
+    if (savedNavigator) Object.defineProperty(globalThis, "navigator", savedNavigator);
+    else delete globalThis.navigator;
+  }
 });
