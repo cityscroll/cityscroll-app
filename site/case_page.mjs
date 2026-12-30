@@ -26,6 +26,21 @@ const LABEL_TITLES = Object.freeze({
   shared_name: "Shared name",
 });
 
+const BOROUGH_NAMES = Object.freeze({
+  "1": "Manhattan",
+  "2": "Bronx",
+  "3": "Brooklyn",
+  "4": "Queens",
+  "5": "Staten Island",
+  MN: "Manhattan",
+  BX: "Bronx",
+  BK: "Brooklyn",
+  QN: "Queens",
+  SI: "Staten Island",
+});
+
+export const ABSENCE_CAVEAT = "A record may exist under another name or in a file not read.";
+
 const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
 }[char]));
@@ -69,6 +84,10 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--font-
 .case-badge-candidate{color:#7c5200;background:#fdf6e3;border-color:#e4c87a}
 .case-kind-pill{display:inline-block;font:600 .75rem/1.4 var(--ui);letter-spacing:.03em;border-radius:5px;padding:2px 8px;background:var(--paper-2);border:1px solid var(--rule);color:var(--ink-soft)}
 .case-header h1{font-size:clamp(1.65rem,3.8vw,2.4rem);letter-spacing:-.02em;line-height:1.14}
+.case-place-bar{margin-top:16px;padding:14px 18px;background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--color-brand);border-radius:10px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 18px}
+.case-place-ids{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;font:.92rem/1.45 var(--ui);color:var(--ink-soft)}
+.case-place-ids b{color:var(--ink);font-weight:600}
+.case-place-link{font:600 .9rem/1.4 var(--ui);white-space:nowrap}
 .case-section{margin-top:28px}
 .case-section h2{font-size:1.3rem}
 .case-card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:20px 22px}
@@ -88,6 +107,13 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--font-
 .case-field-diff{background:#fdf6e3;border-left:3px solid #9a5b00;padding-left:10px}
 .case-field-diff dt{color:#6e3f00}
 .case-diff-mark{display:inline-block;font:700 .7rem/1.35 var(--ui);letter-spacing:.04em;text-transform:uppercase;color:#6e3f00;background:#f7e4b2;border:1px solid #c9922c;border-radius:4px;padding:1px 6px}
+.case-absence-side{background:var(--paper);border-style:dashed;border-color:var(--rule-strong)}
+.case-searched-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+.case-searched-entry{padding:12px 14px;background:var(--card);border:1px solid var(--rule);border-radius:8px}
+.case-searched-title{font-weight:600;color:var(--ink)}
+.case-searched-statement{margin-top:4px!important;font-size:.94rem;color:var(--ink)}
+.case-searched-meta{margin-top:4px!important;font-size:.82rem;color:var(--muted)}
+.case-absence-caveat{margin-top:14px!important;padding-top:12px;border-top:1px solid var(--rule);font-size:.88rem;color:var(--ink-soft)}
 .case-timeline{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;position:relative}
 .case-tl-item{padding:12px 14px;background:var(--paper);border:1px solid var(--rule);border-top:3px solid var(--color-action);border-radius:8px;min-width:0}
 .case-tl-out-of-order{background:#fdf6e3;border-color:#c9922c;border-top-color:#9a5b00}
@@ -113,6 +139,41 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--font-
 }
 `;
 
+function isNonEmptyText(value) {
+  return typeof value === "string" && value.trim().length > 0;
+}
+
+function normalizeSearchedEntry(entry) {
+  if (!entry || typeof entry !== "object") return null;
+  const source = isNonEmptyText(entry.source) ? entry.source.trim() : "";
+  const rawCount = entry.count_searched ?? entry.records_read ?? entry.count;
+  const countSearched = Number.isSafeInteger(rawCount) && rawCount >= 0 ? rawCount : null;
+  const searchedFor = isNonEmptyText(entry.searched_for) ? entry.searched_for.trim() : "";
+  const statement = isNonEmptyText(entry.statement) ? entry.statement.trim() : "";
+  if (!source || countSearched === null || (!searchedFor && !statement)) return null;
+  return {
+    source,
+    publisher: isNonEmptyText(entry.publisher) ? entry.publisher.trim() : "",
+    read_on: isCivilDay(entry.read_on) ? entry.read_on : null,
+    url: isNonEmptyText(entry.url) ? entry.url.trim() : "",
+    count_searched: countSearched,
+    searched_for: searchedFor,
+    statement: statement || `Nothing matched among ${number(countSearched)} records read for ${searchedFor}.`,
+  };
+}
+
+/** True only when `searched` is a non-empty list of valid searched-record statements. */
+export function validSearchedEntries(searched) {
+  if (!Array.isArray(searched) || searched.length === 0) return null;
+  const normalized = [];
+  for (const entry of searched) {
+    const clean = normalizeSearchedEntry(entry);
+    if (!clean) return null;
+    normalized.push(clean);
+  }
+  return normalized;
+}
+
 /** Ordered union of field definitions across all sides so every side prints fields in the same order. */
 function alignedFieldList(sides) {
   const seen = new Map();
@@ -130,29 +191,75 @@ function formatFieldValue(value) {
   return esc(String(value));
 }
 
-function sidesSectionHtml(item) {
-  const sides = Array.isArray(item.sides) ? item.sides : [];
-  const differsSet = new Set(Array.isArray(item.differs) ? item.differs : []);
-  const orderedFields = alignedFieldList(sides);
-  const columns = sides.map((side, index) => {
-    const byName = new Map((side.fields || []).map((field) => [field.name, field]));
-    const official = side.record_url
-      ? officialSourceLink({
-        href: side.record_url,
-        label: `Open official record`,
-        escape: esc,
-        newTabLabel: "(opens in new tab)",
-      })
-      : "";
-    const rows = orderedFields.map(({ name, label }) => {
-      const entry = byName.get(name);
-      const isDiff = differsSet.has(name);
-      const mark = isDiff ? ` <span class="case-diff-mark" data-differs-mark="${esc(name)}">differs</span>` : "";
-      const shownLabel = entry?.label || label;
-      const shownValue = entry ? formatFieldValue(entry.value) : "—";
-      return `<div class="case-field${isDiff ? " case-field-diff" : ""}" data-field-name="${esc(name)}" data-differs="${isDiff ? "true" : "false"}"><dt><span>${esc(shownLabel)}</span>${mark}</dt><dd>${shownValue}</dd></div>`;
-    }).join("\n");
-    return `<article class="case-side" data-case-side="${index}">
+function extractLotIdentifiers(item) {
+  let bbl = null;
+  let address = null;
+  let borough = null;
+  const idMatch = /(?:^|--)bbl-(\d{10})(?:$|--)/.exec(String(item.id || ""));
+  if (idMatch) bbl = idMatch[1];
+  for (const side of item.sides || []) {
+    for (const field of side.fields || []) {
+      if (!bbl && field.name === "bbl" && /^\d{10}$/.test(String(field.value || ""))) {
+        bbl = String(field.value);
+      }
+      if (!address && field.name === "address" && isNonEmptyText(field.value)) {
+        address = field.value.trim();
+      }
+      if (!borough && field.name === "borough" && isNonEmptyText(field.value)) {
+        borough = BOROUGH_NAMES[field.value.trim()] || field.value.trim();
+      }
+    }
+  }
+  if (!bbl) return null;
+  const boroCode = bbl[0];
+  const block = Number(bbl.slice(1, 6));
+  const lot = Number(bbl.slice(6, 10));
+  return {
+    bbl,
+    borough: borough || BOROUGH_NAMES[boroCode] || `Borough ${boroCode}`,
+    block,
+    lot,
+    address,
+    href: `/parcels/${bbl}/`,
+  };
+}
+
+function placeHeaderHtml(item) {
+  const lot = extractLotIdentifiers(item);
+  if (!lot) return "";
+  const parts = [
+    lot.address ? `<span><b>${esc(lot.address)}</b></span>` : "",
+    `<span>${esc(lot.borough)} · Block <b>${esc(String(lot.block))}</b>, Lot <b>${esc(String(lot.lot))}</b></span>`,
+    `<span>BBL <b data-case-bbl="${esc(lot.bbl)}">${esc(lot.bbl)}</b></span>`,
+  ].filter(Boolean).join("\n");
+  return `<div class="case-place-bar" data-case-place-header>
+<div class="case-place-ids">
+${parts}
+</div>
+<a class="case-place-link" href="${esc(lot.href)}" data-case-parcel-link>Open lot ${esc(lot.bbl)} page →</a>
+</div>`;
+}
+
+function renderSideArticle(side, index, orderedFields, differsSet) {
+  const byName = new Map((side.fields || []).map((field) => [field.name, field]));
+  const official = side.record_url
+    ? officialSourceLink({
+      href: side.record_url,
+      label: "Open official record",
+      escape: esc,
+      newTabLabel: "(opens in new tab)",
+    })
+    : "";
+  const fieldList = orderedFields || (side.fields || []).map((f) => ({ name: f.name, label: f.label || f.name }));
+  const rows = fieldList.map(({ name, label }) => {
+    const entry = byName.get(name);
+    const isDiff = differsSet.has(name);
+    const mark = isDiff ? ` <span class="case-diff-mark" data-differs-mark="${esc(name)}">differs</span>` : "";
+    const shownLabel = entry?.label || label;
+    const shownValue = entry ? formatFieldValue(entry.value) : "—";
+    return `<div class="case-field${isDiff ? " case-field-diff" : ""}" data-field-name="${esc(name)}" data-differs="${isDiff ? "true" : "false"}"><dt><span>${esc(shownLabel)}</span>${mark}</dt><dd>${shownValue}</dd></div>`;
+  }).join("\n");
+  return `<article class="case-side" data-case-side="${index}">
 <header class="case-side-head">
 <p class="case-side-kind">${esc(side.record_kind || "Record")}</p>
 <h3>${esc(side.source || "Published record")}</h3>
@@ -163,8 +270,80 @@ ${official ? `<p class="case-side-link">${official}</p>` : ""}
 ${rows}
 </dl>
 </article>`;
-  }).join("\n");
+}
 
+function renderSearchedTile(entry, index) {
+  const sourceLink = entry.url
+    ? officialSourceLink({ href: entry.url, label: "Official source", escape: esc, newTabLabel: "(opens in new tab)" })
+    : "";
+  return `<article class="case-side case-absence-side" data-case-searched-tile="${index}">
+<header class="case-side-head">
+<p class="case-side-kind">Searched · none found</p>
+<h3>${esc(entry.source)}</h3>
+<p class="case-side-pub">${esc(entry.publisher || "Published register")}${entry.read_on ? ` · Read ${day(entry.read_on)}` : ""}</p>
+${sourceLink ? `<p class="case-side-link">${sourceLink}</p>` : ""}
+</header>
+<p class="case-searched-statement" data-searched-statement>${esc(entry.statement)}</p>
+<p class="case-searched-meta">Records searched: <b data-searched-count="${esc(entry.count_searched)}">${esc(number(entry.count_searched))}</b>${entry.searched_for ? ` · Looked for: ${esc(entry.searched_for)}` : ""}</p>
+<p class="case-absence-caveat">${esc(ABSENCE_CAVEAT)}</p>
+</article>`;
+}
+
+function placeRecordsSectionHtml(item) {
+  const sides = Array.isArray(item.sides) ? item.sides : [];
+  const differsSet = new Set(Array.isArray(item.differs) ? item.differs : []);
+  const searched = validSearchedEntries(item.searched) || [];
+  const sideTiles = sides.map((side, index) => renderSideArticle(side, index, null, differsSet));
+  const searchedTiles = searched.map((entry, index) => renderSearchedTile(entry, index));
+  const totalTiles = sideTiles.length + searchedTiles.length;
+  const gridClass = totalTiles <= 1 ? "case-sides case-sides-single" : "case-sides";
+  return `<section class="case-section" id="records" aria-labelledby="records-heading" data-case-records data-case-place-grid>
+<h2 id="records-heading">What each record system says about this lot</h2>
+<div class="${gridClass}" data-case-sides="${totalTiles}">
+${[...sideTiles, ...searchedTiles].join("\n")}
+</div>
+</section>`;
+}
+
+function absenceRecordsSectionHtml(item, searchedEntries) {
+  const sides = Array.isArray(item.sides) ? item.sides : [];
+  const differsSet = new Set(Array.isArray(item.differs) ? item.differs : []);
+  const sideArticles = sides.map((side, index) => renderSideArticle(side, index, null, differsSet)).join("\n");
+  const searchedItems = searchedEntries.map((entry, index) => {
+    const link = entry.url
+      ? ` · ${officialSourceLink({ href: entry.url, label: "Source", escape: esc, newTabLabel: "(opens in new tab)" })}`
+      : "";
+    return `<li class="case-searched-entry" data-case-searched-entry="${index}">
+<p class="case-searched-title">${esc(entry.source)}</p>
+<p class="case-searched-statement" data-searched-statement>${esc(entry.statement)}</p>
+<p class="case-searched-meta">Records searched: <b data-searched-count="${esc(entry.count_searched)}">${esc(number(entry.count_searched))}</b>${entry.searched_for ? ` · Looked for: ${esc(entry.searched_for)}` : ""}${entry.read_on ? ` · Read ${day(entry.read_on)}` : ""}${link}</p>
+</li>`;
+  }).join("\n");
+  const absencePanel = `<article class="case-side case-absence-side" data-case-absence-panel>
+<header class="case-side-head">
+<p class="case-side-kind">Searched · none found</p>
+<h3>What was searched</h3>
+<p class="case-side-pub">Plain count of the records checked and what was looked for.</p>
+</header>
+<ul class="case-searched-list">
+${searchedItems}
+</ul>
+<p class="case-absence-caveat" data-case-absence-caveat>${esc(ABSENCE_CAVEAT)}</p>
+</article>`;
+  return `<section class="case-section" id="records" aria-labelledby="records-heading" data-case-records>
+<h2 id="records-heading">What exists and what was searched</h2>
+<div class="case-sides" data-case-sides="${sides.length + 1}">
+${sideArticles}
+${absencePanel}
+</div>
+</section>`;
+}
+
+function sidesSectionHtml(item) {
+  const sides = Array.isArray(item.sides) ? item.sides : [];
+  const differsSet = new Set(Array.isArray(item.differs) ? item.differs : []);
+  const orderedFields = alignedFieldList(sides);
+  const columns = sides.map((side, index) => renderSideArticle(side, index, orderedFields, differsSet)).join("\n");
   const gridClass = sides.length <= 1 ? "case-sides case-sides-single" : "case-sides";
   return `<section class="case-section" id="records" aria-labelledby="records-heading" data-case-records>
 <h2 id="records-heading">What each record says</h2>
@@ -259,14 +438,33 @@ ${alsoHtml}
 </section>`;
 }
 
-/** Render one published case page from the executeLeadCases result. */
+/**
+ * Render one published case page from the executeLeadCases result.
+ * Refuses (returns null) if a 'Missing where expected' case has no valid
+ * `searched` list, so an absence is never shown as an empty box.
+ */
 export function renderCasePage(result, { inputSha256 = "" } = {}) {
   const item = result?.case;
   if (!item) return null;
   const lead = result.lead || null;
+  const layoutKind = item.mismatch_kind || lead?.mismatch_kind || "Case";
+
+  let recordsSection;
+  let placeHeader = "";
+  if (layoutKind === "Missing where expected") {
+    const searchedEntries = validSearchedEntries(item.searched);
+    if (!searchedEntries) return null;
+    placeHeader = placeHeaderHtml(item);
+    recordsSection = absenceRecordsSectionHtml(item, searchedEntries);
+  } else if (layoutKind === "Same place, two stories") {
+    placeHeader = placeHeaderHtml(item);
+    recordsSection = placeRecordsSectionHtml(item);
+  } else {
+    recordsSection = sidesSectionHtml(item);
+  }
+
   const canonicalUrl = casePageUrl(item.id);
   const labelTitle = LABEL_TITLES[item.label] || item.label || "";
-  const layoutKind = item.mismatch_kind || lead?.mismatch_kind || "Case";
   const recordKinds = [...new Set((item.sides || []).map((side) => side.record_kind).filter(Boolean))];
   const readDays = [...new Set((item.sides || []).map((side) => side.read_on).filter(isCivilDay))].sort();
   const sourceSummary = [...new Set((item.sources || item.sides || []).map((entry) => entry.source).filter(Boolean))].join("; ");
@@ -308,8 +506,9 @@ ${labelTitle ? `<span class="case-badge case-badge-${esc(item.label)}">${esc(lab
 ${recordKinds.map((kind) => `<span class="case-kind-pill">${esc(kind)}</span>`).join(" ")}
 </div>
 <h1>${esc(item.statement)}</h1>
+${placeHeader}
 </header>
-${sidesSectionHtml(item)}
+${recordsSection}
 ${timelineSectionHtml(item)}
 ${item.ordinary_explanation ? `<section class="case-section case-card" id="ordinary-explanation" aria-labelledby="ordinary-heading"><h2 id="ordinary-heading">The ordinary explanation</h2><p class="case-prose">${esc(item.ordinary_explanation)}</p></section>` : ""}
 ${item.would_settle_it ? `<section class="case-section case-card" id="would-settle-it" aria-labelledby="settle-heading"><h2 id="settle-heading">What would settle it</h2><p class="case-prose">${esc(item.would_settle_it)}</p></section>` : ""}
@@ -377,7 +576,12 @@ export async function handleCasePage(request, route, { read, readDataPlane, notF
     return Response.redirect(url.toString(), 301);
   }
   const html = renderCasePage(result, { inputSha256: await sha256Hex(text) });
-  if (!html) return notFound();
+  if (!html) {
+    return new Response("This case is incomplete and cannot be rendered.", {
+      status: 503,
+      headers: { "Content-Type": "text/plain; charset=utf-8", "Retry-After": "60", "Cache-Control": "no-store" },
+    });
+  }
   return new Response(request.method === "HEAD" ? null : html, {
     status: 200,
     headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=60, stale-while-revalidate=300", "X-Content-Type-Options": "nosniff" },
