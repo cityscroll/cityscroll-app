@@ -23,7 +23,6 @@ import {
   buildRuleCompactMonthView,
   renderRuleParticipationMonth,
 } from "../site/rules_calendar.mjs";
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 
 const REQUEST_ID = "20260501001";
 const TODAY = "2026-04-01";
@@ -196,19 +195,3 @@ test("no-JS behavior: rendered markup is real anchors and a real table, not scri
   assert.doesNotMatch(html, /onclick=/);
 });
 
-test("action hierarchy: the compact month mounts after related notices and before the full process history", () => {
-  assert.match(SITE_SOURCE, /\$\{siblings\}\s*\$\{calendar\}\s*\$\{history\}/);
-  assert.match(SITE_SOURCE, /rules_calendar\.mjs/);
-  assert.match(SITE_SOURCE, /renderRuleParticipationMonth/);
-});
-
-test("app wiring passes a date-only `today` — todayISO() returns a full timestamp buildCompactMonthView rejects", () => {
-  assert.match(SITE_SOURCE, /renderRuleParticipationMonth\(view,\s*\{\s*today:\s*todayISO\(\)\.slice\(0,\s*10\)\s*\}\)/);
-});
-
-test("A6: existing rule actions and timeline remain wired", () => {
-  assert.match(SITE_SOURCE, /function ruleCommentAction\(/);
-  assert.match(SITE_SOURCE, /function ruleSiblingsHTML\(/);
-  assert.match(SITE_SOURCE, /function ruleHistoryTimelineHTML\(/);
-  assert.match(SITE_SOURCE, /function downloadRuleEventICS\(/);
-});

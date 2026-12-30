@@ -1,4 +1,3 @@
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 // Exam fee/salary integrity: NOE path delivers non-null amounts; schedule-only
 // nulls are class (a) not_yet_ingested, never a false city-withhold claim.
 //
@@ -33,8 +32,6 @@ const densify = JSON.parse(
 const densifyReceipt = JSON.parse(
   readFileSync(new URL("../site/data/exam_sources/verification_receipts/noe_fee_salary_densify_latest.json", import.meta.url)),
 );
-const html = SITE_SOURCE;
-const i18n = readFileSync(new URL("../site/i18n.js", import.meta.url), "utf8");
 
 test("NOE open-competitive path yields non-null fee and salary (field case 7016 Caseworker)", () => {
   const exam = artifact.exams.find((row) => row.exam_number === "7016");
@@ -146,16 +143,6 @@ test("fee 0 (no application fee) is retained and renders as joined, not not-publ
   assert.equal(Staffing.examFeeSalaryView(retained).fee, 0);
 });
 
-test("UI careerMoney renders unpublished fee/salary nulls as honest-absent", () => {
-  assert.match(html, /function careerMoney\s*\(/);
-  assert.doesNotMatch(html, /career_fee_salary_not_yet_ingested_html/);
-  assert.match(html, /function careerMoney[\s\S]*?return "";/);
-  assert.match(html, /examFeeSalaryView/);
-  assert.match(html, /data-fee-salary=/);
-  assert.match(html, /function careerSalaryHTML/);
-  assert.match(i18n, /career_noe_source_name:/);
-});
-
 test("NOE body densify raises fee/salary non-null rate with stamped receipt", () => {
   assert.equal(artifact.schema_version, STAFFING_EXAMS_SCHEMA_VERSION);
   const stats = feeSalaryNonNullStats(artifact.exams);
@@ -243,18 +230,6 @@ test("attachFeeSalaryGap stamps salary_publication on class-b salary gaps", () =
   });
   assert.equal(stamped.fee_salary_gap?.class, "not_published");
   assert.match(String(stamped.salary_publication), /does not state a minimum annual salary/);
-});
-
-test("#exam deep-link preserves detail hash and paints detail shell before list", () => {
-  assert.match(html, /function showExam\s*\(/);
-  assert.match(html, /function paintExamDetailShell\s*\(/);
-  assert.match(html, /exact selected-card fragment/);
-  assert.match(html, /careerSelected && \/\^\\d\{4\}\$\//);
-  assert.match(html, /results\.innerHTML=`<article class="career-card selected route-item"/);
-  assert.match(html, /showTab\("exams"\)/);
-  assert.match(html, /data-exam-loading/);
-  // serializeState must not rewrite an open exam detail into #people?view=guide.
-  assert.match(html, /return "#exam\/"\+encodeURIComponent/);
 });
 
 test("build densifies fee/salary from raw NOE body when structured fields are missing", () => {

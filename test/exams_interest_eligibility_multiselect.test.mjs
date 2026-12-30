@@ -14,7 +14,6 @@ import {
   examFacetHref,
   serializeExamInterestParam,
 } from "../site/exam_detail_facets.mjs";
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 
 const require = createRequire(import.meta.url);
 const Staffing = require("../site/staffing.js");
@@ -244,30 +243,4 @@ test("11. Follow/share filter state retains multi-interest + eligibility facets"
     example,
     "/browse/exams/?interest=health-care%2Ctechnology-science&eligibility=open_competitive",
   );
-});
-
-test("12. keyboard/a11y: interest multi-select uses pressed chips + removable strip hooks", () => {
-  assert.match(SITE_SOURCE, /id="career-interest-facets"[^>]*role="group"/);
-  assert.match(SITE_SOURCE, /id="career-eligibility-facets"[^>]*role="group"/);
-  assert.match(SITE_SOURCE, /data-interest-counts-basis="under_current_filter"/);
-  assert.match(SITE_SOURCE, /career-interest-multi/);
-  assert.match(SITE_SOURCE, /career-primary-facet/);
-  // Who can apply + Interest are primary rails (not buried only in More filters).
-  const exams = SITE_SOURCE.slice(
-    SITE_SOURCE.indexOf('id="tab-exams"'),
-    SITE_SOURCE.indexOf('id="tab-alerts"'),
-  );
-  const more = exams.slice(
-    exams.indexOf('id="staffing-more-filters"'),
-    exams.indexOf("</details>", exams.indexOf('id="staffing-more-filters"')),
-  );
-  assert.doesNotMatch(more, /id="career-interest-facets"/);
-  assert.doesNotMatch(more, /id="career-eligibility-facets"/);
-  assert.match(exams, /id="career-eligibility-facets"[^>]*lens-primary-rail/);
-  assert.match(exams, /id="career-interest-facets"[^>]*lens-primary-rail/);
-  // Removable selected chips + filterChip aria-pressed grammar.
-  assert.match(SITE_SOURCE, /data-remove-filter/);
-  assert.match(SITE_SOURCE, /qchip-remove/);
-  assert.match(SITE_SOURCE, /aria-pressed/);
-  assert.match(SITE_SOURCE, /CAREER_INTEREST_COUNTS_BASIS/);
 });

@@ -146,19 +146,6 @@
       ]
     },
     {
-      "id": "land-payload-baseline",
-      "tests": [
-        "test/land_payload_budget.test.mjs"
-      ],
-      "requirements": [
-        {
-          "kind": "commit-path",
-          "revision": "HEAD",
-          "path": "site/app/land.mjs"
-        }
-      ]
-    },
-    {
       "id": "compute-policy-base-diff",
       "tests": [
         "test/compute-policy.test.mjs"

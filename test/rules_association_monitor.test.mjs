@@ -30,7 +30,6 @@ import {
   participationScaffoldFields,
 } from "../site/rules_participation.mjs";
 import { buildMemberBlurb } from "../site/rules_member_blurb.mjs";
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const registry = JSON.parse(
@@ -328,12 +327,6 @@ test("UI wires templates, action bands, participation, and blurb chrome", () => 
   assert.match(i18n, /rule_band_comment_open_days:/);
   assert.match(i18n, /rule_part_scaffold_who_label:/);
   assert.match(i18n, /rule_member_blurb_copy:/);
-  assert.match(SITE_SOURCE, /initWatchTemplates/);
-  assert.match(SITE_SOURCE, /groupEntriesByActionBand/);
-  assert.match(SITE_SOURCE, /buildRulesParticipationPath/);
-  assert.match(SITE_SOURCE, /buildMemberBlurb/);
-  assert.match(SITE_SOURCE, /rule-participation/);
-  assert.match(SITE_SOURCE, /rule-member-blurb/);
 });
 
 const MEMBER_BLURB_KEYS = [

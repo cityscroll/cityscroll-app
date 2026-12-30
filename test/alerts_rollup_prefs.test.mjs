@@ -1,4 +1,3 @@
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 /**
  * Characterization: multi-watch digest rollup + preference surface on #alerts.
  *

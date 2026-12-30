@@ -1,4 +1,3 @@
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 // Pure rules phase spine: phase-group, aggregate, dedupe, current/next.
 //
 //   node --test test/rules_phase_spine.test.mjs
@@ -270,18 +269,6 @@ test("rule history timeline separates observed events, derived state, and unknow
   assert.ok(timeline.derived.basis_event_refs.length >= 1);
   assert.ok(timeline.derived.basis_event_refs.every((ref) => ref.href));
   assert.equal(timeline.traceability.unresolved_events, 0);
-});
-
-test("public Rules detail template uses phase spine surface", () => {
-  const index = SITE_SOURCE;
-  assert.match(index, /function ruleEventSpineHTML\(/);
-  assert.match(index, /buildRulesPhaseView|rules_phase_spine/);
-  assert.match(index, /rule-phase-stepper|rule-spine-lead/);
-  assert.match(index, /rule_phase_proposal|rule_phase_public_process/);
-  // Multi-notice stitch consumption on the public lens.
-  assert.match(index, /stitchRulemakingRecord|recordsById/);
-  assert.match(index, /ruleSiblingsHTML|rule-siblings/);
-  assert.match(index, /rule_siblings_heading/);
 });
 
 // ---------------------------------------------------------------------------

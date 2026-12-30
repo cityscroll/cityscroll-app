@@ -21,7 +21,6 @@ import { FIXTURE_TODAY, fixtureOccurrences } from "./fixtures/compact_calendar_f
 const WIDE_DISPLAY_BOUNDS = { from: "2000-01-01", to: "2099-12-31" };
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
-const LAND_SOURCE = readFileSync(join(ROOT, "..", "site", "app", "land.mjs"), "utf8");
 const LAND_CALENDAR_SOURCE = readFileSync(join(ROOT, "..", "site", "land_project_connected_calendar.mjs"), "utf8");
 
 const PROJECT_REF = "project:2026M0001";
@@ -189,15 +188,6 @@ test("connected-calendar month view renders across a dense, mixed past/future ac
 test("land project connected-calendar panel routes the accepted population through the bounded display gate, not the raw feed", () => {
   assert.match(LAND_CALENDAR_SOURCE, /projectCalendarRecordsForRecord/);
   assert.match(LAND_CALENDAR_SOURCE, /boundedDisplayOccurrences/);
-  // Dynamic, not static: land.mjs itself loads eagerly for every route, so the
-  // connected-calendar module's dependency chain (compact_calendar.mjs,
-  // calendar_display.mjs) must stay behind a lazy import, not add weight to
-  // every page's boot the way a static top-level import would.
-  assert.match(LAND_SOURCE, /import\("\.\.\/land_project_connected_calendar\.mjs"\)/,
-    "land detail lazily loads the dedicated connected-calendar module");
-  assert.doesNotMatch(LAND_SOURCE, /^import[^;]*land_project_connected_calendar\.mjs/m,
-    "the connected-calendar module is not a static import that would ship on every page");
-  assert.match(LAND_SOURCE, /todayISO\(\)\.slice\(0,\s*10\)/, "today is normalized to a bare date before the panel builds its view");
 });
 
 test("landProjectConnectedCalendarHTML requires an explicit date-only today and never reads a hidden clock", () => {
@@ -251,26 +241,4 @@ test("compact month preserves lifecycle flags and canonical/source link identity
   assert.match(html, /https:\/\/cityscroll\.org\/projects\/2026M0001/);
   assert.match(html, /https:\/\/example\.gov\/override/);
   assert.match(html, /compact-month-occ-source/);
-});
-
-test("land template adds connected dates between actions and outcomes and preserves calendar affordances", () => {
-  const actions = LAND_SOURCE.indexOf("projectCalendarActions({projectId:r.project_id})");
-  const projectConnections = LAND_SOURCE.indexOf('id="project-connections"');
-  const connected = LAND_SOURCE.indexOf('id="project-connected-calendar"');
-  const outcomes = LAND_SOURCE.indexOf('id="land-outcomes"');
-  const connectedCalendarStyles = LAND_CALENDAR_SOURCE.indexOf("compact_calendar.css");
-  const projectCalendarActionsSource = LAND_SOURCE.indexOf("projectCalendarActionsHTML as projectCalendarActions");
-  const subscriptionActionsHtml = projectCalendarActionsHTML({
-    projectId: "2026M0001",
-    projectName: "Example project",
-  });
-
-  assert.ok(actions >= 0 && projectConnections >= 0 && connected >= 0 && outcomes >= 0, "land detail sections are present");
-  assert.ok(actions < projectConnections, "actions render before project connections");
-  assert.ok(projectConnections < connected, "project connections render before connected calendar");
-  assert.ok(connected < outcomes, "connected calendar renders before long outcomes section");
-  assert.equal(connectedCalendarStyles >= 0, true, "connected-calendar module references the compact calendar stylesheet");
-  assert.ok(projectCalendarActionsSource >= 0, "land detail still mounts project calendar actions");
-  assert.match(subscriptionActionsHtml, />Follow project</);
-  assert.match(subscriptionActionsHtml, />Subscribe to project calendar</);
 });

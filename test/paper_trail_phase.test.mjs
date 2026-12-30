@@ -1,10 +1,8 @@
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 // Characterization: Money notice paper trail phase-group / aggregate / City Record dedupe.
 //
 //   node --test test/paper_trail_phase.test.mjs
 
 import assert from "node:assert/strict";
-import { constellationLink } from "../site/affordance_grammar.mjs";
 import { test } from "node:test";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -20,7 +18,6 @@ import {
 } from "../site/paper_trail_phase.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const indexSrc = SITE_SOURCE;
 const i18nSrc = readFileSync(join(ROOT, "site", "i18n.js"), "utf8");
 
 // Real Sanitation blanket-code chain — same-day multi-vendor awards under one PIN.
@@ -102,89 +99,11 @@ test("multi-stage chain groups solicitation / selection / award and sets next", 
   assert.equal(view.next, null); // award is terminal on paper trail
 });
 
-test("public template uses phase spine surface and shared lc-phase chrome", () => {
-  assert.match(indexSrc, /function paperTrailPhaseHTML/);
-  assert.match(indexSrc, /buildPaperTrailPhaseView|paper_trail_phase/);
-  assert.match(indexSrc, /lc-phase-stepper|lc-phase-lead/);
-  assert.match(indexSrc, /paper_trail_open_notice/);
-  assert.match(indexSrc, /function paintPaperTrail/);
-  assert.match(indexSrc, /function chainHTMLFlat/);
-});
-
 test("i18n ships paper trail phase keys in English catalog", () => {
   assert.match(i18nSrc, /paper_trail_now_label:/);
   assert.match(i18nSrc, /paper_trail_phase_solicitation:/);
   assert.match(i18nSrc, /paper_trail_open_notice:/);
   assert.match(i18nSrc, /paper_trail_how_html:/);
-});
-
-// Render path with tools: default closed HTML has one City Record portal + disclosure members.
-test("chainHTML with phase tools: one default City Record link for blanket pool", () => {
-  function extractFn(name) {
-    let start = indexSrc.indexOf("async function " + name + "(");
-    if (start === -1) start = indexSrc.indexOf("function " + name + "(");
-    assert.notEqual(start, -1, `function ${name} not found`);
-    let depth = 0, seen = false;
-    for (let j = indexSrc.indexOf("{", start); j < indexSrc.length; j++) {
-      if (indexSrc[j] === "{") { depth++; seen = true; }
-      else if (indexSrc[j] === "}" && --depth === 0 && seen) return indexSrc.slice(start, j + 1);
-    }
-    throw new Error(`unbalanced braces extracting ${name}`);
-  }
-  function extractConst(name) {
-    const m = indexSrc.match(new RegExp(`^const ${name} = .*$`, "m"));
-    assert.ok(m, `const ${name} not found`);
-    return m[0];
-  }
-
-  const windowStub = { LANG: "en", LANG_META: { en: { intlDate: "en-US" } } };
-  const { t, tn } = new Function("window", i18nSrc + "\nreturn { t: window.t, tn: window.tn };")(windowStub);
-
-  const tools = {
-    buildPaperTrailPhaseView,
-  };
-
-  const { chainHTML } = new Function(
-    "t", "tn", "window", "constellationLink",
-    "const v=x=>escUiHtml(x);\n" +
-    extractConst("RENEWAL_SUFFIX_RE") + extractFn("pinBase") +
-    extractFn("cleanText") + extractFn("boxClass") + extractFn("money") + extractFn("fdate") +
-    extractConst("REQ_URL") + extractConst("EXT_ATTRS") + extractConst("extSR") +
-    extractConst("escUiHtml") + extractConst("pivotA") + extractConst("vendorHref") +
-    indexSrc.match(/const JUNK_PINS = new Set\(\[[^\]]*\]\);/)[0] + extractConst("JUNK_PIN_TEXT_RE") +
-    extractFn("usablePin") +
-    extractFn("pastWinnersHTML") +
-    extractFn("daysBetween") +
-    extractConst("CADENCE_MIN_AWARDS") + extractConst("CADENCE_MIN_GAP_DAYS") + extractConst("CADENCE_MAX_GAP_RATIO") +
-    extractConst("CADENCE_YEAR_THRESHOLD_MONTHS") +
-    extractFn("isBlanketChain") + extractFn("cadenceEstimate") + extractFn("cadenceMonthYear") +
-    extractFn("cadenceApart") + extractFn("cadenceHTML") +
-    extractFn("paperTrailPhaseLabel") +
-    extractFn("paperTrailMemberRowHTML") +
-    extractFn("paperTrailAggregateHTML") +
-    extractFn("paperTrailPhasePanelHTML") +
-    extractFn("paperTrailPhaseStepperHTML") +
-    extractFn("paperTrailPhaseHTML") +
-    extractFn("chainHTMLFlat") +
-    extractFn("chainHTML") +
-    "return { chainHTML };"
-  )(t, tn, windowStub, constellationLink);
-
-  const opened = blanketChain[0];
-  const html = chainHTML(opened, blanketChain, tools);
-  // One portal-class City Record link for the opened notice (default chrome).
-  const portalLinks = html.match(/class="view lc-phase-portal"/g) || [];
-  assert.equal(portalLinks.length, 1);
-  assert.match(html, /RequestDetail\/20140226007/);
-  // Aggregate pool, not 6 equal stage boxes.
-  assert.match(html, /lc-phase-count|>×6</);
-  assert.match(html, /paper_trail_pool|Award pool|pool/i);
-  // Member City Record links live inside disclosure lists (not default equal boxes).
-  assert.match(html, /lc-phase-dates/);
-  assert.match(html, /data-pt-dates/);
-  // Action lead present.
-  assert.match(html, /lc-phase-lead/);
-  assert.match(html, /lc-phase-action/);
 });
 
 // Pinned output of buildPaperTrailPhaseView for every (current, material) pair.

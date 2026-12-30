@@ -54,7 +54,6 @@ MANIFEST = EVIDENCE / "capture-manifest.json"
 
 SOURCE_PATHS = [
     "site/committee_coservice.mjs",
-    "site/app/entities.mjs",
     "site/committee_memberships.mjs",
 ]
 

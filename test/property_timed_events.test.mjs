@@ -10,7 +10,6 @@ import {
   propertyEventState,
 } from "../site/property_timed_events.mjs";
 import { propertyTimedEventViews } from "../site/property_commercial.mjs";
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const fixture = JSON.parse(readFileSync(
@@ -156,9 +155,6 @@ test("auction windows expand into positively named, temporally honest date-chip 
     views.filter((view) => view.source_kind === "auction_window").map((view) => [view.kind, view.state, view.band]),
     [["auction_start", "past", null], ["auction_end", "upcoming", "imminent"]],
   );
-  assert.match(SITE_SOURCE, /function propertyTimedEventChipsHTML/);
-  assert.match(SITE_SOURCE, /data-date-chip/);
-  assert.match(SITE_SOURCE, /data-open-window-band/);
   assert.equal(views.find((view) => view.kind === "auction_start")?.label_key, "property_event_auction_start");
   assert.equal(views.find((view) => view.kind === "result_award")?.label_key, "property_event_result");
   assert.equal(views.find((view) => view.kind === "result_award")?.fmt, "2022-12-19T12:00:00");

@@ -148,7 +148,7 @@ test("the public shell, runtime styles and deferred English dictionary share the
   t.after(() => rmSync(root, { recursive: true, force: true }));
   for (const path of [
     "index.html", "data.html", "stats.html", "api.html",
-    "i18n", "i18n.js", "app", "analytics.js", "rum_bootstrap.mjs", "beta_flags.js", "traversal.css", "pages_edge.mjs",
+    "i18n", "i18n.js", "analytics.js", "rum_bootstrap.mjs", "beta_flags.js", "traversal.css", "pages_edge.mjs",
   ]) cpSync(join("site", path), join(root, path), { recursive: true });
   const check = mode => execFileSync("python3", ["tools/stamp_i18n_assets.py", "--site-root", root, mode], { stdio: "pipe" });
   check("--stamp");
@@ -160,7 +160,6 @@ test("the public shell, runtime styles and deferred English dictionary share the
   }
   assert.match(read("index.html"), /\/wincitywork\/assets\/application-runtime\/chunks\/main-/);
   assert.ok(read(prefix + "/analytics.js").includes(prefix + "/rum_bootstrap.mjs"));
-  assert.ok(read(prefix + "/app/traversal.mjs").includes(prefix + "/traversal.css"));
   assert.ok(read(prefix + "/i18n.js").includes('const assetPath = "' + prefix + '/"'));
   assert.equal(read(prefix + "/i18n/en/deferred.js"), read("i18n/en/deferred.js"));
   assert.equal(read(prefix + "/i18n/lang/es.js"), read("i18n/lang/es.js"));

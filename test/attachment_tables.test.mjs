@@ -14,7 +14,6 @@ import {
   tablesToSearchText,
 } from "../warehouse/lib/attachment_tables.mjs";
 import { mergeHaystackWithAttachmentText, TEXT_PROVENANCE } from "../warehouse/lib/attachment_text.mjs";
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 
 const fixtureDocx = new URL(
   "../warehouse/fixtures/attachment_binaries/37470-cannonsville.docx",

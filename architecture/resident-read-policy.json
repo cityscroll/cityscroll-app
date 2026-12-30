@@ -13,7 +13,6 @@
     "a856-cityrecord.nyc.gov"
   ],
   "browser_entrypoints": [
-    "site/app/main.mjs",
     "site/pages_edge.mjs",
     "site/notice-read.mjs",
     "site/index.html",

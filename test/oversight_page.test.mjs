@@ -19,7 +19,6 @@ import {
 } from "../capabilities/procurement_oversight.mjs";
 import { proposedStartBeforeCommentClose } from "../capabilities/procurement_contract_signals.mjs";
 import { milestonesForContract } from "../worker/src/contract.mjs";
-import { contractMilestoneRailHtml } from "../site/app/contract-clock.mjs";
 
 const root = new URL("../", import.meta.url);
 const indicators = JSON.parse(readFileSync(new URL(OVERSIGHT_PAGE_SOURCE, root), "utf8"));
@@ -218,11 +217,9 @@ test("a public comment award shows the proposed-start gap only when the start is
   assert.equal(proposedStartBeforeCommentClose({ ...notice, comment_close_date: "2026-11-01" }, "2026-12-29"), null);
   const source = readFileSync(new URL("../capabilities/procurement_contract_signals.mjs", import.meta.url), "utf8");
   assert.match(source, /Proposed start already passed — \$\{n\} \$\{unit\} before comment closes/);
-  const noticePage = readFileSync(new URL("../site/app/money-history.mjs", import.meta.url), "utf8");
-  assert.match(noticePage, /proposedStartCommentChipHtml/);
 });
 
-test("a contract milestone rail lists only dated stages", () => {
+test("contract milestones list only dated stages", () => {
   const milestones = milestonesForContract({
     pending_past_start: {
       by_stratum: {
@@ -233,14 +230,4 @@ test("a contract milestone rail lists only dated stages", () => {
     },
   }, { pin: "84626P0001", registration_date: "2026-12-01" });
   assert.deepEqual(milestones.map((item) => item.id), ["comptroller_pending", "registered"]);
-  const html = contractMilestoneRailHtml(milestones, {
-    title: "Dates on record",
-    note: "Stages without a date on this record are left off. That does not mean they did not happen.",
-  });
-  assert.match(html, /<time datetime="2026-11-02">2026-11-02</);
-  assert.match(html, /Comptroller pending receipt/);
-  assert.match(html, /Registered/);
-  assert.match(html, /does not mean they did not happen/);
-  assert.doesNotMatch(html, /Solicitation/);
-  assert.equal(contractMilestoneRailHtml([]), "");
 });

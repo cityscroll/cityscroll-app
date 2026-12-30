@@ -65,6 +65,10 @@ const SERVED_ROUTES = new Set(ROUTE_INVENTORY.map((route) => route.path));
 
 const WORKER_SERVED_ROUTES = new Set(["/account"]);
 
+// The public site build writes the application document at /app/; it has no
+// source directory of its own in the working copy.
+const BUILD_SERVED_ROUTES = new Set(["/app", "/app/"]);
+
 // Same-origin addresses served outside this repository. Links stay; this build
 // does not read a local copy or its anchors.
 const EXTERNAL_SAME_ORIGIN_ROUTES = new Set([
@@ -80,7 +84,7 @@ const EXTERNAL_SAME_ORIGIN_ROUTES = new Set([
 ]);
 
 function servedFromSiteTree(path) {
-  if (WORKER_SERVED_ROUTES.has(path) || EXTERNAL_SAME_ORIGIN_ROUTES.has(path)) return true;
+  if (WORKER_SERVED_ROUTES.has(path) || BUILD_SERVED_ROUTES.has(path) || EXTERNAL_SAME_ORIGIN_ROUTES.has(path)) return true;
   const relative = path.replace(/^\/+/, "");
   if (!relative) return true;
   return (

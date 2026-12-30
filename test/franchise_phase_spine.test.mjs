@@ -1,4 +1,3 @@
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 /**
  * Franchise / concession phase presentation (compact stepper + current/next).
  *
@@ -101,16 +100,4 @@ test("group spines still feed a phase view", () => {
   if (view.metrics.matched_count > 0) {
     assert.equal(view.current.matched, true);
   }
-});
-
-test("public notice detail uses franchise phase spine surface", () => {
-  const index = SITE_SOURCE;
-  assert.match(index, /buildFranchisePhaseView|franchise_phase_spine/);
-  assert.match(index, /franchise-phase-stepper|franchise_phase_now_html/);
-  assert.match(index, /function franchiseConcessionSpineHTML/);
-  assert.match(index, /lifecycleNoticeEventsHTML\(p\.events\)/);
-  assert.match(index, /href="#notice\/\$\{escUiHtml\(id\)\}"/);
-  assert.doesNotMatch(index, /join_evidence_summary/);
-  assert.doesNotMatch(index, /join-evidence/);
-  assert.doesNotMatch(index, /franchise_join_matched_html/);
 });

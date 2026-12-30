@@ -25,7 +25,6 @@ import { loadFixtureHearings, main as buildHearings, sweepHearingLogistics } fro
 import { materializeLandAuthoritySummaries } from "../site/land_authority_summary_materialize.mjs";
 import { landAuthorityPanelProjection, landAuthoritySummaryHTML } from "../site/land_authority_summary_view.mjs";
 import { parseZapApiProject } from "../worker/src/lib/zap_outcomes.mjs";
-import { extractFn } from "./contract/site_extract.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const FIX = join(ROOT, "test/fixtures/zap_hearing_logistics/2024Q0292.json");

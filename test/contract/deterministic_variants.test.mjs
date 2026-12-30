@@ -4,7 +4,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { SITE_SOURCE } from "../helpers/site_source.mjs";
 import { feedItems, atomFeed, jsonFeed, icsFeed } from "../../worker/src/lib/feed.mjs";
 import { vendorEntityPermalink } from "../../worker/src/lib/batch.mjs";
 import { migrateLegacyUrl } from "../../site/route_migration.mjs";
@@ -31,27 +30,6 @@ function extractFunction(source, name) {
   }
   throw new Error(`unbalanced function ${name}`);
 }
-
-function extractDeclaration(source, name) {
-  const match = source.match(new RegExp(`(?:^|\\n)const ${name}\\s*=`));
-  assert.ok(match, `${name} must exist`);
-  const start = match.index + match[0].indexOf("const");
-  let depth = 0;
-  for (let i = start; i < source.length; i += 1) {
-    if ("{[(".includes(source[i])) depth += 1;
-    else if ("}])".includes(source[i])) depth -= 1;
-    else if (source[i] === ";" && depth === 0) return source.slice(start, i + 1);
-  }
-  throw new Error(`unterminated declaration ${name}`);
-}
-
-const site = new Function(
-  extractFunction(SITE_SOURCE, "cleanText")
-    + extractFunction(SITE_SOURCE, "money")
-    + extractDeclaration(SITE_SOURCE, "agencyHref")
-    + extractDeclaration(SITE_SOURCE, "vendorHref")
-    + "return { money, agencyHref, vendorHref };",
-)();
 
 const language = new Function(
   "location",
@@ -81,7 +59,6 @@ test("all worker full-dollar closures and MCP preview agree for valid positive a
       rows: [{ start_date: "2026-08-05", agency_name: "Parks", short_title: "Playground", contract_amount: amount.input }],
     });
     assert.match(preview, new RegExp(amount.full.replace(/[$,.]/g, "\\$&")));
-    assert.equal(site.money(amount.input), amount.on_page, "on-page abbreviation is intentional");
   }
 });
 
@@ -147,12 +124,4 @@ test("vendor and agency slug cleaning plus language-bearing permalink forms are 
       entry.spanish,
     );
   }
-});
-
-test("existing share owners apply language to copy, QR, notice, land, and search URLs", () => {
-  assert.match(SITE_SOURCE, /copyText\(txt, btn\)[\s\S]{0,180}txt=currentLanguageURL\(txt\)/);
-  assert.match(SITE_SOURCE, /QRShare\.bind\(button, currentLanguageURL\(url\), qrLabels\)/);
-  assert.match(SITE_SOURCE, /const noticeLink = id => currentLanguageURL\(/);
-  assert.match(SITE_SOURCE, /const landLink = id => \{[\s\S]{0,180}landProjectPath\(id\)[\s\S]{0,180}currentLanguageURL\(/);
-  assert.match(SITE_SOURCE, /currentLanguageURL\(canonicalSearchURL\(location, hash\)\)/);
 });

@@ -730,7 +730,7 @@ test("offered-facet-actually-filters: exhaustive inventory across all offered fa
         livestream_url: "https://example.com/hybrid",
       },
     ];
-    // Mirror site/app/land.mjs filterLandHearingRows attendance branch.
+    // Hearing attendance-mode filter.
     const filterHearings = (rows, mode) => rows.filter((row) => {
       const modes = Array.isArray(row.attendance_modes) ? row.attendance_modes : [];
       if (mode === "in_person" && !modes.includes("in_person") && !row.venue_address) return false;

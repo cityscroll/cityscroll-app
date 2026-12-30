@@ -41,27 +41,6 @@ VIEWPORTS = (("mobile", 390, 844), ("desktop", 1440, 900))
 TMP_DIR = ROOT / "site/.phc06-capture-tmp"
 OUT_DIR = ROOT / "docs/evidence/public-input-consequence/land-use-authority-in-plain-terms"
 
-# The upcoming-hearing row template the .mjs helper reproduces is not exported
-# from site/app/land.mjs — these substrings must still be present in the real
-# source, so a later edit to the real row markup fails this capture instead of
-# silently drifting from the literal reproduction it captures against.
-ROW_FIDELITY_MARKERS = (
-    'import { landHearingRowRoleHTML } from "../land_hearing_authority_copy.mjs"',
-    "landHearingRowRoleHTML(landAuthoritySummaryFor(row)",
-    '${roleTxt?` · ${roleTxt}`:""}',
-)
-
-
-def check_row_template_fidelity() -> None:
-    source = (ROOT / "site/app/land.mjs").read_text(encoding="utf-8")
-    missing = [marker for marker in ROW_FIDELITY_MARKERS if marker not in source]
-    if missing:
-        raise SystemExit(
-            "site/app/land.mjs no longer matches the literal row template this capture "
-            f"reproduces; missing: {missing}"
-        )
-
-
 def start_local_site_server() -> tuple[subprocess.Popen, str]:
     ready_file = Path(tempfile.mktemp(prefix="crol-phc06-site-"))
     proc = subprocess.Popen(
@@ -100,7 +79,6 @@ def panel_css() -> str:
 
 
 def main() -> None:
-    check_row_template_fidelity()
     if TMP_DIR.exists():
         shutil.rmtree(TMP_DIR)
     generated = subprocess.run(

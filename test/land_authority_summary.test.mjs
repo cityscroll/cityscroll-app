@@ -43,7 +43,6 @@ import {
   buildLandAuthoritySummaryFromRepo,
 } from "../tools/build_land_authority_summary.mjs";
 import { reconcileDerivedArchitectureEvidence } from "../tools/architecture_evidence_shards.mjs";
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 
 const requireJson = createRequire(import.meta.url);
 const gold = requireJson("./fixtures/land_authority_summary/gold.v1.json");
@@ -55,7 +54,7 @@ const landOutcomesSeed = requireJson("../site/data/land_outcomes_seed.json");
 const hearings = requireJson("../site/data/land_upcoming_hearings.json");
 // LDP-16: "Follow next decision" gates on the corpus-wide reliability
 // measurement, which in turn depends on a loaded authority-summary corpus.
-// Load the real committed corpus once, matching how site/app/land.mjs loads
+// Load the real committed corpus once, as the Land surface does
 // it before rendering any panel, so this file's affordance assertions
 // measure the actual materialized reliability rather than an empty corpus.
 rememberLandAuthoritySummaries(requireJson("../site/data/land_authority_summary.json"));
@@ -267,8 +266,6 @@ test("A4 materializer is bounded, fetch-free, and settles inside the first-paint
   // real production payload; any currently-resolved entry demonstrates the
   // same "materializer actually resolves something" invariant this checks.
   assert.ok(Object.values(payload.summaries).some((summary) => summary.status === LAND_AUTHORITY_SUMMARY_STATUSES.RESOLVED));
-  assert.match(SITE_SOURCE, /authHTML\(|landAuthoritySummaryHTML\(/);
-  assert.doesNotMatch(SITE_SOURCE, /zap-api-production\.herokuapp\.com\/projects/);
 });
 
 test("A4 stamping is additive and existing land row/phase/outcome contracts stay intact", () => {

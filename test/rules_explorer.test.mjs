@@ -1,4 +1,3 @@
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 /**
  * Rules domain explorer — process-stage ontology, multi-notice grouping, next-action keys.
  *
@@ -36,7 +35,6 @@ import { rulesCardInteractionProjection } from "../site/rules_card_interaction.m
 import { buildRulemakingLifecycleReportTarget } from "../site/report_issue.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const APP_SHELL_CSS = readFileSync(join(ROOT, "site/app-shell.css"), "utf8");
 const CURRENT_UNSTAGED = JSON.parse(readFileSync(
   join(ROOT, "test/fixtures/rules_stage/20260728026.json"),
   "utf8",
@@ -553,22 +551,3 @@ test("Rules card interactions gate kinetic actions on dated official context", (
   assert.deepEqual(hearing.external_handoffs, [], "the action destination is not duplicated as a source handoff");
 });
 
-test("public Rules domain presents chain membership as an ordinary facet", () => {
-  const index = SITE_SOURCE;
-  assert.equal((index.match(/id="rulesprocessrail"/g) || []).length, 1);
-  assert.match(index, /rules-domain-intro/);
-  assert.doesNotMatch(index, /rules-domain-stepper/);
-  assert.match(index, />Includes phase</);
-  assert.match(index, /rules-stage-facets/);
-  assert.match(index, /rules-stage-unmatched/);
-  assert.match(index, /aria-pressed=/);
-  assert.match(index + "\n" + APP_SHELL_CSS, /#rulesprocessrail \.chip\[aria-pressed="true"\]/);
-  assert.match(index, /function rulesExplorerCardHTML/);
-  assert.match(index, /buildRulesExplorerEntries/);
-  assert.match(index, /rulesProcessSel/);
-  assert.match(index, /function renderRulesExplorer/);
-  // Detail phase spine remains.
-  assert.match(index, /buildRulesPhaseView|rules_phase_spine/);
-  assert.match(index, /rule-phase-stepper|rule-spine-lead/);
-
-});

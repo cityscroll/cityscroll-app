@@ -18,26 +18,9 @@ import {
   plainText,
 } from "../site/text_clean.mjs";
 import { snippet } from "../worker/src/lib/notices.mjs";
-import { matchEvidence as workerMatchEvidence } from "../worker/src/lib/digest.mjs";
-import { loadSite } from "./contract/site_extract.mjs";
 
 const require = createRequire(import.meta.url);
 const { normalizeHearingRow } = require("../site/hearing_location.js");
-
-const { cleanText, excerptHtml: siteExcerptHtml, digTitleHTML, digEvidenceHTML, matchEvidence } =
-  loadSite(
-    ["cleanText", "excerptHtml", "enTitle", "locateAnyTerm", "matchEvidence", "digTitleHTML", "digEvidenceHTML"],
-    {
-      extra: `
-        const t = (k, vars) => {
-          if (k === "untitled") return "Untitled";
-          if (k === "digest_match_snippet_html") return "Matched: “" + (vars && vars.snippet || "") + "”";
-          if (k === "digest_match_unknown_html") return "Matched: " + (vars && vars.term || "");
-          return k;
-        };
-      `,
-    }
-  );
 
 // ---- Before-behavior (pinned for the symptom) --------------------------------
 // Pre-fix card path: entity string survives plainText, then escUiHtml turns & into &amp;.
@@ -51,7 +34,6 @@ test("field case 20220525018: owner decodes curly quotes to plain Unicode", () =
   assert.match(plain, /\u201CAgency\u201D/);
   assert.doesNotMatch(plain, /&ldquo;|&rdquo;/);
   assert.equal(plainText(FIELD_CASE), plain);
-  assert.equal(cleanText(FIELD_CASE), plain);
 });
 
 test("field case: hearing card excerpt escapes once (no literal &amp;ldquo;)", () => {
@@ -70,8 +52,6 @@ test("field case: hearing card excerpt escapes once (no literal &amp;ldquo;)", (
   const html = excerptHtml(rec.description, 260);
   assert.match(html, /\u201CAgency\u201D/);
   assert.doesNotMatch(html, /&amp;ldquo;|&amp;rdquo;|&ldquo;|&rdquo;/);
-  // site excerptHtml agrees with the module owner
-  assert.equal(siteExcerptHtml(rec.description, 260), html);
 });
 
 // ---- Entity variants ---------------------------------------------------------
@@ -113,50 +93,6 @@ test("truncation never cuts inside an entity sequence", () => {
   assert.equal(excerptPlain(raw, 5), decoded.slice(0, 5) + "…");
 });
 
-// ---- XSS discipline on every touched surface ---------------------------------
-
-const XSS_RAW =
-  'Friendly lead &ldquo;Title&rdquo; then &lt;script&gt;alert(1)&lt;/script&gt; and <img src=x onerror=alert(1)> trail';
-
-test("XSS: script-bearing notice stays inert on excerptHtml / dig surfaces / worker match", () => {
-  const plain = cleanNoticeText(XSS_RAW);
-  assert.match(plain, /<script>alert\(1\)<\/script>/); // decoded for matching
-  assert.doesNotMatch(plain, /<img/); // tags stripped before decode of remaining entities
-
-  const html = excerptHtml(XSS_RAW, 400);
-  assert.match(html, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
-  assert.doesNotMatch(html, /<script>/i);
-  assert.doesNotMatch(html, /onerror=/i);
-  assert.match(html, /\u201CTitle\u201D/);
-
-  const title = cleanText("Watch &ldquo;us&rdquo; &lt;b&gt;bold&lt;/b&gt;");
-  const ev = matchEvidence(title, cleanText(XSS_RAW), ["script"]);
-  assert.equal(ev?.field, "description");
-  const digEv = digEvidenceHTML(ev);
-  // match may split the token with <mark>, but angle brackets stay escaped
-  assert.match(digEv, /&lt;/);
-  assert.match(digEv, /&gt;/);
-  assert.doesNotMatch(digEv, /<script>alert/i);
-  assert.doesNotMatch(digEv, /&lt;<script/i);
-
-  const digTitle = digTitleHTML(title, matchEvidence(title, "", ["us"]));
-  assert.match(digTitle, /&lt;b&gt;|&lt;\/b&gt;|\u201Cus\u201D/);
-  assert.doesNotMatch(digTitle, /<b>bold<\/b>/);
-
-  // feed/hearing card surface (excerptHtml) and full-notice surface share the owner
-  const cardHtml = siteExcerptHtml(XSS_RAW, 400);
-  const noticeHtml = siteExcerptHtml(XSS_RAW, 900);
-  for (const surface of [html, cardHtml, noticeHtml, digEv, digTitle]) {
-    assert.doesNotMatch(surface, /<script>/i, "surface must not contain raw script tags");
-    assert.doesNotMatch(surface, /onerror=/i);
-  }
-
-  // Worker match evidence also fully decodes before slicing
-  const wEv = workerMatchEvidence("title", XSS_RAW, ["script"]);
-  assert.equal(wEv?.field, "description");
-  assert.match(`${wEv.before}${wEv.hit}${wEv.after}`, /<script>alert\(1\)<\/script>/);
-});
-
 // ---- Shared owner agreement across surfaces ----------------------------------
 
 test("snippet (API/MCP) and excerptPlain share decode+truncate discipline", () => {
@@ -166,13 +102,6 @@ test("snippet (API/MCP) and excerptPlain share decode+truncate discipline", () =
   assert.equal(a, b);
   assert.match(a, /\u201CAgency\u201D/);
   assert.ok(a.endsWith("…"));
-});
-
-test("site cleanText / excerptHtml stay aligned with text_clean owner", () => {
-  for (const { raw } of ENTITY_VARIANTS) {
-    assert.equal(cleanText(raw), cleanNoticeText(raw));
-    assert.equal(siteExcerptHtml(raw, 40), excerptHtml(raw, 40));
-  }
 });
 
 test("decodeHtmlEntities is exported and handles the field-case named pair", () => {

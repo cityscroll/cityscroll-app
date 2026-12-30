@@ -1,4 +1,3 @@
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
@@ -115,7 +114,6 @@ test("public read models stay action-first and degrade to cohort statistics", ()
     "../warehouse/receipts/proof/tax_lien_sale_calibration_latest.json",
     import.meta.url,
   )));
-  const index = SITE_SOURCE;
   const copy = readFileSync(new URL("../site/i18n.js", import.meta.url), "utf8");
 
   assert.equal(summary.training.cycle_count, 3);
@@ -126,18 +124,9 @@ test("public read models stay action-first and degrade to cohort statistics", ()
   assert.ok(summary.latest_cycle.nta_coverage.rate > 0.8);
   assert.match(summary.action_channels.exemption_url, /nyc\.gov/);
   assert.match(summary.action_channels.payment_plan_url, /nyc\.gov/);
-  assert.match(index, /id="tax-lien-sale-panel"/);
-  assert.match(index, /data-tax-lien-archive="1"/);
-  // Standalone stats is no longer a property lens navigation destination.
-  assert.doesNotMatch(
-    index,
-    /property-tax-lien-link"><a href="#property\?view=tax-lien"/,
-  );
   assert.match(copy, /Properties on the 90-day list historically left the list before sale/);
   assert.match(copy, /A lien sale sells the <b>lien<\/b>, not the property/);
   assert.match(copy, /tax_lien_action_deadline/);
-  // Notice-inline cycle context (position + actions) lives in the property module.
-  assert.match(index, /taxLienNoticeCycleHTML|data-tax-lien-cycle-context/);
   const guide = readFileSync(new URL("../site/guide/_articles/flags-and-historical-patterns.md", import.meta.url), "utf8");
   assert.match(guide, /not whether a property will be sold or foreclosed/);
   assert.match(guide, /Payment, payment plans, exemptions, corrections, or canceled sales/);

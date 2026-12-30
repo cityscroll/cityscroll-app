@@ -1,4 +1,3 @@
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 /**
  * ULURP statutory-clock deadlines (cs-pred-03).
  * Verify gate: certified on D → CB/BP/CPC/Council at D+60/90/150/200 with
@@ -253,12 +252,6 @@ test("statutoryDeadlinesFromCertification matches verify matrix", () => {
 });
 
 test("public land template and methodology cite Charter statutory clocks", () => {
-  const index = SITE_SOURCE;
-  assert.match(index, /function landStatutoryDeadlineHTML/);
-  assert.match(index, /land_spine_statutory_deadline_html/);
-  assert.match(index, /land-statutory-deadline/);
-  assert.match(index, /statutory_clock/);
-
   const i18n = readFileSync(join(ROOT, "site/i18n.js"), "utf8");
   assert.match(i18n, /NYC Charter §197-c/);
   assert.match(i18n, /land_spine_statutory_deadline_html/);

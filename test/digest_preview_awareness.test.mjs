@@ -1,4 +1,3 @@
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 // Alert preview digItemHTML must surface the same time + next-action awareness
 // as the outbound digest email (site/digest_item_awareness.mjs).
 
@@ -15,18 +14,10 @@ import {
   procurementAlertSubject,
 } from "../site/procurement_alert_atom.mjs";
 
-const INDEX = SITE_SOURCE;
 const TODAY = "2026-08-02";
 const esc = (s) => String(s == null ? "" : s).replace(/[<>&]/g, (c) => ({
   "<": "&lt;", ">": "&gt;", "&": "&amp;",
 }[c]));
-
-test("site source wires dig awareness into digItemHTML", () => {
-  assert.match(INDEX, /import\("\.\.\/digest_item_awareness\.mjs"\)/);
-  assert.match(INDEX, /ensureDigAwarenessTools/);
-  assert.match(INDEX, /digAwarenessHTML/);
-  assert.match(INDEX, /function digItemHTML\(kind, r, keywords, awarenessTools\)/);
-});
 
 test("preview solicitation fixture carries closing-soon + package next step", () => {
   const row = {
@@ -125,12 +116,6 @@ test("procurement alert atom module is the single source for worker email and si
     "utf8",
   );
   assert.match(workerReexport, /site\/procurement_alert_atom\.mjs/);
-});
-
-test("digItemHTML places match evidence under title before actions (preview≡email scan order)", () => {
-  // Both home-wire and alerts-island digItemHTML must keep evidence before action chrome.
-  assert.match(INDEX, /digEvidenceHTML\(ev\)[\s\S]{0,200}class="dm"/);
-  assert.match(INDEX, /data-match-evidence="1"/);
 });
 
 test("Following list preview is a slim subset — dig item awareness stays digItemHTML/subDigestHtml", () => {

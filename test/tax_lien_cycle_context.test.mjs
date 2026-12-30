@@ -7,7 +7,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 
 import {
   PROPERTY_CYCLE_CONTEXT_SURVEY,
@@ -213,27 +212,9 @@ test("class survey names every property cycle class with no dangling deferrals",
 });
 
 test("property lens demotes the standalone stats destination; notice cycle context ships", () => {
-  // Header no longer promotes tax-lien as a navigation destination.
-  assert.doesNotMatch(
-    SITE_SOURCE,
-    /property-tax-lien-link"><a href="#property\?view=tax-lien"/,
-  );
   // Archive deep link + panel remain for reference.
-  assert.match(SITE_SOURCE, /id="tax-lien-sale-panel"/);
-  assert.match(SITE_SOURCE, /data-tax-lien-archive="1"/);
-  assert.match(SITE_SOURCE, /["']tax-lien["']/);
-  assert.match(SITE_SOURCE, /paintTaxLienSalePanel/);
   // Notice-inline cycle context surface.
-  assert.match(SITE_SOURCE, /data-tax-lien-cycle-context/);
-  assert.match(SITE_SOURCE, /taxLienNoticeCycleHTML/);
-  assert.match(SITE_SOURCE, /buildTaxLienCycleContext/);
-  assert.match(SITE_SOURCE, /data-tax-lien-resident-checklist/);
-  assert.match(SITE_SOURCE, /data-tax-lien-cycle-status="expired"/);
-  assert.match(SITE_SOURCE, /tax_lien_stage_90_meaning/);
-  assert.match(SITE_SOURCE, /tax_lien_stage_sold_meaning/);
-  assert.match(SITE_SOURCE, /tax_lien_no_lot_tracking/);
   // Disposition generalized cycle-context marker.
-  assert.match(SITE_SOURCE, /data-property-cycle-context="property_disposition"/);
   // i18n copy for inline actions + countdown.
   assert.match(i18n, /tax_lien_deadline_open/);
   assert.match(i18n, /tax_lien_archive_note_html/);

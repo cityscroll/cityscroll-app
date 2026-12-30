@@ -15,7 +15,6 @@ import {
 } from "../warehouse/lib/attachment_embeddings.mjs";
 import { attachmentRelatedHTML } from "../site/attachment_related.mjs";
 import { resolveSourcePassageCandidate } from "../warehouse/lib/source_passage_map.mjs";
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 
 const corpus = JSON.parse(
   readFileSync(new URL("../warehouse/fixtures/attachment_embeddings_corpus.json", import.meta.url), "utf8"),

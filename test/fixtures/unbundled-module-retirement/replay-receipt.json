@@ -1,0 +1,241 @@
+{
+  "schema": "cityscroll.unbundled-module-retirement-replay.v1",
+  "command": "node test/pinned-replay/unbundled_module_retirement_replay.mjs --base df0f86ed0fd26ae74f8985dd41a5ef1cb46e97f3 --declared browse_inspection_contract.mjs,mailto_subscribe_later.mjs",
+  "base_revision": "df0f86ed0fd26ae74f8985dd41a5ef1cb46e97f3",
+  "inputs": {
+    "retired_modules": [
+      {
+        "path": "site/app/authority-award.mjs",
+        "sha256": "59c0c4b93d351002be7fb7806db6128c739a658fff32096d82b198bcacc01aec",
+        "bytes": 3097
+      },
+      {
+        "path": "site/app/boot.mjs",
+        "sha256": "f793a3a3dc6691f5e4981e4d61369edf0b5577999ce13c81667b3d25a4643f04",
+        "bytes": 44815
+      },
+      {
+        "path": "site/app/capability-compare.mjs",
+        "sha256": "78459c89b6a10cdec3ddc3be4046c11004e013852e9c7b7ad5f20301e1646091",
+        "bytes": 5989
+      },
+      {
+        "path": "site/app/community-board-scorecard.mjs",
+        "sha256": "e1b4d2cd305d577b61009b0dc9cf71e200922502f894932a025bdaf1c687d9fb",
+        "bytes": 15068
+      },
+      {
+        "path": "site/app/contract-clock.mjs",
+        "sha256": "f1c6a6d155a4810545d8f4460ffbd17b101ed7c059aa4d860975dee6f29a4df8",
+        "bytes": 2601
+      },
+      {
+        "path": "site/app/contracts-rum.mjs",
+        "sha256": "b80b66054a3e1077dafeafa68c4922e2b572ae5b2df94591e795b2662d5dd7fb",
+        "bytes": 870
+      },
+      {
+        "path": "site/app/core.mjs",
+        "sha256": "eb4173b663c8ff953a9c536267ceb11bd051348a4501af103bea5fd5f98cce88",
+        "bytes": 26793
+      },
+      {
+        "path": "site/app/entities.mjs",
+        "sha256": "973cb10176fce10d891e53b01e9f7eecab18139e86736052a2b31dd42824708a",
+        "bytes": 74146
+      },
+      {
+        "path": "site/app/entity_identity_report.mjs",
+        "sha256": "59738e73ab85a7ad943d2b9df85e4dc07d3d573010b39ebcb3b1593c69cd2d00",
+        "bytes": 2478
+      },
+      {
+        "path": "site/app/exams.mjs",
+        "sha256": "046f6efe45335e2549d56cc1e68966c799fc0c4b9472a3f4edddf400a5fb2a05",
+        "bytes": 63770
+      },
+      {
+        "path": "site/app/feed-actions.mjs",
+        "sha256": "be4d3d1a7a4fbdc29eddf76061beb6e1d2085cc33dbb699f197bf786f082f52f",
+        "bytes": 99729
+      },
+      {
+        "path": "site/app/following.mjs",
+        "sha256": "ea34b8a9e7d40b54dcc484042dd36ef8565323ec6fae30b22f8450789b7333a0",
+        "bytes": 34495
+      },
+      {
+        "path": "site/app/land.mjs",
+        "sha256": "d8a15b0f47366e0357ac8e99fdde7f9bb801970ebbda73e0944f85d87f6a9cfd",
+        "bytes": 96936
+      },
+      {
+        "path": "site/app/land_filing_report_runtime.mjs",
+        "sha256": "36541da5ad28225b6c54d9bd86b935e951ca302d731cf84cc40c935441e57df6",
+        "bytes": 8888
+      },
+      {
+        "path": "site/app/main.mjs",
+        "sha256": "0df13b74cfc52b97a5637e45773bb85d740a3ac08c081bb2da21d531728c0da4",
+        "bytes": 9487
+      },
+      {
+        "path": "site/app/map.mjs",
+        "sha256": "437a4abdf5ce0d467d1d2e6af2ee43c578aee94e9921e3dce16f9a173ccd26f6",
+        "bytes": 66336
+      },
+      {
+        "path": "site/app/map_runtime.mjs",
+        "sha256": "b2d608d8a521ed510763c62a2fd2a6ec5d35e8a85f7f638d4e85eb8bb368413e",
+        "bytes": 58575
+      },
+      {
+        "path": "site/app/meetings.mjs",
+        "sha256": "b066b30a02b867854c2dd8a83247643778560e1eae1cfae57733da225947bfed",
+        "bytes": 37646
+      },
+      {
+        "path": "site/app/money-history.mjs",
+        "sha256": "6523ab214e0a741f9f77d95064542be782bd03ddd2afcd327da6767f29953a76",
+        "bytes": 73428
+      },
+      {
+        "path": "site/app/money-list.mjs",
+        "sha256": "a3de2e09e7c1205217b44cea9267b027650400b30496e33b4a33e4fff41f2090",
+        "bytes": 99683
+      },
+      {
+        "path": "site/app/notice-context.mjs",
+        "sha256": "61fbf354dcc703247fb31ccf73f455d8f3aad3fca5ef26f57bb1965e262d1dc2",
+        "bytes": 17260
+      },
+      {
+        "path": "site/app/now.mjs",
+        "sha256": "0817734d61a800f1a1987a5e8bc92cf73878e6b91a241022479be4f19ff03e57",
+        "bytes": 288
+      },
+      {
+        "path": "site/app/place-context.mjs",
+        "sha256": "9454c4a9abe0167f4da27ced019948bd96dbf6d13927f149bfd10b1891a08508",
+        "bytes": 6727
+      },
+      {
+        "path": "site/app/procurement-lifecycle.mjs",
+        "sha256": "d052dc32ba67af485f34c8e1d5fd233c54f2008189cab34ee52245b90e7699e9",
+        "bytes": 33875
+      },
+      {
+        "path": "site/app/procurement-phase.mjs",
+        "sha256": "203a8864ec1c1d484ee9028661561a4406152913fdc140de87d4171e453cd048",
+        "bytes": 29647
+      },
+      {
+        "path": "site/app/program-history.mjs",
+        "sha256": "8b3333e29cd8ba2862273c70f3b1bf150c22d70db40342db56015fb9240e6eab",
+        "bytes": 5601
+      },
+      {
+        "path": "site/app/property.mjs",
+        "sha256": "4b9bb2626109f1f99fffed937297e6e2ba9c3bea4c65c7cffef2899356a14d65",
+        "bytes": 97762
+      },
+      {
+        "path": "site/app/result-match.mjs",
+        "sha256": "10a82073827831e26a8f18ed8b66122b3cc15a2ac14466212ec24a1005b75614",
+        "bytes": 10453
+      },
+      {
+        "path": "site/app/routing.mjs",
+        "sha256": "778519c97ecd961abaf76fdfd81d475bdac5e94af43933089d28ccae9e3286ed",
+        "bytes": 74706
+      },
+      {
+        "path": "site/app/rules.mjs",
+        "sha256": "a9308d36907f1998df27469a56b8a74df87ea0dae0ed4155be44afe34e503fb1",
+        "bytes": 62374
+      },
+      {
+        "path": "site/app/search-share.mjs",
+        "sha256": "b8bdaf7c700e3e40c1d318e4881b1a0c4850f43ebf09c15f004b6ac533799ed4",
+        "bytes": 95739
+      },
+      {
+        "path": "site/app/staffing.mjs",
+        "sha256": "fc66d1b9e6a0859c1a697f9ea3bb1537480076ce3bd2acbcca1b3930ee437bdf",
+        "bytes": 19723
+      },
+      {
+        "path": "site/app/subsidy.mjs",
+        "sha256": "056da011796e41171a64d8523cece6a6ee89e8957fe71620f149e21ec6579626",
+        "bytes": 22816
+      },
+      {
+        "path": "site/app/traversal.mjs",
+        "sha256": "fbf0de024f7ed7b592001e3dcb826b87b04be783f9b2cedf618059c211d790fb",
+        "bytes": 6513
+      },
+      {
+        "path": "site/app/walk-entry.mjs",
+        "sha256": "e71b055cdb93f9f289265197a2d5a4e2829327207bdd951f2d5f58bad0db9df8",
+        "bytes": 2901
+      },
+      {
+        "path": "site/app/workspace.mjs",
+        "sha256": "f502055cf530a7afb97cd25528064d0c34e23bdf1c184794cbc65341baeb21ef",
+        "bytes": 46997
+      }
+    ],
+    "retired_module_count": 36,
+    "retired_module_bytes": 1358212,
+    "runtime_pin": [
+      {
+        "side": "base",
+        "path": "ops/application-runtime-release-pin.json",
+        "sha256": "1803b651d7dd16274fa289d3c22d25991ee810183e50b76a5cd1146693d42212",
+        "bytes": 19329
+      },
+      {
+        "side": "head",
+        "path": "ops/application-runtime-release-pin.json",
+        "sha256": "1803b651d7dd16274fa289d3c22d25991ee810183e50b76a5cd1146693d42212",
+        "bytes": 19329
+      }
+    ],
+    "head_modules_under_retired_directory": 0
+  },
+  "compared": {
+    "unit": "published site files",
+    "base_files": 6528,
+    "head_files": 6528,
+    "base_tree_sha256": "7fb96a0adffa12753bed148841991169f5b6dece2c39f5ef788d1ef05b3193a2",
+    "head_tree_sha256": "ebdcd77654e873d10a8ad46e428baf187100ed874cf000369d5187ebf2efcbe8"
+  },
+  "differences": {
+    "count": 2,
+    "declared_count": 2,
+    "undeclared_count": 0,
+    "examples": [
+      {
+        "path": "browse_inspection_contract.mjs",
+        "kind": "changed",
+        "declared": true,
+        "base_sha256": "a6c4c9ce464e2cdd4c778e91f0b32908f8379fcae8251669b92db6b40fdd45c9",
+        "head_sha256": "2f90a4c5f7b67fafe46f12cfd91a380fe1bf020b28403d4ddd2eeeef33ecbb09"
+      },
+      {
+        "path": "mailto_subscribe_later.mjs",
+        "kind": "changed",
+        "declared": true,
+        "base_sha256": "dbd7126aa85fa8227489db8980e4eed49dadf622a5e4b3b7d2a550fe2fa76572",
+        "head_sha256": "ee40b3ca9e0a8a70e91741804c9a5bb18b42f7158fd0f52a467b17763be78d51"
+      }
+    ]
+  },
+  "run_time_ms": 8159,
+  "verdict": "identical_except_declared",
+  "not_established": [
+    "That the compiled runtime behaves like the retired modules in a browser; its behavior tests live with its source.",
+    "That the deployed site matches this local build; deployment is checked by the release workflow.",
+    "Anything about generated data absent from both checkouts; both sides build from the same tracked inputs."
+  ]
+}

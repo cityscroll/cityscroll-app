@@ -1,4 +1,3 @@
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -25,7 +24,6 @@ const aggregates = JSON.parse(readFileSync(
   "utf8",
 ));
 const artifact = JSON.parse(readFileSync(join(ROOT, "site/data/staffing_exams.json"), "utf8"));
-const indexHtml = SITE_SOURCE;
 const i18n = readFileSync(join(ROOT, "site/i18n.js"), "utf8");
 
 const built = buildScheduleListPairs(history.records, aggregates.records);
@@ -111,14 +109,6 @@ test("materialized staffing artifact exposes only cohort statistics below the sh
 });
 
 test("exam phase spine links to the compact eligible-list timing explainer", () => {
-  assert.match(indexHtml, /data-staffing-list-benchmark="1"/);
-  assert.match(indexHtml, /data-staffing-list-prediction="1"/);
-  assert.match(indexHtml, /data-staffing-list-law-context="1"/);
-  assert.match(indexHtml, /flags-and-historical-patterns\/\?lang=.*#eligible-list-timing/);
-  assert.match(indexHtml, /data-benchmark-subject="eligible-list-establishment"/);
-  assert.match(indexHtml, /data-benchmark-cohort=/);
-  assert.match(indexHtml, /data-prediction-subject="eligible-list-establishment"/);
-  assert.match(indexHtml, /data-prediction-value=/);
   assert.match(i18n, /exam_list_benchmark_html:\s*"\{cohort\} benchmark: Across \{n\} exams since \{year\}/);
   assert.doesNotMatch(i18n, /Past exams like this show an eligible list about/);
   assert.doesNotMatch(i18n, /exam_list_benchmark_html:\s*"Predicted based on/);

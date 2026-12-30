@@ -7,7 +7,6 @@ import {
   parsePortalAttachments,
   shouldScrapePortal,
 } from "../warehouse/lib/attachment_metadata.mjs";
-import { SITE_SOURCE } from "./helpers/site_source.mjs";
 
 const fixture = JSON.parse(readFileSync(new URL("../warehouse/fixtures/attachment_metadata.json", import.meta.url)));
 const demo = JSON.parse(readFileSync(new URL("../site/demo/demo-links.json", import.meta.url)));
@@ -60,8 +59,6 @@ test("historical attachment-only notices carry extracted text in the committed l
     assert.equal(attachment.text_status, "ok");
     assert.match(attachment.extracted_text, text);
   }
-  assert.match(SITE_SOURCE, /function noticeAttachmentFallbacks/);
-  assert.match(SITE_SOURCE, /document_links/);
 });
 
 test("source registry records the measured modern export break", () => {
