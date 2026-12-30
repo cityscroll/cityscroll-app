@@ -12575,7 +12575,7 @@
       },
       "evidence_digest": "3f296aad529660c645b1d22dbdbd55baf0ced9969afac9e6319e5c4c84f0af0c",
       "expires_at": "2027-12-31",
-      "code_digest": "bd5e65a159c13eb9ebde3da420b9586e256b464ec7abdcb1186fa56ecab71a82"
+      "code_digest": "42a5bcb0c737bfc354bdd3619e898f7ae107b2eaf888a28c5bea56b104df86f2"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",

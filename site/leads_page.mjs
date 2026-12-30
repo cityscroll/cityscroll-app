@@ -359,7 +359,7 @@ ${featuredHtml(view.featured)}
 </div>
 <section class="leads-section" id="leads" aria-labelledby="leads-title">
 <h2 id="leads-title">Leads</h2>
-<p class="leads-sub">Counted from published records. A count is where to start reading, not a finding about anyone.</p>
+<p class="leads-sub">Counted from published records. A count is where to start reading. The records behind it settle what happened.</p>
 <nav class="leads-filter" aria-label="Kind of mismatch">
 <span class="leads-filter-label" aria-hidden="true">Kind of mismatch</span>
 <ul class="leads-chips">
