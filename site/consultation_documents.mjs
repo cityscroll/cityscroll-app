@@ -203,3 +203,12 @@ export function renderConsultationDetailDocument(record, { locale = "en" } = {})
   const dateSection = record.deadlineLabel ? `<p><strong>${record.lifecycleLabel === "Deadline passed" ? "Published response date (passed)" : "Response date"}:</strong> <time datetime="${esc(record.deadline.value)}">${esc(record.deadlineLabel)}</time></p>` : "";
   return chrome(record.title, `${record.title} consultation details.`, `<p class="node-back"><a href="${esc(record.backHref)}" data-return-focus="consultation-${esc(record.id)}">Back to consultations</a></p><header><p class="ftype">${esc(record.category || "Consultation")}</p><h1>${esc(record.title)}</h1><p class="document-lede">${esc(record.organizer)}${record.geography ? ` · ${esc(record.geography)}` : ""}</p></header><section aria-labelledby="about"><h2 id="about">About this invitation</h2>${record.purpose ? `<p>${esc(record.purpose)}</p>` : ""}${dateSection}<p><strong>Status:</strong> ${esc(record.lifecycleLabel)}</p>${record.observed_at ? `<p>We last read this invitation on <time datetime="${esc(record.observed_at)}">${esc(humanDateText(record.observed_at))}</time>.</p>` : ""}</section><section aria-labelledby="respond"><h2 id="respond">How to respond</h2>${actionHTML(record, locale)}</section>${sourceDetails}` , consultationHref(record.id));
 }
+
+/** The pages for one reading, as [route folder, page] pairs: the list, then one per consultation. */
+export function consultationPages(materialization = currentConsultations()) {
+  const view = buildConsultationCollection({ materialization });
+  return [
+    ["consultations", renderConsultationCollectionDocument(view)],
+    ...view.records.map(({ id }) => [`consultations/${id}`, renderConsultationDetailDocument(buildConsultationDetail(id, { materialization }))]),
+  ];
+}

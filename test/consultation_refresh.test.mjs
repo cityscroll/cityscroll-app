@@ -6,6 +6,7 @@ import { test } from "node:test";
 
 import { acquireConsultationSources, DOT_PILOT_SEEDS, materializeConsultations } from "../site/consultation_acquisition.mjs";
 import { consultationRefreshDisabled, consultationRefreshExitCode, runConsultationRefresh } from "../tools/refresh_consultations.mjs";
+import { consultationPages, currentConsultations } from "../site/consultation_documents.mjs";
 import { buildFirstClassFreshnessReport, productionFreshnessFindings } from "../tools/first_class_refresh.mjs";
 import { withPinnedClock } from "./helpers/test_clock.mjs";
 import {
@@ -124,6 +125,26 @@ test("A2 microsoft_form soft failure rematerializes and keeps the scheduled prod
       assert.equal(consultationRefreshExitCode(result), 0);
       assert.equal(JSON.parse(readFileSync(output, "utf8")).observed_at, DAY_TWO);
       assert.ok(result.materialization.consultations.every((row) => row.channels.every((channel) => channel.open_now === false)));
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+});
+
+// On 2026-12-30 the hosted refresh read the invitations again and kept
+// yesterday's pages beside them, so its own check called every page stale.
+test("a new reading rewrites the pages that print when it was read", async () => {
+  await withPinnedClock(DAY_TWO, async () => {
+    const root = mkdtempSync(join(tmpdir(), "consultation-pages-"));
+    try {
+      mkdirSync(join(root, "site/data"), { recursive: true });
+      const result = await runConsultationRefresh({ root, asOf: DAY_TWO, fetchImpl: async () => response(200), transportOptions: TRANSPORT });
+      const pages = consultationPages(currentConsultations(result.materialization));
+      assert.ok(pages.length > DOT_PILOT_SEEDS.length);
+      for (const [path, page] of pages) assert.equal(readFileSync(join(root, "site", path, "index.html"), "utf8"), page, path);
+      for (const { id } of DOT_PILOT_SEEDS) {
+        assert.match(readFileSync(join(root, "site/consultations", id, "index.html"), "utf8"), new RegExp(`We last read this invitation on <time datetime="${DAY_TWO}">`));
+      }
     } finally {
       rmSync(root, { recursive: true, force: true });
     }
