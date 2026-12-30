@@ -1540,6 +1540,11 @@ test("every committed artifact derived from the procurement model is rebuilt fro
     "tools/build_keyword_search_index.mjs",
     "tools/build_agency_constellation_documents.mjs",
     "tools/build_served_coverage_snapshot.mjs",
+    // The data-source graph records each declared artifact's vintage and
+    // whether it is materialised, the procurement Browse files included. Built
+    // from the group's files on 2026-12-30, it disagreed with the graph its
+    // check rebuilt from the pull request CI model.
+    "tools/data_source_graph.mjs",
   ]) {
     const step = registry.rebuild_sequence.find((row) => (row.covers || []).includes(builder));
     assert.ok(step, `${builder} is rebuilt by a declared step`);
