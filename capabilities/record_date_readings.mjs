@@ -116,7 +116,7 @@ export const RECORD_DATE_READINGS = Object.freeze([
     board_minutes_check: ["/data/community_board_minutes_gap.json", "as_of"],
     registration_wait_estimate: ["award-registration-dwell-lookup", "generated_at"],
     rule_timing_estimate: ["/data/rules_adoption_lag_model.json", "source.observed_at"],
-    property_sale_estimate: ["/data/property_sources/property_disposition_history.json", "observed_at"],
+    property_sale_estimate: ["/data/property_disposition_timing_model.json", "generated_at"],
     land_review_estimate: ["/data/zoning_statistics.json", "generated_at"],
     council_matters: ["legislative-matter-lookup", "generated_at"],
   }),
