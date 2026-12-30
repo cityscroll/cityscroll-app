@@ -144,8 +144,6 @@
         "site/data/open_notice_document_listings.json"
       ],
       "owner_files": [
-        "ops/dagster/cityscroll_dagster/assets.py",
-        "ops/dagster/tests/test_procurement_publisher.py",
         "tools/classify_procurement_docs.py",
         "tools/lib/open_notice_document_listing.mjs",
         "tools/measure_open_notice_document_listings.mjs",
@@ -164,8 +162,6 @@
         "site/data/procurement_documents"
       ],
       "owner_files": [
-        "ops/dagster/cityscroll_dagster/assets.py",
-        "ops/dagster/tests/test_procurement_publisher.py",
         "site/notice_edge_response.mjs",
         "tools/build_procurement_document_section_text.py",
         "tools/classify_procurement_docs.py",
@@ -203,13 +199,10 @@
         "site/data/analytics_registered_contracts"
       ],
       "owner_files": [
-        "capabilities/analytical_projection.mjs",
         "capabilities/contracts_analysis.mjs",
         "capabilities/contracts_analysis_projection.mjs",
-        "ops/dagster/cityscroll_dagster/assets.py",
         "site/analytical_projection.mjs",
         "site/analytical_projection_shards.mjs",
-        "site/app/money-list.mjs",
         "site/contracts_analysis_projection.mjs",
         "site/organization_index_contract.mjs",
         "site/procurement_source_lookup_receipt.mjs",
@@ -231,14 +224,11 @@
         "tools/measure_card_profile_evidence.sh",
         "tools/rehearse_procurement_release.mjs",
         "tools/render_buyer_history_fixture_projection.mjs",
-        "warehouse/scripts/materialize_analytics_registered_contracts.py",
         "worker/src/lib/data_plane_production_head.mjs"
       ],
       "served_reader_files": [
-        "capabilities/analytical_projection.mjs",
         "site/analytical_projection.mjs",
         "site/analytical_projection_shards.mjs",
-        "site/app/money-list.mjs",
         "tools/serve_local_mcp.mjs",
         "worker/src/contracts.mjs"
       ],
@@ -282,7 +272,6 @@
         "tools/build_process_conformance.mjs",
         "tools/build_project_agency_vendor_evidence.mjs",
         "tools/capture_guide_journeys.py",
-        "tools/d1_deploy_fingerprint.mjs",
         "tools/lib/held_input_release.mjs",
         "tools/lib/linked_release_generation.mjs"
       ],
@@ -385,7 +374,6 @@
         "warehouse/lib/serve_publish_contract.mjs",
         "worker/src/organization_search_route.mjs",
         "worker/src/lib/data_plane_production_head.mjs",
-        "ops/dagster/cityscroll_dagster/assets.py",
         "tools/hydrate_served_register_release.mjs"
       ]
     },
@@ -408,7 +396,6 @@
         "warehouse/lib/serve_publish_contract.mjs",
         "worker/src/organization_search_route.mjs",
         "worker/src/lib/data_plane_production_head.mjs",
-        "ops/dagster/cityscroll_dagster/assets.py",
         "tools/hydrate_served_register_release.mjs"
       ]
     },
@@ -424,9 +411,7 @@
         "site/procurement_plan_listing.mjs",
         "tools/build_community_board_request_project_links.mjs",
         "tools/check_procurement_plan_index.mjs",
-        "tools/remeasure_rc1_plan_passport_prefix.py",
-        "warehouse/scripts/capital_project_history_run.py",
-        "warehouse/scripts/procurement_plans_run.py"
+        "tools/remeasure_rc1_plan_passport_prefix.py"
       ]
     },
     {
@@ -500,9 +485,6 @@
       ],
       "owner_files": [
         "capabilities/meetings.mjs",
-        "site/app/boot.mjs",
-        "site/app/feed-actions.mjs",
-        "site/app/land.mjs",
         "site/community_board_full_board_lens.mjs",
         "site/meeting_capability_projection.mjs",
         "site/meeting_search_producer.mjs",
@@ -539,9 +521,6 @@
         "worker/src/lib/data_plane_production_head.mjs"
       ],
       "served_reader_files": [
-        "site/app/boot.mjs",
-        "site/app/feed-actions.mjs",
-        "site/app/land.mjs",
         "site/pages_edge.mjs",
         "tools/live_url_smoke.mjs",
         "tools/serve_local_mcp.mjs",
@@ -575,18 +554,13 @@
         "tools/build_lobbying_vendor_links.mjs",
         "tools/build_shared_procurement_read_model.mjs",
         "tools/check_institution_source_census.mjs",
-        "tools/contract_ceiling_use.mjs",
-        "tools/contract_date_discrepancies.mjs",
-        "tools/contract_record_changes.mjs",
         "tools/densify_passport_public_fields.mjs",
         "tools/lib/organization_index_sources.mjs",
         "tools/lib/procurement_index_coherence.mjs",
         "tools/merge_retained_passport_families.mjs",
         "tools/remeasure_rc1_plan_passport_prefix.py",
         "tools/source_health_observations.mjs",
-        "warehouse/scripts/checkbook_contracts.mjs",
-        "warehouse/scripts/checkbook_nycha_contracts.mjs",
-        "warehouse/scripts/checkbook_spending.mjs"
+        "warehouse/scripts/checkbook_contracts.mjs"
       ],
       "release_recording_reader_files": [
         "tools/pinned_replay.mjs"
@@ -621,7 +595,6 @@
         "tools/build_procurement_site_evidence.mjs",
         "tools/build_property_cross_domain.mjs",
         "tools/build_shared_procurement_read_model.mjs",
-        "tools/d1_deploy_fingerprint.mjs",
         "tools/evaluate_comparative_signals.mjs",
         "tools/lib/organization_index_sources.mjs",
         "tools/lib/procurement_index_coherence.mjs",
@@ -696,7 +669,6 @@
         "warehouse/lib/serve_publish_contract.mjs",
         "worker/src/organization_search_route.mjs",
         "worker/src/lib/data_plane_production_head.mjs",
-        "ops/dagster/cityscroll_dagster/assets.py",
         "tools/hydrate_served_register_release.mjs"
       ]
     },
@@ -728,7 +700,6 @@
         "site/data/parcel-geography"
       ],
       "owner_files": [
-        "site/app/map.mjs",
         "site/geography_address_entry.mjs",
         "site/geography_navigation_entry.mjs",
         "site/home_local_entry.mjs",
@@ -807,7 +778,6 @@
         "site/data/analytics_performance_evidence.json"
       ],
       "owner_files": [
-        "ops/dagster/cityscroll_dagster/assets.py",
         "tools/build_analytical_performance_evidence.mjs",
         "tools/build_procurement_disclosure_production_proof.mjs",
         "worker/src/lib/data_plane_production_head.mjs"
@@ -842,7 +812,6 @@
         "site/data/dob_cofo_lookup.json"
       ],
       "owner_files": [
-        "site/app/property.mjs",
         "tools/build_composed_object_documents.mjs",
         "tools/build_dob_cofo_lookup.mjs",
         "tools/build_parcel_open_data_spines.mjs"
@@ -863,7 +832,6 @@
         "tools/worker_startup_budget.mjs"
       ],
       "served_reader_files": [
-        "site/app/exams.mjs",
         "worker/src/lib/compile.mjs"
       ]
     },
@@ -875,7 +843,6 @@
         "site/data/committee_graph_lookup.json"
       ],
       "owner_files": [
-        "site/app/entities.mjs",
         "site/pages_edge.mjs",
         "tools/build_agency_constellation_documents.mjs",
         "tools/build_committee_graph.mjs",
@@ -888,7 +855,6 @@
         "worker/src/lib/data_plane_production_head.mjs"
       ],
       "served_reader_files": [
-        "site/app/entities.mjs",
         "site/pages_edge.mjs"
       ]
     },
@@ -900,8 +866,6 @@
         "site/data/analytics_payments.json"
       ],
       "owner_files": [
-        "ops/dagster/cityscroll_dagster/assets.py",
-        "ops/dagster/tests/test_procurement_producer.py",
         "site/analytical_payment_projection.mjs",
         "site/procurement_source_lookup_receipt.mjs",
         "tools/build_agency_fiscal_context.mjs",
@@ -1014,7 +978,6 @@
         "site/data/tax_lien_sale_bbl.json"
       ],
       "owner_files": [
-        "site/app/property.mjs",
         "site/tax_lien_cycle_context.mjs",
         "tools/build_composed_object_documents.mjs",
         "tools/build_parcel_open_data_spines.mjs",
@@ -1114,8 +1077,7 @@
       "owner_files": [
         "site/procurement_project_history.mjs",
         "tools/build_community_board_request_project_links.mjs",
-        "tools/build_project_history_evidence.py",
-        "warehouse/scripts/capital_project_history_run.py"
+        "tools/build_project_history_evidence.py"
       ]
     },
     {
@@ -1126,7 +1088,6 @@
         "site/data/zap_bbl_warehouse_lookup.json"
       ],
       "owner_files": [
-        "site/app/land.mjs",
         "site/bbl_mappluto_centroids.mjs",
         "site/land_place_membership.mjs",
         "site/land_project_map_points.mjs",
@@ -1151,15 +1112,12 @@
         "tools/source_health_observations.mjs",
         "tools/worker_startup_budget.mjs",
         "warehouse/lib/zap_bbl_lookup.mjs",
-        "warehouse/scripts/refresh_e_designations.mjs",
-        "warehouse/scripts/refresh_housing_project_activity.mjs",
         "worker/src/lib/zap_bbl_warehouse_lookup.mjs",
         "worker/src/project_connections.mjs",
         "worker/src/zap_outcomes.mjs",
         "worker/src/lib/data_plane_production_head.mjs"
       ],
       "served_reader_files": [
-        "site/app/land.mjs",
         "site/bbl_mappluto_centroids.mjs",
         "site/land_place_membership.mjs",
         "site/land_project_map_points.mjs",
@@ -1278,7 +1236,6 @@
         "tools/build_award_registration_dwell.mjs"
       ],
       "served_reader_files": [
-        "site/app/procurement-phase.mjs",
         "site/award_registration_dwell_view.mjs"
       ]
     },
@@ -1297,7 +1254,6 @@
         "tools/lib/land_mapability_census.mjs"
       ],
       "served_reader_files": [
-        "site/app/land.mjs",
         "site/bbl_mappluto_centroids.mjs",
         "site/land_project_map_points.mjs"
       ]
@@ -1401,7 +1357,6 @@
         "worker/src/lib/data_plane_production_head.mjs"
       ],
       "served_reader_files": [
-        "site/app/community-board-scorecard.mjs",
         "site/board_neighborhood_index.mjs",
         "site/board_neighborhood_refresh.mjs",
         "site/land_authority_summary_materialize.mjs",
@@ -1448,7 +1403,6 @@
         "tools/build_community_board_scorecard.mjs"
       ],
       "served_reader_files": [
-        "site/app/community-board-scorecard.mjs",
         "site/community-board-scorecard.mjs",
         "site/community_board_money_comparison.mjs"
       ]
@@ -1466,7 +1420,6 @@
         "tools/lib/warehouse_route_scoped_publication.mjs",
         "tools/source_health_observations.mjs",
         "tools/worker_startup_budget.mjs",
-        "warehouse/scripts/write_load_manifest.py",
         "worker/src/lib/data_plane_production_head.mjs"
       ],
       "served_reader_files": [
@@ -1532,8 +1485,6 @@
         "site/data/land_project_catalog.json"
       ],
       "owner_files": [
-        "ops/dagster/cityscroll_dagster/assets.py",
-        "ops/dagster/tests/test_land_publisher.py",
         "tools/build_district_activity.mjs",
         "tools/build_land_place_membership.mjs",
         "tools/build_land_project_catalog.mjs",
@@ -1548,7 +1499,6 @@
         "tools/serve_following_land_preview.mjs"
       ],
       "served_reader_files": [
-        "site/app/land.mjs",
         "site/land_capability_page.mjs",
         "site/land_catalog_generation.mjs",
         "site/land_place_membership.mjs",
@@ -1710,9 +1660,7 @@
         "tools/capture_guide_journeys.py",
         "tools/lib/held_input_release.mjs"
       ],
-      "served_reader_files": [
-        "site/app/notice-context.mjs"
-      ]
+      "served_reader_files": []
     },
     {
       "dataset_id": "nycha-awarded-contracts-snapshot",
@@ -1785,7 +1733,6 @@
         "worker/src/lib/data_plane_production_head.mjs"
       ],
       "served_reader_files": [
-        "site/app/entities.mjs",
         "worker/src/lib/vendor_document_evidence.mjs"
       ]
     },
@@ -1800,9 +1747,7 @@
         "tools/build_committee_graph.mjs",
         "tools/build_committee_memberships_lookup.mjs"
       ],
-      "served_reader_files": [
-        "site/app/entities.mjs"
-      ]
+      "served_reader_files": []
     },
     {
       "dataset_id": "official-lobby-influence-lookup",
@@ -1815,9 +1760,7 @@
         "ontology/dimensions/civic_graph_capability.mjs",
         "tools/build_official_influence.mjs"
       ],
-      "served_reader_files": [
-        "site/app/entities.mjs"
-      ]
+      "served_reader_files": []
     },
     {
       "dataset_id": "payroll-title-warehouse-lookup",
@@ -1852,7 +1795,6 @@
       ],
       "served_reader_files": [
         "site/agency_constellation.mjs",
-        "site/app/entity_identity_report.mjs",
         "site/browse_concept_view.mjs",
         "site/people_capability_page.mjs",
         "site/people_organizations_read_model.mjs",
@@ -1889,7 +1831,6 @@
         "worker/src/lib/data_plane_production_head.mjs"
       ],
       "served_reader_files": [
-        "site/app/entities.mjs",
         "site/pages_edge.mjs",
         "site/people_search_producer.mjs"
       ]
@@ -1911,7 +1852,6 @@
         "worker/src/lib/data_plane_production_head.mjs"
       ],
       "served_reader_files": [
-        "site/app/entities.mjs",
         "site/pages_edge.mjs"
       ]
     },
@@ -1945,8 +1885,7 @@
         "site/data/procurement_planning_thread_lookup.json"
       ],
       "owner_files": [
-        "tools/remeasure_rc1_plan_passport_prefix.py",
-        "warehouse/scripts/procurement_plans_run.py"
+        "tools/remeasure_rc1_plan_passport_prefix.py"
       ],
       "served_reader_files": [
         "site/procurement_planning_gate.mjs"
@@ -1960,8 +1899,6 @@
         "site/data/parcel-spines"
       ],
       "owner_files": [
-        "ops/dagster/cityscroll_dagster/assets.py",
-        "ops/dagster/tests/test_procurement_producer.py",
         "tools/build_parcel_open_data_spines.mjs",
         "worker/src/lib/data_plane_production_head.mjs"
       ],
@@ -1993,7 +1930,6 @@
       ],
       "served_reader_files": [
         "site/agency_source_identity_contract.mjs",
-        "site/app/property.mjs",
         "site/pages_edge.mjs",
         "site/property_capability_page.mjs"
       ]
@@ -2014,9 +1950,7 @@
         "tools/refresh_retained_pin_generations.mjs",
         "worker/src/lib/data_plane_production_head.mjs"
       ],
-      "served_reader_files": [
-        "site/app/feed-actions.mjs"
-      ]
+      "served_reader_files": []
     },
     {
       "dataset_id": "staffing-exams",
@@ -2044,7 +1978,6 @@
       ],
       "served_reader_files": [
         "site/agency_constellation_model.mjs",
-        "site/app/exams.mjs",
         "site/exam_process_spine.mjs",
         "site/exam_search_producer.mjs",
         "site/exams_capability_page.mjs",
@@ -2079,8 +2012,6 @@
         "site/data/zap_projects_warehouse_lookup.json"
       ],
       "owner_files": [
-        "ops/dagster/cityscroll_dagster/assets.py",
-        "ops/dagster/tests/test_land_publisher.py",
         "tools/build_agency_constellation_documents.mjs",
         "tools/build_bbl_mappluto_centroids.mjs",
         "tools/build_board_bp_land_bridge.mjs",
@@ -2112,12 +2043,9 @@
         "warehouse/lib/board_bp_land_bridge.mjs",
         "warehouse/lib/council_land_bridge.mjs",
         "warehouse/lib/zap_freshness.mjs",
-        "warehouse/lib/zap_lookup.mjs",
-        "warehouse/scripts/refresh_e_designations.mjs",
-        "warehouse/scripts/refresh_housing_project_activity.mjs"
+        "warehouse/lib/zap_lookup.mjs"
       ],
       "served_reader_files": [
-        "site/app/land.mjs",
         "site/land_project_catalog.mjs",
         "site/notice_land_spine.mjs",
         "worker/src/lib/data_plane_production_head.mjs",
@@ -2133,9 +2061,7 @@
       "paths": [
         "site/data/agency-year-in-review"
       ],
-      "owner_files": [
-        "ops/dagster/cityscroll_dagster/assets.py"
-      ],
+      "owner_files": [],
       "served_reader_files": [
         "site/agency_year_review.mjs"
       ]
@@ -2147,9 +2073,7 @@
       "paths": [
         "site/data/vendor-paths"
       ],
-      "owner_files": [
-        "ops/dagster/cityscroll_dagster/assets.py"
-      ]
+      "owner_files": []
     },
     {
       "dataset_id": "bid-openings",
@@ -2158,9 +2082,7 @@
       "paths": [
         "site/data/bid-openings"
       ],
-      "owner_files": [
-        "ops/dagster/cityscroll_dagster/assets.py"
-      ],
+      "owner_files": [],
       "served_reader_files": [
         "capabilities/bid_openings.mjs",
         "worker/src/bid_openings.mjs",
@@ -2174,9 +2096,7 @@
       "paths": [
         "site/data/vendor-payments"
       ],
-      "owner_files": [
-        "ops/dagster/cityscroll_dagster/assets.py"
-      ],
+      "owner_files": [],
       "served_reader_files": [
         "capabilities/vendor_payments.mjs",
         "tools/live_payment_lookup.mjs",
@@ -2194,9 +2114,7 @@
       "paths": [
         "site/data/capital-project-history"
       ],
-      "owner_files": [
-        "ops/dagster/cityscroll_dagster/assets.py"
-      ],
+      "owner_files": [],
       "served_reader_files": [
         "capabilities/capital_projects.mjs",
         "site/capital_project_page.mjs",
@@ -2214,9 +2132,7 @@
       "paths": [
         "site/data/mta-yearly-contracts"
       ],
-      "owner_files": [
-        "ops/dagster/cityscroll_dagster/assets.py"
-      ],
+      "owner_files": [],
       "served_reader_files": [
         "capabilities/mta_contracts.mjs",
         "site/mta_contract_page.mjs",
@@ -2234,9 +2150,7 @@
       "paths": [
         "site/data/bid-ledger"
       ],
-      "owner_files": [
-        "ops/dagster/cityscroll_dagster/assets.py"
-      ],
+      "owner_files": [],
       "served_reader_files": [
         "capabilities/bid_openings.mjs",
         "capabilities/procurement_oversight.mjs",
@@ -2251,9 +2165,7 @@
       "paths": [
         "site/data/contracts-ending"
       ],
-      "owner_files": [
-        "ops/dagster/cityscroll_dagster/assets.py"
-      ],
+      "owner_files": [],
       "served_reader_files": [
         "capabilities/contracts_ending.mjs",
         "tools/serve_local_mcp.mjs",

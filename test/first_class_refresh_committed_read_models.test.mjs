@@ -41,6 +41,7 @@ import {
   workflowGateCommands,
   describeRetirementViolations,
   retiredDatasetReaders,
+  trackedFiles,
   retiredDatasetsGatedOnTrackedCopy,
   describeGatedRetirementViolations,
   retiredPathViolations,
@@ -1067,6 +1068,22 @@ test("publishedGitPathspecs excludes only R2 datasets explicitly marked git_comm
 // of each input; the refresh derives them from the fresh copy on its own host. A
 // tracked copy that stops advancing makes the two disagree on the refresh's pull
 // request, which is what happened when six datasets were retired at once.
+test("every file the data-plane registry excuses as a reader is tracked in this repository", () => {
+  // The retirement guard skips the files these lists name. A path that is not
+  // tracked here excuses nothing today, and would silently excuse whatever file
+  // later lands at that path without review.
+  const tracked = new Set(trackedFiles(ROOT));
+  const missing = [];
+  for (const entry of readR2DatasetRegistry().datasets || []) {
+    for (const list of ["owner_files", "served_reader_files", "release_recording_reader_files"]) {
+      for (const file of entry[list] || []) {
+        if (!tracked.has(file)) missing.push(`${entry.dataset_id} ${list}: ${file}`);
+      }
+    }
+  }
+  assert.deepEqual(missing, []);
+});
+
 test("no dataset is retired from Git while another tracked file reads it", () => {
   const live = readR2DatasetRegistry(REPO_ROOT);
   const violations = retiredDatasetReaders(live, { root: REPO_ROOT });
