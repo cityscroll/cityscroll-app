@@ -37,6 +37,7 @@ import { handleMtaContractPage, mtaContractRoute } from "./mta_contract_page.mjs
 import { caseDatedRoute, handleLeadsFeed, handleLeadsFrontPage, leadsRoute } from "./leads_page.mjs";
 import { handleLeadPage } from "./lead_page.mjs";
 import { handleDatedCasePage } from "./dated_case_page.mjs";
+import { caseRoute, handleCasePage } from "./case_page.mjs";
 import { procurementCanonicalHref } from "./procurement_object_contract.mjs";
 import { vendorStem } from "./vendor_stem.mjs";
 import {
@@ -386,7 +387,7 @@ export function edgeRequestKind(urlValue) {
   if (mtaContractRoute(url.pathname)) return mtaContractRoute(url.pathname).kind === "contract" ? "mta-contract" : "mta-contracts";
   const leads = leadsRoute(url.pathname);
   if (leads) return leads.kind === "front" || leads.kind === "feed" ? "leads" : leads.kind;
-  if (caseDatedRoute(url.pathname)) return "case";
+  if (caseDatedRoute(url.pathname) || caseRoute(url.pathname)) return "case";
   if (oversightFindingRoute(url.pathname)) return "oversight-finding";
   if (cityYearReviewRoute(url.pathname)) return "city-year-review";
   if (agencyYearReviewRoute(url.pathname)) return "agency-year-review";
@@ -2798,8 +2799,18 @@ async function handleLeads(request, env, route) {
   return handleLeadsFrontPage(request, route, { read, readChanges });
 }
 
+/** Individual case reader at /case/<id> plus dated @YYYY-MM-DD snapshots and SVG cards. */
 async function handleCase(request, env, route) {
-  return handleDatedCasePage(request, route, {
+  const url = new URL(request.url);
+  if ((route.at !== undefined && route.at !== null) || route.card || url.searchParams.has("as_of")) {
+    return handleDatedCasePage(request, route, {
+      readDataPlane: (path) => publishedFile(env, path),
+      notFound: () => pageNotFound(request, "/leads/", "All leads"),
+    });
+  }
+  const readRequest = request.method === "HEAD" ? new Request(request, { method: "GET" }) : request;
+  return handleCasePage(request, route, {
+    read: (path) => staticAsset(env, readRequest, path),
     readDataPlane: (path) => publishedFile(env, path),
     notFound: () => pageNotFound(request, "/leads/", "All leads"),
   });
@@ -3110,6 +3121,11 @@ const routes = {
     const leads = leadsRoute(url.pathname);
     if (leads) return handleLeads(request, env, leads);
     const datedCase = caseDatedRoute(url.pathname);
+    if (datedCase && (datedCase.at !== null || datedCase.card || url.searchParams.has("as_of"))) {
+      return handleCase(request, env, datedCase);
+    }
+    const caseTarget = caseRoute(url.pathname);
+    if (caseTarget) return handleCase(request, env, caseTarget);
     if (datedCase) return handleCase(request, env, datedCase);
     const oversightFinding = oversightFindingRoute(url.pathname);
     if (oversightFinding) return handleOversightFinding(request, env, oversightFinding);

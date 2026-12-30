@@ -1,0 +1,200 @@
+// Side-by-side case reader at /case/<id>: proves over a frozen 12-case public
+// record fixture (6 Dates out of order including notice + corrected notice,
+// 6 Amounts differ) served from 256-bucket group files that every field in
+// differs is marked with visible text (and no other field is), timelines are
+// strictly in date order, and unknown or withheld ids answer 404.
+
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { test } from "node:test";
+
+import { resolveAnalyticsSurface } from "../site/analytics_surface_taxonomy.mjs";
+import { casePageUrl } from "../site/case_page.mjs";
+import edge, { edgeRequestKind } from "../site/pages_edge.mjs";
+
+const root = new URL("../", import.meta.url);
+const read = (path) => readFileSync(new URL(path, root), "utf8");
+const leadsText = read("site/data/leads.json");
+const leadsDoc = JSON.parse(leadsText);
+const fixtureUrl = new URL("./fixtures/leads/case-reader-12.json", import.meta.url);
+const fixture = JSON.parse(readFileSync(fixtureUrl, "utf8"));
+const BANNED_VERBS = /\b(violated|failed|suspicious)\b/i;
+
+const groupKeyFor = (id) => createHash("sha256").update(id).digest("hex").slice(0, 2);
+
+function buildBucketedDataPlane(cases) {
+  const dir = mkdtempSync(join(tmpdir(), "case-reader-buckets-"));
+  const buckets = new Map();
+  for (const item of cases) {
+    const key = groupKeyFor(item.id);
+    if (!buckets.has(key)) buckets.set(key, { schema: "cityscroll.lead_case_group.v1", cases: {} });
+    buckets.get(key).cases[item.id] = item;
+  }
+  for (const [key, payload] of buckets) {
+    const full = join(dir, "data", "leads", "case", `${key}.json`);
+    mkdirSync(dirname(full), { recursive: true });
+    writeFileSync(full, JSON.stringify(payload), "utf8");
+  }
+  return dir;
+}
+
+function makeEnv(dataPlaneDir, { requested = [], failDataPlane = false } = {}) {
+  return {
+    ASSETS: {
+      fetch: async (request) => {
+        if (new URL(request.url).pathname === "/data/leads.json") {
+          return new Response(leadsText, { status: 200, headers: { "content-type": "application/json" } });
+        }
+        return new Response("not found", { status: 404 });
+      },
+    },
+    DATA_PLANE_FETCH: async (url) => {
+      const pathname = new URL(url).pathname;
+      requested.push(pathname);
+      if (failDataPlane) return new Response("error", { status: 503 });
+      const target = join(dataPlaneDir, pathname.replace(/^\/+/, ""));
+      try {
+        return new Response(readFileSync(target, "utf8"), { status: 200, headers: { "content-type": "application/json" } });
+      } catch {
+        return new Response("not found", { status: 404 });
+      }
+    },
+  };
+}
+
+function stripMarkup(html) {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/g, " ")
+    .replace(/<style[\s\S]*?<\/style>/g, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replaceAll("&quot;", '"')
+    .replaceAll("&#39;", "'")
+    .replaceAll("&lt;", "<")
+    .replaceAll("&gt;", ">")
+    .replaceAll("&amp;", "&")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+test("frozen 12-case fixture stays under 50 KB with 6 Dates out of order and 6 Amounts differ real cases", () => {
+  assert.ok(statSync(fixtureUrl).size < 50 * 1024);
+  assert.equal(fixture.cases.length, 12);
+  const dates = fixture.cases.filter((c) => c.mismatch_kind === "Dates out of order");
+  const amounts = fixture.cases.filter((c) => c.mismatch_kind === "Amounts differ");
+  assert.equal(dates.length, 6);
+  assert.equal(amounts.length, 6);
+  // Includes a real notice paired with its corrected notice.
+  assert.ok(dates.some((c) => c.sides.length === 2 && c.sides[1].fields.some((f) => f.value === "Corrected notice")));
+});
+
+test("all 12 cases render from 256-bucket group files, mark only published differs fields on every side, and order timelines ascending", async () => {
+  const dir = buildBucketedDataPlane(fixture.cases);
+  try {
+    for (const item of fixture.cases) {
+      const requested = [];
+      const env = makeEnv(dir, { requested });
+      const res = await edge.fetch(new Request(`https://cityscroll.org/case/${item.id}`), env, {});
+      assert.equal(res.status, 200, item.id);
+      assert.match(res.headers.get("content-type") || "", /^text\/html; charset=utf-8/i, item.id);
+
+      // Must fetch ONLY the 256-bucket group file, never a per-case file.
+      assert.deepEqual(requested, [`/data/leads/case/${groupKeyFor(item.id)}.json`], item.id);
+
+      const html = await res.text();
+      const mainHtml = /<main[\s\S]*?<\/main>/.exec(html)?.[0];
+      assert.ok(mainHtml, `${item.id}: missing <main>`);
+      assert.ok(html.includes(`<link rel="canonical" href="${casePageUrl(item.id)}">`), item.id);
+      assert.doesNotMatch(mainHtml, /\{[a-z_]+\}|\bundefined\b|NaN/, item.id);
+      assert.doesNotMatch(stripMarkup(mainHtml), BANNED_VERBS, `${item.id}: banned verb`);
+
+      // Each side shows its kind, publisher, read date, and link to official record.
+      const sideBlocks = [...mainHtml.matchAll(/<article class="case-side" data-case-side="\d+">([\s\S]*?)<\/article>/g)].map((m) => m[1]);
+      assert.equal(sideBlocks.length, item.sides.length, item.id);
+
+      const expectedDiffers = new Set(item.differs);
+      let firstSideFieldOrder = null;
+      for (const [index, block] of sideBlocks.entries()) {
+        const side = item.sides[index];
+        assert.ok(block.includes(side.record_kind), `${item.id} side ${index}: missing record_kind`);
+        assert.ok(block.includes(side.publisher), `${item.id} side ${index}: missing publisher`);
+        assert.ok(block.includes(`datetime="${side.read_on}"`), `${item.id} side ${index}: missing read_on`);
+        assert.ok(block.includes(`href="${side.record_url}"`), `${item.id} side ${index}: missing record_url`);
+
+        const fieldEntries = [...block.matchAll(/<div class="case-field[^"]*" data-field-name="([^"]+)" data-differs="(true|false)">([\s\S]*?)<\/div>/g)];
+        const names = fieldEntries.map((m) => m[1]);
+        if (firstSideFieldOrder === null) firstSideFieldOrder = names;
+        else assert.deepEqual(names, firstSideFieldOrder, `${item.id}: field order must match across sides`);
+
+        const markedNames = new Set();
+        for (const [, name, diffFlag, inner] of fieldEntries) {
+          const shouldDiffer = expectedDiffers.has(name);
+          assert.equal(diffFlag === "true", shouldDiffer, `${item.id} field ${name}: differs flag mismatch`);
+          const hasVisibleMark = inner.includes(`data-differs-mark="${name}">differs</span>`);
+          assert.equal(hasVisibleMark, shouldDiffer, `${item.id} field ${name}: visible 'differs' mark mismatch`);
+          if (shouldDiffer) markedNames.add(name);
+        }
+        assert.deepEqual([...markedNames].sort(), [...expectedDiffers].sort(), `${item.id} side ${index}: exact differs coverage`);
+      }
+
+      // Timeline is strictly in ascending date order.
+      const timelineDates = [...mainHtml.matchAll(/data-timeline-date="([^"]*)"/g)].map((m) => m[1]);
+      assert.equal(timelineDates.length, item.timeline.length, `${item.id}: timeline length`);
+      assert.deepEqual(timelineDates, [...timelineDates].sort(), `${item.id}: timeline must be sorted by date`);
+      if (item.mismatch_kind === "Dates out of order") {
+        assert.match(mainHtml, /data-out-of-order="true"/, `${item.id}: out-of-order pair must be marked`);
+        assert.match(mainHtml, /data-out-of-order-mark>out of order<\/span>/, `${item.id}: visible out-of-order label`);
+      }
+
+      // Ordinary explanation, What would settle it, lead link with count, sources, and cite row.
+      assert.match(mainHtml, /id="ordinary-explanation"/, item.id);
+      assert.match(mainHtml, /id="would-settle-it"/, item.id);
+      assert.ok(mainHtml.includes(`href="/leads/${item.lead}"`), `${item.id}: missing lead link`);
+      assert.match(mainHtml, new RegExp(`data-lead-count="${leadsDoc.leads[item.lead].count}"`), item.id);
+      assert.match(mainHtml, /id="sources"/, item.id);
+      assert.match(mainHtml, /data-cite-reproduce="1"/, item.id);
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("unknown id, invalid id, and withheld labels answer 404; trailing slash redirects 301; HEAD and 503 work", async () => {
+  const withheld = structuredClone(fixture.cases[0]);
+  withheld.id = "crol-999999901";
+  withheld.label = "contradicted";
+  const shared = structuredClone(fixture.cases[0]);
+  shared.id = "crol-999999902";
+  shared.label = "shared_name";
+  const dir = buildBucketedDataPlane([fixture.cases[0], withheld, shared]);
+  try {
+    const env = makeEnv(dir);
+    for (const badPath of ["/case/crol-000000000", "/case/not-a-valid-id", "/case/crol-999999901", "/case/crol-999999902"]) {
+      const res = await edge.fetch(new Request(`https://cityscroll.org${badPath}`), env, {});
+      assert.equal(res.status, 404, badPath);
+      assert.match(res.headers.get("x-robots-tag") || "", /noindex/, badPath);
+      assert.match(await res.text(), /href="\/leads\/"/, badPath);
+    }
+
+    const slashed = await edge.fetch(new Request(`https://cityscroll.org/case/${fixture.cases[0].id}/`), env, {});
+    assert.deepEqual([slashed.status, slashed.headers.get("location")], [301, `https://cityscroll.org/case/${fixture.cases[0].id}`]);
+
+    const head = await edge.fetch(new Request(`https://cityscroll.org/case/${fixture.cases[0].id}`, { method: "HEAD" }), env, {});
+    assert.deepEqual([head.status, await head.text()], [200, ""]);
+
+    const broken = await edge.fetch(new Request(`https://cityscroll.org/case/${fixture.cases[0].id}`), makeEnv(dir, { failDataPlane: true }), {});
+    assert.equal(broken.status, 503);
+    assert.equal(broken.headers.get("retry-after"), "60");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("case reader route is registered across edge, taxonomy, and boundary files", () => {
+  assert.equal(edgeRequestKind("https://cityscroll.org/case/crol-20261204022"), "case");
+  assert.equal(resolveAnalyticsSurface("/case/crol-20261204022").surface, "case");
+  assert.ok(JSON.parse(read("site/_routes.json")).include.includes("/case/*"));
+  assert.ok(JSON.parse(read("architecture/civic-engine-boundary.json")).civic_engine.pages_routes.includes("/case/*"));
+});
