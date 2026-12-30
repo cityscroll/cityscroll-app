@@ -3,6 +3,7 @@
 
 import { oldestPerKind, recordDate } from "../../capabilities/record_dates.mjs";
 import { RECORD_DATE_READINGS } from "../../capabilities/record_date_readings.mjs";
+import { readDataPlaneJson } from "./lib/data_plane_json.mjs";
 import { createChannelManifestLoader } from "./lib/data_plane_origin.mjs";
 import { loadPayrollTitleMart } from "./lib/payroll_title_mart_kv.mjs";
 import { callTool } from "./mcp.mjs";
@@ -38,8 +39,15 @@ function releaseIdTimestamp(releaseId) {
   return raw || null;
 }
 
-async function readSiteFile(path) {
-  const response = await fetch(`${SITE_ORIGIN}${path}`, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(8_000) });
+/**
+ * The served copy of a file. A published one is read from the data store: this
+ * Worker's own request for its address would be answered by the site instead,
+ * which does not hold it.
+ */
+export async function readServedFile(path, env, { readReleased = readDataPlaneJson, fetchImpl = fetch } = {}) {
+  const released = await readReleased(env, `${SITE_ORIGIN}${path}`).catch(() => null);
+  if (released?.payload) return released.payload;
+  const response = await fetchImpl(`${SITE_ORIGIN}${path}`, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(8_000) });
   return response.ok ? response.json() : null;
 }
 
@@ -50,18 +58,18 @@ function statedDate(document, field) {
 }
 
 /** The date a file states. One that cannot be read leaves its own row unchecked. */
-async function fileDate(kind, { path, field }, readFile, nowMs) {
-  return recordDate(kind, statedDate(await readFile(path).catch(() => null), field), { nowMs });
+async function fileDate(kind, { path, field }, readFile, env, nowMs) {
+  return recordDate(kind, statedDate(await readFile(path, env).catch(() => null), field), { nowMs });
 }
 
-export async function handleRecordDates(request, env, { call = callTool, readHead = readGroupHead, readFile = readSiteFile, nowMs = Date.now() } = {}) {
+export async function handleRecordDates(request, env, { call = callTool, readHead = readGroupHead, readFile = readServedFile, nowMs = Date.now() } = {}) {
   if (request.method !== "GET" && request.method !== "HEAD") return json({ error: "Method not allowed" }, 405, "no-store");
   const id = new URL(request.url).searchParams.get("of");
   const reading = RECORD_DATE_READINGS.find((candidate) => candidate.id === id);
   if (!reading) return json({ error: "unknown reading", readings: RECORD_DATE_READINGS.map((candidate) => candidate.id) }, 404, "no-store");
   try {
     if (reading.files) {
-      const dates = await Promise.all(Object.entries(reading.files).map(([kind, file]) => fileDate(kind, file, readFile, nowMs)));
+      const dates = await Promise.all(Object.entries(reading.files).map(([kind, file]) => fileDate(kind, file, readFile, env, nowMs)));
       const complete = dates.every((date) => date.last_read_at);
       return json({ schema: RECORD_DATES_SCHEMA, reading: id, record_dates: dates }, 200, complete ? CACHE_CONTROL : "no-store");
     }
