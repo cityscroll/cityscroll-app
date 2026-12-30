@@ -80,6 +80,32 @@ test("no match and an unread store are different answers", async () => {
   assert.equal((await call("  ")).isError, true);
 });
 
+const POINTER = "To count across all projects, for example how many budgets grew or how many completion dates moved later, call get_procurement_oversight with indicator capital_project_overruns.";
+
+test("asking for every project names the tool that has the count", async () => {
+  for (const project of ["*", "all", " All Projects ", "EVERY PROJECT", "  "]) {
+    const answer = await call(project);
+    assert.equal(answer.isError, true, project);
+    assert.equal(answer.content[0].text, "project is required: this tool reads one project. To count across all projects, call get_procurement_oversight with indicator capital_project_overruns.", project);
+  }
+});
+
+test("a name that matches nothing points to the count across all projects", async () => {
+  const none = await call("No Such Boulevard Tunnel");
+  assert.equal(none.structuredContent.availability, "not_found");
+  assert.ok(none.content[0].text.endsWith(POINTER), none.content[0].text);
+});
+
+test("the tool description says it reads one project and where to count", async () => {
+  const response = await handleMcp(new Request("https://api.cityscroll.org/mcp", {
+    method: "POST",
+    headers: { "content-type": "application/json", "CF-Connecting-IP": "203.0.113.9" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list" }),
+  }), capitalProjectsDataPlane());
+  const tool = (await response.json()).result.tools.find(({ name }) => name === "get_capital_project");
+  assert.ok(tool.description.endsWith(`This reads one project at a time. ${POINTER}`), tool.description);
+});
+
 test("the same answer is served over HTTP", async () => {
   const env = capitalProjectsDataPlane();
   const ask = (query, init) => handleCapitalProjects(new Request(`https://api.cityscroll.org/capital-projects?${query}`, init), env);
