@@ -5,6 +5,13 @@
 
 import committedLeads from "../../site/data/leads.json" with { type: "json" };
 import {
+  DATED_PAGE_CACHE_CONTROL,
+  LEAD_HISTORY_OBJECTS_PREFIX,
+  LEAD_HISTORY_PATH,
+  parseCivilDay,
+  resolveLeadHistoryDay,
+} from "../../capabilities/lead_history.mjs";
+import {
   LEAD_CASES_CAPABILITY_REFERENCE,
   LEAD_CASES_DATA_PREFIX,
   LEAD_CASE_GROUP_SCHEMA,
@@ -103,8 +110,64 @@ function onlyParameters(params, allowed) {
 
 const STATUS = Object.freeze({ complete: 200, not_found: 404, unavailable: 503 });
 
+async function readDatedLead(env, slug, requestedAsOf) {
+  const validDay = parseCivilDay(requestedAsOf);
+  if (!validDay) throw new TypeError("invalid as_of date; use YYYY-MM-DD");
+  const read = async (path) => {
+    try {
+      return (await readDataPlaneJson(env, `${SITE}${path}`)).payload;
+    } catch (error) {
+      if (error?.status === null && isDataPlaneEnabled(env)) error.status = 404;
+      throw error;
+    }
+  };
+  let history;
+  try {
+    history = env?.LEAD_HISTORY_STORE ? await env.LEAD_HISTORY_STORE.history() : await read(LEAD_HISTORY_PATH);
+  } catch (error) {
+    if (error?.status === 404) {
+      return { availability: "not_found", lead: null, error: "not-found", as_of: { requested_day: validDay, resolved_day: null, exact: false } };
+    }
+    throw error;
+  }
+  const resolved = resolveLeadHistoryDay(history, validDay);
+  if (resolved.status === "before_first") {
+    return { availability: "not_found", lead: null, error: "before-first-read", as_of: { requested_day: validDay, resolved_day: null, exact: false, first_day: resolved.first_day } };
+  }
+  if (resolved.status !== "ok") {
+    throw new Error("lead history file is unreadable");
+  }
+  const datedDoc = env?.LEAD_HISTORY_STORE
+    ? await env.LEAD_HISTORY_STORE.object(resolved.row.lead_file)
+    : await read(`${LEAD_HISTORY_OBJECTS_PREFIX}${resolved.row.lead_file}`);
+  const result = getLead(datedDoc, { slug });
+  let latestLead = null;
+  try {
+    const latestDoc = resolved.latest_row.lead_file === resolved.row.lead_file
+      ? datedDoc
+      : (env?.LEAD_HISTORY_STORE
+        ? await env.LEAD_HISTORY_STORE.object(resolved.latest_row.lead_file)
+        : await read(`${LEAD_HISTORY_OBJECTS_PREFIX}${resolved.latest_row.lead_file}`));
+    latestLead = getLead(latestDoc, { slug }).lead;
+  } catch {
+    latestLead = getLead(leadFile(env), { slug }).lead;
+  }
+  return {
+    ...result,
+    as_of: {
+      requested_day: resolved.requested_day,
+      resolved_day: resolved.resolved_day,
+      exact: resolved.exact,
+      latest_day: resolved.latest_row.day,
+      count_then: result.lead?.count ?? null,
+      count_now: latestLead?.count ?? null,
+      plain_url: `https://cityscroll.org/leads/${slug}`,
+    },
+  };
+}
+
 /**
- * GET /leads, /leads/{slug}, /leads/{slug}/cases and /cases/{id}.
+ * GET /leads, /leads/{slug}, /leads/{slug}?as_of=YYYY-MM-DD, /leads/{slug}/cases and /cases/{id}.
  * `build_commit` is the commit of the deployed service that answered. On the
  * cases of a lead, `input_sha256` is the SHA-256 of the case index it read.
  */
@@ -123,8 +186,13 @@ export async function handleLeads(request, env) {
       result = workerLeadsList(env).list(onlyParameters(url.searchParams, ["cross", "mismatch", "limit", "offset"]));
       format = formatLeadsListText;
     } else if (root === "leads" && parts.length === 2) {
-      onlyParameters(url.searchParams, []);
-      result = workerLeadGet(env).get({ slug: name });
+      const { as_of: asOf } = onlyParameters(url.searchParams, ["as_of"]);
+      if (asOf !== undefined) {
+        result = await readDatedLead(env, name, asOf);
+        cache = DATED_PAGE_CACHE_CONTROL;
+      } else {
+        result = workerLeadGet(env).get({ slug: name });
+      }
       format = formatLeadText;
     } else if (root === "leads" && tail === "cases" && !rest.length) {
       const { page } = onlyParameters(url.searchParams, ["page"]);

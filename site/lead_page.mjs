@@ -9,6 +9,14 @@
 // on this page.
 
 import {
+  DATED_PAGE_CACHE_CONTROL,
+  LEAD_HISTORY_OBJECTS_PREFIX,
+  LEAD_HISTORY_PATH,
+  buildDatedBandModel,
+  parseCivilDay,
+  resolveLeadHistoryDay,
+} from "../capabilities/lead_history.mjs";
+import {
   LEAD_LABEL_MEANINGS,
   LEAD_MATCH_STATUSES,
   leadPageUrl,
@@ -91,6 +99,9 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--font-
 .lead-related{margin:10px 0 0;padding-left:20px}
 .lead-related li{margin-top:6px}
 .lead-crossing-link{margin-top:14px!important;font-size:.95rem}
+.lead-dated-band{margin-top:20px;padding:14px 18px;border:1px solid var(--cs-action-tint-border);border-left:4px solid var(--color-brand);border-radius:10px;background:var(--cs-action-tint);font-size:.95rem;color:var(--ink)}
+.lead-dated-band p+p{margin-top:6px}
+.lead-dated-band-change{color:var(--ink-soft)}
 .lead-doc .cite-reproduce{margin-top:32px}
 .lead-doc .node-footer{margin-top:48px}
 @media(max-width:720px){
@@ -216,8 +227,17 @@ ${siblingsHtml}
 </section>`;
 }
 
+function datedBandHtml(dated) {
+  if (!dated) return "";
+  return `<aside class="lead-dated-band" aria-label="Historical snapshot" data-dated-band data-requested-day="${esc(dated.requested_day)}" data-resolved-day="${esc(dated.resolved_day)}" data-latest-day="${esc(dated.latest_day)}"${dated.count_then !== null ? ` data-count-then="${esc(dated.count_then)}"` : ""}${dated.count_now !== null ? ` data-count-now="${esc(dated.count_now)}"` : ""}>
+<p>As read on ${day(dated.resolved_day)}. The newest read is ${day(dated.latest_day)}: <a href="${esc(dated.plain_href)}">${esc(dated.latest_title)}</a>.</p>
+${dated.nearest_note ? `<p data-dated-nearest>${esc(dated.nearest_note)}</p>` : ""}
+${dated.change_line ? `<p class="lead-dated-band-change" data-dated-change>${esc(dated.change_line)}</p>` : ""}
+</aside>`;
+}
+
 /** Render one lead page from the published lead file, or null when the slug is absent. */
-export function renderLeadDetailPage(document, slug, { inputSha256 = "" } = {}) {
+export function renderLeadDetailPage(document, slug, { inputSha256 = "", dated = null } = {}) {
   let lead;
   try {
     lead = projectLeadDetail(document, slug);
@@ -247,8 +267,8 @@ export function renderLeadDetailPage(document, slug, { inputSha256 = "" } = {}) 
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(lead.title)} · Leads · CityScroll</title>
-<meta name="description" content="${esc(description)}">
+<title>${esc(lead.title)}${dated ? ` · As read on ${esc(dated.read_date_label)}` : ""} · Leads · CityScroll</title>
+<meta name="description" content="${esc(description)}">${dated ? '\n<meta name="robots" content="noindex">' : ""}
 <link rel="canonical" href="${esc(canonicalUrl)}">
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 ${renderCivicDocumentAssets("/")}
@@ -263,7 +283,8 @@ ${renderCivicDocumentAssets("/")}
 <body><a class="skip" href="#main">Skip to content</a>
 ${renderCivicDocumentMast({ current: "leads" })}
 <div class="lead-doc">
-<main id="main" tabindex="-1" data-lead-page="${esc(lead.slug)}" data-mismatch="${esc(kindSlug(lead.mismatch_kind))}" data-cross="${esc(crossSlug(lead.record_kinds))}">
+<main id="main" tabindex="-1" data-lead-page="${esc(lead.slug)}"${dated ? ' data-dated-address="1"' : ""} data-mismatch="${esc(kindSlug(lead.mismatch_kind))}" data-cross="${esc(crossSlug(lead.record_kinds))}">
+${datedBandHtml(dated)}
 <nav class="lead-crumb" aria-label="Breadcrumb">
 <a href="${LEADS_PAGE_PATH}">Leads</a><span class="lead-crumb-sep" aria-hidden="true">›</span><a href="${esc(crossingHref(lead.record_kinds))}#leads">${esc(crossing)}</a><span class="lead-crumb-sep" aria-hidden="true">›</span><a href="${LEADS_PAGE_PATH}?mismatch=${esc(kindSlug(lead.mismatch_kind))}#leads">${esc(lead.mismatch_kind)}</a>
 </nav>
@@ -293,35 +314,131 @@ async function sha256Hex(text) {
   return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
-/** Answers /leads/<slug>. Unknown slug answers 404 with a link to /leads/. */
-export async function handleLeadPage(request, route, { read, notFound }) {
-  const url = new URL(request.url);
-  let text = null;
-  let document = null;
+async function readJsonFile(reader, path) {
   try {
-    const answer = await read(LEADS_PAGE_DATA_PATH);
-    if (answer?.ok) {
-      text = await answer.text();
-      document = JSON.parse(text);
-    }
+    const answer = await reader(path);
+    if (!answer) return { ok: false, status: 503, text: null, data: null };
+    if (answer.status === 404) return { ok: false, status: 404, text: null, data: null };
+    if (!answer.ok) return { ok: false, status: answer.status, text: null, data: null };
+    const text = await answer.text();
+    return { ok: true, status: 200, text, data: JSON.parse(text) };
   } catch {
-    document = null;
+    return { ok: false, status: 503, text: null, data: null };
   }
-  if (!document || document.schema !== "cityscroll.leads.v1" || typeof document.leads !== "object") {
+}
+
+/** Answers /leads/<slug> and /leads/<slug>@YYYY-MM-DD (plus ?as_of= redirect). */
+export async function handleLeadPage(request, route, { read, readDataPlane = null, notFound }) {
+  const url = new URL(request.url);
+  const slug = String(route.slug || "");
+  const slugValid = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug);
+  const asOfParam = url.searchParams.get("as_of");
+
+  if (route.at !== undefined && route.at !== null) {
+    if (!slugValid) return notFound();
+    const requestedDay = parseCivilDay(route.at);
+    if (!requestedDay) {
+      return new Response("Invalid date in address. Use YYYY-MM-DD.", {
+        status: 400,
+        headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
+      });
+    }
+    if (route.slash) {
+      return Response.redirect(new URL(`/leads/${slug}@${requestedDay}`, url.origin).toString(), 301);
+    }
+    const dataPlane = readDataPlane || read;
+    const historyRes = await readJsonFile(dataPlane, `/${LEAD_HISTORY_PATH}`);
+    if (!historyRes.ok) {
+      return new Response("Historical records could not be read. Please try again.", {
+        status: 503,
+        headers: { "Content-Type": "text/plain; charset=utf-8", "Retry-After": "60", "Cache-Control": "no-store" },
+      });
+    }
+    const resolved = resolveLeadHistoryDay(historyRes.data, requestedDay);
+    if (resolved.status === "before_first") return notFound();
+    if (resolved.status !== "ok") {
+      return new Response("Historical records could not be read. Please try again.", {
+        status: 503,
+        headers: { "Content-Type": "text/plain; charset=utf-8", "Retry-After": "60", "Cache-Control": "no-store" },
+      });
+    }
+    const [datedRes, latestObjRes] = await Promise.all([
+      readJsonFile(dataPlane, `/${LEAD_HISTORY_OBJECTS_PREFIX}${resolved.row.lead_file}`),
+      resolved.latest_row.lead_file === resolved.row.lead_file
+        ? Promise.resolve(null)
+        : readJsonFile(dataPlane, `/${LEAD_HISTORY_OBJECTS_PREFIX}${resolved.latest_row.lead_file}`),
+    ]);
+    if (!datedRes.ok || datedRes.data?.schema !== "cityscroll.leads.v1" || typeof datedRes.data?.leads !== "object") {
+      return new Response("Historical records could not be read. Please try again.", {
+        status: 503,
+        headers: { "Content-Type": "text/plain; charset=utf-8", "Retry-After": "60", "Cache-Control": "no-store" },
+      });
+    }
+    if (!Object.hasOwn(datedRes.data.leads, slug)) return notFound();
+    let latestDoc = latestObjRes?.ok ? latestObjRes.data : (resolved.latest_row.lead_file === resolved.row.lead_file ? datedRes.data : null);
+    if (!latestDoc) {
+      const committed = await readJsonFile(read, LEADS_PAGE_DATA_PATH);
+      if (committed.ok) latestDoc = committed.data;
+    }
+    const datedDetail = projectLeadDetail(datedRes.data, slug);
+    const latestDetail = latestDoc && Object.hasOwn(latestDoc.leads || {}, slug)
+      ? projectLeadDetail(latestDoc, slug)
+      : datedDetail;
+    const dated = buildDatedBandModel({
+      requestedDay: resolved.requested_day,
+      resolvedDay: resolved.resolved_day,
+      exact: resolved.exact,
+      latestDay: resolved.latest_row.day,
+      latestTitle: latestDetail.title,
+      plainHref: `/leads/${slug}`,
+      countThen: datedDetail.count,
+      countNow: latestDetail.count,
+      outOfThen: datedDetail.out_of,
+      outOfNow: latestDetail.out_of,
+    });
+    const html = renderLeadDetailPage(datedRes.data, slug, {
+      inputSha256: await sha256Hex(datedRes.text),
+      dated,
+    });
+    if (!html) return notFound();
+    return new Response(request.method === "HEAD" ? null : html, {
+      status: 200,
+      headers: {
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": DATED_PAGE_CACHE_CONTROL,
+        "X-Robots-Tag": "noindex",
+        "X-Content-Type-Options": "nosniff",
+      },
+    });
+  }
+
+  if (asOfParam !== null) {
+    const validDay = parseCivilDay(asOfParam);
+    if (!validDay) {
+      return new Response("Invalid as_of date. Use YYYY-MM-DD.", {
+        status: 400,
+        headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
+      });
+    }
+    if (!slugValid) return notFound();
+    return Response.redirect(new URL(`/leads/${slug}@${validDay}`, url.origin).toString(), 301);
+  }
+
+  const currentRes = await readJsonFile(read, LEADS_PAGE_DATA_PATH);
+  if (!currentRes.ok || currentRes.data?.schema !== "cityscroll.leads.v1" || typeof currentRes.data?.leads !== "object") {
     return new Response("This page could not be read. Please try again.", {
       status: 503,
       headers: { "Content-Type": "text/plain; charset=utf-8", "Retry-After": "60", "Cache-Control": "no-store" },
     });
   }
-  const slug = String(route.slug || "");
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || !Object.hasOwn(document.leads, slug)) {
+  if (!slugValid || !Object.hasOwn(currentRes.data.leads, slug)) {
     return notFound();
   }
   if (route.slash) {
     url.pathname = `/leads/${slug}`;
     return Response.redirect(url.toString(), 301);
   }
-  const html = renderLeadDetailPage(document, slug, { inputSha256: await sha256Hex(text) });
+  const html = renderLeadDetailPage(currentRes.data, slug, { inputSha256: await sha256Hex(currentRes.text) });
   if (!html) return notFound();
   return new Response(request.method === "HEAD" ? null : html, {
     status: 200,

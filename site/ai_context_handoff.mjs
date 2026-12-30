@@ -123,6 +123,7 @@ export const PAGE_FAMILY_AI_CONTEXT = Object.freeze([
   Object.freeze({ surface_id: "capital-projects", handoff: "general", family: null, reason: "A list of projects is not one exact record scope." }),
   Object.freeze({ surface_id: "mta-contract", handoff: "general", family: null, reason: "The page already gives everything that get_mta_contracts returns for one contract." }),
   Object.freeze({ surface_id: "mta-contracts", handoff: "general", family: null, reason: "A list of contracts is not one exact record scope." }),
+  Object.freeze({ surface_id: "case", handoff: "general", family: null, reason: "The page already gives the case record that get_case returns." }),
   Object.freeze({ surface_id: "lead", handoff: "general", family: null, reason: "The page already gives the full lead detail that get_lead returns." }),
   Object.freeze({ surface_id: "leads", handoff: "general", family: null, reason: "A list of leads is not one exact record scope." }),
   Object.freeze({ surface_id: "changelog", handoff: "general", family: null, reason: "Release notes are not a research scope." }),
