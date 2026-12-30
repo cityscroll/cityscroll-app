@@ -30,7 +30,7 @@ import { stampAgendaSegmentIds } from "./meeting_agenda_segments.mjs";
 import { renderProcurementDocument } from "./procurement_document.mjs";
 import { buildVendorDocumentView, primeVendorDosLookup, readVendorContracts } from "./vendor_document.mjs";
 import { handleVendorDirectory, vendorPageResponse } from "./vendor_capability_page.mjs";
-import { oversightFindingPage, oversightIndexes, REFRESHED_FINDING_SLUGS } from "./oversight_pages.mjs";
+import { oversightFindingPage, oversightIndexes } from "./oversight_pages.mjs";
 import { PROCUREMENT_OVERSIGHT_URL, PUBLISHED_BID_COMPETITION_PATH, PUBLISHED_FINDINGS_PATH, withPublishedBidCompetition, withPublishedFindings } from "../capabilities/procurement_oversight.mjs";
 import { capitalProjectRoute, handleCapitalProjectPage } from "./capital_project_page.mjs";
 import { handleMtaContractPage, mtaContractRoute } from "./mta_contract_page.mjs";
@@ -2822,7 +2822,7 @@ async function handleOversightIndex(request, env, { page, type }) {
   });
 }
 
-/** A refreshed finding with the figures of the last refresh, or null to serve the page built with the site. */
+/** A finding with the figures published last, or null to serve the page built with the site. */
 async function currentFindingPage(env, request, slug) {
   const model = await currentOversightModel(env, request);
   try {
@@ -2838,7 +2838,7 @@ async function handleOversightFinding(request, env, route) {
   const document = response.ok ? await response.json().catch(() => null) : null;
   if (!document?.pages) return new Response("This page could not be read. Please try again.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8", "Retry-After": "60" } });
   const built = Object.hasOwn(document.pages, route.slug) ? document.pages[route.slug] : null;
-  const page = built && REFRESHED_FINDING_SLUGS.includes(route.slug) ? await currentFindingPage(env, readRequest, route.slug) ?? built : built;
+  const page = built && (await currentFindingPage(env, readRequest, route.slug) ?? built);
   const body = route.file === "" ? page?.html : route.file === "table.csv" ? page?.table_csv : null;
   if (!body) return pageNotFound(request, "/oversight/", "Findings about City contracting");
   if (!route.slash) return Response.redirect(`${new URL(request.url).origin}/oversight/${route.slug}/`, 301);
