@@ -188,7 +188,8 @@ test("tools/call returns the same answer as the provider, inside the research re
     const result = await callTool(args);
     assert.notEqual(result.isError, true, JSON.stringify(args));
     assert.deepEqual(answeredRecords(result.structuredContent), await executeProcurementOversight(workerProcurementOversight({}), mcpProcurementOversightInput(args)));
-    assert.ok(result.content[0].text.startsWith(formatProcurementOversightText(result.structuredContent)));
+    // An old source is named before the answer, so the answer need not come first.
+    assert.ok(result.content[0].text.includes(formatProcurementOversightText(result.structuredContent)));
     assert.ok(researchResponseBytes(result) <= RESEARCH_RESPONSE_MAX_BYTES, JSON.stringify(args));
   }
 });
@@ -313,13 +314,18 @@ test("the bid figures are the ones published with the bid records, in the route 
   const bids = all.indicators.find(({ id }) => id === "bid_competition");
   assert.deepEqual([bids.figures.competition.single_bidder_solicitations, bids.vintage.read_on], [expected, "2027-01-04"]);
   const others = all.indicators.filter(({ id }) => id !== "bid_competition");
-  for (const { page_url: _, ...other } of others) assert.deepEqual(other, COMMITTED.indicators[other.id].overview);
+  for (const { page_url: _, records_read: __, ...other } of others) assert.deepEqual(other, COMMITTED.indicators[other.id].overview);
+  // The bid ledger's own dates come with its figures. An older ledger file gives one date for all of them.
+  assert.deepEqual(bids.records_read, { "DCAS list of bid tabulations": "2026-11-17", "Bid results from DOT, DEP and DCAS": "2026-12-26" });
+  const { source_reads: _reads, ...undated } = indicator;
+  const older = { BID_LEDGER_STORE: { competition: async () => ({ schema: "cityscroll.bid_ledger_competition.v1", indicator: undated }) } };
+  assert.deepEqual((await callTool({ indicator: "bid_competition" }, older)).structuredContent.indicators[0].records_read, { "Bid results from DOT, DEP and DCAS": "2027-01-04" });
   const tool = (await callTool({ indicator: "bid_competition" }, env)).structuredContent;
   assert.equal(tool.indicators[0].figures.competition.single_bidder_solicitations, expected);
 
   for (const store of [{ competition: async () => { throw new Error("unavailable"); } }, { competition: async () => ({ schema: "other" }) }]) {
     const kept = await quietly(async () => (await handleProcurementOversight(get("/procurement/oversight?indicator=bid_competition"), { BID_LEDGER_STORE: store })).json());
-    const { page_url: _, ...detail } = kept.indicators[0];
+    const { page_url: _, records_read: __, ...detail } = kept.indicators[0];
     assert.deepEqual(detail, COMMITTED.indicators.bid_competition.detail);
   }
 });
