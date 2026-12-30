@@ -7,7 +7,7 @@
 import { RESEARCH_STRUCTURED_MAX_BYTES, researchResponseBytes } from "./research_response_limits.mjs";
 
 export const CAPITAL_PROJECT_CAPABILITY_ID = "capital.projects.get";
-export const CAPITAL_PROJECT_CAPABILITY_VERSION = "1.0.0";
+export const CAPITAL_PROJECT_CAPABILITY_VERSION = "1.0.1";
 export const CAPITAL_PROJECT_CAPABILITY_REFERENCE = "capital.projects.get@1";
 export const CAPITAL_PROJECT_PROVIDER_ID = "worker-r2.capital-projects.get";
 export const CAPITAL_PROJECT_RECORD_SCHEMA = "cityscroll.capital_project_history.v1";
@@ -335,13 +335,18 @@ export const CAPITAL_PROJECT_CAPABILITY = deepFreeze({
   ],
 });
 
+// The tool reads one project; a request for all of them is told where the count is.
+const EVERY_PROJECT = /^(?:\*|all(?: projects)?|every project)$/i;
+
 export function normalizeCapitalProjectInput(input) {
   if (!input || typeof input !== "object" || Array.isArray(input)) throw new TypeError("capital.projects.get input must be an object");
   for (const field of Object.keys(input)) {
     if (!INPUT_FIELDS.has(field)) throw new TypeError(`capital.projects.get does not accept field: ${field}`);
   }
   const project = plain(input.project);
-  if (typeof input.project !== "string" || !/[a-z0-9]/i.test(project)) throw new TypeError("project is required");
+  if (typeof input.project !== "string" || !/[a-z0-9]/i.test(project) || EVERY_PROJECT.test(project)) {
+    throw new TypeError("project is required: this tool reads one project. To count across all projects, call get_procurement_oversight with indicator capital_project_overruns.");
+  }
   if (project.length > CAPITAL_PROJECT_LIMITS.projectMaximumLength) {
     throw new TypeError(`project must be ${CAPITAL_PROJECT_LIMITS.projectMaximumLength} characters or fewer`);
   }
@@ -434,7 +439,7 @@ export function formatCapitalProjectBlock(history) {
 export function formatCapitalProjectText(result) {
   if (result.availability === "unavailable") return "Capital project histories are unavailable right now.";
   if (result.availability === "not_found") {
-    return `No project in the City's capital project reports since ${reportName(result.coverage.first_report)} matches "${result.project}". Try fewer words of the name, or the budget number (FMS id).`;
+    return `No project in the City's capital project reports since ${reportName(result.coverage.first_report)} matches "${result.project}". Try fewer words of the name, or the budget number (FMS id). To count across all projects, for example how many budgets grew or how many completion dates moved later, call get_procurement_oversight with indicator capital_project_overruns.`;
   }
   if (result.availability === "several_matches") {
     const { matching_projects: count } = result.coverage;

@@ -93,7 +93,7 @@ test("asking for every project names the tool that has the count", async () => {
 test("a name that matches nothing points to the count across all projects", async () => {
   const none = await call("No Such Boulevard Tunnel");
   assert.equal(none.structuredContent.availability, "not_found");
-  assert.ok(none.content[0].text.endsWith(POINTER), none.content[0].text);
+  assert.ok(none.content[0].text.includes(`budget number (FMS id). ${POINTER}`), none.content[0].text);
 });
 
 test("the tool description says it reads one project and where to count", async () => {

@@ -597,7 +597,7 @@
     {
       "reference": "capital.projects.get@1",
       "id": "capital.projects.get",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "family": "procurement",
       "method": "capitalProjectsGet",
       "tool": "get_capital_project",
