@@ -1,8 +1,10 @@
 // GET /record-dates?of=<reading>: when the records behind one connector tool
-// or live fenced release group were last read from the City.
+// or a published release were last read from the City.
 
 import { recordDate } from "../../capabilities/record_dates.mjs";
 import { RECORD_DATE_READINGS } from "../../capabilities/record_date_readings.mjs";
+import { createChannelManifestLoader } from "./lib/data_plane_origin.mjs";
+import { loadPayrollTitleMart } from "./lib/payroll_title_mart_kv.mjs";
 import { callTool } from "./mcp.mjs";
 
 export const RECORD_DATES_SCHEMA = "cityscroll.record_dates.v1";
@@ -13,11 +15,13 @@ const json = (body, status, cacheControl) => new Response(JSON.stringify(body), 
   headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": cacheControl, "Access-Control-Allow-Origin": "*" },
 });
 
+const loadChannel = createChannelManifestLoader();
+const channelOf = (env) => String(env?.DATA_PLANE_CHANNEL || "production").trim() || "production";
+
 async function readGroupHead(env, group) {
   const bucket = env?.DATA_PLANE;
   if (!bucket || typeof bucket.get !== "function") return null;
-  const channel = String(env?.DATA_PLANE_CHANNEL || "production").trim() || "production";
-  const obj = await bucket.get(`${channel}/heads/${group}.json`);
+  const obj = await bucket.get(`${channelOf(env)}/heads/${group}.json`);
   if (!obj) return null;
   const parsed = typeof obj.json === "function" ? await obj.json() : JSON.parse(await obj.text());
   return parsed && typeof parsed === "object" ? parsed : null;
@@ -39,6 +43,16 @@ export async function handleRecordDates(request, env, { call = callTool, readHea
   const reading = RECORD_DATE_READINGS.find((candidate) => candidate.id === id);
   if (!reading) return json({ error: "unknown reading", readings: RECORD_DATE_READINGS.map((candidate) => candidate.id) }, 404, "no-store");
   try {
+    if (reading.datasets) {
+      const published = (await loadChannel(env.DATA_PLANE, channelOf(env)))?.datasets;
+      if (!published) throw new Error("published dataset list unavailable");
+      const dates = Object.entries(reading.datasets).map(([dataset, kind]) => recordDate(kind, releaseIdTimestamp(published[dataset]?.release_id), { nowMs }));
+      return json({ schema: RECORD_DATES_SCHEMA, reading: id, record_dates: dates }, 200, CACHE_CONTROL);
+    }
+    if (reading.store === "payroll_titles") {
+      const readAt = (await loadPayrollTitleMart(env)).record?.materialized_at;
+      return json({ schema: RECORD_DATES_SCHEMA, reading: id, record_dates: [recordDate("payroll_titles", readAt, { nowMs })] }, 200, CACHE_CONTROL);
+    }
     if (reading.group) {
       const head = await readHead(env, reading.group);
       const members = head?.members && typeof head.members === "object" ? head.members : null;

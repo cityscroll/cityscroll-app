@@ -7,6 +7,8 @@ import { handleRecordDatesPage, readRecordDates, recordDateRows, renderRecordDat
 import { callTool } from "../src/mcp.mjs";
 import { handleRecordDates } from "../src/record_dates.mjs";
 import { createRemoteMcpFixtureEnv } from "./remote_mcp_fixture.mjs";
+import { vendorPaymentsDataPlane } from "./vendor_payments_fixture.mjs";
+import { committedPayrollTitleMartFloor } from "../src/lib/payroll_title_mart_kv.mjs";
 
 const pageRequest = new Request("https://cityscroll.org/data-health/");
 const rowsOf = (html) => [...html.matchAll(/data-record-kind="([^"]+)" data-state="([^"]+)"/g)].map(([, kind, state]) => [kind, state]);
@@ -18,13 +20,17 @@ test("the page shows the dates the connector tools and release heads return, and
     let compared = 0;
     let groupCompared = 0;
     for (const reading of RECORD_DATE_READINGS) {
-      if (reading.group) {
+      if (reading.group || reading.datasets) {
         for (const kind of reading.kinds) {
           const row = served.find((candidate) => candidate.kind === kind);
           assert.ok(row?.last_read_at, `${reading.id} ${kind} carries a release-head date`);
           assert.equal(row.state, "current", `${reading.id} ${kind} is current in fixture`);
           groupCompared += 1;
         }
+        continue;
+      }
+      if (reading.store) {
+        assert.ok(served.find(({ kind }) => kind === reading.kinds[0])?.last_read_at, reading.id);
         continue;
       }
       const answer = await callTool(fixture.env, pageRequest, reading.tool, { ...reading.arguments }).catch(() => null);
@@ -46,7 +52,9 @@ test("every reading asks a valid tool or release group and lists kinds no other 
       assert.equal(typeof reading.group, "string", reading.id);
       assert.ok(Object.keys(reading.members || {}).length > 0, `${reading.id} names release members`);
       assert.deepEqual(reading.kinds, Object.values(reading.members), `${reading.id} kinds match members`);
-    } else {
+    } else if (reading.datasets) {
+      assert.deepEqual(reading.kinds, Object.values(reading.datasets), `${reading.id} kinds match datasets`);
+    } else if (!reading.store) {
       const tool = MCP_TOOLS.find(({ name }) => name === reading.tool);
       assert.ok(tool, reading.tool);
       for (const name of Object.keys(reading.arguments)) assert.ok(tool.inputSchema.properties[name], `${reading.tool} takes ${name}`);
@@ -93,4 +101,26 @@ test("the dates address refuses a reading it does not know and never caches a fa
   const missingHead = await ask("agency-hearings", undefined, async () => null);
   assert.equal(missingHead.status, 503);
   assert.equal(missingHead.headers.get("cache-control"), "no-store");
+});
+
+test("a file published on its own carries the time in its release, and a missing one is unchecked", async () => {
+  const at = async (releases) => {
+    const response = await handleRecordDates(new Request("https://api.cityscroll.org/record-dates?of=background-files"),
+      vendorPaymentsDataPlane({ payments: false, releases }), { nowMs: Date.parse("2026-12-30T00:00:00Z") });
+    return Object.fromEntries((await response.json()).record_dates.map(({ kind, last_read_at: read, state }) => [kind, [read, state]]));
+  };
+  const rows = await at({
+    "dob-cofo-lookup": "20261130T093014Z-77782ba4351b",
+    "mih-project-lookup": "20261229T235246Z-a7455df21816",
+  });
+  assert.deepEqual(rows.certificates_of_occupancy, ["2026-11-30T09:30:14Z", "behind"]);
+  assert.deepEqual(rows.inclusionary_housing, ["2026-12-29T23:52:46Z", "current"]);
+  assert.deepEqual(rows.exam_certifications, [null, "unknown"]);
+});
+
+test("payroll by job title is dated by the daily read, not by the copy built into the Worker", async () => {
+  const record = { ...committedPayrollTitleMartFloor(), materialized_at: "2026-12-29T13:00:05.000Z" };
+  const response = await handleRecordDates(new Request("https://api.cityscroll.org/record-dates?of=payroll-titles"),
+    { ALERT_STATE: { get: async () => JSON.stringify(record) } }, { nowMs: Date.parse("2026-12-30T00:00:00Z") });
+  assert.deepEqual((await response.json()).record_dates.map(({ last_read_at: read, state }) => [read, state]), [["2026-12-29T13:00:05.000Z", "current"]]);
 });

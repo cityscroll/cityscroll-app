@@ -9,6 +9,7 @@ import {
 import { handleZapOutcomes } from "../src/zap_outcomes.mjs";
 import { resetEntityIntelligenceReadModelCache } from "../src/lib/entity_intelligence_read_model.mjs";
 import { entityIntelligenceD1 } from "./helpers/entity_intelligence_d1.mjs";
+import { vendorPaymentsDataPlane } from "./vendor_payments_fixture.mjs";
 
 const { env } = entityIntelligenceD1();
 resetEntityIntelligenceReadModelCache();
@@ -113,4 +114,24 @@ test("read-model decoration failures become an honest unavailable section", asyn
     status: "unavailable",
     reason: "read_model_unavailable",
   });
+});
+
+test("housing areas come from the published file, not from the copy built into the Worker", async () => {
+  const project = { project_id: "2099X0001", project_name: "A project adopted after the Worker was built" };
+  const published = {
+    schema_version: "cityscroll.mih_project_lookup.v1",
+    materialized_at: "2026-12-29T23:52:46.000Z",
+    join_measurement: { eligible: 1, linked: 1, rate: 1, gap: null },
+    rows: [{
+      project_id: "2099X0001",
+      join: { key: "project_id", method: "exact_project_id", confidence: "strong" },
+      mih: { status: "Adopted", date_adopted: "2026-11-01", mih_option: "Option 1" },
+      zap: {},
+      provenance: { mih: { dataset_id: "m79g-k9r4", url: "https://data.cityofnewyork.us/d/m79g-k9r4", retrieved_at: "2026-12-29T23:52:46.000Z" } },
+    }],
+  };
+  const housing = async (options) => JSON.stringify((await attachProjectConnections(project, { db: env.DB, ...options })).project_connections);
+  assert.doesNotMatch(await housing({}), /2026-11-01/);
+  const store = vendorPaymentsDataPlane({ payments: false, files: { "mih_project_lookup.json": published } });
+  assert.match(await housing({ env: store }), /2026-11-01/);
 });

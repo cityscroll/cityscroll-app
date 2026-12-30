@@ -408,6 +408,12 @@ export function createRemoteMcpFixtureEnv() {
     env: {
       ...vendorPaymentsDataPlane({
         files: { ...capitalProjectFiles(), ...mtaContractFiles(), ...contractsEndingFiles() },
+        releases: {
+          "dob-cofo-lookup": "20261229T235053Z-fixture00013",
+          "tax-lien-sale-bbl": "20261229T235249Z-fixture00014",
+          "mih-project-lookup": "20261229T235246Z-fixture00015",
+          "exam-certification-constellation": "20261229T235202Z-fixture00016",
+        },
         heads: {
           meetings: {
             group_name: "meetings",
@@ -449,6 +455,7 @@ export function createRemoteMcpFixtureEnv() {
               "sbs-certified-businesses": "20261223T114852Z-fixture00010",
               "doing-business": "20261210T145250Z-fixture00011",
               "nyc-sca-prequalified-firms": "20261214T233046Z-fixture00012",
+              "nys-dol-contractor-registry": "20261229T120900Z-fixture00017",
             },
           },
         },

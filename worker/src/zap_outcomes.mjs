@@ -1169,7 +1169,7 @@ export async function handleZapOutcomes(request, env, _ctx) {
   const cached = await kvGetRecord(env, projectId);
 
   const successResponse = async (record, metadata = {}) => {
-    const connections = await attachProjectConnectionsSection(record, { db: env?.DB });
+    const connections = await attachProjectConnectionsSection(record, { db: env?.DB, env });
     if (connections.section.status === "unavailable") {
       console.warn(JSON.stringify({
         event: "project-connections-unavailable",

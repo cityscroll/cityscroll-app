@@ -10,6 +10,9 @@ const groupReading = (id, group, members) => Object.freeze({
   members: Object.freeze({ ...members }),
   kinds: Object.freeze(Object.values(members)),
 });
+// Datasets published on their own, outside a release group. The release is named
+// by the time its source was read.
+const datasetReading = (id, datasets) => Object.freeze({ id, datasets: Object.freeze({ ...datasets }), kinds: Object.freeze(Object.values(datasets)) });
 
 // A question that matches nothing dates the whole collection, not one row of it.
 const MATCHES_NOTHING = "zzqx zzqx";
@@ -56,6 +59,14 @@ export const RECORD_DATE_READINGS = Object.freeze([
     "sbs-certified-businesses": "mwbe_certified_businesses",
     "doing-business": "doing_business_registry",
     "nyc-sca-prequalified-firms": "sca_prequalified_firms",
+    "nys-dol-contractor-registry": "state_contractors",
   }),
+  datasetReading("background-files", {
+    "dob-cofo-lookup": "certificates_of_occupancy",
+    "tax-lien-sale-bbl": "tax_lien_sales",
+    "mih-project-lookup": "inclusionary_housing",
+    "exam-certification-constellation": "exam_certifications",
+  }),
+  Object.freeze({ id: "payroll-titles", store: "payroll_titles", kinds: Object.freeze(["payroll_titles"]) }),
   reading("search", "search_federated", { query: MATCHES_NOTHING, limit: 1, scope: ["consultations", "parcels"] }, ["consultations", "parcels"]),
 ]);
