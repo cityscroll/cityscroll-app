@@ -12,7 +12,7 @@ import { dirname, join } from "node:path";
 import { test } from "node:test";
 
 import { resolveAnalyticsSurface } from "../site/analytics_surface_taxonomy.mjs";
-import { casePageUrl } from "../site/case_page.mjs";
+import { ABSENCE_CAVEAT, casePageUrl, renderCasePage } from "../site/case_page.mjs";
 import edge, { edgeRequestKind } from "../site/pages_edge.mjs";
 
 const root = new URL("../", import.meta.url);
@@ -21,6 +21,8 @@ const leadsText = read("site/data/leads.json");
 const leadsDoc = JSON.parse(leadsText);
 const fixtureUrl = new URL("./fixtures/leads/case-reader-12.json", import.meta.url);
 const fixture = JSON.parse(readFileSync(fixtureUrl, "utf8"));
+const placeAbsenceUrl = new URL("./fixtures/leads/case-reader-place-absence-12.json", import.meta.url);
+const placeAbsenceFixture = JSON.parse(readFileSync(placeAbsenceUrl, "utf8"));
 const BANNED_VERBS = /\b(violated|failed|suspicious)\b/i;
 
 const groupKeyFor = (id) => createHash("sha256").update(id).digest("hex").slice(0, 2);
@@ -197,4 +199,85 @@ test("case reader route is registered across edge, taxonomy, and boundary files"
   assert.equal(resolveAnalyticsSurface("/case/crol-20261204022").surface, "case");
   assert.ok(JSON.parse(read("site/_routes.json")).include.includes("/case/*"));
   assert.ok(JSON.parse(read("architecture/civic-engine-boundary.json")).civic_engine.pages_routes.includes("/case/*"));
+});
+
+test("frozen 12-case place & absence fixture stays under 50 KB with 6 Same place, two stories and 6 Missing where expected cases", () => {
+  assert.ok(statSync(placeAbsenceUrl).size < 50 * 1024);
+  assert.equal(placeAbsenceFixture.cases.length, 12);
+  assert.equal(placeAbsenceFixture.cases.filter((c) => c.mismatch_kind === "Same place, two stories").length, 6);
+  assert.equal(placeAbsenceFixture.cases.filter((c) => c.mismatch_kind === "Missing where expected").length, 6);
+});
+
+test("all 6 'Same place, two stories' cases render lot identifiers, parcel link, per-system columns, and exact differs marks", async () => {
+  const placeCases = placeAbsenceFixture.cases.filter((c) => c.mismatch_kind === "Same place, two stories");
+  const dir = buildBucketedDataPlane(placeCases);
+  try {
+    for (const item of placeCases) {
+      const env = makeEnv(dir);
+      const res = await edge.fetch(new Request(`https://cityscroll.org/case/${item.id}`), env, {});
+      assert.equal(res.status, 200, item.id);
+      const html = await res.text();
+      const bbl = item.sides[0].fields.find((f) => f.name === "bbl").value;
+      assert.match(html, /data-case-place-header/, item.id);
+      assert.match(html, new RegExp(`data-case-bbl="${bbl}"`), item.id);
+      assert.match(html, new RegExp(`href="/parcels/${bbl}/"`), item.id);
+      assert.match(html, /data-case-place-grid/, item.id);
+      assert.doesNotMatch(stripMarkup(html), BANNED_VERBS, item.id);
+
+      const expectedDiffers = new Set(item.differs);
+      const sideBlocks = [...html.matchAll(/<article class="case-side" data-case-side="\d+">([\s\S]*?)<\/article>/g)].map((m) => m[1]);
+      assert.equal(sideBlocks.length, item.sides.length, item.id);
+      for (const block of sideBlocks) {
+        const fields = [...block.matchAll(/<div class="case-field[^"]*" data-field-name="([^"]+)" data-differs="(true|false)">([\s\S]*?)<\/div>/g)];
+        for (const [, name, diffFlag, inner] of fields) {
+          const shouldDiffer = expectedDiffers.has(name);
+          assert.equal(diffFlag === "true", shouldDiffer, `${item.id} ${name}`);
+          assert.equal(inner.includes(`data-differs-mark="${name}">differs</span>`), shouldDiffer, `${item.id} ${name}`);
+        }
+      }
+      if (item.searched.length) {
+        assert.match(html, /data-case-searched-tile="0"/, item.id);
+        assert.ok(html.includes(ABSENCE_CAVEAT), item.id);
+      }
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("all 6 'Missing where expected' cases show what was searched, counts, and caveat — and an empty searched list is refused at render", async () => {
+  const absenceCases = placeAbsenceFixture.cases.filter((c) => c.mismatch_kind === "Missing where expected");
+  const dir = buildBucketedDataPlane(absenceCases);
+  try {
+    for (const item of absenceCases) {
+      const env = makeEnv(dir);
+      const res = await edge.fetch(new Request(`https://cityscroll.org/case/${item.id}`), env, {});
+      assert.equal(res.status, 200, item.id);
+      const html = await res.text();
+      assert.match(html, /data-case-absence-panel/, item.id);
+      assert.ok(html.includes(ABSENCE_CAVEAT), `${item.id}: missing caveat`);
+      assert.doesNotMatch(stripMarkup(html), BANNED_VERBS, item.id);
+      for (const entry of item.searched) {
+        assert.ok(html.includes(entry.statement), `${item.id}: missing searched statement`);
+        assert.match(html, new RegExp(`data-searched-count="${entry.count_searched}"`), item.id);
+      }
+    }
+
+    // Refuse at render when `searched` is empty or invalid.
+    const emptySearched = structuredClone(absenceCases[0]);
+    emptySearched.id = "bbl-3015540099";
+    emptySearched.searched = [];
+    assert.equal(renderCasePage({ case: emptySearched, lead: null }), null);
+
+    const badDir = buildBucketedDataPlane([emptySearched]);
+    try {
+      const refused = await edge.fetch(new Request(`https://cityscroll.org/case/${emptySearched.id}`), makeEnv(badDir), {});
+      assert.equal(refused.status, 503);
+      assert.match(await refused.text(), /cannot be rendered/i);
+    } finally {
+      rmSync(badDir, { recursive: true, force: true });
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
