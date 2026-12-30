@@ -42,15 +42,27 @@ export async function readRecordDates(fetchImpl = fetch) {
 /** Rows in reading order: out of date first, then unchecked, then current. */
 export function recordDateRows(dates) {
   const rows = dates.filter((date) => RECORD_KINDS[date.kind])
-    .map(({ kind, last_read_at: readAt, state }) => ({ ...RECORD_KINDS[kind], kind, last_read_at: readAt, state }));
+    .map(({ kind, last_read_at: readAt, state, register }) => ({ ...RECORD_KINDS[kind], kind, last_read_at: readAt, state, ...(register ? { register } : {}) }));
   return STATES.flatMap(({ id }) => rows.filter((row) => row.state === id));
+}
+
+/** What a row adds for a register: when its publisher last changed it, and anything that stands between that and our copy. */
+export function registerNotes({ publisher_changed_at: changed, copy_read_at: read, newer_at_publisher: newer, refused_on: refused, blocked }) {
+  return [
+    changed ? `The publisher last changed it ${plainDate(changed)}.` : "The publisher does not say when it last changed.",
+    ...(newer ? [`Our copy is from ${plainDate(read)}. We read this file at most once a week.`] : []),
+    ...(refused ? [blocked
+      ? `The publisher blocked automated reading on ${plainDate(refused)}. Our copy is from ${read ? plainDate(read) : "an earlier day"}.`
+      : `It could not be read on ${plainDate(refused)}.`] : []),
+  ];
 }
 
 function renderRow(row) {
   const state = STATES.find(({ id }) => id === row.state);
-  const readOn = row.last_read_at
+  const day = row.last_read_at
     ? `<time datetime="${esc(row.last_read_at)}">${esc(plainDate(row.last_read_at))}</time>`
     : "Not known";
+  const readOn = row.register ? [`Checked ${day}`, ...registerNotes(row.register).map(esc)].join("<br>") : day;
   return `<tr data-record-kind="${esc(row.kind)}" data-state="${esc(row.state)}"><th scope="row">${esc(row.label)}</th>`
     + `<td data-label="We last read it">${readOn}</td>`
     + `<td data-label="The City updates it">${esc(row.city_updates)}</td>`

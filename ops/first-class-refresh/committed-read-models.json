@@ -984,6 +984,10 @@
         "every_hours": 24,
         "reads": "Bid opening tabulations and results"
       },
+      "register-checks": {
+        "every_hours": 24,
+        "reads": "When each public register behind the oversight findings was last checked and last changed"
+      },
       "city-record-findings": {
         "every_hours": 24,
         "reads": "City Record notices, capital project reports and audit recommendations behind three oversight findings"
@@ -1508,6 +1512,11 @@
       "public_body_calendar_contracts.json": {
         "kept": "changed-by-hand",
         "reason": "Settings chosen for this site, not City data. They change only when someone edits them."
+      },
+      "register-reads.json": {
+        "kept": "refreshed",
+        "job": "register-checks",
+        "record_kind": "register_federal_exclusions"
       },
       "regulatory_agenda.json": {
         "kept": "changed-by-hand",

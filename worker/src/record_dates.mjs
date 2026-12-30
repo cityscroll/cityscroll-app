@@ -1,7 +1,7 @@
 // GET /record-dates?of=<reading>: when the records behind one connector tool
 // or a published release were last read from the City.
 
-import { oldestPerKind, recordDate } from "../../capabilities/record_dates.mjs";
+import { oldestPerKind, recordDate, registerDate } from "../../capabilities/record_dates.mjs";
 import { RECORD_DATE_READINGS } from "../../capabilities/record_date_readings.mjs";
 import { readDataPlaneJson } from "./lib/data_plane_json.mjs";
 import { createChannelManifestLoader } from "./lib/data_plane_origin.mjs";
@@ -72,6 +72,12 @@ export async function handleRecordDates(request, env, { call = callTool, readHea
       const dates = await Promise.all(Object.entries(reading.files).map(([kind, file]) => fileDate(kind, file, readFile, env, nowMs)));
       const complete = dates.every((date) => date.last_read_at);
       return json({ schema: RECORD_DATES_SCHEMA, reading: id, record_dates: dates }, 200, complete ? CACHE_CONTROL : "no-store");
+    }
+    if (reading.registers) {
+      const held = (await readFile(reading.path, env))?.registers;
+      if (!held) throw new Error("the check of the registers is not published");
+      const dates = Object.entries(reading.registers).map(([kind, name]) => registerDate(kind, held[name], { nowMs }));
+      return json({ schema: RECORD_DATES_SCHEMA, reading: id, record_dates: dates }, 200, CACHE_CONTROL);
     }
     if (reading.datasets) {
       const published = (await loadChannel(env.DATA_PLANE, channelOf(env)))?.datasets;
