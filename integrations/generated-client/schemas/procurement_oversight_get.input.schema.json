@@ -28,7 +28,11 @@
         "contract_closeout",
         "amendment_velocity",
         "prequalified_pools",
-        "tech_consulting"
+        "tech_consulting",
+        "noncomp_justifications",
+        "subcontract_equity",
+        "payment_seasonality",
+        "expense_category_forensics"
       ],
       "description": "One indicator id, returned with its detail. Omit for headline figures, twelve indicators at a time."
     },

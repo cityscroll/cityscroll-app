@@ -1,5 +1,5 @@
 // Transport-neutral contract and read-model reader for the procurement oversight
-// indicators: twenty-four full-population indicators read from one published read
+// indicators: twenty-eight full-population indicators read from one published read
 // model (site/data/procurement_oversight_indicators.json), in which each
 // indicator arrives already shaped in its overview and detail forms with its
 // headline sentence. The bid figures are replaced by the ones published with
@@ -40,6 +40,10 @@ export const PROCUREMENT_OVERSIGHT_INDICATORS = Object.freeze([
   "amendment_velocity",
   "prequalified_pools",
   "tech_consulting",
+  "noncomp_justifications",
+  "subcontract_equity",
+  "payment_seasonality",
+  "expense_category_forensics",
 ]);
 
 export const PROCUREMENT_OVERSIGHT_INDICATOR_COUNT = PROCUREMENT_OVERSIGHT_INDICATORS.length;
@@ -76,6 +80,10 @@ export const PROCUREMENT_OVERSIGHT_PAGE_SLUGS = Object.freeze({
   amendment_velocity: "large-registered-increases",
   prequalified_pools: "prequalified-list-awards",
   tech_consulting: "technology-and-consulting",
+  noncomp_justifications: "emergency-contract-length",
+  subcontract_equity: "mwbe-payment-share",
+  payment_seasonality: "payments-by-month",
+  expense_category_forensics: "spending-categories",
 });
 
 export function procurementOversightPageUrl(id) {
@@ -370,7 +378,7 @@ export function procurementOversightHeadline(indicator) {
 }
 
 export const PROCUREMENT_OVERSIGHT_CAPABILITY_ID = "procurement.oversight.get";
-export const PROCUREMENT_OVERSIGHT_CAPABILITY_VERSION = "1.7.0";
+export const PROCUREMENT_OVERSIGHT_CAPABILITY_VERSION = "1.8.0";
 export const PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE = "procurement.oversight.get@1";
 export const PROCUREMENT_OVERSIGHT_PROVIDER_ID = "worker-static.procurement-oversight.get";
 export const PROCUREMENT_OVERSIGHT_LIMITS = Object.freeze({
@@ -433,7 +441,7 @@ export const PROCUREMENT_OVERSIGHT_CAPABILITY = deepFreeze({
     readModel: "site/data/procurement_oversight_indicators.json",
     identity: "indicator.id",
     sourceObservation: "indicator.source.receipts, the schema and content digest of every full-population receipt the summary was read from; receipt_schema and receipt_sha256 repeat the first of them",
-    coverage: "twenty-four declared indicators, reconciled and shaped where the read model is built; the reader accepts it only when its shape and indicator ids are the declared ones",
+    coverage: "twenty-eight declared indicators, reconciled and shaped where the read model is built; the reader accepts it only when its shape and indicator ids are the declared ones",
   },
   freshness: {
     owner: "committed procurement oversight read model",
@@ -663,11 +671,12 @@ export function procurementOversightProvider(loadModel, options = {}) {
   });
 }
 
-function notReturnedText({ next_offset: next, not_returned: left }) {
+function notReturnedText({ next_offset: next, not_returned: left }, firstId) {
   if (!left.length) return "";
-  // A page that starts partway through leaves indicators out before it as well as after it.
-  const first = PROCUREMENT_OVERSIGHT_INDICATORS.indexOf(left[0].id);
-  const offsets = [...new Set([first < (next ?? PROCUREMENT_OVERSIGHT_INDICATOR_COUNT) ? 0 : null, next])].filter((offset) => offset !== null);
+  const first = PROCUREMENT_OVERSIGHT_INDICATORS.indexOf(firstId);
+  const offsets = [];
+  for (let offset = 0; offset < first; offset += PROCUREMENT_OVERSIGHT_PAGE_SIZE) offsets.push(offset);
+  if (next !== null) offsets.push(next);
   return `\n\nNot in this answer: ${left.map(({ id, title }) => `${id} — ${title}`).join("; ")}. Call again with offset ${offsets.join(" and offset ")} for their headline figures, or name one for its detail.`;
 }
 
@@ -689,5 +698,5 @@ export function formatProcurementOversightText(result) {
   const more = result.indicator === null
     ? "Name one indicator for its detail."
     : "Omit indicator for headline figures, twelve indicators at a time.";
-  return `${result.coverage.statement} ${more}\n\n${lines.join("\n")}${notReturnedText(result.coverage)}`;
+  return `${result.coverage.statement} ${more}\n\n${lines.join("\n")}${notReturnedText(result.coverage, result.indicators[0]?.id)}`;
 }

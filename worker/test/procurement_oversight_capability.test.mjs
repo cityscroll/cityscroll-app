@@ -90,19 +90,32 @@ test("GET /procurement/oversight answers the first twelve indicators from the co
   }
 });
 
-test("offset returns the remaining indicators, and a bad one is refused", async () => {
-  const response = await worker.fetch(get("/procurement/oversight?offset=12"), {}, { waitUntil() {} });
-  assert.equal(response.status, 200);
-  const body = await response.json();
-  assert.deepEqual(body, await executeProcurementOversight(workerProcurementOversight({}), { offset: 12 }));
-  assert.deepEqual(body.indicators.map(({ id }) => id), PROCUREMENT_OVERSIGHT_INDICATORS.slice(12));
-  assert.equal(body.coverage.next_offset, null);
-  for (const { page_url: pageUrl } of body.indicators) assert.ok(PAGES[new URL(pageUrl).pathname.split("/")[2]], pageUrl);
-  const refusal = { ok: false, reason: "invalid-request", field: "offset", accepted: { minimum: 0, maximum: 23, with_indicator: false } };
-  for (const query of ["offset=-1", "offset=1.5", "offset=24", "offset=twelve", "offset=1e1", "indicator=renewal_chains&offset=0"]) {
+test("offset returns the remaining overview pages, and a bad one is refused", async () => {
+  for (const offset of [12, 24]) {
+    const response = await worker.fetch(get(`/procurement/oversight?offset=${offset}`), {}, { waitUntil() {} });
+    assert.equal(response.status, 200);
+    const body = await response.json();
+    assert.deepEqual(body, await executeProcurementOversight(workerProcurementOversight({}), { offset }));
+    assert.deepEqual(body.indicators.map(({ id }) => id), PROCUREMENT_OVERSIGHT_INDICATORS.slice(offset, offset + 12));
+    assert.equal(body.coverage.next_offset, offset === 12 ? 24 : null);
+    for (const { page_url: pageUrl } of body.indicators) assert.ok(PAGES[new URL(pageUrl).pathname.split("/")[2]], pageUrl);
+  }
+  const refusal = { ok: false, reason: "invalid-request", field: "offset", accepted: { minimum: 0, maximum: 27, with_indicator: false } };
+  for (const query of ["offset=-1", "offset=1.5", "offset=28", "offset=twelve", "offset=1e1", "indicator=renewal_chains&offset=0"]) {
     const invalid = await handleProcurementOversight(get(`/procurement/oversight?${query}`), {});
     assert.equal(invalid.status, 400, query);
     assert.deepEqual(await invalid.json(), refusal, query);
+  }
+});
+
+test("the four new finding IDs return their published details over HTTP", async () => {
+  for (const id of ["noncomp_justifications", "subcontract_equity", "payment_seasonality", "expense_category_forensics"]) {
+    const response = await worker.fetch(get(`/procurement/oversight?indicator=${id}`), {}, { waitUntil() {} });
+    assert.equal(response.status, 200, id);
+    const { indicators: [{ page_url: pageUrl, records_read: reads, ...published }] } = await response.json();
+    assert.deepEqual(published, COMMITTED.indicators[id].detail);
+    assert.equal(pageUrl, procurementOversightPageUrl(id));
+    assert.deepEqual(Object.keys(reads), COMMITTED.indicators[id].source_reads.sources.map(({ source }) => source));
   }
 });
 
@@ -184,7 +197,7 @@ test("the MCP tool is a registered public read with a closed input schema", () =
 });
 
 test("tools/call returns the same answer as the provider, inside the research response budget", async () => {
-  for (const args of [{}, { offset: 12 }, ...PROCUREMENT_OVERSIGHT_INDICATORS.map((indicator) => ({ indicator }))]) {
+  for (const args of [{}, { offset: 12 }, { offset: 24 }, ...PROCUREMENT_OVERSIGHT_INDICATORS.map((indicator) => ({ indicator }))]) {
     const result = await callTool(args);
     assert.notEqual(result.isError, true, JSON.stringify(args));
     assert.deepEqual(answeredRecords(result.structuredContent), await executeProcurementOversight(workerProcurementOversight({}), mcpProcurementOversightInput(args)));
@@ -198,7 +211,7 @@ test("tools/call refuses an unknown indicator or field instead of answering some
   const unknown = await callTool({ indicator: "bid_rigging" });
   assert.equal(unknown.isError, true);
   assert.match(unknown.content[0].text, /indicator must be one of/);
-  for (const [args, message] of [[{ offset: 24 }, /offset must be a whole number/], [{ offset: "12" }, /offset must be a whole number/], [{ offset: 12, indicator: "renewal_chains" }, /offset cannot be used with indicator/]]) {
+  for (const [args, message] of [[{ offset: 28 }, /offset must be a whole number/], [{ offset: "12" }, /offset must be a whole number/], [{ offset: 12, indicator: "renewal_chains" }, /offset cannot be used with indicator/]]) {
     const refused = await callTool(args);
     assert.equal(refused.isError, true);
     assert.match(refused.content[0].text, message);

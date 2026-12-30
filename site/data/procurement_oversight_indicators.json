@@ -26,7 +26,11 @@
     "contract_closeout",
     "amendment_velocity",
     "prequalified_pools",
-    "tech_consulting"
+    "tech_consulting",
+    "noncomp_justifications",
+    "subcontract_equity",
+    "payment_seasonality",
+    "expense_category_forensics"
   ],
   "evidentiary_statuses": [
     "screening_indicator",
@@ -9376,6 +9380,530 @@
         "headline": "Of 224,807 registered prime expense contracts, 28,697 were for technology and 40,943 for consulting. The repeat consulting count covers 1,779 agency and vendor pairs."
       },
       "source_reads": {"read_on":"2026-12-25","sources":[{"source":"Checkbook NYC contracts","read_on":"2026-12-25"}]}
+    },
+    "noncomp_justifications": {
+      "overview": {
+        "id": "noncomp_justifications",
+        "title": "Emergency contracts and printed term length",
+        "evidence": {
+          "basis": "full_population_receipt",
+          "classification": "measured",
+          "evidentiary_status": "screening_indicator",
+          "scope_note": "Covers Checkbook NYC prime contracts registered in fiscal years 2010 through 2026, as of 2026-06-30. Emergency contracts here are those outside master-agreement pools and listed public bodies. The term is the printed start date and end date. It is not checked against any other record. Some emergency terms print as forty years."
+        },
+        "vintage": {
+          "fiscal_years": {
+            "first": 2010,
+            "last": 2026,
+            "count": 17
+          },
+          "captured_on": "2026-12-26",
+          "as_of": "2026-06-30"
+        },
+        "figures": {
+          "emergency_contracts": 3246,
+          "emergency_current_usd": "13435467721.82",
+          "longer_than_90_days": 2423,
+          "longer_than_90_days_current_usd": "12286157250.26",
+          "max_emergency_days": 90
+        },
+        "source": {
+          "publisher": "Checkbook NYC registered expense contracts",
+          "summary_schema": "cityscroll.procurement_oversight.noncomp_justifications.v1",
+          "receipt_schema": "cityscroll.checkbook_forensics_batch_2_family_receipt.v1",
+          "receipt_sha256": "6582652c278591a7f5e645945e9d9bbaa698b3d5bd0083f5ddb6f24913693ef7",
+          "receipts": [
+            {
+              "schema": "cityscroll.checkbook_forensics_batch_2_family_receipt.v1",
+              "sha256": "6582652c278591a7f5e645945e9d9bbaa698b3d5bd0083f5ddb6f24913693ef7"
+            }
+          ]
+        },
+        "headline": "Checkbook NYC lists 3,246 emergency contracts outside master-agreement pools and listed public bodies, worth $13.44B. 2,423 emergency contracts have a printed term longer than 90 days, worth $12.29B."
+      },
+      "detail": {
+        "id": "noncomp_justifications",
+        "title": "Emergency contracts and printed term length",
+        "evidence": {
+          "basis": "full_population_receipt",
+          "classification": "measured",
+          "evidentiary_status": "screening_indicator",
+          "scope_note": "Covers Checkbook NYC prime contracts registered in fiscal years 2010 through 2026, as of 2026-06-30. Emergency contracts here are those outside master-agreement pools and listed public bodies. The term is the printed start date and end date. It is not checked against any other record. Some emergency terms print as forty years.",
+          "does_not_establish": [
+            "Emergency contracts lasting longer than 90 days or awarded repeatedly to the same vendor do not establish improper emergency determinations; prolonged shelter, public-health, or infrastructure emergencies can receive lawful Comptroller and CCPO extensions under NYC Charter §315 and PPB §3-06.",
+            "High-value sole-source or negotiated-acquisition contracts can reflect lawful proprietary software, specialized continuity-of-care, or single-source equipment mandates documented in agency determination memos.",
+            "Master-agreement pools (MA1/MMA1/MAC1/DO1) and public-entity/utility counterparties are separated as structural controls.",
+            "That a printed start or end date is right. Dates are read as printed; a span of many decades can be a year keyed wrong or a lease or housing agreement of that length.",
+            "That a flagged contract or payment is unlawful, improper, or the agency's free choice. Each indicator reports a pattern in the printed fields and says, in its own words, what that pattern does not establish.",
+            "That a contract in the standard stratum is with a private vendor. Public bodies are moved by a short, exact list of names. A public corporation or utility that is not on the list stays in the standard stratum and is counted there.",
+            "That a contract in a control stratum is free of the pattern. Master-agreement and delivery-order pools (document codes MA1, MMA1, MAC1 and DO1) and listed public corporations are counted and shown beside the standard stratum. They are not dropped and they are not merged into it.",
+            "Anything about rows that are not in the capture this receipt names, or about the state of a contract or a payment after the day of capture."
+          ]
+        },
+        "vintage": {
+          "fiscal_years": {
+            "first": 2010,
+            "last": 2026,
+            "count": 17
+          },
+          "captured_on": "2026-12-26",
+          "as_of": "2026-06-30"
+        },
+        "figures": {
+          "emergency_contracts": 3246,
+          "emergency_current_usd": "13435467721.82",
+          "longer_than_90_days": 2423,
+          "longer_than_90_days_current_usd": "12286157250.26",
+          "max_emergency_days": 90
+        },
+        "detail": {
+          "by_stratum": [
+            {
+              "stratum": "Master agreements or delivery order pools",
+              "contracts": 0,
+              "current_usd": "0.00"
+            },
+            {
+              "stratum": "Public entities or utilities",
+              "contracts": 17,
+              "current_usd": "217906224.42"
+            },
+            {
+              "stratum": "Statutory mandates or exemptions",
+              "contracts": 0,
+              "current_usd": "0.00"
+            },
+            {
+              "stratum": "Intergovernmental procurements",
+              "contracts": 0,
+              "current_usd": "0.00"
+            },
+            {
+              "stratum": "Council or borough discretionary awards",
+              "contracts": 0,
+              "current_usd": "0.00"
+            },
+            {
+              "stratum": "Standard prime contracts",
+              "contracts": 2406,
+              "current_usd": "12068251025.84"
+            }
+          ]
+        },
+        "source": {
+          "publisher": "Checkbook NYC registered expense contracts",
+          "summary_schema": "cityscroll.procurement_oversight.noncomp_justifications.v1",
+          "receipt_schema": "cityscroll.checkbook_forensics_batch_2_family_receipt.v1",
+          "receipt_sha256": "6582652c278591a7f5e645945e9d9bbaa698b3d5bd0083f5ddb6f24913693ef7",
+          "receipts": [
+            {
+              "schema": "cityscroll.checkbook_forensics_batch_2_family_receipt.v1",
+              "sha256": "6582652c278591a7f5e645945e9d9bbaa698b3d5bd0083f5ddb6f24913693ef7"
+            }
+          ]
+        },
+        "headline": "Checkbook NYC lists 3,246 emergency contracts outside master-agreement pools and listed public bodies, worth $13.44B. 2,423 emergency contracts have a printed term longer than 90 days, worth $12.29B."
+      },
+      "source_reads": {"read_on":"2026-12-25","sources":[{"source":"Checkbook NYC contracts","read_on":"2026-12-25"}]}
+    },
+    "subcontract_equity": {
+      "overview": {
+        "id": "subcontract_equity",
+        "title": "M/WBE share of payment dollars",
+        "evidence": {
+          "basis": "full_population_receipt",
+          "classification": "measured",
+          "evidentiary_status": "screening_indicator",
+          "scope_note": "The share is of positive Checkbook NYC payment dollars in fiscal year 2026. A line is M/WBE only when its printed category says so. Lines printed \"Individuals and Others\" or \"N/A\" are not M/WBE. The contracts read cover fiscal years 2010 through 2026. The table does not name a vendor."
+        },
+        "vintage": {
+          "fiscal_years": {
+            "first": 2010,
+            "last": 2026,
+            "count": 17
+          },
+          "spending_fiscal_year": 2026,
+          "captured_on": "2026-12-26"
+        },
+        "figures": {
+          "positive_payment_lines": 2890599,
+          "positive_payment_usd": "101428833168.25",
+          "mwbe_payment_lines": 345139,
+          "mwbe_payment_usd": "3856582552.84",
+          "mwbe_share_of_positive_dollars": "0.038023"
+        },
+        "source": {
+          "publisher": "Checkbook NYC payments",
+          "summary_schema": "cityscroll.procurement_oversight.subcontract_equity.v1",
+          "receipt_schema": "cityscroll.checkbook_forensics_batch_2_family_receipt.v1",
+          "receipt_sha256": "cbe6a19decca82f95847823e3ab024794a12a13735e55fdd733eb108f236976e",
+          "receipts": [
+            {
+              "schema": "cityscroll.checkbook_forensics_batch_2_family_receipt.v1",
+              "sha256": "cbe6a19decca82f95847823e3ab024794a12a13735e55fdd733eb108f236976e"
+            }
+          ]
+        },
+        "headline": "Of $101.43B in positive fiscal year 2026 payments, $3.86B (3.8%) went to vendors printed in an M/WBE category."
+      },
+      "detail": {
+        "id": "subcontract_equity",
+        "title": "M/WBE share of payment dollars",
+        "evidence": {
+          "basis": "full_population_receipt",
+          "classification": "measured",
+          "evidentiary_status": "screening_indicator",
+          "scope_note": "The share is of positive Checkbook NYC payment dollars in fiscal year 2026. A line is M/WBE only when its printed category says so. Lines printed \"Individuals and Others\" or \"N/A\" are not M/WBE. The contracts read cover fiscal years 2010 through 2026. The table does not name a vendor.",
+          "does_not_establish": [
+            "High subcontracting ratios on prime contracts are routine in construction management, general contracting, and multi-trade capital delivery and do not establish improper pass-through or broker arrangements.",
+            "Agency M/WBE disbursement shares depend on contract mix, industry availability, and whether M/WBE participation occurs at the subcontract tier rather than direct prime disbursements.",
+            "Sub-vendors working across multiple prime contractors often reflect specialized licensed trades or certified M/WBE firms sought by multiple primes rather than coordinated bidding.",
+            "That a prime contract passed more than its value to sub vendors where the ratio is above 1. Both amounts are the latest printed; a prime contract reduced at closeout can print less than its subcontracts first did.",
+            "Anything about a payment that is not in the pinned spending capture. Lines the indicator reads are the lines of that capture, including sub-vendor lines and lines with no registered contract id, each counted in the indicator's own strata.",
+            "That a flagged contract or payment is unlawful, improper, or the agency's free choice. Each indicator reports a pattern in the printed fields and says, in its own words, what that pattern does not establish.",
+            "That a contract in the standard stratum is with a private vendor. Public bodies are moved by a short, exact list of names. A public corporation or utility that is not on the list stays in the standard stratum and is counted there.",
+            "That a contract in a control stratum is free of the pattern. Master-agreement and delivery-order pools (document codes MA1, MMA1, MAC1 and DO1) and listed public corporations are counted and shown beside the standard stratum. They are not dropped and they are not merged into it.",
+            "Anything about rows that are not in the capture this receipt names, or about the state of a contract or a payment after the day of capture."
+          ]
+        },
+        "vintage": {
+          "fiscal_years": {
+            "first": 2010,
+            "last": 2026,
+            "count": 17
+          },
+          "spending_fiscal_year": 2026,
+          "captured_on": "2026-12-26"
+        },
+        "figures": {
+          "positive_payment_lines": 2890599,
+          "positive_payment_usd": "101428833168.25",
+          "mwbe_payment_lines": 345139,
+          "mwbe_payment_usd": "3856582552.84",
+          "mwbe_share_of_positive_dollars": "0.038023"
+        },
+        "detail": {
+          "by_printed_category": [
+            {
+              "group": "Printed in an M/WBE category",
+              "positive_usd": "3856582552.84",
+              "share_of_positive_dollars": "0.038023"
+            },
+            {
+              "group": "Not printed in an M/WBE category",
+              "positive_usd": "97572250615.41"
+            }
+          ]
+        },
+        "source": {
+          "publisher": "Checkbook NYC payments",
+          "summary_schema": "cityscroll.procurement_oversight.subcontract_equity.v1",
+          "receipt_schema": "cityscroll.checkbook_forensics_batch_2_family_receipt.v1",
+          "receipt_sha256": "cbe6a19decca82f95847823e3ab024794a12a13735e55fdd733eb108f236976e",
+          "receipts": [
+            {
+              "schema": "cityscroll.checkbook_forensics_batch_2_family_receipt.v1",
+              "sha256": "cbe6a19decca82f95847823e3ab024794a12a13735e55fdd733eb108f236976e"
+            }
+          ]
+        },
+        "headline": "Of $101.43B in positive fiscal year 2026 payments, $3.86B (3.8%) went to vendors printed in an M/WBE category."
+      },
+      "source_reads": {"read_on":"2026-12-25","sources":[{"source":"Checkbook NYC contracts","read_on":"2026-12-25"},{"source":"Checkbook NYC payments","read_on":"2026-12-25"}]}
+    },
+    "payment_seasonality": {
+      "overview": {
+        "id": "payment_seasonality",
+        "title": "Payment dollars by month",
+        "evidence": {
+          "basis": "full_population_receipt",
+          "classification": "measured",
+          "evidentiary_status": "screening_indicator",
+          "scope_note": "The share is of controllable payment dollars in fiscal year 2026. Controllable dollars leave out debt service, pensions and fringe benefits, intergovernmental and pass-through agencies, and payroll and personal-service lines. The twelve months run from July through June."
+        },
+        "vintage": {
+          "spending_fiscal_year": 2026,
+          "captured_on": "2026-12-26"
+        },
+        "figures": {
+          "controllable_lines": 2561059,
+          "controllable_positive_usd": "79738901923.14",
+          "june_share_of_controllable_dollars": "0.075951",
+          "january_share_of_controllable_dollars": "0.121042",
+          "agencies_with_at_least_a_quarter_in_june": 2
+        },
+        "source": {
+          "publisher": "Checkbook NYC payments",
+          "summary_schema": "cityscroll.procurement_oversight.payment_seasonality.v1",
+          "receipt_schema": "cityscroll.checkbook_forensics_batch_2_family_receipt.v1",
+          "receipt_sha256": "d0cd9ad7f7183a6ffb9ea69d49be35c5bc4e9ecbff4851942dfc757b115fe4b2",
+          "receipts": [
+            {
+              "schema": "cityscroll.checkbook_forensics_batch_2_family_receipt.v1",
+              "sha256": "d0cd9ad7f7183a6ffb9ea69d49be35c5bc4e9ecbff4851942dfc757b115fe4b2"
+            }
+          ]
+        },
+        "headline": "In fiscal year 2026, June held 7.6% of controllable payment dollars and January held the most, 12.1%. 2 agencies put at least a quarter of their controllable dollars in June."
+      },
+      "detail": {
+        "id": "payment_seasonality",
+        "title": "Payment dollars by month",
+        "evidence": {
+          "basis": "full_population_receipt",
+          "classification": "measured",
+          "evidentiary_status": "screening_indicator",
+          "scope_note": "The share is of controllable payment dollars in fiscal year 2026. Controllable dollars leave out debt service, pensions and fringe benefits, intergovernmental and pass-through agencies, and payroll and personal-service lines. The twelve months run from July through June.",
+          "does_not_establish": [
+            "June fiscal-year-end spending spikes or single-month vendor payment bursts do not establish improper 'use-it-or-lose-it' encumbering; legitimate milestone deliveries, annual school/human-services reconciliations, and capital closeouts frequently settle in Q4.",
+            "Exact $10,000 or $100,000 disbursement amounts do not establish fabricated invoicing; fixed-fee deliverables, lump-sum grants, and scheduled retainers routinely pay in round sums.",
+            "Negative adjustment vouchers reflect accounting credits, cancel/reissue batches, or budget-code reclassifications in Checkbook NYC rather than proven overbilling or fraud.",
+            "Off-contract spending lines (purchase orders, delivery orders, or miscellaneous vouchers without a CT1/MA1 ID) can reflect lawful micro-purchases, intergovernmental transfers, or exempt payments under PPB rules.",
+            "Who was paid on lines whose payee the publisher prints as N/A (PRIVACY/SECURITY). Those lines are counted as one payee, so that entry is a placeholder and not a vendor.",
+            "Anything about a payment that is not in the pinned spending capture. Lines the indicator reads are the lines of that capture, including sub-vendor lines and lines with no registered contract id, each counted in the indicator's own strata.",
+            "That a flagged contract or payment is unlawful, improper, or the agency's free choice. Each indicator reports a pattern in the printed fields and says, in its own words, what that pattern does not establish.",
+            "That a contract in the standard stratum is with a private vendor. Public bodies are moved by a short, exact list of names. A public corporation or utility that is not on the list stays in the standard stratum and is counted there.",
+            "That a contract in a control stratum is free of the pattern. Master-agreement and delivery-order pools (document codes MA1, MMA1, MAC1 and DO1) and listed public corporations are counted and shown beside the standard stratum. They are not dropped and they are not merged into it.",
+            "Anything about rows that are not in the capture this receipt names, or about the state of a contract or a payment after the day of capture."
+          ]
+        },
+        "vintage": {
+          "spending_fiscal_year": 2026,
+          "captured_on": "2026-12-26"
+        },
+        "figures": {
+          "controllable_lines": 2561059,
+          "controllable_positive_usd": "79738901923.14",
+          "june_share_of_controllable_dollars": "0.075951",
+          "january_share_of_controllable_dollars": "0.121042",
+          "agencies_with_at_least_a_quarter_in_june": 2
+        },
+        "detail": {
+          "by_month": [
+            {
+              "month": "July",
+              "year_month": "2025-07",
+              "controllable_lines": 187335,
+              "controllable_positive_usd": "9373834602.64",
+              "share_of_controllable_dollars": "0.117557"
+            },
+            {
+              "month": "August",
+              "year_month": "2025-08",
+              "controllable_lines": 154316,
+              "controllable_positive_usd": "6438464954.91",
+              "share_of_controllable_dollars": "0.080744"
+            },
+            {
+              "month": "September",
+              "year_month": "2025-09",
+              "controllable_lines": 261194,
+              "controllable_positive_usd": "5658843678.80",
+              "share_of_controllable_dollars": "0.070967"
+            },
+            {
+              "month": "October",
+              "year_month": "2025-10",
+              "controllable_lines": 185803,
+              "controllable_positive_usd": "6171737165.96",
+              "share_of_controllable_dollars": "0.077399"
+            },
+            {
+              "month": "November",
+              "year_month": "2025-11",
+              "controllable_lines": 164783,
+              "controllable_positive_usd": "5127122319.10",
+              "share_of_controllable_dollars": "0.064299"
+            },
+            {
+              "month": "December",
+              "year_month": "2025-12",
+              "controllable_lines": 207809,
+              "controllable_positive_usd": "6529362869.30",
+              "share_of_controllable_dollars": "0.081884"
+            },
+            {
+              "month": "January",
+              "year_month": "2026-01",
+              "controllable_lines": 210744,
+              "controllable_positive_usd": "9651788762.65",
+              "share_of_controllable_dollars": "0.121042"
+            },
+            {
+              "month": "February",
+              "year_month": "2026-02",
+              "controllable_lines": 204977,
+              "controllable_positive_usd": "6301985567.71",
+              "share_of_controllable_dollars": "0.079033"
+            },
+            {
+              "month": "March",
+              "year_month": "2026-03",
+              "controllable_lines": 252915,
+              "controllable_positive_usd": "6027123374.21",
+              "share_of_controllable_dollars": "0.075586"
+            },
+            {
+              "month": "April",
+              "year_month": "2026-04",
+              "controllable_lines": 255742,
+              "controllable_positive_usd": "6284872638.30",
+              "share_of_controllable_dollars": "0.078818"
+            },
+            {
+              "month": "May",
+              "year_month": "2026-05",
+              "controllable_lines": 236315,
+              "controllable_positive_usd": "6117546563.61",
+              "share_of_controllable_dollars": "0.076720"
+            },
+            {
+              "month": "June",
+              "year_month": "2026-06",
+              "controllable_lines": 239126,
+              "controllable_positive_usd": "6056219425.95",
+              "share_of_controllable_dollars": "0.075951"
+            }
+          ]
+        },
+        "source": {
+          "publisher": "Checkbook NYC payments",
+          "summary_schema": "cityscroll.procurement_oversight.payment_seasonality.v1",
+          "receipt_schema": "cityscroll.checkbook_forensics_batch_2_family_receipt.v1",
+          "receipt_sha256": "d0cd9ad7f7183a6ffb9ea69d49be35c5bc4e9ecbff4851942dfc757b115fe4b2",
+          "receipts": [
+            {
+              "schema": "cityscroll.checkbook_forensics_batch_2_family_receipt.v1",
+              "sha256": "d0cd9ad7f7183a6ffb9ea69d49be35c5bc4e9ecbff4851942dfc757b115fe4b2"
+            }
+          ]
+        },
+        "headline": "In fiscal year 2026, June held 7.6% of controllable payment dollars and January held the most, 12.1%. 2 agencies put at least a quarter of their controllable dollars in June."
+      },
+      "source_reads": {"read_on":"2026-12-25","sources":[{"source":"Checkbook NYC payments","read_on":"2026-12-25"}]}
+    },
+    "expense_category_forensics": {
+      "overview": {
+        "id": "expense_category_forensics",
+        "title": "Capital projects and spending categories",
+        "evidence": {
+          "basis": "full_population_receipt",
+          "classification": "measured",
+          "evidentiary_status": "screening_indicator",
+          "scope_note": "Covers Checkbook NYC payment lines in fiscal year 2026. A line is tied to a capital project when the payment names one. A category does not say what was bought when its printed name is a broad label such as other, general or miscellaneous. The two splits are separate: a capital payment can also carry a broad category."
+        },
+        "vintage": {
+          "spending_fiscal_year": 2026,
+          "captured_on": "2026-12-26"
+        },
+        "figures": {
+          "spending_lines": 2914036,
+          "positive_usd": "101428833168.25",
+          "capital_lines": 178291,
+          "capital_positive_usd": "21878595394.43",
+          "capital_dollar_share": "0.215704",
+          "categories_that_do_not_say_what_was_bought_lines": 1305103,
+          "categories_that_do_not_say_what_was_bought_line_share": "0.447868",
+          "categories_that_do_not_say_what_was_bought_positive_usd": "13234211535.64",
+          "categories_that_do_not_say_what_was_bought_dollar_share": "0.130478"
+        },
+        "source": {
+          "publisher": "Checkbook NYC payments",
+          "summary_schema": "cityscroll.procurement_oversight.expense_category_forensics.v1",
+          "receipt_schema": "cityscroll.checkbook_forensics_batch_2_family_receipt.v1",
+          "receipt_sha256": "75bb6ae3da6964e7ee25adab7890c6a49d2152a4e26fdff70d5b19ecae3f0561",
+          "receipts": [
+            {
+              "schema": "cityscroll.checkbook_forensics_batch_2_family_receipt.v1",
+              "sha256": "75bb6ae3da6964e7ee25adab7890c6a49d2152a4e26fdff70d5b19ecae3f0561"
+            }
+          ]
+        },
+        "headline": "Of $101.43B in positive fiscal year 2026 payments, $21.88B (21.6%) is tied to a capital project. Categories that do not say what was bought hold 44.8% of lines and 13.0% of dollars."
+      },
+      "detail": {
+        "id": "expense_category_forensics",
+        "title": "Capital projects and spending categories",
+        "evidence": {
+          "basis": "full_population_receipt",
+          "classification": "measured",
+          "evidentiary_status": "screening_indicator",
+          "scope_note": "Covers Checkbook NYC payment lines in fiscal year 2026. A line is tied to a capital project when the payment names one. A category does not say what was bought when its printed name is a broad label such as other, general or miscellaneous. The two splits are separate: a capital payment can also carry a broad category.",
+          "does_not_establish": [
+            "Disbursements coded to broad expense categories such as 'Contractual Services General' or 'Other' reflect NYC FMS object-code taxonomy and do not establish concealment or improper classification.",
+            "Capital-tagged disbursements lacking a contract ID can reflect interagency capital transfers, acquisition payments, or pass-through authority reimbursements rather than unregistered contracting.",
+            "Multi-agency payee reach is common among citywide staffing, supply, software, and construction vendors holding DCAS master contracts and does not establish undue influence.",
+            "M/WBE and woman-owned spending shares reflect Checkbook NYC vendor certification attributes at disbursement time and exclude uncertified subcontractors unless reported in sub-vendor ledgers.",
+            "Who was paid on lines whose payee the publisher prints as N/A (PRIVACY/SECURITY). Those lines are counted as one payee, so that entry is a placeholder and not a vendor.",
+            "Anything about a payment that is not in the pinned spending capture. Lines the indicator reads are the lines of that capture, including sub-vendor lines and lines with no registered contract id, each counted in the indicator's own strata.",
+            "That a flagged contract or payment is unlawful, improper, or the agency's free choice. Each indicator reports a pattern in the printed fields and says, in its own words, what that pattern does not establish.",
+            "That a contract in the standard stratum is with a private vendor. Public bodies are moved by a short, exact list of names. A public corporation or utility that is not on the list stays in the standard stratum and is counted there.",
+            "That a contract in a control stratum is free of the pattern. Master-agreement and delivery-order pools (document codes MA1, MMA1, MAC1 and DO1) and listed public corporations are counted and shown beside the standard stratum. They are not dropped and they are not merged into it.",
+            "Anything about rows that are not in the capture this receipt names, or about the state of a contract or a payment after the day of capture."
+          ]
+        },
+        "vintage": {
+          "spending_fiscal_year": 2026,
+          "captured_on": "2026-12-26"
+        },
+        "figures": {
+          "spending_lines": 2914036,
+          "positive_usd": "101428833168.25",
+          "capital_lines": 178291,
+          "capital_positive_usd": "21878595394.43",
+          "capital_dollar_share": "0.215704",
+          "categories_that_do_not_say_what_was_bought_lines": 1305103,
+          "categories_that_do_not_say_what_was_bought_line_share": "0.447868",
+          "categories_that_do_not_say_what_was_bought_positive_usd": "13234211535.64",
+          "categories_that_do_not_say_what_was_bought_dollar_share": "0.130478"
+        },
+        "detail": {
+          "by_split": [
+            {
+              "measure": "Capital project",
+              "group": "Tied to a capital project",
+              "lines": 178291,
+              "line_share": "0.061184",
+              "dollar_share": "0.215704",
+              "positive_usd": "21878595394.43"
+            },
+            {
+              "measure": "Capital project",
+              "group": "Not tied to a capital project",
+              "lines": 2735745,
+              "positive_usd": "79550237773.82"
+            },
+            {
+              "measure": "Category wording",
+              "group": "Does not say what was bought",
+              "lines": 1305103,
+              "line_share": "0.447868",
+              "dollar_share": "0.130478",
+              "positive_usd": "13234211535.64"
+            },
+            {
+              "measure": "Category wording",
+              "group": "Names what was bought",
+              "lines": 1608933,
+              "positive_usd": "88194621632.61"
+            }
+          ]
+        },
+        "source": {
+          "publisher": "Checkbook NYC payments",
+          "summary_schema": "cityscroll.procurement_oversight.expense_category_forensics.v1",
+          "receipt_schema": "cityscroll.checkbook_forensics_batch_2_family_receipt.v1",
+          "receipt_sha256": "75bb6ae3da6964e7ee25adab7890c6a49d2152a4e26fdff70d5b19ecae3f0561",
+          "receipts": [
+            {
+              "schema": "cityscroll.checkbook_forensics_batch_2_family_receipt.v1",
+              "sha256": "75bb6ae3da6964e7ee25adab7890c6a49d2152a4e26fdff70d5b19ecae3f0561"
+            }
+          ]
+        },
+        "headline": "Of $101.43B in positive fiscal year 2026 payments, $21.88B (21.6%) is tied to a capital project. Categories that do not say what was bought hold 44.8% of lines and 13.0% of dollars."
+      },
+      "source_reads": {"read_on":"2026-12-25","sources":[{"source":"Checkbook NYC payments","read_on":"2026-12-25"}]}
     }
   }
 }

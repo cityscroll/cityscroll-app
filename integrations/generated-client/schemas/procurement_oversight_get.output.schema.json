@@ -52,6 +52,10 @@
         "amendment_velocity",
         "prequalified_pools",
         "tech_consulting",
+        "noncomp_justifications",
+        "subcontract_equity",
+        "payment_seasonality",
+        "expense_category_forensics",
         null
       ]
     },
@@ -102,7 +106,11 @@
               "contract_closeout",
               "amendment_velocity",
               "prequalified_pools",
-              "tech_consulting"
+              "tech_consulting",
+              "noncomp_justifications",
+              "subcontract_equity",
+              "payment_seasonality",
+              "expense_category_forensics"
             ]
           },
           "page_url": {
@@ -298,7 +306,7 @@
         },
         "not_returned": {
           "type": "array",
-          "maxItems": 24,
+          "maxItems": 28,
           "description": "Every indicator left out of an answer without indicator.",
           "items": {
             "type": "object",
@@ -335,7 +343,11 @@
                   "contract_closeout",
                   "amendment_velocity",
                   "prequalified_pools",
-                  "tech_consulting"
+                  "tech_consulting",
+                  "noncomp_justifications",
+                  "subcontract_equity",
+                  "payment_seasonality",
+                  "expense_category_forensics"
                 ]
               },
               "title": {
