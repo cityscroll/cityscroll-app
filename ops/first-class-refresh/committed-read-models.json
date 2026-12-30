@@ -984,6 +984,10 @@
         "every_hours": 24,
         "reads": "Bid opening tabulations and results"
       },
+      "city-record-findings": {
+        "every_hours": 24,
+        "reads": "City Record notices and award notices behind the oversight finding on notice timing"
+      },
       "small-city-files": {
         "every_hours": 24,
         "reads": "City tables that change seldom, asked each day whether they changed"
@@ -1373,6 +1377,11 @@
         "kept": "fixed",
         "reason": "The agencies, records and links held on August 2, 2026, kept as the baseline that later changes are counted from."
       },
+      "oversight-findings.json": {
+        "kept": "refreshed",
+        "job": "city-record-findings",
+        "record_kind": "oversight_notices"
+      },
       "parcel-geography/manifest.json": {
         "kept": "refreshed",
         "job": "boundaries",
@@ -1442,12 +1451,12 @@
       },
       "procurement_oversight_indicators.json": {
         "kept": "not-refreshed",
-        "reason": "Figures worked out from payments, bids, audits and subcontractor records. No job works them out again.",
+        "reason": "Figures worked out from payments, bids, audits and subcontractor records. A job publishes the bid and notice timing findings again; no job works out the others.",
         "record_kind": "oversight_notices"
       },
       "procurement_oversight_pages.json": {
         "kept": "not-refreshed",
-        "reason": "Figures worked out from payments, bids, audits and subcontractor records. No job works them out again.",
+        "reason": "Figures worked out from payments, bids, audits and subcontractor records. A job publishes the bid and notice timing findings again; no job works out the others.",
         "record_kind": "oversight_notices"
       },
       "procurement_place_facts.json": {

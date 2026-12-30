@@ -330,6 +330,35 @@ test("the bid figures are the ones published with the bid records, in the route 
   }
 });
 
+test("the notice timing finding is the one worked out from the last reading, with its dates and its agency rows", async () => {
+  const id = "city_record_notice_timing";
+  const indicator = structuredClone(COMMITTED.indicators[id]);
+  for (const form of ["overview", "detail"]) indicator[form].figures.notices.read += 507;
+  indicator.source_reads = { read_on: "2026-12-29", sources: [{ source: "City Record notices", read_on: "2026-12-29" }] };
+  const live = { schema: "cityscroll.oversight_findings.v1", indicators: { [id]: indicator, a_later_finding: {} } };
+  const env = { OVERSIGHT_FINDINGS_LIVE: live, BID_LEDGER_STORE: { competition: async () => { throw new Error("unavailable"); } } };
+  await quietly(async () => {
+    const all = await (await handleProcurementOversight(get("/procurement/oversight"), env)).json();
+    const notices = all.indicators.find((row) => row.id === id);
+    assert.equal(notices.figures.notices.read, COMMITTED.indicators[id].overview.figures.notices.read + 507);
+    assert.deepEqual(notices.records_read, { "City Record notices": "2026-12-29" });
+    const tool = (await callTool({ indicator: id }, env)).structuredContent;
+    assert.equal(tool.freshness.as_of, "2026-12-29");
+    // A bid store that throws before it answers leaves the notice figures in place.
+    const broken = { ...env, BID_LEDGER_STORE: {} };
+    assert.equal((await callTool({ indicator: id }, broken)).structuredContent.freshness.as_of, "2026-12-29");
+    // The agency table comes from the same reading, and does not ask for the bid figures.
+    indicator.agency_rows = { ...indicator.agency_rows, agencies: 3, rows: indicator.agency_rows.rows.slice(0, 3) };
+    const rows = await handleProcurementOversight(get(`/procurement/oversight?indicator=${id}&agency_rows=1`), env);
+    assert.equal(rows.status, 200);
+    assert.equal((await rows.json()).coverage.next_offset, null);
+    for (const bad of [{ schema: "other" }, { ...live, indicators: { [id]: { ...indicator, source_reads: undefined } } }]) {
+      const kept = await (await handleProcurementOversight(get(`/procurement/oversight?indicator=${id}`), { ...env, OVERSIGHT_FINDINGS_LIVE: bad })).json();
+      assert.equal(kept.indicators[0].figures.notices.read, COMMITTED.indicators[id].detail.figures.notices.read);
+    }
+  });
+});
+
 test("the published bid figures are read from the data store under their own schema", async () => {
   const asked = [];
   const read = (body) => async (request) => { asked.push(new URL(request.url).pathname); return Response.json(body, { headers: { etag: "one" } }); };

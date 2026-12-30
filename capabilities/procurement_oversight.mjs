@@ -3,7 +3,8 @@
 // model (site/data/procurement_oversight_indicators.json), in which each
 // indicator arrives already shaped in its overview and detail forms with its
 // headline sentence. The bid figures are replaced by the ones published with
-// the bid records (withPublishedBidCompetition). The HTTP route, the MCP tool, their text summaries and the
+// the bid records (withPublishedBidCompetition), and those worked out again from
+// the City Record each day (withPublishedFindings). The HTTP route, the MCP tool, their text summaries and the
 // public /oversight page all read it through this module; none of them computes
 // a figure or reaches a publisher at request time.
 
@@ -201,6 +202,20 @@ export function withPublishedBidCompetition(document, published) {
   // Figures published before the sources were listed carry one date for the whole bid ledger.
   const source_reads = published.indicator.source_reads ?? { read_on: readOn, sources: [{ source: "Bid results from DOT, DEP and DCAS", read_on: readOn }] };
   return validateProcurementOversightDocument({ ...document, indicators: { ...document.indicators, bid_competition: { ...published.indicator, source_reads } } });
+}
+
+// A daily job reads the City Record again, works out the findings that rest on it
+// and publishes each in the shape of its committed entry.
+export const PUBLISHED_FINDINGS_SCHEMA = "cityscroll.oversight_findings.v1";
+export const PUBLISHED_FINDINGS_PATH = "data/oversight-findings.json";
+
+/** The read model with each finding published since in place of the committed one. An id this model does not declare is left out. */
+export function withPublishedFindings(document, published) {
+  if (!isObject(published) || published.schema !== PUBLISHED_FINDINGS_SCHEMA || !isObject(published.indicators)) {
+    throw new TypeError("published oversight findings have an unexpected schema");
+  }
+  const declared = Object.entries(published.indicators).filter(([id]) => PROCUREMENT_OVERSIGHT_INDICATORS.includes(id));
+  return validateProcurementOversightDocument({ ...document, indicators: { ...document.indicators, ...Object.fromEntries(declared) } });
 }
 
 function requireDeclared(id) {
