@@ -342,6 +342,8 @@ export function createRemoteMcpFixtureEnv() {
     );
   }
   sqlite.exec(NOTICE_FTS_SCHEMA);
+  sqlite.exec(`CREATE TABLE entity_intelligence_meta (id TEXT PRIMARY KEY, generated_at TEXT, observation_count INTEGER, entity_count INTEGER, multi_domain_count INTEGER, summary_json TEXT);
+    INSERT INTO entity_intelligence_meta VALUES ('current', '2026-12-29T15:01:05.489Z', 3, 2, 1, '{}');`);
 
   const procurementModel = buildSharedProcurementReadModel({
     sourceRecords: [
@@ -432,7 +434,7 @@ export function createRemoteMcpFixtureEnv() {
           "tax-lien-sale-bbl": "20261229T235249Z-fixture00014",
           "mih-project-lookup": "20261229T235246Z-fixture00015",
           "procurement-planning-payload": "20261229T231229Z-fixture00016",
-          "entity-intelligence-lookup": "20261227T164451Z-fixture00017",
+          "entity-intelligence-lookup": "20261229T104451Z-fixture00017",
           "exam-certification-constellation": "20261229T235202Z-fixture00016",
           "official-lobby-influence-lookup": "20261229T235300Z-fixture00018",
           "agency-lobbying-funding": "20261225T015426Z-fixture00019",

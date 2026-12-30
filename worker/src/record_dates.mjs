@@ -5,6 +5,7 @@ import { oldestPerKind, recordDate, registerDate } from "../../capabilities/reco
 import { RECORD_DATE_READINGS } from "../../capabilities/record_date_readings.mjs";
 import { readDataPlaneJson } from "./lib/data_plane_json.mjs";
 import { createChannelManifestLoader } from "./lib/data_plane_origin.mjs";
+import { loadEntityIntelligenceMeta } from "./lib/entity_intelligence_read_model.mjs";
 import { loadPayrollTitleMart } from "./lib/payroll_title_mart_kv.mjs";
 import { callTool } from "./mcp.mjs";
 
@@ -88,6 +89,10 @@ export async function handleRecordDates(request, env, { call = callTool, readHea
     if (reading.store === "payroll_titles") {
       const readAt = (await loadPayrollTitleMart(env)).record?.materialized_at;
       return json({ schema: RECORD_DATES_SCHEMA, reading: id, record_dates: [recordDate("payroll_titles", readAt, { nowMs })] }, 200, CACHE_CONTROL);
+    }
+    if (reading.store === "record_links") {
+      const readAt = (await loadEntityIntelligenceMeta(env.DB))?.generated_at;
+      return json({ schema: RECORD_DATES_SCHEMA, reading: id, record_dates: [recordDate("record_links", readAt, { nowMs })] }, 200, readAt ? CACHE_CONTROL : "no-store");
     }
     if (reading.group) {
       const head = await readHead(env, reading.group);

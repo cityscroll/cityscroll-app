@@ -1201,8 +1201,8 @@
       },
       "entity_intelligence_lookup.json": {
         "kept": "refreshed",
-        "job": "full-refresh",
-        "record_kind": "vendors"
+        "job": "nightly-data-update",
+        "record_kind": "record_link_file"
       },
       "exam_certification_agency_refs.json": {
         "kept": "refreshed",
@@ -1595,8 +1595,8 @@
       },
       "vendor_footprint_coverage.json": {
         "kept": "refreshed",
-        "job": "full-refresh",
-        "record_kind": "vendors"
+        "job": "nightly-data-update",
+        "record_kind": "record_link_file"
       },
       "watch_templates.json": {
         "kept": "changed-by-hand",
