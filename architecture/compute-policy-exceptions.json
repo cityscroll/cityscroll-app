@@ -14145,22 +14145,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 416560,
+            "value": 416864,
             "unit": "KiB process rss"
           },
           "samples": [
-            13.239292,
-            11.031917,
-            10.940416,
-            11.039083,
-            11.040917
+            13.684125,
+            15.701875,
+            10.942875,
+            10.660875,
+            11.996792
           ],
-          "median": 11.039083
+          "median": 11.996792
         }
       },
-      "evidence_digest": "58e711aaca2f757bb3760303b00547f63f98fbc4e5b535ddbff187b6b9a45b16",
+      "evidence_digest": "9c26cffa22e484d2f03bc4e9ac1e51da183588e2e315f6c219c78f2f2a9b06b1",
       "expires_at": "2027-12-31",
-      "code_digest": "5259fd86d3ba9e651c43c39223dc7883ac4ae4c22149b6eecd6e3a48a70d08fb"
+      "code_digest": "121cd1370f7a27007b4ffcf5912d4116defab4a34d6d9d249a169964b69797ff"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -14191,22 +14191,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 416560,
+            "value": 416864,
             "unit": "KiB process rss"
           },
           "samples": [
-            101.12825,
-            102.644459,
-            90.883417,
-            84.718292,
-            98.395542
+            94.988292,
+            87.797917,
+            72.828,
+            85.127333,
+            89.96725
           ],
-          "median": 98.395542
+          "median": 87.797917
         }
       },
-      "evidence_digest": "c6e5ed3861323438cf7161ce79face55a3f7e534bdc021b5d5635fc9f0ec8659",
+      "evidence_digest": "148e6821579b6913de91e09207061085003d546ea4af705e1505415e13bb3198",
       "expires_at": "2027-12-31",
-      "code_digest": "e71f8b49f776364c12938aaf41d14dcace7711606568c38ed349595f9662bd16"
+      "code_digest": "dd2f7a6e370d85700f3e2c00a5d9036597ac3ebf6ead86e29e598e6219fbc5e1"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",

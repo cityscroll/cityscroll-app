@@ -504,6 +504,8 @@ export async function queryExactPopulation({
   now = () => performance.now(),
   // determinism-lint: allow clock acquisition observation timestamp only outside --check
   collected_at = new Date().toISOString(),
+  // determinism-lint: allow clock Retry-After dates are read only during acquisition, never in --check
+  wallNow = () => Date.now(),
   onCheckpoint = null,
 } = {}) {
   if (!population?.available) {
@@ -546,7 +548,7 @@ export async function queryExactPopulation({
       if (!response.ok) {
         if (WALL.has(response.status)) throw stopRun(`http_${response.status}`);
         if (TRANSIENT.has(response.status)) {
-          const retryAfter = retryAfterMs(response, Date.now());
+          const retryAfter = retryAfterMs(response, wallNow());
           if (retryAfter != null && retryAfter > MAX_RETRY_AFTER_MS) {
             throw stopRun(`retry_after_${Math.ceil(retryAfter / 1000)}s`);
           }
