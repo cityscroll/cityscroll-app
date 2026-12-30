@@ -1,0 +1,369 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "capability_reference",
+    "availability",
+    "request",
+    "note",
+    "label_meanings",
+    "lead",
+    "error"
+  ],
+  "properties": {
+    "capability_reference": {
+      "type": "string",
+      "const": "leads.get@1"
+    },
+    "availability": {
+      "type": "string",
+      "enum": [
+        "complete",
+        "not_found",
+        "unavailable"
+      ]
+    },
+    "request": {
+      "type": "object"
+    },
+    "note": {
+      "type": "string",
+      "description": "A lead is a reason to look, not a finding about a party."
+    },
+    "label_meanings": {
+      "type": "object",
+      "description": "What each label says and does not say.",
+      "properties": {
+        "accepted": {
+          "type": "string"
+        },
+        "candidate": {
+          "type": "string"
+        },
+        "contradicted": {
+          "type": "string"
+        },
+        "shared_name": {
+          "type": "string"
+        }
+      }
+    },
+    "lead": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "slug",
+        "title",
+        "page_url",
+        "count",
+        "out_of",
+        "out_of_label",
+        "record_kinds",
+        "mismatch_kind",
+        "labels",
+        "does_not_show",
+        "parts",
+        "ordinary_explanations",
+        "would_settle_it",
+        "what_was_read",
+        "receipts",
+        "cases",
+        "cases_url"
+      ],
+      "properties": {
+        "slug": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string",
+          "description": "The lead in one sentence, with its count."
+        },
+        "page_url": {
+          "type": "string",
+          "description": "The lead's permanent address."
+        },
+        "count": {
+          "type": "number",
+          "minimum": 0
+        },
+        "out_of": {
+          "type": "number",
+          "minimum": 0,
+          "description": "The whole the count is part of: what the study could read."
+        },
+        "out_of_label": {
+          "type": "string"
+        },
+        "record_kinds": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "string",
+            "enum": [
+              "Notices",
+              "Contracts",
+              "Payments",
+              "Land",
+              "Buildings",
+              "Nonprofit filings",
+              "Lobbying",
+              "People"
+            ]
+          }
+        },
+        "mismatch_kind": {
+          "type": "string",
+          "enum": [
+            "Dates out of order",
+            "Amounts differ",
+            "Same name on both sides",
+            "Missing where expected",
+            "Bunched at a limit",
+            "Same place, two stories"
+          ]
+        },
+        "labels": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "How many rows of the count carry each label. Null where the study labels no row.",
+          "properties": {
+            "accepted": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "candidate": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "contradicted": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "shared_name": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "does_not_show": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "What the count leaves open."
+        },
+        "schema": {
+          "type": "string"
+        },
+        "generated_at": {
+          "type": "string"
+        },
+        "title_template": {
+          "type": "string"
+        },
+        "figures": {
+          "type": "object",
+          "description": "Every number the sentences use, each with its unit."
+        },
+        "status_counts": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "How many rows of the count carry each label. Null where the study labels no row.",
+          "properties": {
+            "accepted": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "candidate": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "contradicted": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "shared_name": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "parts": {
+          "type": "array",
+          "description": "The parts of out_of. They add up to it.",
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "value",
+              "tone"
+            ],
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "value": {
+                "type": "number"
+              },
+              "tone": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "rule": {
+          "type": "object",
+          "properties": {
+            "citation": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
+            }
+          }
+        },
+        "ordinary_explanations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "would_settle_it": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "what_was_read": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "source",
+              "publisher",
+              "url",
+              "read_on"
+            ],
+            "properties": {
+              "source": {
+                "type": "string"
+              },
+              "publisher": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "read_on": {
+                "type": "string",
+                "description": "The day the source was read."
+              }
+            }
+          }
+        },
+        "receipts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "schema": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "cases": {
+          "type": "object",
+          "properties": {
+            "available": {
+              "type": "boolean"
+            },
+            "count": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "file": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "cases_url": {
+          "type": "string"
+        },
+        "oversight_indicator": {
+          "type": "string"
+        },
+        "narratives": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "error": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "record_dates": {
+      "type": "array",
+      "description": "When each kind of record behind this answer was last read from the City. state is behind when the copy is older than CityScroll allows; check city_page then.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "label",
+          "last_read_at",
+          "state",
+          "city_page"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "last_read_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "current",
+              "behind",
+              "unknown"
+            ]
+          },
+          "city_page": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

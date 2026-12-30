@@ -25,7 +25,10 @@
     "bid_openings.browse@1",
     "capital.projects.get@1",
     "mta.contracts.get@1",
-    "contracts.ending.browse@1"
+    "contracts.ending.browse@1",
+    "leads.list@1",
+    "leads.get@1",
+    "leads.cases.get@1"
   ],
   "tools": [
     {
@@ -4454,6 +4457,1637 @@
               "returned": 4,
               "next_offset": null
             }
+          }
+        }
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "store_access": "provider-only"
+    },
+    {
+      "name": "list_leads",
+      "operation_class": "read",
+      "research_response": {
+        "maximum_bytes": 65536,
+        "byte_basis": "UTF-8 JSON tool result, including content and structuredContent",
+        "identifier_default": 10,
+        "identifier_maximum": 50,
+        "continuation": "Analysis: group.browse and filters.pagination. Other identifier arrays: counts and replay arguments in content, with identifier_offset/identifier_limit.",
+        "overflow": "An explicit tool error asks for a smaller page or narrower filters; civic facts are never silently removed."
+      },
+      "authority_class": "public_read",
+      "description": "List the leads: counts of New York City public records that disagree with each other or with a rule, such as a notice that gives one date and a payment file another. A lead is a reason to look and not a finding about any person, vendor, owner or agency. Each lead gives its count, out_of (the whole the count is part of), its labels where rows rest on a name match, what the count does not show, what it usually turns out to be, the sources with the day each was read, and its address. Narrow with cross, two kinds of record read together (for example Notices,Contracts), and mismatch, the kind of disagreement. crossings counts the leads on each pair of record kinds. For the next page, repeat the request with next_offset as offset. Use get_lead for one lead in full and get_case for the records behind it.",
+      "schema_reference": "leads.list@1",
+      "capability_reference": "leads.list@1",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "cross": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "Two record kinds separated by a comma, in either order, from: Notices; Contracts; Payments; Land; Buildings; Nonprofit filings; Lobbying; People."
+          },
+          "mismatch": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "One of: Dates out of order; Amounts differ; Same name on both sides; Missing where expected; Bunched at a limit; Same place, two stories."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 10
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000,
+            "default": 0,
+            "description": "next_offset from the previous page; repeat the same filters."
+          },
+          "identifier_path": {
+            "type": "string",
+            "maxLength": 1024,
+            "description": "JSON Pointer to the identifier array named by a continuation."
+          },
+          "identifier_offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Offset for identifier arrays only; use the returned continuation with unchanged result filters."
+          },
+          "identifier_limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10,
+            "description": "Maximum identifiers per array; counts and replay continuations accompany sampled arrays."
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "capability_reference",
+          "availability",
+          "request",
+          "note",
+          "generated_at",
+          "label_meanings",
+          "record_kinds",
+          "mismatch_kinds",
+          "crossings",
+          "crossings_planned",
+          "matched",
+          "leads",
+          "next_offset",
+          "error"
+        ],
+        "properties": {
+          "capability_reference": {
+            "type": "string",
+            "const": "leads.list@1"
+          },
+          "availability": {
+            "type": "string",
+            "enum": [
+              "complete",
+              "not_found",
+              "unavailable"
+            ]
+          },
+          "request": {
+            "type": "object"
+          },
+          "note": {
+            "type": "string",
+            "description": "A lead is a reason to look, not a finding about a party."
+          },
+          "generated_at": {
+            "type": "string",
+            "description": "The day the lead file was written."
+          },
+          "label_meanings": {
+            "type": "object",
+            "description": "What each label says and does not say.",
+            "properties": {
+              "accepted": {
+                "type": "string"
+              },
+              "candidate": {
+                "type": "string"
+              },
+              "contradicted": {
+                "type": "string"
+              },
+              "shared_name": {
+                "type": "string"
+              }
+            }
+          },
+          "record_kinds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mismatch_kinds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "crossings": {
+            "type": "array",
+            "description": "How many leads read each pair of record kinds together, over the whole file.",
+            "items": {
+              "type": "object",
+              "required": [
+                "record_kinds",
+                "leads"
+              ],
+              "properties": {
+                "record_kinds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "leads": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "crossings_planned": {
+            "type": "array",
+            "description": "Pairs of record kinds that no study reads together yet. They hold no count.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "a": {
+                  "type": "string"
+                },
+                "b": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "would_show": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "matched": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "leads": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "required": [
+                "slug",
+                "title",
+                "page_url",
+                "count",
+                "out_of",
+                "out_of_label",
+                "record_kinds",
+                "mismatch_kind",
+                "labels",
+                "does_not_show",
+                "ordinary_explanations",
+                "what_was_read",
+                "cases_published"
+              ],
+              "properties": {
+                "slug": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string",
+                  "description": "The lead in one sentence, with its count."
+                },
+                "page_url": {
+                  "type": "string",
+                  "description": "The lead's permanent address."
+                },
+                "count": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "out_of": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "The whole the count is part of: what the study could read."
+                },
+                "out_of_label": {
+                  "type": "string"
+                },
+                "record_kinds": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "Notices",
+                      "Contracts",
+                      "Payments",
+                      "Land",
+                      "Buildings",
+                      "Nonprofit filings",
+                      "Lobbying",
+                      "People"
+                    ]
+                  }
+                },
+                "mismatch_kind": {
+                  "type": "string",
+                  "enum": [
+                    "Dates out of order",
+                    "Amounts differ",
+                    "Same name on both sides",
+                    "Missing where expected",
+                    "Bunched at a limit",
+                    "Same place, two stories"
+                  ]
+                },
+                "labels": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "description": "How many rows of the count carry each label. Null where the study labels no row.",
+                  "properties": {
+                    "accepted": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "candidate": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "contradicted": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "shared_name": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                },
+                "does_not_show": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "What the count leaves open."
+                },
+                "ordinary_explanations": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "what_was_read": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "source",
+                      "publisher",
+                      "url",
+                      "read_on"
+                    ],
+                    "properties": {
+                      "source": {
+                        "type": "string"
+                      },
+                      "publisher": {
+                        "type": "string"
+                      },
+                      "url": {
+                        "type": "string"
+                      },
+                      "read_on": {
+                        "type": "string",
+                        "description": "The day the source was read."
+                      }
+                    }
+                  }
+                },
+                "cases_published": {
+                  "type": "boolean",
+                  "description": "Whether case files were published when the lead file was written."
+                }
+              }
+            }
+          },
+          "next_offset": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "record_dates": {
+            "type": "array",
+            "description": "When each kind of record behind this answer was last read from the City. state is behind when the copy is older than CityScroll allows; check city_page then.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "label",
+                "last_read_at",
+                "state",
+                "city_page"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "last_read_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "current",
+                    "behind",
+                    "unknown"
+                  ]
+                },
+                "city_page": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "bounds": {
+        "input": {
+          "minimum": 1,
+          "maximum": 20,
+          "default": 10,
+          "offsetMaximum": 1000,
+          "filterMaximumLength": 80,
+          "slugMaximumLength": 120,
+          "caseIdMaximumLength": 120,
+          "casePageSize": 25,
+          "casePageMaximum": 100000
+        },
+        "output": {
+          "maximumResults": 20,
+          "maximumBytes": 57344
+        }
+      },
+      "examples": [
+        {
+          "input": {},
+          "output": {
+            "availability": "complete"
+          }
+        },
+        {
+          "input": {
+            "cross": "Notices,Contracts",
+            "mismatch": "Dates out of order"
+          },
+          "output": {
+            "availability": "complete"
+          }
+        }
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "store_access": "provider-only"
+    },
+    {
+      "name": "get_lead",
+      "operation_class": "read",
+      "research_response": {
+        "maximum_bytes": 65536,
+        "byte_basis": "UTF-8 JSON tool result, including content and structuredContent",
+        "identifier_default": 10,
+        "identifier_maximum": 50,
+        "continuation": "Analysis: group.browse and filters.pagination. Other identifier arrays: counts and replay arguments in content, with identifier_offset/identifier_limit.",
+        "overflow": "An explicit tool error asks for a smaller page or narrower filters; civic facts are never silently removed."
+      },
+      "authority_class": "public_read",
+      "description": "Read one lead in full, by its slug from list_leads. A lead is a reason to look and not a finding about any person, vendor, owner or agency. The answer gives the count, out_of (the whole the count is part of) and the parts that add up to it, the labels where rows rest on a name match, the rule when one applies, what it usually turns out to be, what the count does not show, what would settle it, the sources with the day each was read, and the lead's address. Every number is the published one.",
+      "schema_reference": "leads.get@1",
+      "capability_reference": "leads.get@1",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "slug": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "The last part of the lead's address, for example short-deadlines."
+          },
+          "identifier_path": {
+            "type": "string",
+            "maxLength": 1024,
+            "description": "JSON Pointer to the identifier array named by a continuation."
+          },
+          "identifier_offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Offset for identifier arrays only; use the returned continuation with unchanged result filters."
+          },
+          "identifier_limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10,
+            "description": "Maximum identifiers per array; counts and replay continuations accompany sampled arrays."
+          }
+        },
+        "required": [
+          "slug"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "capability_reference",
+          "availability",
+          "request",
+          "note",
+          "label_meanings",
+          "lead",
+          "error"
+        ],
+        "properties": {
+          "capability_reference": {
+            "type": "string",
+            "const": "leads.get@1"
+          },
+          "availability": {
+            "type": "string",
+            "enum": [
+              "complete",
+              "not_found",
+              "unavailable"
+            ]
+          },
+          "request": {
+            "type": "object"
+          },
+          "note": {
+            "type": "string",
+            "description": "A lead is a reason to look, not a finding about a party."
+          },
+          "label_meanings": {
+            "type": "object",
+            "description": "What each label says and does not say.",
+            "properties": {
+              "accepted": {
+                "type": "string"
+              },
+              "candidate": {
+                "type": "string"
+              },
+              "contradicted": {
+                "type": "string"
+              },
+              "shared_name": {
+                "type": "string"
+              }
+            }
+          },
+          "lead": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "required": [
+              "slug",
+              "title",
+              "page_url",
+              "count",
+              "out_of",
+              "out_of_label",
+              "record_kinds",
+              "mismatch_kind",
+              "labels",
+              "does_not_show",
+              "parts",
+              "ordinary_explanations",
+              "would_settle_it",
+              "what_was_read",
+              "receipts",
+              "cases",
+              "cases_url"
+            ],
+            "properties": {
+              "slug": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string",
+                "description": "The lead in one sentence, with its count."
+              },
+              "page_url": {
+                "type": "string",
+                "description": "The lead's permanent address."
+              },
+              "count": {
+                "type": "number",
+                "minimum": 0
+              },
+              "out_of": {
+                "type": "number",
+                "minimum": 0,
+                "description": "The whole the count is part of: what the study could read."
+              },
+              "out_of_label": {
+                "type": "string"
+              },
+              "record_kinds": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "Notices",
+                    "Contracts",
+                    "Payments",
+                    "Land",
+                    "Buildings",
+                    "Nonprofit filings",
+                    "Lobbying",
+                    "People"
+                  ]
+                }
+              },
+              "mismatch_kind": {
+                "type": "string",
+                "enum": [
+                  "Dates out of order",
+                  "Amounts differ",
+                  "Same name on both sides",
+                  "Missing where expected",
+                  "Bunched at a limit",
+                  "Same place, two stories"
+                ]
+              },
+              "labels": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "description": "How many rows of the count carry each label. Null where the study labels no row.",
+                "properties": {
+                  "accepted": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "candidate": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "contradicted": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "shared_name": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              },
+              "does_not_show": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "What the count leaves open."
+              },
+              "schema": {
+                "type": "string"
+              },
+              "generated_at": {
+                "type": "string"
+              },
+              "title_template": {
+                "type": "string"
+              },
+              "figures": {
+                "type": "object",
+                "description": "Every number the sentences use, each with its unit."
+              },
+              "status_counts": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "description": "How many rows of the count carry each label. Null where the study labels no row.",
+                "properties": {
+                  "accepted": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "candidate": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "contradicted": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "shared_name": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              },
+              "parts": {
+                "type": "array",
+                "description": "The parts of out_of. They add up to it.",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "label",
+                    "value",
+                    "tone"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "number"
+                    },
+                    "tone": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "rule": {
+                "type": "object",
+                "properties": {
+                  "citation": {
+                    "type": "string"
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  }
+                }
+              },
+              "ordinary_explanations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "would_settle_it": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "what_was_read": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "source",
+                    "publisher",
+                    "url",
+                    "read_on"
+                  ],
+                  "properties": {
+                    "source": {
+                      "type": "string"
+                    },
+                    "publisher": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string"
+                    },
+                    "read_on": {
+                      "type": "string",
+                      "description": "The day the source was read."
+                    }
+                  }
+                }
+              },
+              "receipts": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "schema": {
+                      "type": "string"
+                    },
+                    "sha256": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "cases": {
+                "type": "object",
+                "properties": {
+                  "available": {
+                    "type": "boolean"
+                  },
+                  "count": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "file": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "cases_url": {
+                "type": "string"
+              },
+              "oversight_indicator": {
+                "type": "string"
+              },
+              "narratives": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "record_dates": {
+            "type": "array",
+            "description": "When each kind of record behind this answer was last read from the City. state is behind when the copy is older than CityScroll allows; check city_page then.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "label",
+                "last_read_at",
+                "state",
+                "city_page"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "last_read_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "current",
+                    "behind",
+                    "unknown"
+                  ]
+                },
+                "city_page": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "bounds": {
+        "input": {
+          "minimum": 1,
+          "maximum": 20,
+          "default": 10,
+          "offsetMaximum": 1000,
+          "filterMaximumLength": 80,
+          "slugMaximumLength": 120,
+          "caseIdMaximumLength": 120,
+          "casePageSize": 25,
+          "casePageMaximum": 100000
+        },
+        "output": {
+          "maximumResults": 1,
+          "maximumBytes": 57344
+        }
+      },
+      "examples": [
+        {
+          "input": {
+            "slug": "comment-under-7-days"
+          },
+          "output": {
+            "availability": "complete"
+          }
+        },
+        {
+          "input": {
+            "slug": "no-such-lead"
+          },
+          "output": {
+            "availability": "not_found"
+          }
+        }
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "store_access": "provider-only"
+    },
+    {
+      "name": "get_case",
+      "operation_class": "read",
+      "research_response": {
+        "maximum_bytes": 65536,
+        "byte_basis": "UTF-8 JSON tool result, including content and structuredContent",
+        "identifier_default": 10,
+        "identifier_maximum": 50,
+        "continuation": "Analysis: group.browse and filters.pagination. Other identifier arrays: counts and replay arguments in content, with identifier_offset/identifier_limit.",
+        "overflow": "An explicit tool error asks for a smaller page or narrower filters; civic facts are never silently removed."
+      },
+      "authority_class": "public_read",
+      "description": "Read the public records behind a lead. A lead is a reason to look and not a finding about any person, vendor, owner or agency, and a case is one record, or two records side by side, that the lead counted. Give lead (a slug from list_leads) for a page of its cases, newest first, each with its label, or give id for one case in full: what each record says, the fields that differ, the dates in order, and each record's own address. Every answer repeats the lead's out_of, its labels, what it does not show and its address. A case is labelled accepted or candidate; a contradicted or shared-name row is counted in the lead and never returned. A lead with no published cases answers available false with the reason, and cases is null rather than an empty list.",
+      "schema_reference": "leads.cases.get@1",
+      "capability_reference": "leads.cases.get@1",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "A case id from a page of cases, for example crol-20261204022. Use without lead."
+          },
+          "lead": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "A lead's slug, for a page of its cases. Use without id."
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000,
+            "default": 1,
+            "description": "With lead: next_page from the previous page."
+          },
+          "identifier_path": {
+            "type": "string",
+            "maxLength": 1024,
+            "description": "JSON Pointer to the identifier array named by a continuation."
+          },
+          "identifier_offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Offset for identifier arrays only; use the returned continuation with unchanged result filters."
+          },
+          "identifier_limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10,
+            "description": "Maximum identifiers per array; counts and replay continuations accompany sampled arrays."
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "capability_reference",
+          "availability",
+          "request",
+          "note",
+          "label_meanings",
+          "available",
+          "reason",
+          "lead",
+          "input_sha256",
+          "input_path",
+          "published",
+          "case_count",
+          "page",
+          "pages",
+          "page_size",
+          "order",
+          "read_on",
+          "cases",
+          "case",
+          "rows_withheld",
+          "next_page",
+          "error"
+        ],
+        "properties": {
+          "capability_reference": {
+            "type": "string",
+            "const": "leads.cases.get@1"
+          },
+          "availability": {
+            "type": "string",
+            "enum": [
+              "complete",
+              "not_found",
+              "unavailable"
+            ]
+          },
+          "request": {
+            "type": "object"
+          },
+          "note": {
+            "type": "string",
+            "description": "A lead is a reason to look, not a finding about a party."
+          },
+          "label_meanings": {
+            "type": "object",
+            "description": "What each label says and does not say.",
+            "properties": {
+              "accepted": {
+                "type": "string"
+              },
+              "candidate": {
+                "type": "string"
+              },
+              "contradicted": {
+                "type": "string"
+              },
+              "shared_name": {
+                "type": "string"
+              }
+            }
+          },
+          "available": {
+            "type": "boolean",
+            "description": "False when no case can be read. reason says why."
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lead": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "The lead the case or cases belong to.",
+            "required": [
+              "slug",
+              "title",
+              "page_url",
+              "count",
+              "out_of",
+              "out_of_label",
+              "record_kinds",
+              "mismatch_kind",
+              "labels",
+              "does_not_show"
+            ],
+            "properties": {
+              "slug": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string",
+                "description": "The lead in one sentence, with its count."
+              },
+              "page_url": {
+                "type": "string",
+                "description": "The lead's permanent address."
+              },
+              "count": {
+                "type": "number",
+                "minimum": 0
+              },
+              "out_of": {
+                "type": "number",
+                "minimum": 0,
+                "description": "The whole the count is part of: what the study could read."
+              },
+              "out_of_label": {
+                "type": "string"
+              },
+              "record_kinds": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "Notices",
+                    "Contracts",
+                    "Payments",
+                    "Land",
+                    "Buildings",
+                    "Nonprofit filings",
+                    "Lobbying",
+                    "People"
+                  ]
+                }
+              },
+              "mismatch_kind": {
+                "type": "string",
+                "enum": [
+                  "Dates out of order",
+                  "Amounts differ",
+                  "Same name on both sides",
+                  "Missing where expected",
+                  "Bunched at a limit",
+                  "Same place, two stories"
+                ]
+              },
+              "labels": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "description": "How many rows of the count carry each label. Null where the study labels no row.",
+                "properties": {
+                  "accepted": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "candidate": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "contradicted": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "shared_name": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              },
+              "does_not_show": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "What the count leaves open."
+              }
+            }
+          },
+          "input_sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The SHA-256 of the case index that was read."
+          },
+          "input_path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "published": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "generated_at": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "build_commit": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "case_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "description": "Null where nothing was counted. It is never zero-filled."
+          },
+          "page": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "pages": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "page_size": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "order": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "read_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The day the source behind the cases was read."
+          },
+          "cases": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "maxItems": 25,
+            "description": "Null, never an empty list, when no case can be read.",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "lead",
+                "label",
+                "statement",
+                "case_url"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "lead": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string",
+                  "enum": [
+                    "accepted",
+                    "candidate"
+                  ]
+                },
+                "date": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "title": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "agency": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "statement": {
+                  "type": "string"
+                },
+                "sides": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "record_url": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "case_url": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "case": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "required": [
+              "id",
+              "lead",
+              "label",
+              "statement",
+              "sides"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "lead": {
+                "type": "string"
+              },
+              "mismatch_kind": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "case_url": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string",
+                "enum": [
+                  "accepted",
+                  "candidate"
+                ]
+              },
+              "statement": {
+                "type": "string"
+              },
+              "sides": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 2,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "record_kind": {
+                      "type": "string"
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "publisher": {
+                      "type": "string"
+                    },
+                    "record_url": {
+                      "type": "string"
+                    },
+                    "read_on": {
+                      "type": "string"
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "label": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": [
+                              "string",
+                              "number",
+                              "boolean"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "differs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "The names of the fields that disagree."
+              },
+              "timeline": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "date": {
+                      "type": "string"
+                    },
+                    "event": {
+                      "type": "string"
+                    },
+                    "source": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "ordinary_explanation": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "would_settle_it": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "searched": {
+                "type": "array"
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "source",
+                    "publisher",
+                    "url",
+                    "read_on"
+                  ],
+                  "properties": {
+                    "source": {
+                      "type": "string"
+                    },
+                    "publisher": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string"
+                    },
+                    "read_on": {
+                      "type": "string",
+                      "description": "The day the source was read."
+                    }
+                  }
+                }
+              },
+              "also": {
+                "type": "array",
+                "description": "The same record as a case of another lead.",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "lead": {
+                      "type": "string"
+                    },
+                    "page_url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "label": {
+                      "type": "string",
+                      "enum": [
+                        "accepted",
+                        "candidate"
+                      ]
+                    },
+                    "statement": {
+                      "type": "string"
+                    },
+                    "sides": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 2,
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "record_kind": {
+                            "type": "string"
+                          },
+                          "source": {
+                            "type": "string"
+                          },
+                          "publisher": {
+                            "type": "string"
+                          },
+                          "record_url": {
+                            "type": "string"
+                          },
+                          "read_on": {
+                            "type": "string"
+                          },
+                          "fields": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "label": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": [
+                                    "string",
+                                    "number",
+                                    "boolean"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "differs": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "The names of the fields that disagree."
+                    },
+                    "timeline": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "date": {
+                            "type": "string"
+                          },
+                          "event": {
+                            "type": "string"
+                          },
+                          "source": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "ordinary_explanation": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "would_settle_it": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "rows_withheld": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Rows left out because their label is not one a case may carry."
+          },
+          "next_page": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 2
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "record_dates": {
+            "type": "array",
+            "description": "When each kind of record behind this answer was last read from the City. state is behind when the copy is older than CityScroll allows; check city_page then.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "label",
+                "last_read_at",
+                "state",
+                "city_page"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "last_read_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "current",
+                    "behind",
+                    "unknown"
+                  ]
+                },
+                "city_page": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "bounds": {
+        "input": {
+          "minimum": 1,
+          "maximum": 20,
+          "default": 10,
+          "offsetMaximum": 1000,
+          "filterMaximumLength": 80,
+          "slugMaximumLength": 120,
+          "caseIdMaximumLength": 120,
+          "casePageSize": 25,
+          "casePageMaximum": 100000
+        },
+        "output": {
+          "maximumResults": 25,
+          "maximumBytes": 57344
+        }
+      },
+      "examples": [
+        {
+          "input": {
+            "lead": "short-deadlines",
+            "page": 1
+          },
+          "output": {
+            "availability": "complete"
+          }
+        },
+        {
+          "input": {
+            "id": "crol-20261204022"
+          },
+          "output": {
+            "availability": "complete"
           }
         }
       ],

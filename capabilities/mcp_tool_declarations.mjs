@@ -95,6 +95,23 @@ import {
   CONTRACTS_ENDING_BROWSE_REPRESENTATIONS,
 } from "./contracts_ending.mjs";
 import {
+  LEAD_CASE_LABELS,
+  LEAD_CASES_CAPABILITY_REFERENCE,
+  LEAD_CASES_PROVIDER_ID,
+  LEAD_CASES_REPRESENTATIONS,
+  LEAD_GET_CAPABILITY_REFERENCE,
+  LEAD_GET_PROVIDER_ID,
+  LEAD_GET_REPRESENTATIONS,
+  LEAD_MATCH_STATUSES,
+  LEAD_MISMATCH_KINDS,
+  LEAD_RECORD_KINDS,
+  LEADS_AVAILABILITY,
+  LEADS_LIMITS,
+  LEADS_LIST_CAPABILITY_REFERENCE,
+  LEADS_LIST_PROVIDER_ID,
+  LEADS_LIST_REPRESENTATIONS,
+} from "./leads.mjs";
+import {
   MTA_CONTRACTS_AVAILABILITY,
   MTA_CONTRACTS_CAPABILITY_REFERENCE,
   MTA_CONTRACTS_LIMITS,
@@ -262,6 +279,9 @@ export const MCP_CONTRACTS_ENDING_BROWSE_ADAPTER = Object.freeze({ id: "mcp.brow
 export const MCP_CAPITAL_PROJECT_ADAPTER = Object.freeze({ id: "mcp.get_capital_project@1", capabilityReference: CAPITAL_PROJECT_CAPABILITY_REFERENCE, providerId: CAPITAL_PROJECT_PROVIDER_ID, route: "POST /mcp", tool: "get_capital_project", surface: "MCP", representations: CAPITAL_PROJECT_REPRESENTATIONS });
 export const MCP_MTA_CONTRACTS_ADAPTER = Object.freeze({ id: "mcp.get_mta_contracts@1", capabilityReference: MTA_CONTRACTS_CAPABILITY_REFERENCE, providerId: MTA_CONTRACTS_PROVIDER_ID, route: "POST /mcp", tool: "get_mta_contracts", surface: "MCP", representations: MTA_CONTRACTS_REPRESENTATIONS });
 export const MCP_PROCUREMENT_OVERSIGHT_ADAPTER = Object.freeze({ id: "mcp.get_procurement_oversight@1", capabilityReference: PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE, providerId: PROCUREMENT_OVERSIGHT_PROVIDER_ID, route: "POST /mcp", tool: "get_procurement_oversight", surface: "MCP", representations: PROCUREMENT_OVERSIGHT_REPRESENTATIONS });
+export const MCP_LEADS_LIST_ADAPTER = Object.freeze({ id: "mcp.list_leads@1", capabilityReference: LEADS_LIST_CAPABILITY_REFERENCE, providerId: LEADS_LIST_PROVIDER_ID, route: "POST /mcp", tool: "list_leads", surface: "MCP", representations: LEADS_LIST_REPRESENTATIONS });
+export const MCP_LEAD_GET_ADAPTER = Object.freeze({ id: "mcp.get_lead@1", capabilityReference: LEAD_GET_CAPABILITY_REFERENCE, providerId: LEAD_GET_PROVIDER_ID, route: "POST /mcp", tool: "get_lead", surface: "MCP", representations: LEAD_GET_REPRESENTATIONS });
+export const MCP_LEAD_CASES_ADAPTER = Object.freeze({ id: "mcp.get_case@1", capabilityReference: LEAD_CASES_CAPABILITY_REFERENCE, providerId: LEAD_CASES_PROVIDER_ID, route: "POST /mcp", tool: "get_case", surface: "MCP", representations: LEAD_CASES_REPRESENTATIONS });
 export const MCP_PEOPLE_GET_ADAPTER = Object.freeze({ id: "mcp.get_person_or_organization@1", capabilityReference: PEOPLE_GET_CAPABILITY_REFERENCE, providerId: PEOPLE_GET_PROVIDER_ID, route: "POST /mcp", tool: "get_person_or_organization", surface: "MCP" });
 export const MCP_ORGANIZATIONS_BROWSE_ADAPTER = Object.freeze({ id: "mcp.browse_organizations@1", capabilityReference: ORGANIZATIONS_BROWSE_CAPABILITY_REFERENCE, providerId: ORGANIZATIONS_BROWSE_PROVIDER_ID, route: "POST /mcp", tool: "browse_organizations", surface: "MCP" });
 export const MCP_MEETING_GET_ADAPTER = Object.freeze({ id: "mcp.get_meeting@1", capabilityReference: MEETING_GET_CAPABILITY_REFERENCE, providerId: MEETING_GET_PROVIDER_ID, route: "POST /mcp", tool: "get_meeting", surface: "MCP", representations: MEETING_GET_REPRESENTATIONS });
@@ -652,6 +672,138 @@ const CAPITAL_PROJECT_OUTPUT_SCHEMA = Object.freeze({
     },
     coverage: { type: ["object", "null"] },
     freshness: { type: ["object", "null"] },
+    error: { type: ["string", "null"] },
+  },
+});
+const LEAD_LABEL_COUNTS = Object.freeze({
+  type: ["object", "null"], description: "How many rows of the count carry each label. Null where the study labels no row.",
+  properties: Object.fromEntries(LEAD_MATCH_STATUSES.map((status) => [status, { type: "integer", minimum: 0 }])),
+});
+const LEAD_LABEL_MEANINGS_SCHEMA = Object.freeze({ type: "object", description: "What each label says and does not say.", properties: Object.fromEntries(LEAD_MATCH_STATUSES.map((status) => [status, { type: "string" }])) });
+const LEAD_READINGS = Object.freeze({ type: "array", items: { type: "object", required: ["source", "publisher", "url", "read_on"], properties: { source: { type: "string" }, publisher: { type: "string" }, url: { type: "string" }, read_on: { type: "string", description: "The day the source was read." } } } });
+const LEAD_CONTEXT_PROPERTIES = Object.freeze({
+  slug: { type: "string" },
+  title: { type: "string", description: "The lead in one sentence, with its count." },
+  page_url: { type: "string", description: "The lead's permanent address." },
+  count: { type: "number", minimum: 0 },
+  out_of: { type: "number", minimum: 0, description: "The whole the count is part of: what the study could read." },
+  out_of_label: { type: "string" },
+  record_kinds: { type: "array", minItems: 2, maxItems: 2, items: { type: "string", enum: [...LEAD_RECORD_KINDS] } },
+  mismatch_kind: { type: "string", enum: [...LEAD_MISMATCH_KINDS] },
+  labels: LEAD_LABEL_COUNTS,
+  does_not_show: { type: "array", items: { type: "string" }, description: "What the count leaves open." },
+});
+const LEAD_CONTEXT_REQUIRED = Object.freeze(["slug", "title", "page_url", "count", "out_of", "out_of_label", "record_kinds", "mismatch_kind", "labels", "does_not_show"]);
+const LEADS_LIST_OUTPUT_SCHEMA = Object.freeze({
+  type: "object", additionalProperties: false,
+  required: ["capability_reference", "availability", "request", "note", "generated_at", "label_meanings", "record_kinds", "mismatch_kinds", "crossings", "crossings_planned", "matched", "leads", "next_offset", "error"],
+  properties: {
+    capability_reference: { type: "string", const: LEADS_LIST_CAPABILITY_REFERENCE },
+    availability: { type: "string", enum: [...LEADS_AVAILABILITY] },
+    request: { type: "object" },
+    note: { type: "string", description: "A lead is a reason to look, not a finding about a party." },
+    generated_at: { type: "string", description: "The day the lead file was written." },
+    label_meanings: LEAD_LABEL_MEANINGS_SCHEMA,
+    record_kinds: { type: "array", items: { type: "string" } },
+    mismatch_kinds: { type: "array", items: { type: "string" } },
+    crossings: { type: "array", description: "How many leads read each pair of record kinds together, over the whole file.", items: { type: "object", required: ["record_kinds", "leads"], properties: { record_kinds: { type: "array", items: { type: "string" } }, leads: { type: "integer", minimum: 1 } } } },
+    crossings_planned: { type: "array", description: "Pairs of record kinds that no study reads together yet. They hold no count.", items: { type: "object", properties: { a: { type: "string" }, b: { type: "string" }, label: { type: "string" }, would_show: { type: "string" } } } },
+    matched: { type: "integer", minimum: 0 },
+    leads: {
+      type: "array", maxItems: LEADS_LIMITS.maximum,
+      items: {
+        type: "object",
+        required: [...LEAD_CONTEXT_REQUIRED, "ordinary_explanations", "what_was_read", "cases_published"],
+        properties: { ...LEAD_CONTEXT_PROPERTIES, ordinary_explanations: { type: "array", items: { type: "string" } }, what_was_read: LEAD_READINGS, cases_published: { type: "boolean", description: "Whether case files were published when the lead file was written." } },
+      },
+    },
+    next_offset: { type: ["integer", "null"], minimum: 1 },
+    error: { type: ["string", "null"] },
+  },
+});
+const LEAD_GET_OUTPUT_SCHEMA = Object.freeze({
+  type: "object", additionalProperties: false,
+  required: ["capability_reference", "availability", "request", "note", "label_meanings", "lead", "error"],
+  properties: {
+    capability_reference: { type: "string", const: LEAD_GET_CAPABILITY_REFERENCE },
+    availability: { type: "string", enum: [...LEADS_AVAILABILITY] },
+    request: { type: "object" },
+    note: { type: "string", description: "A lead is a reason to look, not a finding about a party." },
+    label_meanings: LEAD_LABEL_MEANINGS_SCHEMA,
+    lead: {
+      type: ["object", "null"],
+      required: [...LEAD_CONTEXT_REQUIRED, "parts", "ordinary_explanations", "would_settle_it", "what_was_read", "receipts", "cases", "cases_url"],
+      properties: {
+        ...LEAD_CONTEXT_PROPERTIES,
+        schema: { type: "string" }, generated_at: { type: "string" }, title_template: { type: "string" },
+        figures: { type: "object", description: "Every number the sentences use, each with its unit." },
+        status_counts: LEAD_LABEL_COUNTS,
+        parts: { type: "array", description: "The parts of out_of. They add up to it.", items: { type: "object", required: ["label", "value", "tone"], properties: { label: { type: "string" }, value: { type: "number" }, tone: { type: "string" } } } },
+        rule: { type: "object", properties: { citation: { type: "string" }, text: { type: "string" }, url: { type: "string" } } },
+        ordinary_explanations: { type: "array", items: { type: "string" } },
+        would_settle_it: { type: "array", items: { type: "string" } },
+        what_was_read: LEAD_READINGS,
+        receipts: { type: "array", items: { type: "object", properties: { schema: { type: "string" }, sha256: { type: "string" } } } },
+        cases: { type: "object", properties: { available: { type: "boolean" }, count: { type: ["integer", "null"] }, file: { type: ["string", "null"] } } },
+        cases_url: { type: "string" },
+        oversight_indicator: { type: "string" },
+        narratives: { type: "array", items: { type: "string" } },
+      },
+    },
+    error: { type: ["string", "null"] },
+  },
+});
+const LEAD_CASE_SIDES = Object.freeze({ type: "array", minItems: 1, maxItems: 2, items: { type: "object", properties: { record_kind: { type: "string" }, source: { type: "string" }, publisher: { type: "string" }, record_url: { type: "string" }, read_on: { type: "string" }, fields: { type: "array", items: { type: "object", properties: { name: { type: "string" }, label: { type: "string" }, value: { type: ["string", "number", "boolean"] } } } } } } });
+const LEAD_CASE_PART_PROPERTIES = Object.freeze({
+  label: { type: "string", enum: [...LEAD_CASE_LABELS] },
+  statement: { type: "string" },
+  sides: LEAD_CASE_SIDES,
+  differs: { type: "array", items: { type: "string" }, description: "The names of the fields that disagree." },
+  timeline: { type: "array", items: { type: "object", properties: { date: { type: "string" }, event: { type: "string" }, source: { type: "string" } } } },
+  ordinary_explanation: { type: ["string", "null"] },
+  would_settle_it: { type: ["string", "null"] },
+});
+const LEAD_CASES_OUTPUT_SCHEMA = Object.freeze({
+  type: "object", additionalProperties: false,
+  required: ["capability_reference", "availability", "request", "note", "label_meanings", "available", "reason", "lead", "input_sha256", "input_path", "published", "case_count", "page", "pages", "page_size", "order", "read_on", "cases", "case", "rows_withheld", "next_page", "error"],
+  properties: {
+    capability_reference: { type: "string", const: LEAD_CASES_CAPABILITY_REFERENCE },
+    availability: { type: "string", enum: [...LEADS_AVAILABILITY] },
+    request: { type: "object" },
+    note: { type: "string", description: "A lead is a reason to look, not a finding about a party." },
+    label_meanings: LEAD_LABEL_MEANINGS_SCHEMA,
+    available: { type: "boolean", description: "False when no case can be read. reason says why." },
+    reason: { type: ["string", "null"] },
+    lead: { type: ["object", "null"], description: "The lead the case or cases belong to.", required: [...LEAD_CONTEXT_REQUIRED], properties: LEAD_CONTEXT_PROPERTIES },
+    input_sha256: { type: ["string", "null"], description: "The SHA-256 of the case index that was read." },
+    input_path: { type: ["string", "null"] },
+    published: { type: ["object", "null"], properties: { generated_at: { type: ["string", "null"] }, build_commit: { type: ["string", "null"] } } },
+    case_count: { type: ["integer", "null"], minimum: 0, description: "Null where nothing was counted. It is never zero-filled." },
+    page: { type: ["integer", "null"], minimum: 1 },
+    pages: { type: ["integer", "null"], minimum: 1 },
+    page_size: { type: ["integer", "null"] },
+    order: { type: ["string", "null"] },
+    read_on: { type: ["string", "null"], description: "The day the source behind the cases was read." },
+    cases: {
+      type: ["array", "null"], maxItems: LEADS_LIMITS.casePageSize, description: "Null, never an empty list, when no case can be read.",
+      items: {
+        type: "object",
+        required: ["id", "lead", "label", "statement", "case_url"],
+        properties: { id: { type: "string" }, lead: { type: "string" }, label: { type: "string", enum: [...LEAD_CASE_LABELS] }, date: { type: ["string", "null"] }, title: { type: ["string", "null"] }, agency: { type: ["string", "null"] }, statement: { type: "string" }, sides: { type: ["integer", "null"] }, record_url: { type: ["string", "null"] }, case_url: { type: "string" } },
+      },
+    },
+    case: {
+      type: ["object", "null"],
+      required: ["id", "lead", "label", "statement", "sides"],
+      properties: {
+        id: { type: "string" }, lead: { type: "string" }, mismatch_kind: { type: ["string", "null"] }, case_url: { type: "string" },
+        ...LEAD_CASE_PART_PROPERTIES,
+        searched: { type: "array" }, sources: LEAD_READINGS,
+        also: { type: "array", description: "The same record as a case of another lead.", items: { type: "object", properties: { lead: { type: "string" }, page_url: { type: ["string", "null"] }, ...LEAD_CASE_PART_PROPERTIES } } },
+      },
+    },
+    rows_withheld: { type: "integer", minimum: 0, description: "Rows left out because their label is not one a case may carry." },
+    next_page: { type: ["integer", "null"], minimum: 2 },
     error: { type: ["string", "null"] },
   },
 });
@@ -1119,6 +1271,46 @@ const MCP_REGISTERED_AND_PILOT_TOOLS = [
     annotations: MCP_PUBLIC_READ_ANNOTATIONS,
   },
   {
+    name: "list_leads",
+    description: "List the leads: counts of New York City public records that disagree with each other or with a rule, such as a notice that gives one date and a payment file another. A lead is a reason to look and not a finding about any person, vendor, owner or agency. Each lead gives its count, out_of (the whole the count is part of), its labels where rows rest on a name match, what the count does not show, what it usually turns out to be, the sources with the day each was read, and its address. Narrow with cross, two kinds of record read together (for example Notices,Contracts), and mismatch, the kind of disagreement. crossings counts the leads on each pair of record kinds. For the next page, repeat the request with next_offset as offset. Use get_lead for one lead in full and get_case for the records behind it.",
+    inputSchema: {
+      type: "object", additionalProperties: false,
+      properties: {
+        cross: { type: "string", minLength: 1, maxLength: LEADS_LIMITS.filterMaximumLength, description: `Two record kinds separated by a comma, in either order, from: ${LEAD_RECORD_KINDS.join("; ")}.` },
+        mismatch: { type: "string", minLength: 1, maxLength: LEADS_LIMITS.filterMaximumLength, description: `One of: ${LEAD_MISMATCH_KINDS.join("; ")}.` },
+        limit: { type: "integer", minimum: LEADS_LIMITS.minimum, maximum: LEADS_LIMITS.maximum, default: LEADS_LIMITS.default },
+        offset: { type: "integer", minimum: 0, maximum: LEADS_LIMITS.offsetMaximum, default: 0, description: "next_offset from the previous page; repeat the same filters." },
+      },
+    },
+    outputSchema: LEADS_LIST_OUTPUT_SCHEMA,
+    annotations: MCP_PUBLIC_READ_ANNOTATIONS,
+  },
+  {
+    name: "get_lead",
+    description: "Read one lead in full, by its slug from list_leads. A lead is a reason to look and not a finding about any person, vendor, owner or agency. The answer gives the count, out_of (the whole the count is part of) and the parts that add up to it, the labels where rows rest on a name match, the rule when one applies, what it usually turns out to be, what the count does not show, what would settle it, the sources with the day each was read, and the lead's address. Every number is the published one.",
+    inputSchema: {
+      type: "object", additionalProperties: false,
+      properties: { slug: { type: "string", minLength: 1, maxLength: LEADS_LIMITS.slugMaximumLength, description: "The last part of the lead's address, for example short-deadlines." } },
+      required: ["slug"],
+    },
+    outputSchema: LEAD_GET_OUTPUT_SCHEMA,
+    annotations: MCP_PUBLIC_READ_ANNOTATIONS,
+  },
+  {
+    name: "get_case",
+    description: "Read the public records behind a lead. A lead is a reason to look and not a finding about any person, vendor, owner or agency, and a case is one record, or two records side by side, that the lead counted. Give lead (a slug from list_leads) for a page of its cases, newest first, each with its label, or give id for one case in full: what each record says, the fields that differ, the dates in order, and each record's own address. Every answer repeats the lead's out_of, its labels, what it does not show and its address. A case is labelled accepted or candidate; a contradicted or shared-name row is counted in the lead and never returned. A lead with no published cases answers available false with the reason, and cases is null rather than an empty list.",
+    inputSchema: {
+      type: "object", additionalProperties: false,
+      properties: {
+        id: { type: "string", minLength: 1, maxLength: LEADS_LIMITS.caseIdMaximumLength, description: "A case id from a page of cases, for example crol-20261204022. Use without lead." },
+        lead: { type: "string", minLength: 1, maxLength: LEADS_LIMITS.slugMaximumLength, description: "A lead's slug, for a page of its cases. Use without id." },
+        page: { type: "integer", minimum: 1, maximum: LEADS_LIMITS.casePageMaximum, default: 1, description: "With lead: next_page from the previous page." },
+      },
+    },
+    outputSchema: LEAD_CASES_OUTPUT_SCHEMA,
+    annotations: MCP_PUBLIC_READ_ANNOTATIONS,
+  },
+  {
     name: "get_person_or_organization",
     description: "Get one exact typed person or organization row from the published People and organizations read model. Display names never create identity; relation states and source fields are preserved.",
     inputSchema: { type: "object", additionalProperties: false, properties: { entity_id: { type: "string", minLength: 1, maxLength: PEOPLE_GET_LIMITS.entityIdMaximumLength, description: "Exact row id such as official:... or agency:id:..." } }, required: ["entity_id"] },
@@ -1400,6 +1592,9 @@ const MCP_REGISTERED_AND_PILOT_TOOL_BINDINGS = Object.freeze([
   Object.freeze({ name: "get_mta_contracts", operationClass: "read", schemaReference: MTA_CONTRACTS_CAPABILITY_REFERENCE, capabilityReference: MTA_CONTRACTS_CAPABILITY_REFERENCE, adapterId: MCP_MTA_CONTRACTS_ADAPTER.id, authorityClass: "public_read", storeAccess: "provider-only", bounds: MTA_CONTRACTS_LIMITS, annotations: MCP_PUBLIC_READ_ANNOTATIONS }),
   Object.freeze({ name: "get_capital_project", operationClass: "read", schemaReference: CAPITAL_PROJECT_CAPABILITY_REFERENCE, capabilityReference: CAPITAL_PROJECT_CAPABILITY_REFERENCE, adapterId: MCP_CAPITAL_PROJECT_ADAPTER.id, authorityClass: "public_read", storeAccess: "provider-only", bounds: CAPITAL_PROJECT_LIMITS, annotations: MCP_PUBLIC_READ_ANNOTATIONS }),
   Object.freeze({ name: "get_procurement_oversight", operationClass: "read", schemaReference: PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE, capabilityReference: PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE, adapterId: MCP_PROCUREMENT_OVERSIGHT_ADAPTER.id, authorityClass: "public_read", storeAccess: "provider-only", bounds: PROCUREMENT_OVERSIGHT_LIMITS, annotations: MCP_PUBLIC_READ_ANNOTATIONS }),
+  Object.freeze({ name: "list_leads", operationClass: "read", schemaReference: LEADS_LIST_CAPABILITY_REFERENCE, capabilityReference: LEADS_LIST_CAPABILITY_REFERENCE, adapterId: MCP_LEADS_LIST_ADAPTER.id, authorityClass: "public_read", storeAccess: "provider-only", bounds: LEADS_LIMITS, annotations: MCP_PUBLIC_READ_ANNOTATIONS }),
+  Object.freeze({ name: "get_lead", operationClass: "read", schemaReference: LEAD_GET_CAPABILITY_REFERENCE, capabilityReference: LEAD_GET_CAPABILITY_REFERENCE, adapterId: MCP_LEAD_GET_ADAPTER.id, authorityClass: "public_read", storeAccess: "provider-only", bounds: LEADS_LIMITS, annotations: MCP_PUBLIC_READ_ANNOTATIONS }),
+  Object.freeze({ name: "get_case", operationClass: "read", schemaReference: LEAD_CASES_CAPABILITY_REFERENCE, capabilityReference: LEAD_CASES_CAPABILITY_REFERENCE, adapterId: MCP_LEAD_CASES_ADAPTER.id, authorityClass: "public_read", storeAccess: "provider-only", bounds: LEADS_LIMITS, annotations: MCP_PUBLIC_READ_ANNOTATIONS }),
   Object.freeze({ name: "get_person_or_organization", operationClass: "read", schemaReference: PEOPLE_GET_CAPABILITY_REFERENCE, capabilityReference: PEOPLE_GET_CAPABILITY_REFERENCE, adapterId: MCP_PEOPLE_GET_ADAPTER.id, authorityClass: "public_read", storeAccess: "provider-only", bounds: PEOPLE_GET_LIMITS, annotations: MCP_PUBLIC_READ_ANNOTATIONS }),
   Object.freeze({ name: "browse_organizations", operationClass: "read", schemaReference: ORGANIZATIONS_BROWSE_CAPABILITY_REFERENCE, capabilityReference: ORGANIZATIONS_BROWSE_CAPABILITY_REFERENCE, adapterId: MCP_ORGANIZATIONS_BROWSE_ADAPTER.id, authorityClass: "public_read", storeAccess: "provider-only", bounds: ORGANIZATIONS_BROWSE_LIMITS, annotations: MCP_PUBLIC_READ_ANNOTATIONS }),
   Object.freeze({ name: "get_meeting", operationClass: "read", schemaReference: MEETING_GET_CAPABILITY_REFERENCE, capabilityReference: MEETING_GET_CAPABILITY_REFERENCE, adapterId: MCP_MEETING_GET_ADAPTER.id, authorityClass: "public_read", storeAccess: "provider-only", bounds: MEETING_GET_LIMITS, annotations: MCP_PUBLIC_READ_ANNOTATIONS }),

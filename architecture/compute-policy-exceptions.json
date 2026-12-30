@@ -13930,7 +13930,7 @@
       },
       "evidence_digest": "3bd68ddc12e5f45a8a9982031a3adecddeae19215ac96c4260d9ab2275d24580",
       "expires_at": "2027-12-31",
-      "code_digest": "4bca1ceb0631e782fc7b58043a829a759f8bdf9957c4fe09434e67fbf439b0b1"
+      "code_digest": "b9df1ad8f58c7b295c4f5fef2de64227cb7858170952de3b2d50fff017e51feb"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -13976,7 +13976,7 @@
       },
       "evidence_digest": "3bd68ddc12e5f45a8a9982031a3adecddeae19215ac96c4260d9ab2275d24580",
       "expires_at": "2027-12-31",
-      "code_digest": "6749bd472657e77c317510fbd40c25768e646d290e25b806c29f951b951c5eca"
+      "code_digest": "23badc304e8c6569965bd1e5d5e16492b1ef9fec681b2374068bfa5a8eb23493"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -14759,6 +14759,100 @@
       "evidence_digest": "9b4f1c286be876e4689c63df7266b7ce790a3b534981e9ec2691e5a6352c1275",
       "expires_at": "2027-12-31",
       "code_digest": "219a6dabaf5aaa9bd02e72e72e504a0dabffb53edd9e004767ba7f78ab5a2028"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/leads.mjs",
+      "symbol": "workerLeadsList",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_rows": 500,
+        "unit": "leads in the committed lead file"
+      },
+      "budget": {
+        "value": 50,
+        "unit": "ms"
+      },
+      "rationale": "Only calls listLeads over the committed lead file, whose measured work this is. The file is bounded at 384 KB by its publisher and holds 33 leads.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "the committed lead file, site/data/leads.json: 33 leads",
+        "sampling": "One warm-up pass, then five timed passes with performance.now(). A pass reads both pages of the whole list at the largest page size, then the list once by a pair of record kinds and once by a kind of mismatch. Each read validates the whole file.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "4635121eb7c148984bd70f8be779baf14a44ce5e6decee3308954ad969b97e1e",
+          "revisions": {
+            "candidate": "leads-api-and-connector"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 25,
+            "unit": "MiB process rss"
+          },
+          "samples": [
+            4.916375000000002,
+            3.5670420000000007,
+            3.131083000000004,
+            2.5673749999999984,
+            3.903958000000003
+          ],
+          "median": 3.5670420000000007
+        }
+      },
+      "expires_at": "2027-12-31",
+      "code_digest": "ea3355839dd7c2b5ede67efd8528eedff41927b730853cced9c4f43e14711e34",
+      "evidence_digest": "d4aa3be8215a7707426fe34ca35a4611b877e104e8ad624c6c2ce820885fdcf3"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/leads.mjs",
+      "symbol": "<module>",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_rows": 500,
+        "unit": "leads in the committed lead file"
+      },
+      "budget": {
+        "value": 50,
+        "unit": "ms"
+      },
+      "rationale": "The module imports listLeads, whose measured work this is.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "the committed lead file, site/data/leads.json: 33 leads",
+        "sampling": "One warm-up pass, then five timed passes with performance.now(). A pass reads both pages of the whole list at the largest page size, then the list once by a pair of record kinds and once by a kind of mismatch. Each read validates the whole file.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "4635121eb7c148984bd70f8be779baf14a44ce5e6decee3308954ad969b97e1e",
+          "revisions": {
+            "candidate": "leads-api-and-connector"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 25,
+            "unit": "MiB process rss"
+          },
+          "samples": [
+            4.916375000000002,
+            3.5670420000000007,
+            3.131083000000004,
+            2.5673749999999984,
+            3.903958000000003
+          ],
+          "median": 3.5670420000000007
+        }
+      },
+      "expires_at": "2027-12-31",
+      "code_digest": "81f14046c7a1ea16f01a801562944b7a19aa7aea69f5641cc5eada1be2c77c9d",
+      "evidence_digest": "d4aa3be8215a7707426fe34ca35a4611b877e104e8ad624c6c2ce820885fdcf3"
     }
   ]
 }

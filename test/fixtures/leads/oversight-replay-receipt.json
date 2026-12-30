@@ -1,0 +1,78 @@
+{
+  "schema": "cityscroll.leads_oversight_replay_receipt.v1",
+  "command": "node --require ./tools/test_network.cjs test/helpers/leads_oversight_replay.mjs",
+  "inputs": {
+    "leads": {
+      "path": "site/data/leads.json",
+      "bytes": 89033,
+      "sha256": "4635121eb7c148984bd70f8be779baf14a44ce5e6decee3308954ad969b97e1e"
+    },
+    "oversight": {
+      "path": "site/data/procurement_oversight_indicators.json",
+      "bytes": 365046,
+      "sha256": "6b961d034c98fb6fe97579db0cea3c197a6cd23167264a2aad301181e0692e60"
+    },
+    "figures": {
+      "path": "test/fixtures/leads/oversight-figures.json",
+      "bytes": 19263,
+      "sha256": "8d52762540740076ae50cda2dc477128366fa8818d2270a2b8be696afa723c19"
+    }
+  },
+  "comparison": "Two things are compared. First, the SHA-256 of each procurement oversight answer over the committed read model (both pages of headline figures and each of the sixteen indicators in full), recorded at the revision before leads were served, against the same answers computed now. Second, every figure that the lead file and the oversight read model both publish, read from each file by the paths in the figures input.",
+  "oversight_answers_before_revision": "295365aec45edbaf46577a662adbb84809f29878",
+  "oversight_answers_before": {
+    "{}": "5e64dd6c13900864fc55c815d6ee38b15fc721508361af82547cf005b6871883",
+    "{\"offset\":12}": "1173d90a78b22f819146a135ab69bcf7fef80af3ac40f5383d383486a5e6a4f9",
+    "{\"indicator\":\"purchase_order_threshold_bunching\"}": "75aa5510ae790d3466e644347a8906c1f7aeecee05f1e9d98c52d78ab0cc31bd",
+    "{\"indicator\":\"sub_vendor_reporting\"}": "e80e5a5c3c23f2f71c94cbeabe88544c082dee33e07a5f947783fdee94a73b3b",
+    "{\"indicator\":\"renewal_chains\"}": "0fc47e8557f40c575544091d8fa92269d64c0620b7308eb4b930f03c803fc31a",
+    "{\"indicator\":\"capital_project_overruns\"}": "ed98d7c5b85a1b0654ab7e264c7f831d3c8e5545e8c3a7dbcd310caa47cc7448",
+    "{\"indicator\":\"vendor_exclusion_overlaps\"}": "38202e37a222647cd1fd11db026aa6a9c25af13e11e9a23dab36443d0fcf7283",
+    "{\"indicator\":\"audit_recommendation_accountability\"}": "d3bcf271e954a9e270d47377e6b0cee0ec005a728876d8e749bb177ab0d45837",
+    "{\"indicator\":\"city_record_notice_timing\"}": "fe1956ebb7bc3f167e9ced42162e307bac2b7220eaff94f8457dc6ed55933069",
+    "{\"indicator\":\"solicitation_changes_and_mwbe_goals\"}": "79093aafe5f0f174b1920be61d9fa0e8db677154e34c81643373e525457428fd",
+    "{\"indicator\":\"bid_competition\"}": "2c9fbfb5bfbca34afe16ca6af9b9e12d1847526f0a5c2f5b68bd5887caef3fd8",
+    "{\"indicator\":\"parcel_ownership_and_city_leases\"}": "e6d4e46ca95b0abc365b2f3cda097e1e6bc8d23a4f7e0f2669f276c1d3ad4019",
+    "{\"indicator\":\"vendor_registry_connections\"}": "c31f1854f0593d1193bbe5e90f4669f7ee7b40bd3f7ae652e2fd0ef8dd78fa03",
+    "{\"indicator\":\"registration_retroactivity\"}": "90bb891c76ea08b565a712c16ff38a60d5d75ef397f2586bd04d2812eeee9f38",
+    "{\"indicator\":\"award_method_drift\"}": "8c75eb3ba6662bce5b0442420a36c951e1d9621c357c7e45b578cf2c6273f0cc",
+    "{\"indicator\":\"market_concentration\"}": "af107cc1827d6351945d1fd4110beedada19c4cbf2201ac461fbe2378354aa90",
+    "{\"indicator\":\"lobbying_and_awards\"}": "37310f524ee0fe02877c5cd953c9bca7bceb609dbb34d0367a720ff58dd4f2ce",
+    "{\"indicator\":\"nonprofit_funding_dependence\"}": "af977e5d8aa035869fbb8c699252bacdf4d02b0cf0e3ced787290a9d88530d7b"
+  },
+  "items_compared": {
+    "oversight_answers": 18,
+    "figures": 87,
+    "leads": 18,
+    "indicators": 16,
+    "leads_that_continue_an_indicator": 15
+  },
+  "item_unit": "oversight answer digest, and figure published in both files",
+  "differences": [],
+  "examples": [
+    {
+      "lead": "vendor-connections",
+      "lead_field": "figures.count.value",
+      "indicator": "vendor_registry_connections",
+      "oversight_field": "figures.connection_leads.total",
+      "value": 10032
+    },
+    {
+      "lead": "one-bidder",
+      "lead_field": "figures.count.value",
+      "indicator": "bid_competition",
+      "oversight_field": "figures.competition.single_bidder_solicitations",
+      "value": 81
+    },
+    {
+      "lead": "20000-dollar-orders",
+      "lead_field": "figures.window.value",
+      "indicator": "purchase_order_threshold_bunching",
+      "oversight_field": "figures.window_usd",
+      "value": 100
+    }
+  ],
+  "elapsed_ms": 14.2,
+  "verdict": "pass",
+  "limits": "The replay establishes that the oversight answers over the committed read model are byte for byte what they were before leads were served, and that the 87 figures the lead file shares with the oversight read model are equal. It does not establish that any figure is right or current, that the figures published to the data store after this commit still agree, that a case file is published, or that the live addresses answer. Six further figures that the lead build compares with the oversight read model are not published in the lead file and are not compared here."
+}

@@ -473,9 +473,30 @@ from reading as a finding. The file gives the source day, ordinary explanations,
 cannot show and which records would settle it. Each published slug is permanent at
 `https://cityscroll.org/leads/<slug>`. A lead that continues an oversight indicator uses that
 indicator's existing slug. Case files have their own availability and the projections fit the
-shared research response budget. The reader defines the addresses for consumers without
-registering a route or tool. Check with [the lead contract tests](test/leads.test.mjs) and
+shared research response budget. Check with [the lead contract tests](test/leads.test.mjs) and
 [the published address replay](test/fixtures/leads/slug-replay-receipt.json).
+
+Leads are three registered reads. `leads.list@1` answers `GET /leads` and the public read-only MCP
+tool `list_leads`; `leads.get@1` answers `GET /leads/{slug}` and `get_lead`; `leads.cases.get@1`
+answers `GET /leads/{slug}/cases`, `GET /cases/{id}` and `get_case`
+([`worker/src/leads.mjs`](worker/src/leads.mjs)). The first two read
+[`site/data/leads.json`](site/data/leads.json), which is committed exactly as it was published and
+bundled with the Worker; this repository computes none of its figures. The list is paged and takes
+`cross`, the two kinds of record a lead reads together, and `mismatch`, the kind of disagreement.
+Every answer says that a lead is a reason to look and not a finding about a party, and carries the
+whole the count is out of, the labels, what the count does not show and the lead's address. Cases
+are not committed. They are read from `data/leads/` in the data store: the index, then one page or
+one case. The cases answer names the commit of the deployed service and the SHA-256 of the exact
+index bytes it read. A lead with no published cases answers `available: false` with the reason, and
+`cases` is null, never an empty list. A row labelled anything but `accepted` or `candidate` is left
+out and counted in `rows_withheld`, so a contradicted or shared-name row is never shown as a case.
+A data store that cannot be read answers `unavailable`, which is not the same as a lead without
+cases. The oversight indicators keep their own read and their own answers: every figure that the
+lead file and the oversight read model both publish is held equal by
+[the figure test](test/leads_oversight_parity.test.mjs), and
+[the replay receipt](test/fixtures/leads/oversight-replay-receipt.json) records that the oversight
+answers did not change. The route and tool checks are in
+[`worker/test/leads_route.test.mjs`](worker/test/leads_route.test.mjs).
 
 Bid openings are one registered read over published records. `bid_openings.browse@1`
 ([`capabilities/bid_openings.mjs`](capabilities/bid_openings.mjs)) answers `GET /bid-openings` and the public

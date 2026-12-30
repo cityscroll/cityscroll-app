@@ -1,0 +1,528 @@
+{
+  "schema": "cityscroll.leads_oversight_figures.v1",
+  "note": "Each row names one figure the lead file publishes and the place the procurement oversight read model publishes the same figure. oversight_field is read under the indicator's detail; a selector in square brackets picks the one row of a list whose field has that value.",
+  "figures": [
+    {
+      "lead": "vendor-connections",
+      "lead_field": "figures.count.value",
+      "indicator": "vendor_registry_connections",
+      "oversight_field": "figures.connection_leads.total"
+    },
+    {
+      "lead": "vendor-connections",
+      "lead_field": "status_counts.candidate",
+      "indicator": "vendor_registry_connections",
+      "oversight_field": "figures.connection_leads.total"
+    },
+    {
+      "lead": "vendor-connections",
+      "lead_field": "parts[0].value",
+      "indicator": "vendor_registry_connections",
+      "oversight_field": "figures.connection_leads.by_shared_facts[shared_facts=one_strand].leads"
+    },
+    {
+      "lead": "vendor-connections",
+      "lead_field": "parts[1].value",
+      "indicator": "vendor_registry_connections",
+      "oversight_field": "figures.connection_leads.by_shared_facts[shared_facts=two_strands].leads"
+    },
+    {
+      "lead": "vendor-connections",
+      "lead_field": "parts[2].value",
+      "indicator": "vendor_registry_connections",
+      "oversight_field": "figures.connection_leads.by_shared_facts[shared_facts=three_or_more_strands].leads"
+    },
+    {
+      "lead": "vendor-connections",
+      "lead_field": "figures.vendors.value",
+      "indicator": "vendor_registry_connections",
+      "oversight_field": "figures.connection_leads.vendors_read"
+    },
+    {
+      "lead": "vendor-connections",
+      "lead_field": "figures.register_links.value",
+      "indicator": "vendor_registry_connections",
+      "oversight_field": "figures.register_links.total"
+    },
+    {
+      "lead": "one-bidder",
+      "lead_field": "figures.count.value",
+      "indicator": "bid_competition",
+      "oversight_field": "figures.competition.single_bidder_solicitations"
+    },
+    {
+      "lead": "one-bidder",
+      "lead_field": "parts[1].value",
+      "indicator": "bid_competition",
+      "oversight_field": "figures.competition.single_bidder_solicitations"
+    },
+    {
+      "lead": "one-bidder",
+      "lead_field": "figures.out_of.value",
+      "indicator": "bid_competition",
+      "oversight_field": "figures.competition.solicitations_with_a_known_bidder_list"
+    },
+    {
+      "lead": "20000-dollar-orders",
+      "lead_field": "figures.window.value",
+      "indicator": "purchase_order_threshold_bunching",
+      "oversight_field": "figures.window_usd"
+    },
+    {
+      "lead": "leased-lots-no-owner",
+      "lead_field": "figures.count.value",
+      "indicator": "parcel_ownership_and_city_leases",
+      "oversight_field": "figures.leased_lots.no_owner_named"
+    },
+    {
+      "lead": "leased-lots-no-owner",
+      "lead_field": "parts[2].value",
+      "indicator": "parcel_ownership_and_city_leases",
+      "oversight_field": "figures.leased_lots.no_owner_named"
+    },
+    {
+      "lead": "leased-lots-no-owner",
+      "lead_field": "figures.out_of.value",
+      "indicator": "parcel_ownership_and_city_leases",
+      "oversight_field": "figures.leased_lots.lots"
+    },
+    {
+      "lead": "leased-lots-no-owner",
+      "lead_field": "parts[0].value",
+      "indicator": "parcel_ownership_and_city_leases",
+      "oversight_field": "figures.leased_lots.owner_named_by_latest_deed"
+    },
+    {
+      "lead": "leased-lots-no-owner",
+      "lead_field": "parts[1].value",
+      "indicator": "parcel_ownership_and_city_leases",
+      "oversight_field": "figures.leased_lots.owner_from_parcel_file_only"
+    },
+    {
+      "lead": "sold-before-the-lease",
+      "lead_field": "figures.count.value",
+      "indicator": "parcel_ownership_and_city_leases",
+      "oversight_field": "figures.deeds_near_a_lease.acquisition_before_event_matches"
+    },
+    {
+      "lead": "sold-before-the-lease",
+      "lead_field": "parts[0].value",
+      "indicator": "parcel_ownership_and_city_leases",
+      "oversight_field": "figures.deeds_near_a_lease.acquisition_before_event_matches"
+    },
+    {
+      "lead": "sold-before-the-lease",
+      "lead_field": "figures.out_of.value",
+      "indicator": "parcel_ownership_and_city_leases",
+      "oversight_field": "figures.deeds_near_a_lease.timing_matches_total"
+    },
+    {
+      "lead": "sold-before-the-lease",
+      "lead_field": "parts[1].value",
+      "indicator": "parcel_ownership_and_city_leases",
+      "oversight_field": "figures.deeds_near_a_lease.transfer_after_event_matches"
+    },
+    {
+      "lead": "sold-before-the-lease",
+      "lead_field": "figures.priced.value",
+      "indicator": "parcel_ownership_and_city_leases",
+      "oversight_field": "figures.deeds_near_a_lease.priced_acquisition_before_event_matches"
+    },
+    {
+      "lead": "sold-before-the-lease",
+      "lead_field": "figures.events.value",
+      "indicator": "parcel_ownership_and_city_leases",
+      "oversight_field": "figures.deeds_near_a_lease.events_checked"
+    },
+    {
+      "lead": "landlord-also-owner",
+      "lead_field": "figures.count.value",
+      "indicator": "parcel_ownership_and_city_leases",
+      "oversight_field": "figures.lease_contracts.vendor_name_is_a_parcel_owner_name.contracts"
+    },
+    {
+      "lead": "landlord-also-owner",
+      "lead_field": "parts[0].value",
+      "indicator": "parcel_ownership_and_city_leases",
+      "oversight_field": "figures.lease_contracts.vendor_name_is_a_parcel_owner_name.contracts"
+    },
+    {
+      "lead": "landlord-also-owner",
+      "lead_field": "status_counts.candidate",
+      "indicator": "parcel_ownership_and_city_leases",
+      "oversight_field": "figures.lease_contracts.vendor_name_is_a_parcel_owner_name.contracts"
+    },
+    {
+      "lead": "landlord-also-owner",
+      "lead_field": "figures.out_of.value",
+      "indicator": "parcel_ownership_and_city_leases",
+      "oversight_field": "figures.lease_contracts.contracts"
+    },
+    {
+      "lead": "landlord-also-owner",
+      "lead_field": "figures.vendors.value",
+      "indicator": "parcel_ownership_and_city_leases",
+      "oversight_field": "figures.lease_contracts.vendor_name_is_a_parcel_owner_name.vendors"
+    },
+    {
+      "lead": "nonprofit-government-grants",
+      "lead_field": "figures.count.value",
+      "indicator": "nonprofit_funding_dependence",
+      "oversight_field": "figures.government_grants.over_80_percent_of_revenue"
+    },
+    {
+      "lead": "nonprofit-government-grants",
+      "lead_field": "figures.out_of.value",
+      "indicator": "nonprofit_funding_dependence",
+      "oversight_field": "figures.government_grants.organizations_measured"
+    },
+    {
+      "lead": "nonprofit-government-grants",
+      "lead_field": "parts[0].value",
+      "indicator": "nonprofit_funding_dependence",
+      "oversight_field": "figures.government_grants.by_share_of_revenue.none"
+    },
+    {
+      "lead": "nonprofit-government-grants",
+      "lead_field": "parts[1].value",
+      "indicator": "nonprofit_funding_dependence",
+      "oversight_field": "figures.government_grants.by_share_of_revenue.up_to_50"
+    },
+    {
+      "lead": "nonprofit-government-grants",
+      "lead_field": "parts[2].value",
+      "indicator": "nonprofit_funding_dependence",
+      "oversight_field": "figures.government_grants.by_share_of_revenue.over_50_to_80"
+    },
+    {
+      "lead": "nonprofit-government-grants",
+      "lead_field": "parts[3].value",
+      "indicator": "nonprofit_funding_dependence",
+      "oversight_field": "figures.government_grants.by_share_of_revenue.over_80_to_95"
+    },
+    {
+      "lead": "nonprofit-government-grants",
+      "lead_field": "parts[4].value",
+      "indicator": "nonprofit_funding_dependence",
+      "oversight_field": "figures.government_grants.by_share_of_revenue.over_95"
+    },
+    {
+      "lead": "nonprofit-government-grants",
+      "lead_field": "figures.confirmed.value",
+      "indicator": "nonprofit_funding_dependence",
+      "oversight_field": "figures.vendors_with_a_confirmed_irs_record.vendors"
+    },
+    {
+      "lead": "lobbying-and-awards",
+      "lead_field": "figures.count.value",
+      "indicator": "lobbying_and_awards",
+      "oversight_field": "figures.client_and_agency_pairs.with_an_award_by_that_agency.total"
+    },
+    {
+      "lead": "lobbying-and-awards",
+      "lead_field": "parts[1].value",
+      "indicator": "lobbying_and_awards",
+      "oversight_field": "figures.client_and_agency_pairs.with_an_award_by_that_agency.total"
+    },
+    {
+      "lead": "lobbying-and-awards",
+      "lead_field": "figures.out_of.value",
+      "indicator": "lobbying_and_awards",
+      "oversight_field": "figures.client_and_agency_pairs.lobbied"
+    },
+    {
+      "lead": "lobbying-and-awards",
+      "lead_field": "status_counts.accepted",
+      "indicator": "lobbying_and_awards",
+      "oversight_field": "figures.client_and_agency_pairs.with_an_award_by_that_agency.by_status[evidentiary_status=accepted].pairs"
+    },
+    {
+      "lead": "lobbying-and-awards",
+      "lead_field": "status_counts.candidate",
+      "indicator": "lobbying_and_awards",
+      "oversight_field": "figures.client_and_agency_pairs.with_an_award_by_that_agency.by_status[evidentiary_status=candidate].pairs"
+    },
+    {
+      "lead": "lobbying-and-awards",
+      "lead_field": "status_counts.shared_name",
+      "indicator": "lobbying_and_awards",
+      "oversight_field": "figures.client_and_agency_pairs.with_an_award_by_that_agency.by_status[evidentiary_status=homonym].pairs"
+    },
+    {
+      "lead": "lobbying-and-awards",
+      "lead_field": "figures.awards_read.value",
+      "indicator": "lobbying_and_awards",
+      "oversight_field": "figures.contract_awards_read"
+    },
+    {
+      "lead": "missing-subcontractors",
+      "lead_field": "figures.count.value",
+      "indicator": "sub_vendor_reporting",
+      "oversight_field": "figures.reporting_gaps.declared_yes_without_sub_rows"
+    },
+    {
+      "lead": "missing-subcontractors",
+      "lead_field": "parts[1].value",
+      "indicator": "sub_vendor_reporting",
+      "oversight_field": "figures.reporting_gaps.declared_yes_without_sub_rows"
+    },
+    {
+      "lead": "missing-subcontractors",
+      "lead_field": "figures.out_of.value",
+      "indicator": "sub_vendor_reporting",
+      "oversight_field": "figures.reporting_gaps.declared_yes_total_primes"
+    },
+    {
+      "lead": "repeat-renewals",
+      "lead_field": "figures.count.value",
+      "indicator": "renewal_chains",
+      "oversight_field": "figures.chains_three_or_more_terms"
+    },
+    {
+      "lead": "repeat-renewals",
+      "lead_field": "figures.out_of.value",
+      "indicator": "renewal_chains",
+      "oversight_field": "figures.renewal_chains"
+    },
+    {
+      "lead": "capital-project-delays",
+      "lead_field": "figures.count.value",
+      "indicator": "capital_project_overruns",
+      "oversight_field": "figures.schedule.schedule_units_slipped_later"
+    },
+    {
+      "lead": "capital-project-delays",
+      "lead_field": "parts[0].value",
+      "indicator": "capital_project_overruns",
+      "oversight_field": "figures.schedule.schedule_units_slipped_later"
+    },
+    {
+      "lead": "capital-project-delays",
+      "lead_field": "figures.out_of.value",
+      "indicator": "capital_project_overruns",
+      "oversight_field": "figures.schedule.schedule_units_measured"
+    },
+    {
+      "lead": "capital-project-delays",
+      "lead_field": "parts[1].value",
+      "indicator": "capital_project_overruns",
+      "oversight_field": "figures.schedule.schedule_units_earlier"
+    },
+    {
+      "lead": "capital-project-delays",
+      "lead_field": "parts[2].value",
+      "indicator": "capital_project_overruns",
+      "oversight_field": "figures.schedule.schedule_units_same"
+    },
+    {
+      "lead": "exclusion-lists",
+      "lead_field": "figures.count.value",
+      "indicator": "vendor_exclusion_overlaps",
+      "oversight_field": "figures.vendor_names.with_candidate"
+    },
+    {
+      "lead": "exclusion-lists",
+      "lead_field": "parts[1].value",
+      "indicator": "vendor_exclusion_overlaps",
+      "oversight_field": "figures.vendor_names.with_candidate"
+    },
+    {
+      "lead": "exclusion-lists",
+      "lead_field": "status_counts.candidate",
+      "indicator": "vendor_exclusion_overlaps",
+      "oversight_field": "figures.vendor_names.with_candidate"
+    },
+    {
+      "lead": "exclusion-lists",
+      "lead_field": "figures.out_of.value",
+      "indicator": "vendor_exclusion_overlaps",
+      "oversight_field": "figures.vendor_names.evaluated"
+    },
+    {
+      "lead": "exclusion-lists",
+      "lead_field": "figures.list_records.value",
+      "indicator": "vendor_exclusion_overlaps",
+      "oversight_field": "figures.registers.total_records"
+    },
+    {
+      "lead": "audit-follow-up",
+      "lead_field": "figures.count.value",
+      "indicator": "audit_recommendation_accountability",
+      "oversight_field": "figures.implementation.unresolved_total"
+    },
+    {
+      "lead": "audit-follow-up",
+      "lead_field": "figures.out_of.value",
+      "indicator": "audit_recommendation_accountability",
+      "oversight_field": "figures.implementation.total_recommendations"
+    },
+    {
+      "lead": "audit-follow-up",
+      "lead_field": "parts[0].value",
+      "indicator": "audit_recommendation_accountability",
+      "oversight_field": "figures.implementation.implemented"
+    },
+    {
+      "lead": "audit-follow-up",
+      "lead_field": "parts[1].value",
+      "indicator": "audit_recommendation_accountability",
+      "oversight_field": "figures.implementation.open"
+    },
+    {
+      "lead": "audit-follow-up",
+      "lead_field": "parts[2].value",
+      "indicator": "audit_recommendation_accountability",
+      "oversight_field": "figures.implementation.not_implemented"
+    },
+    {
+      "lead": "audit-follow-up",
+      "lead_field": "parts[3].value",
+      "indicator": "audit_recommendation_accountability",
+      "oversight_field": "figures.implementation.not_applicable"
+    },
+    {
+      "lead": "audit-follow-up",
+      "lead_field": "parts[4].value",
+      "indicator": "audit_recommendation_accountability",
+      "oversight_field": "figures.implementation.unknown"
+    },
+    {
+      "lead": "short-deadlines",
+      "lead_field": "figures.count.value",
+      "indicator": "city_record_notice_timing",
+      "oversight_field": "figures.due_date_flags.short_window"
+    },
+    {
+      "lead": "short-deadlines",
+      "lead_field": "parts[1].value",
+      "indicator": "city_record_notice_timing",
+      "oversight_field": "figures.due_date_flags.short_window"
+    },
+    {
+      "lead": "short-deadlines",
+      "lead_field": "figures.out_of.value",
+      "indicator": "city_record_notice_timing",
+      "oversight_field": "figures.notices.with_a_due_date"
+    },
+    {
+      "lead": "short-deadlines",
+      "lead_field": "figures.read.value",
+      "indicator": "city_record_notice_timing",
+      "oversight_field": "figures.notices.read"
+    },
+    {
+      "lead": "bid-document-changes",
+      "lead_field": "figures.count.value",
+      "indicator": "solicitation_changes_and_mwbe_goals",
+      "oversight_field": "figures.solicitation_changes.deadline_changes"
+    },
+    {
+      "lead": "bid-document-changes",
+      "lead_field": "parts[0].value",
+      "indicator": "solicitation_changes_and_mwbe_goals",
+      "oversight_field": "figures.solicitation_changes.deadline_changes"
+    },
+    {
+      "lead": "bid-document-changes",
+      "lead_field": "figures.out_of.value",
+      "indicator": "solicitation_changes_and_mwbe_goals",
+      "oversight_field": "figures.solicitation_changes.records"
+    },
+    {
+      "lead": "bid-document-changes",
+      "lead_field": "parts[2].value",
+      "indicator": "solicitation_changes_and_mwbe_goals",
+      "oversight_field": "figures.solicitation_changes.eligibility_records"
+    },
+    {
+      "lead": "bid-document-changes",
+      "lead_field": "parts[3].value",
+      "indicator": "solicitation_changes_and_mwbe_goals",
+      "oversight_field": "figures.solicitation_changes.question_answers"
+    },
+    {
+      "lead": "bid-document-changes",
+      "lead_field": "parts[4].value",
+      "indicator": "solicitation_changes_and_mwbe_goals",
+      "oversight_field": "figures.solicitation_changes.specification_revisions"
+    },
+    {
+      "lead": "bid-document-changes",
+      "lead_field": "figures.documents.value",
+      "indicator": "solicitation_changes_and_mwbe_goals",
+      "oversight_field": "figures.solicitation_changes.documents"
+    },
+    {
+      "lead": "retroactive-registration",
+      "lead_field": "figures.count.value",
+      "indicator": "registration_retroactivity",
+      "oversight_field": "figures.registered_after_end_date"
+    },
+    {
+      "lead": "retroactive-registration",
+      "lead_field": "parts[1].value",
+      "indicator": "registration_retroactivity",
+      "oversight_field": "figures.registered_after_end_date"
+    },
+    {
+      "lead": "retroactive-registration",
+      "lead_field": "figures.out_of.value",
+      "indicator": "registration_retroactivity",
+      "oversight_field": "figures.primes_outside_pools"
+    },
+    {
+      "lead": "retroactive-registration",
+      "lead_field": "figures.all_primes.value",
+      "indicator": "registration_retroactivity",
+      "oversight_field": "figures.prime_contracts"
+    },
+    {
+      "lead": "awards-without-competition",
+      "lead_field": "figures.count.value",
+      "indicator": "award_method_drift",
+      "oversight_field": "figures.agencies_with_a_rising_or_sustained_share"
+    },
+    {
+      "lead": "awards-without-competition",
+      "lead_field": "parts[1].value",
+      "indicator": "award_method_drift",
+      "oversight_field": "figures.agencies_with_a_rising_or_sustained_share"
+    },
+    {
+      "lead": "awards-without-competition",
+      "lead_field": "figures.out_of.value",
+      "indicator": "award_method_drift",
+      "oversight_field": "figures.agencies"
+    },
+    {
+      "lead": "concentrated-markets",
+      "lead_field": "figures.count.value",
+      "indicator": "market_concentration",
+      "oversight_field": "figures.agency_and_industry_markets.by_concentration.highly_concentrated"
+    },
+    {
+      "lead": "concentrated-markets",
+      "lead_field": "parts[0].value",
+      "indicator": "market_concentration",
+      "oversight_field": "figures.agency_and_industry_markets.by_concentration.highly_concentrated"
+    },
+    {
+      "lead": "concentrated-markets",
+      "lead_field": "figures.out_of.value",
+      "indicator": "market_concentration",
+      "oversight_field": "figures.agency_and_industry_markets.with_enough_contracts"
+    },
+    {
+      "lead": "concentrated-markets",
+      "lead_field": "parts[1].value",
+      "indicator": "market_concentration",
+      "oversight_field": "figures.agency_and_industry_markets.by_concentration.moderately_concentrated"
+    },
+    {
+      "lead": "concentrated-markets",
+      "lead_field": "parts[2].value",
+      "indicator": "market_concentration",
+      "oversight_field": "figures.agency_and_industry_markets.by_concentration.unconcentrated"
+    }
+  ]
+}

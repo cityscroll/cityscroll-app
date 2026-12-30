@@ -10,6 +10,7 @@ import { boundResearchToolResult, decodeOffsetCursor, encodeOffsetCursor, fitRes
 //   get_contract / browse_contracts — canonical Contracts objects from the shared read model
 //   browse_bid_openings          — who bid and what they asked, from the published bid records
 //   browse_contracts_ending      — registered contracts by end date, from the published list
+//   list_leads / get_lead / get_case — counts of public records that disagree, and the cases behind them
 //   preview_watch                — plain English → lens filter → live results (LLM, metered)
 //   create_watch                 — named clients only during the browser signup abuse hold
 // No list/delete tools: watch management stays behind the emailed unsubscribe links,
@@ -80,6 +81,8 @@ import { executeMtaContracts, formatMtaContractsText } from "../../capabilities/
 import { mcpMtaContractsInput, workerMtaContracts } from "./mta_contracts.mjs";
 import { executeContractsEndingBrowse, formatContractsEndingText } from "../../capabilities/contracts_ending.mjs";
 import { workerContractsEndingBrowse } from "./contracts_ending.mjs";
+import { executeLeadCases, formatLeadCasesText, formatLeadText, formatLeadsListText } from "../../capabilities/leads.mjs";
+import { workerLeadCases, workerLeadGet, workerLeadsList } from "./leads.mjs";
 import { executeRulesBrowse, rulesBrowseProvider, RULES_BROWSE_LIMITS } from "../../capabilities/rules.mjs";
 import { executeExamsBrowse, examsBrowseProvider, EXAMS_BROWSE_LIMITS } from "../../capabilities/exams.mjs";
 import {
@@ -685,6 +688,30 @@ async function answerTool(env, req, name, args, { federatedProvider, dated }) {
         return structuredResult(result, formatProcurementOversightText(result));
       } catch (error) {
         return toolError(error?.message || "Procurement oversight request is invalid.");
+      }
+    }
+    case "list_leads": {
+      try {
+        const result = workerLeadsList(env).list(args ?? {});
+        return structuredResult(result, formatLeadsListText(result));
+      } catch (error) {
+        return toolError(error?.message || "Leads request is invalid.");
+      }
+    }
+    case "get_lead": {
+      try {
+        const result = workerLeadGet(env).get(args ?? {});
+        return structuredResult(result, formatLeadText(result));
+      } catch (error) {
+        return toolError(error?.message || "Lead request is invalid.");
+      }
+    }
+    case "get_case": {
+      try {
+        const result = await executeLeadCases(workerLeadCases(env), args ?? {});
+        return structuredResult(result, formatLeadCasesText(result));
+      } catch (error) {
+        return toolError(error?.message || "Case request is invalid.");
       }
     }
     case "get_person_or_organization": {

@@ -57,6 +57,9 @@ export const LOCAL_TOOLS = Object.freeze({
   get_capital_project: { needs: DATA_STORE },
   get_mta_contracts: { needs: DATA_STORE },
   get_procurement_oversight: { local: true },
+  list_leads: { local: true },
+  get_lead: { local: true },
+  get_case: { needs: DATA_STORE },
   get_person_or_organization: { local: true },
   browse_organizations: { local: true },
   get_meeting: { local: true },
@@ -71,13 +74,17 @@ export const LOCAL_TOOLS = Object.freeze({
   list_capability_gaps: { local: true },
 });
 
-/** The files each data store tool reads, under data/<dataset>/. A `folders` entry holds one file per record or shard. */
+/**
+ * The files each data store tool reads, under data/<dataset>/. A `folders` entry holds one file per record or shard.
+ * `releasedAs` is the name a bucket's manifest gives the dataset when it is not the folder's name.
+ */
 const STORE_TOOLS = Object.freeze({
   browse_bid_openings: { dataset: "bid-ledger", files: ["index.json", "bidders.json"], folders: ["openings"] },
   browse_contracts_ending: { dataset: "contracts-ending", files: ["index.json"], folders: ["months", "agencies", "industries"] },
   get_vendor_payments: { dataset: "vendor-payments", files: ["index.json", "names.json"], folders: ["shards", "stems"] },
   get_capital_project: { dataset: "capital-project-history", files: ["index.json", "names.json"], folders: ["shards"] },
   get_mta_contracts: { dataset: "mta-yearly-contracts", files: ["index.json", "companies.json", "list.json"], folders: ["shards"] },
+  get_case: { dataset: "leads", releasedAs: "lead-cases", files: ["index.json"], folders: ["cases", "case"] },
 });
 
 /** What a data store directory lacks for each tool, and how many files stand in each folder. */
@@ -158,18 +165,19 @@ let stores = 0;
  * A DATA_PLANE binding over a directory. The Worker asks a bucket for a channel manifest,
  * which maps public paths to objects/<sha256>, and then for those objects. A copy that
  * holds only the public files gets the same manifest, made here. Only the datasets the
- * three store tools read are mapped, so every other tool answers as it does without it.
+ * store tools read are mapped, so every other tool answers as it does without it.
  */
 export async function localDataPlane(directory) {
   const base = resolve(directory);
   if (!statSync(base, { throwIfNoEntry: false })?.isDirectory()) throw new Error(`--data-plane-dir is not a directory: ${base}`);
   const datasets = Object.values(STORE_TOOLS).map(({ dataset }) => dataset);
+  const released = Object.values(STORE_TOOLS).flatMap(({ dataset, releasedAs }) => [dataset, releasedAs ?? dataset]);
   const held = new Map();
   const routes = {};
   const manifest = join(base, "channels/production.json");
   if (existsSync(manifest)) {
     for (const [path, route] of Object.entries(JSON.parse(await readFile(manifest, "utf8")).routes || {})) {
-      const ours = datasets.includes(route.dataset_id) && /^objects\/[a-f0-9]{64}$/.test(route.object_key);
+      const ours = released.includes(route.dataset_id) && /^objects\/[a-f0-9]{64}$/.test(route.object_key);
       if (!ours || !existsSync(join(base, route.object_key))) continue;
       routes[path] = route;
       held.set(route.object_key, join(base, route.object_key));
