@@ -98,7 +98,7 @@ test("a registry pass told to include pin-owned releases publishes them, as it u
 
 test("the catalog pass leaves pin-owned releases out by rule, not by the names it carries", () => {
   const owned = new Set(pinOwnedReleases().keys());
-  // The job's own command still names six of them. The other seventeen were
+  // The job's own command still names six of them. The others were
   // published by every catalog pass until the registry pass left them out.
   assert.equal(commands.command.filter((arg) => owned.has(arg)).length, 6);
   assert.ok(!commands.command.includes("--include-pin-owned-datasets"));
@@ -156,7 +156,7 @@ test("the registry pass as it was put the earlier generation back and left the p
     assert.equal(active.outcome, "accepted", row.dataset_id);
     assert.equal(active.expected_previous_release, row.active_before_the_second_evening, row.dataset_id);
   }
-  assert.equal(before.earlier_generation_put_back.length, 17);
+  assert.equal(before.earlier_generation_put_back.length, 20);
   assert.deepEqual(before.pin_does_not_name_the_active_release, before.earlier_generation_put_back);
   assert.deepEqual(before.second_evening_refused.expecting_the_pinned_release, before.earlier_generation_put_back);
   assert.deepEqual(before.second_evening_refused.expecting_the_active_release, []);
