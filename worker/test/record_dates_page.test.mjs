@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import { RECORD_KINDS } from "../../capabilities/record_dates.mjs";
+import { RECORD_KINDS, recordDate } from "../../capabilities/record_dates.mjs";
 import { RECORD_DATE_READINGS } from "../../capabilities/record_date_readings.mjs";
 import { MCP_TOOLS } from "../../capabilities/mcp_tool_declarations.mjs";
 import { handleRecordDatesPage, readRecordDates, recordDateRows, renderRecordDatesPage } from "../../site/record_dates_page.mjs";
@@ -165,6 +165,28 @@ test("payroll by job title is dated by the daily read, not by the copy built int
   const response = await handleRecordDates(new Request("https://api.cityscroll.org/record-dates?of=payroll-titles"),
     { ALERT_STATE: { get: async () => JSON.stringify(record) } }, { nowMs: Date.parse("2026-12-30T00:00:00Z") });
   assert.deepEqual((await response.json()).record_dates.map(({ last_read_at: read, state }) => [read, state]), [["2026-12-29T13:00:05.000Z", "current"]]);
+});
+
+test("the links between companies, agencies and records are late a day after the copy the pages ask, and two days after the file", async () => {
+  const nowMs = Date.parse("2026-12-30T16:00:00Z");
+  const copyOf = (generatedAt) => ({ prepare: () => ({ bind: () => ({ first: async () => generatedAt && { generated_at: generatedAt, summary_json: "{}" }, all: async () => ({ results: generatedAt ? [{ generated_at: generatedAt, summary_json: "{}" }] : [] }) }) }) });
+  const dated = async (generatedAt) => {
+    const response = await handleRecordDates(new Request("https://api.cityscroll.org/record-dates?of=record-links"), { DB: copyOf(generatedAt) }, { nowMs });
+    return (await response.json()).record_dates.map(({ kind, state }) => [kind, state]);
+  };
+  assert.deepEqual(await dated("2026-12-30T03:00:00.000Z"), [["record_links", "current"]]);
+  assert.deepEqual(await dated("2026-12-27T23:48:55.000Z"), [["record_links", "behind"]]);
+  assert.deepEqual(await dated(null), [["record_links", "unknown"]]);
+  assert.equal(recordDate("record_link_file", "2026-12-27T16:44:51Z", { nowMs }).state, "behind");
+});
+
+test("no two rows of the page carry the same name", async () => {
+  const fixture = createRemoteMcpFixtureEnv();
+  try {
+    const served = await readRecordDates((url) => handleRecordDates(new Request(url), fixture.env, { nowMs: Date.parse("2026-12-29T18:00:00Z"), readFile: committedFile }));
+    const labels = recordDateRows(served).map(({ label }) => label);
+    assert.deepEqual(labels.filter((label, at) => labels.indexOf(label) !== at), []);
+  } finally { fixture.close(); }
 });
 
 test("a published file is dated from the data store, and any other from the site", async () => {

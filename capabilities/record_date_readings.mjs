@@ -122,7 +122,7 @@ export const RECORD_DATE_READINGS = Object.freeze([
   }),
   datasetReading("plans-and-companies", {
     "procurement-planning-payload": "procurement_plans",
-    "entity-intelligence-lookup": "vendors",
+    "entity-intelligence-lookup": "record_link_file",
   }),
   fileReading("site-files", {
     construction_notice_projects: ["/data/procurement_project_context.json", "source_scope.solicitations.extract_date"],
@@ -134,6 +134,7 @@ export const RECORD_DATE_READINGS = Object.freeze([
     land_review_estimate: ["/data/zoning_statistics.json", "generated_at"],
     council_matters: ["legislative-matter-lookup", "generated_at"],
   }),
+  Object.freeze({ id: "record-links", store: "record_links", kinds: Object.freeze(["record_links"]) }),
   Object.freeze({ id: "payroll-titles", store: "payroll_titles", kinds: Object.freeze(["payroll_titles"]) }),
   reading("search", "search_federated", { query: MATCHES_NOTHING, limit: 1, scope: ["consultations", "parcels"] }, ["consultations", "parcels"]),
 ]);

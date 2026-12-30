@@ -65,6 +65,10 @@ export const RECORD_KINDS = Object.freeze({
   council_committees: kind("City Council committees", 90, "https://council.nyc.gov/committees/", "When membership changes", "city-council-committee-membership"),
   agencies: kind("City agencies", 45, "https://www.nyc.gov/nyc-resources/agencies.page", "When an agency changes", "nyc-agencies"),
   vendors: kind("Vendors in award notices", 14, CITY_RECORD, "Every weekday", "ocp-recent-contract-awards"),
+  // The full refresh reads the records behind these links twice a day, and an hourly job copies them to
+  // the database the company and agency pages ask. The file moves with the nightly data change.
+  record_links: kind("City records linked to each company and agency", 1, CITY_RECORD, "Every weekday", null),
+  record_link_file: kind("City records linked to each company and agency: the file behind record link pages", 2, CITY_RECORD, "Every weekday", null),
   community_boards: kind("Community boards", 45, COMMUNITY_BOARDS, "When a board changes", "non-council-board-minutes"),
   appointments: kind("City job appointments", 7, CITY_RECORD, "Every weekday", "city-record"),
   council_votes: kind("City Council roll-call votes", 14, "https://legistar.council.nyc.gov/Legislation.aspx", "After each Council vote", null),
