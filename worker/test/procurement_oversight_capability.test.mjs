@@ -344,6 +344,9 @@ test("the notice timing finding is the one worked out from the last reading, wit
     assert.deepEqual(notices.records_read, { "City Record notices": "2026-12-29" });
     const tool = (await callTool({ indicator: id }, env)).structuredContent;
     assert.equal(tool.freshness.as_of, "2026-12-29");
+    // A bid store that throws before it answers leaves the notice figures in place.
+    const broken = { ...env, BID_LEDGER_STORE: {} };
+    assert.equal((await callTool({ indicator: id }, broken)).structuredContent.freshness.as_of, "2026-12-29");
     // The agency table comes from the same reading, and does not ask for the bid figures.
     indicator.agency_rows = { ...indicator.agency_rows, agencies: 3, rows: indicator.agency_rows.rows.slice(0, 3) };
     const rows = await handleProcurementOversight(get(`/procurement/oversight?indicator=${id}&agency_rows=1`), env);

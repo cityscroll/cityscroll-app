@@ -286,7 +286,7 @@ export function workerProcurementOversight(env, modelOverride = null) {
     if (env?.PROCUREMENT_OVERSIGHT_READ_MODEL && typeof env.PROCUREMENT_OVERSIGHT_READ_MODEL === "object") return env.PROCUREMENT_OVERSIGHT_READ_MODEL;
     const sources = [["Published oversight findings", publishedFindings, withPublishedFindings]];
     if (!request.agency && !request.agency_rows) sources.push(["Published bid competition figures", publishedBidCompetition, withPublishedBidCompetition]);
-    const answers = await Promise.allSettled(sources.map(([, read]) => read(env)));
+    const answers = await Promise.allSettled(sources.map(async ([, read]) => read(env)));
     return sources.reduce((model, [name, , put], index) => {
       try {
         if (answers[index].status === "rejected") throw answers[index].reason;
