@@ -1067,7 +1067,7 @@
             "basis": null
           },
           "cityscroll_checked_acquired": {
-            "at": "2026-12-29T09:03:53.623Z",
+            "at": "2026-12-29T13:44:21.097Z",
             "state": "KNOWN",
             "basis": "acquired_at"
           },
@@ -1089,7 +1089,7 @@
         {
           "kind": "warehouse-acquisition-receipt",
           "path": "warehouse/receipts/proof/checkbook_contracts_population_latest.json",
-          "at": "2026-12-29T09:03:53.623Z",
+          "at": "2026-12-29T13:44:21.097Z",
           "status": "succeeded"
         },
         {
@@ -1114,9 +1114,9 @@
           "expected_slots": 2
         },
         "acquisition": {
-          "observed_at": "2026-12-29T09:03:53.623Z",
+          "observed_at": "2026-12-29T13:44:21.097Z",
           "cadence_days": null,
-          "age_days": 0
+          "age_days": -0.19476243055555556
         },
         "receipts": [
           {
@@ -1137,37 +1137,37 @@
           {
             "adapter": "warehouse-acquisition-receipt",
             "run_id": "warehouse/receipts/proof/checkbook_contracts_population_latest.json",
-            "at": "2026-12-29T09:03:53.623Z",
+            "at": "2026-12-29T13:44:21.097Z",
             "status": "succeeded",
             "receipt_ref": "warehouse/receipts/proof/checkbook_contracts_population_latest.json",
             "exact_error": null,
-            "attempt_at": "2026-12-29T09:03:53.623Z",
-            "result_at": "2026-12-29T09:03:53.623Z"
+            "attempt_at": "2026-12-29T13:44:21.097Z",
+            "result_at": "2026-12-29T13:44:21.097Z"
           }
         ],
         "acquisition_receipts": [
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "checkbook-contracts",
-            "observed_at": "2026-12-29T09:03:53.623Z",
+            "observed_at": "2026-12-29T13:44:21.097Z",
             "status": "succeeded",
             "run_id": "warehouse/receipts/proof/checkbook_contracts_population_latest.json",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "clock_kind": "acquisition",
-            "attempt_at": "2026-12-29T09:03:53.623Z",
-            "result_at": "2026-12-29T09:03:53.623Z",
-            "input_vintage": "2026-12-29T09:03:53.623Z"
+            "attempt_at": "2026-12-29T13:44:21.097Z",
+            "result_at": "2026-12-29T13:44:21.097Z",
+            "input_vintage": "2026-12-29T13:44:21.097Z"
           }
         ],
         "clocks": {
           "checked": {
-            "at": "2026-12-29T09:03:53.623Z",
+            "at": "2026-12-29T13:44:21.097Z",
             "state": "KNOWN",
             "basis": "checked_at"
           },
           "acquired": {
-            "at": "2026-12-29T09:03:53.623Z",
+            "at": "2026-12-29T13:44:21.097Z",
             "state": "KNOWN",
             "basis": "acquired_at"
           },
@@ -1500,7 +1500,7 @@
             "basis": null
           },
           "cityscroll_serving": {
-            "at": "2026-08-06T00:03:31.348Z",
+            "at": "2026-12-30T00:57:56.471Z",
             "state": "KNOWN",
             "basis": "warehouse_materialization"
           }
@@ -1517,7 +1517,7 @@
         {
           "kind": "serving-receipt",
           "path": "site/data/official_committee_memberships_lookup.json",
-          "at": "2026-08-06T00:03:31.348Z",
+          "at": "2026-12-30T00:57:56.471Z",
           "status": "current"
         }
       ],
@@ -3812,7 +3812,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "ibo-fiscal-history",
-        "observed_at": "2026-12-30T00:22:56.314Z",
+        "observed_at": "2026-12-29T09:03:53.623Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -3823,15 +3823,15 @@
         "acquisition": {
           "observed_at": "2026-12-30T00:07:00.000Z",
           "cadence_days": null,
-          "age_days": 0.011068449074074074
+          "age_days": -0.6271571412037037
         },
         "receipts": [
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "ibo-fiscal-history",
-            "observed_at": "2026-12-30T00:22:56.314Z",
+            "observed_at": "2026-12-29T09:03:53.623Z",
             "status": "failed",
-            "run_id": "missing:ibo-fiscal-history:2026-12-30T00-22",
+            "run_id": "missing:ibo-fiscal-history:2026-12-29T09-03",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -4087,7 +4087,7 @@
             "basis": null
           },
           "cityscroll_serving": {
-            "at": "2026-08-05T00:00:00.000Z",
+            "at": "2026-12-30T00:56:31.747Z",
             "state": "KNOWN",
             "basis": "warehouse_materialization"
           }
@@ -4104,7 +4104,7 @@
         {
           "kind": "serving-receipt",
           "path": "site/data/mih_project_lookup.json",
-          "at": "2026-08-05T00:00:00.000Z",
+          "at": "2026-12-30T00:56:31.747Z",
           "status": "current"
         }
       ],
@@ -4611,7 +4611,7 @@
             "basis": null
           },
           "cityscroll_checked_acquired": {
-            "at": "2026-12-23T03:17:27.750Z",
+            "at": "2026-12-30T04:55:36.996Z",
             "state": "KNOWN",
             "basis": "acquired_at"
           },
@@ -4632,14 +4632,14 @@
       "evidence": [
         {
           "kind": "warehouse-acquisition-receipt",
-          "path": "warehouse/receipts/proof/community_board_hearing_context_latest.json",
-          "at": "2026-12-23T03:17:27.750Z",
+          "path": "site/data/non_council_outcome_sources/verification_receipts/cb_minutes_publication_probes.json",
+          "at": "2026-12-30T04:55:36.996Z",
           "status": "succeeded"
         },
         {
           "kind": "warehouse-acquisition-receipt",
-          "path": "site/data/non_council_outcome_sources/verification_receipts/cb_minutes_publication_probes.json",
-          "at": "2026-09-06T07:20:20.822Z",
+          "path": "warehouse/receipts/proof/community_board_hearing_context_latest.json",
+          "at": "2026-12-23T03:17:27.750Z",
           "status": "succeeded"
         },
         {
@@ -4664,9 +4664,9 @@
           "expected_slots": 2
         },
         "acquisition": {
-          "observed_at": "2026-12-23T03:17:27.750Z",
+          "observed_at": "2026-12-30T04:55:36.996Z",
           "cadence_days": null,
-          "age_days": 6.240577233796296
+          "age_days": -0.8275853356481482
         },
         "receipts": [
           {
@@ -4685,6 +4685,14 @@
       "operator": {
         "runs": [
           {
+            "adapter": "community-board-minutes-detector",
+            "run_id": "cb-minutes-probes:2026-12-30T04:55:36.996Z",
+            "at": "2026-12-30T04:55:36.996Z",
+            "status": "succeeded",
+            "receipt_ref": "site/data/non_council_outcome_sources/verification_receipts/cb_minutes_publication_probes.json",
+            "exact_error": null
+          },
+          {
             "adapter": "warehouse-acquisition-receipt",
             "run_id": "warehouse/receipts/proof/community_board_hearing_context_latest.json",
             "at": "2026-12-23T03:17:27.750Z",
@@ -4693,17 +4701,20 @@
             "exact_error": null,
             "attempt_at": "2026-12-23T03:17:27.750Z",
             "result_at": "2026-12-23T03:17:27.750Z"
-          },
-          {
-            "adapter": "community-board-minutes-detector",
-            "run_id": "cb-minutes-probes:2026-09-06T07:20:20.822Z",
-            "at": "2026-09-06T07:20:20.822Z",
-            "status": "succeeded",
-            "receipt_ref": "site/data/non_council_outcome_sources/verification_receipts/cb_minutes_publication_probes.json",
-            "exact_error": null
           }
         ],
         "acquisition_receipts": [
+          {
+            "schema": "cityscroll.source_acquisition_receipt.v1",
+            "source_contract_id": "non-council-board-minutes",
+            "observed_at": "2026-12-30T04:55:36.996Z",
+            "status": "succeeded",
+            "run_id": "cb-minutes-probes:2026-12-30T04:55:36.996Z",
+            "publisher_clock_basis": null,
+            "publisher_updated_at": null,
+            "clock_kind": "acquisition",
+            "input_vintage": "2026-12-30T04:55:36.996Z"
+          },
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "non-council-board-minutes",
@@ -4716,27 +4727,16 @@
             "attempt_at": "2026-12-23T03:17:27.750Z",
             "result_at": "2026-12-23T03:17:27.750Z",
             "input_vintage": "2026-12-23T03:17:27.750Z"
-          },
-          {
-            "schema": "cityscroll.source_acquisition_receipt.v1",
-            "source_contract_id": "non-council-board-minutes",
-            "observed_at": "2026-09-06T07:20:20.822Z",
-            "status": "succeeded",
-            "run_id": "cb-minutes-probes:2026-09-06T07:20:20.822Z",
-            "publisher_clock_basis": null,
-            "publisher_updated_at": null,
-            "clock_kind": "acquisition",
-            "input_vintage": "2026-09-06T07:20:20.822Z"
           }
         ],
         "clocks": {
           "checked": {
-            "at": "2026-12-23T03:17:27.750Z",
+            "at": "2026-12-30T04:55:36.996Z",
             "state": "KNOWN",
             "basis": "checked_at"
           },
           "acquired": {
-            "at": "2026-12-23T03:17:27.750Z",
+            "at": "2026-12-30T04:55:36.996Z",
             "state": "KNOWN",
             "basis": "acquired_at"
           },

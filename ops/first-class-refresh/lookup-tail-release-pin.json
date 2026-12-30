@@ -50,7 +50,7 @@
       ]
     },
     {"dataset_id":"community-board-constellation-lookup","release_id":"20261227T164446Z-0d377fee6edf","files":[{"path":"site/data/community_board_constellation_lookup.json","sha256":"60ed1bf6ff6e31bc0c8dc783fabcbbbad01eb0eb2781ea67220d18ea51adbd2c","bytes":597793}]},
-    {"dataset_id":"community-board-geography-lookup","release_id":"20261225T103052Z-210e0fa965c6","files":[{"path":"site/data/community_board_geography_lookup.json","sha256":"be94b21e0135e02755d1bbfa93b44ae39ef211bf45937e13cf2325073d86facc","bytes":1269704}]},
+    {"dataset_id":"community-board-geography-lookup","release_id":"20261229T174138Z-7235aa834a12","files":[{"path":"site/data/community_board_geography_lookup.json","sha256":"bc3fbc88a1cf9c64451054790f2722e5d4d4a004860972d48c20717c6bb5290e","bytes":1269704}]},
     {
       "dataset_id": "community-board-minutes-scorecard",
       "release_id": "20261213T151938Z-9742ff9b1488",
