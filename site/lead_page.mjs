@@ -24,6 +24,7 @@ import {
   projectLeadsOverview,
 } from "../capabilities/leads.mjs";
 import { officialSourceLink } from "./affordance_grammar.mjs";
+import { buildLeadAssistantPrompts, renderAssistantPromptsSection } from "./assistant_prompts.mjs";
 import { renderLeadCiteOrReproduce } from "./cite_or_reproduce.mjs";
 import { renderCivicDocumentAssets, renderCivicDocumentMast, renderNodeFooter } from "./civic_document_chrome.mjs";
 import { crossingHref, LEADS_PAGE_DATA_PATH, LEADS_PAGE_PATH, leadShare } from "./leads_page.mjs";
@@ -104,6 +105,14 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--font-
 .lead-dated-band p+p{margin-top:6px}
 .lead-dated-band-change{color:var(--ink-soft)}
 .lead-doc .cite-reproduce{margin-top:32px}
+.assistant-prompts{margin-top:28px;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px 20px}
+.assistant-prompts-summary{cursor:pointer;font:600 1.05rem/1.4 var(--font-display);color:var(--ink)}
+.assistant-prompts-body{margin-top:14px}
+.assistant-prompts-guide{font-size:.93rem;color:var(--ink-soft)}
+.assistant-prompt-grid{display:grid;gap:16px;margin-top:14px}
+.assistant-prompt-card{padding:14px 16px;background:var(--paper);border:1px solid var(--rule);border-radius:10px}
+.assistant-prompt-card h3{font-size:1rem;margin:0 0 8px}
+.assistant-prompt-text{margin:0 0 10px;padding:12px;border-radius:8px;background:var(--paper-2);border:1px solid var(--rule);font:400 .85rem/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
 .lead-doc .node-footer{margin-top:48px}
 @media(max-width:720px){
 .lead-doc{padding:0 18px 56px}
@@ -276,6 +285,12 @@ export function renderLeadDetailPage(document, slug, { inputSha256 = "", dated =
     downloadStem: lead.slug,
     headingId: "lead-cite-heading",
   });
+  let assistantHtml = "";
+  if (Array.isArray(lead.would_settle_it) && lead.would_settle_it.length && Array.isArray(lead.ordinary_explanations) && lead.ordinary_explanations.length) {
+    assistantHtml = renderAssistantPromptsSection({
+      prompts: buildLeadAssistantPrompts({ lead, datedUrl }),
+    });
+  }
   const crossing = crossingLabel(lead.record_kinds);
 
   return `<!doctype html>
@@ -319,6 +334,7 @@ ${bulletsSectionHtml("ordinary-explanation", "The ordinary explanation", lead.or
 ${bulletsSectionHtml("does-not-show", "What this does not show", lead.does_not_show)}
 ${bulletsSectionHtml("would-settle-it", "What would settle it", lead.would_settle_it)}
 ${goDeeperHtml(lead, siblings)}
+${assistantHtml}
 ${citeRow}
 </main>
 ${renderNodeFooter({ developerLinks: '<a href="/api.html">API and feeds</a>' })}

@@ -7,8 +7,8 @@
  * this module without pulling the replay or as-of code.
  */
 
-const ROW = "[data-cite-reproduce]";
-const COPY_BUTTON = '[data-cite-control="citation"], [data-cite-control="plain-link"], [data-cite-control="dated-link"]';
+const ROW = "[data-cite-reproduce], [data-assistant-prompts]";
+const COPY_BUTTON = '[data-cite-control="citation"], [data-cite-control="plain-link"], [data-cite-control="dated-link"], [data-cite-control="assistant-prompt"]';
 const PNG_BUTTON = '[data-cite-control="card-png"]';
 const CARD_WIDTH = 1920;
 const CARD_HEIGHT = 1080;
