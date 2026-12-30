@@ -365,7 +365,7 @@
       "expires_at": "2027-12-31",
       "path": "tools/gated_dataset_release.mjs",
       "symbol": "publishWithManifest",
-      "code_digest": "2448798cf8b71135d7e72556bd5a7e0cc789bed68a54f5c9f494bf4eca212a65"
+      "code_digest": "e8d502223bf744d2c3da2631b3b4c5bd734617cd30d7c057ec44af8958a62731"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -454,7 +454,7 @@
       "expires_at": "2027-12-31",
       "path": "tools/gated_dataset_release.mjs",
       "symbol": "<module>",
-      "code_digest": "56b6a26cc6617a5e9999a63d8e42181b59ccd1542a2e9f4d07fd1a3f9ef6eb2d"
+      "code_digest": "c61ec31927ffbe2e908ea8fef4167271d823ee75eadfa18f30094f4a390295fd"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2802,7 +2802,7 @@
       "expires_at": "2027-12-31",
       "path": "tools/publish_data_release.mjs",
       "symbol": "main",
-      "code_digest": "3e1e84167089b0a58655b705e992393ccc3de7121536bc82e85d862ab8646f59"
+      "code_digest": "6f3660a68bc380c9bfa3ac0714ba98f2a19c4d2806233e88e92c52bd09bdb5a0"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2849,7 +2849,7 @@
       "expires_at": "2027-12-31",
       "path": "tools/publish_data_release.mjs",
       "symbol": "<module>",
-      "code_digest": "3848def94f6956351a676eeb1a03646cbf17871a8c67f4c669ae7f0aa5b31aec"
+      "code_digest": "d97745c9f7a17e7d8c522d868a2f6ecfdb235542f77591c3127ee70f4ebc13c9"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -14804,7 +14804,7 @@
         }
       },
       "expires_at": "2027-12-31",
-      "code_digest": "ea3355839dd7c2b5ede67efd8528eedff41927b730853cced9c4f43e14711e34",
+      "code_digest": "6ceb93e5e61b8d0a71344c598cbb21ebad62261096c0ba320090803f93a76244",
       "evidence_digest": "d4aa3be8215a7707426fe34ca35a4611b877e104e8ad624c6c2ce820885fdcf3"
     },
     {
@@ -14851,8 +14851,55 @@
         }
       },
       "expires_at": "2027-12-31",
-      "code_digest": "81f14046c7a1ea16f01a801562944b7a19aa7aea69f5641cc5eada1be2c77c9d",
+      "code_digest": "de6f7c952d359229543242565ada727bbf28d44ae3da5d104d2871323d2ff3d1",
       "evidence_digest": "d4aa3be8215a7707426fe34ca35a4611b877e104e8ad624c6c2ce820885fdcf3"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_files": 300,
+        "unit": "dataset files"
+      },
+      "budget": {
+        "value": 150,
+        "unit": "ms"
+      },
+      "rationale": "Publishing a dataset hashes its files, lists the objects the live release holds and asks the store about the others. Five samples of a 300-file local publish stayed under 100 ms; the time of a real release is spent waiting for the store.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "300 synthetic files of 60 kB in a local store; each sample publishes them again with 150 changed",
+        "sampling": "Two warm-up runs, then five timed calls of publishDatasetRelease, each in a new process.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "5962615aedcc7fc85789502e08b92962ee870e2f7977fac109dc6f1ff4ddaa95",
+          "revisions": {
+            "candidate": "lead-cases-in-fewer-files"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 46,
+            "unit": "MiB process rss"
+          },
+          "samples": [
+            43.005041999999996,
+            44.247209000000005,
+            52.662833000000006,
+            43.683707999999996,
+            44.334958
+          ],
+          "median": 44.247209000000005
+        }
+      },
+      "evidence_digest": "c71ac016510cea86c9573dce7f50a814c4547daa780e009bd448e27a9f2761ca",
+      "expires_at": "2027-12-31",
+      "path": "tools/publish_data_release.mjs",
+      "symbol": "publishDatasetRelease",
+      "code_digest": "2e8b54925e164c118e865f11272c5011d6802feda95b52bb1518a3a4304309d3"
     }
   ]
 }
