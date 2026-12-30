@@ -1023,6 +1023,7 @@
 /site/use-with-ai/
 /site/vendor/
 /site/vendor_capability_page.mjs
+/site/vendor_contract_record_section.mjs
 /site/vendor_document.mjs
 /site/vendor_footprint.mjs
 /site/vendor_payments_section.mjs
@@ -1224,6 +1225,7 @@
 /worker/src/translate.mjs
 /worker/src/unsubscribe.mjs
 /worker/src/usage.mjs
+/worker/src/vendor_contract_record.mjs
 /worker/src/vendor_payments.mjs
 /worker/src/vendor_profile.mjs
 /worker/src/worker.mjs

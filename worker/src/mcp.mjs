@@ -77,6 +77,8 @@ import { executeProcurementOversight, formatProcurementOversightText } from "../
 import { mcpProcurementOversightInput, workerProcurementOversight } from "./procurement_oversight.mjs";
 import { executeVendorPayments, formatVendorPaymentsBlock, formatVendorPaymentsText } from "../../capabilities/vendor_payments.mjs";
 import { mcpVendorPaymentsInput, workerVendorPayments } from "./vendor_payments.mjs";
+import { executeVendorContractRecord, formatVendorContractRecordText } from "../../capabilities/vendor_contract_record.mjs";
+import { mcpVendorContractRecordInput, workerVendorContractRecord } from "./vendor_contract_record.mjs";
 import { bidOpeningsBesideContracts, executeBidOpeningsBrowse, formatBidOpeningsText, mcpBidOpeningsBrowse, mcpBidOpeningsBrowseInput } from "./bid_openings.mjs";
 import { executeCapitalProject, formatCapitalProjectText } from "../../capabilities/capital_projects.mjs";
 import { mcpCapitalProjectInput, workerCapitalProjects } from "./capital_projects.mjs";
@@ -676,6 +678,14 @@ async function answerTool(env, req, name, args, { federatedProvider, dated }) {
         return structuredResult(result, formatVendorPaymentsText(result));
       } catch (error) {
         return toolError(error?.message || "Vendor payment request is invalid.");
+      }
+    }
+    case "get_vendor_contract_record": {
+      try {
+        const result = await executeVendorContractRecord(workerVendorContractRecord(env), mcpVendorContractRecordInput(args));
+        return structuredResult(result, formatVendorContractRecordText(result));
+      } catch (error) {
+        return toolError(error?.message || "Vendor contract record request is invalid.");
       }
     }
     case "get_mta_contracts": {

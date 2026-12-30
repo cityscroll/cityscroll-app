@@ -6,6 +6,7 @@ import { vendorStem, vendorStemMatchKey } from "../../site/vendor_stem.mjs";
 import { readVendorEvidence } from "./lib/vendor_document_evidence.mjs";
 import { isDataPlaneEnabled } from "./lib/data_plane_origin.mjs";
 import { vendorDossierPayments } from "./vendor_payments.mjs";
+import { vendorDossierContractRecord } from "./vendor_contract_record.mjs";
 import { loadAnalyticalProjectionDocument } from "../../site/analytical_projection_shards.mjs";
 import {
   composeProcurementBrowseCapabilityContract,
@@ -739,9 +740,16 @@ async function withVendorDocument(result, env, stem) {
   const registered = result.results.length ? null : await vendorRegisteredFallback(env, stem).catch(() => null);
   const signal = AbortSignal.timeout(2000);
   const readFile = env?.VENDOR_EVIDENCE_READER || ((path) => readAnalyticalProjectionJson(env, path, { signal }));
+  const pageRef = `vendor:stem:${encodeURIComponent(stem)}`;
   const payments = isDataPlaneEnabled(env)
-    ? vendorDossierPayments(env, `vendor:stem:${encodeURIComponent(stem)}`).catch((error) => {
+    ? vendorDossierPayments(env, pageRef).catch((error) => {
       console.error("vendor payment totals unavailable for page:", String(error?.message || error));
+      return null;
+    })
+    : null;
+  const contractRecord = isDataPlaneEnabled(env)
+    ? vendorDossierContractRecord(env, pageRef).catch((error) => {
+      console.error("vendor contract record unavailable for page:", String(error?.message || error));
       return null;
     })
     : null;
@@ -759,6 +767,7 @@ async function withVendorDocument(result, env, stem) {
     ...(!result.results.length && !registered ? { registered_fallback_unavailable: true } : {}),
     vendor_evidence: vendorEvidence,
     vendor_payments: await payments,
+    vendor_contract_record: await contractRecord,
   };
 }
 

@@ -151,6 +151,7 @@ import { handleCitedPassages } from "./cited_retrieval.mjs";
 import { handleContract, handleContractsAnalysis, handleContractsBrowse } from "./contracts.mjs";
 import { handleContractClock, handleProcurementOversight, handleProposedRetroactive } from "./procurement_oversight.mjs";
 import { handleVendorPayments } from "./vendor_payments.mjs";
+import { handleVendorContractRecord } from "./vendor_contract_record.mjs";
 import { handleBidOpenings } from "./bid_openings.mjs";
 import { handleCapitalProjects } from "./capital_projects.mjs";
 import { handleMtaContracts } from "./mta_contracts.mjs";
@@ -655,6 +656,7 @@ const worker = {
     if (pathname === "/procurement/oversight/contract-clock") return handleContractClock(request, env);
     if (pathname === "/procurement/oversight") return handleProcurementOversight(request, env);
     if (pathname === "/vendor-payments") return handleVendorPayments(request, env);
+    if (pathname === "/vendor-contract-record") return handleVendorContractRecord(request, env);
     if (pathname === "/capital-projects") return handleCapitalProjects(request, env);
     if (pathname === "/mta-contracts") return handleMtaContracts(request, env);
     if (pathname === "/land-project") return handleLandProject(request, env);

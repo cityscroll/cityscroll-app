@@ -87,6 +87,7 @@ export const RECORD_DATE_READINGS = Object.freeze([
   }),
   reading("contract-totals", "analyze_contracts", { group_by: "agency", measure: "count", limit: 1 }, ["contract_totals"]),
   reading("payments", "get_vendor_payments", { company: "construction" }, ["payments"]),
+  reading("vendor-contract-record", "get_vendor_contract_record", { company: "construction" }, ["vendor_contract_record"]),
   reading("bids", "browse_bid_openings", { agency: "DOT", limit: 1 }, ["bid_openings"]),
   reading("capital-projects", "get_capital_project", { project: "RED-366" }, ["capital_projects"]),
   reading("mta-contracts", "get_mta_contracts", { contract: "C3PSC-96-2439" }, ["mta_annual_contracts"]),

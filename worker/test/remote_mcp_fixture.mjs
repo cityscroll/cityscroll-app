@@ -27,6 +27,9 @@ import { mcpProcurementOversightInput, workerProcurementOversight } from "../src
 import { executeVendorPayments } from "../../capabilities/vendor_payments.mjs";
 import { mcpVendorPaymentsInput, workerVendorPayments } from "../src/vendor_payments.mjs";
 import { vendorPaymentsDataPlane } from "./vendor_payments_fixture.mjs";
+import { executeVendorContractRecord } from "../../capabilities/vendor_contract_record.mjs";
+import { mcpVendorContractRecordInput, workerVendorContractRecord } from "../src/vendor_contract_record.mjs";
+import { vendorContractRecordFiles } from "./vendor_contract_record_fixture.mjs";
 import { executeCapitalProject } from "../../capabilities/capital_projects.mjs";
 import { mcpCapitalProjectInput, workerCapitalProjects } from "../src/capital_projects.mjs";
 import { capitalProjectFiles } from "./capital_projects_fixture.mjs";
@@ -118,6 +121,11 @@ export const CAPABILITY_TOOL_CASES = Object.freeze([
     capabilityReference: "vendor.payments.get@1",
     name: "get_vendor_payments",
     arguments: Object.freeze({ company: "AECOM USA Inc" }),
+  }),
+  Object.freeze({
+    capabilityReference: "vendor.contract_record.get@1",
+    name: "get_vendor_contract_record",
+    arguments: Object.freeze({ company: "NORTH PIER BUILDERS INC" }),
   }),
   // Answered from a published slice of the State's yearly list of MTA contracts.
   Object.freeze({
@@ -428,7 +436,7 @@ export function createRemoteMcpFixtureEnv() {
   return {
     env: {
       ...vendorPaymentsDataPlane({
-        files: { ...capitalProjectFiles(), ...mtaContractFiles(), ...contractsEndingFiles(), ...leadCaseFiles() },
+        files: { ...capitalProjectFiles(), ...mtaContractFiles(), ...contractsEndingFiles(), ...leadCaseFiles(), ...vendorContractRecordFiles() },
         releases: {
           "dob-cofo-lookup": "20261229T235053Z-fixture00013",
           "tax-lien-sale-bbl": "20261229T235249Z-fixture00014",
@@ -585,6 +593,10 @@ export async function directCapabilityResults(env) {
   results.set("get_vendor_payments", await executeVendorPayments(
     workerVendorPayments(env),
     mcpVendorPaymentsInput(argsFor("get_vendor_payments")),
+  ));
+  results.set("get_vendor_contract_record", await executeVendorContractRecord(
+    workerVendorContractRecord(env),
+    mcpVendorContractRecordInput(argsFor("get_vendor_contract_record")),
   ));
   results.set("browse_bid_openings", await executeBidOpeningsBrowse(
     mcpBidOpeningsBrowse(env),

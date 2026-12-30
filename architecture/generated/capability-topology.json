@@ -2277,6 +2277,129 @@
       ]
     },
     {
+      "reference": "vendor.contract_record.get@1",
+      "id": "vendor.contract_record.get",
+      "version": "1.0.0",
+      "owner": "procurement",
+      "operation": "read",
+      "authority": {
+        "class": "public-read",
+        "sideEffect": "none",
+        "approval": "none"
+      },
+      "cost": {
+        "class": "bounded-object-read",
+        "machineFanOut": "low"
+      },
+      "input_schema": "cityscroll.capability.vendor_contract_record_get.input.v1",
+      "output_schema": "cityscroll.capability.vendor_contract_record_get.output.v1",
+      "bounds": {
+        "input": {
+          "companyMaximumLength": 240,
+          "contractOffset": "non-negative integer",
+          "contractLimit": 50
+        },
+        "output": {
+          "maximumPrintedNames": 12,
+          "maximumStrata": 24,
+          "maximumAgencies": 25,
+          "maximumAwardMethods": 20,
+          "maximumFiscalYears": 20,
+          "maximumAboveOriginal": 24,
+          "maximumStatuses": 8,
+          "maximumMatches": 10,
+          "maximumContracts": 50,
+          "maximumBytes": 57344
+        }
+      },
+      "examples": [
+        {
+          "input": {
+            "company": "North Pier Builders Inc"
+          },
+          "output": {
+            "availability": "available",
+            "matched_by": "exact_name",
+            "measure": "registered_contract_amount",
+            "contracts": 3
+          }
+        },
+        {
+          "input": {
+            "company": "north pier"
+          },
+          "output": {
+            "availability": "several_matches",
+            "maximumMatches": 10
+          }
+        }
+      ],
+      "availability": [
+        "available",
+        "several_matches",
+        "not_found",
+        "unavailable"
+      ],
+      "provenance": {
+        "readModel": "vendor contract record release in the data store",
+        "identity": "record.slug, the vendor name with case, spacing and punctuation folded",
+        "sourceObservation": "record.record.url and record.record.sha256, the published record the answer was read from",
+        "coverage": "registered Checkbook NYC expense contracts, fiscal years 2010 through 2026, one row per contract under the prime vendor printed on it; subcontractor rows are a separate block and add to no prime figure"
+      },
+      "freshness": {
+        "owner": "vendor contract record release",
+        "projection": "freshness.as_of is when the capture behind the record was read"
+      },
+      "provider": {
+        "id": "worker-r2.vendor-contract-record.get",
+        "module": "worker/src/vendor_contract_record.mjs",
+        "export": "workerVendorContractRecord",
+        "store": "published vendor contract record in the data store",
+        "readModel": "cityscroll.vendor_contract_record.v1"
+      },
+      "adapters": [
+        {
+          "id": "worker-http.vendor-contract-record@1",
+          "module": "worker/src/vendor_contract_record.mjs",
+          "kind": "http-route",
+          "route": "GET /vendor-contract-record",
+          "surface": "A company's registered contract record with the City",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "one company's registered contract record, with strata kept apart"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "the record in sentences, with the ceiling stated and the contract list paged"
+            }
+          ]
+        },
+        {
+          "id": "mcp.get_vendor_contract_record@1",
+          "module": "worker/src/mcp.mjs",
+          "kind": "mcp-tool",
+          "tool": "get_vendor_contract_record",
+          "route": "POST /mcp",
+          "surface": "MCP",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "one company's registered contract record, with strata kept apart"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "the record in sentences, with the ceiling stated and the contract list paged"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "reference": "bid_openings.browse@1",
       "id": "bid_openings.browse",
       "version": "1.1.0",
@@ -3744,6 +3867,64 @@
           {
             "input": {
               "company": "engineering"
+            },
+            "output": {
+              "availability": "several_matches",
+              "maximumMatches": 10
+            }
+          }
+        ],
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "store_access": "provider-only"
+      },
+      {
+        "name": "get_vendor_contract_record",
+        "operation_class": "read",
+        "authority_class": "public_read",
+        "schema_reference": "vendor.contract_record.get@1",
+        "capability_reference": "vendor.contract_record.get@1",
+        "adapter_id": "mcp.get_vendor_contract_record@1",
+        "contract_reference": null,
+        "pilot_exception": null,
+        "bounds": {
+          "input": {
+            "companyMaximumLength": 240,
+            "contractOffset": "non-negative integer",
+            "contractLimit": 50
+          },
+          "output": {
+            "maximumPrintedNames": 12,
+            "maximumStrata": 24,
+            "maximumAgencies": 25,
+            "maximumAwardMethods": 20,
+            "maximumFiscalYears": 20,
+            "maximumAboveOriginal": 24,
+            "maximumStatuses": 8,
+            "maximumMatches": 10,
+            "maximumContracts": 50,
+            "maximumBytes": 57344
+          }
+        },
+        "examples": [
+          {
+            "input": {
+              "company": "North Pier Builders Inc"
+            },
+            "output": {
+              "availability": "available",
+              "matched_by": "exact_name",
+              "measure": "registered_contract_amount",
+              "contracts": 3
+            }
+          },
+          {
+            "input": {
+              "company": "north pier"
             },
             "output": {
               "availability": "several_matches",

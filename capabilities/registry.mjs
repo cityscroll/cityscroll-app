@@ -16,6 +16,7 @@ import { RULES_BROWSE_CAPABILITY } from "./rules.mjs";
 import { EXAMS_BROWSE_CAPABILITY } from "./exams.mjs";
 import { PROCUREMENT_OVERSIGHT_CAPABILITY } from "./procurement_oversight.mjs";
 import { VENDOR_PAYMENTS_CAPABILITY } from "./vendor_payments.mjs";
+import { VENDOR_CONTRACT_RECORD_CAPABILITY } from "./vendor_contract_record.mjs";
 import { BID_OPENINGS_BROWSE_CAPABILITY } from "./bid_openings.mjs";
 import { CAPITAL_PROJECT_CAPABILITY } from "./capital_projects.mjs";
 import { MTA_CONTRACTS_CAPABILITY } from "./mta_contracts.mjs";
@@ -91,6 +92,7 @@ export const CAPABILITY_REGISTRY = deepFreeze([
   EXAMS_BROWSE_CAPABILITY,
   PROCUREMENT_OVERSIGHT_CAPABILITY,
   VENDOR_PAYMENTS_CAPABILITY,
+  VENDOR_CONTRACT_RECORD_CAPABILITY,
   BID_OPENINGS_BROWSE_CAPABILITY,
   CAPITAL_PROJECT_CAPABILITY,
   MTA_CONTRACTS_CAPABILITY,

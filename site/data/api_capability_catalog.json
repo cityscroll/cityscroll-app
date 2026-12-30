@@ -3335,6 +3335,186 @@
       ]
     },
     {
+      "reference": "vendor.contract_record.get@1",
+      "id": "vendor.contract_record.get",
+      "version": "1.0.0",
+      "title": "Vendor Contract Record Get",
+      "description": "What is this company's contract record with the City? Give a company name in any spelling. You get the printed spellings, the first and last fiscal year, how many distinct contracts, and the contracts and current registered dollars by stratum and document code, by agency, by award method, and by fiscal year. Amounts of different strata are not added. You also get contracts whose current amount is above the original, registration timing (more than 30, 90 and 365 days after the start date, and after the end date), a separate subcontractor block when the company is named on one, and one page of the contract list. A registered amount is a ceiling, not money the City paid. A spelling is not an identity. If several vendors match, it lists them and adds nothing up.",
+      "owner": "procurement",
+      "operation": "read",
+      "authority": {
+        "class": "public-read",
+        "sideEffect": "none",
+        "approval": "none"
+      },
+      "cost": {
+        "class": "bounded-object-read",
+        "machineFanOut": "low"
+      },
+      "input_schema": "cityscroll.capability.vendor_contract_record_get.input.v1",
+      "input_contract": {
+        "schema": "cityscroll.capability.vendor_contract_record_get.input.v1",
+        "filters": {
+          "company": "a company name in any spelling, or a vendor id from organizations.browse@1",
+          "contract_offset": "where the contract list page starts; use next_offset from the previous answer",
+          "contract_limit": "how many contracts to return, at most 50"
+        },
+        "limits": {
+          "companyMaximumLength": 240,
+          "maximumPrintedNames": 12,
+          "maximumStrata": 24,
+          "maximumAgencies": 25,
+          "maximumAwardMethods": 20,
+          "maximumFiscalYears": 20,
+          "maximumAboveOriginal": 24,
+          "maximumStatuses": 8,
+          "maximumMatches": 10,
+          "defaultContracts": 25,
+          "maximumContracts": 50,
+          "maximumResponseBytes": 57344
+        }
+      },
+      "output_schema": "cityscroll.capability.vendor_contract_record_get.output.v1",
+      "output_contract": {
+        "schema": "cityscroll.capability.vendor_contract_record_get.output.v1",
+        "fields": [
+          "capability_reference",
+          "availability",
+          "company",
+          "measure",
+          "matched_by",
+          "record",
+          "matches",
+          "coverage",
+          "freshness",
+          "error"
+        ],
+        "availability": [
+          "available",
+          "several_matches",
+          "not_found",
+          "unavailable"
+        ],
+        "matchedBy": [
+          "exact_name",
+          "company_name",
+          "only_match"
+        ],
+        "representations": [
+          {
+            "id": "json",
+            "mediaType": "application/json",
+            "projection": "one company's registered contract record, with strata kept apart"
+          },
+          {
+            "id": "text-summary",
+            "mediaType": "text/plain",
+            "projection": "the record in sentences, with the ceiling stated and the contract list paged"
+          }
+        ],
+        "recordStates": "registered amounts are exact dollars as two-decimal text and are ceilings, not money paid; strata and document codes are listed side by side and are never added; spellings that differ only in case, spacing or punctuation are one vendor; a spelling is not an identity; several_matches lists vendors by name and adds nothing up; the withheld placeholder name is not shown"
+      },
+      "bounds": {
+        "input": {
+          "companyMaximumLength": 240,
+          "contractOffset": "non-negative integer",
+          "contractLimit": 50
+        },
+        "output": {
+          "maximumPrintedNames": 12,
+          "maximumStrata": 24,
+          "maximumAgencies": 25,
+          "maximumAwardMethods": 20,
+          "maximumFiscalYears": 20,
+          "maximumAboveOriginal": 24,
+          "maximumStatuses": 8,
+          "maximumMatches": 10,
+          "maximumContracts": 50,
+          "maximumBytes": 57344
+        }
+      },
+      "examples": [
+        {
+          "input": {
+            "company": "North Pier Builders Inc"
+          },
+          "output": {
+            "availability": "available",
+            "matched_by": "exact_name",
+            "measure": "registered_contract_amount",
+            "contracts": 3
+          }
+        },
+        {
+          "input": {
+            "company": "north pier"
+          },
+          "output": {
+            "availability": "several_matches",
+            "maximumMatches": 10
+          }
+        }
+      ],
+      "provenance": {
+        "readModel": "vendor contract record release in the data store",
+        "identity": "record.slug, the vendor name with case, spacing and punctuation folded",
+        "sourceObservation": "record.record.url and record.record.sha256, the published record the answer was read from",
+        "coverage": "registered Checkbook NYC expense contracts, fiscal years 2010 through 2026, one row per contract under the prime vendor printed on it; subcontractor rows are a separate block and add to no prime figure"
+      },
+      "freshness": {
+        "owner": "vendor contract record release",
+        "projection": "freshness.as_of is when the capture behind the record was read"
+      },
+      "provider": {
+        "id": "worker-r2.vendor-contract-record.get",
+        "module": "worker/src/vendor_contract_record.mjs",
+        "export": "workerVendorContractRecord",
+        "store": "published vendor contract record in the data store",
+        "readModel": "cityscroll.vendor_contract_record.v1"
+      },
+      "transports": [
+        {
+          "id": "worker-http.vendor-contract-record@1",
+          "module": "worker/src/vendor_contract_record.mjs",
+          "kind": "http-route",
+          "route": "GET /vendor-contract-record",
+          "surface": "A company's registered contract record with the City",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "one company's registered contract record, with strata kept apart"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "the record in sentences, with the ceiling stated and the contract list paged"
+            }
+          ]
+        },
+        {
+          "id": "mcp.get_vendor_contract_record@1",
+          "module": "worker/src/mcp.mjs",
+          "kind": "mcp-tool",
+          "tool": "get_vendor_contract_record",
+          "route": "POST /mcp",
+          "surface": "MCP",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "one company's registered contract record, with strata kept apart"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "the record in sentences, with the ceiling stated and the contract list paged"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "reference": "bid_openings.browse@1",
       "id": "bid_openings.browse",
       "version": "1.1.0",

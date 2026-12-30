@@ -780,6 +780,32 @@
       "schema": "cityscroll.integration_recipe.v1",
       "id": "procurement.capability-recipe",
       "family": "procurement",
+      "capability_reference": "vendor.contract_record.get@1",
+      "method": "vendorContractRecordGet",
+      "input": {
+        "company": "North Pier Builders Inc"
+      },
+      "bounded_output": {
+        "availability": "available",
+        "matched_by": "exact_name",
+        "measure": "registered_contract_amount",
+        "contracts": 3
+      },
+      "output_schema": "schemas/vendor_contract_record_get.output.schema.json",
+      "availability": [
+        "available",
+        "several_matches",
+        "not_found",
+        "unavailable"
+      ],
+      "canonical_link_fields": [],
+      "canonical_link_policy": "Validated responses are returned without projection; canonical links remain in their public response fields.",
+      "evidence_class": "local_contract"
+    },
+    {
+      "schema": "cityscroll.integration_recipe.v1",
+      "id": "procurement.capability-recipe",
+      "family": "procurement",
       "capability_reference": "bid_openings.browse@1",
       "method": "bidOpeningsBrowse",
       "input": {

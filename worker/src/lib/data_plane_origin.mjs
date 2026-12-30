@@ -22,6 +22,7 @@ import {
 import { handleCapitalProjectRequest } from "./capital_project_history.mjs";
 import { handleMtaContractRequest } from "./mta_contracts.mjs";
 import { handleVendorPaymentRequest } from "./vendor_payments.mjs";
+import { handleVendorContractRecordRequest } from "./vendor_contract_record.mjs";
 
 const DEFAULT_CHANNEL_CACHE_TTL_MS = 30_000;
 
@@ -129,6 +130,7 @@ export async function handleDataPlaneRequest(request, env, {
   const route = manifest.routes[servedPath];
   if (!route) {
     return (await handleVendorPaymentRequest(request, env, servedPath, manifest))
+      ?? (await handleVendorContractRecordRequest(request, env, servedPath, manifest))
       ?? (await handleCapitalProjectRequest(request, env, servedPath, manifest))
       ?? handleMtaContractRequest(request, env, servedPath, manifest);
   }

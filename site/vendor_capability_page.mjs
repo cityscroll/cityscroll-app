@@ -32,6 +32,7 @@ import {
   vendorSubtitle,
 } from "./vendor_document.mjs";
 import { renderVendorPayments, vendorPaidText } from "./vendor_payments_section.mjs";
+import { renderVendorContractRecord } from "./vendor_contract_record_section.mjs";
 import { vendorStem } from "./vendor_stem.mjs";
 import { recordCardHTML } from "./record_card.mjs";
 import { readDataPlaneJson } from "../worker/src/lib/data_plane_json.mjs";
@@ -357,6 +358,7 @@ export function vendorPageXmlPayload(view) {
     award_total: view.award_total ?? null,
     as_of: view.as_of || "",
     ...(view.payments ? { city_payments: view.payments } : {}),
+    ...(view.contract_record ? { contract_record: view.contract_record } : {}),
     ...(view.corporate_entity ? { corporate_entity: view.corporate_entity } : {}),
     ...(view.checkbook_spending ? { checkbook_spending: view.checkbook_spending } : {}),
     ...(view.checkbook_mwbe ? { checkbook_mwbe: view.checkbook_mwbe } : {}),
@@ -508,12 +510,13 @@ function provenanceMeta(view, buildCommit) {
   return `\n  <meta name="input-sha256" content="${input}">${build}`;
 }
 
-/** Payments come first when the City has paid the company, then its contracts. */
+/** Payments come first when the City has paid the company, then its contract record, then its contracts. */
 function vendorPageSections(view) {
   const facts = `${renderVendorCorporateEntity(view)}${renderVendorEvidence(view)}`;
+  const contractRecord = view.contract_record ? renderVendorContractRecord(view.contract_record) : "";
   return view.payments
-    ? `${renderVendorPayments(view.payments)}${renderVendorContracts(view)}${facts}`
-    : `${renderVendorKpis(view)}${facts}${renderVendorContracts(view)}`;
+    ? `${renderVendorPayments(view.payments)}${contractRecord}${renderVendorContracts(view)}${facts}`
+    : `${renderVendorKpis(view)}${facts}${contractRecord}${renderVendorContracts(view)}`;
 }
 
 /**
@@ -532,7 +535,7 @@ export function renderVendorCapabilityPage(view, options = {}) {
       subjectRef: options.subjectRef || view.subject_ref || null,
       pagePath: view.canonical_href,
     })}${renderVendorCiteOrReproduce(view)}`
-    : `${view.payments ? renderVendorPayments(view.payments) : ""}${renderVendorEvidence(view)}${renderVendorStateBody(view)}`;
+    : `${view.payments ? renderVendorPayments(view.payments) : ""}${view.contract_record ? renderVendorContractRecord(view.contract_record) : ""}${renderVendorEvidence(view)}${renderVendorStateBody(view)}`;
   return renderCapabilityPageShell({
     route: view.canonical_href,
     title: `${view.name} · Vendor`,

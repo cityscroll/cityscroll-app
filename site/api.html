@@ -3471,6 +3471,186 @@ rate-limited and cached, and none touches a paid service. Base URL: <code>https:
       ]
     },
     {
+      "reference": "vendor.contract_record.get@1",
+      "id": "vendor.contract_record.get",
+      "version": "1.0.0",
+      "title": "Vendor Contract Record Get",
+      "description": "What is this company's contract record with the City? Give a company name in any spelling. You get the printed spellings, the first and last fiscal year, how many distinct contracts, and the contracts and current registered dollars by stratum and document code, by agency, by award method, and by fiscal year. Amounts of different strata are not added. You also get contracts whose current amount is above the original, registration timing (more than 30, 90 and 365 days after the start date, and after the end date), a separate subcontractor block when the company is named on one, and one page of the contract list. A registered amount is a ceiling, not money the City paid. A spelling is not an identity. If several vendors match, it lists them and adds nothing up.",
+      "owner": "procurement",
+      "operation": "read",
+      "authority": {
+        "class": "public-read",
+        "sideEffect": "none",
+        "approval": "none"
+      },
+      "cost": {
+        "class": "bounded-object-read",
+        "machineFanOut": "low"
+      },
+      "input_schema": "cityscroll.capability.vendor_contract_record_get.input.v1",
+      "input_contract": {
+        "schema": "cityscroll.capability.vendor_contract_record_get.input.v1",
+        "filters": {
+          "company": "a company name in any spelling, or a vendor id from organizations.browse@1",
+          "contract_offset": "where the contract list page starts; use next_offset from the previous answer",
+          "contract_limit": "how many contracts to return, at most 50"
+        },
+        "limits": {
+          "companyMaximumLength": 240,
+          "maximumPrintedNames": 12,
+          "maximumStrata": 24,
+          "maximumAgencies": 25,
+          "maximumAwardMethods": 20,
+          "maximumFiscalYears": 20,
+          "maximumAboveOriginal": 24,
+          "maximumStatuses": 8,
+          "maximumMatches": 10,
+          "defaultContracts": 25,
+          "maximumContracts": 50,
+          "maximumResponseBytes": 57344
+        }
+      },
+      "output_schema": "cityscroll.capability.vendor_contract_record_get.output.v1",
+      "output_contract": {
+        "schema": "cityscroll.capability.vendor_contract_record_get.output.v1",
+        "fields": [
+          "capability_reference",
+          "availability",
+          "company",
+          "measure",
+          "matched_by",
+          "record",
+          "matches",
+          "coverage",
+          "freshness",
+          "error"
+        ],
+        "availability": [
+          "available",
+          "several_matches",
+          "not_found",
+          "unavailable"
+        ],
+        "matchedBy": [
+          "exact_name",
+          "company_name",
+          "only_match"
+        ],
+        "representations": [
+          {
+            "id": "json",
+            "mediaType": "application/json",
+            "projection": "one company's registered contract record, with strata kept apart"
+          },
+          {
+            "id": "text-summary",
+            "mediaType": "text/plain",
+            "projection": "the record in sentences, with the ceiling stated and the contract list paged"
+          }
+        ],
+        "recordStates": "registered amounts are exact dollars as two-decimal text and are ceilings, not money paid; strata and document codes are listed side by side and are never added; spellings that differ only in case, spacing or punctuation are one vendor; a spelling is not an identity; several_matches lists vendors by name and adds nothing up; the withheld placeholder name is not shown"
+      },
+      "bounds": {
+        "input": {
+          "companyMaximumLength": 240,
+          "contractOffset": "non-negative integer",
+          "contractLimit": 50
+        },
+        "output": {
+          "maximumPrintedNames": 12,
+          "maximumStrata": 24,
+          "maximumAgencies": 25,
+          "maximumAwardMethods": 20,
+          "maximumFiscalYears": 20,
+          "maximumAboveOriginal": 24,
+          "maximumStatuses": 8,
+          "maximumMatches": 10,
+          "maximumContracts": 50,
+          "maximumBytes": 57344
+        }
+      },
+      "examples": [
+        {
+          "input": {
+            "company": "North Pier Builders Inc"
+          },
+          "output": {
+            "availability": "available",
+            "matched_by": "exact_name",
+            "measure": "registered_contract_amount",
+            "contracts": 3
+          }
+        },
+        {
+          "input": {
+            "company": "north pier"
+          },
+          "output": {
+            "availability": "several_matches",
+            "maximumMatches": 10
+          }
+        }
+      ],
+      "provenance": {
+        "readModel": "vendor contract record release in the data store",
+        "identity": "record.slug, the vendor name with case, spacing and punctuation folded",
+        "sourceObservation": "record.record.url and record.record.sha256, the published record the answer was read from",
+        "coverage": "registered Checkbook NYC expense contracts, fiscal years 2010 through 2026, one row per contract under the prime vendor printed on it; subcontractor rows are a separate block and add to no prime figure"
+      },
+      "freshness": {
+        "owner": "vendor contract record release",
+        "projection": "freshness.as_of is when the capture behind the record was read"
+      },
+      "provider": {
+        "id": "worker-r2.vendor-contract-record.get",
+        "module": "worker/src/vendor_contract_record.mjs",
+        "export": "workerVendorContractRecord",
+        "store": "published vendor contract record in the data store",
+        "readModel": "cityscroll.vendor_contract_record.v1"
+      },
+      "transports": [
+        {
+          "id": "worker-http.vendor-contract-record@1",
+          "module": "worker/src/vendor_contract_record.mjs",
+          "kind": "http-route",
+          "route": "GET /vendor-contract-record",
+          "surface": "A company's registered contract record with the City",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "one company's registered contract record, with strata kept apart"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "the record in sentences, with the ceiling stated and the contract list paged"
+            }
+          ]
+        },
+        {
+          "id": "mcp.get_vendor_contract_record@1",
+          "module": "worker/src/mcp.mjs",
+          "kind": "mcp-tool",
+          "tool": "get_vendor_contract_record",
+          "route": "POST /mcp",
+          "surface": "MCP",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "one company's registered contract record, with strata kept apart"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "the record in sentences, with the ceiling stated and the contract list paged"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "reference": "bid_openings.browse@1",
       "id": "bid_openings.browse",
       "version": "1.1.0",
@@ -4733,6 +4913,7 @@ Per-IP and daily model-call ceilings apply. Machine-readable catalog: <code>JSON
   <li><code>browse_contracts_ending</code> <span aria-hidden="true">·</span> read — List registered City contracts by their end date. Choose how many months ahead to look, from 1 to 12, and an agency or an industry. Each line gives the end date, agency, vendor, title, contract amount and contract number. It also says when a contract was registered as a renewal, and how many registered contracts the vendor has with that agency. The list comes from PASSPort Public, which holds contracts from about late 2020 on. An end date is not a bid opportunity. It does not say whether the City will renew, extend or bid the work again.</li>
   <li><code>analyze_contracts</code> <span aria-hidden="true">·</span> read — Rank agencies, vendors, fiscal years, or amount bands by registered contract value or count. Each group links to its contracts when held. Start with no agency filter to get the accepted labels. An unknown label gets suggestions. The fiscal year uses the registration date, from July 1 through June 30. These totals do not measure payments or spending.</li>
   <li><code>get_vendor_payments</code> <span aria-hidden="true">·</span> read — See how much the City paid one company. Give the company's name in any spelling. You get the total for the latest finished fiscal year, each year held, the split by agency, the number of payments, and the date we read them. Joint ventures and similar names are listed on their own, with their own totals. These figures are money paid. They are not contract value.</li>
+  <li><code>get_vendor_contract_record</code> <span aria-hidden="true">·</span> read — See one company's contract record with the City. Give the company's name in any spelling. You get its printed spellings, fiscal years, contracts and current registered dollars by stratum and document code, by agency, by award method and by fiscal year, contracts above their original amount, registration timing, a separate subcontractor block, and a page of the contract list. A registered amount is a ceiling, not money paid. Strata are not added together. A spelling is not an identity.</li>
   <li><code>get_mta_contracts</code> <span aria-hidden="true">·</span> read — Look up MTA contracts since 2018. Give a company, words from the description, or a contract number. For a company, you get what the MTA reported spending with it each year, and its contracts. For a contract number, you get each year's amount, spending and bids received, and how it was awarded. The State's list lost the contract number on most rows. Those rows are yearly records, counted apart from contracts. These are past awards, not open bids.</li>
   <li><code>get_capital_project</code> <span aria-hidden="true">·</span> read — Look up a City construction or capital project. Give its budget number, project id, or words from its name. You get every total budget and completion date the City has reported since May 2023, the change since the first report, the project's other budgets, and the date we read them. If several projects fit, you get each one. A budget is what the City plans to spend, not what it has paid.</li>
   <li><code>get_procurement_oversight</code> <span aria-hidden="true">·</span> read — Read twenty-eight procurement oversight indicators, each measured over a whole published population. They cover purchase orders at the micropurchase ceiling, sub-vendor reporting, renewal chains, capital project budgets and schedules, vendor names on exclusion registers, audit recommendations, City Record notice deadlines, solicitation changes and M/WBE goal tables, bid openings, owners of lots the City leases, vendor names on corporate registers, contracts registered after work began, contracts awarded without sealed competition, how concentrated contract value is among vendors, lobbying clients whose names match vendors, government grants in nonprofit revenue, growth in registered contract value, days from registration to the first payment, solicitations with no recorded resolution, procurement plan rows and recorded solicitations or awards, payments after a recorded end date, large increases in registered value, awards from prequalified lists, technology and consulting contracts, the printed length of emergency contracts, the M/WBE share of payments, payments by month, and capital projects and spending categories. Headline figures come twelve at a time. Each answer names the ones it leaves out and how to ask for them. Each one states its scope and its source. A match that rests on a name is a candidate, and says so. Renewal chains are a lower bound. Names are shown as printed. Name one agency to read that agency across four findings, or page one finding's full agency table.</li>

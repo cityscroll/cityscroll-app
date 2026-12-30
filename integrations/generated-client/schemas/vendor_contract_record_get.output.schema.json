@@ -1,0 +1,141 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "capability_reference",
+    "availability",
+    "company",
+    "measure",
+    "matched_by",
+    "record",
+    "matches",
+    "coverage",
+    "freshness",
+    "error"
+  ],
+  "properties": {
+    "capability_reference": {
+      "type": "string",
+      "const": "vendor.contract_record.get@1"
+    },
+    "availability": {
+      "type": "string",
+      "enum": [
+        "available",
+        "several_matches",
+        "not_found",
+        "unavailable"
+      ]
+    },
+    "company": {
+      "type": "string"
+    },
+    "measure": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "definition"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "const": "registered_contract_amount"
+        },
+        "label": {
+          "type": "string"
+        },
+        "definition": {
+          "type": "string"
+        }
+      }
+    },
+    "matched_by": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "exact_name",
+        "company_name",
+        "only_match",
+        null
+      ]
+    },
+    "record": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "The company's contract record. Registered amounts are ceilings, not money paid. Strata are not added together."
+    },
+    "matches": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "maxItems": 10,
+      "items": {
+        "type": "object"
+      }
+    },
+    "coverage": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "freshness": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "error": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "record_dates": {
+      "type": "array",
+      "description": "When each kind of record behind this answer was last read from the City. state is behind when the copy is older than CityScroll allows; check city_page then.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "label",
+          "last_read_at",
+          "state",
+          "city_page"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "last_read_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "current",
+              "behind",
+              "unknown"
+            ]
+          },
+          "city_page": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
