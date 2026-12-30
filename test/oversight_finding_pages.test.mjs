@@ -62,6 +62,24 @@ test("the four published figures open their pages", () => {
   assert.match(answer(pageFor("sub_vendor_reporting")), /^1,648 of 11,180 contracts marked as having subcontractors list none/);
 });
 
+test("the new findings render the published groups and explain their limits", () => {
+  const expected = [
+    ["noncomp_justifications", /2,423 emergency contracts list a term over 90 days/, 6, "Standard prime contracts", /whether the dates are correct/],
+    ["subcontract_equity", /3\.8% of positive payment dollars/, 2, "Printed in an M/WBE category", /Whether an agency met a goal/],
+    ["payment_seasonality", /June accounted for 7\.6%/, 12, "July 2025", /When the City ordered or received/],
+    ["expense_category_forensics", /21\.6% of positive payment dollars/, 4, "Does not say what was bought", /What the City bought/],
+  ];
+  for (const [id, headline, rowCount, rowLabel, limits] of expected) {
+    const html = pageFor(id);
+    assert.match(heading(html), headline, id);
+    const rows = tableRows(html).slice(1);
+    assert.equal(rows.length, rowCount, id);
+    assert.ok(rows.some(([label]) => label === rowLabel), id);
+    assert.match(decode(html), limits, id);
+    assert.doesNotMatch(rows.flat().join(" "), /\b(Inc|LLC|Corp)\b/, id);
+  }
+});
+
 test("the committed pages, tables, list and llms.txt are what the builder writes", () => {
   assert.equal(outputs.size, 3);
   assert.deepEqual(Object.keys(published), Object.values(PROCUREMENT_OVERSIGHT_PAGE_SLUGS));
@@ -155,7 +173,8 @@ test("the list links to every page, says each answer, and keeps the old section 
     "vendor-connections", "retroactive-registration", "awards-without-competition", "concentrated-markets",
     "lobbying-and-awards", "nonprofit-government-grants", "registered-value-growth", "days-to-first-payment",
     "solicitations-without-a-resolution", "planned-procurements", "payments-after-the-end-date",
-    "large-registered-increases", "prequalified-list-awards", "technology-and-consulting", "reading-the-labels",
+    "large-registered-increases", "prequalified-list-awards", "technology-and-consulting",
+    "emergency-contract-length", "mwbe-payment-share", "payments-by-month", "spending-categories", "reading-the-labels",
   ]) assert.ok(html.includes(`id="${anchor}"`), anchor);
 });
 

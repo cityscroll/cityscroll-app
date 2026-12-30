@@ -102,7 +102,7 @@ function days(value) {
 const COUNT_WORDS = {
   10: "Ten", 11: "Eleven", 12: "Twelve", 13: "Thirteen", 14: "Fourteen", 15: "Fifteen", 16: "Sixteen",
   17: "Seventeen", 18: "Eighteen", 19: "Nineteen", 20: "Twenty", 21: "Twenty-one", 22: "Twenty-two",
-  23: "Twenty-three", 24: "Twenty-four",
+  23: "Twenty-three", 24: "Twenty-four", 28: "Twenty-eight",
 };
 
 // A row of the figure list: [label, value, status?]. The status names how far
@@ -1323,6 +1323,117 @@ const MEASURES = [
       "Any vendor's name. The repeat count does not list the pairs.",
     ],
     dated: (v) => `Contracts from fiscal years ${v.fiscal_years.first} to ${v.fiscal_years.last}.`,
+  },
+  {
+    id: "noncomp_justifications",
+    anchor: "emergency-contract-length",
+    title: (f) => `${whole(f.longer_than_90_days)} emergency contracts list a term over ${whole(f.max_emergency_days)} days`,
+    answer: (f) => `Checkbook NYC lists ${whole(f.emergency_contracts)} emergency contracts outside master agreements, delivery order pools and listed public bodies. Their current registered value is ${dollars(f.emergency_current_usd)}. Across the groups below, ${whole(f.longer_than_90_days)} contracts list a term over ${whole(f.max_emergency_days)} days, with a current registered value of ${dollars(f.longer_than_90_days_current_usd)}.`,
+    table: (f, d) => ({
+      caption: `Emergency contracts with a listed term over ${whole(f.max_emergency_days)} days, by contract group`,
+      head: ["Contract group", "Contracts", "Current registered value"],
+      rows: d.by_stratum.map((row) => [
+        row.stratum,
+        count(row.contracts),
+        cell(dollars(row.current_usd), row.current_usd),
+      ]),
+    }),
+    note: () => "The table shows the groups separately, including public bodies and utilities. Registered value is the amount on the contract record.",
+    read: (v, reads) => ({ label: "Records read", on: reads.read_on }),
+    sources: [["Checkbook NYC", "https://www.checkbooknyc.com/"]],
+    measures: "This counts prime contracts marked as emergency awards in Checkbook NYC. The term runs from the start date to the end date on the record.",
+    figures: (f) => [
+      ["Emergency contracts outside pools and listed public bodies", whole(f.emergency_contracts)],
+      ["Current registered value of those contracts", dollars(f.emergency_current_usd)],
+      [`Contracts with a listed term over ${whole(f.max_emergency_days)} days, across all groups`, whole(f.longer_than_90_days)],
+      ["Current registered value of those longer contracts", dollars(f.longer_than_90_days_current_usd)],
+    ],
+    limits: [
+      "How long work actually lasted or whether the dates are correct. An unusually long term can come from a mistake in a date.",
+      "Why the City used an emergency contract or whether it approved an extension. Those facts come from the award and extension records.",
+    ],
+    dated: (v) => `Contracts from fiscal years ${v.fiscal_years.first} to ${v.fiscal_years.last}, as of ${longDate(v.as_of)}.`,
+  },
+  {
+    id: "subcontract_equity",
+    anchor: "mwbe-payment-share",
+    title: (f) => `${percent(f.mwbe_share_of_positive_dollars)} of positive payment dollars were in M/WBE categories`,
+    answer: (f, d, v) => `In fiscal year ${v.spending_fiscal_year}, Checkbook NYC lists ${dollars(f.positive_payment_usd)} in positive payments. Of that, ${dollars(f.mwbe_payment_usd)} was on lines with a minority- or women-owned business (M/WBE) label.`,
+    table: (f, d) => ({
+      caption: "Positive payment dollars by recipient category",
+      head: ["Category on the payment record", "Positive payment dollars"],
+      rows: d.by_printed_category.map((row) => [row.group, cell(dollars(row.positive_usd), row.positive_usd)]),
+    }),
+    note: () => 'The M/WBE group leaves out lines marked "Individuals and Others" or "N/A".',
+    read: (v, reads) => ({ label: "Records read", on: reads.read_on }),
+    sources: [["Checkbook NYC", "https://www.checkbooknyc.com/"]],
+    measures: "This adds up payment lines above zero. It uses the M/WBE label on each payment line. The share divides dollars with that label by all positive payment dollars in the fiscal year.",
+    figures: (f) => [
+      ["Payment lines above zero", whole(f.positive_payment_lines)],
+      ["Payment lines above zero with an M/WBE label", whole(f.mwbe_payment_lines)],
+      ["Share of positive payment dollars with an M/WBE label", percent(f.mwbe_share_of_positive_dollars)],
+    ],
+    limits: [
+      "How many different businesses were paid. One business can appear on many lines.",
+      "Whether an agency met a goal. Goals can cover different types of work or include subcontracting.",
+    ],
+    dated: (v) => `Payments from fiscal year ${v.spending_fiscal_year}.`,
+  },
+  {
+    id: "payment_seasonality",
+    anchor: "payments-by-month",
+    title: (f) => `June accounted for ${percent(f.june_share_of_controllable_dollars)} of payment dollars in this count`,
+    answer: (f, d, v) => `In fiscal year ${v.spending_fiscal_year}, Checkbook NYC lists ${dollars(f.controllable_positive_usd)} in positive payments after the exclusions below. June made up ${percent(f.june_share_of_controllable_dollars)} of those dollars and January made up ${percent(f.january_share_of_controllable_dollars)}.`,
+    table: (f, d) => ({
+      caption: "Positive payments in this count by month, from July through June",
+      head: ["Month", "Payment lines", "Positive payment dollars", "Share of dollars"],
+      rows: d.by_month.map((row) => [
+        monthOf(row.year_month.replace("-", "")),
+        count(row.controllable_lines),
+        cell(dollars(row.controllable_positive_usd), row.controllable_positive_usd),
+        cell(percent(row.share_of_controllable_dollars), row.share_of_controllable_dollars),
+      ]),
+    }),
+    note: () => "Each month's share uses the dollars in this count for the full fiscal year.",
+    read: (v, reads) => ({ label: "Records read", on: reads.read_on }),
+    sources: [["Checkbook NYC", "https://www.checkbooknyc.com/"]],
+    measures: "The count leaves out debt service, pensions, fringe benefits, payroll and other personal services. It also leaves out payments through agencies that pass money along or transfer it between governments.",
+    figures: (f) => [
+      ["Payment lines in this count", whole(f.controllable_lines)],
+      ["Positive payment dollars in this count", dollars(f.controllable_positive_usd)],
+      ["Agencies with at least a quarter of their dollars in June", whole(f.agencies_with_at_least_a_quarter_in_june)],
+    ],
+    limits: [
+      "When the City ordered or received goods or services. This uses the month of payment.",
+      "Why a payment fell in a given month. Work milestones and year-end bills can affect when payments are made.",
+    ],
+    dated: (v) => `Payments from fiscal year ${v.spending_fiscal_year}.`,
+  },
+  {
+    id: "expense_category_forensics",
+    anchor: "spending-categories",
+    title: (f) => `${percent(f.capital_dollar_share)} of positive payment dollars named a capital project`,
+    answer: (f, d, v) => `In fiscal year ${v.spending_fiscal_year}, ${dollars(f.capital_positive_usd)} in positive Checkbook NYC payments named a capital project. Broad categories such as “other” made up ${percent(f.categories_that_do_not_say_what_was_bought_line_share)} of all payment lines and ${percent(f.categories_that_do_not_say_what_was_bought_dollar_share)} of positive payment dollars.`,
+    table: (f, d) => ({
+      caption: "Two ways to group the same payments, by project and by category wording",
+      head: ["Group on the payment record", "Payment lines", "Positive payment dollars"],
+      rows: d.by_split.map((row) => [row.group, count(row.lines), cell(dollars(row.positive_usd), row.positive_usd)]),
+    }),
+    note: () => "A line can name a capital project and still carry a broad category. Use each pair of rows separately.",
+    read: (v, reads) => ({ label: "Records read", on: reads.read_on }),
+    sources: [["Checkbook NYC", "https://www.checkbooknyc.com/"]],
+    measures: "This counts all payment lines and adds up amounts above zero. A line counts toward a capital project when the payment names one. Broad category labels include “other,” “general” and “miscellaneous.”",
+    figures: (f) => [
+      ["All payment lines", whole(f.spending_lines)],
+      ["All positive payment dollars", dollars(f.positive_usd)],
+      ["Lines that name a capital project", whole(f.capital_lines)],
+      ["Lines with a broad category", whole(f.categories_that_do_not_say_what_was_bought_lines)],
+    ],
+    limits: [
+      "What the City bought when the category is broad. The invoice or contract may give more detail.",
+      "The total cost of a capital project. These are payments in one fiscal year.",
+    ],
+    dated: (v) => `Payments from fiscal year ${v.spending_fiscal_year}.`,
   },
 ];
 
