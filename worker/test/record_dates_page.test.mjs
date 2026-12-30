@@ -1,15 +1,19 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import { RECORD_KINDS, recordDate } from "../../capabilities/record_dates.mjs";
+import { RECORD_KINDS, recordDate, recordDatesForAnswer } from "../../capabilities/record_dates.mjs";
 import { RECORD_DATE_READINGS } from "../../capabilities/record_date_readings.mjs";
 import { MCP_TOOLS } from "../../capabilities/mcp_tool_declarations.mjs";
 import { handleRecordDatesPage, readRecordDates, recordDateRows, renderRecordDatesPage } from "../../site/record_dates_page.mjs";
+import { GROUP_REQUIRED_MEMBERS } from "../src/lib/data_plane_production_head.mjs";
 import { callTool } from "../src/mcp.mjs";
 import { handleRecordDates, readServedFile } from "../src/record_dates.mjs";
 import { createRemoteMcpFixtureEnv } from "./remote_mcp_fixture.mjs";
 import { vendorPaymentsDataPlane } from "./vendor_payments_fixture.mjs";
 import { committedPayrollTitleMartFloor } from "../src/lib/payroll_title_mart_kv.mjs";
+
+// A date read from the live site would change under these tests.
+globalThis.fetch = async (url) => { throw new Error(`a test asked the network for ${url}`); };
 
 const pageRequest = new Request("https://cityscroll.org/data-health/");
 const committedPath = (path) => new URL(`../../site${path}`, import.meta.url);
@@ -134,6 +138,19 @@ test("a date that cannot be read is shown as unchecked, never left out, and is n
   assert.equal(rows.length, RECORD_DATE_READINGS.flatMap((reading) => reading.kinds).length);
 });
 
+test("every release a row is dated by belongs to the group that is asked for it", () => {
+  for (const { id, group, members } of RECORD_DATE_READINGS.filter((reading) => reading.group)) {
+    assert.deepEqual(Object.keys(members).filter((member) => !GROUP_REQUIRED_MEMBERS[group]?.includes(member)), [], id);
+  }
+});
+
+test("an answer that dates every kind of organization leaves no row unchecked", async () => {
+  const { kinds } = RECORD_DATE_READINGS.find(({ id }) => id === "organizations");
+  const inputs = ["council-members", "council-committees", "agencies", "vendors", "community-board-places", "community-board-people", "community-board-committees", "appointments"];
+  const dates = recordDatesForAnswer("browse_organizations", { freshness: { input_dates: inputs.map((id) => ({ id, read_at: "2026-12-30" })) } }, { nowMs: Date.parse("2026-12-30T18:00:00Z") });
+  assert.deepEqual(dates.map(({ kind }) => kind).sort(), [...kinds].sort());
+});
+
 test("a kind the answer leaves out is listed as unchecked", async () => {
   const rows = await readRecordDates(async (url) => {
     const reading = RECORD_DATE_READINGS.find(({ id }) => id === new URL(url).searchParams.get("of"));
@@ -168,7 +185,7 @@ test("the dates address refuses a reading it does not know and never caches a fa
 test("a file published on its own carries the time in its release, and a missing one is unchecked", async () => {
   const at = async (releases) => {
     const response = await handleRecordDates(new Request("https://api.cityscroll.org/record-dates?of=background-files"),
-      vendorPaymentsDataPlane({ payments: false, releases }), { nowMs: Date.parse("2026-12-30T00:00:00Z") });
+      vendorPaymentsDataPlane({ payments: false, releases }), { nowMs: Date.parse("2026-12-30T00:00:00Z"), readFile: async () => null });
     return Object.fromEntries((await response.json()).record_dates.map(({ kind, last_read_at: read, state }) => [kind, [read, state]]));
   };
   const rows = await at({

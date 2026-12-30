@@ -3,6 +3,8 @@
 // dates. Each entry names the kinds of record it is expected to date, which the
 // page still lists when that source cannot be checked.
 
+import { ORGANIZATION_KINDS } from "./record_dates.mjs";
+
 const reading = (id, tool, args, kinds) => Object.freeze({ id, tool, arguments: Object.freeze(args), kinds: Object.freeze(kinds) });
 // An answer that comes in pages is asked for all of them, and a kind takes its oldest date.
 const pagedReading = (id, tool, pages, kinds) => Object.freeze({ ...reading(id, tool, pages[0], kinds), pages: Object.freeze(pages.map((page) => Object.freeze(page))) });
@@ -62,8 +64,8 @@ export const RECORD_DATE_READINGS = Object.freeze([
   groupReading("agency-hearings", "meetings", {
     "oath-trial-calendar": "oath_hearings",
     "pdc-calendar": "other_meetings",
-    "bsa-calendar": "standards_appeals_hearings",
   }),
+  groupReading("appeals-hearings", "land_use", { "bsa-calendar": "standards_appeals_hearings" }),
   reading("rules", "browse_rules", { limit: 1 }, ["rules"]),
   reading("exams", "browse_exams", { limit: 1 }, ["exams"]),
   reading("land", "browse_land_projects", { limit: 1 }, ["rezonings", "completed_land_projects"]),
@@ -109,7 +111,7 @@ export const RECORD_DATE_READINGS = Object.freeze([
     "lobbying", "tax_lots", "payroll", "state_corporations", "deeds", "nonprofit_returns",
     "bid_documents", "goal_reports", "procurement_plans",
   ]),
-  reading("organizations", "browse_organizations", { kind: "agency", limit: 1 }, ["organizations"]),
+  reading("organizations", "browse_organizations", { kind: "agency", limit: 1 }, ORGANIZATION_KINDS),
   groupReading("civic-filings", "civic", {
     "official-cfb-influence": "campaign_committees",
     "official-roll-call-session": "council_votes",
