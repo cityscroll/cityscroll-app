@@ -1059,13 +1059,13 @@
         "reason": "Text of the attachments on a few notices, kept as examples. No job adds to them."
       },
       "award_registration_dwell_lookup.json": {
-        "kept": "not-refreshed",
-        "reason": "An estimate worked out from past City records. No job reads those records again, so the data health page shows how old they are.",
+        "kept": "refreshed",
+        "job": "small-city-files",
         "record_kind": "registration_wait_estimate"
       },
       "bbl_mappluto_centroids_lookup.json": {
-        "kept": "not-refreshed",
-        "reason": "The centre point of each tax lot on a land project, from the City's lot map. No job reads the points again.",
+        "kept": "refreshed",
+        "job": "small-city-files",
         "record_kind": "parcels"
       },
       "bid-ledger/competition.json": {
@@ -1127,13 +1127,13 @@
         "step": "board-land-positions"
       },
       "community_board_minutes_gap.json": {
-        "kept": "not-refreshed",
-        "reason": "When each community board last posted minutes. No job repeats the check, so the data health page shows when it ran.",
+        "kept": "refreshed",
+        "job": "nightly-data-update",
         "record_kind": "board_minutes_check"
       },
       "community_board_minutes_scorecard.json": {
-        "kept": "not-refreshed",
-        "reason": "When each community board last posted minutes. No job repeats the check, so the data health page shows when it ran.",
+        "kept": "refreshed",
+        "job": "small-city-files",
         "record_kind": "board_minutes_check"
       },
       "community_board_money.json": {
@@ -1496,13 +1496,13 @@
         "step": "property-cross-domain"
       },
       "property_disposition_timing_model.json": {
-        "kept": "not-refreshed",
-        "reason": "An estimate worked out from past City records. No job reads those records again, so the data health page shows how old they are.",
+        "kept": "refreshed",
+        "job": "nightly-data-update",
         "record_kind": "property_sale_estimate"
       },
       "property_sources/property_disposition_history.json": {
-        "kept": "not-refreshed",
-        "reason": "An estimate worked out from past City records. No job reads those records again, so the data health page shows how old they are.",
+        "kept": "refreshed",
+        "job": "nightly-data-update",
         "record_kind": "property_sale_estimate"
       },
       "public_body_calendar_contracts.json": {
@@ -1537,8 +1537,8 @@
         "reason": "Text of a few regulatory agendas and rule documents, taken August 28, 2026. No job adds to them."
       },
       "rules_adoption_lag_model.json": {
-        "kept": "not-refreshed",
-        "reason": "An estimate worked out from past City records. No job reads those records again, so the data health page shows how old they are.",
+        "kept": "refreshed",
+        "job": "nightly-data-update",
         "record_kind": "rule_timing_estimate"
       },
       "sbs_certified_businesses/facets.json": {
@@ -1598,8 +1598,8 @@
         "reason": "A record of what the City's land use portal answered on July 30, 2026, kept as evidence of how it was read then."
       },
       "zoning_statistics.json": {
-        "kept": "not-refreshed",
-        "reason": "An estimate worked out from past City records. No job reads those records again, so the data health page shows how old they are.",
+        "kept": "refreshed",
+        "job": "nightly-data-update",
         "record_kind": "land_review_estimate"
       }
     }

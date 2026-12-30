@@ -14394,6 +14394,52 @@
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_bbl_mappluto_centroids.mjs",
+      "symbol": "extractCentroidsFromPlutoCsv",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_rows": 1000000,
+        "unit": "City tax lots"
+      },
+      "budget": {
+        "value": 20000,
+        "unit": "ms"
+      },
+      "rationale": "Reads the City tax lot table once a week in a background job and keeps the points of the lots on land projects.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up, then five timed reads of the whole table of December 30, 2026.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "a09a1df86791a228e8c92e575ea24c7fa305987ae999eba4ac0102a93bc9ca91",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 116320,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            365.65120799999994,
+            363.631166,
+            363.1183330000001,
+            365.17316600000004,
+            361.85695799999985
+          ],
+          "median": 363.631166
+        }
+      },
+      "evidence_digest": "38a040c9167f4bc66aa8ea83abd52b449e5a7b9a8b6fd3f76e9fefa672b3ba9e",
+      "expires_at": "2027-12-31",
+      "code_digest": "685f5a764a92beaf01d5b89521500911bdf9bd005acfb1f9f5c76e38d0fa3df3"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
       "path": "tools/verify_served_file_refresh.mjs",
       "symbol": "namedDataFiles",
       "owner": "data-plane",
@@ -14436,7 +14482,7 @@
       },
       "evidence_digest": "9528ab6a9c13edaa7a373f7ecc1023069a456c6cbd2ae78d47ea32e5a7627b10",
       "expires_at": "2027-12-31",
-      "code_digest": "cd63321dc08af2807ddd968335c6213a4c5d4fb11941149fd236ade3bfb6039a"
+      "code_digest": "320ea98d4af677b02a47c741d50ec7aa0abde18e5ae63d14504be80604c3a177"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -14482,7 +14528,7 @@
       },
       "evidence_digest": "bbbe96c721d042770f871d305a275fc69aa62a9c9622a2f4f54dfc3550fa16d1",
       "expires_at": "2027-12-31",
-      "code_digest": "bd6880bd42f81336b02827b034d4a58f3bde596eae19cd10f27f73f9743a0790"
+      "code_digest": "e3f9786b4b446e1b35f151f2790b71f1f660522098d9951377bcb5b526110cc4"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -14528,7 +14574,7 @@
       },
       "evidence_digest": "62c048266b521e4e592d60bbe6eea13f0bd848de4d620b31234bf00371bd578a",
       "expires_at": "2027-12-31",
-      "code_digest": "c6d1bfbbab20e4516596bd841df7771409194288575cc118d3d631c1a96ecf5b"
+      "code_digest": "4e901ee1be1ede305e94334776d2718cfa6583f5000bdd3b0a459af90810929a"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -14621,6 +14667,52 @@
       "evidence_digest": "7cd8a53b76b45d42fad3ce0f84bc28f21a2ad63a83b9a34e42285725f2839c4a",
       "expires_at": "2027-12-31",
       "code_digest": "57a1901a54bad2b822dac4aed8a351bd8917ded6e1b09fdd22b3720e8997582f"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/read_property_disposition_history.mjs",
+      "symbol": "historyNotice",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_rows": 2000,
+        "unit": "property notices, one a call"
+      },
+      "budget": {
+        "value": 2000,
+        "unit": "ms"
+      },
+      "rationale": "Works out the stage and place of each property notice once a week, with the code the page uses.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up, then five timed passes over the 244 notices.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "5458202ff9bb52bdfa450d5ed731a7bdd7dd5aa278f31c607996b3f2b47b3a76",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 120560,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            1.4098750000002838,
+            1.3012499999999818,
+            1.1076250000000982,
+            1.2316249999998945,
+            1.420082999999977
+          ],
+          "median": 1.3012499999999818
+        }
+      },
+      "evidence_digest": "1181316d78f78fe56ffc6467a75897e1364bc3beb8536157e54e7b458a4dd655",
+      "expires_at": "2027-12-31",
+      "code_digest": "690c4980a389c72c576f79bd135590dd184ec2c2b9df59734555021219117f96"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",

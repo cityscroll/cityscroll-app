@@ -3,11 +3,14 @@ import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseSourceIndex } from "../warehouse/lib/non_council_outcomes.mjs";
+import { buildMinutesGapDetector } from "./board_scorecard_observation_closure.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
 const REGISTRY_PATH = join(ROOT, "site/data/non_council_outcome_sources/source_registry.json");
 const RECEIPT_PATH = join(ROOT, "site/data/non_council_outcome_sources/verification_receipts/cb_minutes_publication_probes.json");
 const REPORT_PATH = join(ROOT, "site/data/non_council_outcome_sources/cb_minutes_gap_report.json");
+const DETECTOR_PATH = join(ROOT, "site/data/community_board_minutes_gap.json");
+const PAUSE_MS = 1500;
 const AUDIT_URL = "https://comptroller.nyc.gov/reports/audit-report-on-the-twelve-manhattan-community-boards-compliance-with-new-york-city-charter-and-new-york-city-administrative-code-requirements-for-public-meetings-and-hearings-and-for-web/";
 const RECEIPT_SCHEMA = "cityscroll.cb_minutes_publication_probe_receipt.v1";
 const REPORT_SCHEMA = "cityscroll.cb_minutes_gap_report.v1";
@@ -137,6 +140,7 @@ async function main() {
     const generatedAt = new Date().toISOString();
     const probes = [];
     for (const source of communityBoards(registry)) {
+      if (source.source_url) await new Promise((done) => setTimeout(done, PAUSE_MS));
       probes.push(source.source_url ? await fetchProbe(source, generatedAt) : emptyProbe(source));
     }
     writeJson(RECEIPT_PATH, { schema: RECEIPT_SCHEMA, generated_at: generatedAt, as_of: asOf, expected_window: "trailing_12_months", mandate_source: AUDIT_URL, probes });
@@ -149,7 +153,7 @@ async function main() {
     console.log(`ok: ${report.rows.length} boards, ${report.summary.gaps} trailing-12-month gaps`);
     return;
   }
-  if (mode === "--probe") { writeJson(REPORT_PATH, report); console.log(`wrote ${RECEIPT_PATH} and ${REPORT_PATH}`); return; }
+  if (mode === "--probe") { writeJson(REPORT_PATH, report); writeJson(DETECTOR_PATH, buildMinutesGapDetector({ registry, probes: receipt })); console.log(`wrote ${RECEIPT_PATH}, ${REPORT_PATH} and ${DETECTOR_PATH}`); return; }
   throw new Error(`usage: ${process.argv[1]} --probe [YYYY-MM-DD] | --check`);
 }
 main().catch((error) => { console.error(error.message); process.exitCode = 1; });

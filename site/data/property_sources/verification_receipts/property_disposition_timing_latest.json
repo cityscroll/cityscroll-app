@@ -1,6 +1,6 @@
 {
-  "observed_at": "2026-08-03",
-  "notice_count": 243,
+  "observed_at": "2026-12-30",
+  "notice_count": 244,
   "multi_stage_pairs": 0,
   "auction_schedule_pairs": 34,
   "primary_pair_kind": "auction_notice_to_event",

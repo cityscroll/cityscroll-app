@@ -49,9 +49,11 @@ function buildScorecardFromSources() {
   });
 }
 
-const scorecard = rebuildJson || !existsSync(JSON_OUT)
-  ? buildScorecardFromSources()
-  : JSON.parse(readFileSync(JSON_OUT, "utf8"));
+const held = !rebuildJson && existsSync(JSON_OUT) ? JSON.parse(readFileSync(JSON_OUT, "utf8")) : null;
+// The held scorecard comes from a release. A check of the boards' minutes pages
+// made since then is in the committed file, so the page is built from that.
+const checkedOn = existsSync(DETECTOR) ? JSON.parse(readFileSync(DETECTOR, "utf8")).as_of : null;
+const scorecard = held && !(checkedOn > held.as_of) ? held : buildScorecardFromSources();
 
 function loadBoardNeighborhoodAssociations(boardRows) {
   const labels = existsSync(NTA_LAYER)

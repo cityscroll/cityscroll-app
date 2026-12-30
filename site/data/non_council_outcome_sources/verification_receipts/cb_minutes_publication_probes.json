@@ -1,17 +1,22 @@
 {
   "schema": "cityscroll.cb_minutes_publication_probe_receipt.v1",
-  "generated_at": "2026-09-06T07:20:20.822Z",
-  "as_of": "2026-09-06",
+  "generated_at": "2026-12-30T04:55:36.996Z",
+  "as_of": "2026-12-30",
   "expected_window": "trailing_12_months",
   "mandate_source": "https://comptroller.nyc.gov/reports/audit-report-on-the-twelve-manhattan-community-boards-compliance-with-new-york-city-charter-and-new-york-city-administrative-code-requirements-for-public-meetings-and-hearings-and-for-web/",
   "probes": [
     {
       "body_id": "bronx-cb-01",
       "url": "https://www.nyc.gov/site/bronxcb1/calendar/board-meeting-minutes.page",
-      "fetched_at": "2026-09-06T07:20:20.822Z",
+      "fetched_at": "2026-12-30T04:55:36.996Z",
       "http_status": 200,
-      "content_sha256": "68fe5e8c65eed9bfdc1f2fb43dc6fb02d4f6509d3acefdc2fb63c77197982074",
+      "content_sha256": "05f432986bd9a6f3ce913fe166d8e19d85119ecd323eff6bd7366516a484eb80",
       "observations": [
+        {
+          "meeting_date": "2026-09-24",
+          "document_url": "https://www.nyc.gov/assets/bronxcb1/pdf/minutes/September-26-Official-Minutes-General-Board.pdf",
+          "title": "September 24, 2026"
+        },
         {
           "meeting_date": "2025-11-20",
           "document_url": "https://www.nyc.gov/assets/bronxcb1/pdf/minutes/November-25-Official-Minutes-General-Board-Meeting.pdf",
@@ -23,9 +28,9 @@
           "title": "September 18, 2025"
         },
         {
-          "meeting_date": "2025-06-27",
-          "document_url": "https://www.nyc.gov/assets/bronxcb1/pdf/minutes/June-25-Official-Minutes-General-Board-Meeting-Committee.pdf",
-          "title": "June 27, 2025"
+          "meeting_date": "2025-06-25",
+          "document_url": "https://www.nyc.gov/assets/bronxcb1/pdf/minutes/June-26-Official-Minutes-General-Board.pdf",
+          "title": "June 25, 2025"
         },
         {
           "meeting_date": "2025-05-29",
@@ -368,27 +373,27 @@
     {
       "body_id": "bronx-cb-02",
       "url": "https://www.nyc.gov/site/bronxcb2/meetings/minutes.page",
-      "fetched_at": "2026-08-11T18:22:17Z",
+      "fetched_at": "2026-12-30T04:55:36.996Z",
       "http_status": 200,
-      "content_sha256": "b10dc093ffdd31ce0032d5cf22978317c4fb3a3805f53e7314b68f09729acfb7",
+      "content_sha256": "4df34a958805d401497e7bc3293969cf36ac31ed24dae1f59937dcb82899762f",
       "observations": [],
       "status": "ok"
     },
     {
       "body_id": "bronx-cb-03",
       "url": "https://www.nyc.gov/site/bronxcb3/minutes/board-meeting-minutes.page",
-      "fetched_at": "2026-08-11T18:22:18Z",
+      "fetched_at": "2026-12-30T04:55:36.996Z",
       "http_status": 200,
-      "content_sha256": "1a0f6748af0f34c40dd55203520a8b18edfe61ea523fc16da0e0bff539f611c2",
+      "content_sha256": "1648f3d692bd8b5d2e2c7628cfb70e69fab181b0d733200dd6b0133729220349",
       "observations": [],
       "status": "ok"
     },
     {
       "body_id": "bronx-cb-04",
       "url": "https://www.nyc.gov/site/bronxcb4/meetings/board-meeting-minutes.page",
-      "fetched_at": "2026-08-11T18:22:20Z",
+      "fetched_at": "2026-12-30T04:55:36.996Z",
       "http_status": 200,
-      "content_sha256": "f4e71f4d9298ed27acc506e3ddb6cb1e2851a03d884f66fc4d90ce1c6949a1a6",
+      "content_sha256": "70cce6790aa11232024584ff24616f6ab8749306dd759b61c09eab829785ac82",
       "observations": [
         {
           "meeting_date": "2021-10-26",
@@ -402,7 +407,7 @@
         },
         {
           "meeting_date": "2021-05-25",
-          "document_url": "https://www.nyc.gov/assets/bronxcb4/downloads/pdf/minutes/2021/5-25-21-cb4-full-board-meeting minutes_v1.pdf",
+          "document_url": "https://www.nyc.gov/assets/bronxcb4/downloads/pdf/minutes/2021/5-25-21-cb4-full-board-meeting%20minutes_v1.pdf",
           "title": "May 2021"
         },
         {
@@ -416,10 +421,20 @@
     {
       "body_id": "bronx-cb-05",
       "url": "https://www.nyc.gov/site/bronxcb5/minutes/general-board-meeting-minutes.page",
-      "fetched_at": "2026-08-11T18:22:21Z",
+      "fetched_at": "2026-12-30T04:55:36.996Z",
       "http_status": 200,
-      "content_sha256": "06821b49c4e5a92a4efd27551bca7c6a600e082de5e7a6911d9d8dd1794463eb",
+      "content_sha256": "340bc76c2992e4cc4748dd17907697c1cbf5af5b0a31ebd158b28c4d5b0ed92a",
       "observations": [
+        {
+          "meeting_date": "2026-09-23",
+          "document_url": "https://www.nyc.gov/assets/bronxcb5/downloads/pdf/minutes/2026/September-2026-generla-board-minutes.pdf",
+          "title": "September 23, 2026"
+        },
+        {
+          "meeting_date": "2026-06-24",
+          "document_url": "https://www.nyc.gov/assets/bronxcb5/downloads/pdf/minutes/2026/June-2026-Gener-al-Baord-meeting-minutes.pdf",
+          "title": "June 24, 2026"
+        },
         {
           "meeting_date": "2026-05-27",
           "document_url": "https://www.nyc.gov/assets/bronxcb5/downloads/pdf/minutes/2026/May-2026-Gernal-Board-meeting-minutes.pdf",
@@ -537,12 +552,12 @@
         },
         {
           "meeting_date": "2023-12-13",
-          "document_url": "https://www.nyc.gov/assets/bronxcb5/downloads/pdf/minutes/2023/December-2023-Public-Hearing.pdf",
+          "document_url": "https://www.nyc.gov/assets/bronxcb5/downloads/pdf/minutes/2023/December-2023-General-Board-minutes.pdf",
           "title": "December 13, 2023"
         },
         {
           "meeting_date": "2023-12-13",
-          "document_url": "https://www.nyc.gov/assets/bronxcb5/downloads/pdf/minutes/2023/December-2023-General-Board-minutes.pdf",
+          "document_url": "https://www.nyc.gov/assets/bronxcb5/downloads/pdf/minutes/2023/December-2023-Public-Hearing.pdf",
           "title": "December 13, 2023"
         },
         {
@@ -602,53 +617,13 @@
         },
         {
           "meeting_date": "2021-12-08",
-          "document_url": "https://www.nyc.gov/assets/bronxcb5/downloads/pdf/2021_december _general_board_meeting_minutes.pdf",
+          "document_url": "https://www.nyc.gov/assets/bronxcb5/downloads/pdf/2021_december%20_general_board_meeting_minutes.pdf",
           "title": "December 8, 2021"
         },
         {
-          "meeting_date": "2020-01-22",
-          "document_url": "https://www.nyc.gov/assets/bronxcb5/downloads/pdf/General Board Minutes - January 22, 2020.pdf",
-          "title": "January 22nd, 2020"
-        },
-        {
-          "meeting_date": "2019-12-11",
-          "document_url": "https://www.nyc.gov/assets/bronxcb5/downloads/pdf/General Board Meeting Minutes - December 11, 2019.pdf",
-          "title": "December 11th, 2019"
-        },
-        {
-          "meeting_date": "2019-11-13",
-          "document_url": "https://www.nyc.gov/assets/bronxcb5/downloads/pdf/General Board Meeting Minutes - November 13, 2019.pdf",
-          "title": "November 13th, 2019"
-        },
-        {
-          "meeting_date": "2019-09-25",
-          "document_url": "https://www.nyc.gov/assets/bronxcb5/downloads/pdf/General Board Meeting Minutes - September 25, 2019.pdf",
-          "title": "September 25th, 2019"
-        },
-        {
           "meeting_date": "2019-06-26",
-          "document_url": "https://www.nyc.gov/assets/bronxcb5/downloads/pdf/General Board Meeting Minutes - June 26, 2019.pdf",
+          "document_url": "https://www.nyc.gov/assets/bronxcb5/downloads/pdf/General%20Board%20Meeting%20Minutes%20-%20June%2026,%202019.pdf",
           "title": "June 26, 2019"
-        },
-        {
-          "meeting_date": "2019-05-22",
-          "document_url": "https://www.nyc.gov/assets/bronxcb5/downloads/pdf/General Board Meeting Minutes - May 22, 2019.pdf",
-          "title": "May 22nd, 2019"
-        },
-        {
-          "meeting_date": "2019-04-24",
-          "document_url": "https://www.nyc.gov/assets/bronxcb5/downloads/pdf/General Board Meeting Minutes - April 24, 2019.pdf",
-          "title": "April 24th, 2019"
-        },
-        {
-          "meeting_date": "2019-03-27",
-          "document_url": "https://www.nyc.gov/assets/bronxcb5/downloads/pdf/General Board Meeting Minutes - March 27, 2019.pdf",
-          "title": "March 27th, 2019"
-        },
-        {
-          "meeting_date": "2019-02-27",
-          "document_url": "https://www.nyc.gov/assets/bronxcb5/downloads/pdf/General Board Meeting Minutes - February 27, 2019.pdf",
-          "title": "February 27th, 2019"
         }
       ],
       "status": "ok"
@@ -656,31 +631,10 @@
     {
       "body_id": "bronx-cb-06",
       "url": "https://cbbronx.cityofnewyork.us/cb6/minutes/",
-      "fetched_at": "2026-08-11T18:22:23Z",
+      "fetched_at": "2026-12-30T04:55:36.996Z",
       "http_status": 200,
-      "content_sha256": "29077e9b33ce4e79f972e99c62b9142f2a95f838e73d266204be82806aac040d",
-      "observations": [
-        {
-          "meeting_date": "2025-01-01",
-          "document_url": "https://cbbronx.cityofnewyork.us/cb6/wp-content/uploads/sites/4/2025/06/Transportation-Committee-Meeting-Minutes-of-May-15-2025-1-1.pdf",
-          "title": "Transportation Committee Meeting"
-        },
-        {
-          "meeting_date": "2025-01-01",
-          "document_url": "https://cbbronx.cityofnewyork.us/cb6/wp-content/uploads/sites/4/2025/06/Health-and-Human-Services-Committee-Meeting-Minutes-of-April-10-2025-1-1.pdf",
-          "title": "Health and Human Services Committee Meeting"
-        },
-        {
-          "meeting_date": "2025-01-01",
-          "document_url": "https://cbbronx.cityofnewyork.us/cb6/wp-content/uploads/sites/4/2025/06/Transportation-Committee-Meeting-Minutes-of-April-10-2025-1-1.pdf",
-          "title": "Transportation Committee Meeting"
-        },
-        {
-          "meeting_date": "2025-01-01",
-          "document_url": "https://cbbronx.cityofnewyork.us/cb6/wp-content/uploads/sites/4/2025/06/Public-Safety-and-Licensing-Committee-Meeting-Minutes-of-March-26-2025-1-1.pdf",
-          "title": "Public Safety and Licensing Committee Meeting"
-        }
-      ],
+      "content_sha256": "b5dc62abe7c267dfb585f5605431e6a09ce8716e7d7ab89752a661198d7ef400",
+      "observations": [],
       "status": "ok"
     },
     {
@@ -736,10 +690,20 @@
     {
       "body_id": "bronx-cb-12",
       "url": "https://www.nyc.gov/site/bronxcb12/minutes/minutes.page",
-      "fetched_at": "2026-08-11T18:22:25Z",
+      "fetched_at": "2026-12-30T04:55:36.996Z",
       "http_status": 200,
-      "content_sha256": "2199730c7f7488fcdaa34f28cc6e36f0fb89e1bd13958b9792e74b03199cef27",
+      "content_sha256": "9bb7e057dc98ab0bfcc4c1162f041a4bd77aa748fb3740faa4a66d36347eec06",
       "observations": [
+        {
+          "meeting_date": "2026-09-24",
+          "document_url": "https://www.nyc.gov/assets/bronxcb12/downloads/pdf/2026/minutes0924.pdf",
+          "title": "September 24, 2026"
+        },
+        {
+          "meeting_date": "2026-06-25",
+          "document_url": "https://www.nyc.gov/assets/bronxcb12/downloads/pdf/2026/minutes0625.pdf",
+          "title": "June 25, 2026"
+        },
         {
           "meeting_date": "2026-05-28",
           "document_url": "https://www.nyc.gov/assets/bronxcb12/downloads/pdf/2026/minutes0526.pdf",
@@ -1121,9 +1085,9 @@
     {
       "body_id": "brooklyn-cb-08",
       "url": "https://www.brooklyncb8.org/downloads/minutes/",
-      "fetched_at": "2026-08-06T18:06:08.713Z",
+      "fetched_at": "2026-12-30T04:55:36.996Z",
       "http_status": 200,
-      "content_sha256": "127373edded047ecc53e92a08244ed04fca397082d619b08594b0c08e44e1be1",
+      "content_sha256": "ba379ea773dec680ab521adecb8a5018cd5dc1682c58ee1e7d70eb5f5a943cdf",
       "observations": [],
       "status": "ok"
     },
@@ -1150,10 +1114,20 @@
     {
       "body_id": "brooklyn-cb-11",
       "url": "https://www.brooklyncb11.org/minutes/",
-      "fetched_at": "2026-08-06T18:06:08.713Z",
+      "fetched_at": "2026-12-30T04:55:36.996Z",
       "http_status": 200,
-      "content_sha256": "4eaa7da4d28821c96c0ce91e481cf9bbd44645a5b3ddb3452403d955ecaedb5a",
+      "content_sha256": "7a7321662d882c32d67a67ca4b1c360ec47a1665fff57057545d24a3518c6a81",
       "observations": [
+        {
+          "meeting_date": "2026-12-10",
+          "document_url": "https://www.brooklyncb11.org/wp-content/uploads/2026/12/10-8-2026-minutes-2.docx",
+          "title": "October 8th, 2026"
+        },
+        {
+          "meeting_date": "2026-10-09",
+          "document_url": "https://www.brooklyncb11.org/wp-content/uploads/2026/10/9-10-2026-Minutes-2.docx",
+          "title": "September 10th, 2026"
+        },
         {
           "meeting_date": "2026-06-05",
           "document_url": "https://www.brooklyncb11.org/wp-content/uploads/2026/06/5-14-2026-Minutes2.docx",
@@ -1445,18 +1419,18 @@
     {
       "body_id": "brooklyn-cb-13",
       "url": "https://www.nyc.gov/site/brooklyncb13/minutes/minutes.page",
-      "fetched_at": "2026-08-11T18:22:26Z",
+      "fetched_at": "2026-12-30T04:55:36.996Z",
       "http_status": 200,
-      "content_sha256": "293571da887234350833a28397d759da4f39bb6d1199069ab9b485e7c73cc76e",
+      "content_sha256": "c6b957bcb3aa886c0247fcc757d3d3d44330d25e2db6f169924e03cda2cd1f99",
       "observations": [],
       "status": "ok"
     },
     {
       "body_id": "brooklyn-cb-14",
       "url": "https://cb14brooklyn.com/board-meeting-minutes/",
-      "fetched_at": "2026-08-06T18:06:08.713Z",
+      "fetched_at": "2026-12-30T04:55:36.996Z",
       "http_status": 200,
-      "content_sha256": "e338975b996a47dc98f28d7cf56b4ff93d5131d99d15b851c74d0ed07cb62e5a",
+      "content_sha256": "54cf374e3b5ac4272d556accadb1dd683da5bc5b3c1e971b4a3b932f06bde2a0",
       "observations": [],
       "status": "ok"
     },
@@ -1513,10 +1487,20 @@
     {
       "body_id": "manhattan-cb-02",
       "url": "https://cbmanhattan.cityofnewyork.us/cb2/minutes/",
-      "fetched_at": "2026-08-11T18:22:28Z",
+      "fetched_at": "2026-12-30T04:55:36.996Z",
       "http_status": 200,
-      "content_sha256": "067783032b5e76689505da9bfcd42f905d5d74bad22273c2bf9cc364645af985",
+      "content_sha256": "e64d101ad099ee52cc1e05766aaa3834525a695a9df8390eda60cac78df4b4ed",
       "observations": [
+        {
+          "meeting_date": "2026-12-11",
+          "document_url": "https://cbmanhattan.cityofnewyork.us/cb2/wp-content/uploads/sites/9/2026/12/11-November-2026-Full-Board-Minutes-Final.pdf",
+          "title": "November 2026"
+        },
+        {
+          "meeting_date": "2026-11-10",
+          "document_url": "https://cbmanhattan.cityofnewyork.us/cb2/wp-content/uploads/sites/9/2026/11/10-October-2026-Full-Board-Minutes-Final.pdf",
+          "title": "October 2026"
+        },
         {
           "meeting_date": "2026-07-06",
           "document_url": "https://cbmanhattan.cityofnewyork.us/cb2/wp-content/uploads/sites/9/2026/07/06-June-2026-Full-Board-Minutes.pdf",
@@ -1538,14 +1522,14 @@
           "title": "September 2025"
         },
         {
-          "meeting_date": "2025-09-07",
-          "document_url": "https://cbmanhattan.cityofnewyork.us/cb2/wp-content/uploads/sites/9/2025/09/07-July-2025-Full-Board-Minutes-bis.pdf",
-          "title": "July 2025"
-        },
-        {
           "meeting_date": "2026-02-02",
           "document_url": "https://cbmanhattan.cityofnewyork.us/cb2/wp-content/uploads/sites/9/2026/02/02-February-2025-Full-Board-Minutes-MND-review_EGS-edits-Final.pdf",
           "title": "February 2025"
+        },
+        {
+          "meeting_date": "2025-09-07",
+          "document_url": "https://cbmanhattan.cityofnewyork.us/cb2/wp-content/uploads/sites/9/2025/09/07-July-2025-Full-Board-Minutes-bis.pdf",
+          "title": "July 2025"
         }
       ],
       "status": "ok"
@@ -1553,18 +1537,18 @@
     {
       "body_id": "manhattan-cb-03",
       "url": "https://www.nyc.gov/site/manhattancb3/minutes/meeting-vote-records.page",
-      "fetched_at": "2026-08-06T18:06:08.713Z",
+      "fetched_at": "2026-12-30T04:55:36.996Z",
       "http_status": 200,
-      "content_sha256": "710458aa075a00cd5f1e3a7a2c75618f353c5c1461bd2c8eb88386fc1bb45411",
+      "content_sha256": "62ee67553f64415cf782fc36cf82bbeaa10200e2c2fbe1f74118fe6774aa1581",
       "observations": [],
       "status": "ok"
     },
     {
       "body_id": "manhattan-cb-04",
       "url": "https://cbmanhattan.cityofnewyork.us/cb4/archives/",
-      "fetched_at": "2026-08-06T18:06:08.713Z",
+      "fetched_at": "2026-12-30T04:55:36.996Z",
       "http_status": 200,
-      "content_sha256": "fbf930b951daebf47f357fa6b5a316793941ff139be94d092428938ad0e08159",
+      "content_sha256": "9e9ce45d4d29a996ed3697c54b1fb6e2c20b922b4aec7efada4e8085a1f4bc50",
       "observations": [],
       "status": "ok"
     },
@@ -1671,9 +1655,9 @@
     {
       "body_id": "queens-cb-03",
       "url": "https://queenscb3.cityofnewyork.us/board-meeting-minutes/",
-      "fetched_at": "2026-08-11T18:22:30Z",
+      "fetched_at": "2026-12-30T04:55:36.996Z",
       "http_status": 200,
-      "content_sha256": "7aec6a433e0299da5432e087e2c4d697fcd2f91d58072ef9ca9901287e47b044",
+      "content_sha256": "43cb2317a0055c56441e21df2224e6edf7cdf2cc050cd7f258c86f9bc6ce3386",
       "observations": [],
       "status": "ok"
     },
@@ -1720,10 +1704,25 @@
     {
       "body_id": "queens-cb-08",
       "url": "https://www.nyc.gov/site/queenscb8/meetings/board-meeting-minutes.page",
-      "fetched_at": "2026-08-06T18:06:08.713Z",
+      "fetched_at": "2026-12-30T04:55:36.996Z",
       "http_status": 200,
-      "content_sha256": "1efa93c9865b15213eb7ed141972746246787dd9c3c29e9badc3f77547be91f7",
+      "content_sha256": "9e6db2b5f3168544b69bf8383706cadbc2cf49c2b1226a6fc0f692bce56d85f0",
       "observations": [
+        {
+          "meeting_date": "2026-11-18",
+          "document_url": "https://www.nyc.gov/assets/queenscb8/downloads/pdf/minutes/Minutes-of-Community-Board-8-Board-Meeting-held-on-November-18-2026.pdf",
+          "title": "November 18, 2026"
+        },
+        {
+          "meeting_date": "2026-10-14",
+          "document_url": "https://www.nyc.gov/assets/queenscb8/downloads/pdf/2026/Minutes-of-Community-Board-8-Board-Meeting-held-on-October-14-2026.pdf",
+          "title": "October 14, 2026"
+        },
+        {
+          "meeting_date": "2026-09-09",
+          "document_url": "https://www.nyc.gov/assets/queenscb8/downloads/pdf/2026/Minutes-of-Community-Board-8-Board-Meeting-held-on-September-9-2026.pdf",
+          "title": "September 9, 2026"
+        },
         {
           "meeting_date": "2026-06-10",
           "document_url": "https://www.nyc.gov/assets/queenscb8/downloads/pdf/2026/Minutes-of-Community-Board-8-Board-Meeting-held-on-June-10-2026.pdf",
@@ -2475,10 +2474,30 @@
     {
       "body_id": "staten-island-cb-03",
       "url": "https://www.nyc.gov/site/statenislandcb3/meetings/general-board-minutes.page",
-      "fetched_at": "2026-08-06T18:06:08.713Z",
+      "fetched_at": "2026-12-30T04:55:36.996Z",
       "http_status": 200,
-      "content_sha256": "e278cb555a2e148a5f0bc0fa14c79f3f523d139202e2f8f8b0550ce8275445be",
+      "content_sha256": "c8c1919001fae7d261da4b51a1358e751fc79ee56becbd4a39880f5edd59b652",
       "observations": [
+        {
+          "meeting_date": "2026-11-24",
+          "document_url": "https://www.nyc.gov/assets/statenislandcb3/downloads/pdf/2026/November-24-2026-Minutes-(Non-Final).pdf",
+          "title": "November 24, 2026 Minutes (Non-Final)"
+        },
+        {
+          "meeting_date": "2026-10-27",
+          "document_url": "https://www.nyc.gov/assets/statenislandcb3/downloads/pdf/2026/2026.10.27-GB-MINUTES.pdf",
+          "title": "October 27, 2026 Minutes"
+        },
+        {
+          "meeting_date": "2026-09-22",
+          "document_url": "https://www.nyc.gov/assets/statenislandcb3/downloads/pdf/2026/2026.09.22-GB-MINUTES.pdf",
+          "title": "September 22, 2026 Minutes"
+        },
+        {
+          "meeting_date": "2026-06-23",
+          "document_url": "https://www.nyc.gov/assets/statenislandcb3/downloads/pdf/2026/2026.06.23-GB-MINUTES.pdf",
+          "title": "June 23, 2026 Minutes"
+        },
         {
           "meeting_date": "2026-05-26",
           "document_url": "https://www.nyc.gov/assets/statenislandcb3/downloads/pdf/2026/2026.05.26-GB-MINUTES.pdf",

@@ -80,7 +80,7 @@ test("a newly collected dated observation advances the measured numerator and ev
         fetched_at: "2026-09-06T15:00:00.000Z",
         observations: [
           { meeting_date: "2026-09-05", document_url: "https://www.nyc.gov/site/bronxcb1/minutes/2026-09-05.pdf", title: "September 5, 2026 Minutes" },
-          ...probe.observations,
+          ...probe.observations.filter((row) => row.meeting_date < "2026-09-05"),
         ],
       };
     }),

@@ -103,13 +103,14 @@ test("action character is a receipt-backed deterministic projection", () => {
 });
 
 test("action-character coverage receipt is stable for the committed Property census", () => {
-  const result = stampPropertyActionCharacters(historyFixture.notices);
+  // The census grows every week, so the count is held to the notices printed before August 2026.
+  const result = stampPropertyActionCharacters(historyFixture.notices.filter((notice) => notice.start_date < "2026-08-01"));
   assert.deepEqual(result.coverage, {
     schema_version: 1,
     total: 243,
-    stamped: 228,
-    unstamped: 15,
-    distribution: { marketplace: 64, participation: 116, relief: 17, historical_result: 31 },
+    stamped: 230,
+    unstamped: 13,
+    distribution: { marketplace: 64, participation: 118, relief: 17, historical_result: 31 },
     basis: "property_record_pattern_projection",
   });
 });

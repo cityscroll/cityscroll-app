@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
  * Build property disposition-timing model from committed City Record history.
+ * tools/read_property_disposition_history.mjs reads that history again.
  *
  *   node tools/build_property_disposition_timing.mjs
  *   node tools/build_property_disposition_timing.mjs --check
@@ -31,7 +32,8 @@ const checkOnly = process.argv.includes("--check");
 const history = JSON.parse(readFileSync(HISTORY, "utf8"));
 const notices = Array.isArray(history.notices) ? history.notices : [];
 const report = buildPropertyDispositionTimingReport(notices, {
-  generatedAt: "2026-08-03T12:00:00Z",
+  // The pattern is as old as the notices it was worked out from.
+  generatedAt: `${history.observed_at}T12:00:00Z`,
 });
 
 const evidence = {

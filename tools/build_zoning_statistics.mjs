@@ -39,13 +39,19 @@ function parseArgs(argv) {
     check: false,
     applicantOnly: false,
     outcomeDir: join(ROOT, "warehouse/raw/zap-action-outcomes"),
+    rows: null,
+    outcomes: null,
   };
   for (let index = 0; index < argv.length; index += 1) {
     if (argv[index] === "--check") args.check = true;
     else if (argv[index] === "--applicant-only") args.applicantOnly = true;
     else if (argv[index] === "--outcome-dir") args.outcomeDir = resolve(argv[++index]);
+    // One reading of the City's rows, and of how each of those projects ended.
+    else if (argv[index] === "--rows") args.rows = resolve(argv[++index]);
+    else if (argv[index] === "--outcomes") args.outcomes = resolve(argv[++index]);
     else throw new Error(`unknown argument: ${argv[index]}`);
   }
+  if (Boolean(args.rows) !== Boolean(args.outcomes)) throw new Error("--rows and --outcomes go together");
   return args;
 }
 
@@ -142,6 +148,37 @@ function loadActionStatuses(directory) {
     if (actionStatuses.length) statuses.set(projectId, actionStatuses);
   }
   return { statuses, fileCount: files.length };
+}
+
+/** The kept answers of the portal: one entry a project, with the statuses of its actions. */
+function readingOutcomes(path, rows) {
+  const { projects } = JSON.parse(readFileSync(path, "utf8"));
+  const missing = rows.filter((row) => !projects[row.project_id]);
+  if (missing.length) throw new Error(`${missing.length} projects have no outcome reading, ${missing[0].project_id} first`);
+  const read = rows.map((row) => [String(row.project_id), projects[row.project_id].statuses]).filter(([, statuses]) => statuses.length);
+  return { statuses: new Map(read), fileCount: rows.length };
+}
+
+/** The dates a reading covers, in place of the bulk file's own receipt. */
+function readingReceipt(rows) {
+  const today = new Date().toISOString().slice(0, 10);
+  const past = (field) => rows.map((row) => day(row[field])).filter((value) => value && value <= today);
+  const least = (days) => days.reduce((a, b) => (a && a < b ? a : b), null);
+  const most = (days) => days.reduce((a, b) => (a && a > b ? a : b), null);
+  const milestones = past("current_milestone_date");
+  const decided = [...past("approval_date"), ...past("completed_date")];
+  return {
+    socrata_dataset_id: "hgx4-8ukb",
+    snapshot_date: today,
+    register: { row_count: rows.length },
+    snapshot_profile: {
+      milestone_date_min: least(milestones),
+      milestone_date_max: most(milestones),
+      status_date_min: least(decided),
+      status_date_max: most(decided),
+      certification_to_final_date_pairs: rows.length,
+    },
+  };
 }
 
 function enrichRows(rows, actionStatuses) {
@@ -373,9 +410,11 @@ async function main() {
     return;
   }
 
-  const sourceReceipt = JSON.parse(readFileSync(SOURCE_RECEIPT, "utf8"));
-  const { rows, source } = await loadProjectRows();
-  const outcomeCache = loadActionStatuses(args.outcomeDir);
+  const { rows, source } = args.rows
+    ? { rows: JSON.parse(readFileSync(args.rows, "utf8")), source: "soda" }
+    : await loadProjectRows();
+  const sourceReceipt = args.rows ? readingReceipt(rows) : JSON.parse(readFileSync(SOURCE_RECEIPT, "utf8"));
+  const outcomeCache = args.outcomes ? readingOutcomes(args.outcomes, rows) : loadActionStatuses(args.outcomeDir);
   const enriched = enrichRows(rows, outcomeCache.statuses);
   const model = buildZoningCohortModel(enriched, {
     trainTo: sourceReceipt.snapshot_profile?.status_date_max || undefined,
