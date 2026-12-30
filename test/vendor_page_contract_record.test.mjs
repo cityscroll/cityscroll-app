@@ -73,3 +73,49 @@ test("a vendor with no contract record keeps the rest of the page", async () => 
   assert.doesNotMatch(after, /vendor-contract-record|Contract record/);
   assert.match(after, /What the City paid/);
 });
+
+test("the contract record names contract groups in plain words and uses the page's table style", async () => {
+  const view = buildVendorDocumentView("AECOM", await readApi(deployment()), { dosLookup: null });
+  const record = structuredClone(view.contract_record);
+  record.by_stratum = [
+    { stratum: "master_agreement_or_delivery_order_pool", document_code: "MA1", contracts: 3, current_usd: "1590000.00" },
+    { stratum: "statutory_mandate_or_exempt", document_code: "CT1", contracts: 2, current_usd: "10.00" },
+    { stratum: "council_or_borough_discretionary", document_code: "CT1", contracts: 2, current_usd: "10.00" },
+    { stratum: "intergovernmental_procurement", document_code: "CT1", contracts: 1, current_usd: "10.00" },
+    { stratum: "public_entity_or_utility", document_code: "CT1", contracts: 1, current_usd: "10.00" },
+    { stratum: "standard", document_code: "CT1", contracts: 1, current_usd: "10.00" },
+    { stratum: "a_group_added_later", document_code: "CT1", contracts: 1, current_usd: "10.00" },
+  ];
+  const html = renderVendorContractRecord(record);
+  const text = textOf(html);
+  for (const label of [
+    "Master agreements or delivery order pools",
+    "Statutory mandates or exemptions",
+    "Council or borough discretionary awards",
+    "Intergovernmental procurements",
+    "Public entities or utilities",
+    "Standard prime contracts",
+    "A group added later",
+  ]) assert.ok(text.includes(label), label);
+  assert.doesNotMatch(text, /[a-z]_[a-z]/, "no internal key is printed");
+  assert.doesNotMatch(text, /\bstrat(um|a)\b/i);
+  assert.match(text, /Contract group/);
+  assert.equal((html.match(/<table class="vendor-paid-table vendor-contract-record-table"/g) || []).length, 2);
+});
+
+test("the contract record says the list of contracts below it is a separate list", async () => {
+  const view = buildVendorDocumentView("AECOM", await readApi(deployment()), { dosLookup: null });
+  assert.match(textOf(renderVendorContractRecord(view.contract_record, { contractsListFollows: true })), /separate list/);
+  assert.doesNotMatch(textOf(renderVendorContractRecord(view.contract_record)), /separate list/);
+});
+
+test("a page with a contract record does not say no contracts match the name", async () => {
+  const body = await readApi(deployment());
+  const view = { ...buildVendorDocumentView("AECOM", body, { dosLookup: null }), state: "empty" };
+  const text = textOf(renderVendorCapabilityPage(view));
+  assert.match(text, /Contract record/);
+  assert.doesNotMatch(text, /No contracts match this vendor name/);
+  assert.match(text, /No award notice or PASSPort contract is listed under this exact name/);
+  const none = textOf(renderVendorCapabilityPage({ ...view, contract_record: null }));
+  assert.match(none, /No contracts match this vendor name/);
+});

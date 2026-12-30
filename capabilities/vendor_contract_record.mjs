@@ -53,6 +53,28 @@ function deepFreeze(value) {
 }
 
 /** The producer's vendor key: upper case, "&" as AND, letters and digits only. */
+/** A limit line as the reader sees it; the published line still says "strata". */
+export function plainLimitLine(line) {
+  return String(line ?? "").replace(/\bdifferent strata\b/g, "different contract groups");
+}
+
+const CONTRACT_GROUP_LABELS = Object.freeze({
+  master_agreement_or_delivery_order_pool: "Master agreements or delivery order pools",
+  public_entity_or_utility: "Public entities or utilities",
+  statutory_mandate_or_exempt: "Statutory mandates or exemptions",
+  intergovernmental_procurement: "Intergovernmental procurements",
+  council_or_borough_discretionary: "Council or borough discretionary awards",
+  standard: "Standard prime contracts",
+});
+
+/** The reader's name for a contract group. The record keeps the published key. */
+export function contractGroupLabel(stratum) {
+  const key = String(stratum ?? "");
+  if (Object.hasOwn(CONTRACT_GROUP_LABELS, key)) return CONTRACT_GROUP_LABELS[key];
+  const words = key.replaceAll("_", " ").trim();
+  return words ? words[0].toUpperCase() + words.slice(1) : "Not stated";
+}
+
 export function vendorContractKey(name) {
   return String(name ?? "").toUpperCase().replaceAll("&", "AND").replace(/[^A-Z0-9]/g, "");
 }
@@ -385,10 +407,10 @@ export function formatVendorContractRecordText(result) {
   const agencies = record.bounds.by_agency.total;
   const lines = [
     `${record.name} is the prime vendor on ${many(record.contracts, "registered contract")} with ${many(agencies, "agency", "agencies")}, ${span(record)}. A registered amount is a ceiling, not money the City paid. A spelling is not an identity.`,
-    "By stratum and document code. These lines are not added together:",
-    ...record.by_stratum.map((row) => `- ${row.stratum}, ${row.document_code}: ${many(row.contracts, "contract")}, current registered amount ${usd(row.current_usd)}`),
+    "By contract group and document code. These lines are not added together:",
+    ...record.by_stratum.map((row) => `- ${contractGroupLabel(row.stratum)}, ${row.document_code}: ${many(row.contracts, "contract")}, current registered amount ${usd(row.current_usd)}`),
   ];
-  if (record.bounds.by_stratum.cut) lines.push(`The stratum list is cut: ${record.bounds.by_stratum.returned} of ${record.bounds.by_stratum.total} shown.`);
+  if (record.bounds.by_stratum.cut) lines.push(`The list of contract groups is cut: ${record.bounds.by_stratum.returned} of ${record.bounds.by_stratum.total} shown.`);
   const timing = record.registration_timing;
   lines.push(`Registration timing, among ${many(timing.contracts, "contract")} read for it: ${many(timing.over_30_days, "contract")} more than 30 days after the start date, ${timing.over_90_days} more than 90 days, ${timing.over_365_days} more than 365 days, and ${many(timing.after_end_date, "contract")} after the end date. A late registration does not show whose delay it was.`);
   if (timing.pool_contracts_not_read) lines.push(`${many(timing.pool_contracts_not_read, "master agreement")} set aside from those counts.`);
@@ -399,7 +421,7 @@ export function formatVendorContractRecordText(result) {
   const page = record.bounds.contract_list;
   lines.push(`Contract list: ${page.returned} of ${page.total}${page.published_list_cut ? " (the published list itself is cut at 200)" : ""}, starting at ${page.offset}.`);
   if (page.next_offset != null) lines.push(`Ask again with contract_offset ${page.next_offset} for the next page.`);
-  lines.push(...(record.does_not_show || []).map((line) => `Does not show: ${line}`));
+  lines.push(...(record.does_not_show || []).map((line) => `Does not show: ${plainLimitLine(line)}`));
   lines.push(`Source: ${record.source?.name || "Checkbook NYC"}. Read ${readingDay(record.read_at)}. Record: ${record.record?.url || record.slug}`);
   return lines.join("\n");
 }

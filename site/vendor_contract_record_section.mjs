@@ -3,6 +3,7 @@
 // record. A registered amount is a ceiling, not money paid, and strata are
 // not added together. When no record is held, this section is left out.
 
+import { contractGroupLabel, plainLimitLine } from "../capabilities/vendor_contract_record.mjs";
 import { renderNodeSection } from "./civic_document_chrome.mjs";
 
 const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
@@ -37,11 +38,11 @@ export function vendorContractRecordText(record) {
 }
 
 function stratumTable(record) {
-  const rows = record.by_stratum.map((row) => `<tr><th scope="row">${esc(row.stratum)}</th><td>${esc(row.document_code)}</td><td>${esc(count(row.contracts))}</td><td>${esc(registeredMoney(row.current_usd))}</td></tr>`);
+  const rows = record.by_stratum.map((row) => `<tr><th scope="row">${esc(contractGroupLabel(row.stratum))}</th><td>${esc(row.document_code)}</td><td>${esc(count(row.contracts))}</td><td>${esc(registeredMoney(row.current_usd))}</td></tr>`);
   const cut = record.bounds?.by_stratum?.cut
-    ? `<p>The stratum list is cut: ${esc(count(record.bounds.by_stratum.returned))} of ${esc(count(record.bounds.by_stratum.total))} shown.</p>`
+    ? `<p>The list of contract groups is cut: ${esc(count(record.bounds.by_stratum.returned))} of ${esc(count(record.bounds.by_stratum.total))} shown.</p>`
     : "";
-  return `<table class="vendor-contract-record-table" aria-label="Registered contracts by stratum and document code"><thead><tr><th scope="col">Stratum</th><th scope="col">Document code</th><th scope="col">Contracts</th><th scope="col">Current registered amount</th></tr></thead><tbody>${rows.join("")}</tbody></table><p>These lines sit side by side. They are not added into one total. A registered amount is a ceiling, not money the City paid.</p>${cut}`;
+  return `<table class="vendor-paid-table vendor-contract-record-table" aria-label="Registered contracts by contract group and document code"><thead><tr><th scope="col">Contract group</th><th scope="col">Document code</th><th scope="col">Contracts</th><th scope="col">Current registered amount</th></tr></thead><tbody>${rows.join("")}</tbody></table><p>These lines sit side by side. They are not added into one total. A registered amount is a ceiling, not money the City paid.</p>${cut}`;
 }
 
 function agencyTable(record) {
@@ -49,7 +50,7 @@ function agencyTable(record) {
   const cut = record.bounds?.by_agency?.cut
     ? `<p>The agency list is cut: ${esc(count(record.bounds.by_agency.returned))} of ${esc(count(record.bounds.by_agency.total))} shown in the full answer.</p>`
     : "";
-  return `<h3 id="vendor-contract-agencies">By agency</h3><table class="vendor-contract-record-table" aria-label="Registered contracts by agency"><thead><tr><th scope="col">Agency</th><th scope="col">Contracts</th><th scope="col">Standard stratum</th><th scope="col">Standard registered amount</th><th scope="col">Orders under a master agreement</th></tr></thead><tbody>${rows.join("")}</tbody></table><p>Contract counts include every stratum. The dollar columns are the standard stratum only, and the last column is the part of that amount on orders under a master agreement.</p>${cut}`;
+  return `<h3 id="vendor-contract-agencies">By agency</h3><table class="vendor-paid-table vendor-contract-record-table" aria-label="Registered contracts by agency"><thead><tr><th scope="col">Agency</th><th scope="col">Contracts</th><th scope="col">Standard prime contracts</th><th scope="col">Their registered amount</th><th scope="col">Of that, orders under a master agreement</th></tr></thead><tbody>${rows.join("")}</tbody></table><p>The first count includes every contract group. The dollar columns cover standard prime contracts only, and the last column is the part of that amount on orders under a master agreement.</p>${cut}`;
 }
 
 function timingLine(record) {
@@ -68,11 +69,13 @@ function subcontractorLine(record) {
   return `<p>Also named as a subcontractor on ${esc(plural(sub.rows, "row"))} under ${esc(plural(sub.prime_contracts, "prime contract"))} and ${esc(plural(sub.prime_vendors, "prime vendor"))}${years}. The registered subcontract amounts come to ${esc(registeredMoney(sub.current_usd))}. That figure counts every status the publisher prints, rejected and canceled rows included, and it is not money on top of the prime contract.</p>`;
 }
 
+const SEPARATE_LIST = "<p>The contracts and awards listed below are a separate list, drawn from City Record award notices, PASSPort Public and Checkbook NYC. Its count differs from this record, which counts every registered expense contract since fiscal year 2010.</p>";
+
 function limits(record) {
-  return (record.does_not_show || []).map((line) => `<li>${esc(line)}</li>`).join("");
+  return (record.does_not_show || []).map((line) => `<li>${esc(plainLimitLine(line))}</li>`).join("");
 }
 
-export function renderVendorContractRecord(record) {
+export function renderVendorContractRecord(record, { contractsListFollows = false } = {}) {
   const href = `/vendor-contract-record?company=${encodeURIComponent(record.name)}`;
   const years = yearSpan(record);
   const agencies = record.bounds?.by_agency?.total ?? record.by_agency.length;
@@ -84,6 +87,6 @@ export function renderVendorContractRecord(record) {
     headingId: "vendor-contract-record",
     extraClass: "vendor-contract-record",
     exportClass: "vendor_contract_record",
-    body: `<p class="node-lede">${esc(lede)} A registered amount is a ceiling, not money the City paid. A spelling is not an identity.</p>${stratumTable(record)}${agencyTable(record)}${timingLine(record)}${subcontractorLine(record)}<p><a href="${esc(href)}">Full contract record</a></p><h3 id="vendor-contract-record-limits">What this record does not show</h3><ul>${limits(record)}</ul>`,
+    body: `<p class="node-lede">${esc(lede)} A registered amount is a ceiling, not money the City paid. A spelling is not an identity.</p>${stratumTable(record)}${agencyTable(record)}${timingLine(record)}${subcontractorLine(record)}${contractsListFollows ? SEPARATE_LIST : ""}<p><a href="${esc(href)}">Full contract record</a></p><h3 id="vendor-contract-record-limits">What this record does not show</h3><ul>${limits(record)}</ul>`,
   });
 }

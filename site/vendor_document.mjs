@@ -737,6 +737,12 @@ export function renderVendorStateBody(view) {
       extraClass: "vendor-contracts",
     });
   }
+  if (view.contract_record) {
+    return renderNodeSection({
+      body: `<p class="vendor-state">No award notice or PASSPort contract is listed under this exact name. The contract record above is from Checkbook NYC. <a href="/browse/contracts/">Browse contracts</a> to search by another name.</p>`,
+      extraClass: "vendor-contracts",
+    });
+  }
   return renderNodeSection({
     body: `<p class="vendor-state">No contracts match this vendor name. <a href="/browse/contracts/">Browse contracts</a> to search by another name.</p>`,
     extraClass: "vendor-contracts",
