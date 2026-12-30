@@ -3,6 +3,7 @@ import fs from "node:fs";
 import { test } from "node:test";
 
 import { wantsSemanticXml } from "../capabilities/semantic_view_projection.mjs";
+import { cleanSolicitationDisplayTitle } from "../site/browse_view.mjs";
 import edgeWorker from "../site/pages_edge.mjs";
 import {
   CONTRACTS_PAGE_LIMIT,
@@ -113,7 +114,13 @@ test("open rows carry the capability's titles, identifiers, deadlines and agency
   const first = result.results[0];
   const source = SNAPSHOT.notices.find((notice) => notice.request_id === first.id);
   assert.ok(source, "the first open row is a notice in the snapshot");
-  assert.equal(first.display_title, normalizeProcurementTitle(source.short_title, { pin: source.pin }).display_title);
+  // Which row comes first changes with each day's data, so every row is held to the title Browse gives the same notice.
+  for (const row of result.results) {
+    const notice = SNAPSHOT.notices.find(({ request_id: id }) => id === row.id);
+    const title = cleanSolicitationDisplayTitle(normalizeProcurementTitle(notice.short_title, { pin: notice.pin }).display_title);
+    if (row.display_title.endsWith("…")) assert.ok(title.startsWith(row.display_title.slice(0, -1).trim()), row.id);
+    else assert.equal(row.display_title, title, row.id);
+  }
   assert.ok(result.results.every((row) => !/^[^a-z]{40,}$/.test(row.display_title)), "no heading is all capitals");
   // The card carries the record id as its hook; the PIN itself stays on the record page.
   assert.ok(html.includes(` data-id="${first.id}"`), "the first open row carries its record id");
@@ -134,6 +141,17 @@ test("open rows carry the capability's titles, identifiers, deadlines and agency
   assert.deepEqual(parity.failures, []);
   assert.ok(parity.tokens.ids.length >= 3 && parity.tokens.titles.length >= 3);
   assert.match(xml, /capability="contracts\.browse@1"/);
+});
+
+test("a title the City published with a stray control character reads without it", () => {
+  const notices = [{
+    request_id: "20260408021", agency_name: "Health and Mental Hygiene", type_of_notice_description: "Solicitation", pin: "81622P0004",
+    start_date: "2026-04-15T00:00:00.000", due_date: "2026-12-31T23:59:00.000",
+    short_title: "OPEN-ENDED \u001a JUSTICE INVOLVED SUPPORTIVE HOUSING (JISH)",
+  }];
+  const at = "2026-12-30T18:00:00.000Z";
+  const { result } = buildOpenContractsResult({ ...SNAPSHOT, generated_at: at, open_as_of: "2026-12-30", notices }, parseContractsQuery(""), { clock: new Date(at), agencies: AGENCIES });
+  assert.deepEqual(result.results.map((row) => row.display_title), ["Open-Ended Justice Involved Supportive Housing (JISH)"]);
 });
 
 test("a raw deadline stamp reads as New York time, never as an ISO string", () => {
