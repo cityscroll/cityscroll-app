@@ -1,7 +1,7 @@
 // GET /record-dates?of=<reading>: when the records behind one connector tool
 // or a published release were last read from the City.
 
-import { recordDate } from "../../capabilities/record_dates.mjs";
+import { oldestPerKind, recordDate } from "../../capabilities/record_dates.mjs";
 import { RECORD_DATE_READINGS } from "../../capabilities/record_date_readings.mjs";
 import { createChannelManifestLoader } from "./lib/data_plane_origin.mjs";
 import { loadPayrollTitleMart } from "./lib/payroll_title_mart_kv.mjs";
@@ -83,8 +83,13 @@ export async function handleRecordDates(request, env, { call = callTool, readHea
       if (!dates.length) throw new Error(`${reading.group} gave no dates`);
       return json({ schema: RECORD_DATES_SCHEMA, reading: id, group: reading.group, record_dates: dates }, 200, CACHE_CONTROL);
     }
-    const dates = (await call(env, request, reading.tool, { ...reading.arguments }))?.structuredContent?.record_dates;
-    if (!dates?.length) throw new Error(`${reading.tool} gave no dates`);
+    const pages = [];
+    for (const page of reading.pages ?? [reading.arguments]) {
+      const found = (await call(env, request, reading.tool, { ...page }))?.structuredContent?.record_dates;
+      if (!found?.length) throw new Error(`${reading.tool} gave no dates`);
+      pages.push(found);
+    }
+    const dates = oldestPerKind(pages.flat());
     return json({ schema: RECORD_DATES_SCHEMA, reading: id, tool: reading.tool, record_dates: dates }, 200, CACHE_CONTROL);
   } catch (error) {
     console.error("record dates unavailable:", String(error?.message || error));

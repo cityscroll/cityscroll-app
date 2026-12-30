@@ -1440,12 +1440,12 @@
       "procurement_oversight_indicators.json": {
         "kept": "not-refreshed",
         "reason": "Figures worked out from payments, bids, audits and subcontractor records. No job works them out again.",
-        "record_kind": "procurement_indicators"
+        "record_kind": "oversight_notices"
       },
       "procurement_oversight_pages.json": {
         "kept": "not-refreshed",
         "reason": "Figures worked out from payments, bids, audits and subcontractor records. No job works them out again.",
-        "record_kind": "procurement_indicators"
+        "record_kind": "oversight_notices"
       },
       "procurement_place_facts.json": {
         "kept": "changed-by-hand",

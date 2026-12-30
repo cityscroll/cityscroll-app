@@ -64,6 +64,7 @@
           "vintage",
           "figures",
           "source",
+          "records_read",
           "page_url"
         ],
         "properties": {
@@ -134,6 +135,14 @@
                 }
               }
             }
+          },
+          "records_read": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Each source behind this finding with the day it was read, or its edition when it has no day."
           },
           "vintage": {
             "type": "object"
@@ -321,7 +330,17 @@
       "type": [
         "object",
         "null"
-      ]
+      ],
+      "properties": {
+        "as_of": {
+          "type": "string",
+          "description": "The oldest day a source behind these findings was read."
+        },
+        "published_on": {
+          "type": "string",
+          "description": "The day the figures were published."
+        }
+      }
     },
     "error": {
       "type": [

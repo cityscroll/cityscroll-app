@@ -115,6 +115,30 @@ function checkForm(form, id, withDetail) {
   }
 }
 
+// Each finding is worked out from its own sources, read on different days. A
+// source pinned by edition alone (the tax lots, the agency plans) has no day.
+function checkSourceReads(reads, id) {
+  const where = `procurement oversight read model source_reads for ${id}`;
+  if (!isObject(reads) || !Array.isArray(reads.sources) || !reads.sources.length) throw new TypeError(`${where} is missing`);
+  for (const { source, read_on: on, edition } of reads.sources) {
+    if (typeof source !== "string" || !source || !(on === null ? typeof edition === "string" && edition : CIVIL_DAY.test(String(on)))) {
+      throw new TypeError(`${where} has a source without a date or an edition`);
+    }
+  }
+  if (!CIVIL_DAY.test(String(reads.read_on)) || reads.read_on !== oldestRead(reads.sources)) throw new TypeError(`${where} does not carry its oldest date`);
+}
+
+const oldestRead = (sources) => sources.map(({ read_on: on }) => on).filter(Boolean).sort()[0];
+
+/** One finding with the day each of its sources was read, or the edition of one that has no day. */
+const withRecordsRead = (id, form, { sources }) => withPageUrl(id, {
+  ...form,
+  records_read: Object.fromEntries(sources.map(({ source, read_on: on, edition }) => [source, on ?? edition])),
+});
+
+const oldestRecordsRead = (indicators) => oldestRead(indicators.flatMap(({ records_read: read }) => Object.values(read))
+  .filter((value) => CIVIL_DAY.test(value)).map((read_on) => ({ read_on })));
+
 function checkAgencyRows(table, id) {
   const where = `procurement oversight read model agency_rows for ${id}`;
   if (!isObject(table)) throw new TypeError(`${where} is missing`);
@@ -155,6 +179,7 @@ export function validateProcurementOversightDocument(document) {
     if (!isObject(entry)) throw new TypeError(`procurement oversight read model has no entry for ${id}`);
     checkForm(entry.overview, id, false);
     checkForm(entry.detail, id, true);
+    checkSourceReads(entry.source_reads, id);
     if (PROCUREMENT_OVERSIGHT_AGENCY_INDICATORS.includes(id)) checkAgencyRows(entry.agency_rows, id);
     else if (Object.hasOwn(entry, "agency_rows")) throw new TypeError(`procurement oversight read model does not declare agency_rows for ${id}`);
   }
@@ -171,8 +196,11 @@ export function withPublishedBidCompetition(document, published) {
   if (!isObject(published) || published.schema !== PUBLISHED_BID_COMPETITION_SCHEMA || !isObject(published.indicator)) {
     throw new TypeError("published bid competition figures have an unexpected schema");
   }
-  if (!CIVIL_DAY.test(String(published.indicator.overview?.vintage?.read_on || ""))) throw new TypeError("published bid competition figures do not say when they were read");
-  return validateProcurementOversightDocument({ ...document, indicators: { ...document.indicators, bid_competition: published.indicator } });
+  const readOn = String(published.indicator.overview?.vintage?.read_on || "");
+  if (!CIVIL_DAY.test(readOn)) throw new TypeError("published bid competition figures do not say when they were read");
+  // Figures published before the sources were listed carry one date for the whole bid ledger.
+  const source_reads = published.indicator.source_reads ?? { read_on: readOn, sources: [{ source: "Bid results from DOT, DEP and DCAS", read_on: readOn }] };
+  return validateProcurementOversightDocument({ ...document, indicators: { ...document.indicators, bid_competition: { ...published.indicator, source_reads } } });
 }
 
 function requireDeclared(id) {
@@ -182,7 +210,8 @@ function requireDeclared(id) {
 /** One indicator with its detail, read from a validated read model. */
 export function projectProcurementOversightIndicator(document, id) {
   requireDeclared(id);
-  return withPageUrl(id, validateProcurementOversightDocument(document).indicators[id].detail);
+  const { detail, source_reads } = validateProcurementOversightDocument(document).indicators[id];
+  return withRecordsRead(id, detail, source_reads);
 }
 
 function selectedIndicators({ indicator, offset, agency }) {
@@ -273,7 +302,7 @@ export function projectProcurementOversight(document, input = {}, { isKnownAgenc
   const matchAgency = agency ? agencyRowMatcher(document, agency, isKnownAgencyId) : null;
   const indicators = selected.map((id) => {
     const entry = document.indicators[id];
-    const result = withPageUrl(id, entry[form]);
+    const result = withRecordsRead(id, entry[form], entry.source_reads);
     if (agency || agency_rows) result.agency_rows = projectAgencyRows(entry.agency_rows, matchAgency, request);
     return result;
   });
@@ -293,9 +322,11 @@ export function projectProcurementOversight(document, input = {}, { isKnownAgenc
       population_basis: "full_population_receipt",
       statement: document.coverage_statement,
     },
-    // The day the summaries were pinned. Each indicator's vintage names the
-    // fiscal years, reporting periods or register day it measures.
-    freshness: { as_of: document.generated_at },
+    // The oldest day a source of these findings was read, and the day the
+    // figures were published. Each indicator's records_read dates its own
+    // sources, and its vintage names the fiscal years, reporting periods or
+    // register day it measures.
+    freshness: { as_of: oldestRecordsRead(indicators), published_on: document.generated_at },
   };
 }
 
@@ -308,7 +339,7 @@ export function procurementOversightHeadline(indicator) {
 }
 
 export const PROCUREMENT_OVERSIGHT_CAPABILITY_ID = "procurement.oversight.get";
-export const PROCUREMENT_OVERSIGHT_CAPABILITY_VERSION = "1.5.0";
+export const PROCUREMENT_OVERSIGHT_CAPABILITY_VERSION = "1.6.0";
 export const PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE = "procurement.oversight.get@1";
 export const PROCUREMENT_OVERSIGHT_PROVIDER_ID = "worker-static.procurement-oversight.get";
 export const PROCUREMENT_OVERSIGHT_LIMITS = Object.freeze({
@@ -375,7 +406,7 @@ export const PROCUREMENT_OVERSIGHT_CAPABILITY = deepFreeze({
   },
   freshness: {
     owner: "committed procurement oversight read model",
-    projection: "freshness.as_of is the day the summaries were pinned; indicator.vintage names the fiscal years, reporting periods or register day each one measures",
+    projection: "indicator.records_read names each source behind a finding with the day it was read, or its edition when it has no day; freshness.as_of is the oldest of those days in the answer and freshness.published_on the day the figures were published; indicator.vintage names the fiscal years, reporting periods or register day each one measures",
   },
   provider: {
     id: PROCUREMENT_OVERSIGHT_PROVIDER_ID,
@@ -536,6 +567,9 @@ export function validateProcurementOversightOutput(result, input = {}) {
         || !/^[0-9a-f]{64}$/.test(String(indicator.source?.receipt_sha256 || ""))) {
       throw new TypeError(`procurement.oversight.get indicator is incomplete: ${id}`);
     }
+    if (!isObject(indicator.records_read) || !Object.values(indicator.records_read).some((value) => CIVIL_DAY.test(String(value)))) {
+      throw new TypeError(`procurement.oversight.get indicator does not say when its sources were read: ${id}`);
+    }
     const receipts = indicator.source.receipts;
     if (!Array.isArray(receipts) || !receipts.length
         || receipts.some((receipt) => typeof receipt?.schema !== "string" || !/^[0-9a-f]{64}$/.test(String(receipt.sha256 || "")))
@@ -549,7 +583,8 @@ export function validateProcurementOversightOutput(result, input = {}) {
     else if (Object.hasOwn(indicator, "agency_rows")) throw new TypeError(`procurement.oversight.get agency rows do not match the request: ${id}`);
   });
   if (!result.coverage || typeof result.coverage.statement !== "string" || result.coverage.returned !== expected.length
-      || !result.freshness || typeof result.freshness.as_of !== "string") {
+      || !result.freshness || !CIVIL_DAY.test(String(result.freshness.published_on))
+      || result.freshness.as_of !== oldestRecordsRead(result.indicators)) {
     throw new TypeError("procurement.oversight.get coverage or freshness is incomplete");
   }
   const left = notReturnedIds(normalized);
@@ -605,7 +640,10 @@ function notReturnedText({ next_offset: next, not_returned: left }) {
   return `\n\nNot in this answer: ${left.map(({ id, title }) => `${id} — ${title}`).join("; ")}. Call again with offset ${offsets.join(" and offset ")} for their headline figures, or name one for its detail.`;
 }
 
-/** The plain-text representation: one headline sentence and scope note per indicator, then the indicators left out. */
+const DAY = new Intl.DateTimeFormat("en-US", { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" });
+const readText = ([source, read]) => `${source} ${CIVIL_DAY.test(read) ? DAY.format(new Date(`${read}T00:00:00Z`)) : `(${read})`}`;
+
+/** The plain-text representation: one headline sentence, scope note and list of dated sources per indicator, then the indicators left out. */
 export function formatProcurementOversightText(result) {
   if (result.availability === "unavailable") return "Procurement oversight indicators are unavailable right now.";
   if (result.indicators[0]?.agency_rows) {
@@ -615,10 +653,10 @@ export function formatProcurementOversightText(result) {
     return lines.join("\n");
   }
   const lines = result.indicators.map((indicator, index) => (
-    `${index + 1}. ${indicator.title} (${indicator.id}; ${indicator.evidence.evidentiary_status.replaceAll("_", " ")}) — ${procurementOversightHeadline(indicator)}\n   Page: ${indicator.page_url}\n   Scope: ${indicator.evidence.scope_note}`
+    `${index + 1}. ${indicator.title} (${indicator.id}; ${indicator.evidence.evidentiary_status.replaceAll("_", " ")}) — ${procurementOversightHeadline(indicator)}\n   Page: ${indicator.page_url}\n   Scope: ${indicator.evidence.scope_note}\n   Records read: ${Object.entries(indicator.records_read).map(readText).join("; ")}.`
   ));
   const more = result.indicator === null
     ? "Name one indicator for its detail."
     : "Omit indicator for headline figures, twelve indicators at a time.";
-  return `${result.coverage.statement} Pinned ${result.freshness.as_of}. ${more}\n\n${lines.join("\n")}${notReturnedText(result.coverage)}`;
+  return `${result.coverage.statement} ${more}\n\n${lines.join("\n")}${notReturnedText(result.coverage)}`;
 }

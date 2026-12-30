@@ -828,7 +828,8 @@
           ]
         },
         "headline": "3 of 3 micropurchase document codes cluster at their ceiling while the control does not: PCC1 13 orders at or within $100 below $35,000 against 0 above (PON control 26 against 15); POC 486 orders at or within $100 below $20,000 against 0 above (PON control 119 against 31); POD 521 orders at or within $100 below $20,000 against 6 above (PON control 119 against 31)."
-      }
+      },
+      "source_reads": {"read_on":"2026-12-25","sources":[{"source":"Checkbook NYC contracts","read_on":"2026-12-25"},{"source":"Checkbook NYC payments","read_on":"2026-12-25"}]}
     },
     "sub_vendor_reporting": {
       "overview": {
@@ -1059,7 +1060,8 @@
           ]
         },
         "headline": "33,421 sub-contract rows (46.6%, $16.11B) report no payments submitted; 1,648 of 11,180 prime contracts declared as having subcontracts carry no sub-vendor rows; 673 of 1,739 paid sub-contracts exceed their paid-to-date ($212.14M); 65 prime contracts report sub-vendor payments above half of the prime's own payments in the year (54.6% of reported sub-vendor payments)."
-      }
+      },
+      "source_reads": {"read_on":"2026-12-25","sources":[{"source":"Checkbook NYC contracts","read_on":"2026-12-25"},{"source":"Checkbook NYC payments","read_on":"2026-12-25"}]}
     },
     "renewal_chains": {
       "overview": {
@@ -1317,7 +1319,8 @@
           ]
         },
         "headline": "1,640 stated renewal links form 1,510 chains, 111 of them three or more terms; median span 5 years, longest 10. This is a lower bound: 12,452 renewal awards are not linked, 10,312 of them because the PIN carries no renewal suffix."
-      }
+      },
+      "source_reads": {"read_on":"2026-12-25","sources":[{"source":"Checkbook NYC contract history","read_on":"2026-12-25"}]}
     },
     "capital_project_overruns": {
       "overview": {
@@ -1463,7 +1466,8 @@
           ]
         },
         "headline": "3,173 of 7,565 measured project budgets increased (41.9%); 1,544 of 2,710 measured completion dates moved later (57.0%); 857 projects carry no forecast. Period 202609 repeats an earlier financial date."
-      }
+      },
+      "source_reads": {"read_on":"2026-12-26","sources":[{"source":"Capital project reports","read_on":"2026-12-26"}]}
     },
     "vendor_exclusion_overlaps": {
       "overview": {
@@ -1780,7 +1784,8 @@
           ]
         },
         "headline": "12 candidate pairs between 6,675 City vendor names and 179,385 records on 5 registers: 4 exact name in force overlapping contract; 4 stem only in force overlapping contract; 4 ended historical. Every pair is a candidate that no identifier has confirmed."
-      }
+      },
+      "source_reads": {"read_on":"2026-12-19","sources":[{"source":"Contracts and awards on CityScroll","read_on":"2026-12-19"},{"source":"Federal and State exclusion lists","read_on":"2026-12-25"}]}
     },
     "audit_recommendation_accountability": {
       "overview": {
@@ -1909,7 +1914,8 @@
           ]
         },
         "headline": "305 of 810 recommendations are unresolved (37.7%); agencies disagreed with or did not address 232 (28.6%)."
-      }
+      },
+      "source_reads": {"read_on":"2026-12-26","sources":[{"source":"Comptroller audit recommendations","read_on":"2026-12-26"}]}
     },
     "city_record_notice_timing": {
       "overview": {
@@ -2611,6 +2617,7 @@
         },
         "headline": "Of 139,517 City Record notices, 51,932 state a due date: 6,012 gave 7 days or fewer, 188 were due on or before the day they were published, and 147 were due more than two years out. 26,724 notices state a special-case reason or a non-competitive method."
       },
+      "source_reads": {"read_on":"2026-12-04","sources":[{"source":"City Record award notices","read_on":"2026-12-04"},{"source":"City Record notices","read_on":"2026-12-04"},{"source":"Registered contracts on CityScroll","read_on":"2026-12-10"}]},
       "agency_rows": {
         "source_vocabulary": "City Record agency name",
         "agencies": 144,
@@ -3274,7 +3281,8 @@
           ]
         },
         "headline": "155 addenda, postponement notices and question sheets hold 113 deadline changes and 107 specification revisions; 82 documents show many changes. 58 M/WBE plans and reports hold 961 goals paired with a result; 124 of 57,356 printed sums do not add up (0.2%), in 14 documents."
-      }
+      },
+      "source_reads": {"read_on":"2026-12-25","sources":[{"source":"Bid documents in PASSPort","read_on":"2026-12-25"},{"source":"M/WBE plans and reports","read_on":"2026-12-25"}]}
     },
     "bid_competition": {
       "overview": {
@@ -4047,7 +4055,8 @@
           ]
         },
         "headline": "636 bid-opening files from DCAS, DEP, DOT hold 639 solicitations and 3,902 bids. 81 of 583 solicitations with a whole bidder list drew one bidder (13.9%); the median is 3 bidders. 810 bidders are told apart, 388 of them by a printed tax number."
-      }
+      },
+      "source_reads": {"read_on":"2026-11-17","sources":[{"source":"DCAS list of bid tabulations","read_on":"2026-11-17"},{"source":"Bid results from DOT, DEP and DCAS","read_on":"2026-12-26"}]}
     },
     "parcel_ownership_and_city_leases": {
       "overview": {
@@ -4695,7 +4704,8 @@
           ]
         },
         "headline": "The City property file marks 861 rows leased (666 lots) and 3,136 rows with no current use. The latest deed names an owner for 549 leased lots and no record names one for 18. 24 groups of owners share a deed mailing address. 167 of 999 lease contracts carry a vendor name found on a deed or lease for a leased lot. Every match is a candidate."
-      }
+      },
+      "source_reads": {"read_on":"2026-12-25","sources":[{"source":"Checkbook NYC contracts","read_on":"2026-12-25"},{"source":"City owned and leased property","read_on":"2026-12-26"},{"source":"Recorded deeds and leases","read_on":"2026-12-26"},{"source":"Tax lots","read_on":null,"edition":"MapPLUTO 25v4"}]}
     },
     "vendor_registry_connections": {
       "overview": {
@@ -5478,7 +5488,8 @@
           ]
         },
         "headline": "17,256 links between 14,131 City vendor names and 4 registers: 8,728 accepted, 8,056 candidate, 472 contradicted. No vendor row carries an identifier, so every link rests on a name. Doing Business filings hold 58,614 roles; 5,441 rows are held back because one name is carried by more than one person. 10,032 pairs of vendors share a published value and stay candidates; one reader judged 60 of them."
-      }
+      },
+      "source_reads": {"read_on":"2026-12-19","sources":[{"source":"Contracts and awards on CityScroll","read_on":"2026-12-19"},{"source":"Doing Business database","read_on":"2026-12-25"},{"source":"State, IRS, federal and campaign finance registers","read_on":"2026-12-25"}]}
     },
     "registration_retroactivity": {
       "overview": {
@@ -5997,6 +6008,7 @@
         },
         "headline": "Of 224,807 prime contracts, 147,513 are in the standard stratum and 77,294 are structural controls (master-agreement pools 13,686, Council or borough discretionary 34,233, public entity or utility 7,656, statutory mandate 10,212, intergovernmental 11,507). Outside the pools, 94,463 were registered more than 30 days after the start date, 70,421 more than 90 days, and 21,017 more than a year (13,098 of the year-late count are outside discretionary and mandated controls, $23.64B current value). 17,197 were registered after the stated end date. June accounts for 22,751 registrations (10.8%), and 33 agencies are flagged for a June surge. In fiscal year 2026, 2 disbursement lines fall before registration and 199 before the start date, across 59 contracts. Department of Youth and Community Development has the most registrations after the end date."
       },
+      "source_reads": {"read_on":"2026-12-25","sources":[{"source":"Checkbook NYC contracts","read_on":"2026-12-25"},{"source":"Checkbook NYC payments","read_on":"2026-12-25"}]},
       "agency_rows": {
         "source_vocabulary": "Checkbook NYC contract agency",
         "agencies": 133,
@@ -7055,6 +7067,7 @@
         },
         "headline": "Among contracts awarded by a competitive or a noncompetitive method, the noncompetitive share went from 34.0% in fiscal years 2015-2017 to 41.0% in 2022-2024, and from 11.1% to 20.4% of the dollars. The share is rising or sustained at 25 of 103 agencies."
       },
+      "source_reads": {"read_on":"2026-12-25","sources":[{"source":"Checkbook NYC contract history","read_on":"2026-12-25"}]},
       "agency_rows": {
         "source_vocabulary": "Checkbook NYC contract agency",
         "agencies": 103,
@@ -7721,6 +7734,7 @@
         },
         "headline": "78 of 247 agency-and-industry markets with at least 5 contracts are highly concentrated (an HHI of 2,500 or more). After fiscal year 2015, 53.3% of a year's vendors, on average, had another contract registered the next year, and first-time vendors received 18.9% of contract value."
       },
+      "source_reads": {"read_on":"2026-12-25","sources":[{"source":"Checkbook NYC contract history","read_on":"2026-12-25"},{"source":"Doing Business database","read_on":"2026-12-25"}]},
       "agency_rows": {
         "source_vocabulary": "Checkbook NYC contract agency",
         "agencies": 102,
@@ -8208,7 +8222,8 @@
           ]
         },
         "headline": "In one release of 21,666 contract awards, a lobbying client's name matched a vendor that the lobbied agency gave an award 369 times: 328 accepted matches, 12 candidate, 29 homonym. In 316 of them an award is dated on or after the first lobbying report. An order of dates shows no cause."
-      }
+      },
+      "source_reads": {"read_on":"2026-12-19","sources":[{"source":"Contracts and awards on CityScroll","read_on":"2026-12-19"},{"source":"Doing Business database","read_on":"2026-12-25"},{"source":"City payroll","read_on":"2026-12-26"},{"source":"Lobbying reports","read_on":"2026-12-26"}]}
     },
     "nonprofit_funding_dependence": {
       "overview": {
@@ -8393,7 +8408,8 @@
           ]
         },
         "headline": "Of 452 nonprofit vendors whose tax return states government grants apart, 106 (23.5%) draw more than 80% of revenue from them and 53 more than 95%. Taken together the grants are 29.7% of revenue. They are federal, state and local, not the City's alone."
-      }
+      },
+      "source_reads": {"read_on":"2026-12-25","sources":[{"source":"IRS nonprofit records","read_on":"2026-12-25"},{"source":"Council discretionary funding","read_on":"2026-12-26"},{"source":"Nonprofit tax returns (Form 990)","read_on":"2026-12-26"}]}
     }
   }
 }

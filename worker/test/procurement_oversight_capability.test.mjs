@@ -74,12 +74,15 @@ test("GET /procurement/oversight answers the first twelve indicators from the co
   assert.deepEqual(body.indicators.map(({ id }) => id), PROCUREMENT_OVERSIGHT_INDICATORS.slice(0, 12));
   assert.equal(body.coverage.next_offset, 12);
   assert.deepEqual(body.coverage.not_returned.map(({ id }) => id), PROCUREMENT_OVERSIGHT_INDICATORS.slice(12));
-  assert.equal(body.freshness.as_of, COMMITTED.generated_at);
+  // The oldest read behind the findings, never the day the figures were published.
+  assert.equal(body.freshness.as_of, "2026-11-17");
+  assert.equal(body.freshness.published_on, COMMITTED.generated_at);
   assert.equal(body.indicators.at(-1).id, "registration_retroactivity");
   assert.equal(body.indicators.at(-1).page_url, "https://cityscroll.org/oversight/retroactive-registration/");
   for (const indicator of body.indicators) {
-    const { page_url: pageUrl, ...published } = indicator;
+    const { page_url: pageUrl, records_read: reads, ...published } = indicator;
     assert.deepEqual(published, COMMITTED.indicators[indicator.id].overview);
+    assert.deepEqual(Object.keys(reads), COMMITTED.indicators[indicator.id].source_reads.sources.map(({ source }) => source));
     // Every finding names a page this site serves.
     const [, , slug] = new URL(pageUrl).pathname.split("/");
     assert.ok(PAGES[slug].html.includes(`<link rel="canonical" href="${pageUrl}">`));
@@ -157,9 +160,9 @@ test("an injected read model replaces the committed one for the provider", async
   const later = structuredClone(COMMITTED);
   later.generated_at = "2027-01-15";
   const result = await executeProcurementOversight(workerProcurementOversight({ PROCUREMENT_OVERSIGHT_READ_MODEL: later }), {});
-  assert.equal(result.freshness.as_of, "2027-01-15");
+  assert.equal(result.freshness.published_on, "2027-01-15");
   const overridden = await executeProcurementOversight(workerProcurementOversight({ PROCUREMENT_OVERSIGHT_READ_MODEL: later }, COMMITTED), {});
-  assert.equal(overridden.freshness.as_of, COMMITTED.generated_at);
+  assert.equal(overridden.freshness.published_on, COMMITTED.generated_at);
 });
 
 test("the MCP tool is a registered public read with a closed input schema", () => {
