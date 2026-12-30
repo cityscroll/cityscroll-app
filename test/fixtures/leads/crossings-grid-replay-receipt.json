@@ -1,0 +1,127 @@
+{
+  "command": "node --require ./tools/test_network.cjs test/helpers/leads_crossings_grid_replay.mjs",
+  "inputs": {
+    "leads": {
+      "path": "site/data/leads.json",
+      "revision": "cdb3e3cb06d0421a02e32fbc91600d8c94e4dbb1",
+      "bytes": 89033,
+      "sha256": "4635121eb7c148984bd70f8be779baf14a44ce5e6decee3308954ad969b97e1e"
+    }
+  },
+  "comparison": "Read the lead file as plain JSON and work out the 36 pairs of record kinds, the leads that read each pair and the planned crossings. Serve the Leads front page from the same bytes, read its grid and its list for narrow screens, then serve the address each filled square links to and read the leads it shows. Compare each square's state, count, link and name, the leads each link returns, the planned sentences, the order a keyboard meets the squares, and the order of the list.",
+  "squares": 36,
+  "filled": 15,
+  "planned": 2,
+  "empty": 19,
+  "leads": 33,
+  "items_compared": 118,
+  "item_unit": "one square's state, name, link, returned leads or order, each checked against the lead file",
+  "differences": [],
+  "examples": [
+    {
+      "view": "/leads/?cross=notices,notices&show=all",
+      "what": "rows the link returns for Notices × Notices",
+      "page": [
+        200,
+        3,
+        [
+          "comment-under-7-days",
+          "short-deadlines",
+          "bid-document-changes"
+        ]
+      ],
+      "file": [
+        200,
+        3,
+        [
+          "comment-under-7-days",
+          "short-deadlines",
+          "bid-document-changes"
+        ]
+      ]
+    },
+    {
+      "view": "/leads/?cross=notices,contracts&show=all",
+      "what": "rows the link returns for Notices × Contracts",
+      "page": [
+        200,
+        3,
+        [
+          "notice-and-checkbook-amounts",
+          "two-award-methods",
+          "registered-before-solicitation"
+        ]
+      ],
+      "file": [
+        200,
+        3,
+        [
+          "notice-and-checkbook-amounts",
+          "two-award-methods",
+          "registered-before-solicitation"
+        ]
+      ]
+    },
+    {
+      "view": "/leads/?cross=contracts,contracts&show=all",
+      "what": "rows the link returns for Contracts × Contracts",
+      "page": [
+        200,
+        11,
+        [
+          "vendor-connections",
+          "one-bidder",
+          "loser-then-subcontractor",
+          "missing-subcontractors",
+          "repeat-renewals",
+          "capital-project-delays",
+          "exclusion-lists",
+          "audit-follow-up",
+          "retroactive-registration",
+          "awards-without-competition",
+          "concentrated-markets"
+        ]
+      ],
+      "file": [
+        200,
+        11,
+        [
+          "vendor-connections",
+          "one-bidder",
+          "loser-then-subcontractor",
+          "missing-subcontractors",
+          "repeat-renewals",
+          "capital-project-delays",
+          "exclusion-lists",
+          "audit-follow-up",
+          "retroactive-registration",
+          "awards-without-competition",
+          "concentrated-markets"
+        ]
+      ]
+    },
+    {
+      "view": "/leads/?cross=contracts,payments&show=all",
+      "what": "rows the link returns for Contracts × Payments",
+      "page": [
+        200,
+        2,
+        [
+          "paid-over-the-limit",
+          "paid-long-after-end"
+        ]
+      ],
+      "file": [
+        200,
+        2,
+        [
+          "paid-over-the-limit",
+          "paid-long-after-end"
+        ]
+      ]
+    }
+  ],
+  "elapsed_ms": 79.2,
+  "verdict": "pass",
+  "limits": "The replay establishes, for the lead file frozen here, that the grid has 36 squares in row order, that each filled square's count is the number of leads its link shows, that the squares hold every lead exactly once, that links and buttons come row by row in the page's own order with no tab index changing it, and that the list for narrow screens holds the same squares, most leads first. It does not establish that the lead file is right, that a later lead file renders the same, how the grid looks, that a browser moves focus in that order, that the list fits a 360 pixel screen without scrolling sideways, or that the live address answers. The last three are read in a browser."
+}

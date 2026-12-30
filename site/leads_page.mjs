@@ -3,8 +3,9 @@
 // It is made on request from the lead file the site publishes, read through
 // the same list a program gets, so the page and an assistant give the same
 // counts. No figure is worked out here except a share of a whole, from the two
-// numbers printed beside it. The filters are links, so they work without a
-// script. The script on the page only saves the round trip.
+// numbers printed beside it. The filters and the squares of the crossings grid
+// are links, so they work without a script. The script on the page only saves
+// the round trip.
 
 import { LEADS_LIMITS, LEAD_MATCH_STATUSES, listLeads, normalizeLeadsListInput } from "../capabilities/leads.mjs";
 import { PROCUREMENT_OVERSIGHT_PAGE_SLUGS } from "../capabilities/procurement_oversight.mjs";
@@ -22,6 +23,10 @@ export const LEADS_METHOD_HREF = "/oversight/#reading-the-labels";
 const HEADLINE = "Where the City's records disagree";
 const SENTENCE = "A lead is a reason to look. Each one says what was read, how many, and the ordinary explanation.";
 const DESCRIPTION = "Counts of New York City public records that disagree with each other or with a rule. Each lead says what was read, how many, and the ordinary explanation.";
+const CROSSINGS_HEADLINE = "Where two kinds of record meet";
+const CROSSINGS_SENTENCE = "Each square is two kinds of record read together. Pick a square to see its leads. A square on the diagonal compares a record with others of its own kind.";
+/** What a square says when the lead file plans the reading and no lead makes it yet. */
+export const CROSSING_PLANNED_WORDS = "Not read together yet";
 const LOOK_UP_LABEL = "Look up a lot, a vendor, an agency or a notice";
 // A lead that is also a contracting finding keeps the finding's slug, and that page is its fuller account.
 const FINDING_SLUGS = new Set(Object.values(PROCUREMENT_OVERSIGHT_PAGE_SLUGS));
@@ -81,6 +86,43 @@ export function leadsPageHref({ mismatch = null, cross = null, all = false } = {
   return query ? `${LEADS_PAGE_PATH}?${query}` : LEADS_PAGE_PATH;
 }
 
+/**
+ * The address a square links to: the feed narrowed to the leads that read those
+ * two kinds, all of them shown, so the square's count is the number of leads
+ * the link gives.
+ */
+export const crossingHref = (kinds) => `${LEADS_PAGE_PATH}?cross=${crossSlug(kinds)}&show=all`;
+
+/**
+ * The squares of the grid, row by row: each pair of record kinds once, the
+ * diagonal included. A square's count is the one the list gives for that pair.
+ * A pair that has leads is a filled square even when the file also plans a
+ * further reading of it, because its leads are already read together.
+ */
+function crossingSquares(page, filter) {
+  const pair = (first, second) => [first, second].sort().join("|");
+  const counted = new Map(page.crossings.map((crossing) => [pair(...crossing.record_kinds), crossing]));
+  const planned = new Map(page.crossings_planned.map((crossing) => [pair(crossing.a, crossing.b), crossing]));
+  const selected = filter.cross ? pair(...filter.cross) : null;
+  return page.record_kinds.flatMap((rowKind, row) => page.record_kinds.slice(row).map((columnKind, offset) => {
+    const key = pair(rowKind, columnKind);
+    const filled = counted.get(key);
+    const plan = filled ? undefined : planned.get(key);
+    // The two kinds are named in the order the lead file gives them.
+    const kinds = filled?.record_kinds ?? (plan ? [plan.a, plan.b] : [rowKind, columnKind]);
+    return {
+      row,
+      column: row + offset,
+      kinds,
+      slug: crossSlug(kinds),
+      name: kinds[0] === kinds[1] ? `${kinds[0]} only` : `${kinds[0]} and ${kinds[1]}`,
+      count: filled?.leads ?? 0,
+      would_show: plan?.would_show ?? null,
+      selected: key === selected,
+    };
+  }));
+}
+
 const newestRead = (lead) => lead.what_was_read.map((reading) => reading.read_on).sort().at(-1);
 
 /**
@@ -104,6 +146,7 @@ export function leadsFrontPageView(document, search = "") {
     total: leads.length,
     matching: matching.size,
     shown: limit,
+    squares: crossingSquares(page, filter),
     featured: leads.length ? leads.reduce((best, lead) => (newestRead(lead) > newestRead(best) ? lead : best)) : null,
     chips: page.mismatch_kinds.map((kind) => ({
       kind,
@@ -151,17 +194,47 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--font
 .leads-section{padding-top:44px}
 .leads-section h2{font-size:1.75rem}
 .leads-sub{color:var(--ink-soft);margin-top:8px!important;max-width:45em}
+.leads-grid{width:100%;max-width:860px;margin-top:22px;border-collapse:separate;border-spacing:5px;table-layout:fixed}
+.leads-grid th{font:600 .72rem/1.2 var(--ui);color:var(--muted);padding:0 0 4px;vertical-align:bottom;overflow-wrap:anywhere}
+.leads-grid th[scope=row]{width:150px;font-size:.84rem;color:var(--ink-soft);text-align:right;padding:0 8px 0 0;vertical-align:middle}
+.leads-grid td{position:relative;padding:0;height:58px}
+.leads-grid td[data-crossing]:not([data-crossing-count],[data-crossing-planned]){border:1px dashed var(--rule);border-radius:8px}
+.leads a.leads-square{display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;height:100%;border:1px solid transparent;border-radius:8px;font:600 1.3rem/1 var(--font-display);color:var(--color-brand);text-decoration:none}
+.leads-square-unit{font:500 .72rem/1.2 var(--ui);margin-top:3px}
+.leads-square-1,.leads-legend .leads-square-1{background:color-mix(in srgb,var(--color-action) 9%,var(--card))}
+.leads-square-2,.leads-legend .leads-square-2{background:color-mix(in srgb,var(--color-action) 20%,var(--card))}
+.leads-square-3,.leads-legend .leads-square-3{background:color-mix(in srgb,var(--color-action) 34%,var(--card))}
+.leads a.leads-square:hover{border-color:var(--color-action);color:var(--color-brand)}
+.leads a.leads-square[aria-current],.leads a.leads-crossing[aria-current]{outline:3px solid var(--color-action);outline-offset:1px}
+.leads-plan,.leads-legend .leads-plan{background:repeating-linear-gradient(135deg,var(--card),var(--card) 5px,var(--paper-2) 5px,var(--paper-2) 10px);border:1px dashed var(--rule-strong)}
+button.leads-plan{display:block;box-sizing:border-box;width:100%;height:100%;border-radius:8px;padding:2px 3px;font:500 .72rem/1.15 var(--ui);color:var(--ink-soft);cursor:pointer}
+button.leads-plan:hover{border-color:var(--color-action)}
+.leads-plan-tip{display:none;position:absolute;z-index:2;top:100%;left:0;width:240px;box-sizing:border-box;padding:10px 12px;background:var(--card);border:1px solid var(--rule-strong);border-radius:8px;box-shadow:0 6px 18px color-mix(in srgb,var(--ink) 16%,transparent);font:.84rem/1.45 var(--font-body);color:var(--ink);text-align:left}
+.leads-plan-tip-end{left:auto;right:0}
+.leads-grid td:hover>.leads-plan-tip,.leads-plan:focus+.leads-plan-tip{display:block}
+.leads-grid td[data-closed]>.leads-plan-tip{display:none}
+.leads-legend{display:flex;gap:6px 16px;flex-wrap:wrap;list-style:none;margin:12px 0 0;padding:0;font-size:.8rem;color:var(--muted)}
+.leads-legend i{display:inline-block;box-sizing:border-box;width:16px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.leads-crossings{display:none;list-style:none;margin:18px 0 0;padding:0}
+.leads-crossings li{border-top:1px solid var(--rule);min-width:0}
+.leads a.leads-crossing{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:8px 6px;text-decoration:none;color:var(--ink)}
+.leads-crossing-name{min-width:0;overflow-wrap:anywhere;font-weight:600}
+.leads-crossing-count{flex:none;border-radius:999px;padding:3px 10px;font:600 .84rem/1.3 var(--ui);color:var(--color-brand)}
+.leads-crossing-plan{padding:10px 6px;color:var(--ink-soft);font-size:.9rem;overflow-wrap:anywhere}
+.leads-crossing-plan b{display:block;color:var(--ink);font-size:1rem}
+.leads-crossing-state{display:inline-block;margin:4px 0;border-radius:5px;padding:1px 7px;font:500 .72rem/1.5 var(--ui)}
+.leads-crossing-would{display:block}
 .leads-filter{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:20px}
 .leads-filter-label{font:700 .72rem/1.4 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:4px}
 .leads-chips{display:flex;gap:8px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
 .leads a.leads-chip{display:inline-flex;align-items:center;gap:7px;min-height:36px;box-sizing:border-box;border:1px solid var(--rule-strong);background:var(--card);border-radius:999px;padding:5px 13px;font:500 .875rem/1.3 var(--ui);color:var(--ink-soft);text-decoration:none}
 .leads a.leads-chip:hover{border-color:var(--color-action);color:var(--color-action)}
 .leads a.leads-chip[aria-current]{background:var(--color-brand);border-color:var(--color-brand);color:var(--card)}
-.leads-chip:focus-visible,.leads-more:focus-visible,.leads-lookup button:focus-visible{outline:2px solid var(--color-action);outline-offset:3px}
+.leads-chip:focus-visible,.leads-square:focus-visible,.leads-crossing:focus-visible,.leads-plan:focus-visible,.leads-more:focus-visible,.leads-lookup button:focus-visible{outline:2px solid var(--color-action);outline-offset:3px}
 .leads-status{font-size:.875rem;color:var(--muted);margin-top:12px!important}
 .leads-feed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;list-style:none;margin:16px 0 0;padding:0}
 .leads-row{padding:18px 20px 16px;display:flex;flex-direction:column;gap:10px}
-.leads-row:focus{outline:2px solid var(--color-action);outline-offset:3px}
+.leads-row:focus,#leads-title:focus{outline:2px solid var(--color-action);outline-offset:3px}
 .leads-row h3{font-size:1.15rem;line-height:1.25}
 .leads-row .leads-whole{margin-top:0}
 .leads-labels,.leads-usual{font-size:.875rem;color:var(--ink-soft)}
@@ -187,17 +260,31 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--font
 .leads-section{padding-top:36px}
 .leads-section h2{font-size:1.45rem}
 .leads a.leads-chip{min-height:44px}
+.leads-grid th[scope=row]{width:104px;font-size:.75rem}
+.leads-grid{border-spacing:3px}
+}
+@media(max-width:699.98px){
+.leads-grid,.leads-legend{display:none}
+.leads-crossings{display:block}
 }
 `;
 
 // The same view the server draws, redrawn in place when a filter is chosen.
 const SCRIPT = `(() => {
+  document.querySelectorAll("[data-leads-plan]").forEach((button) => {
+    const square = button.parentNode;
+    button.addEventListener("click", () => { square.removeAttribute("data-closed"); button.focus(); });
+    button.addEventListener("keydown", (event) => { if (event.key === "Escape") square.setAttribute("data-closed", ""); });
+    button.addEventListener("blur", () => square.removeAttribute("data-closed"));
+  });
   const feed = document.querySelector("[data-leads-feed]");
   if (!feed || !window.history || !history.pushState) return;
   const cap = Number(feed.dataset.leadsShown);
   const kinds = JSON.parse(feed.dataset.leadsKinds);
   const rows = Array.from(feed.querySelectorAll("[data-lead]"));
   const chips = Array.from(document.querySelectorAll("[data-leads-chip]"));
+  const squares = Array.from(document.querySelectorAll("[data-leads-cross]"));
+  const title = document.getElementById("leads-title");
   const more = document.querySelector("[data-leads-more]");
   const status = document.querySelector("[data-leads-status]");
   const clear = document.querySelector("[data-leads-clear]");
@@ -227,6 +314,9 @@ const SCRIPT = `(() => {
     const matching = rows.filter((row) => (!state.mismatch || row.dataset.mismatch === state.mismatch)
       && (!state.cross || pair(row.dataset.cross) === pair(state.cross)));
     const limit = state.all ? matching.length : Math.min(cap, matching.length);
+    squares.forEach((square) => {
+      if (state.cross && pair(square.dataset.leadsCross) === pair(state.cross)) square.setAttribute("aria-current", "true"); else square.removeAttribute("aria-current");
+    });
     rows.forEach((row) => { const at = matching.indexOf(row); row.hidden = at < 0 || at >= limit; });
     let words = limit + " of " + rows.length + " leads";
     chips.forEach((chip) => {
@@ -250,8 +340,9 @@ const SCRIPT = `(() => {
     history.pushState(null, "", event.currentTarget.getAttribute("href").split("#")[0]);
     const { matching, limit } = draw();
     if (event.currentTarget === more && limit > before) { matching[before].tabIndex = -1; matching[before].focus(); }
+    if (squares.includes(event.currentTarget)) { title.tabIndex = -1; title.focus(); }
   };
-  chips.concat(more, clear).forEach((link) => link.addEventListener("click", go));
+  chips.concat(squares, more, clear).forEach((link) => link.addEventListener("click", go));
   window.addEventListener("popstate", draw);
 })();`;
 
@@ -317,6 +408,49 @@ ${href ? `<a class="leads-open" href="${esc(href)}">Open the finding <span aria-
 </article>`;
 }
 
+const leadWord = (count) => (count === 1 ? "lead" : "leads");
+
+function squareHtml(square) {
+  const at = `data-crossing="${esc(square.slug)}"`;
+  if (square.count) {
+    return `<td ${at} data-crossing-count="${square.count}"><a class="leads-square leads-square-${Math.min(square.count, 3)}" href="${esc(crossingHref(square.kinds))}#leads" data-leads-cross="${esc(square.slug)}"${square.selected ? ' aria-current="true"' : ""}><span class="sr-only">${esc(square.name)}, </span><b>${esc(number(square.count))}</b> <span class="leads-square-unit">${leadWord(square.count)}</span></a></td>`;
+  }
+  if (square.would_show) {
+    const tip = `leads-plan-${kindSlug(square.slug)}`;
+    return `<td ${at} data-crossing-planned><button type="button" class="leads-plan" data-leads-plan aria-describedby="${tip}"><span class="sr-only">${esc(square.name)}: </span>${esc(CROSSING_PLANNED_WORDS)}</button><span class="leads-plan-tip${square.column > 3 ? " leads-plan-tip-end" : ""}" role="tooltip" id="${tip}">${esc(square.would_show)}</span></td>`;
+  }
+  return `<td ${at}></td>`;
+}
+
+/** The grid as a table at full width, and under 700 pixels the same squares as a list. */
+function crossingsHtml(view) {
+  const kinds = view.record_kinds;
+  const rows = kinds.map((kind, row) => `<tr><th scope="row">${esc(kind)}</th>${"<td></td>".repeat(row)}${view.squares.filter((square) => square.row === row).map(squareHtml).join("")}</tr>`).join("\n");
+  // The list: filled crossings with the most leads first, then the planned ones. Equal counts keep the grid's order.
+  const filled = view.squares.filter((square) => square.count).sort((a, b) => b.count - a.count);
+  const planned = view.squares.filter((square) => !square.count && square.would_show);
+  const items = [
+    ...filled.map((square) => `<li><a class="leads-crossing" href="${esc(crossingHref(square.kinds))}#leads" data-leads-cross="${esc(square.slug)}" data-crossing-count="${square.count}"${square.selected ? ' aria-current="true"' : ""} aria-label="${esc(square.name)}, ${esc(number(square.count))} ${leadWord(square.count)}"><span class="leads-crossing-name">${esc(square.name)}</span> <span class="leads-crossing-count leads-square-${Math.min(square.count, 3)}">${esc(number(square.count))} ${leadWord(square.count)}</span></a></li>`),
+    ...planned.map((square) => `<li class="leads-crossing-plan" data-crossing-planned="${esc(square.slug)}"><b>${esc(square.name)}</b><span class="leads-crossing-state leads-plan">${esc(CROSSING_PLANNED_WORDS)}</span><span class="leads-crossing-would">${esc(square.would_show)}</span></li>`),
+  ].join("\n");
+  return `<section class="leads-section" id="crossings" aria-labelledby="crossings-title">
+<h2 id="crossings-title">${esc(CROSSINGS_HEADLINE)}</h2>
+<p class="leads-sub">${esc(CROSSINGS_SENTENCE)}</p>
+<table class="leads-grid" aria-labelledby="crossings-title" data-leads-grid>
+<thead><tr><td></td>${kinds.map((kind) => `<th scope="col">${esc(kind)}</th>`).join("")}</tr></thead>
+<tbody>
+${rows}
+</tbody>
+</table>
+<ul class="leads-legend" aria-label="What the squares mean">
+<li><i class="leads-square-1"></i>1 lead</li><li><i class="leads-square-2"></i>2 leads</li><li><i class="leads-square-3"></i>3 or more</li><li><i class="leads-plan"></i>${esc(CROSSING_PLANNED_WORDS)}</li>
+</ul>
+<ol class="leads-crossings" aria-labelledby="crossings-title" data-leads-crossings>
+${items}
+</ol>
+</section>`;
+}
+
 function statusWords(view) {
   const { filter } = view;
   return `Showing ${view.shown} of ${view.total} leads${filter.mismatch ? ` · ${filter.mismatch}` : ""}${filter.cross ? ` · ${filter.cross.join(" × ")}` : ""}`;
@@ -357,6 +491,7 @@ ${renderCivicDocumentMast()}
 </div>
 ${featuredHtml(view.featured)}
 </div>
+${crossingsHtml(view)}
 <section class="leads-section" id="leads" aria-labelledby="leads-title">
 <h2 id="leads-title">Leads</h2>
 <p class="leads-sub">Counted from published records. A count is where to start reading. The records behind it settle what happened.</p>
