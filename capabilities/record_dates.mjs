@@ -284,16 +284,32 @@ const WEEKLY_READ_DAYS = 9;
  * file at the publisher that we have not read.
  */
 export function registerDate(id, entry, options = {}) {
-  const { nowMs = Date.now() } = options;
+  const { nowMs = Date.now(), rereadDays = WEEKLY_READ_DAYS } = options;
   const [changed, read] = [instant(entry?.publisher_changed_at), instant(entry?.read_at)];
   const newer = Boolean(changed && read && Date.parse(changed) > Date.parse(read));
   const date = recordDate(id, entry?.checked_at, options);
   return {
     ...date,
-    state: date.state === "current" && newer && nowMs - Date.parse(read) > WEEKLY_READ_DAYS * DAY_MS ? "behind" : date.state,
+    state: date.state === "current" && newer && nowMs - Date.parse(read) > rereadDays * DAY_MS ? "behind" : date.state,
     register: { publisher_changed_at: changed, copy_read_at: read, newer_at_publisher: newer, refused_on: instant(entry?.problem?.on), blocked: entry?.problem?.blocked === true },
   };
 }
+
+/**
+ * A table that is asked every day whether it changed, and read again when it did. The copy keeps the day
+ * it was read, which can be a year ago for a table the City leaves alone, so the date that counts is the
+ * day it was last asked. A copy the publisher has replaced goes out of date by the row's own limit.
+ */
+export function checkedDate(id, readAt, check, options = {}) {
+  const [asked, read] = [instant(check?.checked_at), instant(readAt)];
+  if (!asked || !read) return recordDate(id, readAt, options);
+  const checked = Date.parse(asked) > Date.parse(read) ? asked : read;
+  const date = registerDate(id, { ...check, checked_at: checked, read_at: read }, { ...options, rereadDays: RECORD_KINDS[id].limit_days });
+  return { ...date, register: { ...date.register, read_when_changed: true } };
+}
+
+/** The checks behind the rows a search can date, by the name the check file gives each source. */
+const SEARCH_CHECKS = Object.freeze({ legal_code: "legal-code" });
 
 /** Several readings of one kind count as the oldest of them. */
 export function oldestPerKind(dates) {
@@ -424,12 +440,16 @@ const DATED_ANSWERS = Object.freeze({
       ...(sources?.warehouse_floor ? [recordDate("completed_land_projects", sources.warehouse_floor.materialized_at, options)] : []),
     ];
   },
-  search_federated: (result, options, { noticesReadAt }) => {
+  search_federated: (result, options, { noticesReadAt, sourceChecks }) => {
     const searched = Object.values(result.coverage?.by_lens || {}).filter((lens) => SEARCH_LENSES[lens.lens]);
     const matched = searched.filter((lens) => lens.matched_count > 0);
     // Finding nothing in an old copy says little, so an empty search dates everything it looked in.
     return oldestPerKind((matched.length ? matched : searched.filter((lens) => lens.state === "empty"))
-      .map((lens) => recordDate(SEARCH_LENSES[lens.lens], lens.lens === "notices" ? noticesReadAt || lens.as_of : lens.as_of, options)));
+      .map((lens) => {
+        const { register: _register, ...date } = checkedDate(SEARCH_LENSES[lens.lens], lens.lens === "notices" ? noticesReadAt || lens.as_of : lens.as_of,
+          sourceChecks?.[SEARCH_CHECKS[lens.lens]], options);
+        return date;
+      }));
   },
 });
 

@@ -47,10 +47,10 @@ export function recordDateRows(dates) {
 }
 
 /** What a row adds for a register: when its publisher last changed it, and anything that stands between that and our copy. */
-export function registerNotes({ publisher_changed_at: changed, copy_read_at: read, newer_at_publisher: newer, refused_on: refused, blocked }) {
+export function registerNotes({ publisher_changed_at: changed, copy_read_at: read, newer_at_publisher: newer, refused_on: refused, blocked, read_when_changed: whenChanged }) {
   return [
     changed ? `The publisher last changed it ${plainDate(changed)}.` : "The publisher does not say when it last changed.",
-    ...(newer ? [`Our copy is from ${plainDate(read)}. We read this file at most once a week.`] : []),
+    ...(newer ? [`Our copy is from ${plainDate(read)}. ${whenChanged ? "We ask every day and read it again when it changes." : "We read this file at most once a week."}`] : []),
     ...(refused ? [blocked
       ? `The publisher blocked automated reading on ${plainDate(refused)}. Our copy is from ${read ? plainDate(read) : "an earlier day"}.`
       : `It could not be read on ${plainDate(refused)}.`] : []),

@@ -160,6 +160,38 @@ test("a file published on its own carries the time in its release, and a missing
   assert.deepEqual(rows.exam_certifications, [null, "unknown"]);
 });
 
+test("a table the City leaves alone is dated by the day it was last asked, and a stopped job turns it out of date", async () => {
+  const nowMs = Date.parse("2027-02-20T18:00:00Z");
+  const env = vendorPaymentsDataPlane({ payments: false, releases: {
+    "legal-code": "20270210T010000Z-77782ba4351b",
+    "tax-lien-sale-bbl": "20261230T010000Z-77782ba4351b",
+    "agency-lobbying-funding": "20270102T010000Z-77782ba4351b",
+    "ulurp-recommendations-lookup": "20261230T010000Z-77782ba4351b",
+  } });
+  const asked = "2027-02-20T16:25:00.000Z";
+  const checks = {
+    "legal-code": { checked_at: asked, publisher_changed_at: "2026-12-14T10:00:00.000Z" },
+    // The job stopped asking for this one.
+    "tax-lien-sale-bbl": { checked_at: "2027-02-17T16:25:00.000Z", publisher_changed_at: "2025-12-01T10:00:00.000Z" },
+    // Asked, and newer at the publisher than the copy we still serve.
+    "agency-lobbying-funding": { checked_at: asked, publisher_changed_at: "2027-02-15T10:00:00.000Z" },
+  };
+  const readAt = async (file) => {
+    const response = await handleRecordDates(new Request("https://api.cityscroll.org/record-dates?of=background-files"), env, { nowMs, readFile: async (path) => (path === "/data/source-checks.json" ? file : null) });
+    return Object.fromEntries((await response.json()).record_dates.map((row) => [row.kind, row]));
+  };
+  const rows = await readAt({ checks });
+  assert.deepEqual([rows.legal_code.last_read_at, rows.legal_code.state], [asked, "current"]);
+  assert.equal(rows.tax_lien_sales.last_read_at, "2027-02-17T16:25:00.000Z");
+  assert.equal(rows.council_funding.register.newer_at_publisher, true);
+  assert.equal(rows.council_funding.state, "behind");
+  const text = renderRecordDatesPage(recordDateRows(Object.values(rows))).replace(/<br>/g, " ").replace(/<[^>]+>/g, "");
+  assert.match(text, /Checked February 20, 2027 The publisher last changed it December 14, 2026\./);
+  assert.match(text, /last changed it February 15, 2027\. Our copy is from January 1, 2027\. We ask every day and read it again when it changes\./);
+  // Before the checks are published, a row keeps the day its copy was read.
+  assert.equal((await readAt(null)).borough_president_recommendations.last_read_at, "2026-12-30T01:00:00Z");
+});
+
 test("payroll by job title is dated by the daily read, not by the copy built into the Worker", async () => {
   const record = { ...committedPayrollTitleMartFloor(), materialized_at: "2026-12-29T13:00:05.000Z" };
   const response = await handleRecordDates(new Request("https://api.cityscroll.org/record-dates?of=payroll-titles"),

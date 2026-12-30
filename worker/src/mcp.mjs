@@ -1,3 +1,5 @@
+import { SOURCE_CHECKS_PATH } from "../../capabilities/record_date_readings.mjs";
+import { readDataPlaneJson } from "./lib/data_plane_json.mjs";
 import { isMailConfigured } from "./lib/mail_transport.mjs";
 import { boundResearchToolResult, decodeOffsetCursor, encodeOffsetCursor, fitResearchToolPage } from "../../capabilities/research_response_limits.mjs";
 // POST /mcp — stateless remote MCP server (Streamable HTTP, single JSON-RPC response
@@ -531,10 +533,17 @@ function previewText(p) {
 /** Tools whose rows come from the City Record copy, dated by its last complete read. */
 const NOTICE_DATED_TOOLS = new Set(["search_notices", "get_notice", "search_federated", "get_entity_dossier", "get_entity_relationships"]);
 
+/** The day each slow-moving table was last asked. Without it, an answer gives the day its copy was read. */
+async function readSourceChecks(env) {
+  const file = await readDataPlaneJson(env, `https://cityscroll.org${SOURCE_CHECKS_PATH}`).catch(() => null);
+  return file?.payload?.checks ?? null;
+}
+
 export async function callTool(env, req, name, args, { federatedProvider = null } = {}) {
   const dates = {
     nowMs: Date.now(),
     noticesReadAt: NOTICE_DATED_TOOLS.has(name) ? await noticeMirrorAsOf(env.DB) : null,
+    sourceChecks: name === "search_federated" ? await readSourceChecks(env) : null,
   };
   // Every answer says when its records were last read, and says first when a copy is old.
   const dated = (answer) => (answer?.structuredContent?.record_dates

@@ -16,6 +16,24 @@ const groupReading = (id, group, members) => Object.freeze({
 // by the time its source was read.
 const datasetReading = (id, datasets) => Object.freeze({ id, datasets: Object.freeze({ ...datasets }), kinds: Object.freeze(Object.values(datasets)) });
 
+/** The day each slow-moving table was last asked whether it changed, written by the jobs that ask. */
+export const SOURCE_CHECKS_PATH = "/data/source-checks.json";
+/** The rows dated by that day, and the name the file gives each source. */
+export const SOURCE_CHECKS = Object.freeze({
+  certificates_of_occupancy: "dob-cofo-lookup",
+  tax_lien_sales: "tax-lien-sale-bbl",
+  inclusionary_housing: "mih-project-lookup",
+  exam_certifications: "exam-certification-constellation",
+  lobbying_reports: "official-lobby-influence-lookup",
+  council_funding: "agency-lobbying-funding",
+  legal_code: "legal-code",
+  council_committee_memberships: "official-committee-memberships-lookup",
+  borough_president_recommendations: "ulurp-recommendations-lookup",
+  environmental_designations: "e-designation-project-digest",
+  later_housing: "later-housing-activity",
+  neighborhoods: "neighborhood-gazetteer",
+});
+
 // Files kept with the site rather than published on their own. Each one says
 // inside when its source was read, and the served copy is the one asked. A
 // published dataset is named by its id when its release is newer than its contents.
