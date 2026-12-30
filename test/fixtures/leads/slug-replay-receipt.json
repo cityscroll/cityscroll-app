@@ -1,0 +1,39 @@
+{
+  "command": "node --require ./tools/test_network.cjs test/helpers/leads_slug_replay.mjs",
+  "inputs": {
+    "indicators": {
+      "path": "site/data/procurement_oversight_indicators.json",
+      "revision": "9d3cc3810be60be98cb1955188a801f97a5dabb0",
+      "bytes": 314604,
+      "sha256": "5d5ff3e3c182fdf01a46791c397f968dc27ad25e48b60823262ec7768e6fb204"
+    },
+    "pages": {
+      "path": "site/data/procurement_oversight_pages.json",
+      "revision": "9d3cc3810be60be98cb1955188a801f97a5dabb0",
+      "bytes": 207328,
+      "sha256": "9b9d3d81d4ffded26b75c0aaec42b8ebc3fa9f6e9f618c237df5a54cb069e002"
+    },
+    "synthetic": {
+      "path": "test/fixtures/leads/leads.json",
+      "bytes": 5559,
+      "sha256": "32d8ed797d44f26f353f7be63dd22234e327b1521f844fa0127e3be5a7f16ff5"
+    }
+  },
+  "comparison": "Read the canonical address of each published oversight page in indicator order. Check that the lead reader accepts the same indicator and slug and changes only the address path prefix and trailing slash.",
+  "items_compared": 16,
+  "item_unit": "published oversight indicator address",
+  "differences": [],
+  "examples": [
+    {
+      "prior": "https://cityscroll.org/oversight/20000-dollar-orders/",
+      "lead": "https://cityscroll.org/leads/20000-dollar-orders"
+    },
+    {
+      "prior": "https://cityscroll.org/oversight/missing-subcontractors/",
+      "lead": "https://cityscroll.org/leads/missing-subcontractors"
+    }
+  ],
+  "elapsed_ms": 13,
+  "verdict": "pass",
+  "limits": "The replay establishes slug continuity. Lead figures and evidence are synthetic. It does not establish the accuracy of a future lead publication, case validity, or live route availability."
+}

@@ -1,0 +1,146 @@
+{
+  "schema": "cityscroll.leads.v1",
+  "generated_at": "2026-11-12",
+  "record_kinds": [
+    "Notices",
+    "Contracts",
+    "Payments",
+    "Land",
+    "Buildings",
+    "Nonprofit filings",
+    "Lobbying",
+    "People"
+  ],
+  "mismatch_kinds": [
+    "Dates out of order",
+    "Amounts differ",
+    "Same name on both sides",
+    "Missing where expected",
+    "Bunched at a limit",
+    "Same place, two stories"
+  ],
+  "crossings_planned": [
+    {
+      "a": "Lobbying",
+      "b": "Land",
+      "label": "Land leases and lobbying",
+      "would_show": "Whether a name on a lease appears in lobbying reports for the same office."
+    }
+  ],
+  "leads": {
+    "short-deadlines": {
+      "slug": "short-deadlines",
+      "title_template": "{count} notices left less than {minimum_days} days to comment",
+      "figures": {
+        "count": { "value": 8, "unit": "notices" },
+        "minimum_days": { "value": 5, "unit": "days" },
+        "out_of": { "value": 41, "unit": "notices" }
+      },
+      "count": 8,
+      "out_of": 41,
+      "out_of_label": "comment notices read",
+      "parts": [
+        { "label": "{minimum_days} days or more", "value": 29, "tone": "neutral" },
+        { "label": "Day count unclear", "value": 4, "tone": "caution" },
+        { "label": "Under {minimum_days} days", "value": 8, "tone": "accent" }
+      ],
+      "record_kinds": ["Notices", "Notices"],
+      "mismatch_kind": "Dates out of order",
+      "what_was_read": [
+        {
+          "source": "Sample notice register",
+          "publisher": "Example publisher",
+          "url": "https://example.org/notices",
+          "read_on": "2026-11-10"
+        }
+      ],
+      "rule": {
+        "citation": "Sample notice rule, § 3",
+        "text": "Leave at least {minimum_days} days for comments.",
+        "url": "https://example.org/comment-rule"
+      },
+      "ordinary_explanations": ["A corrected notice may give a later deadline."],
+      "does_not_show": ["Whether anyone tried to comment and could not."],
+      "would_settle_it": ["The original notice and any correction."],
+      "receipts": [
+        { "schema": "example.notice_counts.v1", "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" }
+      ],
+      "cases": { "available": true, "count": 8, "file": "data/leads/short-deadlines-cases.json" },
+      "oversight_indicator": "city_record_notice_timing",
+      "narratives": ["compare-deadlines-and-registration"]
+    },
+    "orders-and-payments-differ": {
+      "slug": "orders-and-payments-differ",
+      "title_template": "{count} orders show a different amount in the payment register",
+      "figures": { "count": { "value": 17, "unit": "orders" } },
+      "count": 17,
+      "out_of": 94,
+      "out_of_label": "orders found in both files",
+      "parts": [
+        { "label": "Amounts agree", "value": 77, "tone": "neutral" },
+        { "label": "Amounts differ", "value": 17, "tone": "accent" }
+      ],
+      "record_kinds": ["Contracts", "Payments"],
+      "mismatch_kind": "Amounts differ",
+      "what_was_read": [
+        {
+          "source": "Sample order register",
+          "publisher": "Example publisher",
+          "url": "https://example.org/orders",
+          "read_on": "2026-11-11"
+        },
+        {
+          "source": "Sample payment register",
+          "publisher": "Example publisher",
+          "url": "https://example.org/payments",
+          "read_on": "2026-11-12"
+        }
+      ],
+      "ordinary_explanations": ["The payment file may include a later amendment."],
+      "does_not_show": ["Which amount the order allowed on the day the payment was made."],
+      "would_settle_it": ["The order and its amendments in effect when the payment was made."],
+      "receipts": [
+        { "schema": "example.order_comparison.v1", "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" }
+      ],
+      "cases": { "available": false, "count": null, "file": null },
+      "narratives": []
+    },
+    "names-in-both-registers": {
+      "slug": "names-in-both-registers",
+      "title_template": "{count} pairs of records contain the same name",
+      "figures": { "count": { "value": 26, "unit": "pairs" } },
+      "count": 26,
+      "out_of": 73,
+      "out_of_label": "record pairs compared",
+      "parts": [
+        { "label": "Same name", "value": 26, "tone": "accent" },
+        { "label": "Different names", "value": 47, "tone": "neutral" }
+      ],
+      "record_kinds": ["People", "Contracts"],
+      "mismatch_kind": "Same name on both sides",
+      "status_counts": { "accepted": 6, "candidate": 13, "contradicted": 2, "shared_name": 5 },
+      "what_was_read": [
+        {
+          "source": "Sample people register",
+          "publisher": "Example publisher",
+          "url": "https://example.org/people",
+          "read_on": "2026-11-09"
+        },
+        {
+          "source": "Sample contract register",
+          "publisher": "Example publisher",
+          "url": "https://example.org/contracts",
+          "read_on": "2026-11-10"
+        }
+      ],
+      "ordinary_explanations": ["Different people can share a name."],
+      "does_not_show": ["Whether the remaining candidates refer to the same person."],
+      "would_settle_it": ["A public record that identifies the person in both roles."],
+      "receipts": [
+        { "schema": "example.name_comparison.v1", "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc" }
+      ],
+      "cases": { "available": false, "count": 26, "file": null },
+      "narratives": []
+    }
+  }
+}

@@ -452,6 +452,18 @@ its status, and the builder stops when a count has lost one. Check with
 `node tools/build_oversight_page.mjs --check` and
 `node --test test/procurement_oversight_projection.test.mjs test/oversight_page.test.mjs test/oversight_finding_pages.test.mjs test/engine_site_helper_parity.test.mjs worker/test/procurement_oversight_capability.test.mjs`.
 
+The [lead reader](capabilities/leads.mjs) takes one materialized public file, `cityscroll.leads.v1`.
+The overview and detail use the same figures, population and evidence labels. A headline fills its
+placeholders from the file, and the reader refuses a breakdown that does not account for the
+whole population or a name comparison that loses a match status. This keeps a possible match
+from reading as a finding. The file gives the source day, ordinary explanations, what each count
+cannot show and which records would settle it. Each published slug is permanent at
+`https://cityscroll.org/leads/<slug>`. A lead that continues an oversight indicator uses that
+indicator's existing slug. Case files have their own availability and the projections fit the
+shared research response budget. The reader defines the addresses for consumers without
+registering a route or tool. Check with [the lead contract tests](test/leads.test.mjs) and
+[the published address replay](test/fixtures/leads/slug-replay-receipt.json).
+
 Bid openings are one registered read over published records. `bid_openings.browse@1`
 ([`capabilities/bid_openings.mjs`](capabilities/bid_openings.mjs)) answers `GET /bid-openings` and the public
 read-only MCP tool `browse_bid_openings`. It finds the openings of DOT, DEP and DCAS by contract number, PIN or
