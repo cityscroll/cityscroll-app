@@ -39,6 +39,7 @@ import { handleLeadPage } from "./lead_page.mjs";
 import { handleDatedCasePage } from "./dated_case_page.mjs";
 import { caseRoute, handleCasePage } from "./case_page.mjs";
 import { handleLeadQuestionsPage, LEAD_QUESTIONS_PATH } from "./lead_questions_page.mjs";
+import { handleLeadMethodPage } from "./lead_method_page.mjs";
 import { procurementCanonicalHref } from "./procurement_object_contract.mjs";
 import { vendorStem } from "./vendor_stem.mjs";
 import {
@@ -387,7 +388,7 @@ export function edgeRequestKind(urlValue) {
   if (capitalProjectRoute(url.pathname)) return capitalProjectRoute(url.pathname).kind === "project" ? "capital-project" : "capital-projects";
   if (mtaContractRoute(url.pathname)) return mtaContractRoute(url.pathname).kind === "contract" ? "mta-contract" : "mta-contracts";
   const leads = leadsRoute(url.pathname);
-  if (leads) return leads.kind === "front" || leads.kind === "feed" ? "leads" : leads.kind === "questions" ? "lead-questions" : leads.kind;
+  if (leads) return leads.kind === "front" || leads.kind === "feed" || leads.kind === "method" ? "leads" : leads.kind === "questions" ? "lead-questions" : leads.kind;
   if (/^\/investigate(?:\/(?:index\.html?)?)?$/i.test(url.pathname)) return "lead-questions";
   if (caseDatedRoute(url.pathname) || caseRoute(url.pathname)) return "case";
   if (oversightFindingRoute(url.pathname)) return "oversight-finding";
@@ -2785,6 +2786,9 @@ async function handleLeads(request, env, route) {
   const readChanges = hasDataPlane ? (path) => publishedFile(env, path) : null;
   if (route.kind === "questions") {
     return handleLeadQuestionsPage(request, route, { read });
+  }
+  if (route.kind === "method") {
+    return handleLeadMethodPage(request, route, { read });
   }
   if (route.kind === "feed") {
     return handleLeadsFeed(request, route, {
