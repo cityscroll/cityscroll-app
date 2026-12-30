@@ -68,6 +68,7 @@ export const RECORD_DATE_READINGS = Object.freeze([
     "oversight_capital",
     "oversight_property",
     "oversight_audits",
+    "oversight_mwbe_reports",
     "oversight_lobbying",
     "oversight_nonprofits",
   ]),
