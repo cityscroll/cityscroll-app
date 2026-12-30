@@ -1,0 +1,39 @@
+{
+ "schema": "cityscroll.lead_case_page.v1",
+ "lead": "comment-under-7-days",
+ "page": 1,
+ "pages": 1,
+ "case_count": 2,
+ "read_on": "2026-12-29",
+ "order": "newest first",
+ "cases": [
+  {
+   "id": "crol-900001001",
+   "label": "accepted",
+   "date": "2026-12-16",
+   "title": "Sample notice A",
+   "agency": "Sample Agency A",
+   "statement": "Notice printed 2026-12-16 with comments closing 2026-12-18 (2 days).",
+   "values": {
+    "printed_on": "2026-12-16"
+   },
+   "sides": 1,
+   "record_url": "https://example.org/records/crol-900001001",
+   "file": "leads/case/82.json"
+  },
+  {
+   "id": "crol-900001002",
+   "label": "accepted",
+   "date": "2026-12-15",
+   "title": "Sample notice B",
+   "agency": "Sample Agency B",
+   "statement": "Notice printed 2026-12-15 with comments closing 2026-12-15 (same day).",
+   "values": {
+    "printed_on": "2026-12-15"
+   },
+   "sides": 1,
+   "record_url": "https://example.org/records/crol-900001002",
+   "file": "leads/case/48.json"
+  }
+ ]
+}

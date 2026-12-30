@@ -1,0 +1,1870 @@
+{
+ "schema": "cityscroll.hub_question_set.v1",
+ "generated_at": "2026-12-29",
+ "questions": [
+  {
+   "id": "q:comment-time-and-early-signing",
+   "kind": "suggested",
+   "question": "Did an agency leave less than a week for public comment, or register a contract before the comment period ran out?",
+   "tool_path": [
+    {
+     "tool": "list_leads",
+     "args": {
+      "cross": "Notices,Contracts"
+     }
+    },
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "comment-under-7-days"
+     }
+    },
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "short-deadlines"
+     }
+    },
+    {
+     "tool": "get_case",
+     "args": {
+      "lead": "comment-under-7-days"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "comment-under-7-days",
+      "count": 127,
+      "out_of": 2402,
+      "labels": null,
+      "does_not_show_line": "That any agency broke a rule. A short count is two published dates; a waiver or an approval is not in the notice."
+     },
+     {
+      "slug": "short-deadlines",
+      "count": 6012,
+      "out_of": 51932,
+      "labels": null,
+      "does_not_show_line": "That a deadline was unlawful: this counts every kind of notice, whatever rule applies to it."
+     }
+    ],
+    "case_check": {
+     "lead": "comment-under-7-days",
+     "expected_available": true,
+     "expected_case_id": "crol-900001001"
+    }
+   }
+  },
+  {
+   "id": "q:comment-after-work-started",
+   "kind": "suggested",
+   "question": "Did public comment open after the contract's stated work term had already started?",
+   "tool_path": [
+    {
+     "tool": "list_leads",
+     "args": {
+      "cross": "Notices,Contracts"
+     }
+    },
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "registered-before-solicitation"
+     }
+    },
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "retroactive-registration"
+     }
+    },
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "comment-under-7-days"
+     }
+    },
+    {
+     "tool": "get_case",
+     "args": {
+      "lead": "registered-before-solicitation"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "registered-before-solicitation",
+      "count": 7,
+      "out_of": 3802,
+      "labels": null,
+      "does_not_show_line": "That work was awarded without a solicitation."
+     },
+     {
+      "slug": "retroactive-registration",
+      "count": 17197,
+      "out_of": 211121,
+      "labels": null,
+      "does_not_show_line": "That work was done without a contract in force, or that a vendor went unpaid."
+     },
+     {
+      "slug": "comment-under-7-days",
+      "count": 127,
+      "out_of": 2402,
+      "labels": null,
+      "does_not_show_line": "That any agency broke a rule. A short count is two published dates; a waiver or an approval is not in the notice."
+     }
+    ],
+    "case_check": {
+     "lead": "registered-before-solicitation",
+     "expected_available": false
+    }
+   }
+  },
+  {
+   "id": "q:notice-vs-payment-amount",
+   "kind": "suggested",
+   "question": "Why does one contract show one amount in the award notice and another amount in the payment system?",
+   "tool_path": [
+    {
+     "tool": "list_leads",
+     "args": {
+      "cross": "Notices,Contracts"
+     }
+    },
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "notice-and-checkbook-amounts"
+     }
+    },
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "two-award-methods"
+     }
+    },
+    {
+     "tool": "get_case",
+     "args": {
+      "lead": "notice-and-checkbook-amounts"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "notice-and-checkbook-amounts",
+      "count": 290,
+      "out_of": 16180,
+      "labels": null,
+      "does_not_show_line": "Which of the two amounts is right."
+     },
+     {
+      "slug": "two-award-methods",
+      "count": 92,
+      "out_of": 102,
+      "labels": null,
+      "does_not_show_line": "That either label is wrong, or that a method was improper."
+     }
+    ],
+    "case_check": {
+     "lead": "notice-and-checkbook-amounts",
+     "expected_available": false
+    }
+   }
+  },
+  {
+   "id": "q:paid-above-contract-limit",
+   "kind": "suggested",
+   "question": "Which contracts drew more in payments than the contract allows, or kept drawing payments long after their end date?",
+   "tool_path": [
+    {
+     "tool": "list_leads",
+     "args": {
+      "cross": "Contracts,Payments"
+     }
+    },
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "paid-over-the-limit"
+     }
+    },
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "paid-long-after-end"
+     }
+    },
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "reversed-and-repaid"
+     }
+    },
+    {
+     "tool": "get_case",
+     "args": {
+      "lead": "paid-over-the-limit"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "paid-over-the-limit",
+      "count": 226,
+      "out_of": 26897,
+      "labels": {
+       "accepted": 226,
+       "candidate": 22288,
+       "contradicted": 4383,
+       "shared_name": 0
+      },
+      "does_not_show_line": "An unauthorized payment. The register shows the latest amount, not the amount in force on the day of each payment."
+     },
+     {
+      "slug": "paid-long-after-end",
+      "count": 2694,
+      "out_of": 5728,
+      "labels": {
+       "accepted": 1478,
+       "candidate": 2026,
+       "contradicted": 2224,
+       "shared_name": 0
+      },
+      "does_not_show_line": "That any service was delivered after the contract ended: payment dates are not service dates."
+     },
+     {
+      "slug": "reversed-and-repaid",
+      "count": 772,
+      "out_of": 961,
+      "labels": {
+       "accepted": 349,
+       "candidate": 598,
+       "contradicted": 14,
+       "shared_name": 0
+      },
+      "does_not_show_line": "That any payee was paid twice: a cancelled payment and its replacement net to one payment."
+     }
+    ],
+    "case_check": {
+     "lead": "paid-over-the-limit",
+     "expected_available": false
+    }
+   }
+  },
+  {
+   "id": "q:emergency-duplicating-existing-contracts",
+   "kind": "suggested",
+   "question": "When agencies issue emergency or non-competitive awards, are similar contracts already in place?",
+   "tool_path": [
+    {
+     "tool": "list_leads",
+     "args": {
+      "cross": "Contracts,Contracts"
+     }
+    },
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "awards-without-competition"
+     }
+    },
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "repeat-renewals"
+     }
+    },
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "20000-dollar-orders"
+     }
+    },
+    {
+     "tool": "get_case",
+     "args": {
+      "lead": "awards-without-competition"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "awards-without-competition",
+      "count": 25,
+      "out_of": 103,
+      "labels": null,
+      "does_not_show_line": "That any award was improper: sole source, emergency and negotiated awards are lawful methods."
+     },
+     {
+      "slug": "repeat-renewals",
+      "count": 111,
+      "out_of": 1510,
+      "labels": null,
+      "does_not_show_line": "That a renewal avoided a new competition."
+     },
+     {
+      "slug": "20000-dollar-orders",
+      "count": 416,
+      "out_of": 1013,
+      "labels": null,
+      "does_not_show_line": "That a larger purchase was split to stay under the limit."
+     }
+    ],
+    "case_check": {
+     "lead": "awards-without-competition",
+     "expected_available": false
+    }
+   }
+  },
+  {
+   "id": "q:bidding-together-then-subcontracting",
+   "kind": "suggested",
+   "question": "Do companies that bid against each other later work together as prime contractor and subcontractor?",
+   "tool_path": [
+    {
+     "tool": "list_leads",
+     "args": {
+      "cross": "Contracts,Contracts"
+     }
+    },
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "loser-then-subcontractor"
+     }
+    },
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "one-bidder"
+     }
+    },
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "vendor-connections"
+     }
+    },
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "missing-subcontractors"
+     }
+    },
+    {
+     "tool": "get_case",
+     "args": {
+      "lead": "loser-then-subcontractor"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "loser-then-subcontractor",
+      "count": 10,
+      "out_of": 10,
+      "labels": {
+       "accepted": 8,
+       "candidate": 2,
+       "contradicted": 0,
+       "shared_name": 0
+      },
+      "does_not_show_line": "An agreement between bidders. Subcontracting to a firm that lost is common and lawful."
+     },
+     {
+      "slug": "one-bidder",
+      "count": 81,
+      "out_of": 583,
+      "labels": null,
+      "does_not_show_line": "That competition was restricted, or that the price was too high."
+     },
+     {
+      "slug": "vendor-connections",
+      "count": 10032,
+      "out_of": 10032,
+      "labels": {
+       "accepted": 0,
+       "candidate": 10032,
+       "contradicted": 0,
+       "shared_name": 0
+      },
+      "does_not_show_line": "That two vendors in a pair are related. Every pair is a candidate."
+     },
+     {
+      "slug": "missing-subcontractors",
+      "count": 1648,
+      "out_of": 11180,
+      "labels": null,
+      "does_not_show_line": "That a subcontractor worked unreported."
+     }
+    ],
+    "case_check": {
+     "lead": "loser-then-subcontractor",
+     "expected_available": false
+    }
+   }
+  },
+  {
+   "id": "q:leased-lots-no-owner-or-recent-sale",
+   "kind": "suggested",
+   "question": "Which City-leased lots have no named owner on file, or changed hands just before the lease?",
+   "tool_path": [
+    {
+     "tool": "list_leads",
+     "args": {
+      "cross": "Land,Land"
+     }
+    },
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "leased-lots-no-owner"
+     }
+    },
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "sold-before-the-lease"
+     }
+    },
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "landlord-also-owner"
+     }
+    },
+    {
+     "tool": "get_case",
+     "args": {
+      "lead": "leased-lots-no-owner"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "leased-lots-no-owner",
+      "count": 18,
+      "out_of": 666,
+      "labels": null,
+      "does_not_show_line": "That the owner is hidden. The files read here name none; another record may."
+     },
+     {
+      "slug": "sold-before-the-lease",
+      "count": 310,
+      "out_of": 371,
+      "labels": null,
+      "does_not_show_line": "That a lot was bought because the City would lease it. The interval is measured; the reason is in none of these files."
+     },
+     {
+      "slug": "landlord-also-owner",
+      "count": 288,
+      "out_of": 999,
+      "labels": {
+       "accepted": 0,
+       "candidate": 288,
+       "contradicted": 0,
+       "shared_name": 0
+      },
+      "does_not_show_line": "That the vendor and the owner are one entity: the 167 vendor names match by spelling alone."
+     }
+    ],
+    "case_check": {
+     "lead": "leased-lots-no-owner",
+     "expected_available": false
+    }
+   }
+  },
+  {
+   "id": "q:rent-on-vacant-lot",
+   "kind": "suggested",
+   "question": "Where is the City paying rent on a lot that another official file describes as vacant or unused?",
+   "tool_path": [
+    {
+     "tool": "list_leads",
+     "args": {
+      "cross": "Land,Payments"
+     }
+    },
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "leased-and-vacant"
+     }
+    },
+    {
+     "tool": "get_case",
+     "args": {
+      "lead": "leased-and-vacant"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "leased-and-vacant",
+      "count": 64,
+      "out_of": 113,
+      "labels": null,
+      "does_not_show_line": "That rent is paid for a lot nobody uses."
+     }
+    ],
+    "case_check": {
+     "lead": "leased-and-vacant",
+     "expected_available": true,
+     "expected_case_id": "bbl-1000030001"
+    }
+   }
+  },
+  {
+   "id": "q:funded-nonprofit-owns-leased-building",
+   "kind": "suggested",
+   "question": "When does a City-funded nonprofit, its officer, or a related organization own a building the City leases?",
+   "tool_path": [
+    {
+     "tool": "list_leads",
+     "args": {
+      "cross": "Nonprofit filings,Land"
+     }
+    },
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "nonprofit-owns-leased-lot"
+     }
+    },
+    {
+     "tool": "get_case",
+     "args": {
+      "lead": "nonprofit-owns-leased-lot"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "nonprofit-owns-leased-lot",
+      "count": 22,
+      "out_of": 31,
+      "labels": {
+       "accepted": 6,
+       "candidate": 16,
+       "contradicted": 0,
+       "shared_name": 9
+      },
+      "does_not_show_line": "A conflict of interest. Owning a building the City leases is lawful and is disclosed on the tax return."
+     }
+    ],
+    "case_check": {
+     "lead": "nonprofit-owns-leased-lot",
+     "expected_available": false
+    }
+   }
+  },
+  {
+   "id": "q:child-care-sites-safety-or-permits",
+   "kind": "suggested",
+   "question": "Which City-funded child care sites sit on lots with open unsafe-building records or show an expired permit?",
+   "tool_path": [
+    {
+     "tool": "list_leads",
+     "args": {
+      "cross": "Buildings,Contracts"
+     }
+    },
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "child-care-unsafe-building"
+     }
+    },
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "child-care-expired-permit"
+     }
+    },
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "leased-with-hazard-violations"
+     }
+    },
+    {
+     "tool": "get_case",
+     "args": {
+      "lead": "child-care-unsafe-building"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "child-care-unsafe-building",
+      "count": 41,
+      "out_of": 1359,
+      "labels": null,
+      "does_not_show_line": "That children are in an unsafe room."
+     },
+     {
+      "slug": "child-care-expired-permit",
+      "count": 149,
+      "out_of": 1359,
+      "labels": null,
+      "does_not_show_line": "That a site is operating without a permit today."
+     },
+     {
+      "slug": "leased-with-hazard-violations",
+      "count": 46,
+      "out_of": 666,
+      "labels": null,
+      "does_not_show_line": "That the violation is in the space the City leases."
+     }
+    ],
+    "case_check": {
+     "lead": "child-care-unsafe-building",
+     "expected_available": false
+    }
+   }
+  },
+  {
+   "id": "q:nonprofits-executive-pay-and-city-money",
+   "kind": "suggested",
+   "question": "Which nonprofits that rely heavily on government grants report executive compensation above peers?",
+   "tool_path": [
+    {
+     "tool": "list_leads",
+     "args": {
+      "cross": "Nonprofit filings,Contracts"
+     }
+    },
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "nonprofit-government-grants"
+     }
+    },
+    {
+     "tool": "get_case",
+     "args": {
+      "lead": "nonprofit-government-grants"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "nonprofit-government-grants",
+      "count": 106,
+      "out_of": 452,
+      "labels": null,
+      "does_not_show_line": "That an organization is badly run or at risk."
+     }
+    ],
+    "case_check": {
+     "lead": "nonprofit-government-grants",
+     "expected_available": false
+    }
+   }
+  },
+  {
+   "id": "q:lobbying-agency-then-winning-awards",
+   "kind": "suggested",
+   "question": "Which organizations lobbied a City agency and then won awards from that same agency?",
+   "tool_path": [
+    {
+     "tool": "list_leads",
+     "args": {
+      "cross": "Lobbying,Contracts"
+     }
+    },
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "lobbying-and-awards"
+     }
+    },
+    {
+     "tool": "get_case",
+     "args": {
+      "lead": "lobbying-and-awards"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "lobbying-and-awards",
+      "count": 369,
+      "out_of": 17830,
+      "labels": {
+       "accepted": 328,
+       "candidate": 12,
+       "contradicted": 0,
+       "shared_name": 29
+      },
+      "does_not_show_line": "That lobbying caused an award. An order of dates shows no cause."
+     }
+    ],
+    "case_check": {
+     "lead": "lobbying-and-awards",
+     "expected_available": true,
+     "expected_case_id": "pin-SYN2001",
+     "expected_min_withheld": 2
+    }
+   }
+  },
+  {
+   "id": "q:former-city-managers-as-vendor-principals",
+   "kind": "suggested",
+   "question": "Which former senior City managers appear later as principals of City vendors?",
+   "tool_path": [
+    {
+     "tool": "list_leads",
+     "args": {
+      "cross": "People,Contracts"
+     }
+    },
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "former-managers-as-principals"
+     }
+    },
+    {
+     "tool": "get_case",
+     "args": {
+      "lead": "former-managers-as-principals"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "former-managers-as-principals",
+      "count": 20,
+      "out_of": 1217,
+      "labels": {
+       "accepted": 20,
+       "candidate": 317,
+       "contradicted": 31,
+       "shared_name": 849
+      },
+      "does_not_show_line": "That the two records are one person: no list carries an identifier the other shares."
+     }
+    ],
+    "case_check": {
+     "lead": "former-managers-as-principals",
+     "expected_available": false
+    }
+   }
+  },
+  {
+   "id": "q:vendors-winning-after-adverse-audit",
+   "kind": "suggested",
+   "question": "Which vendors keep winning awards after appearing on an exclusion list or amid open audit recommendations?",
+   "tool_path": [
+    {
+     "tool": "list_leads",
+     "args": {
+      "cross": "Contracts,Contracts"
+     }
+    },
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "exclusion-lists"
+     }
+    },
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "audit-follow-up"
+     }
+    },
+    {
+     "tool": "get_case",
+     "args": {
+      "lead": "exclusion-lists"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "exclusion-lists",
+      "count": 10,
+      "out_of": 6675,
+      "labels": {
+       "accepted": 0,
+       "candidate": 10,
+       "contradicted": 0,
+       "shared_name": 0
+      },
+      "does_not_show_line": "That a vendor is excluded or debarred. Every match is a candidate that no identifier confirms."
+     },
+     {
+      "slug": "audit-follow-up",
+      "count": 305,
+      "out_of": 810,
+      "labels": null,
+      "does_not_show_line": "That an agency is ignoring an audit."
+     }
+    ],
+    "case_check": {
+     "lead": "exclusion-lists",
+     "expected_available": false
+    }
+   }
+  },
+  {
+   "id": "q:council-discretionary-concentration",
+   "kind": "suggested",
+   "question": "Does City Council discretionary money and agency contracting concentrate in the same few groups?",
+   "tool_path": [
+    {
+     "tool": "list_leads",
+     "args": {
+      "cross": "Contracts,Contracts"
+     }
+    },
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "concentrated-markets"
+     }
+    },
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "bid-document-changes"
+     }
+    },
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "capital-project-delays"
+     }
+    },
+    {
+     "tool": "get_case",
+     "args": {
+      "lead": "concentrated-markets"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "concentrated-markets",
+      "count": 78,
+      "out_of": 247,
+      "labels": null,
+      "does_not_show_line": "That vendors are colluding or that prices are high."
+     },
+     {
+      "slug": "bid-document-changes",
+      "count": 113,
+      "out_of": 1507,
+      "labels": null,
+      "does_not_show_line": "That a change favoured any bidder."
+     },
+     {
+      "slug": "capital-project-delays",
+      "count": 1544,
+      "out_of": 2710,
+      "labels": null,
+      "does_not_show_line": "Who or what caused a delay."
+     }
+    ],
+    "case_check": {
+     "lead": "concentrated-markets",
+     "expected_available": false
+    }
+   }
+  },
+  {
+   "id": "q:landlord-lobbying-leasing-agency",
+   "kind": "suggested",
+   "question": "When does a landlord lobby the agency that leased its building?",
+   "tool_path": [
+    {
+     "tool": "list_leads",
+     "args": {
+      "cross": "Lobbying,Land"
+     }
+    },
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "landlords-who-lobby"
+     }
+    },
+    {
+     "tool": "get_case",
+     "args": {
+      "lead": "landlords-who-lobby"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "landlords-who-lobby",
+      "count": 11,
+      "out_of": 648,
+      "labels": {
+       "accepted": 5,
+       "candidate": 6,
+       "contradicted": 0,
+       "shared_name": 0
+      },
+      "does_not_show_line": "That lobbying caused a lease, a renewal, a rent or any other decision. A pair says that one name is on a deed and on a lobbying report that names an agency. It says nothing about what the agency then did."
+     }
+    ],
+    "case_check": {
+     "lead": "landlords-who-lobby",
+     "expected_available": false
+    }
+   }
+  },
+  {
+   "id": "q:payments-to-vacated-site",
+   "kind": "suggested",
+   "question": "Did the City keep making payments to a site while an order to vacate was in force?",
+   "tool_path": [
+    {
+     "tool": "list_leads",
+     "args": {
+      "limit": 20,
+      "offset": 0
+     }
+    }
+   ],
+   "expected": {
+    "gap": true,
+    "missing_fields": [
+     "vacate_order_id",
+     "vacate_effective_on",
+     "vacate_rescinded_on",
+     "bbl",
+     "payment_issue_date"
+    ],
+    "reason": "No published lead joins DOB/HPD vacate order effective intervals against Checkbook NYC site payments yet."
+   }
+  },
+  {
+   "id": "q:donors-holding-overseen-agency-contracts",
+   "kind": "suggested",
+   "question": "Do campaign donors hold contracts with agencies the recipient official oversees?",
+   "tool_path": [
+    {
+     "tool": "list_leads",
+     "args": {
+      "limit": 20,
+      "offset": 0
+     }
+    }
+   ],
+   "expected": {
+    "gap": true,
+    "missing_fields": [
+     "contributor_id",
+     "recipient_committee",
+     "committee_jurisdiction_agencies",
+     "vendor_id",
+     "agency_code",
+     "match_label"
+    ],
+    "reason": "No published lead joins Campaign Finance Board donor filings and committee agency jurisdiction against vendor contracts with match labels yet."
+   }
+  },
+  {
+   "id": "lead:comment-under-7-days",
+   "kind": "lead_count",
+   "question": "What is the count and out of what for comment-under-7-days?",
+   "tool_path": [
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "comment-under-7-days"
+     }
+    },
+    {
+     "tool": "get_case",
+     "args": {
+      "id": "crol-900001001"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "comment-under-7-days",
+      "count": 127,
+      "out_of": 2402,
+      "labels": null,
+      "does_not_show_line": "That any agency broke a rule. A short count is two published dates; a waiver or an approval is not in the notice."
+     }
+    ],
+    "case_check": {
+     "lead": "comment-under-7-days",
+     "id": "crol-900001001",
+     "expected_available": true
+    }
+   }
+  },
+  {
+   "id": "lead:notice-and-checkbook-amounts",
+   "kind": "lead_count",
+   "question": "What is the count and out of what for notice-and-checkbook-amounts?",
+   "tool_path": [
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "notice-and-checkbook-amounts"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "notice-and-checkbook-amounts",
+      "count": 290,
+      "out_of": 16180,
+      "labels": null,
+      "does_not_show_line": "Which of the two amounts is right."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lead:two-award-methods",
+   "kind": "lead_count",
+   "question": "What is the count and out of what for two-award-methods?",
+   "tool_path": [
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "two-award-methods"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "two-award-methods",
+      "count": 92,
+      "out_of": 102,
+      "labels": null,
+      "does_not_show_line": "That either label is wrong, or that a method was improper."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lead:registered-before-solicitation",
+   "kind": "lead_count",
+   "question": "What is the count and out of what for registered-before-solicitation?",
+   "tool_path": [
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "registered-before-solicitation"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "registered-before-solicitation",
+      "count": 7,
+      "out_of": 3802,
+      "labels": null,
+      "does_not_show_line": "That work was awarded without a solicitation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lead:paid-over-the-limit",
+   "kind": "lead_count",
+   "question": "What is the count and out of what for paid-over-the-limit?",
+   "tool_path": [
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "paid-over-the-limit"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "paid-over-the-limit",
+      "count": 226,
+      "out_of": 26897,
+      "labels": {
+       "accepted": 226,
+       "candidate": 22288,
+       "contradicted": 4383,
+       "shared_name": 0
+      },
+      "does_not_show_line": "An unauthorized payment. The register shows the latest amount, not the amount in force on the day of each payment."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lead:paid-long-after-end",
+   "kind": "lead_count",
+   "question": "What is the count and out of what for paid-long-after-end?",
+   "tool_path": [
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "paid-long-after-end"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "paid-long-after-end",
+      "count": 2694,
+      "out_of": 5728,
+      "labels": {
+       "accepted": 1478,
+       "candidate": 2026,
+       "contradicted": 2224,
+       "shared_name": 0
+      },
+      "does_not_show_line": "That any service was delivered after the contract ended: payment dates are not service dates."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lead:reversed-and-repaid",
+   "kind": "lead_count",
+   "question": "What is the count and out of what for reversed-and-repaid?",
+   "tool_path": [
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "reversed-and-repaid"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "reversed-and-repaid",
+      "count": 772,
+      "out_of": 961,
+      "labels": {
+       "accepted": 349,
+       "candidate": 598,
+       "contradicted": 14,
+       "shared_name": 0
+      },
+      "does_not_show_line": "That any payee was paid twice: a cancelled payment and its replacement net to one payment."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lead:vendor-connections",
+   "kind": "lead_count",
+   "question": "What is the count and out of what for vendor-connections?",
+   "tool_path": [
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "vendor-connections"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "vendor-connections",
+      "count": 10032,
+      "out_of": 10032,
+      "labels": {
+       "accepted": 0,
+       "candidate": 10032,
+       "contradicted": 0,
+       "shared_name": 0
+      },
+      "does_not_show_line": "That two vendors in a pair are related. Every pair is a candidate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lead:one-bidder",
+   "kind": "lead_count",
+   "question": "What is the count and out of what for one-bidder?",
+   "tool_path": [
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "one-bidder"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "one-bidder",
+      "count": 81,
+      "out_of": 583,
+      "labels": null,
+      "does_not_show_line": "That competition was restricted, or that the price was too high."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lead:loser-then-subcontractor",
+   "kind": "lead_count",
+   "question": "What is the count and out of what for loser-then-subcontractor?",
+   "tool_path": [
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "loser-then-subcontractor"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "loser-then-subcontractor",
+      "count": 10,
+      "out_of": 10,
+      "labels": {
+       "accepted": 8,
+       "candidate": 2,
+       "contradicted": 0,
+       "shared_name": 0
+      },
+      "does_not_show_line": "An agreement between bidders. Subcontracting to a firm that lost is common and lawful."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lead:20000-dollar-orders",
+   "kind": "lead_count",
+   "question": "What is the count and out of what for 20000-dollar-orders?",
+   "tool_path": [
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "20000-dollar-orders"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "20000-dollar-orders",
+      "count": 416,
+      "out_of": 1013,
+      "labels": null,
+      "does_not_show_line": "That a larger purchase was split to stay under the limit."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lead:leased-lots-no-owner",
+   "kind": "lead_count",
+   "question": "What is the count and out of what for leased-lots-no-owner?",
+   "tool_path": [
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "leased-lots-no-owner"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "leased-lots-no-owner",
+      "count": 18,
+      "out_of": 666,
+      "labels": null,
+      "does_not_show_line": "That the owner is hidden. The files read here name none; another record may."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lead:sold-before-the-lease",
+   "kind": "lead_count",
+   "question": "What is the count and out of what for sold-before-the-lease?",
+   "tool_path": [
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "sold-before-the-lease"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "sold-before-the-lease",
+      "count": 310,
+      "out_of": 371,
+      "labels": null,
+      "does_not_show_line": "That a lot was bought because the City would lease it. The interval is measured; the reason is in none of these files."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lead:landlord-also-owner",
+   "kind": "lead_count",
+   "question": "What is the count and out of what for landlord-also-owner?",
+   "tool_path": [
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "landlord-also-owner"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "landlord-also-owner",
+      "count": 288,
+      "out_of": 999,
+      "labels": {
+       "accepted": 0,
+       "candidate": 288,
+       "contradicted": 0,
+       "shared_name": 0
+      },
+      "does_not_show_line": "That the vendor and the owner are one entity: the 167 vendor names match by spelling alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lead:leased-and-vacant",
+   "kind": "lead_count",
+   "question": "What is the count and out of what for leased-and-vacant?",
+   "tool_path": [
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "leased-and-vacant"
+     }
+    },
+    {
+     "tool": "get_case",
+     "args": {
+      "id": "bbl-1000030001"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "leased-and-vacant",
+      "count": 64,
+      "out_of": 113,
+      "labels": null,
+      "does_not_show_line": "That rent is paid for a lot nobody uses."
+     }
+    ],
+    "case_check": {
+     "lead": "leased-and-vacant",
+     "id": "bbl-1000030001",
+     "expected_available": true
+    }
+   }
+  },
+  {
+   "id": "lead:leased-with-hazard-violations",
+   "kind": "lead_count",
+   "question": "What is the count and out of what for leased-with-hazard-violations?",
+   "tool_path": [
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "leased-with-hazard-violations"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "leased-with-hazard-violations",
+      "count": 46,
+      "out_of": 666,
+      "labels": null,
+      "does_not_show_line": "That the violation is in the space the City leases."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lead:child-care-unsafe-building",
+   "kind": "lead_count",
+   "question": "What is the count and out of what for child-care-unsafe-building?",
+   "tool_path": [
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "child-care-unsafe-building"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "child-care-unsafe-building",
+      "count": 41,
+      "out_of": 1359,
+      "labels": null,
+      "does_not_show_line": "That children are in an unsafe room."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lead:child-care-expired-permit",
+   "kind": "lead_count",
+   "question": "What is the count and out of what for child-care-expired-permit?",
+   "tool_path": [
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "child-care-expired-permit"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "child-care-expired-permit",
+      "count": 149,
+      "out_of": 1359,
+      "labels": null,
+      "does_not_show_line": "That a site is operating without a permit today."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lead:nonprofit-owns-leased-lot",
+   "kind": "lead_count",
+   "question": "What is the count and out of what for nonprofit-owns-leased-lot?",
+   "tool_path": [
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "nonprofit-owns-leased-lot"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "nonprofit-owns-leased-lot",
+      "count": 22,
+      "out_of": 31,
+      "labels": {
+       "accepted": 6,
+       "candidate": 16,
+       "contradicted": 0,
+       "shared_name": 9
+      },
+      "does_not_show_line": "A conflict of interest. Owning a building the City leases is lawful and is disclosed on the tax return."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lead:nonprofit-government-grants",
+   "kind": "lead_count",
+   "question": "What is the count and out of what for nonprofit-government-grants?",
+   "tool_path": [
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "nonprofit-government-grants"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "nonprofit-government-grants",
+      "count": 106,
+      "out_of": 452,
+      "labels": null,
+      "does_not_show_line": "That an organization is badly run or at risk."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lead:lobbying-and-awards",
+   "kind": "lead_count",
+   "question": "What is the count and out of what for lobbying-and-awards?",
+   "tool_path": [
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "lobbying-and-awards"
+     }
+    },
+    {
+     "tool": "get_case",
+     "args": {
+      "id": "pin-SYN2001"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "lobbying-and-awards",
+      "count": 369,
+      "out_of": 17830,
+      "labels": {
+       "accepted": 328,
+       "candidate": 12,
+       "contradicted": 0,
+       "shared_name": 29
+      },
+      "does_not_show_line": "That lobbying caused an award. An order of dates shows no cause."
+     }
+    ],
+    "case_check": {
+     "lead": "lobbying-and-awards",
+     "id": "pin-SYN2001",
+     "expected_available": true
+    }
+   }
+  },
+  {
+   "id": "lead:former-managers-as-principals",
+   "kind": "lead_count",
+   "question": "What is the count and out of what for former-managers-as-principals?",
+   "tool_path": [
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "former-managers-as-principals"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "former-managers-as-principals",
+      "count": 20,
+      "out_of": 1217,
+      "labels": {
+       "accepted": 20,
+       "candidate": 317,
+       "contradicted": 31,
+       "shared_name": 849
+      },
+      "does_not_show_line": "That the two records are one person: no list carries an identifier the other shares."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lead:landlords-who-lobby",
+   "kind": "lead_count",
+   "question": "What is the count and out of what for landlords-who-lobby?",
+   "tool_path": [
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "landlords-who-lobby"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "landlords-who-lobby",
+      "count": 11,
+      "out_of": 648,
+      "labels": {
+       "accepted": 5,
+       "candidate": 6,
+       "contradicted": 0,
+       "shared_name": 0
+      },
+      "does_not_show_line": "That lobbying caused a lease, a renewal, a rent or any other decision. A pair says that one name is on a deed and on a lobbying report that names an agency. It says nothing about what the agency then did."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lead:missing-subcontractors",
+   "kind": "lead_count",
+   "question": "What is the count and out of what for missing-subcontractors?",
+   "tool_path": [
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "missing-subcontractors"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "missing-subcontractors",
+      "count": 1648,
+      "out_of": 11180,
+      "labels": null,
+      "does_not_show_line": "That a subcontractor worked unreported."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lead:repeat-renewals",
+   "kind": "lead_count",
+   "question": "What is the count and out of what for repeat-renewals?",
+   "tool_path": [
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "repeat-renewals"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "repeat-renewals",
+      "count": 111,
+      "out_of": 1510,
+      "labels": null,
+      "does_not_show_line": "That a renewal avoided a new competition."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lead:capital-project-delays",
+   "kind": "lead_count",
+   "question": "What is the count and out of what for capital-project-delays?",
+   "tool_path": [
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "capital-project-delays"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "capital-project-delays",
+      "count": 1544,
+      "out_of": 2710,
+      "labels": null,
+      "does_not_show_line": "Who or what caused a delay."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lead:exclusion-lists",
+   "kind": "lead_count",
+   "question": "What is the count and out of what for exclusion-lists?",
+   "tool_path": [
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "exclusion-lists"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "exclusion-lists",
+      "count": 10,
+      "out_of": 6675,
+      "labels": {
+       "accepted": 0,
+       "candidate": 10,
+       "contradicted": 0,
+       "shared_name": 0
+      },
+      "does_not_show_line": "That a vendor is excluded or debarred. Every match is a candidate that no identifier confirms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lead:audit-follow-up",
+   "kind": "lead_count",
+   "question": "What is the count and out of what for audit-follow-up?",
+   "tool_path": [
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "audit-follow-up"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "audit-follow-up",
+      "count": 305,
+      "out_of": 810,
+      "labels": null,
+      "does_not_show_line": "That an agency is ignoring an audit."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lead:short-deadlines",
+   "kind": "lead_count",
+   "question": "What is the count and out of what for short-deadlines?",
+   "tool_path": [
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "short-deadlines"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "short-deadlines",
+      "count": 6012,
+      "out_of": 51932,
+      "labels": null,
+      "does_not_show_line": "That a deadline was unlawful: this counts every kind of notice, whatever rule applies to it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lead:bid-document-changes",
+   "kind": "lead_count",
+   "question": "What is the count and out of what for bid-document-changes?",
+   "tool_path": [
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "bid-document-changes"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "bid-document-changes",
+      "count": 113,
+      "out_of": 1507,
+      "labels": null,
+      "does_not_show_line": "That a change favoured any bidder."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lead:retroactive-registration",
+   "kind": "lead_count",
+   "question": "What is the count and out of what for retroactive-registration?",
+   "tool_path": [
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "retroactive-registration"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "retroactive-registration",
+      "count": 17197,
+      "out_of": 211121,
+      "labels": null,
+      "does_not_show_line": "That work was done without a contract in force, or that a vendor went unpaid."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lead:awards-without-competition",
+   "kind": "lead_count",
+   "question": "What is the count and out of what for awards-without-competition?",
+   "tool_path": [
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "awards-without-competition"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "awards-without-competition",
+      "count": 25,
+      "out_of": 103,
+      "labels": null,
+      "does_not_show_line": "That any award was improper: sole source, emergency and negotiated awards are lawful methods."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lead:concentrated-markets",
+   "kind": "lead_count",
+   "question": "What is the count and out of what for concentrated-markets?",
+   "tool_path": [
+    {
+     "tool": "get_lead",
+     "args": {
+      "slug": "concentrated-markets"
+     }
+    }
+   ],
+   "expected": {
+    "leads": [
+     {
+      "slug": "concentrated-markets",
+      "count": 78,
+      "out_of": 247,
+      "labels": null,
+      "does_not_show_line": "That vendors are colluding or that prices are high."
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "schema": "cityscroll.lead_case_page.v1",
+ "lead": "leased-and-vacant",
+ "page": 1,
+ "pages": 1,
+ "case_count": 1,
+ "read_on": "2026-12-29",
+ "order": "newest first",
+ "cases": [
+  {
+   "id": "bbl-1000030001",
+   "label": "accepted",
+   "date": "2026-12-01",
+   "title": "Sample Lot 3001",
+   "agency": "Sample Agency D",
+   "statement": "Sample leased lot marked vacant in property file.",
+   "values": {
+    "printed_on": "2026-12-01"
+   },
+   "sides": 1,
+   "record_url": "https://example.org/records/bbl-1000030001",
+   "file": "leads/case/8a.json"
+  }
+ ]
+}

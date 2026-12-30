@@ -1,0 +1,556 @@
+{
+  "schema": "cityscroll.hub_mcp_question_replay_receipt.v1",
+  "command": "node tools/replay_hub_mcp_questions.mjs",
+  "inputs": {
+    "question_set": {
+      "path": "test/fixtures/leads/hub-question-set.json",
+      "sha256": "8f43d1292aa579793f66ab0a94755bc87c4ae8b5361f16fe41d923019a5d6605"
+    },
+    "leads_file": {
+      "path": "site/data/leads.json",
+      "sha256": "4635121eb7c148984bd70f8be779baf14a44ce5e6decee3308954ad969b97e1e"
+    },
+    "case_index": {
+      "path": "test/fixtures/leads/replay-cases/data/leads/index.json",
+      "sha256": "32d195bf555a879329314efdda4538e817f758f1964fa7a61e9230847a79c690"
+    }
+  },
+  "totals": {
+    "questions": 51,
+    "passed": 49,
+    "failed": 0,
+    "gaps": 2
+  },
+  "verdict": "pass",
+  "results": [
+    {
+      "id": "q:comment-time-and-early-signing",
+      "kind": "suggested",
+      "status": "pass",
+      "tools_called": [
+        "list_leads",
+        "get_lead",
+        "get_lead",
+        "get_case"
+      ],
+      "errors": []
+    },
+    {
+      "id": "q:comment-after-work-started",
+      "kind": "suggested",
+      "status": "pass",
+      "tools_called": [
+        "list_leads",
+        "get_lead",
+        "get_lead",
+        "get_lead",
+        "get_case"
+      ],
+      "errors": []
+    },
+    {
+      "id": "q:notice-vs-payment-amount",
+      "kind": "suggested",
+      "status": "pass",
+      "tools_called": [
+        "list_leads",
+        "get_lead",
+        "get_lead",
+        "get_case"
+      ],
+      "errors": []
+    },
+    {
+      "id": "q:paid-above-contract-limit",
+      "kind": "suggested",
+      "status": "pass",
+      "tools_called": [
+        "list_leads",
+        "get_lead",
+        "get_lead",
+        "get_lead",
+        "get_case"
+      ],
+      "errors": []
+    },
+    {
+      "id": "q:emergency-duplicating-existing-contracts",
+      "kind": "suggested",
+      "status": "pass",
+      "tools_called": [
+        "list_leads",
+        "get_lead",
+        "get_lead",
+        "get_lead",
+        "get_case"
+      ],
+      "errors": []
+    },
+    {
+      "id": "q:bidding-together-then-subcontracting",
+      "kind": "suggested",
+      "status": "pass",
+      "tools_called": [
+        "list_leads",
+        "get_lead",
+        "get_lead",
+        "get_lead",
+        "get_lead",
+        "get_case"
+      ],
+      "errors": []
+    },
+    {
+      "id": "q:leased-lots-no-owner-or-recent-sale",
+      "kind": "suggested",
+      "status": "pass",
+      "tools_called": [
+        "list_leads",
+        "get_lead",
+        "get_lead",
+        "get_lead",
+        "get_case"
+      ],
+      "errors": []
+    },
+    {
+      "id": "q:rent-on-vacant-lot",
+      "kind": "suggested",
+      "status": "pass",
+      "tools_called": [
+        "list_leads",
+        "get_lead",
+        "get_case"
+      ],
+      "errors": []
+    },
+    {
+      "id": "q:funded-nonprofit-owns-leased-building",
+      "kind": "suggested",
+      "status": "pass",
+      "tools_called": [
+        "list_leads",
+        "get_lead",
+        "get_case"
+      ],
+      "errors": []
+    },
+    {
+      "id": "q:child-care-sites-safety-or-permits",
+      "kind": "suggested",
+      "status": "pass",
+      "tools_called": [
+        "list_leads",
+        "get_lead",
+        "get_lead",
+        "get_lead",
+        "get_case"
+      ],
+      "errors": []
+    },
+    {
+      "id": "q:nonprofits-executive-pay-and-city-money",
+      "kind": "suggested",
+      "status": "pass",
+      "tools_called": [
+        "list_leads",
+        "get_lead",
+        "get_case"
+      ],
+      "errors": []
+    },
+    {
+      "id": "q:lobbying-agency-then-winning-awards",
+      "kind": "suggested",
+      "status": "pass",
+      "tools_called": [
+        "list_leads",
+        "get_lead",
+        "get_case"
+      ],
+      "errors": []
+    },
+    {
+      "id": "q:former-city-managers-as-vendor-principals",
+      "kind": "suggested",
+      "status": "pass",
+      "tools_called": [
+        "list_leads",
+        "get_lead",
+        "get_case"
+      ],
+      "errors": []
+    },
+    {
+      "id": "q:vendors-winning-after-adverse-audit",
+      "kind": "suggested",
+      "status": "pass",
+      "tools_called": [
+        "list_leads",
+        "get_lead",
+        "get_lead",
+        "get_case"
+      ],
+      "errors": []
+    },
+    {
+      "id": "q:council-discretionary-concentration",
+      "kind": "suggested",
+      "status": "pass",
+      "tools_called": [
+        "list_leads",
+        "get_lead",
+        "get_lead",
+        "get_lead",
+        "get_case"
+      ],
+      "errors": []
+    },
+    {
+      "id": "q:landlord-lobbying-leasing-agency",
+      "kind": "suggested",
+      "status": "pass",
+      "tools_called": [
+        "list_leads",
+        "get_lead",
+        "get_case"
+      ],
+      "errors": []
+    },
+    {
+      "id": "q:payments-to-vacated-site",
+      "kind": "suggested",
+      "status": "gap",
+      "tools_called": [
+        "list_leads"
+      ],
+      "missing_fields": [
+        "vacate_order_id",
+        "vacate_effective_on",
+        "vacate_rescinded_on",
+        "bbl",
+        "payment_issue_date"
+      ],
+      "gap_reason": "No published lead joins DOB/HPD vacate order effective intervals against Checkbook NYC site payments yet.",
+      "errors": []
+    },
+    {
+      "id": "q:donors-holding-overseen-agency-contracts",
+      "kind": "suggested",
+      "status": "gap",
+      "tools_called": [
+        "list_leads"
+      ],
+      "missing_fields": [
+        "contributor_id",
+        "recipient_committee",
+        "committee_jurisdiction_agencies",
+        "vendor_id",
+        "agency_code",
+        "match_label"
+      ],
+      "gap_reason": "No published lead joins Campaign Finance Board donor filings and committee agency jurisdiction against vendor contracts with match labels yet.",
+      "errors": []
+    },
+    {
+      "id": "lead:comment-under-7-days",
+      "kind": "lead_count",
+      "status": "pass",
+      "tools_called": [
+        "get_lead",
+        "get_case"
+      ],
+      "errors": []
+    },
+    {
+      "id": "lead:notice-and-checkbook-amounts",
+      "kind": "lead_count",
+      "status": "pass",
+      "tools_called": [
+        "get_lead"
+      ],
+      "errors": []
+    },
+    {
+      "id": "lead:two-award-methods",
+      "kind": "lead_count",
+      "status": "pass",
+      "tools_called": [
+        "get_lead"
+      ],
+      "errors": []
+    },
+    {
+      "id": "lead:registered-before-solicitation",
+      "kind": "lead_count",
+      "status": "pass",
+      "tools_called": [
+        "get_lead"
+      ],
+      "errors": []
+    },
+    {
+      "id": "lead:paid-over-the-limit",
+      "kind": "lead_count",
+      "status": "pass",
+      "tools_called": [
+        "get_lead"
+      ],
+      "errors": []
+    },
+    {
+      "id": "lead:paid-long-after-end",
+      "kind": "lead_count",
+      "status": "pass",
+      "tools_called": [
+        "get_lead"
+      ],
+      "errors": []
+    },
+    {
+      "id": "lead:reversed-and-repaid",
+      "kind": "lead_count",
+      "status": "pass",
+      "tools_called": [
+        "get_lead"
+      ],
+      "errors": []
+    },
+    {
+      "id": "lead:vendor-connections",
+      "kind": "lead_count",
+      "status": "pass",
+      "tools_called": [
+        "get_lead"
+      ],
+      "errors": []
+    },
+    {
+      "id": "lead:one-bidder",
+      "kind": "lead_count",
+      "status": "pass",
+      "tools_called": [
+        "get_lead"
+      ],
+      "errors": []
+    },
+    {
+      "id": "lead:loser-then-subcontractor",
+      "kind": "lead_count",
+      "status": "pass",
+      "tools_called": [
+        "get_lead"
+      ],
+      "errors": []
+    },
+    {
+      "id": "lead:20000-dollar-orders",
+      "kind": "lead_count",
+      "status": "pass",
+      "tools_called": [
+        "get_lead"
+      ],
+      "errors": []
+    },
+    {
+      "id": "lead:leased-lots-no-owner",
+      "kind": "lead_count",
+      "status": "pass",
+      "tools_called": [
+        "get_lead"
+      ],
+      "errors": []
+    },
+    {
+      "id": "lead:sold-before-the-lease",
+      "kind": "lead_count",
+      "status": "pass",
+      "tools_called": [
+        "get_lead"
+      ],
+      "errors": []
+    },
+    {
+      "id": "lead:landlord-also-owner",
+      "kind": "lead_count",
+      "status": "pass",
+      "tools_called": [
+        "get_lead"
+      ],
+      "errors": []
+    },
+    {
+      "id": "lead:leased-and-vacant",
+      "kind": "lead_count",
+      "status": "pass",
+      "tools_called": [
+        "get_lead",
+        "get_case"
+      ],
+      "errors": []
+    },
+    {
+      "id": "lead:leased-with-hazard-violations",
+      "kind": "lead_count",
+      "status": "pass",
+      "tools_called": [
+        "get_lead"
+      ],
+      "errors": []
+    },
+    {
+      "id": "lead:child-care-unsafe-building",
+      "kind": "lead_count",
+      "status": "pass",
+      "tools_called": [
+        "get_lead"
+      ],
+      "errors": []
+    },
+    {
+      "id": "lead:child-care-expired-permit",
+      "kind": "lead_count",
+      "status": "pass",
+      "tools_called": [
+        "get_lead"
+      ],
+      "errors": []
+    },
+    {
+      "id": "lead:nonprofit-owns-leased-lot",
+      "kind": "lead_count",
+      "status": "pass",
+      "tools_called": [
+        "get_lead"
+      ],
+      "errors": []
+    },
+    {
+      "id": "lead:nonprofit-government-grants",
+      "kind": "lead_count",
+      "status": "pass",
+      "tools_called": [
+        "get_lead"
+      ],
+      "errors": []
+    },
+    {
+      "id": "lead:lobbying-and-awards",
+      "kind": "lead_count",
+      "status": "pass",
+      "tools_called": [
+        "get_lead",
+        "get_case"
+      ],
+      "errors": []
+    },
+    {
+      "id": "lead:former-managers-as-principals",
+      "kind": "lead_count",
+      "status": "pass",
+      "tools_called": [
+        "get_lead"
+      ],
+      "errors": []
+    },
+    {
+      "id": "lead:landlords-who-lobby",
+      "kind": "lead_count",
+      "status": "pass",
+      "tools_called": [
+        "get_lead"
+      ],
+      "errors": []
+    },
+    {
+      "id": "lead:missing-subcontractors",
+      "kind": "lead_count",
+      "status": "pass",
+      "tools_called": [
+        "get_lead"
+      ],
+      "errors": []
+    },
+    {
+      "id": "lead:repeat-renewals",
+      "kind": "lead_count",
+      "status": "pass",
+      "tools_called": [
+        "get_lead"
+      ],
+      "errors": []
+    },
+    {
+      "id": "lead:capital-project-delays",
+      "kind": "lead_count",
+      "status": "pass",
+      "tools_called": [
+        "get_lead"
+      ],
+      "errors": []
+    },
+    {
+      "id": "lead:exclusion-lists",
+      "kind": "lead_count",
+      "status": "pass",
+      "tools_called": [
+        "get_lead"
+      ],
+      "errors": []
+    },
+    {
+      "id": "lead:audit-follow-up",
+      "kind": "lead_count",
+      "status": "pass",
+      "tools_called": [
+        "get_lead"
+      ],
+      "errors": []
+    },
+    {
+      "id": "lead:short-deadlines",
+      "kind": "lead_count",
+      "status": "pass",
+      "tools_called": [
+        "get_lead"
+      ],
+      "errors": []
+    },
+    {
+      "id": "lead:bid-document-changes",
+      "kind": "lead_count",
+      "status": "pass",
+      "tools_called": [
+        "get_lead"
+      ],
+      "errors": []
+    },
+    {
+      "id": "lead:retroactive-registration",
+      "kind": "lead_count",
+      "status": "pass",
+      "tools_called": [
+        "get_lead"
+      ],
+      "errors": []
+    },
+    {
+      "id": "lead:awards-without-competition",
+      "kind": "lead_count",
+      "status": "pass",
+      "tools_called": [
+        "get_lead"
+      ],
+      "errors": []
+    },
+    {
+      "id": "lead:concentrated-markets",
+      "kind": "lead_count",
+      "status": "pass",
+      "tools_called": [
+        "get_lead"
+      ],
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+ "schema": "cityscroll.lead_case_page.v1",
+ "lead": "lobbying-and-awards",
+ "page": 1,
+ "pages": 1,
+ "case_count": 4,
+ "read_on": "2026-12-29",
+ "order": "newest first",
+ "cases": [
+  {
+   "id": "pin-SYN2001",
+   "label": "accepted",
+   "date": "2026-12-10",
+   "title": "Sample Org Alpha",
+   "agency": "Sample Agency C",
+   "statement": "Accepted client-to-vendor match on Sample Org Alpha.",
+   "values": {
+    "printed_on": "2026-12-10"
+   },
+   "sides": 1,
+   "record_url": "https://example.org/records/pin-SYN2001",
+   "file": "leads/case/8a.json"
+  },
+  {
+   "id": "pin-SYN2002",
+   "label": "candidate",
+   "date": "2026-12-09",
+   "title": "Sample Org Beta",
+   "agency": "Sample Agency C",
+   "statement": "Candidate client-to-vendor match on Sample Org Beta.",
+   "values": {
+    "printed_on": "2026-12-09"
+   },
+   "sides": 1,
+   "record_url": "https://example.org/records/pin-SYN2002",
+   "file": "leads/case/34.json"
+  },
+  {
+   "id": "pin-SYN2098",
+   "label": "shared_name",
+   "date": "2026-12-08",
+   "title": "Common Name Example",
+   "agency": "Sample Agency C",
+   "statement": "Withheld shared-name row that must never leave the connector.",
+   "values": {
+    "printed_on": "2026-12-08"
+   },
+   "sides": 1,
+   "record_url": "https://example.org/records/pin-SYN2098",
+   "file": "leads/case/58.json"
+  },
+  {
+   "id": "pin-SYN2099",
+   "label": "contradicted",
+   "date": "2026-12-07",
+   "title": "Contradicted Org Example",
+   "agency": "Sample Agency C",
+   "statement": "Withheld contradicted row that must never leave the connector.",
+   "values": {
+    "printed_on": "2026-12-07"
+   },
+   "sides": 1,
+   "record_url": "https://example.org/records/pin-SYN2099",
+   "file": "leads/case/fc.json"
+  }
+ ]
+}

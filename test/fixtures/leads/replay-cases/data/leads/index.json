@@ -1,0 +1,309 @@
+{
+ "schema": "cityscroll.lead_cases_index.v1",
+ "generated_at": "2026-12-29",
+ "build_commit": "cccccccccccccccccccccccccccccccccccccccc",
+ "page_size": 200,
+ "lead_file": {
+  "path": "leads/leads.json",
+  "sha256": "4635121eb7c148984bd70f8be779baf14a44ce5e6decee3308954ad969b97e1e"
+ },
+ "leads": [
+  {
+   "slug": "comment-under-7-days",
+   "cases_available": true,
+   "case_count": 2,
+   "pages": 1,
+   "page_sha256": [],
+   "rows_from": "synthetic-replay",
+   "read_on": "2026-12-29"
+  },
+  {
+   "slug": "notice-and-checkbook-amounts",
+   "cases_available": false,
+   "case_count": null,
+   "pages": 0,
+   "page_sha256": [],
+   "rows_from": "offline",
+   "reason": "case rows are not published in this frozen slice"
+  },
+  {
+   "slug": "two-award-methods",
+   "cases_available": false,
+   "case_count": null,
+   "pages": 0,
+   "page_sha256": [],
+   "rows_from": "offline",
+   "reason": "case rows are not published in this frozen slice"
+  },
+  {
+   "slug": "registered-before-solicitation",
+   "cases_available": false,
+   "case_count": null,
+   "pages": 0,
+   "page_sha256": [],
+   "rows_from": "offline",
+   "reason": "case rows are not published in this frozen slice"
+  },
+  {
+   "slug": "paid-over-the-limit",
+   "cases_available": false,
+   "case_count": null,
+   "pages": 0,
+   "page_sha256": [],
+   "rows_from": "offline",
+   "reason": "case rows are not published in this frozen slice"
+  },
+  {
+   "slug": "paid-long-after-end",
+   "cases_available": false,
+   "case_count": null,
+   "pages": 0,
+   "page_sha256": [],
+   "rows_from": "offline",
+   "reason": "case rows are not published in this frozen slice"
+  },
+  {
+   "slug": "reversed-and-repaid",
+   "cases_available": false,
+   "case_count": null,
+   "pages": 0,
+   "page_sha256": [],
+   "rows_from": "offline",
+   "reason": "case rows are not published in this frozen slice"
+  },
+  {
+   "slug": "vendor-connections",
+   "cases_available": false,
+   "case_count": null,
+   "pages": 0,
+   "page_sha256": [],
+   "rows_from": "offline",
+   "reason": "case rows are not published in this frozen slice"
+  },
+  {
+   "slug": "one-bidder",
+   "cases_available": false,
+   "case_count": null,
+   "pages": 0,
+   "page_sha256": [],
+   "rows_from": "offline",
+   "reason": "case rows are not published in this frozen slice"
+  },
+  {
+   "slug": "loser-then-subcontractor",
+   "cases_available": false,
+   "case_count": null,
+   "pages": 0,
+   "page_sha256": [],
+   "rows_from": "offline",
+   "reason": "case rows are not published in this frozen slice"
+  },
+  {
+   "slug": "20000-dollar-orders",
+   "cases_available": false,
+   "case_count": null,
+   "pages": 0,
+   "page_sha256": [],
+   "rows_from": "offline",
+   "reason": "case rows are not published in this frozen slice"
+  },
+  {
+   "slug": "leased-lots-no-owner",
+   "cases_available": false,
+   "case_count": null,
+   "pages": 0,
+   "page_sha256": [],
+   "rows_from": "offline",
+   "reason": "case rows are not published in this frozen slice"
+  },
+  {
+   "slug": "sold-before-the-lease",
+   "cases_available": false,
+   "case_count": null,
+   "pages": 0,
+   "page_sha256": [],
+   "rows_from": "offline",
+   "reason": "case rows are not published in this frozen slice"
+  },
+  {
+   "slug": "landlord-also-owner",
+   "cases_available": false,
+   "case_count": null,
+   "pages": 0,
+   "page_sha256": [],
+   "rows_from": "offline",
+   "reason": "case rows are not published in this frozen slice"
+  },
+  {
+   "slug": "leased-and-vacant",
+   "cases_available": true,
+   "case_count": 1,
+   "pages": 1,
+   "page_sha256": [],
+   "rows_from": "synthetic-replay",
+   "read_on": "2026-12-29"
+  },
+  {
+   "slug": "leased-with-hazard-violations",
+   "cases_available": false,
+   "case_count": null,
+   "pages": 0,
+   "page_sha256": [],
+   "rows_from": "offline",
+   "reason": "case rows are not published in this frozen slice"
+  },
+  {
+   "slug": "child-care-unsafe-building",
+   "cases_available": false,
+   "case_count": null,
+   "pages": 0,
+   "page_sha256": [],
+   "rows_from": "offline",
+   "reason": "case rows are not published in this frozen slice"
+  },
+  {
+   "slug": "child-care-expired-permit",
+   "cases_available": false,
+   "case_count": null,
+   "pages": 0,
+   "page_sha256": [],
+   "rows_from": "offline",
+   "reason": "case rows are not published in this frozen slice"
+  },
+  {
+   "slug": "nonprofit-owns-leased-lot",
+   "cases_available": false,
+   "case_count": null,
+   "pages": 0,
+   "page_sha256": [],
+   "rows_from": "offline",
+   "reason": "case rows are not published in this frozen slice"
+  },
+  {
+   "slug": "nonprofit-government-grants",
+   "cases_available": false,
+   "case_count": null,
+   "pages": 0,
+   "page_sha256": [],
+   "rows_from": "offline",
+   "reason": "case rows are not published in this frozen slice"
+  },
+  {
+   "slug": "lobbying-and-awards",
+   "cases_available": true,
+   "case_count": 4,
+   "pages": 1,
+   "page_sha256": [],
+   "rows_from": "synthetic-replay",
+   "read_on": "2026-12-29"
+  },
+  {
+   "slug": "former-managers-as-principals",
+   "cases_available": false,
+   "case_count": null,
+   "pages": 0,
+   "page_sha256": [],
+   "rows_from": "offline",
+   "reason": "case rows are not published in this frozen slice"
+  },
+  {
+   "slug": "landlords-who-lobby",
+   "cases_available": false,
+   "case_count": null,
+   "pages": 0,
+   "page_sha256": [],
+   "rows_from": "offline",
+   "reason": "case rows are not published in this frozen slice"
+  },
+  {
+   "slug": "missing-subcontractors",
+   "cases_available": false,
+   "case_count": null,
+   "pages": 0,
+   "page_sha256": [],
+   "rows_from": "offline",
+   "reason": "case rows are not published in this frozen slice"
+  },
+  {
+   "slug": "repeat-renewals",
+   "cases_available": false,
+   "case_count": null,
+   "pages": 0,
+   "page_sha256": [],
+   "rows_from": "offline",
+   "reason": "case rows are not published in this frozen slice"
+  },
+  {
+   "slug": "capital-project-delays",
+   "cases_available": false,
+   "case_count": null,
+   "pages": 0,
+   "page_sha256": [],
+   "rows_from": "offline",
+   "reason": "case rows are not published in this frozen slice"
+  },
+  {
+   "slug": "exclusion-lists",
+   "cases_available": false,
+   "case_count": null,
+   "pages": 0,
+   "page_sha256": [],
+   "rows_from": "offline",
+   "reason": "case rows are not published in this frozen slice"
+  },
+  {
+   "slug": "audit-follow-up",
+   "cases_available": false,
+   "case_count": null,
+   "pages": 0,
+   "page_sha256": [],
+   "rows_from": "offline",
+   "reason": "case rows are not published in this frozen slice"
+  },
+  {
+   "slug": "short-deadlines",
+   "cases_available": false,
+   "case_count": null,
+   "pages": 0,
+   "page_sha256": [],
+   "rows_from": "offline",
+   "reason": "case rows are not published in this frozen slice"
+  },
+  {
+   "slug": "bid-document-changes",
+   "cases_available": false,
+   "case_count": null,
+   "pages": 0,
+   "page_sha256": [],
+   "rows_from": "offline",
+   "reason": "case rows are not published in this frozen slice"
+  },
+  {
+   "slug": "retroactive-registration",
+   "cases_available": false,
+   "case_count": null,
+   "pages": 0,
+   "page_sha256": [],
+   "rows_from": "offline",
+   "reason": "case rows are not published in this frozen slice"
+  },
+  {
+   "slug": "awards-without-competition",
+   "cases_available": false,
+   "case_count": null,
+   "pages": 0,
+   "page_sha256": [],
+   "rows_from": "offline",
+   "reason": "case rows are not published in this frozen slice"
+  },
+  {
+   "slug": "concentrated-markets",
+   "cases_available": false,
+   "case_count": null,
+   "pages": 0,
+   "page_sha256": [],
+   "rows_from": "offline",
+   "reason": "case rows are not published in this frozen slice"
+  }
+ ]
+}
