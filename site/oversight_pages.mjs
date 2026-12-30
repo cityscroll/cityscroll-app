@@ -18,11 +18,36 @@ import {
   procurementOversightPageUrl,
   projectProcurementOversightIndicator,
 } from "../capabilities/procurement_oversight.mjs";
+import { projectLeadsOverview } from "../capabilities/leads.mjs";
 import { renderCivicDocumentMast, renderNodeFooter } from "./civic_document_chrome.mjs";
 
 export const OVERSIGHT_PAGE_PATH = "site/oversight/index.html";
 export const OVERSIGHT_FINDING_PAGES_PATH = "site/data/procurement_oversight_pages.json";
 export const LLMS_TEXT_PATH = "site/llms.txt";
+
+/**
+ * The sixteen original oversight slugs whose pages have moved into /leads/.
+ * Every one of these redirects 301 to its lead page, while its /table.csv
+ * download keeps returning CSV unchanged.
+ */
+export const OVERSIGHT_TO_LEAD_SLUGS = Object.freeze({
+  "20000-dollar-orders": "20000-dollar-orders",
+  "missing-subcontractors": "missing-subcontractors",
+  "repeat-renewals": "repeat-renewals",
+  "capital-project-delays": "capital-project-delays",
+  "exclusion-lists": "exclusion-lists",
+  "audit-follow-up": "audit-follow-up",
+  "short-deadlines": "short-deadlines",
+  "bid-document-changes": "bid-document-changes",
+  "one-bidder": "one-bidder",
+  "leased-property-owners": "leased-lots-no-owner",
+  "vendor-connections": "vendor-connections",
+  "retroactive-registration": "retroactive-registration",
+  "awards-without-competition": "awards-without-competition",
+  "concentrated-markets": "concentrated-markets",
+  "lobbying-and-awards": "lobbying-and-awards",
+  "nonprofit-government-grants": "nonprofit-government-grants",
+});
 
 const MONTHS = [
   "January", "February", "March", "April", "May", "June",
@@ -1780,18 +1805,42 @@ ${items.join("\n")}
 ${PAGE_FOOT}`;
 }
 
-function renderLlmsText(findings) {
+function renderLlmsText(findings, leadsDocument = null) {
+  const leadsSection = leadsDocument
+    ? (() => {
+      const overview = projectLeadsOverview(leadsDocument);
+      const leadLines = Object.values(overview.leads).map(
+        (lead) => `- [${lead.title}](${lead.page_url}): ${whole(lead.count)} out of ${whole(lead.out_of)} ${lead.out_of_label}.`,
+      );
+      const remaining = findings.filter((item) => !Object.hasOwn(OVERSIGHT_TO_LEAD_SLUGS, item.slug));
+      const extraBlock = remaining.length
+        ? `\n\n## Additional contracting counts\n\n${remaining.map((item) => `- [${item.title}](${item.url}): ${item.answer}`).join("\n")}`
+        : "";
+      return `## Leads
+
+Where the City's published records disagree. Each lead states what was read, how many, the ordinary explanation, and what the count does not show.
+
+Connector tools on https://api.cityscroll.org/mcp:
+- \`list_leads\` (GET https://api.cityscroll.org/leads): list published leads and filter by record kinds or mismatch kind.
+- \`get_lead\` (GET https://api.cityscroll.org/leads/{slug}): read one lead's breakdown, sources, rule, and limits.
+- \`get_case\` (GET https://api.cityscroll.org/leads/{slug}/cases and GET https://api.cityscroll.org/cases/{id}): read published cases behind a lead or one case in full.
+
+- [Leads](https://cityscroll.org/leads/): all published leads and the crossings grid
+${leadLines.join("\n")}${extraBlock}`;
+    })()
+    : `## Findings about City contracting
+
+Each page gives the answer, the table, how it was counted, the date the records were read, the sources and a line to cite.
+
+${findings.map((item) => `- [${item.title}](${item.url}): ${item.answer}`).join("\n")}`;
+
   return `# CityScroll
 
 > CityScroll reads New York City's published records (City Record notices, contracts, public meetings, rules, land-use projects and civil service exams) and links each fact to its source. It is an unofficial reading aid.
 
 An assistant can search and count the records through the read-only connector at https://api.cityscroll.org/mcp. No account is needed.
 
-## Findings about City contracting
-
-Each page gives the answer, the table, how it was counted, the date the records were read, the sources and a line to cite.
-
-${findings.map((item) => `- [${item.title}](${item.url}): ${item.answer}`).join("\n")}
+${leadsSection}
 
 ## Records
 
@@ -1819,9 +1868,9 @@ export function oversightFindingPage(document, slug) {
 }
 
 /** The list at /oversight/ and /llms.txt, which state a figure of every finding. */
-export function oversightIndexes(document, { project = projectProcurementOversightIndicator } = {}) {
+export function oversightIndexes(document, { project = projectProcurementOversightIndicator, leads = null } = {}) {
   const findings = oversightFindings(document, project);
-  return { findings, list: renderOversightList(document, findings), llms: renderLlmsText(findings) };
+  return { findings, list: renderOversightList(document, findings), llms: renderLlmsText(findings, leads) };
 }
 
 /**
@@ -1829,8 +1878,8 @@ export function oversightIndexes(document, { project = projectProcurementOversig
  * projection. A caller may pass another only to show that a figure which has
  * lost its status stops the build.
  */
-export function oversightOutputs(document, { project = projectProcurementOversightIndicator } = {}) {
-  const { findings, list, llms } = oversightIndexes(document, { project });
+export function oversightOutputs(document, { project = projectProcurementOversightIndicator, leads = null } = {}) {
+  const { findings, list, llms } = oversightIndexes(document, { project, leads });
   const pages = Object.fromEntries(findings.map((item) => [
     item.slug,
     { html: renderFindingPage(item), table_csv: renderCsv(item.table) },

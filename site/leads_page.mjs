@@ -21,7 +21,7 @@ export const LEADS_PAGE_DATA_PATH = "/data/leads.json";
 /** How many leads the feed shows before the visitor asks for all of them. */
 export const LEADS_FEED_SHOWN = 8;
 /** Where the closing line sends a reader who asks how a lead is made. */
-export const LEADS_METHOD_HREF = "/oversight/#reading-the-labels";
+export const LEADS_METHOD_HREF = "/leads/#reading-the-labels";
 
 const HEADLINE = "Where the City's records disagree";
 const SENTENCE = "A lead is a reason to look. Each one says what was read, how many, and the ordinary explanation.";
@@ -597,7 +597,7 @@ ${view.leads.map(rowHtml).join("\n")}
 <div class="leads-lookup"><input id="leads-lookup" name="q" type="search" maxlength="240" autocomplete="off"><button type="submit">Look it up</button></div>
 </form>
 </section>
-<p class="leads-closing">Every lead is counted from records an agency publishes, and a name match keeps its label. <a href="${LEADS_METHOD_HREF}">How leads are made</a>.</p>
+<p class="leads-closing" id="reading-the-labels">Every lead is counted from records an agency publishes, and a name match keeps its label. <a href="${LEADS_METHOD_HREF}">How leads are made</a>.</p>
 </main>
 ${renderNodeFooter({ developerLinks: '<a href="/api.html">API and feeds</a>' })}
 </div>

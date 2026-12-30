@@ -35,7 +35,15 @@ import { buildLeadAssistantPrompts, renderAssistantPromptsSection } from "./assi
 import { renderLeadCiteOrReproduce } from "./cite_or_reproduce.mjs";
 import { renderCivicDocumentAssets, renderCivicDocumentMast, renderNodeFooter } from "./civic_document_chrome.mjs";
 import { crossingHref, LEADS_PAGE_DATA_PATH, LEADS_PAGE_PATH, leadShare } from "./leads_page.mjs";
+import { OVERSIGHT_TO_LEAD_SLUGS } from "./oversight_pages.mjs";
+import {
+  RETROACTIVE_PANELS_STYLE,
+  renderRetroactiveLivePanelsHtml,
+  renderRetroactiveLivePanelsScript,
+} from "./retroactive_live_panels.mjs";
 import { renderVideoCardSvg } from "./video_card.mjs";
+
+export { OVERSIGHT_TO_LEAD_SLUGS };
 
 const FORMAT_NUMBER = new Intl.NumberFormat("en-US", { maximumSignificantDigits: 21 });
 const FORMAT_DAY = new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "short", day: "numeric", year: "numeric" });
@@ -466,6 +474,7 @@ export function renderLeadDetailPage(document, slug, { inputSha256 = "", dated =
     });
   }
   const crossing = crossingLabel(lead.record_kinds);
+  const hasRetroactivePanels = lead.slug === "retroactive-registration";
 
   return `<!doctype html>
 <html lang="en">
@@ -477,7 +486,7 @@ export function renderLeadDetailPage(document, slug, { inputSha256 = "", dated =
 <link rel="alternate" type="application/atom+xml" title="${esc(lead.title)} · Atom feed" href="/leads/${esc(lead.slug)}/feed.xml">
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 ${renderCivicDocumentAssets("/")}
-<style>${STYLE}</style>${inputSha256 ? `\n<meta name="input-sha256" content="${esc(inputSha256)}">` : ""}
+<style>${STYLE}${hasRetroactivePanels ? RETROACTIVE_PANELS_STYLE : ""}</style>${inputSha256 ? `\n<meta name="input-sha256" content="${esc(inputSha256)}">` : ""}
 <meta name="leads-published" content="${esc(lead.generated_at)}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="CityScroll">
 <meta property="og:title" content="${esc(lead.title)}">
@@ -510,13 +519,14 @@ ${bulletsSectionHtml("ordinary-explanation", "The ordinary explanation", lead.or
 ${bulletsSectionHtml("does-not-show", "What this does not show", lead.does_not_show)}
 ${bulletsSectionHtml("would-settle-it", "What would settle it", lead.would_settle_it)}
 ${casesSectionHtml(lead, cases)}
+${hasRetroactivePanels ? renderRetroactiveLivePanelsHtml() : ""}
 ${goDeeperHtml(lead, siblings)}
 ${assistantHtml}
 ${citeRow}
 </main>
 ${renderNodeFooter({ developerLinks: '<a href="/api.html">API and feeds</a>' })}
 </div>
-<script type="module" src="/cite_or_reproduce_client.mjs"></script>
+<script type="module" src="/cite_or_reproduce_client.mjs"></script>${hasRetroactivePanels ? `\n${renderRetroactiveLivePanelsScript()}` : ""}
 </body></html>
 `;
 }

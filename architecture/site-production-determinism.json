@@ -696,6 +696,7 @@
     "site/research_reads.mjs",
     "site/research_replay.mjs",
     "site/resident_snapshot_queries.mjs",
+    "site/retroactive_live_panels.mjs",
     "site/route_migration.mjs",
     "site/rule_evidence_stamps.mjs",
     "site/rule_location.mjs",
