@@ -15,6 +15,7 @@ import { capitalProjectFiles } from "../worker/test/capital_projects_fixture.mjs
 import { mtaContractIndex } from "../capabilities/mta_contracts.mjs";
 import { renderMtaContractSearch } from "../site/mta_contract_page.mjs";
 import { MTA_CONTRACTS_SLICE } from "../worker/test/mta_contracts_fixture.mjs";
+import { renderLeadsFrontPage } from "../site/leads_page.mjs";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const PLACEHOLDER = /__[A-Za-z0-9_]+__/;
@@ -35,6 +36,8 @@ test("every HTML route is placeholder-free after the production asset stamping s
   generated.set(join(ROOT, "site/capital-projects/index.html"), renderCapitalProjectSearch(capitalProjectIndex(capitalProjectFiles()["capital-project-history/names.json"])));
   // The MTA contract search is made the same way, from the State's yearly list.
   generated.set(join(ROOT, "site/mta-contracts/index.html"), renderMtaContractSearch(mtaContractIndex(MTA_CONTRACTS_SLICE.list, MTA_CONTRACTS_SLICE.companies)));
+  // The Leads front page is made from the lead file published with the site.
+  generated.set(join(ROOT, "site/leads/index.html"), renderLeadsFrontPage(JSON.parse(readFileSync(join(ROOT, "site/data/leads.json"), "utf8"))));
   // Organization pages served outside this repository stay in the inventory so
   // production can still be checked, but this build does not contain their files.
   for (const route of ROUTE_INVENTORY.filter((entry) => entry.kind === "html" && entry.externalSameOrigin !== true)) {

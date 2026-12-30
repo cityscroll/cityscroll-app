@@ -34,6 +34,7 @@ import { oversightFindingPage, oversightIndexes } from "./oversight_pages.mjs";
 import { PROCUREMENT_OVERSIGHT_URL, PUBLISHED_BID_COMPETITION_PATH, PUBLISHED_FINDINGS_PATH, withPublishedBidCompetition, withPublishedFindings } from "../capabilities/procurement_oversight.mjs";
 import { capitalProjectRoute, handleCapitalProjectPage } from "./capital_project_page.mjs";
 import { handleMtaContractPage, mtaContractRoute } from "./mta_contract_page.mjs";
+import { handleLeadsFrontPage, leadsRoute } from "./leads_page.mjs";
 import { procurementCanonicalHref } from "./procurement_object_contract.mjs";
 import { vendorStem } from "./vendor_stem.mjs";
 import {
@@ -381,6 +382,7 @@ export function edgeRequestKind(urlValue) {
   if (browseFacet(url.pathname) || browseConcept(url.pathname) || browseObject(url.pathname) || browseRoute(url.pathname).kind === "landing") return "browse";
   if (capitalProjectRoute(url.pathname)) return capitalProjectRoute(url.pathname).kind === "project" ? "capital-project" : "capital-projects";
   if (mtaContractRoute(url.pathname)) return mtaContractRoute(url.pathname).kind === "contract" ? "mta-contract" : "mta-contracts";
+  if (leadsRoute(url.pathname)) return "leads";
   if (oversightFindingRoute(url.pathname)) return "oversight-finding";
   if (cityYearReviewRoute(url.pathname)) return "city-year-review";
   if (agencyYearReviewRoute(url.pathname)) return "agency-year-review";
@@ -2764,6 +2766,12 @@ async function handleMtaContract(request, env, route) {
   });
 }
 
+/** The Leads front page, from the lead file published with the site. */
+async function handleLeads(request, env, route) {
+  const readRequest = request.method === "HEAD" ? new Request(request, { method: "GET" }) : request;
+  return handleLeadsFrontPage(request, route, { read: (path) => staticAsset(env, readRequest, path) });
+}
+
 async function handleCapitalProject(request, env, route) {
   const readRequest = request.method === "HEAD" ? new Request(request, { method: "GET" }) : request;
   return handleCapitalProjectPage(request, route, {
@@ -3081,6 +3089,8 @@ const routes = {
     if (capitalProject) return handleCapitalProject(request, env, capitalProject);
     const mtaContract = mtaContractRoute(url.pathname);
     if (mtaContract) return handleMtaContract(request, env, mtaContract);
+    const leads = leadsRoute(url.pathname);
+    if (leads) return handleLeads(request, env, leads);
     const oversightFinding = oversightFindingRoute(url.pathname);
     if (oversightFinding) return handleOversightFinding(request, env, oversightFinding);
     if (Object.hasOwn(OVERSIGHT_INDEXES, url.pathname)) return handleOversightIndex(request, env, OVERSIGHT_INDEXES[url.pathname]);

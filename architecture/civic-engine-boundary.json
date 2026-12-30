@@ -53,6 +53,8 @@
       "/capital-projects/*",
       "/mta-contracts",
       "/mta-contracts/*",
+      "/leads",
+      "/leads/",
       "/committees/*",
       "/contracts",
       "/contracts/",

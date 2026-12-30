@@ -202,6 +202,13 @@ export const ANALYTICS_ROUTE_SURFACES = Object.freeze([
     served_aliases: Object.freeze([]),
   }),
   Object.freeze({
+    surface: "leads",
+    route_surface_id: "leads",
+    route_family: "information-leads",
+    patterns: Object.freeze(["/leads"]),
+    served_aliases: Object.freeze([]),
+  }),
+  Object.freeze({
     surface: "changelog",
     route_surface_id: "changelog",
     route_family: "information-changelog",
@@ -466,6 +473,7 @@ export const ANALYTICS_SURFACES = Object.freeze([
   "guide-article",
   "home",
   "investigate",
+  "leads",
   "mandate",
   "meeting",
   "mta-contract",

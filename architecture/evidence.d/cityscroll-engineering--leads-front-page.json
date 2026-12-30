@@ -1,0 +1,25 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/leads-front-page",
+  "status": "implemented",
+  "fingerprint": "leads-front-page.v1",
+  "updated_at": "2026-12-30T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "leads-front-page-renderer",
+      "path": "site/leads_page.mjs"
+    },
+    {
+      "id": "leads-front-page-regressions",
+      "path": "test/leads_front_page.test.mjs"
+    },
+    {
+      "id": "leads-front-page-replay",
+      "path": "test/helpers/leads_front_page_replay.mjs"
+    },
+    {
+      "id": "leads-front-page-replay-receipt",
+      "path": "test/fixtures/leads/front-page-replay-receipt.json"
+    }
+  ]
+}

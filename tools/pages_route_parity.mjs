@@ -84,6 +84,7 @@ export const ROUTE_INVENTORY = Object.freeze([
   { path: "/oversight/spending-categories/", id: "oversight-spending-categories", kind: "html", marker: CONTENT_MARKER },
   { path: "/capital-projects/", id: "capital-projects", kind: "html", marker: CONTENT_MARKER },
   { path: "/mta-contracts/", id: "mta-contracts", kind: "html", marker: CONTENT_MARKER },
+  { path: "/leads/", id: "leads", kind: "html", marker: CONTENT_MARKER },
   { path: "/investigate/", id: "investigate", kind: "html", marker: CONTENT_MARKER },
   { path: "/about.html", id: "about", kind: "html", marker: CONTENT_MARKER, externalSameOrigin: true },
   { path: "/data-health/", id: "data-health", kind: "html", marker: CONTENT_MARKER },
@@ -102,8 +103,8 @@ export const DEFAULT_CANDIDATE_ORIGIN = "https://cityscroll.pages.dev";
 
 // One full attempt probes the inventory on both origins. Deploy pipelines run a
 // 720s timeout with a 20s interval, so at most floor(720000 / 20000) + 1 = 37
-// attempts can run (t = 0s through t = 720s). 37 * 148 = 5476 external requests;
-// tools/test_network.json budgets 5550 for the retry window plus redirect headroom.
+// attempts can run (t = 0s through t = 720s). 37 * 150 = 5550 external requests;
+// tools/test_network.json budgets 5550 for that retry window.
 export const REQUESTS_PER_ATTEMPT = ROUTE_INVENTORY.length * 2;
 
 export function joinOrigin(origin, path) {
