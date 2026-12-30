@@ -1,0 +1,17 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/leads-crossings-grid",
+  "status": "implemented",
+  "fingerprint": "leads-crossings-grid.v1",
+  "updated_at": "2026-12-30T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "leads-crossings-grid-replay",
+      "path": "test/helpers/leads_crossings_grid_replay.mjs"
+    },
+    {
+      "id": "leads-crossings-grid-replay-receipt",
+      "path": "test/fixtures/leads/crossings-grid-replay-receipt.json"
+    }
+  ]
+}

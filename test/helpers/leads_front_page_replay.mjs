@@ -20,9 +20,9 @@ export const LEADS_PATH = "site/data/leads.json";
 const COMMAND = "node --require ./tools/test_network.cjs test/helpers/leads_front_page_replay.mjs";
 const LIMITS = "The replay establishes that the page prints the figures of the lead file frozen here, for every address a filter can make. It does not establish that the lead file is right, that a later lead file renders the same, that the script on the page filters in a browser, how the page looks, or that the live address answers.";
 
-const sha256 = (input) => createHash("sha256").update(input).digest("hex");
-const slugOf = (kind) => kind.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const decode = (html) => html.replace(/<[^>]+>/g, "").replaceAll("&quot;", '"').replaceAll("&#39;", "'").replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&amp;", "&").replace(/\s+/g, " ").trim();
+export const sha256 = (input) => createHash("sha256").update(input).digest("hex");
+export const slugOf = (kind) => kind.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+export const decode = (html) => html.replace(/<[^>]+>/g, "").replaceAll("&quot;", '"').replaceAll("&#39;", "'").replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&amp;", "&").replace(/\s+/g, " ").trim();
 const number = (value) => new Intl.NumberFormat("en-US", { maximumSignificantDigits: 21 }).format(value);
 const title = (lead) => lead.title_template.replace(/\{([a-z][a-z0-9_]*)\}/gi, (_, name) => number(lead.figures[name].value));
 
@@ -43,7 +43,7 @@ export function readPinned({ path, bytes, sha256: digest, revision }) {
   }
 }
 
-async function page(text, search) {
+export async function page(text, search) {
   const env = { ASSETS: { fetch: async () => new Response(text, { headers: { "content-type": "application/json" } }) } };
   const response = await edge.fetch(new Request(`https://cityscroll.org/leads/${search}`), env, {});
   return { status: response.status, html: await response.text() };

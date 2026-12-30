@@ -10,12 +10,14 @@ import edge, { edgeRequestKind } from "../site/pages_edge.mjs";
 import { LEADS_FEED_SHOWN, LEADS_METHOD_HREF, leadShare, leadsRoute } from "../site/leads_page.mjs";
 import { resolveAnalyticsSurface } from "../site/analytics_surface_taxonomy.mjs";
 import { compareLeadsFrontPage, LEADS_PATH, readPage, readPinned, RECEIPT_PATH, replay } from "./helpers/leads_front_page_replay.mjs";
+import { compareLeadsCrossingsGrid, GRID_RECEIPT_PATH, readGrid, replayGrid } from "./helpers/leads_crossings_grid_replay.mjs";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const text = read(LEADS_PATH);
 const file = JSON.parse(text);
 const leads = Object.values(file.leads);
 const receipt = JSON.parse(read(RECEIPT_PATH));
+const gridReceipt = JSON.parse(read(GRID_RECEIPT_PATH));
 
 function site(body = text) {
   const asked = [];
@@ -65,6 +67,9 @@ test("top to bottom: headline, one sentence, a featured lead, six filters, the f
     "<h1>Where the City&#39;s records disagree</h1>",
     "A lead is a reason to look. Each one says what was read, how many, and the ordinary explanation.",
     "data-lead-featured=",
+    "<h2 id=\"crossings-title\">Where two kinds of record meet</h2>",
+    "data-leads-grid",
+    "data-leads-crossings",
     'aria-label="Kind of mismatch"',
     "data-leads-feed",
     "data-leads-more",
@@ -113,6 +118,46 @@ test("the filters are links that work without a script", async () => {
   assert.equal(readPage(empty).rows.filter((row) => row.visible).length, leads.filter((lead) => [...lead.record_kinds].sort().join() === "Lobbying,Notices").length);
 });
 
+test("the grid has 36 squares, each count is the leads its link shows, and the squares hold every lead once", async () => {
+  const result = await compareLeadsCrossingsGrid(text);
+  assert.deepEqual(result.differences, []);
+  assert.deepEqual([result.squares, result.filled + result.planned + result.empty, result.leads], [36, 36, leads.length]);
+  assert.ok(result.filled > 0 && result.planned > 0 && result.empty > 0);
+});
+
+test("the grid comparison fails when one lead is served under another pair of kinds", async () => {
+  const changed = structuredClone(file);
+  const lead = Object.values(changed.leads).find(({ record_kinds: [a, b] }) => a !== b);
+  lead.record_kinds = [lead.record_kinds[0], lead.record_kinds[0]];
+  const { differences } = await compareLeadsCrossingsGrid(text, { served: JSON.stringify(changed) });
+  assert.ok(differences.some(({ what }) => /^filled square |^rows the link returns /.test(what)), JSON.stringify(differences.map(({ what }) => what)));
+});
+
+test("the grid is a table a keyboard reads row by row, and a list under 700 pixels", async () => {
+  const html = await (await get("/leads/")).text();
+  const grid = readGrid(html);
+  assert.match(html, /<table class="leads-grid" aria-labelledby="crossings-title" data-leads-grid>\n<thead><tr><td><\/td><th scope="col">Notices<\/th>/);
+  assert.equal([...html.matchAll(/<th scope="row">/g)].length, 8);
+  // Land and Contracts: the name reads in full, and the link is the feed narrowed to those two kinds.
+  const square = grid.rows[1].cells[3];
+  assert.deepEqual([square.link.name, square.link.href], [`Land and Contracts, ${square.count} ${square.count === 1 ? "lead" : "leads"}`, "/leads/?cross=land,contracts&show=all#leads"]);
+  assert.equal(grid.rows[0].cells[0].link.name, `Notices only, ${grid.rows[0].cells[0].count} leads`);
+  // A planned square is a button that says so, described by the sentence of what it would show.
+  const plan = grid.rows.flatMap((row) => row.cells).find((cell) => cell.planned);
+  const planned = file.crossings_planned.find((crossing) => crossing.would_show === plan.plan.sentence);
+  assert.equal(plan.plan.name, `${planned.a} and ${planned.b}: Not read together yet`);
+  assert.match(html, /\.leads-grid td:hover>\.leads-plan-tip,\.leads-plan:focus\+\.leads-plan-tip\{display:block\}/);
+  // An empty square holds nothing a keyboard can stop at.
+  assert.ok(grid.rows.flatMap((row, at) => row.cells.slice(at)).some((cell) => !cell.count && !cell.planned && cell.inner === ""));
+  assert.doesNotMatch(/<section class="leads-section" id="crossings"[\s\S]*?<\/section>/.exec(html)[0], /tabindex=/);
+  // The chosen square is marked in the grid and in the list, and its link shows the crossing whole.
+  const chosen = await (await get(grid.rows[1].cells[1].link.href)).text();
+  assert.equal([...chosen.matchAll(/data-leads-cross="contracts,contracts"[^>]*aria-current="true"/g)].length, 2);
+  const whole = leads.filter((lead) => lead.record_kinds.join() === "Contracts,Contracts").length;
+  assert.ok(whole > LEADS_FEED_SHOWN);
+  assert.equal(readPage(chosen).rows.filter((row) => row.visible).length, whole);
+});
+
 test("a share never rounds a part up to the whole or down to nothing", () => {
   assert.deepEqual([leadShare(1, 1000), leadShare(999, 1000), leadShare(1000, 1000), leadShare(0, 1000), leadShare(127, 2402), leadShare(1, 0)],
     ["under 1%", "over 99%", "100%", "0%", "5%", ""]);
@@ -149,4 +194,15 @@ test("the pinned replay passes and matches its receipt", { skip: pinned === null
   assert.equal(receipt.verdict, "pass");
   assert.deepEqual(receipt.differences, []);
   assert.match(receipt.limits, /does not establish/);
+});
+
+const pinnedGrid = readPinned(gridReceipt.inputs.leads);
+test("the pinned replay of the grid passes and matches its receipt", { skip: pinnedGrid === null ? "the lead file the receipt froze cannot be read in this checkout" : false }, async () => {
+  const { elapsed_ms: _elapsed, ...result } = await replayGrid(gridReceipt);
+  assert.equal(createHash("sha256").update(pinnedGrid).digest("hex"), gridReceipt.inputs.leads.sha256);
+  assert.equal(Buffer.byteLength(pinnedGrid), gridReceipt.inputs.leads.bytes);
+  for (const field of ["squares", "filled", "planned", "empty", "leads", "items_compared", "differences", "examples", "verdict"]) assert.deepEqual(result[field], gridReceipt[field], field);
+  assert.equal(gridReceipt.verdict, "pass");
+  assert.deepEqual(gridReceipt.differences, []);
+  assert.match(gridReceipt.limits, /does not establish/);
 });
