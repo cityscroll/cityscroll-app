@@ -1,31 +1,32 @@
 {
   "schema_version": 1,
   "program": "cs-pred-08+cs-pred-11",
-  "observed_at": "2026-08-03T07:19:31Z",
+  "observed_at": "2026-12-30T06:06:39Z",
   "source_snapshot": {
     "dataset_id": "hgx4-8ukb",
-    "snapshot_date": "2026-08-03",
-    "row_count": 32931,
-    "raw_sha256": "93014bddd92b28b239f9a1639aaf2b25eb907f076fc30a12432aa9c7cbce851c",
-    "milestone_date_min": "2014-04-23",
-    "milestone_date_max": "2026-04-24",
-    "status_date_min": "1970-04-21",
-    "status_date_max": "2026-04-24",
-    "certification_to_final_date_pairs": 29589
+    "snapshot_date": "2026-12-30",
+    "row_count": 2127,
+    "raw_sha256": null,
+    "milestone_date_min": "2017-02-01",
+    "milestone_date_max": "2026-10-08",
+    "status_date_min": "2016-08-18",
+    "status_date_max": "2026-10-08",
+    "certification_to_final_date_pairs": 2127,
+    "applicant_row_source": "soda"
   },
   "action_outcome_enrichment": {
-    "cached_project_details": 2500,
-    "projects_with_action_statuses": 2500,
+    "cached_project_details": 2127,
+    "projects_with_action_statuses": 2123,
     "source": "Zoning Application Portal project detail API"
   },
   "model": {
     "model_name": "zap_disposition_duration",
     "model_version": "1.0.0",
-    "source_row_count": 1641,
-    "cohort_count": 28,
+    "source_row_count": 2090,
+    "cohort_count": 30,
     "minimum_cohort_n": 20,
     "train_from": "2016-08-08",
-    "train_to": "2026-04-24",
+    "train_to": "2026-10-08",
     "conditioned_on_applicant": false,
     "formulas": {
       "cohort_backoff": "action type + borough when n>=20; otherwise action type citywide, borough all-actions, then citywide",
@@ -61,7 +62,7 @@
       }
     },
     "applicant_conditioning": {
-      "cohort_count": 15,
+      "cohort_count": 6,
       "minimum_cohort_n": 20,
       "render_mode": "descriptive_history",
       "beats_base_rate": false,
@@ -81,22 +82,22 @@
       "from": "2016-08-08",
       "to": "2023-12-31"
     },
-    "prediction_count": 63,
-    "resolved_backtest_predictions": 63,
+    "prediction_count": 64,
+    "resolved_backtest_predictions": 64,
     "resolution_rate": 1,
     "resolution_counts": {
       "resolved_hit": 49,
-      "resolved_miss": 14,
+      "resolved_miss": 15,
       "open": 0
     },
-    "timing_prediction_count": 63,
-    "timing_realized_count": 63,
+    "timing_prediction_count": 64,
+    "timing_realized_count": 64,
     "timing_resolution_hits": 49,
     "interval_nominal": 0.8,
-    "interval_coverage": 0.7778,
+    "interval_coverage": 0.7656,
     "interval_coverage_hits": 49,
-    "interval_coverage_count": 63,
-    "median_absolute_error_p50_days": 35,
+    "interval_coverage_count": 64,
+    "median_absolute_error_p50_days": 36,
     "occurrence_prediction_count": 0,
     "occurrence_resolved_count": 0,
     "occurrence_calibration": [
@@ -151,7 +152,7 @@
         "realized_frequency": null
       }
     ],
-    "occurrence_quintiles_monotone": false,
+    "occurrence_quintiles_monotone": null,
     "ship_bar": {
       "status": "pass",
       "checks": {
