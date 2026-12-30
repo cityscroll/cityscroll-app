@@ -118,6 +118,7 @@ test("section registry composes every capability in stable order", () => {
       ["contracts", 40],
       ["vendors", 41],
       ["lobbying-funding", 42],
+      ["contracting-findings", 43],
       ["agency-lifecycle-conformance", 45],
       ["budget-requests", 46],
       ["meetings", 50],

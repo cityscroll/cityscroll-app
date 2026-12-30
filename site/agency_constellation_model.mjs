@@ -9,6 +9,10 @@
  */
 
 import { reconcileAgencyIdentity, resolveAgencyIdentity } from "./agency_identity.mjs";
+import {
+  AGENCY_CONTRACTING_FINDINGS_METHOD,
+  projectAgencyContractingFindings,
+} from "./agency_contracting_findings.mjs";
 import { exactInstitutionFollow } from "./institution_follow_scope.mjs";
 import { projectStatutoryInstitutionIdentity } from "./civic_institution_statutory_identity.mjs";
 import { projectRelatedPublicBodies } from "./civic_institution_related_bodies.mjs";
@@ -1265,6 +1269,13 @@ export function buildAgencyConstellationView(idOrName, sources = {}) {
       );
   }
   const fiscalContext = sources.fiscal_context?.by_agency?.[identity.canonical_id] || null;
+  const contractingFindings = sources.procurement_oversight
+    ? projectAgencyContractingFindings(
+      identity.canonical_id,
+      sources.procurement_oversight,
+      sources.publisher_agency_rows || [],
+    )
+    : null;
   for (const category of categories) {
     category.derived_feature_rollup = categoryDerivedFeatureRollup(category);
   }
@@ -1438,6 +1449,7 @@ export function buildAgencyConstellationView(idOrName, sources = {}) {
     ...(relatedBodies ? { related_bodies: relatedBodies } : {}),
     petition_handoff: petitionHandoff,
     fiscal_context: fiscalContext,
+    ...(contractingFindings ? { contracting_findings: contractingFindings } : {}),
     edge_summary: edgeSummary,
     local_constellation: localConstellation,
     derived_feature_rollup: constellationDerivedFeatureRollup(categories),
@@ -1505,6 +1517,7 @@ export function buildAgencyConstellationView(idOrName, sources = {}) {
         MANDATE_PREDICTION_METHOD,
         ...(mandatesContracts?.status === "matched" ? [MANDATE_CONTRACTS_METHOD] : []),
         ...(fiscalContext ? ["agency_fiscal_context_exact_id_join_v1"] : []),
+        ...(contractingFindings ? [AGENCY_CONTRACTING_FINDINGS_METHOD] : []),
         AGENCY_CONSTELLATION_METHOD,
         "graph_edge_provenance_v1",
       ],

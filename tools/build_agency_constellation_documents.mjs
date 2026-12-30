@@ -692,6 +692,8 @@ export function buildAgencyConstellationMaterialization(sources = loadSources())
     sources.authority_procurement?.generated_at,
     lobbyingFundingStamp(agencyLobbyingFunding),
   ].filter(Boolean).sort().join("|") || "unknown";
+  const oversightPath = join(SITE, "data/procurement_oversight_indicators.json");
+  sources.procurement_oversight = existsSync(oversightPath) ? readJson(oversightPath) : null;
   const publisherRows = publisherAgencyRows(sources.publisher_crosswalk);
   const vendorRollups = buildAgencyVendorRollups(sources.ocp_awards?.rows || [], {
     asOf: sources.ocp_awards?.materialized_at,
