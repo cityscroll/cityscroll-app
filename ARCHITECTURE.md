@@ -522,6 +522,10 @@ otherwise `data/leads/changes.json` selects the lead with the most new cases in 
 newest case date then slug order, and falling back to the lead read most recently when nothing is new in seven days or
 the change file cannot be read. When new cases exist, `/leads/` shows up to three new cases and a mini-timeline on the
 featured card, renders a `New this week` strip below the hero, and individual lead pages print `N new since <date>`.
+Every lead page also offers `Follow this lead` (wired into the existing Following subscription path at `/following/?lens=lead&lead_slug=<slug>`
+and `POST /subscribe` via `worker/src/following.mjs` and `worker/src/subscribe.mjs`, with daily one-per-lead alert delivery in
+[`capabilities/lead_feed.mjs`](capabilities/lead_feed.mjs)) alongside Atom feeds at `/leads/feed.xml` (all leads) and
+`/leads/<slug>/feed.xml` (one lead), emitting one entry per day with new cases.
 The filters are links, `?mismatch=` for a kind of mismatch and `?cross=`
 for two kinds of record, with the eight-lead cut lifted by `?show=all`, so each view is an address that works without a
 script; the script on the page redraws the same view in place and updates the address. A value the list does not

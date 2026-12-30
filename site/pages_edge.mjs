@@ -34,7 +34,7 @@ import { oversightFindingPage, oversightIndexes } from "./oversight_pages.mjs";
 import { PROCUREMENT_OVERSIGHT_URL, PUBLISHED_BID_COMPETITION_PATH, PUBLISHED_FINDINGS_PATH, withPublishedBidCompetition, withPublishedFindings } from "../capabilities/procurement_oversight.mjs";
 import { capitalProjectRoute, handleCapitalProjectPage } from "./capital_project_page.mjs";
 import { handleMtaContractPage, mtaContractRoute } from "./mta_contract_page.mjs";
-import { caseDatedRoute, handleLeadsFrontPage, leadsRoute } from "./leads_page.mjs";
+import { caseDatedRoute, handleLeadsFeed, handleLeadsFrontPage, leadsRoute } from "./leads_page.mjs";
 import { handleLeadPage } from "./lead_page.mjs";
 import { handleDatedCasePage } from "./dated_case_page.mjs";
 import { procurementCanonicalHref } from "./procurement_object_contract.mjs";
@@ -2779,6 +2779,13 @@ async function handleLeads(request, env, route) {
     || env?.PROCUREMENT_GROUP_READS === "true"
     || Boolean(request?.headers?.has?.("cf-ray"));
   const readChanges = hasDataPlane ? (path) => publishedFile(env, path) : null;
+  if (route.kind === "feed") {
+    return handleLeadsFeed(request, route, {
+      read,
+      readChanges,
+      notFound: () => pageNotFound(request, "/leads/", "All leads"),
+    });
+  }
   if (route.kind === "lead") {
     return handleLeadPage(request, route, {
       read,

@@ -69,7 +69,7 @@ const SITE_BASE = "https://cityscroll.org";
 /** Canonical public watch lenses (product identity). */
 const LENSES = Object.freeze([
   "money", "people", "land", "property", "rules", "meetings", "district", "entity", "mandates",
-  "legal_code",
+  "legal_code", "lead",
 ]);
 /** Legacy URL / storage aliases → canonical lens. */
 const LENS_ALIASES = Object.freeze({
@@ -87,6 +87,7 @@ const LENS_LABELS = Object.freeze({
   entity: "Agency, vendor, or project",
   mandates: "Mandates",
   legal_code: "Administrative Code provisions",
+  lead: "Lead updates",
 });
 /** Compact start topics; remaining lenses stay behind an accessible disclosure. */
 const PRIMARY_LENSES = Object.freeze(["money", "land", "property", "rules", "meetings"]);
@@ -107,6 +108,7 @@ const LENS_SUMMARY_SUBJECT = Object.freeze({
   meetings: "new hearings and meetings",
   mandates: "new mandates",
   legal_code: "Administrative Code provision changes",
+  lead: "new cases on this lead",
   district: "City Council District activity",
   entity: "new connected civic records",
 });
@@ -277,6 +279,10 @@ export function followingLensNeedsRedirect(lens) {
 
 function normalizedWatch(lens, filter) {
   const wantedLens = canonicalFollowingLens(lens);
+  if (wantedLens === "lead") {
+    const slug = typeof filter?.lead_slug === "string" ? filter.lead_slug.trim().toLowerCase() : "";
+    return { lens: "lead", filter: /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) ? { lead_slug: slug } : {} };
+  }
   const watch = subscriptionWatchFromScope({ lens: wantedLens, filter: compact(filter) }, { lens: wantedLens });
   const nextFilter = compact(watch.filter);
   if (nextFilter.status === "all" || nextFilter.status === "any") delete nextFilter.status;
@@ -364,6 +370,7 @@ export function watchFromFollowingParams(input) {
     setOrDelete("dateWindow", params.get("when"));
   }
   if (params.has("type")) setOrDelete("noticeType", params.get("type"));
+  if (params.has("lead_slug")) setOrDelete("lead_slug", params.get("lead_slug")?.trim());
   if (lens === "meetings" && params.has("availability_preset")) {
     setOrDelete("availability", availabilityFromParams(params, filter.availability));
   }

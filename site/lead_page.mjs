@@ -68,6 +68,11 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--font-
 .lead-out-of{margin-top:14px!important;font-size:1.05rem;line-height:1.5;color:var(--ink-soft)}
 .lead-out-of b{color:var(--ink);font-weight:600}
 .lead-new-since{margin-top:8px!important;font:600 .9rem/1.45 var(--ui);color:var(--color-brand)}
+.lead-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.lead-follow-link{display:inline-flex;align-items:center;min-height:38px;padding:6px 14px;border-radius:8px;background:var(--color-action);color:var(--card)!important;font:600 .9rem/1.3 var(--ui);text-decoration:none}
+.lead-follow-link:hover{background:var(--color-action-hover);color:var(--card)!important}
+.lead-feed-link{display:inline-flex;align-items:center;min-height:38px;padding:6px 12px;border-radius:8px;border:1px solid var(--rule-strong);background:var(--card);color:var(--ink-soft)!important;font:500 .88rem/1.3 var(--ui);text-decoration:none}
+.lead-feed-link:hover{border-color:var(--color-action);color:var(--color-action)!important}
 .lead-section{margin-top:28px}
 .lead-section h2{font-size:1.3rem}
 .lead-section h3{font-size:1rem;margin-top:16px}
@@ -311,6 +316,7 @@ export function renderLeadDetailPage(document, slug, { inputSha256 = "", dated =
 <title>${esc(lead.title)}${dated ? ` · As read on ${esc(dated.read_date_label)}` : ""} · Leads · CityScroll</title>
 <meta name="description" content="${esc(description)}">${dated ? '\n<meta name="robots" content="noindex">' : ""}
 <link rel="canonical" href="${esc(canonicalUrl)}">
+<link rel="alternate" type="application/atom+xml" title="${esc(lead.title)} · Atom feed" href="/leads/${esc(lead.slug)}/feed.xml">
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 ${renderCivicDocumentAssets("/")}
 <style>${STYLE}</style>${inputSha256 ? `\n<meta name="input-sha256" content="${esc(inputSha256)}">` : ""}
@@ -336,6 +342,7 @@ ${datedBandHtml(dated)}
 <header class="lead-header">
 <h1>${esc(lead.title)}</h1>
 <p class="lead-out-of" data-lead-read="${esc(days.join(" "))}"><b data-lead-count="${esc(lead.count)}">${esc(number(lead.count))}</b> out of <b data-lead-out-of="${esc(lead.out_of)}">${esc(number(lead.out_of))}</b> ${esc(lead.out_of_label)}, ${readOnPhrase(days)}.</p>${newSinceHtml}
+<div class="lead-actions"><a class="lead-follow-link" href="/following/?lens=lead&amp;lead_slug=${esc(lead.slug)}" data-follow-lead="${esc(lead.slug)}">Follow this lead</a><a class="lead-feed-link" href="/leads/${esc(lead.slug)}/feed.xml" data-lead-feed-link>Atom feed</a></div>
 </header>
 ${partsSectionHtml(lead)}
 ${nameMatchesSectionHtml(lead)}

@@ -84,6 +84,8 @@ export const LENSES = {
   // Exact Administrative Code provision identity. Wording, agency, and corpus
   // search never enter this schema.
   legal_code: ["provision_id"],
+  // Exact lead slug on /leads/<slug>.
+  lead: ["lead_slug"],
   // "alerts" has no single-payload classifier (bigaward xor rfpkw xor rezone) — it reuses
   // money's full general schema so a query naming any combination of category/agency/
   // amount/notice-type/deadline keeps all of them, not just whichever one field a fixed enum
@@ -438,6 +440,13 @@ export function admitWatchJudge(lens, filter) {
 }
 
 export function prepareWatchFilter(lens, filter) {
+  if (resolveLens(lens) === "lead") {
+    const rawSlug = typeof filter?.lead_slug === "string" ? filter.lead_slug.trim().toLowerCase() : "";
+    if (!rawSlug || rawSlug.length > 80 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(rawSlug)) {
+      return { ok: false, reason: "unsupported-scope", lens: null, filter: {} };
+    }
+    return { ok: true, lens: "lead", filter: { lead_slug: rawSlug } };
+  }
   const judge = admitWatchJudge(lens, filter);
   if (!judge.ok) return { ...judge, lens: null, filter: {} };
   const availability = admitMeetingAvailability(lens, filter);
