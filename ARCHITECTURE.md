@@ -404,8 +404,8 @@ and a sitemap from the same view ([`site/mta_contract_page.mjs`](site/mta_contra
 [`test/mta_contract_pages.test.mjs`](test/mta_contract_pages.test.mjs) and
 [`worker/test/mta_contracts_lookup.test.mjs`](worker/test/mta_contracts_lookup.test.mjs) check both on real rows.
 
-Procurement oversight indicators are one registered read over one small committed read model, and one public
-page built from it.
+Procurement oversight indicators are one registered read over one committed read model, with public pages
+built from it.
 `procurement.oversight.get@1` ([`capabilities/procurement_oversight.mjs`](capabilities/procurement_oversight.mjs))
 answers `GET /procurement/oversight` and the public read-only MCP tool `get_procurement_oversight`, which
 is served by `POST /mcp`. It publishes sixteen indicators, each measured over a whole published
@@ -418,15 +418,16 @@ lots the City leases or does not own, vendor names on corporate registers and Do
 the pairs of vendors that share a published fact, contracts registered after their work began, the share of
 contracts awarded without sealed competition by fiscal year, the concentration of contract value in each
 agency's markets, lobbying clients whose name matches a vendor of the agency they lobbied, and government
-grants in the revenue of nonprofit vendors. A request without an indicator gets the overview forms twelve at
-a time, in the declared order from `offset`, and its coverage names every indicator the answer leaves out.
+grants in the revenue of nonprofit vendors. An unfiltered request gets the overview forms twelve at a time,
+in the declared order from `offset`, and its coverage names every indicator the answer leaves out.
 [`site/data/procurement_oversight_indicators.json`](site/data/procurement_oversight_indicators.json)
 is a published read model: the summaries are pinned to the SHA-256 of every full-population receipt they were
-read from (one to five per indicator, twenty-four in all), reconciled and shaped where the model is built, outside
+read from (twenty-five distinct receipts, including one shared by the four agency tables), reconciled and shaped where the model is built, outside
 this repository, and each indicator arrives in its overview form and its detail form with one headline
-sentence. It is a 315 KB document of counts, exact decimal strings and short bounded lists of names as the
-public source prints them, with no tax number and no record-level rows, so it stays in Git and the Worker
-bundles it rather than fetching it. The bid competition indicator is the exception: every refresh of the bid
+sentence. The v4 model adds agency-level counts and shares for notice timing, registration dates, award
+methods and market concentration. Compact rows keep the 362 KB published model within its committed-file
+budget. Its counts, exact decimal strings and printed names are aggregate evidence without tax numbers or
+individual contract or notice rows, so the Worker can bundle the model. Every refresh of the bid
 records publishes it again, counted from the bids it has just read, as `data/bid-ledger/competition.json` in the
 data store. The Worker and the Pages edge put that entry in place of the committed one
 (`withPublishedBidCompetition`), so the route, the tool, the page, its table, the list and `/llms.txt` move with
@@ -444,7 +445,13 @@ lower bound beside the renewal awards that could not be linked. The public pages
 [`tools/build_oversight_page.mjs`](tools/build_oversight_page.mjs) writes them through the same reader: one page
 per indicator at a fixed address (`PROCUREMENT_OVERSIGHT_PAGE_SLUGS`) with the answer in its title and first
 sentence, its table and a CSV of it, how it was counted, what it does not prove, its sources, a line to cite
-and `Dataset` structured data. The builder writes them into one data file
+and `Dataset` structured data. Four pages also show every published agency row with column definitions,
+notes and wording for a share left out because its base is too small. The API and connector reuse those rows:
+`agency` selects a whole printed name or resolves a known id through the shared agency identity rules.
+Different spellings stay as separate rows and an absent row is reported explicitly. An unknown name or id
+points to the published tables. `indicator` with `agency_rows=1` pages the requested table in published order,
+up to 50 rows at a time, with the next `offset` in coverage. The 56 KiB structured response limit still applies.
+These agency reads use the bundled model alone. The builder writes the pages into one data file
 ([`site/data/procurement_oversight_pages.json`](site/data/procurement_oversight_pages.json)) and the Pages edge
 serves each at its address, so a new finding adds no deployed file. [`/oversight/`](site/oversight/index.html) lists them, `/llms.txt` names them
 for a reading assistant, and the capability returns each one as `page_url`. Each match count is printed beside
