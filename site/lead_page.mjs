@@ -24,7 +24,7 @@ import {
   projectLeadsOverview,
 } from "../capabilities/leads.mjs";
 import { officialSourceLink } from "./affordance_grammar.mjs";
-import { renderCiteOrReproduce } from "./cite_or_reproduce.mjs";
+import { renderLeadCiteOrReproduce } from "./cite_or_reproduce.mjs";
 import { renderCivicDocumentAssets, renderCivicDocumentMast, renderNodeFooter } from "./civic_document_chrome.mjs";
 import { crossingHref, LEADS_PAGE_DATA_PATH, LEADS_PAGE_PATH, leadShare } from "./leads_page.mjs";
 
@@ -252,13 +252,22 @@ export function renderLeadDetailPage(document, slug, { inputSha256 = "", dated =
     .filter((candidate) => candidate.slug !== lead.slug && crossingPairKey(candidate.record_kinds) === pair);
   const days = readDates(lead);
   const canonicalUrl = leadPageUrl(lead.slug);
-  const sourceSummary = [...new Set(lead.what_was_read.map((reading) => reading.source))].join("; ");
+  const readDay = dated?.resolved_day || days.at(-1) || lead.generated_at || "";
+  const datedDay = dated?.resolved_day || parseCivilDay(lead.generated_at) || days.at(-1) || "";
+  const datedUrl = datedDay ? `${canonicalUrl}@${datedDay}` : canonicalUrl;
   const description = `${number(lead.count)} out of ${number(lead.out_of)} ${lead.out_of_label}.`;
-  const citeRow = renderCiteOrReproduce({
-    name: lead.title,
-    source: { name: sourceSummary, href: lead.what_was_read[0]?.url || "" },
-    retrievedDate: days.at(-1) || null,
-    url: canonicalUrl,
+  const citeRow = renderLeadCiteOrReproduce({
+    title: lead.title,
+    plainUrl: canonicalUrl,
+    datedUrl,
+    readDate: readDay || null,
+    sources: (lead.what_was_read || []).map((reading) => ({
+      publisher: reading.publisher,
+      record: reading.source,
+      address: reading.url,
+      date_read: reading.read_on,
+    })),
+    downloadStem: lead.slug,
     headingId: "lead-cite-heading",
   });
   const crossing = crossingLabel(lead.record_kinds);
