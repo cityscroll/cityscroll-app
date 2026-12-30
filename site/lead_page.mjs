@@ -1,0 +1,330 @@
+// The page for one lead: where two published record sets disagree, read start
+// to finish without leaving the page.
+//
+// Made on request from the committed lead file (site/data/leads.json) through
+// projectLeadDetail in capabilities/leads.mjs, so the page and an assistant
+// always report the same counts, breakdowns, rules and limits. Every number on
+// the page comes from the lead file (or a rounded percentage share of its
+// whole). No individual, company or agency name from a match list is printed
+// on this page.
+
+import {
+  LEAD_LABEL_MEANINGS,
+  LEAD_MATCH_STATUSES,
+  leadPageUrl,
+  projectLeadDetail,
+  projectLeadsOverview,
+} from "../capabilities/leads.mjs";
+import { officialSourceLink } from "./affordance_grammar.mjs";
+import { renderCiteOrReproduce } from "./cite_or_reproduce.mjs";
+import { renderCivicDocumentAssets, renderCivicDocumentMast, renderNodeFooter } from "./civic_document_chrome.mjs";
+import { crossingHref, LEADS_PAGE_DATA_PATH, LEADS_PAGE_PATH, leadShare } from "./leads_page.mjs";
+
+const FORMAT_NUMBER = new Intl.NumberFormat("en-US", { maximumSignificantDigits: 21 });
+const FORMAT_DAY = new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "short", day: "numeric", year: "numeric" });
+
+const LABEL_TITLES = Object.freeze({
+  accepted: "Accepted",
+  candidate: "Candidate",
+  contradicted: "Contradicted",
+  shared_name: "Shared name",
+});
+
+const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+}[char]));
+const number = (value) => FORMAT_NUMBER.format(value);
+const kindSlug = (kind) => String(kind).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const crossSlug = (kinds) => kinds.map(kindSlug).join(",");
+const crossingPairKey = (kinds) => [...kinds].sort().join("|");
+const day = (civilDay) => `<time datetime="${esc(civilDay)}">${esc(FORMAT_DAY.format(new Date(`${civilDay}T00:00:00Z`)))}</time>`;
+const crossingLabel = ([first, second]) => (first === second ? `${first} × ${second}` : `${first} × ${second}`);
+
+const STYLE = `
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--font-body)}
+.lead-doc{max-width:920px;margin:auto;padding:0 28px 72px}
+.lead-doc h1,.lead-doc h2,.lead-doc h3{font-family:var(--font-display);letter-spacing:-.01em;line-height:1.18;margin:0;overflow-wrap:anywhere}
+.lead-doc p{margin:0}
+.lead-doc a{color:var(--color-action);text-underline-offset:3px}
+.lead-doc a:hover{color:var(--color-action-hover)}
+.lead-doc .sr-only{position:absolute;left:0;top:0;display:block;width:1px;max-width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.lead-crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-top:24px;font:500 .875rem/1.4 var(--ui);color:var(--muted)}
+.lead-crumb a{color:var(--ink-soft);text-decoration:none}
+.lead-crumb a:hover{color:var(--color-action);text-decoration:underline}
+.lead-crumb-sep{color:var(--muted)}
+.lead-header{padding:16px 0 8px}
+.lead-header h1{font-size:clamp(1.85rem,4.4vw,2.75rem);letter-spacing:-.02em;line-height:1.1}
+.lead-out-of{margin-top:14px!important;font-size:1.05rem;line-height:1.5;color:var(--ink-soft)}
+.lead-out-of b{color:var(--ink);font-weight:600}
+.lead-section{margin-top:28px}
+.lead-section h2{font-size:1.3rem}
+.lead-section h3{font-size:1rem;margin-top:16px}
+.lead-card{position:relative;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:20px 22px}
+.lead-stack{display:flex;gap:3px;height:16px;margin-top:14px;border-radius:6px;overflow:hidden;background:var(--paper-2)}
+.lead-seg{display:block;height:100%;min-width:4px}
+.lead-seg-accent{background:var(--color-action)}
+.lead-seg-caution{background:#b8841f}
+.lead-seg-neutral{background:#8c96a6}
+.lead-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 20px;list-style:none;margin:14px 0 0;padding:0}
+.lead-legend li{display:flex;align-items:baseline;gap:8px;font-size:.92rem;line-height:1.4;color:var(--ink-soft)}
+.lead-swatch{flex:none;display:inline-block;width:12px;height:12px;border-radius:3px;transform:translateY(1px)}
+.lead-legend b{color:var(--ink);font-weight:600}
+.lead-legend-share{color:var(--muted);white-space:nowrap}
+.lead-list{margin:12px 0 0;padding-left:20px}
+.lead-list li{margin-top:8px;color:var(--ink-soft)}
+.lead-list li:first-child{margin-top:0}
+.lead-sources{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.lead-sources li{padding:12px 14px;background:var(--card);border:1px solid var(--rule);border-radius:10px;font-size:.95rem;color:var(--ink-soft)}
+.lead-source-pub{display:block;margin-top:3px;font-size:.875rem;color:var(--muted)}
+.lead-rule-quote{margin:12px 0 0;padding:12px 16px;border-left:3px solid var(--color-brand);background:var(--paper);border-radius:0 8px 8px 0;color:var(--ink)}
+.lead-rule-cite{margin-top:10px!important;font-size:.9rem;color:var(--muted)}
+.lead-label-list{margin:14px 0 0;display:grid;gap:12px}
+.lead-label-row{padding-top:10px;border-top:1px solid var(--rule)}
+.lead-label-row:first-child{padding-top:0;border-top:0}
+.lead-label-row dt{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink)}
+.lead-label-row dd{margin:4px 0 0;font-size:.92rem;color:var(--ink-soft)}
+.lead-badge{display:inline-block;font:600 .75rem/1.4 var(--ui);letter-spacing:.03em;border-radius:5px;padding:2px 8px;border:1px solid var(--rule-strong);background:var(--paper)}
+.lead-badge-accepted{color:var(--color-brand);background:var(--cs-action-tint);border-color:var(--cs-action-tint-border)}
+.lead-badge-candidate{color:#7c5200;background:#fdf6e3;border-color:#e4c87a}
+.lead-badge-contradicted{color:#6f2323;background:#fdf0f0;border-color:#e2b4b4}
+.lead-badge-shared_name{color:var(--ink-soft);background:var(--paper-2);border-color:var(--rule-strong)}
+.lead-related{margin:10px 0 0;padding-left:20px}
+.lead-related li{margin-top:6px}
+.lead-crossing-link{margin-top:14px!important;font-size:.95rem}
+.lead-doc .cite-reproduce{margin-top:32px}
+.lead-doc .node-footer{margin-top:48px}
+@media(max-width:720px){
+.lead-doc{padding:0 18px 56px}
+.lead-card{padding:16px 18px}
+.lead-legend{grid-template-columns:1fr}
+}
+`;
+
+function readDates(lead) {
+  return [...new Set(lead.what_was_read.map((reading) => reading.read_on))].sort();
+}
+
+function readOnPhrase(days) {
+  if (!days.length) return "";
+  if (days.length === 1) return `read on ${day(days[0])}`;
+  return `read on ${day(days[0])} to ${day(days.at(-1))}`;
+}
+
+function partsSectionHtml(lead) {
+  const positive = lead.parts.filter((part) => part.value > 0);
+  const segments = positive
+    .map((part) => `<span class="lead-seg lead-seg-${esc(part.tone)}" style="flex:${part.value}"></span>`)
+    .join("");
+  const legend = lead.parts.map((part) => {
+    const share = leadShare(part.value, lead.out_of);
+    return `<li><i class="lead-swatch lead-seg-${esc(part.tone)}" aria-hidden="true"></i><span><b data-lead-part-value="${esc(part.value)}">${esc(number(part.value))}</b> ${esc(part.label)}${share ? ` <span class="lead-legend-share">(${esc(share)})</span>` : ""}</span></li>`;
+  }).join("\n");
+  const rows = lead.parts.map((part) => {
+    const share = leadShare(part.value, lead.out_of);
+    return `<tr><th scope="row">${esc(part.label)}</th><td>${esc(number(part.value))}</td><td>${esc(share)}</td></tr>`;
+  }).join("\n");
+  return `<section class="lead-section lead-card" id="breakdown" aria-labelledby="lead-parts-heading" data-lead-breakdown>
+<h2 id="lead-parts-heading">Breakdown of the ${esc(number(lead.out_of))} ${esc(lead.out_of_label)}</h2>
+<div class="lead-stack" aria-hidden="true">${segments}</div>
+<ul class="lead-legend" data-lead-legend>
+${legend}
+</ul>
+<table class="sr-only" data-lead-parts-table>
+<caption>Parts of the ${esc(number(lead.out_of))} ${esc(lead.out_of_label)}</caption>
+<thead><tr><th scope="col">Part</th><th scope="col">Count</th><th scope="col">Share</th></tr></thead>
+<tbody>
+${rows}
+</tbody>
+<tfoot><tr><th scope="row">Total</th><td>${esc(number(lead.out_of))}</td><td>100%</td></tr></tfoot>
+</table>
+</section>`;
+}
+
+function nameMatchesSectionHtml(lead) {
+  if (!lead.status_counts) return "";
+  const items = LEAD_MATCH_STATUSES.map((status) => {
+    const value = Number(lead.status_counts[status] ?? 0);
+    return `<div class="lead-label-row"><dt><span class="lead-badge lead-badge-${status}">${esc(LABEL_TITLES[status])}</span> <b data-lead-status-count="${status}">${esc(number(value))}</b></dt><dd>${esc(LEAD_LABEL_MEANINGS[status])}</dd></div>`;
+  }).join("\n");
+  return `<section class="lead-section lead-card" id="name-matches" aria-labelledby="lead-labels-heading" data-lead-labels>
+<h2 id="lead-labels-heading">Name-match labels</h2>
+<dl class="lead-label-list">
+${items}
+</dl>
+</section>`;
+}
+
+function whatWasReadHtml(lead) {
+  const items = lead.what_was_read.map((reading) => {
+    const link = officialSourceLink({
+      href: reading.url,
+      label: reading.source,
+      escape: esc,
+      newTabLabel: "(opens in new tab)",
+    });
+    return `<li>${link}<span class="lead-source-pub">${esc(reading.publisher)} · Read ${day(reading.read_on)}</span></li>`;
+  }).join("\n");
+  return `<section class="lead-section" id="what-was-read" aria-labelledby="what-was-read-heading" data-lead-sources>
+<h2 id="what-was-read-heading">What was read</h2>
+<ul class="lead-sources">
+${items}
+</ul>
+</section>`;
+}
+
+function ruleSectionHtml(lead) {
+  if (!lead.rule) return "";
+  const cite = lead.rule.url
+    ? officialSourceLink({ href: lead.rule.url, label: lead.rule.citation, escape: esc, newTabLabel: "(opens in new tab)" })
+    : esc(lead.rule.citation);
+  return `<section class="lead-section lead-card" id="the-rule" aria-labelledby="the-rule-heading" data-lead-rule>
+<h2 id="the-rule-heading">The rule</h2>
+<blockquote class="lead-rule-quote"><p>${esc(lead.rule.text)}</p></blockquote>
+<p class="lead-rule-cite">Citation: ${cite}</p>
+</section>`;
+}
+
+function bulletsSectionHtml(id, heading, items) {
+  if (!Array.isArray(items) || !items.length) return "";
+  return `<section class="lead-section lead-card" id="${esc(id)}" aria-labelledby="${esc(id)}-heading">
+<h2 id="${esc(id)}-heading">${esc(heading)}</h2>
+<ul class="lead-list">
+${items.map((item) => `<li>${esc(item)}</li>`).join("\n")}
+</ul>
+</section>`;
+}
+
+function goDeeperHtml(lead, siblings) {
+  const narratives = Array.isArray(lead.narratives) ? lead.narratives : [];
+  const narrativeHtml = narratives.length
+    ? `<h3>Questions this lead belongs to</h3>\n<ul class="lead-related">\n${narratives.map((entry) => {
+      if (typeof entry === "string") return `<li>${esc(entry)}</li>`;
+      const label = entry?.title || entry?.question || entry?.slug || "";
+      const href = typeof entry?.href === "string" && entry.href.startsWith("/") ? entry.href : "";
+      return href ? `<li><a href="${esc(href)}">${esc(label)}</a></li>` : `<li>${esc(label)}</li>`;
+    }).join("\n")}\n</ul>`
+    : "";
+  const crossing = crossingLabel(lead.record_kinds);
+  const siblingsHtml = siblings.length
+    ? `<h3>Other leads in ${esc(crossing)}</h3>\n<ul class="lead-related">\n${siblings.map((other) => `<li><a href="/leads/${esc(other.slug)}">${esc(other.title)}</a></li>`).join("\n")}\n</ul>`
+    : "";
+  return `<section class="lead-section" id="go-deeper" aria-labelledby="go-deeper-heading" data-lead-go-deeper>
+<h2 id="go-deeper-heading">Go deeper</h2>
+${narrativeHtml}
+${siblingsHtml}
+<p class="lead-crossing-link"><a href="${esc(crossingHref(lead.record_kinds))}#leads">See all leads in ${esc(crossing)}</a> · <a href="${LEADS_PAGE_PATH}">All leads</a></p>
+</section>`;
+}
+
+/** Render one lead page from the published lead file, or null when the slug is absent. */
+export function renderLeadDetailPage(document, slug, { inputSha256 = "" } = {}) {
+  let lead;
+  try {
+    lead = projectLeadDetail(document, slug);
+  } catch {
+    return null;
+  }
+  if (!lead) return null;
+
+  const overview = projectLeadsOverview(document);
+  const pair = crossingPairKey(lead.record_kinds);
+  const siblings = Object.values(overview.leads)
+    .filter((candidate) => candidate.slug !== lead.slug && crossingPairKey(candidate.record_kinds) === pair);
+  const days = readDates(lead);
+  const canonicalUrl = leadPageUrl(lead.slug);
+  const sourceSummary = [...new Set(lead.what_was_read.map((reading) => reading.source))].join("; ");
+  const description = `${number(lead.count)} out of ${number(lead.out_of)} ${lead.out_of_label}.`;
+  const citeRow = renderCiteOrReproduce({
+    name: lead.title,
+    source: { name: sourceSummary, href: lead.what_was_read[0]?.url || "" },
+    retrievedDate: days.at(-1) || null,
+    url: canonicalUrl,
+    headingId: "lead-cite-heading",
+  });
+  const crossing = crossingLabel(lead.record_kinds);
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(lead.title)} · Leads · CityScroll</title>
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${esc(canonicalUrl)}">
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+${renderCivicDocumentAssets("/")}
+<style>${STYLE}</style>${inputSha256 ? `\n<meta name="input-sha256" content="${esc(inputSha256)}">` : ""}
+<meta name="leads-published" content="${esc(lead.generated_at)}">
+<meta property="og:type" content="article"><meta property="og:site_name" content="CityScroll">
+<meta property="og:title" content="${esc(lead.title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${esc(canonicalUrl)}">
+<meta property="og:image" content="https://cityscroll.org/assets/brand/cityscroll-social-card.png">
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+${renderCivicDocumentMast({ current: "leads" })}
+<div class="lead-doc">
+<main id="main" tabindex="-1" data-lead-page="${esc(lead.slug)}" data-mismatch="${esc(kindSlug(lead.mismatch_kind))}" data-cross="${esc(crossSlug(lead.record_kinds))}">
+<nav class="lead-crumb" aria-label="Breadcrumb">
+<a href="${LEADS_PAGE_PATH}">Leads</a><span class="lead-crumb-sep" aria-hidden="true">›</span><a href="${esc(crossingHref(lead.record_kinds))}#leads">${esc(crossing)}</a><span class="lead-crumb-sep" aria-hidden="true">›</span><a href="${LEADS_PAGE_PATH}?mismatch=${esc(kindSlug(lead.mismatch_kind))}#leads">${esc(lead.mismatch_kind)}</a>
+</nav>
+<header class="lead-header">
+<h1>${esc(lead.title)}</h1>
+<p class="lead-out-of" data-lead-read="${esc(days.join(" "))}"><b data-lead-count="${esc(lead.count)}">${esc(number(lead.count))}</b> out of <b data-lead-out-of="${esc(lead.out_of)}">${esc(number(lead.out_of))}</b> ${esc(lead.out_of_label)}, ${readOnPhrase(days)}.</p>
+</header>
+${partsSectionHtml(lead)}
+${nameMatchesSectionHtml(lead)}
+${whatWasReadHtml(lead)}
+${ruleSectionHtml(lead)}
+${bulletsSectionHtml("ordinary-explanation", "The ordinary explanation", lead.ordinary_explanations)}
+${bulletsSectionHtml("does-not-show", "What this does not show", lead.does_not_show)}
+${bulletsSectionHtml("would-settle-it", "What would settle it", lead.would_settle_it)}
+${goDeeperHtml(lead, siblings)}
+${citeRow}
+</main>
+${renderNodeFooter({ developerLinks: '<a href="/api.html">API and feeds</a>' })}
+</div>
+<script type="module" src="/cite_or_reproduce_client.mjs"></script>
+</body></html>
+`;
+}
+
+async function sha256Hex(text) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+/** Answers /leads/<slug>. Unknown slug answers 404 with a link to /leads/. */
+export async function handleLeadPage(request, route, { read, notFound }) {
+  const url = new URL(request.url);
+  let text = null;
+  let document = null;
+  try {
+    const answer = await read(LEADS_PAGE_DATA_PATH);
+    if (answer?.ok) {
+      text = await answer.text();
+      document = JSON.parse(text);
+    }
+  } catch {
+    document = null;
+  }
+  if (!document || document.schema !== "cityscroll.leads.v1" || typeof document.leads !== "object") {
+    return new Response("This page could not be read. Please try again.", {
+      status: 503,
+      headers: { "Content-Type": "text/plain; charset=utf-8", "Retry-After": "60", "Cache-Control": "no-store" },
+    });
+  }
+  const slug = String(route.slug || "");
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || !Object.hasOwn(document.leads, slug)) {
+    return notFound();
+  }
+  if (route.slash) {
+    url.pathname = `/leads/${slug}`;
+    return Response.redirect(url.toString(), 301);
+  }
+  const html = renderLeadDetailPage(document, slug, { inputSha256: await sha256Hex(text) });
+  if (!html) return notFound();
+  return new Response(request.method === "HEAD" ? null : html, {
+    status: 200,
+    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300", "X-Content-Type-Options": "nosniff" },
+  });
+}

@@ -54,7 +54,7 @@
       "/mta-contracts",
       "/mta-contracts/*",
       "/leads",
-      "/leads/",
+      "/leads/*",
       "/committees/*",
       "/contracts",
       "/contracts/",

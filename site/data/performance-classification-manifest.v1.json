@@ -2,7 +2,7 @@
   "schema": "cityscroll.performance.browser_manifest.v1",
   "manifest_version": "rum-surfaces-v1",
   "registry_version": "1.0.0",
-  "registry_hash": "5039c640a2d392564fb175ef4b43287348e19d5c6a89abaa776ea8ec010bb8ea",
+  "registry_hash": "c9164afb6e7277aae2ea410d4e92bdb77944a1384044993601476d34e252b937",
   "collector": {
     "collector_version": "rum-browser-v1",
     "library_name": "web-vitals",
@@ -902,6 +902,31 @@
         }
       ],
       "delivery_class": "static",
+      "applicable_metric_ids": [
+        "cls_score",
+        "content_ready_ms",
+        "fcp_ms",
+        "inp_ms",
+        "lcp_ms",
+        "ttfb_ms"
+      ],
+      "semantic_readiness_contract": "page-content-ready-v1",
+      "lifecycle_state": "planned",
+      "aliases": [],
+      "introduced_version": "1.0.0"
+    },
+    {
+      "surface_id": "lead",
+      "kind": "surface",
+      "parent": null,
+      "route_family": "record-lead",
+      "public_safe_matcher": [
+        {
+          "kind": "segment_template",
+          "pathname": "/leads/{record}"
+        }
+      ],
+      "delivery_class": "pages_edge",
       "applicable_metric_ids": [
         "cls_score",
         "content_ready_ms",

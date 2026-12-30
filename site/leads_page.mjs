@@ -8,7 +8,6 @@
 // the round trip.
 
 import { LEADS_LIMITS, LEAD_MATCH_STATUSES, listLeads, normalizeLeadsListInput } from "../capabilities/leads.mjs";
-import { PROCUREMENT_OVERSIGHT_PAGE_SLUGS } from "../capabilities/procurement_oversight.mjs";
 import { officialSourceLink } from "./affordance_grammar.mjs";
 import { renderCivicDocumentAssets, renderCivicDocumentMast, renderNodeFooter } from "./civic_document_chrome.mjs";
 
@@ -28,8 +27,6 @@ const CROSSINGS_SENTENCE = "Each square is two kinds of record read together. Pi
 /** What a square says when the lead file plans the reading and no lead makes it yet. */
 export const CROSSING_PLANNED_WORDS = "Not read together yet";
 const LOOK_UP_LABEL = "Look up a lot, a vendor, an agency or a notice";
-// A lead that is also a contracting finding keeps the finding's slug, and that page is its fuller account.
-const FINDING_SLUGS = new Set(Object.values(PROCUREMENT_OVERSIGHT_PAGE_SLUGS));
 const LABEL_WORDS = Object.freeze({ accepted: "accepted", candidate: "candidate", contradicted: "contradicted", shared_name: "shared name" });
 
 const FORMAT_NUMBER = new Intl.NumberFormat("en-US", { maximumSignificantDigits: 21 });
@@ -43,8 +40,12 @@ const day = (civilDay) => `<time datetime="${esc(civilDay)}">${esc(FORMAT_DAY.fo
 
 /** What a Leads address asks for, or null when it is another page. */
 export function leadsRoute(pathname) {
-  const match = /^\/leads(\/)?$/.exec(String(pathname || ""));
-  return match ? { slash: Boolean(match[1]) } : null;
+  const value = String(pathname || "");
+  const front = /^\/leads(\/)?$/.exec(value);
+  if (front) return { kind: "front", slash: Boolean(front[1]) };
+  const detail = /^\/leads\/([^/]+?)(\/)?$/.exec(value);
+  if (detail) return { kind: "lead", slug: detail[1], slash: Boolean(detail[2]) };
+  return null;
 }
 
 /** Every lead the list gives for a filter, in publication order, with the last page read. */
@@ -374,7 +375,7 @@ function readHtml(lead) {
   return `<p class="leads-read" data-lead-read="${esc(days.join(" "))}">${esc(lead.mismatch_kind)} · Read ${when} from ${named}</p>`;
 }
 
-const findingHref = (lead) => (FINDING_SLUGS.has(lead.slug) ? `/oversight/${lead.slug}/` : "");
+const leadHref = (lead) => `/leads/${lead.slug}`;
 
 function labelsHtml(lead) {
   if (!lead.labels) return "";
@@ -384,8 +385,8 @@ function labelsHtml(lead) {
 }
 
 function rowHtml(lead) {
-  const href = findingHref(lead);
-  const title = href ? `<a href="${esc(href)}">${esc(lead.title)}</a>` : esc(lead.title);
+  const href = leadHref(lead);
+  const title = `<a href="${esc(href)}">${esc(lead.title)}</a>`;
   return `<li class="leads-card leads-row" data-lead="${esc(lead.slug)}" data-mismatch="${esc(kindSlug(lead.mismatch_kind))}" data-cross="${esc(crossSlug(lead.record_kinds))}"${lead.visible ? "" : " hidden"}>
 <p class="leads-meta">${kindsHtml(lead.record_kinds)}</p>
 <h3>${title}</h3>
@@ -398,13 +399,13 @@ ${readHtml(lead)}
 
 function featuredHtml(lead) {
   if (!lead) return "";
-  const href = findingHref(lead);
+  const href = leadHref(lead);
   return `<article class="leads-card leads-featured" aria-labelledby="leads-featured-title" data-lead-featured="${esc(lead.slug)}">
 <p class="leads-meta"><span class="leads-tag">Newest read</span> ${kindsHtml(lead.record_kinds)}</p>
 <h2 id="leads-featured-title">${esc(lead.title)}</h2>
 ${wholeHtml(lead)}
 ${readHtml(lead)}
-${href ? `<a class="leads-open" href="${esc(href)}">Open the finding <span aria-hidden="true">→</span></a>` : ""}
+<a class="leads-open" href="${esc(href)}">Open this lead <span aria-hidden="true">→</span></a>
 </article>`;
 }
 

@@ -2,11 +2,11 @@
   "schema": "cityscroll.architecture.watermark-shard.v1",
   "id": "canary:performance-observability-registry",
   "owner": "canary:performance-observability-registry",
-  "updated_at": "2026-12-30T07:21:06Z",
-  "commit": "373755b230e0675a9bcaaac688a446eddd3ed929",
+  "updated_at": "2026-12-30T18:23:18Z",
+  "commit": "eb3de745a60488c11c766147c7d2d80aa9dfe97d",
   "value": {
     "path": "architecture/performance-observability.v1.json",
-    "count": 70,
-    "fingerprint": "c95f6be681f1ce126650bf05fb496d366e91a666e66be3d3a51bcb4e85b910e3"
+    "count": 71,
+    "fingerprint": "360e3ebaaf8c434cbdc355f493d3529b081763b6b349c47eeae666285b3cd96f"
   }
 }

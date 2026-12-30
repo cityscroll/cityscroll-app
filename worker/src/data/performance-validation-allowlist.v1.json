@@ -2,7 +2,7 @@
   "schema": "cityscroll.performance.worker_allowlist.v1",
   "manifest_version": "rum-surfaces-v1",
   "registry_version": "1.0.0",
-  "registry_hash": "5039c640a2d392564fb175ef4b43287348e19d5c6a89abaa776ea8ec010bb8ea",
+  "registry_hash": "c9164afb6e7277aae2ea410d4e92bdb77944a1384044993601476d34e252b937",
   "collector": {
     "collector_version": "rum-browser-v1",
     "library_name": "web-vitals",
@@ -171,6 +171,7 @@
     "guide-article",
     "home",
     "investigate",
+    "lead",
     "leads",
     "mandate",
     "meeting",
@@ -249,6 +250,7 @@
     "guide-article",
     "home",
     "investigate",
+    "lead",
     "leads",
     "mandate",
     "map",
@@ -778,6 +780,20 @@
     "investigate": {
       "parent": null,
       "delivery_class": "static",
+      "applicable_metric_ids": [
+        "cls_score",
+        "content_ready_ms",
+        "fcp_ms",
+        "inp_ms",
+        "lcp_ms",
+        "ttfb_ms"
+      ],
+      "allowed_component_ids": [],
+      "lifecycle_state": "planned"
+    },
+    "lead": {
+      "parent": null,
+      "delivery_class": "pages_edge",
       "applicable_metric_ids": [
         "cls_score",
         "content_ready_ms",
