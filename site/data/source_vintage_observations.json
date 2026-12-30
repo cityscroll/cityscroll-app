@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.source_vintage_observations.v1",
-  "generated_at": "2026-12-30T00:07:00.000Z",
+  "generated_at": "2026-12-30T04:55:36.996Z",
   "contract_count": 77,
   "observations": [
     {
@@ -1455,10 +1455,10 @@
       "publisher_last_update_basis": null,
       "cityscroll_retrieval": {
         "status": "succeeded",
-        "retrieved_at": "2026-12-23T03:17:27.750Z",
+        "retrieved_at": "2026-12-30T04:55:36.996Z",
         "receipt_ref": null,
         "receipt_schema": "cityscroll.source_acquisition_receipt.v1",
-        "run_id": "warehouse/receipts/proof/community_board_hearing_context_latest.json"
+        "run_id": "cb-minutes-probes:2026-12-30T04:55:36.996Z"
       },
       "expected_cadence": "Heterogeneous; usually monthly for verified full-board minutes pages",
       "expected_lag_tolerance_days": 45,

@@ -62,7 +62,7 @@
   "checksums": {
     "page_manifest_sha256": "49e58def0c186b9aa793d9a9392d94e6731b9bd16db4d2e577f42c3cb3d3c85a",
     "normalized_contracts_sha256": "6538671ac2fd2fed3238794fecbb4ceafed2a0a19c5b13ff96d6373ff1853692",
-    "committed_graph_slice_sha256": "2ff622dde270b0da0cb7fd46225566ff4c3356589ac052e1d619949c9996d6e4",
+    "committed_graph_slice_sha256": "7d12e5220373a6d7f219846ba8683c4145bbbd94f00e7b76beda59198e2db0e8",
     "census_capture_sha256": "b59f15fc6bcadd12c9f1e90acb63e7cf2ebc3a07b55ada0bf568776c388433f3"
   },
   "overlap_before_graph_selection": {
