@@ -431,7 +431,8 @@ individual contract or notice rows, so the Worker can bundle the model. Every re
 records publishes it again, counted from the bids it has just read, as `data/bid-ledger/competition.json` in the
 data store. The Worker and the Pages edge put that entry in place of the committed one
 (`withPublishedBidCompetition`), so the route, the tool, the page, its table, the list and `/llms.txt` move with
-the bid records. A second daily job reads the City Record again and publishes the notice timing finding as
+the bid records. A second daily job reads the City Record again and, when their sources change or a week has passed, the capital
+project reports and audit recommendations, and publishes those three findings as
 `data/oversight-findings.json`, which is put in place the same way (`withPublishedFindings`); its agency rows
 move with it. The committed entry, under its own date, stands in when the published one cannot be read or does
 not have its shape. The reader

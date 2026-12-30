@@ -312,6 +312,17 @@ test("after a reading of the City Record the notice page, its table and the list
   }
 });
 
+test("the capital project and audit pages state the day of the last reading", async () => {
+  for (const id of ["capital_project_overruns", "audit_recommendation_accountability"]) {
+    const entry = structuredClone(indicators.indicators[id]);
+    entry.source_reads = { read_on: "2027-01-04", sources: entry.source_reads.sources.map((row) => ({ ...row, read_on: "2027-01-04" })) };
+    const now = publishesBoth({ schema: "cityscroll.oversight_findings.v1", indicators: { [id]: entry } });
+    const path = new URL(procurementOversightPageUrl(id)).pathname;
+    assert.ok(!decode(await (await visit(path)).text()).includes("January 4, 2027"), id);
+    assert.ok(decode(await (await visit(path, {}, now)).text()).includes("January 4, 2027"), id);
+  }
+});
+
 test("published bid figures that cannot be read or used leave every page as it was built", async () => {
   const bad = [
     notPublished,
