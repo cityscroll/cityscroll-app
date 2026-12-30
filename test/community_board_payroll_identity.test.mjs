@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
@@ -185,4 +186,11 @@ test("aggregate context publishes titles and payroll dollars while withholding e
   assert.equal(JSON.stringify(served.rows).includes("regular_gross_paid"), true);
   assert.equal(JSON.stringify(served.rows).includes("last_name"), false);
   assert.equal(JSON.stringify(served.rows).includes("DOE"), false);
+});
+
+// On 2026-12-28 this input was cut to a sample. The next refresh rebuilt the
+// published file from it, without the job titles of 58 boards.
+test("the kept payroll input still makes the published board file", () => {
+  const check = spawnSync(process.execPath, ["tools/build_community_board_payroll_staff_count.mjs", "--check"], { encoding: "utf8" });
+  assert.equal(check.status, 0, check.stderr);
 });
