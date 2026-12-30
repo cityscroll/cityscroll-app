@@ -29,7 +29,9 @@ fi
 listed="$(mktemp)"
 trap 'rm -f "$listed"' EXIT
 
-if ! git ls-files -mo --exclude-standard -z -- "$@" >"$listed"; then
+# A rebuild writes its evidence documents whether or not main still keeps them.
+# One that main holds is updated. One that main retired is not added back.
+if ! { git ls-files -m -z -- "$@" && git ls-files -o --exclude-standard -z -- "$@" ":(exclude)docs"; } >"$listed"; then
   echo "refresh path enumeration failed; nothing was staged." >&2
   exit 1
 fi
