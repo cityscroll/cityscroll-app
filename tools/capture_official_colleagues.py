@@ -49,7 +49,9 @@ if TYPE_CHECKING:
     from playwright.sync_api import Page
 
 ROOT = Path(__file__).resolve().parents[1]
-EVIDENCE = ROOT / "docs" / "evidence" / "official-committee-co-service"
+# The capture manifest was retired from the repository; it is written beside the
+# other scratch captures, outside every path the dataset refresh publishes.
+EVIDENCE = ROOT / ".artifacts" / "official-committee-co-service"
 MANIFEST = EVIDENCE / "capture-manifest.json"
 
 SOURCE_PATHS = [

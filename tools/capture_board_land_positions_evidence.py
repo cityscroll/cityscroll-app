@@ -50,7 +50,9 @@ from local_site_server import QuietHandler, _RobustThreadingHTTPServer
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / ".artifacts" / "board-land-positions"
 FIXTURES = OUT / "fixtures"
-RECEIPT = ROOT / "docs" / "evidence" / "board-land-positions" / "manifest.json"
+# The capture manifest was retired from the repository; it is written beside the
+# other scratch captures, outside every path the dataset refresh publishes.
+RECEIPT = OUT / "manifest.json"
 AXE = ROOT / "test" / "functional" / "assets" / "axe.min.js"
 sys.path.insert(0, str(ROOT / "test" / "functional" / "assets"))
 from a11y_gate import failing_violations  # noqa: E402

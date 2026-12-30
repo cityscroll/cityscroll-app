@@ -29,8 +29,6 @@ const FROZEN_CASES = new URL(
   "../test/fixtures/comparative_signal_evaluation/frozen-cases.json",
   import.meta.url,
 );
-const OUTPUT = new URL("../docs/evidence/comparative-signal-evaluation.json", import.meta.url);
-const REPORT = new URL("../docs/evidence/comparative-signal-evaluation.md", import.meta.url);
 
 export const COMPARATIVE_SIGNAL_EVALUATION_SCHEMA = "cityscroll.comparative_signal_evaluation.v1";
 export const COMPARATIVE_SIGNAL_EVALUATION_METHOD = "frozen_comparative_pilot_evaluation_v1";
@@ -546,8 +544,6 @@ export function writeComparativeSignalEvaluation({ check = false } = {}) {
   const files = [
     [AWARD_RECEIPTS, `${JSON.stringify(inputs.awardReceipts, null, 2)}\n`],
     [STORY_SIGNALS, `${JSON.stringify(inputs.storySignals, null, 2)}\n`],
-    [OUTPUT, `${JSON.stringify(evaluation, null, 2)}\n`],
-    [REPORT, renderComparativeSignalEvaluationReport(evaluation)],
   ];
   if (movement.recorded) {
     files.push([FROZEN_CASES, `${JSON.stringify(inputs.frozenCases, null, 2)}\n`]);
