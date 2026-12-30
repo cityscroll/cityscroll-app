@@ -1,18 +1,18 @@
 {
   "schema": "cityscroll.first_class_refresh_run_history.v1",
-  "generated_at": "2026-12-30T16:15:18.778Z",
+  "generated_at": "2026-12-30T17:15:32.719Z",
   "run": {
-    "run_id": "github-actions:52778299056:1",
-    "github_run_id": 52778299056,
-    "run_url": "https://github.com/cityscroll/cityscroll-app/actions/runs/52778299056",
-    "trigger": "schedule",
-    "started_at": "2026-12-30T15:45:40Z",
-    "finished_at": "2026-12-30T16:15:18.778Z",
-    "code_revision": "2ee24991afd562dc57c610f06dad727ce2b04afa"
+    "run_id": "github-actions:52795142468:1",
+    "github_run_id": 52795142468,
+    "run_url": "https://github.com/cityscroll/cityscroll-app/actions/runs/52795142468",
+    "trigger": "workflow_dispatch",
+    "started_at": "2026-12-30T16:48:39Z",
+    "finished_at": "2026-12-30T17:15:32.719Z",
+    "code_revision": "91cc570c9583df71f6add0146f4e2327f3ec584d"
   },
   "total": 63,
-  "due_count": 54,
-  "published_count": 10,
+  "due_count": 47,
+  "published_count": 4,
   "datasets": [
     {
       "id": "agency-constellation",
@@ -53,11 +53,11 @@
     {
       "id": "agency-procurement-history-by-agency",
       "public_artifact_path": "site/data/agency_procurement_history_by_agency.json",
-      "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "not_applicable",
+      "due": false,
+      "acquisition_status": "not_due",
+      "builder_status": "not_due",
       "rebuild_status": "succeeded",
-      "published": true
+      "published": false
     },
     {
       "id": "agency-procurement-history",
@@ -125,11 +125,11 @@
     {
       "id": "city-record-pin-chain",
       "public_artifact_path": "site/data/city_record_pin_chain_warehouse_lookup.json",
-      "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "not_applicable",
+      "due": false,
+      "acquisition_status": "not_due",
+      "builder_status": "not_due",
       "rebuild_status": "succeeded",
-      "published": true
+      "published": false
     },
     {
       "id": "committee-graph",
@@ -179,11 +179,11 @@
     {
       "id": "public-consultations",
       "public_artifact_path": "site/data/consultations.json",
-      "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "not_applicable",
+      "due": false,
+      "acquisition_status": "not_due",
+      "builder_status": "not_due",
       "rebuild_status": "succeeded",
-      "published": true
+      "published": false
     },
     {
       "id": "doing-business",
@@ -224,11 +224,11 @@
     {
       "id": "land-upcoming-hearings",
       "public_artifact_path": "site/data/land_upcoming_hearings.json",
-      "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "not_applicable",
+      "due": false,
+      "acquisition_status": "not_due",
+      "builder_status": "not_due",
       "rebuild_status": "succeeded",
-      "published": true
+      "published": false
     },
     {
       "id": "meeting-notices",
@@ -287,18 +287,18 @@
     {
       "id": "contracts-open-population",
       "public_artifact_path": "site/data/money_open_solicitations.json",
-      "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "not_applicable",
+      "due": false,
+      "acquisition_status": "not_due",
+      "builder_status": "not_due",
       "rebuild_status": "succeeded",
       "published": true
     },
     {
       "id": "contracts-agency-filter",
       "public_artifact_path": "site/data/money_procurement_agencies.json",
-      "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "not_applicable",
+      "due": false,
+      "acquisition_status": "not_due",
+      "builder_status": "not_due",
       "rebuild_status": "succeeded",
       "published": true
     },
@@ -395,11 +395,11 @@
     {
       "id": "pdc-calendar",
       "public_artifact_path": "site/data/pdc_calendar.json",
-      "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "succeeded",
+      "due": false,
+      "acquisition_status": "not_due",
+      "builder_status": "not_due",
       "rebuild_status": "succeeded",
-      "published": true
+      "published": false
     },
     {
       "id": "people-organizations",
@@ -444,7 +444,7 @@
       "acquisition_status": "skipped",
       "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
-      "published": true
+      "published": false
     },
     {
       "id": "procurement-codes-naics-2022",
@@ -583,6 +583,15 @@
     }
   ],
   "prior_runs": [
+    {
+      "run_id": "github-actions:52778299056:1",
+      "trigger": "schedule",
+      "started_at": "2026-12-30T15:45:40Z",
+      "finished_at": "2026-12-30T16:15:18.778Z",
+      "due_count": 54,
+      "published_count": 10,
+      "receipt_sha256": "sha256:296de85dc55c7743a50e40be88394ae1c7fefb34cd1090c06420677b45fb8f95"
+    },
     {
       "run_id": "github-actions:52772121626:1",
       "trigger": "workflow_dispatch",
@@ -963,7 +972,7 @@
     },
     {
       "run_id": "github-actions:42841742545:1",
-      "trigger": "workflow_dispatch",
+      "trigger": "schedule",
       "started_at": "2026-11-10T15:15:04Z",
       "finished_at": "2026-11-10T16:06:06.966Z",
       "due_count": 15,
@@ -972,7 +981,7 @@
     },
     {
       "run_id": "github-actions:42700043196:1",
-      "trigger": "schedule",
+      "trigger": "workflow_dispatch",
       "started_at": "2026-11-09T21:13:44Z",
       "finished_at": "2026-11-09T22:10:57.132Z",
       "due_count": 35,
@@ -1113,15 +1122,6 @@
       "due_count": 37,
       "published_count": 32,
       "receipt_sha256": "sha256:7ec8c4814e5e8f8975a4c97940f15beb139d61e576a34f4f977ab0d0760dd12f"
-    },
-    {
-      "run_id": "github-actions:40090253531:1",
-      "trigger": "schedule",
-      "started_at": "2026-10-24T11:32:55Z",
-      "finished_at": "2026-10-24T12:39:54.673Z",
-      "due_count": 38,
-      "published_count": 34,
-      "receipt_sha256": "sha256:33719b9a3744c7ba2cd6a75b5a0e9b6dbbaafe36c497db45374c3a4781d89418"
     }
   ]
 }
