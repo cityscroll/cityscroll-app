@@ -8,7 +8,7 @@
   "evidence_class": "local_protocol_interop",
   "evidence_notes": "Exercises the current MCP SDK client against handleMcp() with the client transport's fetch overridden to dispatch in-process. It proves protocol and semantic parity, not that a deployed https://api.cityscroll.org/mcp endpoint is reachable.",
   "execution_environment": "node-intercepted-transport-fixture",
-  "fixture_sha256": "9265c20dd6f84fa38ddea0463872af6fd16d9098109dfe783b31a3867b638648",
+  "fixture_sha256": "70679a23c9e9bc4f4c9d5f2fe6d91afa8d6050fec040e69858615b236fa0ef98",
   "layers": {
     "adapter_policy": "worker/src/mcp.mjs plus capabilities/mcp_tool_declarations.mjs",
     "cloudflare_os_runtime": "downstream and not built by cs-06",
@@ -18,7 +18,7 @@
   "policy_boundary": {
     "mutation_capabilities": 0,
     "raw_store_bindings_exposed": 0,
-    "registered_public_tools": 26,
+    "registered_public_tools": 27,
     "unregistered_public_tools": 0
   },
   "protocol": {
@@ -332,6 +332,41 @@
       "operation_class": "read",
       "parity": "pass",
       "provider_id": "worker-r2.vendor-payments.get",
+      "store_access": "provider-only",
+      "store_read_operations": 0,
+      "store_rows_read": 0
+    },
+    {
+      "adapter_id": "mcp.get_vendor_contract_record@1",
+      "adapter_semantic_sha256": "d4f79c9012953bf12262f0d48a6380ea320df646af48670ac0674813e0ec9fc0",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "authority_class": "public_read",
+      "bounds": {
+        "companyMaximumLength": 240,
+        "defaultContracts": 25,
+        "maximumAboveOriginal": 24,
+        "maximumAgencies": 25,
+        "maximumAwardMethods": 20,
+        "maximumContracts": 50,
+        "maximumFiscalYears": 20,
+        "maximumMatches": 10,
+        "maximumPrintedNames": 12,
+        "maximumResponseBytes": 57344,
+        "maximumStatuses": 8,
+        "maximumStrata": 24
+      },
+      "calls": 1,
+      "capability_reference": "vendor.contract_record.get@1",
+      "direct_semantic_sha256": "d4f79c9012953bf12262f0d48a6380ea320df646af48670ac0674813e0ec9fc0",
+      "name": "get_vendor_contract_record",
+      "operation_class": "read",
+      "parity": "pass",
+      "provider_id": "worker-r2.vendor-contract-record.get",
       "store_access": "provider-only",
       "store_read_operations": 0,
       "store_rows_read": 0
@@ -761,11 +796,11 @@
     }
   ],
   "request_counts": {
-    "capability_calls": 26,
+    "capability_calls": 27,
     "initialize": 1,
     "list_tools": 1,
     "optional_get_probe": 1,
-    "post_requests": 29
+    "post_requests": 30
   },
   "schema": "cityscroll.remote_mcp_public_adapter_receipt.v1",
   "source_scan": {

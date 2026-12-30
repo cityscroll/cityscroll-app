@@ -1,0 +1,111 @@
+{
+  "read_at": "2026-12-20T15:00:00.000Z",
+  "fiscal_years": [2010, 2026],
+  "does_not_show": [
+    "Money paid. A registered amount is the most a contract may pay, not what it paid.",
+    "One total for a vendor. A master agreement is a ceiling that its orders are drawn against, so the amounts of different strata and document codes are given side by side and are not to be added.",
+    "Whose delay a late registration was, or that work or payment waited for it.",
+    "Why an amount rose, or when. The publisher shows the original amount and the current one only.",
+    "Who a vendor is. Names are joined when they differ only in case, spacing and punctuation; a spelling is not an identity, and a renamed or related firm has a record of its own.",
+    "What a subcontractor was paid, or that a subcontract was approved. Subcontracts are counted in every status the publisher prints, rejected and canceled ones included, and their amounts are not money on top of the prime contract.",
+    "Purchase orders, revenue contracts, contracts registered before fiscal 2010, or any change after the capture was read."
+  ],
+  "vendors": [
+    {
+      "name": "NORTH PIER BUILDERS INC",
+      "names": [{ "name": "NORTH PIER BUILDERS INC", "contracts": 3, "sub_vendor_rows": 2 }, { "name": "North Pier Builders, Inc.", "contracts": 0, "sub_vendor_rows": 0 }],
+      "contracts": 3,
+      "first_fiscal_year": 2014,
+      "last_fiscal_year": 2026,
+      "by_stratum": [
+        { "stratum": "master_agreement_or_delivery_order_pool", "document_code": "MA1", "contracts": 1, "current_usd": "500000.00" },
+        { "stratum": "standard", "document_code": "CTA1", "contracts": 1, "current_usd": "80000.00" },
+        { "stratum": "standard", "document_code": "CTR", "contracts": 1, "current_usd": "150000.00" }
+      ],
+      "by_agency": [
+        { "agency": "Department of Environmental Protection", "contracts": 2, "standard_contracts": 1, "standard_usd": "150000.00", "standard_child_order_usd": "0.00" },
+        { "agency": "Department of Transportation", "contracts": 1, "standard_contracts": 1, "standard_usd": "80000.00", "standard_child_order_usd": "80000.00" }
+      ],
+      "by_award_method": [
+        { "award_method": "Competitive Sealed Bid", "contracts": 2 },
+        { "award_method": null, "contracts": 1 }
+      ],
+      "by_fiscal_year": [
+        { "fiscal_year": 2026, "contracts": 1, "standard_contracts": 1, "standard_usd": "80000.00", "standard_child_order_usd": "80000.00" },
+        { "fiscal_year": 2018, "contracts": 1, "standard_contracts": 0, "standard_usd": "0.00", "standard_child_order_usd": "0.00" },
+        { "fiscal_year": 2014, "contracts": 1, "standard_contracts": 1, "standard_usd": "150000.00", "standard_child_order_usd": "0.00" }
+      ],
+      "current_above_original": [
+        { "stratum": "standard", "document_code": "CTR", "contracts": 1, "original_usd": "100000.00", "current_usd": "150000.00" }
+      ],
+      "registration_timing": {
+        "contracts": 2, "with_both_dates": 2, "over_30_days": 2, "over_90_days": 1, "over_365_days": 1, "after_end_date": 0, "pool_contracts_not_read": 1
+      },
+      "as_subcontractor": {
+        "rows": 2, "prime_contracts": 2, "prime_vendors": 1, "first_fiscal_year": 2019, "last_fiscal_year": 2022,
+        "current_usd": "40000.00",
+        "by_status": [{ "status": "Approved", "rows": 1, "current_usd": "25000.00" }, { "status": "Canceled", "rows": 1, "current_usd": "15000.00" }]
+      },
+      "contracts_list_cut": false,
+      "contract_list": [
+        ["CT-PIER-3", "CTA1", "standard", "Department of Transportation", "Pier fender repair", "Competitive Sealed Bid", "2025-07-01", "2027-06-30", "2026-08-01", "80000.00", "80000.00", "1"],
+        ["CT-PIER-2", "MA1", "master_agreement_or_delivery_order_pool", "Department of Environmental Protection", "Pier maintenance agreement", null, "2017-07-01", "2026-06-30", "2017-07-15", "500000.00", "500000.00", "2"],
+        ["CT-PIER-1", "CTR", "standard", "Department of Environmental Protection", "Bulkhead inspection", "Competitive Sealed Bid", "2013-09-01", "2015-06-30", "2014-03-01", "100000.00", "150000.00", "3"]
+      ]
+    },
+    {
+      "name": "NORTH PIER BUILDERS LLC",
+      "names": [{ "name": "NORTH PIER BUILDERS LLC", "contracts": 1, "sub_vendor_rows": 0 }],
+      "contracts": 1,
+      "first_fiscal_year": 2020,
+      "last_fiscal_year": 2020,
+      "by_stratum": [{ "stratum": "standard", "document_code": "CTR", "contracts": 1, "current_usd": "12000.00" }],
+      "by_agency": [{ "agency": "Department of Parks and Recreation", "contracts": 1, "standard_contracts": 1, "standard_usd": "12000.00", "standard_child_order_usd": "0.00" }],
+      "by_award_method": [{ "award_method": "Request for Proposals", "contracts": 1 }],
+      "by_fiscal_year": [{ "fiscal_year": 2020, "contracts": 1, "standard_contracts": 1, "standard_usd": "12000.00", "standard_child_order_usd": "0.00" }],
+      "current_above_original": [],
+      "registration_timing": { "contracts": 1, "with_both_dates": 1, "over_30_days": 0, "over_90_days": 0, "over_365_days": 0, "after_end_date": 0, "pool_contracts_not_read": 0 },
+      "as_subcontractor": null,
+      "contracts_list_cut": false,
+      "contract_list": [
+        ["CT-PIER-LLC", "CTR", "standard", "Department of Parks and Recreation", "Path repair", "Request for Proposals", "2019-08-01", "2020-06-30", "2019-08-10", "12000.00", "12000.00", "1"]
+      ]
+    },
+    {
+      "name": "AECOM USA INC",
+      "names": [{ "name": "AECOM USA INC", "contracts": 1, "sub_vendor_rows": 0 }],
+      "contracts": 1,
+      "first_fiscal_year": 2024,
+      "last_fiscal_year": 2024,
+      "by_stratum": [{ "stratum": "standard", "document_code": "CTR", "contracts": 1, "current_usd": "25000.00" }],
+      "by_agency": [{ "agency": "Department of Design and Construction", "contracts": 1, "standard_contracts": 1, "standard_usd": "25000.00", "standard_child_order_usd": "0.00" }],
+      "by_award_method": [{ "award_method": "Competitive Sealed Bid", "contracts": 1 }],
+      "by_fiscal_year": [{ "fiscal_year": 2024, "contracts": 1, "standard_contracts": 1, "standard_usd": "25000.00", "standard_child_order_usd": "0.00" }],
+      "current_above_original": [],
+      "registration_timing": { "contracts": 1, "with_both_dates": 1, "over_30_days": 1, "over_90_days": 0, "over_365_days": 0, "after_end_date": 0, "pool_contracts_not_read": 0 },
+      "as_subcontractor": null,
+      "contracts_list_cut": false,
+      "contract_list": [
+        ["CT-AECOM-FIXTURE", "CTR", "standard", "Department of Design and Construction", "Fixture design services", "Competitive Sealed Bid", "2023-07-01", "2024-06-30", "2023-09-01", "25000.00", "25000.00", "1"]
+      ]
+    },
+    {
+      "name": "QUIET LANE STUDIO",
+      "names": [{ "name": "QUIET LANE STUDIO", "contracts": 1, "sub_vendor_rows": 0 }],
+      "contracts": 1,
+      "first_fiscal_year": 2019,
+      "last_fiscal_year": 2019,
+      "by_stratum": [{ "stratum": "standard", "document_code": "CTR", "contracts": 1, "current_usd": "9000.00" }],
+      "by_agency": [{ "agency": "Department of Cultural Affairs", "contracts": 1, "standard_contracts": 1, "standard_usd": "9000.00", "standard_child_order_usd": "0.00" }],
+      "by_award_method": [{ "award_method": "Small Purchase", "contracts": 1 }],
+      "by_fiscal_year": [{ "fiscal_year": 2019, "contracts": 1, "standard_contracts": 1, "standard_usd": "9000.00", "standard_child_order_usd": "0.00" }],
+      "current_above_original": [],
+      "registration_timing": { "contracts": 1, "with_both_dates": 1, "over_30_days": 0, "over_90_days": 0, "over_365_days": 0, "after_end_date": 1, "pool_contracts_not_read": 0 },
+      "as_subcontractor": null,
+      "contracts_list_cut": false,
+      "contract_list": [
+        ["CT-QUIET-1", "CTR", "standard", "Department of Cultural Affairs", "Exhibition design", "Small Purchase", "2018-01-01", "2018-06-01", "2018-07-01", "9000.00", "9000.00", "1"]
+      ]
+    }
+  ]
+}

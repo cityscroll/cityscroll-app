@@ -22,6 +22,7 @@
     "exams.browse@1",
     "procurement.oversight.get@1",
     "vendor.payments.get@1",
+    "vendor.contract_record.get@1",
     "bid_openings.browse@1",
     "capital.projects.get@1",
     "mta.contracts.get@1",
@@ -3196,6 +3197,255 @@
         {
           "input": {
             "company": "engineering"
+          },
+          "output": {
+            "availability": "several_matches",
+            "maximumMatches": 10
+          }
+        }
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "store_access": "provider-only"
+    },
+    {
+      "name": "get_vendor_contract_record",
+      "operation_class": "read",
+      "research_response": {
+        "maximum_bytes": 65536,
+        "byte_basis": "UTF-8 JSON tool result, including content and structuredContent",
+        "identifier_default": 10,
+        "identifier_maximum": 50,
+        "continuation": "Analysis: group.browse and filters.pagination. Other identifier arrays: counts and replay arguments in content, with identifier_offset/identifier_limit.",
+        "overflow": "An explicit tool error asks for a smaller page or narrower filters; civic facts are never silently removed."
+      },
+      "authority_class": "public_read",
+      "description": "What is this company's contract record with the City? Give a company name in any spelling. You get the printed spellings, the first and last fiscal year, how many distinct contracts, and the contracts and current registered dollars by stratum and document code, by agency, by award method, and by fiscal year. Amounts of different strata are not added. You also get contracts whose current amount is above the original, registration timing (more than 30, 90 and 365 days after the start date, and after the end date), a separate subcontractor block when the company is named on one, and one page of the contract list. A registered amount is a ceiling, not money the City paid. A spelling is not an identity. If several vendors match, it lists them and adds nothing up.",
+      "schema_reference": "vendor.contract_record.get@1",
+      "capability_reference": "vendor.contract_record.get@1",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "company": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240,
+            "description": "Company name, for example North Pier Builders Inc. Capitals, spacing and punctuation do not matter. A vendor id from browse_organizations also works."
+          },
+          "contract_offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Where the contract list page starts. Use next_offset from the previous answer."
+          },
+          "contract_limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 25,
+            "description": "How many contracts to return."
+          },
+          "identifier_path": {
+            "type": "string",
+            "maxLength": 1024,
+            "description": "JSON Pointer to the identifier array named by a continuation."
+          },
+          "identifier_offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Offset for identifier arrays only; use the returned continuation with unchanged result filters."
+          },
+          "identifier_limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10,
+            "description": "Maximum identifiers per array; counts and replay continuations accompany sampled arrays."
+          }
+        },
+        "required": [
+          "company"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "capability_reference",
+          "availability",
+          "company",
+          "measure",
+          "matched_by",
+          "record",
+          "matches",
+          "coverage",
+          "freshness",
+          "error"
+        ],
+        "properties": {
+          "capability_reference": {
+            "type": "string",
+            "const": "vendor.contract_record.get@1"
+          },
+          "availability": {
+            "type": "string",
+            "enum": [
+              "available",
+              "several_matches",
+              "not_found",
+              "unavailable"
+            ]
+          },
+          "company": {
+            "type": "string"
+          },
+          "measure": {
+            "type": "object",
+            "required": [
+              "id",
+              "label",
+              "definition"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "const": "registered_contract_amount"
+              },
+              "label": {
+                "type": "string"
+              },
+              "definition": {
+                "type": "string"
+              }
+            }
+          },
+          "matched_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "exact_name",
+              "company_name",
+              "only_match",
+              null
+            ]
+          },
+          "record": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "The company's contract record. Registered amounts are ceilings, not money paid. Strata are not added together."
+          },
+          "matches": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "maxItems": 10,
+            "items": {
+              "type": "object"
+            }
+          },
+          "coverage": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "freshness": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "record_dates": {
+            "type": "array",
+            "description": "When each kind of record behind this answer was last read from the City. state is behind when the copy is older than CityScroll allows; check city_page then.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "label",
+                "last_read_at",
+                "state",
+                "city_page"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "last_read_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "current",
+                    "behind",
+                    "unknown"
+                  ]
+                },
+                "city_page": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "bounds": {
+        "input": {
+          "companyMaximumLength": 240,
+          "contractOffset": "non-negative integer",
+          "contractLimit": 50
+        },
+        "output": {
+          "maximumPrintedNames": 12,
+          "maximumStrata": 24,
+          "maximumAgencies": 25,
+          "maximumAwardMethods": 20,
+          "maximumFiscalYears": 20,
+          "maximumAboveOriginal": 24,
+          "maximumStatuses": 8,
+          "maximumMatches": 10,
+          "maximumContracts": 50,
+          "maximumBytes": 57344
+        }
+      },
+      "examples": [
+        {
+          "input": {
+            "company": "North Pier Builders Inc"
+          },
+          "output": {
+            "availability": "available",
+            "matched_by": "exact_name",
+            "measure": "registered_contract_amount",
+            "contracts": 3
+          }
+        },
+        {
+          "input": {
+            "company": "north pier"
           },
           "output": {
             "availability": "several_matches",

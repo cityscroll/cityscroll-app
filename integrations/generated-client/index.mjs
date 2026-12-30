@@ -37,20 +37,22 @@ import schema17Input from "./schemas/procurement_oversight_get.input.schema.json
 import schema17Output from "./schemas/procurement_oversight_get.output.schema.json" with { type: "json" };
 import schema18Input from "./schemas/vendor_payments_get.input.schema.json" with { type: "json" };
 import schema18Output from "./schemas/vendor_payments_get.output.schema.json" with { type: "json" };
-import schema19Input from "./schemas/bid_openings_browse.input.schema.json" with { type: "json" };
-import schema19Output from "./schemas/bid_openings_browse.output.schema.json" with { type: "json" };
-import schema20Input from "./schemas/capital_projects_get.input.schema.json" with { type: "json" };
-import schema20Output from "./schemas/capital_projects_get.output.schema.json" with { type: "json" };
-import schema21Input from "./schemas/mta_contracts_get.input.schema.json" with { type: "json" };
-import schema21Output from "./schemas/mta_contracts_get.output.schema.json" with { type: "json" };
-import schema22Input from "./schemas/contracts_ending_browse.input.schema.json" with { type: "json" };
-import schema22Output from "./schemas/contracts_ending_browse.output.schema.json" with { type: "json" };
-import schema23Input from "./schemas/leads_list.input.schema.json" with { type: "json" };
-import schema23Output from "./schemas/leads_list.output.schema.json" with { type: "json" };
-import schema24Input from "./schemas/leads_get.input.schema.json" with { type: "json" };
-import schema24Output from "./schemas/leads_get.output.schema.json" with { type: "json" };
-import schema25Input from "./schemas/leads_cases_get.input.schema.json" with { type: "json" };
-import schema25Output from "./schemas/leads_cases_get.output.schema.json" with { type: "json" };
+import schema19Input from "./schemas/vendor_contract_record_get.input.schema.json" with { type: "json" };
+import schema19Output from "./schemas/vendor_contract_record_get.output.schema.json" with { type: "json" };
+import schema20Input from "./schemas/bid_openings_browse.input.schema.json" with { type: "json" };
+import schema20Output from "./schemas/bid_openings_browse.output.schema.json" with { type: "json" };
+import schema21Input from "./schemas/capital_projects_get.input.schema.json" with { type: "json" };
+import schema21Output from "./schemas/capital_projects_get.output.schema.json" with { type: "json" };
+import schema22Input from "./schemas/mta_contracts_get.input.schema.json" with { type: "json" };
+import schema22Output from "./schemas/mta_contracts_get.output.schema.json" with { type: "json" };
+import schema23Input from "./schemas/contracts_ending_browse.input.schema.json" with { type: "json" };
+import schema23Output from "./schemas/contracts_ending_browse.output.schema.json" with { type: "json" };
+import schema24Input from "./schemas/leads_list.input.schema.json" with { type: "json" };
+import schema24Output from "./schemas/leads_list.output.schema.json" with { type: "json" };
+import schema25Input from "./schemas/leads_get.input.schema.json" with { type: "json" };
+import schema25Output from "./schemas/leads_get.output.schema.json" with { type: "json" };
+import schema26Input from "./schemas/leads_cases_get.input.schema.json" with { type: "json" };
+import schema26Output from "./schemas/leads_cases_get.output.schema.json" with { type: "json" };
 import manifest from "./manifest.json" with { type: "json" };
 
 const SCHEMAS = new Map([
@@ -73,13 +75,14 @@ const SCHEMAS = new Map([
   ["exams.browse@1", { input: schema16Input, output: schema16Output }],
   ["procurement.oversight.get@1", { input: schema17Input, output: schema17Output }],
   ["vendor.payments.get@1", { input: schema18Input, output: schema18Output }],
-  ["bid_openings.browse@1", { input: schema19Input, output: schema19Output }],
-  ["capital.projects.get@1", { input: schema20Input, output: schema20Output }],
-  ["mta.contracts.get@1", { input: schema21Input, output: schema21Output }],
-  ["contracts.ending.browse@1", { input: schema22Input, output: schema22Output }],
-  ["leads.list@1", { input: schema23Input, output: schema23Output }],
-  ["leads.get@1", { input: schema24Input, output: schema24Output }],
-  ["leads.cases.get@1", { input: schema25Input, output: schema25Output }],
+  ["vendor.contract_record.get@1", { input: schema19Input, output: schema19Output }],
+  ["bid_openings.browse@1", { input: schema20Input, output: schema20Output }],
+  ["capital.projects.get@1", { input: schema21Input, output: schema21Output }],
+  ["mta.contracts.get@1", { input: schema22Input, output: schema22Output }],
+  ["contracts.ending.browse@1", { input: schema23Input, output: schema23Output }],
+  ["leads.list@1", { input: schema24Input, output: schema24Output }],
+  ["leads.get@1", { input: schema25Input, output: schema25Output }],
+  ["leads.cases.get@1", { input: schema26Input, output: schema26Output }],
 ]);
 const OPERATIONS = new Map(manifest.capabilities.map((operation) => [operation.reference, operation]));
 
@@ -238,6 +241,10 @@ export class IntegrationClient {
 
   async vendorPaymentsGet(input) {
     return this.#invoke("vendor.payments.get@1", input);
+  }
+
+  async vendorContractRecordGet(input) {
+    return this.#invoke("vendor.contract_record.get@1", input);
   }
 
   async bidOpeningsBrowse(input) {

@@ -25,6 +25,7 @@ import { procurementVendorFollowHref } from "./procurement_document.mjs";
 import { vendorFootprintScopeHref } from "./vendor_footprint.mjs";
 import { renderCiteOrReproduce } from "./cite_or_reproduce.mjs";
 import { CONTRACT_VALUE_NOTE, renderVendorPaidLede, vendorPaymentsOf } from "./vendor_payments_section.mjs";
+import { vendorContractRecordOf } from "./vendor_contract_record_section.mjs";
 import { vendorStem, vendorStemMatchKey } from "./vendor_stem.mjs";
 import { lookupRelationship, sharedAddressHref } from "./nys_vendor_relationship.mjs";
 import { formatHumanDate, humanDateText } from "./human_date.mjs";
@@ -271,6 +272,7 @@ export function buildVendorDocumentView(slug, browse, options = {}) {
     as_of: vendorDate(browse?.freshness?.as_of || browse?.freshness?.generated_at),
     corporate_entity: corporateEntity,
     payments: vendorPaymentsOf(browse),
+    contract_record: vendorContractRecordOf(browse),
   };
   if (!browse || browse.availability === "unavailable" || !Array.isArray(browse.results)) {
     return { ...base, state: "unavailable", name: stem, rows: [] };

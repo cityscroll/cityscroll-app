@@ -2118,6 +2118,23 @@
       ]
     },
     {
+      "dataset_id": "vendor-contract-record",
+      "tier": "wave3",
+      "git_commit": false,
+      "paths": [
+        "site/data/vendor-contract-record"
+      ],
+      "owner_files": [],
+      "served_reader_files": [
+        "capabilities/vendor_contract_record.mjs",
+        "tools/serve_local_mcp.mjs",
+        "worker/src/contracts.mjs",
+        "worker/src/lib/vendor_contract_record.mjs",
+        "worker/src/vendor_contract_record.mjs",
+        "worker/src/worker.mjs"
+      ]
+    },
+    {
       "dataset_id": "capital-project-history",
       "tier": "wave3",
       "git_commit": false,

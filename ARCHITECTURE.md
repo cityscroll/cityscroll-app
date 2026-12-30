@@ -379,6 +379,18 @@ as `input-sha256` beside the deployed `build-commit`. That read also returns eve
 cap a tool answer needs had cut long vendor lists and the totals under them
 ([`test/vendor_page_payments.test.mjs`](test/vendor_page_payments.test.mjs)).
 
+A company's contract record is the sibling read over the published vendor contract record.
+`vendor.contract_record.get@1` ([`capabilities/vendor_contract_record.mjs`](capabilities/vendor_contract_record.mjs)) answers
+`GET /vendor-contract-record?company=<name>` and the public read-only MCP tool `get_vendor_contract_record`.
+The answer gives the printed spellings, the first and last fiscal year, the distinct contracts, and the contracts
+and current registered dollars by stratum and document code, by agency, by award method and by fiscal year.
+Those amounts are ceilings, not money paid, and they are not added across strata. It also gives contracts whose
+current amount is above the original, registration timing, the separate subcontractor block, and one page of the
+contract list. The vendor page shows the short form after what the City paid, and leaves the section out when the
+release has no record for the name or cannot be read
+([`site/vendor_contract_record_section.mjs`](site/vendor_contract_record_section.mjs),
+[`test/vendor_page_contract_record.test.mjs`](test/vendor_page_contract_record.test.mjs)).
+
 A City capital project is one registered read, one page and one search, all over the published project histories.
 `capital.projects.get@1` ([`capabilities/capital_projects.mjs`](capabilities/capital_projects.mjs)) finds a project by
 budget number, project id or words from its name, and answers `GET /capital-projects?project=<number or name>` and the
