@@ -5,6 +5,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
+import { oversightFindingPage } from "../site/oversight_pages.mjs";
 import edge, { edgeRequestKind } from "../site/pages_edge.mjs";
 import { OVERSIGHT_FINDING_PAGES_PATH, OVERSIGHT_PAGE_SOURCE, oversightOutputs } from "../tools/build_oversight_page.mjs";
 import {
@@ -338,4 +339,18 @@ test("published bid figures that cannot be read or used leave every page as it w
     assert.equal(await (await visit("/oversight/", {}, answerWith)).text(), read("site/oversight/index.html"), `case ${index}`);
     assert.equal(await (await visit("/llms.txt", {}, answerWith)).text(), read("site/llms.txt"), `case ${index}`);
   }
+});
+
+test("a finding that counts a closed and an open fiscal year of payments names both", () => {
+  const document = structuredClone(indicators);
+  const two = (id, change) => {
+    for (const form of ["overview", "detail"]) change(document.indicators[id][form].vintage);
+    return decode(oversightFindingPage(document, PROCUREMENT_OVERSIGHT_PAGE_SLUGS[id]).html);
+  };
+  const orders = two("purchase_order_threshold_bunching", (vintage) => { vintage.fiscal_years = [2026, 2027]; });
+  assert.match(orders, /exactly \$20,000 in fiscal years 2026 and 2027, /);
+  assert.match(orders, /Fiscal years 2026 and 2027\./);
+  assert.match(two("sub_vendor_reporting", (vintage) => { vintage.spending_fiscal_years.last = 2027; }), /Payments in fiscal years 2026 and 2027; contracts from fiscal years/);
+  assert.match(two("registration_retroactivity", (vintage) => { vintage.spending_window.fiscal_years = [2026, 2027]; }), /Payments in fiscal years 2026 and 2027\./);
+  assert.match(answer(pageFor("purchase_order_threshold_bunching")), /exactly \$20,000 in fiscal year 2026, /);
 });

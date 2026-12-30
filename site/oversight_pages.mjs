@@ -26,6 +26,8 @@ export const LLMS_TEXT_PATH = "site/llms.txt";
 /** The findings a job publishes again between builds of the site. */
 export const REFRESHED_FINDING_SLUGS = Object.freeze([
   "bid_competition", "city_record_notice_timing", "capital_project_overruns", "audit_recommendation_accountability",
+  "purchase_order_threshold_bunching", "sub_vendor_reporting", "renewal_chains", "registration_retroactivity",
+  "award_method_drift", "market_concentration",
 ].map((id) => PROCUREMENT_OVERSIGHT_PAGE_SLUGS[id]));
 
 const MONTHS = [
@@ -139,6 +141,10 @@ function orderComparison(figures, code) {
   return row;
 }
 
+/** The fiscal years of payments counted: the last one closed, and the one now open once it is read. */
+const fiscalYears = (years) => `iscal year${years.length > 1 ? "s" : ""} ${years.join(" and ")}`;
+const yearsFrom = ({ first, last }) => Array.from({ length: last - first + 1 }, (_, index) => first + index);
+
 const MEASURES = [
   {
     id: "purchase_order_threshold_bunching",
@@ -146,7 +152,7 @@ const MEASURES = [
     title: () => "Small purchase orders bunch at the $20,000 limit",
     answer: (f, d, v) => {
       const level = orderComparison(f, "POC").order_level.target;
-      return `${whole(level.exactly_at)} purchase orders of one kind (POC) were for exactly $20,000 in fiscal year ${v.fiscal_years.join(", ")}, ${whole(level.within_window_below)} came in within $100 below it and ${level.within_window_above ? whole(level.within_window_above) : "none"} within $100 above.`;
+      return `${whole(level.exactly_at)} purchase orders of one kind (POC) were for exactly $20,000 in f${fiscalYears(v.fiscal_years)}, ${whole(level.within_window_below)} came in within $100 below it and ${level.within_window_above ? whole(level.within_window_above) : "none"} within $100 above.`;
     },
     table: (f) => {
       const row = (label, limit, level) => [label, limit, count(level.exactly_at), count(level.within_window_below), count(level.within_window_above)];
@@ -189,7 +195,7 @@ const MEASURES = [
       "That any order was split to stay under a ceiling, or that a rule was broken. A cluster at the ceiling is a reason to read the orders.",
       "Which agency or vendor placed the orders. The counts are citywide.",
     ],
-    dated: (v) => `Fiscal year ${v.fiscal_years.join(", ")}.`,
+    dated: (v) => `F${fiscalYears(v.fiscal_years)}.`,
   },
   {
     id: "sub_vendor_reporting",
@@ -212,19 +218,19 @@ const MEASURES = [
     note: (f) => `Of the subcontract records that are listed, ${of(f.reporting_gaps.no_payments_submitted_rows, f.reporting_gaps.total_sub_contract_rows)} (${percent(f.reporting_gaps.no_payments_submitted_row_share)}) show no payment reported.`,
     read: (v, reads) => ({ label: "Records read", on: reads.read_on }),
     sources: [["Checkbook NYC", "https://www.checkbooknyc.com/"]],
-    measures: "Prime contractors on many City contracts report their subcontractors and what they pay them, and Checkbook NYC publishes those reports. This counts subcontract records with no payment reported, prime contracts that say they use subcontractors and list none, and prime contracts where the reported subcontractor payments in a year come to more than half of what the prime itself was paid.",
+    measures: "Prime contractors on many City contracts report their subcontractors and what they pay them, and Checkbook NYC publishes those reports. This counts subcontract records with no payment reported, prime contracts that say they use subcontractors and list none, and prime contracts where the reported subcontractor payments come to more than half of what the prime itself was paid.",
     figures: (f) => [
       ["Subcontract records", whole(f.reporting_gaps.total_sub_contract_rows)],
       ["With no payment reported", `${whole(f.reporting_gaps.no_payments_submitted_rows)} (${percent(f.reporting_gaps.no_payments_submitted_row_share)}), worth ${dollars(f.reporting_gaps.no_payments_submitted_amount_usd)}`],
       ["Prime contracts that declare subcontractors and list none", `${of(f.reporting_gaps.declared_yes_without_sub_rows, f.reporting_gaps.declared_yes_total_primes)} (${percent(f.reporting_gaps.declared_yes_missing_row_rate)})`],
-      ["Subcontracts paid more in the year than their reported total to date", of(f.paid_to_date_discrepancy.paid_in_year_above_largest_paid_to_date, f.paid_to_date_discrepancy.sub_contracts_with_payments_in_year)],
+      ["Subcontracts paid more in the years counted than their reported total to date", of(f.paid_to_date_discrepancy.paid_in_year_above_largest_paid_to_date, f.paid_to_date_discrepancy.sub_contracts_with_payments_in_year)],
       ["Prime contracts with subcontractor payments above half of their own", of(f.pass_through_concentration.combined_high_pass_through.prime_contracts, f.pass_through_concentration.prime_contracts_with_sub_payments)],
     ],
     limits: [
       "That a subcontractor went unpaid. A blank can mean the prime contractor has yet to file.",
       "That a contract which passes most of its money to subcontractors is improper. Some contracts are written that way.",
     ],
-    dated: (v) => `Payments in fiscal year ${v.spending_fiscal_years.last}; contracts from fiscal years ${v.contracts_fiscal_years.first} to ${v.contracts_fiscal_years.last}.`,
+    dated: (v) => `Payments in f${fiscalYears(yearsFrom(v.spending_fiscal_years))}; contracts from fiscal years ${v.contracts_fiscal_years.first} to ${v.contracts_fiscal_years.last}.`,
   },
   {
     id: "renewal_chains",
@@ -748,12 +754,12 @@ const MEASURES = [
       "That work began before the City approved it. A late registration can follow review by several City offices, a budget clearance, or an amendment, as well as a late submission.",
       "That a contract registered after its end date was unauthorized work. Registration notes, renewal records and emergency waivers can explain the date.",
       "That master agreements, Council and borough discretionary awards, public utilities, required purchases and purchases from other governments are free of the pattern. They are counted beside ordinary contracts and shown with them.",
-      "That a payment dated before registration, or before the start date, was improper. It can be a carryover, an authorized advance or a posting adjustment. Payments here are for one fiscal year only.",
+      "That a payment dated before registration, or before the start date, was improper. It can be a carryover, an authorized advance or a posting adjustment. Payments here cover only the fiscal years named on this page.",
       "That the printed start date is the day work began. A date entered with the wrong century, or a lease that began long before it was registered, is still counted in the band those printed dates give.",
       "That an ordinary contract is with a private vendor, or that the agency chose the award method freely. Public bodies are set aside by a short list of names, and a public body that is not on it stays in the ordinary group.",
       "Anything about contracts that are not registered expense contracts in Checkbook NYC, or about a contract after the day these records were counted.",
     ],
-    dated: (v) => `Fiscal year ${v.spending_window.fiscal_years.join(", ")}.`,
+    dated: (v) => `Payments in f${fiscalYears(v.spending_window.fiscal_years)}.`,
     more: (f, d) => ({
       summary: "Agencies registering late",
       caption: "Agencies with the most contracts registered after the end date",

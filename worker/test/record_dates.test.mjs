@@ -84,6 +84,16 @@ test("audit recommendations and M/WBE reports are dated apart, so neither read h
   ]);
 });
 
+test("a missed weekly read of Checkbook NYC shows, and older contract lists do not hide a fresh one", () => {
+  const indicators = [
+    { records_read: { "Checkbook NYC contract history": "2026-12-18" } },
+    { records_read: { "Contracts and awards on CityScroll": "2026-12-22", "Checkbook NYC payments of fiscal year 2026": "closed year, read December 29, 2026" } },
+  ];
+  assert.deepEqual(dates("get_procurement_oversight", { indicators }), [
+    ["oversight_contracts", "2026-12-18", "behind"], ["oversight_contract_lists", "2026-12-22", "current"],
+  ]);
+});
+
 test("community board meetings read December 10 are behind, and the answer opens with the City's page", () => {
   const result = {
     availability: "complete", results: [], applied_filters: {},

@@ -61,6 +61,7 @@ export const RECORD_DATE_READINGS = Object.freeze([
   reading("mta-contracts", "get_mta_contracts", { contract: "C3PSC-96-2439" }, ["mta_annual_contracts"]),
   pagedReading("oversight", "get_procurement_oversight", [{}, { offset: 12 }], [
     "oversight_contracts",
+    "oversight_contract_lists",
     "oversight_notices",
     "oversight_bids",
     "oversight_bid_documents",
