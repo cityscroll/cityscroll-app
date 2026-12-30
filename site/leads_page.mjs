@@ -56,6 +56,8 @@ export function leadsRoute(pathname) {
     if (parsed.hasAt) return { kind: "lead", slug: parsed.id, at: parsed.at, card: true, slash: false };
     return { kind: "lead", slug: card[1], card: true, slash: false };
   }
+  const casesCsv = /^\/leads\/([^/]+)\/cases\.csv$/.exec(value);
+  if (casesCsv) return { kind: "lead-cases-csv", slug: casesCsv[1], slash: false };
   const detail = /^\/leads\/([^/]+?)(\/)?$/.exec(value);
   if (detail) {
     const parsed = parseDatedSegment(detail[1]);
