@@ -187,25 +187,29 @@ test("an agency with no resolved row has no section", () => {
   assert.equal(renderAgencyContractingFindings(reading), "");
 });
 
-test("the published oversight read model fills 85 of the 91 agency pages", () => {
+// The daily refresh adds agency pages and moves the counts, so this states the
+// rule rather than one day's totals: a page shows findings exactly when a
+// published row names its agency.
+test("an agency page shows contracting findings exactly when a published row names the agency", () => {
   const oversight = JSON.parse(readFileSync(join(ROOT, "site/data/procurement_oversight_indicators.json"), "utf8"));
   const crosswalk = JSON.parse(readFileSync(join(ROOT, "worker/src/data/agency_crosswalk.json"), "utf8"));
   const rows = publisherAgencyRows(crosswalk);
   const pages = readdirSync(join(ROOT, "site/agencies")).filter((name) => name !== "index.html");
-  assert.equal(pages.length, 91);
-  const filled = new Set();
-  for (const indicator of oversight.indicators ? Object.values(oversight.indicators) : []) {
+  const named = new Map();
+  for (const [id, indicator] of Object.entries(oversight.indicators || {})) {
     const table = indicator.agency_rows;
     if (!table) continue;
     const agencyIndex = table.columns.indexOf("agency");
     for (const row of table.rows) {
-      const identity = reconcileAgencyIdentity(row[agencyIndex], rows);
-      if (pages.includes(identity.canonical_id)) filled.add(identity.canonical_id);
+      const agency = reconcileAgencyIdentity(row[agencyIndex], rows).canonical_id;
+      named.set(agency, (named.get(agency) || new Set()).add(id));
     }
   }
-  assert.equal(filled.size, 85);
+  const filled = pages.filter((page) => projectAgencyContractingFindings(page, oversight, rows));
+  assert.deepEqual(filled, pages.filter((page) => named.has(page)));
+  assert.ok(filled.length / pages.length > 0.85, `${filled.length} of ${pages.length} agency pages show findings`);
   const parks = projectAgencyContractingFindings("parks-and-recreation", oversight, rows);
-  assert.equal(parks.findings.length, 4);
+  assert.equal(parks.findings.length, named.get("parks-and-recreation").size);
   assert.ok(parks.findings.every((finding) => finding.lines.length === 1));
   const boards = projectAgencyContractingFindings("community-boards", oversight, rows);
   const collapsed = boards.findings.filter((finding) => finding.lines.length === 0);

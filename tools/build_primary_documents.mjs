@@ -28,7 +28,7 @@ import { eligibleCityRecordMeetings } from "../site/city_record_meeting.mjs";
 import { normalizeHearing } from "../worker/src/lib/hearings.mjs";
 import { EXAMS_SURFACE, PEOPLE_ORGANIZATIONS_SURFACE, STAFFING_SURFACE } from "../site/browse_surface_contracts.mjs";
 import { buildPeopleOrganizationsReadModel } from "../site/people_organizations_read_model.mjs";
-import { buildConsultationCollection, buildConsultationDetail, renderConsultationCollectionDocument, renderConsultationDetailDocument } from "../site/consultation_documents.mjs";
+import { consultationPages } from "./lib/consultation_pages.mjs";
 import { buildObserveSurface, renderObserveDocument } from "../site/government_observe.mjs";
 
 /** The English strings the client script uses, read from `site/i18n.js`. */
@@ -208,9 +208,7 @@ export function primaryDocumentOutputs(options = {}) {
   };
   const outputs = [output("now", buildNowDocument(shell, nowSources, { strings: englishStrings() }))];
   outputs.push(output("observe", renderObserveDocument(buildObserveSurface(sharedMeetings))));
-  const consultationView = buildConsultationCollection();
-  outputs.push(output("consultations", renderConsultationCollectionDocument(consultationView)));
-  for (const record of consultationView.records) outputs.push(output(`consultations/${record.id}`, renderConsultationDetailDocument(buildConsultationDetail(record.id))));
+  outputs.push(...consultationPages().map(([path, page]) => output(path, page)));
   outputs.push(output("search", buildSearchDocument(shell)));
   const staffingExams = json("/data/staffing_exams.json");
   const awards = json("/data/ocp_awards_warehouse_lookup.json");

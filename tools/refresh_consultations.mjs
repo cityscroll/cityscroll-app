@@ -1,7 +1,9 @@
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { acquireConsultationSources, acquireExtendedConsultations } from "../site/consultation_acquisition.mjs";
+import { currentConsultations } from "../site/consultation_documents.mjs";
+import { consultationPages } from "./lib/consultation_pages.mjs";
 
 const defaultRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 
@@ -24,7 +26,16 @@ export async function runConsultationRefresh({ root = defaultRoot, asOf = new Da
     materialization = { ...materialization, extended_consultations: extended.extended_consultations };
     observations = [...observations, ...extended.observations];
   }
-  if (materialization) writeFileSync(output, `${JSON.stringify(materialization, null, 2)}\n`);
+  if (materialization) {
+    writeFileSync(output, `${JSON.stringify(materialization, null, 2)}\n`);
+    // Each page prints the time of the reading it was made from. The hosted
+    // refresh leaves out the build step that writes them, because that step
+    // also writes a pinned meetings file, so they are written here.
+    for (const [path, page] of consultationPages(currentConsultations(materialization))) {
+      mkdirSync(join(root, "site", path), { recursive: true });
+      writeFileSync(join(root, "site", path, "index.html"), page);
+    }
+  }
   // Soft-only failures (Microsoft Forms loading shells) rematerialize and stay
   // green; blocking publisher failures preserve last-good and fail visibly.
   const status = (result.receipt.blocking_failures || 0) > 0 ? "degraded" : "succeeded";
