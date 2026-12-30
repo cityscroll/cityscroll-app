@@ -1267,6 +1267,11 @@
         "kept": "changed-by-hand",
         "reason": "No copy is published. The site answered that it has none on December 30, 2026."
       },
+      "leads/history.json": {
+        "kept": "refreshed",
+        "job": "city-record-findings",
+        "record_kind": "oversight_notices"
+      },
       "legal_code/manifest.json": {
         "kept": "refreshed",
         "job": "small-city-files",
