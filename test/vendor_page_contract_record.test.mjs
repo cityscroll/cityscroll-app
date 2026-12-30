@@ -119,3 +119,15 @@ test("a page with a contract record does not say no contracts match the name", a
   const none = textOf(renderVendorCapabilityPage({ ...view, contract_record: null }));
   assert.match(none, /No contracts match this vendor name/);
 });
+
+test("the five-column agency table keeps a readable agency name", async () => {
+  const view = buildVendorDocumentView("AECOM", await readApi(deployment()), { dosLookup: null });
+  const html = renderVendorContractRecord(view.contract_record);
+  assert.equal((html.match(/<div class="vendor-contract-record-scroll" role="region" tabindex="0" aria-label="[^"]+"><table /g) || []).length, 2);
+  const css = readFileSync(new URL("../site/civic-documents.css", import.meta.url), "utf8");
+  const rule = (selector) => (css.match(new RegExp(`${selector.replaceAll(".", "\\.")} \\{([^}]*)\\}`)) || [])[1] || "";
+  assert.match(rule(".vendor-contract-record-scroll"), /overflow-x: auto/);
+  assert.match(rule(".vendor-contract-record-table thead th"), /white-space: normal/);
+  assert.match(rule(".vendor-contract-record-table th:first-child"), /overflow-wrap: break-word/);
+  assert.match(rule(".vendor-contract-record-table th:first-child"), /min-width: /);
+});

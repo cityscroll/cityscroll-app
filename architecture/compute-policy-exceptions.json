@@ -12480,7 +12480,7 @@
       },
       "evidence_digest": "2b80f2e85a3a0f5769c0102dac0e69c8d5ef46a7f69978a783ee9883fc54efcd",
       "expires_at": "2027-12-31",
-      "code_digest": "f46a00e58de20e93a4a264ebdc38e02839dc64a4c1af66e6d7247f92338fa901"
+      "code_digest": "36ffef804a20e1ce998162acf2895f7a56c46dc38a5f935d559beccd672c2585"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12526,7 +12526,7 @@
         }
       },
       "expires_at": "2027-12-31",
-      "code_digest": "d741a78c896375f8a21197586d7fdafb6354053e886dbe72e4b16392ff20f372",
+      "code_digest": "f2b26cb2686860679a23ac819c996e16425d9e2ab0d2b1ec7b54bbc5c4f4392f",
       "evidence_digest": "7c65f60c215a5a8f19059e82baf2a82b4d47f005d63c41b691e241afaa89b372"
     },
     {
