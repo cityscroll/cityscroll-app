@@ -2,7 +2,7 @@
   "schema": "cityscroll.money_open_solicitations.v1",
   "schema_version": 1,
   "delivery_tier": "inline-at-build",
-  "generated_at": "2026-12-30T15:53:55.834Z",
+  "generated_at": "2026-12-30T16:51:17.674Z",
   "open_as_of": "2026-12-30",
   "source": {
     "name": "City Record Online",
@@ -15060,12 +15060,12 @@
     "by_reason": {
       "joined_l3": 67,
       "no_pin": 5,
-      "pin_not_joined": 123,
+      "pin_not_joined": 126,
       "joined_unmatched": 0,
       "joined_no_label": 0,
       "ambiguous_epin": 0,
       "category_index_unavailable": 0,
-      "rfx_unavailable": 10,
+      "rfx_unavailable": 3,
       "rfx_empty": 0
     },
     "by_join_method": {
@@ -15074,12 +15074,13 @@
       "pin_prefix_of_epin": 0,
       "epin_prefix_of_pin": 0
     },
-    "rfx_rows": 12792,
+    "rfx_rows": 11439,
     "rfx_epins": 11439,
     "rfx_read": {
-      "mode": "live",
+      "mode": "committed_slice",
       "observed_at": "2026-12-30T15:25:09.983Z",
-      "as_of": "2026-12-30"
+      "as_of": "2026-12-30",
+      "live_failure": "rfx-http-403"
     }
   },
   "work_site_coverage": {
@@ -15091,7 +15092,7 @@
     "source": "city_record_notice_text",
     "source_url": "https://data.cityofnewyork.us/d/dg92-zbpx",
     "as_of": "2026-12-30",
-    "observed_at": "2026-12-30T15:53:55.834Z",
+    "observed_at": "2026-12-30T16:51:17.674Z",
     "open_notices": 205,
     "available": 8,
     "missing": 197,
@@ -15144,7 +15145,7 @@
     "source": "city_record_notice_title_description_agency_code",
     "source_url": "https://data.cityofnewyork.us/d/dg92-zbpx",
     "as_of": "2026-12-30",
-    "observed_at": "2026-12-30T15:53:55.834Z",
+    "observed_at": "2026-12-30T16:51:17.674Z",
     "open_notices": 205,
     "available": 101,
     "missing": 104,
@@ -15210,7 +15211,7 @@
       "printout_3"
     ],
     "as_of": "2026-12-30",
-    "observed_at": "2026-12-30T15:53:55.834Z",
+    "observed_at": "2026-12-30T16:51:17.674Z",
     "reader_states": [
       "goal_published",
       "goal_published_requirement_not_applicable",
