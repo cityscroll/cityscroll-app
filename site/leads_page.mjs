@@ -1,0 +1,422 @@
+// The Leads front page: where the City's published records disagree.
+//
+// It is made on request from the lead file the site publishes, read through
+// the same list a program gets, so the page and an assistant give the same
+// counts. No figure is worked out here except a share of a whole, from the two
+// numbers printed beside it. The filters are links, so they work without a
+// script. The script on the page only saves the round trip.
+
+import { LEADS_LIMITS, LEAD_MATCH_STATUSES, listLeads, normalizeLeadsListInput } from "../capabilities/leads.mjs";
+import { PROCUREMENT_OVERSIGHT_PAGE_SLUGS } from "../capabilities/procurement_oversight.mjs";
+import { officialSourceLink } from "./affordance_grammar.mjs";
+import { renderCivicDocumentAssets, renderCivicDocumentMast, renderNodeFooter } from "./civic_document_chrome.mjs";
+
+export const LEADS_PAGE_PATH = "/leads/";
+export const LEADS_PAGE_URL = "https://cityscroll.org/leads/";
+export const LEADS_PAGE_DATA_PATH = "/data/leads.json";
+/** How many leads the feed shows before the visitor asks for all of them. */
+export const LEADS_FEED_SHOWN = 8;
+/** Where the closing line sends a reader who asks how a lead is made. */
+export const LEADS_METHOD_HREF = "/oversight/#reading-the-labels";
+
+const HEADLINE = "Where the City's records disagree";
+const SENTENCE = "A lead is a reason to look. Each one says what was read, how many, and the ordinary explanation.";
+const DESCRIPTION = "Counts of New York City public records that disagree with each other or with a rule. Each lead says what was read, how many, and the ordinary explanation.";
+const LOOK_UP_LABEL = "Look up a lot, a vendor, an agency or a notice";
+// A lead that is also a contracting finding keeps the finding's slug, and that page is its fuller account.
+const FINDING_SLUGS = new Set(Object.values(PROCUREMENT_OVERSIGHT_PAGE_SLUGS));
+const LABEL_WORDS = Object.freeze({ accepted: "accepted", candidate: "candidate", contradicted: "contradicted", shared_name: "shared name" });
+
+const FORMAT_NUMBER = new Intl.NumberFormat("en-US", { maximumSignificantDigits: 21 });
+const FORMAT_DAY = new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "short", day: "numeric", year: "numeric" });
+
+const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+const number = (value) => FORMAT_NUMBER.format(value);
+const kindSlug = (kind) => String(kind).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const crossSlug = (kinds) => kinds.map(kindSlug).join(",");
+const day = (civilDay) => `<time datetime="${esc(civilDay)}">${esc(FORMAT_DAY.format(new Date(`${civilDay}T00:00:00Z`)))}</time>`;
+
+/** What a Leads address asks for, or null when it is another page. */
+export function leadsRoute(pathname) {
+  const match = /^\/leads(\/)?$/.exec(String(pathname || ""));
+  return match ? { slash: Boolean(match[1]) } : null;
+}
+
+/** Every lead the list gives for a filter, in publication order, with the last page read. */
+function everyLead(document, filter = {}) {
+  const leads = [];
+  let offset = 0;
+  let page = null;
+  while (offset !== null) {
+    page = listLeads(document, { ...filter, limit: LEADS_LIMITS.maximum, offset });
+    leads.push(...page.leads);
+    offset = page.next_offset;
+  }
+  return { leads, page };
+}
+
+/** The filters an address names. A value the list does not declare narrows nothing. */
+function readFilter(search) {
+  const params = new URLSearchParams(search);
+  const filter = { mismatch: null, cross: null, all: params.get("show") === "all" };
+  for (const name of ["mismatch", "cross"]) {
+    const value = String(params.get(name) || "").slice(0, LEADS_LIMITS.filterMaximumLength);
+    if (!value) continue;
+    try {
+      filter[name] = normalizeLeadsListInput({ [name]: value })[name];
+    } catch {
+      // Not a declared kind: the page shows every lead.
+    }
+  }
+  return filter;
+}
+
+/** The address of one view of the feed. Each view is the same page, narrowed. */
+export function leadsPageHref({ mismatch = null, cross = null, all = false } = {}) {
+  const params = new URLSearchParams();
+  if (mismatch) params.set("mismatch", kindSlug(mismatch));
+  if (cross) params.set("cross", crossSlug(cross));
+  if (all) params.set("show", "all");
+  const query = params.toString();
+  return query ? `${LEADS_PAGE_PATH}?${query}` : LEADS_PAGE_PATH;
+}
+
+const newestRead = (lead) => lead.what_was_read.map((reading) => reading.read_on).sort().at(-1);
+
+/**
+ * Everything the page prints, taken from the list. The featured lead is the
+ * one with the newest read; among leads read the same day the first published
+ * stands.
+ */
+export function leadsFrontPageView(document, search = "") {
+  const { leads, page } = everyLead(document);
+  const filter = readFilter(search);
+  const narrowed = filter.mismatch || filter.cross
+    ? everyLead(document, { ...(filter.mismatch && { mismatch: filter.mismatch }), ...(filter.cross && { cross: filter.cross }) }).leads
+    : leads;
+  const matching = new Set(narrowed.map((lead) => lead.slug));
+  const limit = filter.all ? matching.size : Math.min(LEADS_FEED_SHOWN, matching.size);
+  let seen = 0;
+  return {
+    generated_at: page.generated_at,
+    record_kinds: page.record_kinds,
+    filter,
+    total: leads.length,
+    matching: matching.size,
+    shown: limit,
+    featured: leads.length ? leads.reduce((best, lead) => (newestRead(lead) > newestRead(best) ? lead : best)) : null,
+    chips: page.mismatch_kinds.map((kind) => ({
+      kind,
+      slug: kindSlug(kind),
+      count: leads.filter((lead) => lead.mismatch_kind === kind).length,
+      selected: filter.mismatch === kind,
+    })),
+    leads: leads.map((lead) => {
+      const matches = matching.has(lead.slug);
+      if (matches) seen += 1;
+      return { ...lead, visible: matches && seen <= limit };
+    }),
+  };
+}
+
+const STYLE = `
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--font-body)}
+.leads{max-width:1180px;margin:auto;padding:0 28px 72px}
+.leads h1,.leads h2,.leads h3{font-family:var(--font-display);letter-spacing:-.01em;line-height:1.15;margin:0;overflow-wrap:anywhere}
+.leads p{margin:0}
+.leads a{color:var(--color-action);text-underline-offset:3px}
+.leads a:hover{color:var(--color-action-hover)}
+.leads [hidden]{display:none!important}
+.leads .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.leads-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;padding:48px 0 8px;align-items:start}
+.leads-hero h1{font-size:clamp(2.1rem,5.4vw,3.6rem);letter-spacing:-.025em;line-height:1.05}
+.leads-sentence{font-size:1.15rem;line-height:1.5;color:var(--ink-soft);margin-top:16px!important;max-width:34em}
+.leads-card{background:var(--card);border:1px solid var(--rule);border-radius:12px}
+.leads-featured{padding:20px 22px;border-top:4px solid var(--color-brand)}
+.leads-featured h2{font-size:1.4rem;line-height:1.2;margin-top:10px}
+.leads-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.leads-kind{font:600 .72rem/1.4 var(--ui);letter-spacing:.04em;color:var(--color-brand);background:var(--cs-action-tint);border:1px solid var(--cs-action-tint-border);border-radius:5px;padding:2px 7px;white-space:nowrap}
+.leads-x{color:var(--muted);font-size:.75rem}
+.leads-tag{font:600 .72rem/1.4 var(--ui);color:var(--card);background:var(--color-brand);border-radius:5px;padding:2px 7px}
+.leads-whole{margin-top:12px}
+.leads-bar{height:8px;background:var(--paper-2);border-radius:4px;overflow:hidden}
+.leads-bar i{display:block;height:100%;min-width:4px;background:var(--color-action);border-radius:4px}
+.leads-whole p{display:flex;justify-content:space-between;gap:12px;font-size:.84rem;line-height:1.45;color:var(--muted);margin-top:5px}
+.leads-whole b{color:var(--ink);font-weight:600}
+.leads-share{white-space:nowrap}
+.leads-read{font-size:.84rem;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
+.leads-read .ui-official-source-link.ui-official-source-link{display:inline;color:var(--muted)}
+.leads-featured .leads-read{margin-top:12px}
+.leads-open{display:inline-block;margin-top:10px;font-weight:600}
+.leads-section{padding-top:44px}
+.leads-section h2{font-size:1.75rem}
+.leads-sub{color:var(--ink-soft);margin-top:8px!important;max-width:45em}
+.leads-filter{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:20px}
+.leads-filter-label{font:700 .72rem/1.4 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.leads-chips{display:flex;gap:8px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.leads a.leads-chip{display:inline-flex;align-items:center;gap:7px;min-height:36px;box-sizing:border-box;border:1px solid var(--rule-strong);background:var(--card);border-radius:999px;padding:5px 13px;font:500 .875rem/1.3 var(--ui);color:var(--ink-soft);text-decoration:none}
+.leads a.leads-chip:hover{border-color:var(--color-action);color:var(--color-action)}
+.leads a.leads-chip[aria-current]{background:var(--color-brand);border-color:var(--color-brand);color:var(--card)}
+.leads-chip:focus-visible,.leads-more:focus-visible,.leads-lookup button:focus-visible{outline:2px solid var(--color-action);outline-offset:3px}
+.leads-status{font-size:.875rem;color:var(--muted);margin-top:12px!important}
+.leads-feed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;list-style:none;margin:16px 0 0;padding:0}
+.leads-row{padding:18px 20px 16px;display:flex;flex-direction:column;gap:10px}
+.leads-row:focus{outline:2px solid var(--color-action);outline-offset:3px}
+.leads-row h3{font-size:1.15rem;line-height:1.25}
+.leads-row .leads-whole{margin-top:0}
+.leads-labels,.leads-usual{font-size:.875rem;color:var(--ink-soft)}
+.leads-labels b,.leads-usual b{color:var(--ink);font-weight:600}
+.leads-row .leads-read{margin-top:auto;padding-top:4px}
+.leads a.leads-more{display:flex;justify-content:center;align-items:center;min-height:44px;box-sizing:border-box;margin-top:16px;border:1.5px solid var(--color-action);border-radius:8px;background:var(--card);font-weight:600;text-decoration:none}
+.leads a.leads-more:hover{background:var(--cs-action-tint)}
+.leads-lookup{display:flex;gap:8px;flex-wrap:wrap;max-width:640px;margin-top:14px}
+.leads-lookup-label{display:block;font:600 1.4rem/1.2 var(--font-display);color:var(--ink)}
+.leads-lookup input{flex:1 1 240px;min-width:0;min-height:46px;box-sizing:border-box;padding:10px 14px;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--rule-strong);border-radius:8px}
+.leads-lookup input:focus{outline:3px solid var(--cs-action-tint-border);border-color:var(--color-action)}
+.leads-lookup button{min-height:46px;padding:10px 20px;font:600 1rem/1.3 var(--ui);color:var(--card);background:var(--color-action);border:0;border-radius:8px;cursor:pointer}
+.leads-lookup button:hover{background:var(--color-action-hover)}
+.leads-closing{margin-top:36px!important;padding-top:20px;border-top:1px solid var(--rule);color:var(--ink-soft);max-width:45em}
+.leads .node-footer{margin-top:48px}
+@media(max-width:900px){
+.leads{padding:0 18px 56px}
+.leads-hero{grid-template-columns:1fr;gap:18px;padding-top:22px}
+.leads-sentence{font-size:1.05rem;margin-top:10px!important}
+.leads-featured{padding:16px 18px}
+.leads-featured h2{font-size:1.25rem}
+.leads-feed{grid-template-columns:1fr}
+.leads-section{padding-top:36px}
+.leads-section h2{font-size:1.45rem}
+.leads a.leads-chip{min-height:44px}
+}
+`;
+
+// The same view the server draws, redrawn in place when a filter is chosen.
+const SCRIPT = `(() => {
+  const feed = document.querySelector("[data-leads-feed]");
+  if (!feed || !window.history || !history.pushState) return;
+  const cap = Number(feed.dataset.leadsShown);
+  const kinds = JSON.parse(feed.dataset.leadsKinds);
+  const rows = Array.from(feed.querySelectorAll("[data-lead]"));
+  const chips = Array.from(document.querySelectorAll("[data-leads-chip]"));
+  const more = document.querySelector("[data-leads-more]");
+  const status = document.querySelector("[data-leads-status]");
+  const clear = document.querySelector("[data-leads-clear]");
+  const none = document.querySelector("[data-leads-none]");
+  const key = (value) => String(value || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const pair = (value) => value.split(",").sort().join(",");
+  const address = (state) => {
+    const params = new URLSearchParams();
+    if (state.mismatch) params.set("mismatch", state.mismatch);
+    if (state.cross) params.set("cross", state.cross);
+    if (state.all) params.set("show", "all");
+    const query = params.toString();
+    return query ? "/leads/?" + query : "/leads/";
+  };
+  const read = () => {
+    const params = new URLSearchParams(location.search);
+    const mismatch = key(params.get("mismatch"));
+    const cross = String(params.get("cross") || "").split(",").map(key);
+    return {
+      mismatch: chips.some((chip) => chip.dataset.leadsChip === mismatch) ? mismatch : "",
+      cross: cross.length === 2 && cross.every((kind) => kinds[kind]) ? cross.join(",") : "",
+      all: params.get("show") === "all",
+    };
+  };
+  const draw = () => {
+    const state = read();
+    const matching = rows.filter((row) => (!state.mismatch || row.dataset.mismatch === state.mismatch)
+      && (!state.cross || pair(row.dataset.cross) === pair(state.cross)));
+    const limit = state.all ? matching.length : Math.min(cap, matching.length);
+    rows.forEach((row) => { const at = matching.indexOf(row); row.hidden = at < 0 || at >= limit; });
+    let words = limit + " of " + rows.length + " leads";
+    chips.forEach((chip) => {
+      const on = chip.dataset.leadsChip === state.mismatch;
+      if (on) { chip.setAttribute("aria-current", "true"); words += " \\u00b7 " + chip.dataset.leadsLabel; } else chip.removeAttribute("aria-current");
+      chip.setAttribute("href", address({ mismatch: on ? "" : chip.dataset.leadsChip, cross: state.cross }) + "#leads");
+    });
+    if (state.cross) words += " \\u00b7 " + state.cross.split(",").map((kind) => kinds[kind]).join(" \\u00d7 ");
+    status.textContent = "Showing " + words;
+    more.hidden = limit >= matching.length;
+    more.setAttribute("href", address({ mismatch: state.mismatch, cross: state.cross, all: true }) + "#leads");
+    more.textContent = "Show all " + matching.length + " leads";
+    clear.hidden = !(state.mismatch || state.cross);
+    none.hidden = matching.length > 0;
+    return { matching, limit };
+  };
+  const go = (event) => {
+    if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const before = rows.filter((row) => !row.hidden).length;
+    history.pushState(null, "", event.currentTarget.getAttribute("href").split("#")[0]);
+    const { matching, limit } = draw();
+    if (event.currentTarget === more && limit > before) { matching[before].tabIndex = -1; matching[before].focus(); }
+  };
+  chips.concat(more, clear).forEach((link) => link.addEventListener("click", go));
+  window.addEventListener("popstate", draw);
+})();`;
+
+function kindsHtml([first, second]) {
+  return `<span class="leads-kind">${esc(first)}</span><span class="leads-x" aria-hidden="true">×</span><span class="sr-only"> read with </span><span class="leads-kind">${esc(second)}</span>`;
+}
+
+/** The share a count is of its whole, in words that never round a part up to all of it. */
+export function leadShare(count, outOf) {
+  if (!(outOf > 0)) return "";
+  const percent = (100 * count) / outOf;
+  if (percent > 0 && percent < 1) return "under 1%";
+  if (percent > 99 && percent < 100) return "over 99%";
+  return `${Math.round(percent)}%`;
+}
+
+function wholeHtml(lead) {
+  const share = leadShare(lead.count, lead.out_of);
+  const width = lead.out_of > 0 ? Math.min(100, Math.max(0, (100 * lead.count) / lead.out_of)).toFixed(2) : "0";
+  return `<div class="leads-whole"><div class="leads-bar" aria-hidden="true"><i style="width:${width}%"></i></div><p><span><b data-lead-count="${esc(lead.count)}">${esc(number(lead.count))}</b> of <b data-lead-out-of="${esc(lead.out_of)}">${esc(number(lead.out_of))}</b> ${esc(lead.out_of_label)}</span>${share ? `<span class="leads-share" data-lead-share>${esc(share)}</span>` : ""}</p></div>`;
+}
+
+function readHtml(lead) {
+  const sources = [...new Map(lead.what_was_read.map((reading) => [reading.url, reading])).values()]
+    .map((reading) => officialSourceLink({ href: reading.url, label: reading.source, escape: esc, newTabLabel: "(opens in new tab)" }));
+  const days = [...new Set(lead.what_was_read.map((reading) => reading.read_on))].sort();
+  const when = days.length > 1 ? `${day(days[0])} to ${day(days.at(-1))}` : day(days[0]);
+  const named = sources.length > 1 ? `${sources.slice(0, -1).join(", ")} and ${sources.at(-1)}` : sources[0];
+  return `<p class="leads-read" data-lead-read="${esc(days.join(" "))}">${esc(lead.mismatch_kind)} · Read ${when} from ${named}</p>`;
+}
+
+const findingHref = (lead) => (FINDING_SLUGS.has(lead.slug) ? `/oversight/${lead.slug}/` : "");
+
+function labelsHtml(lead) {
+  if (!lead.labels) return "";
+  const counted = LEAD_MATCH_STATUSES.filter((status) => lead.labels[status] > 0)
+    .map((status) => `<span data-lead-label="${status}" data-lead-label-count="${esc(lead.labels[status])}"><b>${esc(number(lead.labels[status]))}</b> ${LABEL_WORDS[status]}</span>`);
+  return counted.length ? `<p class="leads-labels">Name matches: ${counted.join(" · ")}</p>` : "";
+}
+
+function rowHtml(lead) {
+  const href = findingHref(lead);
+  const title = href ? `<a href="${esc(href)}">${esc(lead.title)}</a>` : esc(lead.title);
+  return `<li class="leads-card leads-row" data-lead="${esc(lead.slug)}" data-mismatch="${esc(kindSlug(lead.mismatch_kind))}" data-cross="${esc(crossSlug(lead.record_kinds))}"${lead.visible ? "" : " hidden"}>
+<p class="leads-meta">${kindsHtml(lead.record_kinds)}</p>
+<h3>${title}</h3>
+${wholeHtml(lead)}
+${labelsHtml(lead)}
+<p class="leads-usual"><b>Usually:</b> ${esc(lead.ordinary_explanations[0])}</p>
+${readHtml(lead)}
+</li>`;
+}
+
+function featuredHtml(lead) {
+  if (!lead) return "";
+  const href = findingHref(lead);
+  return `<article class="leads-card leads-featured" aria-labelledby="leads-featured-title" data-lead-featured="${esc(lead.slug)}">
+<p class="leads-meta"><span class="leads-tag">Newest read</span> ${kindsHtml(lead.record_kinds)}</p>
+<h2 id="leads-featured-title">${esc(lead.title)}</h2>
+${wholeHtml(lead)}
+${readHtml(lead)}
+${href ? `<a class="leads-open" href="${esc(href)}">Open the finding <span aria-hidden="true">→</span></a>` : ""}
+</article>`;
+}
+
+function statusWords(view) {
+  const { filter } = view;
+  return `Showing ${view.shown} of ${view.total} leads${filter.mismatch ? ` · ${filter.mismatch}` : ""}${filter.cross ? ` · ${filter.cross.join(" × ")}` : ""}`;
+}
+
+/** The page for one address, from the published lead file. */
+export function renderLeadsFrontPage(document, { search = "", inputSha256 = "" } = {}) {
+  const view = leadsFrontPageView(document, search);
+  const { filter } = view;
+  const narrowed = Boolean(filter.mismatch || filter.cross);
+  const chips = view.chips.map((chip) => `<li><a class="leads-chip" href="${esc(leadsPageHref({ mismatch: chip.selected ? null : chip.kind, cross: filter.cross }))}#leads"${chip.selected ? ' aria-current="true"' : ""} data-leads-chip="${esc(chip.slug)}" data-leads-label="${esc(chip.kind)}">${esc(chip.kind)} <span data-leads-chip-count="${chip.count}">${esc(number(chip.count))}</span></a></li>`).join("\n");
+  const kinds = Object.fromEntries(view.record_kinds.map((kind) => [kindSlug(kind), kind]));
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leads: ${esc(HEADLINE.toLowerCase())} · CityScroll</title>
+<meta name="description" content="${esc(DESCRIPTION)}">
+<link rel="canonical" href="${LEADS_PAGE_URL}">
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+${renderCivicDocumentAssets("/")}
+<style>${STYLE}</style>${inputSha256 ? `\n<meta name="input-sha256" content="${esc(inputSha256)}">` : ""}
+<meta name="leads-published" content="${esc(view.generated_at)}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="CityScroll">
+<meta property="og:title" content="${esc(HEADLINE)}">
+<meta property="og:description" content="${esc(DESCRIPTION)}">
+<meta property="og:url" content="${LEADS_PAGE_URL}">
+<meta property="og:image" content="https://cityscroll.org/assets/brand/cityscroll-social-card.png">
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+${renderCivicDocumentMast()}
+<div class="leads">
+<main id="main" tabindex="-1" data-leads-total="${view.total}">
+<div class="leads-hero">
+<div>
+<h1>${esc(HEADLINE)}</h1>
+<p class="leads-sentence">${esc(SENTENCE)}</p>
+</div>
+${featuredHtml(view.featured)}
+</div>
+<section class="leads-section" id="leads" aria-labelledby="leads-title">
+<h2 id="leads-title">Leads</h2>
+<p class="leads-sub">Counted from published records. A count is where to start reading, not a finding about anyone.</p>
+<nav class="leads-filter" aria-label="Kind of mismatch">
+<span class="leads-filter-label" aria-hidden="true">Kind of mismatch</span>
+<ul class="leads-chips">
+${chips}
+</ul>
+</nav>
+<p class="leads-status"><span data-leads-status aria-live="polite">${esc(statusWords(view))}</span> <a href="${LEADS_PAGE_PATH}#leads" data-leads-clear${narrowed ? "" : " hidden"}>Clear the filter</a></p>
+<ul class="leads-feed" data-leads-feed data-leads-shown="${LEADS_FEED_SHOWN}" data-leads-kinds="${esc(JSON.stringify(kinds))}">
+${view.leads.map(rowHtml).join("\n")}
+</ul>
+<p class="leads-status" data-leads-none${view.matching ? " hidden" : ""}>No lead reads these records this way yet.</p>
+<a class="leads-more" href="${esc(leadsPageHref({ ...filter, all: true }))}#leads" data-leads-more${view.shown < view.matching ? "" : " hidden"}>Show all ${view.matching} leads</a>
+</section>
+<section class="leads-section" aria-label="Look up a record">
+<form class="leads-lookup-form" action="/search/" method="get" role="search">
+<label class="leads-lookup-label" for="leads-lookup">${esc(LOOK_UP_LABEL)}</label>
+<div class="leads-lookup"><input id="leads-lookup" name="q" type="search" maxlength="240" autocomplete="off"><button type="submit">Look it up</button></div>
+</form>
+</section>
+<p class="leads-closing">Every lead is counted from records an agency publishes, and a name match keeps its label. <a href="${LEADS_METHOD_HREF}">How leads are made</a>.</p>
+</main>
+${renderNodeFooter({ developerLinks: '<a href="/api.html">API and feeds</a>' })}
+</div>
+<script>${SCRIPT}</script>
+</body></html>
+`;
+}
+
+async function sha256Hex(text) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+/** Answers a Leads address. `read` gives the published lead file. */
+export async function handleLeadsFrontPage(request, route, { read }) {
+  const url = new URL(request.url);
+  if (!route.slash) {
+    url.pathname = LEADS_PAGE_PATH;
+    return Response.redirect(url.toString(), 301);
+  }
+  let html = null;
+  try {
+    const answer = await read(LEADS_PAGE_DATA_PATH);
+    if (answer?.ok) {
+      const text = await answer.text();
+      html = renderLeadsFrontPage(JSON.parse(text), { search: url.search, inputSha256: await sha256Hex(text) });
+    }
+  } catch {
+    html = null;
+  }
+  if (html === null) {
+    return new Response("This page could not be read. Please try again.", {
+      status: 503, headers: { "Content-Type": "text/plain; charset=utf-8", "Retry-After": "60", "Cache-Control": "no-store" },
+    });
+  }
+  return new Response(request.method === "HEAD" ? null : html, {
+    status: 200,
+    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300", "X-Content-Type-Options": "nosniff" },
+  });
+}

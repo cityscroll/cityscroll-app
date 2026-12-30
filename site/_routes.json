@@ -41,6 +41,8 @@
     "/capital-projects/*",
     "/mta-contracts",
     "/mta-contracts/*",
+    "/leads",
+    "/leads/",
     "/guide/*",
     "/about",
     "/about.html",

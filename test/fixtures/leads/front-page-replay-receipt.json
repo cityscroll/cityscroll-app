@@ -1,0 +1,52 @@
+{
+  "command": "node --require ./tools/test_network.cjs test/helpers/leads_front_page_replay.mjs",
+  "inputs": {
+    "leads": {
+      "path": "site/data/leads.json",
+      "revision": "cdb3e3cb06d0421a02e32fbc91600d8c94e4dbb1",
+      "bytes": 89033,
+      "sha256": "4635121eb7c148984bd70f8be779baf14a44ce5e6decee3308954ad969b97e1e"
+    }
+  },
+  "comparison": "Read the lead file as plain JSON. Serve the Leads front page from the same bytes for the unfiltered address, the show-all address, each kind of mismatch and each pair of record kinds in both orders. Compare every figure, label count, title, record kind, day read and ordinary explanation the page prints, the count on each filter, the featured lead, and the leads each address shows.",
+  "views": 34,
+  "leads": 33,
+  "items_compared": 411,
+  "item_unit": "printed figure, printed text or list of leads shown, each checked against the lead file",
+  "differences": [],
+  "examples": [
+    {
+      "view": "/leads/",
+      "what": "count of comment-under-7-days",
+      "page": [
+        127,
+        "127"
+      ],
+      "file": [
+        127,
+        "127"
+      ]
+    },
+    {
+      "view": "/leads/",
+      "what": "labels of comment-under-7-days",
+      "page": {},
+      "file": {}
+    },
+    {
+      "view": "/leads/",
+      "what": "count of notice-and-checkbook-amounts",
+      "page": [
+        290,
+        "290"
+      ],
+      "file": [
+        290,
+        "290"
+      ]
+    }
+  ],
+  "elapsed_ms": 90,
+  "verdict": "pass",
+  "limits": "The replay establishes that the page prints the figures of the lead file frozen here, for every address a filter can make. It does not establish that the lead file is right, that a later lead file renders the same, that the script on the page filters in a browser, how the page looks, or that the live address answers."
+}

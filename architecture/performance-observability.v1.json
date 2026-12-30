@@ -1848,6 +1848,40 @@
       ]
     },
     {
+      "surface_id": "leads",
+      "operator_label": "Leads front page",
+      "kind": "surface",
+      "parent": null,
+      "route_family": "information-leads",
+      "public_safe_matcher": [
+        {
+          "kind": "exact",
+          "pathname": "/leads"
+        }
+      ],
+      "architecture_container_ref": "browser_site",
+      "delivery_class": "pages_edge",
+      "applicable_metric_ids": [
+        "ttfb_ms",
+        "fcp_ms",
+        "lcp_ms",
+        "cls_score",
+        "inp_ms",
+        "content_ready_ms"
+      ],
+      "semantic_readiness_contract": "page-content-ready-v1",
+      "lifecycle_state": "planned",
+      "aliases": [],
+      "supersedes": [],
+      "introduced_version": "1.0.0",
+      "owner_source_path": "site/leads_page.mjs",
+      "projections": [
+        "browser",
+        "worker",
+        "operator"
+      ]
+    },
+    {
       "surface_id": "mandate",
       "operator_label": "Mandate document",
       "kind": "surface",

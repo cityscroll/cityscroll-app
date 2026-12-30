@@ -499,6 +499,19 @@ lead file and the oversight read model both publish is held equal by
 answers did not change. The route and tool checks are in
 [`worker/test/leads_route.test.mjs`](worker/test/leads_route.test.mjs).
 
+The Leads front page, `/leads/`, is made by the edge on each request from the same committed lead file, read through
+`leads.list@1` so the page and the registered read give the same counts
+([`site/leads_page.mjs`](site/leads_page.mjs)); no page is committed. It prints no figure of its own except a share of
+a whole, worked out from the two numbers beside it. The featured lead is the one with the newest read, and among leads
+read the same day the first published stands. The filters are links, `?mismatch=` for a kind of mismatch and `?cross=`
+for two kinds of record, with the eight-lead cut lifted by `?show=all`, so each view is an address that works without a
+script; the script on the page redraws the same view in place and updates the address. A value the list does not
+declare narrows nothing. A lead links to an oversight finding page only where it continues one, and to no lead page,
+because none is served yet. A lead file that cannot be read or does not validate is a 503.
+[`test/leads_front_page.test.mjs`](test/leads_front_page.test.mjs) compares every printed figure and every view with
+the file, and [the replay receipt](test/fixtures/leads/front-page-replay-receipt.json) records that comparison on the
+file frozen in it.
+
 Bid openings are one registered read over published records. `bid_openings.browse@1`
 ([`capabilities/bid_openings.mjs`](capabilities/bid_openings.mjs)) answers `GET /bid-openings` and the public
 read-only MCP tool `browse_bid_openings`. It finds the openings of DOT, DEP and DCAS by contract number, PIN or

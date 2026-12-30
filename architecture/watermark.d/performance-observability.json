@@ -2,25 +2,25 @@
   "schema": "cityscroll.architecture.watermark-shard.v1",
   "id": "performance-observability",
   "owner": "performance-observability",
-  "updated_at": "2026-12-29T15:49:31-05:00",
-  "commit": "bc0535900052abb231d50e961a1eb4b66b532b74",
+  "updated_at": "2026-12-30T07:21:06Z",
+  "commit": "373755b230e0675a9bcaaac688a446eddd3ed929",
   "value": {
     "catalog": {
       "schema": "cityscroll.performance_observability.v1",
       "version": "1.0.0",
       "metric_count": 13,
-      "registry_hash": "431b9326484028c91fb83e54147a1818d978339c5e80409b1d74edae91912407"
+      "registry_hash": "5039c640a2d392564fb175ef4b43287348e19d5c6a89abaa776ea8ec010bb8ea"
     },
     "registry": {
       "version": "1.0.0",
       "manifest_version": "rum-surfaces-v1",
-      "surface_count": 49,
+      "surface_count": 50,
       "component_count": 20,
       "classifications": {
         "surfaces": {
           "instrumented": 6,
           "registered_no_data": 0,
-          "planned": 43,
+          "planned": 44,
           "not_user_facing": 0,
           "not_performance_relevant": 0,
           "intentionally_unmeasured": 0,
