@@ -1,4 +1,4 @@
-import { test } from "node:test";
+import { mock, test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
@@ -9,6 +9,9 @@ import { researchResponseBytes, RESEARCH_RESPONSE_MAX_BYTES } from "../../capabi
 const SCHEMAS = ["0001_notices", "0010_notice_facts", "0016_notice_fts"]
   .map((name) => readFileSync(new URL(`../migrations/${name}.sql`, import.meta.url), "utf8"));
 const LONG_TEXT = "Published attachment wording. ".repeat(400);
+
+// The notices were read on this day. Two days later an answer over them opens with an out-of-date line.
+mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-12-28T18:00:00Z") });
 
 class MockKV {
   constructor() { this.store = new Map(); }
@@ -39,12 +42,10 @@ function environment() {
   for (const schema of SCHEMAS) sqlite.exec(schema);
   const insert = sqlite.prepare(`INSERT INTO notices
     (request_id, section, agency, type_of_notice, category, short_title, description, start_date, haystack, document_urls, n_documents, structured_facts, ingested_at)
-    VALUES (?, 'Procurement', ?, ?, ?, ?, ?, ?, ?, '[]', 0, ?, ?)`);
-  // Read now. With a fixed day the answer opens with an out-of-date line two days later.
-  const readAt = new Date().toISOString();
+    VALUES (?, 'Procurement', ?, ?, ?, ?, ?, ?, ?, '[]', 0, ?, '2026-12-28T12:00:00Z')`);
   for (const row of noticeRows()) {
     insert.run(row.id, row.agency, row.type, row.category, row.title, `Description of ${row.title}.`, row.date,
-      `${row.title} ${row.agency}`.toLowerCase(), JSON.stringify({ identifiers: [{ kind: "epin", value: row.id }], deadlines: [], parties: [] }), readAt);
+      `${row.title} ${row.agency}`.toLowerCase(), JSON.stringify({ identifiers: [{ kind: "epin", value: row.id }], deadlines: [], parties: [] }));
   }
   const statements = [];
   const DB = {
