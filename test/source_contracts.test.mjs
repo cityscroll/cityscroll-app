@@ -330,7 +330,10 @@ test("MIH declares retained vintage that resolves under the event-driven annual 
   assert.match(mih.publisher_cadence, /Monthly \(Open Data metadata; 31-day working cadence\)/);
   const vintage = readRetainedVintage(mih.freshness_contract.retained_vintage);
   assert.equal(vintage.field, "observed_at");
-  assert.equal(vintage.at, "2026-08-05T00:00:00.000Z");
+  // The file is read again when the City changes it, so its date moves.
+  const housing = JSON.parse(readFileSync(new URL("../site/data/mih_project_lookup.json", import.meta.url), "utf8"));
+  assert.equal(vintage.at, housing.materialized_at);
+  assert.ok(vintage.at >= "2026-08-05");
 });
 
 test("DCAS vehicle auction freshness limit records its observed republication interval", () => {

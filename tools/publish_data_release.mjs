@@ -348,9 +348,9 @@ export function registryDatasetSkipReason(entry, { rootDir = ROOT, channelDoc = 
  * time, and Data health shows that time, so publishing an August copy in
  * December must not date it December.
  */
-export function documentReadAt(entry, rootDir = ROOT) {
+export function documentReadAt(entry, rootDir = ROOT, readText = (file) => readFileSync(file, "utf8")) {
   if (!entry.read_date) return null;
-  const document = JSON.parse(readFileSync(path.resolve(rootDir, entry.read_date.document), "utf8"));
+  const document = JSON.parse(readText(path.resolve(rootDir, entry.read_date.document)));
   const said = entry.read_date.field.split(".")
     .reduce((value, key) => (key === "*" ? Object.values(value || {})[0] : value?.[key]), document);
   const at = Date.parse(said);
