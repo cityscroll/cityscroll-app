@@ -1,0 +1,2812 @@
+{
+  "schema": "cityscroll.leads.v1",
+  "generated_at": "2026-12-29",
+  "record_kinds": [
+    "Notices",
+    "Contracts",
+    "Payments",
+    "Land",
+    "Buildings",
+    "Nonprofit filings",
+    "Lobbying",
+    "People"
+  ],
+  "mismatch_kinds": [
+    "Dates out of order",
+    "Amounts differ",
+    "Same name on both sides",
+    "Missing where expected",
+    "Bunched at a limit",
+    "Same place, two stories"
+  ],
+  "crossings_planned": [
+    {
+      "a": "People",
+      "b": "Land",
+      "label": "Former managers on deeds",
+      "would_show": "Former City managers named on deeds for lots the City leases."
+    },
+    {
+      "a": "Buildings",
+      "b": "Payments",
+      "label": "Paid while ordered vacated",
+      "would_show": "Payments to City-funded sites while a vacate order was in force."
+    },
+    {
+      "a": "People",
+      "b": "Contracts",
+      "label": "Campaign donations by employer",
+      "would_show": "Campaign donations bunched by employer and date, for City vendors named as a donor's employer."
+    },
+    {
+      "a": "Land",
+      "b": "Contracts",
+      "label": "Land-use applicants with City business",
+      "would_show": "Applicants for a land-use action who also hold City contracts."
+    }
+  ],
+  "leads": {
+    "comment-under-7-days": {
+      "slug": "comment-under-7-days",
+      "title_template": "{count} contract notices left less than seven days to comment",
+      "figures": {
+        "count": {
+          "value": 127,
+          "unit": "notices"
+        },
+        "out_of": {
+          "value": 2402,
+          "unit": "notices"
+        },
+        "minimum_days": {
+          "value": 7,
+          "unit": "days"
+        },
+        "notices_read": {
+          "value": 139517,
+          "unit": "notices"
+        }
+      },
+      "count": 127,
+      "out_of": 2402,
+      "out_of_label": "public comment notices on proposed contract awards",
+      "parts": [
+        {
+          "label": "{minimum_days} days or more",
+          "value": 1923,
+          "tone": "neutral"
+        },
+        {
+          "label": "One day short, depending on how days are counted",
+          "value": 296,
+          "tone": "caution"
+        },
+        {
+          "label": "Fewer than {minimum_days} days",
+          "value": 127,
+          "tone": "accent"
+        },
+        {
+          "label": "Closing date not read",
+          "value": 56,
+          "tone": "caution"
+        }
+      ],
+      "record_kinds": [
+        "Notices",
+        "Notices"
+      ],
+      "mismatch_kind": "Dates out of order",
+      "what_was_read": [
+        {
+          "source": "City Record Online",
+          "publisher": "NYC Department of Citywide Administrative Services",
+          "url": "https://data.cityofnewyork.us/d/dg92-zbpx",
+          "read_on": "2026-12-04"
+        }
+      ],
+      "rule": {
+        "citation": "9 RCNY 2-11(c)(1)",
+        "text": "Notice of public comment on a proposed contract award must be published in the City Record at least {minimum_days} calendar days before comments close.",
+        "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/overview"
+      },
+      "ordinary_explanations": [
+        "A corrected or repeated notice may have given a later closing date.",
+        "The closing date is read from the text of the notice and may have been misread."
+      ],
+      "does_not_show": [
+        "That any agency broke a rule. A short count is two published dates; a waiver or an approval is not in the notice.",
+        "Whether anyone tried to comment and could not.",
+        "Anything about the other notices among the {notices_read} read, which are not comment notices."
+      ],
+      "would_settle_it": [
+        "The notice as printed, any correction of it, and the agency's procurement file."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.statutory_compliance_indicators_receipt.v1",
+          "sha256": "b7d51b211dd7e1db1d187a7f4db17707081acb818a09aaf197c95bf607d68cf7"
+        },
+        {
+          "schema": "cityscroll.city_record_notice_fields_receipt.v1",
+          "sha256": "95731df11d15e62177f16c75a093b941f9978a070c5c05ed37b93ea3eff3fb6a"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "narratives": []
+    },
+    "notice-and-checkbook-amounts": {
+      "slug": "notice-and-checkbook-amounts",
+      "title_template": "{count} awards carry one amount in the City Record and another in Checkbook NYC",
+      "figures": {
+        "count": {
+          "value": 290,
+          "unit": "awards"
+        },
+        "out_of": {
+          "value": 16180,
+          "unit": "awards"
+        },
+        "minimum_usd": {
+          "value": 50000,
+          "unit": "dollars"
+        },
+        "multi_lot": {
+          "value": 1317,
+          "unit": "contract numbers"
+        }
+      },
+      "count": 290,
+      "out_of": 16180,
+      "out_of_label": "award notices matched one to one with a registered contract",
+      "parts": [
+        {
+          "label": "Amounts agree, or differ by less than the threshold",
+          "value": 15890,
+          "tone": "neutral"
+        },
+        {
+          "label": "Amounts differ",
+          "value": 290,
+          "tone": "accent"
+        }
+      ],
+      "record_kinds": [
+        "Notices",
+        "Contracts"
+      ],
+      "mismatch_kind": "Amounts differ",
+      "what_was_read": [
+        {
+          "source": "City Record Online",
+          "publisher": "NYC Department of Citywide Administrative Services",
+          "url": "https://data.cityofnewyork.us/d/dg92-zbpx",
+          "read_on": "2026-12-04"
+        },
+        {
+          "source": "Checkbook NYC, registered contracts",
+          "publisher": "Office of the New York City Comptroller",
+          "url": "https://www.checkbooknyc.com/",
+          "read_on": "2026-12-26"
+        }
+      ],
+      "ordinary_explanations": [
+        "A dropped decimal point or another keying error in the notice.",
+        "A contract registered for a nominal amount, or for one part of the award."
+      ],
+      "does_not_show": [
+        "Which of the two amounts is right.",
+        "Anything about the {multi_lot} contract numbers shared by several awards, which are set apart.",
+        "A difference under ${minimum_usd}, or under a tenth of the larger amount."
+      ],
+      "would_settle_it": [
+        "The award notice, the registered contract and its amendments."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.record_integrity_receipt.v1",
+          "sha256": "a07ca7cc0f8553cbcb90b5484ad6d4efb27853666995c6b4dd5c6e73ead48f35"
+        },
+        {
+          "schema": "cityscroll.checkbook_pages_pin.v1",
+          "sha256": "67107be398dc011d87b9686e2d70851b1ae9b188b6597e478bcaac15b18a5d82"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "narratives": []
+    },
+    "two-award-methods": {
+      "slug": "two-award-methods",
+      "title_template": "{count} contract numbers are competitive in the City Record and non-competitive in Checkbook NYC",
+      "figures": {
+        "count": {
+          "value": 92,
+          "unit": "contract numbers"
+        },
+        "out_of": {
+          "value": 102,
+          "unit": "contract numbers"
+        },
+        "records": {
+          "value": 179,
+          "unit": "contract records"
+        }
+      },
+      "count": 92,
+      "out_of": 102,
+      "out_of_label": "contract numbers listed under two different kinds of award method",
+      "parts": [
+        {
+          "label": "Competitive in the notice, non-competitive in the register",
+          "value": 92,
+          "tone": "accent"
+        },
+        {
+          "label": "The other way round only",
+          "value": 10,
+          "tone": "caution"
+        }
+      ],
+      "record_kinds": [
+        "Notices",
+        "Contracts"
+      ],
+      "mismatch_kind": "Amounts differ",
+      "what_was_read": [
+        {
+          "source": "City Record Online",
+          "publisher": "NYC Department of Citywide Administrative Services",
+          "url": "https://data.cityofnewyork.us/d/dg92-zbpx",
+          "read_on": "2026-12-04"
+        },
+        {
+          "source": "Checkbook NYC, registered contracts",
+          "publisher": "Office of the New York City Comptroller",
+          "url": "https://www.checkbooknyc.com/",
+          "read_on": "2026-12-26"
+        }
+      ],
+      "ordinary_explanations": [
+        "One solicitation number can cover a competitive award and a later negotiated extension.",
+        "The two publishers name award methods differently."
+      ],
+      "does_not_show": [
+        "That either label is wrong, or that a method was improper.",
+        "How many contracts were compared: the study counts the {records} records that differ and no total."
+      ],
+      "would_settle_it": [
+        "The award notice and the registered contract for the same contract number."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.record_integrity_receipt.v1",
+          "sha256": "a07ca7cc0f8553cbcb90b5484ad6d4efb27853666995c6b4dd5c6e73ead48f35"
+        },
+        {
+          "schema": "cityscroll.checkbook_pages_pin.v1",
+          "sha256": "67107be398dc011d87b9686e2d70851b1ae9b188b6597e478bcaac15b18a5d82"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "narratives": []
+    },
+    "registered-before-solicitation": {
+      "slug": "registered-before-solicitation",
+      "title_template": "{count} contracts were registered before their solicitation was printed",
+      "figures": {
+        "count": {
+          "value": 7,
+          "unit": "contracts"
+        },
+        "out_of": {
+          "value": 3802,
+          "unit": "contracts"
+        }
+      },
+      "count": 7,
+      "out_of": 3802,
+      "out_of_label": "registered contracts matched to a solicitation notice",
+      "parts": [
+        {
+          "label": "Registered on or after the solicitation",
+          "value": 3795,
+          "tone": "neutral"
+        },
+        {
+          "label": "Registered before the solicitation",
+          "value": 7,
+          "tone": "accent"
+        }
+      ],
+      "record_kinds": [
+        "Notices",
+        "Contracts"
+      ],
+      "mismatch_kind": "Dates out of order",
+      "what_was_read": [
+        {
+          "source": "City Record Online",
+          "publisher": "NYC Department of Citywide Administrative Services",
+          "url": "https://data.cityofnewyork.us/d/dg92-zbpx",
+          "read_on": "2026-12-04"
+        },
+        {
+          "source": "Checkbook NYC, registered contracts",
+          "publisher": "Office of the New York City Comptroller",
+          "url": "https://www.checkbooknyc.com/",
+          "read_on": "2026-12-26"
+        }
+      ],
+      "ordinary_explanations": [
+        "A contract number reused for a later solicitation.",
+        "A notice printed again after the first award."
+      ],
+      "does_not_show": [
+        "That work was awarded without a solicitation.",
+        "Which of the two dates is wrong, if either."
+      ],
+      "would_settle_it": [
+        "Every notice printed under the contract number, and the registration record."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.record_integrity_receipt.v1",
+          "sha256": "a07ca7cc0f8553cbcb90b5484ad6d4efb27853666995c6b4dd5c6e73ead48f35"
+        },
+        {
+          "schema": "cityscroll.checkbook_pages_pin.v1",
+          "sha256": "67107be398dc011d87b9686e2d70851b1ae9b188b6597e478bcaac15b18a5d82"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "narratives": []
+    },
+    "paid-over-the-limit": {
+      "slug": "paid-over-the-limit",
+      "title_template": "{count} contracts were paid more in one fiscal year than the contract allows",
+      "figures": {
+        "count": {
+          "value": 226,
+          "unit": "contracts"
+        },
+        "out_of": {
+          "value": 26897,
+          "unit": "contracts"
+        }
+      },
+      "count": 226,
+      "out_of": 26897,
+      "out_of_label": "contracts whose payments exceed the contract's current amount on any reading",
+      "parts": [
+        {
+          "label": "More paid in the one year than the current amount",
+          "value": 226,
+          "tone": "accent"
+        },
+        {
+          "label": "More paid over the contract's life, first version",
+          "value": 5305,
+          "tone": "caution"
+        },
+        {
+          "label": "Amended over several years",
+          "value": 16983,
+          "tone": "caution"
+        },
+        {
+          "label": "Master agreements, paid through their orders",
+          "value": 4285,
+          "tone": "neutral"
+        },
+        {
+          "label": "Registered for a nominal amount",
+          "value": 98,
+          "tone": "neutral"
+        }
+      ],
+      "record_kinds": [
+        "Contracts",
+        "Payments"
+      ],
+      "mismatch_kind": "Amounts differ",
+      "status_counts": {
+        "accepted": 226,
+        "candidate": 22288,
+        "contradicted": 4383,
+        "shared_name": 0
+      },
+      "what_was_read": [
+        {
+          "source": "Checkbook NYC, registered contracts",
+          "publisher": "Office of the New York City Comptroller",
+          "url": "https://www.checkbooknyc.com/",
+          "read_on": "2026-12-26"
+        },
+        {
+          "source": "Checkbook NYC, spending",
+          "publisher": "Office of the New York City Comptroller",
+          "url": "https://www.checkbooknyc.com/",
+          "read_on": "2026-12-26"
+        }
+      ],
+      "ordinary_explanations": [
+        "An amendment raised the limit and is not yet in the register.",
+        "The contract is a master agreement or was registered for a nominal amount."
+      ],
+      "does_not_show": [
+        "An unauthorized payment. The register shows the latest amount, not the amount in force on the day of each payment.",
+        "The labels here are the study's: accepted means the one-year figures alone exceed the limit, not that anything was confirmed with the agency."
+      ],
+      "would_settle_it": [
+        "The contract, each amendment with its date, and the payment vouchers."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.payment_execution_receipt.v1",
+          "sha256": "f2eb7f73ea8f0af57dc6ea6f7be22a8e23bb8d7d64adadc9589b2e08b89cfe20"
+        },
+        {
+          "schema": "cityscroll.checkbook_pages_pin.v1",
+          "sha256": "67107be398dc011d87b9686e2d70851b1ae9b188b6597e478bcaac15b18a5d82"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "narratives": []
+    },
+    "paid-long-after-end": {
+      "slug": "paid-long-after-end",
+      "title_template": "{count} contracts drew repeated payments more than {threshold_days} days after their end date",
+      "figures": {
+        "count": {
+          "value": 2694,
+          "unit": "contracts"
+        },
+        "out_of": {
+          "value": 5728,
+          "unit": "contracts"
+        },
+        "threshold_days": {
+          "value": 180,
+          "unit": "days"
+        }
+      },
+      "count": 2694,
+      "out_of": 5728,
+      "out_of_label": "contracts with any payment more than {threshold_days} days after the end date",
+      "parts": [
+        {
+          "label": "Payments over several months",
+          "value": 2694,
+          "tone": "accent"
+        },
+        {
+          "label": "A final settlement only",
+          "value": 3034,
+          "tone": "neutral"
+        }
+      ],
+      "record_kinds": [
+        "Contracts",
+        "Payments"
+      ],
+      "mismatch_kind": "Dates out of order",
+      "status_counts": {
+        "accepted": 1478,
+        "candidate": 2026,
+        "contradicted": 2224,
+        "shared_name": 0
+      },
+      "what_was_read": [
+        {
+          "source": "Checkbook NYC, registered contracts",
+          "publisher": "Office of the New York City Comptroller",
+          "url": "https://www.checkbooknyc.com/",
+          "read_on": "2026-12-26"
+        },
+        {
+          "source": "Checkbook NYC, spending",
+          "publisher": "Office of the New York City Comptroller",
+          "url": "https://www.checkbooknyc.com/",
+          "read_on": "2026-12-26"
+        }
+      ],
+      "ordinary_explanations": [
+        "Money held back on construction is released after the work ends.",
+        "A time extension was agreed and is not in the register."
+      ],
+      "does_not_show": [
+        "That any service was delivered after the contract ended: payment dates are not service dates.",
+        "Payments outside the one fiscal year of spending that was read."
+      ],
+      "would_settle_it": [
+        "The invoices with their service dates, and any extension of the contract."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.payment_execution_receipt.v1",
+          "sha256": "f2eb7f73ea8f0af57dc6ea6f7be22a8e23bb8d7d64adadc9589b2e08b89cfe20"
+        },
+        {
+          "schema": "cityscroll.checkbook_pages_pin.v1",
+          "sha256": "67107be398dc011d87b9686e2d70851b1ae9b188b6597e478bcaac15b18a5d82"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "narratives": []
+    },
+    "reversed-and-repaid": {
+      "slug": "reversed-and-repaid",
+      "title_template": "{count} contract and payee pairs show a payment cancelled and issued again for the same amount",
+      "figures": {
+        "count": {
+          "value": 772,
+          "unit": "pairs"
+        },
+        "out_of": {
+          "value": 961,
+          "unit": "pairs"
+        }
+      },
+      "count": 772,
+      "out_of": 961,
+      "out_of_label": "contract and payee pairs with a negative payment line",
+      "parts": [
+        {
+          "label": "Cancelled and issued again",
+          "value": 772,
+          "tone": "accent"
+        },
+        {
+          "label": "Cancelled and not issued again",
+          "value": 161,
+          "tone": "neutral"
+        },
+        {
+          "label": "Reduced in part",
+          "value": 14,
+          "tone": "neutral"
+        },
+        {
+          "label": "A negative line with no payment to match",
+          "value": 14,
+          "tone": "caution"
+        }
+      ],
+      "record_kinds": [
+        "Payments",
+        "Payments"
+      ],
+      "mismatch_kind": "Amounts differ",
+      "status_counts": {
+        "accepted": 349,
+        "candidate": 598,
+        "contradicted": 14,
+        "shared_name": 0
+      },
+      "what_was_read": [
+        {
+          "source": "Checkbook NYC, spending",
+          "publisher": "Office of the New York City Comptroller",
+          "url": "https://www.checkbooknyc.com/",
+          "read_on": "2026-12-26"
+        }
+      ],
+      "ordinary_explanations": [
+        "A check was voided and reissued after a bank or address error.",
+        "A payment was moved from one budget line to another."
+      ],
+      "does_not_show": [
+        "That any payee was paid twice: a cancelled payment and its replacement net to one payment.",
+        "Why a payment was cancelled."
+      ],
+      "would_settle_it": [
+        "The vouchers for the cancelled payment and for its replacement."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.payment_execution_receipt.v1",
+          "sha256": "f2eb7f73ea8f0af57dc6ea6f7be22a8e23bb8d7d64adadc9589b2e08b89cfe20"
+        },
+        {
+          "schema": "cityscroll.checkbook_pages_pin.v1",
+          "sha256": "67107be398dc011d87b9686e2d70851b1ae9b188b6597e478bcaac15b18a5d82"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "narratives": []
+    },
+    "vendor-connections": {
+      "slug": "vendor-connections",
+      "title_template": "{count} pairs of City vendors share a principal, a phone number, an address or another published fact",
+      "figures": {
+        "count": {
+          "value": 10032,
+          "unit": "pairs"
+        },
+        "out_of": {
+          "value": 10032,
+          "unit": "pairs"
+        },
+        "vendors": {
+          "value": 14131,
+          "unit": "vendors"
+        },
+        "register_links": {
+          "value": 17256,
+          "unit": "links"
+        }
+      },
+      "count": 10032,
+      "out_of": 10032,
+      "out_of_label": "pairs of vendors that share a published fact",
+      "parts": [
+        {
+          "label": "One kind of fact shared",
+          "value": 5856,
+          "tone": "neutral"
+        },
+        {
+          "label": "Two kinds shared",
+          "value": 3129,
+          "tone": "caution"
+        },
+        {
+          "label": "Three or more kinds shared",
+          "value": 1047,
+          "tone": "accent"
+        }
+      ],
+      "record_kinds": [
+        "Contracts",
+        "Contracts"
+      ],
+      "mismatch_kind": "Same name on both sides",
+      "status_counts": {
+        "accepted": 0,
+        "candidate": 10032,
+        "contradicted": 0,
+        "shared_name": 0
+      },
+      "what_was_read": [
+        {
+          "source": "Doing Business Database",
+          "publisher": "NYC Mayor's Office of Contract Services",
+          "url": "https://data.cityofnewyork.us/d/2sps-j9st",
+          "read_on": "2026-12-26"
+        }
+      ],
+      "ordinary_explanations": [
+        "Two people can share a name.",
+        "Unrelated firms can share an accountant's or an agent's phone number or address."
+      ],
+      "does_not_show": [
+        "That two vendors in a pair are related. Every pair is a candidate.",
+        "That vendors with no pair are unrelated: the study read {vendors} vendor names and the {register_links} register links that rest on those names."
+      ],
+      "would_settle_it": [
+        "Ownership filings for both vendors, or an identifier that both records carry."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.vendor_connection_leads_replay.v1",
+          "sha256": "5dbc40723269f51c67f5ca39dc5b7ed7047c4f22c77f3ad5476f529a5ded158c"
+        },
+        {
+          "schema": "cityscroll.registry_links_population.v1",
+          "sha256": "dd044e3a30e0ac1b34aee127fe9fe4fa2afe290ee18e98862114fbbcc8c745da"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "oversight_indicator": "vendor_registry_connections",
+      "narratives": []
+    },
+    "one-bidder": {
+      "slug": "one-bidder",
+      "title_template": "{count} solicitations drew a single bidder",
+      "figures": {
+        "count": {
+          "value": 81,
+          "unit": "solicitations"
+        },
+        "out_of": {
+          "value": 583,
+          "unit": "solicitations"
+        }
+      },
+      "count": 81,
+      "out_of": 583,
+      "out_of_label": "solicitations of DOT, DEP and DCAS with a whole list of bidders",
+      "parts": [
+        {
+          "label": "Two or more bidders",
+          "value": 502,
+          "tone": "neutral"
+        },
+        {
+          "label": "One bidder",
+          "value": 81,
+          "tone": "accent"
+        }
+      ],
+      "record_kinds": [
+        "Contracts",
+        "Contracts"
+      ],
+      "mismatch_kind": "Missing where expected",
+      "what_was_read": [
+        {
+          "source": "Bid opening results of DOT, DEP and DCAS",
+          "publisher": "NYC Departments of Transportation, Environmental Protection and Citywide Administrative Services",
+          "url": "https://a841-dotwebpcard01.nyc.gov/OnlineBids/Solicitations/Closed",
+          "read_on": "2026-12-26"
+        },
+        {
+          "source": "Recent citywide bid tabulations",
+          "publisher": "NYC Department of Citywide Administrative Services",
+          "url": "https://www.nyc.gov/site/dcas/business/recent-citywide-bid-tabulations.page",
+          "read_on": "2026-11-17"
+        }
+      ],
+      "ordinary_explanations": [
+        "Few firms are qualified for some specialised work.",
+        "A short bidding period or a large bond can keep bidders away."
+      ],
+      "does_not_show": [
+        "That competition was restricted, or that the price was too high.",
+        "Anything about agencies other than the three whose bid sheets were read."
+      ],
+      "would_settle_it": [
+        "The solicitation, the list of firms that took the documents, and the award record."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.bid_results_population_replay.v1",
+          "sha256": "bb709d2abe69284d6902f5ea0b713d79682c30821f06680ef2f906cf9330df3d"
+        },
+        {
+          "schema": "cityscroll.bid_openings_capture_replay.v1",
+          "sha256": "023eefb221dd0935f071437cb7d1e7d267d214db29a745255662dda7596a2275"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "oversight_indicator": "bid_competition",
+      "narratives": []
+    },
+    "loser-then-subcontractor": {
+      "slug": "loser-then-subcontractor",
+      "title_template": "{count} losing bidders were later named as a subcontractor under the winner",
+      "figures": {
+        "count": {
+          "value": 10,
+          "unit": "matches"
+        },
+        "out_of": {
+          "value": 10,
+          "unit": "matches"
+        },
+        "bids_checked": {
+          "value": 17783,
+          "unit": "losing bids"
+        },
+        "linked": {
+          "value": 196,
+          "unit": "solicitations"
+        },
+        "primes_with_subs": {
+          "value": 9848,
+          "unit": "contracts"
+        }
+      },
+      "count": 10,
+      "out_of": 10,
+      "out_of_label": "matches found between a losing bidder and a subcontractor of the winner",
+      "parts": [
+        {
+          "label": "Accepted: the names agree and the dates fit",
+          "value": 8,
+          "tone": "accent"
+        },
+        {
+          "label": "Candidate",
+          "value": 2,
+          "tone": "caution"
+        }
+      ],
+      "record_kinds": [
+        "Contracts",
+        "Contracts"
+      ],
+      "mismatch_kind": "Same name on both sides",
+      "status_counts": {
+        "accepted": 8,
+        "candidate": 2,
+        "contradicted": 0,
+        "shared_name": 0
+      },
+      "what_was_read": [
+        {
+          "source": "Bid opening results of DOT, DEP and DCAS",
+          "publisher": "NYC Departments of Transportation, Environmental Protection and Citywide Administrative Services",
+          "url": "https://a841-dotwebpcard01.nyc.gov/OnlineBids/Solicitations/Closed",
+          "read_on": "2026-12-26"
+        },
+        {
+          "source": "Checkbook NYC, registered contracts",
+          "publisher": "Office of the New York City Comptroller",
+          "url": "https://www.checkbooknyc.com/",
+          "read_on": "2026-12-26"
+        }
+      ],
+      "ordinary_explanations": [
+        "Prime contractors often hire a specialist trade that also bid.",
+        "A participation goal for minority- and women-owned firms can bring a rival bidder in as a subcontractor."
+      ],
+      "does_not_show": [
+        "An agreement between bidders. Subcontracting to a firm that lost is common and lawful.",
+        "The bids that could not be checked: {bids_checked} losing bids at {linked} solicitations could be tied to a registered contract, and {primes_with_subs} contracts report any subcontractor."
+      ],
+      "would_settle_it": [
+        "The bid sheets, the subcontract approvals and the dates of each."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.data.bidding_collusion_replay.v1",
+          "sha256": "b0cdcb6a2d70d13baebdf7de6e5a1f9fe22edff4caa22bbf026eeacc7178a9c7"
+        },
+        {
+          "schema": "cityscroll.sub_vendor_links_receipt.v1",
+          "sha256": "5ea8609386bfdc6aedf912e3e4c33f4874c83430e05dbac709f99170dd8586d2"
+        },
+        {
+          "schema": "cityscroll.bid_results_population_replay.v1",
+          "sha256": "bb709d2abe69284d6902f5ea0b713d79682c30821f06680ef2f906cf9330df3d"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "narratives": []
+    },
+    "20000-dollar-orders": {
+      "slug": "20000-dollar-orders",
+      "title_template": "{count} micropurchase orders were for exactly ${limit}",
+      "figures": {
+        "count": {
+          "value": 416,
+          "unit": "orders"
+        },
+        "out_of": {
+          "value": 1013,
+          "unit": "orders"
+        },
+        "limit": {
+          "value": 20000,
+          "unit": "dollars"
+        },
+        "window": {
+          "value": 100,
+          "unit": "dollars"
+        },
+        "ordinary_below": {
+          "value": 41,
+          "unit": "orders"
+        },
+        "ordinary_above": {
+          "value": 31,
+          "unit": "orders"
+        }
+      },
+      "count": 416,
+      "out_of": 1013,
+      "out_of_label": "micropurchase orders within ${window} of ${limit}",
+      "parts": [
+        {
+          "label": "Exactly ${limit}",
+          "value": 416,
+          "tone": "accent"
+        },
+        {
+          "label": "Up to ${window} below",
+          "value": 591,
+          "tone": "caution"
+        },
+        {
+          "label": "Up to ${window} above",
+          "value": 6,
+          "tone": "neutral"
+        }
+      ],
+      "record_kinds": [
+        "Payments",
+        "Payments"
+      ],
+      "mismatch_kind": "Bunched at a limit",
+      "what_was_read": [
+        {
+          "source": "Checkbook NYC, spending",
+          "publisher": "Office of the New York City Comptroller",
+          "url": "https://www.checkbooknyc.com/",
+          "read_on": "2026-12-26"
+        }
+      ],
+      "rule": {
+        "citation": "9 RCNY 3-08(c)(1)(ii)",
+        "text": "No competition is required for goods and services of ${limit} or less.",
+        "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCrules/0-0-0-153328"
+      },
+      "ordinary_explanations": [
+        "An agency may plan a purchase to fit the limit it is allowed.",
+        "Blanket orders are often opened at the limit and drawn down."
+      ],
+      "does_not_show": [
+        "That a larger purchase was split to stay under the limit.",
+        "Ordinary purchase orders near the same amount do not bunch the same way: {ordinary_below} fall just below it and {ordinary_above} just above."
+      ],
+      "would_settle_it": [
+        "The orders an agency placed with one vendor for one need, side by side."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.purchase_order_spending_receipt.v1",
+          "sha256": "1936f94ade026855c6c06558d0b58095a0cec077903886d7c5b073d4af84fb0f"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "oversight_indicator": "purchase_order_threshold_bunching",
+      "narratives": []
+    },
+    "leased-lots-no-owner": {
+      "slug": "leased-lots-no-owner",
+      "title_template": "{count} lots the City leases have no owner named in any file",
+      "figures": {
+        "count": {
+          "value": 18,
+          "unit": "lots"
+        },
+        "out_of": {
+          "value": 666,
+          "unit": "lots"
+        }
+      },
+      "count": 18,
+      "out_of": 666,
+      "out_of_label": "lots the City property file marks as leased",
+      "parts": [
+        {
+          "label": "Owner named by the latest deed",
+          "value": 549,
+          "tone": "neutral"
+        },
+        {
+          "label": "Owner named by the parcel file only",
+          "value": 99,
+          "tone": "caution"
+        },
+        {
+          "label": "No owner named",
+          "value": 18,
+          "tone": "accent"
+        }
+      ],
+      "record_kinds": [
+        "Land",
+        "Land"
+      ],
+      "mismatch_kind": "Missing where expected",
+      "what_was_read": [
+        {
+          "source": "City Owned and Leased Property",
+          "publisher": "NYC Department of City Planning",
+          "url": "https://data.cityofnewyork.us/d/fn4k-qyk2",
+          "read_on": "2026-12-26"
+        },
+        {
+          "source": "ACRIS recorded documents",
+          "publisher": "NYC Department of Finance",
+          "url": "https://data.cityofnewyork.us/d/bnx9-e6tj",
+          "read_on": "2026-12-26"
+        }
+      ],
+      "ordinary_explanations": [
+        "A lot was merged or renumbered and its deeds sit under the old number.",
+        "A condominium unit or an air-rights lot can have no deed of its own."
+      ],
+      "does_not_show": [
+        "That the owner is hidden. The files read here name none; another record may.",
+        "Who the City pays rent to: the property file names no landlord."
+      ],
+      "would_settle_it": [
+        "The lease itself, and the deed chain under every number the lot has had."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.parcel_ownership_ledger_replay.v1",
+          "sha256": "cb09c075096170a8fcf0199884925217573b660c1bbbbce15d6dd85f0307b76f"
+        },
+        {
+          "schema": "cityscroll.parcel_ownership_ledger_pin.v1",
+          "sha256": "224c3bc1642257b8902234dd225783e1b6cbbfb82de5323805f7675e02bcebce"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "narratives": []
+    },
+    "sold-before-the-lease": {
+      "slug": "sold-before-the-lease",
+      "title_template": "{count} times a deed was recorded in the year before a lease, or another City action, on the same lot",
+      "figures": {
+        "count": {
+          "value": 310,
+          "unit": "deeds"
+        },
+        "out_of": {
+          "value": 371,
+          "unit": "deeds"
+        },
+        "priced": {
+          "value": 30,
+          "unit": "deeds"
+        },
+        "events": {
+          "value": 746,
+          "unit": "leases"
+        }
+      },
+      "count": 310,
+      "out_of": 371,
+      "out_of_label": "times a deed was recorded close to a lease or another City action on the same lot",
+      "parts": [
+        {
+          "label": "In the year before",
+          "value": 310,
+          "tone": "accent"
+        },
+        {
+          "label": "In the half year after",
+          "value": 61,
+          "tone": "neutral"
+        }
+      ],
+      "record_kinds": [
+        "Land",
+        "Land"
+      ],
+      "mismatch_kind": "Dates out of order",
+      "what_was_read": [
+        {
+          "source": "ACRIS recorded documents",
+          "publisher": "NYC Department of Finance",
+          "url": "https://data.cityofnewyork.us/d/bnx9-e6tj",
+          "read_on": "2026-12-26"
+        },
+        {
+          "source": "City Owned and Leased Property",
+          "publisher": "NYC Department of City Planning",
+          "url": "https://data.cityofnewyork.us/d/fn4k-qyk2",
+          "read_on": "2026-12-26"
+        }
+      ],
+      "ordinary_explanations": [
+        "Most of these deeds state a nominal price: a transfer inside a family or a company. Only {priced} state a real one.",
+        "A buyer may arrange a tenant before buying."
+      ],
+      "does_not_show": [
+        "That a lot was bought because the City would lease it. The interval is measured; the reason is in none of these files.",
+        "Leases that are not recorded: {events} recorded leases and other City actions were checked."
+      ],
+      "would_settle_it": [
+        "The deed, the lease and the dates on which the City's interest in the lot became known."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.parcel_ownership_ledger_replay.v1",
+          "sha256": "cb09c075096170a8fcf0199884925217573b660c1bbbbce15d6dd85f0307b76f"
+        },
+        {
+          "schema": "cityscroll.parcel_ownership_ledger_pin.v1",
+          "sha256": "224c3bc1642257b8902234dd225783e1b6cbbfb82de5323805f7675e02bcebce"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "narratives": []
+    },
+    "landlord-also-owner": {
+      "slug": "landlord-also-owner",
+      "title_template": "{count} City lease contracts name a vendor whose name is also a lot owner's name",
+      "figures": {
+        "count": {
+          "value": 288,
+          "unit": "contracts"
+        },
+        "out_of": {
+          "value": 999,
+          "unit": "contracts"
+        },
+        "vendors": {
+          "value": 167,
+          "unit": "vendors"
+        }
+      },
+      "count": 288,
+      "out_of": 999,
+      "out_of_label": "lease contracts registered in Checkbook NYC",
+      "parts": [
+        {
+          "label": "Vendor name is a lot owner's name",
+          "value": 288,
+          "tone": "accent"
+        },
+        {
+          "label": "No lot owner of that name",
+          "value": 711,
+          "tone": "neutral"
+        }
+      ],
+      "record_kinds": [
+        "Land",
+        "Contracts"
+      ],
+      "mismatch_kind": "Same name on both sides",
+      "status_counts": {
+        "accepted": 0,
+        "candidate": 288,
+        "contradicted": 0,
+        "shared_name": 0
+      },
+      "what_was_read": [
+        {
+          "source": "Checkbook NYC, registered contracts",
+          "publisher": "Office of the New York City Comptroller",
+          "url": "https://www.checkbooknyc.com/",
+          "read_on": "2026-12-26"
+        },
+        {
+          "source": "City Owned and Leased Property",
+          "publisher": "NYC Department of City Planning",
+          "url": "https://data.cityofnewyork.us/d/fn4k-qyk2",
+          "read_on": "2026-12-26"
+        }
+      ],
+      "ordinary_explanations": [
+        "A landlord is expected to own the building it leases to the City.",
+        "Two unrelated companies can have the same name."
+      ],
+      "does_not_show": [
+        "That the vendor and the owner are one entity: the {vendors} vendor names match by spelling alone.",
+        "That the lot owned is the lot leased."
+      ],
+      "would_settle_it": [
+        "The lease, with the landlord's name and the lot it covers."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.parcel_ownership_ledger_replay.v1",
+          "sha256": "cb09c075096170a8fcf0199884925217573b660c1bbbbce15d6dd85f0307b76f"
+        },
+        {
+          "schema": "cityscroll.parcel_ownership_ledger_pin.v1",
+          "sha256": "224c3bc1642257b8902234dd225783e1b6cbbfb82de5323805f7675e02bcebce"
+        },
+        {
+          "schema": "cityscroll.checkbook_pages_pin.v1",
+          "sha256": "67107be398dc011d87b9686e2d70851b1ae9b188b6597e478bcaac15b18a5d82"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "narratives": []
+    },
+    "leased-and-vacant": {
+      "slug": "leased-and-vacant",
+      "title_template": "{count} lots the City leases are vacant land, or hold no building, in the parcel file",
+      "figures": {
+        "count": {
+          "value": 64,
+          "unit": "lots"
+        },
+        "out_of": {
+          "value": 113,
+          "unit": "lots"
+        },
+        "leased_rows": {
+          "value": 861,
+          "unit": "rows"
+        }
+      },
+      "count": 64,
+      "out_of": 113,
+      "out_of_label": "leased lots that another file calls vacant, unused or unoccupied",
+      "parts": [
+        {
+          "label": "Vacant land or no building in the parcel file",
+          "value": 64,
+          "tone": "accent"
+        },
+        {
+          "label": "Another sign of no use only",
+          "value": 49,
+          "tone": "caution"
+        }
+      ],
+      "record_kinds": [
+        "Land",
+        "Payments"
+      ],
+      "mismatch_kind": "Same place, two stories",
+      "what_was_read": [
+        {
+          "source": "City Owned and Leased Property",
+          "publisher": "NYC Department of City Planning",
+          "url": "https://data.cityofnewyork.us/d/fn4k-qyk2",
+          "read_on": "2026-12-26"
+        },
+        {
+          "source": "City Record Online",
+          "publisher": "NYC Department of Citywide Administrative Services",
+          "url": "https://data.cityofnewyork.us/d/dg92-zbpx",
+          "read_on": "2026-12-04"
+        }
+      ],
+      "ordinary_explanations": [
+        "The City leases open land for parking, storage and yards.",
+        "The parcel file can lag a new building by a year or more."
+      ],
+      "does_not_show": [
+        "That rent is paid for a lot nobody uses.",
+        "How many leased lots were checked in all: the property file holds {leased_rows} leased rows, and several can describe one lot."
+      ],
+      "would_settle_it": [
+        "The lease and a visit to the lot."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.lease_economics_receipt.v1",
+          "sha256": "76408d4933c15ddbbbbd2a329862e74ade669e52c57277e4135f2b67bf1b356b"
+        },
+        {
+          "schema": "cityscroll.parcel_ownership_ledger_pin.v1",
+          "sha256": "224c3bc1642257b8902234dd225783e1b6cbbfb82de5323805f7675e02bcebce"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "narratives": []
+    },
+    "leased-with-hazard-violations": {
+      "slug": "leased-with-hazard-violations",
+      "title_template": "{count} lots the City leases have an open hazardous housing violation",
+      "figures": {
+        "count": {
+          "value": 46,
+          "unit": "lots"
+        },
+        "out_of": {
+          "value": 666,
+          "unit": "lots"
+        }
+      },
+      "count": 46,
+      "out_of": 666,
+      "out_of_label": "lots the City property file marks as leased",
+      "parts": [
+        {
+          "label": "No open hazardous violation",
+          "value": 620,
+          "tone": "neutral"
+        },
+        {
+          "label": "An open hazardous violation",
+          "value": 46,
+          "tone": "accent"
+        }
+      ],
+      "record_kinds": [
+        "Land",
+        "Buildings"
+      ],
+      "mismatch_kind": "Same place, two stories",
+      "what_was_read": [
+        {
+          "source": "Housing Maintenance Code violations",
+          "publisher": "NYC Department of Housing Preservation and Development",
+          "url": "https://data.cityofnewyork.us/d/wvxf-dwi5",
+          "read_on": "2026-12-26"
+        },
+        {
+          "source": "City Owned and Leased Property",
+          "publisher": "NYC Department of City Planning",
+          "url": "https://data.cityofnewyork.us/d/fn4k-qyk2",
+          "read_on": "2026-12-26"
+        }
+      ],
+      "ordinary_explanations": [
+        "A lot can hold several buildings and many tenants; the violation may be in a home the City does not lease.",
+        "An owner may have fixed the condition without certifying it."
+      ],
+      "does_not_show": [
+        "That the violation is in the space the City leases.",
+        "That the condition was still there after the day the rows were read."
+      ],
+      "would_settle_it": [
+        "The violation's address and apartment, and the premises named in the lease."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.facility_compliance_ledger_replay.v1",
+          "sha256": "73b10d03fd43a7f0d8749a1bf83f829c8df00e896c1610b46608a811402f175a"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "narratives": []
+    },
+    "child-care-unsafe-building": {
+      "slug": "child-care-unsafe-building",
+      "title_template": "{count} City-funded child care sites are on a lot with an active unsafe-building violation",
+      "figures": {
+        "count": {
+          "value": 41,
+          "unit": "sites"
+        },
+        "out_of": {
+          "value": 1359,
+          "unit": "sites"
+        },
+        "operators_candidate": {
+          "value": 333,
+          "unit": "sites"
+        }
+      },
+      "count": 41,
+      "out_of": 1359,
+      "out_of_label": "child care sites that City money reaches, by contract or by lease",
+      "parts": [
+        {
+          "label": "No active unsafe-building violation on the lot",
+          "value": 1318,
+          "tone": "neutral"
+        },
+        {
+          "label": "An active unsafe-building violation on the lot",
+          "value": 41,
+          "tone": "accent"
+        }
+      ],
+      "record_kinds": [
+        "Buildings",
+        "Contracts"
+      ],
+      "mismatch_kind": "Same place, two stories",
+      "what_was_read": [
+        {
+          "source": "Child care programs and inspections",
+          "publisher": "NYC Department of Health and Mental Hygiene",
+          "url": "https://data.cityofnewyork.us/d/dsg6-ifza",
+          "read_on": "2026-12-26"
+        },
+        {
+          "source": "Buildings violations",
+          "publisher": "NYC Department of Buildings",
+          "url": "https://data.cityofnewyork.us/d/3h2n-5cm9",
+          "read_on": "2026-12-26"
+        },
+        {
+          "source": "Checkbook NYC, registered contracts",
+          "publisher": "Office of the New York City Comptroller",
+          "url": "https://www.checkbooknyc.com/",
+          "read_on": "2026-12-26"
+        }
+      ],
+      "ordinary_explanations": [
+        "The violation may concern another building on the lot, or a facade far from the child care rooms.",
+        "A violation stays active in the file until the owner certifies the repair."
+      ],
+      "does_not_show": [
+        "That children are in an unsafe room.",
+        "That the City funds the site: an operator is tied to a contract by its name, and {operators_candidate} of those ties are candidates."
+      ],
+      "would_settle_it": [
+        "The violation, the building it names, and the permit for the child care rooms."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.facility_compliance_ledger_replay.v1",
+          "sha256": "73b10d03fd43a7f0d8749a1bf83f829c8df00e896c1610b46608a811402f175a"
+        },
+        {
+          "schema": "cityscroll.checkbook_pages_pin.v1",
+          "sha256": "67107be398dc011d87b9686e2d70851b1ae9b188b6597e478bcaac15b18a5d82"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "narratives": []
+    },
+    "child-care-expired-permit": {
+      "slug": "child-care-expired-permit",
+      "title_template": "{count} City-funded child care sites show an expired permit in the inspection register",
+      "figures": {
+        "count": {
+          "value": 149,
+          "unit": "sites"
+        },
+        "out_of": {
+          "value": 1359,
+          "unit": "sites"
+        },
+        "absent": {
+          "value": 224,
+          "unit": "sites"
+        }
+      },
+      "count": 149,
+      "out_of": 1359,
+      "out_of_label": "child care sites that City money reaches, by contract or by lease",
+      "parts": [
+        {
+          "label": "No expired permit shown",
+          "value": 1210,
+          "tone": "neutral"
+        },
+        {
+          "label": "Permit shown as expired",
+          "value": 149,
+          "tone": "accent"
+        }
+      ],
+      "record_kinds": [
+        "Buildings",
+        "Contracts"
+      ],
+      "mismatch_kind": "Missing where expected",
+      "what_was_read": [
+        {
+          "source": "Child care programs and inspections",
+          "publisher": "NYC Department of Health and Mental Hygiene",
+          "url": "https://data.cityofnewyork.us/d/dsg6-ifza",
+          "read_on": "2026-12-26"
+        },
+        {
+          "source": "Checkbook NYC, registered contracts",
+          "publisher": "Office of the New York City Comptroller",
+          "url": "https://www.checkbooknyc.com/",
+          "read_on": "2026-12-26"
+        }
+      ],
+      "ordinary_explanations": [
+        "The inspection register is a historical file; the permit may have been renewed since.",
+        "A site may have closed or moved and kept its old row."
+      ],
+      "does_not_show": [
+        "That a site is operating without a permit today.",
+        "Sites that are missing from the list of active programs, which number {absent} and are counted apart."
+      ],
+      "would_settle_it": [
+        "The current permit record for the site."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.facility_compliance_ledger_replay.v1",
+          "sha256": "73b10d03fd43a7f0d8749a1bf83f829c8df00e896c1610b46608a811402f175a"
+        },
+        {
+          "schema": "cityscroll.checkbook_pages_pin.v1",
+          "sha256": "67107be398dc011d87b9686e2d70851b1ae9b188b6597e478bcaac15b18a5d82"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "narratives": []
+    },
+    "nonprofit-owns-leased-lot": {
+      "slug": "nonprofit-owns-leased-lot",
+      "title_template": "{count} matches tie a nonprofit vendor, its officer or a related organization to the owner of a lot the City leases",
+      "figures": {
+        "count": {
+          "value": 22,
+          "unit": "matches"
+        },
+        "out_of": {
+          "value": 31,
+          "unit": "matches"
+        },
+        "lots_checked": {
+          "value": 591,
+          "unit": "lots"
+        },
+        "organizations": {
+          "value": 479,
+          "unit": "organizations"
+        }
+      },
+      "count": 22,
+      "out_of": 31,
+      "out_of_label": "name matches examined between nonprofit filings and owners of leased lots",
+      "parts": [
+        {
+          "label": "Accepted",
+          "value": 6,
+          "tone": "accent"
+        },
+        {
+          "label": "Candidate",
+          "value": 16,
+          "tone": "caution"
+        },
+        {
+          "label": "Shared name, set aside",
+          "value": 9,
+          "tone": "neutral"
+        },
+        {
+          "label": "Contradicted",
+          "value": 0,
+          "tone": "neutral"
+        }
+      ],
+      "record_kinds": [
+        "Nonprofit filings",
+        "Land"
+      ],
+      "mismatch_kind": "Same name on both sides",
+      "status_counts": {
+        "accepted": 6,
+        "candidate": 16,
+        "contradicted": 0,
+        "shared_name": 9
+      },
+      "what_was_read": [
+        {
+          "source": "Nonprofit annual returns filed electronically",
+          "publisher": "Internal Revenue Service",
+          "url": "https://www.irs.gov/charities-non-profits/form-990-series-downloads",
+          "read_on": "2026-12-25"
+        }
+      ],
+      "ordinary_explanations": [
+        "Nonprofits often own the building they work in and lease part of it to the City.",
+        "An officer's name can be shared by another person."
+      ],
+      "does_not_show": [
+        "A conflict of interest. Owning a building the City leases is lawful and is disclosed on the tax return.",
+        "Anything beyond the {organizations} organizations whose returns were read and the {lots_checked} leased lots checked."
+      ],
+      "would_settle_it": [
+        "The lease, the deed and the organization's own disclosure of related parties."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.nonprofit_economics_receipt.v1",
+          "sha256": "adb159a86c31e306e3210ad3c2e14b0bf9f5fb04c4ff2d017d37fb4bbd14efd1"
+        },
+        {
+          "schema": "cityscroll.nonprofit_discretionary_population.v1",
+          "sha256": "4f2850b9ea8d989af8344a503425ef7c3695f949a32b4067181a504d9c9bfdea"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "narratives": []
+    },
+    "nonprofit-government-grants": {
+      "slug": "nonprofit-government-grants",
+      "title_template": "{count} nonprofit vendors draw more than four fifths of their revenue from government grants",
+      "figures": {
+        "count": {
+          "value": 106,
+          "unit": "organizations"
+        },
+        "out_of": {
+          "value": 452,
+          "unit": "organizations"
+        },
+        "confirmed": {
+          "value": 541,
+          "unit": "vendors"
+        }
+      },
+      "count": 106,
+      "out_of": 452,
+      "out_of_label": "nonprofit vendors whose tax return states government grants apart",
+      "parts": [
+        {
+          "label": "No government grants stated",
+          "value": 62,
+          "tone": "neutral"
+        },
+        {
+          "label": "Up to half of revenue",
+          "value": 208,
+          "tone": "neutral"
+        },
+        {
+          "label": "Over half, up to four fifths",
+          "value": 76,
+          "tone": "neutral"
+        },
+        {
+          "label": "Over four fifths, short of nearly all",
+          "value": 53,
+          "tone": "accent"
+        },
+        {
+          "label": "Nearly all of revenue",
+          "value": 53,
+          "tone": "accent"
+        }
+      ],
+      "record_kinds": [
+        "Nonprofit filings",
+        "Contracts"
+      ],
+      "mismatch_kind": "Bunched at a limit",
+      "what_was_read": [
+        {
+          "source": "Nonprofit annual returns filed electronically",
+          "publisher": "Internal Revenue Service",
+          "url": "https://www.irs.gov/charities-non-profits/form-990-series-downloads",
+          "read_on": "2026-12-25"
+        }
+      ],
+      "ordinary_explanations": [
+        "Human services nonprofits are built to deliver government programs.",
+        "The grants are federal, state and local together, not the City's alone."
+      ],
+      "does_not_show": [
+        "That an organization is badly run or at risk.",
+        "Vendors that could not be tied to a tax record: {confirmed} vendor names have a confirmed one."
+      ],
+      "would_settle_it": [
+        "The organization's latest return and its audited statements."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.nonprofit_discretionary_population.v1",
+          "sha256": "4f2850b9ea8d989af8344a503425ef7c3695f949a32b4067181a504d9c9bfdea"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "oversight_indicator": "nonprofit_funding_dependence",
+      "narratives": []
+    },
+    "lobbying-and-awards": {
+      "slug": "lobbying-and-awards",
+      "title_template": "{count} pairs of a lobbying client and an agency it lobbied show an award by that agency to a vendor of the same name",
+      "figures": {
+        "count": {
+          "value": 369,
+          "unit": "pairs"
+        },
+        "out_of": {
+          "value": 17830,
+          "unit": "pairs"
+        },
+        "awards_read": {
+          "value": 21666,
+          "unit": "awards"
+        }
+      },
+      "count": 369,
+      "out_of": 17830,
+      "out_of_label": "pairs of a lobbying client and an agency it lobbied",
+      "parts": [
+        {
+          "label": "No award by that agency to a vendor of that name",
+          "value": 17461,
+          "tone": "neutral"
+        },
+        {
+          "label": "An award by that agency to a vendor of that name",
+          "value": 369,
+          "tone": "accent"
+        }
+      ],
+      "record_kinds": [
+        "Lobbying",
+        "Contracts"
+      ],
+      "mismatch_kind": "Same name on both sides",
+      "status_counts": {
+        "accepted": 328,
+        "candidate": 12,
+        "contradicted": 0,
+        "shared_name": 29
+      },
+      "what_was_read": [
+        {
+          "source": "Lobbying reports",
+          "publisher": "Office of the City Clerk",
+          "url": "https://data.cityofnewyork.us/d/fmf3-knd8",
+          "read_on": "2026-12-26"
+        },
+        {
+          "source": "Contract awards in Checkbook NYC and PASSPort",
+          "publisher": "Office of the New York City Comptroller and NYC Mayor's Office of Contract Services",
+          "url": "https://www.checkbooknyc.com/",
+          "read_on": "2026-12-19"
+        }
+      ],
+      "ordinary_explanations": [
+        "Firms that do business with an agency also lobby it, lawfully and on the record.",
+        "A client and a vendor can share a name and be different companies."
+      ],
+      "does_not_show": [
+        "That lobbying caused an award. An order of dates shows no cause.",
+        "Awards outside the one release of {awards_read} awards that was read."
+      ],
+      "would_settle_it": [
+        "The lobbying reports, which state the subject, beside the award's procurement record."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.lobbying_revolving_door_replay.v1",
+          "sha256": "5969127a4a883fe8c3d027586f12da8383abb40b297fb7fb0ba691615f3a0134"
+        },
+        {
+          "schema": "cityscroll.lobbying_revolving_door_pin.v1",
+          "sha256": "75c285dbf0bad8b924160f11e28f123b3c41e07aafb3053a3de7de05083dcb85"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "oversight_indicator": "lobbying_and_awards",
+      "narratives": []
+    },
+    "former-managers-as-principals": {
+      "slug": "former-managers-as-principals",
+      "title_template": "{count} name matches tie a former senior City employee to a principal of a City vendor, with an agency and a later date that agree",
+      "figures": {
+        "count": {
+          "value": 20,
+          "unit": "matches"
+        },
+        "out_of": {
+          "value": 1217,
+          "unit": "matches and shared names"
+        },
+        "officials": {
+          "value": 35116,
+          "unit": "payroll records"
+        }
+      },
+      "count": 20,
+      "out_of": 1217,
+      "out_of_label": "name matches and shared names between senior City payroll records and vendor principals",
+      "parts": [
+        {
+          "label": "Accepted",
+          "value": 20,
+          "tone": "accent"
+        },
+        {
+          "label": "Candidate",
+          "value": 317,
+          "tone": "caution"
+        },
+        {
+          "label": "Contradicted",
+          "value": 31,
+          "tone": "neutral"
+        },
+        {
+          "label": "Shared name, set aside",
+          "value": 849,
+          "tone": "neutral"
+        }
+      ],
+      "record_kinds": [
+        "People",
+        "Contracts"
+      ],
+      "mismatch_kind": "Same name on both sides",
+      "status_counts": {
+        "accepted": 20,
+        "candidate": 317,
+        "contradicted": 31,
+        "shared_name": 849
+      },
+      "what_was_read": [
+        {
+          "source": "Citywide Payroll Data",
+          "publisher": "NYC Office of Payroll Administration",
+          "url": "https://data.cityofnewyork.us/d/k397-673e",
+          "read_on": "2026-12-26"
+        },
+        {
+          "source": "Doing Business Database",
+          "publisher": "NYC Mayor's Office of Contract Services",
+          "url": "https://data.cityofnewyork.us/d/2sps-j9st",
+          "read_on": "2026-12-26"
+        }
+      ],
+      "ordinary_explanations": [
+        "Two people can share a name, even a rare one.",
+        "Leaving City service for a firm that does City business is lawful, within the post-employment rules."
+      ],
+      "does_not_show": [
+        "That the two records are one person: no list carries an identifier the other shares.",
+        "That anyone broke a post-employment rule. That turns on facts these lists do not hold.",
+        "Employees outside the {officials} payroll records whose titles were in scope."
+      ],
+      "would_settle_it": [
+        "A filing that identifies the person in both roles, and the dates of each."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.lobbying_revolving_door_replay.v1",
+          "sha256": "5969127a4a883fe8c3d027586f12da8383abb40b297fb7fb0ba691615f3a0134"
+        },
+        {
+          "schema": "cityscroll.lobbying_revolving_door_pin.v1",
+          "sha256": "75c285dbf0bad8b924160f11e28f123b3c41e07aafb3053a3de7de05083dcb85"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "narratives": []
+    },
+    "landlords-who-lobby": {
+      "slug": "landlords-who-lobby",
+      "title_template": "{count} City-leased lots have an owner of record whose name is also a lobbying client's, where the client's reports name the lease agency or an agency on the lot",
+      "figures": {
+        "count": {
+          "value": 11,
+          "unit": "lots"
+        },
+        "out_of": {
+          "value": 648,
+          "unit": "lots"
+        },
+        "lots_read": {
+          "value": 666,
+          "unit": "lots"
+        },
+        "lots_without_a_named_owner": {
+          "value": 18,
+          "unit": "lots"
+        },
+        "naming_the_lease_agency_alone": {
+          "value": 7,
+          "unit": "pairs"
+        },
+        "naming_the_lease_agency_and_an_occupant": {
+          "value": 2,
+          "unit": "pairs"
+        },
+        "naming_an_occupant_alone": {
+          "value": 2,
+          "unit": "pairs"
+        },
+        "named_in_a_periodic_report": {
+          "value": 10,
+          "unit": "pairs"
+        },
+        "named_in_the_registration_only": {
+          "value": 1,
+          "unit": "pairs"
+        },
+        "with_a_report_naming_a_lease": {
+          "value": 6,
+          "unit": "pairs"
+        },
+        "judged_sample_drawn": {
+          "value": 20,
+          "unit": "name matches judged"
+        },
+        "judged_sample_false_matches": {
+          "value": 0,
+          "unit": "name matches judged"
+        }
+      },
+      "count": 11,
+      "out_of": 648,
+      "out_of_label": "City-leased lots with a named owner of record",
+      "parts": [
+        {
+          "label": "Owner's name is a lobbying client's, and a report names the lease agency or an agency on the lot",
+          "value": 11,
+          "tone": "accent"
+        },
+        {
+          "label": "Owner's name is a lobbying client's, and no report names an agency of the lot",
+          "value": 18,
+          "tone": "caution"
+        },
+        {
+          "label": "No lobbying client of the owner's name",
+          "value": 619,
+          "tone": "neutral"
+        }
+      ],
+      "record_kinds": [
+        "Lobbying",
+        "Land"
+      ],
+      "mismatch_kind": "Same name on both sides",
+      "status_counts": {
+        "accepted": 5,
+        "candidate": 6,
+        "contradicted": 0,
+        "shared_name": 0
+      },
+      "what_was_read": [
+        {
+          "source": "Lobbying reports",
+          "publisher": "Office of the City Clerk",
+          "url": "https://data.cityofnewyork.us/d/fmf3-knd8",
+          "read_on": "2026-12-26"
+        },
+        {
+          "source": "City Owned and Leased Property",
+          "publisher": "NYC Department of City Planning",
+          "url": "https://data.cityofnewyork.us/d/fn4k-qyk2",
+          "read_on": "2026-12-26"
+        },
+        {
+          "source": "ACRIS recorded documents, lots",
+          "publisher": "NYC Department of Finance",
+          "url": "https://data.cityofnewyork.us/d/8h5j-fqxa",
+          "read_on": "2026-12-26"
+        },
+        {
+          "source": "ACRIS recorded documents",
+          "publisher": "NYC Department of Finance",
+          "url": "https://data.cityofnewyork.us/d/bnx9-e6tj",
+          "read_on": "2026-12-26"
+        },
+        {
+          "source": "ACRIS recorded documents, parties",
+          "publisher": "NYC Department of Finance",
+          "url": "https://data.cityofnewyork.us/d/636b-3b5g",
+          "read_on": "2026-12-26"
+        }
+      ],
+      "ordinary_explanations": [
+        "A landlord that lobbies on unrelated matters. A report names every agency it was addressed to and states its subjects in the filer's words. An owner who asked the leasing agency about a tax refund, a zoning change or a budget line is in a pair exactly as one who asked about a lease is. Each pair states how many of its reports use a word for a lease or rent, and prints the subjects. That word may be about another building, or about space the owner itself rents from the City.",
+        "A large owner with many buildings. A bank, a university, a transit authority or a cultural institution owns many lots and lobbies many agencies for many reasons. Each pair states how many leased lots and how many lots of the whole parcel file carry the owner's name.",
+        "A name shared by unrelated companies. Neither list carries an identifier the other shares, so every pair begins as two names that read the same. A pair is accepted only when a report of the client also names the lot.",
+        "An occupant that is not a tenant of the owner. The property list marks a lot leased and names no landlord, term or rent. The owner of record may be a ground lessor, a condominium unit owner or the body that itself uses the space."
+      ],
+      "does_not_show": [
+        "That lobbying caused a lease, a renewal, a rent or any other decision. A pair says that one name is on a deed and on a lobbying report that names an agency. It says nothing about what the agency then did.",
+        "That anything improper happened. Lobbying the City is lawful and is reported to the City Clerk so that it can be read. An owner asking the agency that leases its building about that lease is what the reports exist to show.",
+        "That the owner of record is the City's landlord. The property list names no landlord, and the owner of record is the grantee of the latest recorded deed or the parcel file's owner.",
+        "That a client and an owner of the same name are one legal entity. An accepted pair is the same legal name and a report that names the lot. A candidate pair is a name alone.",
+        "That an owner without a pair did not lobby. An owner who lobbied through a parent, an affiliate, a managing agent or a trade association under another name is not found, and neither is a lessor who is not the owner of record.",
+        "Anything before the first report year of the lobbying export, after the day each file was retrieved, or about a lot the property list does not mark as leased or privately owned.",
+        "A rate of true matches beyond the judged sample. One reader gave every verdict."
+      ],
+      "would_settle_it": [
+        "The lease, or the City Record notice of the lease for that address, which names the landlord.",
+        "The report's full subject text, and the client's registration with the City Clerk.",
+        "For a candidate, a second field that agrees: the client's address against the deed's, or a report that names the lot."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.lobbying_and_leases_replay.v1",
+          "sha256": "9d44454025f6f76c364436ccd094c8c68723f8044a4a397a0ca6dc94f8290d44"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "narratives": []
+    },
+    "missing-subcontractors": {
+      "slug": "missing-subcontractors",
+      "title_template": "{count} contracts declared as having subcontractors report none",
+      "figures": {
+        "count": {
+          "value": 1648,
+          "unit": "contracts"
+        },
+        "out_of": {
+          "value": 11180,
+          "unit": "contracts"
+        }
+      },
+      "count": 1648,
+      "out_of": 11180,
+      "out_of_label": "prime contracts declared as having subcontractors",
+      "parts": [
+        {
+          "label": "Subcontractors reported",
+          "value": 9532,
+          "tone": "neutral"
+        },
+        {
+          "label": "No subcontractor reported",
+          "value": 1648,
+          "tone": "accent"
+        }
+      ],
+      "record_kinds": [
+        "Contracts",
+        "Contracts"
+      ],
+      "mismatch_kind": "Missing where expected",
+      "what_was_read": [
+        {
+          "source": "Checkbook NYC, registered contracts",
+          "publisher": "Office of the New York City Comptroller",
+          "url": "https://www.checkbooknyc.com/",
+          "read_on": "2026-12-26"
+        }
+      ],
+      "ordinary_explanations": [
+        "Work may not have reached the stage where a subcontractor is hired.",
+        "The prime contractor may not have entered its subcontractors yet."
+      ],
+      "does_not_show": [
+        "That a subcontractor worked unreported.",
+        "Why the report is empty."
+      ],
+      "would_settle_it": [
+        "The contract's subcontractor approvals and the prime contractor's own reports."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.sub_vendor_links_receipt.v1",
+          "sha256": "5ea8609386bfdc6aedf912e3e4c33f4874c83430e05dbac709f99170dd8586d2"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "oversight_indicator": "sub_vendor_reporting",
+      "narratives": []
+    },
+    "repeat-renewals": {
+      "slug": "repeat-renewals",
+      "title_template": "{count} chains of renewals run to three or more terms",
+      "figures": {
+        "count": {
+          "value": 111,
+          "unit": "chains"
+        },
+        "out_of": {
+          "value": 1510,
+          "unit": "chains"
+        }
+      },
+      "count": 111,
+      "out_of": 1510,
+      "out_of_label": "chains of contracts linked by a stated renewal",
+      "parts": [
+        {
+          "label": "Two terms",
+          "value": 1399,
+          "tone": "neutral"
+        },
+        {
+          "label": "Three terms",
+          "value": 102,
+          "tone": "accent"
+        },
+        {
+          "label": "Four terms",
+          "value": 8,
+          "tone": "accent"
+        },
+        {
+          "label": "Five terms or more",
+          "value": 1,
+          "tone": "accent"
+        }
+      ],
+      "record_kinds": [
+        "Contracts",
+        "Contracts"
+      ],
+      "mismatch_kind": "Bunched at a limit",
+      "what_was_read": [
+        {
+          "source": "Checkbook NYC, registered contracts",
+          "publisher": "Office of the New York City Comptroller",
+          "url": "https://www.checkbooknyc.com/",
+          "read_on": "2026-12-26"
+        }
+      ],
+      "ordinary_explanations": [
+        "Many contracts are written with renewal options, and using them is ordinary.",
+        "A long chain can reflect a service with few providers."
+      ],
+      "does_not_show": [
+        "That a renewal avoided a new competition.",
+        "Most renewals: only those whose contract number states the earlier term are linked, so this is a lower bound."
+      ],
+      "would_settle_it": [
+        "The original contract's renewal clause and each renewal's registration."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.data.checkbook_history_replay.v1",
+          "sha256": "67d6de254682658a6818b63dc8b3e1f9985fa1497e94f0c8b5f9dab0733053ba"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "oversight_indicator": "renewal_chains",
+      "narratives": []
+    },
+    "capital-project-delays": {
+      "slug": "capital-project-delays",
+      "title_template": "{count} capital project completion dates moved later",
+      "figures": {
+        "count": {
+          "value": 1544,
+          "unit": "completion dates"
+        },
+        "out_of": {
+          "value": 2710,
+          "unit": "completion dates"
+        }
+      },
+      "count": 1544,
+      "out_of": 2710,
+      "out_of_label": "capital project completion dates stated in more than one report",
+      "parts": [
+        {
+          "label": "Moved later",
+          "value": 1544,
+          "tone": "accent"
+        },
+        {
+          "label": "Moved earlier",
+          "value": 358,
+          "tone": "neutral"
+        },
+        {
+          "label": "Unchanged",
+          "value": 808,
+          "tone": "neutral"
+        }
+      ],
+      "record_kinds": [
+        "Contracts",
+        "Contracts"
+      ],
+      "mismatch_kind": "Dates out of order",
+      "what_was_read": [
+        {
+          "source": "Capital Projects Dashboard",
+          "publisher": "NYC Mayor's Office of Operations",
+          "url": "https://data.cityofnewyork.us/d/fb86-vt7u",
+          "read_on": "2026-12-26"
+        }
+      ],
+      "ordinary_explanations": [
+        "Scope is added to a project after it starts.",
+        "Forecast dates are revised as design and bidding finish."
+      ],
+      "does_not_show": [
+        "Who or what caused a delay.",
+        "Projects with a single report or no forecast, which cannot be measured."
+      ],
+      "would_settle_it": [
+        "The project's change orders and the agency's own schedule reports."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.capital_project_snapshots_replay.v1",
+          "sha256": "ebff98d15240417124149cf9ef1e0ab208f19582434b9c6772a7b446953e7ad4"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "oversight_indicator": "capital_project_overruns",
+      "narratives": []
+    },
+    "exclusion-lists": {
+      "slug": "exclusion-lists",
+      "title_template": "{count} City vendor names also appear on an exclusion or debarment list",
+      "figures": {
+        "count": {
+          "value": 10,
+          "unit": "vendor names"
+        },
+        "out_of": {
+          "value": 6675,
+          "unit": "vendor names"
+        },
+        "list_records": {
+          "value": 179385,
+          "unit": "records"
+        }
+      },
+      "count": 10,
+      "out_of": 6675,
+      "out_of_label": "City vendor names compared with the lists",
+      "parts": [
+        {
+          "label": "Not on a list",
+          "value": 6665,
+          "tone": "neutral"
+        },
+        {
+          "label": "A name on a list",
+          "value": 10,
+          "tone": "accent"
+        }
+      ],
+      "record_kinds": [
+        "Contracts",
+        "Contracts"
+      ],
+      "mismatch_kind": "Same name on both sides",
+      "status_counts": {
+        "accepted": 0,
+        "candidate": 10,
+        "contradicted": 0,
+        "shared_name": 0
+      },
+      "what_was_read": [
+        {
+          "source": "Federal and New York State exclusion and debarment lists",
+          "publisher": "U.S. General Services Administration and New York State agencies",
+          "url": "https://sam.gov/content/exclusions",
+          "read_on": "2026-12-19"
+        }
+      ],
+      "ordinary_explanations": [
+        "Two firms, or a firm and a person, can share a name.",
+        "An exclusion may have ended before the contract began."
+      ],
+      "does_not_show": [
+        "That a vendor is excluded or debarred. Every match is a candidate that no identifier confirms.",
+        "Names spelled differently on the {list_records} list records, which are not found."
+      ],
+      "would_settle_it": [
+        "The list entry's identifier and address beside the vendor's registration."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.vendor_exclusion_ledger_replay.v1",
+          "sha256": "29f3023af4ac740599c57ea3bfa2b259ef81b2d592daff71102114d9f1838d04"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "oversight_indicator": "vendor_exclusion_overlaps",
+      "narratives": []
+    },
+    "audit-follow-up": {
+      "slug": "audit-follow-up",
+      "title_template": "{count} audit recommendations are open or not implemented",
+      "figures": {
+        "count": {
+          "value": 305,
+          "unit": "recommendations"
+        },
+        "out_of": {
+          "value": 810,
+          "unit": "recommendations"
+        }
+      },
+      "count": 305,
+      "out_of": 810,
+      "out_of_label": "audit recommendations in the Comptroller's tracker",
+      "parts": [
+        {
+          "label": "Implemented",
+          "value": 491,
+          "tone": "neutral"
+        },
+        {
+          "label": "Open",
+          "value": 204,
+          "tone": "accent"
+        },
+        {
+          "label": "Not implemented",
+          "value": 101,
+          "tone": "accent"
+        },
+        {
+          "label": "No longer applicable",
+          "value": 11,
+          "tone": "neutral"
+        },
+        {
+          "label": "No status stated",
+          "value": 3,
+          "tone": "caution"
+        }
+      ],
+      "record_kinds": [
+        "Contracts",
+        "Contracts"
+      ],
+      "mismatch_kind": "Missing where expected",
+      "what_was_read": [
+        {
+          "source": "Audit recommendations tracker",
+          "publisher": "Office of the New York City Comptroller",
+          "url": "https://data.cityofnewyork.us/d/nekg-b6tw",
+          "read_on": "2026-12-26"
+        }
+      ],
+      "ordinary_explanations": [
+        "A recommendation can take more than a year to carry out.",
+        "An agency may disagree with a recommendation and say so."
+      ],
+      "does_not_show": [
+        "That an agency is ignoring an audit.",
+        "Whether a recommendation was right, or what it would cost."
+      ],
+      "would_settle_it": [
+        "The audit report, the agency's response and the follow-up audit."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.audit_recommendations_replay.v1",
+          "sha256": "a16b76f78c561d2fc35cf38e4f8930e4b8b63c4d63fea4297e6009a88973bc97"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "oversight_indicator": "audit_recommendation_accountability",
+      "narratives": []
+    },
+    "short-deadlines": {
+      "slug": "short-deadlines",
+      "title_template": "{count} City Record notices gave a week or less before their due date",
+      "figures": {
+        "count": {
+          "value": 6012,
+          "unit": "notices"
+        },
+        "out_of": {
+          "value": 51932,
+          "unit": "notices"
+        },
+        "read": {
+          "value": 139517,
+          "unit": "notices"
+        }
+      },
+      "count": 6012,
+      "out_of": 51932,
+      "out_of_label": "City Record notices that state a due date",
+      "parts": [
+        {
+          "label": "More than a week",
+          "value": 45920,
+          "tone": "neutral"
+        },
+        {
+          "label": "A week or less",
+          "value": 6012,
+          "tone": "accent"
+        }
+      ],
+      "record_kinds": [
+        "Notices",
+        "Notices"
+      ],
+      "mismatch_kind": "Dates out of order",
+      "what_was_read": [
+        {
+          "source": "City Record Online",
+          "publisher": "NYC Department of Citywide Administrative Services",
+          "url": "https://data.cityofnewyork.us/d/dg92-zbpx",
+          "read_on": "2026-12-04"
+        }
+      ],
+      "ordinary_explanations": [
+        "Many kinds of notice have no minimum period.",
+        "A notice may repeat an earlier one that gave more time."
+      ],
+      "does_not_show": [
+        "That a deadline was unlawful: this counts every kind of notice, whatever rule applies to it.",
+        "Anything about the notices among the {read} read that state no due date."
+      ],
+      "would_settle_it": [
+        "The notice, the rule for its kind and any earlier notice of the same matter."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.city_record_timing_indicators_receipt.v1",
+          "sha256": "1b96dc585f46dd7e56d4b3581e9b5dc698d2254cf1b8cadf523960f1ce7a093f"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "oversight_indicator": "city_record_notice_timing",
+      "narratives": []
+    },
+    "bid-document-changes": {
+      "slug": "bid-document-changes",
+      "title_template": "{count} deadline changes are recorded in addenda and postponement notices for open solicitations",
+      "figures": {
+        "count": {
+          "value": 113,
+          "unit": "records"
+        },
+        "out_of": {
+          "value": 1507,
+          "unit": "records"
+        },
+        "documents": {
+          "value": 155,
+          "unit": "documents"
+        }
+      },
+      "count": 113,
+      "out_of": 1507,
+      "out_of_label": "records read from addenda, postponement notices and question sheets",
+      "parts": [
+        {
+          "label": "Deadline changed",
+          "value": 113,
+          "tone": "accent"
+        },
+        {
+          "label": "Deadline stated, unchanged",
+          "value": 16,
+          "tone": "neutral"
+        },
+        {
+          "label": "Eligibility terms",
+          "value": 75,
+          "tone": "neutral"
+        },
+        {
+          "label": "Questions and answers",
+          "value": 1196,
+          "tone": "neutral"
+        },
+        {
+          "label": "Specification revised",
+          "value": 107,
+          "tone": "caution"
+        }
+      ],
+      "record_kinds": [
+        "Notices",
+        "Notices"
+      ],
+      "mismatch_kind": "Amounts differ",
+      "what_was_read": [
+        {
+          "source": "Solicitation documents in PASSPort",
+          "publisher": "NYC Mayor's Office of Contract Services",
+          "url": "https://passport.cityofnewyork.us/page.aspx/en/rfp/request_browse_public",
+          "read_on": "2026-12-25"
+        }
+      ],
+      "ordinary_explanations": [
+        "Deadlines are often extended to answer bidders' questions.",
+        "A long question sheet is a sign of interest as much as of trouble."
+      ],
+      "does_not_show": [
+        "That a change favoured any bidder.",
+        "Solicitations outside the {documents} documents read, or pages that could not be read cleanly."
+      ],
+      "would_settle_it": [
+        "The solicitation and every addendum, in order."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.solicitation_notice_replay.v1",
+          "sha256": "deb73300d0a8e866059c62ee082a83e8e134ab334a063952f73b0246f64af900"
+        },
+        {
+          "schema": "cityscroll.solicitation_notice_replay_pin.v1",
+          "sha256": "7fcdc61008f450bd4d539c80e39db28b95a6ee0d9b189fa4065ea2d3f754b41a"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "oversight_indicator": "solicitation_changes_and_mwbe_goals",
+      "narratives": []
+    },
+    "retroactive-registration": {
+      "slug": "retroactive-registration",
+      "title_template": "{count} contracts were registered after their stated end date",
+      "figures": {
+        "count": {
+          "value": 17197,
+          "unit": "contracts"
+        },
+        "out_of": {
+          "value": 211121,
+          "unit": "contracts"
+        },
+        "all_primes": {
+          "value": 224807,
+          "unit": "contracts"
+        }
+      },
+      "count": 17197,
+      "out_of": 211121,
+      "out_of_label": "prime contracts outside master-agreement pools",
+      "parts": [
+        {
+          "label": "Registered on or before the end date",
+          "value": 193924,
+          "tone": "neutral"
+        },
+        {
+          "label": "Registered after the end date",
+          "value": 17197,
+          "tone": "accent"
+        }
+      ],
+      "record_kinds": [
+        "Contracts",
+        "Contracts"
+      ],
+      "mismatch_kind": "Dates out of order",
+      "what_was_read": [
+        {
+          "source": "Checkbook NYC, registered contracts",
+          "publisher": "Office of the New York City Comptroller",
+          "url": "https://www.checkbooknyc.com/",
+          "read_on": "2026-12-26"
+        }
+      ],
+      "ordinary_explanations": [
+        "Discretionary awards to community groups are routinely registered late.",
+        "An end date may be the first term's, with a renewal already agreed."
+      ],
+      "does_not_show": [
+        "That work was done without a contract in force, or that a vendor went unpaid.",
+        "Anything about the master-agreement pools among the {all_primes} prime contracts read."
+      ],
+      "would_settle_it": [
+        "The contract's start, end and registration dates beside the vendor's invoices."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.checkbook_forensics_population_receipt.v1",
+          "sha256": "259e250eb5b280e10ffe5cf2145d2d10c5af7862584b6cdcff9eb94356c5b66f"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "oversight_indicator": "registration_retroactivity",
+      "narratives": []
+    },
+    "awards-without-competition": {
+      "slug": "awards-without-competition",
+      "title_template": "{count} agencies show a rising or sustained share of contracts awarded without competition",
+      "figures": {
+        "count": {
+          "value": 25,
+          "unit": "agencies"
+        },
+        "out_of": {
+          "value": 103,
+          "unit": "agencies"
+        }
+      },
+      "count": 25,
+      "out_of": 103,
+      "out_of_label": "agencies with registered contracts in the years compared",
+      "parts": [
+        {
+          "label": "No rising or sustained share",
+          "value": 78,
+          "tone": "neutral"
+        },
+        {
+          "label": "A rising or sustained share",
+          "value": 25,
+          "tone": "accent"
+        }
+      ],
+      "record_kinds": [
+        "Contracts",
+        "Contracts"
+      ],
+      "mismatch_kind": "Bunched at a limit",
+      "what_was_read": [
+        {
+          "source": "Checkbook NYC, registered contracts",
+          "publisher": "Office of the New York City Comptroller",
+          "url": "https://www.checkbooknyc.com/",
+          "read_on": "2026-12-26"
+        }
+      ],
+      "ordinary_explanations": [
+        "Declared emergencies allow awards without competition.",
+        "A small agency's share can swing on a handful of contracts."
+      ],
+      "does_not_show": [
+        "That any award was improper: sole source, emergency and negotiated awards are lawful methods.",
+        "Why an agency's share changed."
+      ],
+      "would_settle_it": [
+        "The written justification filed for each award made without competition."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.data.method_drift_indicators_replay.v1",
+          "sha256": "b99ad2fa14d95b0cf5848580a7692b7403eac05734f49a7a009824d0819690c4"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "oversight_indicator": "award_method_drift",
+      "narratives": []
+    },
+    "concentrated-markets": {
+      "slug": "concentrated-markets",
+      "title_template": "{count} agency markets are highly concentrated in a few vendors",
+      "figures": {
+        "count": {
+          "value": 78,
+          "unit": "markets"
+        },
+        "out_of": {
+          "value": 247,
+          "unit": "markets"
+        }
+      },
+      "count": 78,
+      "out_of": 247,
+      "out_of_label": "markets of one agency and one industry with enough contracts to measure",
+      "parts": [
+        {
+          "label": "Highly concentrated",
+          "value": 78,
+          "tone": "accent"
+        },
+        {
+          "label": "Moderately concentrated",
+          "value": 46,
+          "tone": "caution"
+        },
+        {
+          "label": "Not concentrated",
+          "value": 123,
+          "tone": "neutral"
+        }
+      ],
+      "record_kinds": [
+        "Contracts",
+        "Contracts"
+      ],
+      "mismatch_kind": "Bunched at a limit",
+      "what_was_read": [
+        {
+          "source": "Checkbook NYC, registered contracts",
+          "publisher": "Office of the New York City Comptroller",
+          "url": "https://www.checkbooknyc.com/",
+          "read_on": "2026-12-26"
+        }
+      ],
+      "ordinary_explanations": [
+        "Some services have few qualified providers.",
+        "One large multi-year contract can dominate a small market."
+      ],
+      "does_not_show": [
+        "That vendors are colluding or that prices are high.",
+        "Corporate families: each vendor name is counted on its own."
+      ],
+      "would_settle_it": [
+        "The bids received in that market and who was eligible to bid."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.data.market_concentration_indicators_replay.v1",
+          "sha256": "1d36d57faa945a1097ad5dad1f97ad2199b7a76444507be02fe59f63d8f0bb7e"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "oversight_indicator": "market_concentration",
+      "narratives": []
+    }
+  }
+}

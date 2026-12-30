@@ -92,6 +92,7 @@ capabilities/facility_search.mjs
 capabilities/federated_search.mjs
 capabilities/land_decision_path.mjs
 capabilities/land_projects.mjs
+capabilities/leads.mjs
 capabilities/machine_client_profile.mjs
 capabilities/mcp_tool_declarations.mjs
 capabilities/mcp_usage_observation.mjs
@@ -247,6 +248,7 @@ site/data/land_default_ulurp.json
 site/data/land_place_membership.json
 site/data/land_procedure_profiles.json
 site/data/land_upcoming_hearings.json
+site/data/leads.json
 site/data/meeting_notice_materialization.json
 site/data/meeting_outcomes_snapshot.json
 site/data/meetings_domain_observations.json
@@ -430,6 +432,7 @@ test/fixtures/capability_semantic_scout.json
 test/fixtures/entity-intelligence/hpd_connection_view.json
 test/fixtures/exam_certification_constellation.json
 test/fixtures/franchise_concession/field_cases.json
+test/fixtures/leads/leads.json
 test/fixtures/legistar/upcoming_contracts_22691.json
 test/fixtures/near_you_coverage_semantics.v1.json
 test/fixtures/oath/daily-calendar-2026-09-15.csv
@@ -647,6 +650,7 @@ worker/src/inv.mjs
 worker/src/land_projects.mjs
 worker/src/land_steps.mjs
 worker/src/land_upcoming_hearings.mjs
+worker/src/leads.mjs
 worker/src/lib/account.mjs
 worker/src/lib/action_log.mjs
 worker/src/lib/agencies.mjs
@@ -942,6 +946,7 @@ worker/test/helpers/mail_sink.mjs
 worker/test/helpers/matter_coverage_recovery_oracle.mjs
 worker/test/helpers/matter_exact_refresh_oracle.mjs
 worker/test/helpers/matter_observation_d1.mjs
+worker/test/leads_fixture.mjs
 worker/test/mta_contracts_fixture.mjs
 worker/test/remote_mcp_fixture.mjs
 worker/test/vendor_payments_fixture.mjs

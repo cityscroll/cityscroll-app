@@ -1,0 +1,48 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "cross": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Two record kinds separated by a comma, in either order, from: Notices; Contracts; Payments; Land; Buildings; Nonprofit filings; Lobbying; People."
+    },
+    "mismatch": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "One of: Dates out of order; Amounts differ; Same name on both sides; Missing where expected; Bunched at a limit; Same place, two stories."
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20,
+      "default": 10
+    },
+    "offset": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000,
+      "default": 0,
+      "description": "next_offset from the previous page; repeat the same filters."
+    },
+    "identifier_path": {
+      "type": "string",
+      "maxLength": 1024,
+      "description": "JSON Pointer to the identifier array named by a continuation."
+    },
+    "identifier_offset": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Offset for identifier arrays only; use the returned continuation with unchanged result filters."
+    },
+    "identifier_limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "default": 10,
+      "description": "Maximum identifiers per array; counts and replay continuations accompany sampled arrays."
+    }
+  }
+}

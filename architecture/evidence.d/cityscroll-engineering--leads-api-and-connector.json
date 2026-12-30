@@ -1,0 +1,25 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/leads-api-and-connector",
+  "status": "implemented",
+  "fingerprint": "leads-api-and-connector.v1",
+  "updated_at": "2026-12-30T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "leads-capability",
+      "path": "capabilities/leads.mjs"
+    },
+    {
+      "id": "leads-worker-adapter",
+      "path": "worker/src/leads.mjs"
+    },
+    {
+      "id": "leads-regressions",
+      "path": "worker/test/leads_route.test.mjs"
+    },
+    {
+      "id": "leads-oversight-figure-parity",
+      "path": "test/leads_oversight_parity.test.mjs"
+    }
+  ]
+}

@@ -694,6 +694,125 @@
         "contracts[].source_url"
       ],
       "canonical_link_policy": "Validated responses are returned without projection; canonical links remain in their public response fields."
+    },
+    {
+      "reference": "leads.list@1",
+      "id": "leads.list",
+      "version": "1.0.0",
+      "family": "procurement",
+      "method": "leadsList",
+      "tool": "list_leads",
+      "input_schema_file": "schemas/leads_list.input.schema.json",
+      "output_schema_file": "schemas/leads_list.output.schema.json",
+      "bounds": {
+        "input": {
+          "minimum": 1,
+          "maximum": 20,
+          "default": 10,
+          "offsetMaximum": 1000,
+          "filterMaximumLength": 80,
+          "slugMaximumLength": 120,
+          "caseIdMaximumLength": 120,
+          "casePageSize": 25,
+          "casePageMaximum": 100000
+        },
+        "output": {
+          "maximumResults": 20,
+          "maximumBytes": 57344
+        }
+      },
+      "availability": [
+        "complete",
+        "not_found",
+        "unavailable"
+      ],
+      "canonical_link_fields": [
+        "leads[].page_url",
+        "leads[].what_was_read[].url"
+      ],
+      "canonical_link_policy": "Validated responses are returned without projection; canonical links remain in their public response fields."
+    },
+    {
+      "reference": "leads.get@1",
+      "id": "leads.get",
+      "version": "1.0.0",
+      "family": "procurement",
+      "method": "leadsGet",
+      "tool": "get_lead",
+      "input_schema_file": "schemas/leads_get.input.schema.json",
+      "output_schema_file": "schemas/leads_get.output.schema.json",
+      "bounds": {
+        "input": {
+          "minimum": 1,
+          "maximum": 20,
+          "default": 10,
+          "offsetMaximum": 1000,
+          "filterMaximumLength": 80,
+          "slugMaximumLength": 120,
+          "caseIdMaximumLength": 120,
+          "casePageSize": 25,
+          "casePageMaximum": 100000
+        },
+        "output": {
+          "maximumResults": 1,
+          "maximumBytes": 57344
+        }
+      },
+      "availability": [
+        "complete",
+        "not_found",
+        "unavailable"
+      ],
+      "canonical_link_fields": [
+        "lead.cases_url",
+        "lead.page_url",
+        "lead.rule.url",
+        "lead.what_was_read[].url"
+      ],
+      "canonical_link_policy": "Validated responses are returned without projection; canonical links remain in their public response fields."
+    },
+    {
+      "reference": "leads.cases.get@1",
+      "id": "leads.cases.get",
+      "version": "1.0.0",
+      "family": "procurement",
+      "method": "leadsCasesGet",
+      "tool": "get_case",
+      "input_schema_file": "schemas/leads_cases_get.input.schema.json",
+      "output_schema_file": "schemas/leads_cases_get.output.schema.json",
+      "bounds": {
+        "input": {
+          "minimum": 1,
+          "maximum": 20,
+          "default": 10,
+          "offsetMaximum": 1000,
+          "filterMaximumLength": 80,
+          "slugMaximumLength": 120,
+          "caseIdMaximumLength": 120,
+          "casePageSize": 25,
+          "casePageMaximum": 100000
+        },
+        "output": {
+          "maximumResults": 25,
+          "maximumBytes": 57344
+        }
+      },
+      "availability": [
+        "complete",
+        "not_found",
+        "unavailable"
+      ],
+      "canonical_link_fields": [
+        "case.also[].page_url",
+        "case.also[].sides[].record_url",
+        "case.case_url",
+        "case.sides[].record_url",
+        "case.sources[].url",
+        "cases[].case_url",
+        "cases[].record_url",
+        "lead.page_url"
+      ],
+      "canonical_link_policy": "Validated responses are returned without projection; canonical links remain in their public response fields."
     }
   ]
 }

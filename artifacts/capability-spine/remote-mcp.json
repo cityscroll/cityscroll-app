@@ -18,7 +18,7 @@
   "policy_boundary": {
     "mutation_capabilities": 0,
     "raw_store_bindings_exposed": 0,
-    "registered_public_tools": 23,
+    "registered_public_tools": 26,
     "unregistered_public_tools": 0
   },
   "protocol": {
@@ -423,6 +423,102 @@
       "store_rows_read": 0
     },
     {
+      "adapter_id": "mcp.list_leads@1",
+      "adapter_semantic_sha256": "2f2aa2ad120d31a172bb2b7188e7f0efba70f02333d2a761c724ed11c371a38f",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "authority_class": "public_read",
+      "bounds": {
+        "caseIdMaximumLength": 120,
+        "casePageMaximum": 100000,
+        "casePageSize": 25,
+        "default": 10,
+        "filterMaximumLength": 80,
+        "maximum": 20,
+        "minimum": 1,
+        "offsetMaximum": 1000,
+        "slugMaximumLength": 120
+      },
+      "calls": 1,
+      "capability_reference": "leads.list@1",
+      "direct_semantic_sha256": "2f2aa2ad120d31a172bb2b7188e7f0efba70f02333d2a761c724ed11c371a38f",
+      "name": "list_leads",
+      "operation_class": "read",
+      "parity": "pass",
+      "provider_id": "worker-bundle.leads.list",
+      "store_access": "provider-only",
+      "store_read_operations": 0,
+      "store_rows_read": 0
+    },
+    {
+      "adapter_id": "mcp.get_lead@1",
+      "adapter_semantic_sha256": "df0fef2ccb890f8fd627e385459c02ab7b97053ddf17fdbc6b264fe21c64c8b7",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "authority_class": "public_read",
+      "bounds": {
+        "caseIdMaximumLength": 120,
+        "casePageMaximum": 100000,
+        "casePageSize": 25,
+        "default": 10,
+        "filterMaximumLength": 80,
+        "maximum": 20,
+        "minimum": 1,
+        "offsetMaximum": 1000,
+        "slugMaximumLength": 120
+      },
+      "calls": 1,
+      "capability_reference": "leads.get@1",
+      "direct_semantic_sha256": "df0fef2ccb890f8fd627e385459c02ab7b97053ddf17fdbc6b264fe21c64c8b7",
+      "name": "get_lead",
+      "operation_class": "read",
+      "parity": "pass",
+      "provider_id": "worker-bundle.leads.get",
+      "store_access": "provider-only",
+      "store_read_operations": 0,
+      "store_rows_read": 0
+    },
+    {
+      "adapter_id": "mcp.get_case@1",
+      "adapter_semantic_sha256": "1c9810079da67afca1c48cfa5a7d256c9f537a5568f9287e9c333620872c0e4b",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "authority_class": "public_read",
+      "bounds": {
+        "caseIdMaximumLength": 120,
+        "casePageMaximum": 100000,
+        "casePageSize": 25,
+        "default": 10,
+        "filterMaximumLength": 80,
+        "maximum": 20,
+        "minimum": 1,
+        "offsetMaximum": 1000,
+        "slugMaximumLength": 120
+      },
+      "calls": 1,
+      "capability_reference": "leads.cases.get@1",
+      "direct_semantic_sha256": "1c9810079da67afca1c48cfa5a7d256c9f537a5568f9287e9c333620872c0e4b",
+      "name": "get_case",
+      "operation_class": "read",
+      "parity": "pass",
+      "provider_id": "worker-r2.leads.cases.get",
+      "store_access": "provider-only",
+      "store_read_operations": 0,
+      "store_rows_read": 0
+    },
+    {
       "adapter_id": "mcp.get_person_or_organization@1",
       "adapter_semantic_sha256": "3cbc5795f41e65ed587b9a3c30461881df273545b6fee7d1ba489f80d14440a5",
       "annotations": {
@@ -665,11 +761,11 @@
     }
   ],
   "request_counts": {
-    "capability_calls": 23,
+    "capability_calls": 26,
     "initialize": 1,
     "list_tools": 1,
     "optional_get_probe": 1,
-    "post_requests": 26
+    "post_requests": 29
   },
   "schema": "cityscroll.remote_mcp_public_adapter_receipt.v1",
   "source_scan": {

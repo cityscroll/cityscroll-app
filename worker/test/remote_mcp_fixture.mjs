@@ -35,6 +35,9 @@ import { mcpMtaContractsInput, workerMtaContracts } from "../src/mta_contracts.m
 import { mtaContractFiles } from "./mta_contracts_fixture.mjs";
 import { executeContractsEndingBrowse } from "../../capabilities/contracts_ending.mjs";
 import { workerContractsEndingBrowse } from "../src/contracts_ending.mjs";
+import { executeLeadCases } from "../../capabilities/leads.mjs";
+import { workerLeadCases, workerLeadGet, workerLeadsList } from "../src/leads.mjs";
+import { leadCaseFiles } from "./leads_fixture.mjs";
 import { workerNoticeGet } from "../src/notice.mjs";
 import { workerD1EntityRelationships } from "../src/public_relationship_graph.mjs";
 import { executeFederatedSearchPage, workerFederatedSearch } from "../src/search.mjs";
@@ -134,6 +137,22 @@ export const CAPABILITY_TOOL_CASES = Object.freeze([
     capabilityReference: "procurement.oversight.get@1",
     name: "get_procurement_oversight",
     arguments: Object.freeze({ agency: "citywide-administrative-services" }),
+  }),
+  // The first two are answered from the committed lead file the Worker bundles.
+  Object.freeze({
+    capabilityReference: "leads.list@1",
+    name: "list_leads",
+    arguments: Object.freeze({ mismatch: "Dates out of order", limit: 5 }),
+  }),
+  Object.freeze({
+    capabilityReference: "leads.get@1",
+    name: "get_lead",
+    arguments: Object.freeze({ slug: "short-deadlines" }),
+  }),
+  Object.freeze({
+    capabilityReference: "leads.cases.get@1",
+    name: "get_case",
+    arguments: Object.freeze({ lead: "short-deadlines", page: 2 }),
   }),
   Object.freeze({
     capabilityReference: "people.get@1",
@@ -407,7 +426,7 @@ export function createRemoteMcpFixtureEnv() {
   return {
     env: {
       ...vendorPaymentsDataPlane({
-        files: { ...capitalProjectFiles(), ...mtaContractFiles(), ...contractsEndingFiles() },
+        files: { ...capitalProjectFiles(), ...mtaContractFiles(), ...contractsEndingFiles(), ...leadCaseFiles() },
         releases: {
           "dob-cofo-lookup": "20261229T235053Z-fixture00013",
           "tax-lien-sale-bbl": "20261229T235249Z-fixture00014",
@@ -576,6 +595,9 @@ export async function directCapabilityResults(env) {
     workerContractsEndingBrowse(env),
     argsFor("browse_contracts_ending"),
   ));
+  results.set("list_leads", workerLeadsList(env).list(argsFor("list_leads")));
+  results.set("get_lead", workerLeadGet(env).get(argsFor("get_lead")));
+  results.set("get_case", await executeLeadCases(workerLeadCases(env), argsFor("get_case")));
   results.set("get_mta_contracts", await executeMtaContracts(
     workerMtaContracts(env),
     mcpMtaContractsInput(argsFor("get_mta_contracts")),

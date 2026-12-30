@@ -170,6 +170,42 @@ const oversightDates = (indicators, options) => oldestPerKind((indicators || [])
   .filter(([source, on]) => instant(on) && oversightKind(source))
   .map(([source, on]) => recordDate(oversightKind(source), on, options)));
 
+/**
+ * The sources behind the leads, as the lead file names them. A lead is counted from the same
+ * readings as the oversight findings, so its sources are dated by the same kinds.
+ */
+export const LEAD_SOURCES = Object.freeze({
+  "City Record Online": "oversight_notices",
+  "Checkbook NYC, registered contracts": "oversight_contracts",
+  "Checkbook NYC, spending": "oversight_contracts",
+  "Contract awards in Checkbook NYC and PASSPort": "oversight_contracts",
+  "Bid opening results of DOT, DEP and DCAS": "oversight_bids",
+  "Recent citywide bid tabulations": "oversight_bids",
+  "Solicitation documents in PASSPort": "oversight_bid_documents",
+  "Doing Business Database": "oversight_registers",
+  "Federal and New York State exclusion and debarment lists": "oversight_registers",
+  "Capital Projects Dashboard": "oversight_capital",
+  "City Owned and Leased Property": "oversight_property",
+  "ACRIS recorded documents": "oversight_property",
+  "ACRIS recorded documents, lots": "oversight_property",
+  "ACRIS recorded documents, parties": "oversight_property",
+  "Audit recommendations tracker": "oversight_audits",
+  "Lobbying reports": "oversight_lobbying",
+  "Citywide Payroll Data": "oversight_lobbying",
+  "Nonprofit annual returns filed electronically": "oversight_nonprofits",
+});
+
+/** A case names the kind of record on each side, not the source by its name. */
+const LEAD_CASE_RECORD_KINDS = Object.freeze({
+  Notices: "oversight_notices",
+  Contracts: "oversight_contracts",
+  Payments: "oversight_contracts",
+  Land: "oversight_property",
+  "Nonprofit filings": "oversight_nonprofits",
+  Lobbying: "oversight_lobbying",
+  People: "oversight_lobbying",
+});
+
 const LINKED_RECORD_SOURCES = Object.freeze({
   city_record: "notices",
   checkbook: "registered_contracts",
@@ -257,6 +293,20 @@ function paymentDate(years, options) {
   return recordDate("payments", readAt, { ...options, behind: years.every((year) => year.complete) ? false : null });
 }
 
+/** Each lead says which sources its count was read from, and on which day. A source with no kind here gives no date. */
+const leadDates = (leads, options) => oldestPerKind((leads || []).flatMap((lead) => lead?.what_was_read || [])
+  .filter(({ source, read_on: on }) => instant(on) && LEAD_SOURCES[source])
+  .map(({ source, read_on: on }) => recordDate(LEAD_SOURCES[source], on, options)));
+
+/** One case is dated by each of its sides. A page of cases is dated by the day its file was read. */
+function leadCaseDates(result, options) {
+  const sides = result.case
+    ? result.case.sides.map((side) => [side.record_kind, side.read_on])
+    : result.cases ? [[result.lead?.record_kinds?.[0], result.read_on]] : [];
+  return oldestPerKind(sides.filter(([kind, on]) => LEAD_CASE_RECORD_KINDS[kind] && instant(on))
+    .map(([kind, on]) => recordDate(LEAD_CASE_RECORD_KINDS[kind], on, options)));
+}
+
 function landProjectDates(freshness, options) {
   if (!freshness) return [];
   const id = freshness.population === "warehouse_floor" ? "completed_land_projects" : "rezonings";
@@ -294,6 +344,9 @@ const DATED_ANSWERS = Object.freeze({
   analyze_contracts: (result, options) => [recordDate("contract_totals", result.population?.source_population?.observed_at || result.freshness?.as_of, options)],
   get_vendor_payments: (result, options) => (result.coverage?.fiscal_years?.length ? [paymentDate(result.coverage.fiscal_years, options)] : []),
   get_procurement_oversight: (result, options) => oversightDates(result.indicators, options),
+  list_leads: (result, options) => leadDates(result.leads, options),
+  get_lead: (result, options) => leadDates(result.lead ? [result.lead] : [], options),
+  get_case: (result, options) => leadCaseDates(result, options),
   get_person_or_organization: (result, options) => organizationDates(result.freshness, options),
   browse_organizations: (result, options) => organizationDates(result.freshness, options),
   get_meeting: (result, options) => {
