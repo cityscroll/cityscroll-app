@@ -200,8 +200,8 @@ async function fetchHumanServicesAwards({ limit = null } = {}) {
     offset += page.length;
     if (page.length < take) break;
     if (limit != null && rows.length >= limit) break;
-    // polite pause between pages
-    await new Promise((r) => setTimeout(r, 200));
+    // One request at a time, more than a second apart.
+    await new Promise((r) => setTimeout(r, 1500));
   }
   return rows;
 }

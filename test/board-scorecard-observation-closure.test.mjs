@@ -65,7 +65,13 @@ test("all 59 boards receive a disposition tied to actual detector scope", () => 
 
 test("a newly collected dated observation advances the measured numerator and evidence revision", () => {
   const registry = readJson("site/data/non_council_outcome_sources/source_registry.json");
-  const probes = readJson("site/data/non_council_outcome_sources/verification_receipts/cb_minutes_publication_probes.json");
+  const latest = readJson("site/data/non_council_outcome_sources/verification_receipts/cb_minutes_publication_probes.json");
+  // The committed check is repeated every week, so this one is held to what was posted before September 5, 2026.
+  const probes = {
+    ...latest,
+    as_of: "2026-09-05",
+    probes: latest.probes.map((probe) => ({ ...probe, observations: probe.observations.filter((row) => row.meeting_date < "2026-09-05") })),
+  };
   const before = buildMinutesGapDetector({ registry, probes });
   const beforeClosure = classifyBoardDispositions({ registry, detector: before, probes });
   const target = registry.sources.find((row) => row.body_type === "community_board" && row.body_id === "bronx-cb-01");

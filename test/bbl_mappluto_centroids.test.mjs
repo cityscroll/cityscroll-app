@@ -1,4 +1,5 @@
-import { readFileSync, existsSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
@@ -21,6 +22,8 @@ import {
   BBL_MAPPLUTO_CENTROID_REMOVALS,
   reconcileCentroidGenerations,
 } from "../tools/lib/mappluto_acquisition.mjs";
+
+import { extractCentroidsFromPlutoCsv } from "../tools/build_bbl_mappluto_centroids.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -186,4 +189,19 @@ test("a removal needs a reason, a previously mapped lot, and a lot the publisher
     () => reconcileCentroidGenerations(previous, previous, [{ bbl: "5007087501", reason: "gone" }]),
     /still returns/,
   );
+});
+
+test("a lot the City lists without a point keeps the point it had", async () => {
+  // On December 30, 2026 the City's table held thirteen lots with an empty latitude.
+  const dir = mkdtempSync(join(tmpdir(), "lot-points-"));
+  try {
+    const file = join(dir, "lots.csv");
+    writeFileSync(file, "BBL,latitude,longitude\n1012620034,,\n1012620017,40.7569786,-73.9801\n");
+    const { byBbl } = await extractCentroidsFromPlutoCsv(file, ["1012620034", "1012620017"]);
+    assert.deepEqual(Object.keys(byBbl), ["1012620017"]);
+    const held = { "1012620034": { lat: 40.7567, lon: -73.9798 } };
+    assert.deepEqual(reconcileCentroidGenerations(held, byBbl, []).carriedForward, ["1012620034"]);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

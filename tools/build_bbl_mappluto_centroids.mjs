@@ -13,7 +13,7 @@
  */
 
 import assert from "node:assert/strict";
-import { createReadStream, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createReadStream, existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { createInterface } from "node:readline";
@@ -85,7 +85,7 @@ function resolvePlutoCsv(explicit) {
   return null;
 }
 
-async function extractCentroidsFromPlutoCsv(csvPath, wantedBbls) {
+export async function extractCentroidsFromPlutoCsv(csvPath, wantedBbls) {
   const wanted = wantedBbls instanceof Set ? wantedBbls : new Set(wantedBbls);
   const byBbl = Object.create(null);
   const stream = createReadStream(csvPath, { encoding: "utf8" });
@@ -109,6 +109,8 @@ async function extractCentroidsFromPlutoCsv(csvPath, wantedBbls) {
     const cols = parseCsvLine(line);
     const bbl = normalizeBbl(cols[bblIdx]);
     if (!bbl || !wanted.has(bbl) || byBbl[bbl]) continue;
+    // An empty cell is not a point at 0, 0: the lot keeps the point it had.
+    if (!cols[latIdx] || !cols[lonIdx]) continue;
     const lat = Number(cols[latIdx]);
     const lon = Number(cols[lonIdx]);
     if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
@@ -310,7 +312,9 @@ async function main() {
   );
 }
 
-main().catch((err) => {
-  console.error(err?.stack || err);
-  process.exitCode = 1;
-});
+if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
+  main().catch((err) => {
+    console.error(err?.stack || err);
+    process.exitCode = 1;
+  });
+}

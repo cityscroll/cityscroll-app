@@ -1,13 +1,13 @@
 {
   "schema": "cityscroll.community_board_minutes_gap_detector.v1",
-  "as_of": "2026-09-06",
+  "as_of": "2026-12-30",
   "measurement_available": true,
-  "evidence_revision": "a96003a19fe71595814ca6b06f147af6b089615aa700a5a697525b59f56edfae",
-  "generated_at": "2026-09-06T07:20:20.822Z",
+  "evidence_revision": "ef861b85b13f3e1cf1ab6db8b8cfc71bd92f75f560f11ceadb944ebe9e35ec2e",
+  "generated_at": "2026-12-30T04:55:36.996Z",
   "rows": [
     {
       "body_id": "bronx-cb-01",
-      "last_minutes_date": "2025-11-20",
+      "last_minutes_date": "2026-09-24",
       "minutes_url": "https://www.nyc.gov/site/bronxcb1/calendar/board-meeting-minutes.page",
       "notice_completeness": null,
       "media_completeness": null,
@@ -15,8 +15,8 @@
         {
           "kind": "publication-probe",
           "path": "site/data/non_council_outcome_sources/verification_receipts/cb_minutes_publication_probes.json",
-          "observed_on": "2026-09-06",
-          "content_sha256": "68fe5e8c65eed9bfdc1f2fb43dc6fb02d4f6509d3acefdc2fb63c77197982074"
+          "observed_on": "2026-12-30",
+          "content_sha256": "05f432986bd9a6f3ce913fe166d8e19d85119ecd323eff6bd7366516a484eb80"
         }
       ]
     },
@@ -30,8 +30,8 @@
         {
           "kind": "publication-probe",
           "path": "site/data/non_council_outcome_sources/verification_receipts/cb_minutes_publication_probes.json",
-          "observed_on": "2026-08-11",
-          "content_sha256": "b10dc093ffdd31ce0032d5cf22978317c4fb3a3805f53e7314b68f09729acfb7"
+          "observed_on": "2026-12-30",
+          "content_sha256": "4df34a958805d401497e7bc3293969cf36ac31ed24dae1f59937dcb82899762f"
         }
       ]
     },
@@ -45,8 +45,8 @@
         {
           "kind": "publication-probe",
           "path": "site/data/non_council_outcome_sources/verification_receipts/cb_minutes_publication_probes.json",
-          "observed_on": "2026-08-11",
-          "content_sha256": "1a0f6748af0f34c40dd55203520a8b18edfe61ea523fc16da0e0bff539f611c2"
+          "observed_on": "2026-12-30",
+          "content_sha256": "1648f3d692bd8b5d2e2c7628cfb70e69fab181b0d733200dd6b0133729220349"
         }
       ]
     },
@@ -60,14 +60,14 @@
         {
           "kind": "publication-probe",
           "path": "site/data/non_council_outcome_sources/verification_receipts/cb_minutes_publication_probes.json",
-          "observed_on": "2026-08-11",
-          "content_sha256": "f4e71f4d9298ed27acc506e3ddb6cb1e2851a03d884f66fc4d90ce1c6949a1a6"
+          "observed_on": "2026-12-30",
+          "content_sha256": "70cce6790aa11232024584ff24616f6ab8749306dd759b61c09eab829785ac82"
         }
       ]
     },
     {
       "body_id": "bronx-cb-05",
-      "last_minutes_date": "2026-05-27",
+      "last_minutes_date": "2026-09-23",
       "minutes_url": "https://www.nyc.gov/site/bronxcb5/minutes/general-board-meeting-minutes.page",
       "notice_completeness": null,
       "media_completeness": null,
@@ -75,14 +75,14 @@
         {
           "kind": "publication-probe",
           "path": "site/data/non_council_outcome_sources/verification_receipts/cb_minutes_publication_probes.json",
-          "observed_on": "2026-08-11",
-          "content_sha256": "06821b49c4e5a92a4efd27551bca7c6a600e082de5e7a6911d9d8dd1794463eb"
+          "observed_on": "2026-12-30",
+          "content_sha256": "340bc76c2992e4cc4748dd17907697c1cbf5af5b0a31ebd158b28c4d5b0ed92a"
         }
       ]
     },
     {
       "body_id": "bronx-cb-06",
-      "last_minutes_date": "2025-01-01",
+      "last_minutes_date": null,
       "minutes_url": "https://cbbronx.cityofnewyork.us/cb6/minutes/",
       "notice_completeness": null,
       "media_completeness": null,
@@ -90,8 +90,8 @@
         {
           "kind": "publication-probe",
           "path": "site/data/non_council_outcome_sources/verification_receipts/cb_minutes_publication_probes.json",
-          "observed_on": "2026-08-11",
-          "content_sha256": "29077e9b33ce4e79f972e99c62b9142f2a95f838e73d266204be82806aac040d"
+          "observed_on": "2026-12-30",
+          "content_sha256": "b5dc62abe7c267dfb585f5605431e6a09ce8716e7d7ab89752a661198d7ef400"
         }
       ]
     },
@@ -137,7 +137,7 @@
     },
     {
       "body_id": "bronx-cb-12",
-      "last_minutes_date": "2026-05-28",
+      "last_minutes_date": "2026-09-24",
       "minutes_url": "https://www.nyc.gov/site/bronxcb12/minutes/minutes.page",
       "notice_completeness": null,
       "media_completeness": null,
@@ -145,8 +145,8 @@
         {
           "kind": "publication-probe",
           "path": "site/data/non_council_outcome_sources/verification_receipts/cb_minutes_publication_probes.json",
-          "observed_on": "2026-08-11",
-          "content_sha256": "2199730c7f7488fcdaa34f28cc6e36f0fb89e1bd13958b9792e74b03199cef27"
+          "observed_on": "2026-12-30",
+          "content_sha256": "9bb7e057dc98ab0bfcc4c1162f041a4bd77aa748fb3740faa4a66d36347eec06"
         }
       ]
     },
@@ -216,8 +216,8 @@
         {
           "kind": "publication-probe",
           "path": "site/data/non_council_outcome_sources/verification_receipts/cb_minutes_publication_probes.json",
-          "observed_on": "2026-08-06",
-          "content_sha256": "127373edded047ecc53e92a08244ed04fca397082d619b08594b0c08e44e1be1"
+          "observed_on": "2026-12-30",
+          "content_sha256": "ba379ea773dec680ab521adecb8a5018cd5dc1682c58ee1e7d70eb5f5a943cdf"
         }
       ]
     },
@@ -239,7 +239,7 @@
     },
     {
       "body_id": "brooklyn-cb-11",
-      "last_minutes_date": "2026-06-05",
+      "last_minutes_date": "2026-12-10",
       "minutes_url": "https://www.brooklyncb11.org/minutes/",
       "notice_completeness": null,
       "media_completeness": null,
@@ -247,8 +247,8 @@
         {
           "kind": "publication-probe",
           "path": "site/data/non_council_outcome_sources/verification_receipts/cb_minutes_publication_probes.json",
-          "observed_on": "2026-08-06",
-          "content_sha256": "4eaa7da4d28821c96c0ce91e481cf9bbd44645a5b3ddb3452403d955ecaedb5a"
+          "observed_on": "2026-12-30",
+          "content_sha256": "7a7321662d882c32d67a67ca4b1c360ec47a1665fff57057545d24a3518c6a81"
         }
       ]
     },
@@ -270,8 +270,8 @@
         {
           "kind": "publication-probe",
           "path": "site/data/non_council_outcome_sources/verification_receipts/cb_minutes_publication_probes.json",
-          "observed_on": "2026-08-11",
-          "content_sha256": "293571da887234350833a28397d759da4f39bb6d1199069ab9b485e7c73cc76e"
+          "observed_on": "2026-12-30",
+          "content_sha256": "c6b957bcb3aa886c0247fcc757d3d3d44330d25e2db6f169924e03cda2cd1f99"
         }
       ]
     },
@@ -285,8 +285,8 @@
         {
           "kind": "publication-probe",
           "path": "site/data/non_council_outcome_sources/verification_receipts/cb_minutes_publication_probes.json",
-          "observed_on": "2026-08-06",
-          "content_sha256": "e338975b996a47dc98f28d7cf56b4ff93d5131d99d15b851c74d0ed07cb62e5a"
+          "observed_on": "2026-12-30",
+          "content_sha256": "54cf374e3b5ac4272d556accadb1dd683da5bc5b3c1e971b4a3b932f06bde2a0"
         }
       ]
     },
@@ -332,7 +332,7 @@
     },
     {
       "body_id": "manhattan-cb-02",
-      "last_minutes_date": "2026-07-06",
+      "last_minutes_date": "2026-12-11",
       "minutes_url": "https://cbmanhattan.cityofnewyork.us/cb2/minutes/",
       "notice_completeness": null,
       "media_completeness": null,
@@ -340,8 +340,8 @@
         {
           "kind": "publication-probe",
           "path": "site/data/non_council_outcome_sources/verification_receipts/cb_minutes_publication_probes.json",
-          "observed_on": "2026-08-11",
-          "content_sha256": "067783032b5e76689505da9bfcd42f905d5d74bad22273c2bf9cc364645af985"
+          "observed_on": "2026-12-30",
+          "content_sha256": "e64d101ad099ee52cc1e05766aaa3834525a695a9df8390eda60cac78df4b4ed"
         }
       ]
     },
@@ -355,8 +355,8 @@
         {
           "kind": "publication-probe",
           "path": "site/data/non_council_outcome_sources/verification_receipts/cb_minutes_publication_probes.json",
-          "observed_on": "2026-08-06",
-          "content_sha256": "710458aa075a00cd5f1e3a7a2c75618f353c5c1461bd2c8eb88386fc1bb45411"
+          "observed_on": "2026-12-30",
+          "content_sha256": "62ee67553f64415cf782fc36cf82bbeaa10200e2c2fbe1f74118fe6774aa1581"
         }
       ]
     },
@@ -370,8 +370,8 @@
         {
           "kind": "publication-probe",
           "path": "site/data/non_council_outcome_sources/verification_receipts/cb_minutes_publication_probes.json",
-          "observed_on": "2026-08-06",
-          "content_sha256": "fbf930b951daebf47f357fa6b5a316793941ff139be94d092428938ad0e08159"
+          "observed_on": "2026-12-30",
+          "content_sha256": "9e9ce45d4d29a996ed3697c54b1fb6e2c20b922b4aec7efada4e8085a1f4bc50"
         }
       ]
     },
@@ -465,8 +465,8 @@
         {
           "kind": "publication-probe",
           "path": "site/data/non_council_outcome_sources/verification_receipts/cb_minutes_publication_probes.json",
-          "observed_on": "2026-08-11",
-          "content_sha256": "7aec6a433e0299da5432e087e2c4d697fcd2f91d58072ef9ca9901287e47b044"
+          "observed_on": "2026-12-30",
+          "content_sha256": "43cb2317a0055c56441e21df2224e6edf7cdf2cc050cd7f258c86f9bc6ce3386"
         }
       ]
     },
@@ -504,7 +504,7 @@
     },
     {
       "body_id": "queens-cb-08",
-      "last_minutes_date": "2026-06-10",
+      "last_minutes_date": "2026-11-18",
       "minutes_url": "https://www.nyc.gov/site/queenscb8/meetings/board-meeting-minutes.page",
       "notice_completeness": null,
       "media_completeness": null,
@@ -512,8 +512,8 @@
         {
           "kind": "publication-probe",
           "path": "site/data/non_council_outcome_sources/verification_receipts/cb_minutes_publication_probes.json",
-          "observed_on": "2026-08-06",
-          "content_sha256": "1efa93c9865b15213eb7ed141972746246787dd9c3c29e9badc3f77547be91f7"
+          "observed_on": "2026-12-30",
+          "content_sha256": "9e6db2b5f3168544b69bf8383706cadbc2cf49c2b1226a6fc0f692bce56d85f0"
         }
       ]
     },
@@ -583,7 +583,7 @@
     },
     {
       "body_id": "staten-island-cb-03",
-      "last_minutes_date": "2026-05-26",
+      "last_minutes_date": "2026-11-24",
       "minutes_url": "https://www.nyc.gov/site/statenislandcb3/meetings/general-board-minutes.page",
       "notice_completeness": null,
       "media_completeness": null,
@@ -591,8 +591,8 @@
         {
           "kind": "publication-probe",
           "path": "site/data/non_council_outcome_sources/verification_receipts/cb_minutes_publication_probes.json",
-          "observed_on": "2026-08-06",
-          "content_sha256": "e278cb555a2e148a5f0bc0fa14c79f3f523d139202e2f8f8b0550ce8275445be"
+          "observed_on": "2026-12-30",
+          "content_sha256": "c8c1919001fae7d261da4b51a1358e751fc79ee56becbd4a39880f5edd59b652"
         }
       ]
     }

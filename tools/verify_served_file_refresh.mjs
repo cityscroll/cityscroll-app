@@ -44,16 +44,8 @@ const MIN_REASON = 40;
  * shorter. Named by dataset, because this check opens none of them.
  */
 export const NOT_REFRESHED = Object.freeze([
-  "award-registration-dwell-lookup",
-  "bbl-mappluto-centroids-lookup",
-  "community-board-minutes-gap",
-  "community-board-minutes-scorecard",
   "procurement-oversight-indicators",
   "procurement-oversight-pages",
-  "property-disposition-timing-model",
-  "property-sources/property-disposition-history",
-  "rules-adoption-lag-model",
-  "zoning-statistics",
 ].map((name) => `${name.replaceAll("-", "_")}.json`));
 const FIELDS = Object.freeze({
   refreshed: ["job", "record_kind"],
