@@ -253,27 +253,99 @@ async function readBody(request) {
   return Buffer.concat(chunks);
 }
 
+/** Minimal JSON-RPC 2.0 handler for the three leads tools without needing hydrated non-lead files. */
+async function createLeadsOnlyMcpHandler() {
+  const [
+    { MCP_TOOLS },
+    { executeLeadCases, formatLeadCasesText, formatLeadText, formatLeadsListText },
+    { workerLeadCases, workerLeadGet, workerLeadsList },
+  ] = await Promise.all([
+    import("../capabilities/mcp_tool_declarations.mjs"),
+    import("../capabilities/leads.mjs"),
+    import("../worker/src/leads.mjs"),
+  ]);
+  const leadTools = MCP_TOOLS.filter((tool) => ["list_leads", "get_lead", "get_case"].includes(tool.name));
+  const jsonResponse = (payload, status = 200) => new Response(JSON.stringify(payload), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8" },
+  });
+  const structured = (result, text) => ({
+    content: [{ type: "text", text }],
+    structuredContent: result,
+    isError: false,
+  });
+  const toolError = (message) => ({
+    content: [{ type: "text", text: String(message) }],
+    isError: true,
+  });
+  const handleMcp = async (request, env) => {
+    if (request.method !== "POST") return jsonResponse({ error: "method_not_allowed" }, 405);
+    const rpc = await request.json();
+    const id = rpc?.id ?? null;
+    if (rpc?.method === "initialize") {
+      return jsonResponse({
+        jsonrpc: "2.0",
+        id,
+        result: { protocolVersion: "2025-06-18", capabilities: { tools: {} }, serverInfo: { name: "cityscroll-local-leads", version: "1.0.0" } },
+      });
+    }
+    if (rpc?.method === "tools/list") {
+      return jsonResponse({ jsonrpc: "2.0", id, result: { tools: leadTools } });
+    }
+    if (rpc?.method === "tools/call") {
+      const name = rpc?.params?.name;
+      const args = rpc?.params?.arguments ?? {};
+      let result;
+      try {
+        if (name === "list_leads") {
+          const out = workerLeadsList(env).list(args);
+          result = structured(out, formatLeadsListText(out));
+        } else if (name === "get_lead") {
+          const out = workerLeadGet(env).get(args);
+          result = structured(out, formatLeadText(out));
+        } else if (name === "get_case") {
+          const out = await executeLeadCases(workerLeadCases(env), args);
+          result = structured(out, formatLeadCasesText(out));
+        } else {
+          result = toolError(`Unknown tool in leads-only mode: ${name}`);
+        }
+      } catch (error) {
+        result = toolError(error?.message || "Lead request is invalid.");
+      }
+      return jsonResponse({ jsonrpc: "2.0", id, result });
+    }
+    return jsonResponse({ jsonrpc: "2.0", id, error: { code: -32601, message: `Method not found: ${rpc?.method}` } });
+  };
+  return { handleMcp, toolNames: leadTools.map(({ name }) => name) };
+}
+
 /**
  * Start the server. While it runs, `fetch` in this process is the local one above;
  * `close` puts the original back.
  */
-export async function startLocalMcp({ port = DEFAULT_PORT, dataPlaneDir = null, log = console.error } = {}) {
-  assertLocalData();
+export async function startLocalMcp({ port = DEFAULT_PORT, dataPlaneDir = null, leadsOnly = false, log = console.error } = {}) {
   let handleMcp;
   let toolNames;
-  try {
-    const mcp = await import("../worker/src/mcp.mjs");
-    await import("../site/land_projects_attach.mjs");
-    handleMcp = mcp.handleMcp;
-    toolNames = mcp.MCP_TOOLS.map(({ name }) => name);
-  } catch (error) {
-    if (error?.code !== "ERR_MODULE_NOT_FOUND") throw error;
-    throw new Error(
-      `The Worker cannot be loaded: ${error.message}. Run \`make prepare-offline\`, and \`pnpm install\` in worker/, first.`,
-    );
-  }
+  let env;
   const store = dataPlaneDir ? await localDataPlane(dataPlaneDir) : null;
-  const env = { ...await localEnv(ROOT), ...store?.env };
+  if (leadsOnly) {
+    ({ handleMcp, toolNames } = await createLeadsOnlyMcpHandler());
+    env = { ANALYTICS_ENVIRONMENT: "development", ...store?.env };
+  } else {
+    assertLocalData();
+    try {
+      const mcp = await import("../worker/src/mcp.mjs");
+      await import("../site/land_projects_attach.mjs");
+      handleMcp = mcp.handleMcp;
+      toolNames = mcp.MCP_TOOLS.map(({ name }) => name);
+    } catch (error) {
+      if (error?.code !== "ERR_MODULE_NOT_FOUND") throw error;
+      throw new Error(
+        `The Worker cannot be loaded: ${error.message}. Run \`make prepare-offline\`, and \`pnpm install\` in worker/, first.`,
+      );
+    }
+    env = { ...await localEnv(ROOT), ...store?.env };
+  }
   const originalFetch = globalThis.fetch;
   globalThis.fetch = localFetch(ROOT, log);
 
@@ -321,12 +393,19 @@ export async function startLocalMcp({ port = DEFAULT_PORT, dataPlaneDir = null, 
 }
 
 function optionsFrom(args) {
-  const { values } = parseArgs({ args, options: { port: { type: "string", default: String(DEFAULT_PORT) }, "data-plane-dir": { type: "string" } } });
+  const { values } = parseArgs({
+    args,
+    options: {
+      port: { type: "string", default: String(DEFAULT_PORT) },
+      "data-plane-dir": { type: "string" },
+      "leads-only": { type: "boolean", default: false },
+    },
+  });
   const port = Number(values.port);
   if (!values.port || !Number.isInteger(port) || port < 0 || port > 65535 || values["data-plane-dir"] === "") {
-    throw new Error("Usage: node tools/serve_local_mcp.mjs [--port <0-65535>] [--data-plane-dir <dir>]");
+    throw new Error("Usage: node tools/serve_local_mcp.mjs [--port <0-65535>] [--data-plane-dir <dir>] [--leads-only]");
   }
-  return { port, dataPlaneDir: values["data-plane-dir"] };
+  return { port, dataPlaneDir: values["data-plane-dir"], leadsOnly: Boolean(values["leads-only"]) };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

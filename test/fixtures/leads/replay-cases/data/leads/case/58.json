@@ -1,0 +1,65 @@
+{
+ "schema": "cityscroll.lead_case_group.v1",
+ "cases": {
+  "pin-SYN2098": {
+   "schema": "cityscroll.lead_case.v1",
+   "id": "pin-SYN2098",
+   "lead": "lobbying-and-awards",
+   "mismatch_kind": "Shared name",
+   "statement": "Withheld shared-name row that must never leave the connector.",
+   "label": "shared_name",
+   "sides": [
+    {
+     "record_kind": "Lobbying",
+     "source": "Synthetic fixture register",
+     "publisher": "Synthetic fixture publisher",
+     "record_url": "https://example.org/records/pin-SYN2098",
+     "read_on": "2026-12-29",
+     "fields": [
+      {
+       "name": "id",
+       "label": "Record ID",
+       "value": "pin-SYN2098"
+      },
+      {
+       "name": "agency",
+       "label": "Agency",
+       "value": "Sample Agency C"
+      },
+      {
+       "name": "title",
+       "label": "Title",
+       "value": "Common Name Example"
+      },
+      {
+       "name": "printed_on",
+       "label": "Date",
+       "value": "2026-12-08"
+      }
+     ]
+    }
+   ],
+   "differs": [
+    "printed_on"
+   ],
+   "timeline": [
+    {
+     "date": "2026-12-08",
+     "event": "Record printed",
+     "source": "Synthetic fixture register"
+    }
+   ],
+   "searched": [],
+   "ordinary_explanation": "Synthetic fixture ordinary explanation.",
+   "would_settle_it": "Synthetic fixture settlement record.",
+   "sources": [
+    {
+     "source": "Synthetic fixture register",
+     "publisher": "Synthetic fixture publisher",
+     "url": "https://example.org/register",
+     "read_on": "2026-12-29"
+    }
+   ]
+  }
+ }
+}
