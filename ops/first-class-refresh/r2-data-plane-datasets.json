@@ -2126,7 +2126,9 @@
       ],
       "owner_files": [],
       "served_reader_files": [
+        "capabilities/record_date_readings.mjs",
         "capabilities/vendor_contract_record.mjs",
+        "site/vendor_contract_record_section.mjs",
         "tools/serve_local_mcp.mjs",
         "worker/src/contracts.mjs",
         "worker/src/lib/vendor_contract_record.mjs",
