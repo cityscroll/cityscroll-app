@@ -881,6 +881,88 @@
       ],
       "canonical_link_policy": "Validated responses are returned without projection; canonical links remain in their public response fields.",
       "evidence_class": "local_contract"
+    },
+    {
+      "schema": "cityscroll.integration_recipe.v1",
+      "id": "procurement.capability-recipe",
+      "family": "procurement",
+      "capability_reference": "leads.list@1",
+      "method": "leadsList",
+      "input": {},
+      "bounded_output": {
+        "availability": "complete"
+      },
+      "output_schema": "schemas/leads_list.output.schema.json",
+      "availability": [
+        "complete",
+        "not_found",
+        "unavailable"
+      ],
+      "canonical_link_fields": [
+        "leads[].page_url",
+        "leads[].what_was_read[].url"
+      ],
+      "canonical_link_policy": "Validated responses are returned without projection; canonical links remain in their public response fields.",
+      "evidence_class": "local_contract"
+    },
+    {
+      "schema": "cityscroll.integration_recipe.v1",
+      "id": "procurement.capability-recipe",
+      "family": "procurement",
+      "capability_reference": "leads.get@1",
+      "method": "leadsGet",
+      "input": {
+        "slug": "comment-under-7-days"
+      },
+      "bounded_output": {
+        "availability": "complete"
+      },
+      "output_schema": "schemas/leads_get.output.schema.json",
+      "availability": [
+        "complete",
+        "not_found",
+        "unavailable"
+      ],
+      "canonical_link_fields": [
+        "lead.cases_url",
+        "lead.page_url",
+        "lead.rule.url",
+        "lead.what_was_read[].url"
+      ],
+      "canonical_link_policy": "Validated responses are returned without projection; canonical links remain in their public response fields.",
+      "evidence_class": "local_contract"
+    },
+    {
+      "schema": "cityscroll.integration_recipe.v1",
+      "id": "procurement.capability-recipe",
+      "family": "procurement",
+      "capability_reference": "leads.cases.get@1",
+      "method": "leadsCasesGet",
+      "input": {
+        "lead": "short-deadlines",
+        "page": 1
+      },
+      "bounded_output": {
+        "availability": "complete"
+      },
+      "output_schema": "schemas/leads_cases_get.output.schema.json",
+      "availability": [
+        "complete",
+        "not_found",
+        "unavailable"
+      ],
+      "canonical_link_fields": [
+        "case.also[].page_url",
+        "case.also[].sides[].record_url",
+        "case.case_url",
+        "case.sides[].record_url",
+        "case.sources[].url",
+        "cases[].case_url",
+        "cases[].record_url",
+        "lead.page_url"
+      ],
+      "canonical_link_policy": "Validated responses are returned without projection; canonical links remain in their public response fields.",
+      "evidence_class": "local_contract"
     }
   ],
   "unsupported_question": {

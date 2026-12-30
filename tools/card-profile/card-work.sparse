@@ -440,6 +440,7 @@
 /site/data/land_place_membership.json
 /site/data/land_procedure_profiles.json
 /site/data/land_upcoming_hearings.json
+/site/data/leads.json
 /site/data/meeting_notice_materialization.json
 /site/data/meeting_outcomes_snapshot.json
 /site/data/meetings_domain_observations.json
@@ -1174,6 +1175,7 @@
 /worker/src/land_projects.mjs
 /worker/src/land_steps.mjs
 /worker/src/land_upcoming_hearings.mjs
+/worker/src/leads.mjs
 /worker/src/lib/
 /worker/src/mail_probe.mjs
 /worker/src/mcp.mjs

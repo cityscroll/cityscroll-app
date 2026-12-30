@@ -4118,6 +4118,521 @@ rate-limited and cached, and none touches a paid service. Base URL: <code>https:
           ]
         }
       ]
+    },
+    {
+      "reference": "leads.list@1",
+      "id": "leads.list",
+      "version": "1.0.0",
+      "title": "Leads List",
+      "description": "List the leads: counts of New York City public records that disagree with each other or with a rule, such as a notice that gives one date and a payment file another. A lead is a reason to look and not a finding about any person, vendor, owner or agency. Each lead gives its count, out_of (the whole the count is part of), its labels where rows rest on a name match, what the count does not show, what it usually turns out to be, the sources with the day each was read, and its address. Narrow with cross, two kinds of record read together (for example Notices,Contracts), and mismatch, the kind of disagreement. crossings counts the leads on each pair of record kinds. For the next page, repeat the request with next_offset as offset. Use get_lead for one lead in full and get_case for the records behind it.",
+      "owner": "procurement",
+      "operation": "read",
+      "authority": {
+        "class": "public-read",
+        "sideEffect": "none",
+        "approval": "none"
+      },
+      "cost": {
+        "class": "bounded-materialized-read",
+        "machineFanOut": "none"
+      },
+      "input_schema": "cityscroll.capability.leads_list.input.v1",
+      "input_contract": {
+        "schema": "cityscroll.capability.leads_list.input.v1",
+        "filters": "cross, the two kinds of record a lead reads together, and mismatch, the kind of disagreement",
+        "pagination": "offset into the matching leads, in publication order",
+        "limits": {
+          "minimum": 1,
+          "maximum": 20,
+          "default": 10,
+          "offsetMaximum": 1000,
+          "filterMaximumLength": 80,
+          "slugMaximumLength": 120,
+          "caseIdMaximumLength": 120,
+          "casePageSize": 25,
+          "casePageMaximum": 100000
+        }
+      },
+      "output_schema": "cityscroll.capability.leads_list.output.v1",
+      "output_contract": {
+        "schema": "cityscroll.capability.leads_list.output.v1",
+        "fields": [
+          "capability_reference",
+          "availability",
+          "request",
+          "note",
+          "generated_at",
+          "label_meanings",
+          "record_kinds",
+          "mismatch_kinds",
+          "crossings",
+          "crossings_planned",
+          "matched",
+          "leads",
+          "next_offset",
+          "error"
+        ],
+        "availability": [
+          "complete",
+          "not_found",
+          "unavailable"
+        ],
+        "representations": [
+          {
+            "id": "json",
+            "mediaType": "application/json",
+            "projection": "leads in publication order, each with its count, the whole it is out of, its labels, what it does not show and its address"
+          },
+          {
+            "id": "text-summary",
+            "mediaType": "text/plain",
+            "projection": "one line for each lead, then how many match and how to read the next page"
+          }
+        ],
+        "recordStates": "every count is the published one; labels is null where the study labels no row, and is never zero-filled; a planned crossing holds no count"
+      },
+      "bounds": {
+        "input": {
+          "minimum": 1,
+          "maximum": 20,
+          "default": 10,
+          "offsetMaximum": 1000,
+          "filterMaximumLength": 80,
+          "slugMaximumLength": 120,
+          "caseIdMaximumLength": 120,
+          "casePageSize": 25,
+          "casePageMaximum": 100000
+        },
+        "output": {
+          "maximumResults": 20,
+          "maximumBytes": 57344
+        }
+      },
+      "examples": [
+        {
+          "input": {},
+          "output": {
+            "availability": "complete"
+          }
+        },
+        {
+          "input": {
+            "cross": "Notices,Contracts",
+            "mismatch": "Dates out of order"
+          },
+          "output": {
+            "availability": "complete"
+          }
+        }
+      ],
+      "provenance": {
+        "identity": "the lead's slug, which is permanent, and its address",
+        "sourceObservation": "what_was_read: each source with its publisher, its address and the day it was read",
+        "coverage": "out_of: the whole the count is part of, with does_not_show stating what the count leaves open"
+      },
+      "freshness": {
+        "owner": "committed lead file, replaced when a study is counted again",
+        "projection": "generated_at, and read_on for each source"
+      },
+      "provider": {
+        "id": "worker-bundle.leads.list",
+        "module": "worker/src/leads.mjs",
+        "export": "workerLeadsList",
+        "store": "committed lead file",
+        "readModel": "cityscroll.leads.v1"
+      },
+      "transports": [
+        {
+          "id": "worker-http.leads@1",
+          "module": "worker/src/leads.mjs",
+          "kind": "http-route",
+          "route": "GET /leads",
+          "surface": "Leads",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "leads in publication order, each with its count, the whole it is out of, its labels, what it does not show and its address"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "one line for each lead, then how many match and how to read the next page"
+            }
+          ]
+        },
+        {
+          "id": "mcp.list_leads@1",
+          "module": "worker/src/mcp.mjs",
+          "kind": "mcp-tool",
+          "tool": "list_leads",
+          "route": "POST /mcp",
+          "surface": "MCP",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "leads in publication order, each with its count, the whole it is out of, its labels, what it does not show and its address"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "one line for each lead, then how many match and how to read the next page"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "reference": "leads.get@1",
+      "id": "leads.get",
+      "version": "1.0.0",
+      "title": "Leads Get",
+      "description": "Read one lead in full, by its slug from list_leads. A lead is a reason to look and not a finding about any person, vendor, owner or agency. The answer gives the count, out_of (the whole the count is part of) and the parts that add up to it, the labels where rows rest on a name match, the rule when one applies, what it usually turns out to be, what the count does not show, what would settle it, the sources with the day each was read, and the lead's address. Every number is the published one.",
+      "owner": "procurement",
+      "operation": "read",
+      "authority": {
+        "class": "public-read",
+        "sideEffect": "none",
+        "approval": "none"
+      },
+      "cost": {
+        "class": "bounded-materialized-read",
+        "machineFanOut": "none"
+      },
+      "input_schema": "cityscroll.capability.leads_get.input.v1",
+      "input_contract": {
+        "schema": "cityscroll.capability.leads_get.input.v1",
+        "filters": "slug, the last part of the lead's address",
+        "pagination": "none",
+        "limits": {
+          "minimum": 1,
+          "maximum": 20,
+          "default": 10,
+          "offsetMaximum": 1000,
+          "filterMaximumLength": 80,
+          "slugMaximumLength": 120,
+          "caseIdMaximumLength": 120,
+          "casePageSize": 25,
+          "casePageMaximum": 100000
+        }
+      },
+      "output_schema": "cityscroll.capability.leads_get.output.v1",
+      "output_contract": {
+        "schema": "cityscroll.capability.leads_get.output.v1",
+        "fields": [
+          "capability_reference",
+          "availability",
+          "request",
+          "note",
+          "label_meanings",
+          "lead",
+          "error"
+        ],
+        "availability": [
+          "complete",
+          "not_found",
+          "unavailable"
+        ],
+        "representations": [
+          {
+            "id": "json",
+            "mediaType": "application/json",
+            "projection": "one lead with the parts of its whole, its labels, the rule when one applies, what was read and what the count does not show"
+          },
+          {
+            "id": "text-summary",
+            "mediaType": "text/plain",
+            "projection": "the lead's sentence, its whole, its ordinary explanations and what it does not show"
+          }
+        ],
+        "recordStates": "the parts add up to out_of; labels is null where the study labels no row; cases says whether case files were published when the lead file was written"
+      },
+      "bounds": {
+        "input": {
+          "minimum": 1,
+          "maximum": 20,
+          "default": 10,
+          "offsetMaximum": 1000,
+          "filterMaximumLength": 80,
+          "slugMaximumLength": 120,
+          "caseIdMaximumLength": 120,
+          "casePageSize": 25,
+          "casePageMaximum": 100000
+        },
+        "output": {
+          "maximumResults": 1,
+          "maximumBytes": 57344
+        }
+      },
+      "examples": [
+        {
+          "input": {
+            "slug": "comment-under-7-days"
+          },
+          "output": {
+            "availability": "complete"
+          }
+        },
+        {
+          "input": {
+            "slug": "no-such-lead"
+          },
+          "output": {
+            "availability": "not_found"
+          }
+        }
+      ],
+      "provenance": {
+        "identity": "the lead's slug, which is permanent, and its address",
+        "sourceObservation": "what_was_read: each source with its publisher, its address and the day it was read",
+        "coverage": "out_of: the whole the count is part of, with does_not_show stating what the count leaves open"
+      },
+      "freshness": {
+        "owner": "committed lead file, replaced when a study is counted again",
+        "projection": "generated_at, and read_on for each source"
+      },
+      "provider": {
+        "id": "worker-bundle.leads.get",
+        "module": "worker/src/leads.mjs",
+        "export": "workerLeadGet",
+        "store": "committed lead file",
+        "readModel": "cityscroll.leads.v1"
+      },
+      "transports": [
+        {
+          "id": "worker-http.lead@1",
+          "module": "worker/src/leads.mjs",
+          "kind": "http-route",
+          "route": "GET /leads/{slug}",
+          "surface": "One lead",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "one lead with the parts of its whole, its labels, the rule when one applies, what was read and what the count does not show"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "the lead's sentence, its whole, its ordinary explanations and what it does not show"
+            }
+          ]
+        },
+        {
+          "id": "mcp.get_lead@1",
+          "module": "worker/src/mcp.mjs",
+          "kind": "mcp-tool",
+          "tool": "get_lead",
+          "route": "POST /mcp",
+          "surface": "MCP",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "one lead with the parts of its whole, its labels, the rule when one applies, what was read and what the count does not show"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "the lead's sentence, its whole, its ordinary explanations and what it does not show"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "reference": "leads.cases.get@1",
+      "id": "leads.cases.get",
+      "version": "1.0.0",
+      "title": "Leads Cases Get",
+      "description": "Read the public records behind a lead. A lead is a reason to look and not a finding about any person, vendor, owner or agency, and a case is one record, or two records side by side, that the lead counted. Give lead (a slug from list_leads) for a page of its cases, newest first, each with its label, or give id for one case in full: what each record says, the fields that differ, the dates in order, and each record's own address. Every answer repeats the lead's out_of, its labels, what it does not show and its address. A case is labelled accepted or candidate; a contradicted or shared-name row is counted in the lead and never returned. A lead with no published cases answers available false with the reason, and cases is null rather than an empty list.",
+      "owner": "procurement",
+      "operation": "read",
+      "authority": {
+        "class": "public-read",
+        "sideEffect": "none",
+        "approval": "none"
+      },
+      "cost": {
+        "class": "bounded-materialized-read",
+        "machineFanOut": "one-index-and-one-file"
+      },
+      "input_schema": "cityscroll.capability.leads_cases_get.input.v1",
+      "input_contract": {
+        "schema": "cityscroll.capability.leads_cases_get.input.v1",
+        "filters": "id, for one case in full, or lead, for the cases of one lead",
+        "pagination": "page, from 1, of the lead's cases, newest first",
+        "limits": {
+          "minimum": 1,
+          "maximum": 20,
+          "default": 10,
+          "offsetMaximum": 1000,
+          "filterMaximumLength": 80,
+          "slugMaximumLength": 120,
+          "caseIdMaximumLength": 120,
+          "casePageSize": 25,
+          "casePageMaximum": 100000
+        }
+      },
+      "output_schema": "cityscroll.capability.leads_cases_get.output.v1",
+      "output_contract": {
+        "schema": "cityscroll.capability.leads_cases_get.output.v1",
+        "fields": [
+          "capability_reference",
+          "availability",
+          "request",
+          "note",
+          "label_meanings",
+          "available",
+          "reason",
+          "lead",
+          "input_sha256",
+          "input_path",
+          "published",
+          "case_count",
+          "page",
+          "pages",
+          "page_size",
+          "order",
+          "read_on",
+          "cases",
+          "case",
+          "rows_withheld",
+          "next_page",
+          "error"
+        ],
+        "availability": [
+          "complete",
+          "not_found",
+          "unavailable"
+        ],
+        "representations": [
+          {
+            "id": "json",
+            "mediaType": "application/json",
+            "projection": "one page of a lead's published cases, or one case in full, with the lead it belongs to"
+          },
+          {
+            "id": "text-summary",
+            "mediaType": "text/plain",
+            "projection": "one line for each case, or the two sides of one case, with its label"
+          }
+        ],
+        "recordStates": "a lead without published cases answers available false with the reason, and cases is null, never an empty list; a row labelled contradicted or shared_name is never returned; case_count is null where nothing was counted"
+      },
+      "bounds": {
+        "input": {
+          "minimum": 1,
+          "maximum": 20,
+          "default": 10,
+          "offsetMaximum": 1000,
+          "filterMaximumLength": 80,
+          "slugMaximumLength": 120,
+          "caseIdMaximumLength": 120,
+          "casePageSize": 25,
+          "casePageMaximum": 100000
+        },
+        "output": {
+          "maximumResults": 25,
+          "maximumBytes": 57344
+        }
+      },
+      "examples": [
+        {
+          "input": {
+            "lead": "short-deadlines",
+            "page": 1
+          },
+          "output": {
+            "availability": "complete"
+          }
+        },
+        {
+          "input": {
+            "id": "crol-20261204022"
+          },
+          "output": {
+            "availability": "complete"
+          }
+        }
+      ],
+      "provenance": {
+        "identity": "the case id, built from public identifiers only",
+        "sourceObservation": "input_sha256, the SHA-256 of the case index that was read, and each side's own record address with the day it was read",
+        "coverage": "lead: the whole the lead is out of, its labels and what it does not show"
+      },
+      "freshness": {
+        "owner": "published case files, written again each day the source is read",
+        "projection": "published.generated_at and read_on"
+      },
+      "provider": {
+        "id": "worker-r2.leads.cases.get",
+        "module": "worker/src/leads.mjs",
+        "export": "workerLeadCases",
+        "store": "published data store (R2)",
+        "readModel": "cityscroll.lead_cases_index.v1"
+      },
+      "transports": [
+        {
+          "id": "worker-http.lead-cases@1",
+          "module": "worker/src/leads.mjs",
+          "kind": "http-route",
+          "route": "GET /leads/{slug}/cases",
+          "surface": "Cases of one lead",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "one page of a lead's published cases, or one case in full, with the lead it belongs to"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "one line for each case, or the two sides of one case, with its label"
+            }
+          ]
+        },
+        {
+          "id": "worker-http.case@1",
+          "module": "worker/src/leads.mjs",
+          "kind": "http-route",
+          "route": "GET /cases/{id}",
+          "surface": "One case",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "one page of a lead's published cases, or one case in full, with the lead it belongs to"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "one line for each case, or the two sides of one case, with its label"
+            }
+          ]
+        },
+        {
+          "id": "mcp.get_case@1",
+          "module": "worker/src/mcp.mjs",
+          "kind": "mcp-tool",
+          "tool": "get_case",
+          "route": "POST /mcp",
+          "surface": "MCP",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "one page of a lead's published cases, or one case in full, with the lead it belongs to"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "one line for each case, or the two sides of one case, with its label"
+            }
+          ]
+        }
+      ]
     }
   ]
 }</script>
@@ -4217,6 +4732,9 @@ Per-IP and daily model-call ceilings apply. Machine-readable catalog: <code>JSON
   <li><code>get_mta_contracts</code> <span aria-hidden="true">·</span> read — Look up MTA contracts since 2018. Give a company, words from the description, or a contract number. For a company, you get what the MTA reported spending with it each year, and its contracts. For a contract number, you get each year's amount, spending and bids received, and how it was awarded. The State's list lost the contract number on most rows. Those rows are yearly records, counted apart from contracts. These are past awards, not open bids.</li>
   <li><code>get_capital_project</code> <span aria-hidden="true">·</span> read — Look up a City construction or capital project. Give its budget number, project id, or words from its name. You get every total budget and completion date the City has reported since May 2023, the change since the first report, the project's other budgets, and the date we read them. If several projects fit, you get each one. A budget is what the City plans to spend, not what it has paid.</li>
   <li><code>get_procurement_oversight</code> <span aria-hidden="true">·</span> read — Read twenty-four procurement oversight indicators, each measured over a whole published population. They cover purchase orders at the micropurchase ceiling, sub-vendor reporting, renewal chains, capital project budgets and schedules, vendor names on exclusion registers, audit recommendations, City Record notice deadlines, solicitation changes and M/WBE goal tables, bid openings, owners of lots the City leases, vendor names on corporate registers, contracts registered after work began, contracts awarded without sealed competition, how concentrated contract value is among vendors, lobbying clients whose names match vendors, government grants in nonprofit revenue, growth in registered contract value, days from registration to the first payment, solicitations with no recorded resolution, procurement plan rows and recorded solicitations or awards, payments after a recorded end date, large increases in registered value, awards from prequalified lists, and technology and consulting contracts. Headline figures come twelve at a time. Each answer names the ones it leaves out and how to ask for them. Each one states its scope and its source. A match that rests on a name is a candidate, and says so. Renewal chains are a lower bound. Names are shown as printed. Name one agency to read that agency across four findings, or page one finding's full agency table.</li>
+  <li><code>list_leads</code> <span aria-hidden="true">·</span> read — See where the City's public records disagree with each other or with a rule. Each lead is a count, such as contract notices that left less than seven days to comment. A lead is a reason to look. It is not a finding about anyone. You get the count, the whole it is part of, what it usually turns out to be, what it does not show, and the day each source was read. Narrow the list by the two kinds of record read together, or by the kind of mismatch.</li>
+  <li><code>get_lead</code> <span aria-hidden="true">·</span> read — Read one lead in full. A lead is a reason to look. It is not a finding about anyone. You get the count and the parts of the whole it belongs to, the rule when there is one, what it usually turns out to be, what the count does not show, what would settle it, and the sources with the day each was read.</li>
+  <li><code>get_case</code> <span aria-hidden="true">·</span> read — Read the public records behind a lead. A lead is a reason to look, and a case is one record it counted. It is not a finding about anyone. Ask for a lead's cases, newest first, or for one case in full, with what each record says and a link to the record. Rows that rest on a contradicted or shared name are never shown. A lead with no published cases says so and gives the reason.</li>
   <li><code>get_person_or_organization</code> <span aria-hidden="true">·</span> read — Get one exact typed person or organization row from the published People and organizations read model. Display names never create identity. Relation states and source fields are preserved.</li>
   <li><code>browse_organizations</code> <span aria-hidden="true">·</span> read — Browse the bounded typed People and organizations snapshot with exact row-kind and token filters. Results retain published, empty, or unknown relation states and read-model freshness. Vendor rows cover every company the City has paid in the fiscal years held or that is named on a contract record. Payments on a row are money the City paid, not contract value. The number of contract records is a count, not dollars.</li>
   <li><code>get_meeting</code> <span aria-hidden="true">·</span> read — Read one exact source meeting, with its ID, board, source date, and documents intact. The record states whether the meeting is held, whether minutes were published, and whether a City Record notice is linked. A missing notice link does not mean the source meeting is absent.</li>

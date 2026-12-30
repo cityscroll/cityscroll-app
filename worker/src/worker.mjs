@@ -155,6 +155,7 @@ import { handleBidOpenings } from "./bid_openings.mjs";
 import { handleCapitalProjects } from "./capital_projects.mjs";
 import { handleMtaContracts } from "./mta_contracts.mjs";
 import { handleContractsEnding } from "./contracts_ending.mjs";
+import { handleLeads } from "./leads.mjs";
 import { handleRecordDates } from "./record_dates.mjs";
 import "../../site/land_projects_attach.mjs";
 import { handleLandDecisionPath, handleLandProject, handleLandProjectsBrowse } from "./land_projects.mjs";
@@ -649,6 +650,7 @@ const worker = {
     if (pathname === "/contracts/analysis") return handleContractsAnalysis(request, env, { ctx });
     if (pathname === "/bid-openings") return handleBidOpenings(request, env);
     if (pathname === "/contracts-ending") return handleContractsEnding(request, env);
+    if (pathname === "/leads" || pathname.startsWith("/leads/") || pathname.startsWith("/cases/")) return handleLeads(request, env);
     if (pathname === "/procurement/oversight/proposed-retroactive") return handleProposedRetroactive(request, env);
     if (pathname === "/procurement/oversight/contract-clock") return handleContractClock(request, env);
     if (pathname === "/procurement/oversight") return handleProcurementOversight(request, env);

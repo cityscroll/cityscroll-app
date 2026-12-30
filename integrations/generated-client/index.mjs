@@ -45,6 +45,12 @@ import schema21Input from "./schemas/mta_contracts_get.input.schema.json" with {
 import schema21Output from "./schemas/mta_contracts_get.output.schema.json" with { type: "json" };
 import schema22Input from "./schemas/contracts_ending_browse.input.schema.json" with { type: "json" };
 import schema22Output from "./schemas/contracts_ending_browse.output.schema.json" with { type: "json" };
+import schema23Input from "./schemas/leads_list.input.schema.json" with { type: "json" };
+import schema23Output from "./schemas/leads_list.output.schema.json" with { type: "json" };
+import schema24Input from "./schemas/leads_get.input.schema.json" with { type: "json" };
+import schema24Output from "./schemas/leads_get.output.schema.json" with { type: "json" };
+import schema25Input from "./schemas/leads_cases_get.input.schema.json" with { type: "json" };
+import schema25Output from "./schemas/leads_cases_get.output.schema.json" with { type: "json" };
 import manifest from "./manifest.json" with { type: "json" };
 
 const SCHEMAS = new Map([
@@ -71,6 +77,9 @@ const SCHEMAS = new Map([
   ["capital.projects.get@1", { input: schema20Input, output: schema20Output }],
   ["mta.contracts.get@1", { input: schema21Input, output: schema21Output }],
   ["contracts.ending.browse@1", { input: schema22Input, output: schema22Output }],
+  ["leads.list@1", { input: schema23Input, output: schema23Output }],
+  ["leads.get@1", { input: schema24Input, output: schema24Output }],
+  ["leads.cases.get@1", { input: schema25Input, output: schema25Output }],
 ]);
 const OPERATIONS = new Map(manifest.capabilities.map((operation) => [operation.reference, operation]));
 
@@ -245,6 +254,18 @@ export class IntegrationClient {
 
   async contractsEndingBrowse(input) {
     return this.#invoke("contracts.ending.browse@1", input);
+  }
+
+  async leadsList(input) {
+    return this.#invoke("leads.list@1", input);
+  }
+
+  async leadsGet(input) {
+    return this.#invoke("leads.get@1", input);
+  }
+
+  async leadsCasesGet(input) {
+    return this.#invoke("leads.cases.get@1", input);
   }
 
   async #invoke(reference, input) {
