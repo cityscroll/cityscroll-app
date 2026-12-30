@@ -9,11 +9,12 @@
 import {
   executeLeadCases,
   leadCasesProvider,
+  projectLeadDetail,
 } from "../capabilities/leads.mjs";
 import { officialSourceLink } from "./affordance_grammar.mjs";
 import { renderCiteOrReproduce } from "./cite_or_reproduce.mjs";
 import { renderCivicDocumentAssets, renderCivicDocumentMast, renderNodeFooter } from "./civic_document_chrome.mjs";
-import { LEADS_PAGE_DATA_PATH, LEADS_PAGE_PATH } from "./leads_page.mjs";
+import { LEADS_PAGE_DATA_PATH, LEADS_PAGE_PATH, leadShare } from "./leads_page.mjs";
 import { createPagesLeadCasesStore } from "./lead_page.mjs";
 
 const FORMAT_NUMBER = new Intl.NumberFormat("en-US", { maximumSignificantDigits: 21 });
@@ -40,6 +41,11 @@ const BOROUGH_NAMES = Object.freeze({
 });
 
 export const ABSENCE_CAVEAT = "A record may exist under another name or in a file not read.";
+export const CANDIDATE_NAME_CAUTION = "Two people or companies can share a name.";
+export const NAME_MATCH_EXPLANATIONS = Object.freeze({
+  accepted: "Accepted: the two records share an identifier",
+  candidate: "Possible match: the same name on two lists, not confirmed",
+});
 
 const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
@@ -114,6 +120,23 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--font-
 .case-searched-statement{margin-top:4px!important;font-size:.94rem;color:var(--ink)}
 .case-searched-meta{margin-top:4px!important;font-size:.82rem;color:var(--muted)}
 .case-absence-caveat{margin-top:14px!important;padding-top:12px;border-top:1px solid var(--rule);font-size:.88rem;color:var(--ink-soft)}
+.case-name-banner{margin-top:14px;padding:12px 16px;background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--color-brand);border-radius:10px;font-size:.95rem;color:var(--ink)}
+.case-name-banner-candidate{background:#fdf6e3;border-color:#e4c87a;border-left-color:#9a5b00;color:#5a3400}
+.case-name-banner p+p{margin-top:6px!important}
+.case-limit-rule{margin-top:12px;padding:12px 16px;border-left:3px solid var(--color-brand);background:var(--paper);border-radius:0 8px 8px 0;color:var(--ink)}
+.case-limit-cite{margin-top:8px!important;font-size:.88rem;color:var(--muted)}
+.case-limit-strip{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.case-limit-row{padding:10px 12px;background:var(--paper);border:1px solid var(--rule);border-radius:8px}
+.case-limit-row-current{background:#fdf6e3;border-color:#c9922c;border-left:4px solid #9a5b00}
+.case-limit-row-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 12px;font-size:.92rem}
+.case-limit-track{height:10px;margin-top:8px;background:var(--paper-2);border-radius:5px;overflow:hidden}
+.case-limit-fill{display:block;height:100%;min-width:4px;background:var(--color-action);border-radius:5px}
+.case-limit-row-current .case-limit-fill{background:#9a5b00}
+.case-limit-table-wrap{margin-top:16px;max-width:100%;overflow-x:auto;border:1px solid var(--rule);border-radius:8px;background:var(--paper)}
+.case-limit-table{width:100%;border-collapse:collapse;font-size:.9rem}
+.case-limit-table th,.case-limit-table td{text-align:left;padding:9px 12px;border-top:1px solid var(--rule)}
+.case-limit-table thead th{border-top:0;background:var(--paper-2);font:600 .75rem/1.3 var(--ui);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.case-limit-table .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .case-timeline{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;position:relative}
 .case-tl-item{padding:12px 14px;background:var(--paper);border:1px solid var(--rule);border-top:3px solid var(--color-action);border-radius:8px;min-width:0}
 .case-tl-out-of-order{background:#fdf6e3;border-color:#c9922c;border-top-color:#9a5b00}
@@ -438,19 +461,105 @@ ${alsoHtml}
 </section>`;
 }
 
+function nameMatchBannerHtml(item, layoutKind) {
+  const isCandidate = item.label === "candidate";
+  const isNameLayout = layoutKind === "Same name on both sides";
+  if (!isCandidate && !isNameLayout) return "";
+  const explanation = isNameLayout ? NAME_MATCH_EXPLANATIONS[item.label] : "";
+  const caution = isCandidate ? CANDIDATE_NAME_CAUTION : "";
+  return `<div class="case-name-banner${isCandidate ? " case-name-banner-candidate" : ""}" data-case-name-banner>
+${explanation ? `<p data-case-name-label><b>${esc(explanation)}</b></p>` : ""}
+${caution ? `<p data-case-candidate-caution>${esc(caution)}</p>` : ""}
+</div>`;
+}
+
+function limitDistributionSectionHtml(item, leadDetail) {
+  const buckets = Array.isArray(leadDetail?.parts) && leadDetail.parts.length
+    ? leadDetail.parts
+    : Array.isArray(item.limit_buckets)
+      ? item.limit_buckets
+      : [];
+  const rule = leadDetail?.rule || item.rule || null;
+  if (!buckets.length && !rule) return "";
+
+  let currentBucketLabel = null;
+  for (const field of item.sides?.[0]?.fields || []) {
+    if (field.name === "limit_bucket" && isNonEmptyText(field.value)) {
+      currentBucketLabel = field.value.trim();
+      break;
+    }
+  }
+  const hasExplicitMatch = currentBucketLabel
+    && buckets.some((part) => part.label.toLowerCase() === currentBucketLabel.toLowerCase());
+  const activeIndex = hasExplicitMatch
+    ? buckets.findIndex((part) => part.label.toLowerCase() === currentBucketLabel.toLowerCase())
+    : Math.max(0, buckets.findIndex((part) => part.tone === "accent"));
+
+  const total = buckets.reduce((sum, part) => sum + Number(part.value || 0), 0);
+  const maxVal = buckets.reduce((best, part) => Math.max(best, Number(part.value || 0)), 1);
+
+  const ruleHtml = rule
+    ? `<blockquote class="case-limit-rule" data-case-limit-rule><p>${esc(rule.text)}</p></blockquote>
+<p class="case-limit-cite">Rule: ${rule.url ? officialSourceLink({ href: rule.url, label: rule.citation, escape: esc, newTabLabel: "(opens in new tab)" }) : esc(rule.citation)}</p>`
+    : "";
+
+  const stripRows = buckets.map((part, idx) => {
+    const val = Number(part.value || 0);
+    const pct = maxVal > 0 ? Math.max(2, Math.round((100 * val) / maxVal)) : 0;
+    const isCurrent = idx === activeIndex;
+    const marker = isCurrent ? ` <span class="case-diff-mark" data-limit-this-record>this record</span>` : "";
+    return `<li class="case-limit-row${isCurrent ? " case-limit-row-current" : ""}" data-limit-bucket="${esc(part.label)}" data-limit-strip-count="${esc(val)}" data-limit-current="${isCurrent ? "true" : "false"}">
+<div class="case-limit-row-head"><span><b>${esc(part.label)}</b>${marker}</span><span><b>${esc(number(val))}</b>${total > 0 ? ` (${esc(leadShare(val, total))})` : ""}</span></div>
+<div class="case-limit-track" aria-hidden="true"><span class="case-limit-fill" style="width:${pct}%"></span></div>
+</li>`;
+  }).join("\n");
+
+  const tableRows = buckets.map((part, idx) => {
+    const val = Number(part.value || 0);
+    const isCurrent = idx === activeIndex;
+    const marker = isCurrent ? ` <span class="case-diff-mark">this record</span>` : "";
+    return `<tr data-limit-table-row="${idx}" data-limit-current="${isCurrent ? "true" : "false"}"><th scope="row">${esc(part.label)}${marker}</th><td class="num" data-limit-table-count="${esc(val)}">${esc(number(val))}</td><td class="num">${esc(total > 0 ? leadShare(val, total) : "—")}</td></tr>`;
+  }).join("\n");
+
+  const stripAndTable = buckets.length
+    ? `<ol class="case-limit-strip" data-case-limit-strip>
+${stripRows}
+</ol>
+<div class="case-limit-table-wrap">
+<table class="case-limit-table" data-case-limit-table>
+<caption>Records counted around the limit</caption>
+<thead><tr><th scope="col">Amount band</th><th scope="col" class="num">Records</th><th scope="col" class="num">Share</th></tr></thead>
+<tbody>
+${tableRows}
+</tbody>
+<tfoot><tr><th scope="row">Total counted</th><td class="num">${esc(number(total))}</td><td class="num">100%</td></tr></tfoot>
+</table>
+</div>`
+    : "";
+
+  return `<section class="case-section case-card" id="limit-distribution" aria-labelledby="limit-heading" data-case-limit-section>
+<h2 id="limit-heading">Around the limit</h2>
+${ruleHtml}
+${stripAndTable}
+</section>`;
+}
+
 /**
  * Render one published case page from the executeLeadCases result.
  * Refuses (returns null) if a 'Missing where expected' case has no valid
- * `searched` list, so an absence is never shown as an empty box.
+ * `searched` list, or if a case carries a withheld label (`shared_name` or
+ * `contradicted`).
  */
-export function renderCasePage(result, { inputSha256 = "" } = {}) {
+export function renderCasePage(result, { inputSha256 = "", leadDetail = null } = {}) {
   const item = result?.case;
   if (!item) return null;
+  if (item.label === "shared_name" || item.label === "contradicted") return null;
   const lead = result.lead || null;
   const layoutKind = item.mismatch_kind || lead?.mismatch_kind || "Case";
 
   let recordsSection;
   let placeHeader = "";
+  let extraSection = "";
   if (layoutKind === "Missing where expected") {
     const searchedEntries = validSearchedEntries(item.searched);
     if (!searchedEntries) return null;
@@ -459,9 +568,13 @@ export function renderCasePage(result, { inputSha256 = "" } = {}) {
   } else if (layoutKind === "Same place, two stories") {
     placeHeader = placeHeaderHtml(item);
     recordsSection = placeRecordsSectionHtml(item);
+  } else if (layoutKind === "Bunched at a limit") {
+    recordsSection = sidesSectionHtml(item);
+    extraSection = limitDistributionSectionHtml(item, leadDetail);
   } else {
     recordsSection = sidesSectionHtml(item);
   }
+  const nameBanner = nameMatchBannerHtml(item, layoutKind);
 
   const canonicalUrl = casePageUrl(item.id);
   const labelTitle = LABEL_TITLES[item.label] || item.label || "";
@@ -506,9 +619,11 @@ ${labelTitle ? `<span class="case-badge case-badge-${esc(item.label)}">${esc(lab
 ${recordKinds.map((kind) => `<span class="case-kind-pill">${esc(kind)}</span>`).join(" ")}
 </div>
 <h1>${esc(item.statement)}</h1>
+${nameBanner}
 ${placeHeader}
 </header>
 ${recordsSection}
+${extraSection}
 ${timelineSectionHtml(item)}
 ${item.ordinary_explanation ? `<section class="case-section case-card" id="ordinary-explanation" aria-labelledby="ordinary-heading"><h2 id="ordinary-heading">The ordinary explanation</h2><p class="case-prose">${esc(item.ordinary_explanation)}</p></section>` : ""}
 ${item.would_settle_it ? `<section class="case-section case-card" id="would-settle-it" aria-labelledby="settle-heading"><h2 id="settle-heading">What would settle it</h2><p class="case-prose">${esc(item.would_settle_it)}</p></section>` : ""}
@@ -575,7 +690,15 @@ export async function handleCasePage(request, route, { read, readDataPlane, notF
     url.pathname = `/case/${route.id}`;
     return Response.redirect(url.toString(), 301);
   }
-  const html = renderCasePage(result, { inputSha256: await sha256Hex(text) });
+  let leadDetail = null;
+  try {
+    if (result.case.lead && Object.hasOwn(document.leads, result.case.lead)) {
+      leadDetail = projectLeadDetail(document, result.case.lead);
+    }
+  } catch {
+    leadDetail = null;
+  }
+  const html = renderCasePage(result, { inputSha256: await sha256Hex(text), leadDetail });
   if (!html) {
     return new Response("This case is incomplete and cannot be rendered.", {
       status: 503,

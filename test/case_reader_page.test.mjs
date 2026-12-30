@@ -12,7 +12,13 @@ import { dirname, join } from "node:path";
 import { test } from "node:test";
 
 import { resolveAnalyticsSurface } from "../site/analytics_surface_taxonomy.mjs";
-import { ABSENCE_CAVEAT, casePageUrl, renderCasePage } from "../site/case_page.mjs";
+import {
+  ABSENCE_CAVEAT,
+  CANDIDATE_NAME_CAUTION,
+  NAME_MATCH_EXPLANATIONS,
+  casePageUrl,
+  renderCasePage,
+} from "../site/case_page.mjs";
 import edge, { edgeRequestKind } from "../site/pages_edge.mjs";
 
 const root = new URL("../", import.meta.url);
@@ -23,6 +29,8 @@ const fixtureUrl = new URL("./fixtures/leads/case-reader-12.json", import.meta.u
 const fixture = JSON.parse(readFileSync(fixtureUrl, "utf8"));
 const placeAbsenceUrl = new URL("./fixtures/leads/case-reader-place-absence-12.json", import.meta.url);
 const placeAbsenceFixture = JSON.parse(readFileSync(placeAbsenceUrl, "utf8"));
+const namesLimitsUrl = new URL("./fixtures/leads/case-reader-names-limits-12.json", import.meta.url);
+const namesLimitsFixture = JSON.parse(readFileSync(namesLimitsUrl, "utf8"));
 const BANNED_VERBS = /\b(violated|failed|suspicious)\b/i;
 
 const groupKeyFor = (id) => createHash("sha256").update(id).digest("hex").slice(0, 2);
@@ -276,6 +284,79 @@ test("all 6 'Missing where expected' cases show what was searched, counts, and c
       assert.match(await refused.text(), /cannot be rendered/i);
     } finally {
       rmSync(badDir, { recursive: true, force: true });
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("frozen 12-case names & limits fixture stays under 50 KB and contains zero shared_name or contradicted labels across all fixtures", () => {
+  assert.ok(statSync(namesLimitsUrl).size < 50 * 1024);
+  assert.equal(namesLimitsFixture.cases.length, 12);
+  assert.equal(namesLimitsFixture.cases.filter((c) => c.mismatch_kind === "Same name on both sides").length, 6);
+  assert.equal(namesLimitsFixture.cases.filter((c) => c.mismatch_kind === "Bunched at a limit").length, 6);
+  const allFixtureCases = [...fixture.cases, ...placeAbsenceFixture.cases, ...namesLimitsFixture.cases];
+  assert.equal(allFixtureCases.length, 36);
+  for (const item of allFixtureCases) {
+    assert.notEqual(item.label, "shared_name", `${item.id}: shared_name must never appear in a case fixture`);
+    assert.notEqual(item.label, "contradicted", `${item.id}: contradicted must never appear in a case fixture`);
+  }
+});
+
+test("all 6 'Same name on both sides' cases print exact source names, plain label wording, and candidate caution above the fold", async () => {
+  const nameCases = namesLimitsFixture.cases.filter((c) => c.mismatch_kind === "Same name on both sides");
+  const dir = buildBucketedDataPlane(nameCases);
+  try {
+    for (const item of nameCases) {
+      const env = makeEnv(dir);
+      const res = await edge.fetch(new Request(`https://cityscroll.org/case/${item.id}`), env, {});
+      assert.equal(res.status, 200, item.id);
+      const html = await res.text();
+      assert.doesNotMatch(stripMarkup(html), BANNED_VERBS, item.id);
+      assert.ok(html.includes(NAME_MATCH_EXPLANATIONS[item.label]), `${item.id}: missing label explanation`);
+      const headerHtml = /<header class="case-header">([\s\S]*?)<\/header>/.exec(html)?.[1] || "";
+      if (item.label === "candidate") {
+        assert.ok(headerHtml.includes(CANDIDATE_NAME_CAUTION), `${item.id}: candidate caution must appear above the fold`);
+      } else {
+        assert.ok(!headerHtml.includes(CANDIDATE_NAME_CAUTION), `${item.id}: accepted case should not show candidate caution`);
+      }
+      for (const side of item.sides) {
+        const printed = side.fields.find((f) => f.name === "printed_name").value;
+        assert.ok(html.includes(printed), `${item.id}: exact printed name '${printed}' missing`);
+      }
+    }
+    // Render refuses shared_name / contradicted directly as well.
+    assert.equal(renderCasePage({ case: { ...nameCases[0], label: "shared_name" }, lead: null }), null);
+    assert.equal(renderCasePage({ case: { ...nameCases[0], label: "contradicted" }, lead: null }), null);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("all 6 'Bunched at a limit' cases show the rule citation and a strip whose counts equal the table's counts with this record marked", async () => {
+  const limitCases = namesLimitsFixture.cases.filter((c) => c.mismatch_kind === "Bunched at a limit");
+  const dir = buildBucketedDataPlane(limitCases);
+  try {
+    for (const item of limitCases) {
+      const env = makeEnv(dir);
+      const res = await edge.fetch(new Request(`https://cityscroll.org/case/${item.id}`), env, {});
+      assert.equal(res.status, 200, item.id);
+      const html = await res.text();
+      assert.doesNotMatch(stripMarkup(html), BANNED_VERBS, item.id);
+      assert.match(html, /data-case-limit-section/, item.id);
+      assert.match(html, /data-case-limit-rule/, item.id);
+      assert.ok(html.includes("9 RCNY 3-08(c)(1)(ii)"), `${item.id}: missing rule citation`);
+
+      const stripCounts = [...html.matchAll(/data-limit-strip-count="(\d+)"/g)].map((m) => Number(m[1]));
+      const tableCounts = [...html.matchAll(/data-limit-table-count="(\d+)"/g)].map((m) => Number(m[1]));
+      assert.ok(stripCounts.length >= 3, `${item.id}: expected >=3 limit buckets`);
+      assert.deepEqual(stripCounts, tableCounts, `${item.id}: strip counts must equal table counts`);
+      assert.deepEqual(stripCounts, [416, 591, 6], `${item.id}: counts must come from site/data/leads.json`);
+
+      // Exactly one strip row and one table row marked as "this record" matching limit_bucket.
+      const expectedBucket = item.sides[0].fields.find((f) => f.name === "limit_bucket").value;
+      assert.match(html, new RegExp(`data-limit-bucket="${expectedBucket.replace("$", "\\$")}"[^>]*data-limit-current="true"`), item.id);
+      assert.equal((html.match(/data-limit-this-record/g) || []).length, 1, item.id);
     }
   } finally {
     rmSync(dir, { recursive: true, force: true });
