@@ -133,7 +133,7 @@ export const CAPABILITY_TOOL_CASES = Object.freeze([
   Object.freeze({
     capabilityReference: "procurement.oversight.get@1",
     name: "get_procurement_oversight",
-    arguments: Object.freeze({ indicator: "vendor_exclusion_overlaps" }),
+    arguments: Object.freeze({ agency: "citywide-administrative-services" }),
   }),
   Object.freeze({
     capabilityReference: "people.get@1",

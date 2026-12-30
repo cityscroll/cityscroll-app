@@ -2000,7 +2000,7 @@
     {
       "reference": "procurement.oversight.get@1",
       "id": "procurement.oversight.get",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "owner": "procurement",
       "operation": "read",
       "authority": {
@@ -2017,8 +2017,10 @@
       "bounds": {
         "input": {
           "indicatorMaximumLength": 64,
+          "agencyMaximumLength": 200,
           "maximumIndicators": 12,
           "maximumOffset": 15,
+          "maximumAgencyRowsPerPage": 50,
           "maximumResponseBytes": 57344
         },
         "output": {
@@ -2078,6 +2080,19 @@
               "homonym"
             ]
           }
+        },
+        {
+          "input": {
+            "agency": "citywide-administrative-services"
+          },
+          "output": {
+            "availability": "complete",
+            "indicator": null,
+            "coverage": {
+              "returned": 4,
+              "next_offset": null
+            }
+          }
         }
       ],
       "availability": [
@@ -2099,7 +2114,7 @@
         "module": "worker/src/procurement_oversight.mjs",
         "export": "workerProcurementOversight",
         "store": "committed procurement oversight read model",
-        "readModel": "cityscroll.procurement_oversight_indicators.v3"
+        "readModel": "cityscroll.procurement_oversight_indicators.v4"
       },
       "adapters": [
         {
@@ -2117,7 +2132,7 @@
             {
               "id": "text-summary",
               "mediaType": "text/plain",
-              "projection": "one headline sentence and scope note per indicator"
+              "projection": "one headline and scope note per indicator, or agency row counts with finding links"
             }
           ]
         },
@@ -2137,7 +2152,7 @@
             {
               "id": "text-summary",
               "mediaType": "text/plain",
-              "projection": "one headline sentence and scope note per indicator"
+              "projection": "one headline and scope note per indicator, or agency row counts with finding links"
             }
           ]
         }
@@ -3494,8 +3509,10 @@
         "bounds": {
           "input": {
             "indicatorMaximumLength": 64,
+            "agencyMaximumLength": 200,
             "maximumIndicators": 12,
             "maximumOffset": 15,
+            "maximumAgencyRowsPerPage": 50,
             "maximumResponseBytes": 57344
           },
           "output": {
@@ -3554,6 +3571,19 @@
                 "contradicted",
                 "homonym"
               ]
+            }
+          },
+          {
+            "input": {
+              "agency": "citywide-administrative-services"
+            },
+            "output": {
+              "availability": "complete",
+              "indicator": null,
+              "coverage": {
+                "returned": 4,
+                "next_offset": null
+              }
             }
           }
         ],

@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import {
+  PROCUREMENT_OVERSIGHT_AGENCY_INDICATORS,
   PROCUREMENT_OVERSIGHT_CAPABILITY,
   PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE,
   PROCUREMENT_OVERSIGHT_EVIDENTIARY_STATUSES,
@@ -24,6 +25,7 @@ import {
   validateProcurementOversightOutput,
 } from "../capabilities/procurement_oversight.mjs";
 import { RESEARCH_STRUCTURED_MAX_BYTES, researchResponseBytes } from "../capabilities/research_response_limits.mjs";
+import { serializeProcurementOversightDocument } from "../tools/build_oversight_page.mjs";
 
 const TEXT = readFileSync(new URL(`../site/${PROCUREMENT_OVERSIGHT_URL}`, import.meta.url), "utf8");
 const MODEL = JSON.parse(TEXT);
@@ -43,7 +45,7 @@ function edited(edit) {
 
 test("the committed read model is whole, canonical, small and declares the indicators the reader knows", () => {
   assert.equal(validateProcurementOversightDocument(MODEL), MODEL);
-  assert.equal(TEXT, `${JSON.stringify(MODEL, null, 2)}\n`);
+  assert.equal(serializeProcurementOversightDocument(JSON.parse(TEXT)), TEXT);
   assert.ok(Buffer.byteLength(TEXT) <= READ_MODEL_MAX_BYTES);
   assert.equal(MODEL.schema, PROCUREMENT_OVERSIGHT_SCHEMA);
   assert.equal(PROCUREMENT_OVERSIGHT_INDICATORS.length, 16);
@@ -51,9 +53,44 @@ test("the committed read model is whole, canonical, small and declares the indic
   assert.deepEqual(Object.keys(MODEL.indicators), [...PROCUREMENT_OVERSIGHT_INDICATORS]);
   assert.deepEqual(MODEL.evidentiary_statuses, [...PROCUREMENT_OVERSIGHT_EVIDENTIARY_STATUSES]);
   assert.deepEqual(MODEL.match_statuses, [...PROCUREMENT_OVERSIGHT_MATCH_STATUSES]);
-  const digests = PROCUREMENT_OVERSIGHT_INDICATORS.flatMap((id) => MODEL.indicators[id].overview.source.receipts.map(({ sha256 }) => sha256));
-  assert.equal(digests.length, 24);
-  assert.equal(new Set(digests).size, digests.length, "no receipt is pinned twice");
+  const receipts = PROCUREMENT_OVERSIGHT_INDICATORS.flatMap((id) => MODEL.indicators[id].overview.source.receipts);
+  const agencyReceipts = receipts.filter(({ schema }) => schema === "cityscroll.oversight_agency_rows_receipt.v1");
+  const otherDigests = receipts.filter((receipt) => !agencyReceipts.includes(receipt)).map(({ sha256 }) => sha256);
+  assert.equal(agencyReceipts.length, 4);
+  assert.equal(new Set(agencyReceipts.map(({ sha256 }) => sha256)).size, 1, "the four agency tables share a receipt");
+  assert.equal(otherDigests.length, 24);
+  assert.equal(new Set(otherDigests).size, otherDigests.length, "each other receipt is pinned once");
+});
+
+test("only the four declared indicators have agency tables and every row fits its columns", () => {
+  assert.deepEqual(Object.keys(MODEL.indicators).filter((id) => Object.hasOwn(MODEL.indicators[id], "agency_rows")), PROCUREMENT_OVERSIGHT_AGENCY_INDICATORS);
+  for (const id of PROCUREMENT_OVERSIGHT_AGENCY_INDICATORS) {
+    assert.throws(() => validateProcurementOversightDocument(edited((m) => {
+      delete m.indicators[id].agency_rows;
+    })), /agency_rows .* is missing/);
+  }
+  const id = PROCUREMENT_OVERSIGHT_AGENCY_INDICATORS[0];
+  assert.throws(() => validateProcurementOversightDocument(edited((m) => {
+    m.indicators.bid_competition.agency_rows = m.indicators[id].agency_rows;
+  })), /does not declare agency_rows/);
+  for (const change of [(row) => row.pop(), (row) => row.push(null)]) {
+    assert.throws(() => validateProcurementOversightDocument(edited((m) => {
+      change(m.indicators[id].agency_rows.rows[0]);
+    })), /one cell per column/);
+  }
+});
+
+test("the serializer keeps agency rows compact and leaves other arrays two-space JSON", () => {
+  const model = { indicators: { test: {
+    overview: { rows: [[1, 2], [3, 4]] },
+    agency_rows: { notes: ['quotes: " and newline\n'], rows: [["Agency", null, true], ["Other", 7, false]] },
+  } } };
+  const text = serializeProcurementOversightDocument(model);
+  assert.deepEqual(JSON.parse(text), model);
+  assert.ok(text.includes('          ["Agency",null,true],\n          ["Other",7,false]\n'));
+  assert.ok(text.includes('      "overview": {\n        "rows": [\n          [\n            1,\n            2'));
+  model.indicators.test.agency_rows.rows = [];
+  assert.equal(serializeProcurementOversightDocument(model), `${JSON.stringify(model, null, 2)}\n`);
 });
 
 test("the headline answer is the first twelve overview forms, inside the research budget", () => {
@@ -263,7 +300,7 @@ test("match counts keep their published status, and no answer carries a private 
   assert.equal(registry.figures.doing_business.one_name_on_more_than_one_person.evidentiary_status, "homonym");
   const all = procurementOversightFromModel(MODEL);
   assert.equal(validateProcurementOversightOutput(all, {}), all);
-  assert.equal(all.indicators.flatMap(({ source }) => source.receipts).length, 19);
+  assert.equal(all.indicators.flatMap(({ source }) => source.receipts).length, 21);
   // The read model holds counts, public names and public addresses: no file path, command line or held-file name.
   assert.doesNotMatch(TEXT, /"command"|"held_files"|pinned-replay|\.jsonl|operations\/|"rss_bytes"|"file":|"summaries"/);
   assert.doesNotMatch(JSON.stringify(projectProcurementOversightIndicator(MODEL, "bid_competition")), /"tax_numbers?":\s*("|\[)/);

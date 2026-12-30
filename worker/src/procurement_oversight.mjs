@@ -4,14 +4,18 @@
 // them. A read never reaches a publisher.
 
 import committedReadModel from "../../site/data/procurement_oversight_indicators.json" with { type: "json" };
+import agencyCrosswalk from "./data/agency_crosswalk.json" with { type: "json" };
 import {
+  PROCUREMENT_OVERSIGHT_AGENCY_LIST_URL,
   PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE,
   PROCUREMENT_OVERSIGHT_INDICATORS,
   PROCUREMENT_OVERSIGHT_LIMITS,
   PROCUREMENT_OVERSIGHT_PROVIDER_ID,
   PROCUREMENT_OVERSIGHT_REPRESENTATIONS,
+  UnknownProcurementOversightAgency,
   executeProcurementOversight,
   formatProcurementOversightText,
+  normalizeProcurementOversightInput,
   procurementOversightProvider,
   withPublishedBidCompetition,
 } from "../../capabilities/procurement_oversight.mjs";
@@ -259,7 +263,7 @@ export const PROCUREMENT_OVERSIGHT_HTTP_ADAPTER = Object.freeze({
 
 // The bid figures change twice a day.
 const CACHE_CONTROL = "public, max-age=300, stale-while-revalidate=600";
-const MCP_INPUT_FIELDS = new Set(["indicator", "offset", "identifier_path", "identifier_offset", "identifier_limit"]);
+const MCP_INPUT_FIELDS = new Set(["indicator", "offset", "agency", "agency_rows", "limit", "identifier_path", "identifier_offset", "identifier_limit"]);
 
 /**
  * Explicit provider for the oversight indicators over the committed read model
@@ -268,16 +272,17 @@ const MCP_INPUT_FIELDS = new Set(["indicator", "offset", "identifier_path", "ide
  * cannot be read.
  */
 export function workerProcurementOversight(env, modelOverride = null) {
-  return procurementOversightProvider(async () => {
+  return procurementOversightProvider(async (request) => {
     if (modelOverride) return modelOverride;
     if (env?.PROCUREMENT_OVERSIGHT_READ_MODEL && typeof env.PROCUREMENT_OVERSIGHT_READ_MODEL === "object") return env.PROCUREMENT_OVERSIGHT_READ_MODEL;
+    if (request.agency || request.agency_rows) return committedReadModel;
     try {
       return withPublishedBidCompetition(committedReadModel, await publishedBidCompetition(env));
     } catch (error) {
       console.error("Published bid competition figures were not read:", String(error?.message || error));
       return committedReadModel;
     }
-  });
+  }, { isKnownAgencyId: (id) => Object.hasOwn(agencyCrosswalk.entries, id) });
 }
 
 export function mcpProcurementOversightInput(args = {}) {
@@ -287,6 +292,9 @@ export function mcpProcurementOversightInput(args = {}) {
   return {
     ...(args?.indicator == null ? {} : { indicator: String(args.indicator).trim() }),
     ...(args?.offset == null ? {} : { offset: args.offset }),
+    ...(args?.agency === undefined ? {} : { agency: args.agency }),
+    ...(args?.agency_rows === undefined ? {} : { agency_rows: args.agency_rows }),
+    ...(args?.limit === undefined ? {} : { limit: args.limit }),
   };
 }
 
@@ -321,11 +329,29 @@ export async function handleProcurementOversight(request, env) {
   }
   const offset = (url.searchParams.get("offset") || "").trim();
   const { maximumOffset } = PROCUREMENT_OVERSIGHT_LIMITS;
-  if (offset && (indicator || !/^\d+$/.test(offset) || Number(offset) > maximumOffset)) {
+  const agency = url.searchParams.get("agency");
+  const agencyRows = url.searchParams.get("agency_rows");
+  const limit = url.searchParams.get("limit");
+  if (agencyRows !== null && agencyRows !== "1") {
+    return json({ ok: false, reason: "invalid-request", field: "agency_rows", accepted: "1" }, 400);
+  }
+  if (agencyRows === null && agency === null && offset && (indicator || !/^\d+$/.test(offset) || Number(offset) > maximumOffset)) {
     return json({ ok: false, reason: "invalid-request", field: "offset", accepted: { minimum: 0, maximum: maximumOffset, with_indicator: false } }, 400);
   }
+  const input = {
+    ...(indicator ? { indicator } : {}),
+    ...(agency === null ? {} : { agency }),
+    ...(agencyRows === null ? {} : { agency_rows: true }),
+    ...(offset ? { offset: /^\d+$/.test(offset) ? Number(offset) : NaN } : {}),
+    ...(limit === null ? {} : { limit: /^\d+$/.test(limit) ? Number(limit) : NaN }),
+  };
   try {
-    const result = await executeProcurementOversight(workerProcurementOversight(env), indicator ? { indicator } : offset ? { offset: Number(offset) } : {});
+    normalizeProcurementOversightInput(input);
+  } catch (error) {
+    return json({ ok: false, reason: "invalid-request", message: error.message }, 400);
+  }
+  try {
+    const result = await executeProcurementOversight(workerProcurementOversight(env), input);
     if (result.availability === "unavailable") return json(result, 503);
     if (!wantsText) return json(result, 200, CACHE_CONTROL);
     return new Response(formatProcurementOversightText(result), {
@@ -333,6 +359,9 @@ export async function handleProcurementOversight(request, env) {
       headers: { ...corsHeaders(), "Content-Type": "text/plain; charset=utf-8", "Cache-Control": CACHE_CONTROL, "X-Content-Type-Options": "nosniff" },
     });
   } catch (error) {
+    if (error instanceof UnknownProcurementOversightAgency) {
+      return json({ ok: false, reason: "unknown-agency", field: "agency", message: error.message, agency_list_url: PROCUREMENT_OVERSIGHT_AGENCY_LIST_URL }, 400);
+    }
     console.error("Procurement oversight request failed:", String(error?.message || error));
     return json({ ok: false, reason: "unavailable" }, 503);
   }
