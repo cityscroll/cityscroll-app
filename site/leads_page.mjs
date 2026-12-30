@@ -16,6 +16,13 @@ import { officialSourceLink } from "./affordance_grammar.mjs";
 import { renderCivicDocumentAssets, renderCivicDocumentMast, renderNodeFooter } from "./civic_document_chrome.mjs";
 import committedMethodCards from "./data/lead_method_cards.json" with { type: "json" };
 import { METHOD_CARDS_FRONT_STYLE, renderMethodCardsSection } from "./lead_method_page.mjs";
+import {
+  CHECKED_AND_CLEAN_PATH,
+  LEADS_AUDIT_SECTIONS_STYLE,
+  OFFICIAL_CLAIM_AUDITS_PATH,
+  renderCheckedAndCleanSection,
+  renderOfficialClaimAuditsSection,
+} from "./leads_audit_sections.mjs";
 
 export const LEADS_PAGE_PATH = "/leads/";
 export const LEADS_PAGE_URL = "https://cityscroll.org/leads/";
@@ -314,6 +321,7 @@ button.leads-plan:hover{border-color:var(--color-action)}
 .leads-closing{margin-top:36px!important;padding-top:20px;border-top:1px solid var(--rule);color:var(--ink-soft);max-width:45em}
 .leads .node-footer{margin-top:48px}
 ${METHOD_CARDS_FRONT_STYLE}
+${LEADS_AUDIT_SECTIONS_STYLE}
 @media(max-width:900px){
 .leads{padding:0 18px 56px}
 .leads-hero{grid-template-columns:1fr;gap:18px;padding-top:22px}
@@ -544,8 +552,16 @@ function statusWords(view) {
   return `Showing ${view.shown} of ${view.total} leads${filter.mismatch ? ` · ${filter.mismatch}` : ""}${filter.cross ? ` · ${filter.cross.join(" × ")}` : ""}`;
 }
 
-/** The page for one address, from the published lead file and optional changes file. */
-export function renderLeadsFrontPage(document, { search = "", inputSha256 = "", changes = null, override = committedFeaturedOverride, asOfDay = null } = {}) {
+/** The page for one address, from the published lead file and optional data-plane read models. */
+export function renderLeadsFrontPage(document, {
+  search = "",
+  inputSha256 = "",
+  changes = null,
+  override = committedFeaturedOverride,
+  asOfDay = null,
+  checkedAndClean = null,
+  officialClaimAudits = null,
+} = {}) {
   const view = leadsFrontPageView(document, search, { changes, override, asOfDay });
   const { filter } = view;
   const narrowed = Boolean(filter.mismatch || filter.cross);
@@ -605,6 +621,8 @@ ${view.leads.map(rowHtml).join("\n")}
 </form>
 </section>
 ${(() => { try { return renderMethodCardsSection(document, committedMethodCards); } catch { return ""; } })()}
+${renderCheckedAndCleanSection(checkedAndClean)}
+${renderOfficialClaimAuditsSection(officialClaimAudits)}
 <p class="leads-closing" id="reading-the-labels">Every lead is counted from records an agency publishes, and a name match keeps its label. <a href="${LEADS_METHOD_HREF}">How leads are made</a>.</p>
 </main>
 ${renderNodeFooter({ developerLinks: '<a href="/api.html">API and feeds</a>' })}
@@ -619,34 +637,39 @@ async function sha256Hex(text) {
   return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
-/** Answers a Leads address. `read` gives the published lead file; `readChanges` optionally reads data/leads/changes.json. */
+/** Answers a Leads address. `read` gives the published lead file; `readChanges` optionally reads data-plane lead read models. */
 export async function handleLeadsFrontPage(request, route, { read, readChanges = null, override = committedFeaturedOverride } = {}) {
   const url = new URL(request.url);
   if (!route.slash) {
     url.pathname = LEADS_PAGE_PATH;
     return Response.redirect(url.toString(), 301);
   }
+  const readOptional = async (path) => {
+    if (typeof readChanges !== "function") return null;
+    try {
+      const answer = await readChanges(path);
+      return answer?.ok ? JSON.parse(await answer.text()) : null;
+    } catch {
+      return null;
+    }
+  };
   let html = null;
   try {
-    const [answer, changesAnswer] = await Promise.all([
+    const [answer, changes, checkedAndClean, officialClaimAudits] = await Promise.all([
       read(LEADS_PAGE_DATA_PATH),
-      typeof readChanges === "function" ? Promise.resolve(readChanges(`/${LEAD_CHANGES_PATH}`)).catch(() => null) : Promise.resolve(null),
+      readOptional(`/${LEAD_CHANGES_PATH}`),
+      readOptional(CHECKED_AND_CLEAN_PATH),
+      readOptional(OFFICIAL_CLAIM_AUDITS_PATH),
     ]);
     if (answer?.ok) {
       const text = await answer.text();
-      let changes = null;
-      if (changesAnswer?.ok) {
-        try {
-          changes = JSON.parse(await changesAnswer.text());
-        } catch {
-          changes = null;
-        }
-      }
       html = renderLeadsFrontPage(JSON.parse(text), {
         search: url.search,
         inputSha256: await sha256Hex(text),
         changes,
         override,
+        checkedAndClean,
+        officialClaimAudits,
       });
     }
   } catch {

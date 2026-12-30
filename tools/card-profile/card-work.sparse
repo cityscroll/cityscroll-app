@@ -640,6 +640,7 @@
 /site/lead_page.mjs
 /site/lead_questions_page.mjs
 /site/leads/
+/site/leads_audit_sections.mjs
 /site/leads_page.mjs
 /site/legacy_hash_forward.mjs
 /site/legal_change_edges.mjs

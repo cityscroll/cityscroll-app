@@ -1242,7 +1242,17 @@
         "job": "city-record-findings",
         "record_kind": "oversight_notices"
       },
+      "leads/checked-and-clean.json": {
+        "kept": "refreshed",
+        "job": "city-record-findings",
+        "record_kind": "oversight_notices"
+      },
       "leads/history.json": {
+        "kept": "refreshed",
+        "job": "city-record-findings",
+        "record_kind": "oversight_notices"
+      },
+      "leads/official-claim-audits.json": {
         "kept": "refreshed",
         "job": "city-record-findings",
         "record_kind": "oversight_notices"
