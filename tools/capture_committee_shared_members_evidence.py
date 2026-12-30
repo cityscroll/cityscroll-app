@@ -47,7 +47,9 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / ".artifacts" / "committee-shared-members"
 FIXTURES = OUT / "fixtures"
 SITE = ROOT / "_site"
-MANIFEST = ROOT / "docs" / "evidence" / "committee-shared-membership" / "capture-manifest.json"
+# The capture manifest was retired from the repository; it is written beside the
+# other scratch captures, outside every path the dataset refresh publishes.
+MANIFEST = OUT / "capture-manifest.json"
 AXE = ROOT / "test" / "functional" / "assets" / "axe.min.js"
 sys.path.insert(0, str(ROOT / "test" / "functional" / "assets"))
 from a11y_gate import failing_violations  # noqa: E402

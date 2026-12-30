@@ -1,0 +1,310 @@
+{
+  "schema": "cityscroll.first_class_refresh_retired_evidence_replay.v1",
+  "command": "node test/helpers/refresh_retired_evidence_replay.mjs --base 2ee24991afd562dc57c610f06dad727ce2b04afa",
+  "inputs": {
+    "incident": {
+      "path": "test/fixtures/first-class-refresh-retired-evidence/incident.json",
+      "sha256": "29151c1dd9adf6bd46239e3a6a07a746192c71d1b48e881bc1a7c1ab0277c226",
+      "bytes": 5619,
+      "refresh_commit": "7faa85a93a710b80ae9f71521d4872132fb50b4a",
+      "retirement_commit": "4d8272e027c654ffc3c63152fa292f144f9afe43"
+    },
+    "documents": [
+      {
+        "path": "docs/evidence/assistant-setup/capture-manifest.json",
+        "sha256": "6905b69dc1e7914db5163d775d6f685dd0369407cf1749446a53e3ca816f288d",
+        "bytes": 12384,
+        "git_blob": "80e67a7b4d5f494f53059e64ffc7be81476572c4"
+      },
+      {
+        "path": "docs/evidence/board-land-positions/manifest.json",
+        "sha256": "6d0d258f6955c6572eacca0930cdae66a4f24bcd69bb077506fd09fbcac47e27",
+        "bytes": 39537,
+        "git_blob": "f4111b17529fa92770668eaa4bf05b8f7f2d334d"
+      },
+      {
+        "path": "docs/evidence/committee-shared-membership/capture-manifest.json",
+        "sha256": "07a5ee122bdf979a3e01343f57171267d464176458b9945a40b6eef35c0de37a",
+        "bytes": 41979,
+        "git_blob": "8a16d5150046cfe85cc37f35e54452bdd8adea92"
+      },
+      {
+        "path": "docs/evidence/comparative-signal-evaluation.json",
+        "sha256": "b7f773380199a9b3ad388ba3dade4b804fc191618df406eebb3edb1cab9a7de8",
+        "bytes": 7770,
+        "git_blob": "9964362021e3af22b7ec47482afcc1a81ea602af"
+      },
+      {
+        "path": "docs/evidence/comparative-signal-evaluation.md",
+        "sha256": "5b9f64b7ad1e9044ad6f9a9e568bf0b5b52e07f6522ea45c85945a61730536ad",
+        "bytes": 4412,
+        "git_blob": "3df8685063c22a046123a579ea4b1d008a16b70c"
+      },
+      {
+        "path": "docs/evidence/geography-subjects/located-in-audit.json",
+        "sha256": "f4d768ac3229db886987c5a05f5e836a458ccbb15466f567a8f6fc300ec28fa7",
+        "bytes": 5077,
+        "git_blob": "707cb3537817b8e5bfbab1ce0fada6842b7c1fe3"
+      },
+      {
+        "path": "docs/evidence/land-filter-parity.json",
+        "sha256": "23108da57fe1338463ea040099ef866d22f0ea93b248fa5a656506d829b1e088",
+        "bytes": 51347,
+        "git_blob": "e9e234dc4cc7e2d780580c0be46413676123ff8e"
+      },
+      {
+        "path": "docs/evidence/land-map-density-measurement.json",
+        "sha256": "b776634a6861fa2e640d2a88eef6e31c0a29e3ccdda0b80afc16ecaac120d398",
+        "bytes": 2875,
+        "git_blob": "0ad026d82c5ffea792aee707aec398261ba95a1b"
+      },
+      {
+        "path": "docs/evidence/land-map-view-census.json",
+        "sha256": "226ca6931d7ffcc0dbe01c566bdce5ddbbaf5918f725ef2e2a37d39afda0c87e",
+        "bytes": 59789,
+        "git_blob": "cd18fe3a84f55adac20f1f03b281e6fd60ec2559"
+      },
+      {
+        "path": "docs/evidence/land-map-view-census.md",
+        "sha256": "190cdf4be03d954fc88b111245e935d1cd4f12a1af1ca9a7ceef0a6d48adeacd",
+        "bytes": 5157,
+        "git_blob": "994170a1c489eeec81a3b669a5e6e61261888d0b"
+      },
+      {
+        "path": "docs/evidence/official-committee-co-service/capture-manifest.json",
+        "sha256": "ba1141488b4158a89a10ea2bdf5128c8e52fa311dfc55a9bf5f5dc7a7dda9679",
+        "bytes": 36898,
+        "git_blob": "b98f8ab2f526f253af69ec8a81182e15c24ff8db"
+      }
+    ],
+    "before": {
+      "revision": "2ee24991afd562dc57c610f06dad727ce2b04afa",
+      "tree": "438c884b58c58fa450026203e35f7e4e0f249f60",
+      "registry": {
+        "path": "ops/first-class-refresh/committed-read-models.json",
+        "sha256": "6038c3b6312ecf6324de1b76aeedd725e444c08d1627d2d87e5bf4594a127a75",
+        "bytes": 62879
+      },
+      "writers": {
+        "tools/capture_assistant_setup_evidence.py": {
+          "sha256": "bf15a06b881ac955b1b94ffa9947a2c793a23743ff8fd013c093a317fadb8ffe",
+          "bytes": 33433
+        },
+        "tools/capture_board_land_positions_evidence.py": {
+          "sha256": "a2ba39d19f6f3a1805de32f8de885c6dfb157b10d6dbb870c40414a325e27131",
+          "bytes": 28991
+        },
+        "tools/capture_committee_shared_members_evidence.py": {
+          "sha256": "db5efbfa2fafd0e7a416863000870bc0d07b128ebff89cd4fa49802dee9a8c55",
+          "bytes": 32187
+        },
+        "tools/evaluate_comparative_signals.mjs": {
+          "sha256": "6d14f65404697d6fdb74485a71db99678352beafac89180d1f311d2eae9f0c60",
+          "bytes": 29236
+        },
+        "tools/build_district_activity.mjs": {
+          "sha256": "e9b41fd032a9de455563348f2734d6a0de479126ea2119cea53c294deb53fbc4",
+          "bytes": 26763
+        },
+        "tools/land_filter_parity_receipt.mjs": {
+          "sha256": "6537e0739ad1171d6764501202307fa13453ed6eb8296cf0c34136ef1d11de98",
+          "bytes": 12739
+        },
+        "tools/build_land_map_density_receipt.mjs": {
+          "sha256": "86b5bfec67e4060ebc53ea9e213e987fed4e3023805640e39a4f8ddec21d3574",
+          "bytes": 3495
+        },
+        "tools/build_land_mapability_census.mjs": {
+          "sha256": "8ded4f3c24b5dcd8db74dbdad6ff0e86cf7102bf990ded6737561132e2019047",
+          "bytes": 3494
+        },
+        "tools/capture_official_colleagues.py": {
+          "sha256": "b7dda89f845f8098392211fda94e3c7fbf5b71f8a633792db2704db3bc47db7b",
+          "bytes": 39469
+        }
+      }
+    },
+    "after": {
+      "revision": "working tree",
+      "tree": "a1c821587eb333883828b1e049a911d90b18a713",
+      "registry": {
+        "path": "ops/first-class-refresh/committed-read-models.json",
+        "sha256": "dfa3577b5e8507b14e4108e0a71583d4cc724b2ffb3c27b68898cda8f5636597",
+        "bytes": 61329
+      },
+      "writers": {
+        "tools/capture_assistant_setup_evidence.py": {
+          "sha256": "bf15a06b881ac955b1b94ffa9947a2c793a23743ff8fd013c093a317fadb8ffe",
+          "bytes": 33433
+        },
+        "tools/capture_board_land_positions_evidence.py": {
+          "sha256": "dafac5543fcdb567ef23c202d15de5bb5a92f06c040f7f389b4b20289a18a343",
+          "bytes": 29100
+        },
+        "tools/capture_committee_shared_members_evidence.py": {
+          "sha256": "8ab53a62dae5704a97cbb593f52cb90c4e07a7b95630933a8df767b0f28594dd",
+          "bytes": 32289
+        },
+        "tools/evaluate_comparative_signals.mjs": {
+          "sha256": "cd91c888497aa0e4394aa3535a266a6fcb5ac9c5565d89fac4012e0dcf1beb17",
+          "bytes": 28921
+        },
+        "tools/build_district_activity.mjs": {
+          "sha256": "458451cdba111d15f147f8943839bafd816ddb4f8d3bf75edb083e72e251f8e0",
+          "bytes": 26044
+        },
+        "tools/land_filter_parity_receipt.mjs": {
+          "sha256": "6537e0739ad1171d6764501202307fa13453ed6eb8296cf0c34136ef1d11de98",
+          "bytes": 12739
+        },
+        "tools/build_land_map_density_receipt.mjs": {
+          "sha256": "86b5bfec67e4060ebc53ea9e213e987fed4e3023805640e39a4f8ddec21d3574",
+          "bytes": 3495
+        },
+        "tools/build_land_mapability_census.mjs": {
+          "sha256": "8ded4f3c24b5dcd8db74dbdad6ff0e86cf7102bf990ded6737561132e2019047",
+          "bytes": 3494
+        },
+        "tools/capture_official_colleagues.py": {
+          "sha256": "05afa09b439a71bf62f93736ce8b9b233528f14fca327bbee79a211893f58223",
+          "bytes": 39619
+        }
+      }
+    }
+  },
+  "compared": {
+    "documents": 11,
+    "writers": 9
+  },
+  "before": {
+    "commands_run": [
+      {
+        "step": "land-filter-parity",
+        "command": "tools/land_filter_parity_receipt.mjs",
+        "exit": 0
+      },
+      {
+        "step": "land-map-density-receipt",
+        "command": "tools/build_land_map_density_receipt.mjs",
+        "exit": 0
+      }
+    ],
+    "still_written": [
+      "docs/evidence/assistant-setup/capture-manifest.json",
+      "docs/evidence/board-land-positions/manifest.json",
+      "docs/evidence/committee-shared-membership/capture-manifest.json",
+      "docs/evidence/comparative-signal-evaluation.json",
+      "docs/evidence/comparative-signal-evaluation.md",
+      "docs/evidence/geography-subjects/located-in-audit.json",
+      "docs/evidence/land-filter-parity.json",
+      "docs/evidence/land-map-density-measurement.json",
+      "docs/evidence/land-map-view-census.json",
+      "docs/evidence/land-map-view-census.md",
+      "docs/evidence/official-committee-co-service/capture-manifest.json"
+    ],
+    "staged_retired_documents": [
+      "docs/evidence/land-filter-parity.json",
+      "docs/evidence/land-map-density-measurement.json"
+    ]
+  },
+  "after": {
+    "commands_run": [],
+    "still_written": [],
+    "staged_retired_documents": [],
+    "staged_additions": []
+  },
+  "differences": {
+    "no_longer_written": [
+      "docs/evidence/assistant-setup/capture-manifest.json",
+      "docs/evidence/board-land-positions/manifest.json",
+      "docs/evidence/committee-shared-membership/capture-manifest.json",
+      "docs/evidence/comparative-signal-evaluation.json",
+      "docs/evidence/comparative-signal-evaluation.md",
+      "docs/evidence/geography-subjects/located-in-audit.json",
+      "docs/evidence/land-filter-parity.json",
+      "docs/evidence/land-map-density-measurement.json",
+      "docs/evidence/land-map-view-census.json",
+      "docs/evidence/land-map-view-census.md",
+      "docs/evidence/official-committee-co-service/capture-manifest.json"
+    ],
+    "no_longer_staged": [
+      "docs/evidence/land-filter-parity.json",
+      "docs/evidence/land-map-density-measurement.json"
+    ],
+    "examples": [
+      {
+        "path": "docs/evidence/assistant-setup/capture-manifest.json",
+        "writer": "tools/capture_assistant_setup_evidence.py",
+        "before": "rebuild step assistant-setup-capture ran the writer",
+        "after": "no rebuild step runs the writer"
+      },
+      {
+        "path": "docs/evidence/board-land-positions/manifest.json",
+        "writer": "tools/capture_board_land_positions_evidence.py",
+        "before": "rebuild step board-position-capture ran the writer",
+        "after": "rebuild step board-position-capture still runs the writer, which no longer names the document"
+      },
+      {
+        "path": "docs/evidence/committee-shared-membership/capture-manifest.json",
+        "writer": "tools/capture_committee_shared_members_evidence.py",
+        "before": "rebuild step committee-members-capture ran the writer",
+        "after": "rebuild step committee-members-capture still runs the writer, which no longer names the document"
+      },
+      {
+        "path": "docs/evidence/comparative-signal-evaluation.json",
+        "writer": "tools/evaluate_comparative_signals.mjs",
+        "before": "rebuild step comparative-evaluation ran the writer",
+        "after": "rebuild step comparative-evaluation still runs the writer, which no longer names the document"
+      },
+      {
+        "path": "docs/evidence/comparative-signal-evaluation.md",
+        "writer": "tools/evaluate_comparative_signals.mjs",
+        "before": "rebuild step comparative-evaluation ran the writer",
+        "after": "rebuild step comparative-evaluation still runs the writer, which no longer names the document"
+      },
+      {
+        "path": "docs/evidence/geography-subjects/located-in-audit.json",
+        "writer": "tools/build_district_activity.mjs",
+        "before": "rebuild step derived-json-build-boundary ran the writer",
+        "after": "rebuild step derived-json-build-boundary still runs the writer, which no longer names the document"
+      },
+      {
+        "path": "docs/evidence/land-filter-parity.json",
+        "writer": "tools/land_filter_parity_receipt.mjs",
+        "before": "rebuild step land-filter-parity ran the writer",
+        "after": "no rebuild step runs the writer"
+      },
+      {
+        "path": "docs/evidence/land-map-density-measurement.json",
+        "writer": "tools/build_land_map_density_receipt.mjs",
+        "before": "rebuild step land-map-density-receipt ran the writer",
+        "after": "no rebuild step runs the writer"
+      },
+      {
+        "path": "docs/evidence/land-map-view-census.json",
+        "writer": "tools/build_land_mapability_census.mjs",
+        "before": "rebuild step land-mapability ran the writer",
+        "after": "no rebuild step runs the writer"
+      },
+      {
+        "path": "docs/evidence/land-map-view-census.md",
+        "writer": "tools/build_land_mapability_census.mjs",
+        "before": "rebuild step land-mapability ran the writer",
+        "after": "no rebuild step runs the writer"
+      },
+      {
+        "path": "docs/evidence/official-committee-co-service/capture-manifest.json",
+        "writer": "tools/capture_official_colleagues.py",
+        "before": "rebuild step official-colleagues-capture ran the writer",
+        "after": "rebuild step official-colleagues-capture still runs the writer, which no longer names the document"
+      }
+    ]
+  },
+  "run_time_seconds": 8.2,
+  "verdict": "pass",
+  "does_not_establish": [
+    "The full rebuild was not run. Only the commands that need tracked files alone were run; writers that need the pinned releases restored or a browser were judged from the rebuild registry and the writer's source.",
+    "It covers the eleven documents the refresh of 2026-12-30 added back. A retired document some other rebuild command writes, and that this refresh happened not to produce, would not be seen.",
+    "It does not show what a scheduled run publishes on a later day; it shows that these writers no longer leave these files under a published path."
+  ]
+}
