@@ -3,13 +3,14 @@
 import projectLookup from "../../site/data/zap_projects_warehouse_lookup.json" with { type: "json" };
 import bblLookup from "../../site/data/zap_bbl_warehouse_lookup.json" with { type: "json" };
 import outcomeReceipt from "../../site/data/zap_outcome_sources/verification_receipts/zap_api_outcomes_2026-07-30.json" with { type: "json" };
-import mihLookup from "../../site/data/mih_project_lookup.json" with { type: "json" };
+import bundledMihLookup from "../../site/data/mih_project_lookup.json" with { type: "json" };
 import {
   buildProjectConnectionEvidence,
   PROJECT_CONNECTIONS_SCHEMA_VERSION,
   PROJECT_CONNECTION_GROUPS,
 } from "../../site/project_connections.mjs";
 import { councilLandMatterProjectItems } from "../../site/council_land_matter_links.mjs";
+import { readDataPlaneJson } from "./lib/data_plane_json.mjs";
 import councilLandMatterLinks from "../../site/data/council_land_matter_links.json" with { type: "json" };
 import {
   entityLinksForProjectFromD1,
@@ -30,7 +31,34 @@ const currentBblProjectCount = new Set(
 ).size;
 const applicantCount = projectRows.filter((row) => clean(row?.primary_applicant)).length;
 const outcomeRates = outcomeReceipt?.join_measurement?.rates || {};
-const mihRows = Array.isArray(mihLookup?.rows) ? mihLookup.rows : [];
+
+const MIH_LOOKUP_URL = "https://cityscroll.org/data/mih_project_lookup.json";
+const MIH_MEMO_MS = 5 * 60_000;
+let mihMemo = null;
+
+/** The housing areas now published. The copy built into the Worker answers when the store cannot. */
+async function loadMihLookup(env, nowMs = Date.now()) {
+  if (!env?.DATA_PLANE) return bundledMihLookup;
+  if (mihMemo && nowMs < mihMemo.until) return mihMemo.lookup;
+  try {
+    const { payload } = await readDataPlaneJson(env, MIH_LOOKUP_URL);
+    if (payload?.schema_version !== bundledMihLookup.schema_version || !payload.rows?.length) throw new Error("not a housing lookup");
+    mihMemo = { lookup: payload, until: nowMs + MIH_MEMO_MS };
+    return payload;
+  } catch (error) {
+    console.warn("published housing areas unavailable:", String(error?.message || error));
+    return bundledMihLookup;
+  }
+}
+
+const mihCoverage = (lookup) => ({
+  eligible: lookup?.join_measurement?.eligible ?? null,
+  linked: lookup?.join_measurement?.linked ?? null,
+  rate: lookup?.join_measurement?.rate ?? null,
+  scope: "mih_rows_to_zap_project_id",
+  vintage: lookup?.materialized_at || null,
+  gap: lookup?.join_measurement?.gap || null,
+});
 
 const councilBridge = councilLandMatterLinks?.bridge || {};
 
@@ -83,14 +111,7 @@ export const PROJECT_CONNECTION_COVERAGE = Object.freeze({
     scope: "retained_council_matter_appearances",
     vintage: councilLandMatterLinks?.generated_at || null,
   },
-  mih: {
-    eligible: mihLookup?.join_measurement?.eligible ?? null,
-    linked: mihLookup?.join_measurement?.linked ?? null,
-    rate: mihLookup?.join_measurement?.rate ?? null,
-    scope: "mih_rows_to_zap_project_id",
-    vintage: mihLookup?.materialized_at || null,
-    gap: mihLookup?.join_measurement?.gap || null,
-  },
+  mih: mihCoverage(bundledMihLookup),
 });
 
 async function coverageForRequest(db) {
@@ -106,7 +127,7 @@ async function coverageForRequest(db) {
 }
 
 /** Decorate fresh or cached outcome records at serve time. */
-export async function attachProjectConnections(record, { db = null } = {}) {
+export async function attachProjectConnections(record, { db = null, env = null } = {}) {
   if (!record?.project_id) return record;
   const id = clean(record.project_id);
   const project = projectById.get(id)
@@ -118,10 +139,11 @@ export async function attachProjectConnections(record, { db = null } = {}) {
     };
   const bblRow = bblById.get(id)
     || (Array.isArray(record.bbls) ? { project_id: id, bbls: record.bbls } : null);
-  const [entityLinks, graphLinks, coverage] = await Promise.all([
+  const [entityLinks, graphLinks, coverage, mihLookup] = await Promise.all([
     entityLinksForProjectFromD1(db, id),
     graphLinksForProjectFromD1(db, id),
     coverageForRequest(db),
+    loadMihLookup(env),
   ]);
   return {
     ...record,
@@ -145,9 +167,9 @@ export async function attachProjectConnections(record, { db = null } = {}) {
       entityLinks,
       graphLinks,
       outcome: record,
-      mihRows,
+      mihRows: Array.isArray(mihLookup?.rows) ? mihLookup.rows : [],
       councilMatterRows: councilLandMatterProjectItems(id),
-      coverage,
+      coverage: { ...coverage, mih: mihCoverage(mihLookup) },
     }),
   };
 }
@@ -170,10 +192,10 @@ function unavailableRecord(record, reason) {
 /** Attach the read model and always return an explicit section availability contract. */
 export async function attachProjectConnectionsSection(
   record,
-  { attach = attachProjectConnections, db = null } = {},
+  { attach = attachProjectConnections, db = null, env = null } = {},
 ) {
   try {
-    const decorated = await attach(record, { db });
+    const decorated = await attach(record, { db, env });
     const evidence = decorated?.project_connections;
     const groupIds = new Set((evidence?.groups || []).map((group) => group?.id));
     if (evidence?.schema_version === PROJECT_CONNECTIONS_SCHEMA_VERSION

@@ -491,7 +491,7 @@ export async function rowsForCompiledQuery(q, env, fetchImpl = fetch) {
     if (!record) {
       rows = [];
     } else {
-      const decorated = await attachProjectConnections(record, { db: env?.DB });
+      const decorated = await attachProjectConnections(record, { db: env?.DB, env });
       rows = projectCalendarOccurrencesForRecord(decorated, { as_of: q.routeReadModel.todayISO });
     }
   } else if (q.routeReadModel?.kind === "council-matter") {

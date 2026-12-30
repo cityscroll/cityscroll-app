@@ -10,7 +10,7 @@ const sha = (value) => createHash("sha256").update(value).digest("hex");
 let channels = 0;
 
 /** Worker settings for a data store that holds the slice as a published release, with any other `data/` files named. */
-export function vendorPaymentsDataPlane({ payments = true, files = {}, heads = {} } = {}) {
+export function vendorPaymentsDataPlane({ payments = true, files = {}, releases = {}, heads = {} } = {}) {
   const objects = new Map();
   const routes = {};
   const put = (path, dataset, document) => {
@@ -32,7 +32,10 @@ export function vendorPaymentsDataPlane({ payments = true, files = {}, heads = {
     for (const id of "0123456789abcdef") at(`stems/${id}.json`, { stems: Object.fromEntries((lists[id] || []).map(([stem, held]) => [stem, held.map(({ slug }) => slug)])) });
   }
   const channel = `vendor-payments-fixture-${channels += 1}`;
-  objects.set(`channels/${channel}.json`, JSON.stringify({ schema: CHANNEL_SCHEMA, channel, routes }));
+  objects.set(`channels/${channel}.json`, JSON.stringify({
+    schema: CHANNEL_SCHEMA, channel, routes,
+    datasets: Object.fromEntries(Object.entries(releases).map(([dataset, release_id]) => [dataset, { release_id }])),
+  }));
   for (const [group, head] of Object.entries(heads)) {
     objects.set(`${channel}/heads/${group}.json`, JSON.stringify(head));
   }

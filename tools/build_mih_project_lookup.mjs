@@ -8,7 +8,8 @@ const OUT = join(ROOT, "site/data/mih_project_lookup.json");
 const WORKER_OUT = join(ROOT, "worker/src/data/mih_project_lookup.json");
 const MIH_DATASET = "m79g-k9r4";
 const ZAP_DATASET = "hgx4-8ukb";
-const RETRIEVED_AT = "2026-08-05T00:00:00.000Z";
+// The time this run reads the City. A fixed date here kept saying August 5 after every later read.
+const RETRIEVED_AT = new Date().toISOString();
 
 function exact(value) {
   const id = String(value ?? "").trim();
@@ -16,16 +17,22 @@ function exact(value) {
 }
 
 async function fetchRows(dataset, ids = null) {
+  const read = async (url) => {
+    const response = await fetch(url);
+    const body = response.ok ? await response.json() : null;
+    if (!Array.isArray(body)) throw new Error(`${dataset}: the City answered ${response.status}`);
+    return body;
+  };
   const rows = [];
   if (!ids) {
     const url = `https://data.cityofnewyork.us/resource/${dataset}.json?$limit=5000`;
-    return (await (await fetch(url)).json());
+    return read(url);
   }
   for (let i = 0; i < ids.length; i += 50) {
-    const batch = ids.slice(i, i + 50);
-    const where = batch.map((id) => `project_id='${id.replaceAll("'", "''")}'`).join(" OR ");
+    // exact() admits letters, digits, hyphens and underscores only.
+    const where = `project_id in('${ids.slice(i, i + 50).join("','")}')`;
     const url = `https://data.cityofnewyork.us/resource/${dataset}.json?$limit=5000&$where=${encodeURIComponent(where)}`;
-    rows.push(...await (await fetch(url)).json());
+    rows.push(...await read(url));
   }
   return rows;
 }
@@ -79,7 +86,9 @@ const zapRows = await fetchRows(ZAP_DATASET, ids);
 const output = JSON.stringify(materialize(mihRows, zapRows), null, 2) + "\n";
 if (check) {
   const current = readFileSync(OUT, "utf8");
-  if (current !== output) { console.error("MIH project lookup is stale"); process.exitCode = 1; }
+  // Two reads of the same rows differ only in when they were made.
+  const undated = (text) => text.replace(/"(retrieved_at|observed_at|materialized_at)": "[^"]*"/g, '"$1": ""');
+  if (undated(current) !== undated(output)) { console.error("MIH project lookup is stale"); process.exitCode = 1; }
   else console.log("MIH project lookup current");
 } else {
   writeFileSync(OUT, output);
