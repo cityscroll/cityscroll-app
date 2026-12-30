@@ -19,6 +19,7 @@ import {
   renderContractsCapabilityPage,
   renderContractsCapabilityXml,
 } from "../site/contracts_capability_page.mjs";
+import { cleanSolicitationDisplayTitle } from "../site/browse_view.mjs";
 import { normalizeProcurementTitle } from "../site/procurement_title_normalizer.mjs";
 import { assertCapabilityParity, auditCapabilityHtml, RECORD_CARD_LIST_MAX_HTML_BYTES } from "../tools/verify_capability_ui_tier1.mjs";
 import { handleContractsBrowse } from "../worker/src/contracts.mjs";
@@ -108,12 +109,44 @@ test("the island stays under its byte budget and never reads another origin", ()
   assert.doesNotMatch(source, /querySelector\("\.cap-row-main"\)\.append/);
 });
 
+// The title an open row should show for a snapshot notice: the shared title rules
+// applied to the published title as the page reads it (control characters read as
+// spaces, runs of space collapsed), with the listed acronyms the solicitation
+// headings restore. Which notice closes soonest rotates with the open population,
+// so this follows the page's rules rather than assuming the first title has no
+// acronym or stray character.
+function expectedOpenTitle(notice) {
+  const published = String(notice.short_title).replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim();
+  return cleanSolicitationDisplayTitle(normalizeProcurementTitle(published, { pin: notice.pin }).display_title);
+}
+
+// A long heading is cut at a word and ends in an ellipsis.
+function assertOpenTitle(actual, notice) {
+  const expected = expectedOpenTitle(notice);
+  if (actual.endsWith("…") && actual !== expected) {
+    assert.ok(expected.startsWith(actual.slice(0, -1)), `${actual} is a cut of ${expected}`);
+  } else {
+    assert.equal(actual, expected);
+  }
+}
+
+test("a published title carrying a control character reads as words, and the expected open title follows the page", () => {
+  const first = openPage().result.results[0];
+  const source = SNAPSHOT.notices.find((notice) => notice.request_id === first.id);
+  // City Record published two notices on 2026-12-30 whose titles carry U+001A.
+  const title = "OPEN-ENDED \u001a JUSTICE INVOLVED SUPPORTIVE HOUSING (JISH)";
+  const notice = { ...source, short_title: title, raw_title: title, display_title: null };
+  const { result } = buildOpenContractsResult({ ...SNAPSHOT, notices: [notice] }, parseContractsQuery(""), { clock: CLOCK, agencies: AGENCIES });
+  assert.equal(result.results[0].display_title, "Open-Ended Justice Involved Supportive Housing (JISH)");
+  assertOpenTitle(result.results[0].display_title, notice);
+});
+
 test("open rows carry the capability's titles, identifiers, deadlines and agency links, and pass the Tier 1 audit", () => {
   const { html, result } = openPage();
   const first = result.results[0];
   const source = SNAPSHOT.notices.find((notice) => notice.request_id === first.id);
   assert.ok(source, "the first open row is a notice in the snapshot");
-  assert.equal(first.display_title, normalizeProcurementTitle(source.short_title, { pin: source.pin }).display_title);
+  assertOpenTitle(first.display_title, source);
   assert.ok(result.results.every((row) => !/^[^a-z]{40,}$/.test(row.display_title)), "no heading is all capitals");
   // The card carries the record id as its hook; the PIN itself stays on the record page.
   assert.ok(html.includes(` data-id="${first.id}"`), "the first open row carries its record id");
