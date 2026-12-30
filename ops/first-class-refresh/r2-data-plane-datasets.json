@@ -2120,7 +2120,7 @@
     {
       "dataset_id": "vendor-contract-record",
       "tier": "wave3",
-      "git_commit": false,
+      "git_commit": true,
       "paths": [
         "site/data/vendor-contract-record"
       ],

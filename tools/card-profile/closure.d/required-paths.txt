@@ -117,6 +117,7 @@ capabilities/rules.mjs
 capabilities/search_activity.mjs
 capabilities/search_history.mjs
 capabilities/semantic_view_projection.mjs
+capabilities/vendor_contract_record.mjs
 capabilities/vendor_payments.mjs
 docs/architecture.md
 docs/repository-governance/agents-router-policy.v1.json
@@ -832,6 +833,7 @@ worker/src/lib/ulurp_statutory_predictions.mjs
 worker/src/lib/upcoming_council_meetings.mjs
 worker/src/lib/upstream_failure.mjs
 worker/src/lib/usage.mjs
+worker/src/lib/vendor_contract_record.mjs
 worker/src/lib/vendor_directory.mjs
 worker/src/lib/vendor_document_evidence.mjs
 worker/src/lib/vendor_payments.mjs
@@ -899,6 +901,7 @@ worker/src/suggest.mjs
 worker/src/translate.mjs
 worker/src/unsubscribe.mjs
 worker/src/usage.mjs
+worker/src/vendor_contract_record.mjs
 worker/src/vendor_payments.mjs
 worker/src/vendor_profile.mjs
 worker/src/worker.mjs
@@ -935,6 +938,7 @@ worker/test/fixtures/predictions/build_cases.mjs
 worker/test/fixtures/predictions/expected_calibration.json
 worker/test/fixtures/research_read_output_schemas.v1.json
 worker/test/fixtures/subject-registry/pin_bearing_awards.json
+worker/test/fixtures/vendor_contract_record_slice.json
 worker/test/fixtures/vendor_payments_slice.json
 worker/test/fixtures/watch_row_judge.json
 worker/test/fixtures/watch_text_query/meeting_notice_materialization.json
@@ -949,5 +953,6 @@ worker/test/helpers/matter_observation_d1.mjs
 worker/test/leads_fixture.mjs
 worker/test/mta_contracts_fixture.mjs
 worker/test/remote_mcp_fixture.mjs
+worker/test/vendor_contract_record_fixture.mjs
 worker/test/vendor_payments_fixture.mjs
 worker/wrangler.toml
