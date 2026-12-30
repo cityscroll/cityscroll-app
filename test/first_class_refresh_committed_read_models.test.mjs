@@ -1183,6 +1183,7 @@ test("a release-group member may stop its Git commits; other derived datasets ma
       "procurement-spine-sources",
       "property-cross-domain-lookup",
       "property-resident-snapshot",
+      "register-reads",
       "sbs-certified-businesses",
       "shared-meeting-read-model",
       "shared-procurement-read-model",

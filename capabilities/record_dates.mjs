@@ -100,6 +100,25 @@ export const RECORD_KINDS = Object.freeze({
   legal_code: kind("Administrative Code", 60, "https://codelibrary.amlegal.com/codes/newyorkcity/latest/overview", "Several times a year", "nyc-administrative-code"),
   parcels: kind("Tax lots", 120, "https://zola.planning.nyc.gov/", "Several times a year", "mappluto"),
   consultations: kind("City consultations", 7, "https://www.nyc.gov/", "When an agency opens one", "public-consultations"),
+  // The registers the oversight findings stand on. Each is checked every day, or read whole once a week
+  // where its publisher gives no date. The check is what these limits are about.
+  register_federal_exclusions: kind("Findings register: Federal exclusion list", 2, "https://sam.gov/data-services/Exclusions/Public%20V2", "Daily", null),
+  register_medicaid_exclusions: kind("Findings register: State Medicaid exclusions", 2, "https://omig.ny.gov/medicaid-fraud/medicaid-exclusions", "Daily", null),
+  register_state_debarred: kind("Findings register: State debarred contractors", 2, "https://apps.labor.ny.gov/EDList/searchPage.do", "When a contractor is listed", null),
+  register_state_contractor_registry: kind("Findings register: State contractor registry", 2, "https://data.ny.gov/d/i4jv-zkey", "Daily", null),
+  register_state_non_responsible: kind("Findings register: State non-responsible entities", 2, "https://data.ny.gov/d/jhxt-dfv6", "When an entity is listed", null),
+  register_doing_business: kind("Findings register: Doing Business database", 2, "https://data.cityofnewyork.us/d/72mk-a8z7", "Monthly", null),
+  register_city_property: kind("Findings register: City owned and leased property", 2, "https://data.cityofnewyork.us/d/fn4k-qyk2", "Yearly", null),
+  register_council_funding: kind("Findings register: Council discretionary funding", 2, "https://data.cityofnewyork.us/d/4d7f-74pe", "Not since 2021", null),
+  register_campaign_contributions: kind("Findings register: campaign contributions", 2, "https://www.nyccfb.info/follow-the-money/data-library/", "After each filing deadline", null),
+  register_irs_nonprofits: kind("Findings register: IRS list of nonprofits", 2, "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf", "Monthly", null),
+  register_irs_return_index: kind("Findings register: IRS index of nonprofit returns", 2, "https://www.irs.gov/charities-non-profits/form-990-series-downloads", "Monthly", null),
+  register_lobbying: kind("Findings register: lobbying reports", 2, "https://data.cityofnewyork.us/d/fmf3-knd8", "Monthly", null),
+  register_tax_lots: kind("Findings register: tax lots", 2, "https://data.cityofnewyork.us/d/64uk-42ks", "Several times a year", null),
+  register_payroll: kind("Findings register: City payroll", 2, "https://data.cityofnewyork.us/d/k397-673e", "Yearly", null),
+  register_state_corporations: kind("Findings register: State corporations", 2, "https://data.ny.gov/d/n9v6-gdp6", "Daily", null),
+  register_deeds: kind("Findings register: deeds and leases of City lots", 9, "https://data.cityofnewyork.us/d/8h5j-fqxa", "Monthly", null),
+  register_nonprofit_returns: kind("Findings register: nonprofit tax returns (Form 990)", 9, "https://www.irs.gov/charities-non-profits/form-990-series-downloads", "Monthly", null),
   campaign_committees: kind("Campaign finance filings (CFB)", 90, "https://www.nyccfb.info/follow-the-money/", "Several times a year", "cfb-campaign-contributions"),
 });
 
@@ -244,6 +263,26 @@ export function recordDate(id, readAt, { nowMs = Date.now(), behind = null } = {
   const at = instant(readAt)?.replace(/T00:00:00(?:\.0+)?Z$/, "") ?? null;
   const old = behind ?? (at && nowMs - Date.parse(at) > definition.limit_days * DAY_MS);
   return { kind: id, label: definition.label, last_read_at: at, state: !at ? "unknown" : old ? "behind" : "current", city_page: definition.city_page };
+}
+
+/** A large file is read at most once a week, so a newer one at its publisher is not late until then. */
+const WEEKLY_READ_DAYS = 9;
+
+/**
+ * A register is dated twice: by our last check, and by its publisher's last change. A publisher that has
+ * changed nothing since 2021 leaves our copy current. A missed check does not, and neither does a newer
+ * file at the publisher that we have not read.
+ */
+export function registerDate(id, entry, options = {}) {
+  const { nowMs = Date.now() } = options;
+  const [changed, read] = [instant(entry?.publisher_changed_at), instant(entry?.read_at)];
+  const newer = Boolean(changed && read && Date.parse(changed) > Date.parse(read));
+  const date = recordDate(id, entry?.checked_at, options);
+  return {
+    ...date,
+    state: date.state === "current" && newer && nowMs - Date.parse(read) > WEEKLY_READ_DAYS * DAY_MS ? "behind" : date.state,
+    register: { publisher_changed_at: changed, copy_read_at: read, newer_at_publisher: newer, refused_on: instant(entry?.problem?.on), blocked: entry?.problem?.blocked === true },
+  };
 }
 
 /** Several readings of one kind count as the oldest of them. */

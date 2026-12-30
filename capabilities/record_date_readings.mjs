@@ -26,6 +26,13 @@ const fileReading = (id, files) => Object.freeze({
   kinds: Object.freeze(Object.keys(files)),
 });
 
+// The daily check of the registers behind the oversight findings writes one file, with a row for each.
+const registerReading = (id, path, registers) => Object.freeze({
+  id, path,
+  registers: Object.freeze(Object.fromEntries(registers.map((name) => [`register_${name}`, name]))),
+  kinds: Object.freeze(registers.map((name) => `register_${name}`)),
+});
+
 // A question that matches nothing dates the whole collection, not one row of it.
 const MATCHES_NOTHING = "zzqx zzqx";
 
@@ -72,6 +79,11 @@ export const RECORD_DATE_READINGS = Object.freeze([
     "oversight_mwbe_reports",
     "oversight_lobbying",
     "oversight_nonprofits",
+  ]),
+  registerReading("registers", "/data/register-reads.json", [
+    "federal_exclusions", "medicaid_exclusions", "state_debarred", "state_contractor_registry", "state_non_responsible",
+    "doing_business", "city_property", "council_funding", "campaign_contributions", "irs_nonprofits", "irs_return_index",
+    "lobbying", "tax_lots", "payroll", "state_corporations", "deeds", "nonprofit_returns",
   ]),
   reading("organizations", "browse_organizations", { kind: "agency", limit: 1 }, ["organizations"]),
   groupReading("civic-filings", "civic", {
