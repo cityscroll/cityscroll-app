@@ -157,6 +157,21 @@ test("the newest measures explain their terms and accuse nobody", () => {
   }
 });
 
+test("the newest measures say what a figure counts and accuse nobody", () => {
+  const added = [
+    "change_order_escalation", "payment_fairness", "solicitation_lifecycle", "procurement_plan_execution",
+    "contract_closeout", "amendment_velocity", "prequalified_pools", "tech_consulting",
+  ];
+  for (const id of added) {
+    const text = visibleText(pages.get(id));
+    assert.match(pages.get(id), /<h2>What this does not prove<\/h2>/, id);
+    assert.doesNotMatch(text, /suspicious|collusion|favou?ritism|violat|steer|rigg|secretly/i, id);
+    assert.doesNotMatch(text, /\b(worst|top|highest|largest|ranking)\b/i, id);
+  }
+  assert.doesNotMatch(visibleText(pages.get("prequalified_pools")), /\b(Inc|LLC|Corp)\b/);
+  assert.doesNotMatch(visibleText(pages.get("tech_consulting")), /\b(Inc|LLC|Corp)\b/);
+});
+
 test("controls that open tables or column help have short labels with no status in them", () => {
   const summaries = [...[...pages.values()].join("").matchAll(/<summary>([\s\S]*?)<\/summary>/g)].map((match) => match[1]);
   assert.equal(summaries.filter((summary) => summary === "What the columns count").length, 4);
@@ -181,7 +196,7 @@ test("names are printed as the public source prints them, and no tax number is p
 test("the page is a CityScroll document with one canonical address and a way onward", () => {
   assert.match(committed, /<link rel="canonical" href="https:\/\/cityscroll\.org\/oversight\/">/);
   assert.match(committed, /<link rel="stylesheet" href="\/brand\.css">/);
-  assert.match(committed, /<main id="main" tabindex="-1" data-oversight-measures="16">/);
+  assert.match(committed, /<main id="main" tabindex="-1" data-oversight-measures="24">/);
   assert.match(committed, /id="retroactive-registration"/);
   assert.match(committed, /Contracts registered after work began/);
   assert.match(committed, /href="\/browse\/contracts\/\?retroactive=true">See the contracts registered after the start date/);

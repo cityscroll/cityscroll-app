@@ -153,7 +153,9 @@ test("the list links to every page, says each answer, and keeps the old section 
     "small-purchases-at-the-limit", "subcontractor-payments", "contract-renewals", "capital-projects", "exclusion-lists",
     "audit-recommendations", "notice-deadlines", "bid-document-changes", "bid-competition", "leased-property-owners",
     "vendor-connections", "retroactive-registration", "awards-without-competition", "concentrated-markets",
-    "lobbying-and-awards", "nonprofit-government-grants", "reading-the-labels",
+    "lobbying-and-awards", "nonprofit-government-grants", "registered-value-growth", "days-to-first-payment",
+    "solicitations-without-a-resolution", "planned-procurements", "payments-after-the-end-date",
+    "large-registered-increases", "prequalified-list-awards", "technology-and-consulting", "reading-the-labels",
   ]) assert.ok(html.includes(`id="${anchor}"`), anchor);
 });
 

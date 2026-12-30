@@ -1,5 +1,5 @@
 // Transport-neutral contract and read-model reader for the procurement oversight
-// indicators: sixteen full-population indicators read from one published read
+// indicators: twenty-four full-population indicators read from one published read
 // model (site/data/procurement_oversight_indicators.json), in which each
 // indicator arrives already shaped in its overview and detail forms with its
 // headline sentence. The bid figures are replaced by the ones published with
@@ -32,6 +32,14 @@ export const PROCUREMENT_OVERSIGHT_INDICATORS = Object.freeze([
   "market_concentration",
   "lobbying_and_awards",
   "nonprofit_funding_dependence",
+  "change_order_escalation",
+  "payment_fairness",
+  "solicitation_lifecycle",
+  "procurement_plan_execution",
+  "contract_closeout",
+  "amendment_velocity",
+  "prequalified_pools",
+  "tech_consulting",
 ]);
 
 export const PROCUREMENT_OVERSIGHT_INDICATOR_COUNT = PROCUREMENT_OVERSIGHT_INDICATORS.length;
@@ -60,6 +68,14 @@ export const PROCUREMENT_OVERSIGHT_PAGE_SLUGS = Object.freeze({
   market_concentration: "concentrated-markets",
   lobbying_and_awards: "lobbying-and-awards",
   nonprofit_funding_dependence: "nonprofit-government-grants",
+  change_order_escalation: "registered-value-growth",
+  payment_fairness: "days-to-first-payment",
+  solicitation_lifecycle: "solicitations-without-a-resolution",
+  procurement_plan_execution: "planned-procurements",
+  contract_closeout: "payments-after-the-end-date",
+  amendment_velocity: "large-registered-increases",
+  prequalified_pools: "prequalified-list-awards",
+  tech_consulting: "technology-and-consulting",
 });
 
 export function procurementOversightPageUrl(id) {
@@ -354,7 +370,7 @@ export function procurementOversightHeadline(indicator) {
 }
 
 export const PROCUREMENT_OVERSIGHT_CAPABILITY_ID = "procurement.oversight.get";
-export const PROCUREMENT_OVERSIGHT_CAPABILITY_VERSION = "1.6.0";
+export const PROCUREMENT_OVERSIGHT_CAPABILITY_VERSION = "1.7.0";
 export const PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE = "procurement.oversight.get@1";
 export const PROCUREMENT_OVERSIGHT_PROVIDER_ID = "worker-static.procurement-oversight.get";
 export const PROCUREMENT_OVERSIGHT_LIMITS = Object.freeze({
@@ -417,7 +433,7 @@ export const PROCUREMENT_OVERSIGHT_CAPABILITY = deepFreeze({
     readModel: "site/data/procurement_oversight_indicators.json",
     identity: "indicator.id",
     sourceObservation: "indicator.source.receipts, the schema and content digest of every full-population receipt the summary was read from; receipt_schema and receipt_sha256 repeat the first of them",
-    coverage: "sixteen declared indicators, reconciled and shaped where the read model is built; the reader accepts it only when its shape and indicator ids are the declared ones",
+    coverage: "twenty-four declared indicators, reconciled and shaped where the read model is built; the reader accepts it only when its shape and indicator ids are the declared ones",
   },
   freshness: {
     owner: "committed procurement oversight read model",
@@ -437,7 +453,7 @@ export const PROCUREMENT_OVERSIGHT_CAPABILITY = deepFreeze({
     },
     {
       input: { offset: 12 },
-      output: { availability: "complete", indicator: null, coverage: { returned: 4, population_basis: "full_population_receipt", next_offset: null } },
+      output: { availability: "complete", indicator: null, coverage: { returned: 12, population_basis: "full_population_receipt", next_offset: null } },
     },
     {
       input: { indicator: "vendor_exclusion_overlaps" },

@@ -505,7 +505,7 @@
     {
       "reference": "procurement.oversight.get@1",
       "id": "procurement.oversight.get",
-      "version": "1.6.0",
+      "version": "1.7.0",
       "family": "procurement",
       "method": "procurementOversightGet",
       "tool": "get_procurement_oversight",
@@ -516,7 +516,7 @@
           "indicatorMaximumLength": 64,
           "agencyMaximumLength": 200,
           "maximumIndicators": 12,
-          "maximumOffset": 15,
+          "maximumOffset": 23,
           "maximumAgencyRowsPerPage": 50,
           "maximumResponseBytes": 57344
         },
