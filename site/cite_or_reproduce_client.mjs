@@ -8,7 +8,7 @@
  */
 
 const ROW = "[data-cite-reproduce]";
-const BUTTON = '[data-cite-control="citation"]';
+const COPY_BUTTON = '[data-cite-control="citation"], [data-cite-control="plain-link"], [data-cite-control="dated-link"]';
 
 async function writeClipboard(text) {
   try {
@@ -35,12 +35,13 @@ async function writeClipboard(text) {
   }
 }
 
-/** Copy one button's citation and say so in the row's status line. */
+/** Copy one button's citation or link and announce what was copied in the row's status line. */
 export async function copyCitation(button, { copy = writeClipboard } = {}) {
   const row = button?.closest?.(ROW);
   const status = row?.querySelector?.("[data-cite-status]");
+  const value = button?.getAttribute?.("data-copy-text") ?? button?.getAttribute?.("data-citation") ?? "";
   let ok = false;
-  try { ok = await copy(button.getAttribute("data-citation") || ""); } catch { ok = false; }
+  try { ok = await copy(value); } catch { ok = false; }
   if (status) status.textContent = ok ? (button.getAttribute("data-cite-copied") || "Citation copied") : "";
   return ok;
 }
@@ -50,7 +51,7 @@ export function installCiteOrReproduce(doc = globalThis.document) {
   if (!doc?.addEventListener || doc.__citeOrReproduceInstalled) return false;
   doc.__citeOrReproduceInstalled = true;
   doc.addEventListener("click", (event) => {
-    const button = event.target?.closest?.(`${ROW} ${BUTTON}`);
+    const button = event.target?.closest?.(`${ROW} ${COPY_BUTTON}`);
     if (button) copyCitation(button);
   });
   return true;

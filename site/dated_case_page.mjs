@@ -16,7 +16,7 @@ import {
 } from "../capabilities/lead_history.mjs";
 import { LEAD_LABEL_MEANINGS, LEAD_CASE_GROUP_SCHEMA, projectLeadDetail } from "../capabilities/leads.mjs";
 import { officialSourceLink } from "./affordance_grammar.mjs";
-import { renderCiteOrReproduce } from "./cite_or_reproduce.mjs";
+import { renderLeadCiteOrReproduce } from "./cite_or_reproduce.mjs";
 import { renderCivicDocumentAssets, renderCivicDocumentMast, renderNodeFooter } from "./civic_document_chrome.mjs";
 import { LEADS_PAGE_PATH } from "./leads_page.mjs";
 
@@ -124,12 +124,21 @@ export function renderDatedCasePage(item, { band, leadTitle = "", inputSha256 = 
   const heading = renderStatement(item.statement, item.sides) || item.id;
   const plainPath = `/case/${item.id}`;
   const canonicalUrl = `https://cityscroll.org${plainPath}`;
+  const datedUrl = `${canonicalUrl}@${band.resolved_day}`;
   const labelNote = LEAD_LABEL_MEANINGS[item.label] || "";
-  const citeRow = renderCiteOrReproduce({
-    name: heading,
-    source: { name: item.sources?.[0]?.source || "NYC public records", href: item.sources?.[0]?.url || "" },
-    retrievedDate: band.resolved_day,
-    url: canonicalUrl,
+  const citeSources = (item.sources || []).map((src) => ({
+    publisher: src.publisher,
+    record: src.source,
+    address: src.url,
+    date_read: src.read_on,
+  }));
+  const citeRow = renderLeadCiteOrReproduce({
+    title: heading,
+    plainUrl: canonicalUrl,
+    datedUrl,
+    readDate: band.resolved_day,
+    sources: citeSources,
+    downloadStem: item.id,
     headingId: "case-cite-heading",
   });
   const timelineHtml = Array.isArray(item.timeline) && item.timeline.length
