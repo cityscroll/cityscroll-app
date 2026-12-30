@@ -27,6 +27,7 @@ import { officialSourceLink } from "./affordance_grammar.mjs";
 import { renderLeadCiteOrReproduce } from "./cite_or_reproduce.mjs";
 import { renderCivicDocumentAssets, renderCivicDocumentMast, renderNodeFooter } from "./civic_document_chrome.mjs";
 import { crossingHref, LEADS_PAGE_DATA_PATH, LEADS_PAGE_PATH, leadShare } from "./leads_page.mjs";
+import { renderVideoCardSvg } from "./video_card.mjs";
 
 const FORMAT_NUMBER = new Intl.NumberFormat("en-US", { maximumSignificantDigits: 21 });
 const FORMAT_DAY = new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "short", day: "numeric", year: "numeric" });
@@ -255,6 +256,10 @@ export function renderLeadDetailPage(document, slug, { inputSha256 = "", dated =
   const readDay = dated?.resolved_day || days.at(-1) || lead.generated_at || "";
   const datedDay = dated?.resolved_day || parseCivilDay(lead.generated_at) || days.at(-1) || "";
   const datedUrl = datedDay ? `${canonicalUrl}@${datedDay}` : canonicalUrl;
+  const cardSvgPath = dated?.resolved_day
+    ? `/leads/${lead.slug}@${dated.resolved_day}/card.svg`
+    : `/leads/${lead.slug}/card.svg`;
+  const cardSvgUrl = `https://cityscroll.org${cardSvgPath}`;
   const description = `${number(lead.count)} out of ${number(lead.out_of)} ${lead.out_of_label}.`;
   const citeRow = renderLeadCiteOrReproduce({
     title: lead.title,
@@ -267,6 +272,7 @@ export function renderLeadDetailPage(document, slug, { inputSha256 = "", dated =
       address: reading.url,
       date_read: reading.read_on,
     })),
+    cardSvgHref: cardSvgPath,
     downloadStem: lead.slug,
     headingId: "lead-cite-heading",
   });
@@ -287,7 +293,11 @@ ${renderCivicDocumentAssets("/")}
 <meta property="og:title" content="${esc(lead.title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(canonicalUrl)}">
-<meta property="og:image" content="https://cityscroll.org/assets/brand/cityscroll-social-card.png">
+<meta property="og:image" content="${esc(cardSvgUrl)}">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${esc(cardSvgUrl)}">
 </head>
 <body><a class="skip" href="#main">Skip to content</a>
 ${renderCivicDocumentMast({ current: "leads" })}
@@ -316,6 +326,29 @@ ${renderNodeFooter({ developerLinks: '<a href="/api.html">API and feeds</a>' })}
 <script type="module" src="/cite_or_reproduce_client.mjs"></script>
 </body></html>
 `;
+}
+
+/** Render the 1920x1080 SVG video card for one lead, or null if absent. */
+export function renderLeadCardSvg(document, slug, { resolvedDay = null } = {}) {
+  let lead;
+  try {
+    lead = projectLeadDetail(document, slug);
+  } catch {
+    return null;
+  }
+  if (!lead) return null;
+  const days = readDates(lead);
+  const readDay = resolvedDay || days.at(-1) || lead.generated_at || "";
+  const datedDay = resolvedDay || parseCivilDay(lead.generated_at) || days.at(-1) || "";
+  const canonicalUrl = leadPageUrl(lead.slug);
+  const datedUrl = datedDay ? `${canonicalUrl}@${datedDay}` : canonicalUrl;
+  const outOfLine = `${number(lead.count)} out of ${number(lead.out_of)} ${lead.out_of_label}`;
+  return renderVideoCardSvg({
+    title: lead.title,
+    outOfLine,
+    readDate: readDay,
+    datedUrl,
+  });
 }
 
 async function sha256Hex(text) {
@@ -390,6 +423,19 @@ export async function handleLeadPage(request, route, { read, readDataPlane = nul
       if (committed.ok) latestDoc = committed.data;
     }
     const datedDetail = projectLeadDetail(datedRes.data, slug);
+    if (route.card) {
+      const svg = renderLeadCardSvg(datedRes.data, slug, { resolvedDay: resolved.resolved_day });
+      if (!svg) return notFound();
+      return new Response(request.method === "HEAD" ? null : svg, {
+        status: 200,
+        headers: {
+          "Content-Type": "image/svg+xml; charset=utf-8",
+          "Cache-Control": DATED_PAGE_CACHE_CONTROL,
+          "X-Robots-Tag": "noindex",
+          "X-Content-Type-Options": "nosniff",
+        },
+      });
+    }
     const latestDetail = latestDoc && Object.hasOwn(latestDoc.leads || {}, slug)
       ? projectLeadDetail(latestDoc, slug)
       : datedDetail;
@@ -430,7 +476,8 @@ export async function handleLeadPage(request, route, { read, readDataPlane = nul
       });
     }
     if (!slugValid) return notFound();
-    return Response.redirect(new URL(`/leads/${slug}@${validDay}`, url.origin).toString(), 301);
+    const targetPath = route.card ? `/leads/${slug}@${validDay}/card.svg` : `/leads/${slug}@${validDay}`;
+    return Response.redirect(new URL(targetPath, url.origin).toString(), 301);
   }
 
   const currentRes = await readJsonFile(read, LEADS_PAGE_DATA_PATH);
@@ -442,6 +489,18 @@ export async function handleLeadPage(request, route, { read, readDataPlane = nul
   }
   if (!slugValid || !Object.hasOwn(currentRes.data.leads, slug)) {
     return notFound();
+  }
+  if (route.card) {
+    const svg = renderLeadCardSvg(currentRes.data, slug);
+    if (!svg) return notFound();
+    return new Response(request.method === "HEAD" ? null : svg, {
+      status: 200,
+      headers: {
+        "Content-Type": "image/svg+xml; charset=utf-8",
+        "Cache-Control": "public, max-age=300",
+        "X-Content-Type-Options": "nosniff",
+      },
+    });
   }
   if (route.slash) {
     url.pathname = `/leads/${slug}`;

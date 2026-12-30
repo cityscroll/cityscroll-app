@@ -44,6 +44,12 @@ export function leadsRoute(pathname) {
   const value = String(pathname || "");
   const front = /^\/leads(\/)?$/.exec(value);
   if (front) return { kind: "front", slash: Boolean(front[1]) };
+  const card = /^\/leads\/([^/]+?)\/card\.svg$/.exec(value);
+  if (card) {
+    const parsed = parseDatedSegment(card[1]);
+    if (parsed.hasAt) return { kind: "lead", slug: parsed.id, at: parsed.at, card: true, slash: false };
+    return { kind: "lead", slug: card[1], card: true, slash: false };
+  }
   const detail = /^\/leads\/([^/]+?)(\/)?$/.exec(value);
   if (detail) {
     const parsed = parseDatedSegment(detail[1]);
@@ -53,9 +59,14 @@ export function leadsRoute(pathname) {
   return null;
 }
 
-/** What a dated Case address (/case/<id>@YYYY-MM-DD or /case/<id>?as_of=) asks for. */
+/** What a dated Case address (/case/<id>@YYYY-MM-DD, /case/<id>/card.svg, or /case/<id>?as_of=) asks for. */
 export function caseDatedRoute(pathname) {
   const value = String(pathname || "");
+  const card = /^\/case\/([^/]+?)\/card\.svg$/.exec(value);
+  if (card) {
+    const parsed = parseDatedSegment(card[1]);
+    return { kind: "case", id: parsed.id, at: parsed.hasAt ? parsed.at : null, card: true, slash: false };
+  }
   const match = /^\/case\/([^/]+?)(\/)?$/.exec(value);
   if (!match) return null;
   const parsed = parseDatedSegment(match[1]);

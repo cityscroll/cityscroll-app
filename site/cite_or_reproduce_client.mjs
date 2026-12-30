@@ -9,6 +9,9 @@
 
 const ROW = "[data-cite-reproduce]";
 const COPY_BUTTON = '[data-cite-control="citation"], [data-cite-control="plain-link"], [data-cite-control="dated-link"]';
+const PNG_BUTTON = '[data-cite-control="card-png"]';
+const CARD_WIDTH = 1920;
+const CARD_HEIGHT = 1080;
 
 async function writeClipboard(text) {
   try {
@@ -46,13 +49,63 @@ export async function copyCitation(button, { copy = writeClipboard } = {}) {
   return ok;
 }
 
+/** Render the 1920x1080 SVG card to a PNG in the browser and trigger download. */
+export async function downloadCardPng(button, { fetchImpl = globalThis.fetch, doc = globalThis.document } = {}) {
+  const row = button?.closest?.(ROW);
+  const status = row?.querySelector?.("[data-cite-status]");
+  const href = button?.getAttribute?.("data-card-svg-href") || "";
+  const filename = button?.getAttribute?.("data-card-filename") || "cityscroll-card.png";
+  if (!href || !doc || typeof fetchImpl !== "function") return null;
+  let svgUrl = null;
+  let pngUrl = null;
+  try {
+    const response = await fetchImpl(href, { headers: { Accept: "image/svg+xml" } });
+    if (!response?.ok) return null;
+    const svgText = await response.text();
+    const svgBlob = new Blob([svgText], { type: "image/svg+xml;charset=utf-8" });
+    svgUrl = URL.createObjectURL(svgBlob);
+    const img = await new Promise((resolve, reject) => {
+      const image = new Image();
+      image.onload = () => resolve(image);
+      image.onerror = reject;
+      image.src = svgUrl;
+    });
+    const canvas = doc.createElement("canvas");
+    canvas.width = CARD_WIDTH;
+    canvas.height = CARD_HEIGHT;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(img, 0, 0, CARD_WIDTH, CARD_HEIGHT);
+    const pngBlob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+    if (!pngBlob) return null;
+    pngUrl = URL.createObjectURL(pngBlob);
+    const link = doc.createElement("a");
+    link.href = pngUrl;
+    link.download = filename;
+    doc.body.append(link);
+    link.click();
+    link.remove();
+    if (status) status.textContent = button.getAttribute("data-cite-copied") || "Card PNG downloaded";
+    return { width: canvas.width, height: canvas.height, bytes: pngBlob.size };
+  } catch {
+    return null;
+  } finally {
+    if (svgUrl) URL.revokeObjectURL(svgUrl);
+    if (pngUrl) setTimeout(() => URL.revokeObjectURL(pngUrl), 1000);
+  }
+}
+
 /** Install the delegated listener once per document. */
 export function installCiteOrReproduce(doc = globalThis.document) {
   if (!doc?.addEventListener || doc.__citeOrReproduceInstalled) return false;
   doc.__citeOrReproduceInstalled = true;
   doc.addEventListener("click", (event) => {
-    const button = event.target?.closest?.(`${ROW} ${COPY_BUTTON}`);
-    if (button) copyCitation(button);
+    const copyBtn = event.target?.closest?.(`${ROW} ${COPY_BUTTON}`);
+    if (copyBtn) {
+      copyCitation(copyBtn);
+      return;
+    }
+    const pngBtn = event.target?.closest?.(`${ROW} ${PNG_BUTTON}`);
+    if (pngBtn) downloadCardPng(pngBtn);
   });
   return true;
 }
