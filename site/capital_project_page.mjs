@@ -5,6 +5,7 @@
 // published list of names. The same view answers the public lookup, so a page
 // and an assistant give the same figures. The pages run no script.
 
+import { readingDay } from "../capabilities/reading_day.mjs";
 import {
   budgetSentences,
   capitalAgencyName,
@@ -14,7 +15,6 @@ import {
   capitalProjectUrl,
   capitalProjectView,
   completionText,
-  dayName,
   exactDollars,
   findCapitalProjects,
   reportName,
@@ -155,7 +155,7 @@ ${works.slice(0, WORKS_OPEN).join("\n")}${works.length > WORKS_OPEN ? `
 ${works.slice(WORKS_OPEN).join("\n")}
 </details>` : ""}` : `
 <p>The City gives no completion date for this project.</p>`}
-<p class="capital-small">A total budget is what the City plans to spend, not what it has paid. Source: ${esc(view.source.name)}, ${esc(view.source.publisher)}, read ${dayName(view.read_at)}.</p>`,
+<p class="capital-small">A total budget is what the City plans to spend, not what it has paid. Source: ${esc(view.source.name)}, ${esc(view.source.publisher)}, read ${readingDay(view.read_at)}.</p>`,
   });
 }
 
@@ -222,7 +222,7 @@ export function renderCapitalProjectSearch(index, { query = "", pageNumber = 1 }
 ${shown.map((row) => resultItem(row, index)).join("\n")}
 </ul>
 ${pages > 1 ? `<nav aria-label="Pages of results">${turn}</nav>` : ""}` : ""}
-<p class="capital-small">Source: <a href="${esc(index.source.url)}">${esc(index.source.name)}</a>, ${esc(index.source.publisher)}. Newest report ${reportName(index.latest_report)}, read ${dayName(index.read_at)}.</p>`,
+<p class="capital-small">Source: <a href="${esc(index.source.url)}">${esc(index.source.name)}</a>, ${esc(index.source.publisher)}. Newest report ${reportName(index.latest_report)}, read ${readingDay(index.read_at)}.</p>`,
   });
 }
 

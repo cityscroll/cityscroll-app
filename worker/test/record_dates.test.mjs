@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { DATED_TOOLS, RECORD_KINDS, oldCopyNotice, recordDate, recordDatesForAnswer, withRecordDates } from "../../capabilities/record_dates.mjs";
+import { DATED_TOOLS, OVERSIGHT_SOURCES, RECORD_KINDS, oversightKind, oldCopyNotice, recordDate, recordDatesForAnswer, withRecordDates } from "../../capabilities/record_dates.mjs";
 import { MCP_TOOLS } from "../../capabilities/mcp_tool_declarations.mjs";
 import { procurementSourceReadDates } from "../../tools/build_shared_procurement_read_model.mjs";
 import { executeContractsBrowse } from "../../capabilities/contracts.mjs";
@@ -46,6 +46,32 @@ test("a kind of record is never allowed to be older than its source's own limit"
     const { mode, max_stale_days: limit } = contracts.get(kind.source_contract_id) ?? {};
     assert.ok(mode === "historical" ? limit === null : kind.limit_days <= limit, `${id} allows ${kind.limit_days} days`);
   }
+});
+
+test("every source behind an oversight finding is dated, by a kind no looser than that source's own limit", () => {
+  const model = JSON.parse(readFileSync(new URL("../../site/data/procurement_oversight_indicators.json", import.meta.url), "utf8"));
+  const named = new Set(Object.values(model.indicators).flatMap(({ source_reads: reads }) => reads.sources).filter(({ read_on: on }) => on).map(({ source }) => source));
+  assert.deepEqual([...named].filter((source) => !RECORD_KINDS[oversightKind(source)]), []);
+  assert.equal(oversightKind("DEP bid results"), "oversight_bids", "the bid ledger names each agency");
+  const limits = new Map(JSON.parse(readFileSync(new URL("../../site/data/source_contracts.json", import.meta.url), "utf8"))
+    .contracts.map((contract) => [contract.id, contract.freshness_contract.max_stale_days]));
+  for (const [source, contract] of Object.entries({
+    "Checkbook NYC contracts": "checkbook-contracts", "Checkbook NYC payments": "checkbook-spending", "Checkbook NYC contract history": "checkbook-contracts",
+    "City Record notices": "city-record", "City Record award notices": "ocp-recent-contract-awards", "Bid documents in PASSPort": "passport-public-rfx",
+    "Federal and State exclusion lists": "nys-dol-contractor-registry", "Doing Business database": "doing-business-entities",
+    "State, IRS, federal and campaign finance registers": "dos-active-entities", "Lobbying reports": "city-clerk-elobbyist", "City payroll": "citywide-payroll",
+    "IRS nonprofit records": "irs-eo-bmf-ny", "Council discretionary funding": "council-expense-funding",
+  })) assert.ok(RECORD_KINDS[OVERSIGHT_SOURCES[source]].limit_days <= limits.get(contract), source);
+});
+
+test("an oversight finding goes out of date when one of its sources is old, whatever day it was published", () => {
+  const indicators = [
+    { records_read: { "City Record notices": "2026-12-04", "Checkbook NYC payments": "2026-12-26", "Tax lots": "MapPLUTO 25v4" } },
+    { records_read: { "Checkbook NYC contracts": "2026-12-25" } },
+  ];
+  assert.deepEqual(dates("get_procurement_oversight", { indicators, freshness: { as_of: "2026-12-04", published_on: "2026-12-29" } }), [
+    ["oversight_notices", "2026-12-04", "behind"], ["oversight_contracts", "2026-12-25", "current"],
+  ]);
 });
 
 test("community board meetings read December 10 are behind, and the answer opens with the City's page", () => {

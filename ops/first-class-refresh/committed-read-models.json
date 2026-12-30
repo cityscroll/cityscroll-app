@@ -239,6 +239,22 @@
       ]
     },
     {
+      "id": "property-cross-domain",
+      "command": [
+        "tools/build_property_cross_domain.mjs"
+      ],
+      "covers": [
+        "tools/build_property_cross_domain.mjs"
+      ],
+      "keeps_release_outputs": [
+        "site/data/property_cross_domain_lookup.json"
+      ],
+      "after": [
+        "publication-guard"
+      ],
+      "note": "City property sales joined to land projects, contracts and energy records on the same lot. Nothing rebuilt it between December 10 and December 30, 2026."
+    },
+    {
       "id": "property-cohort",
       "command": [
         "tools/build_property_disposition_cohort.mjs"
@@ -247,7 +263,7 @@
         "tools/build_property_disposition_cohort.mjs"
       ],
       "after": [
-        "publication-guard"
+        "property-cross-domain"
       ]
     },
     {
@@ -439,6 +455,9 @@
       "after": [
         "source-contract-docs",
         "depot-registry"
+      ],
+      "prepared_like_pull_request_ci": [
+        "procurement-read-model"
       ]
     },
     {
@@ -482,6 +501,19 @@
       "after": [
         "agency-entity-records"
       ]
+    },
+    {
+      "id": "notice-mandate-backlinks",
+      "command": [
+        "tools/build_notice_mandate_backlinks.mjs"
+      ],
+      "covers": [
+        "tools/build_notice_mandate_backlinks.mjs"
+      ],
+      "after": [
+        "derived-json-build-boundary"
+      ],
+      "note": "Notices linked to the duty they answer, from the refreshed duties, rules, meetings and awards. Nothing rebuilt it between August and December 2026."
     },
     {
       "id": "cross-spine-census",
@@ -848,12 +880,14 @@
     "tools/build_money_resident_snapshot.mjs",
     "tools/build_near_you_pages.mjs",
     "tools/build_notice_context_lookup.mjs",
+    "tools/build_notice_mandate_backlinks.mjs",
     "tools/build_person_votes_lookup.mjs",
     "tools/build_primary_documents.mjs",
     "tools/build_process_conformance.mjs",
     "tools/build_procurement_code_manifest.mjs",
     "tools/build_procurement_evidence.mjs",
     "tools/build_project_agency_vendor_evidence.mjs",
+    "tools/build_property_cross_domain.mjs",
     "tools/build_property_disposition_cohort.mjs",
     "tools/build_property_resident_snapshot.mjs",
     "tools/build_public_site.mjs",
@@ -934,5 +968,631 @@
       "pattern": ".test.mjs",
       "reason": "Run the complete Worker test family after regenerating the pinned-client receipt; any new freshness gate must pass before publication."
     }
-  ]
+  ],
+  "served_files": {
+    "purpose": "Every data file that site or connector code reads and that no source contract or data build already covers, and how it is kept up to date. tools/verify_served_file_refresh.mjs refuses a file that is missing here.",
+    "jobs": {
+      "procurement-refresh": {
+        "every_hours": 6,
+        "reads": "City Record, PASSPort, Checkbook and MTA contract records"
+      },
+      "full-refresh": {
+        "every_hours": 12,
+        "reads": "Every City source behind contracts, land, meetings, people and businesses"
+      },
+      "bid-ledger": {
+        "every_hours": 24,
+        "reads": "Bid opening tabulations and results"
+      },
+      "small-city-files": {
+        "every_hours": 24,
+        "reads": "City tables that change seldom, asked each day whether they changed"
+      },
+      "nightly-data-update": {
+        "every_hours": 24,
+        "reads": "City tables behind files kept in this repository"
+      },
+      "exam-schedule": {
+        "every_hours": 24,
+        "reads": "The City's open civil service exams"
+      },
+      "boundaries": {
+        "every_hours": 24,
+        "reads": "District boundaries and the lots inside them"
+      }
+    },
+    "files": {
+      "abo_award_residual_lookup.json": {
+        "kept": "changed-by-hand",
+        "reason": "State authority awards compared with City records once. No job repeats the comparison."
+      },
+      "action_link_health.json": {
+        "kept": "changed-by-hand",
+        "reason": "Links opened by a separate check that last ran August 3, 2026. No job repeats it."
+      },
+      "address-index/manifest.json": {
+        "kept": "fixed",
+        "reason": "The City's table of address points, bc8t-ecyu, has not changed since 2015. Asked again December 30, 2026."
+      },
+      "admin_code_citation_refs.json": {
+        "kept": "changed-by-hand",
+        "reason": "Places in the Administrative Code where a law or an older version is cited, matched to the code's text."
+      },
+      "agency_crosswalk.json": {
+        "kept": "changed-by-hand",
+        "reason": "Names and codes that stand for the same agency or board. They change when someone edits them."
+      },
+      "agency_entity_publication.json": {
+        "kept": "rebuilt",
+        "step": "agency-entity-records"
+      },
+      "agency_fiscal_agency_index.json": {
+        "kept": "refreshed",
+        "job": "small-city-files",
+        "record_kind": "agency_finances"
+      },
+      "agency_fiscal_context.json": {
+        "kept": "refreshed",
+        "job": "small-city-files",
+        "record_kind": "agency_finances"
+      },
+      "agency_lobbying_funding_by_agency.json": {
+        "kept": "refreshed",
+        "job": "small-city-files",
+        "record_kind": "council_funding"
+      },
+      "analytics_first_payment_timing.json": {
+        "kept": "refreshed",
+        "job": "procurement-refresh",
+        "record_kind": "contract_payments"
+      },
+      "attachment_metadata_lookup.json": {
+        "kept": "changed-by-hand",
+        "reason": "Text of the attachments on a few notices, kept as examples. No job adds to them."
+      },
+      "attachment_related_notices.json": {
+        "kept": "changed-by-hand",
+        "reason": "Text of the attachments on a few notices, kept as examples. No job adds to them."
+      },
+      "award_registration_dwell_lookup.json": {
+        "kept": "not-refreshed",
+        "reason": "An estimate worked out from past City records. No job reads those records again, so the data health page shows how old they are.",
+        "record_kind": "registration_wait_estimate"
+      },
+      "bbl_mappluto_centroids_lookup.json": {
+        "kept": "not-refreshed",
+        "reason": "The centre point of each tax lot on a land project, from the City's lot map. No job reads the points again.",
+        "record_kind": "parcels"
+      },
+      "bid-ledger/competition.json": {
+        "kept": "refreshed",
+        "job": "bid-ledger",
+        "record_kind": "bid_openings"
+      },
+      "bid-ledger/rivals.json": {
+        "kept": "refreshed",
+        "job": "bid-ledger",
+        "record_kind": "bid_openings"
+      },
+      "cited_passage_corpus_manifest.json": {
+        "kept": "changed-by-hand",
+        "reason": "Places in the Administrative Code where a law or an older version is cited, matched to the code's text."
+      },
+      "cited_passage_source_map.json": {
+        "kept": "changed-by-hand",
+        "reason": "Places in the Administrative Code where a law or an older version is cited, matched to the code's text."
+      },
+      "city_wording/title_category_model.json": {
+        "kept": "changed-by-hand",
+        "reason": "No copy is published. The site answered that it has none on December 30, 2026."
+      },
+      "city_wording/title_category_receipt.json": {
+        "kept": "changed-by-hand",
+        "reason": "No copy is published. The site answered that it has none on December 30, 2026."
+      },
+      "code_history_backfill.json": {
+        "kept": "changed-by-hand",
+        "reason": "Places in the Administrative Code where a law or an older version is cited, matched to the code's text."
+      },
+      "code_provision_watch_events.json": {
+        "kept": "changed-by-hand",
+        "reason": "Empty until a filing or a watched section is recorded. The page then shows nothing and says so."
+      },
+      "community_board_adopted_budget.json": {
+        "kept": "fixed",
+        "reason": "The adopted budget for fiscal 2027, as the City published it June 30, 2026. The next adopted budget is a new edition, not a change to this one."
+      },
+      "community_board_budget_requests_lookup.json": {
+        "kept": "rebuilt",
+        "step": "board-budget-requests-lookup"
+      },
+      "community_board_districts.json": {
+        "kept": "changed-by-hand",
+        "reason": "Names and codes that stand for the same agency or board. They change when someone edits them."
+      },
+      "community_board_financial_identity_crosswalk.json": {
+        "kept": "changed-by-hand",
+        "reason": "Names and codes that stand for the same agency or board. They change when someone edits them."
+      },
+      "community_board_hearing_context.json": {
+        "kept": "changed-by-hand",
+        "reason": "Proceedings and agendas of a few boards, taken from their own pages in August 2026. No job adds to them."
+      },
+      "community_board_land_positions.json": {
+        "kept": "rebuilt",
+        "step": "board-land-positions"
+      },
+      "community_board_minutes_gap.json": {
+        "kept": "not-refreshed",
+        "reason": "When each community board last posted minutes. No job repeats the check, so the data health page shows when it ran.",
+        "record_kind": "board_minutes_check"
+      },
+      "community_board_minutes_scorecard.json": {
+        "kept": "not-refreshed",
+        "reason": "When each community board last posted minutes. No job repeats the check, so the data health page shows when it ran.",
+        "record_kind": "board_minutes_check"
+      },
+      "community_board_money.json": {
+        "kept": "fixed",
+        "reason": "Payments by community boards for fiscal 2026, a finished year, through June 30, 2026."
+      },
+      "community_board_money_comparison.json": {
+        "kept": "fixed",
+        "reason": "Payments by community boards for fiscal 2026, a finished year, through June 30, 2026."
+      },
+      "community_board_payment_actuals.json": {
+        "kept": "fixed",
+        "reason": "Payments by community boards for fiscal 2026, a finished year, through June 30, 2026."
+      },
+      "community_board_resolution_review_queue.json": {
+        "kept": "changed-by-hand",
+        "reason": "A sample of community board resolutions, reviewed September 7, 2026. No job adds to it."
+      },
+      "community_board_resolution_sources/board_resolution_pilot_review.v1.json": {
+        "kept": "changed-by-hand",
+        "reason": "A sample of community board resolutions, reviewed September 7, 2026. No job adds to it."
+      },
+      "connected_history_relations.json": {
+        "kept": "changed-by-hand",
+        "reason": "Links between records on a few long City projects, last written in September 2026. No job adds to them."
+      },
+      "connected_history_roles.json": {
+        "kept": "changed-by-hand",
+        "reason": "Links between records on a few long City projects, last written in September 2026. No job adds to them."
+      },
+      "connected_history_time.json": {
+        "kept": "changed-by-hand",
+        "reason": "Links between records on a few long City projects, last written in September 2026. No job adds to them."
+      },
+      "contract_action_address_locations.json": {
+        "kept": "refreshed",
+        "job": "nightly-data-update",
+        "record_kind": "open_contract_addresses"
+      },
+      "council_committee_proceedings.json": {
+        "kept": "rebuilt",
+        "step": "council-committee-proceedings"
+      },
+      "council_expense_funding/manifest.json": {
+        "kept": "changed-by-hand",
+        "reason": "No copy is published. The site answered that it has none on December 30, 2026."
+      },
+      "council_land_matter_links.json": {
+        "kept": "rebuilt",
+        "step": "council-land-links"
+      },
+      "district_boundaries.json": {
+        "kept": "refreshed",
+        "job": "boundaries",
+        "record_kind": "parcels"
+      },
+      "e_designation_project_digest.json": {
+        "kept": "refreshed",
+        "job": "nightly-data-update",
+        "record_kind": "environmental_designations"
+      },
+      "entity_intelligence_lookup.json": {
+        "kept": "refreshed",
+        "job": "full-refresh",
+        "record_kind": "vendors"
+      },
+      "exam_certification_agency_refs.json": {
+        "kept": "refreshed",
+        "job": "small-city-files",
+        "record_kind": "exam_certifications"
+      },
+      "exam_certification_constellation.json": {
+        "kept": "refreshed",
+        "job": "small-city-files",
+        "record_kind": "exam_certifications"
+      },
+      "exam_sources/dcas_open_competitive.json": {
+        "kept": "refreshed",
+        "job": "exam-schedule",
+        "record_kind": "exams"
+      },
+      "exam_sources/interest_area_taxonomy.json": {
+        "kept": "changed-by-hand",
+        "reason": "Settings chosen for this site, not City data. They change only when someone edits them."
+      },
+      "facility_history_lookup.json": {
+        "kept": "refreshed",
+        "job": "full-refresh",
+        "record_kind": "capital_projects"
+      },
+      "facility_search.json": {
+        "kept": "refreshed",
+        "job": "full-refresh",
+        "record_kind": "capital_projects"
+      },
+      "first_class_freshness_report.json": {
+        "kept": "rebuilt",
+        "step": "data-health-page"
+      },
+      "geography/crosswalks/manifest.json": {
+        "kept": "refreshed",
+        "job": "boundaries",
+        "record_kind": "parcels"
+      },
+      "geography/layer_registry.json": {
+        "kept": "refreshed",
+        "job": "boundaries",
+        "record_kind": "parcels"
+      },
+      "geography/layers/borough/2026-12-28.json": {
+        "kept": "refreshed",
+        "job": "boundaries",
+        "record_kind": "parcels"
+      },
+      "geography/layers/community_district/2026-12-28.json": {
+        "kept": "refreshed",
+        "job": "boundaries",
+        "record_kind": "parcels"
+      },
+      "geography/layers/council_district/2026-12-28.json": {
+        "kept": "refreshed",
+        "job": "boundaries",
+        "record_kind": "parcels"
+      },
+      "geography/layers/nta2020/26B.json": {
+        "kept": "fixed",
+        "reason": "The 2020 neighborhood tabulation areas are drawn once for each census and do not change between them."
+      },
+      "governing_body_proceedings.json": {
+        "kept": "changed-by-hand",
+        "reason": "Proceedings and agendas of a few boards, taken from their own pages in August 2026. No job adds to them."
+      },
+      "institution_petition_procedures.json": {
+        "kept": "changed-by-hand",
+        "reason": "How to petition each City body for a rule, reviewed September 5, 2026. No job changes it."
+      },
+      "land_authority_summary.json": {
+        "kept": "rebuilt",
+        "step": "land-authority-summary"
+      },
+      "land_expedited_corpus.json": {
+        "kept": "changed-by-hand",
+        "reason": "A set of expedited land use projects that the page about the faster review uses as examples."
+      },
+      "land_filing_evidence_summary.json": {
+        "kept": "changed-by-hand",
+        "reason": "Empty until a filing or a watched section is recorded. The page then shows nothing and says so."
+      },
+      "land_outcomes_seed.json": {
+        "kept": "rebuilt",
+        "step": "land-authority-summary"
+      },
+      "land_procedure_profiles.json": {
+        "kept": "changed-by-hand",
+        "reason": "Stages of land use and other City procedure, written from the law. No job changes them."
+      },
+      "land_project_map_points.json": {
+        "kept": "rebuilt",
+        "step": "land-project-map-points"
+      },
+      "land_review_regimes.json": {
+        "kept": "changed-by-hand",
+        "reason": "Stages of land use and other City procedure, written from the law. No job changes them."
+      },
+      "later_housing_activity.json": {
+        "kept": "refreshed",
+        "job": "nightly-data-update",
+        "record_kind": "later_housing"
+      },
+      "leads.json": {
+        "kept": "changed-by-hand",
+        "reason": "No copy is published. The site answered that it has none on December 30, 2026."
+      },
+      "legal_code/manifest.json": {
+        "kept": "refreshed",
+        "job": "small-city-files",
+        "record_kind": "legal_code"
+      },
+      "legal_code/search.json": {
+        "kept": "refreshed",
+        "job": "small-city-files",
+        "record_kind": "legal_code"
+      },
+      "legislative_matter_index.json": {
+        "kept": "rebuilt",
+        "step": "legislative-matters"
+      },
+      "legislative_matter_lookup.json": {
+        "kept": "rebuilt",
+        "step": "legislative-matters"
+      },
+      "lobbying_awards_index/manifest.json": {
+        "kept": "refreshed",
+        "job": "small-city-files",
+        "record_kind": "lobbying_reports"
+      },
+      "lobbying_filings/client_vendor_links.json": {
+        "kept": "refreshed",
+        "job": "small-city-files",
+        "record_kind": "lobbying_reports"
+      },
+      "meetings.json": {
+        "kept": "fixed",
+        "reason": "A path on a community board's own website, not a file of ours. The meeting calendar job reads it."
+      },
+      "mih_project_lookup.json": {
+        "kept": "refreshed",
+        "job": "small-city-files",
+        "record_kind": "inclusionary_housing"
+      },
+      "neighborhood_gazetteer.json": {
+        "kept": "refreshed",
+        "job": "nightly-data-update",
+        "record_kind": "neighborhoods"
+      },
+      "non_council_outcome_lookup.json": {
+        "kept": "changed-by-hand",
+        "reason": "Ten notices followed to a decision at a community board. The file says it is a sample. No job adds to it."
+      },
+      "non_council_outcome_sources/board_source_inventory.json": {
+        "kept": "rebuilt",
+        "step": "board-graph-census"
+      },
+      "non_council_outcome_sources/source_registry.json": {
+        "kept": "rebuilt",
+        "step": "board-graph-census"
+      },
+      "notice_mandate_backlinks_lookup.json": {
+        "kept": "rebuilt",
+        "step": "notice-mandate-backlinks"
+      },
+      "nyc_commodity_l3_categories.json": {
+        "kept": "rebuilt",
+        "step": "procurement-code-manifest"
+      },
+      "nys_vendor_relationship_release.json": {
+        "kept": "changed-by-hand",
+        "reason": "No copy is published. The site answered that it has none on December 30, 2026."
+      },
+      "ontology_inventory_baseline.json": {
+        "kept": "fixed",
+        "reason": "The agencies, records and links held on August 2, 2026, kept as the baseline that later changes are counted from."
+      },
+      "parcel-geography/manifest.json": {
+        "kept": "refreshed",
+        "job": "boundaries",
+        "record_kind": "parcels"
+      },
+      "passport_sources/retained_contract_families.json": {
+        "kept": "changed-by-hand",
+        "reason": "Facts from the text of a few named contracts, last written in September 2026. No job adds to them."
+      },
+      "payroll_title_warehouse_lookup.json": {
+        "kept": "refreshed",
+        "job": "small-city-files",
+        "record_kind": "payroll_titles"
+      },
+      "people_domain_observations.json": {
+        "kept": "refreshed",
+        "job": "nightly-data-update",
+        "record_kind": "council_votes"
+      },
+      "performance-classification-manifest.v1.json": {
+        "kept": "rebuilt",
+        "step": "capability-topology"
+      },
+      "performance-coverage-contract.v1.json": {
+        "kept": "changed-by-hand",
+        "reason": "Settings chosen for this site, not City data. They change only when someone edits them."
+      },
+      "performance-operator-labels.v1.json": {
+        "kept": "changed-by-hand",
+        "reason": "Settings chosen for this site, not City data. They change only when someone edits them."
+      },
+      "performance-release.json": {
+        "kept": "fixed",
+        "reason": "Written into the site when it is built, so it always names the build being served."
+      },
+      "performance-validation-allowlist.v1.json": {
+        "kept": "changed-by-hand",
+        "reason": "Settings chosen for this site, not City data. They change only when someone edits them."
+      },
+      "procurement_code_catalog_manifest.json": {
+        "kept": "rebuilt",
+        "step": "procurement-code-manifest"
+      },
+      "procurement_codes/nyc-commodity-categories.json": {
+        "kept": "rebuilt",
+        "step": "procurement-code-manifest"
+      },
+      "procurement_contract_lifecycle.json": {
+        "kept": "changed-by-hand",
+        "reason": "Facts from the text of a few named contracts, last written in September 2026. No job adds to them."
+      },
+      "procurement_contract_service_geography.json": {
+        "kept": "changed-by-hand",
+        "reason": "Facts from the text of a few named contracts, last written in September 2026. No job adds to them."
+      },
+      "procurement_contract_substance.json": {
+        "kept": "changed-by-hand",
+        "reason": "Facts from the text of a few named contracts, last written in September 2026. No job adds to them."
+      },
+      "procurement_contract_substance_access.json": {
+        "kept": "changed-by-hand",
+        "reason": "Facts from the text of a few named contracts, last written in September 2026. No job adds to them."
+      },
+      "procurement_contract_substance_role_corpus.json": {
+        "kept": "changed-by-hand",
+        "reason": "Facts from the text of a few named contracts, last written in September 2026. No job adds to them."
+      },
+      "procurement_oversight_indicators.json": {
+        "kept": "not-refreshed",
+        "reason": "Figures worked out from payments, bids, audits and subcontractor records. No job works them out again.",
+        "record_kind": "oversight_notices"
+      },
+      "procurement_oversight_pages.json": {
+        "kept": "not-refreshed",
+        "reason": "Figures worked out from payments, bids, audits and subcontractor records. No job works them out again.",
+        "record_kind": "oversight_notices"
+      },
+      "procurement_place_facts.json": {
+        "kept": "changed-by-hand",
+        "reason": "Facts from the text of a few named contracts, last written in September 2026. No job adds to them."
+      },
+      "procurement_plan_index.json": {
+        "kept": "rebuilt",
+        "step": "procurement-evidence"
+      },
+      "procurement_planning_payload.json": {
+        "kept": "refreshed",
+        "job": "procurement-refresh",
+        "record_kind": "procurement_plans"
+      },
+      "procurement_planning_thread_lookup.json": {
+        "kept": "refreshed",
+        "job": "procurement-refresh",
+        "record_kind": "procurement_plans"
+      },
+      "procurement_project_context.json": {
+        "kept": "refreshed",
+        "job": "nightly-data-update",
+        "record_kind": "construction_notice_projects"
+      },
+      "procurement_search_aliases.json": {
+        "kept": "changed-by-hand",
+        "reason": "Settings chosen for this site, not City data. They change only when someone edits them."
+      },
+      "procurement_spine_sources.json": {
+        "kept": "refreshed",
+        "job": "procurement-refresh",
+        "record_kind": "passport_contracts"
+      },
+      "property_cross_domain_lookup.json": {
+        "kept": "rebuilt",
+        "step": "property-cross-domain"
+      },
+      "property_disposition_timing_model.json": {
+        "kept": "not-refreshed",
+        "reason": "An estimate worked out from past City records. No job reads those records again, so the data health page shows how old they are.",
+        "record_kind": "property_sale_estimate"
+      },
+      "property_sources/property_disposition_history.json": {
+        "kept": "not-refreshed",
+        "reason": "An estimate worked out from past City records. No job reads those records again, so the data health page shows how old they are.",
+        "record_kind": "property_sale_estimate"
+      },
+      "public_body_calendar_contracts.json": {
+        "kept": "changed-by-hand",
+        "reason": "Settings chosen for this site, not City data. They change only when someone edits them."
+      },
+      "regulatory_agenda.json": {
+        "kept": "changed-by-hand",
+        "reason": "Text of a few regulatory agendas and rule documents, taken August 28, 2026. No job adds to them."
+      },
+      "releases/procurement/head.json": {
+        "kept": "refreshed",
+        "job": "procurement-refresh",
+        "record_kind": "passport_solicitations"
+      },
+      "releases/procurement/history.json": {
+        "kept": "refreshed",
+        "job": "procurement-refresh",
+        "record_kind": "passport_solicitations"
+      },
+      "retroactive-proposed-contracts/live.json": {
+        "kept": "changed-by-hand",
+        "reason": "No copy is published. The site answered that it has none on December 30, 2026."
+      },
+      "retroactive-proposed-contracts/pending-clock.json": {
+        "kept": "refreshed",
+        "job": "procurement-refresh",
+        "record_kind": "award_notices"
+      },
+      "rule_versions.json": {
+        "kept": "changed-by-hand",
+        "reason": "Text of a few regulatory agendas and rule documents, taken August 28, 2026. No job adds to them."
+      },
+      "rules_adoption_lag_model.json": {
+        "kept": "not-refreshed",
+        "reason": "An estimate worked out from past City records. No job reads those records again, so the data health page shows how old they are.",
+        "record_kind": "rule_timing_estimate"
+      },
+      "sbs_certified_businesses/facets.json": {
+        "kept": "refreshed",
+        "job": "full-refresh",
+        "record_kind": "mwbe_certified_businesses"
+      },
+      "sbs_certified_businesses/names.json": {
+        "kept": "refreshed",
+        "job": "full-refresh",
+        "record_kind": "mwbe_certified_businesses"
+      },
+      "served_coverage_snapshot.json": {
+        "kept": "rebuilt",
+        "step": "served-coverage-snapshot"
+      },
+      "site_lifecycle/0000.json": {
+        "kept": "changed-by-hand",
+        "reason": "Links between records on a few long City projects, last written in September 2026. No job adds to them."
+      },
+      "site_lifecycle/manifest.json": {
+        "kept": "changed-by-hand",
+        "reason": "Links between records on a few long City projects, last written in September 2026. No job adds to them."
+      },
+      "site_lifecycle/reverse.json": {
+        "kept": "changed-by-hand",
+        "reason": "Links between records on a few long City projects, last written in September 2026. No job adds to them."
+      },
+      "source_contracts.json": {
+        "kept": "rebuilt",
+        "step": "source-health-public"
+      },
+      "source_health_public.json": {
+        "kept": "rebuilt",
+        "step": "source-health-public"
+      },
+      "subsidy_project_lookup.json": {
+        "kept": "changed-by-hand",
+        "reason": "Projects on the Economic Development Corporation's website, which refuses automated reads. A browser check answered on December 29, 2026."
+      },
+      "ulurp_recommendations_lookup.json": {
+        "kept": "refreshed",
+        "job": "small-city-files",
+        "record_kind": "borough_president_recommendations"
+      },
+      "vendor_footprint_coverage.json": {
+        "kept": "refreshed",
+        "job": "full-refresh",
+        "record_kind": "vendors"
+      },
+      "watch_templates.json": {
+        "kept": "changed-by-hand",
+        "reason": "Settings chosen for this site, not City data. They change only when someone edits them."
+      },
+      "zap_outcome_sources/verification_receipts/zap_api_outcomes_2026-07-30.json": {
+        "kept": "fixed",
+        "reason": "A record of what the City's land use portal answered on July 30, 2026, kept as evidence of how it was read then."
+      },
+      "zoning_statistics.json": {
+        "kept": "not-refreshed",
+        "reason": "An estimate worked out from past City records. No job reads those records again, so the data health page shows how old they are.",
+        "record_kind": "land_review_estimate"
+      }
+    }
+  }
 }

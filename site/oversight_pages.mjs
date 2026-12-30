@@ -163,7 +163,7 @@ const MEASURES = [
       };
     },
     note: (f) => `Orders with no such limit (${f.control_document_code}) fall on both sides of the same amounts. The letters are the codes Checkbook NYC prints for each kind of order.`,
-    read: (v, document) => ({ label: "Counted", on: document.generated_at }),
+    read: (v, reads) => ({ label: "Records read", on: reads.read_on }),
     sources: [["Checkbook NYC", "https://www.checkbooknyc.com/"]],
     measures: "City rules let an agency make a small purchase with less competition when the price stays at or under a ceiling: $20,000 for goods and most services, $35,000 for construction. This counts purchase orders priced within $100 below each ceiling and sets them beside orders priced within $100 above it. Orders of a kind that has no such ceiling are the comparison.",
     figures: (f) => {
@@ -207,7 +207,7 @@ const MEASURES = [
       };
     },
     note: (f) => `Of the subcontract records that are listed, ${of(f.reporting_gaps.no_payments_submitted_rows, f.reporting_gaps.total_sub_contract_rows)} (${percent(f.reporting_gaps.no_payments_submitted_row_share)}) show no payment reported.`,
-    read: (v, document) => ({ label: "Counted", on: document.generated_at }),
+    read: (v, reads) => ({ label: "Records read", on: reads.read_on }),
     sources: [["Checkbook NYC", "https://www.checkbooknyc.com/"]],
     measures: "Prime contractors on many City contracts report their subcontractors and what they pay them, and Checkbook NYC publishes those reports. This counts subcontract records with no payment reported, prime contracts that say they use subcontractors and list none, and prime contracts where the reported subcontractor payments in a year come to more than half of what the prime itself was paid.",
     figures: (f) => [
@@ -234,7 +234,7 @@ const MEASURES = [
       rows: Object.entries(d.full_window.renewal_chain_terms).map(([terms, chains]) => [cell(terms, terms), count(chains)]),
     }),
     note: (f) => `Another ${whole(f.lower_bound.renewal_awards_not_linked)} renewal awards could not be followed back to an earlier term, so the true counts are higher.`,
-    read: (v, document) => ({ label: "Counted", on: document.generated_at }),
+    read: (v, reads) => ({ label: "Records read", on: reads.read_on }),
     sources: [["Checkbook NYC", "https://www.checkbooknyc.com/"]],
     measures: "Some contracts are renewed in place of a new competition. This follows each renewal back to the contract it renews, using the contract number the City prints, and counts how long each chain of renewals runs.",
     figures: (f) => [
@@ -266,7 +266,7 @@ const MEASURES = [
     }),
     note: (f) => `Another ${whole(f.schedule.unforecasted_schedule_units)} projects give no forecast completion date and are not counted.`,
     lookup: ["Look up one project", "/capital-projects/"],
-    read: (v, document) => ({ label: "Counted", on: document.generated_at }),
+    read: (v, reads) => ({ label: "Records read", on: reads.read_on }),
     sources: [["Capital Projects Dashboard, NYC Open Data", "https://data.cityofnewyork.us/d/fb86-vt7u"]],
     measures: "The City publishes a report on its capital projects several times a year. This compares each project's earliest and latest reported budget and completion date.",
     figures: (f) => [
@@ -364,7 +364,7 @@ const MEASURES = [
       };
     },
     note: (f) => `Another ${whole(f.implementation.total_recommendations - f.implementation.applicable_recommendations)} recommendations no longer apply or have no outcome listed and are not counted.`,
-    read: (v, document) => ({ label: "Counted", on: document.generated_at }),
+    read: (v, reads) => ({ label: "Records read", on: reads.read_on }),
     sources: [["Audit Recommendations Tracker, NYC Comptroller", "https://comptroller.nyc.gov/services/for-the-public/audit/audit-recommendations-tracker/"]],
     measures: "The City Comptroller audits agencies and publishes each recommendation with the agency's response and whether it was carried out. This counts them by outcome.",
     figures: (f) => [
@@ -451,7 +451,7 @@ const MEASURES = [
       ],
     }),
     note: (f) => `${of(f.solicitation_changes.read_cleanly, f.solicitation_changes.documents)} follow-up documents could be read in full. Changes on the scanned pages of the others are not counted.`,
-    read: (v, document) => ({ label: "Counted", on: document.generated_at }),
+    read: (v, reads) => ({ label: "Records read", on: reads.read_on }),
     sources: [
       ["Solicitation documents, City Record Online", "https://a856-cityrecord.nyc.gov/"],
       ["M/WBE reports, Small Business Services", "https://www.nyc.gov/site/sbs/businesses/mwbe-reports.page"],
@@ -573,7 +573,7 @@ const MEASURES = [
       };
     },
     note: () => "The City's list marks a lot leased and names no landlord, so an owner here may not be the party the City pays.",
-    read: (v, document) => ({ label: "Counted", on: document.generated_at }),
+    read: (v, reads) => ({ label: "Records read", on: reads.read_on }),
     sources: [
       ["City Owned and Leased Property, NYC Open Data", "https://data.cityofnewyork.us/d/fn4k-qyk2"],
       ["Recorded deeds (ACRIS), NYC Open Data", "https://data.cityofnewyork.us/d/bnx9-e6tj"],
@@ -721,7 +721,7 @@ const MEASURES = [
       ],
     }),
     note: (f) => `${whole(f.june_registrations)} registrations (${percent(f.june_registration_share)}) fall in June, ${Number(f.june_surge_against_a_uniform_month).toFixed(1)} times an even month's share, and ${whole(f.june_surge_agencies_flagged)} agencies show that June surge. ${whole(f.registered_more_than_365_days_clean_standard)} ordinary contracts, worth ${dollars(f.registered_more_than_365_days_current_usd)}, were registered more than a year after the start date.`,
-    read: (v, document) => ({ label: "Counted", on: document.generated_at }),
+    read: (v, reads) => ({ label: "Records read", on: reads.read_on }),
     sources: [["Checkbook NYC", "https://www.checkbooknyc.com/"]],
     measures: "Checkbook NYC prints a start date, an end date and a registration date on each prime contract. This counts contracts registered after the start date, contracts registered after the end date, and how many of those registrations fall in June. Ordinary contracts are counted beside Council and borough discretionary awards, master agreements, public utilities, required or exempt purchases, and purchases from other governments, because those groups follow different registration calendars.",
     figures: (f) => [
@@ -1086,8 +1086,9 @@ function finding(document, measure, project) {
     title: measure.title(figures),
     answer: measure.answer(figures, detail, vintage),
     table: measure.table(figures, detail),
+    agencyTable: document.indicators[measure.id].agency_rows,
     note: measure.note(figures, detail),
-    read: measure.read(vintage, document),
+    read: measure.read(vintage, document.indicators[measure.id].source_reads),
     dated: measure.dated(vintage),
     measures: measure.measures,
     figures: measure.figures(figures, detail),
@@ -1108,13 +1109,78 @@ function answerTable(table) {
     : "";
   const numeric = table.head.map((_, index) => index > 0 && table.rows.some((row) => typeof row[index] === "object"));
   const mark = (index) => (numeric[index] ? ' class="num"' : "");
-  const head = table.head.map((text, index) => `<th scope="col"${mark(index)}>${escapeHtml(text)}</th>`).join("");
+  const head = table.head.map((text, index) => {
+    const help = table.help ? ` aria-describedby="agency-column-${index}"` : "";
+    return `<th scope="col"${mark(index)}${help}>${escapeHtml(text)}</th>`;
+  }).join("");
   const body = table.rows.map((row) => `<tr>${row.map((value, index) => (index === 0
     ? `<th scope="row">${escapeHtml(cellText(value))}</th>`
     : `<td${mark(index)}>${escapeHtml(cellText(value))}</td>`)).join("")}</tr>`).join("\n");
   return `<div class="oversight-scroll" tabindex="0" role="region" aria-label="${escapeHtml(table.caption)}"><table class="oversight-table"><caption>${escapeHtml(table.caption)}${tag}</caption><thead><tr>${head}</tr></thead><tbody>
 ${body}
 </tbody></table></div>`;
+}
+
+const AGENCY_COLUMN_LABELS = {
+  agency: "Agency",
+  notices: "Notices",
+  with_due_date: "With a due date",
+  expired_or_same_day: "Due on or before start",
+  short_window: "Due in 1–7 days",
+  special_case_or_noncompetitive: "Special case or non-competitive",
+  short_or_expired_share: "Short or expired share",
+  special_case_share: "Special case or non-competitive share",
+  dated_registrations: "Dated registrations",
+  over_30_days_late: "Over 30 days after start",
+  over_90_days_late: "Over 90 days after start",
+  over_365_days_late: "Over 365 days after start",
+  registered_after_end: "Registered after end",
+  june_registrations: "June registrations",
+  june_share: "June share",
+  small_base: "Share left out",
+  contracts: "Contracts",
+  noncompetitive_contracts: "Non-competitive contracts",
+  trend: "Trend",
+  trend_not_judged: "Trend left out",
+  contracts_since_baseline: "Contracts after 2015",
+  dollars_since_baseline: "Contract value after 2015",
+  first_time_vendor_dollar_share: "Share to first-time vendors",
+  returning_vendor_rate: "Share of vendors that returned",
+  five_year_runs: "Runs of five or more years",
+};
+
+function agencyCell(column, value) {
+  if (column === "trend") return value === null ? "too few to give a trend" : value.replaceAll("_", " ");
+  if (typeof value === "boolean") return value ? "Yes" : "No";
+  if (column.endsWith("_share") || column === "returning_vendor_rate") {
+    return { text: value === null ? "too few to give a share" : percent(value), value };
+  }
+  if (column === "dollars_since_baseline") {
+    const text = String(value).replace(/\B(?=(\d{3})+\.)/g, ",");
+    return { text: `$${text}`, value };
+  }
+  return typeof value === "number" ? { text: whole(value), value } : value;
+}
+
+function renderAgencyTable({ columns, fields, rows, notes }) {
+  const head = columns.map((column) => AGENCY_COLUMN_LABELS[column]);
+  const definitions = columns.map((column, index) => {
+    const help = fields[column].replace("City Record snapshot", "City Record files used here");
+    return `<dt>${escapeHtml(head[index])}</dt><dd id="agency-column-${index}">${escapeHtml(help)}</dd>`;
+  }).join("\n");
+  const table = answerTable({
+    caption: "Figures by agency",
+    head,
+    help: true,
+    rows: rows.map((row) => row.map((value, index) => agencyCell(columns[index], value))),
+  });
+  return `<section class="oversight-measure" id="every-agency" aria-labelledby="every-agency-title">
+<h2 id="every-agency-title">Every agency</h2>
+<details class="oversight-more"><summary>What the columns count</summary>
+<dl class="oversight-labels">${definitions}</dl></details>
+${table}
+<ul>${notes.map((note) => `<li>${escapeHtml(note)}</li>`).join("\n")}</ul>
+</section>`;
 }
 
 function csvCell(value) {
@@ -1201,6 +1267,7 @@ function renderFindingPage(item) {
 ${answerTable(item.table)}
 <p>${escapeHtml(item.note)}</p>
 <p class="oversight-links">${item.lookup ? `<a href="${item.lookup[1]}">${escapeHtml(item.lookup[0])}</a> · ` : ""}<a href="${item.href}table.csv" download="cityscroll-${item.slug}.csv">Download the table</a> · <a href="${item.href}#how-it-was-counted">How it was counted</a> · <a href="${item.href}#sources">Sources</a></p>
+${item.agencyTable ? `\n${renderAgencyTable(item.agencyTable)}` : ""}
 <h2>Cite it</h2>
 <p class="oversight-cite">CityScroll. "${escapeHtml(item.title)}." ${escapeHtml(readLine(item))} ${escapeHtml(item.url.replace("https://", ""))}</p>
 <section id="how-it-was-counted" class="oversight-measure">
@@ -1257,6 +1324,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--font-
 .oversight-labels dt{font-weight:700;margin-top:.7em}.oversight-labels dd{margin:0;color:var(--ink-soft)}
 .oversight-more{margin:1.1em 0 0}.oversight-more summary{cursor:pointer;font:600 14.5px/1.4 var(--ui);color:var(--oxblood);padding:6px 0}
 .oversight-scroll{overflow-x:auto}
+#every-agency .oversight-scroll{max-height:28rem;margin-top:1em}
 .oversight-more table{border-collapse:collapse;width:100%;font:14px/1.45 var(--ui);margin-top:6px}
 .oversight-more th,.oversight-more td{text-align:left;vertical-align:top;padding:6px 10px 6px 0;border-bottom:1px solid var(--rule)}
 .oversight-more caption{text-align:left;color:var(--ink-soft);padding:2px 0 6px}
@@ -1284,7 +1352,7 @@ function renderOversightList(document, findings) {
 <p class="node-kicker">City contracting</p>
 <h1>Where City contracting is worth a closer look</h1>
 <p class="oversight-lede">${countWord} findings counted from records that City, State and federal agencies publish. Each one shows where to start reading. The contracts, notices and filings behind a number settle what happened.</p>
-<p class="oversight-asof">Figures as of ${longDate(document.generated_at)}.</p>
+<p class="oversight-asof">Figures published ${longDate(document.generated_at)}. Each finding gives the day its records were read.</p>
 <ol class="oversight-list">
 ${items.join("\n")}
 </ol>
@@ -1300,6 +1368,7 @@ ${items.join("\n")}
 </section>
 <section class="oversight-measure" id="use-these-figures" aria-labelledby="use-these-figures-title">
 <h2 id="use-these-figures-title">Use these figures</h2>
+<p id="agency-tables">See Every agency for <a href="/oversight/short-deadlines/#every-agency">notice deadlines</a>, <a href="/oversight/retroactive-registration/#every-agency">contract registration dates</a>, <a href="/oversight/awards-without-competition/#every-agency">award methods</a> and <a href="/oversight/concentrated-markets/#every-agency">contract value by market</a>.</p>
 <p>The same figures, with fuller breakdowns, are open to programs at <a href="https://api.cityscroll.org/procurement/oversight"><code>api.cityscroll.org/procurement/oversight</code></a> and are described in the <a href="/api.html">API and feeds reference</a>. An assistant connected to CityScroll can answer questions about them; see <a class="ask-with-ai-link" href="/use-with-ai/">Ask with AI</a>.</p>
 <p>To read the records themselves, start from <a href="/browse/">Browse</a>.</p>
 </section>

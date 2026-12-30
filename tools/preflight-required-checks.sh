@@ -652,6 +652,9 @@ if [[ "$RUN_FULL" == "1" ]]; then
   run_banner "Unit tests (site + worker)" "Optional source-contract/network gates" \
     "node tools/verify_source_contracts.mjs"
   run_and_fail node tools/verify_source_contracts.mjs
+  run_banner "Unit family (static-standards)" "Every data file read is kept up to date" \
+    "node tools/verify_served_file_refresh.mjs"
+  run_and_fail node tools/verify_served_file_refresh.mjs
   run_and_fail python3 test/functional/capture_qr_share.py --land-canary
   # Agency constellation HTML is gitignored; generate it before the public
   # artifact copy so axe, demo-links, and hash-route checks hit the same

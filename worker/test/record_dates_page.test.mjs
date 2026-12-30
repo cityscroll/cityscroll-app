@@ -1,22 +1,25 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
 import { RECORD_KINDS } from "../../capabilities/record_dates.mjs";
 import { RECORD_DATE_READINGS } from "../../capabilities/record_date_readings.mjs";
 import { MCP_TOOLS } from "../../capabilities/mcp_tool_declarations.mjs";
 import { handleRecordDatesPage, readRecordDates, recordDateRows, renderRecordDatesPage } from "../../site/record_dates_page.mjs";
 import { callTool } from "../src/mcp.mjs";
-import { handleRecordDates } from "../src/record_dates.mjs";
+import { handleRecordDates, readServedFile } from "../src/record_dates.mjs";
 import { createRemoteMcpFixtureEnv } from "./remote_mcp_fixture.mjs";
 import { vendorPaymentsDataPlane } from "./vendor_payments_fixture.mjs";
 import { committedPayrollTitleMartFloor } from "../src/lib/payroll_title_mart_kv.mjs";
 
 const pageRequest = new Request("https://cityscroll.org/data-health/");
+const committedPath = (path) => new URL(`../../site${path}`, import.meta.url);
+const committedFile = async (path) => JSON.parse(readFileSync(committedPath(path), "utf8"));
 const rowsOf = (html) => [...html.matchAll(/data-record-kind="([^"]+)" data-state="([^"]+)"/g)].map(([, kind, state]) => [kind, state]);
 
 test("the page shows the dates the connector tools and release heads return, and nothing else", async () => {
   const fixture = createRemoteMcpFixtureEnv();
   try {
-    const served = await readRecordDates((url) => handleRecordDates(new Request(url), fixture.env, { nowMs: Date.parse("2026-12-29T18:00:00Z") }));
+    const served = await readRecordDates((url) => handleRecordDates(new Request(url), fixture.env, { nowMs: Date.parse("2026-12-29T18:00:00Z"), readFile: committedFile }));
     let compared = 0;
     let groupCompared = 0;
     for (const reading of RECORD_DATE_READINGS) {
@@ -26,6 +29,13 @@ test("the page shows the dates the connector tools and release heads return, and
           assert.ok(row?.last_read_at, `${reading.id} ${kind} carries a release-head date`);
           assert.equal(row.state, "current", `${reading.id} ${kind} is current in fixture`);
           groupCompared += 1;
+        }
+        continue;
+      }
+      if (reading.files) {
+        for (const kind of reading.kinds) {
+          const row = served.find((candidate) => candidate.kind === kind);
+          assert.ok(row?.last_read_at || !existsSync(committedPath(reading.files[kind].path)), `${kind} says when its file was read`);
         }
         continue;
       }
@@ -54,6 +64,8 @@ test("every reading asks a valid tool or release group and lists kinds no other 
       assert.deepEqual(reading.kinds, Object.values(reading.members), `${reading.id} kinds match members`);
     } else if (reading.datasets) {
       assert.deepEqual(reading.kinds, Object.values(reading.datasets), `${reading.id} kinds match datasets`);
+    } else if (reading.files) {
+      assert.deepEqual(reading.kinds, Object.keys(reading.files), `${reading.id} kinds match files`);
     } else if (!reading.store) {
       const tool = MCP_TOOLS.find(({ name }) => name === reading.tool);
       assert.ok(tool, reading.tool);
@@ -123,4 +135,32 @@ test("payroll by job title is dated by the daily read, not by the copy built int
   const response = await handleRecordDates(new Request("https://api.cityscroll.org/record-dates?of=payroll-titles"),
     { ALERT_STATE: { get: async () => JSON.stringify(record) } }, { nowMs: Date.parse("2026-12-30T00:00:00Z") });
   assert.deepEqual((await response.json()).record_dates.map(({ last_read_at: read, state }) => [read, state]), [["2026-12-29T13:00:05.000Z", "current"]]);
+});
+
+test("a published file is dated from the data store, and any other from the site", async () => {
+  const asked = [];
+  const fetchImpl = async (url) => { asked.push(url); return Response.json({ as_of: "2026-09-06" }); };
+  const readReleased = async (_env, url) => {
+    if (url.endsWith("/data/award_registration_dwell_lookup.json")) return { payload: { generated_at: "2026-08-04T02:27:32.315Z" } };
+    throw new Error("not published");
+  };
+  assert.equal((await readServedFile("/data/award_registration_dwell_lookup.json", {}, { readReleased, fetchImpl })).generated_at, "2026-08-04T02:27:32.315Z");
+  assert.deepEqual(asked, [], "the site does not hold it");
+  assert.equal((await readServedFile("/data/community_board_minutes_gap.json", {}, { readReleased, fetchImpl })).as_of, "2026-09-06");
+  assert.deepEqual(asked, ["https://cityscroll.org/data/community_board_minutes_gap.json"]);
+});
+
+test("a file kept with the site gives the date written in it, and one that is missing stays unchecked", async () => {
+  const request = new Request("https://api.cityscroll.org/record-dates?of=site-files");
+  const readFile = async (path) => {
+    if (path.includes("minutes")) return { as_of: "2026-09-06" };
+    if (path.includes("context")) return { source_scope: { solicitations: { extract_date: "2026-12-30" } } };
+    throw new Error("not served");
+  };
+  const response = await handleRecordDates(request, {}, { readFile, nowMs: Date.parse("2026-12-30T12:00:00Z") });
+  const states = Object.fromEntries((await response.json()).record_dates.map((row) => [row.kind, [row.last_read_at, row.state]]));
+  assert.equal(response.headers.get("cache-control"), "no-store");
+  assert.deepEqual(states.board_minutes_check, ["2026-09-06", "behind"]);
+  assert.deepEqual(states.construction_notice_projects, ["2026-12-30", "current"]);
+  assert.deepEqual(states.rule_timing_estimate, [null, "unknown"]);
 });

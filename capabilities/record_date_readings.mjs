@@ -4,6 +4,8 @@
 // page still lists when that source cannot be checked.
 
 const reading = (id, tool, args, kinds) => Object.freeze({ id, tool, arguments: Object.freeze(args), kinds: Object.freeze(kinds) });
+// An answer that comes in pages is asked for all of them, and a kind takes its oldest date.
+const pagedReading = (id, tool, pages, kinds) => Object.freeze({ ...reading(id, tool, pages[0], kinds), pages: Object.freeze(pages.map((page) => Object.freeze(page))) });
 const groupReading = (id, group, members) => Object.freeze({
   id,
   group,
@@ -13,6 +15,16 @@ const groupReading = (id, group, members) => Object.freeze({
 // Datasets published on their own, outside a release group. The release is named
 // by the time its source was read.
 const datasetReading = (id, datasets) => Object.freeze({ id, datasets: Object.freeze({ ...datasets }), kinds: Object.freeze(Object.values(datasets)) });
+
+// Files kept with the site rather than published on their own. Each one says
+// inside when its source was read, and the served copy is the one asked. A
+// published dataset is named by its id when its release is newer than its contents.
+const servedPath = (name) => (name.startsWith("/") ? name : `/data/${name.replaceAll("-", "_")}.json`);
+const fileReading = (id, files) => Object.freeze({
+  id,
+  files: Object.freeze(Object.fromEntries(Object.entries(files).map(([kind, [path, field]]) => [kind, Object.freeze({ path: servedPath(path), field })]))),
+  kinds: Object.freeze(Object.keys(files)),
+});
 
 // A question that matches nothing dates the whole collection, not one row of it.
 const MATCHES_NOTHING = "zzqx zzqx";
@@ -47,7 +59,18 @@ export const RECORD_DATE_READINGS = Object.freeze([
   reading("bids", "browse_bid_openings", { agency: "DOT", limit: 1 }, ["bid_openings"]),
   reading("capital-projects", "get_capital_project", { project: "RED-366" }, ["capital_projects"]),
   reading("mta-contracts", "get_mta_contracts", { contract: "C3PSC-96-2439" }, ["mta_annual_contracts"]),
-  reading("oversight", "get_procurement_oversight", {}, ["procurement_indicators"]),
+  pagedReading("oversight", "get_procurement_oversight", [{}, { offset: 12 }], [
+    "oversight_contracts",
+    "oversight_notices",
+    "oversight_bids",
+    "oversight_bid_documents",
+    "oversight_registers",
+    "oversight_capital",
+    "oversight_property",
+    "oversight_audits",
+    "oversight_lobbying",
+    "oversight_nonprofits",
+  ]),
   reading("organizations", "browse_organizations", { kind: "agency", limit: 1 }, ["organizations"]),
   groupReading("civic-filings", "civic", {
     "official-cfb-influence": "campaign_committees",
@@ -62,6 +85,13 @@ export const RECORD_DATE_READINGS = Object.freeze([
     "nys-dol-contractor-registry": "state_contractors",
     "dos-entities": "state_entities",
   }),
+  groupReading("land-lot-files", "residual_buildings_dob_parcels", {
+    "e-designation-project-digest": "environmental_designations",
+    "later-housing-activity": "later_housing",
+  }),
+  groupReading("neighborhood-names", "residual_geography_boundaries", {
+    "neighborhood-gazetteer": "neighborhoods",
+  }),
   datasetReading("background-files", {
     "dob-cofo-lookup": "certificates_of_occupancy",
     "tax-lien-sale-bbl": "tax_lien_sales",
@@ -69,9 +99,23 @@ export const RECORD_DATE_READINGS = Object.freeze([
     "exam-certification-constellation": "exam_certifications",
     "official-lobby-influence-lookup": "lobbying_reports",
     "agency-lobbying-funding": "council_funding",
+    "agency-fiscal-context": "agency_finances",
     "legal-code": "legal_code",
     "official-committee-memberships-lookup": "council_committee_memberships",
     "ulurp-recommendations-lookup": "borough_president_recommendations",
+  }),
+  datasetReading("plans-and-companies", {
+    "procurement-planning-payload": "procurement_plans",
+    "entity-intelligence-lookup": "vendors",
+  }),
+  fileReading("site-files", {
+    construction_notice_projects: ["/data/procurement_project_context.json", "source_scope.solicitations.extract_date"],
+    open_contract_addresses: ["/data/contract_action_address_locations.json", "built_at"],
+    board_minutes_check: ["/data/community_board_minutes_gap.json", "as_of"],
+    registration_wait_estimate: ["award-registration-dwell-lookup", "generated_at"],
+    rule_timing_estimate: ["/data/rules_adoption_lag_model.json", "source.observed_at"],
+    property_sale_estimate: ["/data/property_sources/property_disposition_history.json", "observed_at"],
+    land_review_estimate: ["/data/zoning_statistics.json", "generated_at"],
   }),
   Object.freeze({ id: "payroll-titles", store: "payroll_titles", kinds: Object.freeze(["payroll_titles"]) }),
   reading("search", "search_federated", { query: MATCHES_NOTHING, limit: 1, scope: ["consultations", "parcels"] }, ["consultations", "parcels"]),

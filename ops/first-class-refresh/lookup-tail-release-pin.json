@@ -130,17 +130,7 @@
         }
       ]
     },
-    {
-      "dataset_id": "mih-project-lookup",
-      "release_id": "20261213T152018Z-a7455df21816",
-      "files": [
-        {
-          "path": "site/data/mih_project_lookup.json",
-          "sha256": "2d8034ff137ba3352a336afc817b40b3b7578d7b1d0c036f8b791e03177efbed",
-          "bytes": 287328
-        }
-      ]
-    },
+    {"dataset_id":"mih-project-lookup","release_id":"20261230T005806Z-7438c37c8815","files":[{"path":"site/data/mih_project_lookup.json","sha256":"f92019d0c5f875b32c8465ea17ee28dbf76e410db25e86a6080468d9203df1d3","bytes":304280}]},
     {
       "dataset_id": "mta-plan-holders",
       "release_id": "20261213T152023Z-67490c31f14f",
@@ -512,28 +502,8 @@
         }
       ]
     },
-    {
-      "dataset_id": "official-committee-memberships-lookup",
-      "release_id": "20261213T152046Z-bcf1bbcb161c",
-      "files": [
-        {
-          "path": "site/data/official_committee_memberships_lookup.json",
-          "sha256": "9491c898e3fa0f8d55121efd99681f7742c0a37ccb24b3bb04b23f9e9a0cef6b",
-          "bytes": 183180
-        }
-      ]
-    },
-    {
-      "dataset_id": "official-lobby-influence-lookup",
-      "release_id": "20261213T152051Z-1fedde1091d2",
-      "files": [
-        {
-          "path": "site/data/official_lobby_influence_lookup.json",
-          "sha256": "180bff23725dd7609abcfdefa9e8f1206e080586c9dc2e479bc68b1c53c48898",
-          "bytes": 1501451
-        }
-      ]
-    },
+    {"dataset_id":"official-committee-memberships-lookup","release_id":"20261230T005812Z-42c4be0f165b","files":[{"path":"site/data/official_committee_memberships_lookup.json","sha256":"e7702f5c5a56828aedcd50d95d327d2baec22cbf43bf25cb2e044514578b6eef","bytes":1071307}]},
+    {"dataset_id":"official-lobby-influence-lookup","release_id":"20261230T011639Z-0d2d8cd69c18","files":[{"path":"site/data/official_lobby_influence_lookup.json","sha256":"2b2f996791521a405bc88a039d5f17959483bb643429dcbbb74f95554ba9e6e3","bytes":5519301}]},
     {
       "dataset_id": "payroll-title-warehouse-lookup",
       "release_id": "20261213T152056Z-c43b30ac7987",
@@ -593,17 +563,7 @@
       ]
     },
     {"dataset_id":"staffing-exams","release_id":"20261229T103531Z-060b5ecfea65","files":[{"path":"site/data/staffing_exams.json","sha256":"56c9a9af119d06f72b6f49f4699ff699c7e2d7402c602587a735adb9f8ebcc14","bytes":1281713}]},
-    {
-      "dataset_id": "ulurp-recommendations-lookup",
-      "release_id": "20261213T152139Z-52c7fd32b567",
-      "files": [
-        {
-          "path": "site/data/ulurp_recommendations_lookup.json",
-          "sha256": "2447122d63207130dea2100e7105dcee3e1bcbbdf7718426c743c2202e253436",
-          "bytes": 190270
-        }
-      ]
-    },
+    {"dataset_id":"ulurp-recommendations-lookup","release_id":"20261230T005818Z-6ffe3e44575f","files":[{"path":"site/data/ulurp_recommendations_lookup.json","sha256":"ca02fb98e1c5a8b15ea6aa6847931dbc78454a654c9e26662894dfbb4cc3187a","bytes":190270}]},
     {
       "dataset_id": "zap-projects-warehouse-lookup",
       "release_id": "20261229T014043Z-27eddf9bc635",

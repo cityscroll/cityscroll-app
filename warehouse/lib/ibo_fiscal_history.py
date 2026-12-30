@@ -25,54 +25,19 @@ from typing import Any, Iterable
 
 from xlsx_cells import Cell, Workbook, WorkbookStructureError
 
-YEAR_COLUMNS = tuple(
-    # Excel columns B through AR, the 43 fiscal years in the current IBO files.
-    [
-        "B",
-        "C",
-        "D",
-        "E",
-        "F",
-        "G",
-        "H",
-        "I",
-        "J",
-        "K",
-        "L",
-        "M",
-        "N",
-        "O",
-        "P",
-        "Q",
-        "R",
-        "S",
-        "T",
-        "U",
-        "V",
-        "W",
-        "X",
-        "Y",
-        "Z",
-        "AA",
-        "AB",
-        "AC",
-        "AD",
-        "AE",
-        "AF",
-        "AG",
-        "AH",
-        "AI",
-        "AJ",
-        "AK",
-        "AL",
-        "AM",
-        "AN",
-        "AO",
-        "AP",
-        "AQ",
-        "AR",
-    ]
+PUBLISHER_ERRORS = frozenset(
+    {"#value!", "#ref!", "#div/0!", "#name?", "#n/a", "#num!", "#null!"}
 )
+
+
+def _column_letters(index: int) -> str:
+    """Letters of the 1-based worksheet column, so 2 is B and 28 is AB."""
+
+    letters = ""
+    while index:
+        index, rest = divmod(index - 1, 26)
+        letters = chr(65 + rest) + letters
+    return letters
 
 
 def _normal_label(value: str | None) -> str:
@@ -97,6 +62,10 @@ def _decimal_number(raw: str, *, coordinate: str) -> tuple[float | None, str, li
     lowered = source.casefold()
     if lowered in {"-", "–", "—", "n/a", "na", "not available", "suppressed"}:
         return None, "publisher_missing_or_suppressed", []
+    if lowered in PUBLISHER_ERRORS:
+        # The publisher's own formula failed. The FY2024 workbook has one such
+        # cell. The value is unknown, and the stored text stays beside it.
+        return None, "publisher_formula_error", []
 
     markers: list[str] = []
     # Footnote marks appended to an otherwise numeric cell are retained as
@@ -177,7 +146,7 @@ def _validate_year_header(
     sheet = workbook.sheet(sheet_name)
     years: list[tuple[int, str]] = []
     for index, expected in enumerate(expected_years):
-        column = YEAR_COLUMNS[index]
+        column = _column_letters(index + 2)
         ref = f"{column}{header_row}"
         raw = sheet.get(header_row, {}).get(ref)
         if raw is None or not raw.has_value or not (raw.raw_value or "").strip():
@@ -195,7 +164,7 @@ def _validate_year_header(
             )
         years.append((value, column))
 
-    expected_columns = set(YEAR_COLUMNS[: len(expected_years)])
+    expected_columns = {column for _, column in years}
     for column, cells in sheet.get(header_row, {}).items():
         match = re.match(r"([A-Z]+)\d+$", column)
         if not match or not cells.has_value or not (cells.raw_value or "").strip():
@@ -372,8 +341,13 @@ def parse_expenditures(
                         value=value,
                     )
                 )
-        separator = sheet.get(row + 6, {})
-        if any(cell.has_value and (cell.raw_value or "").strip() for cell in separator.values()):
+        separator = [
+            cell for cell in sheet.get(row + 6, {}).values() if cell.has_value and (cell.raw_value or "").strip()
+        ]
+        # The FY2024 workbook writes one agency's name twice, in the blank row
+        # and in its own. A row that only repeats the next name holds no data.
+        repeats_next = [cell.ref for cell in separator] == [f"A{row + 6}"] and _cell_label(sheet, row + 6) == _cell_label(sheet, row + 7)
+        if separator and not repeats_next:
             raise WorkbookStructureError(
                 f"expected blank separator after {workbook.path.name}!{sheet_name}!A{row + 5}"
             )
@@ -675,6 +649,49 @@ def _materialize_duckdb(csv_path: Path, db_path: Path) -> dict[str, Any]:
     }
 
 
+def manifest_for_new_workbooks(
+    base: dict[str, Any], *, directory: Path, read_at: str, last_modified: dict[str, str]
+) -> dict[str, Any]:
+    """Describe newly read workbooks by the last verified manifest's structure.
+
+    Sheets, titles, units and labels stay as they were, so `ingest` still refuses
+    a workbook whose structure moved. Only the bytes, the dates and the fiscal
+    years change. The years must run down without a gap to the same first year,
+    and must not end earlier than the years already held.
+    """
+
+    manifest = json.loads(json.dumps(base))
+    for source in manifest["workbooks"]:
+        path = directory / source["path"]
+        book = Workbook(path)
+        try:
+            header = book.sheet(source["sheet"]).get(source["header_row"], {})
+        finally:
+            book.close()
+        years: list[int] = []
+        while True:
+            cell = header.get(f"{_column_letters(len(years) + 2)}{source['header_row']}")
+            text = str(cell.raw_value or "").strip() if cell and cell.has_value else ""
+            if not text.isdigit():
+                break
+            years.append(int(text))
+        held = source["fiscal_years"]
+        if not years or years != list(range(years[0], held[-1] - 1, -1)) or years[0] < held[0]:
+            raise WorkbookStructureError(
+                f"{path.name} has fiscal years {years[:1]}..{years[-1:]}, and the last verified workbook has {held[0]}..{held[-1]}"
+            )
+        source["fiscal_years"] = years
+        source["publisher_vintage"] = f"FY{years[0]}"
+        source["publisher_update_note"] = f"The workbook linked by the IBO data center on {read_at[:10]} ends with FY{years[0]}."
+        source["publisher_file_last_modified"] = last_modified[source["id"]]
+        source["http_last_modified"] = last_modified[source["id"]]
+        source["sha256"] = _sha256(path)
+    manifest["retrieval_timestamp"] = read_at
+    manifest["publisher_vintage"] = min(source["publisher_vintage"] for source in manifest["workbooks"])
+    manifest.pop("relocation", None)
+    return manifest
+
+
 def ingest(
     *,
     root: Path,
@@ -794,9 +811,20 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--read-at", help="Describe the workbooks now beside the manifest as read at this time, and update it")
+    parser.add_argument("--last-modified", action="append", default=[], metavar="WORKBOOK_ID=TIME")
     parser.add_argument("--duckdb", type=Path, default=None, help="Optional DuckDB catalog path for inspection")
     args = parser.parse_args(argv)
     try:
+        if args.read_at:
+            path = args.manifest.resolve()
+            manifest = manifest_for_new_workbooks(
+                json.loads(path.read_text(encoding="utf-8")),
+                directory=path.parent,
+                read_at=args.read_at,
+                last_modified=dict(row.split("=", 1) for row in args.last_modified),
+            )
+            path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         receipt = ingest(
             root=args.root.resolve(),
             manifest_path=args.manifest.resolve(),

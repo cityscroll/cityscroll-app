@@ -157,9 +157,10 @@ test("the newest measures explain their terms and accuse nobody", () => {
   }
 });
 
-test("a control that opens a table is a short label with no status in it", () => {
+test("controls that open tables or column help have short labels with no status in them", () => {
   const summaries = [...[...pages.values()].join("").matchAll(/<summary>([\s\S]*?)<\/summary>/g)].map((match) => match[1]);
-  assert.equal(summaries.length, 10);
+  assert.equal(summaries.filter((summary) => summary === "What the columns count").length, 4);
+  assert.equal(summaries.length, 14);
   for (const summary of summaries) {
     assert.doesNotMatch(summary, /</);
     assert.ok(summary.trim().split(/\s+/).length <= 4, summary);

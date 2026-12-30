@@ -3,6 +3,7 @@
 // name as Checkbook NYC prints it. A payment total is money the City paid. It is
 // never contract value, and the output says so in its own fields.
 
+import { readingDay } from "./reading_day.mjs";
 import { RESEARCH_STRUCTURED_MAX_BYTES, researchResponseBytes } from "./research_response_limits.mjs";
 
 export const VENDOR_PAYMENTS_CAPABILITY_ID = "vendor.payments.get";
@@ -287,7 +288,6 @@ const usd = (amount) => {
   return `${String(amount).startsWith("-") ? "-" : ""}$${BigInt(whole).toLocaleString("en-US")}.${part}`;
 };
 const many = (value, one, plural = `${one}s`) => `${Number(value).toLocaleString("en-US")} ${value === 1 ? one : plural}`;
-const day = (value) => String(value || "").slice(0, 10);
 
 function yearLine(year) {
   return `Fiscal ${year.fiscal_year}${year.complete === false ? " so far" : ""}: ${usd(year.amount_usd)} in ${many(year.payments, "payment")}`;
@@ -306,12 +306,12 @@ export function formatVendorPaymentsBlock(payments) {
   const finished = payments.by_year.filter((row) => row.complete);
   if (finished.length > 1) lines.push("By finished fiscal year:", ...finished.map((row) => `- ${yearLine(row)}`));
   const running = payments.by_year.find((row) => !row.complete);
-  if (running && finished.length) lines.push(`The current year is not finished. ${yearLine(running)}, read ${day(running.read_at)}.`);
+  if (running && finished.length) lines.push(`The current year is not finished. ${yearLine(running)}, read ${readingDay(running.read_at)}.`);
   if (payments.related_payees.length) {
     lines.push("Related payees, paid separately and not counted above. A shared name does not prove shared ownership:");
     lines.push(...payments.related_payees.map((payee) => `- ${payee.name}${payee.kind === "joint_venture" ? " (joint venture)" : ""}: ${payee.by_year.map(yearLine).join("; ")}`));
   }
-  lines.push(`Source: ${payments.source?.name || "Checkbook NYC"}, read ${day(lead.read_at)}. Record: ${payments.record?.url || payments.slug}`);
+  lines.push(`Source: ${payments.source?.name || "Checkbook NYC"}. Fiscal ${lead.fiscal_year} was read ${readingDay(lead.read_at)}. Record: ${payments.record?.url || payments.slug}`);
   return lines.join("\n");
 }
 

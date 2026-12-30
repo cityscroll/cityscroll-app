@@ -751,6 +751,7 @@
       "dataset_id": "legal-code",
       "tier": "wave3",
       "git_commit": false,
+      "read_date": { "document": "site/data/legal_code/manifest.json", "field": "source.observed_at" },
       "paths": [
         "site/data/legal_code/manifest.json",
         "site/data/legal_code/search.json",
@@ -808,6 +809,7 @@
       "dataset_id": "dob-cofo-lookup",
       "tier": "wave3",
       "git_commit": false,
+      "read_date": { "document": "site/data/dob_cofo_lookup.json", "field": "generated_at" },
       "paths": [
         "site/data/dob_cofo_lookup.json"
       ],
@@ -824,6 +826,7 @@
       "dataset_id": "exam-certification-constellation",
       "tier": "wave3",
       "git_commit": false,
+      "read_date": { "document": "site/data/exam_certification_constellation.json", "field": "generated_at" },
       "paths": [
         "site/data/exam_certification_constellation.json"
       ],
@@ -1222,6 +1225,7 @@
         "site/data/agency_fiscal_agency_index.json"
       ],
       "owner_files": [
+        "site/agency_fiscal_context.mjs",
         "tools/build_agency_constellation_documents.mjs"
       ]
     },
@@ -1452,7 +1456,8 @@
         "site/data/exam_certification_agency_refs.json"
       ],
       "owner_files": [
-        "tools/build_agency_constellation_documents.mjs"
+        "tools/build_agency_constellation_documents.mjs",
+        "tools/build_exam_certification_constellation.mjs"
       ],
       "served_reader_files": [
         "site/agency_source_identity_contract.mjs"
@@ -1586,6 +1591,7 @@
       "dataset_id": "agency-lobbying-funding",
       "tier": "wave3",
       "git_commit": false,
+      "read_date": { "document": "site/data/agency_lobbying_funding_by_agency.json", "field": "agencies.*.as_of.lobbying" },
       "paths": [
         "site/data/agency_lobbying_funding_by_agency.json"
       ],
@@ -1623,6 +1629,7 @@
       "dataset_id": "mih-project-lookup",
       "tier": "wave4",
       "git_commit": false,
+      "read_date": { "document": "site/data/mih_project_lookup.json", "field": "materialized_at" },
       "paths": [
         "site/data/mih_project_lookup.json"
       ],
@@ -1740,6 +1747,7 @@
       "dataset_id": "official-committee-memberships-lookup",
       "tier": "wave4",
       "git_commit": false,
+      "read_date": { "document": "site/data/official_committee_memberships_lookup.json", "field": "vintage" },
       "paths": [
         "site/data/official_committee_memberships_lookup.json"
       ],
@@ -1753,6 +1761,7 @@
       "dataset_id": "official-lobby-influence-lookup",
       "tier": "wave4",
       "git_commit": false,
+      "read_date": { "document": "site/data/official_lobby_influence_lookup.json", "field": "retrieved_at" },
       "paths": [
         "site/data/official_lobby_influence_lookup.json"
       ],
@@ -1993,6 +2002,7 @@
       "dataset_id": "ulurp-recommendations-lookup",
       "tier": "wave4",
       "git_commit": false,
+      "read_date": { "document": "site/data/ulurp_recommendations_lookup.json", "field": "generated_at" },
       "paths": [
         "site/data/ulurp_recommendations_lookup.json"
       ],

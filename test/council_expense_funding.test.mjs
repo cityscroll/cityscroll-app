@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import test from "node:test";
 
-import { refreshCouncilExpenseFunding } from "../tools/build_council_expense_funding.mjs";
+import { publishBuild, refreshCouncilExpenseFunding } from "../tools/build_council_expense_funding.mjs";
 import { runWithDocumentReader } from "../warehouse/lib/document_reader.mjs";
 import * as fixtureOfficeReader from "./helpers/fixture_office_reader.mjs";
 import { readCouncilExpenseFunding } from "../tools/lib/council_expense_funding.mjs";
@@ -262,4 +262,15 @@ test("refreshCouncilExpenseFunding routes workbook reads through an external doc
   const calls = (await readFile(logPath, "utf8")).trim().split("\n").map((line) => JSON.parse(line));
   assert.deepEqual(calls.map((call) => call.label), ["funded_disclosure_FY2022.xlsx", "funded_disclosure_FY2027.xlsx"]);
   assert.ok(calls.every((call) => call.cacheDir === null && call.ocr?.mode === "off"));
+});
+
+test("a working folder that cannot be cleared does not undo a finished build", async (t) => {
+  const { outDir } = await setup(t);
+  const stuck = () => { throw Object.assign(new Error("directory not empty"), { code: "ENOTEMPTY" }); };
+  publishBuild(outDir, [["manifest.json", "first"]], { check: () => {}, remove: stuck });
+  publishBuild(outDir, [["manifest.json", "second"]], { check: () => {}, remove: stuck });
+  assert.equal(await readFile(join(outDir, "manifest.json"), "utf8"), "second");
+  const refuse = () => { throw new Error("rows missing"); };
+  assert.throws(() => publishBuild(outDir, [["manifest.json", "third"]], { check: refuse }), /rows missing/);
+  assert.equal(await readFile(join(outDir, "manifest.json"), "utf8"), "second");
 });

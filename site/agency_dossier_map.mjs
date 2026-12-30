@@ -458,7 +458,7 @@ function projectFiscalStrip(fiscal) {
     });
   }
   const years = Array.isArray(fiscal.years) ? fiscal.years : [];
-  const publisherVintage = fiscal.status === "matched" ? "FY2022" : null;
+  const publisherVintage = fiscal.status === "matched" ? (fiscal.provenance?.fiscal_source?.publisher_vintage || null) : null;
   const lines = [];
   const spending = latestFiscalRow(years, "ibo_actual_expenditures");
   if (spending) {

@@ -87,7 +87,7 @@ test("data health page materializes the committed public artifact without reques
   assert.match(html, /Official coverage period/);
   assert.match(html, /class="data-health-coverage-heading">Coverage<\/p>/);
   assert.match(html, /NYC Independent Budget Office fiscal history/);
-  assert.match(html, /Observed through FY2022/);
+  assert.match(html, /Observed through FY2024/);
   assert.match(html, /source-vintage-stale/);
   assert.match(html, /https:\/\/comptroller\.nyc\.gov\/reports\/annual-comprehensive-financial-reports\//);
   assert.doesNotMatch(html, /<h4>|aria-label="Freshness"|aria-label="Coverage"/);

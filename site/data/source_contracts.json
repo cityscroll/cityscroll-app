@@ -99,7 +99,7 @@
       "kind": "html",
       "landing_page": "https://www.ibo.nyc.gov/content/data-center",
       "publisher_cadence": "Annual fiscal-history workbook releases",
-      "product_freshness": "The Independent Budget Office now publishes this series from its data center. The figures kept here are the last verified release, covering fiscal years 1980 through 2022. A later fiscal year is not inferred.",
+      "product_freshness": "The Independent Budget Office publishes this series from its data center, about once a year. The workbooks are checked every day and read again when the Office changes them. The edition read on December 30, 2026 covers fiscal years 1980 through 2024. A later fiscal year is not inferred.",
       "used_for": "Authoritative IBO agency-expenditure and fiscal-year-end staffing context in the agency fiscal context projection.",
       "code_references": [
         {

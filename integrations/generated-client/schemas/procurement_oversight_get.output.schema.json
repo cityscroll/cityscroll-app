@@ -64,6 +64,7 @@
           "vintage",
           "figures",
           "source",
+          "records_read",
           "page_url"
         ],
         "properties": {
@@ -135,6 +136,14 @@
               }
             }
           },
+          "records_read": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Each source behind this finding with the day it was read, or its edition when it has no day."
+          },
           "vintage": {
             "type": "object"
           },
@@ -143,6 +152,69 @@
           },
           "detail": {
             "type": "object"
+          },
+          "agency_rows": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "source_vocabulary",
+              "fields",
+              "notes",
+              "total",
+              "offset",
+              "rows"
+            ],
+            "properties": {
+              "source_vocabulary": {
+                "type": "string"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "notes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "total": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "offset": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "agency"
+                  ],
+                  "properties": {
+                    "agency": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": {
+                    "type": [
+                      "string",
+                      "number",
+                      "boolean",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "message": {
+                "type": "string",
+                "description": "The finding has no row for the requested agency."
+              }
+            }
           },
           "source": {
             "type": "object",
@@ -206,7 +278,7 @@
             "integer",
             "null"
           ],
-          "description": "The offset that returns the next headline figures; null when none follow."
+          "description": "The offset for the next page of headline figures or agency rows. Null when none follow."
         },
         "not_returned": {
           "type": "array",
@@ -258,7 +330,17 @@
       "type": [
         "object",
         "null"
-      ]
+      ],
+      "properties": {
+        "as_of": {
+          "type": "string",
+          "description": "The oldest day a source behind these findings was read."
+        },
+        "published_on": {
+          "type": "string",
+          "description": "The day the figures were published."
+        }
+      }
     },
     "error": {
       "type": [

@@ -1,6 +1,6 @@
 {
-  "schema": "cityscroll.procurement_oversight_indicators.v3",
-  "version": 3,
+  "schema": "cityscroll.procurement_oversight_indicators.v4",
+  "version": 4,
   "generated_at": "2026-12-29",
   "indicator_ids": [
     "purchase_order_threshold_bunching",
@@ -828,7 +828,8 @@
           ]
         },
         "headline": "3 of 3 micropurchase document codes cluster at their ceiling while the control does not: PCC1 13 orders at or within $100 below $35,000 against 0 above (PON control 26 against 15); POC 486 orders at or within $100 below $20,000 against 0 above (PON control 119 against 31); POD 521 orders at or within $100 below $20,000 against 6 above (PON control 119 against 31)."
-      }
+      },
+      "source_reads": {"read_on":"2026-12-25","sources":[{"source":"Checkbook NYC contracts","read_on":"2026-12-25"},{"source":"Checkbook NYC payments","read_on":"2026-12-25"}]}
     },
     "sub_vendor_reporting": {
       "overview": {
@@ -1059,7 +1060,8 @@
           ]
         },
         "headline": "33,421 sub-contract rows (46.6%, $16.11B) report no payments submitted; 1,648 of 11,180 prime contracts declared as having subcontracts carry no sub-vendor rows; 673 of 1,739 paid sub-contracts exceed their paid-to-date ($212.14M); 65 prime contracts report sub-vendor payments above half of the prime's own payments in the year (54.6% of reported sub-vendor payments)."
-      }
+      },
+      "source_reads": {"read_on":"2026-12-25","sources":[{"source":"Checkbook NYC contracts","read_on":"2026-12-25"},{"source":"Checkbook NYC payments","read_on":"2026-12-25"}]}
     },
     "renewal_chains": {
       "overview": {
@@ -1317,7 +1319,8 @@
           ]
         },
         "headline": "1,640 stated renewal links form 1,510 chains, 111 of them three or more terms; median span 5 years, longest 10. This is a lower bound: 12,452 renewal awards are not linked, 10,312 of them because the PIN carries no renewal suffix."
-      }
+      },
+      "source_reads": {"read_on":"2026-12-25","sources":[{"source":"Checkbook NYC contract history","read_on":"2026-12-25"}]}
     },
     "capital_project_overruns": {
       "overview": {
@@ -1463,7 +1466,8 @@
           ]
         },
         "headline": "3,173 of 7,565 measured project budgets increased (41.9%); 1,544 of 2,710 measured completion dates moved later (57.0%); 857 projects carry no forecast. Period 202609 repeats an earlier financial date."
-      }
+      },
+      "source_reads": {"read_on":"2026-12-26","sources":[{"source":"Capital project reports","read_on":"2026-12-26"}]}
     },
     "vendor_exclusion_overlaps": {
       "overview": {
@@ -1780,7 +1784,8 @@
           ]
         },
         "headline": "12 candidate pairs between 6,675 City vendor names and 179,385 records on 5 registers: 4 exact name in force overlapping contract; 4 stem only in force overlapping contract; 4 ended historical. Every pair is a candidate that no identifier has confirmed."
-      }
+      },
+      "source_reads": {"read_on":"2026-12-19","sources":[{"source":"Contracts and awards on CityScroll","read_on":"2026-12-19"},{"source":"Federal and State exclusion lists","read_on":"2026-12-25"}]}
     },
     "audit_recommendation_accountability": {
       "overview": {
@@ -1909,7 +1914,8 @@
           ]
         },
         "headline": "305 of 810 recommendations are unresolved (37.7%); agencies disagreed with or did not address 232 (28.6%)."
-      }
+      },
+      "source_reads": {"read_on":"2026-12-26","sources":[{"source":"Comptroller audit recommendations","read_on":"2026-12-26"}]}
     },
     "city_record_notice_timing": {
       "overview": {
@@ -1974,6 +1980,10 @@
             {
               "schema": "cityscroll.city_record_notice_fields_receipt.v1",
               "sha256": "95731df11d15e62177f16c75a093b941f9978a070c5c05ed37b93ea3eff3fb6a"
+            },
+            {
+              "schema": "cityscroll.oversight_agency_rows_receipt.v1",
+              "sha256": "ae2b4536fd5963254489f207d0f2a63f847c2665baccf69157a89c17656ff4eb"
             }
           ]
         },
@@ -2598,10 +2608,194 @@
             {
               "schema": "cityscroll.city_record_notice_fields_receipt.v1",
               "sha256": "95731df11d15e62177f16c75a093b941f9978a070c5c05ed37b93ea3eff3fb6a"
+            },
+            {
+              "schema": "cityscroll.oversight_agency_rows_receipt.v1",
+              "sha256": "ae2b4536fd5963254489f207d0f2a63f847c2665baccf69157a89c17656ff4eb"
             }
           ]
         },
         "headline": "Of 139,517 City Record notices, 51,932 state a due date: 6,012 gave 7 days or fewer, 188 were due on or before the day they were published, and 147 were due more than two years out. 26,724 notices state a special-case reason or a non-competitive method."
+      },
+      "source_reads": {"read_on":"2026-12-04","sources":[{"source":"City Record award notices","read_on":"2026-12-04"},{"source":"City Record notices","read_on":"2026-12-04"},{"source":"Registered contracts on CityScroll","read_on":"2026-12-10"}]},
+      "agency_rows": {
+        "source_vocabulary": "City Record agency name",
+        "agencies": 144,
+        "order": "Most notices with an expired, same-day or short deadline first, then most special-case or non-competitive notices, then name.",
+        "fields": {
+          "agency": "The agency name as the City Record prints it.",
+          "notices": "Notices the agency published in the City Record snapshot, leaving out Changes in Personnel.",
+          "with_due_date": "Of those notices, the ones with a due date that can be counted from the start date.",
+          "expired_or_same_day": "Notices due on or before their start date.",
+          "short_window": "Notices due one to seven days after their start date.",
+          "special_case_or_noncompetitive": "Notices that state a special-case reason or name a non-competitive selection method.",
+          "short_or_expired_share": "Expired, same-day and short-window notices as a share of the agency's notices with a due date.",
+          "special_case_share": "Special-case or non-competitive notices as a share of all the agency's notices.",
+          "small_base": "True when at least one share in the row is left out because its denominator is under 20."
+        },
+        "notes": [
+          "Agency names are as the source prints them. Two spellings of one agency are two rows, and they are not added together.",
+          "The City Record prints community boards under one name, so they share one row.",
+          "A share is shown only when its denominator is at least 20. Below that the share is left out and the row is marked as having a small base. This is a display rule of ours, not a statistical finding. Counts are always shown.",
+          "The rows do not show that a notice broke a rule or that a due date is right. A short deadline can be a comment period, an emergency purchase or a notice published again after a change."
+        ],
+        "columns": [
+          "agency",
+          "notices",
+          "with_due_date",
+          "expired_or_same_day",
+          "short_window",
+          "special_case_or_noncompetitive",
+          "short_or_expired_share",
+          "special_case_share",
+          "small_base"
+        ],
+        "rows": [
+          ["Citywide Administrative Services",22446,7267,9,842,4424,"0.117105","0.197095",false],
+          ["Dept. of Social Svcs/Human Resources Administration",5817,1050,5,526,2669,"0.505714","0.458828",false],
+          ["NYC Health + Hospitals",5845,5842,8,437,101,"0.076173","0.017280",false],
+          ["Youth and Community Development",3753,509,3,370,1935,"0.732809","0.515588",false],
+          ["Parks and Recreation",8097,4416,2,320,1147,"0.072917","0.141657",false],
+          ["Housing Authority",7770,7534,6,313,78,"0.042341","0.010039",false],
+          ["Health and Mental Hygiene",7961,1062,10,288,2005,"0.280603","0.251853",false],
+          ["Homeless Services",3199,700,6,274,1135,"0.400000","0.354798",false],
+          ["Human Resources Administration",1209,316,10,258,200,"0.848101","0.165426",false],
+          ["Environmental Protection",6128,2606,5,230,1109,"0.090177","0.180973",false],
+          ["School Construction Authority",2358,2263,25,162,29,"0.082634","0.012299",false],
+          ["Transportation",3633,1271,4,182,506,"0.146341","0.139279",false],
+          ["Administration for Children's Services",4885,771,4,146,1304,"0.194553","0.266940",false],
+          ["Education",3374,2516,19,117,125,"0.054054","0.037048",false],
+          ["Aging",2980,207,5,126,847,"0.632850","0.284228",false],
+          ["Correction",1497,538,5,103,422,"0.200743","0.281897",false],
+          ["Design and Construction",6773,2681,1,88,1654,"0.033197","0.244205",false],
+          ["Information Technology and Telecommunications",2202,316,1,84,697,"0.268987","0.316530",false],
+          ["Mayor's Office of Criminal Justice",619,123,21,63,187,"0.682927","0.302100",false],
+          ["Financial Information Services Agency",549,143,2,80,315,"0.573427","0.573770",false],
+          ["Small Business Services",1040,309,0,76,374,"0.245955","0.359615",false],
+          ["Fire Department",1466,503,0,74,250,"0.147117","0.170532",false],
+          ["Chief Medical Examiner",588,188,0,74,227,"0.393617","0.386054",false],
+          ["Office of the Mayor",2101,134,1,70,150,"0.529851","0.071395",false],
+          ["City University",1188,1044,2,56,142,"0.055556","0.119529",false],
+          ["Sanitation",1519,403,2,51,330,"0.131514","0.217248",false],
+          ["Housing Preservation and Development",3870,481,3,47,1136,"0.103950","0.293540",false],
+          ["Police Department",1688,766,2,44,270,"0.060052","0.159953",false],
+          ["Investigation",132,70,0,37,69,"0.528571","0.522727",false],
+          ["District Attorney - New York County",233,153,2,34,77,"0.235294","0.330472",false],
+          ["Law Department",472,210,0,32,273,"0.152381","0.578390",false],
+          ["Finance",990,248,1,31,272,"0.129032","0.274747",false],
+          ["Comptroller",1981,358,1,29,387,"0.083799","0.195356",false],
+          ["Emergency Management",541,121,1,27,219,"0.231405","0.404806",false],
+          ["Board of Elections",262,111,0,25,73,"0.225225","0.278626",false],
+          ["Payroll Administration",79,52,3,22,31,"0.480769","0.392405",false],
+          ["Campaign Finance Board",238,84,8,15,54,"0.273810","0.226891",false],
+          ["Brooklyn Bridge Park",101,101,0,22,3,"0.217822","0.029703",false],
+          ["Buildings",696,92,0,19,113,"0.206522","0.162356",false],
+          ["City Council",445,36,0,18,36,"0.500000","0.080899",false],
+          ["Employees' Retirement System",637,105,2,12,206,"0.133333","0.323391",false],
+          ["Probation",687,104,0,13,224,"0.125000","0.326055",false],
+          ["City Planning",688,21,1,12,40,"0.619048","0.058140",false],
+          ["District Attorney - Queens County",38,18,0,13,16,null,"0.421053",true],
+          ["Juvenile Justice",60,28,0,12,27,"0.428571","0.450000",false],
+          ["Borough President - Queens",266,24,0,12,12,"0.500000","0.045113",false],
+          ["Consumer and Worker Protection",866,43,1,10,44,"0.255814","0.050808",false],
+          ["District Attorney - Kings County",55,21,4,7,18,"0.523810","0.327273",false],
+          ["Taxi and Limousine Commission",386,37,0,10,29,"0.270270","0.075130",false],
+          ["Public Library - Queens",147,146,1,9,17,"0.068493","0.115646",false],
+          ["Cultural Affairs",156,35,0,9,58,"0.257143","0.371795",false],
+          ["District Attorney - Richmond County",25,14,0,8,10,null,"0.400000",true],
+          ["Port Authority of New York and New Jersey",460,460,1,7,1,"0.017391","0.002174",false],
+          ["Management and Budget",337,52,0,7,25,"0.134615","0.074184",false],
+          ["Triborough Bridge and Tunnel Authority",902,902,0,6,209,"0.006652","0.231707",false],
+          ["Office of Labor Relations",377,150,0,6,84,"0.040000","0.222812",false],
+          ["Marketing Development Corp",23,19,0,6,13,null,"0.565217",true],
+          ["Administrative Trials and Hearings",278,17,0,5,33,null,"0.118705",true],
+          ["District Attorney - Bronx County",87,30,0,4,30,"0.133333","0.344828",false],
+          ["Teachers' Retirement System",102,44,0,4,15,"0.090909","0.147059",false],
+          ["Economic Development Corporation",1333,1283,0,4,9,"0.003118","0.006752",false],
+          ["Records and Information Services",51,20,0,4,9,"0.200000","0.176471",false],
+          ["Mayor's Fund to Advance New York City",101,51,0,4,0,"0.078431","0.000000",false],
+          ["Brooklyn Navy Yard Development Corp.",304,304,0,3,35,"0.009868","0.115132",false],
+          ["Commission on Human Rights",74,3,0,2,14,null,"0.189189",true],
+          ["Veterans' Services",26,6,0,2,9,null,"0.346154",true],
+          ["Civilian Complaint Review Board",22,2,0,2,8,null,"0.363636",true],
+          ["Mayor's Office of Contract Services",3385,3,1,1,3,null,"0.000886",true],
+          ["Department Of Employment",69,3,0,1,55,null,"0.797101",true],
+          ["Off Track Betting Corp.",183,106,0,1,25,"0.009434","0.136612",false],
+          ["New York City Police Pension Fund",62,32,0,1,19,"0.031250","0.306452",false],
+          ["Business Integrity Commission",121,13,0,1,5,null,"0.041322",true],
+          ["Borough President - Manhattan",130,3,0,1,0,null,"0.000000",true],
+          ["Technology Development Corporation",1,1,0,1,0,null,null,true],
+          ["Office of The Actuary",17,14,0,0,11,null,null,true],
+          ["New York City Fire Pension Fund",41,12,0,0,9,null,"0.219512",true],
+          ["Independent Budget Office",47,4,0,0,5,null,"0.106383",true],
+          ["Upper Manhattan Empowerment Zone",23,22,0,0,4,"0.000000","0.173913",false],
+          ["Commission on Racial Equity",7,3,0,0,3,null,null,true],
+          ["Board of Correction",149,0,0,0,2,null,"0.013423",true],
+          ["Hudson River Park Trust",46,36,0,0,2,"0.000000","0.043478",false],
+          ["Office of Special Narcotics Prose",2,0,0,0,2,null,null,true],
+          ["Public Advocate",4,2,0,0,2,null,null,true],
+          ["Tax Commission",14,2,0,0,2,null,null,true],
+          ["Water Board",13,9,0,0,2,null,null,true],
+          ["City Clerk",36,0,0,0,1,null,"0.027778",true],
+          ["Kingsborough Community College",1,1,0,0,1,null,null,true],
+          ["Trust for Governors Island",78,78,0,0,1,"0.000000","0.012821",false],
+          ["Administrative Tax Appeals",7,0,0,0,0,null,null,true],
+          ["Banking Commission",5,0,0,0,0,null,null,true],
+          ["Battery Park City Authority",10,3,0,0,0,null,null,true],
+          ["Board Meetings",611,0,0,0,0,null,"0.000000",true],
+          ["Board of Education Retirement System",256,9,0,0,0,null,"0.000000",true],
+          ["Board of Standards and Appeals",408,0,0,0,0,null,"0.000000",true],
+          ["Borough Of Manhattan Community College",7,7,0,0,0,null,null,true],
+          ["Borough President - Bronx",103,0,0,0,0,null,"0.000000",true],
+          ["Borough President - Brooklyn",171,0,0,0,0,null,"0.000000",true],
+          ["Borough President - Staten Island",7,0,0,0,0,null,null,true],
+          ["Build NYC Resource Corporation",119,0,0,0,0,null,"0.000000",true],
+          ["Charter Revision Commission",69,0,0,0,0,null,"0.000000",true],
+          ["City Planning Commission",304,0,0,0,0,null,"0.000000",true],
+          ["City Record",154,0,0,0,0,null,"0.000000",true],
+          ["City University Of NY Central Office",2,2,0,0,0,null,null,true],
+          ["Civic Engagement Commission",61,0,0,0,0,null,"0.000000",true],
+          ["Civil Service Commission",7,0,0,0,0,null,null,true],
+          ["Commission on Public Information and Communication",1,0,0,0,0,null,null,true],
+          ["Commission to Strengthen Local Democracy",10,0,0,0,0,null,null,true],
+          ["Community Boards",1062,0,0,0,0,null,"0.000000",true],
+          ["Conflicts of Interest Board",152,0,0,0,0,null,"0.000000",true],
+          ["Criminal Justice Coordinator",6,0,0,0,0,null,null,true],
+          ["Districting Commission",14,0,0,0,0,null,null,true],
+          ["Educational Construction Fund",27,10,0,0,0,null,"0.000000",true],
+          ["Empire State Development",4,0,0,0,0,null,null,true],
+          ["Environmental Control Board",102,0,0,0,0,null,"0.000000",true],
+          ["Environmental Remediation",133,0,0,0,0,null,"0.000000",true],
+          ["Equal Employment Practices Commission",87,0,0,0,0,null,"0.000000",true],
+          ["Franchise and Concession Review Committee",123,0,0,0,0,null,"0.000000",true],
+          ["Housing and Community Renewal",13,0,0,0,0,null,null,true],
+          ["Industrial Development Agency",112,0,0,0,0,null,"0.000000",true],
+          ["Landmarks Preservation Commission",725,5,0,0,0,null,"0.000000",true],
+          ["Loft Board",14,0,0,0,0,null,null,true],
+          ["Lower Manhattan Development Corporation",4,0,0,0,0,null,null,true],
+          ["Mayor's Office of Environmental Coordination",81,0,0,0,0,null,"0.000000",true],
+          ["Mayor's Office of Media and Entertainment",19,0,0,0,0,null,null,true],
+          ["Mayor's Office of Operations",8,0,0,0,0,null,null,true],
+          ["Mayor's Office of Special Enforcement",1,0,0,0,0,null,null,true],
+          ["Mayor's Office of Sustainability",16,0,0,0,0,null,null,true],
+          ["Metropolitan Transportation Authority",1,1,0,0,0,null,null,true],
+          ["NYC & Company",9,6,0,0,0,null,null,true],
+          ["NYC Workforce Development Board",11,0,0,0,0,null,null,true],
+          ["Office of Collective Bargaining",259,0,0,0,0,null,"0.000000",true],
+          ["Office of Court Administration",15,0,0,0,0,null,null,true],
+          ["Office of the Special Narcotics Prosecutor",3,0,0,0,0,null,null,true],
+          ["Procurement Policy Board",61,0,0,0,0,null,"0.000000",true],
+          ["Public Administrator - Kings County",1,1,0,0,0,null,null,true],
+          ["Public Administrator - New York County",1,0,0,0,0,null,null,true],
+          ["Public Administrator - Queens County",1,1,0,0,0,null,null,true],
+          ["Public Administrator - Richmond County",3,0,0,0,0,null,null,true],
+          ["Public Design Commission",167,0,0,0,0,null,"0.000000",true],
+          ["Public Housing Preservation Trust",4,4,0,0,0,null,null,true],
+          ["Public Library - Brooklyn",5,0,0,0,0,null,null,true],
+          ["Rent Guidelines Board",158,0,0,0,0,null,"0.000000",true],
+          ["Staten Island Rapid Transit Operating Authority",5,5,0,0,0,null,null,true],
+          ["Supreme Court",156,0,0,0,0,null,"0.000000",true]
+        ]
       }
     },
     "solicitation_changes_and_mwbe_goals": {
@@ -3087,7 +3281,8 @@
           ]
         },
         "headline": "155 addenda, postponement notices and question sheets hold 113 deadline changes and 107 specification revisions; 82 documents show many changes. 58 M/WBE plans and reports hold 961 goals paired with a result; 124 of 57,356 printed sums do not add up (0.2%), in 14 documents."
-      }
+      },
+      "source_reads": {"read_on":"2026-12-25","sources":[{"source":"Bid documents in PASSPort","read_on":"2026-12-25"},{"source":"M/WBE plans and reports","read_on":"2026-12-25"}]}
     },
     "bid_competition": {
       "overview": {
@@ -3860,7 +4055,8 @@
           ]
         },
         "headline": "636 bid-opening files from DCAS, DEP, DOT hold 639 solicitations and 3,902 bids. 81 of 583 solicitations with a whole bidder list drew one bidder (13.9%); the median is 3 bidders. 810 bidders are told apart, 388 of them by a printed tax number."
-      }
+      },
+      "source_reads": {"read_on":"2026-11-17","sources":[{"source":"DCAS list of bid tabulations","read_on":"2026-11-17"},{"source":"Bid results from DOT, DEP and DCAS","read_on":"2026-12-26"}]}
     },
     "parcel_ownership_and_city_leases": {
       "overview": {
@@ -4508,7 +4704,8 @@
           ]
         },
         "headline": "The City property file marks 861 rows leased (666 lots) and 3,136 rows with no current use. The latest deed names an owner for 549 leased lots and no record names one for 18. 24 groups of owners share a deed mailing address. 167 of 999 lease contracts carry a vendor name found on a deed or lease for a leased lot. Every match is a candidate."
-      }
+      },
+      "source_reads": {"read_on":"2026-12-25","sources":[{"source":"Checkbook NYC contracts","read_on":"2026-12-25"},{"source":"City owned and leased property","read_on":"2026-12-26"},{"source":"Recorded deeds and leases","read_on":"2026-12-26"},{"source":"Tax lots","read_on":null,"edition":"MapPLUTO 25v4"}]}
     },
     "vendor_registry_connections": {
       "overview": {
@@ -5291,7 +5488,8 @@
           ]
         },
         "headline": "17,256 links between 14,131 City vendor names and 4 registers: 8,728 accepted, 8,056 candidate, 472 contradicted. No vendor row carries an identifier, so every link rests on a name. Doing Business filings hold 58,614 roles; 5,441 rows are held back because one name is carried by more than one person. 10,032 pairs of vendors share a published value and stay candidates; one reader judged 60 of them."
-      }
+      },
+      "source_reads": {"read_on":"2026-12-19","sources":[{"source":"Contracts and awards on CityScroll","read_on":"2026-12-19"},{"source":"Doing Business database","read_on":"2026-12-25"},{"source":"State, IRS, federal and campaign finance registers","read_on":"2026-12-25"}]}
     },
     "registration_retroactivity": {
       "overview": {
@@ -5376,6 +5574,10 @@
             {
               "schema": "cityscroll.checkbook_forensics_population_receipt.v1",
               "sha256": "259e250eb5b280e10ffe5cf2145d2d10c5af7862584b6cdcff9eb94356c5b66f"
+            },
+            {
+              "schema": "cityscroll.oversight_agency_rows_receipt.v1",
+              "sha256": "ae2b4536fd5963254489f207d0f2a63f847c2665baccf69157a89c17656ff4eb"
             }
           ]
         },
@@ -5797,10 +5999,183 @@
             {
               "schema": "cityscroll.checkbook_forensics_population_receipt.v1",
               "sha256": "259e250eb5b280e10ffe5cf2145d2d10c5af7862584b6cdcff9eb94356c5b66f"
+            },
+            {
+              "schema": "cityscroll.oversight_agency_rows_receipt.v1",
+              "sha256": "ae2b4536fd5963254489f207d0f2a63f847c2665baccf69157a89c17656ff4eb"
             }
           ]
         },
         "headline": "Of 224,807 prime contracts, 147,513 are in the standard stratum and 77,294 are structural controls (master-agreement pools 13,686, Council or borough discretionary 34,233, public entity or utility 7,656, statutory mandate 10,212, intergovernmental 11,507). Outside the pools, 94,463 were registered more than 30 days after the start date, 70,421 more than 90 days, and 21,017 more than a year (13,098 of the year-late count are outside discretionary and mandated controls, $23.64B current value). 17,197 were registered after the stated end date. June accounts for 22,751 registrations (10.8%), and 33 agencies are flagged for a June surge. In fiscal year 2026, 2 disbursement lines fall before registration and 199 before the start date, across 59 contracts. Department of Youth and Community Development has the most registrations after the end date."
+      },
+      "source_reads": {"read_on":"2026-12-25","sources":[{"source":"Checkbook NYC contracts","read_on":"2026-12-25"},{"source":"Checkbook NYC payments","read_on":"2026-12-25"}]},
+      "agency_rows": {
+        "source_vocabulary": "Checkbook NYC contract agency",
+        "agencies": 133,
+        "order": "Most contracts registered after their end date first, then most registered over 365 days late, then name.",
+        "fields": {
+          "agency": "The contracting agency as Checkbook NYC prints it.",
+          "dated_registrations": "Prime contracts with a registration date in fiscal years 2010 to 2026, outside master agreements and their delivery orders.",
+          "over_30_days_late": "Of those contracts, the ones registered more than 30 days after the stated start date.",
+          "over_90_days_late": "The ones registered more than 90 days after the stated start date, which are also counted as over 30 days.",
+          "over_365_days_late": "The ones registered more than 365 days after the stated start date, which are also counted as over 90 days.",
+          "registered_after_end": "Contracts registered after the stated end date.",
+          "june_registrations": "Contracts registered in June, the last month of the City's fiscal year.",
+          "june_share": "June registrations as a share of the agency's dated registrations.",
+          "small_base": "True when at least one share in the row is left out because its denominator is under 20."
+        },
+        "notes": [
+          "Agency names are as the source prints them. Two spellings of one agency are two rows, and they are not added together.",
+          "Checkbook NYC lists community boards one by one, so each has its own row.",
+          "A share is shown only when its denominator is at least 20. Below that the share is left out and the row is marked as having a small base. This is a display rule of ours, not a statistical finding. Counts are always shown.",
+          "The rows do not show why a contract was registered late or that work began on the stated start date. They include discretionary awards, mandated awards and contracts with public bodies, which the finding also counts apart."
+        ],
+        "columns": [
+          "agency",
+          "dated_registrations",
+          "over_30_days_late",
+          "over_90_days_late",
+          "over_365_days_late",
+          "registered_after_end",
+          "june_registrations",
+          "june_share",
+          "small_base"
+        ],
+        "rows": [
+          ["Department of Youth and Community Development",28525,23671,20820,8141,7568,3568,"0.125083",false],
+          ["Department for the Aging",8892,5867,5366,1597,1515,1737,"0.195344",false],
+          ["Department of Education",52458,8239,6099,1603,1088,1151,"0.021941",false],
+          ["Department of Health and Mental Hygiene",13526,8141,5384,1180,1050,2277,"0.168342",false],
+          ["Housing Preservation and Development",7232,4980,3677,1143,962,1065,"0.147262",false],
+          ["Department of Small Business Services",6092,5670,5195,2499,690,839,"0.137722",false],
+          ["Department of Social Services",6302,4626,3585,827,569,670,"0.106315",false],
+          ["Mayoralty",2686,1843,1422,590,523,398,"0.148176",false],
+          ["Health and Hospitals Corporation",3100,2272,1693,825,513,328,"0.105806",false],
+          ["Department of Parks and Recreation",10887,1849,1343,503,425,846,"0.077707",false],
+          ["Department of Sanitation",3126,931,347,35,363,318,"0.101727",false],
+          ["Administration for Children's Services",6195,2388,1364,197,213,1591,"0.256820",false],
+          ["Department of Information Technology and Telecommunications",3624,2154,1059,93,194,414,"0.114238",false],
+          ["Department of Homeless Services",3029,1822,1256,200,186,487,"0.160779",false],
+          ["Department of Transportation",4537,1204,712,169,114,650,"0.143266",false],
+          ["Fire Department",3592,1284,694,136,113,391,"0.108853",false],
+          ["Department of Design and Construction",6070,1343,727,151,97,756,"0.124547",false],
+          ["Department of Environmental Protection",7118,1543,765,136,89,637,"0.089491",false],
+          ["City University of New York",858,389,116,21,86,90,"0.104895",false],
+          ["Police Department",6527,1666,517,57,75,564,"0.086410",false],
+          ["Law Department",1418,1177,914,210,73,137,"0.096615",false],
+          ["Department of Citywide Administrative Services",4776,1839,1165,118,73,761,"0.159338",false],
+          ["City University Construction Fund",935,288,207,98,72,69,"0.073797",false],
+          ["Department of Emergency Management",747,397,227,15,64,102,"0.136546",false],
+          ["DCASDIVISION OF MUNICIPAL SUPPLY SERVICE",2004,1101,532,41,56,258,"0.128743",false],
+          ["Department of Probation",1107,452,271,22,45,228,"0.205962",false],
+          ["Department of Correction",2299,571,331,60,43,176,"0.076555",false],
+          ["Office of the Comptroller",1181,726,424,108,41,131,"0.110923",false],
+          ["City Council",1152,480,174,18,32,200,"0.173611",false],
+          ["Department of Finance",1000,413,244,45,30,99,"0.099000",false],
+          ["Department of Buildings",816,338,192,23,29,59,"0.072304",false],
+          ["Board of Elections",657,336,183,17,26,62,"0.094368",false],
+          ["Office of the Actuary",65,58,29,3,24,12,"0.184615",false],
+          ["Commission on Human Rights",161,65,23,2,20,32,"0.198758",false],
+          ["Department of Cultural Affairs",1708,1444,1410,16,18,148,"0.086651",false],
+          ["Borough President - Queens",1208,1190,1179,12,12,659,"0.545530",false],
+          ["NYC Taxi and Limousine Commission",276,97,55,6,11,34,"0.123188",false],
+          ["Brooklyn Public Library",68,40,13,2,11,6,"0.088235",false],
+          ["Office of Administrative Trials and Hearings",287,146,50,2,11,28,"0.097561",false],
+          ["Department of Consumer Affairs",426,202,113,4,9,54,"0.126761",false],
+          ["Civilian Complaint Review Board",205,88,18,3,8,20,"0.097561",false],
+          ["Transit Authority",67,44,28,9,7,13,"0.194030",false],
+          ["Financial Information Services Agency",1370,233,58,1,7,302,"0.220438",false],
+          ["Business Integrity Commission",102,26,9,2,5,21,"0.205882",false],
+          ["Borough President - Staten Island",38,23,7,1,5,16,"0.421053",false],
+          ["Department of Consumer & Worker Protection",87,75,52,10,4,6,"0.068966",false],
+          ["Borough President - Manhattan",40,14,8,0,3,4,"0.100000",false],
+          ["Campaign Finance Board",249,101,52,0,3,43,"0.172691",false],
+          ["OFFICE OF CRIMINAL JUSTICE",187,89,57,22,2,53,"0.283422",false],
+          ["Department of Veterans' Services",23,20,17,6,2,5,"0.217391",false],
+          ["Landmarks Preservation Commission",58,26,8,3,2,12,"0.206897",false],
+          ["Brooklyn Community Board # 16",10,10,10,2,2,1,null,true],
+          ["Office of Administrative Trials & Hearings",79,26,17,2,2,20,"0.253165",false],
+          ["Conflicts of Interest Board",37,11,0,0,2,12,"0.324324",false],
+          ["Department of Records and Information Services",51,23,14,4,1,12,"0.235294",false],
+          ["Borough President - Brooklyn",20,9,6,3,1,0,"0.000000",false],
+          ["Bronx Community Board # 9",3,3,3,2,1,1,null,true],
+          ["Brooklyn Community Board #16",3,3,3,1,1,0,null,true],
+          ["Department of City Planning",231,63,22,1,1,21,"0.090909",false],
+          ["Bronx Community Board # 8",1,1,1,0,1,0,null,true],
+          ["Brooklyn Community Board # 17",4,3,3,0,1,0,null,true],
+          ["DEPARTMENT OF VETERANS' SERVICES",8,4,1,0,1,0,null,true],
+          ["Queens Borough Public Library",844,54,8,0,1,63,"0.074645",false],
+          ["TRANSIT AUTHORITY - CAPITAL",7,6,5,0,1,0,null,true],
+          ["DEPT OF CONSUMER & WORKER PROTECTION",19,16,13,4,0,3,null,true],
+          ["Human Resources Administration",105,52,31,3,0,7,"0.066667",false],
+          ["Manhattan Community Board # 11",2,2,2,2,0,0,null,true],
+          ["Office of Payroll Administration",70,8,6,2,0,8,"0.114286",false],
+          ["Brooklyn Community Board # 3",1,1,1,1,0,0,null,true],
+          ["Brooklyn Community Board # 4",1,1,1,1,0,0,null,true],
+          ["Manhattan Community Board # 12",2,2,2,1,0,1,null,true],
+          ["Manhattan Community Board # 2",1,1,1,1,0,0,null,true],
+          ["Manhattan Community Board # 6",3,2,2,1,0,1,null,true],
+          ["Manhattan Community Board #8",1,1,1,1,0,0,null,true],
+          ["Queens Community Board #12",1,1,1,1,0,0,null,true],
+          ["Staten Island Community Board # 1",4,4,3,1,0,1,null,true],
+          ["Staten Island Community Board # 3",2,2,2,1,0,0,null,true],
+          ["Board of Correction",8,3,2,0,0,3,null,true],
+          ["Borough President - Bronx",19,13,10,0,0,0,null,true],
+          ["Bronx Community Board # 10",2,2,1,0,0,0,null,true],
+          ["Bronx Community Board # 3",2,2,2,0,0,0,null,true],
+          ["Bronx Community Board # 4",3,3,0,0,0,0,null,true],
+          ["Bronx Community Board # 7",1,1,1,0,0,0,null,true],
+          ["Bronx Community Board #2",1,1,1,0,0,0,null,true],
+          ["Bronx Community Board #4",3,3,0,0,0,0,null,true],
+          ["Bronx Community Board #8",1,1,0,0,0,0,null,true],
+          ["Bronx Community Board #9",2,2,2,0,0,0,null,true],
+          ["Brooklyn Community Board # 1",2,2,2,0,0,0,null,true],
+          ["Brooklyn Community Board # 10",2,2,0,0,0,1,null,true],
+          ["Brooklyn Community Board # 11",1,1,1,0,0,0,null,true],
+          ["Brooklyn Community Board # 12",2,2,2,0,0,0,null,true],
+          ["Brooklyn Community Board # 13",1,1,1,0,0,0,null,true],
+          ["Brooklyn Community Board # 14",3,3,1,0,0,1,null,true],
+          ["Brooklyn Community Board # 6",2,0,0,0,0,0,null,true],
+          ["Brooklyn Community Board # 8",1,1,1,0,0,0,null,true],
+          ["Brooklyn Community Board # 9",2,1,1,0,0,0,null,true],
+          ["Brooklyn Community Board #11",1,0,0,0,0,0,null,true],
+          ["Brooklyn Community Board #13",1,1,1,0,0,0,null,true],
+          ["Brooklyn Community Board #17",3,0,0,0,0,0,null,true],
+          ["Brooklyn Community Board #18",1,0,0,0,0,1,null,true],
+          ["Brooklyn Community Board #3",1,0,0,0,0,0,null,true],
+          ["Brooklyn Community Board #4",3,3,1,0,0,0,null,true],
+          ["COMMISSION ON RACIAL EQUITY",1,1,1,0,0,0,null,true],
+          ["City Clerk",5,3,1,0,0,0,null,true],
+          ["Civil Service Commission",2,1,1,0,0,0,null,true],
+          ["Department of Juvenile Justice",74,38,14,0,0,9,"0.121622",false],
+          ["Equal Employment Practices Commission",1,1,0,0,0,1,null,true],
+          ["HUMAN RESOURCES ADMINISTRATION",15,1,0,0,0,1,null,true],
+          ["Independent Budget Office",106,9,0,0,0,26,"0.245283",false],
+          ["Manhattan Community Board # 1",1,1,1,0,0,0,null,true],
+          ["Manhattan Community Board # 10",1,1,1,0,0,0,null,true],
+          ["Manhattan Community Board # 3",1,1,0,0,0,0,null,true],
+          ["Manhattan Community Board # 4",4,4,3,0,0,1,null,true],
+          ["Manhattan Community Board # 5",1,1,0,0,0,0,null,true],
+          ["Manhattan Community Board # 7",1,1,1,0,0,0,null,true],
+          ["Manhattan Community Board # 8",1,1,1,0,0,0,null,true],
+          ["Manhattan Community Board #11",1,1,1,0,0,0,null,true],
+          ["Manhattan Community Board #2",1,1,0,0,0,0,null,true],
+          ["Manhattan Community Board #5",1,1,1,0,0,0,null,true],
+          ["New York Public Library",1,1,0,0,0,0,null,true],
+          ["New York Research Libraries",172,38,6,0,0,21,"0.122093",false],
+          ["Office of Administrative Tax Appeals",10,4,2,0,0,0,null,true],
+          ["Office of Collective Bargaining",24,3,0,0,0,6,"0.250000",false],
+          ["Public Administrator-Bronx County",1,0,0,0,0,0,null,true],
+          ["Public Advocate",10,1,0,0,0,2,null,true],
+          ["Queens Community Board # 5",2,2,2,0,0,0,null,true],
+          ["Queens Community Board #1",1,1,0,0,0,0,null,true],
+          ["Queens Community Board #3",2,1,1,0,0,0,null,true],
+          ["Queens Community Board #5",4,3,1,0,0,0,null,true],
+          ["Queens Community Board #6",1,0,0,0,0,0,null,true],
+          ["Staten Island Community Board # 2",3,3,3,0,0,0,null,true],
+          ["Staten Island Community Board #1",1,1,0,0,0,0,null,true],
+          ["Staten Island Community Board #2",1,0,0,0,0,0,null,true]
+        ]
       }
     },
     "award_method_drift": {
@@ -5932,6 +6307,10 @@
             {
               "schema": "cityscroll.data.method_drift_indicators_replay.v1",
               "sha256": "b99ad2fa14d95b0cf5848580a7692b7403eac05734f49a7a009824d0819690c4"
+            },
+            {
+              "schema": "cityscroll.oversight_agency_rows_receipt.v1",
+              "sha256": "ae2b4536fd5963254489f207d0f2a63f847c2665baccf69157a89c17656ff4eb"
             }
           ]
         },
@@ -6679,10 +7058,145 @@
             {
               "schema": "cityscroll.data.method_drift_indicators_replay.v1",
               "sha256": "b99ad2fa14d95b0cf5848580a7692b7403eac05734f49a7a009824d0819690c4"
+            },
+            {
+              "schema": "cityscroll.oversight_agency_rows_receipt.v1",
+              "sha256": "ae2b4536fd5963254489f207d0f2a63f847c2665baccf69157a89c17656ff4eb"
             }
           ]
         },
         "headline": "Among contracts awarded by a competitive or a noncompetitive method, the noncompetitive share went from 34.0% in fiscal years 2015-2017 to 41.0% in 2022-2024, and from 11.1% to 20.4% of the dollars. The share is rising or sustained at 25 of 103 agencies."
+      },
+      "source_reads": {"read_on":"2026-12-25","sources":[{"source":"Checkbook NYC contract history","read_on":"2026-12-25"}]},
+      "agency_rows": {
+        "source_vocabulary": "Checkbook NYC contract agency",
+        "agencies": 103,
+        "order": "Most signs of a rising or sustained non-competitive share first, read by contracts and by value and with and without emergency awards, then most non-competitive contracts, then most contracts, then name.",
+        "fields": {
+          "agency": "The contracting agency as Checkbook NYC prints it.",
+          "contracts": "Registered expense contracts listed in fiscal years 2015 to 2027, under every award method.",
+          "noncompetitive_contracts": "Of those contracts, the ones awarded by sole source, emergency or negotiated acquisition.",
+          "trend": "How non-competitive awards moved as a share of those plus competitive sealed awards, by number of contracts, in fiscal years 2015 to 2024. Rising means the last three years are at least 10 percentage points above the first three. Sustained means the share was at least half in five or more years. The other two values are rising and sustained together, and neither.",
+          "trend_not_judged": "True when the first three or the last three years hold fewer than 10 non-competitive and competitive sealed awards together, so no trend is given."
+        },
+        "notes": [
+          "Agency names are as the source prints them. Two spellings of one agency are two rows, and they are not added together.",
+          "Checkbook NYC lists community boards one by one, so each has its own row.",
+          "No non-competitive share is given for an agency's whole period, because the finding does not work one out. Dividing the two counts in a row would not give it: the contracts also include small purchases, renewals and other methods that the finding counts apart.",
+          "The rows do not show that an award broke a rule. Sole source, emergency and negotiated acquisition are methods the procurement rules allow."
+        ],
+        "columns": [
+          "agency",
+          "contracts",
+          "noncompetitive_contracts",
+          "trend",
+          "trend_not_judged"
+        ],
+        "rows": [
+          ["Department of Youth and Community Development",21819,3782,"rising_and_sustained",false],
+          ["City Council",898,89,"rising_and_sustained",false],
+          ["Mayoralty",2168,243,"rising_and_sustained",false],
+          ["Office of the Comptroller",887,108,"rising_and_sustained",false],
+          ["Police Department",3507,98,"neither",false],
+          ["Department of Correction",1459,89,"rising_and_sustained",false],
+          ["Department of Health and Mental Hygiene",10243,900,"sustained",false],
+          ["Department for the Aging",6131,887,"sustained",false],
+          ["Law Department",1002,630,"sustained",false],
+          ["Department of Social Services",5313,629,"rising_and_sustained",false],
+          ["Department of Probation",899,86,"rising",false],
+          ["Department of Finance",733,71,"sustained",false],
+          ["Board of Elections",511,58,"rising",false],
+          ["Housing Preservation and Development",6154,698,"sustained",false],
+          ["Department of Sanitation",1852,174,"neither",false],
+          ["Department of Information Technology and Telecommunications",2705,158,"sustained",false],
+          ["Department of Small Business Services",5055,106,"rising",false],
+          ["Fire Department",2070,97,"rising",false],
+          ["Department of Citywide Administrative Services",3648,279,"rising",false],
+          ["Department of Emergency Management",653,102,"sustained",false],
+          ["Department of Parks and Recreation",8732,78,"neither",false],
+          ["Administration for Children's Services",3729,471,"sustained",false],
+          ["Department of Design and Construction",5308,161,"neither",false],
+          ["Health and Hospitals Corporation",2678,56,"rising",false],
+          ["Department of Buildings",471,28,"neither",false],
+          ["Department of Education",51385,1180,"neither",false],
+          ["Department of Homeless Services",2263,444,"neither",false],
+          ["Department of Environmental Protection",4359,175,"neither",false],
+          ["DCASDIVISION OF MUNICIPAL SUPPLY SERVICE",3914,133,"neither",false],
+          ["Department of Transportation",3054,46,"neither",false],
+          ["OFFICE OF CRIMINAL JUSTICE",193,40,null,true],
+          ["Financial Information Services Agency",894,35,null,true],
+          ["City University Construction Fund",811,26,"neither",false],
+          ["Campaign Finance Board",196,24,null,true],
+          ["City University of New York",520,22,"neither",false],
+          ["Office of Administrative Trials and Hearings",260,15,null,true],
+          ["NYC Taxi and Limousine Commission",171,10,null,true],
+          ["Department of Consumer Affairs",176,9,null,true],
+          ["Department of Cultural Affairs",1190,8,null,true],
+          ["New York Research Libraries",109,8,null,true],
+          ["Brooklyn Public Library",26,8,null,true],
+          ["Department of City Planning",216,7,null,true],
+          ["Borough President - Brooklyn",16,7,null,true],
+          ["Department of Consumer & Worker Protection",109,5,null,true],
+          ["Department of Records and Information Services",46,5,null,true],
+          ["Conflicts of Interest Board",27,5,null,true],
+          ["Office of Payroll Administration",30,4,null,true],
+          ["Department of Veterans' Services",24,4,null,true],
+          ["Civilian Complaint Review Board",153,3,null,true],
+          ["Independent Budget Office",79,3,null,true],
+          ["Borough President - Staten Island",21,3,null,true],
+          ["DEPT OF CONSUMER & WORKER PROTECTION",19,2,null,true],
+          ["COMMISSION ON RACIAL EQUITY",2,2,null,true],
+          ["Queens Borough Public Library",285,1,null,true],
+          ["Commission on Human Rights",141,1,null,true],
+          ["Borough President - Manhattan",21,1,null,true],
+          ["Borough President - Bronx",16,1,null,true],
+          ["DEPARTMENT OF VETERANS' SERVICES",8,1,null,true],
+          ["Public Advocate",1,1,null,true],
+          ["Borough President - Queens",1011,0,null,true],
+          ["Human Resources Administration",81,0,null,true],
+          ["Business Integrity Commission",66,0,null,true],
+          ["Transit Authority",61,0,null,true],
+          ["Office of the Actuary",38,0,null,true],
+          ["Landmarks Preservation Commission",25,0,null,true],
+          ["Office of Collective Bargaining",15,0,null,true],
+          ["Brooklyn Community Board # 16",9,0,null,true],
+          ["Board of Correction",8,0,null,true],
+          ["Office of Administrative Tax Appeals",7,0,null,true],
+          ["City Clerk",5,0,null,true],
+          ["Manhattan Community Board # 4",4,0,null,true],
+          ["Brooklyn Community Board # 14",3,0,null,true],
+          ["Brooklyn Community Board # 17",3,0,null,true],
+          ["Manhattan Community Board # 6",3,0,null,true],
+          ["Staten Island Community Board # 1",3,0,null,true],
+          ["Staten Island Community Board # 2",3,0,null,true],
+          ["Bronx Community Board # 10",2,0,null,true],
+          ["Bronx Community Board # 3",2,0,null,true],
+          ["Bronx Community Board # 4",2,0,null,true],
+          ["Bronx Community Board # 9",2,0,null,true],
+          ["Brooklyn Community Board # 1",2,0,null,true],
+          ["Brooklyn Community Board # 10",2,0,null,true],
+          ["Brooklyn Community Board # 12",2,0,null,true],
+          ["Brooklyn Community Board # 9",2,0,null,true],
+          ["Manhattan Community Board # 11",2,0,null,true],
+          ["Manhattan Community Board # 12",2,0,null,true],
+          ["Staten Island Community Board # 3",2,0,null,true],
+          ["Bronx Community Board # 7",1,0,null,true],
+          ["Bronx Community Board # 8",1,0,null,true],
+          ["Brooklyn Community Board # 11",1,0,null,true],
+          ["Brooklyn Community Board # 13",1,0,null,true],
+          ["Brooklyn Community Board # 3",1,0,null,true],
+          ["Brooklyn Community Board # 4",1,0,null,true],
+          ["Brooklyn Community Board # 8",1,0,null,true],
+          ["Equal Employment Practices Commission",1,0,null,true],
+          ["Manhattan Community Board # 1",1,0,null,true],
+          ["Manhattan Community Board # 10",1,0,null,true],
+          ["Manhattan Community Board # 2",1,0,null,true],
+          ["Manhattan Community Board # 3",1,0,null,true],
+          ["Manhattan Community Board # 5",1,0,null,true],
+          ["Manhattan Community Board # 7",1,0,null,true],
+          ["Manhattan Community Board # 8",1,0,null,true],
+          ["Public Administrator-Bronx County",1,0,null,true]
+        ]
       }
     },
     "market_concentration": {
@@ -6758,6 +7272,10 @@
             {
               "schema": "cityscroll.data.market_concentration_indicators_replay.v1",
               "sha256": "1d36d57faa945a1097ad5dad1f97ad2199b7a76444507be02fe59f63d8f0bb7e"
+            },
+            {
+              "schema": "cityscroll.oversight_agency_rows_receipt.v1",
+              "sha256": "ae2b4536fd5963254489f207d0f2a63f847c2665baccf69157a89c17656ff4eb"
             }
           ]
         },
@@ -7207,10 +7725,149 @@
             {
               "schema": "cityscroll.data.market_concentration_indicators_replay.v1",
               "sha256": "1d36d57faa945a1097ad5dad1f97ad2199b7a76444507be02fe59f63d8f0bb7e"
+            },
+            {
+              "schema": "cityscroll.oversight_agency_rows_receipt.v1",
+              "sha256": "ae2b4536fd5963254489f207d0f2a63f847c2665baccf69157a89c17656ff4eb"
             }
           ]
         },
         "headline": "78 of 247 agency-and-industry markets with at least 5 contracts are highly concentrated (an HHI of 2,500 or more). After fiscal year 2015, 53.3% of a year's vendors, on average, had another contract registered the next year, and first-time vendors received 18.9% of contract value."
+      },
+      "source_reads": {"read_on":"2026-12-25","sources":[{"source":"Checkbook NYC contract history","read_on":"2026-12-25"},{"source":"Doing Business database","read_on":"2026-12-25"}]},
+      "agency_rows": {
+        "source_vocabulary": "Checkbook NYC contract agency",
+        "agencies": 102,
+        "order": "Largest contract value after the baseline year first, then name.",
+        "fields": {
+          "agency": "The contracting agency as Checkbook NYC prints it.",
+          "contracts_since_baseline": "Contracts listed in fiscal years 2016 to 2026, after the baseline year 2015, leaving out public bodies and government purchases.",
+          "dollars_since_baseline": "The current value of those contracts, in dollars.",
+          "first_time_vendor_dollar_share": "The share of those dollars in contracts with a vendor name in the first fiscal year it appears at the agency. The denominator is the dollars, and the share is shown when at least 20 contracts stand behind them.",
+          "returning_vendor_rate": "Of the vendor names with a contract from the agency in one fiscal year, the share with one in the next year too, over all years to 2026. The denominator counts a vendor name once for each fiscal year from 2015 to 2025 in which it has a contract.",
+          "five_year_runs": "Pairs of a vendor name and an industry with contracts from the agency in five or more fiscal years in a row, from 2015 to 2026. A vendor name with such a run in two industries counts twice.",
+          "small_base": "True when at least one share in the row is left out because its denominator is under 20."
+        },
+        "notes": [
+          "Agency names are as the source prints them. Two spellings of one agency are two rows, and they are not added together.",
+          "Checkbook NYC lists community boards one by one, so each has its own row.",
+          "A share is shown only when its denominator is at least 20. Below that the share is left out and the row is marked as having a small base. This is a display rule of ours, not a statistical finding. Counts are always shown.",
+          "Each vendor name is counted on its own.",
+          "The rows do not show that a market was closed to other vendors. A vendor name that is new to an agency may have worked for it before fiscal year 2015."
+        ],
+        "columns": [
+          "agency",
+          "contracts_since_baseline",
+          "dollars_since_baseline",
+          "first_time_vendor_dollar_share",
+          "returning_vendor_rate",
+          "five_year_runs",
+          "small_base"
+        ],
+        "rows": [
+          ["Department of Design and Construction",4667,"43602654538.15","0.334925","0.447412",78,false],
+          ["Department of Homeless Services",1931,"42491528088.82","0.074046","0.430439",35,false],
+          ["Department of Education",45572,"26816687747.01","0.194407","0.477771",642,false],
+          ["Administration for Children's Services",3244,"18105611725.74","0.123739","0.386196",50,false],
+          ["Department of Environmental Protection",3434,"17621664927.62","0.471308","0.310749",37,false],
+          ["Department of Health and Mental Hygiene",8937,"15994251218.99","0.127069","0.474726",152,false],
+          ["DCASDIVISION OF MUNICIPAL SUPPLY SERVICE",2704,"13498960019.08","0.330743","0.227683",32,false],
+          ["Department of Social Services",4142,"13338949228.51","0.199396","0.451111",75,false],
+          ["Department of Citywide Administrative Services",2951,"11799653631.11","0.774390","0.232922",16,false],
+          ["Department of Transportation",2647,"10918339073.09","0.326636","0.357931",33,false],
+          ["Department of Youth and Community Development",19061,"9087869767.70","0.067049","0.559662",429,false],
+          ["Department of Information Technology and Telecommunications",2272,"7937805636.14","0.238353","0.407011",31,false],
+          ["Department of Sanitation",1595,"7025326525.42","0.329913","0.278195",13,false],
+          ["Department of Parks and Recreation",7652,"6942662459.82","0.205014","0.503639",99,false],
+          ["Mayoralty",1962,"6457970077.29","0.316808","0.460443",36,false],
+          ["Department for the Aging",5585,"4804734299.70","0.098363","0.602703",182,false],
+          ["Department of Emergency Management",536,"2852733799.87","0.675388","0.183406",3,false],
+          ["OFFICE OF CRIMINAL JUSTICE",186,"2324678676.15","0.330413","0.551282",0,false],
+          ["Police Department",2845,"2320744596.47","0.498421","0.362433",45,false],
+          ["Fire Department",1654,"2228744101.97","0.536616","0.337652",25,false],
+          ["Housing Preservation and Development",2681,"2159190766.00","0.432865","0.500359",48,false],
+          ["Health and Hospitals Corporation",1429,"1775609804.86","0.402681","0.391008",15,false],
+          ["Office of the Comptroller",770,"1430221738.80","0.492747","0.361257",8,false],
+          ["Department of Finance",606,"1314698762.97","0.478769","0.372807",10,false],
+          ["Department of Small Business Services",2040,"1259258422.11","0.275541","0.558804",83,false],
+          ["Department of Correction",1240,"1151232520.27","0.463110","0.349224",16,false],
+          ["Law Department",816,"734407633.77","0.395194","0.274194",7,false],
+          ["City University of New York",181,"600901720.13","0.622364","0.179487",0,false],
+          ["Board of Elections",426,"505855547.12","0.373639","0.255193",0,false],
+          ["City University Construction Fund",602,"453836208.48","0.527787","0.185185",2,false],
+          ["City Council",702,"332586267.05","0.061897","0.463320",10,false],
+          ["Department of Probation",784,"272683432.29","0.185848","0.485455",27,false],
+          ["Department of Buildings",369,"251200105.16","0.553156","0.274448",0,false],
+          ["Department of Cultural Affairs",1050,"227472411.72","0.162072","0.661734",74,false],
+          ["NYC Taxi and Limousine Commission",140,"221521157.06","0.911437","0.274336",0,false],
+          ["Financial Information Services Agency",686,"179341590.59","0.329895","0.365079",12,false],
+          ["Campaign Finance Board",170,"120037837.42","0.453838","0.237410",0,false],
+          ["Department of Consumer & Worker Protection",86,"118107058.94","0.913186","0.244898",0,false],
+          ["Office of Administrative Trials and Hearings",222,"94635479.10","0.655935","0.500000",5,false],
+          ["Department of City Planning",168,"79539642.39","0.224670","0.323741",1,false],
+          ["DEPT OF CONSUMER & WORKER PROTECTION",17,"49877132.94",null,null,0,true],
+          ["Department of Consumer Affairs",114,"45388074.60","0.375625","0.197183",0,false],
+          ["Independent Budget Office",48,"42607608.12","0.923900","0.479167",1,false],
+          ["Office of Payroll Administration",27,"15885091.20","0.593803","0.080000",0,false],
+          ["Queens Borough Public Library",220,"13500860.26","0.307148","0.241379",1,false],
+          ["Brooklyn Public Library",13,"8981568.49",null,null,0,true],
+          ["Commission on Human Rights",133,"8932104.89","0.594471","0.219512",0,false],
+          ["New York Research Libraries",61,"8069212.49","0.494813","0.134615",0,false],
+          ["Department of Veterans' Services",23,"7452976.99","0.826017",null,0,true],
+          ["Department of Records and Information Services",40,"7003205.64","0.400037","0.146341",0,false],
+          ["Staten Island Community Board # 3",2,"6079492.21",null,null,0,true],
+          ["Civilian Complaint Review Board",129,"5728157.73","0.266116","0.458333",2,false],
+          ["Borough President - Queens",947,"5430269.92","0.255445","0.687919",72,false],
+          ["Office of the Actuary",30,"4671590.28","0.418397","0.500000",1,false],
+          ["Borough President - Bronx",12,"3204303.74",null,null,0,true],
+          ["Manhattan Community Board # 12",2,"2365045.00",null,null,0,true],
+          ["Manhattan Community Board # 4",4,"1891863.14",null,null,0,true],
+          ["Brooklyn Community Board # 1",2,"1727459.89",null,null,0,true],
+          ["Manhattan Community Board # 6",2,"1656778.11",null,null,0,true],
+          ["Human Resources Administration",29,"1478873.55","0.647004",null,0,true],
+          ["Borough President - Manhattan",17,"1350017.77",null,null,0,true],
+          ["Business Integrity Commission",48,"1293652.97","0.744902","0.129630",0,false],
+          ["Borough President - Brooklyn",15,"1280467.52",null,null,0,true],
+          ["Brooklyn Community Board # 17",2,"1277610.00",null,null,0,true],
+          ["Staten Island Community Board # 1",3,"1238657.31",null,null,0,true],
+          ["COMMISSION ON RACIAL EQUITY",1,"1200000.00",null,null,0,true],
+          ["Manhattan Community Board # 8",1,"1179473.64",null,null,0,true],
+          ["Staten Island Community Board # 2",3,"981533.14",null,null,0,true],
+          ["Manhattan Community Board # 2",1,"887307.84",null,null,0,true],
+          ["DEPARTMENT OF VETERANS' SERVICES",8,"861522.05",null,null,0,true],
+          ["Manhattan Community Board # 5",1,"853972.65",null,null,0,true],
+          ["Brooklyn Community Board # 12",2,"850474.61",null,null,0,true],
+          ["Bronx Community Board # 9",2,"829610.58",null,null,0,true],
+          ["Landmarks Preservation Commission",20,"740635.84","0.526456",null,1,true],
+          ["Brooklyn Community Board # 3",1,"640780.00",null,null,0,true],
+          ["Brooklyn Community Board # 9",2,"577441.08",null,null,0,true],
+          ["Brooklyn Community Board # 14",3,"573675.65",null,null,0,true],
+          ["Borough President - Staten Island",14,"564317.36",null,null,0,true],
+          ["Brooklyn Community Board # 4",1,"542927.68",null,null,0,true],
+          ["Brooklyn Community Board # 10",2,"536287.41",null,null,0,true],
+          ["Bronx Community Board # 3",2,"513386.46",null,null,0,true],
+          ["Manhattan Community Board # 7",1,"459170.00",null,null,0,true],
+          ["Conflicts of Interest Board",24,"446436.31","0.351894",null,1,true],
+          ["Brooklyn Community Board # 8",1,"437863.12",null,null,0,true],
+          ["Brooklyn Community Board # 11",1,"420900.00",null,null,0,true],
+          ["Manhattan Community Board # 11",1,"340299.96",null,null,0,true],
+          ["Board of Correction",8,"322048.27",null,null,0,true],
+          ["Office of Collective Bargaining",13,"311698.12",null,null,0,true],
+          ["Bronx Community Board # 10",1,"304698.00",null,null,0,true],
+          ["Brooklyn Community Board # 13",1,"293802.00",null,null,0,true],
+          ["Manhattan Community Board # 10",1,"286154.64",null,null,0,true],
+          ["Brooklyn Community Board # 16",8,"252484.80",null,null,0,true],
+          ["City Clerk",2,"132646.38",null,null,0,true],
+          ["Office of Administrative Tax Appeals",5,"99424.64",null,null,0,true],
+          ["Public Advocate",1,"60000.00",null,null,0,true],
+          ["Bronx Community Board # 7",1,"25000.00",null,null,0,true],
+          ["Public Administrator-Bronx County",1,"22814.00",null,null,0,true],
+          ["Bronx Community Board # 8",1,"21232.50",null,null,0,true],
+          ["Equal Employment Practices Commission",1,"20205.00",null,null,0,true],
+          ["Manhattan Community Board # 1",1,"15840.00",null,null,0,true],
+          ["Bronx Community Board # 4",1,"7306.00",null,null,0,true],
+          ["Manhattan Community Board # 3",0,"0.00",null,null,0,true]
+        ]
       }
     },
     "lobbying_and_awards": {
@@ -7565,7 +8222,8 @@
           ]
         },
         "headline": "In one release of 21,666 contract awards, a lobbying client's name matched a vendor that the lobbied agency gave an award 369 times: 328 accepted matches, 12 candidate, 29 homonym. In 316 of them an award is dated on or after the first lobbying report. An order of dates shows no cause."
-      }
+      },
+      "source_reads": {"read_on":"2026-12-19","sources":[{"source":"Contracts and awards on CityScroll","read_on":"2026-12-19"},{"source":"Doing Business database","read_on":"2026-12-25"},{"source":"City payroll","read_on":"2026-12-26"},{"source":"Lobbying reports","read_on":"2026-12-26"}]}
     },
     "nonprofit_funding_dependence": {
       "overview": {
@@ -7750,7 +8408,8 @@
           ]
         },
         "headline": "Of 452 nonprofit vendors whose tax return states government grants apart, 106 (23.5%) draw more than 80% of revenue from them and 53 more than 95%. Taken together the grants are 29.7% of revenue. They are federal, state and local, not the City's alone."
-      }
+      },
+      "source_reads": {"read_on":"2026-12-25","sources":[{"source":"IRS nonprofit records","read_on":"2026-12-25"},{"source":"Council discretionary funding","read_on":"2026-12-26"},{"source":"Nonprofit tax returns (Form 990)","read_on":"2026-12-26"}]}
     }
   }
 }

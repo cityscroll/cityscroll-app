@@ -11,7 +11,8 @@ const check = process.argv.includes("--check");
 const source = read("warehouse/fixtures/e-designations/source.v1.json");
 const projectsDoc = read("site/data/zap_projects_warehouse_lookup.json");
 const lotsDoc = read("site/data/zap_bbl_warehouse_lookup.json");
-const generatedAt = "2026-08-31T00:00:00.000Z";
+// When the City's table was read. The first copy kept no time of its own.
+const generatedAt = source.read_at || "2026-08-31T00:00:00.000Z";
 const built = materializeEDesignationDigest({ projects: projectsDoc.rows, projectLots: lotsDoc.rows, sourceRows: source.rows, sourceVintage: source.source_vintage, generatedAt });
 const outputs = [["site/data/e_designation_project_digest.json", built.payload], ["warehouse/receipts/proof/e_designation_project_digest_latest.json", built.receipt]];
 

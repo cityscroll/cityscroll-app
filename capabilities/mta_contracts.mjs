@@ -4,6 +4,7 @@
 // MTA spent with each company in each year. The pages, the tool and the HTTP
 // answer all read the same view. This is award history, never a list of open bids.
 
+import { readingDay } from "./reading_day.mjs";
 import { RESEARCH_STRUCTURED_MAX_BYTES, researchResponseBytes } from "./research_response_limits.mjs";
 
 export const MTA_CONTRACTS_CAPABILITY_ID = "mta.contracts.get";
@@ -51,7 +52,7 @@ const dayName = (date) => {
   const [year, month, day] = date.slice(0, 10).split("-");
   return `${MONTHS[Number(month) - 1]} ${Number(day)}, ${year}`;
 };
-export const readOn = dayName;
+export const readOn = readingDay;
 
 /** A date as the State published it, with our reading beside it when the year is broken. */
 export function publishedDate(line, field) {
@@ -390,7 +391,7 @@ function entryText(view) {
     ...(dates.length ? [`${dates.map(([label, text]) => `${label}: ${text}`).join(". ")}.`] : []),
     ...(view.same_number.length ? [`The State reports the same number for another company: ${view.same_number.map((other) => `${other.company} (${mtaEntryUrl(other.id)})`).join("; ")}.`] : []),
     ...(view.other_years.length ? [`Other years' records that match on company, dates, amount and description, which may be the same contract: ${view.other_years.map((other) => `${other.fiscal_year} (${mtaEntryUrl(other.id)})`).join("; ")}.`] : []),
-    `Page: ${view.url}`, `Source: ${view.source.name}, ${view.source.url}, read ${dayName(view.read_at)}. ${HISTORY}`,
+    `Page: ${view.url}`, `Source: ${view.source.name}, ${view.source.url}, read ${readingDay(view.read_at)}. ${HISTORY}`,
   ].filter(Boolean).join("\n");
 }
 
@@ -409,6 +410,6 @@ export function formatMtaContractsText(result) {
     for (const company of companies.items) lines.push(`- ${company.name} (${countsText(company)}): ${company.by_year.map((year) => `${year.fiscal_year}: ${dollars(year.spent_usd)}`).join("; ")}. ${company.url}`);
   }
   lines.push(...results.items.map((item, at) => `${at + 1}. ${resultText(item)} ${item.url}`));
-  lines.push(`Source: New York State Open Data, ${freshness.source_url}, read ${dayName(freshness.as_of)}. ${HISTORY}`);
+  lines.push(`Source: New York State Open Data, ${freshness.source_url}, read ${readingDay(freshness.as_of)}. ${HISTORY}`);
   return lines.join("\n");
 }

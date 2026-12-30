@@ -8,6 +8,7 @@ import { test } from "node:test";
 import edge, { edgeRequestKind } from "../site/pages_edge.mjs";
 import { OVERSIGHT_FINDING_PAGES_PATH, OVERSIGHT_PAGE_SOURCE, oversightOutputs } from "../tools/build_oversight_page.mjs";
 import {
+  PROCUREMENT_OVERSIGHT_AGENCY_INDICATORS,
   PROCUREMENT_OVERSIGHT_INDICATORS,
   PROCUREMENT_OVERSIGHT_PAGE_SLUGS,
   procurementOversightPageUrl,
@@ -64,6 +65,40 @@ test("the committed pages, tables, list and llms.txt are what the builder writes
   assert.equal(outputs.size, 3);
   assert.deepEqual(Object.keys(published), Object.values(PROCUREMENT_OVERSIGHT_PAGE_SLUGS));
   for (const [path, content] of outputs) assert.equal(read(path), content, path);
+});
+
+test("the four findings show every printed agency with connected column help and notes", async () => {
+  for (const id of PROCUREMENT_OVERSIGHT_INDICATORS) {
+    const html = pageFor(id);
+    const section = /<section[^>]*id="every-agency"[^>]*>([\s\S]*?)<\/section>/.exec(html);
+    if (!PROCUREMENT_OVERSIGHT_AGENCY_INDICATORS.includes(id)) {
+      assert.equal(section, null, id);
+      continue;
+    }
+    assert.ok(section, id);
+    assert.ok(html.indexOf('<table class="oversight-table">') < section.index, id);
+    assert.match(section[1], /<h2 id="every-agency-title">Every agency<\/h2>/);
+    const { rows, columns, fields, notes } = indicators.indicators[id].agency_rows;
+    const rendered = tableRows(section[1]);
+    assert.equal(rendered.length, rows.length + 1, id);
+    assert.ok(rendered.every((row) => row.length === columns.length), id);
+    assert.deepEqual(rendered.slice(1).map((row) => row[0]), rows.map((row) => row[0]), id);
+    columns.forEach((column, index) => {
+      assert.ok(section[1].includes(`aria-describedby="agency-column-${index}"`), column);
+      const description = new RegExp(`<dd id="agency-column-${index}">([^<]+)</dd>`).exec(section[1]);
+      assert.equal(decode(description[1]), fields[column].replace("City Record snapshot", "City Record files used here"));
+      if (column.endsWith("_share") || column === "returning_vendor_rate") {
+        rows.forEach((row, rowIndex) => {
+          const cell = rendered[rowIndex + 1][index];
+          if (row[index] === null) assert.equal(cell, "too few to give a share");
+          else assert.match(cell, /%$/);
+        });
+      }
+    });
+    for (const note of notes) assert.ok(decode(section[1]).includes(note), id);
+    assert.equal(await (await visit(new URL(procurementOversightPageUrl(id)).pathname)).text(), html, id);
+    assert.ok(read("site/oversight/index.html").includes(`href="/oversight/${PROCUREMENT_OVERSIGHT_PAGE_SLUGS[id]}/#every-agency"`), id);
+  }
 });
 
 test("every finding has a page that carries its whole answer", () => {

@@ -1,14 +1,16 @@
 #!/usr/bin/env node
 
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildAgencyFiscalContext, AGENCY_FISCAL_CONTEXT_URL } from "../site/agency_fiscal_context.mjs";
+import { agencyFiscalIndex, buildAgencyFiscalContext, AGENCY_FISCAL_CONTEXT_URL, AGENCY_FISCAL_INDEX_URL } from "../site/agency_fiscal_context.mjs";
 import { readAnalyticalProjectionDocument } from "./lib/analytical_projection_io.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUTPUT = join(ROOT, "site", AGENCY_FISCAL_CONTEXT_URL);
+const INDEX_OUTPUT = join(ROOT, "site", AGENCY_FISCAL_INDEX_URL);
 const FISCAL_ROWS = join(ROOT, "warehouse/sources/ibo-fiscal-history/materialized/observations.jsonl");
 const IBO_RECEIPT = join(ROOT, "warehouse/sources/ibo-fiscal-history/materialized/receipt.json");
 const FALLBACK_CONTEXT = join(ROOT, "site/data/agency_fiscal_context_fallback.json");
@@ -46,5 +48,7 @@ if (process.argv.includes("--check")) {
   console.log(`agency fiscal context current: agencies=${payload.coverage.agency_count} exact=${payload.coverage.exact_fiscal_join_count}`);
 } else {
   writeFileSync(OUTPUT, serialized);
+  const index = agencyFiscalIndex(payload, createHash("sha256").update(serialized).digest("hex"));
+  writeFileSync(INDEX_OUTPUT, `${JSON.stringify(index)}\n`);
   console.log(`wrote agency fiscal context: agencies=${payload.coverage.agency_count} exact=${payload.coverage.exact_fiscal_join_count}`);
 }

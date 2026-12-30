@@ -14,7 +14,7 @@ import { buildNearYouViewModel } from "../site/near_you_view.mjs";
 import { buildContractActionBasisLayer } from "../tools/lib/district_activity.mjs";
 
 const actionDoc = JSON.parse(readFileSync(
-  new URL("../site/data/contract_action_address_locations.json", import.meta.url),
+  new URL("./fixtures/contract_action_address_july.json", import.meta.url),
   "utf8",
 ));
 const boundaries = JSON.parse(readFileSync(
@@ -74,7 +74,7 @@ test("response-location facets carry typed Near-you basis edges", () => {
 
 test("real response-location records remain separate exact basis joins", () => {
   const row = actionDoc.rows.find((candidate) => candidate.request_id === "20260723025");
-  assert.ok(row, "characterization fixture must remain in the committed action-location corpus");
+  assert.ok(row, "the example solicitation is in its fixture");
   assert.deepEqual(
     [...new Set(row.locations.map((location) => location.basis))].sort(),
     ["pre_bid_venue", "submission_address"],

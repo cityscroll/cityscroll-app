@@ -18,6 +18,7 @@ import {
 import {
   createCloudflareR2ApiStore,
   createLocalObjectStore,
+  documentReadAt,
   duplicatePublishedRoutes,
   publishDatasetRelease,
   registryDatasetSkipReason,
@@ -612,4 +613,24 @@ test("agency-lobbying-funding is promoted for R2 publication while the three nam
   assert.equal(served.schema, "cityscroll.agency_lobbying_funding.v1");
   assert.equal(served.agencies.parks.lobbying.organizations_naming_agency, 1);
   assert.equal(served.agencies.parks.council_funding[0].awards, 5);
+});
+
+// 2026-12-30 00:48 UTC: a registry pass published housing areas read on August 5
+// and Data health showed them as read that night.
+test("a registry pass dates a release by when the file says its source was read", () => {
+  const registry = JSON.parse(readFileSync(new URL("../ops/first-class-refresh/r2-data-plane-datasets.json", import.meta.url)));
+  const entry = (id) => registry.datasets.find((row) => row.dataset_id === id);
+  const said = (id, document) => documentReadAt(entry(id), "/checkout", (file) => {
+    assert.equal(file, `/checkout/${entry(id).read_date.document}`);
+    return JSON.stringify(document);
+  });
+  assert.equal(said("mih-project-lookup", { materialized_at: "2026-08-05T00:00:00.000Z" }), "2026-08-05T00:00:00.000Z");
+  assert.equal(said("legal-code", { source: { observed_at: "2026-12-30T00:39:28.000Z" } }), "2026-12-30T00:39:28.000Z");
+  assert.equal(said("agency-lobbying-funding", { agencies: { parks: { as_of: { lobbying: "2026-12-24" } } } }), "2026-12-24T00:00:00.000Z");
+  assert.equal(said("official-committee-memberships-lookup", { vintage: "2026-08-05" }), "2026-08-05T00:00:00.000Z");
+  assert.throws(() => said("dob-cofo-lookup", { rows: 1 }), /dob-cofo-lookup does not say when it was read/);
+  assert.equal(documentReadAt({ dataset_id: "address-index" }), null);
+  for (const row of registry.datasets.filter((item) => item.read_date)) {
+    assert.ok(row.paths.some((file) => row.read_date.document === file || row.read_date.document.startsWith(`${file}/`)), row.dataset_id);
+  }
 });

@@ -2924,9 +2924,9 @@
     {
       "reference": "procurement.oversight.get@1",
       "id": "procurement.oversight.get",
-      "version": "1.4.0",
+      "version": "1.6.0",
       "title": "Procurement Oversight Get",
-      "description": "Read sixteen procurement oversight indicators, each measured over a whole published population: purchase orders clustered at the $20,000 and $35,000 micropurchase ceilings against the PON control; sub-vendor reporting gaps, paid-to-date discrepancies and pass-through concentration; multi-year renewal chains, published as a lower bound with the renewals that could not be linked; capital project budget growth, schedule slippage and stale reporting periods; City vendor names on five exclusion and debarment registers, counted by tier and always as candidates; Comptroller audit recommendations left unresolved, disagreed with or not addressed; City Record notices with short, expired or far-off due dates and notices that state a special-case reason or a non-competitive method; solicitation addenda, postponements and question sheets, with M/WBE goal tables and the printed sums in them that do not add up; bid openings at DOT, DEP and DCAS, with single-bidder rates and how bidders were told apart; owners of record for lots the City leases or does not own, and owners that share a deed mailing address; City vendor names on corporate registers and Doing Business filings, with pairs of vendors that publish a value in common; contracts registered after the printed start date or after the printed end date, with ordinary contracts counted beside master agreements, Council discretionary awards, public utilities and other structural controls, plus a June registration surge; the share of contracts awarded by sole source, emergency or negotiated acquisition beside sealed competition, by fiscal year; how concentrated contract value is among vendors in each agency's markets, and how often vendors return; lobbying clients whose name matches a vendor the lobbied agency gave an award, always by match status; and government grants as a share of nonprofit vendors' revenue. Omit indicator for headlines; name one for its detail. Headlines come twelve at a time: coverage.not_returned names the rest, and offset 12 returns them. Each finding names its public page, to link or cite. Counts are whole numbers; dollar amounts are exact decimal strings. Indicators describe population patterns and carry the source's scope note. A count of matched records always states its status: accepted, candidate, contradicted or homonym. Names appear only in detail, as the source prints them; no tax number is returned.",
+      "description": "Read sixteen procurement oversight indicators, each measured over a whole published population: purchase orders clustered at the $20,000 and $35,000 micropurchase ceilings against the PON control; sub-vendor reporting gaps, paid-to-date discrepancies and pass-through concentration; multi-year renewal chains, published as a lower bound with the renewals that could not be linked; capital project budget growth, schedule slippage and stale reporting periods; City vendor names on five exclusion and debarment registers, counted by tier and always as candidates; Comptroller audit recommendations left unresolved, disagreed with or not addressed; City Record notices with short, expired or far-off due dates and notices that state a special-case reason or a non-competitive method; solicitation addenda, postponements and question sheets, with M/WBE goal tables and the printed sums in them that do not add up; bid openings at DOT, DEP and DCAS, with single-bidder rates and how bidders were told apart; owners of record for lots the City leases or does not own, and owners that share a deed mailing address; City vendor names on corporate registers and Doing Business filings, with pairs of vendors that publish a value in common; contracts registered after the printed start date or after the printed end date, with ordinary contracts counted beside master agreements, Council discretionary awards, public utilities and other structural controls, plus a June registration surge; the share of contracts awarded by sole source, emergency or negotiated acquisition beside sealed competition, by fiscal year; how concentrated contract value is among vendors in each agency's markets, and how often vendors return; lobbying clients whose name matches a vendor the lobbied agency gave an award, always by match status; and government grants as a share of nonprofit vendors' revenue. Omit indicator for headlines; name one for its detail. Headlines come twelve at a time: coverage.not_returned names the rest, and offset 12 returns them. Each finding names its public page, to link or cite. Counts are whole numbers; dollar amounts are exact decimal strings. Indicators describe population patterns and carry the source's scope note. A count of matched records always states its status: accepted, candidate, contradicted or homonym. Names appear as the source prints them. Use agency to find one printed name or known agency id across notice deadlines, contract registration, award methods and market concentration. Each spelling has its own row. For one of those four findings, use indicator with agency_rows to page its full agency table. No tax number is returned.",
       "owner": "procurement",
       "operation": "read",
       "authority": {
@@ -2961,12 +2961,17 @@
         ],
         "filters": {
           "indicator": "exact indicator id; omit it for headline figures, twelve indicators at a time, name one for that indicator with its detail",
-          "offset": "whole number, default 0: where in the declared indicator order the headline figures start; coverage.next_offset gives the next one; not accepted with indicator"
+          "offset": "whole number, default 0: where headline figures or an agency table page starts; use coverage.next_offset for the next page",
+          "agency": "whole printed name, ignoring case and surrounding space, or a known agency id; returns separate source rows from four findings; use agency:id:<id> when a printed name and id coincide",
+          "agency_rows": "with one of the four findings that publish agency rows, request a page of that table (true for the connector, 1 in the HTTP query)",
+          "limit": "agency table rows per page; 1 to 50, default 50"
         },
         "limits": {
           "indicatorMaximumLength": 64,
+          "agencyMaximumLength": 200,
           "maximumIndicators": 12,
           "maximumOffset": 15,
+          "maximumAgencyRowsPerPage": 50,
           "maximumResponseBytes": 57344
         }
       },
@@ -3005,16 +3010,18 @@
           {
             "id": "text-summary",
             "mediaType": "text/plain",
-            "projection": "one headline sentence and scope note per indicator"
+            "projection": "one headline and scope note per indicator, or agency row counts with finding links"
           }
         ],
-        "recordStates": "every indicator is measured over a whole published population and carries the source's scope note; counts are whole numbers and dollar amounts are exact decimal strings; vendor_exclusion_overlaps, parcel_ownership_and_city_leases, vendor_registry_connections and lobbying_and_awards keep an evidentiary status on every count of matched records, because no identifier confirms a name match: register links are counted apart as accepted, candidate and contradicted, one name carried by more than one person is counted as homonym and never merged, and a lead between two vendors stays a candidate; renewal_chains publishes its stated links as a lower bound and counts renewals it could not link; bid_competition carries no tax number; names of agencies, bidders, owners of record and addresses are carried as the source prints them, in detail only; every indicator carries headline, one published sentence of its headline figures, and the public page to cite for it; detail and evidence.does_not_establish are present only when one indicator is requested; an answer without indicator carries at most twelve indicators, coverage.next_offset is where the rest start or null, and coverage.not_returned names every indicator left out"
+        "recordStates": "every indicator is measured over a whole published population and carries the source's scope note; counts are whole numbers and dollar amounts are exact decimal strings; vendor_exclusion_overlaps, parcel_ownership_and_city_leases, vendor_registry_connections and lobbying_and_awards keep an evidentiary status on every count of matched records, because no identifier confirms a name match: register links are counted apart as accepted, candidate and contradicted, one name carried by more than one person is counted as homonym and never merged, and a lead between two vendors stays a candidate; renewal_chains publishes its stated links as a lower bound and counts renewals it could not link; bid_competition carries no tax number; every indicator carries its headline and the public page to cite; a headline page carries at most twelve indicators and coverage.not_returned names the others; one indicator by itself includes its detail; an agency lookup or table page carries overview figures with agency_rows, the source vocabulary, column definitions, notes, total, offset and labelled rows; published spellings stay separate, missing agency rows carry a message, and suppressed shares stay null; coverage.next_offset gives the next page or null"
       },
       "bounds": {
         "input": {
           "indicatorMaximumLength": 64,
+          "agencyMaximumLength": 200,
           "maximumIndicators": 12,
           "maximumOffset": 15,
+          "maximumAgencyRowsPerPage": 50,
           "maximumResponseBytes": 57344
         },
         "output": {
@@ -3074,6 +3081,19 @@
               "homonym"
             ]
           }
+        },
+        {
+          "input": {
+            "agency": "citywide-administrative-services"
+          },
+          "output": {
+            "availability": "complete",
+            "indicator": null,
+            "coverage": {
+              "returned": 4,
+              "next_offset": null
+            }
+          }
         }
       ],
       "provenance": {
@@ -3084,14 +3104,14 @@
       },
       "freshness": {
         "owner": "committed procurement oversight read model",
-        "projection": "freshness.as_of is the day the summaries were pinned; indicator.vintage names the fiscal years, reporting periods or register day each one measures"
+        "projection": "indicator.records_read names each source behind a finding with the day it was read, or its edition when it has no day; freshness.as_of is the oldest of those days in the answer and freshness.published_on the day the figures were published; indicator.vintage names the fiscal years, reporting periods or register day each one measures"
       },
       "provider": {
         "id": "worker-static.procurement-oversight.get",
         "module": "worker/src/procurement_oversight.mjs",
         "export": "workerProcurementOversight",
         "store": "committed procurement oversight read model",
-        "readModel": "cityscroll.procurement_oversight_indicators.v3"
+        "readModel": "cityscroll.procurement_oversight_indicators.v4"
       },
       "transports": [
         {
@@ -3109,7 +3129,7 @@
             {
               "id": "text-summary",
               "mediaType": "text/plain",
-              "projection": "one headline sentence and scope note per indicator"
+              "projection": "one headline and scope note per indicator, or agency row counts with finding links"
             }
           ]
         },
@@ -3129,7 +3149,7 @@
             {
               "id": "text-summary",
               "mediaType": "text/plain",
-              "projection": "one headline sentence and scope note per indicator"
+              "projection": "one headline and scope note per indicator, or agency row counts with finding links"
             }
           ]
         }

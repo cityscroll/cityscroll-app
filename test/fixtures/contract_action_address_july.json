@@ -1,0 +1,95 @@
+{
+ "purpose": "One solicitation as the City Record published it in July 2026, with two kinds of address. The site's own file is built again every night and holds only open notices.",
+ "rows": [
+  {
+   "request_id": "20260723025",
+   "start_date": "2026-07-27T00:00:00.000",
+   "due_date": "2026-08-04T11:00:00.000",
+   "agency_name": "NYC Health + Hospitals",
+   "type_of_notice_description": "Solicitation",
+   "short_title": "Correction: 24202204-A: NYC H+H / North Central Bronx OTxHU Decant Ph. II",
+   "pin": "NCB-24202204-A-OTxHU",
+   "selection_method_description": "Competitive Sealed Bids",
+   "addresses": [
+    {
+     "basis": "submission_address",
+     "basis_label": "Located by submission address",
+     "address": "55 Water Street, 25th Floor, New York, NY 10041",
+     "normalized": "55 water street 25th new york ny 10041",
+     "jurisdiction": "nyc",
+     "expected_borough": "Manhattan",
+     "is_place_of_performance": false,
+     "resolution_status": "resolved",
+     "geocode_method": "nyc_geosearch_strict_address",
+     "geocode_label": "55 WATER STREET, New York, NY, USA",
+     "borough": "Manhattan",
+     "latitude": 40.703236,
+     "longitude": -74.00907,
+     "bbl": "1000327501",
+     "community_district": "M01",
+     "council_district": "1",
+     "boundary_vintage": "2026-05-26"
+    },
+    {
+     "basis": "pre_bid_venue",
+     "basis_label": "Located by pre-bid venue",
+     "address": "3424 Kossuth Ave, Bronx, NY 10467",
+     "normalized": "3424 kossuth ave bronx ny 10467",
+     "jurisdiction": "nyc",
+     "expected_borough": "Bronx",
+     "is_place_of_performance": false,
+     "resolution_status": "resolved",
+     "geocode_method": "nyc_geosearch_strict_address",
+     "geocode_label": "3424 KOSSUTH AVENUE, Bronx, NY, USA",
+     "borough": "Bronx",
+     "latitude": 40.880535,
+     "longitude": -73.881035,
+     "bbl": "2033270200",
+     "community_district": "X07",
+     "council_district": "11",
+     "boundary_vintage": "2026-05-26"
+    }
+   ],
+   "locations": [
+    {
+     "basis": "submission_address",
+     "basis_label": "Located by submission address",
+     "address": "55 Water Street, 25th Floor, New York, NY 10041",
+     "normalized": "55 water street 25th new york ny 10041",
+     "jurisdiction": "nyc",
+     "expected_borough": "Manhattan",
+     "is_place_of_performance": false,
+     "resolution_status": "resolved",
+     "geocode_method": "nyc_geosearch_strict_address",
+     "geocode_label": "55 WATER STREET, New York, NY, USA",
+     "borough": "Manhattan",
+     "latitude": 40.703236,
+     "longitude": -74.00907,
+     "bbl": "1000327501",
+     "community_district": "M01",
+     "council_district": "1",
+     "boundary_vintage": "2026-05-26"
+    },
+    {
+     "basis": "pre_bid_venue",
+     "basis_label": "Located by pre-bid venue",
+     "address": "3424 Kossuth Ave, Bronx, NY 10467",
+     "normalized": "3424 kossuth ave bronx ny 10467",
+     "jurisdiction": "nyc",
+     "expected_borough": "Bronx",
+     "is_place_of_performance": false,
+     "resolution_status": "resolved",
+     "geocode_method": "nyc_geosearch_strict_address",
+     "geocode_label": "3424 KOSSUTH AVENUE, Bronx, NY, USA",
+     "borough": "Bronx",
+     "latitude": 40.880535,
+     "longitude": -73.881035,
+     "bbl": "2033270200",
+     "community_district": "X07",
+     "council_district": "11",
+     "boundary_vintage": "2026-05-26"
+    }
+   ]
+  }
+ ]
+}

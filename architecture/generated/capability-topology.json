@@ -2000,7 +2000,7 @@
     {
       "reference": "procurement.oversight.get@1",
       "id": "procurement.oversight.get",
-      "version": "1.4.0",
+      "version": "1.6.0",
       "owner": "procurement",
       "operation": "read",
       "authority": {
@@ -2017,8 +2017,10 @@
       "bounds": {
         "input": {
           "indicatorMaximumLength": 64,
+          "agencyMaximumLength": 200,
           "maximumIndicators": 12,
           "maximumOffset": 15,
+          "maximumAgencyRowsPerPage": 50,
           "maximumResponseBytes": 57344
         },
         "output": {
@@ -2078,6 +2080,19 @@
               "homonym"
             ]
           }
+        },
+        {
+          "input": {
+            "agency": "citywide-administrative-services"
+          },
+          "output": {
+            "availability": "complete",
+            "indicator": null,
+            "coverage": {
+              "returned": 4,
+              "next_offset": null
+            }
+          }
         }
       ],
       "availability": [
@@ -2092,14 +2107,14 @@
       },
       "freshness": {
         "owner": "committed procurement oversight read model",
-        "projection": "freshness.as_of is the day the summaries were pinned; indicator.vintage names the fiscal years, reporting periods or register day each one measures"
+        "projection": "indicator.records_read names each source behind a finding with the day it was read, or its edition when it has no day; freshness.as_of is the oldest of those days in the answer and freshness.published_on the day the figures were published; indicator.vintage names the fiscal years, reporting periods or register day each one measures"
       },
       "provider": {
         "id": "worker-static.procurement-oversight.get",
         "module": "worker/src/procurement_oversight.mjs",
         "export": "workerProcurementOversight",
         "store": "committed procurement oversight read model",
-        "readModel": "cityscroll.procurement_oversight_indicators.v3"
+        "readModel": "cityscroll.procurement_oversight_indicators.v4"
       },
       "adapters": [
         {
@@ -2117,7 +2132,7 @@
             {
               "id": "text-summary",
               "mediaType": "text/plain",
-              "projection": "one headline sentence and scope note per indicator"
+              "projection": "one headline and scope note per indicator, or agency row counts with finding links"
             }
           ]
         },
@@ -2137,7 +2152,7 @@
             {
               "id": "text-summary",
               "mediaType": "text/plain",
-              "projection": "one headline sentence and scope note per indicator"
+              "projection": "one headline and scope note per indicator, or agency row counts with finding links"
             }
           ]
         }
@@ -3494,8 +3509,10 @@
         "bounds": {
           "input": {
             "indicatorMaximumLength": 64,
+            "agencyMaximumLength": 200,
             "maximumIndicators": 12,
             "maximumOffset": 15,
+            "maximumAgencyRowsPerPage": 50,
             "maximumResponseBytes": 57344
           },
           "output": {
@@ -3554,6 +3571,19 @@
                 "contradicted",
                 "homonym"
               ]
+            }
+          },
+          {
+            "input": {
+              "agency": "citywide-administrative-services"
+            },
+            "output": {
+              "availability": "complete",
+              "indicator": null,
+              "coverage": {
+                "returned": 4,
+                "next_offset": null
+              }
             }
           }
         ],

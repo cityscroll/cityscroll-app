@@ -108,7 +108,7 @@ function writeValidatedWorkbook(cacheDir, filename, buffer) {
   }
 }
 
-function publishBuild(outDir, files) {
+export function publishBuild(outDir, files, { check = readCouncilExpenseFunding, remove = rmSync } = {}) {
   const parent = dirname(outDir);
   mkdirSync(parent, { recursive: true });
   const work = mkdtempSync(join(parent, `.${basename(outDir)}.`));
@@ -118,7 +118,7 @@ function publishBuild(outDir, files) {
   try {
     mkdirSync(staged);
     for (const [name, bytes] of files) writeFileSync(join(staged, name), bytes);
-    readCouncilExpenseFunding(staged);
+    check(staged);
     if (existsSync(outDir)) renameSync(outDir, previous);
     try {
       renameSync(staged, outDir);
@@ -129,7 +129,21 @@ function publishBuild(outDir, files) {
     }
   } finally {
     // If rollback itself failed, preserve the previous directory for recovery.
-    if (published || !existsSync(previous)) rmSync(work, { recursive: true, force: true });
+    if (published || !existsSync(previous)) clearWork(work, published, remove);
+  }
+}
+
+/**
+ * Once the new files are in place, a working folder that will not go away is
+ * reported and left. On 2026-12-30 macOS answered "directory not empty" here
+ * and a finished build was thrown away with it.
+ */
+function clearWork(work, published, remove) {
+  try {
+    remove(work, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  } catch (error) {
+    if (!published) throw error;
+    console.error(`the Council funding files are in place; ${work} was not cleared: ${error.code || error.message}`);
   }
 }
 

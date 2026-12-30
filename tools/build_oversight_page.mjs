@@ -370,6 +370,18 @@ export function oversightOutputs(document, options) {
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const OVERSIGHT_PAGE_SOURCE = "site/data/procurement_oversight_indicators.json";
 
+export function serializeProcurementOversightDocument(document) {
+  // Only the agency table's rows and the source dates differ from two-space
+  // JSON. Scope the rewrite to those entry-level objects, leaving all other
+  // arrays alone.
+  const pretty = JSON.stringify(document, null, 2);
+  const text = pretty.replace(/^ {6}"agency_rows": \{\n[\s\S]*?^ {6}\}/gm, (table) =>
+    table.replace(/(^ {8}"rows": )(\[\n[\s\S]*?^ {8}\])/m, (_, key, rows) =>
+      `${key}[\n${JSON.parse(rows).map((row) => `          ${JSON.stringify(row)}`).join(",\n")}\n        ]`))
+    .replace(/^( {6}"source_reads": )(\{\n[\s\S]*?^ {6}\})/gm, (_, key, reads) => `${key}${JSON.stringify(JSON.parse(reads))}`);
+  return `${text}\n`;
+}
+
 function readDocument() {
   return JSON.parse(readFileSync(resolve(ROOT, OVERSIGHT_PAGE_SOURCE), "utf8"));
 }

@@ -14,23 +14,23 @@
     "ingestion_stale": false,
     "retrieval": {
       "status": "succeeded",
-      "retrieved_at": "2026-08-27T17:59:48.000Z"
+      "retrieved_at": "2026-12-30T00:07:00.000Z"
     },
     "measured_coverage": {
-      "row_count": 26101,
+      "row_count": 28125,
       "fiscal_year_min": 1980,
-      "fiscal_year_max": 2022,
-      "fiscal_year_count": 43,
+      "fiscal_year_max": 2024,
+      "fiscal_year_count": 45,
       "fiscal_years_contiguous": true,
       "row_count_by_workbook": {
-        "ibo_agency_expenditures": 21801,
-        "ibo_full_time_positions": 4300
+        "ibo_agency_expenditures": 23490,
+        "ibo_full_time_positions": 4635
       }
     }
   },
   "publisher_vintage": {
-    "label": "FY2022",
-    "fiscal_year": 2022,
+    "label": "FY2024",
+    "fiscal_year": 2024,
     "basis": "warehouse/sources/ibo-fiscal-history/source_manifest.json publisher_vintage, agreed by the materialized receipt"
   },
   "classification": {
@@ -47,7 +47,7 @@
     "semantic_current": false,
     "observed_frontier": {
       "kind": "fiscal_year",
-      "value": 2022,
+      "value": 2024,
       "basis": "ibo_fiscal_history_receipt.coverage.fiscal_years"
     },
     "newer_alternate_source_ids": [
@@ -72,7 +72,7 @@
       "verified-newer-alternate"
     ],
     "retrieval": {
-      "retrieved_at": "2026-08-27T17:59:48.000Z",
+      "retrieved_at": "2026-12-30T00:07:00.000Z",
       "expected_lag_tolerance_days": 550
     }
   },

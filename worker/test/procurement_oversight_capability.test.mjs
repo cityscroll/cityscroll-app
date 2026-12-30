@@ -3,15 +3,18 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import {
+  PROCUREMENT_OVERSIGHT_AGENCY_INDICATORS,
+  PROCUREMENT_OVERSIGHT_AGENCY_LIST_URL,
   PROCUREMENT_OVERSIGHT_CAPABILITY,
   PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE,
   PROCUREMENT_OVERSIGHT_INDICATORS,
   PROCUREMENT_OVERSIGHT_PROVIDER_ID,
   executeProcurementOversight,
   formatProcurementOversightText,
+  procurementOversightPageUrl,
 } from "../../capabilities/procurement_oversight.mjs";
 import { MCP_PUBLIC_CAPABILITY_TOOL_BINDINGS, MCP_TOOLS } from "../../capabilities/mcp_tool_declarations.mjs";
-import { RESEARCH_RESPONSE_MAX_BYTES, researchResponseBytes } from "../../capabilities/research_response_limits.mjs";
+import { RESEARCH_RESPONSE_MAX_BYTES, RESEARCH_STRUCTURED_MAX_BYTES, researchResponseBytes } from "../../capabilities/research_response_limits.mjs";
 import { handleMcp } from "../src/mcp.mjs";
 import {
   PROCUREMENT_OVERSIGHT_HTTP_ADAPTER,
@@ -71,12 +74,15 @@ test("GET /procurement/oversight answers the first twelve indicators from the co
   assert.deepEqual(body.indicators.map(({ id }) => id), PROCUREMENT_OVERSIGHT_INDICATORS.slice(0, 12));
   assert.equal(body.coverage.next_offset, 12);
   assert.deepEqual(body.coverage.not_returned.map(({ id }) => id), PROCUREMENT_OVERSIGHT_INDICATORS.slice(12));
-  assert.equal(body.freshness.as_of, COMMITTED.generated_at);
+  // The oldest read behind the findings, never the day the figures were published.
+  assert.equal(body.freshness.as_of, "2026-11-17");
+  assert.equal(body.freshness.published_on, COMMITTED.generated_at);
   assert.equal(body.indicators.at(-1).id, "registration_retroactivity");
   assert.equal(body.indicators.at(-1).page_url, "https://cityscroll.org/oversight/retroactive-registration/");
   for (const indicator of body.indicators) {
-    const { page_url: pageUrl, ...published } = indicator;
+    const { page_url: pageUrl, records_read: reads, ...published } = indicator;
     assert.deepEqual(published, COMMITTED.indicators[indicator.id].overview);
+    assert.deepEqual(Object.keys(reads), COMMITTED.indicators[indicator.id].source_reads.sources.map(({ source }) => source));
     // Every finding names a page this site serves.
     const [, , slug] = new URL(pageUrl).pathname.split("/");
     assert.ok(PAGES[slug].html.includes(`<link rel="canonical" href="${pageUrl}">`));
@@ -154,9 +160,9 @@ test("an injected read model replaces the committed one for the provider", async
   const later = structuredClone(COMMITTED);
   later.generated_at = "2027-01-15";
   const result = await executeProcurementOversight(workerProcurementOversight({ PROCUREMENT_OVERSIGHT_READ_MODEL: later }), {});
-  assert.equal(result.freshness.as_of, "2027-01-15");
+  assert.equal(result.freshness.published_on, "2027-01-15");
   const overridden = await executeProcurementOversight(workerProcurementOversight({ PROCUREMENT_OVERSIGHT_READ_MODEL: later }, COMMITTED), {});
-  assert.equal(overridden.freshness.as_of, COMMITTED.generated_at);
+  assert.equal(overridden.freshness.published_on, COMMITTED.generated_at);
 });
 
 test("the MCP tool is a registered public read with a closed input schema", () => {
@@ -165,7 +171,10 @@ test("the MCP tool is a registered public read with a closed input schema", () =
   assert.deepEqual(tool.annotations, { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false });
   assert.equal(tool.inputSchema.additionalProperties, false);
   assert.deepEqual(tool.inputSchema.properties.indicator.enum, [...PROCUREMENT_OVERSIGHT_INDICATORS]);
-  assert.deepEqual([tool.inputSchema.properties.offset.type, tool.inputSchema.properties.offset.minimum, tool.inputSchema.properties.offset.maximum], ["integer", 0, 15]);
+  assert.deepEqual([tool.inputSchema.properties.offset.type, tool.inputSchema.properties.offset.minimum], ["integer", 0]);
+  assert.equal(tool.inputSchema.properties.agency.type, "string");
+  assert.equal(tool.inputSchema.properties.agency_rows.type, "boolean");
+  assert.equal(tool.inputSchema.properties.limit.maximum, 50);
   assert.equal(tool.outputSchema.additionalProperties, false);
   assert.deepEqual(tool.outputSchema.required, PROCUREMENT_OVERSIGHT_CAPABILITY.output.fields);
   const binding = MCP_PUBLIC_CAPABILITY_TOOL_BINDINGS.find(({ name }) => name === "get_procurement_oversight");
@@ -179,7 +188,8 @@ test("tools/call returns the same answer as the provider, inside the research re
     const result = await callTool(args);
     assert.notEqual(result.isError, true, JSON.stringify(args));
     assert.deepEqual(answeredRecords(result.structuredContent), await executeProcurementOversight(workerProcurementOversight({}), mcpProcurementOversightInput(args)));
-    assert.ok(result.content[0].text.startsWith(formatProcurementOversightText(result.structuredContent)));
+    // An old source is named before the answer, so the answer need not come first.
+    assert.ok(result.content[0].text.includes(formatProcurementOversightText(result.structuredContent)));
     assert.ok(researchResponseBytes(result) <= RESEARCH_RESPONSE_MAX_BYTES, JSON.stringify(args));
   }
 });
@@ -196,8 +206,100 @@ test("tools/call refuses an unknown indicator or field instead of answering some
   const extra = await callTool({ vendor: "Example Vendor" });
   assert.equal(extra.isError, true);
   assert.match(extra.content[0].text, /does not accept field: vendor/);
-  assert.throws(() => mcpProcurementOversightInput({ agency: "Example" }), /does not accept field: agency/);
   assert.deepEqual(mcpProcurementOversightInput({ indicator: " renewal_chains ", identifier_limit: 10 }), { indicator: "renewal_chains" });
+});
+
+test("the route and connector read the same four source tables for one printed name or known id", async () => {
+  const byName = "  dEPARTMENT of education ";
+  const byId = "citywide-administrative-services";
+  let dataReads = 0;
+  const env = { DATA_PLANE_FETCH: () => { dataReads += 1; throw new Error("unexpected data read"); } };
+  for (const agency of [byName, byId, "agency:id:education", "community-boards"]) {
+    const response = await worker.fetch(get(`/procurement/oversight?${new URLSearchParams({ agency })}`), env, { waitUntil() {} });
+    assert.equal(response.status, 200, agency);
+    const body = await response.json();
+    const connector = await callTool({ agency }, env);
+    assert.notEqual(connector.isError, true);
+    assert.deepEqual(answeredRecords(connector.structuredContent), body);
+    assert.ok(researchResponseBytes(connector) <= RESEARCH_RESPONSE_MAX_BYTES, agency);
+    assert.deepEqual(body.indicators.map(({ id }) => id), PROCUREMENT_OVERSIGHT_AGENCY_INDICATORS);
+    assert.equal(body.coverage.next_offset, null);
+    for (const { id, title, page_url, agency_rows: table } of body.indicators) {
+      const entry = COMMITTED.indicators[id];
+      assert.equal(title, entry.overview.title);
+      assert.equal(page_url, procurementOversightPageUrl(id));
+      assert.equal(table.source_vocabulary, entry.agency_rows.source_vocabulary);
+      assert.deepEqual(table.fields, entry.agency_rows.fields);
+      assert.deepEqual(table.notes, entry.agency_rows.notes);
+      assert.equal(table.total, table.rows.length);
+    }
+    const [notice, registration] = body.indicators.map(({ agency_rows }) => agency_rows);
+    if (agency === byName) {
+      assert.deepEqual(notice.rows, []);
+      assert.match(notice.message, /has no row for that agency/);
+      assert.ok(connector.content[0].text.includes(notice.message));
+      assert.deepEqual(registration.rows.map(({ agency: printed }) => printed), ["Department of Education"]);
+    } else if (agency === byId) {
+      assert.deepEqual(notice.rows.map(({ agency: printed }) => printed), ["Citywide Administrative Services"]);
+      assert.deepEqual(registration.rows.map(({ agency: printed }) => printed), [
+        "Department of Citywide Administrative Services", "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE",
+      ]);
+    } else if (agency === "community-boards") {
+      assert.deepEqual(notice.rows.map(({ agency: printed }) => printed), ["Community Boards"]);
+      assert.ok(registration.rows.some(({ agency: printed }) => printed === "Brooklyn Community Board # 16"));
+    } else {
+      assert.deepEqual(notice.rows.map(({ agency: printed }) => printed), ["Education"]);
+    }
+  }
+  assert.equal(dataReads, 0);
+});
+
+test("unknown agencies are refused with a link to the printed names", async () => {
+  for (const agency of ["Department of Education extra", "Department  of Education", "unknown-agency"]) {
+    const response = await handleProcurementOversight(get(`/procurement/oversight?${new URLSearchParams({ agency })}`), {});
+    assert.equal(response.status, 400);
+    const body = await response.json();
+    assert.equal(body.field, "agency");
+    assert.equal(body.agency_list_url, PROCUREMENT_OVERSIGHT_AGENCY_LIST_URL);
+    assert.ok(body.message.includes(body.agency_list_url));
+    const connector = await callTool({ agency });
+    assert.equal(connector.isError, true);
+    assert.ok(connector.content[0].text.includes(body.agency_list_url));
+  }
+});
+
+test("agency table pages cover every published row exactly once within budget", async () => {
+  for (const indicator of PROCUREMENT_OVERSIGHT_AGENCY_INDICATORS) {
+    const { columns, rows } = COMMITTED.indicators[indicator].agency_rows;
+    const decoded = [];
+    let offset = 0;
+    do {
+      const query = new URLSearchParams({ indicator, agency_rows: "1", offset: String(offset), limit: "50" });
+      const response = await handleProcurementOversight(get(`/procurement/oversight?${query}`), {});
+      assert.equal(response.status, 200);
+      const body = await response.json();
+      const [{ agency_rows: table }] = body.indicators;
+      assert.equal(table.offset, offset);
+      assert.equal(table.total, rows.length);
+      assert.equal(table.rows.length, Math.min(50, rows.length - offset));
+      assert.ok(researchResponseBytes(body) <= RESEARCH_STRUCTURED_MAX_BYTES);
+      const connector = await callTool({ indicator, agency_rows: true, offset, limit: 50 });
+      assert.notEqual(connector.isError, true);
+      assert.deepEqual(answeredRecords(connector.structuredContent), body);
+      assert.ok(researchResponseBytes(connector) <= RESEARCH_RESPONSE_MAX_BYTES);
+      decoded.push(...table.rows.map((row) => columns.map((column) => row[column])));
+      offset = body.coverage.next_offset;
+    } while (offset !== null);
+    assert.deepEqual(decoded, rows, indicator);
+  }
+  const query = "indicator=city_record_notice_timing&agency_rows=1";
+  const single = await (await handleProcurementOversight(get(`/procurement/oversight?${query}&offset=20&limit=1`), {})).json();
+  assert.equal(single.indicators[0].agency_rows.rows.length, 1);
+  assert.equal(single.coverage.next_offset, 21);
+  for (const invalid of ["agency_rows=1", "indicator=bid_competition&agency_rows=1", "agency=education&indicator=city_record_notice_timing",
+    "limit=4", `${query}&limit=51`, `${query}&limit=0`, `${query}&offset=-1`, `${query}&offset=1.5`]) {
+    assert.equal((await handleProcurementOversight(get(`/procurement/oversight?${invalid}`), {})).status, 400, invalid);
+  }
 });
 
 test("the bid figures are the ones published with the bid records, in the route and in the tool", async () => {
@@ -212,13 +314,18 @@ test("the bid figures are the ones published with the bid records, in the route 
   const bids = all.indicators.find(({ id }) => id === "bid_competition");
   assert.deepEqual([bids.figures.competition.single_bidder_solicitations, bids.vintage.read_on], [expected, "2027-01-04"]);
   const others = all.indicators.filter(({ id }) => id !== "bid_competition");
-  for (const { page_url: _, ...other } of others) assert.deepEqual(other, COMMITTED.indicators[other.id].overview);
+  for (const { page_url: _, records_read: __, ...other } of others) assert.deepEqual(other, COMMITTED.indicators[other.id].overview);
+  // The bid ledger's own dates come with its figures. An older ledger file gives one date for all of them.
+  assert.deepEqual(bids.records_read, { "DCAS list of bid tabulations": "2026-11-17", "Bid results from DOT, DEP and DCAS": "2026-12-26" });
+  const { source_reads: _reads, ...undated } = indicator;
+  const older = { BID_LEDGER_STORE: { competition: async () => ({ schema: "cityscroll.bid_ledger_competition.v1", indicator: undated }) } };
+  assert.deepEqual((await callTool({ indicator: "bid_competition" }, older)).structuredContent.indicators[0].records_read, { "Bid results from DOT, DEP and DCAS": "2027-01-04" });
   const tool = (await callTool({ indicator: "bid_competition" }, env)).structuredContent;
   assert.equal(tool.indicators[0].figures.competition.single_bidder_solicitations, expected);
 
   for (const store of [{ competition: async () => { throw new Error("unavailable"); } }, { competition: async () => ({ schema: "other" }) }]) {
     const kept = await quietly(async () => (await handleProcurementOversight(get("/procurement/oversight?indicator=bid_competition"), { BID_LEDGER_STORE: store })).json());
-    const { page_url: _, ...detail } = kept.indicators[0];
+    const { page_url: _, records_read: __, ...detail } = kept.indicators[0];
     assert.deepEqual(detail, COMMITTED.indicators.bid_competition.detail);
   }
 });

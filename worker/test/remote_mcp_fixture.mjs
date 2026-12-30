@@ -133,7 +133,7 @@ export const CAPABILITY_TOOL_CASES = Object.freeze([
   Object.freeze({
     capabilityReference: "procurement.oversight.get@1",
     name: "get_procurement_oversight",
-    arguments: Object.freeze({ indicator: "vendor_exclusion_overlaps" }),
+    arguments: Object.freeze({ agency: "citywide-administrative-services" }),
   }),
   Object.freeze({
     capabilityReference: "people.get@1",
@@ -412,10 +412,13 @@ export function createRemoteMcpFixtureEnv() {
           "dob-cofo-lookup": "20261229T235053Z-fixture00013",
           "tax-lien-sale-bbl": "20261229T235249Z-fixture00014",
           "mih-project-lookup": "20261229T235246Z-fixture00015",
+          "procurement-planning-payload": "20261229T231229Z-fixture00016",
+          "entity-intelligence-lookup": "20261227T164451Z-fixture00017",
           "exam-certification-constellation": "20261229T235202Z-fixture00016",
           "official-lobby-influence-lookup": "20261229T235300Z-fixture00018",
           "agency-lobbying-funding": "20261225T015426Z-fixture00019",
           "legal-code": "20261229T235400Z-fixture00020",
+          "agency-fiscal-context": "20261230T004500Z-fixture00024",
           "official-committee-memberships-lookup": "20261229T235500Z-fixture00021",
           "ulurp-recommendations-lookup": "20261229T235600Z-fixture00022",
         },
@@ -462,6 +465,19 @@ export function createRemoteMcpFixtureEnv() {
               "nyc-sca-prequalified-firms": "20261214T233046Z-fixture00012",
               "nys-dol-contractor-registry": "20261229T120900Z-fixture00017",
               "dos-entities": "20261229T121100Z-fixture00023",
+            },
+          },
+          residual_buildings_dob_parcels: {
+            group_name: "residual_buildings_dob_parcels",
+            members: {
+              "e-designation-project-digest": "20261228T012243Z-fixture00024",
+              "later-housing-activity": "20261228T012309Z-fixture00025",
+            },
+          },
+          residual_geography_boundaries: {
+            group_name: "residual_geography_boundaries",
+            members: {
+              "neighborhood-gazetteer": "20261228T012334Z-fixture00026",
             },
           },
         },

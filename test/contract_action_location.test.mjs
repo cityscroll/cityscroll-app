@@ -137,7 +137,7 @@ test("district filtering uses the same locations that are counted", () => {
 
 test("a committed multi-basis record does not infer an unrelated response basis", () => {
   const row = JSON.parse(readFileSync(
-    new URL("../site/data/contract_action_address_locations.json", import.meta.url),
+    new URL("./fixtures/contract_action_address_july.json", import.meta.url),
     "utf8",
   )).rows.find((candidate) => candidate.request_id === "20260723025");
   assert.ok(row);

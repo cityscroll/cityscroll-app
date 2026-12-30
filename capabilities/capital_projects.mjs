@@ -4,6 +4,7 @@
 // every report the City has published since May 2023. The project page, the
 // tool and the HTTP answer all read the same view.
 
+import { readingDay } from "./reading_day.mjs";
 import { RESEARCH_STRUCTURED_MAX_BYTES, researchResponseBytes } from "./research_response_limits.mjs";
 
 export const CAPITAL_PROJECT_CAPABILITY_ID = "capital.projects.get";
@@ -432,7 +433,7 @@ export function formatCapitalProjectBlock(history) {
   }
   if (history.work_count > history.works.length) lines.push(`${many(history.work_count - history.works.length, "more project")} under this number: see the page.`);
   if (history.first_listed) lines.push(`First listed by the City in ${reportName(history.first_listed.period)}, at ${exactDollars(history.first_listed.total_budget_usd)}.`);
-  lines.push(`Page: ${history.url}`, `Source: ${history.source.name}, ${history.source.url}, read ${dayName(history.read_at)}. Record: ${history.record?.url || history.slug}`);
+  lines.push(`Page: ${history.url}`, `Source: ${history.source.name}, ${history.source.url}, read ${readingDay(history.read_at)}. Record: ${history.record?.url || history.slug}`);
   return lines.join("\n");
 }
 

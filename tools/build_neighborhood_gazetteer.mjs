@@ -139,13 +139,16 @@ function stableJson(value) {
 async function main() {
   const check = process.argv.includes("--check");
   const { rows, updatedAt } = await sourceRows();
+  const readAt = check ? JSON.parse(await readFile(OUT, "utf8")).source.read_at : new Date().toISOString();
   const document = buildGazetteer(rows, updatedAt);
+  if (readAt) document.source.read_at = readAt;
   const body = stableJson(document);
   const receipt = {
     schema: "cityscroll.neighborhood_gazetteer_receipt.v1",
     dataset_id: DATASET_ID,
     source_url: `https://data.cityofnewyork.us/d/${DATASET_ID}`,
     source_updated_at: updatedAt,
+    ...(readAt ? { source_read_at: readAt } : {}),
     source_row_count: document.source_row_count,
     residential_nta_count: document.residential_nta_count,
     neighborhood_count: document.neighborhood_count,

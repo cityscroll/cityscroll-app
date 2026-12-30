@@ -12,8 +12,10 @@ import { readFileSync } from "node:fs";
 
 import { renderProcurementDocument } from "../../site/procurement_document.mjs";
 
+// The records behind these cases as the City published them in September 2026. The
+// site's own file is read again every night, so its figures move and these do not.
 export const MATERIALIZATION = JSON.parse(
-  readFileSync(new URL("../../site/data/procurement_project_context.json", import.meta.url), "utf8"),
+  readFileSync(new URL("./procurement_project_context_september.json", import.meta.url), "utf8"),
 );
 
 // The published day the capture cases are rendered against, so a rendered

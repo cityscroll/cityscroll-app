@@ -1,10 +1,10 @@
 {
   "schema": "cityscroll.later_housing_activity_receipt.v1",
-  "generated_at": "2026-08-31T00:00:00.000Z",
+  "generated_at": "2026-12-30T01:23:09.052Z",
   "source": {
     "dataset_id": "br6q-ssj3",
     "dataset_name": "Housing Database Project Level Files",
-    "vintage": "2026-03-16",
+    "vintage": "2026-09-30",
     "url": "https://data.cityofnewyork.us/resource/br6q-ssj3.json",
     "coverage_note": "DOB residential job records since 2010, as published by the Housing Database project-level file.",
     "acquisition": "scheduled_warehouse_materialization"
@@ -72,7 +72,7 @@
       "matched_job_count": 1,
       "pre_milestone_event_count": 1,
       "source_dataset": "br6q-ssj3",
-      "source_vintage": "2026-03-16",
+      "source_vintage": "2026-09-30",
       "match_version": "ldp17_exact_bbl_post_milestone_v1",
       "events": [
         {
@@ -92,12 +92,12 @@
           "units_proposed": 341,
           "units_net": 341,
           "units_certificate_of_occupancy": null,
-          "ownership": "Government, City: City Agency",
+          "ownership": "Private Non-Profit: Unspecified",
           "source_dataset": "br6q-ssj3",
           "source_dataset_name": "Housing Database Project Level Files",
-          "source_row_id": "row-6m8p.f92y-bnxw",
-          "source_vintage": "2026-03-16",
-          "source_url": "https://data.cityofnewyork.us/resource/br6q-ssj3.json?$where=:id='row-6m8p.f92y-bnxw'",
+          "source_row_id": "row-vna4-euhw-m8qw",
+          "source_vintage": "2026-09-30",
+          "source_url": "https://data.cityofnewyork.us/resource/br6q-ssj3.json?$where=:id='row-vna4-euhw-m8qw'",
           "match_method": "exact_bbl_and_post_milestone_event",
           "match_version": "ldp17_exact_bbl_post_milestone_v1",
           "match_basis": {
@@ -111,37 +111,7 @@
   "rejected": [
     {
       "project_id": "2022K0441",
-      "source_row_id": "row-5auv-b2vm-n22c",
-      "bbl": "3017470054",
-      "housing_job_number": "321042616",
-      "event_type": "application_filed",
-      "event_date": "2014-12-08",
-      "land_use_milestone_date": "2023-11-09",
-      "reason": "event_before_milestone"
-    },
-    {
-      "project_id": "2022K0441",
-      "source_row_id": "row-5auv-b2vm-n22c",
-      "bbl": "3017470054",
-      "housing_job_number": "321042616",
-      "event_type": "permit_issued",
-      "event_date": "2015-06-05",
-      "land_use_milestone_date": "2023-11-09",
-      "reason": "event_before_milestone"
-    },
-    {
-      "project_id": "2022K0441",
-      "source_row_id": "row-5auv-b2vm-n22c",
-      "bbl": "3017470054",
-      "housing_job_number": "321042616",
-      "event_type": "construction_completed",
-      "event_date": "2021-07-15",
-      "land_use_milestone_date": "2023-11-09",
-      "reason": "event_before_milestone"
-    },
-    {
-      "project_id": "2022K0441",
-      "source_row_id": "row-6hg9.d5vp~nqnt",
+      "source_row_id": "row-25xd-rjm2-ugi8",
       "bbl": "3017477504",
       "housing_job_number": "321042518",
       "event_type": "application_filed",
@@ -151,7 +121,7 @@
     },
     {
       "project_id": "2022K0441",
-      "source_row_id": "row-6hg9.d5vp~nqnt",
+      "source_row_id": "row-25xd-rjm2-ugi8",
       "bbl": "3017477504",
       "housing_job_number": "321042518",
       "event_type": "permit_issued",
@@ -161,7 +131,7 @@
     },
     {
       "project_id": "2022K0441",
-      "source_row_id": "row-6hg9.d5vp~nqnt",
+      "source_row_id": "row-25xd-rjm2-ugi8",
       "bbl": "3017477504",
       "housing_job_number": "321042518",
       "event_type": "construction_completed",
@@ -171,147 +141,7 @@
     },
     {
       "project_id": "2022K0441",
-      "source_row_id": "row-bujp_hqsj-5t4m",
-      "bbl": "3017477508",
-      "housing_job_number": "321042509",
-      "event_type": "application_filed",
-      "event_date": "2014-12-08",
-      "land_use_milestone_date": "2023-11-09",
-      "reason": "event_before_milestone"
-    },
-    {
-      "project_id": "2022K0441",
-      "source_row_id": "row-bujp_hqsj-5t4m",
-      "bbl": "3017477508",
-      "housing_job_number": "321042509",
-      "event_type": "permit_issued",
-      "event_date": "2015-06-08",
-      "land_use_milestone_date": "2023-11-09",
-      "reason": "event_before_milestone"
-    },
-    {
-      "project_id": "2022K0441",
-      "source_row_id": "row-bujp_hqsj-5t4m",
-      "bbl": "3017477508",
-      "housing_job_number": "321042509",
-      "event_type": "construction_completed",
-      "event_date": "2020-12-10",
-      "land_use_milestone_date": "2023-11-09",
-      "reason": "event_before_milestone"
-    },
-    {
-      "project_id": "2022K0441",
-      "source_row_id": "row-d73t-gzt2.jztd",
-      "bbl": "3017477503",
-      "housing_job_number": "321042536",
-      "event_type": "application_filed",
-      "event_date": "2014-12-08",
-      "land_use_milestone_date": "2023-11-09",
-      "reason": "event_before_milestone"
-    },
-    {
-      "project_id": "2022K0441",
-      "source_row_id": "row-d73t-gzt2.jztd",
-      "bbl": "3017477503",
-      "housing_job_number": "321042536",
-      "event_type": "permit_issued",
-      "event_date": "2015-06-03",
-      "land_use_milestone_date": "2023-11-09",
-      "reason": "event_before_milestone"
-    },
-    {
-      "project_id": "2022K0441",
-      "source_row_id": "row-d73t-gzt2.jztd",
-      "bbl": "3017477503",
-      "housing_job_number": "321042536",
-      "event_type": "construction_completed",
-      "event_date": "2018-06-27",
-      "land_use_milestone_date": "2023-11-09",
-      "reason": "event_before_milestone"
-    },
-    {
-      "project_id": "2022K0441",
-      "source_row_id": "row-ezez-sd6z~8j45",
-      "bbl": "3017477505",
-      "housing_job_number": "321042607",
-      "event_type": "application_filed",
-      "event_date": "2014-12-08",
-      "land_use_milestone_date": "2023-11-09",
-      "reason": "event_before_milestone"
-    },
-    {
-      "project_id": "2022K0441",
-      "source_row_id": "row-ezez-sd6z~8j45",
-      "bbl": "3017477505",
-      "housing_job_number": "321042607",
-      "event_type": "permit_issued",
-      "event_date": "2015-06-08",
-      "land_use_milestone_date": "2023-11-09",
-      "reason": "event_before_milestone"
-    },
-    {
-      "project_id": "2022K0441",
-      "source_row_id": "row-ezez-sd6z~8j45",
-      "bbl": "3017477505",
-      "housing_job_number": "321042607",
-      "event_type": "construction_completed",
-      "event_date": "2018-06-27",
-      "land_use_milestone_date": "2023-11-09",
-      "reason": "event_before_milestone"
-    },
-    {
-      "project_id": "2022K0441",
-      "source_row_id": "row-gc2h.4hkz-wc9y",
-      "bbl": "3017470054",
-      "housing_job_number": "B00865416",
-      "event_type": "application_filed",
-      "event_date": "2023-04-27",
-      "land_use_milestone_date": "2023-11-09",
-      "reason": "event_before_milestone"
-    },
-    {
-      "project_id": "2022K0441",
-      "source_row_id": "row-gc2h.4hkz-wc9y",
-      "bbl": "3017470054",
-      "housing_job_number": "B00865416",
-      "event_type": "permit_issued",
-      "event_date": "2023-06-16",
-      "land_use_milestone_date": "2023-11-09",
-      "reason": "event_before_milestone"
-    },
-    {
-      "project_id": "2022K0441",
-      "source_row_id": "row-ghis~mqw8~vueg",
-      "bbl": "3017470054",
-      "housing_job_number": "321270904",
-      "event_type": "application_filed",
-      "event_date": "2016-01-20",
-      "land_use_milestone_date": "2023-11-09",
-      "reason": "event_before_milestone"
-    },
-    {
-      "project_id": "2022K0441",
-      "source_row_id": "row-ghis~mqw8~vueg",
-      "bbl": "3017470054",
-      "housing_job_number": "321270904",
-      "event_type": "permit_issued",
-      "event_date": "2018-11-07",
-      "land_use_milestone_date": "2023-11-09",
-      "reason": "event_before_milestone"
-    },
-    {
-      "project_id": "2022K0441",
-      "source_row_id": "row-ghis~mqw8~vueg",
-      "bbl": "3017470054",
-      "housing_job_number": "321270904",
-      "event_type": "construction_completed",
-      "event_date": "2018-11-07",
-      "land_use_milestone_date": "2023-11-09",
-      "reason": "event_before_milestone"
-    },
-    {
-      "project_id": "2022K0441",
-      "source_row_id": "row-z7i9~gz72_ucu5",
+      "source_row_id": "row-7xk3_kyyz_yyw9",
       "bbl": "3017477509",
       "housing_job_number": "321042527",
       "event_type": "application_filed",
@@ -321,7 +151,7 @@
     },
     {
       "project_id": "2022K0441",
-      "source_row_id": "row-z7i9~gz72_ucu5",
+      "source_row_id": "row-7xk3_kyyz_yyw9",
       "bbl": "3017477509",
       "housing_job_number": "321042527",
       "event_type": "permit_issued",
@@ -331,7 +161,7 @@
     },
     {
       "project_id": "2022K0441",
-      "source_row_id": "row-z7i9~gz72_ucu5",
+      "source_row_id": "row-7xk3_kyyz_yyw9",
       "bbl": "3017477509",
       "housing_job_number": "321042527",
       "event_type": "construction_completed",
@@ -341,7 +171,7 @@
     },
     {
       "project_id": "2022K0441",
-      "source_row_id": "row-zj4h_vuqw-at2k",
+      "source_row_id": "row-aghq-qbh5_ry8z",
       "bbl": "3017477507",
       "housing_job_number": "321042590",
       "event_type": "application_filed",
@@ -351,7 +181,7 @@
     },
     {
       "project_id": "2022K0441",
-      "source_row_id": "row-zj4h_vuqw-at2k",
+      "source_row_id": "row-aghq-qbh5_ry8z",
       "bbl": "3017477507",
       "housing_job_number": "321042590",
       "event_type": "permit_issued",
@@ -361,7 +191,7 @@
     },
     {
       "project_id": "2022K0441",
-      "source_row_id": "row-zj4h_vuqw-at2k",
+      "source_row_id": "row-aghq-qbh5_ry8z",
       "bbl": "3017477507",
       "housing_job_number": "321042590",
       "event_type": "construction_completed",
@@ -370,8 +200,178 @@
       "reason": "event_before_milestone"
     },
     {
+      "project_id": "2022K0441",
+      "source_row_id": "row-fpr8-2eit_5hik",
+      "bbl": "3017470054",
+      "housing_job_number": "321270904",
+      "event_type": "application_filed",
+      "event_date": "2016-01-20",
+      "land_use_milestone_date": "2023-11-09",
+      "reason": "event_before_milestone"
+    },
+    {
+      "project_id": "2022K0441",
+      "source_row_id": "row-fpr8-2eit_5hik",
+      "bbl": "3017470054",
+      "housing_job_number": "321270904",
+      "event_type": "permit_issued",
+      "event_date": "2018-11-07",
+      "land_use_milestone_date": "2023-11-09",
+      "reason": "event_before_milestone"
+    },
+    {
+      "project_id": "2022K0441",
+      "source_row_id": "row-fpr8-2eit_5hik",
+      "bbl": "3017470054",
+      "housing_job_number": "321270904",
+      "event_type": "construction_completed",
+      "event_date": "2018-11-07",
+      "land_use_milestone_date": "2023-11-09",
+      "reason": "event_before_milestone"
+    },
+    {
+      "project_id": "2022K0441",
+      "source_row_id": "row-jhwd~7rxs_39g2",
+      "bbl": "3017470054",
+      "housing_job_number": "321042616",
+      "event_type": "application_filed",
+      "event_date": "2014-12-08",
+      "land_use_milestone_date": "2023-11-09",
+      "reason": "event_before_milestone"
+    },
+    {
+      "project_id": "2022K0441",
+      "source_row_id": "row-jhwd~7rxs_39g2",
+      "bbl": "3017470054",
+      "housing_job_number": "321042616",
+      "event_type": "permit_issued",
+      "event_date": "2015-06-05",
+      "land_use_milestone_date": "2023-11-09",
+      "reason": "event_before_milestone"
+    },
+    {
+      "project_id": "2022K0441",
+      "source_row_id": "row-jhwd~7rxs_39g2",
+      "bbl": "3017470054",
+      "housing_job_number": "321042616",
+      "event_type": "construction_completed",
+      "event_date": "2021-07-15",
+      "land_use_milestone_date": "2023-11-09",
+      "reason": "event_before_milestone"
+    },
+    {
+      "project_id": "2022K0441",
+      "source_row_id": "row-mpqb_9k5u~i7fi",
+      "bbl": "3017477503",
+      "housing_job_number": "321042536",
+      "event_type": "application_filed",
+      "event_date": "2014-12-08",
+      "land_use_milestone_date": "2023-11-09",
+      "reason": "event_before_milestone"
+    },
+    {
+      "project_id": "2022K0441",
+      "source_row_id": "row-mpqb_9k5u~i7fi",
+      "bbl": "3017477503",
+      "housing_job_number": "321042536",
+      "event_type": "permit_issued",
+      "event_date": "2015-06-03",
+      "land_use_milestone_date": "2023-11-09",
+      "reason": "event_before_milestone"
+    },
+    {
+      "project_id": "2022K0441",
+      "source_row_id": "row-mpqb_9k5u~i7fi",
+      "bbl": "3017477503",
+      "housing_job_number": "321042536",
+      "event_type": "construction_completed",
+      "event_date": "2018-06-27",
+      "land_use_milestone_date": "2023-11-09",
+      "reason": "event_before_milestone"
+    },
+    {
+      "project_id": "2022K0441",
+      "source_row_id": "row-nazn~cfzn.ttey",
+      "bbl": "3017477505",
+      "housing_job_number": "321042607",
+      "event_type": "application_filed",
+      "event_date": "2014-12-08",
+      "land_use_milestone_date": "2023-11-09",
+      "reason": "event_before_milestone"
+    },
+    {
+      "project_id": "2022K0441",
+      "source_row_id": "row-nazn~cfzn.ttey",
+      "bbl": "3017477505",
+      "housing_job_number": "321042607",
+      "event_type": "permit_issued",
+      "event_date": "2015-06-08",
+      "land_use_milestone_date": "2023-11-09",
+      "reason": "event_before_milestone"
+    },
+    {
+      "project_id": "2022K0441",
+      "source_row_id": "row-nazn~cfzn.ttey",
+      "bbl": "3017477505",
+      "housing_job_number": "321042607",
+      "event_type": "construction_completed",
+      "event_date": "2018-06-27",
+      "land_use_milestone_date": "2023-11-09",
+      "reason": "event_before_milestone"
+    },
+    {
+      "project_id": "2022K0441",
+      "source_row_id": "row-q8gs.r5wj-dpt3",
+      "bbl": "3017470054",
+      "housing_job_number": "B00865416",
+      "event_type": "application_filed",
+      "event_date": "2023-04-27",
+      "land_use_milestone_date": "2023-11-09",
+      "reason": "event_before_milestone"
+    },
+    {
+      "project_id": "2022K0441",
+      "source_row_id": "row-q8gs.r5wj-dpt3",
+      "bbl": "3017470054",
+      "housing_job_number": "B00865416",
+      "event_type": "permit_issued",
+      "event_date": "2023-06-16",
+      "land_use_milestone_date": "2023-11-09",
+      "reason": "event_before_milestone"
+    },
+    {
+      "project_id": "2022K0441",
+      "source_row_id": "row-v3da.d3e3~nren",
+      "bbl": "3017477508",
+      "housing_job_number": "321042509",
+      "event_type": "application_filed",
+      "event_date": "2014-12-08",
+      "land_use_milestone_date": "2023-11-09",
+      "reason": "event_before_milestone"
+    },
+    {
+      "project_id": "2022K0441",
+      "source_row_id": "row-v3da.d3e3~nren",
+      "bbl": "3017477508",
+      "housing_job_number": "321042509",
+      "event_type": "permit_issued",
+      "event_date": "2015-06-08",
+      "land_use_milestone_date": "2023-11-09",
+      "reason": "event_before_milestone"
+    },
+    {
+      "project_id": "2022K0441",
+      "source_row_id": "row-v3da.d3e3~nren",
+      "bbl": "3017477508",
+      "housing_job_number": "321042509",
+      "event_type": "construction_completed",
+      "event_date": "2020-12-10",
+      "land_use_milestone_date": "2023-11-09",
+      "reason": "event_before_milestone"
+    },
+    {
       "project_id": "2022M0258",
-      "source_row_id": "row-6m8p.f92y-bnxw",
+      "source_row_id": "row-vna4-euhw-m8qw",
       "bbl": "1017670001",
       "housing_job_number": "M08028552",
       "event_type": "application_filed",
@@ -381,7 +381,7 @@
     },
     {
       "project_id": "2023K0126",
-      "source_row_id": "row-bbad.jhhv~bnsr",
+      "source_row_id": "row-6263~bjwb.rk7a",
       "bbl": "3072690001",
       "housing_job_number": "B00646589",
       "event_type": "application_filed",
@@ -391,7 +391,7 @@
     },
     {
       "project_id": "2023K0126",
-      "source_row_id": "row-bbad.jhhv~bnsr",
+      "source_row_id": "row-6263~bjwb.rk7a",
       "bbl": "3072690001",
       "housing_job_number": "B00646589",
       "event_type": "permit_issued",
@@ -401,27 +401,7 @@
     },
     {
       "project_id": "2023K0248",
-      "source_row_id": "row-mt4u.kq55-jpsd",
-      "bbl": "3004710200",
-      "housing_job_number": "B00649561",
-      "event_type": "application_filed",
-      "event_date": "2021-12-24",
-      "land_use_milestone_date": "2024-02-13",
-      "reason": "event_before_milestone"
-    },
-    {
-      "project_id": "2023K0248",
-      "source_row_id": "row-mt4u.kq55-jpsd",
-      "bbl": "3004710200",
-      "housing_job_number": "B00649561",
-      "event_type": "permit_issued",
-      "event_date": "2022-05-04",
-      "land_use_milestone_date": "2024-02-13",
-      "reason": "event_before_milestone"
-    },
-    {
-      "project_id": "2023K0248",
-      "source_row_id": "row-z3m2-rwv2_ihkj",
+      "source_row_id": "row-8sku-h875_btse",
       "bbl": "3004710200",
       "housing_job_number": "B00643705",
       "event_type": "application_filed",
@@ -431,7 +411,7 @@
     },
     {
       "project_id": "2023K0248",
-      "source_row_id": "row-zzfw~t82r~ceiy",
+      "source_row_id": "row-b788~btwk~cyre",
       "bbl": "3004710200",
       "housing_job_number": "B00625252",
       "event_type": "application_filed",
@@ -441,7 +421,7 @@
     },
     {
       "project_id": "2023K0248",
-      "source_row_id": "row-zzfw~t82r~ceiy",
+      "source_row_id": "row-b788~btwk~cyre",
       "bbl": "3004710200",
       "housing_job_number": "B00625252",
       "event_type": "permit_issued",
@@ -450,8 +430,28 @@
       "reason": "event_before_milestone"
     },
     {
+      "project_id": "2023K0248",
+      "source_row_id": "row-dcfp-k9gv~cuyz",
+      "bbl": "3004710200",
+      "housing_job_number": "B00649561",
+      "event_type": "application_filed",
+      "event_date": "2021-12-24",
+      "land_use_milestone_date": "2024-02-13",
+      "reason": "event_before_milestone"
+    },
+    {
+      "project_id": "2023K0248",
+      "source_row_id": "row-dcfp-k9gv~cuyz",
+      "bbl": "3004710200",
+      "housing_job_number": "B00649561",
+      "event_type": "permit_issued",
+      "event_date": "2022-05-04",
+      "land_use_milestone_date": "2024-02-13",
+      "reason": "event_before_milestone"
+    },
+    {
       "project_id": "2023K0276",
-      "source_row_id": "row-e7s3-gbk9_agyi",
+      "source_row_id": "row-2qk7~mqjg.ufxz",
       "bbl": "3004380007",
       "housing_job_number": "B00591118",
       "event_type": "application_filed",
@@ -461,7 +461,7 @@
     },
     {
       "project_id": "2023K0276",
-      "source_row_id": "row-e7s3-gbk9_agyi",
+      "source_row_id": "row-2qk7~mqjg.ufxz",
       "bbl": "3004380007",
       "housing_job_number": "B00591118",
       "event_type": "permit_issued",
@@ -471,7 +471,7 @@
     },
     {
       "project_id": "2023R0329",
-      "source_row_id": "row-hup8.rpah.zjum",
+      "source_row_id": "row-m3ra~skma~hz7d",
       "bbl": "5061640030",
       "housing_job_number": "520466834",
       "event_type": "application_filed",
@@ -481,7 +481,7 @@
     },
     {
       "project_id": "2023R0329",
-      "source_row_id": "row-hup8.rpah.zjum",
+      "source_row_id": "row-m3ra~skma~hz7d",
       "bbl": "5061640030",
       "housing_job_number": "520466834",
       "event_type": "permit_issued",
@@ -491,7 +491,7 @@
     },
     {
       "project_id": "2023R0329",
-      "source_row_id": "row-hup8.rpah.zjum",
+      "source_row_id": "row-m3ra~skma~hz7d",
       "bbl": "5061640030",
       "housing_job_number": "520466834",
       "event_type": "construction_completed",
