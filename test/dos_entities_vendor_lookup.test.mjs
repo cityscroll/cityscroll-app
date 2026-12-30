@@ -8,8 +8,10 @@ import {
   assignExactBatch,
   collectActiveVendorPopulation,
   fiscalYearOverlapsWindow,
+  oldestRead,
   populationFromRows,
   queryExactPopulation,
+  withoutOldest,
 } from "../tools/build_dos_entities_vendor_lookup.mjs";
 import { resolveVendorCorporateEntity } from "../site/vendor_document.mjs";
 
@@ -194,6 +196,21 @@ test("exact batch links two corporations, leaves a miss and a collision unlinked
   assert.equal(resolveVendorCorporateEntity("NEW VENDOR", failed.doc), null);
   assert.equal(failed.doc.coverage.vendor_names_considered, 1);
   assert.equal(failed.doc.coverage.active_vendor_population, 2);
+});
+
+test("names read longest ago are read again, and the file is dated by the oldest it still holds", () => {
+  const at = (key, queried_at) => ({ key, outcome: "no_match", queried_at });
+  const held = [
+    at("a", "2026-12-16T10:24:59.689Z"), at("b", "2026-12-20T00:00:00.000Z"),
+    at("c", "2026-12-18T00:00:00.000Z"), at("d", "2026-12-16T10:24:59.689Z"),
+    at("d", "2026-12-29T12:00:00.000Z"),
+  ];
+  const now = "2026-12-30T00:00:00.000Z";
+  const keys = (count) => withoutOldest(held, { count, now }).map(({ key }) => key);
+  assert.deepEqual(keys(2), ["b", "d"]);
+  // A name read earlier the same day is not read twice.
+  assert.deepEqual(keys(9), ["d"]);
+  assert.equal(oldestRead([["a", "no_match", "2026-12-29T12:00:00.000Z"], ["b", "no_match", "2026-12-20T00:00:00.000Z"]]), "2026-12-20T00:00:00.000Z");
 });
 
 test("a bounded pass resumes from its terminal cache without re-querying completed names", async () => {

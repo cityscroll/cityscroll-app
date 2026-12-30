@@ -13,9 +13,11 @@
  * published strings and are not merged. A name with no usable date is counted
  * as undated and is not treated as inactive.
  *
- * The scheduled refresh queries only names that are new or whose last result
- * was not terminal, in rate-limited batches of exact name matches. Request
- * spacing is at least 1,100 ms. Only one_match with a single record is linked.
+ * The scheduled refresh queries the names that are new or whose last result was
+ * not terminal, and the names it read longest ago, in rate-limited batches of
+ * exact name matches. A corporation's status changes, so every name is read
+ * again in about ten runs, and `collected_at` is the time of the oldest read
+ * the file still holds. Request spacing is at least 1,100 ms. Only one_match with a single record is linked.
  * On a failed or empty source the last verified artifact is kept.
  */
 
@@ -43,6 +45,8 @@ const CACHE_SCHEMA = "cityscroll.dos_entities_vendor_name_cache.v1";
 const EXACT_BATCH = 10;
 const MAX_FAILED_BATCHES = 3;
 const MAX_NAMES_PER_RUN = 25_000;
+/** Names read again each run, longest ago first: 200 requests, under five minutes. */
+export const REREAD_PER_RUN = 2_000;
 const TRANSIENT = new Set([408, 425, 429, 500, 502, 503, 504, 520, 521, 522, 523, 524]);
 /** Leave headroom for the other imports under the 12 MiB Pages Functions JSON budget. */
 const SERVE_FILE_MAX_BYTES = 8 * 1024 * 1024;
@@ -671,6 +675,25 @@ function runCheck() {
   }));
 }
 
+/**
+ * One newest result per name, without the `count` results read longest ago.
+ * Those names are then queried like new ones. Nothing read in the last 20 hours
+ * is dropped, so a second run on the same day reads only new names.
+ */
+export function withoutOldest(entries, { count = REREAD_PER_RUN, now }) {
+  const newest = new Map();
+  for (const entry of entries) {
+    const held = newest.get(entry.key);
+    if (!held || String(entry.queried_at) > String(held.queried_at)) newest.set(entry.key, entry);
+  }
+  const today = new Date(Date.parse(now) - 20 * 3_600_000).toISOString();
+  const rows = [...newest.values()].sort((a, b) => String(a.queried_at).localeCompare(String(b.queried_at)) || a.key.localeCompare(b.key));
+  return rows.filter((entry, index) => index >= count || String(entry.queried_at) > today);
+}
+
+/** When the result read longest ago was read. */
+export const oldestRead = (outcomes) => outcomes.reduce((oldest, [, , at]) => (at < oldest ? at : oldest), "9999");
+
 function cacheDocument(entries, collectedAt) {
   return {
     schema: CACHE_SCHEMA,
@@ -715,7 +738,10 @@ async function main(argv = process.argv) {
       };
       const built = await queryExactPopulation({
         population,
-        previousCache: [...publishedCache, ...loadCheckpoint()],
+        previousCache: withoutOldest([...publishedCache, ...loadCheckpoint()], {
+          // determinism-lint: allow clock names due to be read again only outside --check
+          now: new Date().toISOString(),
+        }),
         batchNames: Math.min(args.batch ?? MAX_NAMES_PER_RUN, MAX_NAMES_PER_RUN),
         onCheckpoint: checkpoint,
       });
@@ -732,7 +758,7 @@ async function main(argv = process.argv) {
         process.exitCode = 1;
         return;
       }
-      doc = fitServeDocument(built.doc);
+      doc = fitServeDocument({ ...built.doc, collected_at: oldestRead(built.doc.exact_name_outcomes) });
       const problems = validateDoc(doc);
       if (problems.length) throw new Error(`Invalid DOS lookup: ${problems.join(", ")}`);
     }

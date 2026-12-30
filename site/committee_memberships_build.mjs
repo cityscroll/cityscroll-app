@@ -2,7 +2,7 @@ import { COMMITTEE_MEMBERSHIP_SOURCE } from "./committee_memberships.mjs";
 
 const clean = (v) => String(v ?? "").trim();
 
-export function buildCommitteeMembershipLookup(sourceRows = [], peopleDoc = {}) {
+export function buildCommitteeMembershipLookup(sourceRows = [], peopleDoc = {}, vintage = null) {
   const personNames = new Map();
   for (const row of peopleDoc.rows || []) {
     const id = clean(row.person_id).replace(/^official:/, "");
@@ -42,7 +42,7 @@ export function buildCommitteeMembershipLookup(sourceRows = [], peopleDoc = {}) 
     source_contract: COMMITTEE_MEMBERSHIP_SOURCE,
     // determinism-lint: allow clock generated_at stamps when this read model was built, which is the instant of the build itself; vintage below carries the source's own date.
     generated_at: new Date().toISOString(),
-    vintage: "2026-08-05",
+    vintage,
     join: { key: "member_id", source: "aabe-yfm9", corpus: "people_domain_observations" },
     eligible_row_count: sourceRows.length,
     linked_row_count,

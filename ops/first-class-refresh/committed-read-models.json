@@ -96,6 +96,19 @@
       "note": "Re-materializes the person-votes lookup from the refreshed people-domain observations the roll-call refresh rewrites. Its serving bytes are a retained release pin, but the committed tree and freshness tests read the derived lookup after the data step. The hosted checkpoint must keep this rebuild instead of restoring the previous pin."
     },
     {
+      "id": "legal-code-search",
+      "command": [
+        "tools/build_legal_code_search_index.mjs"
+      ],
+      "covers": [
+        "tools/build_legal_code_search_index.mjs"
+      ],
+      "after": [
+        "publication-guard"
+      ],
+      "note": "Packs the search index from the Administrative Code release now served, so search answers from the same text as the code pages. With no new release it writes the same bytes. Its --check runs in the site-node family (test/legal_code_search_index.test.mjs), not static-standards, so it is listed in additional_gate_builders."
+    },
+    {
       "id": "procurement-code-manifest",
       "command": [
         "tools/build_procurement_code_manifest.mjs"
@@ -830,6 +843,7 @@
     "tools/build_land_map_density_receipt.mjs",
     "tools/build_land_mapability_census.mjs",
     "tools/build_land_project_map_points.mjs",
+    "tools/build_legal_code_search_index.mjs",
     "tools/build_legislative_matter_documents.mjs",
     "tools/build_money_resident_snapshot.mjs",
     "tools/build_near_you_pages.mjs",

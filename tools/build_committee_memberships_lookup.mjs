@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /** Build the exact member_id join slice from the warehouse CSV. */
-import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { existsSync, readFileSync, statSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildCommitteeMembershipLookup } from "../site/committee_memberships_build.mjs";
@@ -34,10 +34,11 @@ function main() {
   const check = process.argv.includes("--check");
   if (!existsSync(RAW)) throw new Error(`missing warehouse CSV: ${RAW}`);
   const source = JSON.parse(readFileSync(PEOPLE, "utf8"));
-  const doc = buildCommitteeMembershipLookup(parseCsv(readFileSync(RAW, "utf8")), source);
+  // The City was read when its table was saved, so that day is the file's vintage.
+  const doc = buildCommitteeMembershipLookup(parseCsv(readFileSync(RAW, "utf8")), source, statSync(RAW).mtime.toISOString().slice(0, 10));
   if (check) {
     const existing = JSON.parse(readFileSync(OUTS[0], "utf8"));
-    const stable = (value) => { const { generated_at, ...rest } = value; return JSON.stringify(rest); };
+    const stable = (value) => { const { generated_at, vintage, ...rest } = value; return JSON.stringify(rest); };
     if (stable(existing) !== stable(doc)) throw new Error("committee membership lookup drift — rebuild");
     console.log(`committee memberships ok rows=${doc.linked_row_count} people=${doc.linked_person_count}`); return;
   }
