@@ -71,7 +71,8 @@ export async function readHistory({ fetchImpl = fetch, pauseMs = PAUSE_MS, now =
     source_id: "city-record",
     source_dataset: "dg92-zbpx",
     filter: FILTER,
-    observed_at: now.toISOString().slice(0, 10),
+    // The day in New York. In the evening there it is already the next day in UTC.
+    observed_at: new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(now),
     count: held,
     note: "City Record Online Property Disposition section. Bodies omitted (stage + location precomputed). Used for disposition-timing ECDFs and civic-time adapter fixtures.",
     notices: rows.map(historyNotice),

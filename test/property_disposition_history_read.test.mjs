@@ -24,6 +24,16 @@ test("every notice of the section is read, dated the day it was read", async () 
   assert.deepEqual(Object.keys(history), Object.keys(held));
 });
 
+test("the day is New York's, and the pattern made from it is never dated in the future", async () => {
+  const read = async (now) => (await readHistory({ fetchImpl: city([row(1)]), pauseMs: 0, now: new Date(now) })).observed_at;
+  // The nightly job reads at 7:15 in the evening, when it is already the next day in UTC.
+  assert.equal(await read("2026-12-31T00:15:00Z"), "2026-12-30");
+  assert.equal(await read("2026-12-30T06:06:00Z"), "2026-12-30");
+  const model = JSON.parse(readFileSync(new URL("../site/data/property_disposition_timing_model.json", import.meta.url), "utf8"));
+  // Noon was still to come when this was read, and the release refused every file beside it.
+  assert.equal(model.generated_at, `${held.observed_at}T05:00:00Z`);
+});
+
 test("a short read or a refused request writes nothing", async () => {
   await assert.rejects(readHistory({ fetchImpl: city([row(1)], 2), pauseMs: 0, now: NOW }), /read 1 notices and the City Record counts 2/);
   await assert.rejects(readHistory({ fetchImpl: async () => new Response("", { status: 403 }), pauseMs: 0, now: NOW }), /answered 403/);

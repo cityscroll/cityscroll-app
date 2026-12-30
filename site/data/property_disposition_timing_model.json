@@ -5,7 +5,7 @@
   "method": "phase_duration_ecdf",
   "open_event_kind": "property.disposition_hearing",
   "target_event_kind": "property.auction_or_rfp",
-  "generated_at": "2026-12-30T12:00:00Z",
+  "generated_at": "2026-12-30T05:00:00Z",
   "corpus": {
     "notice_count": 244,
     "spine_count": 218,
