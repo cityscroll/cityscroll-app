@@ -29,15 +29,18 @@ import {
 
 const requireJson = createRequire(import.meta.url);
 const geography = requireJson("../site/data/community_board_geography_lookup.json");
-const landDefault = requireJson("../site/data/land_default_ulurp.json");
-const landCatalog = requireJson("../site/data/land_project_catalog.json");
-const landOutcomesSeed = requireJson("../site/data/land_outcomes_seed.json");
-const hearings = requireJson("../site/data/land_upcoming_hearings.json");
+// Copies of real projects. A refresh moves reviews on, and the live file can hold
+// none in the shape a test needs: on December 30, 2026 the newest City table did.
+const {
+  land_default_ulurp: landDefault,
+  land_project_catalog: landCatalog,
+  land_outcomes_seed: landOutcomesSeed,
+  land_upcoming_hearings: hearings,
+} = requireJson("./fixtures/land_review_specimens.json");
 const committedPayload = requireJson("../site/data/land_authority_summary.json");
 
-// Each specimen below is discovered by rule against the live committed data
-// (see the find*Specimen() functions) rather than pinned to a fixed id, so a
-// refresh that rotates the underlying projects does not re-break this file.
+// Each specimen below is found by rule among the copied projects (see the
+// find*Specimen() functions). The corpus-wide checks still read the live summary.
 
 function defaultRow(projectId) {
   return (landDefault.projects || []).find((row) => row.project_id === projectId)
@@ -81,9 +84,8 @@ function outcomesFor(projectId, dispositions, { affected } = {}) {
 
 /**
  * A real project materialized at the decisional city_council_review stage
- * with city-council as its sole current actor. No project in the smaller,
- * rotating 40-row Default Land snapshot reliably sits at this stage, so this
- * searches the full admitted catalog too (still real, live, committed data).
+ * with city-council as its sole current actor. It comes from the full catalog,
+ * not from the 40-row Default Land snapshot.
  */
 function findCouncilReviewSpecimen() {
   const ids = [...new Set([
@@ -102,7 +104,7 @@ function findCouncilReviewSpecimen() {
       return projectId;
     }
   }
-  throw new Error("no decisional city_council_review specimen found in the live catalog");
+  throw new Error("no decisional city_council_review specimen found among the copied projects");
 }
 
 /**
@@ -127,7 +129,7 @@ function findDraftOnlySpecimen() {
       return projectId;
     }
   }
-  throw new Error("no draft-only DCP-certification specimen found in the live Default-40 corpus");
+  throw new Error("no draft-only DCP-certification specimen found among the copied projects");
 }
 
 /**
@@ -159,7 +161,7 @@ function findCouncilObservedEventSpecimen() {
       return { projectId, actorRef: cbOutcome.actor_ref };
     }
   }
-  throw new Error("no Community Board observed-event specimen found in the live Default-40 corpus");
+  throw new Error("no Community Board observed-event specimen found among the copied projects");
 }
 
 const COUNCIL_SPECIMEN = findCouncilReviewSpecimen(); // decisional: real city_council_review stage
