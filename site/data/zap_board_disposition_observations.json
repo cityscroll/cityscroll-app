@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.zap_board_disposition_observations.v1",
-  "observed_at": "2026-12-28T00:00:00.000Z",
+  "observed_at": "2026-12-30T00:00:00.000Z",
   "source": {
     "publisher": "NYC Department of City Planning, Zoning Application Portal",
     "api": "https://zap-api-production.herokuapp.com/projects"
@@ -3156,7 +3156,7 @@
           "representing": "Community Board",
           "board_id": "queens-cb-02",
           "recommendation": null,
-          "status": "Draft",
+          "status": "Saved",
           "recorded_on": null,
           "date_received": null,
           "votes_for": null,
@@ -4355,7 +4355,7 @@
       "status": "observed",
       "reason": null,
       "project_name": "2233 Flatbush Avenue Rezoning",
-      "public_status": "Noticed",
+      "public_status": "Completed",
       "portal_url": "https://zap.planning.nyc.gov/projects/2024K0421",
       "dispositions": [
         {
@@ -4363,7 +4363,7 @@
           "representing": "Borough President",
           "board_id": null,
           "recommendation": null,
-          "status": "Draft",
+          "status": "Deactivated",
           "recorded_on": null,
           "date_received": null,
           "votes_for": null,
@@ -4375,7 +4375,7 @@
           "representing": "Borough President",
           "board_id": null,
           "recommendation": null,
-          "status": "Draft",
+          "status": "Deactivated",
           "recorded_on": null,
           "date_received": null,
           "votes_for": null,
@@ -4387,7 +4387,7 @@
           "representing": "Community Board",
           "board_id": "brooklyn-cb-18",
           "recommendation": null,
-          "status": "Draft",
+          "status": "Deactivated",
           "recorded_on": null,
           "date_received": null,
           "votes_for": null,
@@ -4399,7 +4399,7 @@
           "representing": "Community Board",
           "board_id": "brooklyn-cb-18",
           "recommendation": null,
-          "status": "Draft",
+          "status": "Deactivated",
           "recorded_on": null,
           "date_received": null,
           "votes_for": null,

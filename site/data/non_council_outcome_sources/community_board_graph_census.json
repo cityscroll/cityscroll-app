@@ -4440,11 +4440,11 @@
       "source_structure": {
         "official_home": "https://www.cb8m.com/",
         "upcoming_meetings": {
-          "url": "https://www.cb8m.com/calendar/",
-          "adapter": null,
-          "format": "explicit board calendar",
+          "url": "https://cb8m.com/meetings",
+          "adapter": "meeting_data_json_v1",
+          "format": "board-owned meeting data file",
           "publisher_kind": "board_owned_official",
-          "fetch_mode": "browser-required",
+          "fetch_mode": "machine-fetchable",
           "inventory_status": "verified",
           "collection_state": "unavailable",
           "collection_state_reason": "source_serves_browsers_only",
@@ -4553,8 +4553,8 @@
         "official_home": "https://www.cb9m.org/",
         "upcoming_meetings": {
           "url": "https://www.cb9m.org/cal_events",
-          "adapter": null,
-          "format": "explicit board calendar",
+          "adapter": "google_calendar_v1",
+          "format": "board page with a public Google Calendar",
           "publisher_kind": "board_owned_official",
           "fetch_mode": "machine-fetchable",
           "inventory_status": "verified",
@@ -5247,11 +5247,11 @@
       "source_structure": {
         "official_home": "https://queenscb3.cityofnewyork.us/",
         "upcoming_meetings": {
-          "url": "https://queenscb3.cityofnewyork.us/calendar/",
+          "url": "https://queenscb3.cityofnewyork.us/events/list/",
           "adapter": null,
-          "format": "board-owned WordPress HTML",
+          "format": "board-owned WordPress HTML/event calendar",
           "publisher_kind": "board_owned_official",
-          "fetch_mode": "browser/API required",
+          "fetch_mode": "machine-fetchable",
           "inventory_status": "verified",
           "collection_state": "unavailable",
           "collection_state_reason": "source_serves_browsers_only",

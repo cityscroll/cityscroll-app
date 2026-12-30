@@ -1,18 +1,18 @@
 {
   "schema": "cityscroll.first_class_refresh_run_history.v1",
-  "generated_at": "2026-12-28T20:11:34.358Z",
+  "generated_at": "2026-12-30T15:43:11.445Z",
   "run": {
-    "run_id": "github-actions:52369886117:1",
-    "github_run_id": 52369886117,
-    "run_url": "https://github.com/cityscroll/cityscroll-app/actions/runs/52369886117",
-    "trigger": "workflow_dispatch",
-    "started_at": "2026-12-28T19:36:43Z",
-    "finished_at": "2026-12-28T20:11:34.358Z",
-    "code_revision": "ffbd57afe55778ca66f440915fc4fa004909b667"
+    "run_id": "github-actions:52772121626:1",
+    "github_run_id": 52772121626,
+    "run_url": "https://github.com/cityscroll/cityscroll-app/actions/runs/52772121626",
+    "trigger": "schedule",
+    "started_at": "2026-12-30T15:15:26Z",
+    "finished_at": "2026-12-30T15:43:11.445Z",
+    "code_revision": "d3d6c328698dc61f916404490508a693d50ab18a"
   },
   "total": 63,
   "due_count": 54,
-  "published_count": 8,
+  "published_count": 10,
   "datasets": [
     {
       "id": "agency-constellation",
@@ -26,9 +26,9 @@
     {
       "id": "agency-demand-hierarchy",
       "public_artifact_path": "site/data/agency_demand_hierarchy.json",
-      "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "not_applicable",
+      "due": false,
+      "acquisition_status": "not_due",
+      "builder_status": "not_due",
       "rebuild_status": "succeeded",
       "published": true
     },
@@ -72,8 +72,8 @@
       "id": "agency-program-sites",
       "public_artifact_path": "site/data/agency_program_sites.json",
       "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "succeeded",
+      "acquisition_status": "failed",
+      "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
       "published": false
     },
@@ -107,9 +107,9 @@
     {
       "id": "authority-award-context",
       "public_artifact_path": "site/data/authority_award_context.json",
-      "due": false,
-      "acquisition_status": "not_due",
-      "builder_status": "not_due",
+      "due": true,
+      "acquisition_status": "failed",
+      "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
       "published": false
     },
@@ -125,11 +125,11 @@
     {
       "id": "city-record-pin-chain",
       "public_artifact_path": "site/data/city_record_pin_chain_warehouse_lookup.json",
-      "due": false,
-      "acquisition_status": "not_due",
-      "builder_status": "not_due",
+      "due": true,
+      "acquisition_status": "succeeded",
+      "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
-      "published": false
+      "published": true
     },
     {
       "id": "committee-graph",
@@ -152,9 +152,9 @@
     {
       "id": "community-board-geography",
       "public_artifact_path": "site/data/community_board_geography_lookup.json",
-      "due": true,
-      "acquisition_status": "skipped",
-      "builder_status": "not_applicable",
+      "due": false,
+      "acquisition_status": "not_due",
+      "builder_status": "not_due",
       "rebuild_status": "succeeded",
       "published": false
     },
@@ -444,7 +444,7 @@
       "acquisition_status": "skipped",
       "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
-      "published": false
+      "published": true
     },
     {
       "id": "procurement-codes-naics-2022",
@@ -478,7 +478,7 @@
       "public_artifact_path": "site/data/procurement_evidence_capabilities.json",
       "due": true,
       "acquisition_status": "succeeded",
-      "builder_status": "succeeded",
+      "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
       "published": false
     },
@@ -583,6 +583,15 @@
     }
   ],
   "prior_runs": [
+    {
+      "run_id": "github-actions:52369886117:1",
+      "trigger": "workflow_dispatch",
+      "started_at": "2026-12-28T19:36:43Z",
+      "finished_at": "2026-12-28T20:11:34.358Z",
+      "due_count": 54,
+      "published_count": 8,
+      "receipt_sha256": "sha256:cced7c53650bd6e8aaf3e29ac0958b1beeade32becb6b5d88f0d5b369c69f1a2"
+    },
     {
       "run_id": "github-actions:52118625042:1",
       "trigger": "schedule",
@@ -1113,15 +1122,6 @@
       "due_count": 13,
       "published_count": 17,
       "receipt_sha256": "sha256:e6e5a7b0ee2607b7b28ddb7aa2c78fab1e0df2214102afe641290191cd21073f"
-    },
-    {
-      "run_id": "local:2026-10-22T22:40:52.804Z",
-      "trigger": "local",
-      "started_at": "2026-10-22T15:42:08Z",
-      "finished_at": "2026-10-22T22:40:52.804Z",
-      "due_count": 33,
-      "published_count": 27,
-      "receipt_sha256": "sha256:86082cf94c2c0eaa497275e80863a26d9814edadf1e20872adfb60a2d03d384f"
     }
   ]
 }

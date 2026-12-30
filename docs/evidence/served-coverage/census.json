@@ -170,7 +170,7 @@
       "vintage_field": "generated_at",
       "vintage_basis": "single",
       "state": "measured",
-      "value": 17,
+      "value": 18,
       "reason": null
     },
     {
@@ -1451,8 +1451,8 @@
           {
             "unit_id": "land-hearings",
             "route": "/browse/zoning/",
-            "served_records": 17,
-            "evidence_vintage": "2026-12-28T19:48:05.861Z"
+            "served_records": 18,
+            "evidence_vintage": "2026-12-30T15:25:02.169Z"
           }
         ]
       }

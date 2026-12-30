@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-28T19:48:05.861Z",
+  "generated_at": "2026-12-30T15:25:02.169Z",
   "sources": [
     "zap-api-dispositions",
     "zap-api-milestones"
@@ -9,23 +9,23 @@
   "materialization": {
     "method": "zap_published_hearing_sweep_v2",
     "mode": "live",
-    "today": "2026-12-28",
+    "today": "2026-12-30",
     "projects_listed": 234,
     "projects_fetched": 234,
     "projects_failed": 0,
     "unavailable_project_ids": [],
-    "hearings_extracted": 408,
-    "disposition_hearings_extracted": 98,
-    "milestone_hearings_extracted": 310,
-    "disposition_upcoming_count": 5,
+    "hearings_extracted": 407,
+    "disposition_hearings_extracted": 99,
+    "milestone_hearings_extracted": 308,
+    "disposition_upcoming_count": 6,
     "milestone_upcoming_count": 12,
     "incremental_milestone_count": 12,
     "accepted_milestone_classes": {
       "cpc_pre_hearing_review_session": 12
     },
-    "published_meeting_dates_evaluated": 820,
-    "hearing_shaped_candidates_reviewed": 794,
-    "upcoming_count": 17,
+    "published_meeting_dates_evaluated": 815,
+    "hearing_shaped_candidates_reviewed": 789,
+    "upcoming_count": 18,
     "statuses": [
       "In Public Review",
       "Noticed",
@@ -551,6 +551,55 @@
       "public_status": "Noticed",
       "community_district": "Q01",
       "cc_district": "22",
+      "latitude": null,
+      "longitude": null
+    },
+    {
+      "schema_version": 1,
+      "source": "zap-api-dispositions",
+      "project_id": "2023Q0364",
+      "portal_url": "https://zap.planning.nyc.gov/projects/2023Q0364",
+      "borough": "Queens",
+      "disposition_id": "f468cf77-4284-f011-b4cc-001dd80822c1",
+      "disposition_name": "2023Q0364_ZM_QN CB2",
+      "representing": "Community Board",
+      "phase_id": "community_board",
+      "hearing_date": "2027-01-07",
+      "hearing_at": "2027-01-07T23:30:00.000Z",
+      "hearing_location_raw": "Sunnyside Community Services, 43-31 39th Street, Sunnyside, NY 11104",
+      "venue_address": "Sunnyside Community Services, 43-31 39th Street, Sunnyside, NY 11104",
+      "livestream_url": null,
+      "vote_location": null,
+      "attendance_modes": [
+        "in_person"
+      ],
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=Sunnyside%20Community%20Services%2C%2043-31%2039th%20Street%2C%20Sunnyside%2C%20NY%2011104%2C%20New%20York%2C%20NY",
+      "parse_status": "partial",
+      "provenance": {
+        "field": "dcp-publichearinglocation",
+        "source": "zap-api-dispositions",
+        "derived": [
+          {
+            "field": "venue_address",
+            "method": "address_shaped_raw",
+            "excerpt": "Sunnyside Community Services, 43-31 39th Street, Sunnyside, NY 11104"
+          }
+        ],
+        "hearing_at": {
+          "field": "dcp-dateofpublichearing",
+          "source": "zap-api-dispositions",
+          "value": "2027-01-07T23:30:00.000Z"
+        },
+        "representing": {
+          "field": "dcp-representing",
+          "source": "zap-api-dispositions",
+          "value": "Community Board"
+        }
+      },
+      "project_name": "31-10 & 31-16 Hunters Point Ave Rezoning",
+      "public_status": "In Public Review",
+      "community_district": "Q02",
+      "cc_district": "26",
       "latitude": null,
       "longitude": null
     },
