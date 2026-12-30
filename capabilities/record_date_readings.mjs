@@ -77,6 +77,7 @@ export const RECORD_DATE_READINGS = Object.freeze([
     "oversight_property",
     "oversight_audits",
     "oversight_mwbe_reports",
+    "oversight_plans",
     "oversight_lobbying",
     "oversight_nonprofits",
   ]),
@@ -84,6 +85,7 @@ export const RECORD_DATE_READINGS = Object.freeze([
     "federal_exclusions", "medicaid_exclusions", "state_debarred", "state_contractor_registry", "state_non_responsible",
     "doing_business", "city_property", "council_funding", "campaign_contributions", "irs_nonprofits", "irs_return_index",
     "lobbying", "tax_lots", "payroll", "state_corporations", "deeds", "nonprofit_returns",
+    "bid_documents", "goal_reports", "procurement_plans",
   ]),
   reading("organizations", "browse_organizations", { kind: "agency", limit: 1 }, ["organizations"]),
   groupReading("civic-filings", "civic", {

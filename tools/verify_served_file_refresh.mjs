@@ -17,9 +17,8 @@
  *       not-refreshed     made from City records that no job reads again; its row on
  *                         the data health page shows its age
  *
- * The last kind is a debt, not a choice. NOT_REFRESHED names the files that were
- * in that state when this check was written. A new file cannot join them, and one
- * that gains a job must leave. A declaration for a file no code reads is refused
+ * The last kind is a debt, not a choice. NOT_REFRESHED names the files that may be
+ * in that state. It is empty, and a new file cannot join it. A declaration for a file no code reads is refused
  * too, so the list cannot outlive what it describes.
  *
  * Usage:
@@ -40,13 +39,11 @@ const NAMED_FILE = /(?:\/|\b)data\/([A-Za-z0-9_./-]+?\.json)\b/g;
 const CODE = ["site", "worker/src", "capabilities"];
 const MIN_REASON = 40;
 /**
- * The files that no job reads again, as counted December 30, 2026. Only ever
- * shorter. Named by dataset, because this check opens none of them.
+ * The files that no job reads again. There were two on December 30, 2026, when
+ * this check was written, and there is none now. The list stays empty: a new
+ * file needs a job.
  */
-export const NOT_REFRESHED = Object.freeze([
-  "procurement-oversight-indicators",
-  "procurement-oversight-pages",
-].map((name) => `${name.replaceAll("-", "_")}.json`));
+export const NOT_REFRESHED = Object.freeze([]);
 const FIELDS = Object.freeze({
   refreshed: ["job", "record_kind"],
   rebuilt: ["step"],

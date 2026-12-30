@@ -1454,13 +1454,13 @@
         "reason": "Facts from the text of a few named contracts, last written in September 2026. No job adds to them."
       },
       "procurement_oversight_indicators.json": {
-        "kept": "not-refreshed",
-        "reason": "Figures worked out from payments, bids, audits and subcontractor records. Jobs publish the bid, notice timing, capital project and audit findings again; no job works out the others.",
+        "kept": "refreshed",
+        "job": "city-record-findings",
         "record_kind": "oversight_notices"
       },
       "procurement_oversight_pages.json": {
-        "kept": "not-refreshed",
-        "reason": "Figures worked out from payments, bids, audits and subcontractor records. Jobs publish the bid, notice timing, capital project and audit findings again; no job works out the others.",
+        "kept": "refreshed",
+        "job": "city-record-findings",
         "record_kind": "oversight_notices"
       },
       "procurement_place_facts.json": {

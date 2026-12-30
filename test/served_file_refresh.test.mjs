@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { namedDataFiles, readInputs, servedFileProblems } from "../tools/verify_served_file_refresh.mjs";
+import { NOT_REFRESHED, namedDataFiles, readInputs, servedFileProblems } from "../tools/verify_served_file_refresh.mjs";
 
 const REASON = "Settings chosen for this site and changed only by hand.";
 const base = () => ({
@@ -63,4 +63,5 @@ test("every data file read today is kept up to date or says why not", () => {
   const inputs = readInputs();
   assert.deepEqual(servedFileProblems(inputs), []);
   assert.ok(inputs.named.size > 150);
+  assert.deepEqual(NOT_REFRESHED, [], "every file has a job; a new one needs one too");
 });
