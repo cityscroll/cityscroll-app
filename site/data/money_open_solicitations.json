@@ -2,7 +2,7 @@
   "schema": "cityscroll.money_open_solicitations.v1",
   "schema_version": 1,
   "delivery_tier": "inline-at-build",
-  "generated_at": "2026-12-30T15:25:09.414Z",
+  "generated_at": "2026-12-30T15:53:55.834Z",
   "open_as_of": "2026-12-30",
   "source": {
     "name": "City Record Online",
@@ -62,7 +62,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "84627B0040"
@@ -73,7 +73,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -150,7 +150,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "84627B0035"
@@ -161,7 +161,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -238,7 +238,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "84627B0034"
@@ -249,7 +249,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -318,14 +318,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -392,7 +392,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "81622P0004"
@@ -403,7 +403,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -470,7 +470,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "81622P0004"
@@ -481,7 +481,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -540,14 +540,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -610,14 +610,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "available",
@@ -700,14 +700,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "available",
@@ -788,14 +788,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -854,14 +854,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -922,14 +922,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -996,7 +996,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "82627B0011"
@@ -1007,7 +1007,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -1080,7 +1080,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "85625P0004"
@@ -1091,7 +1091,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -1158,7 +1158,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "85727B0004"
@@ -1169,7 +1169,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -1242,7 +1242,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "84127P0006"
@@ -1253,7 +1253,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -1330,7 +1330,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "85624B0012"
@@ -1341,7 +1341,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "available",
@@ -1422,14 +1422,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -1493,14 +1493,14 @@
         "state": "missing",
         "reason": "no_pin",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "no_pin",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -1565,14 +1565,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -1633,14 +1633,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -1701,14 +1701,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -1769,14 +1769,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "available",
@@ -1857,14 +1857,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "available",
@@ -1953,7 +1953,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "05727B0002"
@@ -1964,7 +1964,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -2023,14 +2023,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -2097,7 +2097,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "85727B0034"
@@ -2108,7 +2108,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -2175,7 +2175,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "85727B0034"
@@ -2186,7 +2186,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -2253,7 +2253,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "80627B0009"
@@ -2264,7 +2264,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -2328,30 +2328,18 @@
         "request_id": "20261218013"
       },
       "main_commodity_category": {
-        "status": "matched",
-        "code": "131",
-        "label": "Bridge Construction Services",
-        "level": 3,
-        "parents": [
-          "2",
-          "19"
-        ],
-        "catalog_version": "snapshot-2026-11-11-6325fbf06b26",
-        "state": "available",
-        "reason": "joined_l3",
+        "status": "not_published",
+        "state": "missing",
+        "reason": "rfx_unavailable",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
-        "join": {
-          "method": "exact",
-          "epin": "84127Y0913"
-        }
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
-          "state": "available",
-          "reason": "joined_l3",
+          "state": "missing",
+          "reason": "rfx_unavailable",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -2412,14 +2400,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -2482,14 +2470,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -2558,7 +2546,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "82626B0063"
@@ -2569,7 +2557,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -2634,14 +2622,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -2710,7 +2698,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "85625B0009"
@@ -2721,7 +2709,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "available",
@@ -2810,7 +2798,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "82627B0017"
@@ -2821,7 +2809,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -2888,7 +2876,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "85727B0037"
@@ -2899,7 +2887,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -2958,14 +2946,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -3034,7 +3022,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "84127P0003"
@@ -3045,7 +3033,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -3122,7 +3110,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "85626B0010"
@@ -3133,7 +3121,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -3200,14 +3188,14 @@
         "state": "missing",
         "reason": "no_pin",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "no_pin",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -3272,14 +3260,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -3344,14 +3332,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -3420,7 +3408,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "85625P0005"
@@ -3431,7 +3419,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -3490,14 +3478,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -3564,7 +3552,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "85727B0028"
@@ -3575,7 +3563,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -3630,30 +3618,18 @@
         "request_id": "20261218003"
       },
       "main_commodity_category": {
-        "status": "matched",
-        "code": "370",
-        "label": "Education and Training Services",
-        "level": 3,
-        "parents": [
-          "5",
-          "45"
-        ],
-        "catalog_version": "snapshot-2026-11-11-6325fbf06b26",
-        "state": "available",
-        "reason": "joined_l3",
+        "status": "not_published",
+        "state": "missing",
+        "reason": "rfx_unavailable",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
-        "join": {
-          "method": "exact",
-          "epin": "06927Y0485"
-        }
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
-          "state": "available",
-          "reason": "joined_l3",
+          "state": "missing",
+          "reason": "rfx_unavailable",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -3712,14 +3688,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -3780,14 +3756,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -3850,14 +3826,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -3920,14 +3896,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -3994,7 +3970,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "83627Y0160"
@@ -4005,7 +3981,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -4072,7 +4048,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "82626B0067"
@@ -4083,7 +4059,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -4146,14 +4122,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -4216,14 +4192,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -4290,7 +4266,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "85624B0007"
@@ -4301,7 +4277,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "available",
@@ -4390,7 +4366,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "82627B0001"
@@ -4401,7 +4377,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -4474,7 +4450,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "85727B0032"
@@ -4485,7 +4461,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -4544,14 +4520,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -4620,7 +4596,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "00227P0001"
@@ -4631,7 +4607,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -4698,7 +4674,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "85625B0011"
@@ -4709,7 +4685,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -4774,14 +4750,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -4846,14 +4822,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -4918,14 +4894,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -4994,7 +4970,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "07227B0001"
@@ -5005,7 +4981,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -5064,14 +5040,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -5130,14 +5106,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -5204,7 +5180,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "83627Y0165"
@@ -5215,7 +5191,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -5274,14 +5250,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -5348,7 +5324,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "82626B0068"
@@ -5359,7 +5335,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -5422,14 +5398,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -5488,14 +5464,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -5568,7 +5544,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "85626B0001"
@@ -5579,7 +5555,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -5643,14 +5619,14 @@
         "state": "missing",
         "reason": "no_pin",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "no_pin",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -5715,14 +5691,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -5789,7 +5765,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "82727B0001"
@@ -5800,7 +5776,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -5861,14 +5837,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -5927,14 +5903,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -6001,7 +5977,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "06826B0004"
@@ -6012,7 +5988,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -6086,14 +6062,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -6150,30 +6126,18 @@
         "request_id": "20261221036"
       },
       "main_commodity_category": {
-        "status": "matched",
-        "code": "377",
-        "label": "Fire Fighting Equipment and Supplies",
-        "level": 3,
-        "parents": [
-          "6",
-          "49"
-        ],
-        "catalog_version": "snapshot-2026-11-11-6325fbf06b26",
-        "state": "available",
-        "reason": "joined_l3",
+        "status": "not_published",
+        "state": "missing",
+        "reason": "rfx_unavailable",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
-        "join": {
-          "method": "exact",
-          "epin": "85727B0043"
-        }
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
-          "state": "available",
-          "reason": "joined_l3",
+          "state": "missing",
+          "reason": "rfx_unavailable",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -6232,14 +6196,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -6306,7 +6270,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "84127P0007"
@@ -6317,7 +6281,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -6394,7 +6358,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "82626B0046"
@@ -6405,7 +6369,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -6472,7 +6436,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "82627B0015"
@@ -6483,7 +6447,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -6540,16 +6504,16 @@
       "main_commodity_category": {
         "status": "not_published",
         "state": "missing",
-        "reason": "pin_not_joined",
+        "reason": "rfx_unavailable",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
-          "reason": "pin_not_joined",
+          "reason": "rfx_unavailable",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -6606,16 +6570,16 @@
       "main_commodity_category": {
         "status": "not_published",
         "state": "missing",
-        "reason": "pin_not_joined",
+        "reason": "rfx_unavailable",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
-          "reason": "pin_not_joined",
+          "reason": "rfx_unavailable",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -6674,14 +6638,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -6740,14 +6704,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -6806,30 +6770,18 @@
         "request_id": "20261214026"
       },
       "main_commodity_category": {
-        "status": "matched",
-        "code": "317",
-        "label": "Civil Engineering",
-        "level": 3,
-        "parents": [
-          "5",
-          "35"
-        ],
-        "catalog_version": "snapshot-2026-11-11-6325fbf06b26",
-        "state": "available",
-        "reason": "joined_l3",
+        "status": "not_published",
+        "state": "missing",
+        "reason": "rfx_unavailable",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
-        "join": {
-          "method": "exact",
-          "epin": "84127P0008"
-        }
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
-          "state": "available",
-          "reason": "joined_l3",
+          "state": "missing",
+          "reason": "rfx_unavailable",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -6898,14 +6850,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -6964,14 +6916,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -7030,16 +6982,16 @@
       "main_commodity_category": {
         "status": "not_published",
         "state": "missing",
-        "reason": "pin_not_joined",
+        "reason": "rfx_unavailable",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
-          "reason": "pin_not_joined",
+          "reason": "rfx_unavailable",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -7100,16 +7052,16 @@
       "main_commodity_category": {
         "status": "not_published",
         "state": "missing",
-        "reason": "pin_not_joined",
+        "reason": "rfx_unavailable",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
-          "reason": "pin_not_joined",
+          "reason": "rfx_unavailable",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -7166,16 +7118,16 @@
       "main_commodity_category": {
         "status": "not_published",
         "state": "missing",
-        "reason": "pin_not_joined",
+        "reason": "rfx_unavailable",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
-          "reason": "pin_not_joined",
+          "reason": "rfx_unavailable",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -7236,16 +7188,16 @@
       "main_commodity_category": {
         "status": "not_published",
         "state": "missing",
-        "reason": "pin_not_joined",
+        "reason": "rfx_unavailable",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
-          "reason": "pin_not_joined",
+          "reason": "rfx_unavailable",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -7306,14 +7258,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -7372,14 +7324,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -7446,7 +7398,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "82726B0005"
@@ -7457,7 +7409,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "available",
@@ -7545,14 +7497,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -7617,14 +7569,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -7689,14 +7641,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -7761,14 +7713,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -7832,14 +7784,14 @@
         "state": "missing",
         "reason": "no_pin",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "no_pin",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -7902,14 +7854,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -7968,14 +7920,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -8036,14 +7988,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -8104,14 +8056,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -8170,14 +8122,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -8244,7 +8196,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "81622P0004"
@@ -8255,7 +8207,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -8322,7 +8274,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "81622P0004"
@@ -8333,7 +8285,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -8400,7 +8352,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "81622P0004"
@@ -8411,7 +8363,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -8478,7 +8430,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "81622P0004"
@@ -8489,7 +8441,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -8548,14 +8500,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -8620,14 +8572,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -8686,14 +8638,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -8758,14 +8710,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -8838,7 +8790,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "81622P0004"
@@ -8849,7 +8801,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -8916,7 +8868,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "81622P0004"
@@ -8927,7 +8879,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -8986,14 +8938,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -9058,14 +9010,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -9130,14 +9082,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -9202,14 +9154,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -9274,14 +9226,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -9346,14 +9298,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -9418,14 +9370,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -9490,14 +9442,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -9562,14 +9514,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -9628,14 +9580,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -9694,14 +9646,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -9760,14 +9712,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -9826,14 +9778,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -9892,14 +9844,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -9958,14 +9910,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -10026,14 +9978,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -10092,14 +10044,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -10158,14 +10110,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -10224,14 +10176,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -10296,14 +10248,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -10368,14 +10320,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -10440,14 +10392,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -10512,14 +10464,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -10578,14 +10530,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -10644,14 +10596,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -10709,14 +10661,14 @@
         "state": "missing",
         "reason": "no_pin",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "no_pin",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -10775,14 +10727,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -10849,7 +10801,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "81622P0003"
@@ -10860,7 +10812,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -10927,7 +10879,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "81622P0004"
@@ -10938,7 +10890,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -11005,7 +10957,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "81622P0003"
@@ -11016,7 +10968,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -11083,7 +11035,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "81622P0004"
@@ -11094,7 +11046,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -11161,7 +11113,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "81622P0004"
@@ -11172,7 +11124,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -11239,7 +11191,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "81622P0003"
@@ -11250,7 +11202,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -11317,7 +11269,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "81622P0003"
@@ -11328,7 +11280,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -11395,7 +11347,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "81622P0003"
@@ -11406,7 +11358,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -11473,7 +11425,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "81622P0003"
@@ -11484,7 +11436,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -11551,7 +11503,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "81622P0003"
@@ -11562,7 +11514,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -11629,7 +11581,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "81622P0003"
@@ -11640,7 +11592,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -11707,7 +11659,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "81622P0003"
@@ -11718,7 +11670,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -11785,7 +11737,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "81622P0003"
@@ -11796,7 +11748,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -11855,14 +11807,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -11929,7 +11881,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "81622P0004"
@@ -11940,7 +11892,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -12007,7 +11959,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "81622P0004"
@@ -12018,7 +11970,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -12085,7 +12037,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "81622P0004"
@@ -12096,7 +12048,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -12163,7 +12115,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "81622P0003"
@@ -12174,7 +12126,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -12241,7 +12193,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "81622P0004"
@@ -12252,7 +12204,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -12311,14 +12263,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -12377,14 +12329,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -12443,14 +12395,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -12515,14 +12467,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -12587,14 +12539,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -12659,14 +12611,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -12731,14 +12683,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -12803,14 +12755,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -12875,14 +12827,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -12947,14 +12899,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -13019,14 +12971,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -13091,14 +13043,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -13163,14 +13115,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -13235,14 +13187,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -13307,14 +13259,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -13379,14 +13331,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -13445,14 +13397,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -13519,7 +13471,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "81622P0004"
@@ -13530,7 +13482,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -13597,7 +13549,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "81622P0003"
@@ -13608,7 +13560,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -13675,7 +13627,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "81622P0003"
@@ -13686,7 +13638,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -13753,7 +13705,7 @@
         "state": "available",
         "reason": "joined_l3",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-27",
         "join": {
           "method": "exact",
           "epin": "81622P0003"
@@ -13764,7 +13716,7 @@
           "state": "available",
           "reason": "joined_l3",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -13823,14 +13775,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -13893,14 +13845,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -13963,14 +13915,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -14029,14 +13981,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -14097,14 +14049,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -14163,14 +14115,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -14229,14 +14181,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -14295,14 +14247,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -14361,14 +14313,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -14427,14 +14379,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -14493,14 +14445,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -14559,14 +14511,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -14625,14 +14577,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -14695,14 +14647,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -14772,14 +14724,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -14844,14 +14796,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -14916,14 +14868,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -14982,14 +14934,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -15048,14 +15000,14 @@
         "state": "missing",
         "reason": "pin_not_joined",
         "source": "passport_public_rfx",
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-27"
       },
       "coverage": {
         "category": {
           "state": "missing",
           "reason": "pin_not_joined",
           "source": "passport_public_rfx",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-27"
         },
         "work_site": {
           "state": "missing",
@@ -15103,21 +15055,21 @@
     "observed_at": "2026-12-30T15:25:09.983Z",
     "catalog_version": "snapshot-2026-11-11-6325fbf06b26",
     "open_notices": 205,
-    "available": 71,
+    "available": 67,
     "missing": 134,
     "by_reason": {
-      "joined_l3": 71,
+      "joined_l3": 67,
       "no_pin": 5,
-      "pin_not_joined": 129,
+      "pin_not_joined": 123,
       "joined_unmatched": 0,
       "joined_no_label": 0,
       "ambiguous_epin": 0,
       "category_index_unavailable": 0,
-      "rfx_unavailable": 0,
+      "rfx_unavailable": 10,
       "rfx_empty": 0
     },
     "by_join_method": {
-      "exact": 71,
+      "exact": 67,
       "pin_strip_suffix": 0,
       "pin_prefix_of_epin": 0,
       "epin_prefix_of_pin": 0
@@ -15139,7 +15091,7 @@
     "source": "city_record_notice_text",
     "source_url": "https://data.cityofnewyork.us/d/dg92-zbpx",
     "as_of": "2026-12-30",
-    "observed_at": "2026-12-30T15:25:09.414Z",
+    "observed_at": "2026-12-30T15:53:55.834Z",
     "open_notices": 205,
     "available": 8,
     "missing": 197,
@@ -15192,7 +15144,7 @@
     "source": "city_record_notice_title_description_agency_code",
     "source_url": "https://data.cityofnewyork.us/d/dg92-zbpx",
     "as_of": "2026-12-30",
-    "observed_at": "2026-12-30T15:25:09.414Z",
+    "observed_at": "2026-12-30T15:53:55.834Z",
     "open_notices": 205,
     "available": 101,
     "missing": 104,
@@ -15258,7 +15210,7 @@
       "printout_3"
     ],
     "as_of": "2026-12-30",
-    "observed_at": "2026-12-30T15:25:09.414Z",
+    "observed_at": "2026-12-30T15:53:55.834Z",
     "reader_states": [
       "goal_published",
       "goal_published_requirement_not_applicable",

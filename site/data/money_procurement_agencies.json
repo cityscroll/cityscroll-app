@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "delivery_tier": "inline-at-build",
-  "generated_at": "2026-12-30T15:25:05.795Z",
+  "generated_at": "2026-12-30T15:53:48.384Z",
   "metadata": {
-    "source_vintage": "2026-12-30T15:25:05.795Z",
-    "fetched_at": "2026-12-30T15:25:05.795Z",
+    "source_vintage": "2026-12-30T15:53:48.384Z",
+    "fetched_at": "2026-12-30T15:53:48.384Z",
     "stale": false,
     "fallback_reason": null
   },
