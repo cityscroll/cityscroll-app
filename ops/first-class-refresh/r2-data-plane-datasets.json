@@ -2169,11 +2169,11 @@
       ]
     },
     {
-      "dataset_id": "source-checks",
+      "dataset_id": "city-table-checks",
       "tier": "wave3",
       "git_commit": false,
       "paths": [
-        "site/data/source-checks.json"
+        "site/data/city-table-checks.json"
       ],
       "owner_files": [],
       "served_reader_files": [

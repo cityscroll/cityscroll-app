@@ -1576,7 +1576,7 @@
         "kept": "changed-by-hand",
         "reason": "Links between records on a few long City projects, last written in September 2026. No job adds to them."
       },
-      "source-checks.json": {
+      "city-table-checks.json": {
         "kept": "refreshed",
         "job": "small-city-files",
         "record_kind": "legal_code"

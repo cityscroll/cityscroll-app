@@ -177,7 +177,7 @@ test("a table the City leaves alone is dated by the day it was last asked, and a
     "agency-lobbying-funding": { checked_at: asked, publisher_changed_at: "2027-02-15T10:00:00.000Z" },
   };
   const readAt = async (file) => {
-    const response = await handleRecordDates(new Request("https://api.cityscroll.org/record-dates?of=background-files"), env, { nowMs, readFile: async (path) => (path === "/data/source-checks.json" ? file : null) });
+    const response = await handleRecordDates(new Request("https://api.cityscroll.org/record-dates?of=background-files"), env, { nowMs, readFile: async (path) => (path === "/data/city-table-checks.json" ? file : null) });
     return Object.fromEntries((await response.json()).record_dates.map((row) => [row.kind, row]));
   };
   const rows = await readAt({ checks });
