@@ -2,8 +2,8 @@
   "schema": "cityscroll.architecture-evidence-entry.v1",
   "id": "cityscroll-engineering/procurement-oversight-indicators",
   "status": "implemented",
-  "fingerprint": "procurement-oversight-indicators.v3",
-  "updated_at": "2026-12-28T00:00:00.000Z",
+  "fingerprint": "procurement-oversight-indicators.v4",
+  "updated_at": "2026-12-29T00:00:00.000Z",
   "projections": [
     {
       "id": "procurement-oversight-capability",

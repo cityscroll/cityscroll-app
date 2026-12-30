@@ -144,6 +144,69 @@
           "detail": {
             "type": "object"
           },
+          "agency_rows": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "source_vocabulary",
+              "fields",
+              "notes",
+              "total",
+              "offset",
+              "rows"
+            ],
+            "properties": {
+              "source_vocabulary": {
+                "type": "string"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "notes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "total": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "offset": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "agency"
+                  ],
+                  "properties": {
+                    "agency": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": {
+                    "type": [
+                      "string",
+                      "number",
+                      "boolean",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "message": {
+                "type": "string",
+                "description": "The finding has no row for the requested agency."
+              }
+            }
+          },
           "source": {
             "type": "object",
             "additionalProperties": false,
@@ -206,7 +269,7 @@
             "integer",
             "null"
           ],
-          "description": "The offset that returns the next headline figures; null when none follow."
+          "description": "The offset for the next page of headline figures or agency rows. Null when none follow."
         },
         "not_returned": {
           "type": "array",

@@ -11972,21 +11972,22 @@
       "symbol": "answerTable",
       "owner": "procurement-records",
       "input_scale": {
-        "max_items": 16,
-        "unit": "findings per response"
+        "max_rows": 144,
+        "max_columns": 9,
+        "unit": "one published agency table"
       },
       "budget": {
         "value": 100,
         "unit": "ms"
       },
-      "rationale": "It prints one finding's table, of at most thirteen rows and six columns. The measurement is one rendering of the bid finding, the list and llms.txt, which is more than any one response needs. Seven renderings measured a 0.649 ms median, under a 100 ms budget.",
+      "rationale": "Prints one materialized table with at most 144 agency rows and 9 columns in the published model. A full build of all the oversight pages measured a 7.570 ms median, within the 100 ms budget.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "sampling": "Five timed renderings after one warm-up, from the committed figures.",
+        "sampling": "Three warm-up builds, then seven timed builds of all 16 finding pages, the index, and llms.txt from the published oversight read model.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "5d5ff3e3c182fdf01a46791c397f968dc27ad25e48b60823262ec7768e6fb204",
+          "input_digest": "ecc3744cbba1b43626605de707258d8f8f434298b413bf84cc06e0841305842c",
           "revisions": {
             "base": "origin/main"
           },
@@ -11995,22 +11996,73 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 71354,
+            "value": 121488,
             "unit": "KiB process rss"
           },
           "samples": [
-            1.1487079999999992,
-            1.1151669999999854,
-            1.0600000000000023,
-            1.0582499999999868,
-            0.9873749999999859
+            8.743875000000003,
+            6.728917000000024,
+            4.7127909999999815,
+            5.063500000000033,
+            8.814458000000002,
+            7.570457999999974,
+            9.447916999999961
           ],
-          "median": 1.0600000000000023
+          "median": 7.570457999999974
         }
       },
-      "evidence_digest": "4d26156a336a034dca7e8d7f55f8e141ff19d78cf62a082c97188e7391cb0100",
+      "evidence_digest": "f4272fcc044c51c911b93e1dcebdc801e80a3d6c29476a011cfa6534fd9ee921",
       "expires_at": "2027-12-31",
-      "code_digest": "d4d65a1f1325ae6b298e12250f8479936b887fafec4b64d40685b82cd2da3682"
+      "code_digest": "facba9e98de42c5352f8fd8010446d91b8e8f6d6a109dd6a393e51151d4b9196"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/oversight_pages.mjs",
+      "symbol": "renderAgencyTable",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_rows": 144,
+        "max_columns": 9,
+        "unit": "one published agency table"
+      },
+      "budget": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "rationale": "Formats the already-published cells, field definitions and notes for one finding. All four agency tables have 482 rows together. The full oversight page build measured a 7.570 ms median, within the 100 ms budget.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "Three warm-up builds, then seven timed builds of all 16 finding pages, the index, and llms.txt from the published oversight read model.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "ecc3744cbba1b43626605de707258d8f8f434298b413bf84cc06e0841305842c",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 121488,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            8.743875000000003,
+            6.728917000000024,
+            4.7127909999999815,
+            5.063500000000033,
+            8.814458000000002,
+            7.570457999999974,
+            9.447916999999961
+          ],
+          "median": 7.570457999999974
+        }
+      },
+      "evidence_digest": "f4272fcc044c51c911b93e1dcebdc801e80a3d6c29476a011cfa6534fd9ee921",
+      "expires_at": "2027-12-31",
+      "code_digest": "ac80898508be0501c2e13ffd258192aa6d1c4fc479d90f2833c5fbbe664f2a92"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12025,14 +12077,14 @@
         "value": 100,
         "unit": "ms"
       },
-      "rationale": "One finding sorts its three agencies by share. The measurement is one rendering of the bid finding, the list and llms.txt, which is more than any one response needs. Seven renderings measured a 0.649 ms median, under a 100 ms budget.",
+      "rationale": "One short finding table sorts its three agencies by share. The full build also renders the four agency tables in their published order. All oversight pages built in a 7.570 ms median, within the 100 ms budget.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "sampling": "Five timed renderings after one warm-up, from the committed figures.",
+        "sampling": "Three warm-up builds, then seven timed builds of all 16 finding pages, the index, and llms.txt from the published oversight read model.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "5d5ff3e3c182fdf01a46791c397f968dc27ad25e48b60823262ec7768e6fb204",
+          "input_digest": "ecc3744cbba1b43626605de707258d8f8f434298b413bf84cc06e0841305842c",
           "revisions": {
             "base": "origin/main"
           },
@@ -12041,22 +12093,24 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 71354,
+            "value": 121488,
             "unit": "KiB process rss"
           },
           "samples": [
-            1.1487079999999992,
-            1.1151669999999854,
-            1.0600000000000023,
-            1.0582499999999868,
-            0.9873749999999859
+            8.743875000000003,
+            6.728917000000024,
+            4.7127909999999815,
+            5.063500000000033,
+            8.814458000000002,
+            7.570457999999974,
+            9.447916999999961
           ],
-          "median": 1.0600000000000023
+          "median": 7.570457999999974
         }
       },
-      "evidence_digest": "4d26156a336a034dca7e8d7f55f8e141ff19d78cf62a082c97188e7391cb0100",
+      "evidence_digest": "f4272fcc044c51c911b93e1dcebdc801e80a3d6c29476a011cfa6534fd9ee921",
       "expires_at": "2027-12-31",
-      "code_digest": "2796496ff10fbd9d14e99a19f8af6e446f4ab3db1b4ac3e546c415b69136e986"
+      "code_digest": "648a04f3a701e31ed1a85852db7ceda633ac8459101306a81cf9203e8d117266"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12442,14 +12496,14 @@
         "value": 100,
         "unit": "ms"
       },
-      "rationale": "The function tests one string. The check reaches heavier functions through the module's imports; each of those carries its own entry.",
+      "rationale": "Tests one HTML string for two meeting markers. The oversight page renderer is also imported by this file. A 300 KB synthetic page with the markers at the end measured a 0.023 ms median, within the 100 ms budget.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "sampling": "Three warm-up runs, then five timed runs on a made-up 260 KB page with the marker at its very end, the slowest place to find it.",
+        "sampling": "Three warm-up checks, then seven timed checks on a 300 KB synthetic page with the meeting marker at the end.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "767a684c3b1226c44600e5087d9e8665f1b17b6429b34146d7fd564565559f0b",
+          "input_digest": "5472e0b8a793c4dd49e57f6996bf61d9208687417271a3095556550270f2c752",
           "revisions": {
             "base": "origin/main"
           },
@@ -12458,22 +12512,24 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 65338,
+            "value": 121488,
             "unit": "KiB process rss"
           },
           "samples": [
-            0.027250000000009322,
-            0.024917000000016287,
-            0.024665999999996302,
-            0.02462499999998613,
-            0.025167000000010376
+            0.022499999999979536,
+            0.022041999999999007,
+            0.022582999999997355,
+            0.022084000000006654,
+            0.023042000000032203,
+            0.027958000000012362,
+            0.026416999999980817
           ],
-          "median": 0.024917000000016287
+          "median": 0.022582999999997355
         }
       },
-      "evidence_digest": "cb4244fe1281c7d7f14ace420dfaeb819a45e6af271c2dd8c4640461d412f19e",
+      "evidence_digest": "3f296aad529660c645b1d22dbdbd55baf0ced9969afac9e6319e5c4c84f0af0c",
       "expires_at": "2027-12-31",
-      "code_digest": "28346bb718a03a1533ee71ddd3354a416da1ee8b421ffa00ecc5aabdbecc0bb1"
+      "code_digest": "92a7d6e67e3616e26bc144250d3588bc391d335c40939c4a08afe1b4f3741dd6"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",

@@ -24,12 +24,27 @@
       ],
       "description": "One indicator id, returned with its detail. Omit for headline figures, twelve indicators at a time."
     },
+    "agency": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "Whole printed name or known agency id. Case and surrounding space are ignored. Use agency:id:<id> to specify an id that also matches a printed name. Use without the other filters."
+    },
+    "agency_rows": {
+      "type": "boolean",
+      "description": "Page the agency table for one of: city_record_notice_timing, registration_retroactivity, award_method_drift, market_concentration."
+    },
     "offset": {
       "type": "integer",
       "minimum": 0,
-      "maximum": 15,
       "default": 0,
-      "description": "Where in the indicator order the headline figures start. Use coverage.next_offset. Not accepted with indicator."
+      "description": "Where headline figures or an agency table page starts. For headlines, use 0 through 15. For either page, use coverage.next_offset to continue."
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "description": "Rows per agency table page, default 50."
     },
     "identifier_path": {
       "type": "string",
