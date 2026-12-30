@@ -20,38 +20,38 @@
       "scope": "section_name = Procurement, agency_name = Design and Construction, start_date from 2025-01-01",
       "observed_window": {
         "published_from": "2025-01-03",
-        "published_through": "2026-09-04"
+        "published_through": "2026-12-24"
       },
-      "extract_date": "2026-09-04",
-      "rows": 347
+      "extract_date": "2026-12-30",
+      "rows": 385
     },
     "registered_contracts": {
       "source": "passport_contracts",
       "derived_from": "site/data/procurement_spine_sources.json",
-      "observed_on": "2026-08-18",
+      "observed_on": "2026-12-29",
       "managing_agency": "DDC",
-      "rows": 55
+      "rows": 53
     },
     "capital_projects": {
       "source": "capital_projects_dashboard",
       "source_url": "https://data.cityofnewyork.us/resource/fb86-vt7u.json",
       "landing_url": "https://data.cityofnewyork.us/d/fb86-vt7u",
-      "reporting_period": "202605",
+      "reporting_period": "202609",
       "managing_agency": "DDC",
-      "published_project_codes": 986
+      "published_project_codes": 1084
     }
   },
   "counts": {
-    "notices_published": 347,
-    "solicitations_considered": 131,
-    "solicitations_related": 80,
-    "solicitations_unlinked": 51,
-    "project_codes_related": 71,
-    "relations_with_schedule_identity": 76,
-    "relations_with_project_scope": 66,
-    "registered_contracts_considered": 55,
-    "registered_contracts_related": 55,
-    "registered_contract_relations": 57
+    "notices_published": 385,
+    "solicitations_considered": 136,
+    "solicitations_related": 84,
+    "solicitations_unlinked": 52,
+    "project_codes_related": 75,
+    "relations_with_schedule_identity": 81,
+    "relations_with_project_scope": 70,
+    "registered_contracts_considered": 616,
+    "registered_contracts_related": 53,
+    "registered_contract_relations": 55
   },
   "relations": [
     {
@@ -93,12 +93,12 @@
         "current_phase": "Construction",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "7849277.80",
-        "recorded_project_spending": "294675.34",
+        "project_budget": "8500822",
+        "recorded_project_spending": "544675",
         "project_forecast_completion": "2027-07-17",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -152,12 +152,12 @@
         "current_phase": "Construction",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "6462000.00",
-        "recorded_project_spending": "186127.46",
+        "project_budget": "6515357",
+        "recorded_project_spending": "191998",
         "project_forecast_completion": "2027-06-14",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -211,12 +211,12 @@
         "current_phase": "Construction",
         "borough": "Manhattan",
         "community_board": "Manhattan 07",
-        "project_budget": "19665003.64",
-        "recorded_project_spending": "2597664.87",
+        "project_budget": "19925004",
+        "recorded_project_spending": "3038033",
         "project_forecast_completion": "2028-06-02",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -269,12 +269,12 @@
         "current_phase": "Construction",
         "borough": "Bronx",
         "community_board": "Bronx",
-        "project_budget": "9325955.37",
-        "recorded_project_spending": "3669865.19",
-        "project_forecast_completion": "2027-01-10",
+        "project_budget": "9255869",
+        "recorded_project_spending": "4924933",
+        "project_forecast_completion": "2027-02-21",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -327,12 +327,12 @@
         "current_phase": "Construction",
         "borough": "Staten Island",
         "community_board": "Staten Island",
-        "project_budget": "6131891.12",
-        "recorded_project_spending": "145953.70",
+        "project_budget": "6530712",
+        "recorded_project_spending": "681192",
         "project_forecast_completion": "2027-08-21",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -385,12 +385,12 @@
         "current_phase": "Construction",
         "borough": "Queens",
         "community_board": "Queens",
-        "project_budget": "18380005.96",
-        "recorded_project_spending": "150927.08",
+        "project_budget": "18568931",
+        "recorded_project_spending": "622152",
         "project_forecast_completion": "2027-06-30",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -443,12 +443,12 @@
         "current_phase": "Construction",
         "borough": "Manhattan",
         "community_board": "Manhattan",
-        "project_budget": "8619032.16",
-        "recorded_project_spending": "565171.34",
+        "project_budget": "8607687",
+        "recorded_project_spending": "1731380",
         "project_forecast_completion": "2027-04-03",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -501,12 +501,12 @@
         "current_phase": "Construction",
         "borough": "Brooklyn",
         "community_board": "Brooklyn",
-        "project_budget": "14684964.47",
-        "recorded_project_spending": "2201023.73",
+        "project_budget": "15554086",
+        "recorded_project_spending": "3580911",
         "project_forecast_completion": "2027-01-30",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -556,15 +556,15 @@
         "project_name": "COMPLEX UPGRADES PED RAMPS - TA IN MANHATTAN, QUEENS AND THE BRONX",
         "project_scope": "The scope of this project includes the upgrade of pedestrian ramps at 39 complex corners in the boroughs of Manhattan, Queens, and the Bronx.",
         "project_scope_published_blank": false,
-        "current_phase": "Construction Procurement",
+        "current_phase": "Construction",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "16654000.00",
-        "recorded_project_spending": "1036611.30",
-        "project_forecast_completion": "2028-07-11",
+        "project_budget": "16686487",
+        "recorded_project_spending": "1038997",
+        "project_forecast_completion": "2028-09-26",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -617,12 +617,12 @@
         "current_phase": "Construction",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "38979363.00",
-        "recorded_project_spending": "2930113.00",
+        "project_budget": "38978402",
+        "recorded_project_spending": "2930113",
         "project_forecast_completion": "2028-06-07",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -672,15 +672,15 @@
         "project_name": "RECONSTRUCTION OF THE HENWOOD PLACE STEP STREET",
         "project_scope": "RECONSTRUCTION OF THE HENWOOD PLACE STEP STREET. THIS STREET IS CURRENTLY IN STATE OF DISREPAIR AND IS SUBJECT OF FREQUENT COMPLAINTS TO DOT. THE STEPS ON HENWOOD PLACE ARE HIGHLY INEVEN DUE TO SOIL EROSION AND SINKING LANDINGS AND THE STREETS IS BESET BY SIGNIFICANT DRAINAGE ISSUES AND CHRONIC PONDING. THIS PROJECT WILL FULLY RECONSTRUCT THE HENWOOD PLACE STEP STREEET, BRINGING IT UP TO GOOD REPAIR , CREATE SAFER TRAVEL CONDITIONS .",
         "project_scope_published_blank": false,
-        "current_phase": "Construction Procurement",
+        "current_phase": "Construction",
         "borough": "Bronx",
         "community_board": "Bronx",
-        "project_budget": "19231864.00",
-        "recorded_project_spending": "1751332.06",
+        "project_budget": "18800181",
+        "recorded_project_spending": "1751332",
         "project_forecast_completion": "2029-06-27",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -733,12 +733,12 @@
         "current_phase": "Construction Procurement",
         "borough": "Brooklyn",
         "community_board": "Brooklyn",
-        "project_budget": "6025911.76",
-        "recorded_project_spending": "815371.78",
-        "project_forecast_completion": "2027-08-27",
+        "project_budget": "6176324",
+        "recorded_project_spending": "816309",
+        "project_forecast_completion": "2028-02-22",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -792,12 +792,12 @@
         "current_phase": "Construction",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "20936526.28",
-        "recorded_project_spending": "2376749.95",
+        "project_budget": "21036405",
+        "recorded_project_spending": "2581790",
         "project_forecast_completion": "2027-11-02",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -851,12 +851,12 @@
         "current_phase": "Construction",
         "borough": "Manhattan",
         "community_board": "Manhattan",
-        "project_budget": "4051273.73",
-        "recorded_project_spending": "1050292.72",
+        "project_budget": "4308120",
+        "recorded_project_spending": "1713153",
         "project_forecast_completion": "2027-02-08",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -909,12 +909,12 @@
         "current_phase": "Construction",
         "borough": "Queens",
         "community_board": "Queens",
-        "project_budget": "27063301.44",
-        "recorded_project_spending": "5579880.87",
+        "project_budget": "25041040",
+        "recorded_project_spending": "7142760",
         "project_forecast_completion": "2027-05-31",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -967,12 +967,12 @@
         "current_phase": "Construction Procurement",
         "borough": "Manhattan",
         "community_board": "Manhattan",
-        "project_budget": "10307001.15",
-        "recorded_project_spending": "1312380.92",
-        "project_forecast_completion": "2028-09-12",
+        "project_budget": "13495001",
+        "recorded_project_spending": "1312381",
+        "project_forecast_completion": "2028-12-15",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -1025,12 +1025,12 @@
         "current_phase": "Construction Procurement",
         "borough": "Brooklyn",
         "community_board": "Brooklyn",
-        "project_budget": "6025911.76",
-        "recorded_project_spending": "815371.78",
-        "project_forecast_completion": "2027-08-27",
+        "project_budget": "6176324",
+        "recorded_project_spending": "816309",
+        "project_forecast_completion": "2028-02-22",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -1084,12 +1084,12 @@
         "current_phase": "Construction Procurement",
         "borough": "Manhattan",
         "community_board": "Manhattan",
-        "project_budget": "94210388.80",
-        "recorded_project_spending": "2775007.48",
-        "project_forecast_completion": "2030-09-05",
+        "project_budget": "99095988",
+        "recorded_project_spending": "2854700",
+        "project_forecast_completion": "2030-10-24",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -1141,15 +1141,15 @@
         "project_name": "Emergency Guniting of Sewers, Citywide",
         "project_scope": "Emergency Guniting of Sewers, Citywide",
         "project_scope_published_blank": false,
-        "current_phase": "Construction Procurement",
+        "current_phase": "(Completed)",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "12290000.00",
-        "recorded_project_spending": "0.00",
+        "project_budget": "12465995",
+        "recorded_project_spending": "102709",
         "project_forecast_completion": "2027-06-30",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -1197,17 +1197,17 @@
         },
         "sponsor_agency": "DHS",
         "project_name": "Clarke Thomas Help USA: Fire Alarm Upgrade",
-        "project_scope": "Installation of new building wide fire alarm system for Clarke Thomas",
+        "project_scope": "New fire alarm system at the Clarke Thomas Help USA.",
         "project_scope_published_blank": false,
-        "current_phase": "Construction Procurement",
+        "current_phase": "Construction",
         "borough": "Manhattan",
         "community_board": "Manhattan",
-        "project_budget": "3079495.00",
-        "recorded_project_spending": "511261.14",
-        "project_forecast_completion": "2027-10-22",
+        "project_budget": "3184735",
+        "recorded_project_spending": "511640",
+        "project_forecast_completion": "2027-12-02",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -1261,12 +1261,12 @@
         "current_phase": "Construction",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "24879744.37",
-        "recorded_project_spending": "130067.88",
+        "project_budget": "24880236",
+        "recorded_project_spending": "323630",
         "project_forecast_completion": "2028-06-03",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -1316,15 +1316,15 @@
         "project_name": "Elaine Kaufman Center - Infrastructure Phase One",
         "project_scope": "Elaine Kaufman Cultural Center - Infrastructure Phase One - Replacement of deteriorating HVAC systems.",
         "project_scope_published_blank": false,
-        "current_phase": "Construction Procurement",
+        "current_phase": "Construction",
         "borough": "Manhattan",
         "community_board": "Manhattan 07",
-        "project_budget": "4127513.71",
-        "recorded_project_spending": "865839.62",
-        "project_forecast_completion": "2027-06-30",
+        "project_budget": "4177514",
+        "recorded_project_spending": "896310",
+        "project_forecast_completion": "2027-09-30",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -1378,12 +1378,12 @@
         "current_phase": "(Completed)",
         "borough": "Queens",
         "community_board": "Queens",
-        "project_budget": "10336000.00",
-        "recorded_project_spending": "0.00",
+        "project_budget": "9375858",
+        "recorded_project_spending": "0",
         "project_forecast_completion": "2027-02-14",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -1436,11 +1436,11 @@
         "current_phase": "Construction Procurement",
         "borough": "Bronx",
         "community_board": "Bronx 01",
-        "project_budget": "6523000.00",
-        "recorded_project_spending": "0.00",
+        "project_budget": "5592110",
+        "recorded_project_spending": "41902",
         "project_forecast_completion": "2027-03-31",
         "observation_dates": {
-          "reporting_period": null,
+          "reporting_period": "202609",
           "agency_data_date": "2026-03-16",
           "financial_data_date": "2026-05-18"
         },
@@ -1496,11 +1496,11 @@
         "current_phase": "Construction Procurement",
         "borough": "Queens",
         "community_board": "Queens",
-        "project_budget": "13500000.00",
-        "recorded_project_spending": "0.00",
+        "project_budget": "13702862",
+        "recorded_project_spending": "136573",
         "project_forecast_completion": "2027-03-25",
         "observation_dates": {
-          "reporting_period": null,
+          "reporting_period": "202609",
           "agency_data_date": "2026-03-16",
           "financial_data_date": "2026-05-18"
         },
@@ -1541,20 +1541,25 @@
           "managing_agency": "DDC",
           "project_code": "LBK16SCRF"
         },
-        "schedule_identity": null,
-        "sponsor_agency": null,
-        "project_name": "Spring Creek Infrastructure Upgrade",
+        "schedule_identity": {
+          "managing_agency": "DDC",
+          "schedule_ids": [
+            "7653"
+          ]
+        },
+        "sponsor_agency": "BPL",
+        "project_name": "BPL Spring Creek Library Renovation BK",
         "project_scope": null,
         "project_scope_published_blank": true,
-        "current_phase": "(Pre-Design)",
+        "current_phase": "Design",
         "borough": "Brooklyn",
         "community_board": "Brooklyn 05",
-        "project_budget": "12294000.00",
-        "recorded_project_spending": "240152.85",
-        "project_forecast_completion": null,
+        "project_budget": "12543884",
+        "recorded_project_spending": "300000",
+        "project_forecast_completion": "2029-08-09",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": null,
+          "reporting_period": "202609",
+          "agency_data_date": "2026-10-29",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -1604,15 +1609,15 @@
         "project_name": "GI - GRAVESEND BAY CSO - PHASE I",
         "project_scope": "GREEN INFRASTRUCTURE IN OH-015 GRAVESEND BAY CSO PH 1",
         "project_scope_published_blank": false,
-        "current_phase": "Construction Procurement",
+        "current_phase": "Construction",
         "borough": "Brooklyn",
         "community_board": "Brooklyn",
-        "project_budget": "104155737.92",
-        "recorded_project_spending": "11397374.13",
+        "project_budget": "89157253",
+        "recorded_project_spending": "11399872",
         "project_forecast_completion": "2030-01-10",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -1662,15 +1667,15 @@
         "project_name": "Install Distribution water mains throughout Queens and/or Bronx as directed by Distribution Engineer.",
         "project_scope": "Distribution water main area contract, water main replacement in Queens and/or Bronx, as directed by Distribution Engineer.",
         "project_scope_published_blank": false,
-        "current_phase": "Construction Procurement",
+        "current_phase": "Construction",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "35055055.00",
-        "recorded_project_spending": "1115480.43",
+        "project_budget": "31959266",
+        "recorded_project_spending": "1143082",
         "project_forecast_completion": "2028-08-29",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -1723,11 +1728,11 @@
         "current_phase": "Construction Procurement",
         "borough": "Brooklyn",
         "community_board": "Brooklyn",
-        "project_budget": "11584000.00",
-        "recorded_project_spending": "0.00",
+        "project_budget": "8334475",
+        "recorded_project_spending": "55016",
         "project_forecast_completion": "2027-04-08",
         "observation_dates": {
-          "reporting_period": null,
+          "reporting_period": "202609",
           "agency_data_date": "2026-03-16",
           "financial_data_date": "2026-05-18"
         },
@@ -1781,12 +1786,12 @@
         "current_phase": "Construction",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "10372000.00",
-        "recorded_project_spending": "0.00",
+        "project_budget": "10371349",
+        "recorded_project_spending": "0",
         "project_forecast_completion": "2027-11-27",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -1839,12 +1844,12 @@
         "current_phase": "Construction Procurement",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "4080000.00",
-        "recorded_project_spending": "0.00",
-        "project_forecast_completion": "2027-12-27",
+        "project_budget": "7332000",
+        "recorded_project_spending": "0",
+        "project_forecast_completion": "2028-05-06",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -1894,15 +1899,15 @@
         "project_name": "FY26 Curb contract - Brooklyn & Staten Island",
         "project_scope": "This contract will replace concrete, steel-faced, and granite curbs and related sidewalk and roadway restoration in Brooklyn and Staten Island. The works include repairing and installation of curbs in front of private homes and City-owned properties. The repairs may be adjacent to grass-strips, tree pits and sidewalks.",
         "project_scope_published_blank": false,
-        "current_phase": "Construction Procurement",
+        "current_phase": "Construction",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "4252000.00",
-        "recorded_project_spending": "0.00",
+        "project_budget": "3944736",
+        "recorded_project_spending": "175536",
         "project_forecast_completion": "2027-06-14",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -1952,15 +1957,15 @@
         "project_name": "FY26 Curb Contract - Queens, Bronx & Manhattan",
         "project_scope": "Replacement of concrete, steel-faced, and granite curbs and related sidewalk and roadway restoration in Queens, Bronx and Manhattan",
         "project_scope_published_blank": false,
-        "current_phase": "Construction Procurement",
+        "current_phase": "Construction",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "6360000.00",
-        "recorded_project_spending": "0.00",
-        "project_forecast_completion": "2027-12-27",
+        "project_budget": "6592000",
+        "recorded_project_spending": "91111",
+        "project_forecast_completion": "2028-01-28",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -2010,15 +2015,15 @@
         "project_name": "Walter Gladwin Recreation Center",
         "project_scope": "The Department of Parks and Recreation, in consultation with local elected officials and community stakeholders, has identified the need for a new Recreation Center to be located at Walter Gladwin Park in the Tremont neighborhood.The purpose of the project is to provide a Parks run Recreation Center to serve the community in an area identified by the Agency as under-served.",
         "project_scope_published_blank": false,
-        "current_phase": "Construction Procurement",
+        "current_phase": "Construction",
         "borough": "Bronx",
         "community_board": "Bronx",
-        "project_budget": "104422591.00",
-        "recorded_project_spending": "7619035.01",
+        "project_budget": "94422505",
+        "recorded_project_spending": "8000507",
         "project_forecast_completion": "2029-09-08",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -2068,15 +2073,15 @@
         "project_name": "HWPR25 Series Standard Ped Ramp Upgrades",
         "project_scope": "Standard Pedestrian Ramp Upgrades in the Boroughs of Manhattan, Bronx, and Queens",
         "project_scope_published_blank": false,
-        "current_phase": "Construction Procurement",
+        "current_phase": "Construction",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "27982000.00",
-        "recorded_project_spending": "0.00",
+        "project_budget": "28131768",
+        "recorded_project_spending": "100978",
         "project_forecast_completion": "2028-08-08",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -2126,15 +2131,15 @@
         "project_name": "HWPR25 Series Standard Ped Ramp Upgrades",
         "project_scope": "The scope of this project includes rehabilitation (repair and upgrade) of pedestrian ramps to Federal ADA 2020 and PROWAG specifications, in the boroughs of Staten Island.",
         "project_scope_published_blank": false,
-        "current_phase": "Construction Procurement",
+        "current_phase": "Construction",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "27285000.00",
-        "recorded_project_spending": "0.00",
-        "project_forecast_completion": "2028-08-09",
+        "project_budget": "29761893",
+        "recorded_project_spending": "191278",
+        "project_forecast_completion": "2028-09-12",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -2187,12 +2192,12 @@
         "current_phase": "Construction Procurement",
         "borough": "Brooklyn",
         "community_board": "Brooklyn 06",
-        "project_budget": "13022569.94",
-        "recorded_project_spending": "3583643.62",
+        "project_budget": "14344570",
+        "recorded_project_spending": "3590076",
         "project_forecast_completion": "2028-05-24",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -2245,12 +2250,12 @@
         "current_phase": "Construction Procurement",
         "borough": "Brooklyn",
         "community_board": "Brooklyn 06",
-        "project_budget": "13022569.94",
-        "recorded_project_spending": "3583643.62",
+        "project_budget": "14344570",
+        "recorded_project_spending": "3590076",
         "project_forecast_completion": "2028-05-24",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -2303,12 +2308,12 @@
         "current_phase": "Construction Procurement",
         "borough": "Brooklyn",
         "community_board": "Brooklyn 06",
-        "project_budget": "13022569.94",
-        "recorded_project_spending": "3583643.62",
+        "project_budget": "14344570",
+        "recorded_project_spending": "3590076",
         "project_forecast_completion": "2028-05-24",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -2358,15 +2363,15 @@
         "project_name": "HWPR25 Series Standard Ped Ramp Upgrades - Brooklyn and Queens",
         "project_scope": "Standard Ped Ramp Upgrades - Brooklyn and Queens",
         "project_scope_published_blank": false,
-        "current_phase": "Construction Procurement",
+        "current_phase": "Construction",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "26876000.00",
-        "recorded_project_spending": "0.00",
+        "project_budget": "25277630",
+        "recorded_project_spending": "118151",
         "project_forecast_completion": "2028-08-08",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -2421,12 +2426,12 @@
         "current_phase": "Construction Procurement",
         "borough": "Queens",
         "community_board": "Queens",
-        "project_budget": "25515000.00",
-        "recorded_project_spending": "0.00",
+        "project_budget": "26115256",
+        "recorded_project_spending": "132639",
         "project_forecast_completion": "2028-08-22",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -2479,11 +2484,11 @@
         "current_phase": "Construction Procurement",
         "borough": "Staten Island",
         "community_board": "Staten Island",
-        "project_budget": "6980000.00",
-        "recorded_project_spending": "0.00",
+        "project_budget": "6460301",
+        "recorded_project_spending": "150558",
         "project_forecast_completion": "2027-05-18",
         "observation_dates": {
-          "reporting_period": null,
+          "reporting_period": "202609",
           "agency_data_date": "2026-03-16",
           "financial_data_date": "2026-05-18"
         },
@@ -2537,12 +2542,12 @@
         "current_phase": "Construction Procurement",
         "borough": "Brooklyn",
         "community_board": "Brooklyn",
-        "project_budget": "10476000.00",
-        "recorded_project_spending": "0.00",
-        "project_forecast_completion": "2027-08-01",
+        "project_budget": "8497664",
+        "recorded_project_spending": "116803",
+        "project_forecast_completion": "2027-12-31",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -2595,12 +2600,12 @@
         "current_phase": "Construction Procurement",
         "borough": "Queens",
         "community_board": "Queens",
-        "project_budget": "18154000.00",
-        "recorded_project_spending": "0.00",
+        "project_budget": "18243498",
+        "recorded_project_spending": "86303",
         "project_forecast_completion": "2028-06-10",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -2653,12 +2658,12 @@
         "current_phase": "Construction Procurement",
         "borough": "Brooklyn",
         "community_board": "Brooklyn 06",
-        "project_budget": "13022569.94",
-        "recorded_project_spending": "3583643.62",
+        "project_budget": "14344570",
+        "recorded_project_spending": "3590076",
         "project_forecast_completion": "2028-05-24",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -2711,12 +2716,12 @@
         "current_phase": "Construction Procurement",
         "borough": "Brooklyn",
         "community_board": "Brooklyn 06",
-        "project_budget": "13022569.94",
-        "recorded_project_spending": "3583643.62",
+        "project_budget": "14344570",
+        "recorded_project_spending": "3590076",
         "project_forecast_completion": "2028-05-24",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -2769,12 +2774,12 @@
         "current_phase": "Construction Procurement",
         "borough": "Brooklyn",
         "community_board": "Brooklyn 06",
-        "project_budget": "13022569.94",
-        "recorded_project_spending": "3583643.62",
+        "project_budget": "14344570",
+        "recorded_project_spending": "3590076",
         "project_forecast_completion": "2028-05-24",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -2827,12 +2832,12 @@
         "current_phase": "Construction Procurement",
         "borough": "Manhattan",
         "community_board": "Manhattan",
-        "project_budget": "94210388.80",
-        "recorded_project_spending": "2775007.48",
-        "project_forecast_completion": "2030-09-05",
+        "project_budget": "99095988",
+        "recorded_project_spending": "2854700",
+        "project_forecast_completion": "2030-10-24",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -2885,12 +2890,12 @@
         "current_phase": "Construction",
         "borough": "Queens",
         "community_board": "Queens 05",
-        "project_budget": "2113994.00",
-        "recorded_project_spending": "683820.97",
+        "project_budget": "2814256",
+        "recorded_project_spending": "683821",
         "project_forecast_completion": "2027-09-07",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -2940,15 +2945,15 @@
         "project_name": "FY25 Prior Notice Sidewalk - Brooklyn",
         "project_scope": "Prior Notice Sidewalk - Brooklyn",
         "project_scope_published_blank": false,
-        "current_phase": "Construction Procurement",
+        "current_phase": "Construction",
         "borough": "Brooklyn",
         "community_board": "Brooklyn",
-        "project_budget": "15059000.00",
-        "recorded_project_spending": "0.00",
+        "project_budget": "15144415",
+        "recorded_project_spending": "73788",
         "project_forecast_completion": "2028-02-24",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -2998,15 +3003,15 @@
         "project_name": "FY25 Prior Notice Sidewalk - Staten Island",
         "project_scope": "FY25 Prior Notice Sidewalk - Staten Island",
         "project_scope_published_blank": false,
-        "current_phase": "Construction Procurement",
+        "current_phase": "Construction",
         "borough": "Staten Island",
         "community_board": "Staten Island",
-        "project_budget": "5609000.00",
-        "recorded_project_spending": "0.00",
-        "project_forecast_completion": "2028-03-18",
+        "project_budget": "5673320",
+        "recorded_project_spending": "103975",
+        "project_forecast_completion": "2028-03-21",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -3056,15 +3061,15 @@
         "project_name": "FY25 Prior Notice Sidewalk - Bronx",
         "project_scope": "This contract will replace sidewalks that have violations where property owners received prior notice, where sidewalk defects are solely caused by trees/tree roots, where there are complaints of defective curb, or City Owned properties with defective sidewalk or curb in the Bronx.",
         "project_scope_published_blank": false,
-        "current_phase": "Construction Procurement",
+        "current_phase": "Construction",
         "borough": "Bronx",
         "community_board": "Bronx",
-        "project_budget": "8730000.00",
-        "recorded_project_spending": "0.00",
+        "project_budget": "8800483",
+        "recorded_project_spending": "55392",
         "project_forecast_completion": "2028-02-19",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -3114,15 +3119,15 @@
         "project_name": "FY25 Prior Notice Sidewalk - Manhattan",
         "project_scope": "FY25 Prior Notice Sidewalk - Manhattan",
         "project_scope_published_blank": false,
-        "current_phase": "Construction Procurement",
+        "current_phase": "Construction",
         "borough": "Manhattan",
         "community_board": "Manhattan",
-        "project_budget": "7149000.00",
-        "recorded_project_spending": "0.00",
-        "project_forecast_completion": "2028-01-26",
+        "project_budget": "7248641",
+        "recorded_project_spending": "86240",
+        "project_forecast_completion": "2028-03-11",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -3172,15 +3177,15 @@
         "project_name": "DeGraw Firehouse Renovation",
         "project_scope": "This project is to renovate the former 6,000 sf firehouse of Engine Company 204 at 299 DeGraw Street in Cobble Hill, Brooklyn into a permanent home and music school for the non-profit cultural organization Noel Pointer Foundation. School to have private lesson rooms, private offices, music library and gallery, work stations, storage rooms, and recording rooms. Install new elevator, MEP systems, FF&E, and IT/security systems.",
         "project_scope_published_blank": false,
-        "current_phase": "Construction Procurement",
+        "current_phase": "Construction",
         "borough": "Brooklyn",
         "community_board": "Brooklyn",
-        "project_budget": "17070460.31",
-        "recorded_project_spending": "2694000.60",
-        "project_forecast_completion": "2028-10-01",
+        "project_budget": "19514885",
+        "recorded_project_spending": "2928144",
+        "project_forecast_completion": "2028-12-20",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -3233,12 +3238,12 @@
         "current_phase": "Construction Procurement",
         "borough": "Bronx",
         "community_board": "Bronx",
-        "project_budget": "13286232.84",
-        "recorded_project_spending": "2220208.89",
+        "project_budget": "13390233",
+        "recorded_project_spending": "2244007",
         "project_forecast_completion": "2029-09-14",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -3288,15 +3293,15 @@
         "project_name": "1118 GRAND CONCOURSE - ELEVATORS",
         "project_scope": "Bronx Housing Court, Elevator Modernization, 1118 Grand Concourse - Six (6) elevators and two (2) escalators will be modernized. In addition, 13 customized chairlifts, and two (2) standard chairlifts will be replaced.",
         "project_scope_published_blank": false,
-        "current_phase": "Construction Procurement",
+        "current_phase": "Construction",
         "borough": "Bronx",
         "community_board": "Bronx 01",
-        "project_budget": "22299964.00",
-        "recorded_project_spending": "1574035.92",
+        "project_budget": "22500380",
+        "recorded_project_spending": "1645290",
         "project_forecast_completion": "2029-01-17",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -3349,12 +3354,12 @@
         "current_phase": "Construction Procurement",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "8398000.00",
-        "recorded_project_spending": "1045000.00",
-        "project_forecast_completion": "2028-08-08",
+        "project_budget": "19474000",
+        "recorded_project_spending": "1045000",
+        "project_forecast_completion": "2028-11-14",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -3407,12 +3412,12 @@
         "current_phase": "Construction Procurement",
         "borough": "Brooklyn",
         "community_board": "Brooklyn 02, Brooklyn 03, Brooklyn 04",
-        "project_budget": "18591485.67",
-        "recorded_project_spending": "2390950.61",
-        "project_forecast_completion": "2029-09-28",
+        "project_budget": "32223486",
+        "recorded_project_spending": "2392901",
+        "project_forecast_completion": "2029-12-27",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -3465,12 +3470,12 @@
         "current_phase": "Construction Procurement",
         "borough": "Manhattan",
         "community_board": "Manhattan",
-        "project_budget": "22880613.86",
-        "recorded_project_spending": "2490740.79",
-        "project_forecast_completion": "2029-02-20",
+        "project_budget": "23852614",
+        "recorded_project_spending": "2734865",
+        "project_forecast_completion": "2029-08-26",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -3523,12 +3528,12 @@
         "current_phase": "Construction Procurement",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "42556988.00",
-        "recorded_project_spending": "1999493.17",
-        "project_forecast_completion": "2028-10-14",
+        "project_budget": "41376730",
+        "recorded_project_spending": "2320268",
+        "project_forecast_completion": "2028-11-15",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -3581,12 +3586,12 @@
         "current_phase": "Construction Procurement",
         "borough": "Manhattan",
         "community_board": "Manhattan 01",
-        "project_budget": "13359766.02",
-        "recorded_project_spending": "2461100.59",
-        "project_forecast_completion": "2028-07-06",
+        "project_budget": "20209766",
+        "recorded_project_spending": "2481417",
+        "project_forecast_completion": "2029-01-30",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -3639,12 +3644,12 @@
         "current_phase": "Construction Procurement",
         "borough": "Brooklyn",
         "community_board": "Brooklyn",
-        "project_budget": "67862831.45",
-        "recorded_project_spending": "4831778.70",
-        "project_forecast_completion": "2029-09-28",
+        "project_budget": "68762831",
+        "recorded_project_spending": "5068574",
+        "project_forecast_completion": "2030-01-02",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -3697,12 +3702,12 @@
         "current_phase": "Construction Procurement",
         "borough": "Manhattan",
         "community_board": "Manhattan",
-        "project_budget": "6909845.00",
-        "recorded_project_spending": "1089376.11",
+        "project_budget": "6970845",
+        "recorded_project_spending": "1137959",
         "project_forecast_completion": "2028-07-06",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -3755,12 +3760,12 @@
         "current_phase": "Construction Procurement",
         "borough": "Brooklyn",
         "community_board": "Brooklyn",
-        "project_budget": "10476000.00",
-        "recorded_project_spending": "0.00",
-        "project_forecast_completion": "2027-08-01",
+        "project_budget": "8497664",
+        "recorded_project_spending": "116803",
+        "project_forecast_completion": "2027-12-31",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -3813,12 +3818,12 @@
         "current_phase": "Construction Procurement",
         "borough": "Queens",
         "community_board": "Queens",
-        "project_budget": "44746043.67",
-        "recorded_project_spending": "4260354.88",
-        "project_forecast_completion": "2029-05-02",
+        "project_budget": "56496044",
+        "recorded_project_spending": "4294764",
+        "project_forecast_completion": "2029-08-15",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -3871,12 +3876,12 @@
         "current_phase": "Construction Procurement",
         "borough": "Bronx",
         "community_board": "Bronx",
-        "project_budget": "19919328.00",
-        "recorded_project_spending": "2175780.14",
-        "project_forecast_completion": "2028-09-13",
+        "project_budget": "23495328",
+        "recorded_project_spending": "2214941",
+        "project_forecast_completion": "2029-07-31",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -3924,11 +3929,11 @@
         "current_phase": "(Pre-Design)",
         "borough": "Queens",
         "community_board": "Queens",
-        "project_budget": "14856000.00",
-        "recorded_project_spending": "0.00",
+        "project_budget": "15024481",
+        "recorded_project_spending": "169000",
         "project_forecast_completion": null,
         "observation_dates": {
-          "reporting_period": null,
+          "reporting_period": "202609",
           "agency_data_date": null,
           "financial_data_date": "2026-05-18"
         },
@@ -3982,12 +3987,12 @@
         "current_phase": "Construction Procurement",
         "borough": "Queens",
         "community_board": "Queens",
-        "project_budget": "33273512.99",
-        "recorded_project_spending": "2824401.01",
-        "project_forecast_completion": "2028-08-22",
+        "project_budget": "33463513",
+        "recorded_project_spending": "2997990",
+        "project_forecast_completion": "2028-11-13",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -4035,11 +4040,11 @@
         "current_phase": "(Pending)",
         "borough": "Brooklyn",
         "community_board": "Brooklyn 16",
-        "project_budget": "191300000.00",
-        "recorded_project_spending": "0.00",
+        "project_budget": "191299505",
+        "recorded_project_spending": "0",
         "project_forecast_completion": null,
         "observation_dates": {
-          "reporting_period": null,
+          "reporting_period": "202609",
           "agency_data_date": null,
           "financial_data_date": "2026-05-18"
         },
@@ -4085,14 +4090,14 @@
         "project_name": "SIIAS - Building B at SHCC Phase 1 & 2",
         "project_scope": null,
         "project_scope_published_blank": true,
-        "current_phase": "(Initiation)",
+        "current_phase": "(Pre-Design)",
         "borough": "Staten Island",
         "community_board": "Staten Island 01",
-        "project_budget": "35465000.00",
-        "recorded_project_spending": "0.00",
+        "project_budget": "39616000",
+        "recorded_project_spending": "0",
         "project_forecast_completion": null,
         "observation_dates": {
-          "reporting_period": null,
+          "reporting_period": "202609",
           "agency_data_date": null,
           "financial_data_date": "2026-05-18"
         },
@@ -4146,12 +4151,12 @@
         "current_phase": "Design",
         "borough": "Queens",
         "community_board": "Queens 13",
-        "project_budget": "153647806.00",
-        "recorded_project_spending": "4475388.17",
-        "project_forecast_completion": "2030-01-24",
+        "project_budget": "190359806",
+        "recorded_project_spending": "5392104",
+        "project_forecast_completion": "2030-11-21",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -4204,12 +4209,12 @@
         "current_phase": "Construction Procurement",
         "borough": "Queens",
         "community_board": "Queens",
-        "project_budget": "13500000.00",
-        "recorded_project_spending": "0.00",
+        "project_budget": "9876000",
+        "recorded_project_spending": "0",
         "project_forecast_completion": "2028-03-25",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-15",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-10-29",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -4262,12 +4267,12 @@
         "current_phase": "Design",
         "borough": "Queens",
         "community_board": "Queens 13",
-        "project_budget": "153647806.00",
-        "recorded_project_spending": "4475388.17",
-        "project_forecast_completion": "2030-01-24",
+        "project_budget": "190359806",
+        "recorded_project_spending": "5392104",
+        "project_forecast_completion": "2030-11-21",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -4322,12 +4327,12 @@
         "current_phase": "Construction Procurement",
         "borough": "Manhattan",
         "community_board": "Manhattan",
-        "project_budget": "3603580.20",
-        "recorded_project_spending": "444044.51",
-        "project_forecast_completion": "2027-10-31",
+        "project_budget": "3803618",
+        "recorded_project_spending": "582900",
+        "project_forecast_completion": "2028-04-28",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -4377,15 +4382,15 @@
         "project_name": "Emergency Reconstruction of Sewers, Bronx",
         "project_scope": "Emergency Construction Capital Program",
         "project_scope_published_blank": false,
-        "current_phase": "(Initiation)",
+        "current_phase": "Construction Procurement",
         "borough": "Bronx",
         "community_board": "Bronx",
-        "project_budget": "7000000.00",
-        "recorded_project_spending": "0.00",
-        "project_forecast_completion": null,
+        "project_budget": "7000000",
+        "recorded_project_spending": "0",
+        "project_forecast_completion": "2028-03-31",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-15",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-10-29",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -4440,12 +4445,12 @@
         "current_phase": "Construction Procurement",
         "borough": "Brooklyn",
         "community_board": "Brooklyn 01",
-        "project_budget": "19905485.81",
-        "recorded_project_spending": "2116345.32",
+        "project_budget": "21875090",
+        "recorded_project_spending": "2529778",
         "project_forecast_completion": "2029-06-25",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -4495,15 +4500,15 @@
         "project_name": "NYCC - NY City Center Chiller Replacement",
         "project_scope": null,
         "project_scope_published_blank": true,
-        "current_phase": "Design",
+        "current_phase": "Construction Procurement",
         "borough": "Manhattan",
         "community_board": "Manhattan",
-        "project_budget": "5790259.82",
-        "recorded_project_spending": "885782.13",
-        "project_forecast_completion": "2028-04-07",
+        "project_budget": "6240361",
+        "recorded_project_spending": "950048",
+        "project_forecast_completion": "2028-09-07",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -4556,12 +4561,12 @@
         "current_phase": "Construction Procurement",
         "borough": "Manhattan",
         "community_board": "Manhattan",
-        "project_budget": "6456000.00",
-        "recorded_project_spending": "0.00",
-        "project_forecast_completion": "2029-01-16",
+        "project_budget": "6457000",
+        "recorded_project_spending": "0",
+        "project_forecast_completion": "2028-10-07",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-15",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-10-29",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -4569,6 +4574,64 @@
       "evidence": {
         "managing_agency": "DDC",
         "matched_code": "HWS2026M",
+        "matched_in": [
+          "short_title"
+        ],
+        "match_rule": "whole published project code, agency-scoped"
+      }
+    },
+    {
+      "schema": "cityscroll.capital_project_relation.v1",
+      "relation": "solicitation_names_capital_project_code",
+      "method": "exact_published_project_code",
+      "solicitation": {
+        "source": "city_record",
+        "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260824033",
+        "request_id": "20260824033",
+        "structured_pin": "85027B0016",
+        "body_identifiers": [],
+        "identifier_conflict": false,
+        "notice_type": "Solicitation",
+        "selection_method": "Competitive Sealed Bids",
+        "published_on": "2026-08-28",
+        "response_due": "2026-09-24",
+        "qualification_route": false,
+        "title": "HWS2026X - PRIOR NOTICE SIDEWALKS, BRONX"
+      },
+      "capital_project": {
+        "source": "capital_projects_dashboard",
+        "source_url": "https://data.cityofnewyork.us/resource/fb86-vt7u.json",
+        "landing_url": "https://data.cityofnewyork.us/d/fb86-vt7u",
+        "financial_identity": {
+          "managing_agency": "DDC",
+          "project_code": "HWS2026X"
+        },
+        "schedule_identity": {
+          "managing_agency": "DDC",
+          "schedule_ids": [
+            "7443"
+          ]
+        },
+        "sponsor_agency": "DOT",
+        "project_name": "FY26 Prior Notice Sidewalk contract - Bronx",
+        "project_scope": "The scope of work will replace sidewalks that have violations where property owners received prior notice, where sidewalk defects are solely caused by trees/tree roots, where there are complaints of defective curbs, or City Owned properties with defective sidewalk or curb.",
+        "project_scope_published_blank": false,
+        "current_phase": "Construction Procurement",
+        "borough": "Bronx",
+        "community_board": "Bronx",
+        "project_budget": "8071000",
+        "recorded_project_spending": "0",
+        "project_forecast_completion": "2029-01-24",
+        "observation_dates": {
+          "reporting_period": "202609",
+          "agency_data_date": "2026-10-29",
+          "financial_data_date": "2026-05-18"
+        },
+        "component_rows": 1
+      },
+      "evidence": {
+        "managing_agency": "DDC",
+        "matched_code": "HWS2026X",
         "matched_in": [
           "short_title"
         ],
@@ -4611,15 +4674,15 @@
         "project_name": "FY26 Prior Notice Sidewalk contract - Queens",
         "project_scope": null,
         "project_scope_published_blank": true,
-        "current_phase": "Design",
+        "current_phase": "Construction Procurement",
         "borough": "Queens",
         "community_board": "Queens",
-        "project_budget": "19368000.00",
-        "recorded_project_spending": "0.00",
-        "project_forecast_completion": "2029-02-10",
+        "project_budget": "19369000",
+        "recorded_project_spending": "0",
+        "project_forecast_completion": "2028-09-25",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-15",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-10-29",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -4669,15 +4732,15 @@
         "project_name": "Reconstruction of Existing Sewers, North Queens",
         "project_scope": "Emergency Construction Capital Program",
         "project_scope_published_blank": false,
-        "current_phase": "(Initiation)",
+        "current_phase": "Construction Procurement",
         "borough": "Queens",
         "community_board": "Queens",
-        "project_budget": "12000000.00",
-        "recorded_project_spending": "0.00",
-        "project_forecast_completion": null,
+        "project_budget": "12001000",
+        "recorded_project_spending": "0",
+        "project_forecast_completion": "2028-02-14",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-15",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-10-29",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -4690,9 +4753,231 @@
         ],
         "match_rule": "whole published project code, agency-scoped"
       }
+    },
+    {
+      "schema": "cityscroll.capital_project_relation.v1",
+      "relation": "solicitation_names_capital_project_code",
+      "method": "exact_published_project_code",
+      "solicitation": {
+        "source": "city_record",
+        "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261026019",
+        "request_id": "20261026019",
+        "structured_pin": "85027B0026",
+        "body_identifiers": [],
+        "identifier_conflict": false,
+        "notice_type": "Solicitation",
+        "selection_method": "Competitive Sealed Bids",
+        "published_on": "2026-10-30",
+        "response_due": "2026-11-23",
+        "qualification_route": false,
+        "title": "HWCB27KR: REPLACEMENT OF CONCRETE, STEEL FACED AND GRANITE CURBS AND RELATED SIDEWALK AND ROADWAY RESTORATION"
+      },
+      "capital_project": {
+        "source": "capital_projects_dashboard",
+        "source_url": "https://data.cityofnewyork.us/resource/fb86-vt7u.json",
+        "landing_url": "https://data.cityofnewyork.us/d/fb86-vt7u",
+        "financial_identity": {
+          "managing_agency": "DDC",
+          "project_code": "HWCB27KR"
+        },
+        "schedule_identity": {
+          "managing_agency": "DDC",
+          "schedule_ids": [
+            "7455"
+          ]
+        },
+        "sponsor_agency": "DOT",
+        "project_name": "FY27 Curb contract - Brooklyn & Staten Island",
+        "project_scope": "FY27 Curb contract - Brooklyn & Staten Island",
+        "project_scope_published_blank": false,
+        "current_phase": "Construction Procurement",
+        "borough": "Citywide",
+        "community_board": "Citywide",
+        "project_budget": "2761000",
+        "recorded_project_spending": "0",
+        "project_forecast_completion": "2028-05-10",
+        "observation_dates": {
+          "reporting_period": "202609",
+          "agency_data_date": "2026-10-29",
+          "financial_data_date": "2026-05-18"
+        },
+        "component_rows": 1
+      },
+      "evidence": {
+        "managing_agency": "DDC",
+        "matched_code": "HWCB27KR",
+        "matched_in": [
+          "short_title"
+        ],
+        "match_rule": "whole published project code, agency-scoped"
+      }
+    },
+    {
+      "schema": "cityscroll.capital_project_relation.v1",
+      "relation": "solicitation_names_capital_project_code",
+      "method": "exact_published_project_code",
+      "solicitation": {
+        "source": "city_record",
+        "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261026020",
+        "request_id": "20261026020",
+        "structured_pin": "85027B0025",
+        "body_identifiers": [],
+        "identifier_conflict": false,
+        "notice_type": "Solicitation",
+        "selection_method": "Competitive Sealed Bids",
+        "published_on": "2026-10-30",
+        "response_due": "2026-11-23",
+        "qualification_route": false,
+        "title": "HWCB27QXM: REPLACEMENT OF CONCRETE, STEEL FACED AND GRANITE CURBS AND RELATED SIDEWALK AND ROADWAY RESTORATION"
+      },
+      "capital_project": {
+        "source": "capital_projects_dashboard",
+        "source_url": "https://data.cityofnewyork.us/resource/fb86-vt7u.json",
+        "landing_url": "https://data.cityofnewyork.us/d/fb86-vt7u",
+        "financial_identity": {
+          "managing_agency": "DDC",
+          "project_code": "HWCB27QXM"
+        },
+        "schedule_identity": {
+          "managing_agency": "DDC",
+          "schedule_ids": [
+            "7456"
+          ]
+        },
+        "sponsor_agency": "DOT",
+        "project_name": "FY27 Curb contract -Queens, Bronx & Manhattan",
+        "project_scope": "The project will repair and install curbs in front of private homes and City-owned properties. The repairs may be adjacent to grass-strips, tree pits and sidewalks.",
+        "project_scope_published_blank": false,
+        "current_phase": "Construction Procurement",
+        "borough": "Citywide",
+        "community_board": "Citywide",
+        "project_budget": "4141000",
+        "recorded_project_spending": "0",
+        "project_forecast_completion": "2028-12-25",
+        "observation_dates": {
+          "reporting_period": "202609",
+          "agency_data_date": "2026-10-29",
+          "financial_data_date": "2026-05-18"
+        },
+        "component_rows": 1
+      },
+      "evidence": {
+        "managing_agency": "DDC",
+        "matched_code": "HWCB27QXM",
+        "matched_in": [
+          "short_title"
+        ],
+        "match_rule": "whole published project code, agency-scoped"
+      }
+    },
+    {
+      "schema": "cityscroll.capital_project_relation.v1",
+      "relation": "solicitation_names_capital_project_code",
+      "method": "exact_published_project_code",
+      "solicitation": {
+        "source": "city_record",
+        "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261116019",
+        "request_id": "20261116019",
+        "structured_pin": "85027B0023",
+        "body_identifiers": [],
+        "identifier_conflict": false,
+        "notice_type": "Solicitation",
+        "selection_method": "Competitive Sealed Bids",
+        "published_on": "2026-11-20",
+        "response_due": "2026-12-16",
+        "qualification_route": false,
+        "title": "HWXPRATT - RECONSTRUCTION OF PRATT AVENUE RETAINING WALL, THE BRONX"
+      },
+      "capital_project": {
+        "source": "capital_projects_dashboard",
+        "source_url": "https://data.cityofnewyork.us/resource/fb86-vt7u.json",
+        "landing_url": "https://data.cityofnewyork.us/d/fb86-vt7u",
+        "financial_identity": {
+          "managing_agency": "DDC",
+          "project_code": "HWXPRATT"
+        },
+        "schedule_identity": {
+          "managing_agency": "DDC",
+          "schedule_ids": [
+            "4347"
+          ]
+        },
+        "sponsor_agency": "DOT",
+        "project_name": "Pratt Avenue Retaining Wall and Roadway Recon",
+        "project_scope": "The retaining wall along the segment of Pratt Avenue (Needham Ave to Dead End) shows multiple signs of damage. This includes cracking (long cracks run the entire height of the wall) and movement of the individual elements of the wall. The cracks and movement of the wall has allowed the backfill that supports the roadway to escape. The roadway within the project limits has experienced significant damage due to settlement of supporting materials. The proposed scope includes reconstruction of the roadway and retaining wall along this segment.",
+        "project_scope_published_blank": false,
+        "current_phase": "Construction Procurement",
+        "borough": "Bronx",
+        "community_board": "Bronx",
+        "project_budget": "13357504",
+        "recorded_project_spending": "2753830",
+        "project_forecast_completion": "2030-03-17",
+        "observation_dates": {
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
+          "financial_data_date": "2026-05-18"
+        },
+        "component_rows": 1
+      },
+      "evidence": {
+        "managing_agency": "DDC",
+        "matched_code": "HWXPRATT",
+        "matched_in": [
+          "short_title"
+        ],
+        "match_rule": "whole published project code, agency-scoped"
+      }
     }
   ],
   "registered_contract_relations": [
+    {
+      "schema": "cityscroll.capital_project_relation.v1",
+      "relation": "registered_contract_names_capital_project_code",
+      "method": "exact_published_project_code",
+      "registered_contract": {
+        "source": "passport_contracts",
+        "contract_id": "CT1-850-20228802305",
+        "title": "LBC10CDHC -CO#1",
+        "vendor": "TAMEER INC",
+        "agency": "DEPARTMENT OF DESIGN AND CONSTRUCTION"
+      },
+      "capital_project": {
+        "source": "capital_projects_dashboard",
+        "source_url": "https://data.cityofnewyork.us/resource/fb86-vt7u.json",
+        "landing_url": "https://data.cityofnewyork.us/d/fb86-vt7u",
+        "financial_identity": {
+          "managing_agency": "DDC",
+          "project_code": "LBC10CDHC"
+        },
+        "schedule_identity": {
+          "managing_agency": "DDC",
+          "schedule_ids": [
+            "4098"
+          ]
+        },
+        "sponsor_agency": "BPL",
+        "project_name": "Clarendon HVAC & BMS Upgrade",
+        "project_scope": "HVAC and BMS Installation",
+        "project_scope_published_blank": false,
+        "current_phase": "Close-out",
+        "borough": "Brooklyn",
+        "community_board": "Brooklyn 17",
+        "project_budget": "4244947",
+        "recorded_project_spending": "3690975",
+        "project_forecast_completion": "2025-05-15",
+        "observation_dates": {
+          "reporting_period": "202609",
+          "agency_data_date": null,
+          "financial_data_date": "2026-05-18"
+        },
+        "component_rows": 1
+      },
+      "evidence": {
+        "managing_agency": "DDC",
+        "matched_code": "LBC10CDHC",
+        "match_rule": "whole published project code, agency-scoped"
+      }
+    },
     {
       "schema": "cityscroll.capital_project_relation.v1",
       "relation": "registered_contract_names_capital_project_code",
@@ -4725,11 +5010,11 @@
         "current_phase": "(Completed)",
         "borough": "Staten Island",
         "community_board": "Staten Island 01",
-        "project_budget": "10563676.49",
-        "recorded_project_spending": "9058930.13",
+        "project_budget": "10563676",
+        "recorded_project_spending": "9061378",
         "project_forecast_completion": "2024-09-30",
         "observation_dates": {
-          "reporting_period": null,
+          "reporting_period": "202609",
           "agency_data_date": "2024-11-13",
           "financial_data_date": "2026-05-18"
         },
@@ -4773,11 +5058,11 @@
         "current_phase": "Close-out",
         "borough": "Staten Island",
         "community_board": "Staten Island 01",
-        "project_budget": "8436586.18",
-        "recorded_project_spending": "7257070.71",
+        "project_budget": "8436602",
+        "recorded_project_spending": "7266700",
         "project_forecast_completion": "2024-12-12",
         "observation_dates": {
-          "reporting_period": null,
+          "reporting_period": "202609",
           "agency_data_date": "2025-03-03",
           "financial_data_date": "2026-05-18"
         },
@@ -4821,11 +5106,11 @@
         "current_phase": "Close-out",
         "borough": "Manhattan",
         "community_board": "Manhattan",
-        "project_budget": "9633515.75",
-        "recorded_project_spending": "8360334.76",
+        "project_budget": "9633516",
+        "recorded_project_spending": "8360335",
         "project_forecast_completion": "2024-12-27",
         "observation_dates": {
-          "reporting_period": null,
+          "reporting_period": "202609",
           "agency_data_date": "2025-03-03",
           "financial_data_date": "2026-05-18"
         },
@@ -4869,11 +5154,11 @@
         "current_phase": "(Completed)",
         "borough": "Brooklyn",
         "community_board": "Brooklyn 02",
-        "project_budget": "15483769.76",
-        "recorded_project_spending": "14090940.66",
+        "project_budget": "15500106",
+        "recorded_project_spending": "14543083",
         "project_forecast_completion": "2024-10-03",
         "observation_dates": {
-          "reporting_period": null,
+          "reporting_period": "202609",
           "agency_data_date": "2024-11-13",
           "financial_data_date": "2026-05-18"
         },
@@ -4917,12 +5202,12 @@
         "current_phase": "Design",
         "borough": "Manhattan",
         "community_board": "Manhattan",
-        "project_budget": "90000000.00",
-        "recorded_project_spending": "0.00",
-        "project_forecast_completion": "2031-02-05",
+        "project_budget": "90000000",
+        "recorded_project_spending": "0",
+        "project_forecast_completion": "2032-02-05",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -4930,49 +5215,6 @@
       "evidence": {
         "managing_agency": "DDC",
         "matched_code": "SANDBHFW",
-        "match_rule": "whole published project code, agency-scoped"
-      }
-    },
-    {
-      "schema": "cityscroll.capital_project_relation.v1",
-      "relation": "registered_contract_names_capital_project_code",
-      "method": "exact_published_project_code",
-      "registered_contract": {
-        "source": "passport_contracts",
-        "contract_id": "CT1-850-20228806970",
-        "title": "EC-SEX22 (REBID 1)",
-        "vendor": "MASPETH SUPPLY CO LLC",
-        "agency": "DEPARTMENT OF DESIGN AND CONSTRUCTION"
-      },
-      "capital_project": {
-        "source": "capital_projects_dashboard",
-        "source_url": "https://data.cityofnewyork.us/resource/fb86-vt7u.json",
-        "landing_url": "https://data.cityofnewyork.us/d/fb86-vt7u",
-        "financial_identity": {
-          "managing_agency": "DDC",
-          "project_code": "EC-SEX22"
-        },
-        "schedule_identity": null,
-        "sponsor_agency": null,
-        "project_name": "Reconstruction of Existing Sewers, The Bronx",
-        "project_scope": null,
-        "project_scope_published_blank": true,
-        "current_phase": "(Closeout)",
-        "borough": "Bronx",
-        "community_board": "Bronx",
-        "project_budget": "12722175.91",
-        "recorded_project_spending": "12562675.38",
-        "project_forecast_completion": null,
-        "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": null,
-          "financial_data_date": "2026-05-18"
-        },
-        "component_rows": 1
-      },
-      "evidence": {
-        "managing_agency": "DDC",
-        "matched_code": "EC-SEX22",
         "match_rule": "whole published project code, agency-scoped"
       }
     },
@@ -5008,11 +5250,11 @@
         "current_phase": "Construction",
         "borough": "Manhattan",
         "community_board": "Manhattan",
-        "project_budget": "3565924.12",
-        "recorded_project_spending": "2895831.06",
+        "project_budget": "3565924",
+        "recorded_project_spending": "2895831",
         "project_forecast_completion": "2024-04-03",
         "observation_dates": {
-          "reporting_period": null,
+          "reporting_period": "202609",
           "agency_data_date": "2024-07-18",
           "financial_data_date": "2026-05-18"
         },
@@ -5056,11 +5298,11 @@
         "current_phase": "Construction",
         "borough": "Brooklyn",
         "community_board": "Brooklyn",
-        "project_budget": "8187440.84",
-        "recorded_project_spending": "7083333.13",
+        "project_budget": "8187441",
+        "recorded_project_spending": "7083333",
         "project_forecast_completion": "2024-02-03",
         "observation_dates": {
-          "reporting_period": null,
+          "reporting_period": "202609",
           "agency_data_date": "2024-07-18",
           "financial_data_date": "2026-05-18"
         },
@@ -5104,11 +5346,11 @@
         "current_phase": "(Completed)",
         "borough": "Bronx",
         "community_board": "Bronx",
-        "project_budget": "15687860.54",
-        "recorded_project_spending": "12112880.90",
+        "project_budget": "16285861",
+        "recorded_project_spending": "12112881",
         "project_forecast_completion": "2025-05-23",
         "observation_dates": {
-          "reporting_period": null,
+          "reporting_period": "202609",
           "agency_data_date": null,
           "financial_data_date": "2026-05-18"
         },
@@ -5152,12 +5394,12 @@
         "current_phase": "Construction",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "211099240.32",
-        "recorded_project_spending": "79637897.00",
-        "project_forecast_completion": "2026-09-11",
+        "project_budget": "210650660",
+        "recorded_project_spending": "79823666",
+        "project_forecast_completion": "2027-12-31",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -5200,11 +5442,11 @@
         "current_phase": "Construction",
         "borough": "Queens",
         "community_board": "Queens",
-        "project_budget": "307805.00",
-        "recorded_project_spending": "307324.18",
+        "project_budget": "307324",
+        "recorded_project_spending": "307324",
         "project_forecast_completion": "2024-02-26",
         "observation_dates": {
-          "reporting_period": null,
+          "reporting_period": "202609",
           "agency_data_date": "2024-07-18",
           "financial_data_date": "2026-05-18"
         },
@@ -5248,11 +5490,11 @@
         "current_phase": "Construction",
         "borough": "Queens",
         "community_board": "Queens",
-        "project_budget": "3539002.42",
-        "recorded_project_spending": "3461812.97",
+        "project_budget": "3499794",
+        "recorded_project_spending": "3461813",
         "project_forecast_completion": "2024-02-26",
         "observation_dates": {
-          "reporting_period": null,
+          "reporting_period": "202609",
           "agency_data_date": "2024-07-18",
           "financial_data_date": "2026-05-18"
         },
@@ -5296,12 +5538,12 @@
         "current_phase": "Construction",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "460685477.69",
-        "recorded_project_spending": "246040825.05",
+        "project_budget": "461085473",
+        "recorded_project_spending": "262054104",
         "project_forecast_completion": "2026-10-22",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -5344,12 +5586,12 @@
         "current_phase": "Construction",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "460685477.69",
-        "recorded_project_spending": "246040825.05",
+        "project_budget": "461085473",
+        "recorded_project_spending": "262054104",
         "project_forecast_completion": "2026-10-22",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -5392,11 +5634,11 @@
         "current_phase": "(Completed)",
         "borough": "Brooklyn",
         "community_board": "Brooklyn",
-        "project_budget": "12426451.51",
-        "recorded_project_spending": "10166710.10",
+        "project_budget": "12426452",
+        "recorded_project_spending": "10166710",
         "project_forecast_completion": "2025-04-15",
         "observation_dates": {
-          "reporting_period": null,
+          "reporting_period": "202609",
           "agency_data_date": "2024-11-13",
           "financial_data_date": "2026-05-18"
         },
@@ -5432,14 +5674,14 @@
         "project_name": "Reconstruction of Existing Sewers, South Brooklyn",
         "project_scope": null,
         "project_scope_published_blank": true,
-        "current_phase": "(Closeout)",
+        "current_phase": "(Completed)",
         "borough": "Brooklyn",
         "community_board": "Brooklyn",
-        "project_budget": "11973660.32",
-        "recorded_project_spending": "11342564.22",
+        "project_budget": "11973671",
+        "recorded_project_spending": "11342564",
         "project_forecast_completion": null,
         "observation_dates": {
-          "reporting_period": null,
+          "reporting_period": "202609",
           "agency_data_date": null,
           "financial_data_date": "2026-05-18"
         },
@@ -5483,12 +5725,12 @@
         "current_phase": "(Design Built)",
         "borough": "Brooklyn",
         "community_board": "Brooklyn",
-        "project_budget": "131757892.94",
-        "recorded_project_spending": "105795105.82",
+        "project_budget": "132358293",
+        "recorded_project_spending": "108418619",
         "project_forecast_completion": null,
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -5531,12 +5773,12 @@
         "current_phase": "Close-out",
         "borough": "Queens",
         "community_board": "Queens",
-        "project_budget": "4124924.69",
-        "recorded_project_spending": "3383750.97",
+        "project_budget": "4374925",
+        "recorded_project_spending": "3599192",
         "project_forecast_completion": "2026-06-12",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -5544,54 +5786,6 @@
       "evidence": {
         "managing_agency": "DDC",
         "matched_code": "LQQBHHVAC",
-        "match_rule": "whole published project code, agency-scoped"
-      }
-    },
-    {
-      "schema": "cityscroll.capital_project_relation.v1",
-      "relation": "registered_contract_names_capital_project_code",
-      "method": "exact_published_project_code",
-      "registered_contract": {
-        "source": "passport_contracts",
-        "contract_id": "CT1-850-20238808105",
-        "title": "LQLAROOF",
-        "vendor": "SEA BREEZE GENERAL CONSTRUCTION, INC.",
-        "agency": "DEPARTMENT OF DESIGN AND CONSTRUCTION"
-      },
-      "capital_project": {
-        "source": "capital_projects_dashboard",
-        "source_url": "https://data.cityofnewyork.us/resource/fb86-vt7u.json",
-        "landing_url": "https://data.cityofnewyork.us/d/fb86-vt7u",
-        "financial_identity": {
-          "managing_agency": "DDC",
-          "project_code": "LQLAROOF"
-        },
-        "schedule_identity": {
-          "managing_agency": "DDC",
-          "schedule_ids": [
-            "4144"
-          ]
-        },
-        "sponsor_agency": "QPL",
-        "project_name": "Laurelton Roof Replacement",
-        "project_scope": "Laurelton Library Branch restoration of exterior and roof",
-        "project_scope_published_blank": false,
-        "current_phase": "(Completed)",
-        "borough": "Queens",
-        "community_board": "Queens",
-        "project_budget": "2519888.25",
-        "recorded_project_spending": "2484137.01",
-        "project_forecast_completion": "2024-08-12",
-        "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2024-11-13",
-          "financial_data_date": "2026-05-18"
-        },
-        "component_rows": 1
-      },
-      "evidence": {
-        "managing_agency": "DDC",
-        "matched_code": "LQLAROOF",
         "match_rule": "whole published project code, agency-scoped"
       }
     },
@@ -5627,12 +5821,12 @@
         "current_phase": "Construction",
         "borough": "Queens",
         "community_board": "Queens",
-        "project_budget": "60457994.84",
-        "recorded_project_spending": "16367101.69",
-        "project_forecast_completion": "2027-05-30",
+        "project_budget": "61658072",
+        "recorded_project_spending": "17967881",
+        "project_forecast_completion": "2028-05-24",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -5675,11 +5869,11 @@
         "current_phase": "Close-out",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "7037474.40",
-        "recorded_project_spending": "5916346.77",
+        "project_budget": "7037411",
+        "recorded_project_spending": "5916347",
         "project_forecast_completion": "2025-11-30",
         "observation_dates": {
-          "reporting_period": null,
+          "reporting_period": "202609",
           "agency_data_date": null,
           "financial_data_date": "2026-05-18"
         },
@@ -5723,12 +5917,12 @@
         "current_phase": "Construction",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "27451339.60",
-        "recorded_project_spending": "17532069.69",
-        "project_forecast_completion": "2026-07-31",
+        "project_budget": "27451340",
+        "recorded_project_spending": "17988852",
+        "project_forecast_completion": "2026-12-31",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -5771,12 +5965,12 @@
         "current_phase": "Construction",
         "borough": "Manhattan",
         "community_board": "Manhattan 03",
-        "project_budget": "26798527.48",
-        "recorded_project_spending": "16417977.38",
-        "project_forecast_completion": "2026-11-10",
+        "project_budget": "27598162",
+        "recorded_project_spending": "17584058",
+        "project_forecast_completion": "2027-02-26",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -5819,12 +6013,12 @@
         "current_phase": "Construction",
         "borough": "Manhattan",
         "community_board": "Manhattan 03",
-        "project_budget": "26798527.48",
-        "recorded_project_spending": "16417977.38",
-        "project_forecast_completion": "2026-11-10",
+        "project_budget": "27598162",
+        "recorded_project_spending": "17584058",
+        "project_forecast_completion": "2027-02-26",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -5867,12 +6061,12 @@
         "current_phase": "Construction",
         "borough": "Manhattan",
         "community_board": "Manhattan 03",
-        "project_budget": "26798527.48",
-        "recorded_project_spending": "16417977.38",
-        "project_forecast_completion": "2026-11-10",
+        "project_budget": "27598162",
+        "recorded_project_spending": "17584058",
+        "project_forecast_completion": "2027-02-26",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -5880,54 +6074,6 @@
       "evidence": {
         "managing_agency": "DDC",
         "matched_code": "PV669-NPC",
-        "match_rule": "whole published project code, agency-scoped"
-      }
-    },
-    {
-      "schema": "cityscroll.capital_project_relation.v1",
-      "relation": "registered_contract_names_capital_project_code",
-      "method": "exact_published_project_code",
-      "registered_contract": {
-        "source": "passport_contracts",
-        "contract_id": "CT1-850-20248806730",
-        "title": "HH112BELS (CM/Build)",
-        "vendor": "Hunter Roberts Bradford for MS-BEW A Joint Venture",
-        "agency": "DEPARTMENT OF DESIGN AND CONSTRUCTION"
-      },
-      "capital_project": {
-        "source": "capital_projects_dashboard",
-        "source_url": "https://data.cityofnewyork.us/resource/fb86-vt7u.json",
-        "landing_url": "https://data.cityofnewyork.us/d/fb86-vt7u",
-        "financial_identity": {
-          "managing_agency": "DDC",
-          "project_code": "HH112BELS"
-        },
-        "schedule_identity": {
-          "managing_agency": "DDC",
-          "schedule_ids": [
-            "4424"
-          ]
-        },
-        "sponsor_agency": "DHS",
-        "project_name": "Bellevue Structural Investigation and Stabilization",
-        "project_scope": "An investigation, assessment, and analysis of the building to inform the future capital portfolio.",
-        "project_scope_published_blank": false,
-        "current_phase": "Close-out",
-        "borough": "Manhattan",
-        "community_board": "Manhattan",
-        "project_budget": "120333541.35",
-        "recorded_project_spending": "20121510.86",
-        "project_forecast_completion": "2025-12-31",
-        "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-03-20",
-          "financial_data_date": "2026-05-18"
-        },
-        "component_rows": 1
-      },
-      "evidence": {
-        "managing_agency": "DDC",
-        "matched_code": "HH112BELS",
         "match_rule": "whole published project code, agency-scoped"
       }
     },
@@ -5958,11 +6104,11 @@
         "current_phase": "(Pending)",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "7153342.29",
-        "recorded_project_spending": "6615708.08",
+        "project_budget": "7153589",
+        "recorded_project_spending": "6615708",
         "project_forecast_completion": null,
         "observation_dates": {
-          "reporting_period": null,
+          "reporting_period": "202609",
           "agency_data_date": null,
           "financial_data_date": "2026-05-18"
         },
@@ -6003,15 +6149,15 @@
         "project_name": "NEW CONSTRUCTION HORIZON JUVENILE DETENTION CENTER",
         "project_scope": "The scope of this project is the expansion existing Horizon Juvenile Center facility consists of a new exercise pavilion, an annex, and at-grade recreation field. Phase 1 – new Exercise Pavilion is a 31,000 GSF 3-level elevated recreation platform. This will replace the existing recreation space designated for the construction of the Annex building. Phase 2 – the new Annex is a 75,000 GSF building consisting of program space to support 48 bedrooms, 8 special needs unit beds, medical, education, kitchen, workshops, and facility support spaces. Phase 3 – At-Grade Recreation and Horticulture – 17,325 GSF. Reconfiguration of the remaining open space for additional open recreation and horticulture.",
         "project_scope_published_blank": false,
-        "current_phase": "Design",
+        "current_phase": "Construction",
         "borough": "Bronx",
         "community_board": "Bronx",
-        "project_budget": "393112887.07",
-        "recorded_project_spending": "39523890.03",
+        "project_budget": "533214101",
+        "recorded_project_spending": "48672513",
         "project_forecast_completion": "2029-04-30",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -6054,12 +6200,12 @@
         "current_phase": "Construction",
         "borough": "Queens",
         "community_board": "Queens",
-        "project_budget": "26991076.23",
-        "recorded_project_spending": "7227436.17",
+        "project_budget": "27700327",
+        "recorded_project_spending": "7431271",
         "project_forecast_completion": "2028-08-14",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -6102,12 +6248,12 @@
         "current_phase": "Construction",
         "borough": "Bronx",
         "community_board": "Bronx",
-        "project_budget": "316933957.39",
-        "recorded_project_spending": "29071561.00",
-        "project_forecast_completion": "2030-04-14",
+        "project_budget": "317733411",
+        "recorded_project_spending": "36373896",
+        "project_forecast_completion": "2031-11-28",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -6150,12 +6296,12 @@
         "current_phase": "(Design Built)",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "106054059.69",
-        "recorded_project_spending": "9647397.63",
+        "project_budget": "106804931",
+        "recorded_project_spending": "10373350",
         "project_forecast_completion": null,
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -6198,12 +6344,12 @@
         "current_phase": "(Design Built)",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "106054059.69",
-        "recorded_project_spending": "9647397.63",
+        "project_budget": "106804931",
+        "recorded_project_spending": "10373350",
         "project_forecast_completion": null,
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -6246,12 +6392,12 @@
         "current_phase": "(Design Built)",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "106054059.69",
-        "recorded_project_spending": "9647397.63",
+        "project_budget": "106804931",
+        "recorded_project_spending": "10373350",
         "project_forecast_completion": null,
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -6294,12 +6440,12 @@
         "current_phase": "(Completed)",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "6093681.06",
-        "recorded_project_spending": "4509473.17",
+        "project_budget": "7374822",
+        "recorded_project_spending": "5422266",
         "project_forecast_completion": "2026-06-30",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -6342,12 +6488,12 @@
         "current_phase": "(Design Built)",
         "borough": "Queens",
         "community_board": "Queens",
-        "project_budget": "131849694.96",
-        "recorded_project_spending": "9870226.40",
+        "project_budget": "132449216",
+        "recorded_project_spending": "9910221",
         "project_forecast_completion": null,
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -6390,12 +6536,12 @@
         "current_phase": "(Design Built)",
         "borough": "Manhattan",
         "community_board": "Manhattan",
-        "project_budget": "6370090.00",
-        "recorded_project_spending": "2038932.48",
+        "project_budget": "6950050",
+        "recorded_project_spending": "2981561",
         "project_forecast_completion": null,
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -6438,12 +6584,12 @@
         "current_phase": "Construction",
         "borough": "Queens",
         "community_board": "Queens 12",
-        "project_budget": "16519255.13",
-        "recorded_project_spending": "4984134.51",
+        "project_budget": "16759177",
+        "recorded_project_spending": "5323368",
         "project_forecast_completion": "2027-11-20",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -6486,12 +6632,12 @@
         "current_phase": "Construction",
         "borough": "Queens",
         "community_board": "Queens",
-        "project_budget": "19292829.89",
-        "recorded_project_spending": "4441393.85",
+        "project_budget": "19557110",
+        "recorded_project_spending": "4947982",
         "project_forecast_completion": "2028-08-31",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -6534,12 +6680,12 @@
         "current_phase": "Construction",
         "borough": "Brooklyn",
         "community_board": "Brooklyn",
-        "project_budget": "7946681.54",
-        "recorded_project_spending": "2636378.15",
+        "project_budget": "8245980",
+        "recorded_project_spending": "2775904",
         "project_forecast_completion": "2027-07-14",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -6582,12 +6728,12 @@
         "current_phase": "Construction",
         "borough": "Brooklyn",
         "community_board": "Brooklyn",
-        "project_budget": "228962829.75",
-        "recorded_project_spending": "22310335.92",
+        "project_budget": "227908394",
+        "recorded_project_spending": "27335699",
         "project_forecast_completion": "2028-08-09",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -6624,18 +6770,18 @@
           ]
         },
         "sponsor_agency": "DOT",
-        "project_name": "Emergency declaration project for the rehabilitation of the NYCDOT Harper St Maintenance Garage",
+        "project_name": "DOT Harper Street Maintenance Garage Renovation QN",
         "project_scope": "The rehabilitation of the structure includes structural, archetectural and building system repairs and replacements due the the 5-alarm fire that destroyed most of the garage.",
         "project_scope_published_blank": false,
         "current_phase": "Design",
         "borough": "Queens",
         "community_board": "Queens",
-        "project_budget": "40000000.00",
-        "recorded_project_spending": "0.00",
-        "project_forecast_completion": "2027-10-12",
+        "project_budget": "41234654",
+        "recorded_project_spending": "1649111",
+        "project_forecast_completion": "2028-07-03",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -6678,12 +6824,12 @@
         "current_phase": "Construction",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "24879744.37",
-        "recorded_project_spending": "130067.88",
+        "project_budget": "24880236",
+        "recorded_project_spending": "323630",
         "project_forecast_completion": "2028-06-03",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -6726,12 +6872,12 @@
         "current_phase": "(Design Built)",
         "borough": "Manhattan",
         "community_board": "Manhattan",
-        "project_budget": "6370090.00",
-        "recorded_project_spending": "2038932.48",
+        "project_budget": "6950050",
+        "recorded_project_spending": "2981561",
         "project_forecast_completion": null,
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -6774,12 +6920,12 @@
         "current_phase": "Construction",
         "borough": "Manhattan",
         "community_board": "Manhattan",
-        "project_budget": "12905749.78",
-        "recorded_project_spending": "1839190.17",
+        "project_budget": "13096734",
+        "recorded_project_spending": "1937037",
         "project_forecast_completion": "2028-04-02",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -6822,12 +6968,12 @@
         "current_phase": "Construction Procurement",
         "borough": "Brooklyn",
         "community_board": "Brooklyn",
-        "project_budget": "28024500.91",
-        "recorded_project_spending": "1978966.61",
-        "project_forecast_completion": "2029-07-19",
+        "project_budget": "28828857",
+        "recorded_project_spending": "1990769",
+        "project_forecast_completion": "2029-11-29",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -6870,12 +7016,12 @@
         "current_phase": "Construction",
         "borough": "Queens",
         "community_board": "Queens 12",
-        "project_budget": "5905354.03",
-        "recorded_project_spending": "1221574.85",
+        "project_budget": "6164751",
+        "recorded_project_spending": "1270221",
         "project_forecast_completion": "2027-12-20",
         "observation_dates": {
-          "reporting_period": null,
-          "agency_data_date": "2026-06-23",
+          "reporting_period": "202609",
+          "agency_data_date": "2026-11-03",
           "financial_data_date": "2026-05-18"
         },
         "component_rows": 1
@@ -6918,11 +7064,11 @@
         "current_phase": "Construction",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "9831155.29",
-        "recorded_project_spending": "4172724.49",
+        "project_budget": "9831449",
+        "recorded_project_spending": "4193620",
         "project_forecast_completion": "2023-06-30",
         "observation_dates": {
-          "reporting_period": null,
+          "reporting_period": "202609",
           "agency_data_date": "2024-07-18",
           "financial_data_date": "2026-05-18"
         },
@@ -6966,11 +7112,11 @@
         "current_phase": "Construction",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "9831155.29",
-        "recorded_project_spending": "4172724.49",
+        "project_budget": "9831449",
+        "recorded_project_spending": "4193620",
         "project_forecast_completion": "2023-06-30",
         "observation_dates": {
-          "reporting_period": null,
+          "reporting_period": "202609",
           "agency_data_date": "2024-07-18",
           "financial_data_date": "2026-05-18"
         },
@@ -7014,11 +7160,11 @@
         "current_phase": "Construction",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "9831155.29",
-        "recorded_project_spending": "4172724.49",
+        "project_budget": "9831449",
+        "recorded_project_spending": "4193620",
         "project_forecast_completion": "2023-06-30",
         "observation_dates": {
-          "reporting_period": null,
+          "reporting_period": "202609",
           "agency_data_date": "2024-07-18",
           "financial_data_date": "2026-05-18"
         },
@@ -7062,11 +7208,11 @@
         "current_phase": "Construction",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "9831155.29",
-        "recorded_project_spending": "4172724.49",
+        "project_budget": "9831449",
+        "recorded_project_spending": "4193620",
         "project_forecast_completion": "2023-06-30",
         "observation_dates": {
-          "reporting_period": null,
+          "reporting_period": "202609",
           "agency_data_date": "2024-07-18",
           "financial_data_date": "2026-05-18"
         },
@@ -7110,11 +7256,11 @@
         "current_phase": "Construction",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "9831155.29",
-        "recorded_project_spending": "4172724.49",
+        "project_budget": "9831449",
+        "recorded_project_spending": "4193620",
         "project_forecast_completion": "2023-06-30",
         "observation_dates": {
-          "reporting_period": null,
+          "reporting_period": "202609",
           "agency_data_date": "2024-07-18",
           "financial_data_date": "2026-05-18"
         },
@@ -7158,11 +7304,11 @@
         "current_phase": "Construction",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "9831155.29",
-        "recorded_project_spending": "4172724.49",
+        "project_budget": "9831449",
+        "recorded_project_spending": "4193620",
         "project_forecast_completion": "2023-06-30",
         "observation_dates": {
-          "reporting_period": null,
+          "reporting_period": "202609",
           "agency_data_date": "2024-07-18",
           "financial_data_date": "2026-05-18"
         },
@@ -7206,11 +7352,11 @@
         "current_phase": "Construction",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "9831155.29",
-        "recorded_project_spending": "4172724.49",
+        "project_budget": "9831449",
+        "recorded_project_spending": "4193620",
         "project_forecast_completion": "2023-06-30",
         "observation_dates": {
-          "reporting_period": null,
+          "reporting_period": "202609",
           "agency_data_date": "2024-07-18",
           "financial_data_date": "2026-05-18"
         },
@@ -7254,11 +7400,11 @@
         "current_phase": "Construction",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "9831155.29",
-        "recorded_project_spending": "4172724.49",
+        "project_budget": "9831449",
+        "recorded_project_spending": "4193620",
         "project_forecast_completion": "2023-06-30",
         "observation_dates": {
-          "reporting_period": null,
+          "reporting_period": "202609",
           "agency_data_date": "2024-07-18",
           "financial_data_date": "2026-05-18"
         },
@@ -7302,11 +7448,11 @@
         "current_phase": "Construction",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "9831155.29",
-        "recorded_project_spending": "4172724.49",
+        "project_budget": "9831449",
+        "recorded_project_spending": "4193620",
         "project_forecast_completion": "2023-06-30",
         "observation_dates": {
-          "reporting_period": null,
+          "reporting_period": "202609",
           "agency_data_date": "2024-07-18",
           "financial_data_date": "2026-05-18"
         },
@@ -7350,11 +7496,11 @@
         "current_phase": "Construction",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "9831155.29",
-        "recorded_project_spending": "4172724.49",
+        "project_budget": "9831449",
+        "recorded_project_spending": "4193620",
         "project_forecast_completion": "2023-06-30",
         "observation_dates": {
-          "reporting_period": null,
+          "reporting_period": "202609",
           "agency_data_date": "2024-07-18",
           "financial_data_date": "2026-05-18"
         },
@@ -7398,11 +7544,11 @@
         "current_phase": "Construction",
         "borough": "Citywide",
         "community_board": "Citywide",
-        "project_budget": "9831155.29",
-        "recorded_project_spending": "4172724.49",
+        "project_budget": "9831449",
+        "recorded_project_spending": "4193620",
         "project_forecast_completion": "2023-06-30",
         "observation_dates": {
-          "reporting_period": null,
+          "reporting_period": "202609",
           "agency_data_date": "2024-07-18",
           "financial_data_date": "2026-05-18"
         },
@@ -7705,12 +7851,6 @@
       "reason": "no published project code for this managing agency in the notice text"
     },
     {
-      "request_id": "20260824033",
-      "structured_pin": "85027B0016",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260824033",
-      "reason": "no published project code for this managing agency in the notice text"
-    },
-    {
       "request_id": "20260824035",
       "structured_pin": "85027B0013",
       "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260824035",
@@ -7720,6 +7860,18 @@
       "request_id": "20260831021",
       "structured_pin": "85027B0018",
       "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260831021",
+      "reason": "no published project code for this managing agency in the notice text"
+    },
+    {
+      "request_id": "20261009021",
+      "structured_pin": "85027P0001",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261009021",
+      "reason": "no published project code for this managing agency in the notice text"
+    },
+    {
+      "request_id": "20261014021",
+      "structured_pin": "85027I0001",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261014021",
       "reason": "no published project code for this managing agency in the notice text"
     }
   ],

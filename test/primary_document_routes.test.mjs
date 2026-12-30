@@ -31,7 +31,8 @@ import {
 } from "../site/procurement_project_context.mjs";
 import { captureOwnedProjectContextFirstPaint } from "../site/notice_subject_client.mjs";
 import rulesSemanticLaneArtifact from "../site/data/rules_semantic_lane.json" with { type: "json" };
-import procurementProjectContextMaterialization from "../site/data/procurement_project_context.json" with { type: "json" };
+import servedProjectContext from "../site/data/procurement_project_context.json" with { type: "json" };
+import procurementProjectContextMaterialization from "./fixtures/procurement_project_context_september.json" with { type: "json" };
 import procurementContractLifecycleMaterialization from "../site/data/procurement_contract_lifecycle.json" with { type: "json" };
 import procurementPlaceFactsMaterialization from "../site/data/procurement_place_facts.json" with { type: "json" };
 import {
@@ -183,6 +184,12 @@ test("notice handler renderer exposes the retained wider-project scope", () => {
   assert.match(html, /href="https:\/\/a856-cityrecord\.nyc\.gov\/RequestDetail\/20260810048"/);
 });
 
+// What the served file says about the museum project tonight, as a page prints it.
+// The file is read again every night, so its figures are never written here.
+const servedMuseum = servedProjectContext.relations
+  .find((relation) => relation.solicitation.request_id === MUSEUM_REQUEST_ID)?.capital_project;
+const printedMoney = (value) => `$${Number(value).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
 test("notice handler renderer preserves exact project figures and observation dates", () => {
   const html = renderEdgeNotice(museumNotice, museumNotice.request_id, null, null, {
     projectContextMaterialization: procurementProjectContextMaterialization,
@@ -286,8 +293,8 @@ test("production procurement handler composes the project materialization", asyn
   assert.match(handoffHtml, /← Return to Partner Tool/);
   assert.doesNotMatch(handoffHtml, /Back to contracts/);
   assert.match(html, /BCM-HVAC Upgrades/);
-  assert.match(html, /\$19,905,485\.81/);
-  assert.match(html, /\$2,116,345\.32/);
+  assert.ok(html.includes(printedMoney(servedMuseum.project_budget)));
+  assert.ok(html.includes(printedMoney(servedMuseum.recorded_project_spending)));
   assert.match(html, /85026B0110/);
   const context = html.match(/<section class="project-context"[\s\S]*?<\/section>/)?.[0] || "";
   assert.doesNotMatch(context, /PASSPort|passportpublic/i);
@@ -328,7 +335,7 @@ test("production notice handler supplies the project materialization", async () 
     assert.doesNotMatch(html, /Newest staffing notices|Consolidated digest \(demo\)/);
     assert.match(html, /BCM-HVAC Upgrades/);
     assert.match(html, /ACEDCA215/);
-    assert.match(html, /19,905,485|19905485/);
+    assert.ok(html.includes(printedMoney(servedMuseum.project_budget)));
     assert.match(html, /85026B0110/);
     assert.match(html, /class="project-context-official-link" href="https:\/\/a856-cityrecord\.nyc\.gov\/RequestDetail\/20260810048/);
     assert.doesNotMatch(html, /javascript:/i);

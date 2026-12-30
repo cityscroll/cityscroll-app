@@ -49,6 +49,7 @@ function loadSources() {
     processConformance: sources.processConformance,
     landProjects: sources.land,
     crossSpineGate: sources.gate,
+    previous: existsSync(OUTPUT) ? JSON.parse(readFileSync(OUTPUT, "utf8")) : null,
     generatedAt: new Date().toISOString(),
   };
 }

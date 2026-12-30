@@ -281,6 +281,21 @@ export function buildNoticeMandateBacklinksLookup(sources = {}) {
     collectFromLandUseView(land, byNotice);
   }
 
+  // Meetings and rules are read as a recent window, so a notice leaves it with
+  // time. Its printed text has not changed, so its link stays while the duty does.
+  // A notice still in the window that no longer links has lost its link.
+  const current = JSON.stringify([
+    sources.intelligence, sources.procurementAwards, sources.meetingsDomain, sources.rulesDomain,
+    sources.processConformance, sources.landProjects,
+  ]);
+  const duties = new Set(Object.values(obligations.by_agency || {})
+    .flatMap((agency) => (agency?.obligations || agency?.rows || []).map((row) => String(row.obligation_id || row.mandate_id || row.id || ""))));
+  for (const [noticeId, rows] of Object.entries(sources.previous?.by_notice || {})) {
+    if (byNotice.has(noticeId) || current.includes(noticeId)) continue;
+    const kept = rows.filter((row) => duties.has(String(row.mandate_id)));
+    if (kept.length) byNotice.set(noticeId, kept);
+  }
+
   const by_notice = {};
   const relationCounts = {};
   let edgeCount = 0;

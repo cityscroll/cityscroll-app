@@ -285,3 +285,18 @@ test("live materialization from sources stays public-only", () => {
   assert.ok(known.mandate_id, "public contract edge must carry a canonical mandate id");
 });
 
+
+test("a link outlives its notice's place in the recent window, and not its duty or its withdrawal", () => {
+  const link = (mandate_id) => [{ duty_text: "Hold a hearing.", mandate_id, publication_tier: "public_inferred" }];
+  const build = (extra = {}) => buildNoticeMandateBacklinksLookup({
+    obligationsLookup: { by_agency: { "0001": { obligations: [{ obligation_id: "1-1" }] } } },
+    previous: { by_notice: { 20260600001: link("1-1"), 20260600002: link("9-9"), 20260600003: link("1-1") } },
+    ...extra,
+  });
+  // The first notice has left the window. The second answers a duty no longer held.
+  assert.deepEqual(Object.keys(build().by_notice), ["20260600001", "20260600003"]);
+  // The third is still read tonight and no longer links, so its old link goes.
+  const read = build({ rulesDomain: { rows: [{ request_id: "20260600003" }] } });
+  assert.deepEqual(Object.keys(read.by_notice), ["20260600001"]);
+  assert.equal(read.counts.edges, 1);
+});

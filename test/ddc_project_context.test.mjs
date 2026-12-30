@@ -57,6 +57,10 @@ const NOTICES = readFixture("city-record-ddc-notices.json");
 const CAPITAL = readFixture("capital-ddc-project-index.json");
 const CONTRACTS = readFixture("registered-ddc-contracts.json");
 
+// The file the site serves, read again every night. Its figures are checked against
+// its own records, never against a number written here.
+const SERVED = JSON.parse(readFileSync(new URL("../site/data/procurement_project_context.json", import.meta.url), "utf8"));
+
 const NOTICE_TEXT_FIELDS = [
   "short_title",
   "additional_description_1",
@@ -133,8 +137,6 @@ test("A1: an independently written matcher agrees with the materialization on ev
   const related = INDEPENDENT.filter((entry) => entry.codes.length);
   const relatedIds = new Set(related.map((entry) => entry.notice.request_id));
   assert.ok(related.length > 0, "fixture includes notices carrying a published project code for this agency");
-  assert.equal(MATERIALIZATION.counts.solicitations_related, 80);
-  assert.equal(MATERIALIZATION.counts.project_codes_related, 71);
   for (const entry of related) {
     const matched = relationsFor(entry.notice.request_id).map((r) => r.evidence.matched_code).sort();
     assert.deepEqual(matched, entry.codes, `notice ${entry.notice.request_id} matches the exact codes found independently`);
@@ -145,8 +147,6 @@ test("A1: an independently written matcher agrees with the materialization on ev
 test("A1: unrelated solicitations stay unlinked, and carry no inferred relation", () => {
   const unrelated = INDEPENDENT.filter((entry) => !entry.codes.length);
   assert.ok(unrelated.length > 0, "fixture includes at least one unlinked solicitation");
-  assert.equal(MATERIALIZATION.counts.solicitations_unlinked, 51);
-  assert.equal(MATERIALIZATION.unlinked_solicitations.length, 51);
   const relatedIds = new Set(MATERIALIZATION.relations.map((r) => r.solicitation.request_id));
   for (const entry of unrelated) {
     assert.equal(relatedIds.has(entry.notice.request_id), false,
@@ -157,18 +157,28 @@ test("A1: unrelated solicitations stay unlinked, and carry no inferred relation"
 });
 
 test("A1: schedule identity and published scope are counted separately, because they are separate facts", () => {
-  const withSchedule = new Set();
-  const withScope = new Set();
-  for (const relation of MATERIALIZATION.relations) {
-    if (relation.capital_project.schedule_identity) withSchedule.add(relation.solicitation.request_id);
-    if (!relation.capital_project.project_scope_published_blank) withScope.add(relation.solicitation.request_id);
-  }
-  assert.equal(withSchedule.size, 76, "related notices whose project publishes a schedule number");
-  assert.equal(withScope.size, 66, "related notices whose project publishes a description");
-  assert.equal(MATERIALIZATION.counts.relations_with_schedule_identity, 76);
-  assert.equal(MATERIALIZATION.counts.relations_with_project_scope, 66);
-  assert.ok(withSchedule.size !== withScope.size,
+  const notices = (keep = () => true) => new Set(SERVED.relations.filter(keep).map((relation) => relation.solicitation.request_id)).size;
+  const withSchedule = notices((relation) => relation.capital_project.schedule_identity);
+  const withScope = notices((relation) => !relation.capital_project.project_scope_published_blank);
+  const { counts } = SERVED;
+  assert.equal(counts.relations_with_schedule_identity, withSchedule);
+  assert.equal(counts.relations_with_project_scope, withScope);
+  assert.ok(withSchedule !== withScope,
     "the two counts differ, which is why the relation never treats one as evidence of the other");
+  assert.equal(counts.solicitations_related, notices());
+  assert.equal(counts.project_codes_related, new Set(SERVED.relations.map((relation) => relation.evidence.matched_code)).size);
+  assert.equal(counts.solicitations_unlinked, SERVED.unlinked_solicitations.length);
+  assert.equal(counts.solicitations_considered, counts.solicitations_related + counts.solicitations_unlinked);
+  assert.ok(counts.solicitations_related >= 80, "a notice that named a project in September still does");
+});
+
+test("A1: the served file names the period its figures come from, and every project in it is from that period", () => {
+  const period = SERVED.source_scope.capital_projects.reporting_period;
+  assert.match(period, /^20\d{4}$/);
+  for (const relation of SERVED.relations) {
+    assert.ok([period, null].includes(relation.capital_project.observation_dates.reporting_period), relation.solicitation.request_id);
+  }
+  assert.equal(SERVED.counts.notices_published, SERVED.source_scope.solicitations.rows);
 });
 
 test("A1: every relation matching a fixture notice names the exact code its evidence claims, in a field the notice actually published", () => {

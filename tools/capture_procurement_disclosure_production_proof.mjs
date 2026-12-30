@@ -1701,13 +1701,19 @@ export async function collectProductionReadback({
     anyOf: [["Comfort Inn", "BHRAGS"]],
   }));
 
+  // The file is read again every night, so the page is held to the figures in it.
+  const museumProject = readJson("site/data/procurement_project_context.json").relations
+    .find((relation) => relation.solicitation.request_id === "20260810048").capital_project;
+  const museumBudget = Math.trunc(Number(museumProject.project_budget));
+  const museumForecast = new Date(`${museumProject.project_forecast_completion}T12:00:00Z`)
+    .toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
   const museumNotice = await fetchText(`${site}/notices/20260810048/`, { fetchImpl });
   paths.push(classifyNotice({
     id: "20260810048",
     status: museumNotice.status,
     body: museumNotice.body,
     needles: ["20260810048", "BCM-HVAC Upgrades", "ACEDCA215", "85026B0110", "85026B01107"],
-    anyOf: [["19,905,485", "19905485"], ["June 25, 2029", "2029-06-25"]],
+    anyOf: [[museumBudget.toLocaleString("en-US"), String(museumBudget)], [museumForecast, museumProject.project_forecast_completion]],
   }));
 
   const lifecycle = await fetchText(`${api}/contract-lifecycle?id=20240829105`, { fetchImpl });

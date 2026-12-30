@@ -1,0 +1,465 @@
+{
+ "schema": "cityscroll.procurement_project_context.v1",
+ "relation_method": "exact_published_project_code",
+ "managing_agency": "DDC",
+ "policy": {
+  "join": "managing agency plus a whole published project code carried in the notice text",
+  "agency_match_alone_is_not_a_relation": true,
+  "unresolved_candidates_remain_unlinked": true,
+  "identifier_conflicts_preserved_unrepaired": true,
+  "amounts_are_project_scope": "project budget and recorded project spending, never a solicitation value",
+  "dates_are_project_scope": "project forecast, never a bid deadline or a binding contract term",
+  "scope_is_wider_project": "published project scope, never verified requirements of the advertised package",
+  "minimum_code_length": 6
+ },
+ "source_scope": {
+  "solicitations": {
+   "source": "city_record",
+   "source_url": "https://data.cityofnewyork.us/resource/dg92-zbpx.json",
+   "landing_url": "https://data.cityofnewyork.us/d/dg92-zbpx",
+   "scope": "section_name = Procurement, agency_name = Design and Construction, start_date from 2025-01-01",
+   "observed_window": {
+    "published_from": "2025-01-03",
+    "published_through": "2026-09-04"
+   },
+   "extract_date": "2026-09-04",
+   "rows": 347
+  },
+  "registered_contracts": {
+   "source": "passport_contracts",
+   "derived_from": "site/data/procurement_spine_sources.json",
+   "observed_on": "2026-08-18",
+   "managing_agency": "DDC",
+   "rows": 55
+  },
+  "capital_projects": {
+   "source": "capital_projects_dashboard",
+   "source_url": "https://data.cityofnewyork.us/resource/fb86-vt7u.json",
+   "landing_url": "https://data.cityofnewyork.us/d/fb86-vt7u",
+   "reporting_period": "202605",
+   "managing_agency": "DDC",
+   "published_project_codes": 986
+  }
+ },
+ "counts": {
+  "notices_published": 347,
+  "solicitations_considered": 131,
+  "solicitations_related": 80,
+  "solicitations_unlinked": 51,
+  "project_codes_related": 71,
+  "relations_with_schedule_identity": 76,
+  "relations_with_project_scope": 66,
+  "registered_contracts_considered": 55,
+  "registered_contracts_related": 55,
+  "registered_contract_relations": 57
+ },
+ "relations": [
+  {
+   "schema": "cityscroll.capital_project_relation.v1",
+   "relation": "solicitation_names_capital_project_code",
+   "method": "exact_published_project_code",
+   "solicitation": {
+    "source": "city_record",
+    "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20250917031",
+    "request_id": "20250917031",
+    "structured_pin": "85026P0006",
+    "body_identifiers": [],
+    "identifier_conflict": false,
+    "notice_type": "Solicitation",
+    "selection_method": "Competitive Sealed Proposals",
+    "published_on": "2025-09-25",
+    "response_due": "2025-11-17",
+    "qualification_route": false,
+    "title": "85026P0006-LBK16SCRF & PV820HVAC, CM-Build Bundle (RFQ) for two public building interior renovations"
+   },
+   "capital_project": {
+    "source": "capital_projects_dashboard",
+    "source_url": "https://data.cityofnewyork.us/resource/fb86-vt7u.json",
+    "landing_url": "https://data.cityofnewyork.us/d/fb86-vt7u",
+    "financial_identity": {
+     "managing_agency": "DDC",
+     "project_code": "LBK16SCRF"
+    },
+    "schedule_identity": null,
+    "sponsor_agency": null,
+    "project_name": "Spring Creek Infrastructure Upgrade",
+    "project_scope": null,
+    "project_scope_published_blank": true,
+    "current_phase": "(Pre-Design)",
+    "borough": "Brooklyn",
+    "community_board": "Brooklyn 05",
+    "project_budget": "12294000.00",
+    "recorded_project_spending": "240152.85",
+    "project_forecast_completion": null,
+    "observation_dates": {
+     "reporting_period": null,
+     "agency_data_date": null,
+     "financial_data_date": "2026-05-18"
+    },
+    "component_rows": 1
+   },
+   "evidence": {
+    "managing_agency": "DDC",
+    "matched_code": "LBK16SCRF",
+    "matched_in": [
+     "additional_description_1"
+    ],
+    "match_rule": "whole published project code, agency-scoped"
+   }
+  },
+  {
+   "schema": "cityscroll.capital_project_relation.v1",
+   "relation": "solicitation_names_capital_project_code",
+   "method": "exact_published_project_code",
+   "solicitation": {
+    "source": "city_record",
+    "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260601039",
+    "request_id": "20260601039",
+    "structured_pin": "85026Q0001",
+    "body_identifiers": [],
+    "identifier_conflict": false,
+    "notice_type": "Solicitation",
+    "selection_method": "Request for Qualifications",
+    "published_on": "2026-06-04",
+    "response_due": "2026-08-12",
+    "qualification_route": false,
+    "title": "P-216BVRC - Design Build for Brownsville Recreation Center"
+   },
+   "capital_project": {
+    "source": "capital_projects_dashboard",
+    "source_url": "https://data.cityofnewyork.us/resource/fb86-vt7u.json",
+    "landing_url": "https://data.cityofnewyork.us/d/fb86-vt7u",
+    "financial_identity": {
+     "managing_agency": "DDC",
+     "project_code": "P-216BVRC"
+    },
+    "schedule_identity": null,
+    "sponsor_agency": null,
+    "project_name": "Brownsville Recreation Center Demolition and Reconstruction",
+    "project_scope": null,
+    "project_scope_published_blank": true,
+    "current_phase": "(Pending)",
+    "borough": "Brooklyn",
+    "community_board": "Brooklyn 16",
+    "project_budget": "191300000.00",
+    "recorded_project_spending": "0.00",
+    "project_forecast_completion": null,
+    "observation_dates": {
+     "reporting_period": null,
+     "agency_data_date": null,
+     "financial_data_date": "2026-05-18"
+    },
+    "component_rows": 1
+   },
+   "evidence": {
+    "managing_agency": "DDC",
+    "matched_code": "P-216BVRC",
+    "matched_in": [
+     "short_title"
+    ],
+    "match_rule": "whole published project code, agency-scoped"
+   }
+  },
+  {
+   "schema": "cityscroll.capital_project_relation.v1",
+   "relation": "solicitation_names_capital_project_code",
+   "method": "exact_published_project_code",
+   "solicitation": {
+    "source": "city_record",
+    "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260625051",
+    "request_id": "20260625051",
+    "structured_pin": "PQL000172",
+    "body_identifiers": [],
+    "identifier_conflict": false,
+    "notice_type": "Solicitation",
+    "selection_method": "Request for Qualifications",
+    "published_on": "2026-07-10",
+    "response_due": "2030-07-31",
+    "qualification_route": true,
+    "title": "SE-885 - Trunk Sewer & Outfall at Bergen Basin for the 150th Street Trunk Sewer which shares an Outfall with the GUY R BREWER Trunk sewer"
+   },
+   "capital_project": {
+    "source": "capital_projects_dashboard",
+    "source_url": "https://data.cityofnewyork.us/resource/fb86-vt7u.json",
+    "landing_url": "https://data.cityofnewyork.us/d/fb86-vt7u",
+    "financial_identity": {
+     "managing_agency": "DDC",
+     "project_code": "SE-885"
+    },
+    "schedule_identity": {
+     "managing_agency": "DDC",
+     "schedule_ids": [
+      "4312"
+     ]
+    },
+    "sponsor_agency": "DEP",
+    "project_name": "150TH ST SPINE PHASE 1 STORM SEWER AT BERGEN BASIN",
+    "project_scope": "SOUTHEAST QUEENS 150TH STREET SPINE, PHASE 1. DOUBLE BARREL STORM SEWER AND OUTFALL AT BERGEN BASIN FOR THE 150TH STREET TRUNK SEWER WHICH SHARES AN OUTFALL WITH THE GUY R BREWER TRUNK SEWER",
+    "project_scope_published_blank": false,
+    "current_phase": "Design",
+    "borough": "Queens",
+    "community_board": "Queens 13",
+    "project_budget": "153647806.00",
+    "recorded_project_spending": "4475388.17",
+    "project_forecast_completion": "2030-01-24",
+    "observation_dates": {
+     "reporting_period": null,
+     "agency_data_date": "2026-06-23",
+     "financial_data_date": "2026-05-18"
+    },
+    "component_rows": 1
+   },
+   "evidence": {
+    "managing_agency": "DDC",
+    "matched_code": "SE-885",
+    "matched_in": [
+     "short_title"
+    ],
+    "match_rule": "whole published project code, agency-scoped"
+   }
+  },
+  {
+   "schema": "cityscroll.capital_project_relation.v1",
+   "relation": "solicitation_names_capital_project_code",
+   "method": "exact_published_project_code",
+   "solicitation": {
+    "source": "city_record",
+    "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260810048",
+    "request_id": "20260810048",
+    "structured_pin": "85026B0110",
+    "body_identifiers": [
+     "85026B01107"
+    ],
+    "identifier_conflict": true,
+    "notice_type": "Solicitation",
+    "selection_method": "Competitive Sealed Bids",
+    "published_on": "2026-08-14",
+    "response_due": "2026-09-16",
+    "qualification_route": false,
+    "title": "ACEDCA215 Brooklyn Childrens Museum HVAC Upgrade"
+   },
+   "capital_project": {
+    "source": "capital_projects_dashboard",
+    "source_url": "https://data.cityofnewyork.us/resource/fb86-vt7u.json",
+    "landing_url": "https://data.cityofnewyork.us/d/fb86-vt7u",
+    "financial_identity": {
+     "managing_agency": "DDC",
+     "project_code": "ACEDCA215"
+    },
+    "schedule_identity": {
+     "managing_agency": "DDC",
+     "schedule_ids": [
+      "4369"
+     ]
+    },
+    "sponsor_agency": "DCLA",
+    "project_name": "BCM-HVAC Upgrades",
+    "project_scope": "This project includes the demolition and replacement of four air handler units (AHUs-1, 2, 3 and 6) with four new water-sourced air handler units being installed in place, removal of 10 heat pumps with new units being installed in place and the installation of 1 plate and frame heat exchanger. Associated work includes but is not limited to wiring, electrical work, duct work and plumbing to complete the installation of the new equipment. New plate frame heat exchanger/s will be installed to protect the downstream AHUs from geothermal groundwater. Integrate the new units to the existing BCM system. An existing cooling tower will be rehabilitated and put into service. Extensive mechanical piping for the entire project is required, mainly in the mechanical rooms, although a 4” pipe loop around the exterior of the building is proposed. A new solar-heat-gain shading device is included in scope to reduce base building heat in areas with single-glazed windows. Associated architectural, structural, electrical, and plumbing work, as required. It is also to meet DCAS ACE program criteria. Temporary cooling will be needed to keep the facility operation during construction.",
+    "project_scope_published_blank": false,
+    "current_phase": "Construction Procurement",
+    "borough": "Brooklyn",
+    "community_board": "Brooklyn 01",
+    "project_budget": "19905485.81",
+    "recorded_project_spending": "2116345.32",
+    "project_forecast_completion": "2029-06-25",
+    "observation_dates": {
+     "reporting_period": null,
+     "agency_data_date": "2026-06-23",
+     "financial_data_date": "2026-05-18"
+    },
+    "component_rows": 1
+   },
+   "evidence": {
+    "managing_agency": "DDC",
+    "matched_code": "ACEDCA215",
+    "matched_in": [
+     "short_title"
+    ],
+    "match_rule": "whole published project code, agency-scoped"
+   }
+  },
+  {
+   "schema": "cityscroll.capital_project_relation.v1",
+   "relation": "solicitation_names_capital_project_code",
+   "method": "exact_published_project_code",
+   "solicitation": {
+    "source": "city_record",
+    "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260810049",
+    "request_id": "20260810049",
+    "structured_pin": "85026B0114",
+    "body_identifiers": [],
+    "identifier_conflict": false,
+    "notice_type": "Solicitation",
+    "selection_method": "Competitive Sealed Bids",
+    "published_on": "2026-08-14",
+    "response_due": "2026-09-17",
+    "qualification_route": false,
+    "title": "PV279ACON New York City Center Chiller Replacement"
+   },
+   "capital_project": {
+    "source": "capital_projects_dashboard",
+    "source_url": "https://data.cityofnewyork.us/resource/fb86-vt7u.json",
+    "landing_url": "https://data.cityofnewyork.us/d/fb86-vt7u",
+    "financial_identity": {
+     "managing_agency": "DDC",
+     "project_code": "PV279ACON"
+    },
+    "schedule_identity": {
+     "managing_agency": "DDC",
+     "schedule_ids": [
+      "5730"
+     ]
+    },
+    "sponsor_agency": "DCLA",
+    "project_name": "NYCC - NY City Center Chiller Replacement",
+    "project_scope": null,
+    "project_scope_published_blank": true,
+    "current_phase": "Design",
+    "borough": "Manhattan",
+    "community_board": "Manhattan",
+    "project_budget": "5790259.82",
+    "recorded_project_spending": "885782.13",
+    "project_forecast_completion": "2028-04-07",
+    "observation_dates": {
+     "reporting_period": null,
+     "agency_data_date": "2026-06-23",
+     "financial_data_date": "2026-05-18"
+    },
+    "component_rows": 1
+   },
+   "evidence": {
+    "managing_agency": "DDC",
+    "matched_code": "PV279ACON",
+    "matched_in": [
+     "short_title"
+    ],
+    "match_rule": "whole published project code, agency-scoped"
+   }
+  }
+ ],
+ "registered_contract_relations": [
+  {
+   "schema": "cityscroll.capital_project_relation.v1",
+   "relation": "registered_contract_names_capital_project_code",
+   "method": "exact_published_project_code",
+   "registered_contract": {
+    "source": "passport_contracts",
+    "contract_id": "CT1-850-20228803715",
+    "title": "CO301LL / CO301PD - 130 Stuyvesant Place",
+    "vendor": "LITEHOUSE BUILDERS, INC.",
+    "agency": "DEPARTMENT OF DESIGN AND CONSTRUCTION"
+   },
+   "capital_project": {
+    "source": "capital_projects_dashboard",
+    "source_url": "https://data.cityofnewyork.us/resource/fb86-vt7u.json",
+    "landing_url": "https://data.cityofnewyork.us/d/fb86-vt7u",
+    "financial_identity": {
+     "managing_agency": "DDC",
+     "project_code": "CO301LL"
+    },
+    "schedule_identity": {
+     "managing_agency": "DDC",
+     "schedule_ids": [
+      "4155"
+     ]
+    },
+    "sponsor_agency": "DCAS",
+    "project_name": "130 STUYVESANT PLACE EXTERIOR REHAB, DESIGN PHASE",
+    "project_scope": "Mark A. Costantino Judicial Center, 130 Stuyvesant Place, Exterior Rehab - Reconstruct the masonry wall at the south facade and bulkhead. Roof replacement and related work at the roof parapets, copings and railings are also included.",
+    "project_scope_published_blank": false,
+    "current_phase": "(Completed)",
+    "borough": "Staten Island",
+    "community_board": "Staten Island 01",
+    "project_budget": "10563676.49",
+    "recorded_project_spending": "9058930.13",
+    "project_forecast_completion": "2024-09-30",
+    "observation_dates": {
+     "reporting_period": null,
+     "agency_data_date": "2024-11-13",
+     "financial_data_date": "2026-05-18"
+    },
+    "component_rows": 1
+   },
+   "evidence": {
+    "managing_agency": "DDC",
+    "matched_code": "CO301LL",
+    "match_rule": "whole published project code, agency-scoped"
+   }
+  },
+  {
+   "schema": "cityscroll.capital_project_relation.v1",
+   "relation": "registered_contract_names_capital_project_code",
+   "method": "exact_published_project_code",
+   "registered_contract": {
+    "source": "passport_contracts",
+    "contract_id": "CT1-850-20228803715",
+    "title": "CO301LL / CO301PD - 130 Stuyvesant Place",
+    "vendor": "LITEHOUSE BUILDERS, INC.",
+    "agency": "DEPARTMENT OF DESIGN AND CONSTRUCTION"
+   },
+   "capital_project": {
+    "source": "capital_projects_dashboard",
+    "source_url": "https://data.cityofnewyork.us/resource/fb86-vt7u.json",
+    "landing_url": "https://data.cityofnewyork.us/d/fb86-vt7u",
+    "financial_identity": {
+     "managing_agency": "DDC",
+     "project_code": "CO301PD"
+    },
+    "schedule_identity": {
+     "managing_agency": "DDC",
+     "schedule_ids": [
+      "4156"
+     ]
+    },
+    "sponsor_agency": "DCAS",
+    "project_name": "130 Stuyvesant Pl. - Parking Garage Deck",
+    "project_scope": "Mark A. Costantino Judicial Center, 130 Stuyvesant Place, Parking Deck, 130 Stuyvesant Place - Renovate the surface deck of the parking garage including pavement, drains, lighting, vehicle access gates and access point to the building entrance for ADA accessibility.",
+    "project_scope_published_blank": false,
+    "current_phase": "Close-out",
+    "borough": "Staten Island",
+    "community_board": "Staten Island 01",
+    "project_budget": "8436586.18",
+    "recorded_project_spending": "7257070.71",
+    "project_forecast_completion": "2024-12-12",
+    "observation_dates": {
+     "reporting_period": null,
+     "agency_data_date": "2025-03-03",
+     "financial_data_date": "2026-05-18"
+    },
+    "component_rows": 1
+   },
+   "evidence": {
+    "managing_agency": "DDC",
+    "matched_code": "CO301PD",
+    "match_rule": "whole published project code, agency-scoped"
+   }
+  }
+ ],
+ "unlinked_solicitations": [
+  {
+   "request_id": "20250109025",
+   "structured_pin": "85025I0003",
+   "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20250109025",
+   "reason": "no published project code for this managing agency in the notice text"
+  },
+  {
+   "request_id": "20250305016",
+   "structured_pin": "85025I0006",
+   "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20250305016",
+   "reason": "no published project code for this managing agency in the notice text"
+  },
+  {
+   "request_id": "20250902007",
+   "structured_pin": "85026I0001",
+   "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20250902007",
+   "reason": "no published project code for this managing agency in the notice text"
+  }
+ ],
+ "unresolved_component_codes": [
+  {
+   "request_id": "20250917031",
+   "token": "PV820HVAC",
+   "reason": "named in the notice title but not published as a project code for this agency"
+  }
+ ]
+}

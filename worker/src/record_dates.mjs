@@ -8,6 +8,7 @@ import { loadPayrollTitleMart } from "./lib/payroll_title_mart_kv.mjs";
 import { callTool } from "./mcp.mjs";
 
 export const RECORD_DATES_SCHEMA = "cityscroll.record_dates.v1";
+const SITE_ORIGIN = "https://cityscroll.org";
 const CACHE_CONTROL = "public, max-age=60, s-maxage=300";
 
 const json = (body, status, cacheControl) => new Response(JSON.stringify(body), {
@@ -37,12 +38,33 @@ function releaseIdTimestamp(releaseId) {
   return raw || null;
 }
 
-export async function handleRecordDates(request, env, { call = callTool, readHead = readGroupHead, nowMs = Date.now() } = {}) {
+async function readSiteFile(path) {
+  const response = await fetch(`${SITE_ORIGIN}${path}`, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(8_000) });
+  return response.ok ? response.json() : null;
+}
+
+function statedDate(document, field) {
+  let value = document;
+  for (const key of field.split(".")) value = value?.[key];
+  return value;
+}
+
+/** The date a file states. One that cannot be read leaves its own row unchecked. */
+async function fileDate(kind, { path, field }, readFile, nowMs) {
+  return recordDate(kind, statedDate(await readFile(path).catch(() => null), field), { nowMs });
+}
+
+export async function handleRecordDates(request, env, { call = callTool, readHead = readGroupHead, readFile = readSiteFile, nowMs = Date.now() } = {}) {
   if (request.method !== "GET" && request.method !== "HEAD") return json({ error: "Method not allowed" }, 405, "no-store");
   const id = new URL(request.url).searchParams.get("of");
   const reading = RECORD_DATE_READINGS.find((candidate) => candidate.id === id);
   if (!reading) return json({ error: "unknown reading", readings: RECORD_DATE_READINGS.map((candidate) => candidate.id) }, 404, "no-store");
   try {
+    if (reading.files) {
+      const dates = await Promise.all(Object.entries(reading.files).map(([kind, file]) => fileDate(kind, file, readFile, nowMs)));
+      const complete = dates.every((date) => date.last_read_at);
+      return json({ schema: RECORD_DATES_SCHEMA, reading: id, record_dates: dates }, 200, complete ? CACHE_CONTROL : "no-store");
+    }
     if (reading.datasets) {
       const published = (await loadChannel(env.DATA_PLANE, channelOf(env)))?.datasets;
       if (!published) throw new Error("published dataset list unavailable");
