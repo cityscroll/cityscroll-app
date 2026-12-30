@@ -42,7 +42,7 @@ function stratumTable(record) {
   const cut = record.bounds?.by_stratum?.cut
     ? `<p>The list of contract groups is cut: ${esc(count(record.bounds.by_stratum.returned))} of ${esc(count(record.bounds.by_stratum.total))} shown.</p>`
     : "";
-  return `<table class="vendor-paid-table vendor-contract-record-table" aria-label="Registered contracts by contract group and document code"><thead><tr><th scope="col">Contract group</th><th scope="col">Document code</th><th scope="col">Contracts</th><th scope="col">Current registered amount</th></tr></thead><tbody>${rows.join("")}</tbody></table><p>These lines sit side by side. They are not added into one total. A registered amount is a ceiling, not money the City paid.</p>${cut}`;
+  return `<div class="vendor-contract-record-scroll" role="region" tabindex="0" aria-label="Registered contracts by contract group and document code"><table class="vendor-paid-table vendor-contract-record-table"><thead><tr><th scope="col">Contract group</th><th scope="col">Document code</th><th scope="col">Contracts</th><th scope="col">Current registered amount</th></tr></thead><tbody>${rows.join("")}</tbody></table></div><p>These lines sit side by side. They are not added into one total. A registered amount is a ceiling, not money the City paid.</p>${cut}`;
 }
 
 function agencyTable(record) {
@@ -50,7 +50,7 @@ function agencyTable(record) {
   const cut = record.bounds?.by_agency?.cut
     ? `<p>The agency list is cut: ${esc(count(record.bounds.by_agency.returned))} of ${esc(count(record.bounds.by_agency.total))} shown in the full answer.</p>`
     : "";
-  return `<h3 id="vendor-contract-agencies">By agency</h3><table class="vendor-paid-table vendor-contract-record-table" aria-label="Registered contracts by agency"><thead><tr><th scope="col">Agency</th><th scope="col">Contracts</th><th scope="col">Standard prime contracts</th><th scope="col">Their registered amount</th><th scope="col">Of that, orders under a master agreement</th></tr></thead><tbody>${rows.join("")}</tbody></table><p>The first count includes every contract group. The dollar columns cover standard prime contracts only, and the last column is the part of that amount on orders under a master agreement.</p>${cut}`;
+  return `<h3 id="vendor-contract-agencies">By agency</h3><div class="vendor-contract-record-scroll" role="region" tabindex="0" aria-label="Registered contracts by agency"><table class="vendor-paid-table vendor-contract-record-table"><thead><tr><th scope="col">Agency</th><th scope="col">Contracts</th><th scope="col">Standard prime contracts</th><th scope="col">Their registered amount</th><th scope="col">Of that, orders under a master agreement</th></tr></thead><tbody>${rows.join("")}</tbody></table></div><p>The first count includes every contract group. The dollar columns cover standard prime contracts only, and the last column is the part of that amount on orders under a master agreement.</p>${cut}`;
 }
 
 function timingLine(record) {

@@ -7758,6 +7758,20 @@ select {
   font-size: .875rem;
 }
 
+/* The contract record has up to five columns. Headings wrap, the name keeps whole words, and a narrow screen scrolls the table sideways. */
+.vendor-contract-record-scroll {
+  overflow-x: auto;
+}
+
+.vendor-contract-record-table thead th {
+  white-space: normal;
+}
+
+.vendor-contract-record-table th:first-child {
+  min-width: 9rem;
+  overflow-wrap: break-word;
+}
+
 .vendor-paid-kind {
   color: var(--color-text-muted);
   font-size: .8125rem;
