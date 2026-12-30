@@ -1088,7 +1088,7 @@ const MCP_REGISTERED_AND_PILOT_TOOLS = [
   },
   {
     name: "get_capital_project",
-    description: "What is the budget of this City construction or capital project, how has it changed, and when is it due to finish? Give a budget number (FMS id, for example RED-366), a project id, or words from the name, for example Arthur Kill Road. You get every total budget and completion date New York City has reported for the project since May 2023, the change from the first report to the latest, the peak, the other budgets of the same project, the date read, and the source. A name that fits several projects returns each one with its own budget history. Budgets are what the City plans to spend, not payments or contract value.",
+    description: "What is the budget of this City construction or capital project, how has it changed, and when is it due to finish? Give a budget number (FMS id, for example RED-366), a project id, or words from the name, for example Arthur Kill Road. You get every total budget and completion date New York City has reported for the project since May 2023, the change from the first report to the latest, the peak, the other budgets of the same project, the date read, and the source. A name that fits several projects returns each one with its own budget history. Budgets are what the City plans to spend, not payments or contract value. This reads one project at a time. To count across all projects, for example how many budgets grew or how many completion dates moved later, call get_procurement_oversight with indicator capital_project_overruns.",
     inputSchema: {
       type: "object", additionalProperties: false,
       properties: {
