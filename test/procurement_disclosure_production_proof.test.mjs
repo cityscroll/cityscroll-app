@@ -527,8 +527,10 @@ test("A3: real canonical routes preserve named vendor facts and museum notice ro
       if (id === "20260810048") {
         assert.match(html, /BCM-HVAC Upgrades/);
         assert.match(html, /ACEDCA215/);
-        assert.match(html, /19,905,485|19905485/);
-        assert.match(html, /June 25, 2029|2029-06-25/);
+        const project = projectContext.relations.find((entry) => entry.solicitation.request_id === id).capital_project;
+        assert.ok(html.includes(Math.trunc(Number(project.project_budget)).toLocaleString("en-US")));
+        assert.ok(html.includes(new Date(`${project.project_forecast_completion}T12:00:00Z`)
+          .toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })));
         assert.match(html, /85026B0110/);
         assert.match(html, /85026B01107/);
       }

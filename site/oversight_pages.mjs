@@ -23,7 +23,10 @@ export const OVERSIGHT_PAGE_PATH = "site/oversight/index.html";
 export const OVERSIGHT_FINDING_PAGES_PATH = "site/data/procurement_oversight_pages.json";
 export const LLMS_TEXT_PATH = "site/llms.txt";
 /** The one finding whose figures come from the published bid records. */
-export const BID_COMPETITION_SLUG = PROCUREMENT_OVERSIGHT_PAGE_SLUGS.bid_competition;
+/** The findings a job publishes again between builds of the site. */
+export const REFRESHED_FINDING_SLUGS = Object.freeze([
+  "bid_competition", "city_record_notice_timing", "capital_project_overruns", "audit_recommendation_accountability",
+].map((id) => PROCUREMENT_OVERSIGHT_PAGE_SLUGS[id]));
 
 const MONTHS = [
   "January", "February", "March", "April", "May", "June",
@@ -163,7 +166,7 @@ const MEASURES = [
       };
     },
     note: (f) => `Orders with no such limit (${f.control_document_code}) fall on both sides of the same amounts. The letters are the codes Checkbook NYC prints for each kind of order.`,
-    read: (v, document) => ({ label: "Counted", on: document.generated_at }),
+    read: (v, reads) => ({ label: "Records read", on: reads.read_on }),
     sources: [["Checkbook NYC", "https://www.checkbooknyc.com/"]],
     measures: "City rules let an agency make a small purchase with less competition when the price stays at or under a ceiling: $20,000 for goods and most services, $35,000 for construction. This counts purchase orders priced within $100 below each ceiling and sets them beside orders priced within $100 above it. Orders of a kind that has no such ceiling are the comparison.",
     figures: (f) => {
@@ -207,7 +210,7 @@ const MEASURES = [
       };
     },
     note: (f) => `Of the subcontract records that are listed, ${of(f.reporting_gaps.no_payments_submitted_rows, f.reporting_gaps.total_sub_contract_rows)} (${percent(f.reporting_gaps.no_payments_submitted_row_share)}) show no payment reported.`,
-    read: (v, document) => ({ label: "Counted", on: document.generated_at }),
+    read: (v, reads) => ({ label: "Records read", on: reads.read_on }),
     sources: [["Checkbook NYC", "https://www.checkbooknyc.com/"]],
     measures: "Prime contractors on many City contracts report their subcontractors and what they pay them, and Checkbook NYC publishes those reports. This counts subcontract records with no payment reported, prime contracts that say they use subcontractors and list none, and prime contracts where the reported subcontractor payments in a year come to more than half of what the prime itself was paid.",
     figures: (f) => [
@@ -234,7 +237,7 @@ const MEASURES = [
       rows: Object.entries(d.full_window.renewal_chain_terms).map(([terms, chains]) => [cell(terms, terms), count(chains)]),
     }),
     note: (f) => `Another ${whole(f.lower_bound.renewal_awards_not_linked)} renewal awards could not be followed back to an earlier term, so the true counts are higher.`,
-    read: (v, document) => ({ label: "Counted", on: document.generated_at }),
+    read: (v, reads) => ({ label: "Records read", on: reads.read_on }),
     sources: [["Checkbook NYC", "https://www.checkbooknyc.com/"]],
     measures: "Some contracts are renewed in place of a new competition. This follows each renewal back to the contract it renews, using the contract number the City prints, and counts how long each chain of renewals runs.",
     figures: (f) => [
@@ -266,7 +269,7 @@ const MEASURES = [
     }),
     note: (f) => `Another ${whole(f.schedule.unforecasted_schedule_units)} projects give no forecast completion date and are not counted.`,
     lookup: ["Look up one project", "/capital-projects/"],
-    read: (v, document) => ({ label: "Counted", on: document.generated_at }),
+    read: (v, reads) => ({ label: "Records read", on: reads.read_on }),
     sources: [["Capital Projects Dashboard, NYC Open Data", "https://data.cityofnewyork.us/d/fb86-vt7u"]],
     measures: "The City publishes a report on its capital projects several times a year. This compares each project's earliest and latest reported budget and completion date.",
     figures: (f) => [
@@ -364,7 +367,7 @@ const MEASURES = [
       };
     },
     note: (f) => `Another ${whole(f.implementation.total_recommendations - f.implementation.applicable_recommendations)} recommendations no longer apply or have no outcome listed and are not counted.`,
-    read: (v, document) => ({ label: "Counted", on: document.generated_at }),
+    read: (v, reads) => ({ label: "Records read", on: reads.read_on }),
     sources: [["Audit Recommendations Tracker, NYC Comptroller", "https://comptroller.nyc.gov/services/for-the-public/audit/audit-recommendations-tracker/"]],
     measures: "The City Comptroller audits agencies and publishes each recommendation with the agency's response and whether it was carried out. This counts them by outcome.",
     figures: (f) => [
@@ -451,7 +454,7 @@ const MEASURES = [
       ],
     }),
     note: (f) => `${of(f.solicitation_changes.read_cleanly, f.solicitation_changes.documents)} follow-up documents could be read in full. Changes on the scanned pages of the others are not counted.`,
-    read: (v, document) => ({ label: "Counted", on: document.generated_at }),
+    read: (v, reads) => ({ label: "Records read", on: reads.read_on }),
     sources: [
       ["Solicitation documents, City Record Online", "https://a856-cityrecord.nyc.gov/"],
       ["M/WBE reports, Small Business Services", "https://www.nyc.gov/site/sbs/businesses/mwbe-reports.page"],
@@ -573,7 +576,7 @@ const MEASURES = [
       };
     },
     note: () => "The City's list marks a lot leased and names no landlord, so an owner here may not be the party the City pays.",
-    read: (v, document) => ({ label: "Counted", on: document.generated_at }),
+    read: (v, reads) => ({ label: "Records read", on: reads.read_on }),
     sources: [
       ["City Owned and Leased Property, NYC Open Data", "https://data.cityofnewyork.us/d/fn4k-qyk2"],
       ["Recorded deeds (ACRIS), NYC Open Data", "https://data.cityofnewyork.us/d/bnx9-e6tj"],
@@ -721,7 +724,7 @@ const MEASURES = [
       ],
     }),
     note: (f) => `${whole(f.june_registrations)} registrations (${percent(f.june_registration_share)}) fall in June, ${Number(f.june_surge_against_a_uniform_month).toFixed(1)} times an even month's share, and ${whole(f.june_surge_agencies_flagged)} agencies show that June surge. ${whole(f.registered_more_than_365_days_clean_standard)} ordinary contracts, worth ${dollars(f.registered_more_than_365_days_current_usd)}, were registered more than a year after the start date.`,
-    read: (v, document) => ({ label: "Counted", on: document.generated_at }),
+    read: (v, reads) => ({ label: "Records read", on: reads.read_on }),
     sources: [["Checkbook NYC", "https://www.checkbooknyc.com/"]],
     measures: "Checkbook NYC prints a start date, an end date and a registration date on each prime contract. This counts contracts registered after the start date, contracts registered after the end date, and how many of those registrations fall in June. Ordinary contracts are counted beside Council and borough discretionary awards, master agreements, public utilities, required or exempt purchases, and purchases from other governments, because those groups follow different registration calendars.",
     figures: (f) => [
@@ -1088,7 +1091,7 @@ function finding(document, measure, project) {
     table: measure.table(figures, detail),
     agencyTable: document.indicators[measure.id].agency_rows,
     note: measure.note(figures, detail),
-    read: measure.read(vintage, document),
+    read: measure.read(vintage, document.indicators[measure.id].source_reads),
     dated: measure.dated(vintage),
     measures: measure.measures,
     figures: measure.figures(figures, detail),
@@ -1352,7 +1355,7 @@ function renderOversightList(document, findings) {
 <p class="node-kicker">City contracting</p>
 <h1>Where City contracting is worth a closer look</h1>
 <p class="oversight-lede">${countWord} findings counted from records that City, State and federal agencies publish. Each one shows where to start reading. The contracts, notices and filings behind a number settle what happened.</p>
-<p class="oversight-asof">Figures as of ${longDate(document.generated_at)}.</p>
+<p class="oversight-asof">Figures published ${longDate(document.generated_at)}. Each finding gives the day its records were read.</p>
 <ol class="oversight-list">
 ${items.join("\n")}
 </ol>
@@ -1408,9 +1411,9 @@ ${findings.map((item) => `- [${item.title}](${item.url}): ${item.answer}`).join(
 `;
 }
 
-/** The bid finding's page and table, from a read model that carries it. */
-export function bidCompetitionPage(document) {
-  const item = finding(document, MEASURES.find((measure) => measure.id === "bid_competition"), projectProcurementOversightIndicator);
+/** One finding's page and table by its address, from a read model that carries it. */
+export function oversightFindingPage(document, slug) {
+  const item = finding(document, MEASURES.find((measure) => PROCUREMENT_OVERSIGHT_PAGE_SLUGS[measure.id] === slug), projectProcurementOversightIndicator);
   return { html: renderFindingPage(item), table_csv: renderCsv(item.table) };
 }
 

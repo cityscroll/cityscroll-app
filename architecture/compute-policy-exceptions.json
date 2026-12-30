@@ -3299,7 +3299,7 @@
       },
       "evidence_digest": "9dc223c4e5df7fbd346a6facd2d782d809fea02e0f0dc426e16263c6aab8c7be",
       "expires_at": "2027-12-31",
-      "code_digest": "c639a0c9aba73bad5e0726c7e948235697bc747d1938a65cef9d8d46db1967fb"
+      "code_digest": "a90e8294a4a31bd9c448f0cd36fa1f173d2de04e6d24734332aca5c7b64b5bb1"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12059,7 +12059,7 @@
       },
       "evidence_digest": "f4272fcc044c51c911b93e1dcebdc801e80a3d6c29476a011cfa6534fd9ee921",
       "expires_at": "2027-12-31",
-      "code_digest": "facba9e98de42c5352f8fd8010446d91b8e8f6d6a109dd6a393e51151d4b9196"
+      "code_digest": "789c51af3a37e9ed7fb39c23fe6d028066725adaeadc0578e0a747af9cb1de6d"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12108,7 +12108,7 @@
       },
       "evidence_digest": "f4272fcc044c51c911b93e1dcebdc801e80a3d6c29476a011cfa6534fd9ee921",
       "expires_at": "2027-12-31",
-      "code_digest": "ac80898508be0501c2e13ffd258192aa6d1c4fc479d90f2833c5fbbe664f2a92"
+      "code_digest": "f02f00dd24f671ffe6a75c1ed68d1dc1e892700bf12faff21bbab0d0b846078f"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12156,7 +12156,7 @@
       },
       "evidence_digest": "f4272fcc044c51c911b93e1dcebdc801e80a3d6c29476a011cfa6534fd9ee921",
       "expires_at": "2027-12-31",
-      "code_digest": "648a04f3a701e31ed1a85852db7ceda633ac8459101306a81cf9203e8d117266"
+      "code_digest": "e8bda3dad356c6ace98b42d4d4830f52e34cc18ccd9fc6eccab2522b799d0329"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12575,7 +12575,7 @@
       },
       "evidence_digest": "3f296aad529660c645b1d22dbdbd55baf0ced9969afac9e6319e5c4c84f0af0c",
       "expires_at": "2027-12-31",
-      "code_digest": "92a7d6e67e3616e26bc144250d3588bc391d335c40939c4a08afe1b4f3741dd6"
+      "code_digest": "992320a21c96db865f94c1c0856837d8559637f10886be8c3921d64ddae268dc"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12667,7 +12667,7 @@
         }
       },
       "expires_at": "2027-12-31",
-      "code_digest": "13f1bbcd0c2c060fed0ff628e5d39ae19e9075401118ee216d03b5aa5ac39664",
+      "code_digest": "cb91ffea15537b759fa0d92bfb65ddc92cca66e5dd5e0c74a0781fd489411d3f",
       "evidence_digest": "24c0c38087bb9cd9d0715424701a0ef8b84beee0fe4c38d962dffcb26d1d4b86"
     },
     {
@@ -12714,7 +12714,7 @@
         }
       },
       "expires_at": "2027-12-31",
-      "code_digest": "e911af96726a958a0f9ea1491c4e2fa386c80a5c182cc34b49ad00c9fcebf5b8",
+      "code_digest": "8ddd75481b5cc71b600c5fed9ba06e4c6bf96e538877ccf3fe31f15b9aa5701c",
       "evidence_digest": "24c0c38087bb9cd9d0715424701a0ef8b84beee0fe4c38d962dffcb26d1d4b86"
     },
     {
@@ -12991,7 +12991,7 @@
         }
       },
       "expires_at": "2027-12-31",
-      "code_digest": "09641a68a82af0ae26e03881d20b84e4e430665e685dc46042b6eaadc7c4660d",
+      "code_digest": "58ef4b3a7f4e5eccb45031cdae175fa7f105eb1c52485fc5e182dfb1f1360ff0",
       "evidence_digest": "24c0c38087bb9cd9d0715424701a0ef8b84beee0fe4c38d962dffcb26d1d4b86"
     },
     {
@@ -13038,7 +13038,7 @@
         }
       },
       "expires_at": "2027-12-31",
-      "code_digest": "5c80dc04337cafe301349f9516139e03727e226b14deded5a47cfb7dd52adcd1",
+      "code_digest": "7fc208e38b6dc5c5b39929a44501530af5b138620239c9d9ba794b058e319c49",
       "evidence_digest": "24c0c38087bb9cd9d0715424701a0ef8b84beee0fe4c38d962dffcb26d1d4b86"
     },
     {
@@ -14022,7 +14022,7 @@
       },
       "evidence_digest": "893861a43d97140c66067d6d60d1ce724e2debee190fa4b32d59ada19da973c6",
       "expires_at": "2027-12-31",
-      "code_digest": "4fef2ab257de9fd5db49989a93e40b29bb6faca7c69b4b8032d0487b19c26454"
+      "code_digest": "a4c71aa61f8d43cdf08c42ed3c9e0845fe666ae974ab9f8c3c5329a9f36b4d57"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -14391,6 +14391,282 @@
       "evidence_digest": "4e1fb4d78cbbb3a4ee51ddf5e60f7b720d5545d27046f97839381f08e8b6ec9d",
       "expires_at": "2027-12-31",
       "code_digest": "193bb87fd0fee0348d24920a36e6220883c1d660c1e75da3d94f853be06af67f"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/verify_served_file_refresh.mjs",
+      "symbol": "namedDataFiles",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_rows": 12000,
+        "unit": "code files"
+      },
+      "budget": {
+        "value": 4000,
+        "unit": "ms"
+      },
+      "rationale": "Reads the names of data files out of the code, once per check run.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up, then five timed calls over 1,166 code files.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "a44ff245576b2ef182cb946e8fd70795c749df8195c3c27c7ef5351b8383cd17",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 353792,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            6.646457999999939,
+            6.617666999999983,
+            6.561916999999994,
+            6.59170800000004,
+            6.552707999999939
+          ],
+          "median": 6.59170800000004
+        }
+      },
+      "evidence_digest": "9528ab6a9c13edaa7a373f7ecc1023069a456c6cbd2ae78d47ea32e5a7627b10",
+      "expires_at": "2027-12-31",
+      "code_digest": "c6fb70c628c9bbb6f480c571cc1bafb7ef99ed769265de8e12b73fda064deda2"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/verify_served_file_refresh.mjs",
+      "symbol": "servedFileProblems",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_rows": 2000,
+        "unit": "data files named by code"
+      },
+      "budget": {
+        "value": 500,
+        "unit": "ms"
+      },
+      "rationale": "Compares each named file with its declaration, once per check run.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up, then five timed calls over 211 data files named by code.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "a44ff245576b2ef182cb946e8fd70795c749df8195c3c27c7ef5351b8383cd17",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 389204,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            0.7244579999999132,
+            0.6455829999999878,
+            0.6883339999999407,
+            0.6979579999999714,
+            12.078374999999937
+          ],
+          "median": 0.6979579999999714
+        }
+      },
+      "evidence_digest": "bbbe96c721d042770f871d305a275fc69aa62a9c9622a2f4f54dfc3550fa16d1",
+      "expires_at": "2027-12-31",
+      "code_digest": "e0afadd7217a5585327709031243db8aed71f44755659db0d2ccce51860738a9"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/verify_served_file_refresh.mjs",
+      "symbol": "readInputs",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_rows": 12000,
+        "unit": "code files"
+      },
+      "budget": {
+        "value": 15000,
+        "unit": "ms"
+      },
+      "rationale": "Reads the tracked code and three registries from disk, once per check run.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up, then five timed calls over 1,166 code files.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "a44ff245576b2ef182cb946e8fd70795c749df8195c3c27c7ef5351b8383cd17",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 551111,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            72.79858300000001,
+            58.01262499999996,
+            73.06025,
+            58.24279200000001,
+            83.12495799999999
+          ],
+          "median": 72.79858300000001
+        }
+      },
+      "evidence_digest": "62c048266b521e4e592d60bbe6eea13f0bd848de4d620b31234bf00371bd578a",
+      "expires_at": "2027-12-31",
+      "code_digest": "11c5eaa3615affd1825b1ef8188214879464406d1f83bff127b768be2e6213a3"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/lib/notice_mandate_backlinks_index.mjs",
+      "symbol": "buildNoticeMandateBacklinksLookup",
+      "owner": "agency-dossiers",
+      "input_scale": {
+        "max_rows": 20000,
+        "unit": "duties"
+      },
+      "budget": {
+        "value": 30000,
+        "unit": "ms"
+      },
+      "rationale": "Joins duties to notices in a build that the nightly update runs once.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up, then five timed calls over 3,752 duties.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "4ea5ee0100f7e12b4b2f2e313a20b6701648ed9336693e3f1ce5124372d498e8",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 722889,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            199.02779099999998,
+            171.737167,
+            196.83129099999996,
+            144.75324999999998,
+            151.34145899999976
+          ],
+          "median": 171.737167
+        }
+      },
+      "evidence_digest": "aee4fb06d46948deab5d4ccd5a1947e977807665a2d15af1fc87b2246e166138",
+      "expires_at": "2027-12-31",
+      "code_digest": "0e6588e18bf2eac04c11f788c13459ca6ba5c79292dd4a6f95aa8bfc1a3a6559"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/capture_procurement_disclosure_browser_proof.py",
+      "symbol": "<module>",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_rows": 10,
+        "unit": "notice pages"
+      },
+      "budget": {
+        "value": 2000,
+        "unit": "ms"
+      },
+      "rationale": "Loads the browser proof and writes one notice page for it. It runs in tests only.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up, then five timed calls over 1 notice pages.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "8751c342eba8a0d96aa0b9dc4781b98b6495d20290acd8e161cf8ac6d76d54d0",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "python": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 723673,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            3.155374899506569,
+            2.7811250183731318,
+            2.6627499610185623,
+            3.1140409409999847,
+            2.6176669634878635
+          ],
+          "median": 2.7811250183731318
+        }
+      },
+      "evidence_digest": "7cd8a53b76b45d42fad3ce0f84bc28f21a2ad63a83b9a34e42285725f2839c4a",
+      "expires_at": "2027-12-31",
+      "code_digest": "57a1901a54bad2b822dac4aed8a351bd8917ded6e1b09fdd22b3720e8997582f"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/record_dates.mjs",
+      "symbol": "handleRecordDates",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_rows": 100,
+        "unit": "dated kinds of record in one reading"
+      },
+      "budget": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "rationale": "Keeps the oldest date of each kind of record across the pages of one answer. No reading names more than a few dozen kinds.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up, then five timed requests for the oversight dates: two pages of findings merged into ten kinds of record.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "6b961d034c98fb6fe97579db0cea3c197a6cd23167264a2aad301181e0692e60",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 84859,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            0.8489159999999742,
+            0.8327920000000404,
+            0.8903329999999983,
+            0.79849999999999,
+            0.7446669999999926
+          ],
+          "median": 0.8327920000000404
+        }
+      },
+      "evidence_digest": "9b4f1c286be876e4689c63df7266b7ce790a3b534981e9ec2691e5a6352c1275",
+      "expires_at": "2027-12-31",
+      "code_digest": "90ca44133e2e5b960057d50988458535622d85b7fe88befe80da9f756c85a94a"
     }
   ]
 }

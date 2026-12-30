@@ -2169,6 +2169,18 @@
       ]
     },
     {
+      "dataset_id": "oversight-findings",
+      "tier": "wave3",
+      "git_commit": false,
+      "paths": [
+        "site/data/oversight-findings.json"
+      ],
+      "owner_files": [],
+      "served_reader_files": [
+        "capabilities/procurement_oversight.mjs"
+      ]
+    },
+    {
       "dataset_id": "contracts-ending",
       "tier": "wave3",
       "git_commit": false,

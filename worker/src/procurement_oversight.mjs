@@ -17,7 +17,9 @@ import {
   formatProcurementOversightText,
   normalizeProcurementOversightInput,
   procurementOversightProvider,
+  PUBLISHED_FINDINGS_PATH,
   withPublishedBidCompetition,
+  withPublishedFindings,
 } from "../../capabilities/procurement_oversight.mjs";
 import { publishedBidCompetition } from "./bid_openings.mjs";
 import { readDataPlaneJson } from "./lib/data_plane_json.mjs";
@@ -265,23 +267,35 @@ export const PROCUREMENT_OVERSIGHT_HTTP_ADAPTER = Object.freeze({
 const CACHE_CONTROL = "public, max-age=300, stale-while-revalidate=600";
 const MCP_INPUT_FIELDS = new Set(["indicator", "offset", "agency", "agency_rows", "limit", "identifier_path", "identifier_offset", "identifier_limit"]);
 
+/** The findings that the daily job worked out again, from the data store. */
+async function publishedFindings(env) {
+  if (env?.OVERSIGHT_FINDINGS_LIVE && typeof env.OVERSIGHT_FINDINGS_LIVE === "object") return env.OVERSIGHT_FINDINGS_LIVE;
+  return (await readDataPlaneJson(env, `https://cityscroll.org/${PUBLISHED_FINDINGS_PATH}`)).payload;
+}
+
 /**
  * Explicit provider for the oversight indicators over the committed read model
- * with the published bid figures, or over a model a caller injects. The
+ * with the figures published since, or over a model a caller injects. The
  * committed figures stand in, under their own date, when the published ones
- * cannot be read.
+ * cannot be read. The bid figures have no agency table, so an agency request
+ * does not read them.
  */
 export function workerProcurementOversight(env, modelOverride = null) {
   return procurementOversightProvider(async (request) => {
     if (modelOverride) return modelOverride;
     if (env?.PROCUREMENT_OVERSIGHT_READ_MODEL && typeof env.PROCUREMENT_OVERSIGHT_READ_MODEL === "object") return env.PROCUREMENT_OVERSIGHT_READ_MODEL;
-    if (request.agency || request.agency_rows) return committedReadModel;
-    try {
-      return withPublishedBidCompetition(committedReadModel, await publishedBidCompetition(env));
-    } catch (error) {
-      console.error("Published bid competition figures were not read:", String(error?.message || error));
-      return committedReadModel;
-    }
+    const sources = [["Published oversight findings", publishedFindings, withPublishedFindings]];
+    if (!request.agency && !request.agency_rows) sources.push(["Published bid competition figures", publishedBidCompetition, withPublishedBidCompetition]);
+    const answers = await Promise.allSettled(sources.map(async ([, read]) => read(env)));
+    return sources.reduce((model, [name, , put], index) => {
+      try {
+        if (answers[index].status === "rejected") throw answers[index].reason;
+        return put(model, answers[index].value);
+      } catch (error) {
+        console.error(`${name} were not read:`, String(error?.message || error));
+        return model;
+      }
+    }, committedReadModel);
   }, { isKnownAgencyId: (id) => Object.hasOwn(agencyCrosswalk.entries, id) });
 }
 

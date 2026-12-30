@@ -505,7 +505,7 @@
     {
       "reference": "procurement.oversight.get@1",
       "id": "procurement.oversight.get",
-      "version": "1.5.0",
+      "version": "1.6.0",
       "family": "procurement",
       "method": "procurementOversightGet",
       "tool": "get_procurement_oversight",
@@ -599,7 +599,7 @@
     {
       "reference": "capital.projects.get@1",
       "id": "capital.projects.get",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "family": "procurement",
       "method": "capitalProjectsGet",
       "tool": "get_capital_project",

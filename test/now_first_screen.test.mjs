@@ -31,10 +31,17 @@ const STRINGS = globalThis.STRINGS.en;
 const box = { innerHTML: "" };
 globalThis.$ = () => box;
 
+// The nightly refresh rewrites the site's copies of these files, so the page
+// is built from copies taken on 2026-12-29. The meeting notices keep only the
+// five rows the page's records and counts are drawn from.
+function frozenSource(name) {
+  return JSON.parse(readFileSync(new URL(`./fixtures/now-first-screen/${name}.json`, import.meta.url), "utf8"));
+}
+
 function frozenSources() {
-  const money = JSON.parse(readFileSync(new URL("../site/data/money_default_open.json", import.meta.url), "utf8"));
-  const land = JSON.parse(readFileSync(new URL("../site/data/land_upcoming_hearings.json", import.meta.url), "utf8"));
-  const meetings = JSON.parse(readFileSync(new URL("../site/data/meeting_notice_materialization.json", import.meta.url), "utf8"));
+  const money = frozenSource("money_default_open");
+  const land = frozenSource("land_upcoming_hearings");
+  const meetings = frozenSource("meeting_notice_materialization");
   return {
     money,
     staffing: { exams: [], generated_at: money.generated_at, status: "available" },
@@ -153,13 +160,16 @@ const MIME = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript
 
 function chromeDump(chrome, args) {
   return new Promise((resolve, reject) => {
-    const child = spawn(chrome, args, { stdio: ["ignore", "pipe", "ignore"] });
+    const child = spawn(chrome, args, { stdio: ["ignore", "pipe", "pipe"] });
     let out = "";
+    // Kept so a failure says what Chrome was doing, not only that it stopped.
+    let err = "";
     const timer = setTimeout(() => {
       child.kill("SIGKILL");
-      reject(new Error("chrome timed out"));
+      reject(new Error(`chrome timed out; stderr: ${err.slice(-2000)}`));
     }, 20000);
     child.stdout.on("data", (chunk) => { out += chunk; });
+    child.stderr.on("data", (chunk) => { err += chunk; });
     child.on("error", (error) => {
       clearTimeout(timer);
       reject(error);
@@ -167,7 +177,7 @@ function chromeDump(chrome, args) {
     child.on("exit", (code) => {
       clearTimeout(timer);
       if (code === 0) resolve(out);
-      else reject(new Error(`chrome exited ${code}`));
+      else reject(new Error(`chrome exited ${code}; stderr: ${err.slice(-2000)}`));
     });
   });
 }

@@ -34,7 +34,8 @@ const clone = (value) => structuredClone(value);
 const READ_MODEL_MAX_BYTES = 384 * 1024;
 const FIRST_PAGE = PROCUREMENT_OVERSIGHT_INDICATORS.slice(0, 12);
 const SECOND_PAGE = ["award_method_drift", "market_concentration", "lobbying_and_awards", "nonprofit_funding_dependence"];
-const overviews = (ids) => ids.map((id) => ({ ...MODEL.indicators[id].overview, page_url: procurementOversightPageUrl(id) }));
+const recordsRead = (id) => Object.fromEntries(MODEL.indicators[id].source_reads.sources.map((row) => [row.source, row.read_on ?? row.edition]));
+const overviews = (ids) => ids.map((id) => ({ ...MODEL.indicators[id].overview, records_read: recordsRead(id), page_url: procurementOversightPageUrl(id) }));
 const named = (ids) => ids.map((id) => ({ id, title: MODEL.indicators[id].overview.title, page_url: procurementOversightPageUrl(id) }));
 
 function edited(edit) {
@@ -112,7 +113,8 @@ test("the headline answer is the first twelve overview forms, inside the researc
     population_basis: "full_population_receipt",
     statement: MODEL.coverage_statement,
   });
-  assert.deepEqual(result.freshness, { as_of: MODEL.generated_at });
+  assert.equal(result.freshness.published_on, MODEL.generated_at);
+  assert.equal(result.freshness.as_of, "2026-11-17", "the oldest read, not the publish date");
   for (const indicator of result.indicators) {
     assert.equal(Object.hasOwn(indicator, "detail"), false);
     assert.equal(Object.hasOwn(indicator.evidence, "does_not_establish"), false);
@@ -127,7 +129,7 @@ test("the headline answer is the first twelve overview forms, inside the researc
     assert.equal(one.coverage.returned, 1);
     assert.equal(one.coverage.next_offset, null);
     assert.deepEqual(one.coverage.not_returned, []);
-    assert.deepEqual(one.indicators[0], { ...MODEL.indicators[id].detail, page_url: procurementOversightPageUrl(id) });
+    assert.deepEqual(one.indicators[0], { ...MODEL.indicators[id].detail, records_read: recordsRead(id), page_url: procurementOversightPageUrl(id) });
     assert.ok(researchResponseBytes(one) < RESEARCH_STRUCTURED_MAX_BYTES, `${id} fits the research budget`);
     assert.deepEqual(one.indicators[0], projectProcurementOversightIndicator(MODEL, id));
   }
@@ -136,6 +138,22 @@ test("the headline answer is the first twelve overview forms, inside the researc
   assert.equal(Object.hasOwn(MODEL.indicators[PROCUREMENT_OVERSIGHT_INDICATORS[0]].overview.figures, "changed"), false);
   assert.throws(() => projectProcurementOversight(MODEL, { indicator: "vendor_fraud" }), /indicator must be one of/);
   assert.throws(() => projectProcurementOversightIndicator(MODEL, "vendor_fraud"), /indicator must be one of/);
+});
+
+test("every finding says when each of its sources was read, in the data and in the text", () => {
+  const orders = procurementOversightFromModel(MODEL, { indicator: "purchase_order_threshold_bunching" });
+  assert.deepEqual(orders.freshness, { as_of: "2026-12-25", published_on: MODEL.generated_at });
+  assert.deepEqual(orders.indicators[0].records_read, { "Checkbook NYC contracts": "2026-12-25", "Checkbook NYC payments": "2026-12-25" });
+  const text = formatProcurementOversightText(orders);
+  assert.match(text, /Records read: Checkbook NYC contracts December 25, 2026; Checkbook NYC payments December 25, 2026\./);
+  assert.doesNotMatch(text, /Pinned/);
+  // A source known by its edition alone says so, and an answer's date is the oldest among its own findings.
+  const [first, second] = [0, 12].map((offset) => procurementOversightFromModel(MODEL, { offset }));
+  assert.deepEqual([first.freshness.as_of, second.freshness.as_of], ["2026-11-17", "2026-12-19"]);
+  assert.equal(first.indicators.find(({ id }) => id === "parcel_ownership_and_city_leases").records_read["Tax lots"], "MapPLUTO 25v4");
+  assert.match(formatProcurementOversightText(first), /Tax lots \(MapPLUTO 25v4\)\./);
+  assert.throws(() => validateProcurementOversightDocument(edited((m) => { delete m.indicators.renewal_chains.source_reads; })), /source_reads for renewal_chains is missing/);
+  assert.throws(() => validateProcurementOversightDocument(edited((m) => { m.indicators.vendor_exclusion_overlaps.source_reads.read_on = "2026-12-25"; })), /does not carry its oldest date/);
 });
 
 test("the second page carries the rest, and each page names what it leaves out", async () => {

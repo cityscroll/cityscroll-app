@@ -47,7 +47,17 @@ export const RECORD_KINDS = Object.freeze({
   mta_annual_contracts: kind("MTA yearly contract list", 45, "https://data.ny.gov/d/twsw-2mqa", "Yearly", null),
   bid_openings: kind("Bid openings", 3, "https://www.nyc.gov/site/dcas/business/recent-dcas-bid-tabulations.page", "When an agency opens bids", null),
   capital_projects: kind("Capital project budgets", 10, "https://data.cityofnewyork.us/d/fb86-vt7u", "Three times a year", null),
-  procurement_indicators: kind("Contracting indicators", 45, CHECKBOOK, "As each City source is updated", "checkbook-contracts"),
+  oversight_contracts: kind("Oversight findings: contracts and payments", 45, CHECKBOOK, "Daily", "checkbook-contracts"),
+  oversight_notices: kind("Oversight findings: City Record notices", 7, CITY_RECORD, "Every weekday", "city-record"),
+  oversight_bids: kind("Oversight findings: bid results", 3, "https://www.nyc.gov/site/dcas/business/recent-dcas-bid-tabulations.page", "When an agency opens bids", null),
+  oversight_bid_documents: kind("Oversight findings: PASSPort bid documents", 3, "https://a0333-passportpublic.nyc.gov/rfx.html", "Daily", "passport-public-rfx"),
+  oversight_registers: kind("Oversight findings: exclusion lists and company registers", 14, "https://data.ny.gov/d/i4jv-zkey", "Daily to monthly", "nys-dol-contractor-registry"),
+  oversight_capital: kind("Oversight findings: capital project reports", 10, "https://data.cityofnewyork.us/d/fb86-vt7u", "Three times a year", null),
+  oversight_property: kind("Oversight findings: City property and deeds", 45, "https://data.cityofnewyork.us/d/fn4k-qyk2", "Monthly to yearly", null),
+  oversight_audits: kind("Oversight findings: audit recommendations", 14, "https://data.cityofnewyork.us/d/nekg-b6tw", "As each report comes out", null),
+  oversight_mwbe_reports: kind("Oversight findings: M/WBE plans and reports", 45, "https://www.nyc.gov/site/sbs/businesses/mwbe-reports.page", "Quarterly to yearly", null),
+  oversight_lobbying: kind("Oversight findings: lobbying and payroll", 14, "https://data.cityofnewyork.us/d/fmf3-knd8", "Monthly to yearly", "city-clerk-elobbyist"),
+  oversight_nonprofits: kind("Oversight findings: nonprofit funding", 14, "https://rnd.council.nyc.gov/expense_funding/", "Several times a year", "council-expense-funding"),
   organizations: kind("People and organizations", 45, "https://www.nyc.gov/nyc-resources/agencies.page", "As each City source is updated", null),
   council_members: kind("City Council members", 90, COUNCIL_MEMBERS, "When membership changes", "nyc-council-members"),
   council_committees: kind("City Council committees", 90, "https://council.nyc.gov/committees/", "When membership changes", "city-council-committee-membership"),
@@ -77,6 +87,14 @@ export const RECORD_KINDS = Object.freeze({
   borough_president_recommendations: kind("Borough President land use recommendations", 45, "https://data.cityofnewyork.us/d/4j6i-9rmr", "Not since 2021", "ulurp-recommendations"),
   payroll_titles: kind("City payroll by job title", 7, "https://data.cityofnewyork.us/d/k397-673e", "Yearly", "citywide-payroll"),
   agency_finances: kind("Agency spending and staffing history", 14, "https://www.ibo.nyc.gov/content/data-center", "Yearly", "ibo-fiscal-history"),
+  procurement_plans: kind("Agency contracting plans", 45, "https://www.nyc.gov/site/mocs/resources/standard-prof-services-ll63.page", "Yearly", null),
+  construction_notice_projects: kind("Capital projects named in construction notices", 7, "https://data.cityofnewyork.us/d/fb86-vt7u", "Three times a year", null),
+  open_contract_addresses: kind("Where to send a bid on an open contract", 7, CITY_RECORD, "Every weekday", "city-record"),
+  board_minutes_check: kind("Which community boards posted minutes", 45, COMMUNITY_BOARDS, "When a board posts minutes", "non-council-board-minutes"),
+  registration_wait_estimate: kind("Past awards behind our registration estimates", 7, CITY_RECORD, "Every weekday", "city-record"),
+  rule_timing_estimate: kind("Past rules behind our adoption estimates", 7, CITY_RECORD, "Every weekday", "city-record"),
+  property_sale_estimate: kind("Past property sales behind our timing estimates", 7, CITY_RECORD, "Every weekday", "city-record"),
+  land_review_estimate: kind("Past land reviews behind our timing estimates", 120, ZAP, "Daily", "zap-projects"),
   legal_code: kind("Administrative Code", 60, "https://codelibrary.amlegal.com/codes/newyorkcity/latest/overview", "Several times a year", "nyc-administrative-code"),
   parcels: kind("Tax lots", 120, "https://zola.planning.nyc.gov/", "Several times a year", "mappluto"),
   consultations: kind("City consultations", 7, "https://www.nyc.gov/", "When an agency opens one", "public-consultations"),
@@ -114,6 +132,41 @@ const ORGANIZATION_INPUTS = Object.freeze({
   "community-board-committees": "community_boards",
   appointments: "appointments",
 });
+
+/** The sources behind the oversight findings, as the published figures name them, by the kind that dates them. */
+export const OVERSIGHT_SOURCES = Object.freeze({
+  "Checkbook NYC contracts": "oversight_contracts",
+  "Checkbook NYC payments": "oversight_contracts",
+  "Checkbook NYC contract history": "oversight_contracts",
+  "Contracts and awards on CityScroll": "oversight_contracts",
+  "Registered contracts on CityScroll": "oversight_contracts",
+  "City Record notices": "oversight_notices",
+  "City Record award notices": "oversight_notices",
+  "Bid results from DOT, DEP and DCAS": "oversight_bids",
+  "DCAS list of bid tabulations": "oversight_bids",
+  "Bid documents in PASSPort": "oversight_bid_documents",
+  "Federal and State exclusion lists": "oversight_registers",
+  "State, IRS, federal and campaign finance registers": "oversight_registers",
+  "Doing Business database": "oversight_registers",
+  "Capital project reports": "oversight_capital",
+  "City owned and leased property": "oversight_property",
+  "Recorded deeds and leases": "oversight_property",
+  "Comptroller audit recommendations": "oversight_audits",
+  "M/WBE plans and reports": "oversight_mwbe_reports",
+  "Lobbying reports": "oversight_lobbying",
+  "City payroll": "oversight_lobbying",
+  "IRS nonprofit records": "oversight_nonprofits",
+  "Nonprofit tax returns (Form 990)": "oversight_nonprofits",
+  "Council discretionary funding": "oversight_nonprofits",
+});
+
+/** The bid ledger names each agency's own bid files, so its sources are known by their ending. */
+export const oversightKind = (source) => OVERSIGHT_SOURCES[source] ?? (source.endsWith(" bid results") ? "oversight_bids" : null);
+
+/** Each finding's sources were read on their own days. A source known by its edition alone has no day to give. */
+const oversightDates = (indicators, options) => oldestPerKind((indicators || []).flatMap(({ records_read: read }) => Object.entries(read))
+  .filter(([source, on]) => instant(on) && oversightKind(source))
+  .map(([source, on]) => recordDate(oversightKind(source), on, options)));
 
 const LINKED_RECORD_SOURCES = Object.freeze({
   city_record: "notices",
@@ -156,7 +209,7 @@ export function recordDate(id, readAt, { nowMs = Date.now(), behind = null } = {
 }
 
 /** Several readings of one kind count as the oldest of them. */
-function oldestPerKind(dates) {
+export function oldestPerKind(dates) {
   const byKind = new Map();
   for (const date of dates) {
     const held = byKind.get(date.kind);
@@ -238,7 +291,7 @@ const DATED_ANSWERS = Object.freeze({
   get_capital_project: (result, options) => [recordDate("capital_projects", result.freshness?.as_of, options)],
   analyze_contracts: (result, options) => [recordDate("contract_totals", result.population?.source_population?.observed_at || result.freshness?.as_of, options)],
   get_vendor_payments: (result, options) => (result.coverage?.fiscal_years?.length ? [paymentDate(result.coverage.fiscal_years, options)] : []),
-  get_procurement_oversight: (result, options) => [recordDate("procurement_indicators", result.freshness?.as_of, options)],
+  get_procurement_oversight: (result, options) => oversightDates(result.indicators, options),
   get_person_or_organization: (result, options) => organizationDates(result.freshness, options),
   browse_organizations: (result, options) => organizationDates(result.freshness, options),
   get_meeting: (result, options) => {

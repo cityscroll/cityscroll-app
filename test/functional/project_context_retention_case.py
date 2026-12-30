@@ -12,6 +12,7 @@ modules fail. Does not fetch civic publishers at read time.
 from __future__ import annotations
 
 import argparse
+from datetime import date
 import hashlib
 import http.server
 import json
@@ -44,13 +45,20 @@ DATA_VINTAGE = (
     f"{MATERIALIZATION['source_scope']['solicitations']['extract_date']}, joined to the "
     f"{MATERIALIZATION['source_scope']['capital_projects']['reporting_period']} capital project reporting period"
 )
+MUSEUM_PROJECT = next(
+    relation["capital_project"]
+    for relation in MATERIALIZATION["relations"]
+    if relation["solicitation"]["request_id"] == MUSEUM_ID
+)
+MUSEUM_FORECAST = date.fromisoformat(MUSEUM_PROJECT["project_forecast_completion"])
+# The served file is read again every night, so its figures are read from it here.
 MUSEUM_NEEDLES = (
     "BCM-HVAC Upgrades",
     "DCLA",
     "DDC",
-    "19,905,485.81",
-    "2,116,345.32",
-    "June 25, 2029",
+    f"{float(MUSEUM_PROJECT['project_budget']):,.2f}",
+    f"{float(MUSEUM_PROJECT['recorded_project_spending']):,.2f}",
+    f"{MUSEUM_FORECAST:%B} {MUSEUM_FORECAST.day}, {MUSEUM_FORECAST.year}",
     "4369",
     "four air handler",
     "10 heat pumps",

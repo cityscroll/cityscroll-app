@@ -666,7 +666,7 @@ const PROCUREMENT_OVERSIGHT_OUTPUT_SCHEMA = Object.freeze({
       type: ["array", "null"], maxItems: PROCUREMENT_OVERSIGHT_LIMITS.maximumIndicators,
       items: {
         type: "object", additionalProperties: false,
-        required: ["id", "title", "headline", "evidence", "vintage", "figures", "source", "page_url"],
+        required: ["id", "title", "headline", "evidence", "vintage", "figures", "source", "records_read", "page_url"],
         properties: {
           id: { type: "string", enum: [...PROCUREMENT_OVERSIGHT_INDICATORS] },
           page_url: { type: "string", format: "uri", description: "Public page with this finding, its table, sources and a line to cite." },
@@ -683,6 +683,7 @@ const PROCUREMENT_OVERSIGHT_OUTPUT_SCHEMA = Object.freeze({
               does_not_establish: { type: "array", items: { type: "string" } },
             },
           },
+          records_read: { type: "object", minProperties: 1, additionalProperties: { type: "string" }, description: "Each source behind this finding with the day it was read, or its edition when it has no day." },
           vintage: { type: "object" },
           figures: { type: "object" },
           detail: { type: "object" },
@@ -738,7 +739,10 @@ const PROCUREMENT_OVERSIGHT_OUTPUT_SCHEMA = Object.freeze({
         },
       },
     },
-    freshness: { type: ["object", "null"] },
+    freshness: { type: ["object", "null"], properties: {
+      as_of: { type: "string", description: "The oldest day a source behind these findings was read." },
+      published_on: { type: "string", description: "The day the figures were published." },
+    } },
     error: { type: ["string", "null"] },
   },
 });
@@ -1084,7 +1088,7 @@ const MCP_REGISTERED_AND_PILOT_TOOLS = [
   },
   {
     name: "get_capital_project",
-    description: "What is the budget of this City construction or capital project, how has it changed, and when is it due to finish? Give a budget number (FMS id, for example RED-366), a project id, or words from the name, for example Arthur Kill Road. You get every total budget and completion date New York City has reported for the project since May 2023, the change from the first report to the latest, the peak, the other budgets of the same project, the date read, and the source. A name that fits several projects returns each one with its own budget history. Budgets are what the City plans to spend, not payments or contract value.",
+    description: "What is the budget of this City construction or capital project, how has it changed, and when is it due to finish? Give a budget number (FMS id, for example RED-366), a project id, or words from the name, for example Arthur Kill Road. You get every total budget and completion date New York City has reported for the project since May 2023, the change from the first report to the latest, the peak, the other budgets of the same project, the date read, and the source. A name that fits several projects returns each one with its own budget history. Budgets are what the City plans to spend, not payments or contract value. This reads one project at a time. To count across all projects, for example how many budgets grew or how many completion dates moved later, call get_procurement_oversight with indicator capital_project_overruns.",
     inputSchema: {
       type: "object", additionalProperties: false,
       properties: {

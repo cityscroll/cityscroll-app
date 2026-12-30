@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
 import { createServer } from 'node:http';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
@@ -183,11 +184,43 @@ test('the year article is unlisted and the short form reaches the worker', () =>
   assert.match(css, /year-review-panel[\s\S]*display:\s*none/);
 });
 
-test('the deploy set does not gain more than five site files', () => {
-  const added = spawnSync('git', ['diff', '--name-only', '--diff-filter=A', 'origin/main', '--', 'site'], { encoding: 'utf8' });
+// Counted from where this checkout left main, not from main's tip: a file main
+// deleted after that point is still in this tree but was not added by it.
+function siteFilesAdded(cwd) {
+  const base = spawnSync('git', ['merge-base', 'HEAD', 'origin/main'], { cwd, encoding: 'utf8' });
+  assert.equal(base.status, 0, base.stderr);
+  const added = spawnSync('git', ['diff', '--name-only', '--diff-filter=A', base.stdout.trim(), '--', 'site'], { cwd, encoding: 'utf8' });
   assert.equal(added.status, 0, added.stderr);
-  const files = added.stdout.split('\n').map((line) => line.trim()).filter(Boolean);
+  return added.stdout.split('\n').map((line) => line.trim()).filter(Boolean);
+}
+
+test('the deploy set does not gain more than five site files', () => {
+  const files = siteFilesAdded(undefined);
   assert.ok(files.length <= 5, files.join('\n'));
+});
+
+test('site files that main deleted after this branch began are not counted as added', (t) => {
+  const repo = mkdtempSync(path.join(os.tmpdir(), 'deploy-set-'));
+  t.after(() => rmSync(repo, { recursive: true, force: true }));
+  const git = (...args) => {
+    const run = spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', '-c', 'commit.gpgsign=false', ...args], { cwd: repo, encoding: 'utf8' });
+    assert.equal(run.status, 0, run.stderr);
+    return run.stdout.trim();
+  };
+  git('init', '-q', '-b', 'main');
+  mkdirSync(path.join(repo, 'site/app'), { recursive: true });
+  for (const name of ['a', 'b', 'c', 'd', 'e', 'f']) writeFileSync(path.join(repo, `site/app/${name}.mjs`), `${name}\n`);
+  git('add', '-A');
+  git('commit', '-q', '-m', 'base');
+  const base = git('rev-parse', 'HEAD');
+  git('rm', '-q', '-r', 'site/app');
+  git('commit', '-q', '-m', 'main removes the modules');
+  git('update-ref', 'refs/remotes/origin/main', 'HEAD');
+  git('checkout', '-q', '--detach', base);
+  writeFileSync(path.join(repo, 'site/new.html'), 'new\n');
+  git('add', 'site/new.html');
+  git('commit', '-q', '-m', 'branch adds one file');
+  assert.deepEqual(siteFilesAdded(repo), ['site/new.html']);
 });
 
 function listen(server) {

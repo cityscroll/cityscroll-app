@@ -74,12 +74,15 @@ test("GET /procurement/oversight answers the first twelve indicators from the co
   assert.deepEqual(body.indicators.map(({ id }) => id), PROCUREMENT_OVERSIGHT_INDICATORS.slice(0, 12));
   assert.equal(body.coverage.next_offset, 12);
   assert.deepEqual(body.coverage.not_returned.map(({ id }) => id), PROCUREMENT_OVERSIGHT_INDICATORS.slice(12));
-  assert.equal(body.freshness.as_of, COMMITTED.generated_at);
+  // The oldest read behind the findings, never the day the figures were published.
+  assert.equal(body.freshness.as_of, "2026-11-17");
+  assert.equal(body.freshness.published_on, COMMITTED.generated_at);
   assert.equal(body.indicators.at(-1).id, "registration_retroactivity");
   assert.equal(body.indicators.at(-1).page_url, "https://cityscroll.org/oversight/retroactive-registration/");
   for (const indicator of body.indicators) {
-    const { page_url: pageUrl, ...published } = indicator;
+    const { page_url: pageUrl, records_read: reads, ...published } = indicator;
     assert.deepEqual(published, COMMITTED.indicators[indicator.id].overview);
+    assert.deepEqual(Object.keys(reads), COMMITTED.indicators[indicator.id].source_reads.sources.map(({ source }) => source));
     // Every finding names a page this site serves.
     const [, , slug] = new URL(pageUrl).pathname.split("/");
     assert.ok(PAGES[slug].html.includes(`<link rel="canonical" href="${pageUrl}">`));
@@ -157,9 +160,9 @@ test("an injected read model replaces the committed one for the provider", async
   const later = structuredClone(COMMITTED);
   later.generated_at = "2027-01-15";
   const result = await executeProcurementOversight(workerProcurementOversight({ PROCUREMENT_OVERSIGHT_READ_MODEL: later }), {});
-  assert.equal(result.freshness.as_of, "2027-01-15");
+  assert.equal(result.freshness.published_on, "2027-01-15");
   const overridden = await executeProcurementOversight(workerProcurementOversight({ PROCUREMENT_OVERSIGHT_READ_MODEL: later }, COMMITTED), {});
-  assert.equal(overridden.freshness.as_of, COMMITTED.generated_at);
+  assert.equal(overridden.freshness.published_on, COMMITTED.generated_at);
 });
 
 test("the MCP tool is a registered public read with a closed input schema", () => {
@@ -185,7 +188,8 @@ test("tools/call returns the same answer as the provider, inside the research re
     const result = await callTool(args);
     assert.notEqual(result.isError, true, JSON.stringify(args));
     assert.deepEqual(answeredRecords(result.structuredContent), await executeProcurementOversight(workerProcurementOversight({}), mcpProcurementOversightInput(args)));
-    assert.ok(result.content[0].text.startsWith(formatProcurementOversightText(result.structuredContent)));
+    // An old source is named before the answer, so the answer need not come first.
+    assert.ok(result.content[0].text.includes(formatProcurementOversightText(result.structuredContent)));
     assert.ok(researchResponseBytes(result) <= RESEARCH_RESPONSE_MAX_BYTES, JSON.stringify(args));
   }
 });
@@ -310,15 +314,49 @@ test("the bid figures are the ones published with the bid records, in the route 
   const bids = all.indicators.find(({ id }) => id === "bid_competition");
   assert.deepEqual([bids.figures.competition.single_bidder_solicitations, bids.vintage.read_on], [expected, "2027-01-04"]);
   const others = all.indicators.filter(({ id }) => id !== "bid_competition");
-  for (const { page_url: _, ...other } of others) assert.deepEqual(other, COMMITTED.indicators[other.id].overview);
+  for (const { page_url: _, records_read: __, ...other } of others) assert.deepEqual(other, COMMITTED.indicators[other.id].overview);
+  // The bid ledger's own dates come with its figures. An older ledger file gives one date for all of them.
+  assert.deepEqual(bids.records_read, { "DCAS list of bid tabulations": "2026-11-17", "Bid results from DOT, DEP and DCAS": "2026-12-26" });
+  const { source_reads: _reads, ...undated } = indicator;
+  const older = { BID_LEDGER_STORE: { competition: async () => ({ schema: "cityscroll.bid_ledger_competition.v1", indicator: undated }) } };
+  assert.deepEqual((await callTool({ indicator: "bid_competition" }, older)).structuredContent.indicators[0].records_read, { "Bid results from DOT, DEP and DCAS": "2027-01-04" });
   const tool = (await callTool({ indicator: "bid_competition" }, env)).structuredContent;
   assert.equal(tool.indicators[0].figures.competition.single_bidder_solicitations, expected);
 
   for (const store of [{ competition: async () => { throw new Error("unavailable"); } }, { competition: async () => ({ schema: "other" }) }]) {
     const kept = await quietly(async () => (await handleProcurementOversight(get("/procurement/oversight?indicator=bid_competition"), { BID_LEDGER_STORE: store })).json());
-    const { page_url: _, ...detail } = kept.indicators[0];
+    const { page_url: _, records_read: __, ...detail } = kept.indicators[0];
     assert.deepEqual(detail, COMMITTED.indicators.bid_competition.detail);
   }
+});
+
+test("the notice timing finding is the one worked out from the last reading, with its dates and its agency rows", async () => {
+  const id = "city_record_notice_timing";
+  const indicator = structuredClone(COMMITTED.indicators[id]);
+  for (const form of ["overview", "detail"]) indicator[form].figures.notices.read += 507;
+  indicator.source_reads = { read_on: "2026-12-29", sources: [{ source: "City Record notices", read_on: "2026-12-29" }] };
+  const live = { schema: "cityscroll.oversight_findings.v1", indicators: { [id]: indicator, a_later_finding: {} } };
+  const env = { OVERSIGHT_FINDINGS_LIVE: live, BID_LEDGER_STORE: { competition: async () => { throw new Error("unavailable"); } } };
+  await quietly(async () => {
+    const all = await (await handleProcurementOversight(get("/procurement/oversight"), env)).json();
+    const notices = all.indicators.find((row) => row.id === id);
+    assert.equal(notices.figures.notices.read, COMMITTED.indicators[id].overview.figures.notices.read + 507);
+    assert.deepEqual(notices.records_read, { "City Record notices": "2026-12-29" });
+    const tool = (await callTool({ indicator: id }, env)).structuredContent;
+    assert.equal(tool.freshness.as_of, "2026-12-29");
+    // A bid store that throws before it answers leaves the notice figures in place.
+    const broken = { ...env, BID_LEDGER_STORE: {} };
+    assert.equal((await callTool({ indicator: id }, broken)).structuredContent.freshness.as_of, "2026-12-29");
+    // The agency table comes from the same reading, and does not ask for the bid figures.
+    indicator.agency_rows = { ...indicator.agency_rows, agencies: 3, rows: indicator.agency_rows.rows.slice(0, 3) };
+    const rows = await handleProcurementOversight(get(`/procurement/oversight?indicator=${id}&agency_rows=1`), env);
+    assert.equal(rows.status, 200);
+    assert.equal((await rows.json()).coverage.next_offset, null);
+    for (const bad of [{ schema: "other" }, { ...live, indicators: { [id]: { ...indicator, source_reads: undefined } } }]) {
+      const kept = await (await handleProcurementOversight(get(`/procurement/oversight?indicator=${id}`), { ...env, OVERSIGHT_FINDINGS_LIVE: bad })).json();
+      assert.equal(kept.indicators[0].figures.notices.read, COMMITTED.indicators[id].detail.figures.notices.read);
+    }
+  });
 });
 
 test("the published bid figures are read from the data store under their own schema", async () => {
