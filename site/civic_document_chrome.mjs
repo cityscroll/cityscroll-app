@@ -68,20 +68,21 @@ function searchMark() {
 /**
  * Primary routes, with the catalog key each label is read from. Documents that
  * load i18n.js translate the label in place through data-i18n; documents built
- * per language pass `translate` instead. "Browse" and "Primary" have no short
- * key of their own: the guide binds any phrase that matches a short key, so a
- * new one would change the identity of guide sentences already translated.
+ * per language pass `translate` instead. "Primary" has no short key of its own:
+ * the guide binds any phrase that matches a short key, so a new one would
+ * change the identity of guide sentences already translated.
  */
 const MAST_ROUTES = Object.freeze([
+  ["leads", "Leads", "nav_leads"],
   ["now", "Now", "now_title"],
   ["near-you", "Near you", "near_you_entry_title"],
   ["following", "Following", "tab_alerts"],
-  ["browse", "Browse", "guide_text_3227aa9666253f7a"],
+  ["browse", "Records", "nav_records"],
 ]);
 
 /**
- * The one header every hub document carries. Its mark opens the hub's own home,
- * /browse/; the site root belongs to the organization's front door.
+ * The one header every hub document carries. Its mark opens the hub's first
+ * page, /leads/; the site root belongs to the organization's front door.
  */
 export function renderCivicDocumentMast({ current, siteBase = "", surfaceClass = "", scope = null, translate = value => value } = {}) {
   const base = String(siteBase || "").replace(/\/$/, "");
@@ -96,7 +97,7 @@ export function renderCivicDocumentMast({ current, siteBase = "", surfaceClass =
     .join(" ");
   const classes = classNames("document-mast", surfaceClass);
   return `<header class="${esc(classes)}"><div class="document-mast-inner">
-    <a class="document-brand brand-lockup home" href="${esc(`${base}/browse/`)}" aria-label="${esc(translate("CityScroll Data Hub"))}" data-i18n-aria="brand_hub_aria">${brandMark()}<span>CityScroll</span></a>
+    <a class="document-brand brand-lockup home" href="${esc(`${base}/leads/`)}" aria-label="${esc(translate("CityScroll Data Hub"))}" data-i18n-aria="brand_hub_aria">${brandMark()}<span>CityScroll</span></a>
     <nav class="document-nav" aria-label="${esc(translate("Primary"))}" data-i18n-aria="guide_text_efe10c80ec8a9f38">${links}</nav>
   </div></header>`;
 }

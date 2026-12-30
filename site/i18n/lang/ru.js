@@ -3898,6 +3898,8 @@
     back_home_aria: "Вернуться на главную CityScroll",
     brand_home_aria: "Главная страница CityScroll",
     brand_hub_aria: "Центр данных CityScroll",
+    nav_leads: "Зацепки",
+    nav_records: "Записи",
     back_to_crol: "← Вернуться в CityScroll",
     home_link: "Главная",
     data_page_h1: "Данные",

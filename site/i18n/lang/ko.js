@@ -3872,6 +3872,8 @@
     back_home_aria: "CityScroll 홈으로 돌아가기",
     brand_home_aria: "CityScroll 홈",
     brand_hub_aria: "CityScroll 데이터 허브",
+    nav_leads: "단서",
+    nav_records: "기록",
     back_to_crol: "← CityScroll로 돌아가기",
     home_link: "홈",
     data_page_h1: "데이터",

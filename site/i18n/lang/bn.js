@@ -3867,6 +3867,8 @@
     back_home_aria: "CityScroll হোমে ফিরে যান",
     brand_home_aria: "CityScroll হোম",
     brand_hub_aria: "CityScroll ডেটা হাব",
+    nav_leads: "সূত্র",
+    nav_records: "রেকর্ড",
     back_to_crol: "← CityScroll-এ ফিরে যান",
     home_link: "হোম",
     data_page_h1: "উপাত্ত",

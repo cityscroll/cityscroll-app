@@ -165,7 +165,7 @@ test("both account pages sit in the site's header and footer, styled from the si
     const header = document.querySelectorAll("header.document-mast");
     assert.equal(header.length, 1, path);
     assert.deepEqual([...header[0].querySelectorAll("nav a")].map((link) => link.textContent.trim()),
-      ["Now", "Near you", "Following", "Browse", "Search"]);
+      ["Leads", "Now", "Near you", "Following", "Records", "Search"]);
     // The page can be served on another host, so nothing shared may be relative.
     for (const link of document.querySelectorAll("header a, footer a, link[rel=stylesheet]")) {
       assert.match(link.getAttribute("href"), /^https:\/\/(?:cityscroll\.org\/|fonts\.googleapis\.com\/)/, path);

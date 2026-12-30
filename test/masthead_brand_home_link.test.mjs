@@ -25,9 +25,9 @@ function* walkHtml(dir) {
 
 const BRAND_LOCKUP_OPEN = /<([a-z0-9]+)\b[^>]*\bclass="[^"]*\bbrand-lockup\b[^"]*"[^>]*>/g;
 // The application's masthead opens the site root; every document header opens
-// the hub's own home, because the root belongs to the front door.
-const HOME_HREFS = new Set(["/", "/index.html", "index.html", "/browse/"]);
-const LOCALIZED_HOME = /^\/(?:browse\/)?\?lang=(.+)$/;
+// the hub's first page (/leads/), because the root belongs to the front door.
+const HOME_HREFS = new Set(["/", "/index.html", "index.html", "/leads/"]);
+const LOCALIZED_HOME = /^\/(?:leads\/)?\?lang=(.+)$/;
 
 function brandLockupAnchors(html) {
   // Anchor lockups: match the full <a ...>...</a> span (brand lockups never nest anchors).
@@ -112,7 +112,7 @@ for (const rel of ["following/index.html", "near-you/index.html", "search/index.
       a.classes.split(/\s+/).includes("document-brand"),
     );
     assert.equal(anchors.length, 1, `${rel}: one document-brand lockup`);
-    assert.equal(anchors[0].href, "/browse/", `${rel}: document-brand destination`);
+    assert.equal(anchors[0].href, "/leads/", `${rel}: document-brand destination`);
     assert.match(anchors[0].tag, /aria-label="CityScroll Data Hub"/, `${rel}: accessible name`);
     assert.match(anchors[0].tag, /data-i18n-aria="brand_hub_aria"/, `${rel}: translated accessible name`);
     assert.match(anchors[0].inner, /<svg class="brand-mark"[^>]*aria-hidden="true"/);
@@ -122,8 +122,8 @@ for (const rel of ["following/index.html", "near-you/index.html", "search/index.
 
 test("renderCivicDocumentMast: shared builder emits the CityScroll Data Hub lockup", () => {
   for (const [options, home] of [
-    [{ current: "browse" }, "/browse/"],
-    [{ current: "following", siteBase: "/preview" }, "/preview/browse/"],
+    [{ current: "browse" }, "/leads/"],
+    [{ current: "following", siteBase: "/preview" }, "/preview/leads/"],
   ]) {
     const html = renderCivicDocumentMast(options);
     const anchors = brandLockupAnchors(html).filter((a) =>

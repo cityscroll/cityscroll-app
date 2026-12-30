@@ -481,7 +481,7 @@ ${renderCivicDocumentAssets("/")}
 <meta property="og:image" content="https://cityscroll.org/assets/brand/cityscroll-social-card.png">
 </head>
 <body><a class="skip" href="#main">Skip to content</a>
-${renderCivicDocumentMast()}
+${renderCivicDocumentMast({ current: "leads" })}
 <div class="leads">
 <main id="main" tabindex="-1" data-leads-total="${view.total}">
 <div class="leads-hero">

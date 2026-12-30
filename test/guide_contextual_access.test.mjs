@@ -62,13 +62,14 @@ test("an unknown help topic fails closed rather than inventing a destination", (
 test("shared document mast stays timeline-and-action focused while footer carries Guide and Ask with AI", () => {
   const mast = renderCivicDocumentMast({ current: "browse" });
   assert.deepEqual(primaryNavHrefs(mast), [
+    "/leads/",
     "/now/",
     "/near-you/",
     "/following/",
     "/browse/",
     "/search/",
   ]);
-  assert.match(mast, /<a aria-current="page" href="\/browse\/"[^>]*>Browse<\/a>/);
+  assert.match(mast, /<a aria-current="page" href="\/browse\/"[^>]*>Records<\/a>/);
   assert.doesNotMatch(mast, /href="\/guide\/"/);
   assert.doesNotMatch(mast, /href="\/use-with-ai\/"/);
 
@@ -135,7 +136,7 @@ test("calendar handoff, connection evidence, as-of, and empty collections each g
 test("guide documents keep timeline-and-action primary nav and link Guide, Ask with AI, and About in footer", () => {
   const { home: homeSource, articles } = loadGuide();
   const html = renderGuideHome(homeSource, articles);
-  assert.deepEqual(primaryNavHrefs(html), ["/now/", "/near-you/", "/following/", "/browse/", "/search/"]);
+  assert.deepEqual(primaryNavHrefs(html), ["/leads/", "/now/", "/near-you/", "/following/", "/browse/", "/search/"]);
   assert.match(html, /<a href="\/about.html">About the data<\/a>/);
   assert.match(html, /<a href="\/guide\/">Guide<\/a>/);
   assert.match(html, /class="ask-with-ai-link"/);
