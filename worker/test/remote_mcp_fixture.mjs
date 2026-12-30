@@ -449,12 +449,12 @@ export function createRemoteMcpFixtureEnv() {
             members: {
               "oath-trial-calendar": "20261229T031402Z-fixture00001",
               "pdc-calendar": "20261228T194814Z-fixture00002",
-              "bsa-calendar": "20261228T200000Z-fixture00027",
             },
           },
           land_use: {
             group_name: "land_use",
             members: {
+              "bsa-calendar": "20261228T200000Z-fixture00027",
               "property-domain": "20261228T134616Z-fixture00003",
             },
           },

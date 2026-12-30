@@ -97,7 +97,7 @@ export const RESIDUAL_FAMILY_DOCUMENTS = Object.freeze({
 export const residualGroupName = (family) => `residual_${family.replaceAll("-", "_")}`;
 export const residualMemberId = (stem) => stem.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
-const GROUP_REQUIRED_MEMBERS = Object.freeze({
+export const GROUP_REQUIRED_MEMBERS = Object.freeze({
   ...Object.fromEntries(Object.entries(RESIDUAL_FAMILY_DOCUMENTS).map(([family, stems]) => [
     residualGroupName(family),
     Object.freeze(stems.map(residualMemberId)),

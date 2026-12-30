@@ -180,6 +180,9 @@ const ORGANIZATION_INPUTS = Object.freeze({
   appointments: "appointments",
 });
 
+/** The kinds the organizations answer dates. The one named "organizations" is given only when no input says when it was read. */
+export const ORGANIZATION_KINDS = Object.freeze([...new Set(Object.values(ORGANIZATION_INPUTS))]);
+
 /** The sources behind the oversight findings, as the published figures name them, by the kind that dates them. */
 export const OVERSIGHT_SOURCES = Object.freeze({
   "Checkbook NYC contracts": "oversight_contracts",
