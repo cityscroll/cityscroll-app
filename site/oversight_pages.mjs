@@ -22,13 +22,6 @@ import {
 export const OVERSIGHT_PAGE_PATH = "site/oversight/index.html";
 export const OVERSIGHT_FINDING_PAGES_PATH = "site/data/procurement_oversight_pages.json";
 export const LLMS_TEXT_PATH = "site/llms.txt";
-/** The one finding whose figures come from the published bid records. */
-/** The findings a job publishes again between builds of the site. */
-export const REFRESHED_FINDING_SLUGS = Object.freeze([
-  "bid_competition", "city_record_notice_timing", "capital_project_overruns", "audit_recommendation_accountability",
-  "purchase_order_threshold_bunching", "sub_vendor_reporting", "renewal_chains", "registration_retroactivity",
-  "award_method_drift", "market_concentration",
-].map((id) => PROCUREMENT_OVERSIGHT_PAGE_SLUGS[id]));
 
 const MONTHS = [
   "January", "February", "March", "April", "May", "June",
@@ -673,7 +666,7 @@ const MEASURES = [
       };
     },
     note: () => "Unrelated firms share a building, a law firm or a registered agent. A candidate is a lead to check.",
-    read: (v) => ({ label: "Records read", on: v.leads_as_of }),
+    read: (v, reads) => ({ label: "Records read", on: reads.read_on }),
     sources: [
       ["Doing Business Database, NYC Open Data", "https://data.cityofnewyork.us/d/72mk-a8z7"],
       ["Active corporations, New York State", "https://data.ny.gov/d/n9v6-gdp6"],
