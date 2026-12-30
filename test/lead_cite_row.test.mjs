@@ -65,7 +65,7 @@ test("lead page cite row includes Copy link, Copy dated link, Copy citation (wit
   assert.ok(row, "cite row missing on lead page");
 
   const controls = [...row.matchAll(/data-cite-control="([a-z-]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(controls, ["plain-link", "dated-link", "citation", "sources-csv", "sources-json"]);
+  assert.deepEqual(controls, ["plain-link", "dated-link", "citation", "sources-csv", "sources-json", "card-svg", "card-png"]);
 
   const plainCopy = row.match(/data-cite-control="plain-link"[^>]*data-copy-text="([^"]+)"/)?.[1];
   const datedCopy = row.match(/data-cite-control="dated-link"[^>]*data-copy-text="([^"]+)"/)?.[1];

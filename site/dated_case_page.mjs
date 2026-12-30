@@ -19,6 +19,7 @@ import { officialSourceLink } from "./affordance_grammar.mjs";
 import { renderLeadCiteOrReproduce } from "./cite_or_reproduce.mjs";
 import { renderCivicDocumentAssets, renderCivicDocumentMast, renderNodeFooter } from "./civic_document_chrome.mjs";
 import { LEADS_PAGE_PATH } from "./leads_page.mjs";
+import { renderVideoCardSvg } from "./video_card.mjs";
 
 const FORMAT_DAY = new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "short", day: "numeric", year: "numeric" });
 const SAFE_CASE_ID = /^(?:crol-\d+|pin-[A-Z0-9]+|bbl-\d{10}|po-[A-Z0-9]+)(?:--(?:crol-\d+|pin-[A-Z0-9]+|bbl-\d{10}|po-[A-Z0-9]+))?$/;
@@ -125,6 +126,8 @@ export function renderDatedCasePage(item, { band, leadTitle = "", inputSha256 = 
   const plainPath = `/case/${item.id}`;
   const canonicalUrl = `https://cityscroll.org${plainPath}`;
   const datedUrl = `${canonicalUrl}@${band.resolved_day}`;
+  const cardSvgPath = `/case/${item.id}@${band.resolved_day}/card.svg`;
+  const cardSvgUrl = `https://cityscroll.org${cardSvgPath}`;
   const labelNote = LEAD_LABEL_MEANINGS[item.label] || "";
   const citeSources = (item.sources || []).map((src) => ({
     publisher: src.publisher,
@@ -138,6 +141,7 @@ export function renderDatedCasePage(item, { band, leadTitle = "", inputSha256 = 
     datedUrl,
     readDate: band.resolved_day,
     sources: citeSources,
+    cardSvgHref: cardSvgPath,
     downloadStem: item.id,
     headingId: "case-cite-heading",
   });
@@ -157,6 +161,11 @@ ${item.timeline.map((step) => `<li>${dayHtml(step.date)} — ${esc(step.event)} 
 <meta name="description" content="${esc(heading)}">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="${esc(canonicalUrl)}">
+<meta property="og:image" content="${esc(cardSvgUrl)}">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${esc(cardSvgUrl)}">
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 ${renderCivicDocumentAssets("/")}
 <style>${STYLE}</style>${inputSha256 ? `\n<meta name="input-sha256" content="${esc(inputSha256)}">` : ""}
@@ -191,6 +200,22 @@ ${renderNodeFooter({ developerLinks: '<a href="/api.html">API and feeds</a>' })}
 <script type="module" src="/cite_or_reproduce_client.mjs"></script>
 </body></html>
 `;
+}
+
+/** Render the 1920x1080 SVG video card for one case. */
+export function renderCaseCardSvg(item, { readDay, datedDay, leadDetail = null } = {}) {
+  const heading = renderStatement(item.statement, item.sides) || item.id;
+  const dayValue = datedDay || readDay || item.sources?.[0]?.read_on || "";
+  const datedUrl = dayValue ? `https://cityscroll.org/case/${item.id}@${dayValue}` : `https://cityscroll.org/case/${item.id}`;
+  const outOfLine = leadDetail
+    ? `${leadDetail.count.toLocaleString("en-US")} out of ${leadDetail.out_of.toLocaleString("en-US")} ${leadDetail.out_of_label}`
+    : (item.mismatch_kind || "");
+  return renderVideoCardSvg({
+    title: heading,
+    outOfLine,
+    readDate: readDay || dayValue,
+    datedUrl,
+  });
 }
 
 async function readJsonFrom(read, path) {
@@ -233,7 +258,7 @@ export async function handleDatedCasePage(request, route, { readDataPlane, notFo
   if (!SAFE_CASE_ID.test(route.id || "")) {
     return route.at !== null ? new Response("Invalid case identifier.", { status: 400, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } }) : notFound();
   }
-  // Redirect /case/<id>?as_of=YYYY-MM-DD -> /case/<id>@YYYY-MM-DD
+  // Redirect /case/<id>?as_of=YYYY-MM-DD -> /case/<id>@YYYY-MM-DD (and handle /case/<id>/card.svg)
   if (route.at === null) {
     const asOfRaw = url.searchParams.get("as_of");
     if (asOfRaw !== null) {
@@ -244,8 +269,32 @@ export async function handleDatedCasePage(request, route, { readDataPlane, notFo
           headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
         });
       }
-      const target = new URL(`/case/${route.id}@${validDay}`, url.origin);
-      return Response.redirect(target.toString(), 301);
+      const targetPath = route.card ? `/case/${route.id}@${validDay}/card.svg` : `/case/${route.id}@${validDay}`;
+      return Response.redirect(new URL(targetPath, url.origin).toString(), 301);
+    }
+    if (route.card) {
+      const historyRes = await readJsonFrom(readDataPlane, `/${LEAD_HISTORY_PATH}`);
+      const latestRow = historyRes.ok && Array.isArray(historyRes.data?.days) && historyRes.data.days.length
+        ? historyRes.data.days[historyRes.data.days.length - 1]
+        : null;
+      const latestCase = await readCaseFromHistoryRow(readDataPlane, latestRow, route.id);
+      if (!latestCase || (latestCase.label !== "accepted" && latestCase.label !== "candidate")) return notFound();
+      let leadDetail = null;
+      if (latestRow && isSha256Hex(latestRow.lead_file)) {
+        const leadRes = await readJsonFrom(readDataPlane, `/${LEAD_HISTORY_OBJECTS_PREFIX}${latestRow.lead_file}`);
+        if (leadRes.ok) {
+          try { leadDetail = projectLeadDetail(leadRes.data, latestCase.lead); } catch { leadDetail = null; }
+        }
+      }
+      const svg = renderCaseCardSvg(latestCase, { readDay: latestRow?.day || latestCase.sources?.[0]?.read_on || "", datedDay: latestRow?.day || "", leadDetail });
+      return new Response(request.method === "HEAD" ? null : svg, {
+        status: 200,
+        headers: {
+          "Content-Type": "image/svg+xml; charset=utf-8",
+          "Cache-Control": "public, max-age=300",
+          "X-Content-Type-Options": "nosniff",
+        },
+      });
     }
     return notFound();
   }
@@ -289,6 +338,22 @@ export async function handleDatedCasePage(request, route, { readDataPlane, notFo
     if (latestLeadRes.ok) latestLead = projectLeadDetail(latestLeadRes.data, datedCase.lead);
   } catch {
     datedLead = null;
+  }
+  if (route.card) {
+    const svg = renderCaseCardSvg(datedCase, {
+      readDay: resolved.resolved_day,
+      datedDay: resolved.resolved_day,
+      leadDetail: datedLead,
+    });
+    return new Response(request.method === "HEAD" ? null : svg, {
+      status: 200,
+      headers: {
+        "Content-Type": "image/svg+xml; charset=utf-8",
+        "Cache-Control": DATED_PAGE_CACHE_CONTROL,
+        "X-Robots-Tag": "noindex",
+        "X-Content-Type-Options": "nosniff",
+      },
+    });
   }
   const latestHeading = latestCase ? renderStatement(latestCase.statement, latestCase.sides) : (latestLead?.title || datedCase.id);
   const band = buildDatedBandModel({

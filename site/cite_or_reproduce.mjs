@@ -42,9 +42,12 @@ export const CITE_OR_REPRODUCE_STRINGS = Object.freeze({
   cite_view_as_of: "View as of another date",
   cite_sources_csv: "Sources (CSV)",
   cite_sources_json: "Sources (JSON)",
+  cite_download_card_svg: "Download card (SVG)",
+  cite_download_card_png: "Download card (PNG)",
   cite_link_copied: "Link copied",
   cite_dated_link_copied: "Dated link copied",
   cite_copied: "Citation copied",
+  cite_card_png_downloaded: "Card PNG downloaded",
   cite_dated_guarantee: "The dated link keeps showing this read, even after newer reads are published.",
   cite_text_source: "Source: {source}.",
   cite_text_record_date: "Record date: {date}.",
@@ -284,6 +287,7 @@ export function renderLeadCiteOrReproduce({
   datedUrl = "",
   readDate = null,
   sources = [],
+  cardSvgHref = "",
   downloadStem = "lead",
   lang = "en",
   headingId = "cite-reproduce-heading",
@@ -312,6 +316,11 @@ export function renderLeadCiteOrReproduce({
     const jsonHref = `data:application/json;charset=utf-8,${encodeURIComponent(formatSourcesJson(sources))}`;
     controls.push(`<a class="act cite-reproduce-control" ${CITE_CONTROL_ATTR}="sources-csv" download="${escape(`${stem}-sources.csv`)}" href="${escape(csvHref)}" data-i18n="cite_sources_csv">${escape(t("cite_sources_csv"))}</a>`);
     controls.push(`<a class="act cite-reproduce-control" ${CITE_CONTROL_ATTR}="sources-json" download="${escape(`${stem}-sources.json`)}" href="${escape(jsonHref)}" data-i18n="cite_sources_json">${escape(t("cite_sources_json"))}</a>`);
+  }
+  const cleanCardHref = clean(cardSvgHref);
+  if (cleanCardHref) {
+    controls.push(`<a class="act cite-reproduce-control" ${CITE_CONTROL_ATTR}="card-svg" download="${escape(`${stem}-card.svg`)}" href="${escape(cleanCardHref)}" data-i18n="cite_download_card_svg">${escape(t("cite_download_card_svg"))}</a>`);
+    controls.push(`<button type="button" class="act cite-reproduce-control" ${CITE_CONTROL_ATTR}="card-png" data-card-svg-href="${escape(cleanCardHref)}" data-card-filename="${escape(`${stem}-card.png`)}" data-cite-copied="${escape(t("cite_card_png_downloaded"))}" data-i18n="cite_download_card_png">${escape(t("cite_download_card_png"))}</button>`);
   }
   const classes = ["cite-reproduce", extraClass].filter(Boolean).join(" ");
   return `<section class="${escape(classes)}" ${CITE_OR_REPRODUCE_ATTR}="1" data-export-class="object_actions" aria-labelledby="${escape(headingId)}">` +
