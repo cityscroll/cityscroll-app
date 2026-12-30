@@ -8,6 +8,8 @@
     "site/action_outcome_prompt.mjs",
     "site/action_path_v0.mjs",
     "site/action_registry.js",
+    "site/add_to_thread_client.mjs",
+    "site/add_to_thread.mjs",
     "site/address_geocoder.mjs",
     "site/address_geography_refresh.mjs",
     "site/admin_code_search.mjs",

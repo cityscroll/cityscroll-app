@@ -31,6 +31,7 @@ import {
   projectLeadsOverview,
 } from "../capabilities/leads.mjs";
 import { officialSourceLink } from "./affordance_grammar.mjs";
+import { ADD_TO_THREAD_STYLE, renderAddToThreadControl } from "./add_to_thread.mjs";
 import { buildLeadAssistantPrompts, renderAssistantPromptsSection } from "./assistant_prompts.mjs";
 import { renderLeadCiteOrReproduce } from "./cite_or_reproduce.mjs";
 import { renderCivicDocumentAssets, renderCivicDocumentMast, renderNodeFooter } from "./civic_document_chrome.mjs";
@@ -165,6 +166,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--font-
 .assistant-prompt-card h3{font-size:1rem;margin:0 0 8px}
 .assistant-prompt-text{margin:0 0 10px;padding:12px;border-radius:8px;background:var(--paper-2);border:1px solid var(--rule);font:400 .85rem/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
 .lead-doc .node-footer{margin-top:48px}
+${ADD_TO_THREAD_STYLE}
 @media(max-width:720px){
 .lead-doc{padding:0 18px 56px}
 .lead-card{padding:16px 18px}
@@ -510,6 +512,7 @@ ${datedBandHtml(dated)}
 <h1>${esc(lead.title)}</h1>
 <p class="lead-out-of" data-lead-read="${esc(days.join(" "))}"><b data-lead-count="${esc(lead.count)}">${esc(number(lead.count))}</b> out of <b data-lead-out-of="${esc(lead.out_of)}">${esc(number(lead.out_of))}</b> ${esc(lead.out_of_label)}, ${readOnPhrase(days)}.</p>${newSinceHtml}
 <div class="lead-actions"><a class="lead-follow-link" href="/following/?lens=lead&amp;lead_slug=${esc(lead.slug)}" data-follow-lead="${esc(lead.slug)}">Follow this lead</a><a class="lead-feed-link" href="/leads/${esc(lead.slug)}/feed.xml" data-lead-feed-link>Atom feed</a></div>
+${renderAddToThreadControl({ address: canonicalUrl })}
 </header>
 ${partsSectionHtml(lead)}
 ${nameMatchesSectionHtml(lead)}
@@ -526,7 +529,8 @@ ${citeRow}
 </main>
 ${renderNodeFooter({ developerLinks: '<a href="/api.html">API and feeds</a>' })}
 </div>
-<script type="module" src="/cite_or_reproduce_client.mjs"></script>${hasRetroactivePanels ? `\n${renderRetroactiveLivePanelsScript()}` : ""}
+<script type="module" src="/cite_or_reproduce_client.mjs"></script>
+<script type="module" src="/add_to_thread_client.mjs"></script>${hasRetroactivePanels ? `\n${renderRetroactiveLivePanelsScript()}` : ""}
 </body></html>
 `;
 }
