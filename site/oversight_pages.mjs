@@ -24,7 +24,9 @@ export const OVERSIGHT_FINDING_PAGES_PATH = "site/data/procurement_oversight_pag
 export const LLMS_TEXT_PATH = "site/llms.txt";
 /** The one finding whose figures come from the published bid records. */
 /** The findings a job publishes again between builds of the site. */
-export const REFRESHED_FINDING_SLUGS = Object.freeze([PROCUREMENT_OVERSIGHT_PAGE_SLUGS.bid_competition, PROCUREMENT_OVERSIGHT_PAGE_SLUGS.city_record_notice_timing]);
+export const REFRESHED_FINDING_SLUGS = Object.freeze([
+  "bid_competition", "city_record_notice_timing", "capital_project_overruns", "audit_recommendation_accountability",
+].map((id) => PROCUREMENT_OVERSIGHT_PAGE_SLUGS[id]));
 
 const MONTHS = [
   "January", "February", "March", "April", "May", "June",
