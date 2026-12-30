@@ -24,7 +24,7 @@
     },
     "publisher": {
       "source_type": "published_hearing",
-      "checked_vintage": "2026-12-28"
+      "checked_vintage": "2026-12-30"
     }
   },
   "legal_basis_by_stage": {
@@ -67,12 +67,12 @@
     "generated_at": "2026-12-10T22:46:39.021Z",
     "as_of": "2026-12-10T22:46:39.021Z",
     "source_vintages": {
-      "hearings_generated_at": "2026-12-28T19:48:05.861Z"
+      "hearings_generated_at": "2026-12-30T15:25:02.169Z"
     }
   },
   "published_next_defaults": {
     "checked": true,
-    "checked_vintage": "2026-12-28",
+    "checked_vintage": "2026-12-30",
     "source": "land_upcoming_hearings",
     "source_id": null,
     "label": null,
@@ -487,7 +487,7 @@
       "published_next_opportunity": {
         "status": "published",
         "checked": true,
-        "checked_vintage": "2026-12-28",
+        "checked_vintage": "2026-12-30",
         "source_id": "341f51a3-43d4-f011-8544-001dd80340cd",
         "source": "zap-api-milestones",
         "label": "Review Session - Pre-Hearing Review / Post Referral",
@@ -1749,7 +1749,7 @@
       "published_next_opportunity": {
         "status": "published",
         "checked": true,
-        "checked_vintage": "2026-12-28",
+        "checked_vintage": "2026-12-30",
         "source_id": null,
         "source": "zap-api-dispositions",
         "label": null,
@@ -2074,7 +2074,7 @@
       "published_next_opportunity": {
         "status": "published",
         "checked": true,
-        "checked_vintage": "2026-12-28",
+        "checked_vintage": "2026-12-30",
         "source_id": "f7663498-f3f9-ef11-9341-001dd80644b1",
         "source": "zap-api-milestones",
         "label": "Review Session - Pre-Hearing Review / Post Referral",
@@ -2277,7 +2277,7 @@
       "published_next_opportunity": {
         "status": "published",
         "checked": true,
-        "checked_vintage": "2026-12-28",
+        "checked_vintage": "2026-12-30",
         "source_id": "839aff5e-da71-ee11-8dee-001dd804e004",
         "source": "zap-api-milestones",
         "label": "Review Session - Pre-Hearing Review / Post Referral",
@@ -2355,7 +2355,7 @@
       "published_next_opportunity": {
         "status": "published",
         "checked": true,
-        "checked_vintage": "2026-12-28",
+        "checked_vintage": "2026-12-30",
         "source_id": "7e644060-d20f-f011-bae2-001dd80db62a",
         "source": "zap-api-milestones",
         "label": "Review Session - Pre-Hearing Review / Post Referral",
@@ -2420,7 +2420,7 @@
       "published_next_opportunity": {
         "status": "published",
         "checked": true,
-        "checked_vintage": "2026-12-28",
+        "checked_vintage": "2026-12-30",
         "source_id": "55c89b39-4642-f011-877a-001dd806295a",
         "source": "zap-api-milestones",
         "label": "Review Session - Pre-Hearing Review / Post Referral",
@@ -2490,7 +2490,7 @@
       "published_next_opportunity": {
         "status": "published",
         "checked": true,
-        "checked_vintage": "2026-12-28",
+        "checked_vintage": "2026-12-30",
         "source_id": "a7aba63e-2563-f011-bec2-001dd80c29f4",
         "source": "zap-api-milestones",
         "label": "Review Session - Pre-Hearing Review / Post Referral",
@@ -2629,7 +2629,7 @@
       "published_next_opportunity": {
         "status": "published",
         "checked": true,
-        "checked_vintage": "2026-12-28",
+        "checked_vintage": "2026-12-30",
         "source_id": "3c531217-7135-ef11-840a-001dd8306c80",
         "source": "zap-api-milestones",
         "label": "Review Session - Pre-Hearing Review / Post Referral",
@@ -2712,7 +2712,7 @@
       "published_next_opportunity": {
         "status": "published",
         "checked": true,
-        "checked_vintage": "2026-12-28",
+        "checked_vintage": "2026-12-30",
         "source_id": "53035f43-9098-ef11-ac21-001dd8055a8b",
         "source": "zap-api-milestones",
         "label": "Review Session - Pre-Hearing Review / Post Referral",
@@ -2784,7 +2784,7 @@
       "published_next_opportunity": {
         "status": "published",
         "checked": true,
-        "checked_vintage": "2026-12-28",
+        "checked_vintage": "2026-12-30",
         "source_id": null,
         "source": "zap-api-dispositions",
         "label": null,

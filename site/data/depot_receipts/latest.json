@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "depot_rederive",
-  "observed_on": "2026-12-29",
+  "observed_on": "2026-12-30",
   "class_changes": [],
   "class_changes_loud": [],
   "sources_count": 79,
@@ -1271,5 +1271,5 @@
       "realized_join_rate": null
     }
   ],
-  "registry_sha256": "68af85273bc4eb85dbe265655b3ccf95609adf8a9edb8ae410c710578149b598"
+  "registry_sha256": "54cc9f1b8ffea7d7e5f29b8819bde158d7a7cc954bd99ddffd6265457aaca368"
 }

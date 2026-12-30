@@ -1,21 +1,21 @@
 {
   "schema": "cityscroll.keyword_search_index.v1",
   "version": 1,
-  "generated_at": "2026-08-24T08:25:03.900Z",
+  "generated_at": "2026-12-30T00:37:43.637Z",
   "match_mode": "keyword",
   "representation": "family-sharded-compressed",
   "shard_schema": "cityscroll.keyword_search_index_shard.v1",
   "logical_index": {
-    "sha256": "c17d530c29389b521dbf1d0936613d1f2219bd98e894cd0257531be3e84a0f03",
-    "bytes": 16205518,
+    "sha256": "7ab192e013ae8c74e991c1dfaa288cd21999f8f11863f1367c347fdbd4e84819",
+    "bytes": 16277045,
     "family_count": 1,
-    "document_count": 8542
+    "document_count": 8582
   },
   "build_receipt": {
     "source_release": {
       "dataset_id": "legal-code",
-      "release_id": "20261130T092718Z-a4c65cea2763",
-      "sha256": "69103b902e9ebb329fa1b48cb6eb26e2a8baf26f47c810308f49e345e755b613"
+      "release_id": "20261230T003928Z-b73327c1e7e6",
+      "sha256": "7943310b9db8cd1a37965a0772cc3e9c9e2169e2d08c3c13bf5e428650d1df09"
     }
   },
   "coherence_receipt": null,
@@ -24,14 +24,14 @@
       "family": "legal_code",
       "path": "legal_code.json.br",
       "gzip_path": "legal_code.json.gz",
-      "document_count": 8542,
-      "uncompressed_bytes": 15043714,
-      "gzip_bytes": 1645097,
-      "brotli_bytes": 1228046,
-      "sha256": "b0cddcf489eee87ee92260a0c15da7e717d93b0a01b6002b49bd2f3a8b03f2bb",
-      "gzip_sha256": "c322d7427daf26b4722938641c8b3273f8c1bf2274214820661a3540cc40a3dd",
-      "brotli_sha256": "0ccc1214e31cf238ed78fe3a3c0721cafedd1b8fe16446a7112f75de35ff4f0f",
-      "receipt_sha256": "46423ffbc493c247fe52a4e31d80a251a4b1888f8eab7246d6aa119310c70bbc"
+      "document_count": 8582,
+      "uncompressed_bytes": 15109801,
+      "gzip_bytes": 1646031,
+      "brotli_bytes": 1233929,
+      "sha256": "7cb6a49bc6a59eb1ff752066d99aad46c17a7bb19bea02941a784c0991411f30",
+      "gzip_sha256": "81b21dcb61ec268f287dee282146954a5405bb01baa8da8cd9f7279ee5913a73",
+      "brotli_sha256": "992ab4edd735efb820ff906f4048696fea32a248445049e40ebb2ad7f5b6ad59",
+      "receipt_sha256": "14176cc4c8f58d937fdeb4292f8eae71d7ec53bf24d3b6fc5c2e03228e1a2248"
     }
   ]
 }
