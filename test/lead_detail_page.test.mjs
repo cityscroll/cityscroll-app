@@ -31,6 +31,7 @@ function site(body = text) {
             : new Response(body, { headers: { "content-type": "application/json" } });
         },
       },
+      DATA_PLANE_FETCH: async () => new Response("not found", { status: 404 }),
     },
   };
 }

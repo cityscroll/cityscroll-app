@@ -384,7 +384,8 @@ export function edgeRequestKind(urlValue) {
   if (browseFacet(url.pathname) || browseConcept(url.pathname) || browseObject(url.pathname) || browseRoute(url.pathname).kind === "landing") return "browse";
   if (capitalProjectRoute(url.pathname)) return capitalProjectRoute(url.pathname).kind === "project" ? "capital-project" : "capital-projects";
   if (mtaContractRoute(url.pathname)) return mtaContractRoute(url.pathname).kind === "contract" ? "mta-contract" : "mta-contracts";
-  if (leadsRoute(url.pathname)) return leadsRoute(url.pathname).kind === "lead" ? "lead" : "leads";
+  const leads = leadsRoute(url.pathname);
+  if (leads) return leads.kind === "front" || leads.kind === "feed" ? "leads" : leads.kind;
   if (caseDatedRoute(url.pathname)) return "case";
   if (oversightFindingRoute(url.pathname)) return "oversight-finding";
   if (cityYearReviewRoute(url.pathname)) return "city-year-review";
@@ -2769,7 +2770,7 @@ async function handleMtaContract(request, env, route) {
   });
 }
 
-/** The Leads front page and individual lead pages (including dated @YYYY-MM-DD snapshots). */
+/** The Leads front page, individual lead pages (including dated @YYYY-MM-DD snapshots), Atom feeds, and published case CSVs. */
 async function handleLeads(request, env, route) {
   const readRequest = request.method === "HEAD" ? new Request(request, { method: "GET" }) : request;
   const read = (path) => staticAsset(env, readRequest, path);
@@ -2786,7 +2787,7 @@ async function handleLeads(request, env, route) {
       notFound: () => pageNotFound(request, "/leads/", "All leads"),
     });
   }
-  if (route.kind === "lead") {
+  if (route.kind === "lead" || route.kind === "lead-cases-csv") {
     return handleLeadPage(request, route, {
       read,
       readDataPlane: (path) => publishedFile(env, path),
