@@ -455,6 +455,9 @@
       "after": [
         "source-contract-docs",
         "depot-registry"
+      ],
+      "prepared_like_pull_request_ci": [
+        "procurement-read-model"
       ]
     },
     {
