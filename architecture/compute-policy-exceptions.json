@@ -2802,7 +2802,7 @@
       "expires_at": "2027-12-31",
       "path": "tools/publish_data_release.mjs",
       "symbol": "main",
-      "code_digest": "6f3660a68bc380c9bfa3ac0714ba98f2a19c4d2806233e88e92c52bd09bdb5a0"
+      "code_digest": "e7eb003ca2d9629534376acb8ecaec85d508293c865758be23309ebe4e2b8fad"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2849,7 +2849,7 @@
       "expires_at": "2027-12-31",
       "path": "tools/publish_data_release.mjs",
       "symbol": "<module>",
-      "code_digest": "d97745c9f7a17e7d8c522d868a2f6ecfdb235542f77591c3127ee70f4ebc13c9"
+      "code_digest": "91e8f7c9d22325e3728af9241f28a951244a09679235bb8b0b3ba8aebf3f9598"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -14945,7 +14945,7 @@
       "expires_at": "2027-12-31",
       "path": "tools/publish_data_release.mjs",
       "symbol": "publishDatasetRelease",
-      "code_digest": "2e8b54925e164c118e865f11272c5011d6802feda95b52bb1518a3a4304309d3"
+      "code_digest": "dfdf07be87e9e575acf7b329a1f69c127868672e56a058e090411fc2549cc7f7"
     }
   ]
 }

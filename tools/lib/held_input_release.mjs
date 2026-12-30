@@ -93,11 +93,25 @@ const BOARD_ACTIVITY_RELEASES = Object.freeze(["community-board-activity-lookup"
 // fails them. Pull request checks rebuild the board activity lookup before
 // they read it, so a pin left behind its two files fails nothing there: this
 // table is the only place that notices.
+//
+// Three more lookups are rebuilt every night and had no publisher until
+// December 30, 2026: Council matters, property sales by lot, and each board's
+// budget requests. Files built from them were committed beside pins that still
+// named the releases of early December.
 export const REBUILT_INPUT_RELEASES = Object.freeze([
   Object.freeze({ path: "site/data/community_board_land_positions.json", releases: BOARD_ACTIVITY_RELEASES }),
   Object.freeze({ path: "site/data/community_board_resolution_pilot.json", releases: BOARD_ACTIVITY_RELEASES }),
   Object.freeze({ path: "site/data/meetings_domain_observations.json", releases: ENTITY_RELEASES }),
+  Object.freeze({ path: "site/data/meeting_outcomes_snapshot.json", releases: Object.freeze(["legislative-matter-lookup"]) }),
   Object.freeze({ path: "site/data/people_domain_observations.json", releases: ENTITY_RELEASES }),
+  Object.freeze({
+    path: "site/data/procurement_evidence_capabilities.json",
+    releases: Object.freeze(["community-board-budget-register", "community-board-budget-requests-lookup"]),
+  }),
+  Object.freeze({
+    path: "site/data/property_domain_observations.json",
+    releases: Object.freeze([...ENTITY_RELEASES, "property-cross-domain-lookup", "property-resident-snapshot"]),
+  }),
   Object.freeze({ path: "site/data/rules_domain_observations.json", releases: ENTITY_RELEASES }),
   Object.freeze({ path: "worker/src/data/passport_ei_graph.json", releases: ENTITY_RELEASES }),
 ]);
@@ -132,6 +146,13 @@ export const HELD_RELEASE_DATASETS = Object.freeze([
     vintage_field: "generated_at",
   }),
   Object.freeze({
+    dataset_id: "community-board-budget-requests-lookup",
+    artifact_id: "community-board-budget-requests-lookup",
+    pin: LOOKUP_TAIL_PIN,
+    path: "site/data/community_board_budget_requests_lookup.json",
+    vintage_field: "generated_at",
+  }),
+  Object.freeze({
     dataset_id: "community-board-constellation-lookup",
     artifact_id: "community-board-constellation-lookup",
     pin: LOOKUP_TAIL_PIN,
@@ -155,6 +176,13 @@ export const HELD_RELEASE_DATASETS = Object.freeze([
     vintage_field: "generated_at",
   }),
   Object.freeze({
+    dataset_id: "legislative-matter-lookup",
+    artifact_id: "legislative-matter-lookup",
+    pin: LOOKUP_TAIL_PIN,
+    path: "site/data/legislative_matter_lookup.json",
+    vintage_field: "generated_at",
+  }),
+  Object.freeze({
     dataset_id: "notice-context-lookup",
     artifact_id: "notice-context-lookup",
     pin: LOOKUP_TAIL_PIN,
@@ -167,6 +195,13 @@ export const HELD_RELEASE_DATASETS = Object.freeze([
     pin: LOOKUP_TAIL_PIN,
     path: "site/data/process_conformance_lookup.json",
     vintage_field: "as_of",
+  }),
+  Object.freeze({
+    dataset_id: "property-cross-domain-lookup",
+    artifact_id: "property-cross-domain-lookup",
+    pin: LOOKUP_TAIL_PIN,
+    path: "site/data/property_cross_domain_lookup.json",
+    vintage_field: "generated_at",
   }),
 ]);
 

@@ -370,7 +370,8 @@ export async function replay() {
       if (!pinned || !seen) {
         // A release a step came to own after the channel was read. The two
         // evenings below still replay it, on a stand-in path.
-        allDatasets.push({ ...row, owner: step.owner, paths: [`site/data/pin-owner-replay/${row.dataset_id}.json`] });
+        const path = `site/data/pin-owner-replay/${row.dataset_id}.json`;
+        allDatasets.push({ ...row, owner: step.owner, path, paths: [path] });
         state.push({ dataset_id: row.dataset_id, owner: step.owner, pin_file: row.pin, group: "pin_row_not_recorded" });
         continue;
       }

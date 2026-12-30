@@ -136,6 +136,7 @@ export const BUILDERS = Object.freeze([
   "tools/build_district_activity.mjs",
   "tools/build_keyword_search_index.mjs",
   "tools/build_agency_entity_publication.mjs",
+  "tools/build_legislative_matter_documents.mjs",
 ]);
 
 export const BOARD_ACTIVITY_CHECK = "test/near_you_board_activity_evidence.test.mjs";
@@ -153,6 +154,7 @@ export const PULL_REQUEST_CHECKS = Object.freeze([
   Object.freeze(["--test", "test/map_exploration.test.mjs"]),
   Object.freeze(["--test", "test/notice_context_lookup.test.mjs"]),
   Object.freeze(["--test", BOARD_ACTIVITY_CHECK]),
+  Object.freeze(["--test", "test/civic_law_receipts_matter_document.test.mjs"]),
 ]);
 
 // The entity intelligence lookup carries the time it was built, and the agency

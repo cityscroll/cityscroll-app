@@ -689,6 +689,7 @@
         "tools/lib/linked_release_generation.mjs",
         "tools/lib/shared_meeting_publish_slim.mjs",
         "tools/refresh_retained_pin_generations.mjs",
+        "tools/take_shared_release_inputs.mjs",
         "worker/src/lib/data_plane_production_head.mjs"
       ]
     },
@@ -1288,7 +1289,8 @@
       ],
       "owner_files": [
         "tools/build_community_board_budget_requests_lookup.mjs",
-        "tools/build_near_you_pages.mjs"
+        "tools/build_near_you_pages.mjs",
+        "tools/lib/held_input_release.mjs"
       ],
       "served_reader_files": [
         "site/community_board_budget_requests.mjs",
@@ -1529,8 +1531,9 @@
       "owner_files": [
         "tools/build_legislative_matter_documents.mjs",
         "tools/capture_phc04_legislative_consequence.mjs",
-        "tools/lib/legislative_matter_lookup_checkout.mjs",
         "tools/lib/gated_release_outputs.mjs",
+        "tools/lib/held_input_release.mjs",
+        "tools/lib/legislative_matter_lookup_checkout.mjs",
         "tools/render_agenda_project_group_fixtures.mjs",
         "tools/render_legislative_matter_calendar_fixtures.mjs",
         "tools/render_legislative_matter_history_fixtures.mjs",
@@ -1935,6 +1938,7 @@
         "tools/build_property_disposition_cohort.mjs",
         "tools/build_property_ll48_lookup.mjs",
         "tools/lib/agency_source_identity_snapshot.mjs",
+        "tools/lib/held_input_release.mjs",
         "tools/lib/property_disposition_cohort.mjs"
       ],
       "served_reader_files": [
