@@ -213,7 +213,7 @@ def assert_hub_header_and_language(page: Page, name: str) -> None:
           };
         }"""
     )
-    assert len(layout["links"]) == 5, (name, layout["links"])
+    assert len(layout["links"]) == 6, (name, layout["links"])
     header = [layout["brand"], *layout["links"]]
     assert layout["language"], f"{name}: no language control in the footer or the notice strip"
     placed = [*header, layout["language"]]

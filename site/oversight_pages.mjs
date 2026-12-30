@@ -18,6 +18,7 @@ import {
   procurementOversightPageUrl,
   projectProcurementOversightIndicator,
 } from "../capabilities/procurement_oversight.mjs";
+import { renderCivicDocumentMast, renderNodeFooter } from "./civic_document_chrome.mjs";
 
 export const OVERSIGHT_PAGE_PATH = "site/oversight/index.html";
 export const OVERSIGHT_FINDING_PAGES_PATH = "site/data/procurement_oversight_pages.json";
@@ -1641,11 +1642,11 @@ ${STYLE}
 </style>${extra}
 </head>
 <body><a class="skip" href="#main">Skip to content</a>
-<header class="document-mast"><div class="document-mast-inner"><a class="document-brand brand-lockup home" href="/" aria-label="CityScroll home"><span>CityScroll</span></a><nav class="document-nav" aria-label="Primary"><a href="/now/">Now</a> <a href="/near-you/">Near you</a> <a href="/following/">Following</a> <a href="/browse/">Browse</a></nav></div></header>
+${renderCivicDocumentMast()}
 <div class="oversight">`;
 }
 
-const PAGE_FOOT = `<footer class="oversight-foot">CityScroll is an unofficial reading aid. <a href="/guide/">Guide</a> · <a class="ask-with-ai-link" href="/use-with-ai/">Ask with AI</a> · <a href="/about.html">About the data</a> · <a href="/api.html">API and feeds</a></footer>
+const PAGE_FOOT = `${renderNodeFooter({ extraClass: "oversight-foot", developerLinks: '<a href="/api.html">API and feeds</a>' })}
 </div>
 </body></html>
 `;

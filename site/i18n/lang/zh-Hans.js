@@ -3866,6 +3866,8 @@
     back_home_aria: "返回 CityScroll 首页",
     brand_home_aria: "CityScroll 首页",
     brand_hub_aria: "CityScroll 数据枢纽",
+    nav_leads: "线索",
+    nav_records: "记录",
     back_to_crol: "← 返回 CityScroll",
     home_link: "首页",
     data_page_h1: "数据",

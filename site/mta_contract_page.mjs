@@ -27,6 +27,7 @@ import {
   publishedDate,
   readOn,
 } from "../capabilities/mta_contracts.mjs";
+import { renderCivicDocumentMast, renderNodeFooter } from "./civic_document_chrome.mjs";
 
 const DATA_PATH = "/data/mta-yearly-contracts/";
 const HOME = "/mta-contracts/";
@@ -107,12 +108,12 @@ function page({ title, description, url, head = "", main }) {
 <meta property="og:image" content="https://cityscroll.org/assets/brand/cityscroll-social-card.png">
 </head>
 <body><a class="skip" href="#main">Skip to content</a>
-<header class="document-mast"><div class="document-mast-inner"><a class="document-brand brand-lockup home" href="/" aria-label="CityScroll home"><span>CityScroll</span></a><nav class="document-nav" aria-label="Primary"><a href="/now/">Now</a> <a href="/near-you/">Near you</a> <a href="/following/">Following</a> <a href="/browse/">Browse</a></nav></div></header>
+${renderCivicDocumentMast()}
 <div class="mta">
 <main id="main" tabindex="-1">
 ${main}
 </main>
-<footer class="mta-foot">CityScroll is an unofficial reading aid. <a href="/guide/">Guide</a> · <a class="ask-with-ai-link" href="/use-with-ai/">Ask with AI</a> · <a href="/about.html">About the data</a> · <a href="/api.html">API and feeds</a></footer>
+${renderNodeFooter({ extraClass: "mta-foot", developerLinks: '<a href="/api.html">API and feeds</a>' })}
 </div>
 </body></html>
 `;

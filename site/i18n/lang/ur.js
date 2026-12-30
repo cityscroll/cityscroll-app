@@ -3880,6 +3880,8 @@
     back_home_aria: "CityScroll کے ہوم پیج پر واپس جائیں",
     brand_home_aria: "CityScroll ہوم پیج",
     brand_hub_aria: "CityScroll ڈیٹا ہب",
+    nav_leads: "سراغ",
+    nav_records: "ریکارڈ",
     back_to_crol: "→ CityScroll پر واپس جائیں",
     home_link: "ہوم",
     data_page_h1: "ڈیٹا",

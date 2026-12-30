@@ -11,13 +11,22 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 
+import { capitalProjectIndex, capitalProjectView } from "../capabilities/capital_projects.mjs";
+import { mtaContractIndex, mtaEntryView } from "../capabilities/mta_contracts.mjs";
 import { buildAgencyConstellationView, renderAgencyConstellationDocument } from "../site/agency_constellation.mjs";
 import { renderCapabilityPageShell } from "../site/capability_ui_shell.mjs";
+import { renderCapitalProjectPage, renderCapitalProjectSearch } from "../site/capital_project_page.mjs";
 import * as chrome from "../site/civic_document_chrome.mjs";
+import { renderLeadsFrontPage } from "../site/leads_page.mjs";
+import { renderMtaContractPage, renderMtaContractSearch } from "../site/mta_contract_page.mjs";
 import { renderNoticeDocument } from "../site/pages_edge.mjs";
 import { SELECTABLE_LANGS } from "../site/route_migration.mjs";
+import { OVERSIGHT_FINDING_PAGES_PATH } from "../tools/build_oversight_page.mjs";
 import { primaryDocumentOutputs } from "../tools/build_primary_documents.mjs";
 import { handleAccountPage } from "../worker/src/account-page.mjs";
+import { handleDataPlaneRequest } from "../worker/src/lib/data_plane_origin.mjs";
+import { capitalProjectFiles, capitalProjectsDataPlane } from "../worker/test/capital_projects_fixture.mjs";
+import { MTA_CONTRACTS_SLICE, mtaContractsDataPlane } from "../worker/test/mta_contracts_fixture.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (path) => readFileSync(join(ROOT, path), "utf8");
@@ -36,8 +45,20 @@ const listShell = {
   canonicalHref: "https://cityscroll.org/browse/contracts/",
 };
 
+const capitalFiles = capitalProjectFiles();
+const capitalRecord = await (await handleDataPlaneRequest(
+  new Request("https://api.cityscroll.org/data/capital-project-history/RED-366.json"),
+  capitalProjectsDataPlane(),
+)).json();
+const mtaRecord = await (await handleDataPlaneRequest(
+  new Request("https://api.cityscroll.org/data/mta-yearly-contracts/14-MNT-2932.json"),
+  mtaContractsDataPlane(),
+)).json();
+const oversightFindings = JSON.parse(read(OVERSIGHT_FINDING_PAGES_PATH)).pages;
+
 // Route, document, and how many languages that document can really be read in.
 const PAGES = [
+  ["/leads/", renderLeadsFrontPage(JSON.parse(read("site/data/leads.json"))), 1],
   ["/now/", builtDocument("/now/"), 11],
   ["/browse/", builtDocument("/browse/"), 11],
   ["/browse/contracts/", builtDocument("/browse/contracts/"), 11],
@@ -49,6 +70,12 @@ const PAGES = [
   ["/following/", read("site/following/index.html"), 11],
   ["/guide/", read("site/guide/index.html"), 11],
   ["/exams/", read("site/exams/7067/index.html"), 1],
+  ["/oversight/", read("site/oversight/index.html"), 1],
+  ["/oversight/one-bidder/", oversightFindings["one-bidder"].html, 1],
+  ["/capital-projects/", renderCapitalProjectSearch(capitalProjectIndex(capitalFiles["capital-project-history/names.json"])), 1],
+  ["/capital-projects/RED-366/", renderCapitalProjectPage(capitalProjectView(capitalRecord, { record: { url: "https://api.cityscroll.org/data/capital-project-history/RED-366.json", sha256: "a".repeat(64) } })), 1],
+  ["/mta-contracts/", renderMtaContractSearch(mtaContractIndex(MTA_CONTRACTS_SLICE.list, MTA_CONTRACTS_SLICE.companies)), 1],
+  ["/mta-contracts/14-MNT-2932/", renderMtaContractPage(mtaEntryView(mtaRecord, { record: { url: "https://api.cityscroll.org/data/mta-yearly-contracts/14-MNT-2932.json", sha256: "a".repeat(64) } })), 1],
   ["/notices/", renderNoticeDocument({ title: "Notice", canonical: "/notices/1/", id: "1", bodyHtml: "<h1>Notice</h1>" }), 1],
   ["/agencies/", renderAgencyConstellationDocument(buildAgencyConstellationView("aging")), 1],
   ["/account", await account("/account"), 1],
@@ -94,14 +121,14 @@ test("the old masthead is gone from Now", () => {
   assert.doesNotMatch(builtDocument("/now/"), /class="masthead"|home-local-entry|now-entry-row|browse-child-nav/);
 });
 
-test("the header opens the hub, and Search is the last entry and marks itself", () => {
+test("the header opens the hub on Leads, and Search is the last entry and marks itself", () => {
   const mast = chrome.renderCivicDocumentMast({ current: "search" });
-  assert.match(mast, /<a class="document-brand brand-lockup home" href="\/browse\/" aria-label="CityScroll Data Hub"/);
+  assert.match(mast, /<a class="document-brand brand-lockup home" href="\/leads\/" aria-label="CityScroll Data Hub"/);
   assert.match(mast, /<a aria-current="page" href="\/search\/" class="document-nav-search"><svg[^>]*aria-hidden="true"[\s\S]*?<\/svg><span[^>]*>Search<\/span><\/a><\/nav>/);
   assert.equal((mast.match(/aria-current/g) || []).length, 1);
   const elsewhere = chrome.renderCivicDocumentMast({ siteBase: "https://cityscroll.org" });
   assert.deepEqual([...elsewhere.matchAll(/href="([^"]*)"/g)].map((match) => match[1]),
-    ["browse", "now", "near-you", "following", "browse", "search"].map((route) => `https://cityscroll.org/${route}/`));
+    ["leads", "leads", "now", "near-you", "following", "browse", "search"].map((route) => `https://cityscroll.org/${route}/`));
   assert.match(headers(builtDocument("/search/"))[0], /aria-current="page" href="\/search\/"/);
 });
 
@@ -129,6 +156,6 @@ test("every header and footer label has a translation in every language", () => 
     for (const key of keys) assert.match(catalog, new RegExp(`["']?${key}["']?:\\s*"[^"]+"`), `${code} ${key}`);
   }
   const spanish = headers(read("site/guide/es/index.html"))[0];
-  assert.doesNotMatch(spanish, />Search<|>Browse<|"CityScroll Data Hub"/);
+  assert.doesNotMatch(spanish, />Search<|>Records<|>Leads<|>Browse<|"CityScroll Data Hub"/);
   assert.match(read("site/guide/es/index.html"), /<label for="langSelect"[^>]*>Idioma<\/label>/);
 });

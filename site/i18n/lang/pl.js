@@ -3906,6 +3906,8 @@
     back_home_aria: "Powrót do strony głównej CityScroll",
     brand_home_aria: "Strona główna CityScroll",
     brand_hub_aria: "Centrum danych CityScroll",
+    nav_leads: "Tropy",
+    nav_records: "Rejestry",
     back_to_crol: "← Powrót do CityScroll",
     home_link: "Strona główna",
     data_page_h1: "Dane",

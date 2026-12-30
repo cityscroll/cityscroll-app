@@ -3880,6 +3880,8 @@
     back_home_aria: "العودة إلى الصفحة الرئيسية لـ CityScroll",
     brand_home_aria: "الصفحة الرئيسية لـ CityScroll",
     brand_hub_aria: "مركز بيانات CityScroll",
+    nav_leads: "خيوط",
+    nav_records: "السجلات",
     back_to_crol: "→ العودة إلى CityScroll",
     home_link: "الرئيسية",
     data_page_h1: "البيانات",

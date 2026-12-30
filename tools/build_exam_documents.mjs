@@ -5,6 +5,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { createRequire } from "node:module";
 
 import { retireLegacyDiamondLinks } from "../site/affordance_grammar.mjs";
+import { renderCivicDocumentMast } from "../site/civic_document_chrome.mjs";
 import { buildExamProcessSpine } from "../site/exam_process_spine.mjs";
 import { buildExamPhaseView } from "../site/exam_phase_spine.mjs";
 import {
@@ -179,7 +180,8 @@ export function refreshRetainedExamReaderChrome(html, { today } = {}) {
 
 export function refreshRetainedExamNavigation(retained, options = {}) {
   // A retained page keeps its published facts, but never the retired link prefix.
-  const html = refreshRetainedExamDates(retireLegacyDiamondLinks(retained));
+  const html = refreshRetainedExamDates(retireLegacyDiamondLinks(retained))
+    .replace(/<header class="document-mast[^"]*">[\s\S]*?<\/header>/, renderCivicDocumentMast({ current: "browse", surfaceClass: "exam-mast" }));
   const oldHref = "/about.html#staffing-list-establishment-formula";
   let updated = html;
   if (html.includes(oldHref) || html.includes(ELIGIBLE_LIST_GUIDE_HREF) || html.includes("Expect the eligible list about")) {

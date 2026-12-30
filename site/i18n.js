@@ -4559,6 +4559,8 @@ const STRINGS = {
     invnote_aria: "Note for this pinned item",
     brand_home_aria: "CityScroll home",
     brand_hub_aria: "CityScroll Data Hub",
+    nav_leads: "Leads",
+    nav_records: "Records",
 
     // ---- Subpage chrome + content (about/data/stats/api/changelog) ----
     site_kicker: "NYC’s public record, linked",
