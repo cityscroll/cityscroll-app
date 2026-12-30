@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "delivery_tier": "inline-at-build",
+  "generated_at": "2026-12-10T22:46:39.021Z",
+  "source": {
+    "name": "Zoning Application Portal projects (Open Data)",
+    "dataset": "hgx4-8ukb",
+    "url": "https://data.cityofnewyork.us/d/hgx4-8ukb"
+  },
+  "query": {
+    "$select": "project_id,project_name,primary_applicant,public_status,project_status,borough,community_district,actions,mih_flag,current_milestone,current_milestone_date,ulurp_numbers,ulurp_non,project_brief",
+    "$where": "ulurp_non IN ('ULURP','ELURP') AND project_status='Active'",
+    "$order": "current_milestone_date DESC",
+    "$limit": "40",
+    "note": "Default Land tab: Active ULURP, all boroughs, no keyword/geo. The brief is reduced at build time to a cited regulatory-effect stamp. Rich outcome evidence ships in land_outcomes_seed.json so this list snapshot stays inside its fixed byte budget."
+  },
+  "count": 4,
+  "projects": [
+    {
+      "project_id": "2022K0416",
+      "project_name": "1584 Flatbush Avenue Rezoning",
+      "primary_applicant": "Eddie Mizrachi",
+      "public_status": "In Public Review",
+      "project_status": "Active",
+      "borough": "Brooklyn",
+      "community_district": "K14",
+      "actions": "ZM; ZR",
+      "mih_flag": "false",
+      "current_milestone": "EAS - Borough President Referral",
+      "current_milestone_date": "2026-10-06T00:00:00.000",
+      "ulurp_numbers": "260315ZMK; N260316ZRK",
+      "ulurp_non": "ULURP",
+      "regulatory_effect": "upzone",
+      "regulatory_effect_confidence": "high",
+      "regulatory_effect_basis": {
+        "existing": {
+          "districts": [
+            {
+              "id": "C4-4A",
+              "kind": "base_district",
+              "max_far": 4,
+              "citation": {
+                "section": "ZR 33-122",
+                "title": "Commercial buildings in all other Commercial Districts",
+                "url": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-122"
+              }
+            }
+          ],
+          "max_far": 4,
+          "has_overlay": false
+        },
+        "proposed": {
+          "districts": [
+            {
+              "id": "C6-3",
+              "kind": "base_district",
+              "max_far": 6,
+              "citation": {
+                "section": "ZR 33-122",
+                "title": "Commercial buildings in all other Commercial Districts",
+                "url": "https://zr.planning.nyc.gov/article-iii/chapter-3/33-122"
+              }
+            }
+          ],
+          "max_far": 6,
+          "has_overlay": false
+        },
+        "method": "project_brief_district_pair_max_far_v1",
+        "far_table": {
+          "schema": "cityscroll.zoning_max_far.v1",
+          "as_of": "2025-12-31"
+        }
+      }
+    },
+    {
+      "project_id": "2023Q0125",
+      "project_name": "21-31 46th Ave Rezoning",
+      "primary_applicant": "21-31 Holdings, LLC",
+      "public_status": "In Public Review",
+      "project_status": "Active",
+      "borough": "Queens",
+      "community_district": "Q02",
+      "actions": "ZM; ZR",
+      "mih_flag": "false",
+      "current_milestone": "Ad-hoc - CPC Review of Modification Scope",
+      "current_milestone_date": "2026-10-06T00:00:00.000",
+      "ulurp_numbers": "250125ZMQ; N250126ZRQ",
+      "ulurp_non": "ULURP",
+      "regulatory_effect": "unknown",
+      "regulatory_effect_confidence": "unknown",
+      "regulatory_effect_basis": {
+        "reason": "district_not_in_far_table"
+      }
+    },
+    {
+      "project_id": "2022K0430",
+      "project_name": "Park Avenue Brooklyn Rezoning",
+      "primary_applicant": "Park Avenue Rezoning Partners LLC",
+      "public_status": "In Public Review",
+      "project_status": "Active",
+      "borough": "Brooklyn",
+      "community_district": "K03",
+      "actions": "ZM; ZR",
+      "mih_flag": "true",
+      "current_milestone": "Ad-hoc - CPC Review of Modification Scope",
+      "current_milestone_date": "2026-10-06T00:00:00.000",
+      "ulurp_numbers": "240218ZMK; N240219ZRK",
+      "ulurp_non": "ULURP",
+      "regulatory_effect": "unknown",
+      "regulatory_effect_confidence": "unknown",
+      "regulatory_effect_basis": {
+        "reason": "district_not_in_far_table"
+      }
+    },
+    {
+      "project_id": "2025X0283",
+      "project_name": "Fordham Landing South Rezoning",
+      "primary_applicant": "DS Fordham Landing 1 LLC",
+      "public_status": "In Public Review",
+      "project_status": "Active",
+      "borough": "Bronx",
+      "community_district": "X07",
+      "actions": "ZM",
+      "mih_flag": "false",
+      "current_milestone": "EAS - Community Board Referral",
+      "current_milestone_date": "2026-10-02T00:00:00.000",
+      "ulurp_numbers": "260173ZMX",
+      "ulurp_non": "ULURP",
+      "regulatory_effect": "unknown",
+      "regulatory_effect_confidence": "unknown",
+      "regulatory_effect_basis": {
+        "reason": "district_pair_missing"
+      }
+    }
+  ],
+  "outcomes": {
+    "schema_version": 1,
+    "delivery_tier": "inline-at-build",
+    "source": {
+      "name": "CityScroll ZAP outcomes daily read model",
+      "endpoint": "https://api.cityscroll.org/zap-outcomes"
+    },
+    "present_count": 4,
+    "absent_count": 0,
+    "missing_count": 0,
+    "by_project": {
+      "2022K0416": {
+        "project_id": "2022K0416",
+        "public_status": "In Public Review",
+        "portal_url": "https://zap.planning.nyc.gov/projects/2022K0416",
+        "join": {
+          "matched": true,
+          "method": "exact_project_id",
+          "reason": null
+        },
+        "filled": true,
+        "stage_observation": {
+          "source_system": "zap_project_api",
+          "observed_at": "2026-11-06T08:01:54.920Z"
+        },
+        "generated_at": "2026-11-06T08:01:54.920Z",
+        "open_data": {
+          "project_id": "2022K0416",
+          "public_status": "In Public Review",
+          "current_milestone": "EAS - Borough President Referral",
+          "current_milestone_date": "2026-10-06T00:00:00.000",
+          "noticed_date": "2026-06-12T00:00:00.000",
+          "actions": "ZM; ZR",
+          "ulurp_numbers": "260315ZMK; N260316ZRK",
+          "ulurp_non": "ULURP",
+          "source_observation": {
+            "source_system": "zap_projects_open_data",
+            "observation_status": "observed",
+            "observed_at": "2026-11-06T08:00:10.301Z"
+          },
+          "lookup_path": "warehouse"
+        },
+        "snapshot_state": "present"
+      },
+      "2023Q0125": {
+        "project_id": "2023Q0125",
+        "public_status": "Completed",
+        "portal_url": "https://zap.planning.nyc.gov/projects/2023Q0125",
+        "join": {
+          "matched": true,
+          "method": "exact_project_id",
+          "reason": null
+        },
+        "filled": true,
+        "stage_observation": {
+          "source_system": "zap_project_api",
+          "observed_at": "2026-11-06T08:01:35.653Z"
+        },
+        "generated_at": "2026-11-06T08:01:35.653Z",
+        "open_data": {
+          "project_id": "2023Q0125",
+          "public_status": "In Public Review",
+          "current_milestone": "Ad-hoc - CPC Review of Modification Scope",
+          "current_milestone_date": "2026-10-06T00:00:00.000",
+          "noticed_date": "2025-12-19T00:00:00.000",
+          "actions": "ZM; ZR",
+          "ulurp_numbers": "250125ZMQ; N250126ZRQ",
+          "ulurp_non": "ULURP",
+          "source_observation": {
+            "source_system": "zap_projects_open_data",
+            "observation_status": "observed",
+            "observed_at": "2026-11-06T08:00:10.301Z"
+          },
+          "lookup_path": "warehouse"
+        },
+        "snapshot_state": "present"
+      },
+      "2022K0430": {
+        "project_id": "2022K0430",
+        "public_status": "Completed",
+        "portal_url": "https://zap.planning.nyc.gov/projects/2022K0430",
+        "join": {
+          "matched": true,
+          "method": "exact_project_id",
+          "reason": null
+        },
+        "filled": true,
+        "stage_observation": {
+          "source_system": "zap_project_api",
+          "observed_at": "2026-10-17T03:07:05.973Z"
+        },
+        "generated_at": "2026-10-17T03:07:05.973Z",
+        "open_data": {
+          "project_id": "2022K0430",
+          "public_status": "In Public Review",
+          "current_milestone": "EIS - Review Session - Pre-Hearing Review / Post Referral",
+          "current_milestone_date": "2026-06-26T00:00:00.000",
+          "noticed_date": "2026-02-13T00:00:00.000",
+          "actions": "ZM; ZR",
+          "ulurp_numbers": "240218ZMK; N240219ZRK",
+          "ulurp_non": "ULURP",
+          "lookup_path": "warehouse"
+        },
+        "snapshot_state": "present"
+      },
+      "2025X0283": {
+        "project_id": "2025X0283",
+        "public_status": "In Public Review",
+        "portal_url": "https://zap.planning.nyc.gov/projects/2025X0283",
+        "join": {
+          "matched": true,
+          "method": "exact_project_id",
+          "reason": null
+        },
+        "filled": true,
+        "stage_observation": {
+          "source_system": "zap_project_api",
+          "observed_at": "2026-10-17T03:14:47.879Z"
+        },
+        "generated_at": "2026-10-17T03:14:47.879Z",
+        "open_data": {
+          "project_id": "2025X0283",
+          "public_status": "Noticed",
+          "current_milestone": "EAS - Project Readiness",
+          "current_milestone_date": "2026-02-04T00:00:00.000",
+          "noticed_date": "2025-11-14T00:00:00.000",
+          "actions": "ZM",
+          "ulurp_numbers": "260173ZMX",
+          "ulurp_non": "ULURP",
+          "lookup_path": "warehouse"
+        },
+        "snapshot_state": "present"
+      }
+    }
+  }
+}
