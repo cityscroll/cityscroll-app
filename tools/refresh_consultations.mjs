@@ -2,8 +2,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { acquireConsultationSources, acquireExtendedConsultations } from "../site/consultation_acquisition.mjs";
-import { currentConsultations } from "../site/consultation_documents.mjs";
-import { consultationPages } from "./lib/consultation_pages.mjs";
+import { consultationPages, currentConsultations } from "../site/consultation_documents.mjs";
 
 const defaultRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 

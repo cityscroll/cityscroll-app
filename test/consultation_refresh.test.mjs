@@ -6,8 +6,7 @@ import { test } from "node:test";
 
 import { acquireConsultationSources, DOT_PILOT_SEEDS, materializeConsultations } from "../site/consultation_acquisition.mjs";
 import { consultationRefreshDisabled, consultationRefreshExitCode, runConsultationRefresh } from "../tools/refresh_consultations.mjs";
-import { currentConsultations } from "../site/consultation_documents.mjs";
-import { consultationPages } from "../tools/lib/consultation_pages.mjs";
+import { consultationPages, currentConsultations } from "../site/consultation_documents.mjs";
 import { buildFirstClassFreshnessReport, productionFreshnessFindings } from "../tools/first_class_refresh.mjs";
 import { withPinnedClock } from "./helpers/test_clock.mjs";
 import {
