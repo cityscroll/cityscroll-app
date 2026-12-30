@@ -23,6 +23,11 @@ test("committee memberships join only exact member_id values", () => {
   assert.equal(committeeMembershipsForId(doc, "7801")[0].provenance.join_key, "member_id");
 });
 
+test("the membership file carries the day its table was read, not a fixed one", () => {
+  assert.equal(buildCommitteeMembershipLookup([], people, "2027-01-02").vintage, "2027-01-02");
+  assert.equal(buildCommitteeMembershipLookup([], people).vintage, null);
+});
+
 test("committee membership panel shows populated rows and omits gap and methodology copy", () => {
   const html = renderCommitteeMembershipsHTML({
     member_id: "7801",

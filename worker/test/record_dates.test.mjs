@@ -38,11 +38,13 @@ test("every connector tool that returns records says when they were last read", 
 
 test("a kind of record is never allowed to be older than its source's own limit", () => {
   const contracts = new Map(JSON.parse(readFileSync(new URL("../../site/data/source_contracts.json", import.meta.url), "utf8"))
-    .contracts.map((contract) => [contract.id, contract.freshness_contract?.max_stale_days]));
+    .contracts.map((contract) => [contract.id, contract.freshness_contract]));
   for (const [id, kind] of Object.entries(RECORD_KINDS)) {
     if (!kind.source_contract_id) continue;
     assert.ok(contracts.has(kind.source_contract_id), `${id} names a registered source`);
-    assert.ok(kind.limit_days <= contracts.get(kind.source_contract_id), `${id} allows ${kind.limit_days} days`);
+    // A closed record has no limit of its own; the one given here is stricter.
+    const { mode, max_stale_days: limit } = contracts.get(kind.source_contract_id) ?? {};
+    assert.ok(mode === "historical" ? limit === null : kind.limit_days <= limit, `${id} allows ${kind.limit_days} days`);
   }
 });
 

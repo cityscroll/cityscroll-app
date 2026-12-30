@@ -14121,6 +14121,144 @@
       "evidence_digest": "893861a43d97140c66067d6d60d1ce724e2debee190fa4b32d59ada19da973c6",
       "expires_at": "2027-12-31",
       "code_digest": "4fef2ab257de9fd5db49989a93e40b29bb6faca7c69b4b8032d0487b19c26454"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_committee_memberships_lookup.mjs",
+      "symbol": "main",
+      "owner": "people-records",
+      "input_scale": {
+        "max_rows": 20000,
+        "unit": "committee membership rows"
+      },
+      "budget": {
+        "value": 10000,
+        "unit": "ms"
+      },
+      "rationale": "Runs at most once a month in the daily data job, over one small table, and joins each row to a map by exact key.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up, then five timed runs of the whole builder over the City's complete table of 6,027 rows.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "9e62d2fdb481431b6c8a346605284fe598e58f759e4a80f44d9e99c589619fa9",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 211744,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            154.354583,
+            144.689667,
+            130.7030420000001,
+            133.40937499999995,
+            140.77329099999997
+          ],
+          "median": 140.77329099999997
+        }
+      },
+      "evidence_digest": "da79dee6643fe7e1ae3c243e8a0980a12ef3a3d2d67c3da7727041f49546cf09",
+      "expires_at": "2027-12-31",
+      "code_digest": "1063338e216b2f707e142796f958a486d2e178d4fb77c5b8410d0859e2485ba1"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/committee_memberships_build.mjs",
+      "symbol": "buildCommitteeMembershipLookup",
+      "owner": "people-records",
+      "input_scale": {
+        "max_rows": 20000,
+        "unit": "committee membership rows"
+      },
+      "budget": {
+        "value": 10000,
+        "unit": "ms"
+      },
+      "rationale": "Runs at most once a month in the daily data job, over one small table, and joins each row to a map by exact key.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up, then five timed runs of the whole builder over the City's complete table of 6,027 rows.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "9e62d2fdb481431b6c8a346605284fe598e58f759e4a80f44d9e99c589619fa9",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 211744,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            154.354583,
+            144.689667,
+            130.7030420000001,
+            133.40937499999995,
+            140.77329099999997
+          ],
+          "median": 140.77329099999997
+        }
+      },
+      "evidence_digest": "da79dee6643fe7e1ae3c243e8a0980a12ef3a3d2d67c3da7727041f49546cf09",
+      "expires_at": "2027-12-31",
+      "code_digest": "d745bf14e8d01f0a35a32a522f7bfbf10fa9b5bc347859d92b37bcc71901158a"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_dos_entities_vendor_lookup.mjs",
+      "symbol": "withoutOldest",
+      "owner": "organization-registries",
+      "input_scale": {
+        "max_rows": 25000,
+        "unit": "vendor names"
+      },
+      "budget": {
+        "value": 1000,
+        "unit": "ms"
+      },
+      "rationale": "Runs once per refresh, before minutes of spaced requests, to pick the names read longest ago.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up, then five timed calls over the 19,930 names of the last full file.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "7c00f9e92a3d0945f9576b1987539914467cf9c303ac3d0961620c8cf73ca88c",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 61512,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            10.885458000000007,
+            10.297167000000009,
+            10.908999999999992,
+            9.902208000000002,
+            12.739666999999997
+          ],
+          "median": 10.885458000000007
+        }
+      },
+      "evidence_digest": "e989043231499ab56ac9e592de8d036c026fefff4c28823cb23e0898a9dc1db8",
+      "expires_at": "2027-12-31",
+      "code_digest": "d55256ad6f4f3dc6bd8b763b953396c45d65c0399d126e96ca81331ced5985b1"
     }
   ]
 }

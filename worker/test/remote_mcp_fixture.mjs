@@ -413,6 +413,11 @@ export function createRemoteMcpFixtureEnv() {
           "tax-lien-sale-bbl": "20261229T235249Z-fixture00014",
           "mih-project-lookup": "20261229T235246Z-fixture00015",
           "exam-certification-constellation": "20261229T235202Z-fixture00016",
+          "official-lobby-influence-lookup": "20261229T235300Z-fixture00018",
+          "agency-lobbying-funding": "20261225T015426Z-fixture00019",
+          "legal-code": "20261229T235400Z-fixture00020",
+          "official-committee-memberships-lookup": "20261229T235500Z-fixture00021",
+          "ulurp-recommendations-lookup": "20261229T235600Z-fixture00022",
         },
         heads: {
           meetings: {
@@ -456,6 +461,7 @@ export function createRemoteMcpFixtureEnv() {
               "doing-business": "20261210T145250Z-fixture00011",
               "nyc-sca-prequalified-firms": "20261214T233046Z-fixture00012",
               "nys-dol-contractor-registry": "20261229T120900Z-fixture00017",
+              "dos-entities": "20261229T121100Z-fixture00023",
             },
           },
         },
