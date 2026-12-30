@@ -96,3 +96,16 @@ test("the HTTP route answers text and JSON beside the payments route", async () 
   const provider = workerVendorContractRecord(env);
   assert.equal(provider.capabilityReference, "vendor.contract_record.get@1");
 });
+
+test("the connector text names contract groups in plain words", async () => {
+  const { contractGroupLabel } = await import("../../capabilities/vendor_contract_record.mjs");
+  assert.equal(contractGroupLabel("master_agreement_or_delivery_order_pool"), "Master agreements or delivery order pools");
+  assert.equal(contractGroupLabel("standard"), "Standard prime contracts");
+  assert.equal(contractGroupLabel("a_group_added_later"), "A group added later");
+  const { content, structuredContent } = await call("get_vendor_contract_record", { company: "NORTH PIER BUILDERS INC" });
+  const text = content[0].text;
+  assert.match(text, /By contract group and document code/);
+  assert.match(text, /- Master agreements or delivery order pools, MA1: /);
+  assert.doesNotMatch(text, /master_agreement_or_delivery_order_pool|\bstrat(um|a)\b/i);
+  assert.equal(structuredContent.record.by_stratum[0].stratum, "master_agreement_or_delivery_order_pool");
+});

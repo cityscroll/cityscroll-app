@@ -513,7 +513,7 @@ function provenanceMeta(view, buildCommit) {
 /** Payments come first when the City has paid the company, then its contract record, then its contracts. */
 function vendorPageSections(view) {
   const facts = `${renderVendorCorporateEntity(view)}${renderVendorEvidence(view)}`;
-  const contractRecord = view.contract_record ? renderVendorContractRecord(view.contract_record) : "";
+  const contractRecord = view.contract_record ? renderVendorContractRecord(view.contract_record, { contractsListFollows: true }) : "";
   return view.payments
     ? `${renderVendorPayments(view.payments)}${contractRecord}${renderVendorContracts(view)}${facts}`
     : `${renderVendorKpis(view)}${facts}${contractRecord}${renderVendorContracts(view)}`;
