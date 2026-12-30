@@ -66,6 +66,8 @@ test("every reading asks a valid tool or release group and lists kinds no other 
       assert.deepEqual(reading.kinds, Object.values(reading.datasets), `${reading.id} kinds match datasets`);
     } else if (reading.files) {
       assert.deepEqual(reading.kinds, Object.keys(reading.files), `${reading.id} kinds match files`);
+    } else if (reading.registers) {
+      assert.deepEqual(reading.kinds, Object.keys(reading.registers), `${reading.id} kinds match registers`);
     } else if (!reading.store) {
       const tool = MCP_TOOLS.find(({ name }) => name === reading.tool);
       assert.ok(tool, reading.tool);
@@ -73,6 +75,34 @@ test("every reading asks a valid tool or release group and lists kinds no other 
     }
     for (const kind of reading.kinds) assert.ok(RECORD_KINDS[kind], kind);
   }
+});
+
+test("a register states when we checked it and when its publisher last changed it", async () => {
+  const nowMs = Date.parse("2027-01-12T15:00:00Z");
+  const checked = "2027-01-12T13:10:00.000Z";
+  const registers = {
+    // Unchanged since 2021, and checked this morning.
+    council_funding: { checked_at: checked, publisher_changed_at: "2021-04-20T15:26:22.000Z", read_at: "2026-12-30T13:10:00.000Z" },
+    // Its publisher changes it daily, and we read it once a week.
+    state_corporations: { checked_at: checked, publisher_changed_at: "2027-01-12T09:00:00.000Z", read_at: "2027-01-07T13:10:00.000Z" },
+    // Newer at its publisher, and more than a week behind.
+    lobbying: { checked_at: checked, publisher_changed_at: "2027-01-02T09:00:00.000Z", read_at: "2026-12-30T13:10:00.000Z" },
+    // The check itself was missed.
+    tax_lots: { checked_at: "2027-01-08T13:10:00.000Z", publisher_changed_at: "2026-11-23T23:27:26.000Z", read_at: "2026-12-30T13:10:00.000Z" },
+    state_debarred: { checked_at: "2027-01-11T13:10:00.000Z", publisher_changed_at: null, read_at: "2027-01-11T13:10:00.000Z", problem: { on: checked, blocked: true, reason: "HTTP 403" } },
+  };
+  const served = await handleRecordDates(new Request("https://api.cityscroll.org/record-dates?of=registers"), {}, { nowMs, readFile: async (path) => path === "/data/register-reads.json" && { registers } });
+  assert.equal(served.status, 200);
+  const { record_dates: dates } = await served.json();
+  const stateOf = (name) => dates.find(({ kind }) => kind === `register_${name}`).state;
+  assert.deepEqual(["council_funding", "state_corporations", "lobbying", "tax_lots", "state_debarred", "payroll"].map(stateOf), ["current", "current", "behind", "behind", "current", "unknown"]);
+  const text = renderRecordDatesPage(recordDateRows(dates)).replace(/<br>/g, " ").replace(/<[^>]+>/g, "");
+  assert.match(text, /Checked January 12, 2027 The publisher last changed it April 20, 2021\./);
+  assert.match(text, /last changed it January 12, 2027\. Our copy is from January 7, 2027\. We read this file at most once a week\./);
+  assert.match(text, /does not say when it last changed\. The publisher blocked automated reading on January 12, 2027\. Our copy is from January 11, 2027\./);
+  // With nothing published yet, every register is listed as unchecked.
+  const missing = await handleRecordDates(new Request("https://api.cityscroll.org/record-dates?of=registers"), {}, { nowMs, readFile: async () => null });
+  assert.equal(missing.status, 503);
 });
 
 test("out-of-date records come first, then unchecked, then current, each with the City's page", async () => {
