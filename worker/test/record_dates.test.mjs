@@ -74,6 +74,16 @@ test("an oversight finding goes out of date when one of its sources is old, what
   ]);
 });
 
+test("audit recommendations and M/WBE reports are dated apart, so neither read hides the other", () => {
+  const indicators = [
+    { records_read: { "Comptroller audit recommendations": "2026-12-29" } },
+    { records_read: { "M/WBE plans and reports": "2026-11-01" } },
+  ];
+  assert.deepEqual(dates("get_procurement_oversight", { indicators }), [
+    ["oversight_audits", "2026-12-29", "current"], ["oversight_mwbe_reports", "2026-11-01", "behind"],
+  ]);
+});
+
 test("community board meetings read December 10 are behind, and the answer opens with the City's page", () => {
   const result = {
     availability: "complete", results: [], applied_filters: {},
