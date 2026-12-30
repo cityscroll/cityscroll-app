@@ -30,8 +30,8 @@ import { stampAgendaSegmentIds } from "./meeting_agenda_segments.mjs";
 import { renderProcurementDocument } from "./procurement_document.mjs";
 import { buildVendorDocumentView, primeVendorDosLookup, readVendorContracts } from "./vendor_document.mjs";
 import { handleVendorDirectory, vendorPageResponse } from "./vendor_capability_page.mjs";
-import { BID_COMPETITION_SLUG, bidCompetitionPage, oversightIndexes } from "./oversight_pages.mjs";
-import { PROCUREMENT_OVERSIGHT_URL, PUBLISHED_BID_COMPETITION_PATH, withPublishedBidCompetition } from "../capabilities/procurement_oversight.mjs";
+import { oversightFindingPage, oversightIndexes, REFRESHED_FINDING_SLUGS } from "./oversight_pages.mjs";
+import { PROCUREMENT_OVERSIGHT_URL, PUBLISHED_BID_COMPETITION_PATH, PUBLISHED_FINDINGS_PATH, withPublishedBidCompetition, withPublishedFindings } from "../capabilities/procurement_oversight.mjs";
 import { capitalProjectRoute, handleCapitalProjectPage } from "./capital_project_page.mjs";
 import { handleMtaContractPage, mtaContractRoute } from "./mta_contract_page.mjs";
 import { procurementCanonicalHref } from "./procurement_object_contract.mjs";
@@ -2774,18 +2774,30 @@ async function handleCapitalProject(request, env, route) {
 }
 
 /**
- * The oversight read model with the bid figures that the last refresh of the
- * bid records published, or null when they cannot be read. The pages built
- * with the site then stand in, under their own date.
+ * The oversight read model with the figures published since the site was built,
+ * or null when none can be read. The pages built with the site then stand in,
+ * under their own date. One published file that cannot be read or used leaves
+ * the others in place.
  */
 async function currentOversightModel(env, request) {
-  try {
-    const [committed, published] = await Promise.all([staticAsset(env, request, `/${PROCUREMENT_OVERSIGHT_URL}`), publishedFile(env, `/${PUBLISHED_BID_COMPETITION_PATH}`)]);
-    if (!committed.ok || !published?.ok) return null;
-    return withPublishedBidCompetition(await committed.json(), await published.json());
-  } catch {
-    return null;
+  const [committed, bids, findings] = await Promise.all([
+    staticAsset(env, request, `/${PROCUREMENT_OVERSIGHT_URL}`).catch(() => null),
+    publishedFile(env, `/${PUBLISHED_BID_COMPETITION_PATH}`).catch(() => null),
+    publishedFile(env, `/${PUBLISHED_FINDINGS_PATH}`).catch(() => null),
+  ]);
+  if (!committed?.ok) return null;
+  let model = await committed.json().catch(() => null);
+  let used = 0;
+  for (const [answer, put] of [[findings, withPublishedFindings], [bids, withPublishedBidCompetition]]) {
+    if (!model || !answer?.ok) continue;
+    try {
+      model = put(model, await answer.json());
+      used += 1;
+    } catch {
+      // The entries already in the model stand.
+    }
   }
+  return used ? model : null;
 }
 
 /** The pages that state a figure of every finding: the list at /oversight/ and /llms.txt. */
@@ -2810,11 +2822,11 @@ async function handleOversightIndex(request, env, { page, type }) {
   });
 }
 
-/** The bid finding with the figures of the last refresh, or null to serve the page built with the site. */
-async function currentBidCompetitionPage(env, request) {
+/** A refreshed finding with the figures of the last refresh, or null to serve the page built with the site. */
+async function currentFindingPage(env, request, slug) {
   const model = await currentOversightModel(env, request);
   try {
-    return model && bidCompetitionPage(model);
+    return model && oversightFindingPage(model, slug);
   } catch {
     return null;
   }
@@ -2826,7 +2838,7 @@ async function handleOversightFinding(request, env, route) {
   const document = response.ok ? await response.json().catch(() => null) : null;
   if (!document?.pages) return new Response("This page could not be read. Please try again.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8", "Retry-After": "60" } });
   const built = Object.hasOwn(document.pages, route.slug) ? document.pages[route.slug] : null;
-  const page = route.slug === BID_COMPETITION_SLUG ? await currentBidCompetitionPage(env, readRequest) ?? built : built;
+  const page = built && REFRESHED_FINDING_SLUGS.includes(route.slug) ? await currentFindingPage(env, readRequest, route.slug) ?? built : built;
   const body = route.file === "" ? page?.html : route.file === "table.csv" ? page?.table_csv : null;
   if (!body) return pageNotFound(request, "/oversight/", "Findings about City contracting");
   if (!route.slash) return Response.redirect(`${new URL(request.url).origin}/oversight/${route.slug}/`, 301);

@@ -23,7 +23,8 @@ export const OVERSIGHT_PAGE_PATH = "site/oversight/index.html";
 export const OVERSIGHT_FINDING_PAGES_PATH = "site/data/procurement_oversight_pages.json";
 export const LLMS_TEXT_PATH = "site/llms.txt";
 /** The one finding whose figures come from the published bid records. */
-export const BID_COMPETITION_SLUG = PROCUREMENT_OVERSIGHT_PAGE_SLUGS.bid_competition;
+/** The findings a job publishes again between builds of the site. */
+export const REFRESHED_FINDING_SLUGS = Object.freeze([PROCUREMENT_OVERSIGHT_PAGE_SLUGS.bid_competition, PROCUREMENT_OVERSIGHT_PAGE_SLUGS.city_record_notice_timing]);
 
 const MONTHS = [
   "January", "February", "March", "April", "May", "June",
@@ -1408,9 +1409,9 @@ ${findings.map((item) => `- [${item.title}](${item.url}): ${item.answer}`).join(
 `;
 }
 
-/** The bid finding's page and table, from a read model that carries it. */
-export function bidCompetitionPage(document) {
-  const item = finding(document, MEASURES.find((measure) => measure.id === "bid_competition"), projectProcurementOversightIndicator);
+/** One finding's page and table by its address, from a read model that carries it. */
+export function oversightFindingPage(document, slug) {
+  const item = finding(document, MEASURES.find((measure) => PROCUREMENT_OVERSIGHT_PAGE_SLUGS[measure.id] === slug), projectProcurementOversightIndicator);
   return { html: renderFindingPage(item), table_csv: renderCsv(item.table) };
 }
 

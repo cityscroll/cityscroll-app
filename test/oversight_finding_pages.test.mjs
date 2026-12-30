@@ -275,6 +275,43 @@ test("after a refresh of the bid records the page, its table, the list and llms.
   assert.equal(await (await visit("/oversight/repeat-renewals/", {}, now)).text(), published["repeat-renewals"].html);
 });
 
+/** What the daily reading of the City Record publishes: the notice timing entry, counted again. */
+function refreshedNotices(change = () => {}) {
+  const indicator = structuredClone(indicators.indicators.city_record_notice_timing);
+  for (const form of ["overview", "detail"]) {
+    indicator[form].figures.due_date_flags.short_window += 21;
+    indicator[form].vintage = { ...indicator[form].vintage, snapshot_date: "2026-12-29" };
+  }
+  indicator.source_reads = { read_on: "2026-12-29", sources: [{ source: "City Record notices", read_on: "2026-12-29" }] };
+  const document = { schema: "cityscroll.oversight_findings.v1", generated_at: "2026-12-29", indicators: { city_record_notice_timing: indicator } };
+  change(document);
+  return document;
+}
+const publishesBoth = (notices, bids) => async (url) => {
+  const { pathname } = new URL(url);
+  if (pathname === "/data/oversight-findings.json" && notices) return Response.json(notices);
+  return pathname === "/data/bid-ledger/competition.json" && bids ? Response.json(bids) : notPublished();
+};
+
+test("after a reading of the City Record the notice page, its table and the lists state the new figures", async () => {
+  const short = indicators.indicators.city_record_notice_timing.overview.figures.due_date_flags.short_window + 21;
+  const sentence = `${short.toLocaleString("en-US")} City notices gave`;
+  for (const bids of [null, refreshedBids(), { schema: "other" }]) {
+    const now = publishesBoth(refreshedNotices(), bids);
+    const html = decode(await (await visit("/oversight/short-deadlines/", {}, now)).text());
+    assert.ok(html.includes(sentence));
+    assert.ok(html.includes("December 29, 2026"));
+    assert.ok((await (await visit("/oversight/short-deadlines/table.csv", {}, now)).text()).includes(`,${short},`));
+    assert.ok(decode(await (await visit("/oversight/", {}, now)).text()).includes(sentence));
+    assert.ok((await (await visit("/llms.txt", {}, now)).text()).includes(sentence));
+  }
+  const both = decode(await (await visit("/oversight/", {}, publishesBoth(refreshedNotices(), refreshedBids()))).text());
+  assert.ok(both.includes(`${indicators.indicators.bid_competition.overview.figures.competition.single_bidder_solicitations + 1} of `));
+  for (const bad of [{ schema: "other" }, refreshedNotices((document) => { delete document.indicators.city_record_notice_timing.source_reads; })]) {
+    assert.equal(await (await visit("/oversight/short-deadlines/", {}, publishesBoth(bad))).text(), published["short-deadlines"].html);
+  }
+});
+
 test("published bid figures that cannot be read or used leave every page as it was built", async () => {
   const bad = [
     notPublished,
