@@ -1,6 +1,8 @@
 // Published case files for the three leads of test/fixtures/leads/leads.json.
 // Every notice, agency and number in them is invented.
 
+import { createHash } from "node:crypto";
+
 const DAY = "2026-11-10";
 const NOTICE = "https://a856-cityrecord.nyc.gov/RequestDetail/";
 export const LEAD_CASES_FIXTURE_COMMIT = "b".repeat(40);
@@ -47,12 +49,15 @@ function caseOf(number, label = "accepted") {
   };
 }
 
+/** The file of a case: one of 256, named by the first two characters of the SHA-256 of its id. */
+export const leadCaseGroup = (id) => `leads/case/${createHash("sha256").update(id).digest("hex").slice(0, 2)}.json`;
+
 function row(item) {
   const values = Object.fromEntries(item.sides[0].fields.map(({ name, value }) => [name, value]));
   return {
     id: item.id, label: item.label, date: values.printed_on, title: values.title, agency: values.agency,
     statement: item.statement, values: { printed_on: values.printed_on, due_on: values.due_on, days: values.days },
-    sides: item.sides.length, record_url: item.sides[0].record_url, file: `leads/case/${item.id}.json`,
+    sides: item.sides.length, record_url: item.sides[0].record_url, file: leadCaseGroup(item.id),
   };
 }
 
@@ -72,15 +77,16 @@ export function leadCaseFiles({ refusedLabels = [], pageSize = 200 } = {}) {
       cases: listed.slice((page - 1) * pageSize, page * pageSize).map(row),
     };
   }
-  for (const item of listed) files[`leads/case/${item.id}.json`] = item;
+  const put = (item) => { (files[leadCaseGroup(item.id)] ??= { schema: "cityscroll.lead_case_group.v1", cases: {} }).cases[item.id] = item; };
+  for (const item of listed) put(item);
   // One notice that is a case of two leads carries the second under `also`.
-  files[`leads/case/${cases[0].id}.json`] = {
+  put({
     ...cases[0],
     also: [
       { lead: "names-in-both-registers", statement: "The same notice is read again.", label: "candidate", differs: [], sides: cases[0].sides, timeline: [], ordinary_explanation: "Two people can share a name.", would_settle_it: "An identifier both records carry." },
       ...refusedLabels.map((label) => ({ lead: "names-in-both-registers", statement: "A refused row.", label, differs: [], sides: cases[0].sides, timeline: [], ordinary_explanation: "None.", would_settle_it: "None." })),
     ],
-  };
+  });
   files["leads/index.json"] = {
     schema: "cityscroll.lead_cases_index.v1", generated_at: "2026-11-12", build_commit: LEAD_CASES_FIXTURE_COMMIT, page_size: pageSize,
     lead_file: { path: "leads/leads.json", sha256: "0".repeat(64) },

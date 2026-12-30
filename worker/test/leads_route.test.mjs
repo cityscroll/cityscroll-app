@@ -17,7 +17,7 @@ import { RESEARCH_RESPONSE_MAX_BYTES, researchResponseBytes } from "../../capabi
 import { handleLeads } from "../src/leads.mjs";
 import { handleMcp } from "../src/mcp.mjs";
 import worker from "../src/worker.mjs";
-import { LEAD_CASES_FIXTURE_COMMIT, LEAD_CASES_FIXTURE_COUNT, LEAD_CASES_FIXTURE_LEAD, leadCaseFiles } from "./leads_fixture.mjs";
+import { LEAD_CASES_FIXTURE_COMMIT, LEAD_CASES_FIXTURE_COUNT, LEAD_CASES_FIXTURE_LEAD, leadCaseFiles, leadCaseGroup } from "./leads_fixture.mjs";
 import { vendorPaymentsDataPlane } from "./vendor_payments_fixture.mjs";
 
 const FIXTURE = JSON.parse(readFileSync(new URL("../../test/fixtures/leads/leads.json", import.meta.url), "utf8"));
@@ -251,6 +251,12 @@ test("GET /cases/{id} gives one case in full with the lead it belongs to", async
   const absent = await get("/cases/crol-1");
   assert.equal(absent.response.status, 404);
   assert.equal(absent.body.availability, "not_found");
+  // A case that is not published can share its file with one that is.
+  const neighbour = Array.from({ length: 100_000 }, (_, n) => `crol-${n + 2}`).find((id) => leadCaseGroup(id) === leadCaseGroup("crol-900000099"));
+  assert.equal((await get(`/cases/${neighbour}`)).body.availability, "not_found");
+  const files = leadCaseFiles();
+  files[leadCaseGroup("crol-900000099")] = { schema: "cityscroll.something_else.v1", cases: {} };
+  assert.equal((await get("/cases/crol-900000099", settings({ files }))).response.status, 503);
   for (const bad of ["/cases/..%2Findex", "/cases/CROL-1", "/cases/crol-1--", "/cases/crol-1?page=1"]) assert.equal((await get(bad)).response.status, 400, bad);
   assert.equal((await get("/cases/crol-900000099", { LEADS_READ_MODEL: FIXTURE })).response.status, 503);
 });

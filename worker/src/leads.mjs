@@ -7,6 +7,7 @@ import committedLeads from "../../site/data/leads.json" with { type: "json" };
 import {
   LEAD_CASES_CAPABILITY_REFERENCE,
   LEAD_CASES_DATA_PREFIX,
+  LEAD_CASE_GROUP_SCHEMA,
   LEAD_CASES_INDEX_PATH,
   LEAD_CASES_PROVIDER_ID,
   LEAD_CASES_REPRESENTATIONS,
@@ -66,7 +67,13 @@ export function createLeadCasesStore(env) {
       return { document: payload, sha256: await sha256Hex(bytes) };
     },
     page: async (slug, number) => (await read(`${LEAD_CASES_DATA_PREFIX}cases/${slug}/${number}.json`)).payload,
-    caseFile: async (id) => (await read(`${LEAD_CASES_DATA_PREFIX}case/${id}.json`)).payload,
+    // The cases are in 256 files. A case is in the one named by the start of the SHA-256 of its id.
+    async caseFile(id) {
+      const { payload } = await read(`${LEAD_CASES_DATA_PREFIX}case/${(await sha256Hex(id)).slice(0, 2)}.json`);
+      if (payload?.schema !== LEAD_CASE_GROUP_SCHEMA || !payload.cases) return null;
+      if (!Object.hasOwn(payload.cases, id)) throw Object.assign(new Error(`no case ${id}`), { status: 404 });
+      return payload.cases[id];
+    },
   };
 }
 
