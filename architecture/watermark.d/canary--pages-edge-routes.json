@@ -2,8 +2,8 @@
   "schema": "cityscroll.architecture.watermark-shard.v1",
   "id": "canary:pages-edge-routes",
   "owner": "canary:pages-edge-routes",
-  "updated_at": "2026-12-30T17:37:11-05:00",
-  "commit": "50c7d691c3be694b648494a4f38c9fa9d2d679bd",
+  "updated_at": "2026-12-30T17:54:03-05:00",
+  "commit": "fe0d4e1ee21ecc96ad6a6b5e6bcd060a7d4fb49a",
   "value": {
     "path": "site/_routes.json",
     "count": 54,

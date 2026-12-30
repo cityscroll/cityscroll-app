@@ -123,6 +123,7 @@
     "site/capital_project_page.mjs",
     "site/cardinality_adaptive_facets.mjs",
     "site/carto_basemap.mjs",
+    "site/case_page.mjs",
     "site/ccrb_board_calendar.mjs",
     "site/checkbook_passport_corroboration.mjs",
     "site/cite_or_reproduce_client.mjs",
