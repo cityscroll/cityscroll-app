@@ -70,6 +70,36 @@ test("a hung probe does not hold the cycle, and is not started twice", async () 
   });
 });
 
+test("the probe lock is never read half-written while the worker takes it over", async () => {
+  // The cycle writes the lock, then the detached worker rewrites it with its own
+  // pid. Another cycle, or a reader like the tests here, can read it at any moment,
+  // so each start is watched until its worker has written the lock.
+  const interpreter = hangingInterpreter(scratch());
+  const halfWritten = [];
+  await withEnv({ CROL_NOTICE_SYNTHETIC_PROBE_PYTHON: interpreter }, async () => {
+    for (let start = 0; start < 8; start += 1) {
+      const stateDir = scratch();
+      await runScheduledJob(job, { stateDir, now: new Date("2026-12-15T08:07:00.000Z") });
+      const lockPath = join(stateDir, "jobs", job.id, NOTICE_SYNTHETIC_PROBE_LOCK_FILE);
+      const until = Date.now() + 3000;
+      // The cycle and the worker each write the worker's pid once; watch until
+      // the second of those writes has landed.
+      let first = null;
+      let workerWrote = false;
+      while (!workerWrote && Date.now() < until) {
+        let text;
+        try { text = readFileSync(lockPath, "utf8"); } catch { continue; }
+        try {
+          const lock = JSON.parse(text);
+          if (!lock.pid) continue;
+          if (first === null) { first = lock.started_at; pids.push(lock.pid); } else if (lock.started_at !== first) workerWrote = true;
+        } catch { halfWritten.push(text); }
+      }
+    }
+  });
+  assert.deepEqual(halfWritten, []);
+});
+
 test("a due cycle settles the other monitors while the probe hangs", async () => {
   const stateDir = scratch();
   const interpreter = hangingInterpreter(scratch());

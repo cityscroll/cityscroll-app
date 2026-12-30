@@ -9,7 +9,7 @@
  * Manual --job runs do not refresh. See docs/external-schedule-outbox.md.
  */
 
-import { readFile, readdir, mkdir, writeFile, rm } from "node:fs/promises";
+import { readFile, readdir, mkdir, writeFile, rm, rename, link } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { hostname } from "node:os";
 import { spawn, spawnSync } from "node:child_process";
@@ -931,6 +931,23 @@ async function spawnNoticeProbeProcess(job, { resultPath, runKey: key, timeoutMs
 }
 
 /**
+ * Write the probe lock whole. Other processes read it at any moment, so it is
+ * written under a temporary name and moved into place: a reader sees the old
+ * lock or the new one, never a truncated file. With `exclusive`, the move fails
+ * with EEXIST when a lock is already there.
+ */
+async function writeProbeLock(lockPath, record, { exclusive = false } = {}) {
+  const temporary = `${lockPath}.${process.pid}.${Date.now()}.tmp`;
+  await writeFile(temporary, `${JSON.stringify(record)}\n`, "utf8");
+  try {
+    if (exclusive) await link(temporary, lockPath);
+    else await rename(temporary, lockPath);
+  } finally {
+    await rm(temporary, { force: true });
+  }
+}
+
+/**
  * The detached worker body: run one probe under the job's lock and deadline,
  * record its health and result, queue its issue intent, and release the lock.
  */
@@ -941,7 +958,7 @@ export async function runNoticeSyntheticProbeWorker(job, { stateDir, slot, now =
   const resultPath = join(dir, "probe-result.json");
   const healthPath = join(dir, "probe-health.json");
   const startedAt = new Date().toISOString();
-  await writeFile(lockPath, `${JSON.stringify({ job_id: job.id, slot, pid: process.pid, started_at: startedAt, timeout_ms: timeoutMs })}\n`, "utf8");
+  await writeProbeLock(lockPath, { job_id: job.id, slot, pid: process.pid, started_at: startedAt, timeout_ms: timeoutMs });
   try {
     const run = await (probeRunner || spawnNoticeProbeProcess)(job, { resultPath, runKey: slot, timeoutMs });
     const output = await finalizeNoticeSyntheticProbe(job, { dir, resultPath, healthPath, runKey: slot, now: new Date(), run });
@@ -967,7 +984,7 @@ async function startNoticeProbeWorker(job, { stateDir, slot }) {
   if (existing?.pid && pidAlive(existing.pid)) { try { process.kill(existing.pid, "SIGKILL"); } catch {} }
   const timeoutMs = probeTimeoutMs();
   try {
-    await writeFile(lockPath, `${JSON.stringify({ job_id: job.id, slot, pid: null, started_at: new Date().toISOString(), timeout_ms: timeoutMs })}\n`, { encoding: "utf8", flag: existing ? "w" : "wx" });
+    await writeProbeLock(lockPath, { job_id: job.id, slot, pid: null, started_at: new Date().toISOString(), timeout_ms: timeoutMs }, { exclusive: !existing });
   } catch (error) {
     if (error?.code === "EEXIST") return { started: false, reason: "previous-probe-still-running", running_slot: null };
     throw error;
@@ -981,7 +998,7 @@ async function startNoticeProbeWorker(job, { stateDir, slot }) {
   child.on("error", () => {});
   child.unref();
   if (child.pid) {
-    await writeFile(lockPath, `${JSON.stringify({ job_id: job.id, slot, pid: child.pid, started_at: new Date().toISOString(), timeout_ms: timeoutMs })}\n`, "utf8");
+    await writeProbeLock(lockPath, { job_id: job.id, slot, pid: child.pid, started_at: new Date().toISOString(), timeout_ms: timeoutMs });
   }
   return { started: true, reason: null, running_slot: slot };
 }
