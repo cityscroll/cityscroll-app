@@ -27,6 +27,12 @@ for (const item of cases) test(`${item.name}: actual MCP response fits the docum
     const tool = catalog.tools.find((tool) => tool.name === item.name);
     assert.equal(tool.research_response.maximum_bytes, RESEARCH_RESPONSE_MAX_BYTES);
     const args = { ...item.arguments };
+    // An agency lookup cannot take a page size. The largest legal read is one finding's agency table.
+    if (item.name === "get_procurement_oversight") {
+      delete args.agency;
+      args.indicator = "city_record_notice_timing";
+      args.agency_rows = true;
+    }
     if (tool.input_schema.properties.limit?.maximum) args.limit = tool.input_schema.properties.limit.maximum;
     if (item.name === "browse_contracts") delete args.vendor;
     if (item.name === "browse_organizations") { delete args.query; delete args.kind; }
