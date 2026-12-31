@@ -32,6 +32,7 @@ import {
   indexOasysActiveExams,
   parseDcasOpenCompetitivePage,
 } from "./lib/dcas_open_competitive.mjs";
+import { askPublisher } from "./lib/ask_publisher.mjs";
 import { parseNoeFeeSalaryFromBody } from "../worker/src/lib/noe_fee_salary.mjs";
 import {
   examFormatFromNoeText,
@@ -1331,8 +1332,7 @@ async function readNoticeDetail(oasysRows) {
 }
 
 async function fetchText(url) {
-  const response = await fetch(url, { headers: { "user-agent": "cityscroll-build/1.0" } });
-  if (!response.ok) throw new Error(`${response.status} ${response.statusText}: ${url}`);
+  const response = await askPublisher(url, { headers: { "user-agent": "cityscroll-build/1.0" } });
   return { text: await response.text(), status: response.status };
 }
 

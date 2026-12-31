@@ -18,6 +18,7 @@ import assert from "node:assert/strict";
 import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { askPublisher } from "./lib/ask_publisher.mjs";
 import {
   OASY_API_ACTIVE_EXAMS,
   oasysNoeUrl,
@@ -61,22 +62,20 @@ async function loadOasysPayload(useFixture) {
     if (Array.isArray(raw.payload)) return raw.payload;
     throw new Error("oasys fixture missing payload array");
   }
-  const response = await fetch(OASY_API_ACTIVE_EXAMS, {
+  const response = await askPublisher(OASY_API_ACTIVE_EXAMS, {
     headers: { Accept: "application/json", "User-Agent": USER_AGENT },
   });
-  if (!response.ok) throw new Error(`GetActiveExams HTTP ${response.status}`);
   return response.json();
 }
 
 async function fetchNoeHtml(examId) {
   const url = oasysNoeUrl(examId);
-  const response = await fetch(url, {
+  const response = await askPublisher(url, {
     headers: {
       Accept: "text/html,application/xhtml+xml",
       "User-Agent": USER_AGENT,
     },
   });
-  if (!response.ok) throw new Error(`NOE HTML HTTP ${response.status} for examId=${examId}`);
   return { url, html: await response.text() };
 }
 

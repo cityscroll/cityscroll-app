@@ -80,6 +80,9 @@ function restore(root, saved) {
   }
 }
 
+/** Another job may be publishing. An evening step waits this long for its turn, then fails and says who holds it. */
+export const PUBLISH_WAIT_MS = 5 * 60 * 1000;
+
 export function r2ArgsFromEnv(env) {
   const bucket = String(env.CITYSCROLL_R2_PUBLISH_BUCKET || "").trim();
   if (!bucket) return null;
@@ -91,6 +94,7 @@ export function r2ArgsFromEnv(env) {
   if (token) args.push("--token-file", token);
   const account = String(env.CLOUDFLARE_ACCOUNT_ID || "").trim();
   if (account) args.push("--account-id", account);
+  args.push("--lock-wait-ms", String(PUBLISH_WAIT_MS));
   return args;
 }
 
@@ -103,6 +107,11 @@ function defaultSpawn(executable, args, options) {
     timeout: Number.isFinite(timeout) && timeout > 0 ? timeout : undefined,
     killSignal: "SIGKILL",
   });
+}
+
+/** The end of what a publisher printed. A refusal without it cannot be told from any other. */
+function said(result) {
+  return String(result.stderr || result.error?.message || "it printed no reason").trim().slice(-2000);
 }
 
 function readBound(root) {
@@ -227,6 +236,7 @@ function proposeOnce({
   }
   const r2 = r2ArgsFromEnv(env);
   const publications = {};
+  let publicationFailure = null;
   if (!r2) {
     const decision = proposeLandLinkedGeneration({
       bindingResult,
@@ -257,6 +267,8 @@ function proposeOnce({
     const result = spawn(process.execPath, args, { cwd: worktree, env });
     if ((result.status ?? 1) !== 0) {
       publications[dataset.dataset_id] = { ok: false, reason: "upload_failure", changed: false };
+      publicationFailure = { dataset_id: dataset.dataset_id, exit_status: result.status ?? null, stderr_tail: said(result) };
+      console.error(`publish ${dataset.dataset_id} failed (exit ${publicationFailure.exit_status}):\n${publicationFailure.stderr_tail}`);
       break;
     }
     const body = JSON.parse(readFileSync(receiptFile, "utf8"));
@@ -270,6 +282,7 @@ function proposeOnce({
     };
   }
   let decision = proposeLandLinkedGeneration({ bindingResult, pins, publications, checks: [] });
+  if (publicationFailure) decision = { ...decision, publication_failures: [publicationFailure] };
   if (!decision.propose) {
     rollbackChanged(decision, { spawn, env, cwd: worktree, r2 });
     writeReceipt(receiptPath, decision);
