@@ -12,6 +12,7 @@ import {
   projectLeadDetail,
 } from "../capabilities/leads.mjs";
 import { officialSourceLink } from "./affordance_grammar.mjs";
+import { ADD_TO_THREAD_STYLE, renderAddToThreadControl } from "./add_to_thread.mjs";
 import { renderCiteOrReproduce } from "./cite_or_reproduce.mjs";
 import { renderCivicDocumentAssets, renderCivicDocumentMast, renderNodeFooter } from "./civic_document_chrome.mjs";
 import { LEADS_PAGE_DATA_PATH, LEADS_PAGE_PATH, leadShare } from "./leads_page.mjs";
@@ -90,6 +91,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--font-
 .case-badge-candidate{color:#7c5200;background:#fdf6e3;border-color:#e4c87a}
 .case-kind-pill{display:inline-block;font:600 .75rem/1.4 var(--ui);letter-spacing:.03em;border-radius:5px;padding:2px 8px;background:var(--paper-2);border:1px solid var(--rule);color:var(--ink-soft)}
 .case-header h1{font-size:clamp(1.65rem,3.8vw,2.4rem);letter-spacing:-.02em;line-height:1.14}
+${ADD_TO_THREAD_STYLE}
 .case-place-bar{margin-top:16px;padding:14px 18px;background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--color-brand);border-radius:10px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 18px}
 .case-place-ids{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;font:.92rem/1.45 var(--ui);color:var(--ink-soft)}
 .case-place-ids b{color:var(--ink);font-weight:600}
@@ -550,7 +552,7 @@ ${stripAndTable}
  * `searched` list, or if a case carries a withheld label (`shared_name` or
  * `contradicted`).
  */
-export function renderCasePage(result, { inputSha256 = "", leadDetail = null } = {}) {
+export function renderCasePage(result, { inputSha256 = "", leadDetail = null, env = null, externalBridge = null } = {}) {
   const item = result?.case;
   if (!item) return null;
   if (item.label === "shared_name" || item.label === "contradicted") return null;
@@ -621,6 +623,7 @@ ${recordKinds.map((kind) => `<span class="case-kind-pill">${esc(kind)}</span>`).
 <h1>${esc(item.statement)}</h1>
 ${nameBanner}
 ${placeHeader}
+${renderAddToThreadControl({ address: canonicalUrl, env, externalBridge })}
 </header>
 ${recordsSection}
 ${extraSection}
@@ -634,6 +637,7 @@ ${citeRow}
 ${renderNodeFooter({ developerLinks: '<a href="/api.html">API and feeds</a>' })}
 </div>
 <script type="module" src="/cite_or_reproduce_client.mjs"></script>
+<script type="module" src="/add_to_thread_client.mjs"></script>
 </body></html>
 `;
 }
@@ -644,7 +648,7 @@ async function sha256Hex(text) {
 }
 
 /** Answers /case/<id>. Reads the 256-bucket group file from the data plane. */
-export async function handleCasePage(request, route, { read, readDataPlane, notFound }) {
+export async function handleCasePage(request, route, { read, readDataPlane, notFound, env = null }) {
   const url = new URL(request.url);
   let text = null;
   let document = null;
@@ -698,7 +702,7 @@ export async function handleCasePage(request, route, { read, readDataPlane, notF
   } catch {
     leadDetail = null;
   }
-  const html = renderCasePage(result, { inputSha256: await sha256Hex(text), leadDetail });
+  const html = renderCasePage(result, { inputSha256: await sha256Hex(text), leadDetail, env });
   if (!html) {
     return new Response("This case is incomplete and cannot be rendered.", {
       status: 503,

@@ -2794,6 +2794,7 @@ async function handleLeads(request, env, route) {
       readDataPlane: (path) => publishedFile(env, path),
       readChanges,
       notFound: () => pageNotFound(request, "/leads/", "All leads"),
+      env,
     });
   }
   return handleLeadsFrontPage(request, route, { read, readChanges });
@@ -2813,6 +2814,7 @@ async function handleCase(request, env, route) {
     read: (path) => staticAsset(env, readRequest, path),
     readDataPlane: (path) => publishedFile(env, path),
     notFound: () => pageNotFound(request, "/leads/", "All leads"),
+    env,
   });
 }
 
