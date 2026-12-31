@@ -71,6 +71,27 @@ test("Add to a thread control is link-first and present on both lead and case pa
 
   const snippet = renderAddToThreadControl({ address: "https://cityscroll.org/case/crol-900001001" });
   assert.match(snippet, /href="\/procurement\/research\/notebook\?pin=https%3A%2F%2Fcityscroll\.org%2Fcase%2Fcrol-900001001"/);
+  assert.match(leadHtml, /data-session-url="\/session"/);
+  assert.match(caseHtml, /data-session-url="\/session"/);
+  assert.doesNotMatch(leadHtml, /data-resources-url/);
+  assert.doesNotMatch(`${leadHtml}\n${caseHtml}\n${clientScript}`, /wincitywork/);
+  assert.doesNotMatch(`${leadHtml}\n${caseHtml}\n${clientScript}`, /\/wcw\//);
+
+  const bridged = renderAddToThreadControl({
+    address: "https://cityscroll.org/leads/comment-under-7-days",
+    externalBridge: {
+      procurement: {
+        id: "threads",
+        label: "Threads",
+        basePath: "/procurement/research/notebook",
+        threadResourcesPath: "/account/thread-resources",
+        threadSessionPath: "https://evil.example/session",
+      },
+    },
+  });
+  assert.match(bridged, /data-resources-url="\/account\/thread-resources"/);
+  assert.match(bridged, /data-session-url="\/session"/);
+  assert.doesNotMatch(bridged, /evil\.example/);
 });
 
 let playwright = null;
@@ -81,6 +102,18 @@ try {
 }
 
 test("browser check: no-script, signed-out, and signed-in (chooser + New thread) paths", { skip: playwright ? false : "playwright unavailable" }, async () => {
+  const sessionPath = "/account/thread-session";
+  const resourcesPath = "/account/thread-resources";
+  const previousBridge = globalThis.__CITYSCROLL_EXTERNAL_BRIDGES__;
+  globalThis.__CITYSCROLL_EXTERNAL_BRIDGES__ = {
+    procurement: {
+      id: "threads",
+      label: "Threads",
+      basePath: "/procurement/research/notebook",
+      threadSessionPath: sessionPath,
+      threadResourcesPath: resourcesPath,
+    },
+  };
   const leadHtml = renderLeadDetailPage(committedLeads, "comment-under-7-days");
   const pinnedBodies = [];
   let signedIn = false;
@@ -99,11 +132,11 @@ test("browser check: no-script, signed-out, and signed-in (chooser + New thread)
       res.writeHead(200, { "content-type": "text/javascript; charset=utf-8" }).end("");
       return;
     }
-    if (url.pathname === "/wincitywork/api/v1/session") {
+    if (url.pathname === sessionPath) {
       res.writeHead(200, { "content-type": "application/json" }).end(JSON.stringify({ ok: true, recognized: signedIn }));
       return;
     }
-    if (url.pathname === "/wincitywork/api/v1/resources" && req.method === "GET") {
+    if (url.pathname === resourcesPath && req.method === "GET") {
       res.writeHead(200, { "content-type": "application/json" }).end(JSON.stringify({
         payload: {
           notebooks: {
@@ -114,7 +147,7 @@ test("browser check: no-script, signed-out, and signed-in (chooser + New thread)
       }));
       return;
     }
-    if (url.pathname === "/wincitywork/api/v1/resources" && req.method === "POST") {
+    if (url.pathname === resourcesPath && req.method === "POST") {
       const chunks = [];
       for await (const chunk of req) chunks.push(chunk);
       const parsed = JSON.parse(Buffer.concat(chunks).toString("utf8"));
@@ -193,5 +226,7 @@ test("browser check: no-script, signed-out, and signed-in (chooser + New thread)
   } finally {
     await browser.close();
     server.close();
+    if (previousBridge === undefined) delete globalThis.__CITYSCROLL_EXTERNAL_BRIDGES__;
+    else globalThis.__CITYSCROLL_EXTERNAL_BRIDGES__ = previousBridge;
   }
 });

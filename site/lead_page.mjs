@@ -422,7 +422,7 @@ ${dated.change_line ? `<p class="lead-dated-band-change" data-dated-change>${esc
 }
 
 /** Render one lead page from the published lead file, or null when the slug is absent. */
-export function renderLeadDetailPage(document, slug, { inputSha256 = "", dated = null, changes = null, cases = null } = {}) {
+export function renderLeadDetailPage(document, slug, { inputSha256 = "", dated = null, changes = null, cases = null, env = null, externalBridge = null } = {}) {
   let lead;
   try {
     lead = projectLeadDetail(document, slug);
@@ -512,7 +512,7 @@ ${datedBandHtml(dated)}
 <h1>${esc(lead.title)}</h1>
 <p class="lead-out-of" data-lead-read="${esc(days.join(" "))}"><b data-lead-count="${esc(lead.count)}">${esc(number(lead.count))}</b> out of <b data-lead-out-of="${esc(lead.out_of)}">${esc(number(lead.out_of))}</b> ${esc(lead.out_of_label)}, ${readOnPhrase(days)}.</p>${newSinceHtml}
 <div class="lead-actions"><a class="lead-follow-link" href="/following/?lens=lead&amp;lead_slug=${esc(lead.slug)}" data-follow-lead="${esc(lead.slug)}">Follow this lead</a><a class="lead-feed-link" href="/leads/${esc(lead.slug)}/feed.xml" data-lead-feed-link>Atom feed</a></div>
-${renderAddToThreadControl({ address: canonicalUrl })}
+${renderAddToThreadControl({ address: canonicalUrl, env, externalBridge })}
 </header>
 ${partsSectionHtml(lead)}
 ${nameMatchesSectionHtml(lead)}
@@ -704,7 +704,7 @@ async function readJsonFile(reader, path) {
 }
 
 /** Answers /leads/<slug>, /leads/<slug>@YYYY-MM-DD (plus ?as_of= redirect), and /leads/<slug>/cases.csv. */
-export async function handleLeadPage(request, route, { read, readDataPlane = null, readChanges = null, notFound, warn = console.warn }) {
+export async function handleLeadPage(request, route, { read, readDataPlane = null, readChanges = null, notFound, warn = console.warn, env = null }) {
   const url = new URL(request.url);
   const slug = String(route.slug || "");
   const slugValid = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug);
@@ -788,6 +788,7 @@ export async function handleLeadPage(request, route, { read, readDataPlane = nul
     const html = renderLeadDetailPage(datedRes.data, slug, {
       inputSha256: await sha256Hex(datedRes.text),
       dated,
+      env,
     });
     if (!html) return notFound();
     return new Response(request.method === "HEAD" ? null : html, {
@@ -852,7 +853,7 @@ export async function handleLeadPage(request, route, { read, readDataPlane = nul
   }
   const page = parsePageParam(url.searchParams);
   const cases = await readLeadCasesPage(currentRes.data, slug, page, readDataPlane, warn);
-  const html = renderLeadDetailPage(currentRes.data, slug, { inputSha256: await sha256Hex(currentRes.text), changes, cases });
+  const html = renderLeadDetailPage(currentRes.data, slug, { inputSha256: await sha256Hex(currentRes.text), changes, cases, env });
   if (!html) return notFound();
   return new Response(request.method === "HEAD" ? null : html, {
     status: 200,

@@ -99,8 +99,8 @@ export function attachAddToThread(root) {
   if (!trigger || !panel) return;
 
   const address = root.dataset.pinAddress || "";
-  const sessionUrl = root.dataset.sessionUrl || "/wincitywork/api/v1/session";
-  const resourcesUrl = root.dataset.resourcesUrl || "/wincitywork/api/v1/resources";
+  const sessionUrl = root.dataset.sessionUrl || "";
+  const resourcesUrl = root.dataset.resourcesUrl || "";
   const signinUrl = root.dataset.signinUrl || "/following/";
 
   const closePanel = () => {
@@ -165,6 +165,7 @@ export function attachAddToThread(root) {
 
   trigger.addEventListener("click", async (event) => {
     if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (!sessionUrl) return;
     event.preventDefault();
     if (!panel.hidden) {
       closePanel();
@@ -176,6 +177,10 @@ export function attachAddToThread(root) {
     const session = await checkSession(sessionUrl);
     if (!session.recognized) {
       renderSignedOut();
+      return;
+    }
+    if (!resourcesUrl) {
+      window.location.assign(trigger.href);
       return;
     }
     try {

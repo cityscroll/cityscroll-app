@@ -8,10 +8,50 @@
 // thread', pins through the account API with only the address, and confirms in
 // place.
 
+import { isSafeSameOriginPath, resolveProcurementBridge } from "./external_bridge.mjs";
+
 export const THREAD_PAGE_BASE_PATH = "/procurement/research/notebook";
-export const THREAD_SESSION_URL = "/wincitywork/api/v1/session";
-export const THREAD_RESOURCES_URL = "/wincitywork/api/v1/resources";
-export const THREAD_SIGNIN_URL = "/following/";
+export const CIVIC_THREAD_SESSION_URL = "/session";
+export const CIVIC_THREAD_SIGNIN_URL = "/following/";
+
+function pickPath(value) {
+  return isSafeSameOriginPath(value) ? String(value).trim() : "";
+}
+
+function rawValidatedBridge(options = {}) {
+  const candidates = [
+    options.externalBridge,
+    options.externalBridges,
+    options.env?.EXTERNAL_BRIDGES_JSON,
+    globalThis.__CITYSCROLL_EXTERNAL_BRIDGES__,
+  ];
+  for (const candidate of candidates) {
+    if (!candidate) continue;
+    let obj = candidate;
+    if (typeof candidate === "string") {
+      try {
+        obj = JSON.parse(candidate);
+      } catch {
+        continue;
+      }
+    }
+    if (!obj || typeof obj !== "object") continue;
+    if (!resolveProcurementBridge({ externalBridge: obj })) continue;
+    const raw = obj.procurement && typeof obj.procurement === "object" ? obj.procurement : obj;
+    return raw;
+  }
+  return null;
+}
+
+/** Session and thread-list endpoints. Product routes come only from a validated bridge. */
+export function resolveThreadPinEndpoints(options = {}) {
+  const bridge = rawValidatedBridge(options);
+  return {
+    sessionUrl: pickPath(options.sessionUrl) || pickPath(bridge?.threadSessionPath) || CIVIC_THREAD_SESSION_URL,
+    resourcesUrl: pickPath(options.resourcesUrl) || pickPath(bridge?.threadResourcesPath) || "",
+    signinUrl: pickPath(options.signinUrl) || pickPath(bridge?.threadSignInPath) || CIVIC_THREAD_SIGNIN_URL,
+  };
+}
 
 const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
   "&": "&amp;",
@@ -50,12 +90,16 @@ export const ADD_TO_THREAD_STYLE = `
 /** Render the link-first 'Add to a thread' control for one lead or case address. */
 export function renderAddToThreadControl({
   address,
-  sessionUrl = THREAD_SESSION_URL,
-  resourcesUrl = THREAD_RESOURCES_URL,
-  signinUrl = THREAD_SIGNIN_URL,
+  sessionUrl,
+  resourcesUrl,
+  signinUrl,
+  env = null,
+  externalBridge = null,
 } = {}) {
+  const endpoints = resolveThreadPinEndpoints({ sessionUrl, resourcesUrl, signinUrl, env, externalBridge });
   const href = addToThreadHref(address);
-  return `<div class="thread-pin-control" data-thread-pin-root data-pin-address="${esc(address)}" data-session-url="${esc(sessionUrl)}" data-resources-url="${esc(resourcesUrl)}" data-signin-url="${esc(signinUrl)}">
+  const resourcesAttr = endpoints.resourcesUrl ? ` data-resources-url="${esc(endpoints.resourcesUrl)}"` : "";
+  return `<div class="thread-pin-control" data-thread-pin-root data-pin-address="${esc(address)}" data-session-url="${esc(endpoints.sessionUrl)}"${resourcesAttr} data-signin-url="${esc(endpoints.signinUrl)}">
 <a class="thread-pin-link" href="${esc(href)}" data-add-to-thread aria-expanded="false">Add to a thread</a>
 <div class="thread-pin-panel" data-thread-pin-panel hidden></div>
 <p class="sr-only" role="status" aria-live="polite" data-thread-pin-status></p>

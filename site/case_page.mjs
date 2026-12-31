@@ -552,7 +552,7 @@ ${stripAndTable}
  * `searched` list, or if a case carries a withheld label (`shared_name` or
  * `contradicted`).
  */
-export function renderCasePage(result, { inputSha256 = "", leadDetail = null } = {}) {
+export function renderCasePage(result, { inputSha256 = "", leadDetail = null, env = null, externalBridge = null } = {}) {
   const item = result?.case;
   if (!item) return null;
   if (item.label === "shared_name" || item.label === "contradicted") return null;
@@ -623,7 +623,7 @@ ${recordKinds.map((kind) => `<span class="case-kind-pill">${esc(kind)}</span>`).
 <h1>${esc(item.statement)}</h1>
 ${nameBanner}
 ${placeHeader}
-${renderAddToThreadControl({ address: canonicalUrl })}
+${renderAddToThreadControl({ address: canonicalUrl, env, externalBridge })}
 </header>
 ${recordsSection}
 ${extraSection}
@@ -648,7 +648,7 @@ async function sha256Hex(text) {
 }
 
 /** Answers /case/<id>. Reads the 256-bucket group file from the data plane. */
-export async function handleCasePage(request, route, { read, readDataPlane, notFound }) {
+export async function handleCasePage(request, route, { read, readDataPlane, notFound, env = null }) {
   const url = new URL(request.url);
   let text = null;
   let document = null;
@@ -702,7 +702,7 @@ export async function handleCasePage(request, route, { read, readDataPlane, notF
   } catch {
     leadDetail = null;
   }
-  const html = renderCasePage(result, { inputSha256: await sha256Hex(text), leadDetail });
+  const html = renderCasePage(result, { inputSha256: await sha256Hex(text), leadDetail, env });
   if (!html) {
     return new Response("This case is incomplete and cannot be rendered.", {
       status: 503,
