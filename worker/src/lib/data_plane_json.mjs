@@ -46,3 +46,28 @@ export async function readDataPlaneJson(env, publicUrl, { ifNoneMatch, keepBytes
     throw new Error(`data store read expected JSON for ${path}: ${error?.message || error}`);
   }
 }
+
+const SITE_ORIGIN = "https://cityscroll.org";
+
+/**
+ * Read a file the way a resident gets it from its public address: from the data store, and from the site build
+ * only for a file the store does not hold. A Worker that fetches the public address itself is always answered by
+ * the site build, which can be older or newer than the published copy, so no other reader may do that.
+ *
+ * A store that fails is a failure. So is silence about a file that is published in a release group.
+ */
+export async function readServedJson(env, publicPath, { fetchImpl = fetch, signal } = {}) {
+  const url = new URL(publicPath, SITE_ORIGIN).toString();
+  const path = pathnameOf(url);
+  const headers = { Accept: "application/json" };
+  const { handleDataPlaneRequest, isDataPlaneEnabled } = await import("./data_plane_origin.mjs");
+  const { SERVED_PATH_TARGETS } = await import("./data_plane_production_head.mjs");
+  const held = await handleDataPlaneRequest(new Request(url, { headers }), env);
+  signal?.throwIfAborted();
+  if (!held && isDataPlaneEnabled(env) && Object.hasOwn(SERVED_PATH_TARGETS, path.slice(1))) {
+    throw Object.assign(new Error(`the data store did not answer for ${path}`), { status: null });
+  }
+  const response = held || await fetchImpl(url, { headers, signal, cf: { cacheTtl: 300, cacheEverything: true } });
+  if (!response.ok) throw Object.assign(new Error(`served file ${response.status} for ${path}`), { status: response.status });
+  return response.json();
+}

@@ -619,7 +619,7 @@ test("with no group matching the checkout inputs hydration reports a clean data 
 
 // ── the live readers ────────────────────────────────────────────────────────
 
-test("the Pages procurement document and the contracts API read the same published group, and a new group needs no deploy", async () => {
+test("the Pages procurement document and the contracts API read the same published group, and a new group needs no deploy", async (t) => {
   const s = scratch();
   try {
     const { storeDir, stagedA, stagedB, rollback, promote } = await twoCohortStore(s.dir, { promoteB: false });
@@ -652,11 +652,22 @@ test("the Pages procurement document and the contracts API read the same publish
       const projection = { schema: "cityscroll.analytical_projection.v1", generated_at: isoAt(-60), snapshot_date: isoAt(-60).slice(0, 10),
         population_definition: "fixture", source_population: { normalized_unique_contracts: 1, source_tag: "fixture" },
         rows: [{ prime_contract_id: "CT107120258801626", agency: "Agency A", prime_vendor: "Vendor", registration_fiscal_year: 2027, contract_amount_band: "$100,000–$999,999", current_registered_amount: 120000, original_registered_amount: 120000, city_record_match: "exact" }] };
-      globalThis.fetch = async (url) => {
-        if (String(url).includes("shared_procurement_read_model")) throw new Error("the contracts API must read the manifest from the group");
-        return new Response(JSON.stringify(projection), { status: 200, headers: { "content-type": "application/json" } });
-      };
+      // The projection is a published file too, so the store answers for it; the site is never asked.
+      const bucket = apiEnv.DATA_PLANE;
+      const body = Buffer.from(JSON.stringify(projection));
+      apiEnv.DATA_PLANE = { ...bucket, async get(key) {
+        if (key === "objects/fixture-projection") return { body };
+        const object = await bucket.get(key);
+        if (key !== channelKeyFor(CHANNEL)) return object;
+        const channel = await object.json();
+        const routes = { ...channel.routes, "data/analytics_registered_contracts.json": { dataset_id: "analytics-registered-contracts", release_id: "fixture",
+          object_key: "objects/fixture-projection", sha256: "a".repeat(64), bytes: body.length, content_type: "application/json" } };
+        return { json: async () => ({ ...channel, routes }) };
+      } };
+      // An earlier test's list of files is kept for a minute.
+      t.mock.timers.enable({ apis: ["Date"], now: Date.now() + 61_000 });
       const api = await handleContractsAnalysis(new Request("https://api.cityscroll.org/contracts/analysis?group_by=agency&limit=5"), apiEnv);
+      t.mock.timers.reset();
       assert.equal(api.status, 200);
       assert.equal(api.headers.get("x-procurement-data-group"), stagedB.group_id);
       const analysis = await api.json();

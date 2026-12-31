@@ -20,7 +20,7 @@
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
-  constants as fsConstants, cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync,
+  constants as fsConstants, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync,
 } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -30,6 +30,7 @@ import { handleContractsAnalysis } from "../worker/src/contracts.mjs";
 import { handleDataPlaneRequest } from "../worker/src/lib/data_plane_origin.mjs";
 import { createCloudflareR2ApiStore, createLocalObjectStore } from "./publish_data_release.mjs";
 import { localStoreBucket } from "./hydrate_procurement_release.mjs";
+import { withCheckoutServedFiles } from "./lib/checkout_served_files.mjs";
 import {
   promoteReleaseGroup,
   rollbackReleaseGroup,
@@ -89,18 +90,28 @@ function materializeSecondRun({ sourceRoot, runRoot, vintage }) {
   cpSync(path.join(sourceRoot, "site/data/source_contracts.json"), path.join(runRoot, "site/data/source_contracts.json"));
 }
 
-/** Serve the contracts API's one static read (the analytical projection) from the checkout, and refuse everything else. */
-function projectionFetch(sourceRoot, seen) {
+const PROJECTION_DOC = "data/analytics_registered_contracts.json";
+const PROJECTION_PARTS = "data/analytics_registered_contracts";
+
+/**
+ * The contracts API's analytical projection is a published file, so the store must answer for it: the rehearsal
+ * channel names the checkout's copy of the document and of every part beside it.
+ */
+function projectionPaths(sourceRoot) {
+  const parts = path.join(sourceRoot, "site", PROJECTION_PARTS);
+  const names = existsSync(parts) ? readdirSync(parts, { recursive: true }) : [];
+  const paths = [[PROJECTION_DOC, "contracts-registered"]];
+  for (const name of names) {
+    if (String(name).endsWith(".json")) paths.push([`${PROJECTION_PARTS}/${String(name).split(path.sep).join("/")}`, "contracts-registered"]);
+  }
+  return paths;
+}
+
+/** Refuse every outbound read, and keep its address: the contracts API reads the store and nothing else. */
+function refusingFetch(seen) {
   return async (input) => {
     const url = new URL(typeof input === "string" ? input : input.url);
     seen.push(`${url.origin}${url.pathname}`);
-    const relative = url.pathname.replace(/^\/+/, "");
-    if (url.origin === "https://cityscroll.org" && relative.startsWith("data/analytics_registered_contracts")) {
-      const file = path.join(sourceRoot, "site", relative);
-      if (existsSync(file)) {
-        return new Response(readFileSync(file), { status: 200, headers: { "content-type": "application/json" } });
-      }
-    }
     throw new Error(`rehearsal refuses to reach ${url.origin}${url.pathname}`);
   };
 }
@@ -213,9 +224,9 @@ export async function rehearseProcurementRelease({
   const productionBefore = await productionPointerSha();
   const fetchSeen = [];
   const assetsServed = [];
-  const fetchStub = projectionFetch(source, fetchSeen);
+  const fetchStub = refusingFetch(fetchSeen);
   const writer = "procurement-rehearsal";
-  const common = { bucket, channel, anchorId: anchor, anchorHeading, fetchStub, assetsServed, fetchSeen };
+  const common = { bucket: withCheckoutServedFiles(bucket, channel, source, projectionPaths(source)), channel, anchorId: anchor, anchorHeading, fetchStub, assetsServed, fetchSeen };
   const promote = (groupId) => promoteReleaseGroup({
     store, groupName: "procurement", groupId, channel, lockDir, now, appCommit: producerCommit, writer, verifyBytes,
   });
@@ -248,8 +259,7 @@ export async function rehearseProcurementRelease({
   const productionAfter = await productionPointerSha();
   assertCondition(productionBefore === productionAfter, "the production channel pointer changed during the rehearsal");
   assertCondition(assetsServed.length === 0, "a committed copy was consulted while a group answered");
-  const publisherCalls = fetchSeen.filter((entry) => !/\/data\/analytics_registered_contracts/.test(entry));
-  assertCondition(publisherCalls.length === 0, `unexpected network reads: ${publisherCalls.join(", ")}`);
+  assertCondition(fetchSeen.length === 0, `unexpected network reads: ${fetchSeen.join(", ")}`);
 
   return {
     schema: "cityscroll.procurement_release_rehearsal.v1",
@@ -265,7 +275,7 @@ export async function rehearseProcurementRelease({
     group_b: stagedB.group_id,
     vintage_b: vintageB,
     committed_copy_reads: assetsServed.length,
-    non_projection_network_reads: publisherCalls.length,
+    non_projection_network_reads: fetchSeen.length,
     steps,
   };
 }

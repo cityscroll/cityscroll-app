@@ -47,6 +47,7 @@ import {
 } from "../../capabilities/contracts_analysis.mjs";
 
 import { serializeCapabilityXml, wantsSemanticXml, SEMANTIC_VIEW_XML_CONTENT_TYPE } from "../../capabilities/semantic_view_projection.mjs";
+import { readServedJson } from "./lib/data_plane_json.mjs";
 import { handleDataPlaneRequest } from "./lib/data_plane_origin.mjs";
 import {
   PROCUREMENT_GROUP_ORIGIN,
@@ -55,9 +56,7 @@ import {
   withProcurementGroup,
 } from "../../site/procurement_release_reader.mjs";
 
-const SHARED_MODEL_ORIGIN = "https://cityscroll.org";
 const SHARED_MODEL_PATH = "/data/shared_procurement_read_model.json";
-const ANALYTICAL_PROJECTION_ORIGIN = "https://cityscroll.org";
 
 export const CONTRACT_GET_HTTP_ADAPTER = Object.freeze({
   id: "worker-http.contract-get@1",
@@ -111,35 +110,7 @@ function json(body, status = 200, cacheControl = "no-store", extraHeaders = {}) 
   });
 }
 
-function staticAssetUrl(path) {
-  return `${SHARED_MODEL_ORIGIN}${path}`;
-}
-
-async function readStaticJson(path) {
-  const response = await fetch(staticAssetUrl(path), {
-    headers: { Accept: "application/json" },
-    cf: { cacheTtl: 300, cacheEverything: true },
-  });
-  if (!response.ok) throw new Error(`shared procurement read model ${response.status}`);
-  return response.json();
-}
-
-/**
- * Read one published dataset for the contracts views. The data store is asked
- * first, in process: a Worker's fetch to its own zone is not routed back
- * through the Worker, so for a dataset Pages no longer uploads the public
- * address answers 200 with an HTML page. Only a path the data store does not
- * hold is read from Pages, and a store failure is never retried there.
- */
-async function readAnalyticalProjectionJson(env, path, { signal } = {}) {
-  const url = `${ANALYTICAL_PROJECTION_ORIGIN}/${path}`;
-  const headers = { Accept: "application/json" };
-  const held = await handleDataPlaneRequest(new Request(url, { headers }), env);
-  signal?.throwIfAborted();
-  const response = held || await fetch(url, { headers, signal, cf: { cacheTtl: 300, cacheEverything: true } });
-  if (!response.ok) throw new Error(`registered contract analytical projection ${response.status} for ${path}`);
-  return response.json();
-}
+const servedReader = (env) => (path) => readServedJson(env, path);
 
 async function readAnalyticalProjection(env, { keepRow, signal } = {}) {
   const injected = env?.ANALYTICAL_PROJECTION
@@ -155,7 +126,7 @@ async function readAnalyticalProjection(env, { keepRow, signal } = {}) {
   // beside the parsed rows. The text is about twice the size of those rows.
   const projection = await loadAnalyticalProjectionDocument(
     ANALYTICAL_PROJECTION_URL,
-    (path) => readAnalyticalProjectionJson(env, path, { signal }),
+    (path) => readServedJson(env, path, { signal }),
     { keepRow: keepRow || (() => true) },
   );
   if (!projection) throw new Error("registered contract analytical projection is incomplete");
@@ -189,7 +160,7 @@ async function readBrowseCapabilityIndex(env) {
   }
   const tier = await loadProcurementBrowseCapabilityFilterTier(
     `/data/${PROCUREMENT_BROWSE_CAPABILITY_INDEX_PATH}`,
-    readStaticJson,
+    servedReader(env),
   );
   if (!tier) throw new Error("Contracts browse index is incomplete");
   return tier;
@@ -301,7 +272,7 @@ export function workerContractGet(env) {
           `/data/${PROCUREMENT_BROWSE_CAPABILITY_INDEX_PATH}`,
           manifest,
           [entry],
-          readStaticJson,
+          servedReader(env),
         ) || [];
         if (!detail) throw new Error("Contracts capability detail is incomplete");
         return {
@@ -380,7 +351,7 @@ export function workerContractsBrowse(env) {
           `/data/${PROCUREMENT_BROWSE_CAPABILITY_INDEX_PATH}`,
           manifest,
           page,
-          readStaticJson,
+          servedReader(env),
         );
         // A page the index cannot supply in full is a truncated index, not a
         // shorter page. Reporting it as unavailable keeps a partial read from
@@ -527,7 +498,7 @@ async function readProcurementDetailIndex(env) {
     || env?.schema === ANALYTICAL_PROJECTION_SCHEMA) return null;
   try {
     const grouped = await readGroupedProcurementManifest(env);
-    return procurementDetailIndex(grouped || await readStaticJson(SHARED_MODEL_PATH));
+    return procurementDetailIndex(grouped || await readServedJson(env, SHARED_MODEL_PATH));
   } catch (error) {
     // A missing detail index never fails the aggregate; the answer simply
     // stops claiming that any contributing contract can be fetched.
@@ -739,7 +710,7 @@ async function withVendorDocument(result, env, stem) {
   const detail = result.results.filter((row) => vendorStem(row?.fields?.vendor_name) === stem);
   const registered = result.results.length ? null : await vendorRegisteredFallback(env, stem).catch(() => null);
   const signal = AbortSignal.timeout(2000);
-  const readFile = env?.VENDOR_EVIDENCE_READER || ((path) => readAnalyticalProjectionJson(env, path, { signal }));
+  const readFile = env?.VENDOR_EVIDENCE_READER || ((path) => readServedJson(env, path, { signal }));
   const pageRef = `vendor:stem:${encodeURIComponent(stem)}`;
   const payments = isDataPlaneEnabled(env)
     ? vendorDossierPayments(env, pageRef).catch((error) => {
