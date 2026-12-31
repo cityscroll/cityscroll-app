@@ -6,6 +6,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
+import { withEarlierNotices } from "../tools/build_noe_differentiators.mjs";
+import { checkFeeNotices } from "../tools/build_staffing_exams.mjs";
 import {
   toMoneyAmount,
   parseNoeFeeSalaryFromBody,
@@ -168,4 +170,33 @@ THE SALARY:
   const parsed = parseNoeFeeSalaryFromBody(body);
   assert.equal(parsed.fee, 0);
   assert.equal(parsed.salary_min, 48719);
+});
+
+test("typed-in fees are current while no notice has changed since they were read", async () => {
+  const feeFile = { source: { id: "dcas-noe-fee-salary-densify", verified_at: "2026-11-05" }, records: [{ notice_url: "https://city/a.pdf" }, { notice_url: "https://city/a.pdf" }, { notice_url: "https://city/b.pdf" }] };
+  const check = async (answers) => {
+    const asked = [];
+    const ask = async (url, { method }) => {
+      asked.push(`${method} ${url}`);
+      const answer = answers[url];
+      return typeof answer === "number" ? new Response(null, { status: answer }) : new Response(null, { headers: answer ? { "last-modified": answer } : {} });
+    };
+    return { ...(await checkFeeNotices(feeFile, { today: "2026-12-31", ask, pauseMs: 0 })), asked };
+  };
+  const old = "Wed, 01 Jul 2026 19:25:27 GMT";
+  const same = await check({ "https://city/a.pdf": old, "https://city/b.pdf": 404 });
+  assert.deepEqual(same.asked, ["HEAD https://city/a.pdf", "HEAD https://city/b.pdf"], "each notice is asked for once");
+  assert.equal(same.feeFile.source.verified_at, "2026-12-31");
+  assert.deepEqual(same.feeFile.source.notices_taken_down, ["https://city/b.pdf"]);
+  const changed = await check({ "https://city/a.pdf": old, "https://city/b.pdf": "Fri, 06 Nov 2026 00:00:00 GMT" });
+  assert.deepEqual([changed.changed, changed.feeFile.source.verified_at], [["https://city/b.pdf"], "2026-11-05"], "a changed notice keeps the old date");
+  await assert.rejects(check({ "https://city/a.pdf": 403 }), /HTTP 403/);
+  await assert.rejects(check({ "https://city/a.pdf": null }), /gives no last change/);
+});
+
+test("a weekly read of exam notices keeps what the closed exams' notices said", () => {
+  const record = (exam_number, fee) => ({ exam_number, fee, provenance: {} });
+  const merged = withEarlierNotices({ source: { fetched_at: "2026-12-31" }, summary: { bodies_parsed: 1 }, records: [record("7020", 91)] }, { records: [record("7013", 61), record("7020", 90)] });
+  assert.deepEqual(merged.records.map(({ exam_number: number, fee }) => [number, fee]), [["7013", 61], ["7020", 91]]);
+  assert.deepEqual([merged.summary.records, merged.summary.kept_from_earlier, merged.source.fetched_at], [2, 1, "2026-12-31"]);
 });

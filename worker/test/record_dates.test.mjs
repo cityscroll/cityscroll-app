@@ -207,7 +207,7 @@ test("a day without an hour lasts until midnight in New York", () => {
 });
 
 test("a source can say it is behind before its limit, and never that it is current after it", () => {
-  const exams = (checked, stale) => dates("browse_exams", { source_check: { checked_on: checked, stale } })[0][2];
+  const exams = (checked, stale) => dates("browse_exams", { source_check: { checked_on: "2026-12-29", oldest_file_read_on: checked, stale } })[0][2];
   assert.deepEqual([exams("2026-12-28", true), exams("2026-12-28", false), exams("2026-12-20", false)], ["behind", "current", "behind"]);
   const land = (as_of, stale) => dates("get_land_project", { project: { freshness: { population: "warehouse_floor", as_of, stale } } })[0][2];
   assert.deepEqual([land("2026-12-28T12:00:00Z", true), land("2026-12-10T23:16:39Z", false)], ["behind", "behind"]);

@@ -7,7 +7,7 @@
 // publisher did not.
 
 export const EXAMS_BROWSE_CAPABILITY_ID = "exams.browse";
-export const EXAMS_BROWSE_CAPABILITY_VERSION = "1.0.0";
+export const EXAMS_BROWSE_CAPABILITY_VERSION = "1.1.0";
 export const EXAMS_BROWSE_CAPABILITY_REFERENCE = "exams.browse@1";
 export const EXAMS_BROWSE_PROVIDER_ID = "worker-static.staffing-exams.browse";
 export const EXAMS_BROWSE_LIMITS = Object.freeze({
@@ -58,7 +58,7 @@ export const EXAMS_BROWSE_CAPABILITY = deepFreeze({
     availability: EXAMS_BROWSE_AVAILABILITY,
     statuses: EXAMS_BROWSE_ROW_STATUSES,
     representations: EXAMS_BROWSE_REPRESENTATIONS,
-    recordStates: "status_label is the one status of an exam; fee and salary each carry a state of published or not_published and are never zero-filled; source_check carries the date DCAS's open-exam schedule was last checked and whether that date is past its refresh window",
+    recordStates: "status_label is the one status of an exam; fee and salary each carry a state of published or not_published and are never zero-filled; source_check carries the date DCAS's open-exam schedule was last checked and whether that date is past its refresh window, and names the oldest of the files these pages are built from with the date it was read",
   },
   provenance: {
     identity: "result.id (four-digit DCAS exam number)",
@@ -247,11 +247,35 @@ function interestFacet(model, rows) {
     .sort((a, b) => a.label.localeCompare(b.label));
 }
 
+/** The files the nightly read asks for again. A later limit would hide one that had stopped. */
+const READ_NIGHTLY = new Set([OPEN_COMPETITIVE_SOURCE_ID, "dcas-annual-schedule", "dcas-active-civil-service-list", "city-record-exam-check", "oasys-active-exams"]);
+/** The files asked for once a week: past notices and the earlier editions of the schedule. */
+const READ_WEEKLY = new Set(["dcas-annual-schedule-history", "dcas-noe-fee-salary-densify", "dcas-noe-differentiators"]);
+const WEEKLY_LIMIT_DAYS = 9;
+/** A yearly report with no limit of its own: a year and a tenth. */
+const YEARLY_LIMIT_DAYS = 400;
+
+const readOn = (source) => day(source?.verified_at) || day(source?.fetched_at) || day(source?.observed_on);
+
+/**
+ * The file that dates the exam records. Their pages are built from about ten files, and one read last week
+ * is not made newer by nine read today. The oldest nightly file counts, and a slower file counts once it is
+ * past its own schedule. The counts from the civil service list are a file of their own beside its summary.
+ */
+function oldestFile(model, asOf) {
+  const files = [...(Array.isArray(model.sources) ? model.sources : []), ...(model.list_aggregates?.source ? [model.list_aggregates.source] : [])]
+    .filter((source) => source?.id)
+    .map((source) => ({ id: source.id, name: source.name || source.id, read_on: readOn(source), limit: READ_WEEKLY.has(source.id) ? WEEKLY_LIMIT_DAYS : source.stale_after_days || YEARLY_LIMIT_DAYS }))
+    .filter(({ id, read_on: on, limit }) => READ_NIGHTLY.has(id) || !on || dayNumber(asOf) - dayNumber(on) > limit);
+  return files.find(({ read_on: on }) => !on) || files.sort((a, b) => a.read_on.localeCompare(b.read_on))[0] || null;
+}
+
 function sourceCheck(model, asOf) {
   const source = (Array.isArray(model.sources) ? model.sources : []).find((candidate) => candidate?.id === OPEN_COMPETITIVE_SOURCE_ID) || null;
   const checkedOn = day(source?.verified_at) || day(model.open_window_as_of) || day(model.generated_at);
   const staleAfter = Number.isInteger(source?.stale_after_days) && source.stale_after_days > 0 ? source.stale_after_days : null;
   const age = checkedOn && asOf ? Math.round(dayNumber(asOf) - dayNumber(checkedOn)) : null;
+  const oldest = asOf ? oldestFile(model, asOf) : null;
   return {
     source_id: OPEN_COMPETITIVE_SOURCE_ID,
     source: "DCAS open-competitive exam schedule",
@@ -261,6 +285,9 @@ function sourceCheck(model, asOf) {
     stale: age !== null && staleAfter !== null ? age > staleAfter : null,
     annual_schedule_as_of: day(model.annual_schedule_current_as_of),
     list_as_of: day(model.list_current_as_of),
+    // The two differ when one file behind these pages was read on another day than the schedule.
+    oldest_file: oldest?.name || null,
+    oldest_file_read_on: oldest?.read_on || null,
   };
 }
 

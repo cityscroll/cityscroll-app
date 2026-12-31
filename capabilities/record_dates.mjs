@@ -468,7 +468,8 @@ const DATED_ANSWERS = Object.freeze({
       .map((date) => (board && date.kind === "community_board_meetings" ? recordDate(date.kind, board, options) : date));
   },
   browse_rules: (result, options) => [recordDate("rules", result.freshness?.observed_at || result.freshness?.as_of, options)],
-  browse_exams: (result, options) => [recordDate("exams", result.source_check?.checked_on, { ...options, behind: result.source_check?.stale === true })],
+  // Exam pages are built from about ten files. The oldest of them dates the row, not the schedule alone.
+  browse_exams: (result, options) => [recordDate("exams", result.source_check?.oldest_file_read_on, { ...options, behind: result.source_check?.stale === true })],
   get_land_project: (result, options) => landProjectDates(result.project?.freshness, options),
   get_land_decision_path: (result, options) => landProjectDates(result.freshness, options),
   browse_land_projects: (result, options) => {

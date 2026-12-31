@@ -37,6 +37,7 @@ import {
   examFormatFromNoeText,
   testMethodLabel,
 } from "../worker/src/lib/noe_differentiators.mjs";
+import { refreshNoticeDetails } from "./build_noe_differentiators.mjs";
 import { refreshOasysExamMap } from "./build_oasys_exam_map.mjs";
 import {
   applyNoeDifferentiatorRecord,
@@ -1381,6 +1382,59 @@ export async function refreshOpenCompetitiveSnapshot({ fetchedAt } = {}) {
   return { refreshed: true, receipt };
 }
 
+/**
+ * The fees and salaries typed in from DCAS notices are current while no notice has changed since they were
+ * read. DCAS gives each file's last change, so one question per notice settles it, at least a second apart.
+ * A changed notice leaves the date alone: its amounts have to be read again. A notice DCAS has taken down
+ * can no longer change.
+ */
+export async function checkFeeNotices(feeFile, { today, ask = fetch, pauseMs = 1200 }) {
+  const read = Date.parse(`${feeFile.source.verified_at}T00:00:00Z`) + 86_400_000;
+  const changed = [];
+  const taken_down = [];
+  const urls = [...new Set(feeFile.records.map((record) => record.notice_url))];
+  for (const [index, url] of urls.entries()) {
+    if (index) await new Promise((done) => setTimeout(done, pauseMs));
+    const response = await ask(url, { method: "HEAD", headers: { "User-Agent": "CityScrollExamNotices/1.0 (+https://cityscroll.org)" } });
+    if (response.status === 404 || response.status === 410) { taken_down.push(url); continue; }
+    assert(response.ok, `exam notice HTTP ${response.status}: ${url}`);
+    const at = Date.parse(response.headers.get("last-modified"));
+    assert(Number.isFinite(at), `exam notice gives no last change: ${url}`);
+    if (at >= read) changed.push(url);
+  }
+  if (changed.length) return { changed, taken_down, feeFile };
+  return { changed, taken_down, feeFile: { ...feeFile, source: { ...feeFile.source, verified_at: today, notices_asked: urls.length, notices_taken_down: taken_down } } };
+}
+
+const WEEKLY_READ_DAYS = 7;
+
+/**
+ * Three files behind the exam pages were read once by hand and never again. Each is read here once a week.
+ * One that cannot be read keeps its file and its old date, which puts the Exams row on Data health out of date.
+ */
+async function refreshWeeklySources(today) {
+  const due = async (file) => {
+    const { source } = await readJson(file);
+    return sourceAgeDays({ fetched_at: source.verified_at || source.fetched_at }, today) >= WEEKLY_READ_DAYS;
+  };
+  const steps = [
+    [ANNUAL_HISTORY_FILE, refreshAnnualScheduleHistory],
+    ["noe_differentiators.json", refreshNoticeDetails],
+    ["noe_fee_salary_densify.json", async () => {
+      const { changed, feeFile } = await checkFeeNotices(await readJson("noe_fee_salary_densify.json"), { today });
+      if (changed.length) throw new Error(`changed since its amounts were read: ${changed.join(", ")}`);
+      await writeFile(path.join(SOURCE_DIR, "noe_fee_salary_densify.json"), stableJson(feeFile));
+    }],
+  ];
+  for (const [file, refresh] of steps) {
+    try {
+      if (await due(file)) await refresh();
+    } catch (error) {
+      console.warn(`${file} was not read again: ${error.message || error}`);
+    }
+  }
+}
+
 async function refreshSnapshots() {
   const fetchedAt = new Date().toISOString().slice(0, 10);
   await refreshOpenCompetitiveSnapshot({ fetchedAt });
@@ -1394,6 +1448,7 @@ async function refreshSnapshots() {
   } catch (error) {
     console.warn(`OASys exam map not refreshed: ${error.message || error}`);
   }
+  await refreshWeeklySources(fetchedAt);
   const annualMeta = await fetchJson(`https://data.cityofnewyork.us/api/views/${ANNUAL_ID}`);
   const latestAnnual = (await fetchJson(sodaUrl(ANNUAL_ID, {
     "$select": "max(data_current_as_of) as latest",
@@ -1661,7 +1716,9 @@ async function main() {
       stale_after_days: oasysMap.source.stale_after_days ?? 3,
     }, today);
   }
-  const artifact = buildArtifact({
+  // What an exam kept from the build before decides the order of its fields. A second pass over the first
+  // settles that, so a build is the same file its own check makes.
+  const built = (prior) => buildArtifact({
     annual,
     current,
     activeList,
@@ -1675,9 +1732,10 @@ async function main() {
     noeDifferentiators,
     oasysMap,
     interestTaxonomy,
-    priorArtifact,
+    priorArtifact: prior,
     today,
   });
+  const artifact = built(built(priorArtifact));
   const rendered = stableJson(artifact);
   // Serve-publish drift gate: fail closed when the committed (or just-built) artifact
   // ages past the refresh cadence, even if individual source snapshots were marked fresh
