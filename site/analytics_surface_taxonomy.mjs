@@ -209,6 +209,13 @@ export const ANALYTICS_ROUTE_SURFACES = Object.freeze([
     served_aliases: Object.freeze([]),
   }),
   Object.freeze({
+    surface: "lead-questions",
+    route_surface_id: "lead-questions",
+    route_family: "information-lead-questions",
+    patterns: Object.freeze(["/leads/questions"]),
+    served_aliases: Object.freeze(["/investigate"]),
+  }),
+  Object.freeze({
     surface: "lead",
     route_surface_id: "lead",
     route_family: "record-lead",
@@ -304,13 +311,6 @@ export const ANALYTICS_ROUTE_SURFACES = Object.freeze([
     route_surface_id: "home",
     route_family: "home",
     patterns: Object.freeze(["/", "/index.html"]),
-    served_aliases: Object.freeze([]),
-  }),
-  Object.freeze({
-    surface: "investigate",
-    route_surface_id: "investigate",
-    route_family: "information-investigate",
-    patterns: Object.freeze(["/investigate"]),
     served_aliases: Object.freeze([]),
   }),
   Object.freeze({
@@ -487,8 +487,8 @@ export const ANALYTICS_SURFACES = Object.freeze([
   "guide",
   "guide-article",
   "home",
-  "investigate",
   "lead",
+  "lead-questions",
   "leads",
   "mandate",
   "meeting",

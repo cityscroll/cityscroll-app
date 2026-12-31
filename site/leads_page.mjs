@@ -50,6 +50,8 @@ export function leadsRoute(pathname) {
   if (leadFeed) return { kind: "feed", slug: leadFeed[1], slash: false };
   const front = /^\/leads(\/)?$/.exec(value);
   if (front) return { kind: "front", slash: Boolean(front[1]) };
+  const questions = /^\/leads\/questions(\/)?$/.exec(value);
+  if (questions) return { kind: "questions", slash: Boolean(questions[1]) };
   const card = /^\/leads\/([^/]+?)\/card\.svg$/.exec(value);
   if (card) {
     const parsed = parseDatedSegment(card[1]);

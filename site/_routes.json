@@ -45,6 +45,8 @@
     "/leads",
     "/leads/*",
     "/case/*",
+    "/investigate",
+    "/investigate/*",
     "/guide/*",
     "/about",
     "/about.html",

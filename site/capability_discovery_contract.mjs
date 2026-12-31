@@ -103,7 +103,7 @@ export const PAGE_FAMILY_DISCOVERY = Object.freeze([
   Object.freeze({ surface_id: "case", route_family: "record-case", disposition: "inherited_chrome", render_owner: "site/civic_document_chrome.mjs", ai_entry: "mast" }),
   Object.freeze({ surface_id: "lead", route_family: "record-lead", disposition: "inherited_chrome", render_owner: "site/civic_document_chrome.mjs", ai_entry: "mast" }),
   Object.freeze({ surface_id: "leads", route_family: "information-leads", disposition: "inherited_chrome", render_owner: "site/civic_document_chrome.mjs", ai_entry: "mast" }),
-  Object.freeze({ surface_id: "investigate", route_family: "information-investigate", disposition: "inherited_chrome", render_owner: "site/civic_document_chrome.mjs", ai_entry: "mast" }),
+  Object.freeze({ surface_id: "lead-questions", route_family: "information-lead-questions", disposition: "inherited_chrome", render_owner: "site/civic_document_chrome.mjs", ai_entry: "mast" }),
   Object.freeze({ surface_id: "capability-compare", route_family: "information-capability-compare", disposition: "standalone_link", render_owner: "site/contracts-capability-compare.html", ai_entry: "backhome" }),
   Object.freeze({ surface_id: "program-history", route_family: "information-program-history", disposition: "standalone_link", render_owner: "site/contracts-program-history.html", ai_entry: "backhome" }),
   Object.freeze({ surface_id: "changelog", route_family: "information-changelog", disposition: "justified_omission", render_owner: "site/pages_edge.mjs", ai_entry: "", omission_reason: "Served outside this repository." }),

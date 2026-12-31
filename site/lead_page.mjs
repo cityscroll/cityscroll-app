@@ -43,6 +43,8 @@ import {
   renderRetroactiveLivePanelsScript,
 } from "./retroactive_live_panels.mjs";
 import { renderVideoCardSvg } from "./video_card.mjs";
+import { LEAD_QUESTIONS_PATH, questionsForLead } from "./lead_questions_page.mjs";
+import leadQuestionsData from "./data/lead_questions.json" with { type: "json" };
 
 export { OVERSIGHT_TO_LEAD_SLUGS };
 
@@ -390,15 +392,30 @@ ${pager}
 </section>`;
 }
 
-function goDeeperHtml(lead, siblings) {
+function goDeeperHtml(lead, siblings, questionsDoc = leadQuestionsData) {
   const narratives = Array.isArray(lead.narratives) ? lead.narratives : [];
-  const narrativeHtml = narratives.length
-    ? `<h3>Questions this lead belongs to</h3>\n<ul class="lead-related">\n${narratives.map((entry) => {
-      if (typeof entry === "string") return `<li>${esc(entry)}</li>`;
-      const label = entry?.title || entry?.question || entry?.slug || "";
-      const href = typeof entry?.href === "string" && entry.href.startsWith("/") ? entry.href : "";
-      return href ? `<li><a href="${esc(href)}">${esc(label)}</a></li>` : `<li>${esc(label)}</li>`;
-    }).join("\n")}\n</ul>`
+  const linkedQuestions = questionsForLead(questionsDoc, lead.slug);
+  const items = [];
+  const seenHrefs = [];
+  for (const question of linkedQuestions) {
+    if (seenHrefs.includes(question.href)) continue;
+    seenHrefs.push(question.href);
+    const suffix = question.state === "one join away" ? " (one join away)" : "";
+    items.push(`<li><a href="${esc(question.href)}">${esc(question.question)}</a>${esc(suffix)}</li>`);
+  }
+  for (const entry of narratives) {
+    if (typeof entry === "string") {
+      items.push(`<li>${esc(entry)}</li>`);
+      continue;
+    }
+    const label = entry?.title || entry?.question || entry?.slug || "";
+    const href = typeof entry?.href === "string" && entry.href.startsWith("/") ? entry.href : "";
+    if (href && seenHrefs.includes(href)) continue;
+    if (href) seenHrefs.push(href);
+    items.push(href ? `<li><a href="${esc(href)}">${esc(label)}</a></li>` : `<li>${esc(label)}</li>`);
+  }
+  const narrativeHtml = items.length
+    ? `<h3>Questions this lead belongs to</h3>\n<ul class="lead-related" data-lead-questions>\n${items.join("\n")}\n</ul>`
     : "";
   const crossing = crossingLabel(lead.record_kinds);
   const siblingsHtml = siblings.length
@@ -408,7 +425,7 @@ function goDeeperHtml(lead, siblings) {
 <h2 id="go-deeper-heading">Go deeper</h2>
 ${narrativeHtml}
 ${siblingsHtml}
-<p class="lead-crossing-link"><a href="${esc(crossingHref(lead.record_kinds))}#leads">See all leads in ${esc(crossing)}</a> · <a href="${LEADS_PAGE_PATH}">All leads</a></p>
+<p class="lead-crossing-link"><a href="${esc(crossingHref(lead.record_kinds))}#leads">See all leads in ${esc(crossing)}</a> · <a href="${LEAD_QUESTIONS_PATH}">Suggested questions</a> · <a href="${LEADS_PAGE_PATH}">All leads</a></p>
 </section>`;
 }
 
@@ -422,7 +439,7 @@ ${dated.change_line ? `<p class="lead-dated-band-change" data-dated-change>${esc
 }
 
 /** Render one lead page from the published lead file, or null when the slug is absent. */
-export function renderLeadDetailPage(document, slug, { inputSha256 = "", dated = null, changes = null, cases = null, env = null, externalBridge = null } = {}) {
+export function renderLeadDetailPage(document, slug, { inputSha256 = "", dated = null, changes = null, cases = null, env = null, externalBridge = null, questions = leadQuestionsData } = {}) {
   let lead;
   try {
     lead = projectLeadDetail(document, slug);
@@ -523,7 +540,7 @@ ${bulletsSectionHtml("does-not-show", "What this does not show", lead.does_not_s
 ${bulletsSectionHtml("would-settle-it", "What would settle it", lead.would_settle_it)}
 ${casesSectionHtml(lead, cases)}
 ${hasRetroactivePanels ? renderRetroactiveLivePanelsHtml() : ""}
-${goDeeperHtml(lead, siblings)}
+${goDeeperHtml(lead, siblings, questions)}
 ${assistantHtml}
 ${citeRow}
 </main>

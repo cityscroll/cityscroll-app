@@ -914,57 +914,6 @@
     }
   ],
   "served_files": {
-    "purpose": "Every data file that site or connector code reads and that no source contract or data build already covers, and how it is kept up to date. tools/verify_served_file_refresh.mjs refuses a file that is missing here.",
-    "jobs": {
-      "procurement-refresh": {
-        "every_hours": 6,
-        "reads": "City Record, PASSPort, Checkbook and MTA contract records"
-      },
-      "full-refresh": {
-        "every_hours": 12,
-        "reads": "Every City source behind contracts, land, meetings, people and businesses"
-      },
-      "bid-ledger": {
-        "every_hours": 24,
-        "reads": "Bid opening tabulations and results"
-      },
-      "register-checks": {
-        "every_hours": 24,
-        "reads": "When each public register behind the oversight findings was last checked and last changed"
-      },
-      "city-record-findings": {
-        "every_hours": 24,
-        "reads": "The City, State and federal records behind the oversight findings"
-      },
-      "past-estimates": {
-        "every_hours": 120,
-        "reads": "Past notices, land reviews and board pages behind our estimates"
-      },
-      "capital-projects": {
-        "every_hours": 168,
-        "reads": "The City's capital project budgets and dates"
-      },
-      "certified-businesses": {
-        "every_hours": 336,
-        "reads": "The City's list of certified M/WBE businesses"
-      },
-      "small-city-files": {
-        "every_hours": 24,
-        "reads": "City tables that change seldom, asked each day whether they changed"
-      },
-      "nightly-data-update": {
-        "every_hours": 24,
-        "reads": "City tables behind files kept in this repository"
-      },
-      "exam-schedule": {
-        "every_hours": 24,
-        "reads": "The City's open civil service exams"
-      },
-      "boundaries": {
-        "every_hours": 24,
-        "reads": "District boundaries and the lots inside them"
-      }
-    },
     "files": {
       "abo_award_residual_lookup.json": {
         "kept": "changed-by-hand",
@@ -1045,6 +994,11 @@
       "cited_passage_source_map.json": {
         "kept": "changed-by-hand",
         "reason": "Places in the Administrative Code where a law or an older version is cited, matched to the code's text."
+      },
+      "city-table-checks.json": {
+        "kept": "refreshed",
+        "job": "small-city-files",
+        "record_kind": "legal_code"
       },
       "city_wording/title_category_model.json": {
         "kept": "changed-by-hand",
@@ -1230,6 +1184,10 @@
         "kept": "changed-by-hand",
         "reason": "How to petition each City body for a rule, reviewed September 5, 2026. No job changes it."
       },
+      "investigate_questions.json": {
+        "kept": "changed-by-hand",
+        "reason": "Legacy committed questions source read during suggested-questions rendering."
+      },
       "land_authority_summary.json": {
         "kept": "rebuilt",
         "step": "land-authority-summary"
@@ -1263,9 +1221,22 @@
         "job": "nightly-data-update",
         "record_kind": "later_housing"
       },
+      "lead_featured_override.json": {
+        "kept": "changed-by-hand",
+        "reason": "Optional hand-set featured lead override with an end date; ignored past its end date."
+      },
+      "lead_questions.json": {
+        "kept": "changed-by-hand",
+        "reason": "Committed curated suggested questions read model for /leads/questions/ and lead detail pages."
+      },
       "leads.json": {
         "kept": "changed-by-hand",
         "reason": "No copy is published. The site answered that it has none on December 30, 2026."
+      },
+      "leads/changes.json": {
+        "kept": "refreshed",
+        "job": "city-record-findings",
+        "record_kind": "oversight_notices"
       },
       "leads/history.json": {
         "kept": "refreshed",
@@ -1537,11 +1508,6 @@
         "kept": "changed-by-hand",
         "reason": "Links between records on a few long City projects, last written in September 2026. No job adds to them."
       },
-      "city-table-checks.json": {
-        "kept": "refreshed",
-        "job": "small-city-files",
-        "record_kind": "legal_code"
-      },
       "source_contracts.json": {
         "kept": "rebuilt",
         "step": "source-health-public"
@@ -1576,16 +1542,66 @@
         "kept": "refreshed",
         "job": "past-estimates",
         "record_kind": "land_review_estimate"
-      },
-      "lead_featured_override.json": {
-        "kept": "changed-by-hand",
-        "reason": "Optional hand-set featured lead override with an end date; ignored past its end date."
-      },
-      "leads/changes.json": {
-        "kept": "refreshed",
-        "job": "city-record-findings",
-        "record_kind": "oversight_notices"
       }
-    }
+    },
+    "investigate_questions.json": {
+      "kept": "changed-by-hand",
+      "reason": "Legacy committed questions source file read during question-page generation."
+    },
+    "jobs": {
+      "procurement-refresh": {
+        "every_hours": 6,
+        "reads": "City Record, PASSPort, Checkbook and MTA contract records"
+      },
+      "full-refresh": {
+        "every_hours": 12,
+        "reads": "Every City source behind contracts, land, meetings, people and businesses"
+      },
+      "bid-ledger": {
+        "every_hours": 24,
+        "reads": "Bid opening tabulations and results"
+      },
+      "register-checks": {
+        "every_hours": 24,
+        "reads": "When each public register behind the oversight findings was last checked and last changed"
+      },
+      "city-record-findings": {
+        "every_hours": 24,
+        "reads": "The City, State and federal records behind the oversight findings"
+      },
+      "past-estimates": {
+        "every_hours": 120,
+        "reads": "Past notices, land reviews and board pages behind our estimates"
+      },
+      "capital-projects": {
+        "every_hours": 168,
+        "reads": "The City's capital project budgets and dates"
+      },
+      "certified-businesses": {
+        "every_hours": 336,
+        "reads": "The City's list of certified M/WBE businesses"
+      },
+      "small-city-files": {
+        "every_hours": 24,
+        "reads": "City tables that change seldom, asked each day whether they changed"
+      },
+      "nightly-data-update": {
+        "every_hours": 24,
+        "reads": "City tables behind files kept in this repository"
+      },
+      "exam-schedule": {
+        "every_hours": 24,
+        "reads": "The City's open civil service exams"
+      },
+      "boundaries": {
+        "every_hours": 24,
+        "reads": "District boundaries and the lots inside them"
+      }
+    },
+    "lead_questions.json": {
+      "kept": "changed-by-hand",
+      "reason": "Committed curated suggested questions read model for /leads/questions/."
+    },
+    "purpose": "Every data file that site or connector code reads and that no source contract or data build already covers, and how it is kept up to date. tools/verify_served_file_refresh.mjs refuses a file that is missing here."
   }
 }

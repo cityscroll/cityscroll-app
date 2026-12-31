@@ -97,7 +97,7 @@ PROMOTED_DOCUMENTS = [
     "https://cityscroll.org/oversight/spending-categories/",
     "https://cityscroll.org/capital-projects/",
     "https://cityscroll.org/mta-contracts/",
-    "https://cityscroll.org/investigate/",
+    "https://cityscroll.org/leads/questions/",
     "https://cityscroll.org/data-health/",
 ]
 RETIRED_DESTINATIONS = {
