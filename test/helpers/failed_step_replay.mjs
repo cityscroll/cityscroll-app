@@ -13,7 +13,7 @@
  *
  * Then the same night with the reading failed instead, as when the City's site answers 503. The exam files stay
  * the committed ones, and the refresh receipt says the reading failed. `skipped` counts the steps the first
- * pass left out, and `held` is what the plan makes of them.
+ * pass left out. Every other dataset counts as read that night, so `held_datasets` shows any held back by mistake.
  *
  * Frozen inputs: the committed files and the pinned releases this checkout names by content hash. The exam list
  * differs from the committed one only in its dates, set to a fixed day. One step reads a file the site serves;
@@ -29,7 +29,7 @@ import { mkdirSync, openSync, closeSync, readFileSync, writeFileSync } from "nod
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { planHoldBack } from "../../tools/hold_back_failed_steps.mjs";
+import { NIGHT_DATASETS, planHoldBack, stepDatasets } from "../../tools/hold_back_failed_steps.mjs";
 import { readRegistry, stepsToKeep } from "../../ops/first-class-refresh/rebuild-committed-read-models.mjs";
 import { sha256Hex } from "../../tools/lib/linked_release_generation.mjs";
 
@@ -124,13 +124,14 @@ function failedReading() {
   const pass = (label, keep) => run(label, [REBUILD, "--rebuild-only", "--keep-steps", [READS_LIVE, ...keep].join(","), "--refresh-receipt", READING]);
   pass("reading-first-pass", []);
   const skipped = receipt().steps.filter((step) => step.blocked_by).length;
-  const { keep: held } = planHoldBack(receipt(), { reads: new Map(), moved: [] });
+  const others = NIGHT_DATASETS.map(({ id }) => id).filter((id) => id !== "staffing-exams");
+  const { keep: held, hold, unread } = planHoldBack(receipt(), { reads: stepDatasets(readRegistry(ROOT), ROOT), moved: others });
   git("checkout", "--quiet", "HEAD", "--", ".");
   if (run("reading-pins", ["tools/hydrate_r2_inputs.mjs", "--disposable-tree"]) !== 0) throw new Error("the pinned inputs could not be restored");
   pass("reading-second-pass", held);
   const unfinished = receipt().steps.filter((step) => step.status === "failed" || step.blocked_by).map((step) => step.id);
   const kept = receipt().steps.filter((step) => step.skip_reason === "kept_prior_output" && step.id !== READS_LIVE).map((step) => step.id).sort();
-  return { first_pass: { skipped, held }, after: { unfinished, kept, checks: checks("reading-checks") } };
+  return { first_pass: { skipped, held, held_datasets: [...unread, ...hold] }, after: { unfinished, kept, checks: checks("reading-checks") } };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

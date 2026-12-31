@@ -239,7 +239,7 @@ test("on a real night's files the checks pass with the earlier steps kept, and f
   assert.deepEqual(result.before.run_again, ["list-depth-closed-exams"]);
   assert.ok(result.before.checks.some(({ failing_tests: tests }) => tests.length > 0));
   const { first_pass: first, after } = result.failed_reading;
-  assert.deepEqual(first.held, ["staffing-exams"]);
+  assert.deepEqual([first.held, first.held_datasets], [["staffing-exams"], ["staffing-exams"]]);
   assert.ok(first.skipped > 1, "the reading stopped more steps than its own");
   assert.deepEqual([after.unfinished, after.kept], [[], ["list-depth-closed-exams", "staffing-exams"]]);
   assert.deepEqual(after.checks.filter(({ status }) => status !== "succeeded"), []);
