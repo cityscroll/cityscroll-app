@@ -985,16 +985,34 @@ test("every reviewed redirect in the lookup survives sources that name none of t
 
 // The old agency addresses are written in three places: the reviewed table, the
 // site's own map, and the generated report. This list names every place they
-// disagree and why. It can only shrink: a new difference fails, and so does a
-// listed one that is gone. The sources below are made up, so an evening's data
-// cannot change the answer.
+// disagree, which of them hold the address, and why. It can only shrink: a new
+// difference fails, and so does a listed one that is gone. The sources below are
+// made up, so an evening's data cannot change the answer.
 const KNOWN_REDIRECT_DIFFERENCES = Object.freeze({
-  "board-meetings": "The table calls it a redirect to itself. It is a generic label with a page of its own, not a redirect.",
-  "city-university-of-new-york": "The report takes it from the publisher's own name list. Nobody has reviewed it, and the site does not redirect it.",
-  "mta-construction-development": "Reviewed, and the site redirects it. The report has never listed it, and listing it needs a new release of the agency lookup.",
-  "mta-nyct": "Reviewed, and the site redirects it. The report has never listed it, and listing it needs a new release of the agency lookup.",
-  "new-york-city-emergency-management": "The site redirects it. The table has no reviewed row for it.",
-  "new-york-city-public-schools": "The site redirects it. The table has no reviewed row for it.",
+  "board-meetings": {
+    in: "table, report",
+    why: "The table calls it a redirect to itself. It is a generic label with a page of its own, not a redirect.",
+  },
+  "city-university-of-new-york": {
+    in: "report",
+    why: "The report takes it from the publisher's own name list. Nobody has reviewed it, and the site does not redirect it.",
+  },
+  "mta-construction-development": {
+    in: "table, map",
+    why: "Reviewed, and the site redirects it. The report has never listed it, and listing it needs a new release of the agency lookup.",
+  },
+  "mta-nyct": {
+    in: "table, map",
+    why: "Reviewed, and the site redirects it. The report has never listed it, and listing it needs a new release of the agency lookup.",
+  },
+  "new-york-city-emergency-management": {
+    in: "map",
+    why: "The site redirects it. The table has no reviewed row for it.",
+  },
+  "new-york-city-public-schools": {
+    in: "map",
+    why: "The site redirects it. The table has no reviewed row for it.",
+  },
 });
 
 test("the reviewed table, the site's map and the report agree on every old address but the listed ones", () => {
@@ -1014,9 +1032,13 @@ test("the reviewed table, the site's map and the report agree on every old addre
     intelligence: { by_ref: unreviewed },
     published_redirects: publishedRedirects(new Set(Object.values(table))),
   }, publisherRows).aliases.map((row) => [row.source_id, row.canonical_id]));
-  const ids = [...new Set([table, siteMap, report].flatMap(Object.keys))];
-  const differing = ids.filter((id) => new Set([table[id], siteMap[id], report[id]]).size > 1);
-  assert.deepEqual(differing.sort(), Object.keys(KNOWN_REDIRECT_DIFFERENCES).sort());
+  const lists = { table, map: siteMap, report };
+  const ids = [...new Set(Object.values(lists).flatMap(Object.keys))].sort();
+  const differing = ids.filter((id) => new Set(Object.values(lists).map((list) => list[id])).size > 1);
+  assert.deepEqual(
+    Object.fromEntries(differing.map((id) => [id, Object.keys(lists).filter((name) => lists[name][id]).join(", ")])),
+    Object.fromEntries(Object.entries(KNOWN_REDIRECT_DIFFERENCES).map(([id, known]) => [id, known.in])),
+  );
 });
 
 test("lookup materialization includes Parks multi-category demo when built", () => {
