@@ -2,12 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { RECORD_KINDS, recordDate, recordDatesForAnswer } from "../../capabilities/record_dates.mjs";
-import { BUILT_COPIES, RECORD_DATE_READINGS, SOURCE_CHECKS, UNDATED_BUILT_COPIES } from "../../capabilities/record_date_readings.mjs";
+import { BUILT_COPIES, RECORD_DATE_READINGS, SITE_BUILD_ONLY, SOURCE_CHECKS, SOURCE_CHECKS_PATH, UNDATED_BUILT_COPIES } from "../../capabilities/record_date_readings.mjs";
 import { MCP_TOOLS } from "../../capabilities/mcp_tool_declarations.mjs";
 import { handleRecordDatesPage, readRecordDates, recordDateRows, renderRecordDatesPage } from "../../site/record_dates_page.mjs";
 import { GROUP_REQUIRED_MEMBERS, SERVED_PATH_TARGETS } from "../src/lib/data_plane_production_head.mjs";
 import { callTool } from "../src/mcp.mjs";
-import { handleRecordDates, readServedFile } from "../src/record_dates.mjs";
+import { CHANNEL_SCHEMA } from "../src/lib/data_plane_manifest.mjs";
+import { handleRecordDates, readBuiltFile, readPublishedFile } from "../src/record_dates.mjs";
 import { createRemoteMcpFixtureEnv } from "./remote_mcp_fixture.mjs";
 import { vendorPaymentsDataPlane } from "./vendor_payments_fixture.mjs";
 import { committedPayrollTitleMartFloor } from "../src/lib/payroll_title_mart_kv.mjs";
@@ -283,17 +284,55 @@ test("no two rows of the page carry the same name", async () => {
   } finally { fixture.close(); }
 });
 
-test("a published file is dated from the data store, and any other from the site", async () => {
-  const asked = [];
-  const fetchImpl = async (url) => { asked.push(url); return Response.json({ as_of: "2026-09-06" }); };
-  const readReleased = async (_env, url) => {
-    if (url.endsWith("/data/award_registration_dwell_lookup.json")) return { payload: { generated_at: "2026-08-04T02:27:32.315Z" } };
-    throw new Error("not published");
+test("only the data store's own answer that it does not hold a file lets the site's copy date a row alone", async () => {
+  const built = rulesFile("2026-12-31");
+  const stateWhen = async (id, readReleased) => {
+    const rows = await datesOf(id, { readFile: (path, env) => readPublishedFile(path, env, { readReleased }), readBuilt: async () => built });
+    return rows?.find(({ kind }) => ["rules", "rule_timing_estimate"].includes(kind))?.state ?? "unknown";
   };
-  assert.equal((await readServedFile("/data/award_registration_dwell_lookup.json", {}, { readReleased, fetchImpl })).generated_at, "2026-08-04T02:27:32.315Z");
-  assert.deepEqual(asked, [], "the site does not hold it");
-  assert.equal((await readServedFile("/data/community_board_minutes_gap.json", {}, { readReleased, fetchImpl })).as_of, "2026-09-06");
-  assert.deepEqual(asked, ["https://cityscroll.org/data/community_board_minutes_gap.json"]);
+  const failing = (status, message = "away") => async () => { throw Object.assign(new Error(message), status === undefined ? {} : { status }); };
+  assert.equal(await stateWhen("rules", failing(404)), "current");
+  assert.equal(await stateWhen("rules", failing(503)), "unknown");
+  assert.equal(await stateWhen("rules", failing(null)), "unknown", "no data store, or no answer");
+  assert.equal(await stateWhen("rules", async () => { throw new DOMException("too slow", "TimeoutError"); }), "unknown", "a timeout");
+  assert.equal(await stateWhen("rules", async () => { throw new Error("data store read expected JSON"); }), "unknown", "the wrong kind of file, or a body that does not parse");
+  // The same through the reader itself, over a store that holds the file.
+  const path = "/data/award_registration_dwell_lookup.json";
+  const store = (body, type) => ({ DATA_PLANE_ENABLED: "true", DATA_PLANE_CHANNEL: `record-dates-${type.replace("/", "-")}-${body.length}`, DATA_PLANE: { get: async (key) => (
+    key.startsWith("channels/")
+      ? { json: async () => ({ schema: CHANNEL_SCHEMA, channel: `record-dates-${type.replace("/", "-")}-${body.length}`, routes: { [path.slice(1)]: { dataset_id: "award-registration-dwell-lookup", release_id: "r", object_key: "objects/x", sha256: "a".repeat(64), bytes: body.length, content_type: type } } }) }
+      : key === "objects/x" ? { body } : null
+  ) } });
+  assert.deepEqual(await readPublishedFile(path, store('{"generated_at":"2026-12-30"}', "application/json")), { generated_at: "2026-12-30" });
+  await assert.rejects(readPublishedFile(path, store("<!doctype html>", "text/html")), /expected JSON/);
+  await assert.rejects(readPublishedFile(path, store("{", "application/json")), /expected JSON/);
+});
+
+test("a file only the site build holds is dated by the build, unless the data store fails", async () => {
+  const { datasets } = JSON.parse(readFileSync(new URL("../../ops/first-class-refresh/r2-data-plane-datasets.json", import.meta.url), "utf8"));
+  const published = new Set([...datasets.flatMap(({ paths = [] }) => paths), ...Object.keys(SERVED_PATH_TARGETS).map((path) => `site/${path}`)]);
+  const dated = RECORD_DATE_READINGS.flatMap((reading) => [
+    ...Object.values(reading.files ?? {}).map(({ path }) => path),
+    ...Object.values(reading.pageFiles ?? {}).flat().map(({ path }) => path),
+    ...(reading.path ? [reading.path] : []),
+  ]);
+  const unpublished = [...new Set([...dated, SOURCE_CHECKS_PATH, ...Object.values(BUILT_COPIES)])].filter((path) => !published.has(`site${path}`));
+  assert.deepEqual([...SITE_BUILD_ONLY].sort(), unpublished.sort(), "name each dated file the publication record does not hold, and no other");
+
+  const answer = (status) => async () => { throw Object.assign(new Error("no answer"), { status }); };
+  for (const path of SITE_BUILD_ONLY) {
+    assert.equal(await readPublishedFile(path, {}, { readReleased: answer(null) }), null);
+    await assert.rejects(readPublishedFile(path, {}, { readReleased: answer(503) }), /no answer/);
+    await assert.rejects(readPublishedFile(path, {}, { readReleased: answer(undefined) }), /no answer/);
+  }
+});
+
+test("an answer that names a release is not the site's own copy", async () => {
+  const from = (headers) => readBuiltFile("/data/rules_domain_observations.json", {}, { fetchImpl: async () => Response.json(rulesFile("2026-12-31"), { headers }) });
+  assert.equal((await from({})).retrieved_at, rulesFile("2026-12-31").retrieved_at);
+  await assert.rejects(from({ "x-cityscroll-data-release": "rules-domain@20261227T154012Z-20c505671ed9" }), /data store answered/);
+  const page = async () => new Response("<!doctype html>", { headers: { "content-type": "text/html" } });
+  assert.equal(await readBuiltFile("/data/staffing_exams.json", {}, { fetchImpl: page }), null, "the build does not hold it");
 });
 
 test("the sale estimate is dated by the estimate the site serves, not by the notices behind it", async () => {
@@ -406,9 +445,4 @@ test("every published file the site is also built with is named, so no row rests
   }
   assert.deepEqual(twoCopies.sort(), [...Object.keys(BUILT_COPIES), ...UNDATED_BUILT_COPIES].sort());
   for (const kind of UNDATED_BUILT_COPIES) assert.ok(SOURCE_CHECKS[kind], `${kind} is dated by the daily question to its publisher`);
-});
-
-test("a data store that fails is not covered by the site's own copy", async () => {
-  const readReleased = async () => { throw Object.assign(new Error("away"), { status: 503 }); };
-  await assert.rejects(readServedFile("/data/rules_domain_observations.json", {}, { readReleased, fetchImpl: async () => Response.json(rulesFile("2026-12-31")) }), /away/);
 });

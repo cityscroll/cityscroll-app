@@ -2,7 +2,7 @@
 // or a published release were last read from the City.
 
 import { checkedDate, oldestPerKind, recordDate, registerDate } from "../../capabilities/record_dates.mjs";
-import { BUILT_COPIES, RECORD_DATE_READINGS, SOURCE_CHECKS, SOURCE_CHECKS_PATH } from "../../capabilities/record_date_readings.mjs";
+import { BUILT_COPIES, RECORD_DATE_READINGS, SITE_BUILD_ONLY, SOURCE_CHECKS, SOURCE_CHECKS_PATH } from "../../capabilities/record_date_readings.mjs";
 import { readDataPlaneJson } from "./lib/data_plane_json.mjs";
 import { createChannelManifestLoader } from "./lib/data_plane_origin.mjs";
 import { loadEntityIntelligenceMeta } from "./lib/entity_intelligence_read_model.mjs";
@@ -41,26 +41,27 @@ function releaseIdTimestamp(releaseId) {
 }
 
 /**
- * The served copy of a file. A published one is read from the data store: this
- * Worker's own request for its address would be answered by the site instead,
- * which does not hold it. A failing data store is a failure, not a reason to take the site's copy for it.
+ * The published copy of a file, or null when the data store does not hold it. Only its clean "not held" counts
+ * as that. A store that is away, slow or answers with something else is a failure: the site's own copy never
+ * stands in for the published one. For a file only the site build holds, the store has no answer at all.
  */
-export async function readServedFile(path, env, { readReleased = readDataPlaneJson, fetchImpl = fetch } = {}) {
-  const released = await readReleased(env, `${SITE_ORIGIN}${path}`).catch((error) => {
-    if (error?.status >= 500) throw error;
-    return null;
-  });
-  if (released?.payload) return released.payload;
-  const response = await fetchImpl(`${SITE_ORIGIN}${path}`, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(8_000) });
-  return response.ok ? response.json() : null;
+export async function readPublishedFile(path, env, { readReleased = readDataPlaneJson } = {}) {
+  try {
+    return (await readReleased(env, `${SITE_ORIGIN}${path}`)).payload;
+  } catch (error) {
+    if (error?.status === 404 || (error?.status === null && SITE_BUILD_ONLY.includes(path))) return null;
+    throw error;
+  }
 }
 
 /**
  * The copy the site was built with, or null where the build does not hold the file and answers with a page.
- * This Worker's request for the site's address is answered by the build. A resident's is answered by the data store.
+ * This Worker's request for the site's address is answered by the build. A resident's is answered by the data
+ * store, which names its release: an answer that names one is the published copy again, not a second one.
  */
-export async function readBuiltFile(path, { fetchImpl = fetch } = {}) {
+export async function readBuiltFile(path, _env, { fetchImpl = fetch } = {}) {
   const response = await fetchImpl(`${SITE_ORIGIN}${path}`, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(8_000) });
+  if (response.headers.get("x-cityscroll-data-release")) throw new Error(`the data store answered for the site's copy of ${path}`);
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`site copy of ${path}: ${response.status}`);
   return /json/i.test(response.headers.get("content-type") || "") ? response.json() : null;
@@ -118,7 +119,7 @@ async function pageFilesDate(kind, files, readFile, readBuilt, env, nowMs) {
   return withNewerCopy(recordDate(kind, oldest.read_at, { nowMs, behind: held.some((copy) => copy.behind) }), oldest);
 }
 
-export async function handleRecordDates(request, env, { call = callTool, readHead = readGroupHead, readFile = readServedFile, readBuilt = readBuiltFile, nowMs = Date.now() } = {}) {
+export async function handleRecordDates(request, env, { call = callTool, readHead = readGroupHead, readFile = readPublishedFile, readBuilt = readBuiltFile, nowMs = Date.now() } = {}) {
   if (request.method !== "GET" && request.method !== "HEAD") return json({ error: "Method not allowed" }, 405, "no-store");
   const id = new URL(request.url).searchParams.get("of");
   const reading = RECORD_DATE_READINGS.find((candidate) => candidate.id === id);

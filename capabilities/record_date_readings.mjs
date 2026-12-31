@@ -67,6 +67,14 @@ const registerReading = (id, path, registers) => Object.freeze({
   kinds: Object.freeze(registers.map((name) => `register_${name}`)),
 });
 
+/** Dated files that are not published on their own. Only the site build holds them. */
+export const SITE_BUILD_ONLY = Object.freeze([
+  "/data/community_board_minutes_gap.json",
+  "/data/contract_action_address_locations.json",
+  "/data/procurement_project_context.json",
+  "/data/rules_adoption_lag_model.json",
+]);
+
 /**
  * Rows dated by a publication whose file the site is also built with: pages can show the copy in the build, so
  * the older of the two dates the row. Files the build does not hold have one copy.
