@@ -35,6 +35,8 @@ export const SOURCE_CHECKS = Object.freeze({
   later_housing: "later-housing-activity",
   neighborhoods: "neighborhood-gazetteer",
   procurement_plans: "procurement-planning-payload",
+  construction_notice_projects: "capital-project-beside-a-notice",
+  open_contract_addresses: "open-contract-addresses",
 });
 
 // Files kept with the site rather than published on their own. Each one says
