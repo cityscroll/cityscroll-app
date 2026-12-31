@@ -76,8 +76,7 @@
           "family": "site-node",
           "status": "failed",
           "failing_tests": [
-            "precomputed staffing artifact is reproducible from committed source snapshots",
-            "the current tree still passes the same preview and homepage oracles"
+            "precomputed staffing artifact is reproducible from committed source snapshots"
           ]
         },
         {
