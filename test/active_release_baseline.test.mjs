@@ -17,6 +17,7 @@ import { fileURLToPath } from "node:url";
 
 import { expectedPrevious, readBaseline, replacingTheActiveRelease } from "../tools/lib/active_release_baseline.mjs";
 import { ACTIVE_RELEASES_SCHEMA } from "../tools/read_active_releases.mjs";
+import { PUBLISH_WAIT_MS } from "../tools/refresh_linked_land_generation.mjs";
 import { runRetainedPinPropose } from "../tools/refresh_retained_pin_generations.mjs";
 import { channelKeyFor } from "../worker/src/lib/data_plane_manifest.mjs";
 
@@ -174,7 +175,7 @@ test("compared with the channel, the same upload is accepted and the pin advance
     assert.equal(asked.length, 1, "read once");
     assert.deepEqual(asked[0].datasetIds, [DATASET]);
     assert.equal(asked[0].worktree, join(root, "work"));
-    assert.deepEqual(asked[0].r2, ["--r2-api-bucket", "fixture-bucket", "--channel", "production"], "the store the step gave the publisher");
+    assert.deepEqual(asked[0].r2, ["--r2-api-bucket", "fixture-bucket", "--channel", "production", "--lock-wait-ms", String(PUBLISH_WAIT_MS)], "the store the step gave the publisher");
     assert.deepEqual(expected, ["replaced-by-another-publisher"]);
     assert.equal(decision.status, "proposed", JSON.stringify(decision.gaps));
     assert.equal(pinnedRelease, "rebuilt-release");

@@ -1180,8 +1180,27 @@ function stableJson(value) {
   return JSON.stringify(value, null, 2) + "\n";
 }
 
+/** The City's data site answers 5xx for a minute or two on some evenings. A refusal is not asked again. */
+export async function askCity(url, options, { ask = fetch, waits = [20_000, 60_000], pause = (ms) => new Promise((done) => setTimeout(done, ms)) } = {}) {
+  for (let turn = 0; ; turn += 1) {
+    let response = null;
+    let failure = null;
+    try {
+      response = await ask(url, options);
+    } catch (error) {
+      failure = error;
+    }
+    if (response && response.status < 500) return response;
+    if (turn >= waits.length) {
+      if (failure) throw failure;
+      return response;
+    }
+    await pause(waits[turn]);
+  }
+}
+
 async function fetchJson(url) {
-  const response = await fetch(url, { headers: { "user-agent": "cityscroll-build/1.0" } });
+  const response = await askCity(url, { headers: { "user-agent": "cityscroll-build/1.0" } });
   if (!response.ok) throw new Error(`${response.status} ${response.statusText}: ${url}`);
   return response.json();
 }
@@ -1297,7 +1316,7 @@ async function readNoticeDetail(oasysRows) {
 }
 
 async function fetchText(url) {
-  const response = await fetch(url, { headers: { "user-agent": "cityscroll-build/1.0" } });
+  const response = await askCity(url, { headers: { "user-agent": "cityscroll-build/1.0" } });
   if (!response.ok) throw new Error(`${response.status} ${response.statusText}: ${url}`);
   return { text: await response.text(), status: response.status };
 }

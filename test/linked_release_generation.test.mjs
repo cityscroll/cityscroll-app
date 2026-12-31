@@ -29,7 +29,7 @@ import {
   splicePinDataset,
   updatePinText,
 } from "../tools/lib/linked_release_generation.mjs";
-import { runLandLinkedBuild, runLandLinkedPropose } from "../tools/refresh_linked_land_generation.mjs";
+import { PUBLISH_WAIT_MS, runLandLinkedBuild, runLandLinkedPropose } from "../tools/refresh_linked_land_generation.mjs";
 import { runRetainedPinPropose } from "../tools/refresh_retained_pin_generations.mjs";
 import { withTempDirSync } from "../tools/lib/with_temp_dir.mjs";
 
@@ -371,7 +371,9 @@ test("an upload failure during propose rolls back the moved member and restores 
           return { status: 0 };
         }
         const datasetId = args[args.indexOf("--dataset") + 1];
-        if (datasetId === "zap-projects-warehouse-lookup") return { status: 1 };
+        // It waits for another publisher, and one that does not finish in time is a failure.
+        assert.equal(args[args.indexOf("--lock-wait-ms") + 1], String(PUBLISH_WAIT_MS));
+        if (datasetId === "zap-projects-warehouse-lookup") return { status: 75, stderr: "WriterBlockedError: another writer holds production (pid 80058, publishing vendor-contracts, since 07:27)\n" };
         writeFileSync(args[args.indexOf("--receipt-out") + 1], JSON.stringify({
           dataset_id: datasetId,
           release_id: `next-${datasetId}`,
@@ -382,6 +384,10 @@ test("an upload failure during propose rolls back the moved member and restores 
     });
     assert.equal(decision.status, "gap");
     assert.deepEqual(decision.gaps.map((row) => row.dataset_id), ["zap-projects-warehouse-lookup"]);
+    // On December 31, 2026 the receipt said "upload_failure" and nothing kept the publisher's own reason.
+    const [failure] = decision.publication_failures;
+    assert.deepEqual([failure.dataset_id, failure.exit_status], ["zap-projects-warehouse-lookup", 75]);
+    assert.match(failure.stderr_tail, /another writer holds production \(pid 80058, publishing vendor-contracts/);
     assert.deepEqual(rollbacks, ["zap-bbl-warehouse-lookup"]);
     // The set is not proposed, so the pinned sources are staged again.
     assert.deepEqual(hydrations, [[join(work, "tools/hydrate_r2_inputs.mjs"), "--disposable-tree"]]);
