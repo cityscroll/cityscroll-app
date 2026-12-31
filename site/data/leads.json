@@ -2196,7 +2196,7 @@
       "title_template": "{count} lots under a vacate order have a City lease or child care contract, tied to the lot by name, that was paid while the order was in force",
       "figures": {
         "count": {
-          "value": 36,
+          "value": 23,
           "unit": "lots"
         },
         "out_of": {
@@ -2228,11 +2228,11 @@
           "unit": "lots"
         },
         "paid_under_a_whole_building_order": {
-          "value": 1,
+          "value": 0,
           "unit": "lots"
         },
         "paid_under_a_partial_order_only": {
-          "value": 35,
+          "value": 23,
           "unit": "lots"
         },
         "paid_through_a_contract_of_that_lot_alone": {
@@ -2240,7 +2240,7 @@
           "unit": "lots"
         },
         "paid_only_through_a_contract_of_several_lots": {
-          "value": 26,
+          "value": 13,
           "unit": "lots"
         },
         "whole_building_and_that_lot_alone": {
@@ -2248,29 +2248,29 @@
           "unit": "lots"
         },
         "tied_by_a_lease": {
-          "value": 14,
-          "unit": "lots"
-        },
-        "tied_by_a_child_care_site": {
-          "value": 21,
-          "unit": "lots"
-        },
-        "tied_by_both": {
           "value": 1,
           "unit": "lots"
         },
+        "tied_by_a_child_care_site": {
+          "value": 22,
+          "unit": "lots"
+        },
+        "tied_by_both": {
+          "value": 0,
+          "unit": "lots"
+        },
         "contracts_paid": {
-          "value": 80,
+          "value": 78,
           "unit": "contracts"
         }
       },
-      "count": 36,
+      "count": 23,
       "out_of": 50,
       "out_of_label": "lots with a City lease or a City-funded child care site that were under a vacate order during the payment year",
       "parts": [
         {
           "label": "A contract tied to the lot was paid while an order was in force",
-          "value": 36,
+          "value": 23,
           "tone": "accent"
         },
         {
@@ -2280,7 +2280,7 @@
         },
         {
           "label": "No contract is tied to the lot",
-          "value": 13,
+          "value": 26,
           "tone": "neutral"
         }
       ],
@@ -2291,7 +2291,7 @@
       "mismatch_kind": "Same place, two stories",
       "status_counts": {
         "accepted": 19,
-        "candidate": 17,
+        "candidate": 4,
         "contradicted": 0,
         "shared_name": 0
       },
@@ -2329,7 +2329,7 @@
       ],
       "ordinary_explanations": [
         "A partial order that closes one apartment after a fire in a large building or development, while the space the City uses or pays for on the same lot is elsewhere. Most of the housing orders here close one unit after a fire.",
-        "One lease contract tied to many lots because one owner holds them all. A contract with a public housing authority is tied to every lot the authority owns, whichever building its payments are for.",
+        "One lease contract tied to several lots because one owner holds them all, while the City's space is on one of them. A lease under a government's own name, such as a public housing authority's, is not counted as tied to any lot, because the name cannot say which of its lots the lease is for.",
         "A child care contract that is the operator's and pays for several sites. The contract names a vendor and no site, so all of its payments stand beside every lot where the operator has a site.",
         "Rent that a lease requires whether or not part of the building is closed.",
         "A payment issued in the year for an earlier period. The date read is the day the payment was issued, not the days it pays for.",
@@ -2346,7 +2346,8 @@
         "That a disposition set apart is not on the lot. A corner building or a development can have an address on a street the lot is not known by.",
         "That a payment was improper.",
         "Anything outside the one fiscal year of payments read.",
-        "That a lot without a tied contract receives no City money. Contracts are tied to lots only by a lease vendor's name or a child care operator's name.",
+        "That a lot without a tied contract receives no City money. Contracts are tied to lots only by a lease vendor's name or a child care operator's name, and a lease under the name of the City, the State or the United States is tied to no lot.",
+        "That a lease under a government's name is not a lease of that lot. The name cannot say which of the government's lots the lease is for, so the lot is read as having no tied contract.",
         "That a tie is right beyond its label. A lease tie is one name on a contract and on a deed or a recorded lease. A child care tie is one name on a program or its register entry and on a contract."
       ],
       "would_settle_it": [
@@ -2357,7 +2358,7 @@
       "receipts": [
         {
           "schema": "cityscroll.vacate_orders_and_payments_replay.v1",
-          "sha256": "3e2ee03f238024047ded168465bbdb8c31f2e3e07ec53e02d464ce102de7f662"
+          "sha256": "6e0d155f8bd1449c0253a98ba73052d76f0dda0882e227cb5aeb3105a923b10e"
         }
       ],
       "cases": {
