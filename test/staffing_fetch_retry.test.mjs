@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { fetchJson, FETCH_ATTEMPTS } from "../tools/build_staffing_exams.mjs";
+import { fetchJson } from "../tools/build_staffing_exams.mjs";
+import { publisherAsker } from "../tools/lib/ask_publisher.mjs";
 
 const URL_ = "https://data.cityofnewyork.us/resource/4ptz-hmtc.json?%24select=max%28data_current_as_of%29+as+latest";
 
@@ -22,11 +23,8 @@ function publisher(script) {
   const waits = [];
   let inFlight = 0;
   let maxInFlight = 0;
-  return {
-    calls,
-    waits,
-    get maxInFlight() { return maxInFlight; },
-    fetchImpl: async (url) => {
+  const ask = publisherAsker({
+    ask: async (url) => {
       inFlight += 1;
       maxInFlight = Math.max(maxInFlight, inFlight);
       calls.push(url);
@@ -34,9 +32,10 @@ function publisher(script) {
       inFlight -= 1;
       return next;
     },
-    sleep: async (ms) => { waits.push(ms); },
+    pause: async (ms) => { waits.push(ms); },
     now: () => Date.parse("2026-12-31T07:21:00Z"),
-  };
+  });
+  return { calls, waits, ask, get maxInFlight() { return maxInFlight; } };
 }
 
 test("one 503 from the publisher is waited out and the read goes on", async () => {
@@ -62,9 +61,9 @@ test("a Retry-After as an HTTP date is waited out until that time", async () => 
 });
 
 test("backoff grows between attempts", async () => {
-  const p = publisher([reply(503), reply(502), reply(500), reply(200, [])]);
+  const p = publisher([reply(503), reply(502), reply(200, [])]);
   await fetchJson(URL_, p);
-  assert.equal(p.waits.length, 3);
+  assert.equal(p.waits.length, 2);
   for (let index = 1; index < p.waits.length; index += 1) assert.ok(p.waits[index] > p.waits[index - 1]);
 });
 
@@ -73,12 +72,11 @@ test("a publisher still failing at the cap fails loudly with the status, the url
   await assert.rejects(fetchJson(URL_, p), (error) => {
     assert.match(error.message, /^503 Service Unavailable: /);
     assert.ok(error.message.includes(URL_));
-    assert.match(error.message, new RegExp(`after ${FETCH_ATTEMPTS} attempts`));
+    assert.match(error.message, /after 3 attempts/);
     return true;
   });
-  assert.equal(p.calls.length, FETCH_ATTEMPTS);
-  assert.equal(p.waits.length, FETCH_ATTEMPTS - 1);
-  assert.ok(FETCH_ATTEMPTS <= 5, "the retry is small");
+  assert.equal(p.calls.length, 3);
+  assert.equal(p.waits.length, 2);
 });
 
 test("a Retry-After longer than the run can hold stops at once instead of waiting or asking sooner", async () => {
@@ -91,6 +89,13 @@ test("a Retry-After longer than the run can hold stops at once instead of waitin
 test("a refusal that is not a server error is not retried", async () => {
   const p = publisher([reply(404), reply(200, [])]);
   await assert.rejects(fetchJson(URL_, p), /^Error: 404 Not Found: /);
+  assert.equal(p.calls.length, 1);
+  assert.deepEqual(p.waits, []);
+});
+
+test("a rate limit that names no wait is not asked again", async () => {
+  const p = publisher([reply(429), reply(200, [])]);
+  await assert.rejects(fetchJson(URL_, p), /rate limited \(429\)/);
   assert.equal(p.calls.length, 1);
   assert.deepEqual(p.waits, []);
 });

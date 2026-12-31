@@ -884,7 +884,7 @@ async function main() {
 
   // Single-dataset publication and rollback write the channel pointer too, so
   // they run under the same exclusive writer lock (a dry run changes nothing).
-  const underLock = (fn) => (opts.dryRun ? fn() : withWriterLock({ ...lockOptions, purpose: "dataset-publish" }, fn));
+  const underLock = (fn) => (opts.dryRun ? fn() : withWriterLock({ ...lockOptions, purpose: opts.datasetId ? `publishing ${opts.datasetId}` : "dataset-publish" }, fn));
 
   if (opts.rollbackDatasetId) {
     const receipt = await underLock(() => rollbackDatasetRelease({

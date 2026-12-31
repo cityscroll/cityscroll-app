@@ -365,7 +365,7 @@
       "expires_at": "2027-12-31",
       "path": "tools/gated_dataset_release.mjs",
       "symbol": "publishWithManifest",
-      "code_digest": "e8d502223bf744d2c3da2631b3b4c5bd734617cd30d7c057ec44af8958a62731"
+      "code_digest": "0852fbe265e07d75bb8ad806220657c29a545e6f4c501f412df2f9744b7ee9ca"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -454,7 +454,7 @@
       "expires_at": "2027-12-31",
       "path": "tools/gated_dataset_release.mjs",
       "symbol": "<module>",
-      "code_digest": "c61ec31927ffbe2e908ea8fef4167271d823ee75eadfa18f30094f4a390295fd"
+      "code_digest": "f76de7b5c31551319805e6c432c061ac2e1cca09663a99553454d6e21cba4b8a"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2802,7 +2802,7 @@
       "expires_at": "2027-12-31",
       "path": "tools/publish_data_release.mjs",
       "symbol": "main",
-      "code_digest": "e7eb003ca2d9629534376acb8ecaec85d508293c865758be23309ebe4e2b8fad"
+      "code_digest": "ae7a5027a82542a109fcb5983b150c87e5db65df963f2a8f1d403c6f33bb68b1"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2849,7 +2849,7 @@
       "expires_at": "2027-12-31",
       "path": "tools/publish_data_release.mjs",
       "symbol": "<module>",
-      "code_digest": "91e8f7c9d22325e3728af9241f28a951244a09679235bb8b0b3ba8aebf3f9598"
+      "code_digest": "2481a5ebd0bbd76e776c9d9ec0f7a8759c0aa9390212bcd8aaa25e12e0710652"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -10204,7 +10204,7 @@
         }
       },
       "evidence_digest": "adbd0e064e0756bc16fb5d1c3993a3fdf086f4b1bcdda264c7c4fef5455e8619",
-      "code_digest": "dd0deab985e19cdcd4e4b0235143b82a84c17358276f571660a961da44c9028a",
+      "code_digest": "9a8f3a5905944a926475cbcdf05d8e4399a2d78954279c44b36569da4dd2137d",
       "recheck_trigger": {
         "metric": "files under site/data/land-project-geometry",
         "threshold": 48,
@@ -15083,7 +15083,7 @@
       "expires_at": "2027-12-31",
       "path": "tools/publish_data_release.mjs",
       "symbol": "publishDatasetRelease",
-      "code_digest": "dfdf07be87e9e575acf7b329a1f69c127868672e56a058e090411fc2549cc7f7"
+      "code_digest": "67c4f54e630d2bef88bf02fce8998eda9f0e6f7eb991060ca191a7e15737aa63"
     }
   ]
 }
