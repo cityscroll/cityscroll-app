@@ -17,6 +17,7 @@ import { renderMtaContractSearch } from "../site/mta_contract_page.mjs";
 import { MTA_CONTRACTS_SLICE } from "../worker/test/mta_contracts_fixture.mjs";
 import { renderLeadsFrontPage } from "../site/leads_page.mjs";
 import { renderLeadDetailPage } from "../site/lead_page.mjs";
+import { renderLeadMethodPage } from "../site/lead_method_page.mjs";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const PLACEHOLDER = /__[A-Za-z0-9_]+__/;
@@ -43,6 +44,9 @@ test("every HTML route is placeholder-free after the production asset stamping s
   for (const slug of Object.keys(leadsDoc.leads)) {
     generated.set(join(ROOT, `site/leads/${slug}`), renderLeadDetailPage(leadsDoc, slug));
   }
+  // The method cards page is made the same way, from the committed cards and the lead file.
+  const methodCards = JSON.parse(readFileSync(join(ROOT, "site/data/lead_method_cards.json"), "utf8"));
+  generated.set(join(ROOT, "site/leads/method/index.html"), renderLeadMethodPage(leadsDoc, methodCards));
   // Organization pages served outside this repository stay in the inventory so
   // production can still be checked, but this build does not contain their files.
   for (const route of ROUTE_INVENTORY.filter((entry) => entry.kind === "html" && entry.externalSameOrigin !== true)) {

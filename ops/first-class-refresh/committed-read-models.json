@@ -1225,6 +1225,10 @@
         "kept": "changed-by-hand",
         "reason": "Optional hand-set featured lead override with an end date; ignored past its end date."
       },
+      "lead_method_cards.json": {
+        "kept": "changed-by-hand",
+        "reason": "Curated method cards summarizing published New York investigations; figures are read live from leads.json."
+      },
       "lead_questions.json": {
         "kept": "changed-by-hand",
         "reason": "Committed curated suggested questions read model for /leads/questions/ and lead detail pages."

@@ -1,0 +1,50 @@
+{
+  "schema": "cityscroll.lead_method_cards.v1",
+  "cards": [
+    {
+      "id": "straw-donors-by-employer",
+      "story": "Campaign finance filings clustered around one Queens mall and grocery chain pointed reporters to listed donors who later said they were reimbursed or never contributed.",
+      "outlet": "THE CITY",
+      "year": "2023",
+      "article_url": "https://www.thecity.nyc/2023/08/18/eric-adams-straw-donors-new-world-mall/",
+      "records_compared": [
+        "Campaign contributions sorted by employer and date",
+        "Public business and vendor records"
+      ],
+      "what_records_could_not_show": "Public donation lists can show an unusual cluster from one workplace, but they cannot prove whether a donor was reimbursed or never wrote the check. Reporters had to knock on doors and interview listed donors directly.",
+      "lead_slug": "vendor-connections",
+      "question_href": "/leads/questions/#donors-holding-overseen-agency-contracts",
+      "test_label": "Vendor pairs sharing a published principal, phone, or address"
+    },
+    {
+      "id": "city-office-lease-and-donors",
+      "story": "A long-term City agency lease was steered to a Manhattan building owned by a major political donor after internal scoring had favored another site.",
+      "outlet": "The Real Deal",
+      "year": "2024",
+      "article_url": "https://therealdeal.com/new-york/2024/10/24/aide-to-mayor-eric-adams-rewarded-donor-with-lease-sources/",
+      "records_compared": [
+        "City office lease notices and property ownership records",
+        "Lobbying reports and campaign contribution filings"
+      ],
+      "what_records_could_not_show": "Property deeds, lobbying disclosures, and donor lists can show that a landlord gave money or hired lobbyists, but they cannot show how an agency scored competing buildings or who intervened behind closed doors. That took internal procurement documents and interviews.",
+      "lead_slug": "landlords-who-lobby",
+      "question_href": "/leads/questions/#landlord-lobbying-leasing-agency",
+      "test_label": "Owners of City-leased lots whose name also appears as a lobbying client"
+    },
+    {
+      "id": "same-day-comment-deadlines",
+      "story": "Proposed City discretionary contracts were printed in the City Record with public comment deadlines set for the same morning the notices appeared, prompting calls for an audit and automated notice checks.",
+      "outlet": "New York Post",
+      "year": "December 2026",
+      "article_url": "https://nypost.com/2026/12/26/us-news/nyc-councilman-demands-audit-pushes-bill-after-post-exposes-27m-in-shady-mamdani-contracts/",
+      "records_compared": [
+        "Notice publication date in the City Record",
+        "Public comment closing date in the same notice"
+      ],
+      "what_records_could_not_show": "Comparing two dates in one notice flags every window shorter than the seven-day rule, but it cannot tell an administrative typo from an intentional rush or show whether a corrected notice followed until reporters asked the agency and checked subsequent printings.",
+      "lead_slug": "comment-under-7-days",
+      "question_href": "/leads/questions/#comment-time-and-early-signing",
+      "test_label": "Comment notices leaving fewer than seven days to respond"
+    }
+  ]
+}

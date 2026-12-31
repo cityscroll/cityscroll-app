@@ -14,6 +14,8 @@ import { parseDatedSegment } from "../capabilities/lead_history.mjs";
 import committedFeaturedOverride from "./data/lead_featured_override.json" with { type: "json" };
 import { officialSourceLink } from "./affordance_grammar.mjs";
 import { renderCivicDocumentAssets, renderCivicDocumentMast, renderNodeFooter } from "./civic_document_chrome.mjs";
+import committedMethodCards from "./data/lead_method_cards.json" with { type: "json" };
+import { METHOD_CARDS_FRONT_STYLE, renderMethodCardsSection } from "./lead_method_page.mjs";
 
 export const LEADS_PAGE_PATH = "/leads/";
 export const LEADS_PAGE_URL = "https://cityscroll.org/leads/";
@@ -52,6 +54,8 @@ export function leadsRoute(pathname) {
   if (front) return { kind: "front", slash: Boolean(front[1]) };
   const questions = /^\/leads\/questions(\/)?$/.exec(value);
   if (questions) return { kind: "questions", slash: Boolean(questions[1]) };
+  const method = /^\/leads\/method(\/)?$/.exec(value);
+  if (method) return { kind: "method", slash: Boolean(method[1]) };
   const card = /^\/leads\/([^/]+?)\/card\.svg$/.exec(value);
   if (card) {
     const parsed = parseDatedSegment(card[1]);
@@ -309,6 +313,7 @@ button.leads-plan:hover{border-color:var(--color-action)}
 .leads-lookup button:hover{background:var(--color-action-hover)}
 .leads-closing{margin-top:36px!important;padding-top:20px;border-top:1px solid var(--rule);color:var(--ink-soft);max-width:45em}
 .leads .node-footer{margin-top:48px}
+${METHOD_CARDS_FRONT_STYLE}
 @media(max-width:900px){
 .leads{padding:0 18px 56px}
 .leads-hero{grid-template-columns:1fr;gap:18px;padding-top:22px}
@@ -599,6 +604,7 @@ ${view.leads.map(rowHtml).join("\n")}
 <div class="leads-lookup"><input id="leads-lookup" name="q" type="search" maxlength="240" autocomplete="off"><button type="submit">Look it up</button></div>
 </form>
 </section>
+${(() => { try { return renderMethodCardsSection(document, committedMethodCards); } catch { return ""; } })()}
 <p class="leads-closing" id="reading-the-labels">Every lead is counted from records an agency publishes, and a name match keeps its label. <a href="${LEADS_METHOD_HREF}">How leads are made</a>.</p>
 </main>
 ${renderNodeFooter({ developerLinks: '<a href="/api.html">API and feeds</a>' })}
