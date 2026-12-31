@@ -61,7 +61,7 @@ export function summarizeRebuildFailure(rebuild, refreshes = [], options = {}) {
   const steps = Array.isArray(rebuild?.steps) ? rebuild.steps : [];
   const stepIds = new Set(steps.map((step) => step.id));
   const failed = steps.filter((step) => step.status === "failed");
-  const skipped = steps.filter((step) => step.status === "skipped");
+  const skipped = steps.filter((step) => step.status === "skipped" && step.skip_reason !== "kept_prior_output");
   // A step skipped behind another step is a dependent. The steps skipped
   // behind an input (or with no recorded cause) are where the chain starts.
   const roots = skipped.filter((step) => !stepIds.has(step.blocked_by));

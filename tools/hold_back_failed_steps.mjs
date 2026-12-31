@@ -157,31 +157,27 @@ export function movedDatasets(root, { taken = [], datasets = NIGHT_DATASETS } = 
 /**
  * What the next pass keeps and holds back. Neither list ever loses an entry, so a night can only settle or
  * run out of passes. A step whose own input could not be acquired counts as failed. One that waited for a
- * failed step does not: it runs in the next pass.
- *
- * A dataset and a step can share a name: the exam lists and the step that builds from them are both
- * `staffing-exams`. So a step waited only when what blocked it is an earlier step of the receipt that did
- * not succeed, and the rebuild marks a missing input as one. On December 31, 2026 the exam step was read as
- * waiting for itself, nothing was held back, and the 31 steps behind it stopped the night.
+ * failed step does not: it runs in the next pass. `unread` names the inputs nobody could read. They are on
+ * their old copy already, so there is nothing to put back, and they are held back like the others.
  */
 export function planHoldBack(receipt, { keep = [], hold = [], reads, moved }) {
-  const unfinished = new Set();
-  const failed = [];
-  for (const step of receipt.steps) {
-    const waited = !step.blocked_by_input && unfinished.has(step.blocked_by);
-    if (step.status === "failed" || (step.status === "skipped" && step.blocked_by && !waited)) failed.push(step);
-    if (step.status !== "succeeded") unfinished.add(step.id);
-  }
+  // An input can have the name of a step, and the exam step is built from one that has its own name. A step only
+  // waits for another when that other one is itself unfinished.
+  const unfinished = new Set(receipt.steps.filter((step) => step.status === "failed" || step.blocked_by).map((step) => step.id));
+  const waits = (step) => step.blocked_by !== step.id && unfinished.has(step.blocked_by);
+  const failed = receipt.steps.filter((step) => step.status === "failed" || (step.status === "skipped" && step.blocked_by && !waits(step)));
   const fresh = failed.filter((step) => !keep.includes(step.id));
   const behind = fresh.map((step) => ({
     step: step.id,
     reason: step.reason || (step.blocked_by ? `its input ${step.blocked_by} was not acquired` : `exit ${step.exit_code}`),
     datasets: [...(reads.get(step.id) || [])].filter((id) => moved.includes(id)),
+    unread: !step.reason && step.blocked_by ? [step.blocked_by] : [],
   }));
   return {
     new: fresh.length > 0,
     keep: [...new Set([...keep, ...fresh.map((step) => step.id)])],
     hold: [...new Set([...hold, ...behind.flatMap((row) => row.datasets)])],
+    unread: [...new Set(behind.flatMap((row) => row.unread))],
     failed: behind,
   };
 }

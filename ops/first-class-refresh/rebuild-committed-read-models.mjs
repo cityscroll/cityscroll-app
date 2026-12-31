@@ -601,13 +601,37 @@ export const NON_BLOCKING_SKIP_REASONS = new Set([
   "kept_prior_output",
 ]);
 
+// Every step waits for the first, which writes nothing. The second writes every derived file, and most of the
+// steps after it read one or two of them.
+const NOT_AN_INPUT = new Set(["publication-guard", "derived-json-build-boundary"]);
+
+/**
+ * The steps that failed, and the earlier steps each was built from. Those worked, but a rebuilt file with
+ * today's stamp beside the failed step's previous output is refused by the checks.
+ */
+export function stepsToKeep(registry, failed) {
+  const keep = new Set(failed);
+  for (const step of [...registry.rebuild_sequence].reverse()) {
+    if (keep.has(step.id)) (step.after || []).filter((id) => !NOT_AN_INPUT.has(id)).forEach((id) => keep.add(id));
+  }
+  return keep;
+}
+
+/**
+ * The inputs this pass still has to wait for. An input whose own step keeps its previous output is no longer
+ * one: its files are the previous ones too, and the other steps that read them can run.
+ */
+export function inputsStillMissing(blockers, keepSteps) {
+  return new Map([...blockers].filter(([, input]) => !keepSteps.has(input)));
+}
+
 /**
  * A step that failed in an earlier pass of the same night keeps the output it had before it. The datasets it
  * reads were put back, so that output still describes them, and the steps after it can use it.
  */
 function keepPriorOutput(step, keepSteps) {
   if (!keepSteps?.has(step.id)) return null;
-  console.log(`keeping the previous output of ${step.id}: it failed earlier this night`);
+  console.log(`keeping the previous output of ${step.id}: it failed earlier this night, or a step that did is built from it`);
   return { id: step.id, tool: step.command[0], status: "skipped", skip_reason: "kept_prior_output" };
 }
 
@@ -764,11 +788,10 @@ export function runRebuildSequence(registry, root, env, { inputBlockers = new Ma
       afterStep?.(step);
       continue;
     }
-    const missingInput = inputBlockers.get(step.id);
-    const blockingDependency = missingInput || (step.after || []).find((dependency) => blocked.has(dependency));
+    const blockingDependency = inputBlockers.get(step.id) || (step.after || []).find((dependency) => blocked.has(dependency));
     if (blockingDependency) {
       console.error(`skipping ${step.id}: blocked by ${blockingDependency}, which did not succeed`);
-      results.push({ id: step.id, tool: step.command[0], status: "skipped", blocked_by: blockingDependency, ...(missingInput ? { blocked_by_input: true } : {}) });
+      results.push({ id: step.id, tool: step.command[0], status: "skipped", blocked_by: blockingDependency });
       blocked.set(step.id, blockingDependency);
       afterStep?.(step);
       continue;
@@ -870,11 +893,10 @@ export async function runRebuildSequenceAsync(
         afterStep?.(step);
         continue;
       }
-      const missingInput = inputBlockers.get(id);
-      const blockingDependency = missingInput || deps.find((dependency) => blocked.has(dependency));
+      const blockingDependency = inputBlockers.get(id) || deps.find((dependency) => blocked.has(dependency));
       if (blockingDependency) {
         console.error(`skipping ${step.id}: blocked by ${blockingDependency}, which did not succeed`);
-        resultsById.set(step.id, { id: step.id, tool: step.command[0], status: "skipped", blocked_by: blockingDependency, ...(missingInput ? { blocked_by_input: true } : {}) });
+        resultsById.set(step.id, { id: step.id, tool: step.command[0], status: "skipped", blocked_by: blockingDependency });
         blocked.set(step.id, blockingDependency);
         pending.delete(id);
         progressed = true;
@@ -1335,10 +1357,11 @@ async function main(argv) {
   const concurrency = parseConcurrency(argv, env);
   const skipCaptures = argv.includes("--skip-captures") || env.CITYSCROLL_SKIP_VISUAL_CAPTURES === "1";
   const keepAt = argv.indexOf("--keep-steps");
-  const keepSteps = new Set(keepAt < 0 ? [] : String(argv[keepAt + 1] || "").split(",").filter(Boolean));
-  for (const id of keepSteps) {
+  const failedSteps = keepAt < 0 ? [] : String(argv[keepAt + 1] || "").split(",").filter(Boolean);
+  for (const id of failedSteps) {
     if (!registry.rebuild_sequence.some((step) => step.id === id)) throw new Error(`--keep-steps names an unknown step: ${id}`);
   }
+  const keepSteps = stepsToKeep(registry, failedSteps);
   const refreshReceiptPaths = [];
   for (let index = 0; index < argv.length; index += 1) {
     if (argv[index] === "--warehouse-refresh-receipt" || argv[index] === "--refresh-receipt") {
@@ -1403,7 +1426,7 @@ async function main(argv) {
   const rebuild = (inputBlockers) => runSequence(registry, ROOT, env, {
     concurrency,
     skipCaptures,
-    inputBlockers,
+    inputBlockers: inputsStillMissing(inputBlockers, keepSteps),
     keepSteps,
     isolatePublication,
     releasePins,

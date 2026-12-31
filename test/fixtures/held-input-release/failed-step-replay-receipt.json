@@ -1,0 +1,125 @@
+{
+  "schema": "cityscroll.failed_step_replay.v1",
+  "inputs": [
+    {
+      "path": "site/data/exam_sources/active_list_summary.json",
+      "sha256": "1447ac691c0c13d9e22005752a5bdbe69d9adedf48aa9d253fcc2dbb5ca1e33d",
+      "bytes": 610
+    },
+    {
+      "path": "ops/first-class-refresh/committed-read-models.json",
+      "sha256": "129b89f9d9b1fdd15ba7441e289f7a6d07eb007524b400a7d2647d34842e1241",
+      "bytes": 63624
+    },
+    {
+      "path": "ops/first-class-refresh/contracts-awards-release-pin.json",
+      "sha256": "ac8978004802b4b96fc3cf6b7884fec851fd97bd999e729e655956475fc276cd",
+      "bytes": 1918
+    },
+    {
+      "path": "ops/first-class-refresh/lookup-tail-release-pin.json",
+      "sha256": "dfe1813af4f635057762b9978f9055f91e7532d302e644e1d3bf8ee4e89fcfe7",
+      "bytes": 25824
+    },
+    {
+      "path": "ops/first-class-refresh/meetings-release-pin.json",
+      "sha256": "9564cd1e22e91fbf7e8591696350b70bfda5d77d598f6695b0360afd3bef5d36",
+      "bytes": 20262
+    },
+    {
+      "path": "ops/first-class-refresh/org-entity-geo-release-pin.json",
+      "sha256": "401df151400475c635a01fe243e9ef033e38edf1105620a7e7f7741290fa7fc9",
+      "bytes": 3967
+    }
+  ],
+  "result": {
+    "first_pass": {
+      "failed": [
+        "staffing-exams"
+      ]
+    },
+    "after": {
+      "failed": [],
+      "kept": [
+        "list-depth-closed-exams",
+        "staffing-exams"
+      ],
+      "checks": [
+        {
+          "family": "static-standards",
+          "status": "succeeded",
+          "failing_tests": []
+        },
+        {
+          "family": "site-node",
+          "status": "succeeded",
+          "failing_tests": []
+        },
+        {
+          "family": "worker",
+          "status": "succeeded",
+          "failing_tests": []
+        }
+      ]
+    },
+    "before": {
+      "run_again": [
+        "list-depth-closed-exams"
+      ],
+      "checks": [
+        {
+          "family": "static-standards",
+          "status": "succeeded",
+          "failing_tests": []
+        },
+        {
+          "family": "site-node",
+          "status": "failed",
+          "failing_tests": [
+            "precomputed staffing artifact is reproducible from committed source snapshots"
+          ]
+        },
+        {
+          "family": "worker",
+          "status": "succeeded",
+          "failing_tests": []
+        }
+      ]
+    },
+    "failed_reading": {
+      "first_pass": {
+        "skipped": 32,
+        "held": [
+          "staffing-exams"
+        ],
+        "held_datasets": [
+          "staffing-exams"
+        ]
+      },
+      "after": {
+        "unfinished": [],
+        "kept": [
+          "list-depth-closed-exams",
+          "staffing-exams"
+        ],
+        "checks": [
+          {
+            "family": "static-standards",
+            "status": "succeeded",
+            "failing_tests": []
+          },
+          {
+            "family": "site-node",
+            "status": "succeeded",
+            "failing_tests": []
+          },
+          {
+            "family": "worker",
+            "status": "succeeded",
+            "failing_tests": []
+          }
+        ]
+      }
+    }
+  }
+}
