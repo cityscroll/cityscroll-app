@@ -11,6 +11,7 @@ import edgeWorker, { edgeRequestKind, RETIRED_FALLBACK_FAMILIES, retiredFallback
 import { BROWSE_FACETS, BROWSE_GROUPS } from "../site/browse_view.mjs";
 import {
   BROWSE_DIRECTORY_COUNTED,
+  BROWSE_STARTER_SEARCHES,
   loadBrowseDirectory,
   renderBrowseCapabilityPage,
   renderBrowseCapabilityXml,
@@ -105,6 +106,25 @@ test("the Browse directory keeps every record family, its links and the search b
   assert.match(html, /href="\/vendors\/"/);
   assert.match(html, /href="\/browse\/people\/\?kind=committee"/);
   for (const groupId of Object.keys(BROWSE_DIRECTORY_COUNTED)) assert.match(html, new RegExp(`id="source-${groupId}"[^>]*data-capability-ref=`));
+  // Starter searches inside the search form teach the query grammar with pure GET links.
+  assert.match(html, /data-browse-starters/);
+  for (const starter of BROWSE_STARTER_SEARCHES) {
+    assert.ok(html.includes(`href="${starter.href}"`), `missing starter search ${starter.href}`);
+  }
+  // Live collection shortcuts have unique accessible names and never advertise a zero count.
+  const shortcutLinks = [...html.matchAll(/<a class="cap-directory-shortcut" href="([^"]+)" data-browse-shortcut>([\s\S]*?)<\/a>/g)]
+    .map(([, href, inner]) => ({ href, text: visible(inner).trim() }));
+  assert.ok(shortcutLinks.length >= 8, `expected live shortcuts across collections, got ${shortcutLinks.length}`);
+  assert.equal(new Set(shortcutLinks.map((entry) => entry.text.replace(/\s+\d[\d,]*$/, ""))).size, shortcutLinks.length, "shortcut labels stay distinct across collections");
+  for (const entry of shortcutLinks) {
+    assert.doesNotMatch(entry.text, /\s0$/, `zero-count shortcut advertised: ${entry.text}`);
+  }
+  // Records -> Leads bridge sits below the record types with 3 ready cross-record questions.
+  assert.match(html, /data-browse-leads-bridge/);
+  assert.ok(html.indexOf("data-browse-families") < html.indexOf("data-browse-leads-bridge"), "Leads bridge follows Record types");
+  assert.match(html, /href="\/leads\/"/);
+  assert.equal((html.match(/href="\/leads\/questions\/"/g) || []).length, 1);
+  assert.equal((html.match(/class="cap-directory-question-link"/g) || []).length, 3);
 });
 
 test("a search handed off to Browse keeps its words, and the bare path redirects to the directory", async () => {
@@ -130,10 +150,12 @@ test("the directory's XML view carries the same families and counts as its HTML"
   const directory = await loadBrowseDirectory({ readAsset, clock: new Date("2026-12-02T12:00:00Z") });
   assert.equal(renderBrowseCapabilityXml(directory), renderBrowseCapabilityXml(directory));
   for (const item of directory.items) assert.ok(xml.includes(`<id>${item.id}</id>`), item.id);
+  for (const starter of BROWSE_STARTER_SEARCHES) assert.ok(xml.includes(`<query>${starter.query}</query>`), starter.query);
+  assert.ok(xml.includes("<cross_record_questions count=\"3\">"), "XML projects the 3 cross-record bridge questions");
 });
 
 test("a family whose capability cannot be read keeps its card and links and prints no count", async () => {
-  const assets = siteAssets({ missing: ["/data/rules_domain_observations.json"] });
+  const assets = siteAssets({ missing: ["/data/rules_domain_observations.json", "/data/lead_questions.json"] });
   const readAsset = (path) => assets.fetch(new Request(`https://cityscroll.org${path}`));
   const env = { ASSETS: assets };
   const loadMeetingsModel = () => loadSharedMeetingReadModelFromAssets((binding, request, path) => binding.ASSETS.fetch(new Request(`https://cityscroll.org${path}`)), env, new Request("https://cityscroll.org/"));
@@ -142,11 +164,19 @@ test("a family whose capability cannot be read keeps its card and links and prin
   const rules = directory.items.find((item) => item.id === "rules-mandates");
   assert.equal(rules.availability, "unavailable");
   assert.equal(rules.total_count, null);
+  assert.deepEqual(rules.shortcuts, []);
+  assert.deepEqual(directory.cross_record_questions, []);
   assert.equal(directory.availability, "partial");
   const html = renderBrowseCapabilityPage(directory);
   assert.match(visible(html), /Counts for Rules could not be read just now/);
   assert.match(html, /href="\/browse\/rules\/"/);
-  assert.doesNotMatch(html.slice(html.indexOf('id="source-rules-mandates"'), html.indexOf('id="source-meetings-decisions"')), /cap-directory-count/);
+  const rulesCard = html.slice(html.indexOf('id="source-rules-mandates"'), html.indexOf('id="source-meetings-decisions"'));
+  assert.doesNotMatch(rulesCard, /cap-directory-count/);
+  assert.doesNotMatch(rulesCard, /data-browse-shortcuts/);
+  // Missing lead_questions.json degrades cleanly while keeping the Leads bridge links.
+  assert.match(html, /data-browse-leads-bridge/);
+  assert.doesNotMatch(html, /class="cap-directory-question-link"/);
+  assert.equal((html.match(/href="\/leads\/questions\/"/g) || []).length, 1);
 });
 
 test("a path in a retired family that no handler answers is a redirect or a plain not-found page, never the application shell", async () => {
