@@ -2,10 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { RECORD_KINDS, recordDate, recordDatesForAnswer } from "../../capabilities/record_dates.mjs";
-import { RECORD_DATE_READINGS } from "../../capabilities/record_date_readings.mjs";
+import { BUILT_COPIES, RECORD_DATE_READINGS, SOURCE_CHECKS, UNDATED_BUILT_COPIES } from "../../capabilities/record_date_readings.mjs";
 import { MCP_TOOLS } from "../../capabilities/mcp_tool_declarations.mjs";
 import { handleRecordDatesPage, readRecordDates, recordDateRows, renderRecordDatesPage } from "../../site/record_dates_page.mjs";
-import { GROUP_REQUIRED_MEMBERS } from "../src/lib/data_plane_production_head.mjs";
+import { GROUP_REQUIRED_MEMBERS, SERVED_PATH_TARGETS } from "../src/lib/data_plane_production_head.mjs";
 import { callTool } from "../src/mcp.mjs";
 import { handleRecordDates, readServedFile } from "../src/record_dates.mjs";
 import { createRemoteMcpFixtureEnv } from "./remote_mcp_fixture.mjs";
@@ -18,12 +18,13 @@ globalThis.fetch = async (url) => { throw new Error(`a test asked the network fo
 const pageRequest = new Request("https://cityscroll.org/data-health/");
 const committedPath = (path) => new URL(`../../site${path}`, import.meta.url);
 const committedFile = async (path) => JSON.parse(readFileSync(committedPath(path), "utf8"));
+const oneCopy = async () => null;
 const rowsOf = (html) => [...html.matchAll(/data-record-kind="([^"]+)" data-state="([^"]+)"/g)].map(([, kind, state]) => [kind, state]);
 
 test("the page shows the dates the connector tools and release heads return, and nothing else", async () => {
   const fixture = createRemoteMcpFixtureEnv();
   try {
-    const served = await readRecordDates((url) => handleRecordDates(new Request(url), fixture.env, { nowMs: Date.parse("2026-12-29T18:00:00Z"), readFile: committedFile }));
+    const served = await readRecordDates((url) => handleRecordDates(new Request(url), fixture.env, { nowMs: Date.parse("2026-12-29T18:00:00Z"), readFile: committedFile, readBuilt: oneCopy }));
     let compared = 0;
     let groupCompared = 0;
     for (const reading of RECORD_DATE_READINGS) {
@@ -41,6 +42,10 @@ test("the page shows the dates the connector tools and release heads return, and
           const row = served.find((candidate) => candidate.kind === kind);
           assert.ok(row?.last_read_at || !existsSync(committedPath(reading.files[kind].path)), `${kind} says when its file was read`);
         }
+        continue;
+      }
+      if (reading.pageFiles) {
+        for (const kind of reading.kinds) assert.ok(served.find((candidate) => candidate.kind === kind)?.last_read_at, `${kind} is dated by its page's files`);
         continue;
       }
       if (reading.store) {
@@ -70,6 +75,8 @@ test("every reading asks a valid tool or release group and lists kinds no other 
       assert.deepEqual(reading.kinds, Object.values(reading.datasets), `${reading.id} kinds match datasets`);
     } else if (reading.files) {
       assert.deepEqual(reading.kinds, Object.keys(reading.files), `${reading.id} kinds match files`);
+    } else if (reading.pageFiles) {
+      assert.deepEqual(reading.kinds, Object.keys(reading.pageFiles), `${reading.id} kinds match files`);
     } else if (reading.registers) {
       assert.deepEqual(reading.kinds, Object.keys(reading.registers), `${reading.id} kinds match registers`);
     } else if (!reading.store) {
@@ -95,7 +102,7 @@ test("a register states when we checked it and when its publisher last changed i
     tax_lots: { checked_at: "2027-01-08T13:10:00.000Z", publisher_changed_at: "2026-11-23T23:27:26.000Z", read_at: "2026-12-30T13:10:00.000Z" },
     state_debarred: { checked_at: "2027-01-11T13:10:00.000Z", publisher_changed_at: null, read_at: "2027-01-11T13:10:00.000Z", problem: { on: checked, blocked: true, reason: "HTTP 403" } },
   };
-  const served = await handleRecordDates(new Request("https://api.cityscroll.org/record-dates?of=registers"), {}, { nowMs, readFile: async (path) => path === "/data/register-reads.json" && { registers } });
+  const served = await handleRecordDates(new Request("https://api.cityscroll.org/record-dates?of=registers"), {}, { nowMs, readBuilt: oneCopy, readFile: async (path) => path === "/data/register-reads.json" && { registers } });
   assert.equal(served.status, 200);
   const { record_dates: dates } = await served.json();
   const stateOf = (name) => dates.find(({ kind }) => kind === `register_${name}`).state;
@@ -105,7 +112,7 @@ test("a register states when we checked it and when its publisher last changed i
   assert.match(text, /last changed it January 12, 2027\. Our copy is from January 7, 2027\. We read this file at most once a week\./);
   assert.match(text, /does not say when it last changed\. The publisher blocked automated reading on January 12, 2027\. Our copy is from January 11, 2027\./);
   // With nothing published yet, every register is listed as unchecked.
-  const missing = await handleRecordDates(new Request("https://api.cityscroll.org/record-dates?of=registers"), {}, { nowMs, readFile: async () => null });
+  const missing = await handleRecordDates(new Request("https://api.cityscroll.org/record-dates?of=registers"), {}, { nowMs, readBuilt: oneCopy, readFile: async () => null });
   assert.equal(missing.status, 503);
 });
 
@@ -163,6 +170,7 @@ test("a kind the answer leaves out is listed as unchecked", async () => {
 test("City property actions are dated by our reading, beside the day the City Record last changed", async () => {
   const at = async (acquired) => (await (await handleRecordDates(new Request("https://api.cityscroll.org/record-dates?of=property-actions"), {}, {
     nowMs: Date.parse("2027-01-04T15:00:00Z"),
+    readBuilt: oneCopy,
     readFile: async (path) => (path === "/data/property_domain_observations.json" ? { acquired_at: acquired, source_generated_at: "2026-12-31T13:34:14.000Z" } : null),
   })).json()).record_dates[0];
   // A long weekend at the publisher is not a stopped job.
@@ -185,7 +193,7 @@ test("the dates address refuses a reading it does not know and never caches a fa
 test("a file published on its own carries the time in its release, and a missing one is unchecked", async () => {
   const at = async (releases) => {
     const response = await handleRecordDates(new Request("https://api.cityscroll.org/record-dates?of=background-files"),
-      vendorPaymentsDataPlane({ payments: false, releases }), { nowMs: Date.parse("2026-12-30T00:00:00Z"), readFile: async () => null });
+      vendorPaymentsDataPlane({ payments: false, releases }), { nowMs: Date.parse("2026-12-30T00:00:00Z"), readBuilt: oneCopy, readFile: async () => null });
     return Object.fromEntries((await response.json()).record_dates.map(({ kind, last_read_at: read, state }) => [kind, [read, state]]));
   };
   const rows = await at({
@@ -214,7 +222,7 @@ test("a table the City leaves alone is dated by the day it was last asked, and a
     "agency-lobbying-funding": { checked_at: asked, publisher_changed_at: "2027-02-15T10:00:00.000Z" },
   };
   const readAt = async (file) => {
-    const response = await handleRecordDates(new Request("https://api.cityscroll.org/record-dates?of=background-files"), env, { nowMs, readFile: async (path) => (path === "/data/city-table-checks.json" ? file : null) });
+    const response = await handleRecordDates(new Request("https://api.cityscroll.org/record-dates?of=background-files"), env, { nowMs, readBuilt: oneCopy, readFile: async (path) => (path === "/data/city-table-checks.json" ? file : null) });
     return Object.fromEntries((await response.json()).record_dates.map((row) => [row.kind, row]));
   };
   const rows = await readAt({ checks });
@@ -232,7 +240,7 @@ test("a table the City leaves alone is dated by the day it was last asked, and a
 test("a file kept with the site is dated by the day its source was last asked, and by a newer source it does not hold", async () => {
   const nowMs = Date.parse("2027-02-20T18:00:00Z");
   const rowAt = async (checks) => {
-    const response = await handleRecordDates(new Request("https://api.cityscroll.org/record-dates?of=site-files"), {}, { nowMs, readFile: async (path) => {
+    const response = await handleRecordDates(new Request("https://api.cityscroll.org/record-dates?of=site-files"), {}, { nowMs, readBuilt: oneCopy, readFile: async (path) => {
       if (path === "/data/city-table-checks.json") return { checks };
       if (path === "/data/procurement_project_context.json") return { source_scope: { solicitations: { extract_date: "2027-02-10" } } };
       throw new Error("not served");
@@ -269,7 +277,7 @@ test("the links between companies, agencies and records are late a day after the
 test("no two rows of the page carry the same name", async () => {
   const fixture = createRemoteMcpFixtureEnv();
   try {
-    const served = await readRecordDates((url) => handleRecordDates(new Request(url), fixture.env, { nowMs: Date.parse("2026-12-29T18:00:00Z"), readFile: committedFile }));
+    const served = await readRecordDates((url) => handleRecordDates(new Request(url), fixture.env, { nowMs: Date.parse("2026-12-29T18:00:00Z"), readFile: committedFile, readBuilt: oneCopy }));
     const labels = recordDateRows(served).map(({ label }) => label);
     assert.deepEqual(labels.filter((label, at) => labels.indexOf(label) !== at), []);
   } finally { fixture.close(); }
@@ -295,7 +303,7 @@ test("the sale estimate is dated by the estimate the site serves, not by the not
     if (path === "/data/property_sources/property_disposition_history.json") return { observed_at: "2026-12-30" };
     throw new Error("not served");
   };
-  const response = await handleRecordDates(request, {}, { readFile, nowMs: Date.parse("2026-12-30T12:00:00Z") });
+  const response = await handleRecordDates(request, {}, { readFile, readBuilt: oneCopy, nowMs: Date.parse("2026-12-30T12:00:00Z") });
   const row = (await response.json()).record_dates.find(({ kind }) => kind === "property_sale_estimate");
   assert.deepEqual([row.last_read_at.slice(0, 10), row.state], ["2026-08-03", "behind"]);
 });
@@ -307,10 +315,100 @@ test("a file kept with the site gives the date written in it, and one that is mi
     if (path.includes("context")) return { source_scope: { solicitations: { extract_date: "2026-12-30" } } };
     throw new Error("not served");
   };
-  const response = await handleRecordDates(request, {}, { readFile, nowMs: Date.parse("2026-12-30T12:00:00Z") });
+  const response = await handleRecordDates(request, {}, { readFile, readBuilt: oneCopy, nowMs: Date.parse("2026-12-30T12:00:00Z") });
   const states = Object.fromEntries((await response.json()).record_dates.map((row) => [row.kind, [row.last_read_at, row.state]]));
   assert.equal(response.headers.get("cache-control"), "no-store");
   assert.deepEqual(states.board_minutes_check, ["2026-09-06", "behind"]);
   assert.deepEqual(states.construction_notice_projects, ["2026-12-30", "current"]);
   assert.deepEqual(states.rule_timing_estimate, [null, "unknown"]);
+});
+
+const rulesFile = (day) => ({ retrieved_at: `${day}T07:20:10.198Z`, rows: [] });
+const datesOf = async (id, options) => (await (await handleRecordDates(new Request(`https://api.cityscroll.org/record-dates?of=${id}`), {}, {
+  nowMs: Date.parse("2026-12-31T19:00:00Z"),
+  call: async (_env, _request, tool) => ({ structuredContent: { record_dates: [{ kind: id, last_read_at: "2026-12-31T18:00:00.000Z", state: "current", tool }] } }),
+  readBuilt: oneCopy,
+  ...options,
+})).json()).record_dates ?? null;
+
+test("a newer copy in the site build or behind the connector does not make a row current while the download is old", async () => {
+  const [row] = await datesOf("rules", { readFile: async () => rulesFile("2026-12-27"), readBuilt: async () => rulesFile("2026-12-31") });
+  assert.deepEqual([row.last_read_at, row.state], ["2026-12-27T07:20:10.198Z", "behind"]);
+  assert.deepEqual(row.newer_copy, { behind: "download", read_at: "2026-12-31T07:20:10.198Z" });
+  assert.match(renderRecordDatesPage(recordDateRows([row])), /The page shows a newer copy, read December 31, 2026\. The file you download is the one behind\./);
+});
+
+test("a newer download does not make a row current while the page is old", async () => {
+  const property = (day) => ({ acquired_at: `${day}T12:55:41.801Z`, source_generated_at: "2026-12-10T14:01:00.000Z" });
+  const [row] = await datesOf("property-actions", { readFile: async () => property("2026-12-31"), readBuilt: async () => property("2026-12-10") });
+  assert.deepEqual([row.last_read_at, row.state], ["2026-12-10T12:55:41.801Z", "behind"]);
+  assert.match(renderRecordDatesPage(recordDateRows([row])), /The file you download is newer, read December 31, 2026\. The page is the one behind\./);
+});
+
+test("two copies of the same day say nothing about a second copy, and a file with one copy keeps its date", async () => {
+  const [same] = await datesOf("rules", { readFile: async () => rulesFile("2026-12-31"), readBuilt: async () => rulesFile("2026-12-31") });
+  assert.deepEqual([same.last_read_at, same.state, same.newer_copy], ["2026-12-31T07:20:10.198Z", "current", undefined]);
+  const [one] = await datesOf("rules", { readFile: async () => rulesFile("2026-12-31") });
+  assert.deepEqual([one.last_read_at, one.state], ["2026-12-31T07:20:10.198Z", "current"]);
+});
+
+test("a copy that cannot be read leaves the row unchecked, not current", async () => {
+  const noAnswer = async () => { throw new Error("no answer"); };
+  assert.equal(await datesOf("rules", { readFile: async () => rulesFile("2026-12-31"), readBuilt: noAnswer }), null);
+  const oneFileAway = async (path) => { if (path.includes("ulurp")) throw new Error("no answer"); return null; };
+  const rows = await datesOf("land", { readFile: async () => ({ generated_at: "2026-12-31", materialized_at: "2026-12-31" }), readBuilt: oneFileAway });
+  assert.deepEqual(rows.map(({ kind, state }) => [kind, state]), [["rezonings", "unknown"], ["completed_land_projects", "current"]]);
+});
+
+test("rules, exams, meetings and land projects are dated by the files their pages show, never by the connector's own copy", async () => {
+  const files = {
+    "/data/rules_domain_observations.json": rulesFile("2026-12-27"),
+    "/data/staffing_exams.json": { generated_at: "2026-12-29", sources: [{ id: "dcas-annual-schedule", name: "Exam notices", verified_at: "2026-08-03" }] },
+    "/data/shared_meeting_read_model.json": { sources: {
+      city_record: { generated_at: "2026-12-31T11:55:06.180Z" }, community_board: { generated_at: "2026-12-31T11:47:19.827Z" }, nyc_legistar_events: { generated_at: "2026-12-31T11:47:11.268Z" },
+    } },
+    "/data/land_project_catalog.json": { generated_at: "2026-12-31T12:03:54.321Z", materialized_at: "2026-12-31T12:04:03.407Z" },
+    "/data/land_default_ulurp.json": { generated_at: "2026-12-31T12:03:54.321Z" },
+  };
+  const served = {};
+  for (const id of ["rules", "exams", "meetings", "land"]) {
+    const call = async () => { throw new Error(`${id} asked the connector`); };
+    for (const row of await datesOf(id, { call, readFile: async (path) => files[path] ?? null }) ?? []) served[row.kind] = row.last_read_at;
+  }
+  assert.deepEqual(served, {
+    rules: "2026-12-27T07:20:10.198Z",
+    exams: "2026-08-03",
+    community_board_meetings: "2026-12-31T11:47:19.827Z",
+    council_meetings: "2026-12-31T11:47:11.268Z",
+    hearings: "2026-12-31T11:55:06.180Z",
+    rezonings: "2026-12-31T12:03:54.321Z",
+    completed_land_projects: "2026-12-31T12:04:03.407Z",
+  });
+});
+
+test("a row dated by a publication takes the copy in the site build when that one is older", async () => {
+  const options = { readHead: async () => ({ members: { "bsa-calendar": "20261231T114708Z-9fdef7597f2e" } }) };
+  const [row] = await datesOf("appeals-hearings", { ...options, readBuilt: async () => ({ generated_at: "2026-12-16T07:21:00.000Z" }) });
+  assert.deepEqual([row.last_read_at, row.state, row.newer_copy], ["2026-12-16T07:21:00.000Z", "behind", { behind: "page", read_at: "2026-12-31T11:47:08Z" }]);
+  const [away] = await datesOf("appeals-hearings", { ...options, readBuilt: async () => { throw new Error("no answer"); } });
+  assert.equal(away.state, "unknown");
+});
+
+test("every published file the site is also built with is named, so no row rests on one of two copies", () => {
+  const config = readFileSync(new URL("../../site/_config.yml", import.meta.url), "utf8");
+  const leftOut = [...config.matchAll(/^\s+- (data\/\S+?)\/?$/gm)].map(([, path]) => path);
+  const twoCopies = [];
+  for (const { members, datasets } of RECORD_DATE_READINGS) {
+    for (const [dataset, kind] of Object.entries(members ?? datasets ?? {})) {
+      const paths = Object.entries(SERVED_PATH_TARGETS).filter(([path, target]) => target.datasetId === dataset && !leftOut.some((out) => path === out || path.startsWith(`${out}/`)));
+      if (paths.length) twoCopies.push(kind);
+    }
+  }
+  assert.deepEqual(twoCopies.sort(), [...Object.keys(BUILT_COPIES), ...UNDATED_BUILT_COPIES].sort());
+  for (const kind of UNDATED_BUILT_COPIES) assert.ok(SOURCE_CHECKS[kind], `${kind} is dated by the daily question to its publisher`);
+});
+
+test("a data store that fails is not covered by the site's own copy", async () => {
+  const readReleased = async () => { throw Object.assign(new Error("away"), { status: 503 }); };
+  await assert.rejects(readServedFile("/data/rules_domain_observations.json", {}, { readReleased, fetchImpl: async () => Response.json(rulesFile("2026-12-31")) }), /away/);
 });
