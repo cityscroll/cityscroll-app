@@ -3,6 +3,7 @@ import { resolveProcurementBridge } from "./external_bridge.mjs";
 import { moneyCardDisplay } from "./procurement_title_normalizer.mjs";
 import { readableTitle } from "./readable_title.mjs";
 import { resolveAgencyIdentity } from "./agency_identity.mjs";
+import { contractAgencyId } from "./checkbook_agency_spellings.mjs";
 import { civicInstitutionIdForPartyValue } from "./civic_institution_party_spellings.mjs";
 import { meetingOriginLabel } from "./meeting_origin.mjs";
 import {
@@ -1904,13 +1905,14 @@ export function renderBrowseView(view) {
       ? `<p class="browse-calendar-coverage" data-calendar-parser-status="${calendarReceipt.status === "ok" && calendarReceipt.parser ? "ok" : "unknown"}">${calendarObserved ? `Calendar observed ${calendarObserved}` : "Calendar observation date unavailable"} · ${esc(calendarParserStatus)}</p>`
       : "";
     const agencyIdentity = agency ? resolveAgencyIdentity(agency) : null;
+    const agencyId = agencyIdentity && (view.facet === "contracts" ? contractAgencyId(agency, agencyIdentity.canonical_id) : agencyIdentity.canonical_id);
     const agencyMarkup = agencyIdentity
       ? renderEntityPivotLink({
         relation_label: view.facet === "zoning" ? "applicant agency" : "published by agency",
         target_kind: "agency",
-        target_id: agencyIdentity.canonical_id,
+        target_id: agencyId,
         target_name: agency,
-        canonical_href: `/agencies/${encodeURIComponent(agencyIdentity.canonical_id)}/`,
+        canonical_href: `/agencies/${encodeURIComponent(agencyId)}/`,
         source: {
           kind: view.facet === "zoning" ? "project" : "notice",
           id: rowId(view.facet, row),

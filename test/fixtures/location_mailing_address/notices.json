@@ -1,0 +1,137 @@
+{
+ "_provenance": {
+  "source": "City Record Online dg92-zbpx (NYC Open Data), rows as published",
+  "selection": "real notices chosen as cases for the rule that a mailing address does not place a notice; placed_before is what placeFromDerivations(row, {forLens: \"money\"}) returned on 2026-12-31, before that rule",
+  "scrub": "contact names, e-mail addresses and telephone numbers replaced by [removed]; nothing else edited"
+ },
+ "cases": [
+  {
+   "kind": "no_place_evidence",
+   "request_id": 20261119035,
+   "placed_before": {
+    "scope": "unlocated",
+    "boroughs": [],
+    "methods": [],
+    "role": null
+   },
+   "row": {
+    "request_id": 20261119035,
+    "start_date": "2026-12-02T00:00:00",
+    "agency_name": "Housing Authority",
+    "type_of_notice_description": "Solicitation",
+    "category_description": "Goods",
+    "short_title": "SMPD_Materials_Tee (Pipes & Reducing Made In the USA)",
+    "section_name": "Procurement",
+    "pin": "528551",
+    "additional_description_1": "<p>The materials to be provided by the successful vendor are described in greater detail in the RFQ Number: 528551 Interested vendors are invited to obtain a copy of the opportunity at NYCHA\u001as website, http://www.nyc.gov/nychabusiness. On the left side, click on \u001aiSupplier Vendor Registration/Login\u001a link.</p><p>(1) If you have an iSupplier account, then click on the \u001aLogin for registered vendors\u001a link and sign into your iSupplier account. (2) If you do not have an iSupplier account you can Request an account by clicking on \u001aNew suppliers register in iSupplier\u001a to apply for log-in credentials. Once you have accessed your iSupplier account, log into your account, then choose under the Oracle Financials home page, the menu option \u001aSourcing Supplier\u001a, then choose \u001aSourcing\u001a, then choose \u001aSourcing Homepage\u001a; and conduct a search in the \u001aSearch Open Negotiations\u001a box for RFQ Number 528551.</p><p>For all inquiries regarding the scope of materials, please contact [removed] by email.</p>"
+   }
+  },
+  {
+   "kind": "place_named_in_title",
+   "request_id": 20261110013,
+   "placed_before": {
+    "scope": "local",
+    "boroughs": [
+     "Queens"
+    ],
+    "methods": [
+     "matter_title_place"
+    ],
+    "role": "matter"
+   },
+   "row": {
+    "request_id": 20261110013,
+    "start_date": "2026-11-17T00:00:00",
+    "agency_name": "Administration for Children's Services",
+    "type_of_notice_description": "Award",
+    "category_description": "Human Services/Client Services",
+    "short_title": "Community Partnerships Jamaica Queens 12",
+    "section_name": "Procurement",
+    "pin": "06826P0001010",
+    "vendor_name": "Queens Community House Inc",
+    "vendor_address": "108-69 62nd Drive",
+    "additional_description_1": "<p>This Request for Proposals (RFP) is seeking qualified contractors to run Community Partnership programs. Partnerships elevate resident leadership and voice, creating inclusive spaces for residents, organizations, and government partners (including ACS) to connect, share information and design and advance well-being strategies shaped by local priorities and are responsive to community and family wants and needs. Total cost includes 25% allowance. There will be a total of 11 awards in 11 community districts across the City from this RFP.</p>",
+    "other_info_1": "Special Case Determination not required because procurement is for Client/Human Services and is the preferred method under PPB Rule 3-01 (c)"
+   }
+  },
+  {
+   "kind": "place_named_in_title",
+   "request_id": 20261104019,
+   "placed_before": {
+    "scope": "local",
+    "boroughs": [
+     "Queens"
+    ],
+    "methods": [
+     "matter_title_place"
+    ],
+    "role": "matter"
+   },
+   "row": {
+    "request_id": 20261104019,
+    "start_date": "2026-11-12T00:00:00",
+    "agency_name": "Environmental Protection",
+    "type_of_notice_description": "Solicitation",
+    "category_description": "Construction/Construction Services",
+    "short_title": "82627B0019-BEDC-CSO-FC-DF Flushing Creek CSO Disinfection Project",
+    "section_name": "Procurement",
+    "pin": "82627B0019",
+    "additional_description_1": "<p>This Competitive Sealed Bid (\u001aRFx') is being released through PASSPort, New York City\u001as online procurement portal. Responses to this RFx should be submitted via PASSPort. To access the solicitation, vendors should visit the PASSPort Public Portal Navigator at https://passport.cityofnewyork.us/page.aspx/en/rfp/request_browse_public. This will take you to the Public Portal of all procurements in the PASSPort system. To quickly locate the RFx, insert the EPIN 82627B0019 into the Keywords search field. If you need assistance submitting a response, please contact MOCS Service Desk: mocssupport.atlassian.net/servicedesk/customer/portal/8</p>",
+    "other_info_1": "Pre bid conference location - Microsoft TEAMS call in (audio only) [removed],, Phone Conference ID: 83091452# To join Bid Opening via Microsoft TEAMS video, please go to PASSPort RFx Documents and download \u001aNotice to Bidders (E-Bidding)\u001a for information. Mandatory: noDate/Time - 2026-11-19 10:00:00"
+   }
+  },
+  {
+   "kind": "mailing_address",
+   "request_id": 20251028030,
+   "placed_before": {
+    "scope": "local",
+    "boroughs": [
+     "Queens"
+    ],
+    "methods": [
+     "matter_title_place"
+    ],
+    "role": "matter"
+   },
+   "row": {
+    "request_id": 20251028030,
+    "start_date": "2025-11-05T00:00:00",
+    "agency_name": "Environmental Protection",
+    "type_of_notice_description": "Intent to Award",
+    "category_description": "Goods",
+    "short_title": "82626Y0787-POLECAM-2025",
+    "section_name": "Procurement",
+    "pin": "82626Y0787",
+    "additional_description_1": "<p><span style='font-size:10pt'><span style='font-family:Arial,Helvetica,sans-serif'>DEP intends to enter into a Sole Source Agreement with Joe Johnson Equipment for the purchase of Envirosight QuickView Air HD Zoom Pole Camera System and Acessories.\u00a0<br><br>The purpose of this request is to replace older equipment which has exceeded its useful operational life span and no longer cost effective to repair and to expand the bureaus sewer inspection capabilities to meet The US Environmental Protection Agency (EPA) issued Administrative Compliance Order CWA-02-2016-3012 to the City of New York and DEP on September 2, 2016.\u00a0 As part of the Order, BWSO created a Sewer Backup Prevention & Response Plan and submitted the plan to EPA on May 31, 2017.\u00a0 This outlines a 3-year Targeted Sewer Inspection Program (TSIP) with the goal to inspect & clean sewer segments in problematic areas: Community Boards 412 and 413 in Queens and Community Boards 313 and 315 in Brooklyn.<br><br>Any firm which believes it can also provide the required service IN THE FUTURE is invited to do so, indicated by letter which must be received no later than November 19, 2025, 4:00PM at: Department of Environmental Protection, Agency Chief Contracting Office, 59-17 Junction Blvd., 17th Floor, Flushing, New York, 11373. ATTN: [removed], [removed]</span></span></p>"
+   }
+  },
+  {
+   "kind": "mailing_address",
+   "request_id": 20250416026,
+   "placed_before": {
+    "scope": "local",
+    "boroughs": [
+     "Queens"
+    ],
+    "methods": [
+     "matter_title_place",
+     "matter_address"
+    ],
+    "role": "matter"
+   },
+   "row": {
+    "request_id": 20250416026,
+    "start_date": "2025-04-25T00:00:00",
+    "agency_name": "Parks and Recreation",
+    "type_of_notice_description": "Award",
+    "category_description": "Goods and Services",
+    "short_title": "Notice of Award of a Permit Agreement No# M10-81-WD-C (\u001aPermit\u001a) for the operation of one (1) Non-Processing Cart in Central Park at West 81 St at West Drive",
+    "section_name": "Procurement",
+    "pin": "CWB-2024-A M10-81-WD",
+    "vendor_name": "JANANI Food Services, Inc.",
+    "vendor_address": "143-07 101 Avenue, Jamaica, New York 11435",
+    "additional_description_1": "<p>Permit No.: M10-81-WD-C<br>Permittee: Janani Food Service Inc.</p><p>The City of New York Department of Parks & Recreation ('Parks') has awarded a concession to Janani Food Service Inc, 143-07 101st Avenue, 2nd Floor, Jamaica, NY, 11435 for the operation of one (1) Non-Processing Cart in Central Park at West 81 St at West Drive. (\u001aPermit Premises\u001a). The concession, which was solicited by a Request for Bids, will operate pursuant to a permit agreement for one (1) five (5) year term. Concessionaire shall pay to the City permit fees consisting of an annual fee:<br>Year 1: $ 72,000.0<br>Year 2: $ 72,000.0<br>Year 3: $ 72,000.0<br>Year 4: $ 72,000.0<br>Year 5: $ 72,000.0</p><p>Location:<br>a) West 81 St at West Drive.</p>"
+   }
+  }
+ ]
+}

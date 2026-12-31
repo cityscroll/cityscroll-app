@@ -1,6 +1,6 @@
 import openExamSchedule from "../../site/data/exam_sources/dcas_open_competitive.json" with { type: "json" };
 import { SOURCE_CHECKS_PATH } from "../../capabilities/record_date_readings.mjs";
-import { readDataPlaneJson } from "./lib/data_plane_json.mjs";
+import { readDataPlaneJson, readServedJson } from "./lib/data_plane_json.mjs";
 import { isMailConfigured } from "./lib/mail_transport.mjs";
 import { boundResearchToolResult, decodeOffsetCursor, encodeOffsetCursor, fitResearchToolPage } from "../../capabilities/research_response_limits.mjs";
 // POST /mcp — stateless remote MCP server (Streamable HTTP, single JSON-RPC response
@@ -355,21 +355,16 @@ const RULES_MODEL_URL = "https://cityscroll.org/data/rules_domain_observations.j
 const RULES_LANE_URL = "https://cityscroll.org/data/rules_semantic_lane.json";
 
 /**
- * Explicit provider for the Rules browse capability. It reads the committed Rules
- * read model from the public asset origin (or the model a caller injects) and
+ * Explicit provider for the Rules browse capability. It reads the published Rules
+ * read model a resident gets (or the model a caller injects) and
  * never reaches a publisher.
  */
 export function workerRulesBrowse(env, modelOverride = null) {
   return rulesBrowseProvider(async () => {
     if (modelOverride) return modelOverride;
     if (env?.RULES_DOMAIN_MODEL && typeof env.RULES_DOMAIN_MODEL === "object") return env.RULES_DOMAIN_MODEL;
-    const read = (url) => fetch(url, { headers: { Accept: "application/json" }, cf: { cacheTtl: 300, cacheEverything: true } });
-    const [response, lane] = await Promise.all([read(RULES_MODEL_URL), read(RULES_LANE_URL).catch(() => null)]);
-    if (!response.ok) throw new Error(`rules read model ${response.status}`);
-    const model = await response.json();
     // The reviewed related-language pilot is optional: without it the keyword list stands alone.
-    let semanticLane = null;
-    try { semanticLane = lane?.ok ? await lane.json() : null; } catch { semanticLane = null; }
+    const [model, semanticLane] = await Promise.all([readServedJson(env, RULES_MODEL_URL), readServedJson(env, RULES_LANE_URL).catch(() => null)]);
     return semanticLane ? { ...model, semantic_lane: semanticLane } : model;
   });
 }
