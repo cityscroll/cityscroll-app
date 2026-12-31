@@ -157,7 +157,8 @@ export function movedDatasets(root, { taken = [], datasets = NIGHT_DATASETS } = 
 /**
  * What the next pass keeps and holds back. Neither list ever loses an entry, so a night can only settle or
  * run out of passes. A step whose own input could not be acquired counts as failed. One that waited for a
- * failed step does not: it runs in the next pass.
+ * failed step does not: it runs in the next pass. `unread` names the inputs nobody could read. They are on
+ * their old copy already, so there is nothing to put back, and they are held back like the others.
  */
 export function planHoldBack(receipt, { keep = [], hold = [], reads, moved }) {
   // An input can have the name of a step, and the exam step is built from one that has its own name. A step only
@@ -170,11 +171,13 @@ export function planHoldBack(receipt, { keep = [], hold = [], reads, moved }) {
     step: step.id,
     reason: step.reason || (step.blocked_by ? `its input ${step.blocked_by} was not acquired` : `exit ${step.exit_code}`),
     datasets: [...(reads.get(step.id) || [])].filter((id) => moved.includes(id)),
+    unread: !step.reason && step.blocked_by ? [step.blocked_by] : [],
   }));
   return {
     new: fresh.length > 0,
     keep: [...new Set([...keep, ...fresh.map((step) => step.id)])],
     hold: [...new Set([...hold, ...behind.flatMap((row) => row.datasets)])],
+    unread: [...new Set(behind.flatMap((row) => row.unread))],
     failed: behind,
   };
 }
