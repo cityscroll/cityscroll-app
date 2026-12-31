@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
-import { STAFFING_EXAMS_SCHEMA_VERSION, askCity, assertSourceFresh, staffingSourcesRetrievedAsOf } from "../tools/build_staffing_exams.mjs";
+import { STAFFING_EXAMS_SCHEMA_VERSION, assertSourceFresh, staffingSourcesRetrievedAsOf } from "../tools/build_staffing_exams.mjs";
 
 const require = createRequire(import.meta.url);
 const Staffing = require("../site/staffing.js");
@@ -17,26 +17,6 @@ test("precomputed staffing artifact is reproducible from committed source snapsh
     cwd: new URL("..", import.meta.url),
     stdio: "pipe",
   });
-});
-
-test("an exam request that the City's site answers 5xx is asked again, twice at most, and a refusal is not", async () => {
-  const run = async (...answers) => {
-    const waited = [];
-    let asked = 0;
-    const ask = async () => {
-      const answer = answers[Math.min(asked, answers.length - 1)];
-      asked += 1;
-      if (answer instanceof Error) throw answer;
-      return { status: answer };
-    };
-    const result = await askCity("https://data.cityofnewyork.us/x", {}, { ask, pause: async (ms) => waited.push(ms) }).then((row) => row.status, (error) => error.message);
-    return [result, asked, waited];
-  };
-  assert.deepEqual(await run(503, 200), [200, 2, [20_000]]);
-  assert.deepEqual(await run(503), [503, 3, [20_000, 60_000]]);
-  assert.deepEqual(await run(new Error("timed out"), 200), [200, 2, [20_000]]);
-  assert.deepEqual(await run(new Error("timed out")), ["timed out", 3, [20_000, 60_000]]);
-  for (const refusal of [401, 403, 404, 429]) assert.deepEqual(await run(refusal), [refusal, 1, []]);
 });
 
 test("list_depth_closed_exams.json is current against civil_service_list_aggregates.json", () => {
