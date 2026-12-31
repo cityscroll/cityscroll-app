@@ -36,6 +36,7 @@ import {
   boroughsIn,
   communityBoardSignals,
   plainText,
+  withoutMailingAddressPlaces,
 } from "../../site/location_extract.mjs";
 import {
   placeFromDerivations,
@@ -334,6 +335,7 @@ export const PUBLIC_GEOGRAPHY_PLACEMENT_METHODS = Object.freeze([
   "host_jurisdiction_relation",
   "matter_address",
   "matter_body_borough",
+  "matter_body_place",
   "matter_title_place",
   "neighborhood_place",
   "parcel_membership",
@@ -1474,23 +1476,30 @@ export function moneyPlacementsFromRow(row, boundaries, opts = {}) {
     }
   }
 
-  // Title / description place words (honest borough-only when present).
-  // Do NOT use vendor_name alone — "Queens Community House" is an org HQ, not
-  // the service geography. Vendor address is handled earlier as a weaker path.
-  const haystack = plainText([
-    row?.short_title,
+  // Title place words (honest borough-only when present). The title method reads only the
+  // title. Do NOT use vendor_name alone — "Queens Community House" is an org HQ, not the
+  // service geography. Vendor address is handled earlier as a weaker path.
+  const titleBoros = boroughsIn(plainText(row?.short_title || ""));
+  if (titleBoros.length) {
+    return annotate(
+      titleBoros.map((b) => ({ borough: b, community: null, council: null })),
+      "title_borough",
+      0.88,
+    );
+  }
+  // A borough named in the description, never one that is part of a mailing address
+  // ("…, Brooklyn, NY 11201" is where mail goes, not where the work is).
+  const bodyBoros = boroughsIn(withoutMailingAddressPlaces(plainText([
     row?.additional_description_1,
     row?.other_info_1,
-  ].filter(Boolean).join(" "));
-  const boros = boroughsIn(haystack).filter((b) => {
-    // Skip false "citywide" agency titles that only name DCAS.
-    if (b === "Citywide") return false;
-    return true;
-  });
-  if (boros.length) {
+  ].filter(Boolean).join(" ")), {
+    vendorName: plainText(row?.vendor_name || ""),
+    vendorAddress: row?.vendor_address,
+  }));
+  if (bodyBoros.length) {
     return annotate(
-      boros.map((b) => ({ borough: b, community: null, council: null })),
-      "title_borough",
+      bodyBoros.map((b) => ({ borough: b, community: null, council: null })),
+      "matter_body_borough",
       0.88,
     );
   }
