@@ -125,14 +125,67 @@ test("a step whose input was not acquired is held back like a failed one, and on
   assert.ok(NON_BLOCKING_SKIP_REASONS.has("kept_prior_output"));
 });
 
-test("an exam reading that failed holds back the exam steps, and every other step runs", () => {
-  // On December 31, 2026 the City's site answered 503. The exam step was then blocked by an input that has its
-  // own name, was taken for a step waiting on another, and held nothing back: 32 steps were skipped.
+// The rebuild of December 31, 2026, step by step: its exam lists could not be read, and the exam step and the
+// 31 behind it were skipped. Each row is a step and, for a skipped one, what it was blocked by.
+const DECEMBER_31_STEPS = [
+  ["publication-guard"],
+  ["comment-window-refresh"],
+  ["council-committee-proceedings"],
+  ["person-votes-lookup"],
+  ["legal-code-search"],
+  ["procurement-code-manifest"],
+  ["list-depth-closed-exams"],
+  ["staffing-exams", "staffing-exams"],
+  ["project-agency-vendor-evidence"],
+  ["rules-semantic"],
+  ["legislative-matters"],
+  ["board-land-positions"],
+  ["board-budget-requests-lookup"],
+  ["board-graph-census"],
+  ["council-land-links"],
+  ["property-cross-domain"],
+  ["property-cohort"],
+  ["derived-json-build-boundary", "staffing-exams"],
+  ["agency-demand-hierarchy", "derived-json-build-boundary"],
+  ["agency-entity-records", "derived-json-build-boundary"],
+  ["full-board-meetings", "derived-json-build-boundary"],
+  ["procurement-evidence", "derived-json-build-boundary"],
+  ["source-health-observations", "derived-json-build-boundary"],
+  ["source-vintage-observations", "source-health-observations"],
+  ["source-health-public", "source-health-observations"],
+  ["refresh-report", "source-health-public"],
+  ["source-contract-docs", "source-health-public"],
+  ["depot-registry", "source-contract-docs"],
+  ["data-source-graph", "source-contract-docs"],
+  ["served-coverage-snapshot", "data-source-graph"],
+  ["data-health-page", "source-health-public"],
+  ["agency-identity-snapshot", "agency-entity-records"],
+  ["notice-mandate-backlinks", "derived-json-build-boundary"],
+  ["cross-spine-census", "derived-json-build-boundary"],
+  ["land-project-map-points", "derived-json-build-boundary"],
+  ["land-authority-summary", "land-project-map-points"],
+  ["comparative-evaluation", "derived-json-build-boundary"],
+  ["story-signal-projection", "comparative-evaluation"],
+  ["institution-census-review", "derived-json-build-boundary"],
+  ["capability-topology", "agency-entity-records"],
+  ["integration-client", "capability-topology"],
+  ["remote-mcp-receipt", "staffing-exams"],
+  ["capture-site", "data-health-page"],
+  ["official-colleagues-capture", "capture-site"],
+  ["committee-capture-fixtures", "capture-site"],
+  ["committee-members-capture", "capture-site"],
+  ["board-position-capture-fixtures", "capture-site"],
+  ["board-position-capture", "board-position-capture-fixtures"]
+];
+
+test("on December 31's steps a failed exam reading holds back the exam dataset and nothing else", () => {
+  // The City's site answered 503. The exam step was then blocked by an input that has its own name, was taken
+  // for a step waiting on another, and held nothing back: 32 steps were skipped.
   const registry = readRegistry(ROOT);
   const contracts = JSON.parse(readFileSync(path.join(ROOT, "site/data/source_contracts.json"), "utf8"));
   const { acquisition_command: command } = contracts.first_class_artifacts.find(({ id }) => id === "staffing-exams");
   const blockers = warehouseRebuildBlockers(contracts, { commands: [{ kind: "acquisition", status: "failed", command }] }, registry.rebuild_sequence);
-  assert.equal(blockers.get("staffing-exams"), "staffing-exams");
+  assert.deepEqual([...blockers.keys()], ["staffing-exams", "derived-json-build-boundary", "remote-mcp-receipt"], "two more steps read the exam input");
   const root = mkdtempSync(path.join(tmpdir(), "failed-reading-"));
   try {
     writeFileSync(path.join(root, "step.mjs"), "");
@@ -141,14 +194,18 @@ test("an exam reading that failed holds back the exam steps, and every other ste
       const kept = stepsToKeep(registry, keep);
       return { steps: runRebuildSequence(quiet, root, process.env, { keepSteps: kept, inputBlockers: inputsStillMissing(blockers, kept) }).results };
     };
-    const reads = stepDatasets(registry, ROOT);
-    const first = planHoldBack(pass([]), { reads, moved: ["rules-domain", "council-matters"] });
-    assert.deepEqual([first.new, first.keep, first.hold], [true, ["staffing-exams"], []]);
-    assert.match(first.failed[0].reason, /its input staffing-exams was not acquired/);
-    assert.deepEqual(first.unread, ["staffing-exams"], "the night can name the dataset that stayed behind");
+    // Every other dataset of the night was read, so each could be held back by mistake.
+    const night = { reads: stepDatasets(registry, ROOT), moved: NIGHT_DATASETS.map(({ id }) => id).filter((id) => id !== "staffing-exams") };
+    const heldBack = (plan) => [...plan.unread, ...plan.hold];
+    const steps = pass([]);
+    assert.deepEqual(steps.steps.map(({ id, blocked_by: blockedBy }) => (blockedBy ? [id, blockedBy] : [id])), DECEMBER_31_STEPS);
+    const first = planHoldBack(steps, night);
+    assert.deepEqual([first.new, first.keep, heldBack(first)], [true, ["staffing-exams"], ["staffing-exams"]]);
+    assert.deepEqual(first.failed, [{ step: "staffing-exams", reason: "its input staffing-exams was not acquired", datasets: [], unread: ["staffing-exams"] }]);
     const second = pass(first.keep);
     assert.deepEqual(second.steps.filter(({ status }) => status !== "succeeded").map(({ id }) => id).sort(), ["list-depth-closed-exams", "staffing-exams"]);
-    assert.equal(planHoldBack(second, { ...first, reads, moved: ["rules-domain", "council-matters"] }).new, false);
+    const last = planHoldBack(second, { ...first, ...night });
+    assert.deepEqual([last.new, last.keep, heldBack(last)], [false, ["staffing-exams"], []], "the second pass adds nothing");
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
@@ -187,3 +244,17 @@ test("on a real night's files the checks pass with the earlier steps kept, and f
   assert.deepEqual([after.unfinished, after.kept], [[], ["list-depth-closed-exams", "staffing-exams"]]);
   assert.deepEqual(after.checks.filter(({ status }) => status !== "succeeded"), []);
 });
+
+test("a dataset named like an earlier step that succeeded still holds back the step it blocked", () => night(({ registry, root, read }) => {
+  // `both` reads rules and appeals; tonight its rules input could not be acquired, and the dataset is named like the step `rules`.
+  const run = (keep) => runRebuildSequence(registry, root, process.env, { keepSteps: new Set(keep), inputBlockers: new Map([["both", "rules"]]) }).results;
+  const receipt = writeRebuildReceipt(root, run([]), { receiptPath: ".git/receipt.json" });
+  assert.deepEqual(receipt.steps.map(({ id, status }) => [id, status]), [["list", "succeeded"], ["exams", "succeeded"], ["rules", "succeeded"], ["bsa", "succeeded"], ["both", "skipped"]]);
+  const plan = planHoldBack(receipt, { reads: stepDatasets(registry, root), moved: movedDatasets(root) });
+  assert.deepEqual(plan.keep, ["both"]);
+  assert.equal(plan.failed[0].reason, "its input rules was not acquired");
+  // A step that waited for a failed step of that name is still only a wait.
+  const waited = { steps: [{ id: "rules", status: "failed", exit_code: 1 }, { id: "both", status: "skipped", blocked_by: "rules" }] };
+  assert.deepEqual(planHoldBack(waited, { reads: new Map(), moved: [] }).keep, ["rules"]);
+  assert.equal(read(PAGES.both), "last night+last night");
+}));

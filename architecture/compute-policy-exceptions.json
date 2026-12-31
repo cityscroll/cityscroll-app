@@ -14734,7 +14734,7 @@
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "ec1c8cabbf6e19624561a1a1b8e015ace28e8fe102ece628e288884e1018eecd",
+          "input_digest": "129b89f9d9b1fdd15ba7441e289f7a6d07eb007524b400a7d2647d34842e1241",
           "revisions": {
             "base": "origin/main"
           },
@@ -14743,20 +14743,20 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 81,
+            "value": 11922,
             "unit": "KiB process rss"
           },
           "samples": [
-            496.871,
-            495.386,
-            495.682,
-            495.017,
-            497.812
+            512.089,
+            511.706,
+            534.607,
+            523.809,
+            499.414
           ],
-          "median": 495.682
+          "median": 512.089
         }
       },
-      "evidence_digest": "a84029cc68f5271762944b5629d95895956a48813ec064322342a8ca3ca28e23",
+      "evidence_digest": "a7bdaf02567ef3e478463f80e814337a7bac5dfcaca32cdeef1ceed1973abffb",
       "expires_at": "2027-12-31",
       "code_digest": "a39d0fa7cb82feb7705d4f881b4f1cd56efd81b2fc941c890f1fa006701251c4"
     },
@@ -14780,7 +14780,7 @@
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "ec1c8cabbf6e19624561a1a1b8e015ace28e8fe102ece628e288884e1018eecd",
+          "input_digest": "129b89f9d9b1fdd15ba7441e289f7a6d07eb007524b400a7d2647d34842e1241",
           "revisions": {
             "base": "origin/main"
           },
@@ -14789,20 +14789,20 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 81,
+            "value": 64,
             "unit": "KiB process rss"
           },
           "samples": [
-            9.575,
-            9.811,
-            9.875,
-            9.93,
-            10.104
+            5.882,
+            5.66,
+            5.613,
+            5.826,
+            5.967
           ],
-          "median": 9.875
+          "median": 5.826
         }
       },
-      "evidence_digest": "d2a81c7730ddd9548de03ccfbf1b7e66fbc4d90b4cdbbfef20ff6865c8de52ab",
+      "evidence_digest": "61f58249bb38e778a8739c8bf632abed1694ddebf29efcdd564ab281630d2e5d",
       "expires_at": "2027-12-31",
       "code_digest": "4c8f97a3ce6999c619075dc8da5ab61fed3e902da08ea496b5bb5bf02322e5e9"
     },
@@ -14826,7 +14826,7 @@
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "ec1c8cabbf6e19624561a1a1b8e015ace28e8fe102ece628e288884e1018eecd",
+          "input_digest": "129b89f9d9b1fdd15ba7441e289f7a6d07eb007524b400a7d2647d34842e1241",
           "revisions": {
             "base": "origin/main"
           },
@@ -14835,20 +14835,20 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 81,
+            "value": 0,
             "unit": "KiB process rss"
           },
           "samples": [
-            0.057,
-            0.05,
-            0.05,
+            0.053,
             0.048,
-            0.048
+            0.049,
+            0.054,
+            0.05
           ],
           "median": 0.05
         }
       },
-      "evidence_digest": "9188f8813610bcc5e08be32fc3fc22f0d17207e7241be5fe28b2c85377dcd80f",
+      "evidence_digest": "40bb8c0863dbd19034190cb1fc3e9b53dfa27d56df322019306e25bfa07a076b",
       "expires_at": "2027-12-31",
       "code_digest": "7c88e1e27645b198436312abeeeb3e2c7050b3d7d1d747d5d189ae9d5c21329e"
     },
