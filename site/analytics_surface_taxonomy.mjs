@@ -213,7 +213,9 @@ export const ANALYTICS_ROUTE_SURFACES = Object.freeze([
     route_surface_id: "lead-questions",
     route_family: "information-lead-questions",
     patterns: Object.freeze(["/leads/questions"]),
-    served_aliases: Object.freeze(["/investigate"]),
+    // /leads/questions/all is the same question document at its second address
+    // (the full text on one page), so a view there is a view of this surface.
+    served_aliases: Object.freeze(["/investigate", "/leads/questions/all"]),
   }),
   Object.freeze({
     surface: "lead",

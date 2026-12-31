@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.council_committee_proceedings.v1",
   "source_contract": "cityscroll.council_committee_proceeding_source_contract.v1",
-  "generated_at": "2026-12-29T07:46:38.843Z",
+  "generated_at": "2026-12-31T06:09:38.219Z",
   "negative_rule": "Never mint a Council committee, meeting, chair, or land-use matter edge from a display name, a City Council publisher label, or a nearby meeting date.",
   "rows": [
     {
@@ -60,6 +60,25 @@
       "legistar_event_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22866&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
       "source_receipt": "legistar:event:22866:eventbodyid",
       "observed_at": "2026-12-04T15:49:29.692Z"
+    },
+    {
+      "body_id": "4",
+      "committee_id": "committee:4",
+      "committee_name": "Committee on Civil Service and Labor",
+      "meeting_id": "meeting:nyc_legistar_events:22946",
+      "request_id": null,
+      "event_id": "22946",
+      "event_body_id": "4",
+      "event_date": "2027-01-14",
+      "join_method": "exact_event_body_id",
+      "source_system": "nyc_legistar_events",
+      "source_record_id": "22946",
+      "source_field": "eventbodyid",
+      "source_value": "4",
+      "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22946&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+      "legistar_event_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22946&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+      "source_receipt": "legistar:event:22946:eventbodyid",
+      "observed_at": "2026-12-31T06:09:38.219Z"
     },
     {
       "body_id": "6",
@@ -1390,6 +1409,25 @@
       "legistar_event_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22943&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
       "source_receipt": "legistar:event:22943:eventbodyid",
       "observed_at": "2026-12-17T04:02:01.370Z"
+    },
+    {
+      "body_id": "5312",
+      "committee_id": "committee:5312",
+      "committee_name": "Committee on Disabilities",
+      "meeting_id": "meeting:nyc_legistar_events:22947",
+      "request_id": null,
+      "event_id": "22947",
+      "event_body_id": "5312",
+      "event_date": "2027-01-14",
+      "join_method": "exact_event_body_id",
+      "source_system": "nyc_legistar_events",
+      "source_record_id": "22947",
+      "source_field": "eventbodyid",
+      "source_value": "5312",
+      "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22947&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+      "legistar_event_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22947&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+      "source_receipt": "legistar:event:22947:eventbodyid",
+      "observed_at": "2026-12-31T06:09:38.219Z"
     },
     {
       "body_id": "5313",

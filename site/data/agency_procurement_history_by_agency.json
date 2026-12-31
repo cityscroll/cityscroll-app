@@ -3,20 +3,20 @@
   "schema_version": 1,
   "delivery_tier": "inline-at-build",
   "rule_version": "agency-history-v2",
-  "generated_at": "2026-12-30T15:48:08.192Z",
-  "as_of": "2026-12-30",
+  "generated_at": "2026-12-31T14:54:43.835Z",
+  "as_of": "2026-12-31",
   "window": {
     "months": 24,
-    "start_inclusive": "2024-12-30",
-    "end_exclusive": "2026-12-30"
+    "start_inclusive": "2024-12-31",
+    "end_exclusive": "2026-12-31"
   },
   "sources": {
     "city_record": {
       "name": "City Record Online",
       "dataset": "dg92-zbpx",
       "url": "https://data.cityofnewyork.us/d/dg92-zbpx",
-      "as_of": "2026-12-30",
-      "rows_updated_at": "2026-12-30T13:42:51.000Z",
+      "as_of": "2026-12-31",
+      "rows_updated_at": "2026-12-31T13:43:43.000Z",
       "query": "Procurement-section Solicitation notices with a start_date inside the window"
     },
     "registered_contracts": {
@@ -82,7 +82,7 @@
     "notices_in_window_counted": 1883,
     "notices_unassigned": {},
     "contract_rows_read": 30450,
-    "contracts_in_window_counted": 24648,
+    "contracts_in_window_counted": 24589,
     "contracts_unassigned": {
       "community-boards": 5
     }
@@ -116,7 +116,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -130,15 +130,15 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
         "reason": null,
-        "count": 500,
-        "amount_eligible": 500,
+        "count": 498,
+        "amount_eligible": 498,
         "missing_or_invalid_amount": 0,
-        "median_original_registered_amount": 1327635,
+        "median_original_registered_amount": 1361385,
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
@@ -162,7 +162,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "missing",
@@ -176,15 +176,15 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
         "reason": null,
-        "count": 25,
-        "amount_eligible": 25,
+        "count": 24,
+        "amount_eligible": 24,
         "missing_or_invalid_amount": 0,
-        "median_original_registered_amount": 99000,
+        "median_original_registered_amount": 99228,
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
@@ -210,7 +210,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -224,15 +224,15 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
         "reason": null,
-        "count": 494,
-        "amount_eligible": 494,
+        "count": 491,
+        "amount_eligible": 491,
         "missing_or_invalid_amount": 0,
-        "median_original_registered_amount": 675070,
+        "median_original_registered_amount": 672009,
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
@@ -256,7 +256,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "missing",
@@ -270,7 +270,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -302,7 +302,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -316,7 +316,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "missing",
@@ -350,7 +350,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -364,7 +364,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -396,7 +396,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "missing",
@@ -410,7 +410,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -442,7 +442,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "missing",
@@ -456,7 +456,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -488,7 +488,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "missing",
@@ -502,7 +502,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -534,7 +534,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "missing",
@@ -548,7 +548,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -580,7 +580,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "missing",
@@ -594,7 +594,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -626,7 +626,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -640,7 +640,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "missing",
@@ -672,7 +672,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -686,7 +686,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "missing",
@@ -718,7 +718,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "missing",
@@ -732,7 +732,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -766,7 +766,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -780,7 +780,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -812,7 +812,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "missing",
@@ -826,7 +826,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -860,7 +860,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -874,7 +874,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -906,7 +906,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -920,7 +920,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "missing",
@@ -954,7 +954,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -968,15 +968,15 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
         "reason": null,
-        "count": 174,
-        "amount_eligible": 174,
+        "count": 172,
+        "amount_eligible": 172,
         "missing_or_invalid_amount": 0,
-        "median_original_registered_amount": 82922.535,
+        "median_original_registered_amount": 84957.87,
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
@@ -1000,7 +1000,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "missing",
@@ -1014,7 +1014,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -1048,7 +1048,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -1064,7 +1064,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -1096,7 +1096,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "missing",
@@ -1110,7 +1110,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -1141,18 +1141,18 @@
       "solicitations": {
         "state": "available",
         "reason": null,
-        "notices": 251,
+        "notices": 253,
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
         "reason": null,
         "median_calendar_days": 35,
-        "eligible_notices": 183,
-        "total_notices": 251,
+        "eligible_notices": 185,
+        "total_notices": 253,
         "usable_due_date_share": 1,
         "excluded": {
           "extended_deadline": 68
@@ -1161,7 +1161,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -1193,7 +1193,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "missing",
@@ -1207,7 +1207,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -1239,7 +1239,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "missing",
@@ -1253,7 +1253,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -1287,7 +1287,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -1301,7 +1301,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -1335,7 +1335,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -1349,15 +1349,15 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
         "reason": null,
-        "count": 166,
-        "amount_eligible": 166,
+        "count": 165,
+        "amount_eligible": 165,
         "missing_or_invalid_amount": 0,
-        "median_original_registered_amount": 1142548.335,
+        "median_original_registered_amount": 1168809,
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
@@ -1381,7 +1381,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "missing",
@@ -1395,7 +1395,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -1427,7 +1427,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "missing",
@@ -1441,7 +1441,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -1475,7 +1475,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -1491,7 +1491,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -1523,7 +1523,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "missing",
@@ -1537,15 +1537,15 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
         "reason": null,
-        "count": 93,
-        "amount_eligible": 93,
+        "count": 92,
+        "amount_eligible": 92,
         "missing_or_invalid_amount": 0,
-        "median_original_registered_amount": 1110680,
+        "median_original_registered_amount": 1142329.5,
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
@@ -1569,7 +1569,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "missing",
@@ -1583,7 +1583,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -1615,7 +1615,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "missing",
@@ -1629,13 +1629,13 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
         "reason": null,
-        "count": 742,
-        "amount_eligible": 742,
+        "count": 740,
+        "amount_eligible": 740,
         "missing_or_invalid_amount": 0,
         "median_original_registered_amount": 750000,
         "source": {
@@ -1663,7 +1663,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -1679,15 +1679,15 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
         "reason": null,
-        "count": 748,
-        "amount_eligible": 748,
+        "count": 745,
+        "amount_eligible": 745,
         "missing_or_invalid_amount": 0,
-        "median_original_registered_amount": 1940371,
+        "median_original_registered_amount": 1962424.5,
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
@@ -1711,7 +1711,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -1725,7 +1725,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "missing",
@@ -1757,7 +1757,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -1771,7 +1771,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "missing",
@@ -1803,7 +1803,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -1817,7 +1817,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "missing",
@@ -1845,25 +1845,25 @@
       "solicitations": {
         "state": "available",
         "reason": null,
-        "notices": 83,
+        "notices": 82,
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
         "reason": null,
-        "median_calendar_days": 41,
-        "eligible_notices": 83,
-        "total_notices": 83,
+        "median_calendar_days": 40.5,
+        "eligible_notices": 82,
+        "total_notices": 82,
         "usable_due_date_share": 1,
         "excluded": {},
         "small_sample": false,
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "missing",
@@ -1897,7 +1897,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -1913,13 +1913,13 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
         "reason": null,
-        "count": 8101,
-        "amount_eligible": 8101,
+        "count": 8091,
+        "amount_eligible": 8091,
         "missing_or_invalid_amount": 0,
         "median_original_registered_amount": 25000,
         "source": {
@@ -1945,7 +1945,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -1959,7 +1959,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "missing",
@@ -1993,7 +1993,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -2007,7 +2007,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -2041,7 +2041,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -2057,15 +2057,15 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
         "reason": null,
-        "count": 519,
-        "amount_eligible": 519,
+        "count": 518,
+        "amount_eligible": 518,
         "missing_or_invalid_amount": 0,
-        "median_original_registered_amount": 761676.25,
+        "median_original_registered_amount": 756374.625,
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
@@ -2091,7 +2091,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -2105,15 +2105,15 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
         "reason": null,
-        "count": 94,
-        "amount_eligible": 94,
+        "count": 92,
+        "amount_eligible": 92,
         "missing_or_invalid_amount": 0,
-        "median_original_registered_amount": 145371.325,
+        "median_original_registered_amount": 201576.31,
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
@@ -2137,7 +2137,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "missing",
@@ -2151,15 +2151,15 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
         "reason": null,
-        "count": 83,
-        "amount_eligible": 83,
+        "count": 82,
+        "amount_eligible": 82,
         "missing_or_invalid_amount": 0,
-        "median_original_registered_amount": 107589.6,
+        "median_original_registered_amount": 106103.785,
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
@@ -2185,7 +2185,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -2199,13 +2199,13 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
         "reason": null,
-        "count": 271,
-        "amount_eligible": 271,
+        "count": 270,
+        "amount_eligible": 270,
         "missing_or_invalid_amount": 0,
         "median_original_registered_amount": 100000,
         "source": {
@@ -2233,7 +2233,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -2249,15 +2249,15 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
         "reason": null,
-        "count": 1537,
-        "amount_eligible": 1537,
+        "count": 1533,
+        "amount_eligible": 1533,
         "missing_or_invalid_amount": 0,
-        "median_original_registered_amount": 19950,
+        "median_original_registered_amount": 19948.5,
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
@@ -2283,7 +2283,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -2297,15 +2297,15 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
         "reason": null,
-        "count": 328,
-        "amount_eligible": 328,
+        "count": 327,
+        "amount_eligible": 327,
         "missing_or_invalid_amount": 0,
-        "median_original_registered_amount": 21205907.5,
+        "median_original_registered_amount": 21209025,
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
@@ -2329,23 +2329,23 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
         "reason": null,
         "median_calendar_days": 30,
-        "eligible_notices": 105,
+        "eligible_notices": 104,
         "total_notices": 267,
         "usable_due_date_share": 1,
         "excluded": {
-          "extended_deadline": 162
+          "extended_deadline": 163
         },
         "small_sample": false,
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "missing",
@@ -2379,7 +2379,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -2393,13 +2393,13 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
         "reason": null,
-        "count": 1114,
-        "amount_eligible": 1114,
+        "count": 1110,
+        "amount_eligible": 1110,
         "missing_or_invalid_amount": 0,
         "median_original_registered_amount": 441928,
         "source": {
@@ -2425,7 +2425,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -2439,7 +2439,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "missing",
@@ -2471,7 +2471,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "missing",
@@ -2485,7 +2485,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -2519,7 +2519,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -2535,15 +2535,15 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
         "reason": null,
-        "count": 353,
-        "amount_eligible": 353,
+        "count": 352,
+        "amount_eligible": 352,
         "missing_or_invalid_amount": 0,
-        "median_original_registered_amount": 317870,
+        "median_original_registered_amount": 317275,
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
@@ -2567,7 +2567,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -2581,7 +2581,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "missing",
@@ -2613,7 +2613,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "missing",
@@ -2627,7 +2627,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -2661,7 +2661,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -2675,7 +2675,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -2707,7 +2707,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -2721,7 +2721,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "missing",
@@ -2753,7 +2753,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -2769,7 +2769,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "missing",
@@ -2801,7 +2801,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -2815,7 +2815,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "missing",
@@ -2847,7 +2847,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -2861,7 +2861,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "missing",
@@ -2893,7 +2893,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -2909,7 +2909,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "missing",
@@ -2941,7 +2941,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -2957,7 +2957,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "missing",
@@ -2989,7 +2989,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "missing",
@@ -3003,7 +3003,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -3037,7 +3037,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -3051,7 +3051,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -3085,31 +3085,31 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
         "reason": null,
         "median_calendar_days": 33,
-        "eligible_notices": 70,
+        "eligible_notices": 67,
         "total_notices": 105,
         "usable_due_date_share": 1,
         "excluded": {
-          "extended_deadline": 35
+          "extended_deadline": 38
         },
         "small_sample": false,
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
         "reason": null,
-        "count": 294,
-        "amount_eligible": 294,
+        "count": 293,
+        "amount_eligible": 293,
         "missing_or_invalid_amount": 0,
-        "median_original_registered_amount": 299740.4,
+        "median_original_registered_amount": 299480.8,
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
@@ -3133,7 +3133,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "missing",
@@ -3147,7 +3147,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -3179,7 +3179,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "missing",
@@ -3193,7 +3193,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -3225,7 +3225,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -3239,7 +3239,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "missing",
@@ -3271,7 +3271,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "missing",
@@ -3285,7 +3285,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -3319,7 +3319,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -3333,7 +3333,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -3363,33 +3363,33 @@
       "solicitations": {
         "state": "available",
         "reason": null,
-        "notices": 141,
+        "notices": 140,
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
         "reason": null,
         "median_calendar_days": 27,
-        "eligible_notices": 141,
-        "total_notices": 141,
+        "eligible_notices": 140,
+        "total_notices": 140,
         "usable_due_date_share": 1,
         "excluded": {},
         "small_sample": false,
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
         "reason": null,
-        "count": 2267,
-        "amount_eligible": 2267,
+        "count": 2258,
+        "amount_eligible": 2258,
         "missing_or_invalid_amount": 0,
-        "median_original_registered_amount": 12071.01,
+        "median_original_registered_amount": 12083.505000000001,
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
@@ -3413,7 +3413,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "missing",
@@ -3427,7 +3427,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -3461,7 +3461,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -3477,7 +3477,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -3509,7 +3509,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "missing",
@@ -3523,7 +3523,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -3555,7 +3555,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -3569,7 +3569,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "missing",
@@ -3601,7 +3601,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -3615,7 +3615,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "missing",
@@ -3647,7 +3647,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "missing",
@@ -3661,7 +3661,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -3693,7 +3693,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "missing",
@@ -3707,7 +3707,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -3741,7 +3741,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -3757,7 +3757,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -3785,18 +3785,18 @@
       "solicitations": {
         "state": "available",
         "reason": null,
-        "notices": 130,
+        "notices": 129,
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
         "reason": null,
         "median_calendar_days": 12,
-        "eligible_notices": 129,
-        "total_notices": 130,
+        "eligible_notices": 128,
+        "total_notices": 129,
         "usable_due_date_share": 1,
         "excluded": {
           "extended_deadline": 1
@@ -3805,7 +3805,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "missing",
@@ -3839,7 +3839,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -3855,13 +3855,13 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
         "reason": null,
-        "count": 720,
-        "amount_eligible": 720,
+        "count": 717,
+        "amount_eligible": 717,
         "missing_or_invalid_amount": 0,
         "median_original_registered_amount": 300000,
         "source": {
@@ -3887,7 +3887,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -3901,7 +3901,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "missing",
@@ -3933,7 +3933,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "missing",
@@ -3947,7 +3947,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
@@ -3981,7 +3981,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -3997,13 +3997,13 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
         "reason": null,
-        "count": 431,
-        "amount_eligible": 431,
+        "count": 430,
+        "amount_eligible": 430,
         "missing_or_invalid_amount": 0,
         "median_original_registered_amount": 500000,
         "source": {
@@ -4025,25 +4025,25 @@
       "solicitations": {
         "state": "available",
         "reason": null,
-        "notices": 20,
+        "notices": 21,
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
         "reason": null,
-        "median_calendar_days": 44.5,
-        "eligible_notices": 20,
-        "total_notices": 20,
+        "median_calendar_days": 45,
+        "eligible_notices": 21,
+        "total_notices": 21,
         "usable_due_date_share": 1,
         "excluded": {},
         "small_sample": false,
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "missing",
@@ -4077,7 +4077,7 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "response_window": {
         "state": "available",
@@ -4091,15 +4091,15 @@
         "source": {
           "name": "City Record Online"
         },
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "registered_contracts": {
         "state": "available",
         "reason": null,
-        "count": 2452,
-        "amount_eligible": 2452,
+        "count": 2447,
+        "amount_eligible": 2447,
         "missing_or_invalid_amount": 0,
-        "median_original_registered_amount": 460410.5,
+        "median_original_registered_amount": 462946,
         "source": {
           "name": "Checkbook NYC registered contracts"
         },

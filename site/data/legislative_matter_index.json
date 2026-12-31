@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.legislative_matter_index.v1",
-  "generated_at": "2026-12-06T10:35:06.524Z",
+  "generated_at": "2026-12-30T08:00:13.076Z",
   "source": {
     "system": "legistar",
     "input_artifact": "site/data/meeting_outcomes_snapshot.json",
@@ -480,6 +480,54 @@
       "matter_id": "79912",
       "matter_ref": "legistar:nyc:matter:79912",
       "matter_href": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79912",
+      "appearance_count": 1
+    },
+    "80036": {
+      "matter_id": "80036",
+      "matter_ref": "legistar:nyc:matter:80036",
+      "matter_href": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=80036",
+      "appearance_count": 1
+    },
+    "80037": {
+      "matter_id": "80037",
+      "matter_ref": "legistar:nyc:matter:80037",
+      "matter_href": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=80037",
+      "appearance_count": 1
+    },
+    "80038": {
+      "matter_id": "80038",
+      "matter_ref": "legistar:nyc:matter:80038",
+      "matter_href": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=80038",
+      "appearance_count": 1
+    },
+    "80039": {
+      "matter_id": "80039",
+      "matter_ref": "legistar:nyc:matter:80039",
+      "matter_href": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=80039",
+      "appearance_count": 1
+    },
+    "80040": {
+      "matter_id": "80040",
+      "matter_ref": "legistar:nyc:matter:80040",
+      "matter_href": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=80040",
+      "appearance_count": 1
+    },
+    "80041": {
+      "matter_id": "80041",
+      "matter_ref": "legistar:nyc:matter:80041",
+      "matter_href": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=80041",
+      "appearance_count": 1
+    },
+    "80042": {
+      "matter_id": "80042",
+      "matter_ref": "legistar:nyc:matter:80042",
+      "matter_href": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=80042",
+      "appearance_count": 1
+    },
+    "80043": {
+      "matter_id": "80043",
+      "matter_ref": "legistar:nyc:matter:80043",
+      "matter_href": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=80043",
       "appearance_count": 1
     }
   }

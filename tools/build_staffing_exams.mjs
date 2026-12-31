@@ -32,6 +32,7 @@ import {
   indexOasysActiveExams,
   parseDcasOpenCompetitivePage,
 } from "./lib/dcas_open_competitive.mjs";
+import { askPublisher } from "./lib/ask_publisher.mjs";
 import { parseNoeFeeSalaryFromBody } from "../worker/src/lib/noe_fee_salary.mjs";
 import {
   examFormatFromNoeText,
@@ -1180,9 +1181,9 @@ function stableJson(value) {
   return JSON.stringify(value, null, 2) + "\n";
 }
 
-async function fetchJson(url) {
-  const response = await fetch(url, { headers: { "user-agent": "cityscroll-build/1.0" } });
-  if (!response.ok) throw new Error(`${response.status} ${response.statusText}: ${url}`);
+/** A passing 503 is asked again, so that one does not cost a night its exam lists. The rules are the asker's. */
+export async function fetchJson(url, { ask = askPublisher } = {}) {
+  const response = await ask(url, { headers: { "user-agent": "cityscroll-build/1.0" } });
   return response.json();
 }
 
@@ -1297,8 +1298,7 @@ async function readNoticeDetail(oasysRows) {
 }
 
 async function fetchText(url) {
-  const response = await fetch(url, { headers: { "user-agent": "cityscroll-build/1.0" } });
-  if (!response.ok) throw new Error(`${response.status} ${response.statusText}: ${url}`);
+  const response = await askPublisher(url, { headers: { "user-agent": "cityscroll-build/1.0" } });
   return { text: await response.text(), status: response.status };
 }
 

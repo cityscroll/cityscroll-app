@@ -16,7 +16,7 @@
     "mandate_meeting": {
       "totals": {
         "public_inferred": 1,
-        "evidence_only": 48
+        "evidence_only": 51
       },
       "denominators": {
         "eligible_left_rows": 19,
@@ -24,13 +24,13 @@
         "pre_route_pairs": 2280
       },
       "by_tier": {
-        "evidence_only": 48,
+        "evidence_only": 51,
         "public_inferred": 1
       },
       "by_reason": {
         "held_out_precision_gate_passed": 1,
-        "matter_body_subject": 48,
-        "temporal": 31
+        "matter_body_subject": 51,
+        "temporal": 33
       },
       "by_agency": {
         "administration-for-childrens-services": {
@@ -193,9 +193,9 @@
             "pre_route_pairs": 120
           },
           "public_inferred": 0,
-          "evidence_only": 3,
+          "evidence_only": 4,
           "reason_counts": {
-            "matter_body_subject": 3
+            "matter_body_subject": 4
           }
         },
         "correction": {
@@ -383,10 +383,10 @@
             "pre_route_pairs": 240
           },
           "public_inferred": 0,
-          "evidence_only": 10,
+          "evidence_only": 12,
           "reason_counts": {
-            "matter_body_subject": 10,
-            "temporal": 10
+            "matter_body_subject": 12,
+            "temporal": 12
           }
         },
         "law-department": {
@@ -584,7 +584,7 @@
         }
       },
       "by_source_system": {
-        "city_record": 49
+        "city_record": 52
       }
     },
     "mandate_land_use": {
@@ -1151,8 +1151,8 @@
       },
       "denominators": {
         "eligible_left_rows": 22,
-        "source_rows": 223,
-        "pre_route_pairs": 100
+        "source_rows": 220,
+        "pre_route_pairs": 98
       },
       "by_tier": {
         "public_inferred": 3
@@ -1224,7 +1224,7 @@
         "campaign-finance-board": {
           "denominators": {
             "eligible_left_rows": 0,
-            "source_rows": 1,
+            "source_rows": 0,
             "pre_route_pairs": 0
           },
           "public_inferred": 0,
@@ -1244,7 +1244,7 @@
         "city-council": {
           "denominators": {
             "eligible_left_rows": 0,
-            "source_rows": 5,
+            "source_rows": 2,
             "pre_route_pairs": 0
           },
           "public_inferred": 0,
@@ -1274,7 +1274,7 @@
         "civilian-complaint-review-board": {
           "denominators": {
             "eligible_left_rows": 0,
-            "source_rows": 1,
+            "source_rows": 2,
             "pre_route_pairs": 0
           },
           "public_inferred": 0,
@@ -1294,7 +1294,7 @@
         "commission-on-racial-equity": {
           "denominators": {
             "eligible_left_rows": 0,
-            "source_rows": 0,
+            "source_rows": 1,
             "pre_route_pairs": 0
           },
           "public_inferred": 0,
@@ -1304,8 +1304,8 @@
         "comptroller": {
           "denominators": {
             "eligible_left_rows": 2,
-            "source_rows": 3,
-            "pre_route_pairs": 6
+            "source_rows": 2,
+            "pre_route_pairs": 4
           },
           "public_inferred": 0,
           "evidence_only": 0,

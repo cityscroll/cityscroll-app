@@ -61,6 +61,8 @@ export function leadsRoute(pathname) {
   if (front) return { kind: "front", slash: Boolean(front[1]) };
   const questions = /^\/leads\/questions(\/)?$/.exec(value);
   if (questions) return { kind: "questions", slash: Boolean(questions[1]) };
+  const allQuestions = /^\/leads\/questions\/all(\/)?$/.exec(value);
+  if (allQuestions) return { kind: "questions", all: true, slash: Boolean(allQuestions[1]) };
   const method = /^\/leads\/method(\/)?$/.exec(value);
   if (method) return { kind: "method", slash: Boolean(method[1]) };
   const card = /^\/leads\/([^/]+?)\/card\.svg$/.exec(value);

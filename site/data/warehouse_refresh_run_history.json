@@ -1,156 +1,57 @@
 {
   "schema": "cityscroll.first_class_refresh_run_history.v1",
-  "generated_at": "2026-12-29T17:42:05.654Z",
+  "generated_at": "2026-12-31T19:44:10.268Z",
   "run": {
-    "run_id": "local:2026-12-29T17:42:05.654Z",
+    "run_id": "local:2026-12-31T19:44:10.268Z",
     "github_run_id": null,
     "run_url": null,
     "trigger": "schedule",
-    "started_at": "2026-12-29T12:27:47Z",
-    "finished_at": "2026-12-29T17:42:05.654Z",
-    "code_revision": "e8d4598f5bad153fcfbb15d8835c5f8d01d9da15"
+    "started_at": "2026-12-31T18:43:47Z",
+    "finished_at": "2026-12-31T19:44:10.268Z",
+    "code_revision": "5bd5d587a33db783f79b35c51505feb0c50ff7ff"
   },
-  "total": 15,
-  "due_count": 6,
+  "total": 1,
+  "due_count": 1,
   "published_count": 0,
   "datasets": [
     {
-      "id": "agency-procurement-history",
-      "public_artifact_path": "site/data/agency_procurement_history.json",
+      "id": "staffing-exams",
+      "public_artifact_path": "site/data/staffing_exams.json",
       "due": true,
       "acquisition_status": "succeeded",
       "builder_status": "succeeded",
       "rebuild_status": "succeeded",
       "published": false
-    },
-    {
-      "id": "bsa-calendar",
-      "public_artifact_path": "site/data/bsa_calendar.json",
-      "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "not_applicable",
-      "rebuild_status": "failed",
-      "published": false
-    },
-    {
-      "id": "city-record-pin-chain",
-      "public_artifact_path": "site/data/city_record_pin_chain_warehouse_lookup.json",
-      "due": false,
-      "acquisition_status": "not_due",
-      "builder_status": "not_due",
-      "rebuild_status": "not_applicable",
-      "published": false
-    },
-    {
-      "id": "community-board-people",
-      "public_artifact_path": "site/data/community_board_people.json",
-      "due": false,
-      "acquisition_status": "not_due",
-      "builder_status": "not_due",
-      "rebuild_status": "not_applicable",
-      "published": false
-    },
-    {
-      "id": "meetings-domain",
-      "public_artifact_path": "site/data/meetings_domain_observations.json",
-      "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "not_applicable",
-      "rebuild_status": "succeeded",
-      "published": false
-    },
-    {
-      "id": "contracts-open",
-      "public_artifact_path": "site/data/money_default_open.json",
-      "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "not_applicable",
-      "rebuild_status": "succeeded",
-      "published": false
-    },
-    {
-      "id": "contracts-resident-snapshot",
-      "public_artifact_path": "site/data/money_resident_snapshot.json",
-      "due": false,
-      "acquisition_status": "not_due",
-      "builder_status": "not_due",
-      "rebuild_status": "not_applicable",
-      "published": false
-    },
-    {
-      "id": "community-board-committees",
-      "public_artifact_path": "site/data/non_council_outcome_sources/community_board_committees.json",
-      "due": false,
-      "acquisition_status": "not_due",
-      "builder_status": "not_due",
-      "rebuild_status": "not_applicable",
-      "published": false
-    },
-    {
-      "id": "official-roll-call-session",
-      "public_artifact_path": "site/data/person_votes_lookup.json",
-      "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "not_applicable",
-      "rebuild_status": "succeeded",
-      "published": false
-    },
-    {
-      "id": "procurement-codes-naics-2022",
-      "public_artifact_path": "site/data/procurement_codes/naics-2022.json",
-      "due": false,
-      "acquisition_status": "not_due",
-      "builder_status": "not_due",
-      "rebuild_status": "not_applicable",
-      "published": false
-    },
-    {
-      "id": "procurement-codes-nyc-commodity-directory",
-      "public_artifact_path": "site/data/procurement_codes/nyc-commodity-status.json",
-      "due": false,
-      "acquisition_status": "not_due",
-      "builder_status": "not_due",
-      "rebuild_status": "not_applicable",
-      "published": false
-    },
-    {
-      "id": "rules-domain",
-      "public_artifact_path": "site/data/rules_domain_observations.json",
-      "due": false,
-      "acquisition_status": "not_due",
-      "builder_status": "not_due",
-      "rebuild_status": "not_applicable",
-      "published": false
-    },
-    {
-      "id": "staffing-hires",
-      "public_artifact_path": "site/data/staffing_default_hires.json",
-      "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "not_applicable",
-      "rebuild_status": "succeeded",
-      "published": false
-    },
-    {
-      "id": "staffing-exams",
-      "public_artifact_path": "site/data/staffing_exams.json",
-      "due": false,
-      "acquisition_status": "not_due",
-      "builder_status": "not_due",
-      "rebuild_status": "not_applicable",
-      "published": false
-    },
-    {
-      "id": "upcoming-council-meetings",
-      "public_artifact_path": "site/data/upcoming_council_meetings.json",
-      "due": false,
-      "acquisition_status": "not_due",
-      "builder_status": "not_due",
-      "rebuild_status": "not_applicable",
-      "published": false
     }
   ],
   "prior_runs": [
+    {
+      "run_id": "local:2026-12-31T17:56:47.874Z",
+      "trigger": "schedule",
+      "started_at": "2026-12-31T06:07:26Z",
+      "finished_at": "2026-12-31T17:56:47.874Z",
+      "due_count": 9,
+      "published_count": 7,
+      "receipt_sha256": "sha256:599488f2d08006fb8b36fc8c807198426ec8a620714248f062bea43d48397436"
+    },
+    {
+      "run_id": "local:2026-12-30T21:13:10.739Z",
+      "trigger": "schedule",
+      "started_at": "2026-12-30T17:52:59Z",
+      "finished_at": "2026-12-30T21:13:10.739Z",
+      "due_count": 9,
+      "published_count": 3,
+      "receipt_sha256": "sha256:ca5d27aa7a9670d302967aa190ea2ed3ee79008d45be1001cba224d8bc74f726"
+    },
+    {
+      "run_id": "local:2026-12-29T17:42:05.654Z",
+      "trigger": "schedule",
+      "started_at": "2026-12-29T12:27:47Z",
+      "finished_at": "2026-12-29T17:42:05.654Z",
+      "due_count": 6,
+      "published_count": 0,
+      "receipt_sha256": "sha256:79b5bf868b8df3c1ed003eedd912c5ef52fa46270144dbf3a00cf769fbd59b6a"
+    },
     {
       "run_id": "local:2026-12-29T10:38:56.577Z",
       "trigger": "schedule",

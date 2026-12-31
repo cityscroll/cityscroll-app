@@ -157,21 +157,27 @@ export function movedDatasets(root, { taken = [], datasets = NIGHT_DATASETS } = 
 /**
  * What the next pass keeps and holds back. Neither list ever loses an entry, so a night can only settle or
  * run out of passes. A step whose own input could not be acquired counts as failed. One that waited for a
- * failed step does not: it runs in the next pass.
+ * failed step does not: it runs in the next pass. `unread` names the inputs nobody could read. They are on
+ * their old copy already, so there is nothing to put back, and they are held back like the others.
  */
 export function planHoldBack(receipt, { keep = [], hold = [], reads, moved }) {
-  const ids = new Set(receipt.steps.map((step) => step.id));
-  const failed = receipt.steps.filter((step) => step.status === "failed" || (step.status === "skipped" && step.blocked_by && !ids.has(step.blocked_by)));
+  // An input can have the name of a step, and the exam step is built from one that has its own name. A step only
+  // waits for another when that other one is itself unfinished.
+  const unfinished = new Set(receipt.steps.filter((step) => step.status === "failed" || step.blocked_by).map((step) => step.id));
+  const waits = (step) => step.blocked_by !== step.id && unfinished.has(step.blocked_by);
+  const failed = receipt.steps.filter((step) => step.status === "failed" || (step.status === "skipped" && step.blocked_by && !waits(step)));
   const fresh = failed.filter((step) => !keep.includes(step.id));
   const behind = fresh.map((step) => ({
     step: step.id,
     reason: step.reason || (step.blocked_by ? `its input ${step.blocked_by} was not acquired` : `exit ${step.exit_code}`),
     datasets: [...(reads.get(step.id) || [])].filter((id) => moved.includes(id)),
+    unread: !step.reason && step.blocked_by ? [step.blocked_by] : [],
   }));
   return {
     new: fresh.length > 0,
     keep: [...new Set([...keep, ...fresh.map((step) => step.id)])],
     hold: [...new Set([...hold, ...behind.flatMap((row) => row.datasets)])],
+    unread: [...new Set(behind.flatMap((row) => row.unread))],
     failed: behind,
   };
 }

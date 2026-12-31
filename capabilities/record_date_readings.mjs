@@ -3,6 +3,8 @@
 // dates. Each entry names the kinds of record it is expected to date, which the
 // page still lists when that source cannot be checked.
 
+import { communityBoardsReadOn } from "../site/community_board_reads.mjs";
+import { examsRead } from "./exams.mjs";
 import { ORGANIZATION_KINDS } from "./record_dates.mjs";
 
 const reading = (id, tool, args, kinds) => Object.freeze({ id, tool, arguments: Object.freeze(args), kinds: Object.freeze(kinds) });
@@ -50,6 +52,20 @@ const fileReading = (id, files) => Object.freeze({
   kinds: Object.freeze(Object.keys(files)),
 });
 
+// Records a resident reads on a page built from published files, which the connector can hold in a newer or
+// older copy of its own. The files date these rows, and the oldest of several files dates its row.
+const pageFilesReading = (id, files) => Object.freeze({
+  id,
+  pageFiles: Object.freeze(Object.fromEntries(Object.entries(files).map(([kind, parts]) => [kind, Object.freeze(parts.map(([path, read]) => Object.freeze({ path, read })))]))),
+  kinds: Object.freeze(Object.keys(files)),
+});
+const meetingsReadAt = (source) => [["/data/shared_meeting_read_model.json", (doc) => ({ read_at: doc.sources?.[source]?.generated_at })]];
+// Each board's calendar is read on its own, so the one read longest ago dates them all.
+const boardsReadAt = (doc, nowMs) => {
+  const { reads, generated_at: builtAt } = doc.sources?.community_board ?? {};
+  return reads ? { read_at: communityBoardsReadOn(reads, nowMs), not_read: reads.not_read } : { read_at: builtAt };
+};
+
 // The daily check of the registers behind the oversight findings writes one file, with a row for each.
 const registerReading = (id, path, registers) => Object.freeze({
   id, path,
@@ -57,20 +73,51 @@ const registerReading = (id, path, registers) => Object.freeze({
   kinds: Object.freeze(registers.map((name) => `register_${name}`)),
 });
 
+/** Dated files that are not published on their own. Only the site build holds them. */
+export const SITE_BUILD_ONLY = Object.freeze([
+  "/data/community_board_minutes_gap.json",
+  "/data/contract_action_address_locations.json",
+  "/data/procurement_project_context.json",
+  "/data/rules_adoption_lag_model.json",
+]);
+
+/**
+ * Rows dated by a publication whose file the site is also built with: pages can show the copy in the build, so
+ * the older of the two dates the row. Files the build does not hold have one copy.
+ */
+export const BUILT_COPIES = Object.freeze({
+  other_meetings: "/data/pdc_calendar.json",
+  standards_appeals_hearings: "/data/bsa_calendar.json",
+  passport_solicitations: "/data/money_default_open.json",
+});
+/** Files in both places that do not say when they were read. The daily question to the publisher dates these rows. */
+export const UNDATED_BUILT_COPIES = Object.freeze(["environmental_designations", "later_housing", "neighborhoods"]);
+
 // A question that matches nothing dates the whole collection, not one row of it.
 const MATCHES_NOTHING = "zzqx zzqx";
 
 export const RECORD_DATE_READINGS = Object.freeze([
   reading("notices", "search_notices", { limit: 1 }, ["notices"]),
-  reading("meetings", "browse_meetings", { limit: 1 }, ["community_board_meetings", "council_meetings", "hearings"]),
+  pageFilesReading("meetings", {
+    community_board_meetings: [["/data/shared_meeting_read_model.json", boardsReadAt]],
+    council_meetings: meetingsReadAt("nyc_legistar_events"),
+    hearings: meetingsReadAt("city_record"),
+  }),
   groupReading("agency-hearings", "meetings", {
     "oath-trial-calendar": "oath_hearings",
     "pdc-calendar": "other_meetings",
   }),
   groupReading("appeals-hearings", "land_use", { "bsa-calendar": "standards_appeals_hearings" }),
-  reading("rules", "browse_rules", { limit: 1 }, ["rules"]),
-  reading("exams", "browse_exams", { limit: 1 }, ["exams"]),
-  reading("land", "browse_land_projects", { limit: 1 }, ["rezonings", "completed_land_projects"]),
+  pageFilesReading("rules", { rules: [["/data/rules_domain_observations.json", (doc) => ({ read_at: doc.retrieved_at })]] }),
+  pageFilesReading("exams", { exams: [["/data/staffing_exams.json", examsRead]] }),
+  // The land list shows the projects under review before the full catalog, so it reads both files.
+  pageFilesReading("land", {
+    rezonings: [
+      ["/data/land_default_ulurp.json", (doc) => ({ read_at: doc.generated_at })],
+      ["/data/land_project_catalog.json", (doc) => ({ read_at: doc.generated_at })],
+    ],
+    completed_land_projects: [["/data/land_project_catalog.json", (doc) => ({ read_at: doc.materialized_at })]],
+  }),
   // The release of this file is dated by the City Record's last change. The file also says when it was read.
   fileReading("property-actions", {
     city_property_actions: ["property-domain-observations", "acquired_at", "source_generated_at"],

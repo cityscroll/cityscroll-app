@@ -41,19 +41,19 @@
       "state": "measured",
       "value": 19,
       "counting_rule_key": "coverage_rule_source_represented",
-      "evidence_vintage": "2026-08-06T00:00:00.000Z"
+      "evidence_vintage": "2026-08-11T21:12:40.677Z"
     },
     {
       "metric_id": "served_record_sets",
       "state": "measured",
       "value": 20,
       "counting_rule_key": "coverage_rule_unit_published",
-      "evidence_vintage": "2026-08-06T00:00:00.000Z"
+      "evidence_vintage": "2026-08-11T21:12:40.677Z"
     }
   ],
   "evidence_vintage": {
-    "oldest": "2026-08-06T00:00:00.000Z",
-    "newest": "2026-12-30T15:53:46.337Z"
+    "oldest": "2026-08-11T21:12:40.677Z",
+    "newest": "2026-12-31T15:00:29.522Z"
   },
   "domains": [
     {
@@ -187,7 +187,7 @@
           "source_id": "city-record",
           "source_name": "City Record Online",
           "state": "measured",
-          "value": 1225,
+          "value": 1229,
           "evidence_vintage": "2026-12-10T22:52:06.314Z",
           "vintage_field": "sources.city_record.generated_at",
           "vintage_basis": "single"
@@ -229,11 +229,11 @@
           "source_id": "nyc-council-legistar",
           "source_name": "NYC Council Legistar API",
           "state": "measured",
-          "value": 15,
-          "evidence_vintage": "2026-12-06T10:35:06.524Z",
+          "value": 16,
+          "evidence_vintage": "2026-12-30T08:00:13.076Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single",
-          "records_considered": 313
+          "records_considered": 293
         }
       ]
     },
@@ -250,8 +250,8 @@
           "source_id": "nyc-council-members",
           "source_name": "NYC Council Members (1999 to Present)",
           "state": "measured",
-          "value": 215,
-          "evidence_vintage": "2026-12-10T22:55:11.776Z",
+          "value": 221,
+          "evidence_vintage": "2026-12-31T11:47:08.326Z",
           "vintage_field": "retrieved_at",
           "vintage_basis": "single"
         },
@@ -264,7 +264,7 @@
           "source_id": "nyc-council-members",
           "source_name": "NYC Council Members (1999 to Present)",
           "state": "measured",
-          "value": 2190,
+          "value": 2207,
           "evidence_vintage": "2026-12-04T15:20:09.000Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single"
@@ -293,7 +293,7 @@
           "source_name": "NYC Agencies and Governance Organizations",
           "state": "measured",
           "value": 89,
-          "evidence_vintage": "2026-08-06T00:00:00.000Z",
+          "evidence_vintage": "2026-08-11T21:12:40.677Z",
           "vintage_field": "generated_at",
           "vintage_basis": "composite_oldest"
         }
@@ -327,7 +327,7 @@
           "source_name": "Zoning Application Portal — project outcomes (Planning Labs API)",
           "state": "measured",
           "value": 18,
-          "evidence_vintage": "2026-12-30T15:53:46.337Z",
+          "evidence_vintage": "2026-12-31T15:00:29.522Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single"
         }
@@ -367,7 +367,7 @@
           "source_name": "City Record Online",
           "state": "measured",
           "value": 90,
-          "evidence_vintage": "2026-12-27T15:40:12.171Z",
+          "evidence_vintage": "2026-12-31T07:20:10.198Z",
           "vintage_field": "retrieved_at",
           "vintage_basis": "single"
         }
@@ -387,7 +387,7 @@
           "source_name": "City Record Online",
           "state": "measured",
           "value": 80,
-          "evidence_vintage": "2026-12-27T15:40:44.930Z",
+          "evidence_vintage": "2026-12-31T07:20:38.147Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single"
         }
@@ -407,7 +407,7 @@
           "source_name": "Annual Examination Schedule",
           "state": "measured",
           "value": 226,
-          "evidence_vintage": "2026-12-29T00:00:00.000Z",
+          "evidence_vintage": "2026-12-31T00:00:00.000Z",
           "vintage_field": "sources_retrieved_as_of",
           "vintage_basis": "single"
         }
