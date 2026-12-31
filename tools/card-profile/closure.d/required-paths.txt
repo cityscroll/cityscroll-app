@@ -167,6 +167,7 @@ ontology/civic_institution.mjs
 ontology/person.mjs
 ops/first-class-refresh/r2-data-plane-datasets.json
 package.json
+site/_config.yml
 site/_routes.json
 site/_worker.js
 site/action_path_v0.mjs

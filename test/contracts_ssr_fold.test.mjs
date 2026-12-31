@@ -55,3 +55,17 @@ test("a walk with no hops renders no bar and a held walk still does", () => {
   assert.equal(renderTraversalPath({ hops: [] }), "");
   assert.doesNotMatch(renderTraversalPath({ hops: [] }), /traversal-path-head/);
 });
+
+test("a contract that spells an agency out in full leads to the page the site has for it", () => {
+  const withAgency = (agency) => {
+    const rows = payload.notices.slice(0, 1).map((row) => ({ ...row, agency, agency_name: agency }));
+    return renderBrowseView(buildBrowseView("contracts", { ...payload, notices: rows }, new URLSearchParams(), { limit: 10 }));
+  };
+  const full = withAgency("City University of New York");
+  assert.match(full, /href="\/agencies\/city-university\/"/);
+  // The list's own filters keep the id its rows are indexed under; only the page address changes.
+  assert.doesNotMatch(full, /\/agencies\/city-university-of-new-york/);
+  assert.match(withAgency("Health and Hospitals Corporation"), /href="\/agencies\/nyc-health-hospitals\/"/);
+  // The construction fund is a separate body and keeps its own name.
+  assert.doesNotMatch(withAgency("City University Construction Fund"), /href="\/agencies\/city-university\/"/);
+});
