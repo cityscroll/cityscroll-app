@@ -618,6 +618,14 @@ export function stepsToKeep(registry, failed) {
 }
 
 /**
+ * The inputs this pass still has to wait for. An input whose own step keeps its previous output is no longer
+ * one: its files are the previous ones too, and the other steps that read them can run.
+ */
+export function inputsStillMissing(blockers, keepSteps) {
+  return new Map([...blockers].filter(([, input]) => !keepSteps.has(input)));
+}
+
+/**
  * A step that failed in an earlier pass of the same night keeps the output it had before it. The datasets it
  * reads were put back, so that output still describes them, and the steps after it can use it.
  */
@@ -1420,7 +1428,7 @@ async function main(argv) {
   const rebuild = (inputBlockers) => runSequence(registry, ROOT, env, {
     concurrency,
     skipCaptures,
-    inputBlockers,
+    inputBlockers: inputsStillMissing(inputBlockers, keepSteps),
     keepSteps,
     isolatePublication,
     releasePins,
