@@ -4,11 +4,11 @@
   "inputs": {
     "question_set": {
       "path": "test/fixtures/leads/hub-question-set.json",
-      "sha256": "8f43d1292aa579793f66ab0a94755bc87c4ae8b5361f16fe41d923019a5d6605"
+      "sha256": "6b6affcd0abbdd801e00c2aef1dc67f84bb1d50108790417c7ee1f7601eeb591"
     },
     "leads_file": {
       "path": "site/data/leads.json",
-      "sha256": "aa1dad372d5e0e431764352762ea64073dcbf14f583aad4e60faad66eab2cdca"
+      "sha256": "8b6f88d68134dd1217c25e4b55a123fb98c0133d7d65eda85125596750ab3a50"
     },
     "case_index": {
       "path": "test/fixtures/leads/replay-cases/data/leads/index.json",
