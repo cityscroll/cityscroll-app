@@ -6,9 +6,11 @@
     "role": "Body-parsed APPLICATION FEE and minimum salary from public NOE PDFs, merged when the open-competitive snapshot lacks structured amounts. Annual schedule has no fee columns.",
     "landing_page": "https://www.nyc.gov/site/dcas/employment/exam-schedules-open-competitive-exams.page",
     "fetched_at": "2026-11-05",
-    "verified_at": "2026-11-05",
+    "verified_at": "2026-12-31",
     "stale_after_days": 45,
-    "freshness_required": false
+    "freshness_required": false,
+    "notices_asked": 8,
+    "notices_taken_down": []
   },
   "densify_policy": {
     "source": "public_noe_pdf_only",
