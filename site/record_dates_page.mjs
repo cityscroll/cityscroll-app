@@ -45,7 +45,10 @@ export async function readRecordDates(fetchImpl = fetch) {
 /** Rows in reading order: out of date first, then unchecked, then current. */
 export function recordDateRows(dates) {
   const rows = dates.filter((date) => RECORD_KINDS[date.kind])
-    .map(({ kind, last_read_at: readAt, state, register, newer_copy: newerCopy }) => ({ ...RECORD_KINDS[kind], kind, last_read_at: readAt, state, ...(register ? { register } : {}), ...(newerCopy ? { newer_copy: newerCopy } : {}) }));
+    .map(({ kind, last_read_at: readAt, state, register, newer_copy: newerCopy, not_read: notRead }) => ({
+      ...RECORD_KINDS[kind], kind, last_read_at: readAt, state,
+      ...(register ? { register } : {}), ...(newerCopy ? { newer_copy: newerCopy } : {}), ...(notRead ? { not_read: notRead } : {}),
+    }));
   return STATES.flatMap(({ id }) => rows.filter((row) => row.state === id));
 }
 
@@ -59,6 +62,10 @@ export function registerNotes({ publisher_changed_at: changed, copy_read_at: rea
       : `It could not be read on ${plainDate(refused)}.`] : []),
   ];
 }
+
+/** What a row adds for each source it leaves out: who, why, and how old our copy is. */
+export const leftOutNotes = (sources = []) => sources.map(({ board, copy_from: copy, measured_at: on, reason }) => (
+  `Not counting ${board}: its site answered with ${reason} on ${plainDate(on)}. Our copy is from ${copy ? plainDate(copy) : "an earlier day"}.`));
 
 /** A resident can get two copies of some files. The row is dated by the older one and says which that is. */
 export function newerCopyNote({ behind, read_at: at }) {
@@ -75,6 +82,7 @@ function renderRow(row) {
   const readOn = [
     ...(row.register ? [`Checked ${day}`, ...registerNotes(row.register).map(esc)] : [day]),
     ...(row.newer_copy ? [esc(newerCopyNote(row.newer_copy))] : []),
+    ...leftOutNotes(row.not_read).map(esc),
   ].join("<br>");
   return `<tr data-record-kind="${esc(row.kind)}" data-state="${esc(row.state)}"><th scope="row">${esc(row.label)}</th>`
     + `<td data-label="We last read it">${readOn}</td>`

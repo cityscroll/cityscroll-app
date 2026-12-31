@@ -3,6 +3,7 @@
 // dates. Each entry names the kinds of record it is expected to date, which the
 // page still lists when that source cannot be checked.
 
+import { communityBoardsReadOn } from "../site/community_board_reads.mjs";
 import { examsRead } from "./exams.mjs";
 import { ORGANIZATION_KINDS } from "./record_dates.mjs";
 
@@ -59,6 +60,11 @@ const pageFilesReading = (id, files) => Object.freeze({
   kinds: Object.freeze(Object.keys(files)),
 });
 const meetingsReadAt = (source) => [["/data/shared_meeting_read_model.json", (doc) => ({ read_at: doc.sources?.[source]?.generated_at })]];
+// Each board's calendar is read on its own, so the one read longest ago dates them all.
+const boardsReadAt = (doc, nowMs) => {
+  const { reads, generated_at: builtAt } = doc.sources?.community_board ?? {};
+  return reads ? { read_at: communityBoardsReadOn(reads, nowMs), not_read: reads.not_read } : { read_at: builtAt };
+};
 
 // The daily check of the registers behind the oversight findings writes one file, with a row for each.
 const registerReading = (id, path, registers) => Object.freeze({
@@ -93,7 +99,7 @@ const MATCHES_NOTHING = "zzqx zzqx";
 export const RECORD_DATE_READINGS = Object.freeze([
   reading("notices", "search_notices", { limit: 1 }, ["notices"]),
   pageFilesReading("meetings", {
-    community_board_meetings: meetingsReadAt("community_board"),
+    community_board_meetings: [["/data/shared_meeting_read_model.json", boardsReadAt]],
     council_meetings: meetingsReadAt("nyc_legistar_events"),
     hearings: meetingsReadAt("city_record"),
   }),

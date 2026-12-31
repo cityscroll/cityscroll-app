@@ -152,6 +152,22 @@ test("every release a row is dated by belongs to the group that is asked for it"
   }
 });
 
+test("a board we cannot read is named beside the date, with the refusal and the day of our copy", async () => {
+  const reads = { oldest_read_at: "2026-12-31T04:43:09Z", boards_read: 58, not_read: [{ board: "Manhattan Community Board 5", copy_from: "2026-01-17T21:49:15.000Z", measured_at: "2026-12-31T05:26:50.000Z", reason: "an anti-bot check" }] };
+  const nowMs = Date.parse("2026-12-31T06:00:00Z");
+  const dated = "2026-12-31T04:43:09Z";
+  const model = { sources: { community_board: { generated_at: dated, reads }, city_record: { generated_at: dated }, nyc_legistar_events: { generated_at: dated } } };
+  const readings = { readFile: async (path) => (path === "/data/shared_meeting_read_model.json" ? model : null), readBuilt: async () => null };
+  const answered = async (at) => (await (await handleRecordDates(new Request("https://api.cityscroll.org/record-dates?of=meetings"), {}, { nowMs: at, ...readings })).json()).record_dates
+    .filter(({ kind }) => kind === "community_board_meetings");
+  const html = renderRecordDatesPage(recordDateRows(await answered(nowMs)));
+  assert.deepEqual(rowsOf(html), [["community_board_meetings", "current"]]);
+  // A refusal measured more than a week ago no longer excuses the board, so its old copy dates the row.
+  const [lapsed] = await answered(nowMs + 8 * 86_400_000);
+  assert.deepEqual([lapsed.last_read_at, lapsed.state], ["2026-01-17T21:49:15.000Z", "behind"]);
+  assert.match(html, /Not counting Manhattan Community Board 5: its site answered with an anti-bot check on December 31, 2026\. Our copy is from January 17, 2026\./);
+});
+
 test("an answer that dates every kind of organization leaves no row unchecked", async () => {
   const { kinds } = RECORD_DATE_READINGS.find(({ id }) => id === "organizations");
   const inputs = ["council-members", "council-committees", "agencies", "vendors", "community-board-places", "community-board-people", "community-board-committees", "appointments"];

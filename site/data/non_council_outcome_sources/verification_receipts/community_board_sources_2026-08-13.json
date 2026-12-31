@@ -852,15 +852,15 @@
     {
       "board_id": "brooklyn-cb-02",
       "role": "upcoming_meetings",
-      "publisher": null,
-      "publisher_kind": null,
-      "url": null,
-      "seen_on": "2026-08-13",
-      "format": null,
-      "fetchability": "unknown",
+      "publisher": "Brooklyn Community Board 2",
+      "publisher_kind": "board_owned_official",
+      "url": "https://cbbrooklyn.cityofnewyork.us/cb2/calendar/",
+      "seen_on": "2026-12-31",
+      "format": "board page with a public Google Calendar",
+      "fetchability": "machine_fetchable",
       "access_note": null,
-      "status": "not_observed",
-      "reason": "not_observed_in_pass"
+      "status": "observed",
+      "reason": null
     },
     {
       "board_id": "brooklyn-cb-02",
@@ -1112,15 +1112,15 @@
     {
       "board_id": "brooklyn-cb-06",
       "role": "upcoming_meetings",
-      "publisher": null,
-      "publisher_kind": null,
-      "url": null,
-      "seen_on": "2026-08-13",
-      "format": null,
-      "fetchability": "unknown",
+      "publisher": "Brooklyn Community Board 6",
+      "publisher_kind": "board_owned_official",
+      "url": "https://brooklyncb6.cityofnewyork.us/events/category/cb6-meetings/?ical=1",
+      "seen_on": "2026-12-31",
+      "format": "board-owned iCalendar feed of the board's own meetings",
+      "fetchability": "machine_fetchable",
       "access_note": null,
-      "status": "not_observed",
-      "reason": "not_observed_in_pass"
+      "status": "observed",
+      "reason": null
     },
     {
       "board_id": "brooklyn-cb-06",
@@ -1567,15 +1567,15 @@
     {
       "board_id": "brooklyn-cb-13",
       "role": "upcoming_meetings",
-      "publisher": null,
-      "publisher_kind": null,
-      "url": null,
-      "seen_on": "2026-08-13",
-      "format": null,
-      "fetchability": "unknown",
+      "publisher": "NYC Community Boards",
+      "publisher_kind": "nyc_official",
+      "url": "https://www.nyc.gov/site/brooklyncb13/index.page",
+      "seen_on": "2026-12-31",
+      "format": "NYC HTML",
+      "fetchability": "machine_fetchable",
       "access_note": null,
-      "status": "not_observed",
-      "reason": "not_observed_in_pass"
+      "status": "observed",
+      "reason": null
     },
     {
       "board_id": "brooklyn-cb-13",
@@ -1762,15 +1762,15 @@
     {
       "board_id": "brooklyn-cb-16",
       "role": "upcoming_meetings",
-      "publisher": null,
-      "publisher_kind": null,
-      "url": null,
-      "seen_on": "2026-08-13",
-      "format": null,
-      "fetchability": "unknown",
+      "publisher": "NYC Community Boards",
+      "publisher_kind": "nyc_official",
+      "url": "https://www.nyc.gov/site/brooklyncb16/announcements/announcements.page",
+      "seen_on": "2026-12-31",
+      "format": "NYC HTML",
+      "fetchability": "machine_fetchable",
       "access_note": null,
-      "status": "not_observed",
-      "reason": "not_observed_in_pass"
+      "status": "observed",
+      "reason": null
     },
     {
       "board_id": "brooklyn-cb-16",

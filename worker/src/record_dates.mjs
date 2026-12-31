@@ -113,10 +113,12 @@ async function fileDate(kind, { path, field, changed }, check, readFile, readBui
 
 /** The oldest of the files behind a page. One that cannot be read leaves the row unchecked. */
 async function pageFilesDate(kind, files, readFile, readBuilt, env, nowMs) {
-  const held = await Promise.all(files.map(({ path, read }) => olderCopy(path, read, readFile, readBuilt, env).catch(() => null)));
+  const held = await Promise.all(files.map(({ path, read }) => olderCopy(path, (document) => read(document, nowMs), readFile, readBuilt, env).catch(() => null)));
   if (held.some((copy) => !copy)) return recordDate(kind, null, { nowMs });
   const oldest = held.reduce(olderRead);
-  return withNewerCopy(recordDate(kind, oldest.read_at, { nowMs, behind: held.some((copy) => copy.behind) }), oldest);
+  const date = withNewerCopy(recordDate(kind, oldest.read_at, { nowMs, behind: held.some((copy) => copy.behind) }), oldest);
+  // The page names each source that is left out of the date, with the day of our copy.
+  return oldest.not_read?.length ? { ...date, not_read: oldest.not_read } : date;
 }
 
 export async function handleRecordDates(request, env, { call = callTool, readHead = readGroupHead, readFile = readPublishedFile, readBuilt = readBuiltFile, nowMs = Date.now() } = {}) {

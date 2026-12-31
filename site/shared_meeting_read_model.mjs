@@ -27,6 +27,7 @@ import {
   normalizePublicBodyCalendarMeeting,
 } from "./public_body_calendar_contract.mjs";
 import { buildPublicBodyCalendarIndex } from "./public_body_calendar_integration.mjs";
+import { communityBoardReads } from "./community_board_reads.mjs";
 import {
   attachMeetingDocuments,
   normalizeMeetingDocument,
@@ -118,6 +119,8 @@ function sourceEnvelope({ source, generatedAt, now, maxAgeMs, rows, index, reaso
     // unreadable, or never published — rather than inferring any of those from
     // an empty result set.
     board_coverage: Array.isArray(index?.board_coverage) ? index.board_coverage : null,
+    // The whole collection is dated by the board read longest ago, not by the day it was put together.
+    ...(source === "community_board" ? { reads: communityBoardReads(index?.board_coverage) } : {}),
   };
 }
 
