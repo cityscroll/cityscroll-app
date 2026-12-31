@@ -5,6 +5,8 @@ import { test } from "node:test";
 
 import { projectLeadDetail } from "../capabilities/leads.mjs";
 import {
+  LEAD_QUESTIONS_ALL_PATH,
+  LEAD_QUESTIONS_ALL_URL,
   LEAD_QUESTIONS_PATH,
   LEAD_QUESTIONS_URL,
   buildInvestigateView,
@@ -14,11 +16,20 @@ import {
   renderLeadQuestionsPage,
 } from "../site/lead_questions_page.mjs";
 import { renderLeadDetailPage } from "../site/lead_page.mjs";
-import { detectNodePageCruft } from "../site/civic_document_chrome.mjs";
+import { detectNodePageCruft, renderCivicDocumentMast } from "../site/civic_document_chrome.mjs";
 import { renderBrowseLanding } from "../site/browse_view.mjs";
 import { renderBrowseCapabilityPage } from "../site/browse_capability_page.mjs";
 import edge, { edgeRequestKind } from "../site/pages_edge.mjs";
 import { resolveAnalyticsSurface } from "../site/analytics_surface_taxonomy.mjs";
+import { leadsRoute } from "../site/leads_page.mjs";
+import {
+  INPUT_PATHS,
+  RECEIPT_PATH,
+  RECEIPT_SCHEMA,
+  compareFigures,
+  pageItems,
+  replayQuestionPages,
+} from "../tools/replay_lead_question_pages.mjs";
 
 const at = (path) => new URL(`../site/${path}`, import.meta.url);
 const read = (path) => readFileSync(at(path), "utf8");
@@ -29,6 +40,7 @@ const leadsDoc = JSON.parse(leadsText);
 const investigateText = read("data/investigate_questions.json");
 const investigateDoc = JSON.parse(investigateText);
 const built = read("leads/questions/index.html");
+const builtAll = read("leads/questions/all/index.html");
 const foldedEntries = [...investigateDoc.questions, ...investigateDoc.set_aside];
 
 const textOf = (html) => html.replace(/<(script|style)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ")
@@ -306,4 +318,112 @@ test("Browse and sitemap link to /leads/questions/", () => {
   assert.match(read("sitemap.xml"), /<loc>https:\/\/cityscroll\.org\/leads\/questions\/<\/loc>/);
   const served = renderBrowseCapabilityPage({ items: [], search: { action: "/search/", parameter: "q", capability: "search.federated@1" } });
   assert.equal((served.match(/href="\/leads\/questions\/"/g) || []).length, 1);
+});
+
+test("/leads/questions/all/ is the same renderer's page: every question open, anchored by its id, canonical to itself", () => {
+  assert.equal(LEAD_QUESTIONS_ALL_PATH, "/leads/questions/all/");
+  assert.equal(builtAll, renderLeadQuestionsPage({ questionsDoc, leadsDoc, investigateDoc, allOnOnePage: true }));
+  assert.equal((builtAll.match(/<link rel="canonical"/g) || []).length, 1);
+  assert.ok(builtAll.includes(`<link rel="canonical" href="${LEAD_QUESTIONS_ALL_URL}">`));
+  assert.ok(builtAll.includes(`<meta property="og:url" content="${LEAD_QUESTIONS_ALL_URL}">`));
+  assert.match(builtAll, /<title>Suggested questions, all on one page · Leads · CityScroll<\/title>/);
+  assert.match(builtAll, /<a href="\/leads\/questions\/">Suggested questions<\/a>[\s\S]*?<span aria-current="page">All on one page<\/span>/);
+  assert.deepEqual(detectNodePageCruft(builtAll.replaceAll("is not published yet.", "")), []);
+
+  // Same items, same order, same bytes as the question page.
+  const items = pageItems(built);
+  const allItems = pageItems(builtAll);
+  assert.equal(items.size, 18 + 8 + 15);
+  assert.deepEqual([...allItems.keys()], [...items.keys()]);
+  for (const [key, html] of items) assert.equal(allItems.get(key), html, key);
+
+  // Every question keeps its id as an anchor, once, and none is folded shut.
+  for (const entry of questionsDoc.questions) {
+    assert.equal(builtAll.split(` id="${entry.id}"`).length - 1, 1, entry.id);
+  }
+  assert.doesNotMatch(builtAll, /<details\b(?![^>]*\bopen\b)/);
+  assert.doesNotMatch(builtAll, /<script\b/, "the long text must not need a script");
+});
+
+test("the question page links the long text once as 'All on one page'; the site menu and the long text do not", () => {
+  assert.equal((built.match(/<a href="\/leads\/questions\/all\/"[^>]*>All on one page<\/a>/g) || []).length, 1);
+  assert.equal((built.match(/\/leads\/questions\/all\//g) || []).length, 1);
+  // On the long text the address appears only as its own canonical and share address.
+  assert.doesNotMatch(builtAll, /href="\/leads\/questions\/all\/"/);
+  assert.doesNotMatch(renderBrowseLanding({ cards: [] }), /\/leads\/questions\/all/);
+  assert.doesNotMatch(renderCivicDocumentMast({ current: "leads" }), /\/leads\/questions\/all/);
+});
+
+test("every lead figure on both question pages equals site/data/leads.json", () => {
+  for (const [address, html] of [[LEAD_QUESTIONS_PATH, built], [LEAD_QUESTIONS_ALL_PATH, builtAll]]) {
+    const { compared, differences } = compareFigures(html, leadsDoc);
+    assert.deepEqual(differences, [], address);
+    assert.ok(compared >= 100, `${address}: ${compared} figures compared`);
+  }
+  // A figure that drifts from the lead file is reported, not passed over.
+  const first = questionsDoc.questions[0].leads[0];
+  const drifted = structuredClone(leadsDoc);
+  drifted.leads[first].count += 1;
+  assert.ok(compareFigures(builtAll, drifted).differences.some((item) => item.lead === first && item.figure === "count"));
+});
+
+test("edge serves /leads/questions/all/ with the long text and sends the address without a slash to it", async () => {
+  assert.deepEqual(leadsRoute("/leads/questions/all/"), { kind: "questions", all: true, slash: true });
+  assert.deepEqual(leadsRoute("/leads/questions/all"), { kind: "questions", all: true, slash: false });
+  const env = makeEnv();
+  const noSlash = await edge.fetch(new Request("https://cityscroll.org/leads/questions/all"), env, {});
+  assert.deepEqual([noSlash.status, noSlash.headers.get("location")], [301, "https://cityscroll.org/leads/questions/all/"]);
+
+  const ok = await edge.fetch(new Request("https://cityscroll.org/leads/questions/all/"), env, {});
+  assert.equal(ok.status, 200);
+  assert.match(ok.headers.get("content-type"), /^text\/html/);
+  const served = await ok.text();
+  assert.match(served, /data-lead-questions-all="1"/);
+  assert.ok(served.includes(`<link rel="canonical" href="${LEAD_QUESTIONS_ALL_URL}">`));
+  assert.equal(served.replace(/\n<meta name="input-sha256" content="[0-9a-f]{64}">/, ""), builtAll);
+
+  const head = await edge.fetch(new Request("https://cityscroll.org/leads/questions/all/", { method: "HEAD" }), env, {});
+  assert.deepEqual([head.status, await head.text()], [200, ""]);
+  const broken = await edge.fetch(new Request("https://cityscroll.org/leads/questions/all/"), makeEnv({ "/data/leads.json": null }), {});
+  assert.equal(broken.status, 503);
+
+  assert.equal(edgeRequestKind("https://cityscroll.org/leads/questions/all/"), "lead-questions");
+  assert.equal(resolveAnalyticsSurface("/leads/questions/all/").surface, "lead-questions");
+});
+
+test("a lead page's Go deeper link lands on its question on the question page", () => {
+  const slug = questionsDoc.questions[0].leads[0];
+  const goDeeper = /<section[^>]*id="go-deeper"[\s\S]*?<\/section>/.exec(renderLeadDetailPage(leadsDoc, slug))?.[0] || "";
+  const targets = [...goDeeper.matchAll(/href="\/leads\/questions\/#([^"]+)"/g)].map((match) => match[1]);
+  assert.ok(targets.length >= 1);
+  for (const id of targets) {
+    assert.equal(built.split(` id="${id}"`).length - 1, 1, `${id} on the question page`);
+    assert.equal(builtAll.split(` id="${id}"`).length - 1, 1, `${id} on the long text`);
+  }
+});
+
+test("the replay of both question pages passes on the committed data and its receipt names its frozen inputs", () => {
+  const result = replayQuestionPages({ questionsText, leadsText, investigateText, basePage: built });
+  assert.deepEqual(result.failures, []);
+  assert.equal(result.verdict, "pass");
+  assert.equal(result.items_compared, 41);
+
+  const receipt = JSON.parse(readFileSync(new URL(`../${RECEIPT_PATH}`, import.meta.url), "utf8"));
+  assert.equal(receipt.schema, RECEIPT_SCHEMA);
+  assert.equal(receipt.verdict, "pass");
+  assert.match(receipt.base_revision, /^[0-9a-f]{40}$/);
+  assert.deepEqual(receipt.inputs.data.map((input) => input.path), [...INPUT_PATHS]);
+  for (const input of [receipt.inputs.base_page, ...receipt.inputs.data]) {
+    assert.match(input.sha256, /^[0-9a-f]{64}$/);
+    assert.ok(input.bytes > 0);
+  }
+  assert.equal(receipt.items_compared, 41);
+  assert.ok(receipt.not_established.length >= 1 && Number.isFinite(receipt.run_time_ms));
+  for (const page of Object.values(receipt.pages)) {
+    assert.deepEqual(page.items_against_base_page.differences, []);
+    assert.deepEqual(page.figures_against_lead_file.differences, []);
+  }
+  // A page that loses a question fails the replay.
+  const short = JSON.stringify({ ...questionsDoc, questions: questionsDoc.questions.slice(1) });
+  assert.equal(replayQuestionPages({ questionsText: short, leadsText, investigateText, basePage: built }).verdict, "fail");
 });
