@@ -2,6 +2,9 @@
 // publisher crosswalk. These are exact aliases or explicit non-merges, never
 // fuzzy name guesses. The browser-facing resolver keeps only the compact route
 // data it needs; this build-time census carries the report evidence.
+// A reviewed redirect stays in the report when no source names the old id any
+// more. The two marked listed_only_when_named have never been in it; the
+// browser-facing resolver redirects them.
 export const AGENCY_ROUTE_CLASSIFICATIONS = Object.freeze([
   { source_id: "board-meetings", source_name: "Board Meetings", classification: "alias_to_canonical", canonical_id: "board-meetings", canonical_name: "Board Meetings", basis: "generic publisher label" },
   { source_id: "board-of-corrections", source_name: "Board Of Corrections", classification: "alias_to_canonical", canonical_id: "board-of-correction", canonical_name: "Board of Correction", basis: "punctuation-insensitive singular/plural publisher alias" },
@@ -12,8 +15,8 @@ export const AGENCY_ROUTE_CLASSIFICATIONS = Object.freeze([
   { source_id: "mayoralty", source_name: "Mayoralty", classification: "alias_to_canonical", canonical_id: "office-of-the-mayor", canonical_name: "Office of the Mayor", basis: "publisher budget-code identity" },
   { source_id: "n-y-c-housing-authority", source_name: "N.Y.C. Housing Authority", classification: "alias_to_canonical", canonical_id: "housing-authority", canonical_name: "Housing Authority", basis: "punctuation-only publisher alias" },
   { source_id: "mta-construction-and-development", source_name: "MTA Construction & Development", classification: "legitimate_non_crosswalk_entity", canonical_id: "mta-construction-and-development", canonical_name: "MTA Construction & Development", basis: "distinct MTA operating authority; no parent merge" },
-  { source_id: "mta-construction-development", source_name: "MTA Construction Development", classification: "alias_to_canonical", canonical_id: "mta-construction-and-development", canonical_name: "MTA Construction & Development", basis: "source-native operating-entity slug" },
-  { source_id: "mta-nyct", source_name: "MTA NYCT", classification: "alias_to_canonical", canonical_id: "n-y-c-transit-authority", canonical_name: "N.Y.C. Transit Authority", basis: "source-native operating-entity slug" },
+  { source_id: "mta-construction-development", source_name: "MTA Construction Development", classification: "alias_to_canonical", canonical_id: "mta-construction-and-development", canonical_name: "MTA Construction & Development", basis: "source-native operating-entity slug", listed_only_when_named: true },
+  { source_id: "mta-nyct", source_name: "MTA NYCT", classification: "alias_to_canonical", canonical_id: "n-y-c-transit-authority", canonical_name: "N.Y.C. Transit Authority", basis: "source-native operating-entity slug", listed_only_when_named: true },
   { source_id: "n-y-c-transit-authority", source_name: "N.Y.C. Transit Authority", classification: "legitimate_non_crosswalk_entity", canonical_id: "n-y-c-transit-authority", canonical_name: "N.Y.C. Transit Authority", basis: "distinct MTA operating authority; no parent merge" },
   { source_id: "new-york-city-fire-pension-fund", source_name: "New York City Fire Pension Fund", classification: "legitimate_non_crosswalk_entity", canonical_id: "new-york-city-fire-pension-fund", canonical_name: "New York City Fire Pension Fund", basis: "distinct pension fund absent from the publisher identity set" },
   { source_id: "new-york-city-police-department", source_name: "New York City Police Department", classification: "alias_to_canonical", canonical_id: "police-department", canonical_name: "Police Department", basis: "publisher crosswalk canonical name" },

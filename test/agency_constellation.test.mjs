@@ -28,10 +28,17 @@ import {
   finalizeDerivedFeatureRollup,
 } from "../site/derived_feature_rollup.mjs";
 import { AGENCY_CONSTELLATION_SECTIONS } from "../site/agency_constellation_section_registry.mjs";
-import { agencyIdentityCorrection, reconcileAgencyIdentity, resolveAgencyIdentity } from "../site/agency_identity.mjs";
+import {
+  agencyIdentityCorrection,
+  agencyRouteAliasTarget,
+  reconcileAgencyIdentity,
+  resolveAgencyIdentity,
+} from "../site/agency_identity.mjs";
 import { AGENCY_ROUTE_CLASSIFICATIONS } from "../tools/lib/agency_route_classifications.mjs";
 import { agencyPublisherCollisions, publisherAgencyRows } from "../tools/lib/agency_publisher_crosswalk.mjs";
 import {
+  buildAgencyRouteIdentityReport,
+  publishedRedirects,
   candidateAgencyIds,
   previouslyPublishedAgencyIds,
 } from "../tools/build_agency_constellation_documents.mjs";
@@ -943,6 +950,95 @@ test("agency contracts render document notice links and vendor links for passpor
   );
   // Exact warrant tokens stay claim inspectors, not the object destination.
   assert.match(html, /edge-prov-why[\s\S]*?claim=contracts%3Anotice%3A20260724010/);
+});
+
+// On December 31, 2026 the certification file began to use the canonical id for
+// the Housing Authority. No source named the old id any more, its reviewed
+// redirect left the lookup, and the evening refresh was refused. A redirect is
+// needed most when nothing uses the old address any longer.
+test("a published redirect is kept when no source uses the old id, for as long as its page exists", () => {
+  const certified = (agency_id, agency_name) => ({ certification: { by_agency: [{ agency_id, agency_name, edge_count: 2 }] } });
+  const build = (sources, ...pages) => buildAgencyRouteIdentityReport(
+    { ...sources, published_redirects: publishedRedirects(new Set(pages)) }, publisherRows);
+  const named = build(certified("n-y-c-housing-authority", "N.Y.C. Housing Authority"), "housing-authority");
+  const unnamed = build(certified("housing-authority", "Housing Authority"), "housing-authority");
+  assert.deepEqual(unnamed.aliases, [{
+    from: "/agencies/n-y-c-housing-authority/", to: "/agencies/housing-authority/",
+    source_id: "n-y-c-housing-authority", canonical_id: "housing-authority",
+  }]);
+  assert.deepEqual(unnamed.aliases, named.aliases);
+  assert.equal(unnamed.constellation_only_source_count, unnamed.cases.length);
+  // The report says which sources name an id today, and does not claim one that does not.
+  assert.deepEqual([named, unnamed].map((report) => report.cases[0].sources), [["exam_certification"], []]);
+  assert.deepEqual(build(certified("housing-authority", "Housing Authority")).aliases, [], "its page is gone");
+});
+
+test("every reviewed redirect in the lookup survives sources that name none of the old ids", () => {
+  const lookup = JSON.parse(readFileSync(join(ROOT, "site/data/agency_constellation_lookup.json"), "utf8"));
+  const kept = publishedRedirects(new Set(Object.keys(lookup.by_id))).map((row) => [row.source_id, row.canonical_id]);
+  const reviewed = new Set(AGENCY_ROUTE_CLASSIFICATIONS.map((row) => row.source_id));
+  assert.deepEqual(
+    Object.fromEntries(kept),
+    Object.fromEntries(Object.entries(lookup.aliases).filter(([id]) => reviewed.has(id))),
+  );
+});
+
+// The old agency addresses are written in three places: the reviewed table, the
+// site's own map, and the generated report. This list names every place they
+// disagree, which of them hold the address, and why. It can only shrink: a new
+// difference fails, and so does a listed one that is gone. The sources below are
+// made up, so an evening's data cannot change the answer.
+const KNOWN_REDIRECT_DIFFERENCES = Object.freeze({
+  "board-meetings": {
+    in: "table, report",
+    why: "The table calls it a redirect to itself. It is a generic label with a page of its own, not a redirect.",
+  },
+  "city-university-of-new-york": {
+    in: "report",
+    why: "The report takes it from the publisher's own name list. Nobody has reviewed it, and the site does not redirect it.",
+  },
+  "mta-construction-development": {
+    in: "table, map",
+    why: "Reviewed, and the site redirects it. The report has never listed it, and listing it needs a new release of the agency lookup.",
+  },
+  "mta-nyct": {
+    in: "table, map",
+    why: "Reviewed, and the site redirects it. The report has never listed it, and listing it needs a new release of the agency lookup.",
+  },
+  "new-york-city-emergency-management": {
+    in: "map",
+    why: "The site redirects it. The table has no reviewed row for it.",
+  },
+  "new-york-city-public-schools": {
+    in: "map",
+    why: "The site redirects it. The table has no reviewed row for it.",
+  },
+});
+
+test("the reviewed table, the site's map and the report agree on every old address but the listed ones", () => {
+  const source = readFileSync(join(ROOT, "site/agency_identity.mjs"), "utf8");
+  const [, rows] = source.match(/const ROUTE_ALIAS_TARGETS = new Map\((\[[\s\S]*?\n\])\);/);
+  const siteMap = Object.fromEntries(JSON.parse(rows.replace(/,(\s*\])/g, "$1")));
+  for (const [id, target] of Object.entries(siteMap)) assert.equal(agencyRouteAliasTarget(id), target);
+  const table = Object.fromEntries(AGENCY_ROUTE_CLASSIFICATIONS
+    .filter((row) => row.classification === "alias_to_canonical").map((row) => [row.source_id, row.canonical_id]));
+  const unreviewed = {
+    "agency:id:city-university-of-new-york": {
+      root: { canonical_name: "City University of New York" },
+      domains: { money: { status: "matched", count: 1, objects: [{ subject_ref: "contract:EXAMPLE", domain: "money", object_kind: "contract", label: "Example" }] } },
+    },
+  };
+  const report = Object.fromEntries(buildAgencyRouteIdentityReport({
+    intelligence: { by_ref: unreviewed },
+    published_redirects: publishedRedirects(new Set(Object.values(table))),
+  }, publisherRows).aliases.map((row) => [row.source_id, row.canonical_id]));
+  const lists = { table, map: siteMap, report };
+  const ids = [...new Set(Object.values(lists).flatMap(Object.keys))].sort();
+  const differing = ids.filter((id) => new Set(Object.values(lists).map((list) => list[id])).size > 1);
+  assert.deepEqual(
+    Object.fromEntries(differing.map((id) => [id, Object.keys(lists).filter((name) => lists[name][id]).join(", ")])),
+    Object.fromEntries(Object.entries(KNOWN_REDIRECT_DIFFERENCES).map(([id, known]) => [id, known.in])),
+  );
 });
 
 test("lookup materialization includes Parks multi-category demo when built", () => {

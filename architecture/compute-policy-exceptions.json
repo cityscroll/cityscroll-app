@@ -6168,7 +6168,53 @@
       },
       "evidence_digest": "4e922539f2b7e871b1c6211527611e08fe0d6f384e325f3b55b71545260ee318",
       "expires_at": "2027-06-30",
-      "code_digest": "d2176bf985d8fa003a330a246cb5316213671b6404e91278c64942f6caafc25b"
+      "code_digest": "5330f8e353193ecf3b0958548846b3a414bb0ee53a4abaeb869ef58f1e0ca6c2"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_agency_constellation_documents.mjs",
+      "symbol": "activeAgencySources",
+      "owner": "agency-pages",
+      "input_scale": {
+        "max_rows": 400,
+        "unit": "agencies the page sources name in one offline build"
+      },
+      "budget": {
+        "value": 20,
+        "unit": "ms"
+      },
+      "rationale": "One offline build collects the agencies its sources name and adds the published redirects no source names. 99 agencies took under 1 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up call, then five timed calls on the committed intelligence and certification files.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "29e0fc4b65908022de404a42f76339a0460f5929b81a25d1241411c99d761ff4",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 101068,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            0.1850419999999815,
+            0.14637500000000614,
+            0.14579200000000014,
+            0.12933300000000258,
+            0.12141699999997968
+          ],
+          "median": 0.14579200000000014
+        }
+      },
+      "evidence_digest": "109144099bccb029b3b4e10de8819f057aa4d9aea6886c946b51efd26a3d2bff",
+      "expires_at": "2027-12-31",
+      "code_digest": "f502fed82be16a8a4f60cee7c268ddd04e2dbae3d64d1d53f8d7de4d50869a45"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",

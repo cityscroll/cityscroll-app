@@ -1,0 +1,112 @@
+{
+  "schema": "cityscroll.published_redirect_replay.v1",
+  "question": "Does the evening refresh that was refused on December 31, 2026 pass once a reviewed redirect no longer depends on a source naming the old id?",
+  "method": "The refused evening's saved inputs, rebuilt to the same Git tree, with the six served copies it had taken. The check and delivery stages were run in full, with no network, against a local stand-in for the repository.",
+  "inputs": {
+    "saved_files": 85,
+    "saved_files_sha256": "711e4543d1bb3387cdf64b22282c640173a575abd0454487e582064891231575",
+    "files": {
+      "site/data/money_default_open.json": "6be7b6ef79f8d1d9f50bb8a5206a57ca065aa32c42e147930496681bda8f8b65",
+      "site/data/money_resident_snapshot.json": "6abd93f70ae34be382d6df3c4dc5cb226935060925c60482dcf825705132d357",
+      "site/data/meetings_domain_observations.json": "773b94f3bd8fe77e60f9a63dc844410e9aaee365a47d9477f492d49f22518b29",
+      "site/data/rules_domain_observations.json": "789ac633dfb23882e0560d88acddcd24a4d4c4cd56a1d0d7045da5f4c10bdacd",
+      "site/data/staffing_default_hires.json": "54aa8f0ae83dd640249b3421738bf92547f0b0792c5e32c52bbe61192678506d"
+    },
+    "served_copies": [
+      {
+        "dataset_id": "agency-fiscal-agency-index",
+        "state": "newer than the pinned copy",
+        "release_id": "20261231T023454Z-4c798f735f8a",
+        "sha256": [
+          "ce67c899b8916ceea52f7e4e03c35901b5ea813e5a886da52cdeeb7f85a60f41"
+        ]
+      },
+      {
+        "dataset_id": "exam-certification-agency-refs",
+        "state": "newer than the pinned copy",
+        "release_id": "20261231T015420Z-cd8025a42b66",
+        "sha256": [
+          "a34eca1aa35c4449667b1bfec390d3a15b4db8a9e8308093d03018bca78eb9d6"
+        ]
+      },
+      {
+        "dataset_id": "mih-project-lookup",
+        "state": "same as the pinned copy",
+        "release_id": "20261230T005806Z-7438c37c8815",
+        "sha256": [
+          "f92019d0c5f875b32c8465ea17ee28dbf76e410db25e86a6080468d9203df1d3"
+        ]
+      },
+      {
+        "dataset_id": "official-committee-memberships-lookup",
+        "state": "same as the pinned copy",
+        "release_id": "20261230T005812Z-42c4be0f165b",
+        "sha256": [
+          "e7702f5c5a56828aedcd50d95d327d2baec22cbf43bf25cb2e044514578b6eef"
+        ]
+      },
+      {
+        "dataset_id": "official-lobby-influence-lookup",
+        "state": "same as the pinned copy",
+        "release_id": "20261230T011639Z-0d2d8cd69c18",
+        "sha256": [
+          "2b2f996791521a405bc88a039d5f17959483bb643429dcbbb74f95554ba9e6e3"
+        ]
+      },
+      {
+        "dataset_id": "ulurp-recommendations-lookup",
+        "state": "same as the pinned copy",
+        "release_id": "20261230T005818Z-6ffe3e44575f",
+        "sha256": [
+          "ca02fb98e1c5a8b15ea6aa6847931dbc78454a654c9e26662894dfbb4cc3187a"
+        ]
+      }
+    ]
+  },
+  "before": {
+    "failing_tests": 7,
+    "reason": "No source named n-y-c-housing-authority, so its redirect left the lookup and the report."
+  },
+  "after": {
+    "exam_reading_failed": {
+      "exam_reading": "failed, as it did that evening",
+      "checks": {
+        "passed": true,
+        "site_tests": {
+          "pass": 13202,
+          "fail": 0
+        },
+        "worker_tests": {
+          "pass": 3033,
+          "fail": 0
+        }
+      },
+      "steps_kept_on_their_previous_output": [
+        "staffing-exams"
+      ],
+      "inputs_put_back": [],
+      "files_delivered": 192,
+      "housing_authority_redirect_listed": true,
+      "ends_as": "failed, naming the step that kept its previous output"
+    },
+    "exam_reading_complete": {
+      "exam_reading": "complete, from an earlier finished reading",
+      "checks": {
+        "passed": true,
+        "site_tests": {
+          "pass": 13202,
+          "fail": 0
+        },
+        "worker_tests": {
+          "pass": 3033,
+          "fail": 0
+        }
+      },
+      "steps_kept_on_their_previous_output": [],
+      "inputs_put_back": [],
+      "files_delivered": 304,
+      "housing_authority_redirect_listed": true,
+      "ends_as": "succeeded"
+    }
+  }
+}
