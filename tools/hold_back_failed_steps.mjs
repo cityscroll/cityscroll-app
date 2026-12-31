@@ -160,8 +160,11 @@ export function movedDatasets(root, { taken = [], datasets = NIGHT_DATASETS } = 
  * failed step does not: it runs in the next pass.
  */
 export function planHoldBack(receipt, { keep = [], hold = [], reads, moved }) {
-  const ids = new Set(receipt.steps.map((step) => step.id));
-  const failed = receipt.steps.filter((step) => step.status === "failed" || (step.status === "skipped" && step.blocked_by && !ids.has(step.blocked_by)));
+  // An input can have the name of a step, and the exam step is built from one that has its own name. A step only
+  // waits for another when that other one is itself unfinished.
+  const unfinished = new Set(receipt.steps.filter((step) => step.status === "failed" || step.blocked_by).map((step) => step.id));
+  const waits = (step) => step.blocked_by !== step.id && unfinished.has(step.blocked_by);
+  const failed = receipt.steps.filter((step) => step.status === "failed" || (step.status === "skipped" && step.blocked_by && !waits(step)));
   const fresh = failed.filter((step) => !keep.includes(step.id));
   const behind = fresh.map((step) => ({
     step: step.id,

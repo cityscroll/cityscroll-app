@@ -8,8 +8,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 
-import { NON_BLOCKING_SKIP_REASONS, readRegistry, rebuildProcessExitCode, runRebuildSequence, runRebuildSequenceAsync, stepsToKeep, writeRebuildReceipt } from "../ops/first-class-refresh/rebuild-committed-read-models.mjs";
+import { inputsStillMissing, NON_BLOCKING_SKIP_REASONS, readRegistry, rebuildProcessExitCode, runRebuildSequence, runRebuildSequenceAsync, stepsToKeep, writeRebuildReceipt } from "../ops/first-class-refresh/rebuild-committed-read-models.mjs";
 import { FAILED_STEP_REPLAY_RECEIPT, REPLAYING } from "./helpers/failed_step_replay.mjs";
+import { warehouseRebuildBlockers } from "../tools/first_class_refresh.mjs";
 import { movedDatasets, NIGHT_DATASETS, planHoldBack, putBackDatasets, stepDatasets, takeDatasetsAgain } from "../tools/hold_back_failed_steps.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
@@ -122,6 +123,39 @@ test("a step whose input was not acquired is held back like a failed one, and on
     assert.deepEqual(results.map(({ status, skip_reason: reason }) => [status, reason]), [["skipped", "kept_prior_output"]]);
   }
   assert.ok(NON_BLOCKING_SKIP_REASONS.has("kept_prior_output"));
+});
+
+test("an exam reading that failed holds back the exam steps, and every other step runs", () => {
+  // On December 31, 2026 the City's site answered 503. The exam step was then blocked by an input that has its
+  // own name, was taken for a step waiting on another, and held nothing back: 32 steps were skipped.
+  const registry = readRegistry(ROOT);
+  const contracts = JSON.parse(readFileSync(path.join(ROOT, "site/data/source_contracts.json"), "utf8"));
+  const { acquisition_command: command } = contracts.first_class_artifacts.find(({ id }) => id === "staffing-exams");
+  const blockers = warehouseRebuildBlockers(contracts, { commands: [{ kind: "acquisition", status: "failed", command }] }, registry.rebuild_sequence);
+  assert.equal(blockers.get("staffing-exams"), "staffing-exams");
+  const root = mkdtempSync(path.join(tmpdir(), "failed-reading-"));
+  try {
+    writeFileSync(path.join(root, "step.mjs"), "");
+    const quiet = { ...registry, rebuild_sequence: registry.rebuild_sequence.map(({ id, after }) => ({ id, after, command: ["step.mjs"] })) };
+    const pass = (keep) => {
+      const kept = stepsToKeep(registry, keep);
+      return { steps: runRebuildSequence(quiet, root, process.env, { keepSteps: kept, inputBlockers: inputsStillMissing(blockers, kept) }).results };
+    };
+    const reads = stepDatasets(registry, ROOT);
+    const first = planHoldBack(pass([]), { reads, moved: ["rules-domain", "council-matters"] });
+    assert.deepEqual([first.new, first.keep, first.hold], [true, ["staffing-exams"], []]);
+    assert.match(first.failed[0].reason, /its input staffing-exams was not acquired/);
+    const second = pass(first.keep);
+    assert.deepEqual(second.steps.filter(({ status }) => status !== "succeeded").map(({ id }) => id).sort(), ["list-depth-closed-exams", "staffing-exams"]);
+    assert.equal(planHoldBack(second, { ...first, reads, moved: ["rules-domain", "council-matters"] }).new, false);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("a step whose input is named after a step that worked counts as failed", () => {
+  const receipt = { steps: [{ id: "agency-demand-hierarchy", status: "succeeded" }, { id: "pages", status: "skipped", blocked_by: "agency-demand-hierarchy" }] };
+  assert.deepEqual(planHoldBack(receipt, { reads: new Map(), moved: [] }).keep, ["pages"]);
 });
 
 test("the exam step of the real registry holds back exams alone", () => {
