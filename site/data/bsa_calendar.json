@@ -1,10 +1,11 @@
 {
   "schema": "cityscroll.bsa_calendar_materialization.v1",
-  "generated_at": "2026-12-16T03:06:15.842Z",
+  "generated_at": "2026-12-31T07:21:39.123Z",
   "source": {
     "system": "bsa_calendar",
     "url": "https://www.nyc.gov/site/bsa/public-hearings/upcoming-hearing-info.page",
-    "agenda_url": "https://www.nyc.gov/assets/bsa/downloads/pdf/lineup/december_14_15_2026_public_hearing.pdf"
+    "agenda_url": null,
+    "announcement": "Monday, January 11, 2027 & Tuesday January 12, 2027, Public Hearing Agenda begins at 10:00 a.m. (will be released the week prior to the hearing)"
   },
   "rows": [
     {
@@ -633,6 +634,302 @@
         },
         "excerpt": "December 15th, 2026, 10:00 AM",
         "source_url": "https://www.nyc.gov/assets/bsa/downloads/pdf/lineup/december_14_15_2026_public_hearing.pdf"
+      }
+    },
+    {
+      "object_type": "meeting",
+      "schema": "cityscroll.bsa_calendar.v1",
+      "meeting_id": "meeting:bsa_calendar:bsa-2027-01-11",
+      "source_keys": [
+        {
+          "source_system": "bsa_calendar",
+          "key_type": "bsa_session_id",
+          "value": "bsa-2027-01-11"
+        }
+      ],
+      "publisher_identifier": "bsa-2027-01-11",
+      "title": "Board of Standards and Appeals hearing — 2027-01-11",
+      "event_date": "2027-01-11T10:00:00",
+      "event_end": null,
+      "schedule": {
+        "schema": "cityscroll.meeting_schedule.v1",
+        "starts_at": "2027-01-11T10:00:00",
+        "timezone": "America/New_York",
+        "precision": "exact_time",
+        "basis": "publisher_document",
+        "source_url": "https://www.nyc.gov/site/bsa/public-hearings/upcoming-hearing-info.page",
+        "observed_at": null,
+        "raw_date": "2027-01-11",
+        "raw_time": "10:00:00",
+        "status": "resolved"
+      },
+      "meeting_family": "bsa_session_v1",
+      "activity": "observe",
+      "attendance_mode": null,
+      "speaking_rights": "unknown",
+      "observer_access": {
+        "watch_url": "https://www.youtube.com/@NYCBSA",
+        "remote_join_url": null
+      },
+      "access_steps": [
+        {
+          "kind": "observer_instructions",
+          "destination": "https://www.nyc.gov/site/bsa/public-hearings/public-hearing-format.page",
+          "required": true,
+          "effort": "open_details",
+          "source_url": "https://www.nyc.gov/site/bsa/public-hearings/public-hearing-format.page"
+        }
+      ],
+      "venue": null,
+      "location_assertions": [
+        {
+          "schema": "cityscroll.meeting_location_assertion.v1",
+          "assertion_id": "location_assertion:meeting:bsa_calendar:bsa-2027-01-11::venue::venue::1",
+          "meeting_id": "meeting:bsa_calendar:bsa-2027-01-11",
+          "record_id": "bsa-2027-01-11",
+          "role": "venue",
+          "validity": "unlocated",
+          "attendance_meaning": "not_stated",
+          "original_address": null,
+          "venue_name": null,
+          "components": null,
+          "wrapper": null,
+          "source_field": "venue",
+          "source_passage": null,
+          "passage_locator": null,
+          "passage_text_sha256": null,
+          "source_receipt": {
+            "schema": "cityscroll.document_processing_receipt.v1",
+            "status": "ok",
+            "parser": "bsa_hearing_announcement_v1",
+            "publication_date": null,
+            "source_url": "https://www.nyc.gov/site/bsa/public-hearings/upcoming-hearing-info.page"
+          }
+        }
+      ],
+      "participation": {
+        "links": [
+          {
+            "label": "BSA attendance procedures",
+            "url": "https://www.nyc.gov/site/bsa/public-hearings/procedures-for-attendance.page"
+          }
+        ],
+        "remote_join_url": null,
+        "emails": [],
+        "phones": [],
+        "source_url": null
+      },
+      "committee": null,
+      "agency": null,
+      "board_name": null,
+      "description": null,
+      "search_text": "Board of Standards and Appeals hearing — 2027-01-11",
+      "affected_area": null,
+      "agenda_items": [],
+      "phases": [
+        {
+          "id": "bsa-2027-01-11:executive-review",
+          "kind": "executive_review",
+          "state": "observation",
+          "access": "watch"
+        },
+        {
+          "id": "bsa-2027-01-11:public-hearing",
+          "kind": "public_hearing",
+          "state": "applicant_response_and_public_testimony",
+          "access": "register_to_testify"
+        }
+      ],
+      "agenda_url": null,
+      "meeting_documents": [],
+      "source_url": "https://www.nyc.gov/site/bsa/public-hearings/upcoming-hearing-info.page",
+      "source_system": "bsa_calendar",
+      "meeting_origin": "unknown",
+      "source_receipt": {
+        "schema": "cityscroll.document_processing_receipt.v1",
+        "status": "ok",
+        "parser": "bsa_hearing_announcement_v1",
+        "publication_date": null,
+        "source_url": "https://www.nyc.gov/site/bsa/public-hearings/upcoming-hearing-info.page"
+      },
+      "join_status": "unknown",
+      "institution_refs": {
+        "agency_ref": null,
+        "board_ref": null
+      },
+      "compatibility": {
+        "legacy_notice_href": null,
+        "legacy_fragment_href": null,
+        "publisher_href": "https://www.nyc.gov/site/bsa/public-hearings/upcoming-hearing-info.page"
+      },
+      "request_id": null,
+      "source_record_id": null,
+      "board_id": null,
+      "sequence": 0,
+      "source_span": {
+        "page": null,
+        "start": 8,
+        "end": 24
+      },
+      "publication_date": null,
+      "notice_id": null,
+      "remote_registration_url": null,
+      "source_entry_evidence": {
+        "locator": {
+          "type": "agenda_session_header",
+          "date": "2027-01-11",
+          "time": "10:00 a.m."
+        },
+        "excerpt": "January 11, 2027, 10:00 a.m.",
+        "source_url": "https://www.nyc.gov/site/bsa/public-hearings/upcoming-hearing-info.page"
+      }
+    },
+    {
+      "object_type": "meeting",
+      "schema": "cityscroll.bsa_calendar.v1",
+      "meeting_id": "meeting:bsa_calendar:bsa-2027-01-12",
+      "source_keys": [
+        {
+          "source_system": "bsa_calendar",
+          "key_type": "bsa_session_id",
+          "value": "bsa-2027-01-12"
+        }
+      ],
+      "publisher_identifier": "bsa-2027-01-12",
+      "title": "Board of Standards and Appeals hearing — 2027-01-12",
+      "event_date": "2027-01-12T10:00:00",
+      "event_end": null,
+      "schedule": {
+        "schema": "cityscroll.meeting_schedule.v1",
+        "starts_at": "2027-01-12T10:00:00",
+        "timezone": "America/New_York",
+        "precision": "exact_time",
+        "basis": "publisher_document",
+        "source_url": "https://www.nyc.gov/site/bsa/public-hearings/upcoming-hearing-info.page",
+        "observed_at": null,
+        "raw_date": "2027-01-12",
+        "raw_time": "10:00:00",
+        "status": "resolved"
+      },
+      "meeting_family": "bsa_session_v1",
+      "activity": "observe",
+      "attendance_mode": null,
+      "speaking_rights": "unknown",
+      "observer_access": {
+        "watch_url": "https://www.youtube.com/@NYCBSA",
+        "remote_join_url": null
+      },
+      "access_steps": [
+        {
+          "kind": "observer_instructions",
+          "destination": "https://www.nyc.gov/site/bsa/public-hearings/public-hearing-format.page",
+          "required": true,
+          "effort": "open_details",
+          "source_url": "https://www.nyc.gov/site/bsa/public-hearings/public-hearing-format.page"
+        }
+      ],
+      "venue": null,
+      "location_assertions": [
+        {
+          "schema": "cityscroll.meeting_location_assertion.v1",
+          "assertion_id": "location_assertion:meeting:bsa_calendar:bsa-2027-01-12::venue::venue::1",
+          "meeting_id": "meeting:bsa_calendar:bsa-2027-01-12",
+          "record_id": "bsa-2027-01-12",
+          "role": "venue",
+          "validity": "unlocated",
+          "attendance_meaning": "not_stated",
+          "original_address": null,
+          "venue_name": null,
+          "components": null,
+          "wrapper": null,
+          "source_field": "venue",
+          "source_passage": null,
+          "passage_locator": null,
+          "passage_text_sha256": null,
+          "source_receipt": {
+            "schema": "cityscroll.document_processing_receipt.v1",
+            "status": "ok",
+            "parser": "bsa_hearing_announcement_v1",
+            "publication_date": null,
+            "source_url": "https://www.nyc.gov/site/bsa/public-hearings/upcoming-hearing-info.page"
+          }
+        }
+      ],
+      "participation": {
+        "links": [
+          {
+            "label": "BSA attendance procedures",
+            "url": "https://www.nyc.gov/site/bsa/public-hearings/procedures-for-attendance.page"
+          }
+        ],
+        "remote_join_url": null,
+        "emails": [],
+        "phones": [],
+        "source_url": null
+      },
+      "committee": null,
+      "agency": null,
+      "board_name": null,
+      "description": null,
+      "search_text": "Board of Standards and Appeals hearing — 2027-01-12",
+      "affected_area": null,
+      "agenda_items": [],
+      "phases": [
+        {
+          "id": "bsa-2027-01-12:executive-review",
+          "kind": "executive_review",
+          "state": "observation",
+          "access": "watch"
+        },
+        {
+          "id": "bsa-2027-01-12:public-hearing",
+          "kind": "public_hearing",
+          "state": "applicant_response_and_public_testimony",
+          "access": "register_to_testify"
+        }
+      ],
+      "agenda_url": null,
+      "meeting_documents": [],
+      "source_url": "https://www.nyc.gov/site/bsa/public-hearings/upcoming-hearing-info.page",
+      "source_system": "bsa_calendar",
+      "meeting_origin": "unknown",
+      "source_receipt": {
+        "schema": "cityscroll.document_processing_receipt.v1",
+        "status": "ok",
+        "parser": "bsa_hearing_announcement_v1",
+        "publication_date": null,
+        "source_url": "https://www.nyc.gov/site/bsa/public-hearings/upcoming-hearing-info.page"
+      },
+      "join_status": "unknown",
+      "institution_refs": {
+        "agency_ref": null,
+        "board_ref": null
+      },
+      "compatibility": {
+        "legacy_notice_href": null,
+        "legacy_fragment_href": null,
+        "publisher_href": "https://www.nyc.gov/site/bsa/public-hearings/upcoming-hearing-info.page"
+      },
+      "request_id": null,
+      "source_record_id": null,
+      "board_id": null,
+      "sequence": 1,
+      "source_span": {
+        "page": null,
+        "start": 35,
+        "end": 51
+      },
+      "publication_date": null,
+      "notice_id": null,
+      "remote_registration_url": null,
+      "source_entry_evidence": {
+        "locator": {
+          "type": "agenda_session_header",
+          "date": "2027-01-12",
+          "time": "10:00 a.m."
+        },
+        "excerpt": "January 12, 2027, 10:00 a.m.",
+        "source_url": "https://www.nyc.gov/site/bsa/public-hearings/upcoming-hearing-info.page"
       }
     }
   ]

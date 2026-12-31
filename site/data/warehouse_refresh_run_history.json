@@ -1,18 +1,18 @@
 {
   "schema": "cityscroll.first_class_refresh_run_history.v1",
-  "generated_at": "2026-12-29T17:42:05.654Z",
+  "generated_at": "2026-12-31T17:56:47.874Z",
   "run": {
-    "run_id": "local:2026-12-29T17:42:05.654Z",
+    "run_id": "local:2026-12-31T17:56:47.874Z",
     "github_run_id": null,
     "run_url": null,
     "trigger": "schedule",
-    "started_at": "2026-12-29T12:27:47Z",
-    "finished_at": "2026-12-29T17:42:05.654Z",
-    "code_revision": "e8d4598f5bad153fcfbb15d8835c5f8d01d9da15"
+    "started_at": "2026-12-31T06:07:26Z",
+    "finished_at": "2026-12-31T17:56:47.874Z",
+    "code_revision": "e0f8d2542584ed567d4f208ea1ede80b90c7976f"
   },
   "total": 15,
-  "due_count": 6,
-  "published_count": 0,
+  "due_count": 9,
+  "published_count": 7,
   "datasets": [
     {
       "id": "agency-procurement-history",
@@ -29,8 +29,8 @@
       "due": true,
       "acquisition_status": "succeeded",
       "builder_status": "not_applicable",
-      "rebuild_status": "failed",
-      "published": false
+      "rebuild_status": "succeeded",
+      "published": true
     },
     {
       "id": "city-record-pin-chain",
@@ -57,7 +57,7 @@
       "acquisition_status": "succeeded",
       "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
-      "published": false
+      "published": true
     },
     {
       "id": "contracts-open",
@@ -66,16 +66,16 @@
       "acquisition_status": "succeeded",
       "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
-      "published": false
+      "published": true
     },
     {
       "id": "contracts-resident-snapshot",
       "public_artifact_path": "site/data/money_resident_snapshot.json",
-      "due": false,
-      "acquisition_status": "not_due",
-      "builder_status": "not_due",
-      "rebuild_status": "not_applicable",
-      "published": false
+      "due": true,
+      "acquisition_status": "succeeded",
+      "builder_status": "not_applicable",
+      "rebuild_status": "succeeded",
+      "published": true
     },
     {
       "id": "community-board-committees",
@@ -120,7 +120,7 @@
       "acquisition_status": "not_due",
       "builder_status": "not_due",
       "rebuild_status": "not_applicable",
-      "published": false
+      "published": true
     },
     {
       "id": "staffing-hires",
@@ -129,28 +129,46 @@
       "acquisition_status": "succeeded",
       "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
-      "published": false
+      "published": true
     },
     {
       "id": "staffing-exams",
       "public_artifact_path": "site/data/staffing_exams.json",
-      "due": false,
-      "acquisition_status": "not_due",
-      "builder_status": "not_due",
-      "rebuild_status": "not_applicable",
+      "due": true,
+      "acquisition_status": "failed",
+      "builder_status": "skipped",
+      "rebuild_status": "skipped",
       "published": false
     },
     {
       "id": "upcoming-council-meetings",
       "public_artifact_path": "site/data/upcoming_council_meetings.json",
-      "due": false,
-      "acquisition_status": "not_due",
-      "builder_status": "not_due",
-      "rebuild_status": "not_applicable",
-      "published": false
+      "due": true,
+      "acquisition_status": "succeeded",
+      "builder_status": "succeeded",
+      "rebuild_status": "succeeded",
+      "published": true
     }
   ],
   "prior_runs": [
+    {
+      "run_id": "local:2026-12-30T21:13:10.739Z",
+      "trigger": "schedule",
+      "started_at": "2026-12-30T17:52:59Z",
+      "finished_at": "2026-12-30T21:13:10.739Z",
+      "due_count": 9,
+      "published_count": 3,
+      "receipt_sha256": "sha256:ca5d27aa7a9670d302967aa190ea2ed3ee79008d45be1001cba224d8bc74f726"
+    },
+    {
+      "run_id": "local:2026-12-29T17:42:05.654Z",
+      "trigger": "schedule",
+      "started_at": "2026-12-29T12:27:47Z",
+      "finished_at": "2026-12-29T17:42:05.654Z",
+      "due_count": 6,
+      "published_count": 0,
+      "receipt_sha256": "sha256:79b5bf868b8df3c1ed003eedd912c5ef52fa46270144dbf3a00cf769fbd59b6a"
+    },
     {
       "run_id": "local:2026-12-29T10:38:56.577Z",
       "trigger": "schedule",

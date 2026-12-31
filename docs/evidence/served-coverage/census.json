@@ -71,7 +71,7 @@
       "vintage_field": "sources.city_record.generated_at",
       "vintage_basis": "single",
       "state": "measured",
-      "value": 1225,
+      "value": 1229,
       "reason": null
     },
     {
@@ -104,7 +104,7 @@
       "vintage_field": "generated_at",
       "vintage_basis": "single",
       "state": "measured",
-      "value": 15,
+      "value": 16,
       "reason": null
     },
     {
@@ -115,7 +115,7 @@
       "vintage_field": "retrieved_at",
       "vintage_basis": "single",
       "state": "measured",
-      "value": 215,
+      "value": 221,
       "reason": null
     },
     {
@@ -126,7 +126,7 @@
       "vintage_field": "generated_at",
       "vintage_basis": "single",
       "state": "measured",
-      "value": 2190,
+      "value": 2207,
       "reason": null
     },
     {
@@ -633,7 +633,7 @@
           {
             "unit_id": "public-meetings",
             "route": "/browse/meetings/",
-            "served_records": 1225,
+            "served_records": 1229,
             "evidence_vintage": "2026-12-10T22:52:06.314Z"
           },
           {
@@ -646,13 +646,13 @@
             "unit_id": "rules",
             "route": "/browse/rules/",
             "served_records": 90,
-            "evidence_vintage": "2026-12-27T15:40:12.171Z"
+            "evidence_vintage": "2026-12-31T07:20:10.198Z"
           },
           {
             "unit_id": "staffing-notices",
             "route": "/browse/staffing/",
             "served_records": 80,
-            "evidence_vintage": "2026-12-27T15:40:44.930Z"
+            "evidence_vintage": "2026-12-31T07:20:38.147Z"
           }
         ]
       }
@@ -1077,7 +1077,7 @@
             "unit_id": "agencies",
             "route": "/browse/people/",
             "served_records": 89,
-            "evidence_vintage": "2026-08-06T00:00:00.000Z"
+            "evidence_vintage": "2026-08-11T21:12:40.677Z"
           }
         ]
       }
@@ -1092,8 +1092,8 @@
           {
             "unit_id": "meeting-outcomes",
             "route": "/browse/meetings/",
-            "served_records": 15,
-            "evidence_vintage": "2026-12-06T10:35:06.524Z"
+            "served_records": 16,
+            "evidence_vintage": "2026-12-30T08:00:13.076Z"
           },
           {
             "unit_id": "committee-memberships",
@@ -1114,13 +1114,13 @@
           {
             "unit_id": "officials",
             "route": "/browse/people/",
-            "served_records": 215,
-            "evidence_vintage": "2026-12-10T22:55:11.776Z"
+            "served_records": 221,
+            "evidence_vintage": "2026-12-31T11:47:08.326Z"
           },
           {
             "unit_id": "organizations",
             "route": "/browse/people/",
-            "served_records": 2190,
+            "served_records": 2207,
             "evidence_vintage": "2026-12-04T15:20:09.000Z"
           }
         ]

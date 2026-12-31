@@ -3,7 +3,7 @@
   "domain": "people",
   "title": "People domain observations for entity intelligence",
   "description": "Person-level Legistar votes for the full current City Council session, read from the publisher's own item-level records. Exact numeric person ids only; aggregate-only and name-only rows are excluded.",
-  "retrieved_at": "2026-12-29T09:01:13.286Z",
+  "retrieved_at": "2026-12-31T07:15:03.576Z",
   "source": {
     "system": "legistar",
     "read_model": "meeting-outcomes:materialized:v4",
@@ -684682,5 +684682,5 @@
       "event_date": "2026-01-07"
     }
   ],
-  "materialization_receipt": "site/data/legistar_sources/verification_receipts/official_roll_call_session_2026-12-29.json"
+  "materialization_receipt": "site/data/legistar_sources/verification_receipts/official_roll_call_session_2026-12-31.json"
 }
