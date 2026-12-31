@@ -78,7 +78,7 @@ writeFileSync(${JSON.stringify(output)}, ${JSON.stringify(inputs)}.map((file) =>
 test("a failed step holds back its own dataset with its old date, and the others are delivered", () => night(({ settle, read, git }) => {
   const settled = settle("exams");
   assert.deepEqual([settled.keep, settled.hold], [["exams"], ["staffing-exams"]]);
-  assert.deepEqual(settled.seen[0].failed, [{ step: "exams", reason: "exit 1", datasets: ["staffing-exams"] }]);
+  assert.deepEqual(settled.seen[0].failed, [{ step: "exams", reason: "exit 1", datasets: ["staffing-exams"], unread: [] }]);
   assert.equal(settled.seen.length, 2, "the second pass had no new failure");
   assert.deepEqual([read(EXAMS), read(PAGES.exams)], ["last night", "last night"], "the half-written page is gone too");
   // The list worked. Rebuilt with a new stamp, it would no longer be the one the kept page was made from.
@@ -145,6 +145,7 @@ test("an exam reading that failed holds back the exam steps, and every other ste
     const first = planHoldBack(pass([]), { reads, moved: ["rules-domain", "council-matters"] });
     assert.deepEqual([first.new, first.keep, first.hold], [true, ["staffing-exams"], []]);
     assert.match(first.failed[0].reason, /its input staffing-exams was not acquired/);
+    assert.deepEqual(first.unread, ["staffing-exams"], "the night can name the dataset that stayed behind");
     const second = pass(first.keep);
     assert.deepEqual(second.steps.filter(({ status }) => status !== "succeeded").map(({ id }) => id).sort(), ["list-depth-closed-exams", "staffing-exams"]);
     assert.equal(planHoldBack(second, { ...first, reads, moved: ["rules-domain", "council-matters"] }).new, false);
