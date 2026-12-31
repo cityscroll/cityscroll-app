@@ -162,14 +162,16 @@ export function movedDatasets(root, { taken = [], datasets = NIGHT_DATASETS } = 
  *
  * A dataset and a step can share a name: the exam lists and the step that builds from them are both
  * `staffing-exams`. So a step waited only when what blocked it is an earlier step of the receipt that did
- * not succeed, and the rebuild marks a missing input as one. On December 31, 2026 the exam step was read as
- * waiting for itself, nothing was held back, and the 31 steps behind it stopped the night.
+ * not succeed. On December 31, 2026 the exam step was read as waiting for itself, nothing was held back,
+ * and the 31 steps behind it stopped the night. A later step missing that same input waits as well: once
+ * the step of that name keeps its previous output the input is the previous copy, and the rebuild no
+ * longer counts it missing (`inputsStillMissing`).
  */
 export function planHoldBack(receipt, { keep = [], hold = [], reads, moved }) {
   const unfinished = new Set();
   const failed = [];
   for (const step of receipt.steps) {
-    const waited = !step.blocked_by_input && unfinished.has(step.blocked_by);
+    const waited = unfinished.has(step.blocked_by);
     if (step.status === "failed" || (step.status === "skipped" && step.blocked_by && !waited)) failed.push(step);
     if (step.status !== "succeeded") unfinished.add(step.id);
   }

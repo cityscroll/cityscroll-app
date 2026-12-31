@@ -236,14 +236,14 @@ test("a step blocked by its own input of the same name is held back, and the 31 
   assert.equal(receipt.steps.filter(({ status }) => status === "skipped").length, 32);
   const plan = planHoldBack(receipt, { reads: stepDatasets(registry, ROOT), moved: ["staffing-exams"] });
   assert.deepEqual([plan.new, plan.keep, plan.hold], [true, ["staffing-exams"], ["staffing-exams"]]);
-  assert.deepEqual(plan.failed, [{ step: "staffing-exams", reason: "its input staffing-exams was not acquired", datasets: ["staffing-exams"] }]);
+  assert.deepEqual(plan.failed, [{ step: "staffing-exams", reason: "its input staffing-exams was not acquired", datasets: ["staffing-exams"], unread: ["staffing-exams"] }]);
 });
 
 test("a dataset named like an earlier step that succeeded still holds back the step it blocked", () => night(({ registry, root, read }) => {
   // `both` reads rules and appeals; tonight its rules input could not be acquired, and the dataset is named like the step `rules`.
   const run = (keep) => runRebuildSequence(registry, root, process.env, { keepSteps: new Set(keep), inputBlockers: new Map([["both", "rules"]]) }).results;
   const receipt = writeRebuildReceipt(root, run([]), { receiptPath: ".git/receipt.json" });
-  assert.deepEqual(receipt.steps.map(({ id, status }) => [id, status]), [["exams", "succeeded"], ["rules", "succeeded"], ["bsa", "succeeded"], ["both", "skipped"]]);
+  assert.deepEqual(receipt.steps.map(({ id, status }) => [id, status]), [["list", "succeeded"], ["exams", "succeeded"], ["rules", "succeeded"], ["bsa", "succeeded"], ["both", "skipped"]]);
   const plan = planHoldBack(receipt, { reads: stepDatasets(registry, root), moved: movedDatasets(root) });
   assert.deepEqual(plan.keep, ["both"]);
   assert.equal(plan.failed[0].reason, "its input rules was not acquired");
