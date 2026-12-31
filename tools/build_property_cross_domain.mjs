@@ -633,6 +633,8 @@ function collectCorpus(root, propertyObsDoc) {
           bbl_count: propertyObsDoc.bbl_count,
           property_count: propertyObsDoc.property_count,
           source_generated_at: propertyObsDoc.source_generated_at,
+          // The Parcels rows are as old as the oldest of these. The garden lots are dated by their nightly check.
+          input_dates: inputDates(propertyObsDoc),
         }
       : null,
   };
@@ -684,6 +686,17 @@ function publishPropertyObservations(doc) {
     "content_evidence_newest_start_date",
     doc.content_evidence_newest_start_date,
   );
+}
+
+/** The day each source of this file was read, or null for one that does not say. */
+function inputDates(propertyObservations) {
+  const read = (name) => loadJsonIfExists(join(ROOT, `site/data/${name}.json`))?.materialized_at || null;
+  return {
+    property_notices: propertyObservations?.acquired_at || null,
+    land_project_lots: read("zap_bbl_warehouse_lookup"),
+    land_projects: read("zap_projects_warehouse_lookup"),
+    contract_awards: read("ocp_awards_warehouse_lookup"),
+  };
 }
 
 async function main() {

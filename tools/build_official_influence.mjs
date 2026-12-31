@@ -111,7 +111,7 @@ function buildLobbyLookup(args, personHubLookup) {
   if (linked && (links?.schema !== LINKS_SCHEMA || !Array.isArray(links.links))) {
     throw new Error("invalid lobbying client-to-vendor links");
   }
-  return buildLobbyInfluenceLookup({
+  const lookup = buildLobbyInfluenceLookup({
     lobbyGroups: retainedLobbyGroups(lobbyDir, manifest),
     personHubLookup,
     fundingRows: funding.shards.flatMap(({ path: file }) => readJson(path.join(fundingDir, file))),
@@ -119,6 +119,8 @@ function buildLobbyLookup(args, personHubLookup) {
     vendorLinks: links?.links,
     retrievedAt: manifest.as_of,
   });
+  // The funding list is read on its own schedule, so its day is kept beside the reports'.
+  return { ...lookup, council_funding_read_at: funding.observed_at };
 }
 
 async function sodaPage(base, { where, select, order, limit, offset }) {

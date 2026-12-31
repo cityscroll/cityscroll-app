@@ -45,7 +45,7 @@ export async function readRecordDates(fetchImpl = fetch) {
 /** Rows in reading order: out of date first, then unchecked, then current. */
 export function recordDateRows(dates) {
   const rows = dates.filter((date) => RECORD_KINDS[date.kind])
-    .map(({ kind, last_read_at: readAt, state, register, not_read: notRead }) => ({ ...RECORD_KINDS[kind], kind, last_read_at: readAt, state, ...(register ? { register } : {}), ...(notRead ? { not_read: notRead } : {}) }));
+    .map(({ kind, last_read_at: readAt, state, register, not_read: notRead, inputs }) => ({ ...RECORD_KINDS[kind], kind, last_read_at: readAt, state, ...(register ? { register } : {}), ...(notRead ? { not_read: notRead } : {}), ...(inputs ? { inputs } : {}) }));
   return STATES.flatMap(({ id }) => rows.filter((row) => row.state === id));
 }
 
@@ -64,12 +64,15 @@ export function registerNotes({ publisher_changed_at: changed, copy_read_at: rea
 export const leftOutNotes = (sources = []) => sources.map(({ board, copy_from: copy, measured_at: on, reason }) => (
   `Not counting ${board}: its site answered with ${reason} on ${plainDate(on)}. Our copy is from ${copy ? plainDate(copy) : "an earlier day"}.`));
 
+/** A row built from several sources gives the day of each. */
+export const inputNotes = (inputs) => (inputs ? [`Built from ${inputs.map(({ name, last_read_at: at }) => `${name} (${at ? plainDate(at) : "no date yet"})`).join(", ")}.`] : []);
+
 function renderRow(row) {
   const state = STATES.find(({ id }) => id === row.state);
   const day = row.last_read_at
     ? `<time datetime="${esc(row.last_read_at)}">${esc(plainDate(row.last_read_at))}</time>`
     : "Not known";
-  const readOn = [row.register ? `Checked ${day}` : day, ...(row.register ? registerNotes(row.register) : []).map(esc), ...leftOutNotes(row.not_read).map(esc)].join("<br>");
+  const readOn = [row.register ? `Checked ${day}` : day, ...(row.register ? registerNotes(row.register) : []).map(esc), ...inputNotes(row.inputs).map(esc), ...leftOutNotes(row.not_read).map(esc)].join("<br>");
   return `<tr data-record-kind="${esc(row.kind)}" data-state="${esc(row.state)}"><th scope="row">${esc(row.label)}</th>`
     + `<td data-label="We last read it">${readOn}</td>`
     + `<td data-label="The City updates it">${esc(row.city_updates)}</td>`

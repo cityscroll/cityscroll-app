@@ -2,6 +2,7 @@
   "schema_version": 1,
   "version": "property_ll48_lookup_v1",
   "observed_at": "2025-09-17",
+  "read_at": "2026-12-31T06:50:54.362Z",
   "source": {
     "id": "suitability-city-owned-leased-property-ll48",
     "dataset_id": "4e2n-s75z",
@@ -10,7 +11,7 @@
     "join_key": "bbl"
   },
   "eligible_bbl_count": 320,
-  "linked_bbl_count": 23,
+  "linked_bbl_count": 22,
   "rows": [
     {
       "bbl": "1000730008",
@@ -386,26 +387,6 @@
       "provenance": {
         "source_system": "socrata:4e2n-s75z",
         "source_record_id": "4e2n-s75z:bbl:3044480001",
-        "source_fields": [
-          "bbl"
-        ],
-        "basis": "exact_bbl"
-      }
-    },
-    {
-      "bbl": "4158500006",
-      "parcel_name": "EDGEMERE URA, SITE #31",
-      "address": "BEACH 41 STREET",
-      "agency": "HPD",
-      "current_uses": "NO USE-VACANT LAND;FINAL COMMITMNT-DISP",
-      "potential_urban_ag": "Not Suitable",
-      "total_area": "19100",
-      "land_use_category": "11",
-      "source_url": "https://data.cityofnewyork.us/d/4e2n-s75z",
-      "_source_observed_at": "2025-09-17",
-      "provenance": {
-        "source_system": "socrata:4e2n-s75z",
-        "source_record_id": "4e2n-s75z:bbl:4158500006",
         "source_fields": [
           "bbl"
         ],

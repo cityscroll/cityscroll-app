@@ -1,8 +1,8 @@
 // GET /record-dates?of=<reading>: when the records behind one connector tool
 // or a published release were last read from the City.
 
-import { checkedDate, oldestPerKind, recordDate, registerDate } from "../../capabilities/record_dates.mjs";
-import { RECORD_DATE_READINGS, SOURCE_CHECKS, SOURCE_CHECKS_PATH } from "../../capabilities/record_date_readings.mjs";
+import { checkedDate, inputsDate, oldestPerKind, recordDate, registerDate } from "../../capabilities/record_dates.mjs";
+import { RECORD_DATE_READINGS, ROW_INPUTS, SOURCE_CHECKS, SOURCE_CHECKS_PATH } from "../../capabilities/record_date_readings.mjs";
 import { readDataPlaneJson } from "./lib/data_plane_json.mjs";
 import { createChannelManifestLoader } from "./lib/data_plane_origin.mjs";
 import { loadEntityIntelligenceMeta } from "./lib/entity_intelligence_read_model.mjs";
@@ -65,17 +65,24 @@ async function fileDate(kind, { path, field, changed }, check, readFile, env, no
   return checkedDate(kind, readAt, changed ? { checked_at: readAt, publisher_changed_at: statedDate(document, changed) } : check, { nowMs });
 }
 
+/** A row built from several sources, dated by the file it is built into and by the check of each source. */
+async function rowFromInputs(kind, checks, readFile, env, nowMs) {
+  const { path, inputs } = ROW_INPUTS[kind];
+  const document = await readFile(path, env).catch(() => null);
+  return inputsDate(kind, inputs.map((input) => ({ ...input, read_at: document && input.read_at(document), check: checks?.[input.check] })), { nowMs });
+}
+
 export async function handleRecordDates(request, env, { call = callTool, readHead = readGroupHead, readFile = readServedFile, nowMs = Date.now() } = {}) {
   if (request.method !== "GET" && request.method !== "HEAD") return json({ error: "Method not allowed" }, 405, "no-store");
   const id = new URL(request.url).searchParams.get("of");
   const reading = RECORD_DATE_READINGS.find((candidate) => candidate.id === id);
   if (!reading) return json({ error: "unknown reading", readings: RECORD_DATE_READINGS.map((candidate) => candidate.id) }, 404, "no-store");
   // Until the checks are published, or when they cannot be read, a row keeps the day its copy was read.
-  const checks = reading.kinds.some((kind) => SOURCE_CHECKS[kind]) ? (await readFile(SOURCE_CHECKS_PATH, env).catch(() => null))?.checks : null;
+  const checks = reading.kinds.some((kind) => SOURCE_CHECKS[kind] || ROW_INPUTS[kind]) ? (await readFile(SOURCE_CHECKS_PATH, env).catch(() => null))?.checks : null;
   const releaseDate = (kind, releaseId) => checkedDate(kind, releaseIdTimestamp(releaseId), checks?.[SOURCE_CHECKS[kind]], { nowMs });
   try {
     if (reading.files) {
-      const dates = await Promise.all(Object.entries(reading.files).map(([kind, file]) => fileDate(kind, file, checks?.[SOURCE_CHECKS[kind]], readFile, env, nowMs)));
+      const dates = await Promise.all(Object.entries(reading.files).map(([kind, file]) => ROW_INPUTS[kind] ? rowFromInputs(kind, checks, readFile, env, nowMs) : fileDate(kind, file, checks?.[SOURCE_CHECKS[kind]], readFile, env, nowMs)));
       const complete = dates.every((date) => date.last_read_at);
       return json({ schema: RECORD_DATES_SCHEMA, reading: id, record_dates: dates }, 200, complete ? CACHE_CONTROL : "no-store");
     }
@@ -88,7 +95,8 @@ export async function handleRecordDates(request, env, { call = callTool, readHea
     if (reading.datasets) {
       const published = (await loadChannel(env.DATA_PLANE, channelOf(env)))?.datasets;
       if (!published) throw new Error("published dataset list unavailable");
-      const dates = Object.entries(reading.datasets).map(([dataset, kind]) => releaseDate(kind, published[dataset]?.release_id));
+      const dates = await Promise.all(Object.entries(reading.datasets).map(([dataset, kind]) => (
+        ROW_INPUTS[kind] ? rowFromInputs(kind, checks, readFile, env, nowMs) : releaseDate(kind, published[dataset]?.release_id))));
       return json({ schema: RECORD_DATES_SCHEMA, reading: id, record_dates: dates }, 200, CACHE_CONTROL);
     }
     if (reading.store === "payroll_titles") {
