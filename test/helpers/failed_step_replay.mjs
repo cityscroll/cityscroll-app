@@ -11,6 +11,10 @@
  *
  * Do the pull request's own checks pass on the files each leaves?
  *
+ * Then the same night with the reading failed instead, as when the City's site answers 503. The exam files stay
+ * the committed ones, and the refresh receipt says the reading failed. `skipped` counts the steps the first
+ * pass left out, and `held` is what the plan makes of them.
+ *
  * Frozen inputs: the committed files and the pinned releases this checkout names by content hash. The exam list
  * differs from the committed one only in its dates, set to a fixed day. One step reads a file the site serves;
  * it keeps its committed output in every pass, so the replay contacts nobody.
@@ -25,6 +29,7 @@ import { mkdirSync, openSync, closeSync, readFileSync, writeFileSync } from "nod
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { planHoldBack } from "../../tools/hold_back_failed_steps.mjs";
 import { readRegistry, stepsToKeep } from "../../ops/first-class-refresh/rebuild-committed-read-models.mjs";
 import { sha256Hex } from "../../tools/lib/linked_release_generation.mjs";
 
@@ -37,6 +42,7 @@ const REBUILD_RECEIPT = ".artifacts/first-class-rebuild-receipt.json";
 const LIST = "site/data/exam_sources/active_list_summary.json";
 const LAST_READ = "2026-12-01T00:00:00.000Z";
 const READS_LIVE = "legal-code-search";
+const READING = ".artifacts/failed-reading-replay-receipt.json";
 const LOGS = ".artifacts/failed-step-replay";
 export const REPLAY_INPUTS = Object.freeze([
   LIST,
@@ -111,6 +117,22 @@ function replay() {
   };
 }
 
+function failedReading() {
+  const { first_class_artifacts: artifacts } = JSON.parse(readFileSync(path.join(ROOT, "site/data/source_contracts.json"), "utf8"));
+  const { acquisition_command: command } = artifacts.find(({ id }) => id === "staffing-exams");
+  writeFileSync(path.join(ROOT, READING), JSON.stringify({ commands: [{ kind: "acquisition", command, artifact_paths: ["site/data/staffing_exams.json"], status: "failed", exit_code: 1 }] }));
+  const pass = (label, keep) => run(label, [REBUILD, "--rebuild-only", "--keep-steps", [READS_LIVE, ...keep].join(","), "--refresh-receipt", READING]);
+  pass("reading-first-pass", []);
+  const skipped = receipt().steps.filter((step) => step.blocked_by).length;
+  const { keep: held } = planHoldBack(receipt(), { reads: new Map(), moved: [] });
+  git("checkout", "--quiet", "HEAD", "--", ".");
+  if (run("reading-pins", ["tools/hydrate_r2_inputs.mjs", "--disposable-tree"]) !== 0) throw new Error("the pinned inputs could not be restored");
+  pass("reading-second-pass", held);
+  const unfinished = receipt().steps.filter((step) => step.status === "failed" || step.blocked_by).map((step) => step.id);
+  const kept = receipt().steps.filter((step) => step.skip_reason === "kept_prior_output" && step.id !== READS_LIVE).map((step) => step.id).sort();
+  return { first_pass: { skipped, held }, after: { unfinished, kept, checks: checks("reading-checks") } };
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   if (!process.argv.includes("--disposable-tree")) throw new Error("pass --disposable-tree: the replay rebuilds files in place");
   if (git("status", "--porcelain=v1", "--untracked-files=no").trim()) throw new Error("tracked files are edited in this tree");
@@ -118,6 +140,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   let result;
   try {
     result = replay();
+    git("checkout", "--quiet", "HEAD", "--", ".");
+    if (run("restore-pins", ["tools/hydrate_r2_inputs.mjs", "--disposable-tree"]) !== 0) throw new Error("the pinned inputs could not be restored");
+    result.failed_reading = failedReading();
   } finally {
     git("checkout", "--quiet", "HEAD", "--", ".");
   }
