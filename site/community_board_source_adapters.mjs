@@ -90,6 +90,13 @@ export const COMMUNITY_BOARD_ACQUISITION_USER_AGENT = "cityscroll-community-boar
 /** Words a wall shows a reader in place of the page. */
 const CHALLENGE_WORDS = /\b(?:verifying your browser before|checking your browser before|verify (?:that )?you are (?:a )?human|complete the (?:re)?captcha|request unsuccessful\. incapsula)/i;
 
+const BARE_REFUSAL = /<h1>\s*Access Denied\s*<\/h1>/i;
+/** Why a page was no answer. A bare refusal asks for nothing, so it is told apart from a challenge. */
+function refusalReason(text, contentType) {
+  if (!looksLikeChallengeHtml(text, contentType)) return null;
+  return BARE_REFUSAL.test(text) ? "access_denied" : "challenge_html";
+}
+
 /**
  * Challenge / access-denied HTML is a transport failure, not ordinary page copy.
  * A bare "challenge" match rejects publisher prose such as "identify challenges".
@@ -245,7 +252,8 @@ export function createBoundedCommunityBoardTransport(fetchImpl, options = {}) {
         totalBytes += bytes.length; if (totalBytes > cfg.maxBytes) throw new Error("whole_run_byte_limit_exceeded");
         const contentType = response.headers?.get?.("content-type") || null;
         const text = /text|json|html|javascript/i.test(contentType || "") ? new TextDecoder().decode(bytes) : "";
-        if (looksLikeChallengeHtml(text, contentType)) throw new Error("challenge_html");
+        const refusal = refusalReason(text, contentType);
+        if (refusal) throw new Error(refusal);
         if (init._expectedJson) { try { JSON.parse(text); } catch { throw new Error("malformed_json"); } }
         if (status < 200 || status >= 300) throw new Error(`http_${status || "error"}`);
         outcome = "ok"; break;
@@ -2138,7 +2146,7 @@ export async function fetchCommunityBoardSource(source = {}, { fetchImpl = globa
         content_type: contentType,
         content_length: length,
         content_sha256: contentSha256,
-        reason: !response.ok ? (["challenge_html", "not_modified_without_verified_cache", "redirect_limit_exceeded", "malformed_json"].includes(response.receipt?.reason) ? response.receipt.reason : "http_error") : length > limit ? "byte_limit_exceeded" : accessDenied ? "access_denied" : null,
+        reason: !response.ok ? (["challenge_html", "access_denied", "not_modified_without_verified_cache", "redirect_limit_exceeded", "malformed_json"].includes(response.receipt?.reason) ? response.receipt.reason : "http_error") : length > limit ? "byte_limit_exceeded" : accessDenied ? "access_denied" : null,
       }, source);
       lastReceipt = receipt;
       if (!response.ok || length > limit || accessDenied) continue;

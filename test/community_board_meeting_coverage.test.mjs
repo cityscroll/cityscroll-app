@@ -105,18 +105,12 @@ test("the coverage builder accounts for both roles across all 59 boards", async 
       counts[row.state] = (counts[row.state] || 0) + 1;
       return counts;
     }, {}),
-    { indexed: 49, "checked-empty": 49, unavailable: 5, "not-yet-checked": 15 },
+    { indexed: 53, "checked-empty": 49, unavailable: 5, "not-yet-checked": 11 },
   );
-  // A role covered by a retained snapshot is read from that snapshot. The build
-  // must not reach for the publisher page the snapshot exists because of.
-  const retained = index.receipts.filter((row) => row.retained_snapshot);
-  assert.ok(retained.length >= 1);
-  for (const row of retained) {
-    assert.equal(row.state, "indexed");
-    assert.equal(row.observed_receipt.observed_at, row.retained_snapshot.captured_at);
-    assert.ok(!requested.includes(row.source_url), `${row.source_url} was not fetched`);
-    assert.ok(!requested.includes(row.retained_snapshot.snapshot_url), "the retained capture is not refetched either");
-  }
+  // A board held from an archive is asked once each time, and its own page replaces the copy the day it can be read.
+  assert.equal(requested.filter((url) => url === "https://cb5.org/events/").length, 1);
+  assert.ok(!requested.some((url) => url.includes("web.archive.org")), "the archive is not asked");
+  assert.ok(index.receipts.every((row) => row.retained_snapshot === null));
   assert.equal(index.coverage.records_indexed, index.rows.length);
   assert.ok(index.rows.every((row) => row.source_role === "upcoming_meetings"));
   assert.ok(Object.values(index.source_records_by_board).flat().some((row) => row.source_role === "minutes"));

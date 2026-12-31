@@ -23,6 +23,7 @@ import { readCommunityBoardMeetingIndex } from "./lib/community_board_meeting_in
 import { readRetainedCommunityBoardSnapshots } from "./acquire_community_board_retained_snapshot.mjs";
 import { classifyCommunityBoardConveningBody } from "../site/community_board_full_board_lens.mjs";
 import { dedupeSharedMeetingRows } from "../site/shared_meeting_read_model.mjs";
+import { BOARD_WALLS, unreadableBoardFaults } from "../site/community_board_reads.mjs";
 import {
   knownLinkedEventUrlsFromHearingContext,
   publisherIdentityOf,
@@ -277,7 +278,30 @@ function sourceState(descriptor, result, records, observedAt) {
 
 export { sourceState as classifyCommunityBoardSourceRole };
 
-function sourceRoleReceipt(descriptor, result, records, observedAt) {
+/** The day a source was last read successfully. A failed attempt leaves the earlier day standing. */
+function lastReadAt(receipt, previous) {
+  return receipt.status === "ok" ? receipt.observed_at : previous?.last_read_at ?? null;
+}
+
+/** The latest anti-bot page met here. A successful reading ends it; any other failure proves nothing. */
+function measuredWall(receipt, previous) {
+  if (receipt.status === "ok") return null;
+  if (!BOARD_WALLS[receipt.reason]) return previous?.wall ?? null;
+  return { measured_at: receipt.observed_at, fetch_status: receipt.fetch_status || null, reason: receipt.reason };
+}
+
+function previousRoleReceipt(index, descriptor) {
+  const held = (index?.receipts || []).find((row) => (
+    row.board_id === descriptor.board_id && row.role === descriptor.source_role && row.source_url === (descriptor.url || null)));
+  if (!held || "last_read_at" in held) return held || null;
+  // An index written before this date was kept still says when each held record was seen.
+  const seen = (index.source_records_by_board?.[descriptor.board_id] || [])
+    .filter((record) => record.source_role === descriptor.source_role && record.observed_receipt?.status === "ok")
+    .map((record) => record.observed_receipt.observed_at).sort().at(-1);
+  return { ...held, last_read_at: held.observed_receipt?.status === "ok" ? held.observed_receipt.observed_at : seen ?? null };
+}
+
+function sourceRoleReceipt(descriptor, result, records, observedAt, { previous = null, attempt = null } = {}) {
   const receipt = sourceReceipt(descriptor, observedAt, result);
   const state = sourceState(descriptor, result, records, observedAt);
   const materialized = records.filter((record) => (
@@ -298,6 +322,8 @@ function sourceRoleReceipt(descriptor, result, records, observedAt) {
     state_reason: receipt.reason || (state === "checked-empty" ? "no_explicit_records" : null),
     observed_receipt: receipt,
     retained_snapshot: retainedSnapshotProvenance(descriptor),
+    last_read_at: lastReadAt(receipt, previous),
+    wall: measuredWall(attempt || receipt, previous),
     inventory_receipt: descriptor.verification || null,
     record_count: records.length,
     materialized_record_count: materialized.length,
@@ -419,6 +445,8 @@ function boardCoverageRows(inventory, receipts, materializedRows) {
       reason: receipt?.state_reason || null,
       source_url: receipt?.source_url || null,
       observed_at: receipt?.observed_receipt?.observed_at || null,
+      last_read_at: receipt?.last_read_at ?? null,
+      wall: receipt?.wall ?? null,
       record_count: receipt?.materialized_record_count ?? 0,
       retained_snapshot: receipt?.retained_snapshot || null,
     };
@@ -787,14 +815,22 @@ export async function buildCommunityBoardMeetingIndex({
   let fetched = 0;
   let eventDetailsFetched = 0;
   const allRecords = [];
-  for (const descriptor of descriptors) {
-    const contract = sourceAdapterContract(descriptor);
-    const retained = retainedSnapshotResult(descriptor);
+  for (const sourced of descriptors) {
+    const contract = sourceAdapterContract(sourced);
+    const previous = previousRoleReceipt(previousIndex, sourced);
+    // A copy from an archive stands only until its board can be read, so the board is asked once
+    // each time. What it answers is recorded, and the copy keeps its own date.
+    const attempt = sourced.retained_snapshot && contract && sourced.url
+      ? await fetchCommunityBoardSource(sourced, { fetchImpl, observedAt, extractPdfText: readCalendarPdf, committeeRegistry })
+      : null;
+    const opened = attempt?.receipt?.status === "ok" && attempt.records.length > 0;
+    const descriptor = opened ? { ...sourced, retained_snapshot: null, verification: { ...sourced.verification, fetchability: "machine_fetchable" } } : sourced;
+    const retained = opened ? null : retainedSnapshotResult(descriptor);
     const shouldFetch = !retained
       && Boolean(descriptor.url)
       && Boolean(contract)
       && descriptor.verification?.fetchability !== "browser_required";
-    const result = retained || (shouldFetch
+    const result = opened ? attempt : retained || (shouldFetch
       ? await fetchCommunityBoardSource(descriptor, {
         fetchImpl,
         observedAt,
@@ -802,7 +838,7 @@ export async function buildCommunityBoardMeetingIndex({
         committeeRegistry,
       })
       : { records: [], receipt: sourceReceipt(descriptor, observedAt) });
-    if (shouldFetch) fetched += 1;
+    if (shouldFetch || attempt) fetched += 1;
     let records = result.records.map((record) => {
       const enriched = {
         ...record,
@@ -853,7 +889,7 @@ export async function buildCommunityBoardMeetingIndex({
       eventDetailsFetched += Math.max(0, records.length - beforeRetention);
     }
     allRecords.push(...records);
-    const roleReceipt = sourceRoleReceipt(descriptor, result, records, observedAt);
+    const roleReceipt = sourceRoleReceipt(descriptor, result, records, observedAt, { previous, attempt: opened ? null : attempt?.receipt });
     if (preservePrevious && records.length) roleReceipt.retained_previous_records = records.length;
     receipts.push(roleReceipt);
     if (records.length) {
@@ -1003,12 +1039,15 @@ export function rematerializeCommunityBoardMeetingIndex({
   meetingGeographyMemberships = loadMeetingGeographyMembershipIndex(),
 } = {}) {
   const boardById = new Map((inventory.boards || []).map((board) => [board.id, board]));
-  const descriptors = sourceDescriptors(inventory, registry, retainedSnapshots);
   const knownLinked = knownLinkedEventUrlsFromHearingContext(hearingContext);
   const knownLinkedIds = new Set(knownLinked.map((row) => row.source_url));
+  // A board that has since been read keeps its own records, not the archive's copy.
+  const standing = new Map([...retainedSnapshots].filter(([, snapshot]) => !(committed.receipts || []).some((row) => (
+    row.board_id === snapshot.board_id && row.role === snapshot.source_role && row.state === "indexed" && !row.retained_snapshot))));
+  const descriptors = sourceDescriptors(inventory, registry, standing);
   const sourceRecordsByBoard = mergeRetainedSourceRecords(
     committed.source_records_by_board || {},
-    retainedSnapshots,
+    standing,
   );
   const asOfDay = asOfDayFrom(committed.generated_at);
   for (const [boardId, records] of Object.entries(sourceRecordsByBoard)) {
@@ -1033,7 +1072,9 @@ export function rematerializeCommunityBoardMeetingIndex({
   }
   const receipts = descriptors.map((descriptor) => {
     const retained = retainedSnapshotResult(descriptor);
-    if (retained) return sourceRoleReceipt(descriptor, retained, retained.records, committed.generated_at);
+    const previous = previousRoleReceipt(committed, descriptor);
+    // Nobody is asked here, so what the last reading measured stands.
+    if (retained) return { ...sourceRoleReceipt(descriptor, retained, retained.records, committed.generated_at), wall: previous?.wall ?? null };
     const committedReceipt = (committed.receipts || []).find((row) => (
       row.board_id === descriptor.board_id && row.role === descriptor.source_role
     ));
@@ -1042,7 +1083,7 @@ export function rematerializeCommunityBoardMeetingIndex({
     if (!committedReceipt || committedReceipt.state === "not-yet-checked") {
       return sourceRoleReceipt(descriptor, null, [], committed.generated_at);
     }
-    return { ...committedReceipt, retained_snapshot: committedReceipt.retained_snapshot ?? null };
+    return { ...committedReceipt, retained_snapshot: committedReceipt.retained_snapshot ?? null, last_read_at: previous?.last_read_at ?? null, wall: previous?.wall ?? null };
   });
   const observedAt = committed.generated_at;
   const byBoard = {};
@@ -1118,6 +1159,8 @@ if (process.argv[1] && import.meta.url === `file://${process.argv[1]}`) {
       ? rematerializeCommunityBoardMeetingIndex()
       : await buildCommunityBoardMeetingIndex();
     writeIndex(index);
+    // determinism-lint: allow clock a listed board needs a refusal measured within the last week
+    for (const fault of unreadableBoardFaults(index.board_coverage, Date.now())) console.warn(`unreadable boards: ${fault}`);
     console.log(`wrote ${index.coverage.records_indexed} indexed meetings across ${index.coverage.boards_indexed} boards`);
   }
 }

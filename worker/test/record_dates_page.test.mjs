@@ -144,6 +144,19 @@ test("every release a row is dated by belongs to the group that is asked for it"
   }
 });
 
+test("a board we cannot read is named beside the date, with the refusal and the day of our copy", async () => {
+  const reads = { oldest_read_at: "2026-12-31T04:43:09Z", boards_read: 58, not_read: [{ board: "Manhattan Community Board 5", copy_from: "2026-01-17T21:49:15.000Z", measured_at: "2026-12-31T05:26:50.000Z", reason: "an anti-bot check" }] };
+  const nowMs = Date.parse("2026-12-31T06:00:00Z");
+  const call = async (_env, _request, tool) => {
+    const answer = { availability: "empty", results: [], coverage: { sources: { community_board: { generated_at: "2026-12-31T04:43:09Z", reads } } } };
+    return { structuredContent: { ...answer, record_dates: recordDatesForAnswer(tool, answer, { nowMs }) } };
+  };
+  const response = await handleRecordDates(new Request("https://api.cityscroll.org/record-dates?of=meetings"), {}, { nowMs, call });
+  const html = renderRecordDatesPage(recordDateRows((await response.json()).record_dates));
+  assert.deepEqual(rowsOf(html), [["community_board_meetings", "current"]]);
+  assert.match(html, /Not counting Manhattan Community Board 5: its site answered with an anti-bot check on December 31, 2026\. Our copy is from January 17, 2026\./);
+});
+
 test("an answer that dates every kind of organization leaves no row unchecked", async () => {
   const { kinds } = RECORD_DATE_READINGS.find(({ id }) => id === "organizations");
   const inputs = ["council-members", "council-committees", "agencies", "vendors", "community-board-places", "community-board-people", "community-board-committees", "appointments"];

@@ -108,12 +108,16 @@ export async function handleRecordDates(request, env, { call = callTool, readHea
       return json({ schema: RECORD_DATES_SCHEMA, reading: id, group: reading.group, record_dates: dates }, 200, CACHE_CONTROL);
     }
     const pages = [];
+    let boards = [];
     for (const page of reading.pages ?? [reading.arguments]) {
-      const found = (await call(env, request, reading.tool, { ...page }))?.structuredContent?.record_dates;
+      const answer = (await call(env, request, reading.tool, { ...page }))?.structuredContent;
+      const found = answer?.record_dates;
+      boards = answer?.coverage?.sources?.community_board?.reads?.not_read ?? boards;
       if (!found?.length) throw new Error(`${reading.tool} gave no dates`);
       pages.push(found);
     }
-    const dates = oldestPerKind(pages.flat());
+    // The page names each board that is left out of the date, with the day of our copy.
+    const dates = oldestPerKind(pages.flat()).map((date) => (date.kind === "community_board_meetings" && boards.length ? { ...date, not_read: boards } : date));
     return json({ schema: RECORD_DATES_SCHEMA, reading: id, tool: reading.tool, record_dates: dates }, 200, CACHE_CONTROL);
   } catch (error) {
     console.error("record dates unavailable:", String(error?.message || error));
