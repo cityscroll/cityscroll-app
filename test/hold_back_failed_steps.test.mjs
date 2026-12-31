@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import test from "node:test";
 
 import { NON_BLOCKING_SKIP_REASONS, readRegistry, rebuildProcessExitCode, runRebuildSequence, runRebuildSequenceAsync, stepsToKeep, writeRebuildReceipt } from "../ops/first-class-refresh/rebuild-committed-read-models.mjs";
-import { FAILED_STEP_REPLAY_RECEIPT } from "./helpers/failed_step_replay.mjs";
+import { FAILED_STEP_REPLAY_RECEIPT, REPLAYING } from "./helpers/failed_step_replay.mjs";
 import { movedDatasets, NIGHT_DATASETS, planHoldBack, putBackDatasets, stepDatasets, takeDatasetsAgain } from "../tools/hold_back_failed_steps.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
@@ -138,7 +138,7 @@ test("the exam step of the real registry holds back exams alone", () => {
   assert.equal(new Set(ids).size, ids.length);
 });
 
-test("on a real night's files the checks pass with the earlier steps kept, and fail without them", () => {
+test("on a real night's files the checks pass with the earlier steps kept, and fail without them", { skip: process.env[REPLAYING] === "1" && "the replay is writing this receipt" }, () => {
   const { inputs, result } = JSON.parse(readFileSync(path.join(ROOT, FAILED_STEP_REPLAY_RECEIPT), "utf8"));
   assert.ok(inputs.length && inputs.every(({ sha256, bytes }) => /^[a-f0-9]{64}$/.test(sha256) && bytes > 0));
   assert.deepEqual(result.first_pass.failed, ["staffing-exams"]);
