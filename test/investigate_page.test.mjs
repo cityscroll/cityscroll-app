@@ -157,7 +157,7 @@ test("a question that is one join away still renders its gap note, and cannot cl
   assert.equal(view.questions[0].state, "one join away");
   const html = renderLeadQuestionsPage({ questionsDoc: doc, leadsDoc, investigateDoc });
   assert.match(html, /data-question-gap><b>Not yet read together:<\/b> The two files are held/);
-  assert.match(html, /<span aria-hidden="true">·<\/span> One join away<\/span><\/summary>/);
+  assert.match(html, /<span aria-hidden="true">·<\/span> One join away<\/span><\/div>/);
   assert.match(html, /<h4>First steps<\/h4>/);
   const long = renderLeadQuestionsPage({ questionsDoc: doc, leadsDoc, investigateDoc, allOnOnePage: true });
   assert.match(long, /data-question-gap><b>Not yet read together:<\/b> The two files are held/);
@@ -445,9 +445,11 @@ test("the question page is an index: one row per question that opens in place, t
     const row = rows.get(entry.id);
     assert.equal(row.split(` id="${entry.id}"`).length - 1, 1, entry.id);
     assert.equal(/<details open>/.test(row), position === 0, `${entry.id}: only the first row is open`);
-    const summary = /<summary>([\s\S]*?)<\/summary>/.exec(row)[1];
+    // The question and its figure sit beside the control; the control is named by the question and holds no visible words.
+    const summary = /<div class="question-row-head">([\s\S]*?)<\/div>/.exec(row)[1];
     assert.ok(textOf(summary).includes(entry.question), entry.id);
     assert.doesNotMatch(summary, /<a\b/, `${entry.id}: a closed row holds no link`);
+    assert.ok(row.includes(`<h3 class="question-row-title" id="${entry.id}-question">`) && row.includes(`<summary aria-labelledby="${entry.id}-question"><span class="sr-only">Open</span></summary>`), `${entry.id}: the control is named by the question`);
     for (const kind of entry.record_kinds) assert.ok(row.includes(`data-kinds="${[...new Set(entry.record_kinds)].join("|")}"`) && textOf(summary).includes(kind), entry.id);
     // One line per answering lead: the sentence is the link, the figures sit beside it.
     const lines = [...row.matchAll(/<li data-lead-ref="([^"]+)">([\s\S]*?)<\/li>/g)];

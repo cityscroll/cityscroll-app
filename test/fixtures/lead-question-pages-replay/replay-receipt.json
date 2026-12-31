@@ -37,8 +37,8 @@
   "link_to_all_on_question_page": 1,
   "pages": {
     "/leads/questions/": {
-      "sha256": "8a2d020540c4cad69d6f7e06dfc9252c27754e09aec00f48978aa244f8d52d73",
-      "bytes": 81471,
+      "sha256": "b14c62c499218f965858a2d9e6a768d5856456c7d3e5c8aed22c4daf62d687ad",
+      "bytes": 85660,
       "canonical_to_itself": true,
       "question_anchors_missing": [],
       "rows": 18,
@@ -90,5 +90,5 @@
     "Figures in the earlier checked entries: those come from site/data/investigate_questions.json, not the lead file, and are compared only as item HTML between the pages.",
     "Later data: the receipt is pinned to the input hashes it names; a refreshed lead file needs a new run."
   ],
-  "run_time_ms": 48
+  "run_time_ms": 47
 }

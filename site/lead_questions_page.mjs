@@ -5,8 +5,10 @@
 //
 // /leads/questions/ is a short index: one row per question (the question, the
 // record kinds it reads and one headline figure) that opens in place to one
-// line per answering lead and the steps left for a reader. Rows are details
-// elements, so they open without scripts; the script only adds the record
+// line per answering lead and the steps left for a reader. Each row holds a
+// details element, so it opens without scripts. The question and its figure
+// sit beside the summary control, which is named by the question and covers
+// the whole closed row; the script only adds the record
 // chips, "Open all" and the handling of ?records=<kind> and #<question id>.
 //
 // The same renderer also builds /leads/questions/all/: the full text of every
@@ -129,11 +131,20 @@ const INDEX_STYLE = `
 .question-list{list-style:none;margin:4px 0 0;padding:0;background:var(--card);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
 .question-row,.question-fold{scroll-margin-top:12px}
 .question-list > li + li{border-top:1px solid var(--rule)}
-.question-list summary{list-style:none;display:block;position:relative;cursor:pointer;min-height:44px;padding:11px 40px 11px 14px}
+.question-list > li{position:relative;overflow:hidden}
+.question-row-head{position:relative;min-height:44px;padding:11px 40px 11px 14px}
+.question-row-head::after{content:"";position:absolute;right:16px;top:18px;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg)}
+.question-list > li:has(> details[open]) > .question-row-head::after{transform:rotate(225deg);top:22px}
+.question-row-head h2,.question-row-head h3{font-size:1rem;line-height:1.35;font-weight:600}
+.question-list summary{list-style:none;display:block;position:relative;height:44px;margin-top:-44px;cursor:pointer}
 .question-list summary::-webkit-details-marker{display:none}
-.question-list summary::after{content:"";position:absolute;right:16px;top:18px;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg)}
-.question-list details[open] > summary::after{transform:rotate(225deg);top:22px}
-.question-list summary h2,.question-list summary h3{font-size:1rem;line-height:1.35;font-weight:600}
+.question-list summary::before{content:"";position:absolute;left:0;right:0;bottom:0;height:4000px}
+.question-list summary:focus-visible{outline:2px solid var(--color-action);outline-offset:-2px}
+.question-list .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@supports selector(li:has(> a)){
+.question-list summary:focus-visible{outline:0}
+.question-list > li:has(summary:focus-visible) > .question-row-head{outline:2px solid var(--color-action);outline-offset:-2px}
+}
 .question-row-meta{display:block;margin-top:3px;font:500 .8rem/1.4 var(--ui);color:var(--ink-soft)}
 .question-row-meta b{color:var(--ink);font-weight:600;white-space:nowrap}
 .question-row-kinds{color:var(--color-brand)}
@@ -157,14 +168,14 @@ const INDEX_STYLE = `
 .question-funnel-num{display:none}
 }
 @media(min-width:700px){
-.question-list summary{padding:13px 44px 13px 18px}
+.question-row-head{padding:13px 44px 13px 18px}
 .question-row-body{padding:2px 18px 16px}
 .question-fold-body{padding:0 18px 8px}
-.question-list summary h2,.question-list summary h3{font-size:1.06rem}
+.question-row-head h2,.question-row-head h3{font-size:1.06rem}
 }
 @media print{
 .question-pick,.question-status,.question-link-button{display:none!important}
-.question-list summary::after{display:none}
+.question-row-head::after{display:none}
 .question-list details:not([open])::details-content{display:block;content-visibility:visible}
 }
 `;
@@ -194,7 +205,7 @@ var pressed=function(){for(var i=0;i<chips.length;i+=1){if(chips[i].getAttribute
 var press=function(chip){chips.forEach(function(other){other.setAttribute("aria-pressed",other===chip?"true":"false")})};
 var label=function(){
 var shown=rows.filter(function(row){return !row.hidden});
-all.textContent=shown.length&&shown.every(function(row){return row.firstElementChild.open})?"Close all":"Open all";
+all.textContent=shown.length&&shown.every(function(row){return row.querySelector("details").open})?"Close all":"Open all";
 };
 var apply=function(write){
 var on=pressed(),kind=on?on.getAttribute("data-kind"):"",shown=0;
@@ -206,10 +217,10 @@ if(write)history.replaceState(null,"",location.pathname+(kind?"?${RECORDS_PARAME
 chips.forEach(function(chip){chip.addEventListener("click",function(){press(chip.getAttribute("aria-pressed")==="true"?null:chip);apply(true)})});
 all.addEventListener("click",function(){
 var open=all.textContent==="Open all";
-rows.forEach(function(row){if(!row.hidden)row.firstElementChild.open=open});
+rows.forEach(function(row){if(!row.hidden)row.querySelector("details").open=open});
 label();
 });
-rows.forEach(function(row){row.firstElementChild.addEventListener("toggle",label)});
+rows.forEach(function(row){row.querySelector("details").addEventListener("toggle",label)});
 addEventListener("beforeprint",function(){[].forEach.call(doc.querySelectorAll("#main details"),function(item){item.open=true})});
 var target=function(){
 var id=location.hash?decodeURIComponent(location.hash.slice(1)):"";
@@ -227,8 +238,9 @@ var found=target();
 if(!found)return;
 if(found.hasAttribute("data-question-row")){
 if(found.hidden){press(null);apply(true)}
-found.firstElementChild.open=true;
 }
+var holder=found.closest(".question-row,.question-fold");
+if(holder)holder.querySelector("details").open=true;
 for(var node=found.parentNode;node&&node.id!=="main";node=node.parentNode){if(node.tagName==="DETAILS")node.open=true}
 found.scrollIntoView({block:"start"});
 };
@@ -581,8 +593,9 @@ function renderQuestionRow(entry, position) {
   const leadsHtml = entry.leads.length
     ? `<ol class="question-funnel" data-question-leads>\n${entry.leads.map((lead) => renderFunnelLine(entry, lead)).join("\n")}\n</ol>\n`
     : "";
-  return `<li class="question-row" id="${esc(entry.id)}" data-question-row="${esc(entry.id)}" data-question-state="${esc(entry.state)}" data-kinds="${esc(kinds.join("|"))}"><details${position === 0 ? " open" : ""}>
-<summary><h3 class="question-row-title">${esc(entry.question)}</h3><span class="question-row-meta"><span class="question-row-kinds">${esc(kinds.join(" × "))}</span>${headline}${state}</span></summary>
+  return `<li class="question-row" id="${esc(entry.id)}" data-question-row="${esc(entry.id)}" data-question-state="${esc(entry.state)}" data-kinds="${esc(kinds.join("|"))}"><div class="question-row-head"><h3 class="question-row-title" id="${esc(entry.id)}-question">${esc(entry.question)}</h3><span class="question-row-meta"><span class="question-row-kinds">${esc(kinds.join(" × "))}</span>${headline}${state}</span></div>
+<details${position === 0 ? " open" : ""}>
+<summary aria-labelledby="${esc(entry.id)}-question"><span class="sr-only">Open</span></summary>
 <div class="question-row-body">
 ${gapHtml}${leadsHtml}<h4>${entry.read_already.length ? "Left for a reader" : "First steps"}</h4>
 <ol class="question-left">
@@ -625,8 +638,9 @@ ${entries.map((entry) => renderFoldedEntry(entry, options)).join("\n")}
 </ul>`;
 
 function renderEarlierFold(id, title, count, lede, body) {
-  return `<li class="question-fold"><details data-earlier-fold="${id}">
-<summary><h2 id="${id}">${title}</h2><span class="question-row-meta">${count} ${count === 1 ? "question" : "questions"}</span></summary>
+  return `<li class="question-fold"><div class="question-row-head"><h2 id="${id}">${title}</h2><span class="question-row-meta">${count} ${count === 1 ? "question" : "questions"}</span></div>
+<details data-earlier-fold="${id}">
+<summary aria-labelledby="${id}"><span class="sr-only">Open</span></summary>
 <div class="question-fold-body">
 <p class="questions-section-lede">${lede}</p>
 ${body}
