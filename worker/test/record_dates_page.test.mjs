@@ -229,6 +229,23 @@ test("a table the City leaves alone is dated by the day it was last asked, and a
   assert.equal((await readAt(null)).borough_president_recommendations.last_read_at, "2026-12-30T01:00:00Z");
 });
 
+test("a file kept with the site is dated by the day its source was last asked, and by a newer source it does not hold", async () => {
+  const nowMs = Date.parse("2027-02-20T18:00:00Z");
+  const rowAt = async (checks) => {
+    const response = await handleRecordDates(new Request("https://api.cityscroll.org/record-dates?of=site-files"), {}, { nowMs, readFile: async (path) => {
+      if (path === "/data/city-table-checks.json") return { checks };
+      if (path === "/data/procurement_project_context.json") return { source_scope: { solicitations: { extract_date: "2027-02-10" } } };
+      throw new Error("not served");
+    } });
+    const row = (await response.json()).record_dates.find(({ kind }) => kind === "construction_notice_projects");
+    return [row.last_read_at, row.state];
+  };
+  const asked = "2027-02-20T00:45:00.000Z";
+  assert.deepEqual(await rowAt({ "capital-project-beside-a-notice": { checked_at: asked, publisher_changed_at: "2027-02-09T18:00:00.000Z" } }), [asked, "current"]);
+  assert.equal((await rowAt({ "capital-project-beside-a-notice": { checked_at: asked, publisher_changed_at: "2027-02-15T18:00:00.000Z" } }))[1], "behind");
+  assert.deepEqual(await rowAt({}), ["2027-02-10", "behind"]);
+});
+
 test("payroll by job title is dated by the daily read, not by the copy built into the Worker", async () => {
   const record = { ...committedPayrollTitleMartFloor(), materialized_at: "2026-12-29T13:00:05.000Z" };
   const response = await handleRecordDates(new Request("https://api.cityscroll.org/record-dates?of=payroll-titles"),

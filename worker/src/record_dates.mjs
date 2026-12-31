@@ -59,10 +59,10 @@ function statedDate(document, field) {
 }
 
 /** The date a file states. One that cannot be read leaves its own row unchecked. */
-async function fileDate(kind, { path, field, changed }, readFile, env, nowMs) {
+async function fileDate(kind, { path, field, changed }, check, readFile, env, nowMs) {
   const document = await readFile(path, env).catch(() => null);
   const readAt = statedDate(document, field);
-  return changed ? checkedDate(kind, readAt, { checked_at: readAt, publisher_changed_at: statedDate(document, changed) }, { nowMs }) : recordDate(kind, readAt, { nowMs });
+  return checkedDate(kind, readAt, changed ? { checked_at: readAt, publisher_changed_at: statedDate(document, changed) } : check, { nowMs });
 }
 
 export async function handleRecordDates(request, env, { call = callTool, readHead = readGroupHead, readFile = readServedFile, nowMs = Date.now() } = {}) {
@@ -75,7 +75,7 @@ export async function handleRecordDates(request, env, { call = callTool, readHea
   const releaseDate = (kind, releaseId) => checkedDate(kind, releaseIdTimestamp(releaseId), checks?.[SOURCE_CHECKS[kind]], { nowMs });
   try {
     if (reading.files) {
-      const dates = await Promise.all(Object.entries(reading.files).map(([kind, file]) => fileDate(kind, file, readFile, env, nowMs)));
+      const dates = await Promise.all(Object.entries(reading.files).map(([kind, file]) => fileDate(kind, file, checks?.[SOURCE_CHECKS[kind]], readFile, env, nowMs)));
       const complete = dates.every((date) => date.last_read_at);
       return json({ schema: RECORD_DATES_SCHEMA, reading: id, record_dates: dates }, 200, complete ? CACHE_CONTROL : "no-store");
     }
