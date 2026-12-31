@@ -32,6 +32,7 @@ import { agencyIdentityCorrection, reconcileAgencyIdentity, resolveAgencyIdentit
 import { AGENCY_ROUTE_CLASSIFICATIONS } from "../tools/lib/agency_route_classifications.mjs";
 import { agencyPublisherCollisions, publisherAgencyRows } from "../tools/lib/agency_publisher_crosswalk.mjs";
 import {
+  buildAgencyRouteIdentityReport,
   candidateAgencyIds,
   previouslyPublishedAgencyIds,
 } from "../tools/build_agency_constellation_documents.mjs";
@@ -943,6 +944,34 @@ test("agency contracts render document notice links and vendor links for passpor
   );
   // Exact warrant tokens stay claim inspectors, not the object destination.
   assert.match(html, /edge-prov-why[\s\S]*?claim=contracts%3Anotice%3A20260724010/);
+});
+
+// On December 31, 2026 the certification file began to use the canonical id for
+// the Housing Authority. No source named the old id any more, its reviewed
+// redirect left the lookup, and the evening refresh was refused. A redirect is
+// needed most when nothing uses the old address any longer.
+test("a published redirect is kept when no source uses the old id, for as long as its page exists", () => {
+  const certified = (agency_id, agency_name) => ({ certification: { by_agency: [{ agency_id, agency_name, edge_count: 2 }] } });
+  const build = (sources, published) => buildAgencyRouteIdentityReport(sources, publisherRows, "unknown", published);
+  const published = { pageIds: new Set(["housing-authority"]), redirectIds: new Set(["n-y-c-housing-authority"]) };
+  const named = build(certified("n-y-c-housing-authority", "N.Y.C. Housing Authority"), published);
+  const unnamed = build(certified("housing-authority", "Housing Authority"), published);
+  assert.deepEqual(unnamed.aliases, [{
+    from: "/agencies/n-y-c-housing-authority/", to: "/agencies/housing-authority/",
+    source_id: "n-y-c-housing-authority", canonical_id: "housing-authority",
+  }]);
+  assert.deepEqual(unnamed.aliases, named.aliases);
+  assert.equal(unnamed.constellation_only_source_count, unnamed.cases.length);
+  // The report says which sources name an id today, and does not claim one that does not.
+  assert.deepEqual([named, unnamed].map((report) => report.cases[0].sources), [["exam_certification"], []]);
+
+  const source = certified("housing-authority", "Housing Authority");
+  assert.deepEqual(build(source, { ...published, pageIds: new Set() }).aliases, [], "its page is gone");
+  assert.deepEqual(build(source, { ...published, redirectIds: new Set() }).aliases, [], "it was never published");
+  assert.deepEqual(
+    build(source, { ...published, redirectIds: new Set(["n-y-c-housing-authority", "never-reviewed"]) }).aliases,
+    unnamed.aliases, "nobody reviewed it",
+  );
 });
 
 test("lookup materialization includes Parks multi-category demo when built", () => {
