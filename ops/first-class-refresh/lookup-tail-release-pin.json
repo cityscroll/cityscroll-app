@@ -40,11 +40,11 @@
     {"dataset_id":"community-board-activity-lookup","release_id":"20261229T103419Z-2524d188c357","files":[{"path":"site/data/community_board_activity_lookup.json","sha256":"a43beb9c5c389ff94f5f0296ebc40c588a935d7238c4f0cdc40c717bbcfe2c11","bytes":732782}]},
     {
       "dataset_id": "community-board-budget-requests-lookup",
-      "release_id": "20261213T151925Z-f38108b8c1dd",
+      "release_id": "20261231T175251Z-5379e09d8a3f",
       "files": [
         {
           "path": "site/data/community_board_budget_requests_lookup.json",
-          "sha256": "232b7bf1d5ba20faeb0c996acbd86122ee8ac7b654f5934798341a2f1cd4c83f",
+          "sha256": "9d92d32ddc0b85db5b62646fbb458c2c3c2afebd7bcf791fe27ed964d7a633bf",
           "bytes": 129420
         }
       ]

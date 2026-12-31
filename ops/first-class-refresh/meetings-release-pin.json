@@ -152,306 +152,306 @@
     {"dataset_id":"shared-meeting-read-model","release_id":"20261229T103524Z-88cf8a8219af","files":[{"path":"site/data/shared_meeting_read_model.json","sha256":"3b417b6e968cfcdf9853d1cebb3d17b6f19a00d5f46228dd4358d23bf3fdc8af","bytes":61458},{"path":"site/data/shared_meeting_read_model/shard-000.json","sha256":"c856672e237c573c0c105a13754b9c1219260553cedb76433171ac4d0fe244f4","bytes":12559833},{"path":"site/data/shared_meeting_read_model/shard-001.json","sha256":"39fc0ad2c9c695778cabbd8565745b60dfc333b17ab95743a91850894a24d744","bytes":2911029}]},
     {
       "dataset_id": "community-board-budget-register",
-      "release_id": "20261130T061952Z-ec7c59105890",
+      "release_id": "20261229T121802Z-c8166e7f70dc",
       "files": [
         {
           "path": "site/data/community_board_budget_register.json",
-          "sha256": "6a2b12135e7d9f73e9c67f04a8ef9d75a67a5993142b0e5d6159a535b26c5474",
-          "bytes": 25940
+          "sha256": "f4ebc487d94f5345fba3eb64a7b844c1e0232b4073ab81d58a86505324be504b",
+          "bytes": 20830
         },
         {
           "path": "site/data/community_board_budget_register/bronx-cb-01.json",
-          "sha256": "db87c510409736835b950f62bd6911115b50daa408ddc04f8f960a144627f67b",
+          "sha256": "4d6a23f0414b1c6b807354398a4e00de85247e9d4b350664d5adebf12ca5b08c",
           "bytes": 85817
         },
         {
           "path": "site/data/community_board_budget_register/bronx-cb-02.json",
-          "sha256": "e8cd5f9bad684f935e2375864b939660ea4bcd46649ef373a47590949b6ccee5",
+          "sha256": "aa848d3b4b839f5f0d7961cbb65f949c223b21ae19f3b811d6bc38340480bc72",
           "bytes": 85066
         },
         {
           "path": "site/data/community_board_budget_register/bronx-cb-03.json",
-          "sha256": "869e52badfa3e0adc09c337da8cfaf303e39aec945fefc746003abd373ca14d8",
+          "sha256": "13cc9902a0aae3d165214fc87813845e8cfa4773bc125d9b46b7a89fcda45547",
           "bytes": 246936
         },
         {
           "path": "site/data/community_board_budget_register/bronx-cb-04.json",
-          "sha256": "6d07c2fc99cc089cf6642f97c8211cf3aeb53f26489e6599c4c94c9c6168bd02",
+          "sha256": "2b90d8ba1d66fab87000324a91777509b9dfea911ce06a96e760de1096c160e4",
           "bytes": 317444
         },
         {
           "path": "site/data/community_board_budget_register/bronx-cb-05.json",
-          "sha256": "4950287a167a0bb93ea2ea5fa0e68e99a1d28646e1a2319920cf3864bb5f7c5f",
+          "sha256": "ddf2f1930c2a7aeee67f5fcd2d567a8154f9e741df3878d88fb033f7233033e0",
           "bytes": 249085
         },
         {
           "path": "site/data/community_board_budget_register/bronx-cb-06.json",
-          "sha256": "17d76568bfdc9caa05c898067a6c15da920c3a927a29d09a128500ef42f72ced",
+          "sha256": "51e0871eb533ad92ff5823f5e71debda6d8ff8696df47a727378a826e15ffb3f",
           "bytes": 159555
         },
         {
           "path": "site/data/community_board_budget_register/bronx-cb-07.json",
-          "sha256": "914b5e0f002913f32de9405e5539c7051faec7a1794e510fefa0ce085a7a8a2c",
+          "sha256": "ddf44aa4bb329bfd295fa911900ed417adab7ad1a8c83d8ffc67a673cca6a5f5",
           "bytes": 271392
         },
         {
           "path": "site/data/community_board_budget_register/bronx-cb-08.json",
-          "sha256": "c9ee8d6165dfde8734090b9b4e7025feded6c03719807771083d4ffd24312e8c",
+          "sha256": "a1ccaa0be7669657067d5c73bedc33821010b1335d8093d9580adbf36a4410d2",
           "bytes": 226062
         },
         {
           "path": "site/data/community_board_budget_register/bronx-cb-09.json",
-          "sha256": "d1493e6bfe46d93199f8435a2556f8b3501418fb87119da2fc2582f09e09bfbe",
+          "sha256": "57e8c1d74ab11776b3d4d5eaef263dd9a123d2d06d264c9d08a891685dba6b0c",
           "bytes": 411479
         },
         {
           "path": "site/data/community_board_budget_register/bronx-cb-10.json",
-          "sha256": "a9c9f6663cb1fa0fe4e946ec4c4a6e5c0793abaf94543696ff93fe6447434537",
+          "sha256": "38be63653e79dd97865e61eb1b66cb9b9c60dbb439275437cc6237a445c2148c",
           "bytes": 271463
         },
         {
           "path": "site/data/community_board_budget_register/bronx-cb-11.json",
-          "sha256": "9bc5b06432430a0b78eda4a488226661259a01c410ef3dfcb309d52acfccafa8",
+          "sha256": "5d2102989eedc117882b1f041529c336843f62d4da8544ccb741e063abd46c99",
           "bytes": 96403
         },
         {
           "path": "site/data/community_board_budget_register/bronx-cb-12.json",
-          "sha256": "fdb127b16ed48d0db69f841056c9e9773784f2800dd17e0e0411d8e1cce9a231",
+          "sha256": "aa46defb34aefe6e6f6903764aa0e1068fdcd6a42a86b7dddfb86662ea393597",
           "bytes": 51872
         },
         {
           "path": "site/data/community_board_budget_register/brooklyn-cb-01.json",
-          "sha256": "d67b2a715340076b8bc831d1ebcb15d6babebe65f00272714e009740d3564b28",
+          "sha256": "bc4fa4a58355f699655422fb98548c5c1cd8e3bea8f475139c2dac0ba123b8cc",
           "bytes": 353406
         },
         {
           "path": "site/data/community_board_budget_register/brooklyn-cb-02.json",
-          "sha256": "1536c2aeaddaf1614637fc31fbf18fa002cf97e8d30302ea45ec3a0873d5c36e",
+          "sha256": "500567c0cb2962907755d13124e34d59e1bd29fa1d1ba050232fad7117360511",
           "bytes": 249410
         },
         {
           "path": "site/data/community_board_budget_register/brooklyn-cb-03.json",
-          "sha256": "27842304afa348b75b6405b535c9105370a3e71f00b727bdb063237a4d5166e3",
+          "sha256": "21564a0663ab1a4d79ad67a3da763da69c92515f3070af81dcac7e9ef0aaea5f",
           "bytes": 372904
         },
         {
           "path": "site/data/community_board_budget_register/brooklyn-cb-04.json",
-          "sha256": "12b048eb5b2dec8eb14e0d1aeae65bfbb96b1beedb02ffde2f2d1abbbc106c51",
+          "sha256": "c20d318cbc243a410a6478e1ca6421fd4c17137d3f178b8e03e932a610e49f77",
           "bytes": 150611
         },
         {
           "path": "site/data/community_board_budget_register/brooklyn-cb-05.json",
-          "sha256": "68d822df3a5e65f2262194bfef27096c9dd9383c8b9b44180bd87afc71d6a5f6",
+          "sha256": "8c9cabac786ad1e211b42b21cac9f556d4cc46f15e521918d556bcc51b1a1a21",
           "bytes": 180294
         },
         {
           "path": "site/data/community_board_budget_register/brooklyn-cb-06.json",
-          "sha256": "b76801d11a814289ce1557b465a53f41a0aeaaf032a95cf18052a20d020797ea",
+          "sha256": "1ef1358e2cdafb4403e416b263599730f5b09c2c7f45760c9c9197e9fcf5daec",
           "bytes": 283938
         },
         {
           "path": "site/data/community_board_budget_register/brooklyn-cb-07.json",
-          "sha256": "097983777bfbbefc4e5b5e2221b84c376f82a295ba8daa87e9dcd634fd7d5c26",
+          "sha256": "096e6b6c94cea9bddb57d1dca5a2817eb8fb480427b576f4ed9c5717d732757b",
           "bytes": 221773
         },
         {
           "path": "site/data/community_board_budget_register/brooklyn-cb-08.json",
-          "sha256": "e18ec24a0c66ac1565eb87ac0585d90ddb68330b2881a6dbc9b8866740720b07",
+          "sha256": "f3d7432f9d12df35abcb5ba149382ab48dc755990aff6fba4f46defbda8e9c1f",
           "bytes": 381574
         },
         {
           "path": "site/data/community_board_budget_register/brooklyn-cb-09.json",
-          "sha256": "cba55061ef7d42351c841d9f54aca4aeb072b6917c2dcbfbb1fbcc0d8f047921",
+          "sha256": "1be0285d788fc352c1acc1dc388b6fbd5068b02884de8213e009ec0ff9960e2d",
           "bytes": 522773
         },
         {
           "path": "site/data/community_board_budget_register/brooklyn-cb-10.json",
-          "sha256": "198444eee51c0afbf5e292f09152fa1febddadad4b2c31dbb3d4322a5b2476f7",
+          "sha256": "953a998cdbae3c518877eb93dd81dbf784b0b48a7838af555a476a531d64fbdf",
           "bytes": 246015
         },
         {
           "path": "site/data/community_board_budget_register/brooklyn-cb-11.json",
-          "sha256": "504fccf1bcb94228b5af4ec169be3ebaa7275c0234aa4ea6d24350d444812f3d",
+          "sha256": "b8e3b3af3591aa2b60615a394628180ca0fcbe8676c8b0e9257f2e6f355b10f6",
           "bytes": 235656
         },
         {
           "path": "site/data/community_board_budget_register/brooklyn-cb-12.json",
-          "sha256": "42104b300d2c7b0ecb9135c8c34c4502a50d5ccc7bf7246381cbf7693d1fe38a",
+          "sha256": "c5aa87b7d94a0b2457892ea82d20fbe9fb90dac92493b55c8e5aad593f167cfb",
           "bytes": 207337
         },
         {
           "path": "site/data/community_board_budget_register/brooklyn-cb-13.json",
-          "sha256": "5a26ce69c9def8180ad274675f6ac084fdec6c3de051492015bed05b51a0c338",
+          "sha256": "d10dd0c4ff21ca0712ca4892bf504cbba79d1f2f88944fe94efe0bc384b0bb14",
           "bytes": 448593
         },
         {
           "path": "site/data/community_board_budget_register/brooklyn-cb-14.json",
-          "sha256": "4ebaddc5d701e137ebd66fb1f3071d3e944384e687c965a6079055a6b67becb3",
+          "sha256": "e47baeaf960bc6d1ec3848bc65dad54fd8dd3c2eaf444f4272a1994a4fa75b05",
           "bytes": 285357
         },
         {
           "path": "site/data/community_board_budget_register/brooklyn-cb-15.json",
-          "sha256": "c8872fdfd8a212da2356b4a4e65e61e81ad25295667887ea6e6b25f45a7de157",
+          "sha256": "8df94a2cbb55be0975b060f1ddf9858ed55c98b011450590a776d651397b4cb2",
           "bytes": 218877
         },
         {
           "path": "site/data/community_board_budget_register/brooklyn-cb-16.json",
-          "sha256": "93c2f32034d11e090b7bb7e2463e071279a74def516f07a7a555907bf54bff03",
+          "sha256": "0410fad001b11c02e10fa1b300daafe599c06af44ad019acf732dc0bbd6d1776",
           "bytes": 298390
         },
         {
           "path": "site/data/community_board_budget_register/brooklyn-cb-17.json",
-          "sha256": "ff2d1c4dd724e9a42acd72af32c4d9ffad451cd6c9e2579f705ebbe0485d3500",
+          "sha256": "9f29cd075fd19470a7c44206b71e2bf1b4359d8d92609aa677db154065998e31",
           "bytes": 307647
         },
         {
           "path": "site/data/community_board_budget_register/brooklyn-cb-18.json",
-          "sha256": "9c9d3645f9d2a8fdcf3f74fef61a06a3fc4019166e648177687f3dcd875ec2c5",
+          "sha256": "687e45ef59b22801ff7782320b53c0359d46525061d754acb9e5d8eb2b59e9e1",
           "bytes": 238103
         },
         {
           "path": "site/data/community_board_budget_register/manhattan-cb-01.json",
-          "sha256": "c86e4f8161b20e12e07ecb5f4c7a06f10f18b4ed6b0ba49802dd58ab2b304d34",
+          "sha256": "e4bdf97b2538b3fea7d3469661b0ad3d1fffe14718a9b96cf4bdab40589d85c8",
           "bytes": 284932
         },
         {
           "path": "site/data/community_board_budget_register/manhattan-cb-02.json",
-          "sha256": "9a80a7015e59dc562c56054b2639ae6dae23aa7dd28f9a196d403e1ad9af0e8d",
+          "sha256": "72e307308fadefe1d5a1a29efd8856a7d8c27a50a0fcaec3c3bb46e67d9449ec",
           "bytes": 347307
         },
         {
           "path": "site/data/community_board_budget_register/manhattan-cb-03.json",
-          "sha256": "a72126b10abff7fb11aee3d511396ba342f9dd4294223e438f63c8bbeb2abb61",
+          "sha256": "1ff8b4fb7127631037e1e09dba15dd8d75c3f5ad202bea8d6ca99461fc2e4519",
           "bytes": 186109
         },
         {
           "path": "site/data/community_board_budget_register/manhattan-cb-04.json",
-          "sha256": "f7f47033aa357dfe665eca63dcb40f9626740dd43e10404d6c01a9acadec91f8",
+          "sha256": "7ec6515d6ef9d93b652ae4211f422d35af45db0aa820e933270c7874ff377329",
           "bytes": 400297
         },
         {
           "path": "site/data/community_board_budget_register/manhattan-cb-05.json",
-          "sha256": "21c3caeaf7bf90356558b35ec142724344e22dddd5d2e79c8b7f444915cd541a",
+          "sha256": "fa8f4fac35e74dc99571ebcccc81185ead43e7487ab6dc618cf5e6a9846785d5",
           "bytes": 437631
         },
         {
           "path": "site/data/community_board_budget_register/manhattan-cb-06.json",
-          "sha256": "8b47eda8b18dbd80f23ee28cc0a64d40416db4d2382ece0916c63222ddf538ad",
+          "sha256": "a59ae2013f2191016739e4dcee09d871e8f812ac892d4fe3a9b414258de03ac5",
           "bytes": 180245
         },
         {
           "path": "site/data/community_board_budget_register/manhattan-cb-07.json",
-          "sha256": "311536268ab8ed3bfaf94a2d1a472041ff22becb4aed8519e10c45f817eb4089",
+          "sha256": "b713af5c90c90c1510d5ba13871df2ef8d58b2bdc95e808f71899a41c90142ad",
           "bytes": 145283
         },
         {
           "path": "site/data/community_board_budget_register/manhattan-cb-08.json",
-          "sha256": "c676565828c8e9a69ee19ac4def420d66f49c40ff9bff0dc2d39bef080b11901",
+          "sha256": "98258dbd052be729a80cca9a8014bf43cf7c207d73a0e0ef4cba60de2373a3fd",
           "bytes": 242114
         },
         {
           "path": "site/data/community_board_budget_register/manhattan-cb-09.json",
-          "sha256": "b2ae4d1ae5beb29ae8f11b3eab3f62df4599816dc8b8a9fb0d90e0b79d5f176d",
+          "sha256": "4aca390d71bea1245c90159da7d59a50971aff234e76cd7550a9545927f30ea6",
           "bytes": 508722
         },
         {
           "path": "site/data/community_board_budget_register/manhattan-cb-10.json",
-          "sha256": "0bff5e422ff972549a6e14a204dded8eeda0de02f04a3e14b264f7119cd31ccd",
+          "sha256": "c116b84d8d7c7dbbc4e57b771f73a96264965a7ce2a5f4b161e52f3a53355e9c",
           "bytes": 190653
         },
         {
           "path": "site/data/community_board_budget_register/manhattan-cb-11.json",
-          "sha256": "7dea3bdff5dcee07c6150a38a68596b4368170223a9cac14ff6f8e5d9ba8c63c",
+          "sha256": "ef891fefa76d22acc8942fff466a5b42f4bcf22c4b69ecad2a9fe7215e771d51",
           "bytes": 350126
         },
         {
           "path": "site/data/community_board_budget_register/manhattan-cb-12.json",
-          "sha256": "993982222d25eccb67e48b4dcfd59aa12216a91c70c8dca8f49b887e728617be",
+          "sha256": "eee8c9d814f84363b20fe9ae9b1289d4d09f2291f5996375d0c652eeeafeadfd",
           "bytes": 320921
         },
         {
           "path": "site/data/community_board_budget_register/queens-cb-01.json",
-          "sha256": "1100e250043eebd6a93fcdf87aa65b5cca1c3e2865c8ab2362d96788f99793d8",
+          "sha256": "1a8793ab222809e33f497ee4e4efbc010c7781d83a4cac91237e30c215bad030",
           "bytes": 323772
         },
         {
           "path": "site/data/community_board_budget_register/queens-cb-02.json",
-          "sha256": "e657f86ccb647192566baef59645cbb7179fa39a4b69933b4832cd7825c5e434",
+          "sha256": "e2207e7124cbef97224c5a0d851d963dcb05db92d509b4f393633c9b24c3151b",
           "bytes": 232003
         },
         {
           "path": "site/data/community_board_budget_register/queens-cb-03.json",
-          "sha256": "f0f0642d9aca260b190295adf4db419a8136c0c6172dd4d388efa51e21a46250",
+          "sha256": "64f99678707f1621a6ab6f92a05ed1df8d2becb4890fad8f584edcd887fc36a5",
           "bytes": 420333
         },
         {
           "path": "site/data/community_board_budget_register/queens-cb-04.json",
-          "sha256": "ac6e702c43bacf0e77621bab743bcef88557171fae6d7c74e57d3e4afefe48a4",
+          "sha256": "59a2331c8d3c806b2432d43bae0c8c720cb185d6d7425aa7ffa94db81141d807",
           "bytes": 516227
         },
         {
           "path": "site/data/community_board_budget_register/queens-cb-05.json",
-          "sha256": "0fc6c1ccd30f1bf7e2146b4625a2b34f4395e38cae971a9b6a2350f7af93128f",
+          "sha256": "5f2e84221004104a3adf480c6799a573a2a8e65cdeab407df19a11d1904b2a9e",
           "bytes": 284268
         },
         {
           "path": "site/data/community_board_budget_register/queens-cb-06.json",
-          "sha256": "054acc03a1367326278c890b658b374fa821b02f216f0d157817c87c85b7de09",
+          "sha256": "70fc1e404fa9133716c6e9c541c705988c954a5a6946832eaf969d6cfc598e56",
           "bytes": 234836
         },
         {
           "path": "site/data/community_board_budget_register/queens-cb-07.json",
-          "sha256": "33bc9abba5652df6c1dc16a35bd3660134d4f0b61e948eee584a2febdbd0a221",
+          "sha256": "4b4d7ed00a852550eda41402ecfd142331a7934f5efdb248d4369d378d88f6bf",
           "bytes": 243443
         },
         {
           "path": "site/data/community_board_budget_register/queens-cb-08.json",
-          "sha256": "8a0359817c81fb0a0643c99d207b92d0fdc61eb45c0b65447b25f57c7b0ac0b5",
+          "sha256": "0ac570f6a06a2be496a893172b0dc3cdcf162808665744cb6a4b6d13f5a1c545",
           "bytes": 286595
         },
         {
           "path": "site/data/community_board_budget_register/queens-cb-09.json",
-          "sha256": "132eb03f0a7e8eaf831f61fe5d7a7508e950f91eaa955e50b394fd5c70317430",
+          "sha256": "9fa60d80e1c8ca89e4f2dba6d55634eb979ce876560e69f1e14f8bc980b91d8a",
           "bytes": 188389
         },
         {
           "path": "site/data/community_board_budget_register/queens-cb-10.json",
-          "sha256": "04e29882be69a1f9dd904daaf13841069a650bf6214e8d1eb31a34a23b729fa1",
+          "sha256": "59c82737ff87b8c65ada7f49b12de5c35eb77a6999380f42532cd60e682b6d50",
           "bytes": 295462
         },
         {
           "path": "site/data/community_board_budget_register/queens-cb-11.json",
-          "sha256": "51e4f3b23d4c5aefb074b8412c66dbc1607f4ed11fb16a0183b4626422b8fa25",
+          "sha256": "03848eb8c433ff23ea4399f35c95540c7d0dd98cba3811fd7273e07b6135018d",
           "bytes": 191565
         },
         {
           "path": "site/data/community_board_budget_register/queens-cb-12.json",
-          "sha256": "66ed545be101c69ba88a4cb942f4e237eca265f2b19fc2513321c7a114dd19f2",
+          "sha256": "2a30837fdb75cbb12ff85ac15e488fa8a1ff0a99519891f2de1a321c3b64fef7",
           "bytes": 218471
         },
         {
           "path": "site/data/community_board_budget_register/queens-cb-13.json",
-          "sha256": "70889cdf849f0463a163c3e41bcad1d6e9846a8e6b79cd7b3baa09712798ff44",
+          "sha256": "61bbbe059b2ea38b632f12aacc364d82a774af369a2999aeed46d5125e4dff88",
           "bytes": 109295
         },
         {
           "path": "site/data/community_board_budget_register/queens-cb-14.json",
-          "sha256": "61ab4ec3d50e86613fd73f6274ad2b96cc60e8c5ab99d6bd2791c863a4974398",
+          "sha256": "094cc175b74b1faaf4d98ee54419f74e9ab75eed15229f0813cb1eec7fdb24fe",
           "bytes": 284420
         },
         {
           "path": "site/data/community_board_budget_register/staten-island-cb-01.json",
-          "sha256": "a511f4939240d94d4bc10e4e80c23f7d02684fd0f0a3057712c83b129de6b5e8",
+          "sha256": "33445bbf76e34c6ad0bb700bc1ff9c18e48a197a24b658a64a72746ad85bfb89",
           "bytes": 170143
         },
         {
           "path": "site/data/community_board_budget_register/staten-island-cb-02.json",
-          "sha256": "7031aaa8b8bae8f3b3293da4623ba664fa1af03ddc1a6d3851fec167cb0b20e2",
+          "sha256": "f426366895d2a69468693eacf3ad22fdf96cdac4c49f163a25e489fb5d0cea55",
           "bytes": 65096
         },
         {
           "path": "site/data/community_board_budget_register/staten-island-cb-03.json",
-          "sha256": "061a7d2c57d746419eeea0b1d561d335e0c1fa7bb2b8e4e95a7825467dccf108",
+          "sha256": "042e09301a5a0fe381dbdf70ae5626495e9f76a3dacc190c57fd88aa73c12860",
           "bytes": 43751
         }
       ]

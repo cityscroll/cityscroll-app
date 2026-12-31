@@ -256,7 +256,7 @@ test("the committed pin records the verified meetings releases", () => {
   const shared = file("shared-meeting-read-model", "site/data/shared_meeting_read_model.json");
   assert.match(shared.sha256, /^[0-9a-f]{64}$/);
   assert.ok(Number.isInteger(shared.bytes) && shared.bytes > 0);
-  assert.equal(file("community-board-budget-register", "site/data/community_board_budget_register.json").sha256, "6a2b12135e7d9f73e9c67f04a8ef9d75a67a5993142b0e5d6159a535b26c5474");
+  assert.equal(file("community-board-budget-register", "site/data/community_board_budget_register.json").sha256, "f4ebc487d94f5345fba3eb64a7b844c1e0232b4073ab81d58a86505324be504b");
   assert.equal(file("meeting-geography-backfill", "site/data/meeting-geography-backfill/manifest.json").sha256, "39079a5e74dd175d43fcab5be07dfbbd3c03db4de1bb79c7ea92b72e261609bc");
   const registry = JSON.parse(readFileSync(join(REPO, "ops/first-class-refresh/r2-data-plane-datasets.json"), "utf8"));
   assert.deepEqual(Object.keys(registry.release_groups), ["procurement"]);
