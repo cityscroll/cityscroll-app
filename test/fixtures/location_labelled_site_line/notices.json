@@ -1,0 +1,260 @@
+{
+ "_provenance": {
+  "source": "City Record Online dg92-zbpx (NYC Open Data), rows as published",
+  "selection": "real notices chosen as cases for the rule that a line labelled School, Site, Premises, Project Location or Development is read as the place of the work; placed_before, where given, is what placeFromDerivations returned on 2026-12-31, before that rule",
+  "scrub": "contact names, e-mail addresses, telephone numbers and call access codes replaced by [removed]; columns not read by the place derivation left out; nothing else edited"
+ },
+ "cases": [
+  {
+   "kind": "labelled_line_positive",
+   "request_id": 20260504001,
+   "placed_before": {
+    "scope": "unlocated",
+    "boroughs": [],
+    "methods": [],
+    "role": null
+   },
+   "row": {
+    "request_id": 20260504001,
+    "start_date": "2026-05-08T00:00:00",
+    "agency_name": "School Construction Authority",
+    "type_of_notice_description": "Solicitation",
+    "category_description": "Construction Related Services",
+    "short_title": "Exterior Masonry/ Flood Elimination",
+    "section_name": "Procurement",
+    "pin": "SCA26-22892D-1",
+    "additional_description_1": "<p>School: PS 108 (Bronx)</p><p>Location: 1166 Neill Avenue, Bronx NY 10461</p><p>Pre-Bid Walk-Through Date and Time: May 11; 2026 at 11:00AM, Meet at Custodian's Office</p><p>All bidders must be pre-qualified at the time of the bid opening.</p><p>\u00a0</p>"
+   }
+  },
+  {
+   "kind": "labelled_line_positive",
+   "request_id": 20260501028,
+   "placed_before": {
+    "scope": "unlocated",
+    "boroughs": [],
+    "methods": [],
+    "role": null
+   },
+   "row": {
+    "request_id": 20260501028,
+    "start_date": "2026-05-08T00:00:00",
+    "agency_name": "School Construction Authority",
+    "type_of_notice_description": "Solicitation",
+    "category_description": "Construction/Construction Services",
+    "short_title": "Parapets/Roofs",
+    "section_name": "Procurement",
+    "pin": "SCA26-22945D-1",
+    "additional_description_1": "<p>School:\u00a0PS 130 (Bronx)</p><p>Location: 750 Prospect Avenue, Bronx, NY 10455</p><p>Pre-Bid walk through: May 14, 2026 at 11:00AM.</p><p>All bidders must be pre-qualified at the time of bid opening.</p>"
+   }
+  },
+  {
+   "kind": "labelled_line_negative_agency_office",
+   "request_id": 20250429004,
+   "placed_before": {
+    "scope": "unlocated",
+    "boroughs": [],
+    "methods": [],
+    "role": null
+   },
+   "row": {
+    "request_id": 20250429004,
+    "start_date": "2025-05-19T00:00:00",
+    "agency_name": "Environmental Protection",
+    "type_of_notice_description": "Public Hearings",
+    "short_title": "Cancellation Single Sign on Software 3300053X",
+    "section_name": "Contract Award Hearings",
+    "additional_description_1": "<p style='text-align:center'><span style='font-size:12pt'><span style='font-family:' times='' new='' roman',serif'=''><strong><span style='font-family:' goudyolst='' bt',serif'=''>THIS PUBLIC HEARING HAS BEEN CANCELED</span></strong></span></span></p><p><span style='font-size:12pt'><span style='font-family:' times='' new='' roman',serif'=''><strong>NOTICE IS HEREBY GIVEN</strong> that a Public Hearing will be held by the Department of Environmental Protection via conference call on May 20, 2025, commencing at 10:00 A.M. on the following:<br>\u00a0<br><strong>IN THE MATTER OF</strong>\u00a0a proposed Purchase Order/Contract between the Department of Environmental Protection and K Systems Solutions LLC located at 405 Kearny Ave., Suite 2B, Kearny, NJ 07032, for Single Sign on Software. The Contract term shall be four calendar years from the date of the written notice to proceed.\u00a0 The Contract amount shall be $118,618.28 Location: 59-17 Junction Blvd, Flushing, NY 11373 PIN#3300053X.<br>\u00a0<br>The Vendor was selected by MWBE Noncompetitive Small Purchase pursuant to Section 3-08(c)(1)(iv) of the PPB Rules.<br>\u00a0<br>In order to access the Public Hearing and testify, please call [removed], Access Code: [removed] no later than 9:55 AM.\u00a0 If you need further accommodations, please let us know at least five business days in advance of the Public Hearing via e-mail at [removed].<br>\u00a0<br>Pursuant to Section 2-11(c)(3) of the Procurement Policy Board Rules, if DEP does not receive, by May 12, 2025, from any individual a written request to speak at this hearing, then DEP need not conduct this hearing. Requests should be made to [removed] via email at [removed].</span></span></p>"
+   }
+  },
+  {
+   "kind": "labelled_line_negative_agency_office",
+   "request_id": 20250421024,
+   "placed_before": {
+    "scope": "unlocated",
+    "boroughs": [],
+    "methods": [],
+    "role": null
+   },
+   "row": {
+    "request_id": 20250421024,
+    "start_date": "2025-05-13T00:00:00",
+    "agency_name": "Environmental Protection",
+    "type_of_notice_description": "Public Hearings",
+    "short_title": "Cancellation EIS Management Consultant 5050242X",
+    "section_name": "Contract Award Hearings",
+    "additional_description_1": "<p style='text-align:center'><span style='font-size:12pt'><strong>THIS PUBLIC HEARING HAS BEEN CANCELED</strong></span></p><p><span style='font-size:12pt'><strong><span style='color:black'>NOTICE IS HEREBY GIVEN</span></strong><span style='color:black'> that a Public Hearing will be held by the Department of Environmental Protection via conference call on May 14, 2025, commencing at 10:00 A.M. on the following:</span><br>\u00a0<br><strong><span style='color:black'>IN THE MATTER OF</span></strong> <span style='color:black'>a proposed Purchase Order/Contract between the Department of Environmental Protection and CSA Group NY Architects and Engineers PC located at 55 Broadway, 14<sup>th</sup> Fl, New York, NY 10006, for EIS Management Consultant.</span> <span style='color:black'>The Contract term shall be five hundred forty-seven consecutive calendar days from the date of the written notice to proceed.\u00a0 The Contract amount shall be $241,315.20 Location: 59-17 Junction Blvd, Flushing, NY 11373 PIN#5050242X. </span><br>\u00a0<br><span style='color:black'>The Vendor was selected by MWBE Noncompetitive Small Purchase pursuant to Section 3-08(c)(1)(iv) of the PPB Rules.</span><br>\u00a0<br><span style='color:black'>In order to access the Public Hearing and testify, please call [removed], Access Code:</span> <span style='color:black'>[removed] no later than 9:55 AM.\u00a0 If you need further accommodations, please let us know at least five business days in advance of the Public Hearing via e-mail at [removed].</span><br>\u00a0<br><span style='color:black'>Pursuant to Section 2-11(c)(3) of the Procurement Policy Board Rules, if DEP does not receive, by May 6, 2025, from any individual a written request to speak at this hearing, then DEP need not conduct this hearing. Requests should be made to [removed] via email at </span>[removed]<span style='color:black'>.</span></span></p>"
+   }
+  },
+  {
+   "kind": "school_line_borough_only",
+   "request_id": 20240118107,
+   "row": {
+    "request_id": 20240118107,
+    "start_date": "2024-01-25T00:00:00",
+    "agency_name": "School Construction Authority",
+    "type_of_notice_description": "Solicitation",
+    "category_description": "Construction/Construction Services",
+    "short_title": "EXTERIOR MASONRY/PARAPETS/ROOFS",
+    "section_name": "Procurement",
+    "pin": "SCA24-21629D-1",
+    "address_to_request": "30-30 Thomson Avenue, 4th Floor, Long Island City, New York, 11101",
+    "additional_description_1": "<p>School: PS 107 (Bronx)</p><p>SCA System-generated category: $3,000,001 to $10,000,000</p><p>Pre-Bid Walk through Date: January 24, 2024 at 10:00 AM at: 1695 Seward Ave, Bronx, NY 10473</p><p>ALL BIDDERS MUST BE PRE-QUALIFIED AT THE TIME OF BID OPENING.</p>"
+   }
+  },
+  {
+   "kind": "school_line_borough_only",
+   "request_id": 20250512028,
+   "row": {
+    "request_id": 20250512028,
+    "start_date": "2025-05-15T00:00:00",
+    "agency_name": "School Construction Authority",
+    "type_of_notice_description": "Solicitation",
+    "category_description": "Construction/Construction Services",
+    "short_title": "Full Program Accessibility / Fire Alarm Replacement",
+    "section_name": "Procurement",
+    "address_to_request": "25-01 Jackson Avenue, Long Island City, NY 11101",
+    "additional_description_1": "<p>25-21739D-1 School: Liberty Avenue Middle School\u00a0(IS 662 K) (Brooklyn)</p><p>Pre-Bid Walk through Date and Time: May 16, 2025 at 10:00AM at: 350 Linwood Street, Brooklyn, NY 11208.</p><p>All bidders must be pre-qualified at the time of bid opening</p>"
+   }
+  },
+  {
+   "kind": "labelled_line_positive_more",
+   "request_id": 20251106003,
+   "row": {
+    "request_id": 20251106003,
+    "start_date": "2025-11-13T00:00:00",
+    "agency_name": "School Construction Authority",
+    "type_of_notice_description": "Solicitation",
+    "category_description": "Construction Related Services",
+    "short_title": "Playground Upgrade",
+    "section_name": "Procurement",
+    "pin": "SCA26-21110D-1",
+    "address_to_request": "25-01 Jackson Avenue, Long Island City, NY 11101",
+    "additional_description_1": "<p style='text-align:left'><span style='font-size:13px'><span style='color:#3f4254'><span style='background-color:#ffffff'>School: </span></span></span>PS 279 (Bronx)</p><p style='text-align:left'><span style='font-size:13px'><span style='color:#3f4254'><span style='background-color:#ffffff'>Location: </span></span></span>2100 Walton Ave., Bronx, NY 10453<span style='font-size:13px'><span style='color:#3f4254'><span style='background-color:#ffffff'>.</span></span></span></p><p style='text-align:left'><span style='font-size:13px'><span style='color:#3f4254'><span style='background-color:#ffffff'>Pre-Bid Walk through Date and Time: </span></span></span>November 13, 2025 at 10:00 AM<span style='font-size:13px'><span style='color:#3f4254'><span style='background-color:#ffffff'>.</span></span></span></p><p style='text-align:left'><span style='font-size:13px'><span style='color:#3f4254'><span style='background-color:#ffffff'>All bidders must be pre-qualified at the time of bid opening.</span></span></span></p>"
+   }
+  },
+  {
+   "kind": "labelled_line_positive_more",
+   "request_id": 20260428007,
+   "row": {
+    "request_id": 20260428007,
+    "start_date": "2026-05-04T00:00:00",
+    "agency_name": "School Construction Authority",
+    "type_of_notice_description": "Solicitation",
+    "category_description": "Construction/Construction Services",
+    "short_title": "Flood Elimination/Parapets/Exterior Masonry",
+    "section_name": "Procurement",
+    "pin": "SCA26-23415D-1",
+    "address_to_request": "25-01 Jackson Avenue, Long Island City, NY 11101",
+    "additional_description_1": "<p>School:\u00a0JHS 157 (Queens)</p><p>Location: 62-55 102nd Street, Forest Hills, NY 11374</p><p>Pre-Bid walk through: May 8, 2026 at 11:00 AM.</p><p>All bidders must be pre-qualified at the time of bid opening.</p>"
+   }
+  },
+  {
+   "kind": "site_line_positive",
+   "request_id": 20240424103,
+   "row": {
+    "request_id": 20240424103,
+    "start_date": "2024-05-03T00:00:00",
+    "agency_name": "Homeless Services",
+    "type_of_notice_description": "Intent to Award",
+    "category_description": "Human Services/Client Services",
+    "short_title": "Shelter services for Homeless SINGLE Adults",
+    "section_name": "Procurement",
+    "pin": "07119P8256KXLR001",
+    "address_to_request": "150 Greenwich Street, 37th Floor, New York, NY 10007",
+    "additional_description_1": "<p>DHS intends to renew one (1) contract with Institute for Community Living, INC., for the provision of shelter services for homeless single adults.\u00a0Anyone having comments on the contractor\u001as performance or the proposed renewal of the contract, may contact [removed] via e-mail at [removed]. This Notice is for informational purposes only.</p><p>Vendor:\u00a0Institute for Community Living, INC. 125 Broad Street 3rd Floor New York, NY 10004</p><p>Site: Eldert Lane Shelter 74 Eldert Lane Brooklyn, NY 11208</p><p>Renewal Term: 7/1/2024\u001a6/30/2027</p>"
+   }
+  },
+  {
+   "kind": "site_line_positive",
+   "request_id": 20240327101,
+   "row": {
+    "request_id": 20240327101,
+    "start_date": "2024-04-04T00:00:00",
+    "agency_name": "Homeless Services",
+    "type_of_notice_description": "Intent to Award",
+    "category_description": "Human Services/Client Services",
+    "short_title": "Shelter Services for Homeless SINGLE Adults",
+    "section_name": "Procurement",
+    "pin": "07120P8196KXLR001",
+    "address_to_request": "150 Greenwich Street, 37th Floor, New York, NY 10007",
+    "additional_description_1": "<p>INTENT TO RENEW</p><p>DHS intends to renew one (1) contract with Westhab, Inc.,for the provision of shelter services for homeless single adults. Anyone having comments on the contractor\u001as performance or the proposed renewal of the contract, may contact [removed] via e-mail at [removed]. \u00a0This Notice is for informational purposes only.</p><p>Vendor: Westhab, Inc., 8 Bashford St. Yonkers, NY 10701</p><p>Site: 20th Ave Shelter, 127-03 20th Avenue College Point, NY 11356</p><p>Contract\u00a0Term: 7/1/2024\u001a6/30/2028</p>"
+   }
+  },
+  {
+   "kind": "site_line_positive",
+   "request_id": 20241114003,
+   "row": {
+    "request_id": 20241114003,
+    "start_date": "2024-11-29T00:00:00",
+    "agency_name": "Homeless Services",
+    "type_of_notice_description": "Intent to Award",
+    "category_description": "Human Services/Client Services",
+    "short_title": "SHELTER FOR FAMILIES WITH CHILDREN - GLORIA'S HOUSE",
+    "section_name": "Procurement",
+    "pin": "07121P8068KXLR001",
+    "address_to_request": "150 Greenwich Street, 37th Floor, New York, NY 10007",
+    "additional_description_1": "<p><span style='font-size:11pt'><span style='font-family:Calibri,sans-serif'><span style='color:#333333'>DHS intends to renew one (1) contract with Samaritan Daytop Village INC, </span>138-02 Queens Boulevard Briarwood, NY 11435, <span style='color:#333333'>for the provision of shelter services for Homeless Families with Children at Gloria\u001as House.</span>\u00a0The Renewal Term is 7/1/2025\u001a6/30/2029.\u00a0 Anyone having comments on the contractor\u001as performance or the proposed renewal of the contract, may contact [removed]. This Notice is for informational purposes only.</span></span></p><p><span style='font-size:11pt'><span style='font-family:Calibri,sans-serif'>Site:\u00a0Gloria's House</span></span></p><p><span style='font-size:11pt'><span style='font-family:Calibri,sans-serif'>4289 Park Avenue, Bronx NY 10457</span></span></p><p><span style='font-size:11pt'><span style='font-family:Calibri,sans-serif'>4293 Park Avenue, Bronx NY 10457</span></span></p><p><span style='font-size:11pt'><span style='font-family:Calibri,sans-serif'>4301 Park Avenue, Bronx NY 10457</span></span></p><p><span style='font-size:11pt'><span style='font-family:Calibri,sans-serif'>4305 Park Avenue, Bronx NY 10457</span></span></p><p><span style='font-size:11pt'><span style='font-family:Calibri,sans-serif'>422 East 178th Street, Bronx NY 10457 </span></span></p><p>\u00a0</p>"
+   }
+  },
+  {
+   "kind": "site_line_positive",
+   "request_id": 20240409117,
+   "row": {
+    "request_id": 20240409117,
+    "start_date": "2024-04-17T00:00:00",
+    "agency_name": "Dept. of Social Svcs/Human Resources Administration",
+    "type_of_notice_description": "Intent to Award",
+    "category_description": "Human Services/Client Services",
+    "short_title": "Renewal + Allowance - Borden Avenue Veterans Residence",
+    "section_name": "Procurement",
+    "pin": "07120P8200KXLR001",
+    "address_to_request": "150 Greenwich Street, 37th Floor, New York, N.Y. 10007",
+    "additional_description_1": "<p>The Department of Homeless Services of the New York City Department of Social Services plans to renew one (1) contract with the contractor listed below for the continued operation of ICL Borden Avenue Veteran Residence located at 21-10 Borden Ave LIC, NY with services to be provided to 254 single adults. The renewal term shall be as set forth below. Anyone having comments on the Contractor\u001as performance on the proposal renewal contract may contact [removed] via e-mail.</p><p>Shelter Services for Homeless Adult Families Institute for Community Living, INC 125 Broad Street, 3rd Floor New York, NY 10004 Site: Borden Avenue Veterans Residence 21-10 Borden Avenue Long Island City, NY 10011. Term: 7/1/2024 \u001a 6/30/2028.</p>"
+   }
+  },
+  {
+   "kind": "site_line_names_a_facility_only",
+   "request_id": 20260324008,
+   "row": {
+    "request_id": 20260324008,
+    "start_date": "2026-03-31T00:00:00",
+    "agency_name": "Dept. of Social Svcs/Human Resources Administration",
+    "type_of_notice_description": "Intent to Award",
+    "category_description": "Human Services/Client Services",
+    "short_title": "Shelter services for Homeless Families with Children",
+    "section_name": "Procurement",
+    "pin": "07121P0098001R001",
+    "address_to_request": "33 Beaver Street, New York, NY 10004",
+    "additional_description_1": "<p>The Department of Homeless Services of the New York City Department of Social Services plans to renew one (1) contract with the contractor listed below. Anyone having comments on the Contractor\u001as performance on the proposal renewal contract may contact [removed] via e-mail at [removed].</p><p>CRF House East, LLC: 4 East 28th Street, New York, NY 10016</p><p>Site: Icahn House East</p><p>EPIN: 07121P0098001R001</p><p>Term: 7/1/2026 \u001a 6/30/2030</p>"
+   }
+  },
+  {
+   "kind": "not_a_site_label",
+   "request_id": 20240411122,
+   "row": {
+    "request_id": 20240411122,
+    "start_date": "2024-05-30T00:00:00",
+    "agency_name": "Citywide Administrative Services",
+    "type_of_notice_description": "Solicitation",
+    "category_description": "Goods",
+    "short_title": "Bid Extension: Carpet, Broadloom & Tile, To Furnish & Install",
+    "section_name": "Procurement",
+    "pin": "85724B0066",
+    "additional_description_1": "<p>The New York City Department of Citywide Administrative Services ('DCAS') is issuing a solicitation to procure CARPET, BROADLOOM & TILE, TO FURNISH AND INSTALL for the City of new York. All Bids are submitted electronically using PASSPort. To review the details of this solicitation and participate, you must have a PASSPort account. Please visit the PASSPort Public RFx Site: https://passport.cityofnewyork.us/page.aspx/en/rfp/request_browse_public and use the 'keyword' search field to locate the solicitation by title or by the EPIN: 85724B0066. If you have any issues with PASSPort, please contact the PASSPort Helpdesk at: nyc.gov/mocshelp. After the Question Deadline, questions regarding this solicitation may not be addressed.</p>"
+   }
+  },
+  {
+   "kind": "not_a_site_label",
+   "request_id": 20260512008,
+   "row": {
+    "request_id": 20260512008,
+    "start_date": "2026-05-21T00:00:00",
+    "agency_name": "Franchise and Concession Review Committee",
+    "type_of_notice_description": "Public Hearings",
+    "short_title": "NOTICE OF FRANCHISE AND CONCESSION REVIEW COMMITTEE PUBLIC HEARING",
+    "section_name": "Public Hearings and Meetings",
+    "additional_description_1": "<p><span style='font-size:14px'>Notice of a Franchise and Concession Review Committee (FCRC) Public Hearing on Agency Annual. Concession Plans for Fiscal Year 2027 pursuant to Section 1-10 of the Concession Rules of the City of New York (Concession Rules), to be held on Monday, June 8, 2026, at 22 Reade Street, Spector Hall, New York, NY 10007, commencing at 2:30 P.M.</span></p><p><span style='font-size:14px'>At this hearing, the FCRC will further solicit comments about the provisions of the Concession Rules from the vendor community, civic groups, and the public at large. The FCRC shall<br>consider the issues raised at the Public Hearing in accordance with the procedures set forth in the New York City Charter under the City Administrative Procedure Act.</span></p><p><span style='font-size:14px'>The following agencies submitted an Annual Concession Plan for Fiscal Year 2027: the Department of Parks and Recreation; the Department of Citywide Administration Services; the<br>Department of Environmental Protection; the Department of Corrections; the Department of Health and Mental Hygiene; the Department of Transportation; the New York City Fire Department; the Department of Housing Preservation and Development; NYC Tourism + Conventions on behalf of the Department of Small Business Services; the New York City Economic Development Corporation on behalf of the Department of Small Business Services; the New York City Administration for Children\u001as Services; the New York City Department of Records and Information Services; and the New York City Police Department.</span></p><p><span style='font-size:14px'>The portfolio of Agency Annual Concession Plans covers significant and non-significant concessions expiring, continuing, and anticipated for solicitation or initiation in Fiscal Year 2027.</span></p><p><span style='font-size:14px'>Furthermore, the portfolio covers, inter alia:</span></p><p><span style='font-size:14px'>\u001a Department of Parks and Recreation: mobile food units, food service facilities, golf<br>courses, driving ranges, marinas, tennis professionals, athletic facilities, Christmas trees,<br>parking lots, markets, fairs, restaurants, concerts, newsstands, stables, gas stations,<br>amusement venues, ice skating rinks, carousels, ferry services, bike rentals, sailboat<br>rentals, souvenirs and gifts, beach equipment, and event programming.<br>\u001a Department of Citywide Administrative Services: maritime/non-maritime occupancy<br>permits, merchandise and marketing, vending machines, and restaurants.<br>\u001a Department of Environmental Protection: gas purification.<br>\u001a Department of Corrections: commissary services and vending machines.<br>\u001a Department of Health and Mental Hygiene: drug discount card program.<br>\u001a Department of Transportation: vending machines, pedestrian plazas, food courts, caf\u00e9,<br>markets.<br>\u001a New York City Fire Department: fire museum.<br>\u001a Department of Housing Preservation and Development: caf\u00e9.<br>\u001a NYC Tourism + Conventions on behalf of the Department of Small Business Services:<br>marketing, advertising, intellectual property and trademark merchandising.<br>\u001a New York City Economic Development Corporation on behalf of the Department of<br>Small Business Service: events/installations, parking lots, maritime and non-maritime<br>occupancy permits.<br>\u001a New York City Administration for Children\u001as Services: vending machines.<br>\u001a New York City Department of Records and Information Services: licensing<br>representation.<br>\u001a New York City Police Department: vending machines and cafeteria.</span></p><p><span style='font-size:14px'>Written testimony may be submitted in advance of the hearing electronically to [removed]. All written testimony can be submitted up until the close of the public<br>hearing and will be distributed to the FCRC after the hearing.</span></p><p><span style='font-size:14px'>Interested parties may obtain a copy of the Agency Annual Concession Plans by contacting MOCS\u001a FCRC Team via email at [removed]. Upon request, a PDF version of the Agency Annual Concession Plans is available free of cost.</span></p><p><span style='font-size:14px'>The agenda for the hearing will be posted on the FCRC website at: https://www.nyc.gov/site/mocs/opportunities/franchises-concessions.page</span></p><p><span style='font-size:14px'>A recording of the hearing will be posted to the MOCS YouTube page at: https://www.youtube.com/user/nycmocs</span></p><p><span style='font-size:14px'>For further information on accessibility or to make a request for accommodations, such as sign language interpretation services, please contact the Mayor\u001as Office of Contract Services (MOCS) via e-mail at [removed] or via phone at [removed]. Any person requiring reasonable accommodation for the public hearing should contact MOCS at least five (5) business days in advance of the hearing to ensure availability.</span><br>\u00a0</p>"
+   }
+  }
+ ]
+}
