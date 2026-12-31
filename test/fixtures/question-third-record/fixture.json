@@ -1,0 +1,313 @@
+{
+  "schema": "cityscroll.question_third_record_fixture.v1",
+  "note": "Synthetic test fixture. The question, the leads and every figure here are made up; none is a published figure and none may be shown on the site.",
+  "leads": {
+    "fixture-answering-lead": {
+      "slug": "fixture-answering-lead",
+      "title_template": "{count} made-up pairs match on a made-up name",
+      "figures": {
+        "count": {
+          "value": 41,
+          "unit": "pairs"
+        },
+        "out_of": {
+          "value": 900,
+          "unit": "pairs"
+        }
+      },
+      "count": 41,
+      "out_of": 900,
+      "out_of_label": "made-up pairs in a made-up register",
+      "parts": [
+        {
+          "label": "Counted",
+          "value": 41,
+          "tone": "accent"
+        },
+        {
+          "label": "Not counted",
+          "value": 859,
+          "tone": "neutral"
+        }
+      ],
+      "record_kinds": [
+        "Lobbying",
+        "Contracts"
+      ],
+      "mismatch_kind": "Dates out of order",
+      "what_was_read": [
+        {
+          "source": "Made-up register",
+          "publisher": "Made-up publisher",
+          "url": "https://example.org/made-up-register",
+          "read_on": "2026-01-02"
+        }
+      ],
+      "ordinary_explanations": [
+        "A made-up everyday reason for the answering count."
+      ],
+      "does_not_show": [
+        "Anything about a real record. This lead is made up for tests."
+      ],
+      "would_settle_it": [
+        "Nothing: this lead is made up for tests."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.test_fixture.v1",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "narratives": []
+    },
+    "fixture-third-record-a": {
+      "slug": "fixture-third-record-a",
+      "title_template": "{count} made-up pairs also appear in a made-up third register",
+      "figures": {
+        "count": {
+          "value": 12,
+          "unit": "pairs"
+        },
+        "out_of": {
+          "value": 41,
+          "unit": "pairs"
+        }
+      },
+      "count": 12,
+      "out_of": 41,
+      "out_of_label": "made-up pairs with a made-up name match",
+      "parts": [
+        {
+          "label": "Counted",
+          "value": 12,
+          "tone": "accent"
+        },
+        {
+          "label": "Not counted",
+          "value": 29,
+          "tone": "neutral"
+        }
+      ],
+      "record_kinds": [
+        "Contracts",
+        "Payments"
+      ],
+      "mismatch_kind": "Dates out of order",
+      "what_was_read": [
+        {
+          "source": "Made-up register",
+          "publisher": "Made-up publisher",
+          "url": "https://example.org/made-up-register",
+          "read_on": "2026-01-03"
+        }
+      ],
+      "ordinary_explanations": [
+        "A made-up everyday reason: the third register lists most of the same organizations.",
+        "A second made-up reason that the row must not show."
+      ],
+      "does_not_show": [
+        "Anything about a real record. This lead is made up for tests."
+      ],
+      "would_settle_it": [
+        "Nothing: this lead is made up for tests."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.test_fixture.v1",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "narratives": []
+    },
+    "fixture-third-record-b": {
+      "slug": "fixture-third-record-b",
+      "title_template": "{count} made-up donors also appear in a made-up third register",
+      "figures": {
+        "count": {
+          "value": 7,
+          "unit": "donors"
+        },
+        "out_of": {
+          "value": 230,
+          "unit": "donors"
+        }
+      },
+      "count": 7,
+      "out_of": 230,
+      "out_of_label": "made-up donors in a made-up register",
+      "parts": [
+        {
+          "label": "Counted",
+          "value": 7,
+          "tone": "accent"
+        },
+        {
+          "label": "Not counted",
+          "value": 223,
+          "tone": "neutral"
+        }
+      ],
+      "record_kinds": [
+        "People",
+        "Contracts"
+      ],
+      "mismatch_kind": "Dates out of order",
+      "what_was_read": [
+        {
+          "source": "Made-up register",
+          "publisher": "Made-up publisher",
+          "url": "https://example.org/made-up-register",
+          "read_on": "2026-01-04"
+        }
+      ],
+      "ordinary_explanations": [
+        "A made-up everyday reason: members fund groups in their own made-up districts."
+      ],
+      "does_not_show": [
+        "Anything about a real record. This lead is made up for tests."
+      ],
+      "would_settle_it": [
+        "Nothing: this lead is made up for tests."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.test_fixture.v1",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "narratives": []
+    },
+    "fixture-third-record-c": {
+      "slug": "fixture-third-record-c",
+      "title_template": "{count} made-up lots also appear in a made-up third register",
+      "figures": {
+        "count": {
+          "value": 1250,
+          "unit": "lots"
+        },
+        "out_of": {
+          "value": 36000,
+          "unit": "lots"
+        }
+      },
+      "count": 1250,
+      "out_of": 36000,
+      "out_of_label": "made-up lots in a made-up register",
+      "parts": [
+        {
+          "label": "Counted",
+          "value": 1250,
+          "tone": "accent"
+        },
+        {
+          "label": "Not counted",
+          "value": 34750,
+          "tone": "neutral"
+        }
+      ],
+      "record_kinds": [
+        "Land",
+        "Buildings"
+      ],
+      "mismatch_kind": "Dates out of order",
+      "what_was_read": [
+        {
+          "source": "Made-up register",
+          "publisher": "Made-up publisher",
+          "url": "https://example.org/made-up-register",
+          "read_on": "2026-01-05"
+        }
+      ],
+      "ordinary_explanations": [
+        "A made-up everyday reason: one made-up owner files for many lots at once."
+      ],
+      "does_not_show": [
+        "Anything about a real record. This lead is made up for tests."
+      ],
+      "would_settle_it": [
+        "Nothing: this lead is made up for tests."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.test_fixture.v1",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "narratives": []
+    }
+  },
+  "question": {
+    "id": "fixture-made-up-question",
+    "question": "Does a made-up pair in one made-up register also appear in a second and a third?",
+    "record_kinds": [
+      "Lobbying",
+      "Contracts"
+    ],
+    "leads": [
+      "fixture-answering-lead"
+    ],
+    "state": "ready",
+    "read_already": [
+      {
+        "lead": "fixture-answering-lead",
+        "short": "{count} made-up pairs match on a made-up name",
+        "text": "A made-up name in one made-up register against another: {count} of {out_of} match."
+      }
+    ],
+    "steps": [
+      "Read the made-up filing.",
+      "Check the made-up register again."
+    ],
+    "third_record": {
+      "record_kind": "Payments",
+      "lead": "fixture-third-record-a",
+      "short": "{count} of {out_of} made-up pairs also appear in a made-up third register"
+    }
+  },
+  "overlay": [
+    {
+      "position": 2,
+      "third_record": {
+        "record_kind": "Payments",
+        "lead": "fixture-third-record-a",
+        "short": "{count} of {out_of} made-up pairs also appear in a made-up third register"
+      }
+    },
+    {
+      "position": 8,
+      "third_record": {
+        "record_kind": "People",
+        "lead": "fixture-third-record-b",
+        "short": "{count} made-up donors also appear in a made-up third register of awards"
+      }
+    },
+    {
+      "position": 13,
+      "third_record": {
+        "record_kind": "Buildings",
+        "lead": "fixture-third-record-c",
+        "short": "In {count} of {out_of} made-up lots a made-up permit was also filed within a made-up year"
+      }
+    }
+  ]
+}

@@ -11,6 +11,14 @@
 // the whole closed row; the script only adds the record
 // chips, "Open all" and the handling of ?records=<kind> and #<question id>.
 //
+// A question may be read against a third record, published as its own lead
+// and named by the question's "third_record". It is one more row inside that
+// question, never a card of its own: closed, the row shows one extra line;
+// opened, the third record follows the answering leads. Such questions form
+// the group "Three records read together" above "Two records read together".
+// With no such question the page carries no group heading, style or script.
+// At most three records are read together: the builder refuses a fourth.
+//
 // The same renderer also builds /leads/questions/all/: the full text of every
 // question on one page, each open and anchored by its id, for print, for
 // find-in-page and for readers without scripts. That address is canonical to
@@ -45,6 +53,9 @@ const VALID_STATES = Object.freeze(["ready", "one join away"]);
 const MAX_STEPS = 3;
 export const MAX_SHORT_WORDS = 20;
 export const RECORDS_PARAMETER = "records";
+export const THREE_RECORDS_HEADING = "Three records read together";
+export const TWO_RECORDS_HEADING = "Two records read together";
+const THIRD_RECORD_FIELDS = Object.freeze(["record_kind", "lead", "short"]);
 const FIGURE_MARK = "\u0000";
 const FORMAT_NUMBER = new Intl.NumberFormat("en-US", { maximumSignificantDigits: 21 });
 const FORMAT_DAY = new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "short", day: "numeric", year: "numeric" });
@@ -180,11 +191,30 @@ const INDEX_STYLE = `
 }
 `;
 
+// Added only when a question is read against a third record.
+const GROUP_STYLE = `
+.question-row-third{display:block;margin-top:5px;padding-left:9px;border-left:3px solid var(--color-action);font-size:.875rem;line-height:1.4;color:var(--ink-soft)}
+.question-row-third b{color:var(--color-brand);font-weight:600}
+.question-third-tag{font:600 .75rem/1.4 var(--ui);border:1px solid var(--color-action);background:var(--card);border-radius:6px;padding:1px 6px;color:var(--color-brand)}
+.question-funnel li.question-funnel-third{border-left:3px solid var(--color-action);margin-left:-14px;padding-left:11px}
+.question-third-why{display:block;margin-top:3px;font-size:.82rem;color:var(--ink-soft)}
+.question-group-count{font-weight:500;color:var(--muted)}
+.question-list-head .question-link-button{margin-left:auto}
+.question-leads li.question-lead-third{border-left:3px solid var(--color-action)}
+.question-lead-third .question-third-tag{display:inline-block;margin-bottom:4px}
+@media(min-width:700px){
+.question-funnel li.question-funnel-third{margin-left:-18px;padding-left:15px}
+}
+`;
+
+// Hides a group and its heading when the chosen record kind leaves it empty.
+const GROUP_SCRIPT = `[].forEach.call(doc.querySelectorAll("[data-question-group]"),function(list){var any=[].some.call(list.children,function(item){return !item.hidden}),name=doc.querySelector('[data-question-group-head="'+list.getAttribute("data-question-group")+'"]');list.hidden=!any;if(name)name.hidden=!any});`;
+
 // Adds the record chips and "Open all", keeps the chosen record kind in the
 // address as ?records=<kind>, and makes a link to #<question id> open that
 // question whatever filter the address carries. Without it every row is
 // listed and still opens.
-const INDEX_SCRIPT = `(function(){
+const indexScript = (grouped) => `(function(){
 var doc=document,pick=doc.getElementById("question-pick"),status=doc.getElementById("question-status"),head=doc.querySelector("[data-question-list-head]");
 var rows=[].slice.call(doc.querySelectorAll("[data-question-row]"));
 if(!pick||!status||!head||!rows.length)return;
@@ -209,7 +239,7 @@ all.textContent=shown.length&&shown.every(function(row){return row.querySelector
 };
 var apply=function(write){
 var on=pressed(),kind=on?on.getAttribute("data-kind"):"",shown=0;
-rows.forEach(function(row){var keep=!kind||kindsOf(row).indexOf(kind)!==-1;row.hidden=!keep;if(keep)shown+=1});
+rows.forEach(function(row){var keep=!kind||kindsOf(row).indexOf(kind)!==-1;row.hidden=!keep;if(keep)shown+=1});${grouped ? GROUP_SCRIPT : ""}
 status.textContent=kind?shown+(shown===1?" question reads ":" questions read ")+kind:"";
 label();
 if(write)history.replaceState(null,"",location.pathname+(kind?"?${RECORDS_PARAMETER}="+encodeURIComponent(kind):"")+location.hash);
@@ -400,6 +430,18 @@ function fillLeadSentence(where, template, slug, figures) {
 
 const wordCount = (sentence) => sentence.split(" ").filter(Boolean).length;
 
+/** A short sentence about a lead: every placeholder filled, at most MAX_SHORT_WORDS words. */
+function projectShort(where, value, slug, figures) {
+  const shortTemplate = String(value || "").trim();
+  if (!shortTemplate) throw new Error(`${where} has no short sentence`);
+  const short = fillLeadSentence(`${where} short`, shortTemplate, slug, figures);
+  if (short.bare.includes("{") || short.bare.includes("}")) throw new Error(`${where} short: a placeholder is not filled`);
+  const plain = short.text.split(FIGURE_MARK).map((piece, position) => (position % 2 ? short.figures[Number(piece)].shown : piece)).join("");
+  const words = wordCount(plain);
+  if (words > MAX_SHORT_WORDS) throw new Error(`${where} short: ${words} words, at most ${MAX_SHORT_WORDS} allowed`);
+  return { template: shortTemplate, text: short.text, figures: short.figures };
+}
+
 /**
  * One thing CityScroll has already read together for a question: the long
  * `text` shown on the all-on-one-page address and the `short` sentence the
@@ -413,14 +455,36 @@ function projectReadAlready(id, index, item, leadSlugs, leadsDoc) {
   if (!template) throw new Error(`${where} has no text`);
   const figures = leadsDoc.leads[slug].figures || {};
   const long = fillLeadSentence(where, template, slug, figures);
-  const shortTemplate = String(item?.short || "").trim();
-  if (!shortTemplate) throw new Error(`${where} has no short sentence`);
-  const short = fillLeadSentence(`${where} short`, shortTemplate, slug, figures);
-  if (short.bare.includes("{") || short.bare.includes("}")) throw new Error(`${where} short: a placeholder is not filled`);
-  const plain = short.text.split(FIGURE_MARK).map((piece, position) => (position % 2 ? short.figures[Number(piece)].shown : piece)).join("");
-  const words = wordCount(plain);
-  if (words > MAX_SHORT_WORDS) throw new Error(`${where} short: ${words} words, at most ${MAX_SHORT_WORDS} allowed`);
-  return { lead: slug, template, text: long.text, figures: long.figures, short: { template: shortTemplate, text: short.text, figures: short.figures } };
+  return { lead: slug, template, text: long.text, figures: long.figures, short: projectShort(where, item?.short, slug, figures) };
+}
+
+/**
+ * A third record a question is read against: its record kind, the published
+ * lead that carries the reading and one short sentence filled from that lead.
+ * A lead missing from the lead file fails the build, and so does anything that
+ * would put a fourth record on the page.
+ */
+function projectThirdRecord(entry, id, knownKinds, leadSlugs, leadsDoc) {
+  if (entry?.fourth_record !== undefined || (Array.isArray(entry?.third_record) && entry.third_record.length > 1)) {
+    throw new Error(`${id}: at most three records are read together; a fourth is refused`);
+  }
+  const third = entry?.third_record;
+  if (third === undefined) return null;
+  const where = `${id}: third_record`;
+  if (third === null || typeof third !== "object" || Array.isArray(third)) throw new Error(`${where} must be one object`);
+  const unknown = Object.keys(third).filter((key) => !THIRD_RECORD_FIELDS.includes(key));
+  if (unknown.length) throw new Error(`${where} has an unknown field: ${unknown.join(", ")}`);
+  const kind = String(third.record_kind || "");
+  if (!knownKinds.has(kind)) throw new Error(`${where}: unknown record kind "${kind}"`);
+  const slug = String(third.lead || "");
+  if (!Object.hasOwn(leadsDoc.leads, slug)) throw new Error(`${where}: lead "${slug}" is not in the published lead file`);
+  if (leadSlugs.includes(slug)) throw new Error(`${where}: lead "${slug}" already answers the question`);
+  const lead = projectLeadRef(id, slug, leadsDoc);
+  const short = projectShort(where, third.short, slug, leadsDoc.leads[slug].figures || {});
+  if (!short.figures.some((figure) => figure.name === "count")) throw new Error(`${where} short: the sentence must state the lead's {count}`);
+  const [explanation] = projectLeadDetail(leadsDoc, slug).ordinary_explanations || [];
+  if (!explanation) throw new Error(`${where}: lead "${slug}" gives no usual explanation`);
+  return { record_kind: kind, lead, short, usual_explanation: explanation };
 }
 
 /**
@@ -477,6 +541,7 @@ function projectSuggestedQuestion(entry, knownKinds, leadsDoc) {
     steps,
     leads,
     headline: projectHeadline(entry, id, leads),
+    third_record: projectThirdRecord(entry, id, knownKinds, leadSlugs, leadsDoc),
   };
 }
 
@@ -502,7 +567,7 @@ export function questionsForLead(questionsDoc, slug) {
   if (!questionsDoc || !Array.isArray(questionsDoc.questions) || !slug) return [];
   const matches = [];
   for (const entry of questionsDoc.questions) {
-    if (Array.isArray(entry?.leads) && entry.leads.includes(slug)) {
+    if ((Array.isArray(entry?.leads) && entry.leads.includes(slug)) || entry?.third_record?.lead === slug) {
       matches.push({
         id: entry.id,
         question: entry.question,
@@ -528,14 +593,20 @@ function renderReadAlready(item) {
   return `<li data-read-lead="${esc(item.lead)}">${html}</li>`;
 }
 
+const leadFigureLine = (lead) => `<span class="question-lead-figure"><b data-lead-count="${esc(lead.count)}">${esc(number(lead.count))}</b> out of <b data-lead-out-of="${esc(lead.out_of)}">${esc(number(lead.out_of))}</b> ${esc(lead.out_of_label)}${lead.read_on ? ` · read ${day(lead.read_on)}` : ""}</span>`;
+
 function renderQuestionCard(entry) {
   const isReady = entry.state === "ready";
   const stateLabel = isReady ? "Ready" : "One join away";
   const stateClass = isReady ? "question-state-ready" : "question-state-one-join";
   const crossingText = `${entry.record_kinds[0]} × ${entry.record_kinds[1]}`;
-  const leadsHtml = entry.leads.length
+  const third = entry.third_record;
+  const thirdHtml = third
+    ? `\n<li data-lead-ref="${esc(third.lead.slug)}" data-third-record="${esc(third.record_kind)}" class="question-lead-third"><span class="question-third-tag">Third record: ${esc(third.record_kind)}</span><a class="question-lead-title" href="/leads/${esc(third.lead.slug)}" data-read-lead="${esc(third.lead.slug)}">${renderFilled(third.short)}</a>${leadFigureLine(third.lead)}<span class="question-third-why">Usual explanation: ${esc(third.usual_explanation)}</span></li>`
+    : "";
+  const leadsHtml = entry.leads.length || third
     ? `<ul class="question-leads" data-question-leads>
-${entry.leads.map((lead) => `<li data-lead-ref="${esc(lead.slug)}"><a class="question-lead-title" href="/leads/${esc(lead.slug)}">${esc(lead.title)}</a><span class="question-lead-figure"><b data-lead-count="${esc(lead.count)}">${esc(number(lead.count))}</b> out of <b data-lead-out-of="${esc(lead.out_of)}">${esc(number(lead.out_of))}</b> ${esc(lead.out_of_label)}${lead.read_on ? ` · read ${day(lead.read_on)}` : ""}</span></li>`).join("\n")}
+${entry.leads.map((lead) => `<li data-lead-ref="${esc(lead.slug)}"><a class="question-lead-title" href="/leads/${esc(lead.slug)}">${esc(lead.title)}</a>${leadFigureLine(lead)}</li>`).join("\n")}${thirdHtml}
 </ul>`
     : "";
   const gapHtml = entry.not_yet_read_together
@@ -577,7 +648,14 @@ const kindsOf = (entry) => [...new Set(entry.record_kinds)];
 function renderFunnelLine(entry, lead) {
   const read = entry.read_already.find((item) => item.lead === lead.slug);
   const sentence = read ? renderFilled(read.short) : esc(lead.title);
-  return `<li data-lead-ref="${esc(lead.slug)}"><span class="question-funnel-num" data-lead-count="${esc(lead.count)}">${esc(number(lead.count))}</span><span class="question-funnel-what"><a href="/leads/${esc(lead.slug)}"${read ? ` data-read-lead="${esc(lead.slug)}"` : ""}>${sentence}</a><span class="question-funnel-of">out of <span data-lead-out-of="${esc(lead.out_of)}">${esc(number(lead.out_of))}</span> ${esc(lead.out_of_label)}${lead.read_on ? ` · read ${day(lead.read_on)}` : ""}</span></span></li>`;
+  return `<li data-lead-ref="${esc(lead.slug)}"><span class="question-funnel-num" data-lead-count="${esc(lead.count)}">${esc(number(lead.count))}</span><span class="question-funnel-what"><a href="/leads/${esc(lead.slug)}"${read ? ` data-read-lead="${esc(lead.slug)}"` : ""}>${sentence}</a>${funnelOutOf(lead)}</span></li>`;
+}
+
+const funnelOutOf = (lead) => `<span class="question-funnel-of">out of <span data-lead-out-of="${esc(lead.out_of)}">${esc(number(lead.out_of))}</span> ${esc(lead.out_of_label)}${lead.read_on ? ` · read ${day(lead.read_on)}` : ""}</span>`;
+
+/** The third record of an opened row: one more line after the answering leads. */
+function renderThirdLine({ record_kind: kind, lead, short, usual_explanation: explanation }) {
+  return `<li data-lead-ref="${esc(lead.slug)}" data-third-record="${esc(kind)}" class="question-funnel-third"><span class="question-funnel-num" data-lead-count="${esc(lead.count)}">${esc(number(lead.count))}</span><span class="question-funnel-what"><span class="question-third-tag">Third record: ${esc(kind)}</span> <a href="/leads/${esc(lead.slug)}" data-read-lead="${esc(lead.slug)}">${renderFilled(short)}</a>${funnelOutOf(lead)}<span class="question-third-why">Usual explanation: ${esc(explanation)}</span></span></li>`;
 }
 
 /** One row of the index: closed it is the question, its record kinds and one figure; open it lists the leads and the steps. */
@@ -590,10 +668,15 @@ function renderQuestionRow(entry, position) {
   const gapHtml = entry.not_yet_read_together
     ? `<p class="question-gap" data-question-gap><b>Not yet read together:</b> ${esc(entry.not_yet_read_together)}</p>\n`
     : "";
-  const leadsHtml = entry.leads.length
-    ? `<ol class="question-funnel" data-question-leads>\n${entry.leads.map((lead) => renderFunnelLine(entry, lead)).join("\n")}\n</ol>\n`
+  const third = entry.third_record;
+  const lines = [...entry.leads.map((lead) => renderFunnelLine(entry, lead)), ...(third ? [renderThirdLine(third)] : [])];
+  const leadsHtml = lines.length
+    ? `<ol class="question-funnel" data-question-leads>\n${lines.join("\n")}\n</ol>\n`
     : "";
-  return `<li class="question-row" id="${esc(entry.id)}" data-question-row="${esc(entry.id)}" data-question-state="${esc(entry.state)}" data-kinds="${esc(kinds.join("|"))}"><div class="question-row-head"><h3 class="question-row-title" id="${esc(entry.id)}-question">${esc(entry.question)}</h3><span class="question-row-meta"><span class="question-row-kinds">${esc(kinds.join(" × "))}</span>${headline}${state}</span></div>
+  const thirdClosed = third
+    ? `<span class="question-row-third" data-third-lead="${esc(third.lead.slug)}"><b>+ ${esc(third.record_kind)}:</b> ${renderFilled(third.short)}</span>`
+    : "";
+  return `<li class="question-row" id="${esc(entry.id)}" data-question-row="${esc(entry.id)}" data-question-state="${esc(entry.state)}" data-kinds="${esc(kinds.join("|"))}"><div class="question-row-head"><h3 class="question-row-title" id="${esc(entry.id)}-question">${esc(entry.question)}</h3><span class="question-row-meta"><span class="question-row-kinds">${esc(kinds.join(" × "))}</span>${headline}${state}</span>${thirdClosed}</div>
 <details${position === 0 ? " open" : ""}>
 <summary aria-labelledby="${esc(entry.id)}-question"><span class="sr-only">Open</span></summary>
 <div class="question-row-body">
@@ -651,6 +734,38 @@ ${body}
 const TO_CHECK_LEDE = "Earlier record checks kept here with what was read, what was found, the usual explanation, and what the count does not show.";
 const SET_ASIDE_LEDE = "These questions were tested and the records did not support a pattern. They are listed so you know what has been checked.";
 
+const hasThirdRecord = (questions) => questions.some((entry) => entry.third_record);
+
+/**
+ * The question rows. With no third record anywhere they are one list under one
+ * heading. Otherwise the questions read against a third record form the first
+ * group and the rest the second; the first row of the page is the open one.
+ */
+function renderQuestionLists(questions) {
+  if (!hasThirdRecord(questions)) {
+    return `<section aria-labelledby="suggested-questions-heading" data-suggested-questions>
+<div class="question-list-head" data-question-list-head><h2 id="suggested-questions-heading">Eighteen questions to take further</h2></div>
+<ul class="question-list" id="questions">
+${questions.map(renderQuestionRow).join("\n")}
+</ul>
+</section>`;
+  }
+  const three = questions.filter((entry) => entry.third_record);
+  const two = questions.filter((entry) => !entry.third_record);
+  const heading = (group, title, count) => `<h2 data-question-group-head="${group}">${title} <span class="question-group-count">${count}</span></h2>`;
+  const list = (group, entries, offset) => `<ul class="question-list" data-question-group="${group}">
+${entries.map((entry, position) => renderQuestionRow(entry, position + offset)).join("\n")}
+</ul>`;
+  return `<section aria-label="Questions to take further" data-suggested-questions>
+<div class="question-list-head" data-question-list-head>${heading(3, THREE_RECORDS_HEADING, three.length)}</div>
+<div id="questions">
+${list(3, three, 0)}${two.length ? `
+<div class="question-list-head">${heading(2, TWO_RECORDS_HEADING, two.length)}</div>
+${list(2, two, three.length)}` : ""}
+</div>
+</section>`;
+}
+
 /** The body of /leads/questions/: the index that opens in place. */
 function renderIndexMain(view, leadsDoc) {
   const read = new Set(view.questions.map((entry) => entry.record_kinds).flat());
@@ -665,12 +780,7 @@ function renderIndexMain(view, leadsDoc) {
 <div class="question-chips" role="group" aria-labelledby="question-pick-label" data-question-chips></div>
 </div>
 <p class="question-status" id="question-status" role="status" aria-live="polite"></p>
-<section aria-labelledby="suggested-questions-heading" data-suggested-questions>
-<div class="question-list-head" data-question-list-head><h2 id="suggested-questions-heading">Eighteen questions to take further</h2></div>
-<ul class="question-list" id="questions">
-${view.questions.map(renderQuestionRow).join("\n")}
-</ul>
-</section>
+${renderQuestionLists(view.questions)}
 <section class="questions-section" aria-label="Earlier checks">
 <ul class="question-list">
 ${renderEarlierFold("to-check", "Questions with something to check", view.folded.questions.length, TO_CHECK_LEDE, renderFoldedEntries(view.folded.questions))}
@@ -720,6 +830,7 @@ export function renderLeadQuestionsPage({ questionsDoc, leadsDoc, investigateDoc
   const pageTitle = allOnOnePage ? `${TITLE}, all on one page` : TITLE;
   const pageUrl = allOnOnePage ? LEAD_QUESTIONS_ALL_URL : LEAD_QUESTIONS_URL;
   const view = buildLeadQuestionsView(questionsDoc, leadsDoc, investigateDoc);
+  const grouped = hasThirdRecord(view.questions);
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -729,7 +840,7 @@ export function renderLeadQuestionsPage({ questionsDoc, leadsDoc, investigateDoc
 <link rel="canonical" href="${pageUrl}">
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 ${renderCivicDocumentAssets("/")}
-<style>${STYLE}${allOnOnePage ? "" : INDEX_STYLE}</style>${inputSha256 ? `\n<meta name="input-sha256" content="${esc(inputSha256)}">` : ""}
+<style>${STYLE}${allOnOnePage ? "" : INDEX_STYLE}${grouped ? GROUP_STYLE : ""}</style>${inputSha256 ? `\n<meta name="input-sha256" content="${esc(inputSha256)}">` : ""}
 <meta property="og:type" content="website"><meta property="og:site_name" content="CityScroll">
 <meta property="og:title" content="${pageTitle} · Leads · CityScroll">
 <meta property="og:description" content="${esc(DESCRIPTION)}">
@@ -748,7 +859,7 @@ ${renderCivicDocumentMast({ current: "leads" })}
 ${allOnOnePage ? renderLongMain(view) : renderIndexMain(view, leadsDoc)}
 </main>
 ${renderNodeFooter({ developerLinks: '<a href="/api.html">API and feeds</a>' })}
-</div>${allOnOnePage ? "" : `\n<script>${INDEX_SCRIPT}</script>`}
+</div>${allOnOnePage ? "" : `\n<script>${indexScript(grouped)}</script>`}
 </body></html>
 `;
 }

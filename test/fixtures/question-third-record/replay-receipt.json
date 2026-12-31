@@ -1,0 +1,131 @@
+{
+  "schema": "cityscroll.pinned_replay_receipt.v1",
+  "subject": "A third record shown as one more row inside its question: the published question pages unchanged while no question names one, and the row itself on a synthetic fixture",
+  "base_revision": "b2f0462beba1068c60673821d7060b524aab0c8a",
+  "command": "node tools/replay_question_third_record.mjs --check",
+  "sides": {
+    "before": "The two question pages as published at base_revision, frozen by the sha256 and size under inputs.base_pages",
+    "after": "/leads/questions/ and /leads/questions/all/ rendered from the data files frozen under inputs.data"
+  },
+  "inputs": {
+    "base_pages": [
+      {
+        "path": "site/leads/questions/index.html",
+        "sha256": "b14c62c499218f965858a2d9e6a768d5856456c7d3e5c8aed22c4daf62d687ad",
+        "bytes": 85660
+      },
+      {
+        "path": "site/leads/questions/all/index.html",
+        "sha256": "6e00c4ccd570203cba4bd7ab5be90a52f86f659dc9eb9dd0133c54e8acb1506b",
+        "bytes": 81026
+      }
+    ],
+    "data": [
+      {
+        "path": "site/data/lead_questions.json",
+        "sha256": "617e18891f1624fb5530da0fcc7fe3ab18cdd3d89ffce5f67975b214adcc2ab3",
+        "bytes": 26303
+      },
+      {
+        "path": "site/data/leads.json",
+        "sha256": "8b6f88d68134dd1217c25e4b55a123fb98c0133d7d65eda85125596750ab3a50",
+        "bytes": 109351
+      },
+      {
+        "path": "site/data/investigate_questions.json",
+        "sha256": "330f269eca957628e8f566181d14e679d16b4cbd44d005ae24da06228db5101d",
+        "bytes": 22860
+      }
+    ]
+  },
+  "items_compared": 82,
+  "questions": 18,
+  "third_records_published": 0,
+  "pages": {
+    "/leads/questions/": {
+      "before": {
+        "sha256": "b14c62c499218f965858a2d9e6a768d5856456c7d3e5c8aed22c4daf62d687ad",
+        "bytes": 85660
+      },
+      "after": {
+        "sha256": "b14c62c499218f965858a2d9e6a768d5856456c7d3e5c8aed22c4daf62d687ad",
+        "bytes": 85660
+      },
+      "byte_identical": true,
+      "items": {
+        "compared": 41,
+        "differences": [],
+        "difference_count": 0
+      },
+      "lines": {
+        "count": 0,
+        "line_count": [
+          769,
+          769
+        ],
+        "examples": []
+      },
+      "group_headings": 0,
+      "third_record_marks": 0
+    },
+    "/leads/questions/all/": {
+      "before": {
+        "sha256": "6e00c4ccd570203cba4bd7ab5be90a52f86f659dc9eb9dd0133c54e8acb1506b",
+        "bytes": 81026
+      },
+      "after": {
+        "sha256": "6e00c4ccd570203cba4bd7ab5be90a52f86f659dc9eb9dd0133c54e8acb1506b",
+        "bytes": 81026
+      },
+      "byte_identical": true,
+      "items": {
+        "compared": 41,
+        "differences": [],
+        "difference_count": 0
+      },
+      "lines": {
+        "count": 0,
+        "line_count": [
+          753,
+          753
+        ],
+        "examples": []
+      },
+      "group_headings": 0,
+      "third_record_marks": 0
+    }
+  },
+  "with_synthetic_fixture": {
+    "fixture": {
+      "path": "test/fixtures/question-third-record/fixture.json",
+      "sha256": "f0553d4b7708de326d920420eb0026fb1e0036176e8093b108cb1b4f220e4e99",
+      "bytes": 8513
+    },
+    "third_records_laid_over": 3,
+    "rows": 18,
+    "cards_on_long_page": 18,
+    "three_record_heading_count": 1,
+    "two_record_heading_count": 1,
+    "three_record_group_above_two": true,
+    "rows_in_three_record_group": 3,
+    "rows_in_two_record_group": 15,
+    "three_record_rows_with_closed_line": 3,
+    "three_record_rows_with_third_record_last_when_opened": 3,
+    "third_record_shown_on_long_page": 3,
+    "rows_open_as_loaded": 1,
+    "first_row_open": true,
+    "figures_against_lead_file": {
+      "compared": 305,
+      "differences": []
+    }
+  },
+  "failures": [],
+  "verdict": "pass",
+  "not_established": [
+    "What a deployed address answers: the replay renders offline under Node.js and makes no request, so the published address is read back separately after deployment.",
+    "How a real third record reads: no published question names one yet. The three-record rows here come from a synthetic fixture whose leads and figures are made up.",
+    "Layout and behaviour in a browser: the replay compares HTML text. Row heights, where the first three-record row starts, the record chips, print and the page without scripts are measured by the browser check test/functional/35_question_index.py, on the published page and on the fixture page.",
+    "Later data: the receipt is pinned to the input hashes it names; a refreshed lead file or question file needs a new run."
+  ],
+  "run_time_ms": 108
+}

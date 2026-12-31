@@ -10,6 +10,8 @@ import {
   LEAD_QUESTIONS_PATH,
   LEAD_QUESTIONS_URL,
   MAX_SHORT_WORDS,
+  THREE_RECORDS_HEADING,
+  TWO_RECORDS_HEADING,
   buildInvestigateView,
   buildLeadQuestionsView,
   formatFigure,
@@ -33,6 +35,12 @@ import {
   pageItems,
   replayQuestionPages,
 } from "../tools/replay_lead_question_pages.mjs";
+import {
+  FIXTURE_PATH as THIRD_RECORD_FIXTURE_PATH,
+  RECEIPT_PATH as THIRD_RECORD_RECEIPT_PATH,
+  applyFixture,
+  replayThirdRecord,
+} from "../tools/replay_question_third_record.mjs";
 
 const at = (path) => new URL(`../site/${path}`, import.meta.url);
 const read = (path) => readFileSync(at(path), "utf8");
@@ -528,4 +536,130 @@ test("a row's headline is the first answering lead's count, what it is out of an
   assert.equal(buildLeadQuestionsView(questionsDoc, full, investigateDoc).questions[0].headline, null);
   const wrong = { ...questionsDoc, questions: [{ ...questionsDoc.questions[0], headline: true }, ...questionsDoc.questions.slice(1)] };
   assert.throws(() => buildLeadQuestionsView(wrong, leadsDoc, investigateDoc), /headline may only be set to false/);
+});
+
+const thirdFixtureText = readFileSync(new URL(`../${THIRD_RECORD_FIXTURE_PATH}`, import.meta.url), "utf8");
+const thirdFixture = JSON.parse(thirdFixtureText);
+const withFixtureLeads = { ...leadsDoc, leads: { ...leadsDoc.leads, ...thirdFixture.leads } };
+const madeUpDoc = (question = thirdFixture.question) => ({ ...questionsDoc, questions: [question] });
+
+test("a third record is one more row inside its question: one extra line while closed, the last line when opened", () => {
+  assert.ok(Buffer.byteLength(thirdFixtureText) < 50_000, "the fixture stays small");
+  const { question } = thirdFixture;
+  const third = question.third_record;
+  const lead = thirdFixture.leads[third.lead];
+  const page = renderLeadQuestionsPage({ questionsDoc: madeUpDoc(), leadsDoc: withFixtureLeads, investigateDoc });
+  const rows = indexRows(page);
+  assert.deepEqual([...rows.keys()], [question.id], "one question stays one row");
+  const row = rows.get(question.id);
+  const head = row.slice(0, row.indexOf("<details"));
+  assert.equal(textOf(head.slice(head.indexOf('<span class="question-row-third"'))).trim(), "+ Payments: 12 of 41 made-up pairs also appear in a made-up third register");
+  assert.doesNotMatch(head, /<a\b/, "a closed row holds no link");
+  const lines = [...row.matchAll(/<li data-lead-ref="([^"]+)"([^>]*)>([\s\S]*?)<\/li>/g)];
+  assert.deepEqual(lines.map((line) => line[1]), [...question.leads, third.lead], "the third record follows the answering leads");
+  const [, , marks, html] = lines.at(-1);
+  assert.ok(marks.includes('data-third-record="Payments"'));
+  const shown = textOf(html);
+  assert.ok(shown.includes("Third record: Payments"));
+  assert.ok(html.includes(`data-lead-count="${lead.count}">12<`) && html.includes(`data-lead-out-of="${lead.out_of}">41<`));
+  assert.ok(shown.includes(`out of 41 ${lead.out_of_label} · read Jan 3, 2026`));
+  assert.ok(shown.includes(`Usual explanation: ${lead.ordinary_explanations[0]}`));
+  assert.ok(!shown.includes(lead.ordinary_explanations[1]), "only the first usual explanation is shown");
+  assert.equal((html.match(/<a\b/g) || []).length, 1);
+  assert.doesNotMatch(textOf(row), /[{}]/);
+  // The long text keeps the third record inside the same card.
+  const all = renderLeadQuestionsPage({ questionsDoc: madeUpDoc(), leadsDoc: withFixtureLeads, investigateDoc, allOnOnePage: true });
+  const cards = [...pageItems(all).keys()].filter((key) => key.startsWith("question:"));
+  assert.deepEqual(cards, [`question:${question.id}`]);
+  assert.ok(textOf(pageItems(all).get(cards[0])).includes("Third record: Payments"));
+  assert.deepEqual(compareIndexFigures(page, withFixtureLeads).differences, []);
+  assert.deepEqual(compareFigures(all, withFixtureLeads).differences, []);
+  // The lead that carries the third record links back to the question it deepens.
+  assert.deepEqual(questionsForLead(madeUpDoc(), third.lead).map((item) => item.id), [question.id]);
+});
+
+test("questions read against a third record form the first group; with none the page has no group heading", () => {
+  for (const page of [built, builtAll]) {
+    assert.doesNotMatch(page, /records read together|data-third-record|data-third-lead|data-question-group|question-row-third/);
+  }
+  assert.equal(questionsDoc.questions.filter((entry) => entry.third_record !== undefined).length, 0, "the first published third record needs the replay receipt rewritten");
+  const laid = applyFixture(questionsDoc, leadsDoc, thirdFixture);
+  const page = renderLeadQuestionsPage({ ...laid, investigateDoc });
+  const ids = laid.questionsDoc.questions.filter((entry) => entry.third_record).map((entry) => entry.id);
+  assert.equal(ids.length, 3);
+  const three = page.indexOf(`>${THREE_RECORDS_HEADING} <span class="question-group-count">3</span></h2>`);
+  const two = page.indexOf(`>${TWO_RECORDS_HEADING} <span class="question-group-count">15</span></h2>`);
+  assert.ok(three !== -1 && two > three, "three records above two");
+  assert.equal(page.split("records read together").length - 1, 2);
+  assert.doesNotMatch(page, /Eighteen questions to take further/);
+  const rows = [...indexRows(page).keys()];
+  assert.deepEqual(rows.slice(0, 3), ids, "the three-record rows come first, in file order");
+  assert.deepEqual(rows.slice(3), questionsDoc.questions.map((entry) => entry.id).filter((id) => !ids.includes(id)));
+  for (const id of ids) assert.ok(page.indexOf(` id="${id}"`) > three && page.indexOf(` id="${id}"`) < two, id);
+  assert.equal([...indexRows(page).values()].filter((row) => row.includes("<details open>")).length, 1);
+  assert.ok(indexRows(page).get(ids[0]).includes("<details open>"), "the first row of the page is the open one");
+  assert.equal(page.split('id="questions"').length - 1, 1);
+  assert.doesNotMatch(page.replace(/<script>[\s\S]*?<\/script>/g, ""), /<button\b/);
+  assert.doesNotMatch(page, /position:\s*(?:sticky|fixed)/);
+});
+
+test("a third record whose lead is not published, a fourth record or a malformed third record fails the build", () => {
+  const { question } = thirdFixture;
+  const build = (change, leads = withFixtureLeads) => () => buildLeadQuestionsView(madeUpDoc({ ...question, ...change }), leads, investigateDoc);
+  const third = (change) => ({ third_record: { ...question.third_record, ...change } });
+  assert.doesNotThrow(build({}));
+  assert.throws(build({}, leadsDoc), /unknown lead slug|not in the published lead file/);
+  assert.throws(build({ leads: Object.keys(leadsDoc.leads).slice(0, 1), read_already: [] }, leadsDoc), /third_record: lead "fixture-third-record-a" is not in the published lead file/);
+  assert.throws(build({ fourth_record: question.third_record }), /a fourth is refused/);
+  assert.throws(build({ third_record: [question.third_record, question.third_record] }), /a fourth is refused/);
+  assert.throws(build({ third_record: [question.third_record] }), /must be one object/);
+  assert.throws(build({ third_record: null }), /must be one object/);
+  assert.throws(build(third({ record_kind: "Award method" })), /unknown record kind "Award method"/);
+  assert.throws(build(third({ lead: question.leads[0] })), /already answers the question/);
+  assert.throws(build(third({ also: "more" })), /unknown field: also/);
+  assert.throws(build(third({ short: "" })), /no short sentence/);
+  assert.throws(build(third({ short: "12 made-up pairs" })), /not typed/);
+  assert.throws(build(third({ short: "{out_of} made-up pairs" })), /must state the lead's \{count\}/);
+  assert.throws(build(third({ short: "{count} made-up {no_such_figure}" })), /no figure named no_such_figure/);
+  assert.throws(build(third({ short: `{count} ${"word ".repeat(MAX_SHORT_WORDS).trim()}` })), /at most 20 allowed/);
+  assert.doesNotThrow(build(third({ short: `{count} ${"word ".repeat(MAX_SHORT_WORDS - 1).trim()}` })));
+});
+
+test("the third-record replay leaves both published pages byte for byte and its receipt names its frozen inputs", () => {
+  const result = replayThirdRecord({
+    questionsText,
+    leadsText,
+    investigateText,
+    basePages: { [LEAD_QUESTIONS_PATH]: built, [LEAD_QUESTIONS_ALL_PATH]: builtAll },
+    fixtureText: thirdFixtureText,
+  });
+  assert.deepEqual(result.failures, []);
+  assert.equal(result.verdict, "pass");
+  assert.equal(result.items_compared, 82);
+  for (const page of Object.values(result.pages)) assert.ok(page.byte_identical && page.lines.count === 0);
+  assert.equal(result.with_synthetic_fixture.rows_in_three_record_group, 3);
+  assert.equal(result.with_synthetic_fixture.rows, questionsDoc.questions.length);
+
+  const receipt = JSON.parse(readFileSync(new URL(`../${THIRD_RECORD_RECEIPT_PATH}`, import.meta.url), "utf8"));
+  assert.equal(receipt.schema, RECEIPT_SCHEMA);
+  assert.equal(receipt.verdict, "pass");
+  assert.match(receipt.base_revision, /^[0-9a-f]{40}$/);
+  assert.match(receipt.command, /^node tools\/replay_question_third_record\.mjs --check$/);
+  assert.deepEqual(receipt.inputs.data.map((input) => input.path), [...INPUT_PATHS]);
+  for (const input of [...receipt.inputs.base_pages, ...receipt.inputs.data, receipt.with_synthetic_fixture.fixture]) {
+    assert.match(input.sha256, /^[0-9a-f]{64}$/);
+    assert.ok(input.bytes > 0);
+  }
+  assert.equal(receipt.items_compared, 82);
+  assert.deepEqual(receipt.failures, []);
+  assert.ok(receipt.not_established.length >= 1 && Number.isFinite(receipt.run_time_ms));
+  // A published page that changed fails the replay.
+  const changed = replayThirdRecord({
+    questionsText,
+    leadsText,
+    investigateText,
+    basePages: { [LEAD_QUESTIONS_PATH]: built.replace("Suggested questions", "Other questions"), [LEAD_QUESTIONS_ALL_PATH]: builtAll },
+    fixtureText: thirdFixtureText,
+  });
+  assert.equal(changed.verdict, "fail");
 });
