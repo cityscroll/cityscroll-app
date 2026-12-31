@@ -270,6 +270,12 @@ function oldestFile(model, asOf) {
   return files.find(({ read_on: on }) => !on) || files.sort((a, b) => a.read_on.localeCompare(b.read_on))[0] || null;
 }
 
+/** What the exam pages' file says of its own age: the day its oldest late part was read, and whether the schedule is stale. */
+export function examsRead(model) {
+  const check = sourceCheck(model, day(model.open_window_as_of) || day(model.generated_at));
+  return { read_at: check.oldest_file_read_on, behind: check.stale === true };
+}
+
 function sourceCheck(model, asOf) {
   const source = (Array.isArray(model.sources) ? model.sources : []).find((candidate) => candidate?.id === OPEN_COMPETITIVE_SOURCE_ID) || null;
   const checkedOn = day(source?.verified_at) || day(model.open_window_as_of) || day(model.generated_at);

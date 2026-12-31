@@ -1,6 +1,6 @@
 {
   "schema": "noe_differentiators_receipt.v1",
-  "generated_at": "2026-08-03T20:08:51.989Z",
+  "generated_at": "2026-12-31T18:44:58.422Z",
   "source": {
     "id": "dcas-noe-differentiators",
     "name": "OASys NOE differentiators densify",
@@ -19,39 +19,40 @@
       }
     ],
     "interface_choice": "bulk Open Data (schedule/list only) < OASys GetActiveExams JSON < polite NOE HTML parse",
-    "fetched_at": "2026-08-03",
-    "verified_at": "2026-08-03",
+    "fetched_at": "2026-12-31",
+    "verified_at": "2026-12-31",
     "stale_after_days": 45,
     "mode": "live_noe_html",
     "min_request_interval_ms": 1200
   },
   "summary": {
-    "oasys_rows": 9,
-    "records": 9,
-    "bodies_parsed": 9,
-    "api_only": 0
+    "oasys_rows": 2,
+    "records": 11,
+    "bodies_parsed": 2,
+    "api_only": 0,
+    "kept_from_earlier": 9
   },
   "corpus": {
     "field_stats": {
       "exam_format": {
-        "present": 9,
+        "present": 11,
         "distinct_values": 2,
         "top_value": "education_experience",
-        "top_share": 0.667,
+        "top_share": 0.636,
         "is_boilerplate": true
       },
       "fee_level": {
-        "present": 9,
+        "present": 11,
         "distinct_values": 4,
         "top_value": "mid",
-        "top_share": 0.444,
+        "top_share": 0.455,
         "is_boilerplate": false
       },
       "salary_band": {
-        "present": 9,
-        "distinct_values": 3,
-        "top_value": "under_45k",
-        "top_share": 0.444,
+        "present": 11,
+        "distinct_values": 4,
+        "top_value": "45k_60k",
+        "top_share": 0.455,
         "is_boilerplate": false
       },
       "no_experience_required": {
@@ -62,31 +63,31 @@
         "is_boilerplate": true
       },
       "residency_required": {
-        "present": 5,
+        "present": 6,
         "distinct_values": 2,
         "top_value": "false",
-        "top_share": 0.8,
+        "top_share": 0.833,
         "is_boilerplate": true
       },
       "fee_waiver_is_boilerplate": {
-        "present": 9,
+        "present": 11,
         "distinct_values": 1,
         "top_value": "false",
         "top_share": 1,
         "is_boilerplate": true
       },
       "has_selective_certification": {
-        "present": 9,
+        "present": 11,
         "distinct_values": 2,
         "top_value": "true",
-        "top_share": 0.778,
+        "top_share": 0.818,
         "is_boilerplate": true
       },
       "education_level": {
-        "present": 6,
-        "distinct_values": 2,
+        "present": 7,
+        "distinct_values": 3,
         "top_value": "bachelors",
-        "top_share": 0.5,
+        "top_share": 0.429,
         "is_boilerplate": false
       }
     },

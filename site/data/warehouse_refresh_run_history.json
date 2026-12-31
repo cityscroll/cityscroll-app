@@ -1,156 +1,39 @@
 {
   "schema": "cityscroll.first_class_refresh_run_history.v1",
-  "generated_at": "2026-12-31T17:56:47.874Z",
+  "generated_at": "2026-12-31T19:44:10.268Z",
   "run": {
-    "run_id": "local:2026-12-31T17:56:47.874Z",
+    "run_id": "local:2026-12-31T19:44:10.268Z",
     "github_run_id": null,
     "run_url": null,
     "trigger": "schedule",
-    "started_at": "2026-12-31T06:07:26Z",
-    "finished_at": "2026-12-31T17:56:47.874Z",
-    "code_revision": "e0f8d2542584ed567d4f208ea1ede80b90c7976f"
+    "started_at": "2026-12-31T18:43:47Z",
+    "finished_at": "2026-12-31T19:44:10.268Z",
+    "code_revision": "5bd5d587a33db783f79b35c51505feb0c50ff7ff"
   },
-  "total": 15,
-  "due_count": 9,
-  "published_count": 7,
+  "total": 1,
+  "due_count": 1,
+  "published_count": 0,
   "datasets": [
-    {
-      "id": "agency-procurement-history",
-      "public_artifact_path": "site/data/agency_procurement_history.json",
-      "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "succeeded",
-      "rebuild_status": "succeeded",
-      "published": false
-    },
-    {
-      "id": "bsa-calendar",
-      "public_artifact_path": "site/data/bsa_calendar.json",
-      "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "not_applicable",
-      "rebuild_status": "succeeded",
-      "published": true
-    },
-    {
-      "id": "city-record-pin-chain",
-      "public_artifact_path": "site/data/city_record_pin_chain_warehouse_lookup.json",
-      "due": false,
-      "acquisition_status": "not_due",
-      "builder_status": "not_due",
-      "rebuild_status": "not_applicable",
-      "published": false
-    },
-    {
-      "id": "community-board-people",
-      "public_artifact_path": "site/data/community_board_people.json",
-      "due": false,
-      "acquisition_status": "not_due",
-      "builder_status": "not_due",
-      "rebuild_status": "not_applicable",
-      "published": false
-    },
-    {
-      "id": "meetings-domain",
-      "public_artifact_path": "site/data/meetings_domain_observations.json",
-      "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "not_applicable",
-      "rebuild_status": "succeeded",
-      "published": true
-    },
-    {
-      "id": "contracts-open",
-      "public_artifact_path": "site/data/money_default_open.json",
-      "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "not_applicable",
-      "rebuild_status": "succeeded",
-      "published": true
-    },
-    {
-      "id": "contracts-resident-snapshot",
-      "public_artifact_path": "site/data/money_resident_snapshot.json",
-      "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "not_applicable",
-      "rebuild_status": "succeeded",
-      "published": true
-    },
-    {
-      "id": "community-board-committees",
-      "public_artifact_path": "site/data/non_council_outcome_sources/community_board_committees.json",
-      "due": false,
-      "acquisition_status": "not_due",
-      "builder_status": "not_due",
-      "rebuild_status": "not_applicable",
-      "published": false
-    },
-    {
-      "id": "official-roll-call-session",
-      "public_artifact_path": "site/data/person_votes_lookup.json",
-      "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "not_applicable",
-      "rebuild_status": "succeeded",
-      "published": false
-    },
-    {
-      "id": "procurement-codes-naics-2022",
-      "public_artifact_path": "site/data/procurement_codes/naics-2022.json",
-      "due": false,
-      "acquisition_status": "not_due",
-      "builder_status": "not_due",
-      "rebuild_status": "not_applicable",
-      "published": false
-    },
-    {
-      "id": "procurement-codes-nyc-commodity-directory",
-      "public_artifact_path": "site/data/procurement_codes/nyc-commodity-status.json",
-      "due": false,
-      "acquisition_status": "not_due",
-      "builder_status": "not_due",
-      "rebuild_status": "not_applicable",
-      "published": false
-    },
-    {
-      "id": "rules-domain",
-      "public_artifact_path": "site/data/rules_domain_observations.json",
-      "due": false,
-      "acquisition_status": "not_due",
-      "builder_status": "not_due",
-      "rebuild_status": "not_applicable",
-      "published": true
-    },
-    {
-      "id": "staffing-hires",
-      "public_artifact_path": "site/data/staffing_default_hires.json",
-      "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "not_applicable",
-      "rebuild_status": "succeeded",
-      "published": true
-    },
     {
       "id": "staffing-exams",
       "public_artifact_path": "site/data/staffing_exams.json",
       "due": true,
-      "acquisition_status": "failed",
-      "builder_status": "skipped",
-      "rebuild_status": "skipped",
-      "published": false
-    },
-    {
-      "id": "upcoming-council-meetings",
-      "public_artifact_path": "site/data/upcoming_council_meetings.json",
-      "due": true,
       "acquisition_status": "succeeded",
       "builder_status": "succeeded",
       "rebuild_status": "succeeded",
-      "published": true
+      "published": false
     }
   ],
   "prior_runs": [
+    {
+      "run_id": "local:2026-12-31T17:56:47.874Z",
+      "trigger": "schedule",
+      "started_at": "2026-12-31T06:07:26Z",
+      "finished_at": "2026-12-31T17:56:47.874Z",
+      "due_count": 9,
+      "published_count": 7,
+      "receipt_sha256": "sha256:599488f2d08006fb8b36fc8c807198426ec8a620714248f062bea43d48397436"
+    },
     {
       "run_id": "local:2026-12-30T21:13:10.739Z",
       "trigger": "schedule",

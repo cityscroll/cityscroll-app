@@ -45,7 +45,11 @@ export async function readRecordDates(fetchImpl = fetch) {
 /** Rows in reading order: out of date first, then unchecked, then current. */
 export function recordDateRows(dates) {
   const rows = dates.filter((date) => RECORD_KINDS[date.kind])
-    .map(({ kind, last_read_at: readAt, state, register, not_read: notRead, inputs }) => ({ ...RECORD_KINDS[kind], kind, last_read_at: readAt, state, ...(register ? { register } : {}), ...(notRead ? { not_read: notRead } : {}), ...(inputs ? { inputs } : {}) }));
+    .map(({ kind, last_read_at: readAt, state, register, newer_copy: newerCopy, not_read: notRead, inputs }) => ({
+      ...RECORD_KINDS[kind], kind, last_read_at: readAt, state,
+      ...(register ? { register } : {}), ...(newerCopy ? { newer_copy: newerCopy } : {}), ...(notRead ? { not_read: notRead } : {}),
+      ...(inputs ? { inputs } : {}),
+    }));
   return STATES.flatMap(({ id }) => rows.filter((row) => row.state === id));
 }
 
@@ -67,12 +71,24 @@ export const leftOutNotes = (sources = []) => sources.map(({ board, copy_from: c
 /** A row built from several sources gives the day of each. */
 export const inputNotes = (inputs) => (inputs ? [`Built from ${inputs.map(({ name, last_read_at: at }) => `${name} (${at ? plainDate(at) : "no date yet"})`).join(", ")}.`] : []);
 
+/** A resident can get two copies of some files. The row is dated by the older one and says which that is. */
+export function newerCopyNote({ behind, read_at: at }) {
+  return behind === "download"
+    ? `The page shows a newer copy, read ${plainDate(at)}. The file you download is the one behind.`
+    : `The file you download is newer, read ${plainDate(at)}. The page is the one behind.`;
+}
+
 function renderRow(row) {
   const state = STATES.find(({ id }) => id === row.state);
   const day = row.last_read_at
     ? `<time datetime="${esc(row.last_read_at)}">${esc(plainDate(row.last_read_at))}</time>`
     : "Not known";
-  const readOn = [row.register ? `Checked ${day}` : day, ...(row.register ? registerNotes(row.register) : []).map(esc), ...inputNotes(row.inputs).map(esc), ...leftOutNotes(row.not_read).map(esc)].join("<br>");
+  const readOn = [
+    ...(row.register ? [`Checked ${day}`, ...registerNotes(row.register).map(esc)] : [day]),
+    ...inputNotes(row.inputs).map(esc),
+    ...(row.newer_copy ? [esc(newerCopyNote(row.newer_copy))] : []),
+    ...leftOutNotes(row.not_read).map(esc),
+  ].join("<br>");
   return `<tr data-record-kind="${esc(row.kind)}" data-state="${esc(row.state)}"><th scope="row">${esc(row.label)}</th>`
     + `<td data-label="We last read it">${readOn}</td>`
     + `<td data-label="The City updates it">${esc(row.city_updates)}</td>`
