@@ -85,6 +85,41 @@
           "failing_tests": []
         }
       ]
+    },
+    "failed_reading": {
+      "first_pass": {
+        "skipped": 32,
+        "held": [
+          "staffing-exams"
+        ],
+        "held_datasets": [
+          "staffing-exams"
+        ]
+      },
+      "after": {
+        "unfinished": [],
+        "kept": [
+          "list-depth-closed-exams",
+          "staffing-exams"
+        ],
+        "checks": [
+          {
+            "family": "static-standards",
+            "status": "succeeded",
+            "failing_tests": []
+          },
+          {
+            "family": "site-node",
+            "status": "succeeded",
+            "failing_tests": []
+          },
+          {
+            "family": "worker",
+            "status": "succeeded",
+            "failing_tests": []
+          }
+        ]
+      }
     }
   }
 }
