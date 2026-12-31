@@ -778,6 +778,8 @@ runs the steps without the checks (`--rebuild-only`), and
 `tools/hold_back_failed_steps.mjs --plan` names the steps that failed and the
 datasets each one reads. Those datasets go back to their committed copies, the
 failed step keeps its previous output (`--keep-steps`), and the steps run again.
+The earlier steps it is built from are kept with it, or their new stamps would
+not match.
 The checks run once, when a pass has no new failure
 (`--verify-only --steps-from <receipt>`). Both lists only grow, and after four
 passes the night is refused whole. A step that reads a file shared by many
