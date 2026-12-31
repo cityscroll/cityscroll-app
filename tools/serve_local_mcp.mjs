@@ -219,6 +219,19 @@ export async function localDataPlane(directory) {
   };
 }
 
+/**
+ * A published file the directory does not hold is read from the checkout, so a tool that does not read the
+ * directory answers as it does without one.
+ */
+async function withCheckoutCopies(bucket, channel, root = ROOT) {
+  const [{ SERVED_PATH_TARGETS }, { withCheckoutServedFiles }] = await Promise.all([
+    import("../worker/src/lib/data_plane_production_head.mjs"),
+    import("./lib/checkout_served_files.mjs"),
+  ]);
+  const paths = Object.entries(SERVED_PATH_TARGETS).map(([servedPath, { datasetId }]) => [servedPath, datasetId]);
+  return withCheckoutServedFiles(bucket, channel, root, paths);
+}
+
 /** The Worker bindings this machine can stand in for. An absent one is a binding it cannot. */
 async function localEnv(root) {
   const [{ buildMeetings }, { readSharedMeetingReadModelDocument }, { HEARINGS_KV_KEY }, { MEETING_MANIFEST_KEY }] = await Promise.all([
@@ -345,6 +358,7 @@ export async function startLocalMcp({ port = DEFAULT_PORT, dataPlaneDir = null, 
       );
     }
     env = { ...await localEnv(ROOT), ...store?.env };
+    if (store) env.DATA_PLANE = await withCheckoutCopies(env.DATA_PLANE, env.DATA_PLANE_CHANNEL);
   }
   const originalFetch = globalThis.fetch;
   globalThis.fetch = localFetch(ROOT, log);

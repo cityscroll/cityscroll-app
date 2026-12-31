@@ -19,6 +19,7 @@ import { researchResponseBytes, RESEARCH_STRUCTURED_MAX_BYTES } from "../../capa
 import { loadAttachmentMetadata } from "./attachment_metadata.mjs";
 import { toRecord } from "./lib/notices.mjs";
 import { noticesLastReadAt } from "./lib/notices_last_read.mjs";
+import { readServedJson } from "./lib/data_plane_json.mjs";
 import { readNoticeProcurementSubjects, readProcurementLifecycleSpine } from "../../capabilities/procurement_lifecycle_spine_read.mjs";
 
 const CITY_RECORD_SODA = "https://data.cityofnewyork.us/resource/dg92-zbpx.json";
@@ -61,17 +62,6 @@ function json(body, status = 200, cacheControl = "no-store") {
   });
 }
 
-const STATIC_DATA_ORIGIN = "https://cityscroll.org";
-
-async function readStaticDataJson(path) {
-  const response = await fetch(`${STATIC_DATA_ORIGIN}${path}`, {
-    headers: { Accept: "application/json" },
-    cf: { cacheTtl: 300, cacheEverything: true },
-  });
-  if (!response.ok) throw new Error(`static data ${response.status}`);
-  return response.json();
-}
-
 /**
  * The lifecycle spine of the one contract this notice is an accepted record of.
  * A notice that names no contract, or more than one, carries no spine: the API
@@ -79,7 +69,7 @@ async function readStaticDataJson(path) {
  */
 export async function readNoticeLifecycleSpine(env, noticeId) {
   try {
-    const fetchJson = typeof env?.NOTICE_LIFECYCLE_READ === "function" ? env.NOTICE_LIFECYCLE_READ : readStaticDataJson;
+    const fetchJson = typeof env?.NOTICE_LIFECYCLE_READ === "function" ? env.NOTICE_LIFECYCLE_READ : (path) => readServedJson(env, path);
     const subjects = await readNoticeProcurementSubjects(fetchJson, noticeId);
     if (subjects.length !== 1) return null;
     const procurementId = String(subjects[0]?.procurement_id || "");
