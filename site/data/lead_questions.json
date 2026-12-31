@@ -4,220 +4,492 @@
     {
       "id": "comment-time-and-early-signing",
       "question": "Did an agency leave less than a week for public comment, or register a contract before the comment period ran out?",
-      "record_kinds": ["Notices", "Contracts"],
-      "leads": ["comment-under-7-days", "short-deadlines"],
+      "record_kinds": [
+        "Notices",
+        "Contracts"
+      ],
+      "leads": [
+        "comment-under-7-days",
+        "short-deadlines"
+      ],
       "state": "ready",
+      "read_already": [
+        {
+          "lead": "comment-under-7-days",
+          "text": "Publication day against the printed comment deadline, for every comment notice on a proposed award: {count} of {out_of} left less than {minimum_days} days."
+        },
+        {
+          "lead": "short-deadlines",
+          "text": "Publication day against the due date, for every City Record notice that states one: {count} of {out_of} gave a week or less."
+        }
+      ],
       "steps": [
-        "Compare the City Record publication date against the printed comment closing date and time on the notice.",
-        "Look up the contract number in Checkbook NYC to see whether registration occurred before the comment deadline passed.",
-        "Check for a later corrected notice or addendum that moved the closing date or revised the contract number."
+        "Look up the contract number in Checkbook NYC to see whether the contract was registered before the comment deadline passed.",
+        "Check for a later corrected notice or addendum that moved the closing date or revised the contract number.",
+        "Read the notice for the hour the comment period closes. The counts above use days only."
       ]
     },
     {
       "id": "comment-after-work-started",
       "question": "Did public comment open after the contract's stated work term had already started?",
-      "record_kinds": ["Notices", "Contracts"],
-      "leads": ["registered-before-solicitation", "retroactive-registration", "comment-under-7-days"],
+      "record_kinds": [
+        "Notices",
+        "Contracts"
+      ],
+      "leads": [
+        "registered-before-solicitation",
+        "retroactive-registration",
+        "comment-under-7-days"
+      ],
       "state": "ready",
+      "read_already": [
+        {
+          "lead": "registered-before-solicitation",
+          "text": "Registration date against the day the solicitation was printed, for every contract matched to a solicitation notice: {count} of {out_of} were registered first."
+        },
+        {
+          "lead": "retroactive-registration",
+          "text": "Registration date against the stated end date, for every prime contract outside master-agreement pools: {count} of {out_of} were registered after the end date."
+        }
+      ],
       "steps": [
-        "Compare the contract start date printed on the City Record notice with the day the notice was published.",
-        "Check Checkbook NYC for the registration date and award method to see whether the record is a renewal, order, or discretionary award.",
-        "Check whether payments began before registration or whether the start date reflects a later correction."
+        "Compare the contract start date printed on the comment notice with the day the notice was published.",
+        "Check the award method in Checkbook NYC to see whether the record is a renewal, an order or a discretionary award.",
+        "Check whether payments began before registration, or whether the start date reflects a later correction."
       ]
     },
     {
       "id": "notice-vs-payment-amount",
       "question": "Why does one contract show one amount in the award notice and another amount in the payment system?",
-      "record_kinds": ["Notices", "Contracts"],
-      "leads": ["notice-and-checkbook-amounts", "two-award-methods"],
+      "record_kinds": [
+        "Notices",
+        "Contracts"
+      ],
+      "leads": [
+        "notice-and-checkbook-amounts",
+        "two-award-methods"
+      ],
       "state": "ready",
+      "read_already": [
+        {
+          "lead": "notice-and-checkbook-amounts",
+          "text": "Amount in the award notice against the amount in Checkbook NYC, for every notice matched one to one with a registered contract: {count} of {out_of} differ. {multi_lot} contract numbers shared by several notices are set apart."
+        },
+        {
+          "lead": "two-award-methods",
+          "text": "Selection method in the notice against the award method in Checkbook NYC: {count} of {out_of} contract numbers are competitive in one and non-competitive in the other."
+        }
+      ],
       "steps": [
-        "Compare the contract number, amount, and selection method printed in the City Record notice with Checkbook NYC.",
-        "Check whether Checkbook NYC records an amendment, renewal, or change order that accounts for the difference.",
-        "Verify whether the notice covered a single phase, a multi-year ceiling, or a separate contract number under the same solicitation."
+        "Check whether Checkbook NYC records an amendment, renewal or change order that accounts for the difference.",
+        "Read the notice to see whether it covered a single phase, a multi-year ceiling or a separate contract number under the same solicitation."
       ]
     },
     {
       "id": "paid-above-contract-limit",
       "question": "Which contracts drew more in payments than the contract allows, or kept drawing payments long after their end date?",
-      "record_kinds": ["Contracts", "Payments"],
-      "leads": ["paid-over-the-limit", "paid-long-after-end", "reversed-and-repaid"],
+      "record_kinds": [
+        "Contracts",
+        "Payments"
+      ],
+      "leads": [
+        "paid-over-the-limit",
+        "paid-long-after-end",
+        "reversed-and-repaid"
+      ],
       "state": "ready",
+      "read_already": [
+        {
+          "lead": "paid-over-the-limit",
+          "text": "Payments in one fiscal year against the contract's current amount: {count} contracts were paid more in the year than the contract allows."
+        },
+        {
+          "lead": "paid-long-after-end",
+          "text": "Payment issue dates against the contract end date: {count} of {out_of} contracts drew repeated payments more than {threshold_days} days after the end date."
+        },
+        {
+          "lead": "reversed-and-repaid",
+          "text": "Negative payment lines against later payments to the same payee: {count} of {out_of} contract and payee pairs show a payment cancelled and issued again for the same amount."
+        }
+      ],
       "steps": [
-        "Compare fiscal-year payments in Checkbook NYC with the contract's current maximum amount and the amount listed in PASSPort.",
-        "Compare payment issue dates against the contract end date and check for negative or reversed payment lines for the same payee.",
-        "Check whether an amendment raising the limit or extending the end date posted in one system before the other."
+        "Compare the contract's current amount in Checkbook NYC with the amount listed in PASSPort.",
+        "Check whether an amendment raising the limit or extending the end date posted in one system before the other. Neither system publishes its earlier versions."
       ]
     },
     {
       "id": "emergency-duplicating-existing-contracts",
       "question": "When agencies issue emergency or non-competitive awards, are similar contracts already in place?",
-      "record_kinds": ["Contracts", "Contracts"],
-      "leads": ["awards-without-competition", "repeat-renewals", "20000-dollar-orders"],
+      "record_kinds": [
+        "Contracts",
+        "Contracts"
+      ],
+      "leads": [
+        "awards-without-competition",
+        "repeat-renewals",
+        "20000-dollar-orders"
+      ],
       "state": "ready",
+      "read_already": [
+        {
+          "lead": "awards-without-competition",
+          "text": "Each agency's share of contracts awarded without competition, year by year: {count} of {out_of} agencies show a rising or sustained share."
+        },
+        {
+          "lead": "repeat-renewals",
+          "text": "Renewals linked into chains: {count} of {out_of} chains run to three or more terms."
+        },
+        {
+          "lead": "20000-dollar-orders",
+          "text": "Micropurchase orders close to the limit: {count} of {out_of} are for exactly the limit."
+        }
+      ],
       "steps": [
-        "Read the agency's non-competitive or emergency awards beside active contracts in the same service category and time window.",
-        "Check whether the same vendors appear across multi-term renewal chains or clustered small orders near the micropurchase threshold.",
-        "Read the published City Record notice to see whether capacity, geography, or scope differed from existing contracts."
+        "Read the agency's emergency or non-competitive awards beside its active contracts in the same service category and months.",
+        "Check whether the same vendors appear in the renewal chains and in the orders at the limit.",
+        "Read the City Record notice to see whether capacity, geography or scope differed from the existing contracts."
       ]
     },
     {
       "id": "bidding-together-then-subcontracting",
       "question": "Do companies that bid against each other later work together as prime contractor and subcontractor?",
-      "record_kinds": ["Contracts", "Contracts"],
-      "leads": ["loser-then-subcontractor", "one-bidder", "vendor-connections", "missing-subcontractors"],
+      "record_kinds": [
+        "Contracts",
+        "Contracts"
+      ],
+      "leads": [
+        "loser-then-subcontractor",
+        "one-bidder",
+        "vendor-connections",
+        "missing-subcontractors"
+      ],
       "state": "ready",
+      "read_already": [
+        {
+          "lead": "one-bidder",
+          "text": "Bid tabulations of DOT, DEP and DCAS: {out_of} solicitations have a whole list of bidders, and {count} drew a single bidder."
+        },
+        {
+          "lead": "loser-then-subcontractor",
+          "text": "Losing bidders against the subcontractors the winner reported in Checkbook NYC: {bids_checked} losing bids checked, {count} matches found, each with its match label."
+        },
+        {
+          "lead": "missing-subcontractors",
+          "text": "Subcontractor disclosures: {count} of {out_of} prime contracts declared as having subcontractors report none."
+        },
+        {
+          "lead": "vendor-connections",
+          "text": "Vendors that share a principal, a phone number, an address or another published fact: {count} pairs among {vendors} vendors."
+        }
+      ],
       "steps": [
-        "Read the bid tabulation for the solicitation to list the winning and losing bidders and their quoted prices.",
-        "Check Checkbook NYC subcontractor disclosures on the prime contract to see whether a losing bidder appears as a subcontractor.",
-        "Check whether the prime and subcontractor share a published address, phone number, or principal, keeping each match label."
+        "Check whether a matched prime contractor and subcontractor are among the vendor pairs that share an address, a phone number or a principal.",
+        "Read the bid tabulation for the prices the winner and the losing bidder quoted.",
+        "For an agency other than DOT, DEP and DCAS, ask the agency for the bid tabulation."
       ]
     },
     {
       "id": "leased-lots-no-owner-or-recent-sale",
       "question": "Which City-leased lots have no named owner on file, or changed hands just before the lease?",
-      "record_kinds": ["Land", "Land"],
-      "leads": ["leased-lots-no-owner", "sold-before-the-lease", "landlord-also-owner"],
+      "record_kinds": [
+        "Land",
+        "Land"
+      ],
+      "leads": [
+        "leased-lots-no-owner",
+        "sold-before-the-lease",
+        "landlord-also-owner"
+      ],
       "state": "ready",
+      "read_already": [
+        {
+          "lead": "leased-lots-no-owner",
+          "text": "The City leased-property file beside MapPLUTO and ACRIS deeds: {count} of {out_of} leased lots have no owner named in any file."
+        },
+        {
+          "lead": "sold-before-the-lease",
+          "text": "Deed recording dates against recorded leases and other City actions on the same lot: {count} of {out_of} deeds were recorded in the year before."
+        },
+        {
+          "lead": "landlord-also-owner",
+          "text": "Lot owners' names against the vendors of Checkbook NYC lease contracts: {count} of {out_of} lease contracts name a vendor whose name is also a lot owner's."
+        }
+      ],
       "steps": [
-        "Look up the lot's borough, block, and lot number in the City leased-property file alongside MapPLUTO and ACRIS deeds.",
-        "Check the recording date and parties on any deed filed in the year before the lease or contract began.",
-        "Trace corporate or LLC owner names through New York State business filings and Checkbook NYC lease contracts."
+        "Trace corporate or LLC owner names through New York State business filings.",
+        "Compare the deed date with the start date of the lease contract itself. The count above uses recorded leases and site records."
       ]
     },
     {
       "id": "rent-on-vacant-lot",
       "question": "Where is the City paying rent on a lot that another official file describes as vacant or unused?",
-      "record_kinds": ["Land", "Payments"],
-      "leads": ["leased-and-vacant"],
+      "record_kinds": [
+        "Land",
+        "Payments"
+      ],
+      "leads": [
+        "leased-and-vacant"
+      ],
       "state": "ready",
+      "read_already": [
+        {
+          "lead": "leased-and-vacant",
+          "text": "The lot's leased status in the City property file against its land-use and building-area fields in MapPLUTO: {count} leased lots are vacant land or hold no building."
+        }
+      ],
       "steps": [
-        "Compare the lot's leased status in the City property file with its land-use and building-area fields in MapPLUTO.",
-        "Check Checkbook NYC for active lease contracts and rent payments tied to the lot or landlord name.",
+        "Check Checkbook NYC for rent payments on the lease contract tied to the lot or the landlord's name.",
         "Verify whether the lot is used for parking, storage, staging, or an annex whose building sits on an adjacent tax lot."
       ]
     },
     {
       "id": "funded-nonprofit-owns-leased-building",
       "question": "When does a City-funded nonprofit, its officer, or a related organization own a building the City leases?",
-      "record_kinds": ["Nonprofit filings", "Land"],
-      "leads": ["nonprofit-owns-leased-lot"],
+      "record_kinds": [
+        "Nonprofit filings",
+        "Land"
+      ],
+      "leads": [
+        "nonprofit-owns-leased-lot"
+      ],
       "state": "ready",
+      "read_already": [
+        {
+          "lead": "nonprofit-owns-leased-lot",
+          "text": "Officers and related organizations on the federal tax returns of {organizations} nonprofit vendors against the owners of {lots_checked} leased lots: {out_of} name matches examined, {count} kept as accepted or candidate."
+        }
+      ],
       "steps": [
-        "Check whether the link between the nonprofit filing and the lot owner is an accepted identifier match or a candidate name match.",
-        "Read the organization's federal tax return related-entity schedules and officer lists alongside ACRIS deeds for the lot.",
-        "Check Checkbook NYC for both lease payments on the building and service contracts held by the nonprofit."
+        "Read the organization's related-entity schedules alongside the deed for the lot to see how the two are related.",
+        "Check Checkbook NYC for lease payments on the building beside the service contracts the nonprofit holds."
       ]
     },
     {
       "id": "child-care-sites-safety-or-permits",
       "question": "Which City-funded child care sites sit on lots with open unsafe-building records or show an expired permit?",
-      "record_kinds": ["Buildings", "Contracts"],
-      "leads": ["child-care-unsafe-building", "child-care-expired-permit", "leased-with-hazard-violations"],
+      "record_kinds": [
+        "Buildings",
+        "Contracts"
+      ],
+      "leads": [
+        "child-care-unsafe-building",
+        "child-care-expired-permit",
+        "leased-with-hazard-violations"
+      ],
       "state": "ready",
+      "read_already": [
+        {
+          "lead": "child-care-unsafe-building",
+          "text": "Child care sites' lots against Department of Buildings violations: {count} of {out_of} City-funded sites are on a lot with an active unsafe-building violation."
+        },
+        {
+          "lead": "child-care-expired-permit",
+          "text": "The same sites against the health inspection register: {count} show an expired permit, and {absent} are absent from the active list."
+        },
+        {
+          "lead": "leased-with-hazard-violations",
+          "text": "Leased lots against open hazardous housing violations: {count} of {out_of} lots."
+        }
+      ],
       "steps": [
-        "Match the child care site's address and lot number to Department of Buildings unsafe-building records and health inspection permits.",
-        "Confirm whether the open building record applies to the floor or unit used by the program or to another part of a shared building.",
-        "Check the latest inspection date and renewal filing to see whether the permit was renewed after the register snapshot was read."
+        "Confirm whether the open building record applies to the floor or unit the program uses or to another part of a shared building.",
+        "Check the latest inspection date and renewal filing to see whether the permit was renewed after the register was read."
       ]
     },
     {
       "id": "nonprofits-executive-pay-and-city-money",
       "question": "Which nonprofits that rely heavily on government grants report executive compensation above peers?",
-      "record_kinds": ["Nonprofit filings", "Contracts"],
-      "leads": ["nonprofit-government-grants"],
+      "record_kinds": [
+        "Nonprofit filings",
+        "Contracts"
+      ],
+      "leads": [
+        "nonprofit-government-grants"
+      ],
       "state": "ready",
+      "read_already": [
+        {
+          "lead": "nonprofit-government-grants",
+          "text": "Government grants as a share of revenue on each federal tax return: {count} of {out_of} nonprofit vendors draw more than four fifths of their revenue from them."
+        }
+      ],
       "steps": [
-        "Check the nonprofit's federal tax return revenue lines to confirm its share of funding from government grants and City contracts.",
         "Compare officer compensation against peer nonprofits of similar budget size and service area in the same tax year.",
+        "Work out what share of revenue comes from City contracts in particular. The return states government grants as one line.",
         "Read supplemental filing notes for deferred payouts, multi-year adjustments, or shared-staff arrangements across related entities."
       ]
     },
     {
       "id": "lobbying-agency-then-winning-awards",
       "question": "Which organizations lobbied a City agency and then won awards from that same agency?",
-      "record_kinds": ["Lobbying", "Contracts"],
-      "leads": ["lobbying-and-awards"],
+      "record_kinds": [
+        "Lobbying",
+        "Contracts"
+      ],
+      "leads": [
+        "lobbying-and-awards"
+      ],
       "state": "ready",
+      "read_already": [
+        {
+          "lead": "lobbying-and-awards",
+          "text": "Lobbying clients and the agencies their reports name against awards by those agencies: {count} of {out_of} client and agency pairs show an award to a vendor of the same name, among {awards_read} awards read, each with its match label."
+        }
+      ],
       "steps": [
-        "Read the City Clerk eLobbyist filing to confirm the client, the target agency, the filing dates, and the subject reported.",
-        "Compare those filing dates with the agency's City Record awards and Checkbook NYC registrations, keeping each match label.",
-        "Check whether the vendor already held recurring contracts with that agency in the year before lobbying began."
+        "Read the City Clerk filing for the subject the client reported.",
+        "Check whether the vendor already held recurring contracts with that agency in the year before the lobbying began."
       ]
     },
     {
       "id": "former-city-managers-as-vendor-principals",
       "question": "Which former senior City managers appear later as principals of City vendors?",
-      "record_kinds": ["People", "Contracts"],
-      "leads": ["former-managers-as-principals"],
+      "record_kinds": [
+        "People",
+        "Contracts"
+      ],
+      "leads": [
+        "former-managers-as-principals"
+      ],
       "state": "ready",
+      "read_already": [
+        {
+          "lead": "former-managers-as-principals",
+          "text": "{officials} senior City payroll records against the principals of City vendors: {out_of} name matches and shared names, {count} with an agency and a later date that agree."
+        }
+      ],
       "steps": [
-        "Confirm that the payroll record and the vendor principal record refer to the same person, because two people can share a name.",
-        "Compare the final fiscal year on City payroll with the date the vendor registered contracts with the same agency.",
+        "Confirm that the payroll record and the vendor principal record refer to the same person, because two people can share a name. No public list identifies a person in both roles.",
         "Check whether the former title carried post-employment rules and whether a Conflicts of Interest Board waiver was published."
       ]
     },
     {
       "id": "vendors-winning-after-adverse-audit",
       "question": "Which vendors keep winning awards after appearing on an exclusion list or amid open audit recommendations?",
-      "record_kinds": ["Contracts", "Contracts"],
-      "leads": ["exclusion-lists", "audit-follow-up"],
+      "record_kinds": [
+        "Contracts",
+        "Contracts"
+      ],
+      "leads": [
+        "exclusion-lists",
+        "audit-follow-up"
+      ],
       "state": "ready",
+      "read_already": [
+        {
+          "lead": "exclusion-lists",
+          "text": "{out_of} City vendor names against {list_records} exclusion and debarment records: {count} names appear on a list. Each is a name match, because the lists share no identifier with the City's."
+        },
+        {
+          "lead": "audit-follow-up",
+          "text": "The Comptroller's audit recommendation tracker: {count} of {out_of} recommendations are open or not implemented."
+        }
+      ],
       "steps": [
-        "Confirm whether the vendor match to an exclusion list is an accepted identifier match or a shared name with a different firm.",
-        "Compare the exclusion or audit recommendation dates with subsequent contract registrations and payments in Checkbook NYC.",
-        "Read the Comptroller's audit follow-up status and the agency's responsibility determination to see what corrective action was recorded."
+        "Compare the exclusion or audit recommendation dates with later contract registrations and payments in Checkbook NYC.",
+        "Read the agency's responsibility determination to see what corrective action was recorded."
       ]
     },
     {
       "id": "council-discretionary-concentration",
       "question": "Does City Council discretionary money and agency contracting concentrate in the same few groups?",
-      "record_kinds": ["Contracts", "Contracts"],
-      "leads": ["concentrated-markets", "bid-document-changes", "capital-project-delays"],
+      "record_kinds": [
+        "Contracts",
+        "Contracts"
+      ],
+      "leads": [
+        "concentrated-markets",
+        "bid-document-changes",
+        "capital-project-delays"
+      ],
       "state": "ready",
+      "read_already": [
+        {
+          "lead": "concentrated-markets",
+          "text": "Each vendor's share of contract dollars in every market of one agency and one industry, with public bodies and utilities set apart: {count} of {out_of} markets are highly concentrated."
+        }
+      ],
       "steps": [
-        "Compare the share of contract dollars awarded to the top organizations in each agency market with peers of similar size.",
         "Check Discretionary Award Tracker listings alongside Checkbook NYC multi-year contract ceilings for the same recipient and agency.",
-        "Separate public bodies, utilities, and mandated providers from private contractors before comparing vendor concentration."
+        "Compare a market's concentration with markets of similar size."
       ]
     },
     {
       "id": "landlord-lobbying-leasing-agency",
       "question": "When does a landlord lobby the agency that leased its building?",
-      "record_kinds": ["Lobbying", "Land"],
-      "leads": ["landlords-who-lobby"],
-      "state": "one join away",
-      "not_yet_read_together": "Owner-name matches to lobbying clients are counted, but eLobbyist filing dates and subjects are not yet joined directly to lease registration and renewal dates on the same lot.",
+      "record_kinds": [
+        "Lobbying",
+        "Land"
+      ],
+      "leads": [
+        "landlords-who-lobby",
+        "lobbied-before-the-lease"
+      ],
+      "state": "ready",
+      "read_already": [
+        {
+          "lead": "landlords-who-lobby",
+          "text": "Owners of record of City-leased lots against lobbying clients and the agencies their reports name: {count} of {out_of} lots have an owner whose name is a client's, where a report names the lease agency or an agency on the lot. Of {judged_sample_drawn} name matches judged by hand, {judged_sample_false_matches} were false."
+        },
+        {
+          "lead": "lobbied-before-the-lease",
+          "text": "Report periods against the days leases were registered under the same name: {count} of {out_of} owners have a report naming an agency of the lot in the two years before a registration, {with_a_report_naming_a_lease_in_the_two_years_before} of them with a report that uses a word for a lease. {with_a_registered_lease} owners have a registered lease at all, and {leases_naming_the_lot} of their {leases_registered} leases name the lot."
+        }
+      ],
       "steps": [
-        "Start from the owner-to-lobbying-client matches and verify each match label against ACRIS deeds and corporate filings.",
-        "Pull the eLobbyist filing periods and reported subjects for that client and agency from the City Clerk register.",
-        "Compare those dates against the lease registration, amendment, and renewal timeline for the lot in Checkbook NYC and COLP."
+        "Read the lease, or the City Record notice of it, for the premises, the landlord and the day the agency approved it. Registration comes later.",
+        "Read the client's reports at the City Clerk for the subject in the filer's words, and whether it concerns this building.",
+        "Where a match is labelled candidate, look up the owner in New York State business filings."
       ]
     },
     {
       "id": "payments-to-vacated-site",
       "question": "Did the City keep making payments to a site while an order to vacate was in force?",
-      "record_kinds": ["Buildings", "Payments"],
-      "leads": [],
-      "state": "one join away",
-      "not_yet_read_together": "Department of Buildings and HPD vacate order effective periods are not yet joined to Checkbook NYC payment dates for City-leased and City-funded sites.",
+      "record_kinds": [
+        "Buildings",
+        "Payments"
+      ],
+      "leads": [
+        "paid-while-ordered-vacated"
+      ],
+      "state": "ready",
+      "read_already": [
+        {
+          "lead": "paid-while-ordered-vacated",
+          "text": "Vacate orders from Housing and Buildings against payment dates on leases and child care contracts tied to the same lot: {count} of {out_of} lots under an order have a tied contract that was paid while the order was in force. {paid_under_a_partial_order_only} of them were under an order for part of a building, and {paid_only_through_a_contract_of_several_lots} were paid only through a contract that also covers other lots or sites. {whole_building_and_that_lot_alone} pair a whole-building order with a contract of that lot alone."
+        }
+      ],
       "steps": [
-        "Pull active and historical vacate order issue and rescind dates for the lot from Buildings and HPD public records.",
-        "Match the lot number to active City leases in COLP and service contracts operating at that address in Checkbook NYC.",
-        "Compare check issue dates and service periods against the window when the vacate order was in force."
+        "Read the order for the floors, units or buildings it closes and the day it was lifted.",
+        "Read the lease or the program's permit for the premises the City pays for.",
+        "Ask the agency for the invoices behind the payments, which state the site and the days paid for."
       ]
     },
     {
       "id": "donors-holding-overseen-agency-contracts",
       "question": "Do campaign donors hold contracts with agencies the recipient official oversees?",
-      "record_kinds": ["People", "Contracts"],
-      "leads": [],
-      "state": "one join away",
-      "not_yet_read_together": "Campaign Finance Board contribution filings by donor and employer are not yet joined to Checkbook NYC vendor principals and council committee oversight assignments.",
+      "record_kinds": [
+        "People",
+        "Contracts"
+      ],
+      "leads": [
+        "donors-with-agency-contracts"
+      ],
+      "state": "ready",
+      "read_already": [
+        {
+          "lead": "donors-with-agency-contracts",
+          "text": "Campaign contributions against the listed principals of City vendors, their contracts, and the committees of the Council member who received the money: {count} of {out_of} donors who are listed principals of a vendor gave to a member sitting on a committee that covers an agency the vendor has a contract with. They gave to {members} members, and each match keeps its label."
+        },
+        {
+          "lead": "donors-with-agency-contracts",
+          "text": "Each such donor's total to the candidate against the lower limit for people doing business with the City: {over_the_limit} of {limit_compared} totals are above it after refunds, and refunds brought {brought_under_by_a_refund} more down to it."
+        }
+      ],
       "steps": [
-        "Match Campaign Finance Board contributor and employer filings to Doing Business Database vendor principals with explicit match labels.",
-        "Link the recipient official's committee assignments or executive office to the agencies awarding those vendors' contracts.",
-        "Compare contribution dates against solicitation, award, and discretionary funding timelines alongside statutory contribution limits."
+        "Look up the contribution in the Campaign Finance Board's records to see whether the Board matched the donor to the Doing Business Database and ordered a refund.",
+        "Read how the contract was awarded: by bid, by formula, or at the agency's or the Council's discretion.",
+        "For the Mayor, the Comptroller, the Public Advocate and a Borough President, read the Charter for the agencies the office oversees. Only Council committees are compared here."
       ]
     }
   ]
