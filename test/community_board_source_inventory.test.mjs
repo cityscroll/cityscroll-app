@@ -32,7 +32,7 @@ test("the reviewed resource matrix keeps task destinations board-local and curre
   assert.deepEqual(inventory.resource_matrix.dispositions, RESOURCE_DESTINATION_DISPOSITIONS);
   assert.equal(inventory.resource_matrix.content_current_is_not_asserted, true);
   const byTask = Object.groupBy(inventory.boards.flatMap((board) => board.resource_tasks), (row) => row.task);
-  assert.equal(byTask.calendar.filter((row) => row.url).length, 55);
+  assert.equal(byTask.calendar.filter((row) => row.url).length, 59);
   assert.equal(byTask.agenda.filter((row) => row.url).length, 11);
   assert.equal(byTask.minutes.filter((row) => row.url).length, 48);
   assert.equal(byTask.committees.filter((row) => row.url).length, 1);
@@ -54,7 +54,7 @@ test("every resource cell names an explicit disposition and rejection rules stay
   const cells = inventory.boards.flatMap((board) => board.resource_tasks);
   assert.equal(cells.length, 413);
   assert.ok(cells.every((cell) => RESOURCE_DESTINATION_DISPOSITIONS.includes(cell.disposition)));
-  assert.equal(cells.filter((cell) => cell.disposition === "not-yet-reviewed").length, 237);
+  assert.equal(cells.filter((cell) => cell.disposition === "not-yet-reviewed").length, 233);
   assert.deepEqual(rejectCommunityBoardResourceDestination({ url: "javascript:void(0)" }), { accepted: false, reason: "placeholder" });
   assert.deepEqual(rejectCommunityBoardResourceDestination({ url: "#" }), { accepted: false, reason: "placeholder" });
   assert.deepEqual(rejectCommunityBoardResourceDestination({ url: "https://example.test", soft_404: true }), { accepted: false, reason: "soft-404" });
