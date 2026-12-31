@@ -953,12 +953,10 @@ test("agency contracts render document notice links and vendor links for passpor
 // needed most when nothing uses the old address any longer.
 test("a published redirect is kept when no source uses the old id, for as long as its page exists", () => {
   const certified = (agency_id, agency_name) => ({ certification: { by_agency: [{ agency_id, agency_name, edge_count: 2 }] } });
-  const build = (sources, published) =>
-    buildAgencyRouteIdentityReport({ ...sources, published_redirects: publishedRedirects(published) }, publisherRows);
-  const reportOf = (...ids) => ({ aliases: ids.map((source_id) => ({ source_id })) });
-  const published = { pageIds: new Set(["housing-authority"]), report: reportOf("n-y-c-housing-authority") };
-  const named = build(certified("n-y-c-housing-authority", "N.Y.C. Housing Authority"), published);
-  const unnamed = build(certified("housing-authority", "Housing Authority"), published);
+  const build = (sources, ...pages) => buildAgencyRouteIdentityReport(
+    { ...sources, published_redirects: publishedRedirects(new Set(pages)) }, publisherRows);
+  const named = build(certified("n-y-c-housing-authority", "N.Y.C. Housing Authority"), "housing-authority");
+  const unnamed = build(certified("housing-authority", "Housing Authority"), "housing-authority");
   assert.deepEqual(unnamed.aliases, [{
     from: "/agencies/n-y-c-housing-authority/", to: "/agencies/housing-authority/",
     source_id: "n-y-c-housing-authority", canonical_id: "housing-authority",
@@ -967,13 +965,16 @@ test("a published redirect is kept when no source uses the old id, for as long a
   assert.equal(unnamed.constellation_only_source_count, unnamed.cases.length);
   // The report says which sources name an id today, and does not claim one that does not.
   assert.deepEqual([named, unnamed].map((report) => report.cases[0].sources), [["exam_certification"], []]);
+  assert.deepEqual(build(certified("housing-authority", "Housing Authority")).aliases, [], "its page is gone");
+});
 
-  const source = certified("housing-authority", "Housing Authority");
-  assert.deepEqual(build(source, { ...published, pageIds: new Set() }).aliases, [], "its page is gone");
-  assert.deepEqual(build(source, { ...published, report: reportOf() }).aliases, [], "it was never published");
+test("every reviewed redirect in the lookup survives sources that name none of the old ids", () => {
+  const lookup = JSON.parse(readFileSync(join(ROOT, "site/data/agency_constellation_lookup.json"), "utf8"));
+  const kept = publishedRedirects(new Set(Object.keys(lookup.by_id))).map((row) => [row.source_id, row.canonical_id]);
+  const reviewed = new Set(AGENCY_ROUTE_CLASSIFICATIONS.map((row) => row.source_id));
   assert.deepEqual(
-    build(source, { ...published, report: reportOf("n-y-c-housing-authority", "never-reviewed") }).aliases,
-    unnamed.aliases, "nobody reviewed it",
+    Object.fromEntries(kept),
+    Object.fromEntries(Object.entries(lookup.aliases).filter(([id]) => reviewed.has(id))),
   );
 });
 

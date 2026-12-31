@@ -105,14 +105,14 @@ function readJson(path) {
 }
 
 /**
- * The reviewed redirects this site already publishes. A redirect is a published
- * address: it is needed most once every source has moved to the canonical id,
- * so it stays for as long as its target page exists.
+ * The reviewed redirects to a page this site publishes. A redirect is a
+ * published address: it is needed most once every source has moved to the
+ * canonical id, so it stays for as long as its target page exists. The reviewed
+ * list decides, not what an earlier build left in the tree.
  */
-export function publishedRedirects({ report = null, pageIds = new Set() } = {}) {
-  const published = new Set((report?.aliases || []).map((row) => row.source_id));
+export function publishedRedirects(pageIds) {
   return AGENCY_ROUTE_CLASSIFICATIONS.filter((row) => row.classification === "alias_to_canonical"
-    && published.has(row.source_id) && pageIds.has(row.canonical_id));
+    && !row.listed_only_when_named && pageIds.has(row.canonical_id));
 }
 import { readProcurementBrowsePopulation } from "./lib/procurement_browse_population_io.mjs";
 
@@ -717,10 +717,7 @@ export function buildAgencyConstellationMaterialization(sources = loadSources())
   });
   vendorRollups.lobbying_vendor_stems = readLobbyingVendorStems();
   const previouslyPublished = previouslyPublishedAgencyIds();
-  sources.published_redirects = publishedRedirects({
-    report: existsSync(IDENTITY_REPORT) ? readJson(IDENTITY_REPORT) : null,
-    pageIds: previouslyPublished,
-  });
+  sources.published_redirects = publishedRedirects(previouslyPublished);
   const identityReport = buildAgencyRouteIdentityReport(sources, publisherRows, generatedAt);
   const reconciledSources = reconcileAgencyConstellationSources(sources, publisherRows);
   const byId = {};

@@ -6168,7 +6168,7 @@
       },
       "evidence_digest": "4e922539f2b7e871b1c6211527611e08fe0d6f384e325f3b55b71545260ee318",
       "expires_at": "2027-06-30",
-      "code_digest": "cd225755879be2a9cada3ecb77d1941ef352fd98baeb66105baa89859c490a99"
+      "code_digest": "5330f8e353193ecf3b0958548846b3a414bb0ee53a4abaeb869ef58f1e0ca6c2"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -6214,7 +6214,7 @@
       },
       "evidence_digest": "109144099bccb029b3b4e10de8819f057aa4d9aea6886c946b51efd26a3d2bff",
       "expires_at": "2027-12-31",
-      "code_digest": "9e784d3382d9e62701898b4f975a293b52488db2f49f28ddf47511b00f1cf4b4"
+      "code_digest": "f502fed82be16a8a4f60cee7c268ddd04e2dbae3d64d1d53f8d7de4d50869a45"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
