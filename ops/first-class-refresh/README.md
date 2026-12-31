@@ -773,6 +773,18 @@ from the same pinned releases and recordings:
 node test/helpers/held_input_put_back_replay.mjs --disposable-tree
 ```
 
+A rebuild step that fails does not stop the others either. The nightly publisher
+runs the steps without the checks (`--rebuild-only`), and
+`tools/hold_back_failed_steps.mjs --plan` names the steps that failed and the
+datasets each one reads. Those datasets go back to their committed copies, the
+failed step keeps its previous output (`--keep-steps`), and the steps run again.
+The checks run once, when a pass has no new failure
+(`--verify-only --steps-from <receipt>`). Both lists only grow, and after four
+passes the night is refused whole. A step that reads a file shared by many
+datasets holds all of them back: about twenty of the steps read three datasets or
+fewer, and the pages built late in the sequence read most of them. A new nightly
+dataset needs an entry in `NIGHT_DATASETS`.
+
 It rebuilds from the committed inputs alone, twice, then with every recording
 in place, then with the held inputs put back, and runs the checks on the last
 two. About a hundred files and three releases carry the time they were built

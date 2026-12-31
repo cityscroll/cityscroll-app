@@ -14716,6 +14716,144 @@
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/hold_back_failed_steps.mjs",
+      "symbol": "stepDatasets",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_rows": 60,
+        "unit": "rebuild steps"
+      },
+      "budget": {
+        "value": 2000,
+        "unit": "ms"
+      },
+      "rationale": "Run at most four times a night, after a rebuild pass that takes minutes. It reads the source of 48 builders and their imports once and looks for file names in them; the median is under half a second.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "Two warm-up runs, then five timed calls in one process over the repository's own registry of steps.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "ec1c8cabbf6e19624561a1a1b8e015ace28e8fe102ece628e288884e1018eecd",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 81,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            496.871,
+            495.386,
+            495.682,
+            495.017,
+            497.812
+          ],
+          "median": 495.682
+        }
+      },
+      "evidence_digest": "a84029cc68f5271762944b5629d95895956a48813ec064322342a8ca3ca28e23",
+      "expires_at": "2027-12-31",
+      "code_digest": "51aafb9bea71922a54e3fb96efa10b3f848904e2be57d92158ebf9acb1cbd83f"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/hold_back_failed_steps.mjs",
+      "symbol": "movedDatasets",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_rows": 60,
+        "unit": "rebuild steps"
+      },
+      "budget": {
+        "value": 2000,
+        "unit": "ms"
+      },
+      "rationale": "Run at most four times a night. It compares about 30 datasets with the list of staged files; the time is that of git.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "Two warm-up runs, then five timed calls in one process over the repository's own registry of steps.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "ec1c8cabbf6e19624561a1a1b8e015ace28e8fe102ece628e288884e1018eecd",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 81,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            9.575,
+            9.811,
+            9.875,
+            9.93,
+            10.104
+          ],
+          "median": 9.875
+        }
+      },
+      "evidence_digest": "d2a81c7730ddd9548de03ccfbf1b7e66fbc4d90b4cdbbfef20ff6865c8de52ab",
+      "expires_at": "2027-12-31",
+      "code_digest": "42eda91b46178200f4ed547df318bd159361670f0e8e1b81844c1a868e1dc5d1"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/hold_back_failed_steps.mjs",
+      "symbol": "planHoldBack",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_rows": 60,
+        "unit": "rebuild steps"
+      },
+      "budget": {
+        "value": 50,
+        "unit": "ms"
+      },
+      "rationale": "Run at most four times a night over 48 steps and about 30 datasets. The largest case, with every step failed, takes well under a millisecond.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "Two warm-up runs, then five timed calls in one process over the repository's own registry of steps.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "ec1c8cabbf6e19624561a1a1b8e015ace28e8fe102ece628e288884e1018eecd",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 81,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            0.057,
+            0.05,
+            0.05,
+            0.048,
+            0.048
+          ],
+          "median": 0.05
+        }
+      },
+      "evidence_digest": "9188f8813610bcc5e08be32fc3fc22f0d17207e7241be5fe28b2c85377dcd80f",
+      "expires_at": "2027-12-31",
+      "code_digest": "9e825af232d3a4f710b99e674883e76fa431774e4ed43d4ab30e6a55bdbfbdad"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
       "path": "tools/read_property_disposition_history.mjs",
       "symbol": "historyNotice",
       "owner": "data-plane",
