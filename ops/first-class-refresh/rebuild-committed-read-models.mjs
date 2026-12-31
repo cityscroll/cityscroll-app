@@ -764,10 +764,11 @@ export function runRebuildSequence(registry, root, env, { inputBlockers = new Ma
       afterStep?.(step);
       continue;
     }
-    const blockingDependency = inputBlockers.get(step.id) || (step.after || []).find((dependency) => blocked.has(dependency));
+    const missingInput = inputBlockers.get(step.id);
+    const blockingDependency = missingInput || (step.after || []).find((dependency) => blocked.has(dependency));
     if (blockingDependency) {
       console.error(`skipping ${step.id}: blocked by ${blockingDependency}, which did not succeed`);
-      results.push({ id: step.id, tool: step.command[0], status: "skipped", blocked_by: blockingDependency });
+      results.push({ id: step.id, tool: step.command[0], status: "skipped", blocked_by: blockingDependency, ...(missingInput ? { blocked_by_input: true } : {}) });
       blocked.set(step.id, blockingDependency);
       afterStep?.(step);
       continue;
@@ -869,10 +870,11 @@ export async function runRebuildSequenceAsync(
         afterStep?.(step);
         continue;
       }
-      const blockingDependency = inputBlockers.get(id) || deps.find((dependency) => blocked.has(dependency));
+      const missingInput = inputBlockers.get(id);
+      const blockingDependency = missingInput || deps.find((dependency) => blocked.has(dependency));
       if (blockingDependency) {
         console.error(`skipping ${step.id}: blocked by ${blockingDependency}, which did not succeed`);
-        resultsById.set(step.id, { id: step.id, tool: step.command[0], status: "skipped", blocked_by: blockingDependency });
+        resultsById.set(step.id, { id: step.id, tool: step.command[0], status: "skipped", blocked_by: blockingDependency, ...(missingInput ? { blocked_by_input: true } : {}) });
         blocked.set(step.id, blockingDependency);
         pending.delete(id);
         progressed = true;

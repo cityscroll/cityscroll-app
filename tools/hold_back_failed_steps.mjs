@@ -158,10 +158,20 @@ export function movedDatasets(root, { taken = [], datasets = NIGHT_DATASETS } = 
  * What the next pass keeps and holds back. Neither list ever loses an entry, so a night can only settle or
  * run out of passes. A step whose own input could not be acquired counts as failed. One that waited for a
  * failed step does not: it runs in the next pass.
+ *
+ * A dataset and a step can share a name: the exam lists and the step that builds from them are both
+ * `staffing-exams`. So a step waited only when what blocked it is an earlier step of the receipt that did
+ * not succeed, and the rebuild marks a missing input as one. On December 31, 2026 the exam step was read as
+ * waiting for itself, nothing was held back, and the 31 steps behind it stopped the night.
  */
 export function planHoldBack(receipt, { keep = [], hold = [], reads, moved }) {
-  const ids = new Set(receipt.steps.map((step) => step.id));
-  const failed = receipt.steps.filter((step) => step.status === "failed" || (step.status === "skipped" && step.blocked_by && !ids.has(step.blocked_by)));
+  const unfinished = new Set();
+  const failed = [];
+  for (const step of receipt.steps) {
+    const waited = !step.blocked_by_input && unfinished.has(step.blocked_by);
+    if (step.status === "failed" || (step.status === "skipped" && step.blocked_by && !waited)) failed.push(step);
+    if (step.status !== "succeeded") unfinished.add(step.id);
+  }
   const fresh = failed.filter((step) => !keep.includes(step.id));
   const behind = fresh.map((step) => ({
     step: step.id,
