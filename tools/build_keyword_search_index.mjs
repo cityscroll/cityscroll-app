@@ -57,6 +57,11 @@ function latestClock(...values) {
     .at(-1) || null;
 }
 
+/** The oldest of several sources' days, or none while one of them has none. */
+function oldestClock(clocks) {
+  return Object.values(clocks).reduce((oldest, day) => (oldest && day && day < oldest ? day : day && oldest), "9999");
+}
+
 function compactDocument(document) {
   const provenance = document?.provenance || {};
   const communityBoardContext = provenance.board_id
@@ -285,7 +290,7 @@ const output = {
     ),
     parcels: family(
       "City property parcels by exact BBL",
-      parcels.generated_at,
+      oldestClock(parcels.provenance?.property_feed?.input_dates || { built: parcels.generated_at }),
       [parcelCorpus],
     ),
     committees: family(

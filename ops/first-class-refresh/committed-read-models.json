@@ -1323,6 +1323,11 @@
         "kept": "changed-by-hand",
         "reason": "No copy is published. The site answered that it has none on December 30, 2026."
       },
+      "official_lobby_influence_lookup.json": {
+        "kept": "refreshed",
+        "job": "small-city-files",
+        "record_kind": "lobbying_reports"
+      },
       "ontology_inventory_baseline.json": {
         "kept": "fixed",
         "reason": "The agencies, records and links held on August 2, 2026, kept as the baseline that later changes are counted from."

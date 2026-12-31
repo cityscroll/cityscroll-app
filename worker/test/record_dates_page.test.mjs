@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { RECORD_KINDS, recordDate, recordDatesForAnswer } from "../../capabilities/record_dates.mjs";
-import { BUILT_COPIES, RECORD_DATE_READINGS, SITE_BUILD_ONLY, SOURCE_CHECKS, SOURCE_CHECKS_PATH, UNDATED_BUILT_COPIES } from "../../capabilities/record_date_readings.mjs";
+import { BUILT_COPIES, RECORD_DATE_READINGS, ROW_INPUTS, SITE_BUILD_ONLY, SOURCE_CHECKS, SOURCE_CHECKS_PATH, UNDATED_BUILT_COPIES } from "../../capabilities/record_date_readings.mjs";
 import { MCP_TOOLS } from "../../capabilities/mcp_tool_declarations.mjs";
 import { handleRecordDatesPage, readRecordDates, recordDateRows, renderRecordDatesPage } from "../../site/record_dates_page.mjs";
 import { GROUP_REQUIRED_MEMBERS, SERVED_PATH_TARGETS } from "../src/lib/data_plane_production_head.mjs";
@@ -32,6 +32,7 @@ test("the page shows the dates the connector tools and release heads return, and
       if (reading.group || reading.datasets) {
         for (const kind of reading.kinds) {
           const row = served.find((candidate) => candidate.kind === kind);
+          if (ROW_INPUTS[kind]) continue; // Dated by the file it is built into, which has its own test.
           assert.ok(row?.last_read_at, `${reading.id} ${kind} carries a release-head date`);
           assert.equal(row.state, "current", `${reading.id} ${kind} is current in fixture`);
           groupCompared += 1;
@@ -152,6 +153,40 @@ test("every release a row is dated by belongs to the group that is asked for it"
   }
 });
 
+test("a row built from several sources is as old as the oldest, and each source is held to its own schedule", async () => {
+  const nowMs = Date.parse("2026-12-31T18:00:00Z");
+  const rowAt = async (day, checks = { "agency-lobbying-funding": { checked_at: "2026-12-31T02:34:47.656Z", publisher_changed_at: "2026-12-01T17:35:16.000Z" } }, readBuilt = oneCopy) => {
+    const env = vendorPaymentsDataPlane({ payments: false, releases: { "agency-lobbying-funding": "20261231T015426Z-9ebf24b3285c" } });
+    const readFile = async (path) => (path === "/data/city-table-checks.json" ? { checks } : path === "/data/agency_lobbying_funding_by_agency.json" ? { agencies: { parks: { as_of: day } } } : null);
+    const response = await handleRecordDates(new Request("https://api.cityscroll.org/record-dates?of=background-files"), env, { nowMs, readFile, readBuilt });
+    return (await response.json()).record_dates.find(({ kind }) => kind === "council_funding");
+  };
+  // The dates the file served on December 31, 2026. The lobbying table was asked that morning; the other two are read weekly.
+  const served = { lobbying: "2026-12-25", council_funding: "2026-12-25", awards: "2026-12-24" };
+  const row = await rowAt(served);
+  assert.deepEqual([row.last_read_at, row.state], ["2026-12-24", "current"]);
+  assert.match(renderRecordDatesPage(recordDateRows([row])), /Built from Lobbying reports \(December 30, 2026\), Council funding list \(December 25, 2026\), Contract awards \(December 24, 2026\)\./);
+  // Only one source is past its own limit, and it is enough.
+  assert.equal((await rowAt({ ...served, awards: "2026-12-20" })).state, "behind");
+  assert.equal((await rowAt(served, {})).state, "behind", "the daily source was not asked");
+  // A source with no day of its own leaves the row unchecked, even when the rest are fresh.
+  const undated = await rowAt({ ...served, awards: undefined });
+  assert.deepEqual([undated.last_read_at, undated.state], ["2026-12-25", "unknown"]);
+  assert.match(renderRecordDatesPage(recordDateRows([undated])), /Contract awards \(no date yet\)/);
+  // The site build holds an older copy: each source takes its older day, and the page is named as the one behind.
+  const page = { agencies: { parks: { as_of: { ...served, awards: "2026-12-10" } } } };
+  const twice = await rowAt(served, undefined, async (path) => (path === "/data/agency_lobbying_funding_by_agency.json" ? page : null));
+  assert.deepEqual([twice.last_read_at, twice.state, twice.newer_copy], ["2026-12-10", "behind", { behind: "page", read_at: "2026-12-24" }]);
+});
+
+test("no source of a row is held to a looser limit than the schedule it is read on", () => {
+  for (const [kind, { path, inputs }] of Object.entries(ROW_INPUTS)) {
+    assert.ok(RECORD_KINDS[kind] && path.startsWith("/data/") && inputs.length > 1, kind);
+    assert.ok(inputs.some((input) => input.read_every_hours === RECORD_KINDS[kind].read_every_hours), `${kind} is still held to its own limit`);
+    assert.ok(inputs.every((input) => [24, 168].includes(input.read_every_hours)), kind);
+  }
+});
+
 test("a board we cannot read is named beside the date, with the refusal and the day of our copy", async () => {
   const reads = { oldest_read_at: "2026-12-31T04:43:09Z", boards_read: 58, not_read: [{ board: "Manhattan Community Board 5", copy_from: "2026-01-17T21:49:15.000Z", measured_at: "2026-12-31T05:26:50.000Z", reason: "an anti-bot check" }] };
   const nowMs = Date.parse("2026-12-31T06:00:00Z");
@@ -227,7 +262,7 @@ test("a table the City leaves alone is dated by the day it was last asked, and a
   const env = vendorPaymentsDataPlane({ payments: false, releases: {
     "legal-code": "20270210T010000Z-77782ba4351b",
     "tax-lien-sale-bbl": "20261230T010000Z-77782ba4351b",
-    "agency-lobbying-funding": "20270102T010000Z-77782ba4351b",
+    "official-committee-memberships-lookup": "20270102T010000Z-77782ba4351b",
     "ulurp-recommendations-lookup": "20261230T010000Z-77782ba4351b",
   } });
   const asked = "2027-02-20T16:25:00.000Z";
@@ -236,7 +271,7 @@ test("a table the City leaves alone is dated by the day it was last asked, and a
     // The job stopped asking for this one.
     "tax-lien-sale-bbl": { checked_at: "2027-02-17T16:25:00.000Z", publisher_changed_at: "2025-12-01T10:00:00.000Z" },
     // Asked, and newer at the publisher than the copy we still serve.
-    "agency-lobbying-funding": { checked_at: asked, publisher_changed_at: "2027-02-15T10:00:00.000Z" },
+    "official-committee-memberships-lookup": { checked_at: asked, publisher_changed_at: "2027-02-15T10:00:00.000Z" },
   };
   const readAt = async (file) => {
     const response = await handleRecordDates(new Request("https://api.cityscroll.org/record-dates?of=background-files"), env, { nowMs, readBuilt: oneCopy, readFile: async (path) => (path === "/data/city-table-checks.json" ? file : null) });
@@ -245,8 +280,8 @@ test("a table the City leaves alone is dated by the day it was last asked, and a
   const rows = await readAt({ checks });
   assert.deepEqual([rows.legal_code.last_read_at, rows.legal_code.state], [asked, "current"]);
   assert.equal(rows.tax_lien_sales.last_read_at, "2027-02-17T16:25:00.000Z");
-  assert.equal(rows.council_funding.register.newer_at_publisher, true);
-  assert.equal(rows.council_funding.state, "behind");
+  assert.equal(rows.council_committee_memberships.register.newer_at_publisher, true);
+  assert.equal(rows.council_committee_memberships.state, "behind");
   const text = renderRecordDatesPage(recordDateRows(Object.values(rows))).replace(/<br>/g, " ").replace(/<[^>]+>/g, "");
   assert.match(text, /Checked February 20, 2027 The publisher last changed it December 14, 2026\./);
   assert.match(text, /last changed it February 15, 2027\. Our copy is from January 1, 2027\. We ask every day and read it again when it changes\./);
@@ -259,14 +294,15 @@ test("a file kept with the site is dated by the day its source was last asked, a
   const rowAt = async (checks) => {
     const response = await handleRecordDates(new Request("https://api.cityscroll.org/record-dates?of=site-files"), {}, { nowMs, readBuilt: oneCopy, readFile: async (path) => {
       if (path === "/data/city-table-checks.json") return { checks };
-      if (path === "/data/procurement_project_context.json") return { source_scope: { solicitations: { extract_date: "2027-02-10" } } };
+      if (path === "/data/procurement_project_context.json") return { source_scope: { solicitations: { extract_date: "2027-02-10" }, registered_contracts: { observed_on: "2027-02-20" }, capital_projects: { extract_date: "2027-02-20" } } };
       throw new Error("not served");
     } });
     const row = (await response.json()).record_dates.find(({ kind }) => kind === "construction_notice_projects");
     return [row.last_read_at, row.state];
   };
   const asked = "2027-02-20T00:45:00.000Z";
-  assert.deepEqual(await rowAt({ "capital-project-beside-a-notice": { checked_at: asked, publisher_changed_at: "2027-02-09T18:00:00.000Z" } }), [asked, "current"]);
+  // The contracts and the capital projects were read later that day, so the notices are the oldest of the three.
+  assert.deepEqual(await rowAt({ "capital-project-beside-a-notice": { checked_at: "2027-02-19T23:45:00.000Z", publisher_changed_at: "2027-02-09T18:00:00.000Z" } }), ["2027-02-19T23:45:00.000Z", "current"]);
   assert.equal((await rowAt({ "capital-project-beside-a-notice": { checked_at: asked, publisher_changed_at: "2027-02-15T18:00:00.000Z" } }))[1], "behind");
   assert.deepEqual(await rowAt({}), ["2027-02-10", "behind"]);
 });
@@ -374,7 +410,7 @@ test("a file kept with the site gives the date written in it, and one that is mi
   const states = Object.fromEntries((await response.json()).record_dates.map((row) => [row.kind, [row.last_read_at, row.state]]));
   assert.equal(response.headers.get("cache-control"), "no-store");
   assert.deepEqual(states.board_minutes_check, ["2026-09-06", "behind"]);
-  assert.deepEqual(states.construction_notice_projects, ["2026-12-30", "current"]);
+  assert.deepEqual(states.construction_notice_projects, ["2026-12-30", "unknown"], "two of its three sources have no day yet");
   assert.deepEqual(states.rule_timing_estimate, [null, "unknown"]);
 });
 

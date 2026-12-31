@@ -212,6 +212,7 @@ async function build() {
   const doc = {
     schema: "cityscroll.contract_action_address_locations.v1",
     built_at: builtAt,
+    open_contracts_as_of: open.generated_at || null,
     boundary_vintage: boundaries.boundary_vintage,
     source: {
       notices: {

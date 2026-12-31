@@ -3,6 +3,54 @@
   "exceptions": [
     {
       "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_property_cross_domain.mjs",
+      "symbol": "collectCorpus",
+      "owner": "property-records",
+      "input_scale": {
+        "max_rows": 60000,
+        "unit": "source rows"
+      },
+      "budget": {
+        "value": 5000,
+        "unit": "ms"
+      },
+      "rationale": "A build step that gathers small committed tables once a night. The whole build it belongs to is timed here, and it stays well under its budget.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "seven whole builds from the committed inputs",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "28c272bf5f416a1e2e18d495a7e8006b4a07933933a8ce6426347be65daaf002",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 362784,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            358.6,
+            352.7,
+            350.4,
+            353.9,
+            355.3,
+            351.1,
+            350.8
+          ],
+          "median": 352.7
+        }
+      },
+      "evidence_digest": "7c353a76253fefa6b081c7e2c61f0cb0e0961e82f757e27b26569b4f24b63b0e",
+      "expires_at": "2027-12-31",
+      "code_digest": "5f6c284dc8f301042944483dac1e3ef9ee0b7c2d4ffd0dbbc7b1ee8cda5311de"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
       "path": "warehouse/lib/non_council_document_read.mjs",
       "symbol": "figuresHeldFromOcr",
       "owner": "community-board-minutes",
@@ -12671,7 +12719,7 @@
       },
       "evidence_digest": "3f296aad529660c645b1d22dbdbd55baf0ced9969afac9e6319e5c4c84f0af0c",
       "expires_at": "2027-12-31",
-      "code_digest": "1f58a797c46bd639393da07a296ad14f1688ede1f7b3682d9c75f1bcd8c91dbb"
+      "code_digest": "c10386f381dc82fb3237a99f3fbc025aa9dda9e15be6e4128ca0b57a5733f0a5"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -14670,7 +14718,7 @@
       },
       "evidence_digest": "9528ab6a9c13edaa7a373f7ecc1023069a456c6cbd2ae78d47ea32e5a7627b10",
       "expires_at": "2027-12-31",
-      "code_digest": "1c29302499eb840e1b4268f74b98680da7b169fd9b02046c09d298a335a4bf4e"
+      "code_digest": "540bb4fc5dc5ef2e69008d2f7e7167d969c838593905fa9c348b74166d7bfb57"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -14716,7 +14764,7 @@
       },
       "evidence_digest": "bbbe96c721d042770f871d305a275fc69aa62a9c9622a2f4f54dfc3550fa16d1",
       "expires_at": "2027-12-31",
-      "code_digest": "a392f52eb16e8d02616c09083ea2fe9425629718b0e75ae20c6f5a1d0fe677d0"
+      "code_digest": "91c32bb4c6596fe0d1b9d496d704455ab69d28550b9c1a991fedf44d08a4a906"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -14762,7 +14810,7 @@
       },
       "evidence_digest": "62c048266b521e4e592d60bbe6eea13f0bd848de4d620b31234bf00371bd578a",
       "expires_at": "2027-12-31",
-      "code_digest": "4ad45d9b7fbab740f54b6e07d45a3eac11d1f5db718d3cfee2ca43d5493ef3f8"
+      "code_digest": "bcc9e165fa98c76494a856b13aa35d46e032cb17d13e6243cf06f60ff8b25b43"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -15084,7 +15132,57 @@
       },
       "evidence_digest": "9b4f1c286be876e4689c63df7266b7ce790a3b534981e9ec2691e5a6352c1275",
       "expires_at": "2027-12-31",
-      "code_digest": "899bc4e9586f2ec92fb388192c5afadb5adadf847e824b0322a76984a2bad40b"
+      "code_digest": "54b3d7d74611b515f2f8e65249e3ced928328d60d13faab2eb31089001f8e379"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/record_dates.mjs",
+      "symbol": "rowFromInputs",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_rows": 4,
+        "unit": "sources of one row"
+      },
+      "budget": {
+        "value": 5,
+        "unit": "ms"
+      },
+      "rationale": "Compares the days of at most four sources. A thousand rows are timed together, so one takes a few thousandths of a millisecond.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "nine rounds of one thousand rows with four sources",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "df2cbcb9352cafa28a291e87fce62d9b3f5b68df2f2837cabeac80445d2de794",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 21171,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            2.586,
+            1.48,
+            1.457,
+            1.446,
+            1.399,
+            1.305,
+            1.328,
+            1.389,
+            1.303
+          ],
+          "median": 1.399
+        }
+      },
+      "evidence_digest": "54fee39fdb2f592d9e06b9111ef82dc9aecc247e4f0b3ee878d6ea38846be5de",
+      "expires_at": "2027-12-31",
+      "code_digest": "031060d28ab496013d2afc98b3848cd09cc52eb40152072121d929802481b8e0"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",

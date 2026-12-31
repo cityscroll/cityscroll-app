@@ -41,6 +41,39 @@ export const SOURCE_CHECKS = Object.freeze({
   open_contract_addresses: "open-contract-addresses",
 });
 
+const agencyPart = (document) => Object.values(document.agencies || {})[0]?.as_of ?? {};
+/**
+ * The rows built from several sources. Each source has its own schedule, in hours, and says in the file
+ * when it was read. `check` names the published check of a source that is asked more often than it is read.
+ */
+export const ROW_INPUTS = Object.freeze({
+  council_funding: { path: "/data/agency_lobbying_funding_by_agency.json", inputs: [
+    { name: "Lobbying reports", read_every_hours: 24, read_at: (doc) => agencyPart(doc).lobbying, check: "agency-lobbying-funding" },
+    { name: "Council funding list", read_every_hours: 168, read_at: (doc) => agencyPart(doc).council_funding },
+    { name: "Contract awards", read_every_hours: 168, read_at: (doc) => agencyPart(doc).awards },
+  ] },
+  lobbying_reports: { path: "/data/official_lobby_influence_lookup.json", inputs: [
+    { name: "Lobbying reports", read_every_hours: 24, read_at: (doc) => doc.retrieved_at, check: "official-lobby-influence-lookup" },
+    { name: "Council funding list", read_every_hours: 168, read_at: (doc) => doc.council_funding_read_at },
+  ] },
+  agency_finances: { path: "/data/agency_fiscal_context.json", inputs: [
+    { name: "Budget Office history", read_every_hours: 24, read_at: (doc) => doc.sources?.fiscal_history?.retrieval_timestamp, check: "agency-fiscal-context" },
+    { name: "Registered contracts", read_every_hours: 24, read_at: (doc) => doc.sources?.registered_contracts?.snapshot_date },
+    { name: "Payments", read_every_hours: 24, read_at: (doc) => doc.sources?.payments?.snapshot_date },
+  ] },
+  construction_notice_projects: { path: "/data/procurement_project_context.json", inputs: [
+    { name: "City Record notices", read_every_hours: 24, read_at: (doc) => doc.source_scope?.solicitations?.extract_date, check: "capital-project-beside-a-notice" },
+    { name: "Registered contracts", read_every_hours: 24, read_at: (doc) => doc.source_scope?.registered_contracts?.observed_on },
+    { name: "Capital projects", read_every_hours: 24, read_at: (doc) => doc.source_scope?.capital_projects?.extract_date },
+  ] },
+  open_contract_addresses: { path: "/data/contract_action_address_locations.json", inputs: [
+    { name: "City Record notices", read_every_hours: 24, read_at: (doc) => doc.built_at, check: "open-contract-addresses" },
+    { name: "Open contracts", read_every_hours: 24, read_at: (doc) => doc.open_contracts_as_of },
+    { name: "Community district boundaries", read_every_hours: 24, read_at: (doc) => doc.boundary_vintage, check: "community-district-boundaries" },
+    { name: "Council district boundaries", read_every_hours: 24, read_at: (doc) => doc.boundary_vintage, check: "council-district-boundaries" },
+  ] },
+});
+
 // Files kept with the site rather than published on their own. Each one says
 // inside when its source was read, and the served copy is the one asked. A
 // published dataset is named by its id when its release is newer than its contents.

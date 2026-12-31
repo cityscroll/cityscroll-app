@@ -346,8 +346,37 @@ export function checkedDate(id, readAt, check, options = {}) {
   return { ...date, state: missed ? "behind" : date.state, register: { ...date.register, read_when_changed: true } };
 }
 
+/**
+ * A row built from several sources is only as new as the one checked longest ago, and each source is held
+ * to its own schedule. A source with no date of its own leaves the row unchecked, because nothing then
+ * says that its part of the row is recent. `inputs` are `{ name, read_every_hours, read_at, check }`.
+ */
+export function inputsDate(id, inputs, { nowMs = Date.now() } = {}) {
+  const held = inputs.map(({ name, read_every_hours: hours, read_at: readAt, check }) => {
+    const [read, asked, changed] = [instant(readAt), instant(check?.checked_at), instant(check?.publisher_changed_at)];
+    const at = read && asked && Date.parse(asked) > Date.parse(read) ? asked : read;
+    const limit = outOfDateAfter(hours) * DAY_MS;
+    // A newer table at the publisher that we have not read counts from the day the City changed it.
+    const unread = at && changed && Date.parse(changed) > readBy(read) && nowMs - Date.parse(changed) > limit;
+    return { name, last_read_at: at, state: !at ? "unknown" : unread || nowMs - readBy(at) > limit ? "behind" : "current" };
+  });
+  let oldest = null;
+  let state = "current";
+  for (const input of held) {
+    if (input.last_read_at && !(oldest && Date.parse(oldest) <= Date.parse(input.last_read_at))) oldest = input.last_read_at;
+    if (input.state === "behind" || state === "current") state = input.state;
+  }
+  return { ...recordDate(id, oldest, { nowMs }), state, inputs: held };
+}
+
 /** The checks behind the rows a search can date, by the name the check file gives each source. */
 const SEARCH_CHECKS = Object.freeze({ legal_code: "legal-code" });
+
+/** The other sources behind two kinds of result, which the search index's own date does not cover. */
+const SEARCH_INPUTS = Object.freeze({
+  exams: Object.freeze({ "Exam schedule history": "exam-schedule-history", "Exam notice details": "exam-notice-details", "Exam notice fees": "exam-notice-fees" }),
+  parcels: Object.freeze({ "Lots suited to gardens": "city-garden-lots" }),
+});
 
 /** Several readings of one kind count as the oldest of them. */
 export function oldestPerKind(dates) {
@@ -491,7 +520,16 @@ const DATED_ANSWERS = Object.freeze({
     // Finding nothing in an old copy says little, so an empty search dates everything it looked in.
     return oldestPerKind((matched.length ? matched : searched.filter((lens) => lens.state === "empty"))
       .map((lens) => {
-        const { register: _register, ...date } = checkedDate(SEARCH_LENSES[lens.lens], readAt[lens.lens] || lens.as_of,
+        const id = SEARCH_LENSES[lens.lens];
+        const others = SEARCH_INPUTS[lens.lens];
+        if (others) {
+          const { inputs: _inputs, ...date } = inputsDate(id, [
+            { name: lens.lens, read_every_hours: DAILY, read_at: readAt[lens.lens] || lens.as_of },
+            ...Object.entries(others).map(([name, source]) => ({ name, read_every_hours: DAILY, read_at: sourceChecks?.[source]?.checked_at })),
+          ], options);
+          return date;
+        }
+        const { register: _register, ...date } = checkedDate(id, readAt[lens.lens] || lens.as_of,
           sourceChecks?.[SEARCH_CHECKS[lens.lens]], options);
         return date;
       }));

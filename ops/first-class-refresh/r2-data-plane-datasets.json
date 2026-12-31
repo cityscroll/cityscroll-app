@@ -946,6 +946,9 @@
         "site/agency_constellation_sections/fiscal_context.mjs",
         "site/agency_fiscal_context.mjs",
         "tools/build_agency_fiscal_context.mjs"
+      ],
+      "served_reader_files": [
+        "capabilities/record_date_readings.mjs"
       ]
     },
     {
@@ -1610,7 +1613,8 @@
       "served_reader_files": [
         "site/agency_constellation_sections/lobbying_funding.mjs",
         "site/agency_constellation_model.mjs",
-        "tools/build_agency_constellation_documents.mjs"
+        "tools/build_agency_constellation_documents.mjs",
+        "capabilities/record_date_readings.mjs"
       ]
     },
     {
@@ -1775,7 +1779,9 @@
         "ontology/dimensions/civic_graph_capability.mjs",
         "tools/build_official_influence.mjs"
       ],
-      "served_reader_files": []
+      "served_reader_files": [
+        "capabilities/record_date_readings.mjs"
+      ]
     },
     {
       "dataset_id": "payroll-title-warehouse-lookup",

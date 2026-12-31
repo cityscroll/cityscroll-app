@@ -11,7 +11,7 @@ const OUT = join(ROOT, "site/data/property_ll48_lookup.json");
 const API = "https://data.cityofnewyork.us/resource/4e2n-s75z.json?$limit=20000";
 const META = "https://data.cityofnewyork.us/api/views/4e2n-s75z";
 
-export function buildLl48Slice(rows, eligibleBbls, observedAt) {
+export function buildLl48Slice(rows, eligibleBbls, observedAt, readAt = null) {
   const eligible = new Set([...eligibleBbls].map(normalizeBbl).filter(Boolean));
   const attached = [];
   for (const row of rows || []) {
@@ -41,6 +41,8 @@ export function buildLl48Slice(rows, eligibleBbls, observedAt) {
     version: "property_ll48_lookup_v1",
     // Top-level observed_at is the retained-vintage field read by source-contract freshness.
     observed_at: observedAt,
+    // The City last changed this list in 2025, so the day we read it is kept apart.
+    ...(readAt ? { read_at: readAt } : {}),
     source: {
       id: "suitability-city-owned-leased-property-ll48",
       dataset_id: "4e2n-s75z",
@@ -64,7 +66,7 @@ if (process.argv.includes("--check")) {
     fetch(META).then((r) => r.json()),
   ]);
   const graph = JSON.parse(readFileSync(GRAPH, "utf8"));
-  const doc = buildLl48Slice(rows, Object.keys(graph.by_bbl || {}), new Date(Number(meta.rowsUpdatedAt) * 1000).toISOString().slice(0, 10));
+  const doc = buildLl48Slice(rows, Object.keys(graph.by_bbl || {}), new Date(Number(meta.rowsUpdatedAt) * 1000).toISOString().slice(0, 10), new Date().toISOString());
   writeFileSync(OUT, `${JSON.stringify(doc, null, 2)}\n`);
   console.log("wrote property LL48 lookup", { source_rows: rows.length, eligible: doc.eligible_bbl_count, linked: doc.linked_bbl_count });
 }

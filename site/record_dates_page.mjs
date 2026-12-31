@@ -45,9 +45,10 @@ export async function readRecordDates(fetchImpl = fetch) {
 /** Rows in reading order: out of date first, then unchecked, then current. */
 export function recordDateRows(dates) {
   const rows = dates.filter((date) => RECORD_KINDS[date.kind])
-    .map(({ kind, last_read_at: readAt, state, register, newer_copy: newerCopy, not_read: notRead }) => ({
+    .map(({ kind, last_read_at: readAt, state, register, newer_copy: newerCopy, not_read: notRead, inputs }) => ({
       ...RECORD_KINDS[kind], kind, last_read_at: readAt, state,
       ...(register ? { register } : {}), ...(newerCopy ? { newer_copy: newerCopy } : {}), ...(notRead ? { not_read: notRead } : {}),
+      ...(inputs ? { inputs } : {}),
     }));
   return STATES.flatMap(({ id }) => rows.filter((row) => row.state === id));
 }
@@ -67,6 +68,9 @@ export function registerNotes({ publisher_changed_at: changed, copy_read_at: rea
 export const leftOutNotes = (sources = []) => sources.map(({ board, copy_from: copy, measured_at: on, reason }) => (
   `Not counting ${board}: its site answered with ${reason} on ${plainDate(on)}. Our copy is from ${copy ? plainDate(copy) : "an earlier day"}.`));
 
+/** A row built from several sources gives the day of each. */
+export const inputNotes = (inputs) => (inputs ? [`Built from ${inputs.map(({ name, last_read_at: at }) => `${name} (${at ? plainDate(at) : "no date yet"})`).join(", ")}.`] : []);
+
 /** A resident can get two copies of some files. The row is dated by the older one and says which that is. */
 export function newerCopyNote({ behind, read_at: at }) {
   return behind === "download"
@@ -81,6 +85,7 @@ function renderRow(row) {
     : "Not known";
   const readOn = [
     ...(row.register ? [`Checked ${day}`, ...registerNotes(row.register).map(esc)] : [day]),
+    ...inputNotes(row.inputs).map(esc),
     ...(row.newer_copy ? [esc(newerCopyNote(row.newer_copy))] : []),
     ...leftOutNotes(row.not_read).map(esc),
   ].join("<br>");

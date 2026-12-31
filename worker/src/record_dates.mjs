@@ -1,8 +1,8 @@
 // GET /record-dates?of=<reading>: when the records behind one connector tool
 // or a published release were last read from the City.
 
-import { checkedDate, oldestPerKind, recordDate, registerDate } from "../../capabilities/record_dates.mjs";
-import { BUILT_COPIES, RECORD_DATE_READINGS, SITE_BUILD_ONLY, SOURCE_CHECKS, SOURCE_CHECKS_PATH } from "../../capabilities/record_date_readings.mjs";
+import { checkedDate, inputsDate, oldestPerKind, recordDate, registerDate } from "../../capabilities/record_dates.mjs";
+import { BUILT_COPIES, RECORD_DATE_READINGS, ROW_INPUTS, SITE_BUILD_ONLY, SOURCE_CHECKS, SOURCE_CHECKS_PATH } from "../../capabilities/record_date_readings.mjs";
 import { readDataPlaneJson } from "./lib/data_plane_json.mjs";
 import { createChannelManifestLoader } from "./lib/data_plane_origin.mjs";
 import { loadEntityIntelligenceMeta } from "./lib/entity_intelligence_read_model.mjs";
@@ -111,6 +111,21 @@ async function fileDate(kind, { path, field, changed }, check, readFile, readBui
   return withNewerCopy(checkedDate(kind, held?.read_at, changed && held ? { checked_at: held.read_at, publisher_changed_at: held.changed_at } : check, { nowMs }), held);
 }
 
+const olderDay = (a, b) => (a && b ? (Date.parse(b) < Date.parse(a) ? b : a) : null);
+
+/**
+ * A row built from several sources, dated by the file it is built into and by the check of each source. Where
+ * the site is also built with that file, each source takes its older day of the two copies.
+ */
+async function rowFromInputs(kind, checks, readFile, readBuilt, env, nowMs) {
+  const { path, inputs } = ROW_INPUTS[kind];
+  const [download, page] = await Promise.all([readFile(path, env), readBuilt(path, env)]).catch(() => []);
+  const copies = [download, page].filter(Boolean);
+  const dayOf = (input) => (copies.length ? copies.map((document) => input.read_at(document)).reduce(olderDay) : null);
+  const date = inputsDate(kind, inputs.map((input) => ({ ...input, check: checks?.[input.check], read_at: dayOf(input) })), { nowMs });
+  return withNewerCopy(date, olderOf(download, page, (document) => ({ read_at: inputs.map((input) => input.read_at(document)).reduce(olderDay) })));
+}
+
 /** The oldest of the files behind a page. One that cannot be read leaves the row unchecked. */
 async function pageFilesDate(kind, files, readFile, readBuilt, env, nowMs) {
   const held = await Promise.all(files.map(({ path, read }) => olderCopy(path, (document) => read(document, nowMs), readFile, readBuilt, env).catch(() => null)));
@@ -127,11 +142,11 @@ export async function handleRecordDates(request, env, { call = callTool, readHea
   const reading = RECORD_DATE_READINGS.find((candidate) => candidate.id === id);
   if (!reading) return json({ error: "unknown reading", readings: RECORD_DATE_READINGS.map((candidate) => candidate.id) }, 404, "no-store");
   // Until the checks are published, or when they cannot be read, a row keeps the day its copy was read.
-  const checks = reading.kinds.some((kind) => SOURCE_CHECKS[kind]) ? (await readFile(SOURCE_CHECKS_PATH, env).catch(() => null))?.checks : null;
+  const checks = reading.kinds.some((kind) => SOURCE_CHECKS[kind] || ROW_INPUTS[kind]) ? (await readFile(SOURCE_CHECKS_PATH, env).catch(() => null))?.checks : null;
   const releaseDate = (kind, releaseId) => checkedDate(kind, releaseIdTimestamp(releaseId), checks?.[SOURCE_CHECKS[kind]], { nowMs });
   try {
     if (reading.files) {
-      const dates = await Promise.all(Object.entries(reading.files).map(([kind, file]) => fileDate(kind, file, checks?.[SOURCE_CHECKS[kind]], readFile, readBuilt, env, nowMs)));
+      const dates = await Promise.all(Object.entries(reading.files).map(([kind, file]) => ROW_INPUTS[kind] ? rowFromInputs(kind, checks, readFile, readBuilt, env, nowMs) : fileDate(kind, file, checks?.[SOURCE_CHECKS[kind]], readFile, readBuilt, env, nowMs)));
       const complete = dates.every((date) => date.last_read_at);
       return json({ schema: RECORD_DATES_SCHEMA, reading: id, record_dates: dates }, 200, complete ? CACHE_CONTROL : "no-store");
     }
@@ -149,7 +164,8 @@ export async function handleRecordDates(request, env, { call = callTool, readHea
     if (reading.datasets) {
       const published = (await loadChannel(env.DATA_PLANE, channelOf(env)))?.datasets;
       if (!published) throw new Error("published dataset list unavailable");
-      const dates = Object.entries(reading.datasets).map(([dataset, kind]) => releaseDate(kind, published[dataset]?.release_id));
+      const dates = await Promise.all(Object.entries(reading.datasets).map(([dataset, kind]) => (
+        ROW_INPUTS[kind] ? rowFromInputs(kind, checks, readFile, readBuilt, env, nowMs) : releaseDate(kind, published[dataset]?.release_id))));
       return json({ schema: RECORD_DATES_SCHEMA, reading: id, record_dates: dates }, 200, CACHE_CONTROL);
     }
     if (reading.store === "payroll_titles") {
