@@ -373,7 +373,7 @@ export function withEarlierNotices(artifact, prior) {
   };
 }
 
-/** The weekly read. Nothing is written unless every active exam's notice answered. */
+/** The nightly read. Nothing is written unless every active exam's notice answered. */
 export async function refreshNoticeDetails() {
   const prior = JSON.parse(await readFile(OUTPUT, "utf8"));
   await writeArtifact(withEarlierNotices(await readNotices(), prior));

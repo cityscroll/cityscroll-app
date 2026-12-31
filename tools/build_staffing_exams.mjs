@@ -1406,29 +1406,34 @@ export async function checkFeeNotices(feeFile, { today, ask = fetch, pauseMs = 1
   return { changed, taken_down, feeFile: { ...feeFile, source: { ...feeFile.source, verified_at: today, notices_asked: urls.length, notices_taken_down: taken_down } } };
 }
 
-const WEEKLY_READ_DAYS = 7;
+/** A file read before the City last changed its table, or never asked about since, is read whole. */
+export function readAgain(source, changedAt) {
+  assert(Number.isFinite(Date.parse(changedAt)), `${source.id}: the City gave no last change`);
+  return !source.verified_at || changedAt.slice(0, 10) >= source.fetched_at;
+}
 
 /**
- * Three files behind the exam pages were read once by hand and never again. Each is read here once a week.
- * One that cannot be read keeps its file and its old date, which puts the Exams row on Data health out of date.
+ * Three files behind the exam pages were read once by hand and never again. DCAS is asked about each of them
+ * every night. `verified_at` is the day it was last asked and `fetched_at` the day its contents were read. The
+ * notices of open exams give no last change, and there are only a few, so those are read whole each time.
+ * One that cannot be asked keeps its file and its old date, which puts the Exams row on Data health out of date.
  */
-async function refreshWeeklySources(today) {
-  const due = async (file) => {
-    const { source } = await readJson(file);
-    return sourceAgeDays({ fetched_at: source.verified_at || source.fetched_at }, today) >= WEEKLY_READ_DAYS;
-  };
+async function askLaterSources(today, annualChangedAt) {
   const steps = [
-    [ANNUAL_HISTORY_FILE, refreshAnnualScheduleHistory],
+    [ANNUAL_HISTORY_FILE, async (file) => {
+      if (readAgain(file.source, annualChangedAt)) await refreshAnnualScheduleHistory(annualChangedAt);
+      else await writeFile(path.join(SOURCE_DIR, ANNUAL_HISTORY_FILE), stableJson({ ...file, source: { ...file.source, verified_at: today, publisher_changed_at: annualChangedAt } }));
+    }],
     ["noe_differentiators.json", refreshNoticeDetails],
-    ["noe_fee_salary_densify.json", async () => {
-      const { changed, feeFile } = await checkFeeNotices(await readJson("noe_fee_salary_densify.json"), { today });
+    ["noe_fee_salary_densify.json", async (file) => {
+      const { changed, feeFile } = await checkFeeNotices(file, { today });
       if (changed.length) throw new Error(`changed since its amounts were read: ${changed.join(", ")}`);
       await writeFile(path.join(SOURCE_DIR, "noe_fee_salary_densify.json"), stableJson(feeFile));
     }],
   ];
   for (const [file, refresh] of steps) {
     try {
-      if (await due(file)) await refresh();
+      await refresh(await readJson(file));
     } catch (error) {
       console.warn(`${file} was not read again: ${error.message || error}`);
     }
@@ -1448,8 +1453,8 @@ async function refreshSnapshots() {
   } catch (error) {
     console.warn(`OASys exam map not refreshed: ${error.message || error}`);
   }
-  await refreshWeeklySources(fetchedAt);
   const annualMeta = await fetchJson(`https://data.cityofnewyork.us/api/views/${ANNUAL_ID}`);
+  await askLaterSources(fetchedAt, Number.isFinite(annualMeta.rowsUpdatedAt) ? new Date(annualMeta.rowsUpdatedAt * 1000).toISOString() : null);
   const latestAnnual = (await fetchJson(sodaUrl(ANNUAL_ID, {
     "$select": "max(data_current_as_of) as latest",
   })))[0]?.latest;
@@ -1555,7 +1560,7 @@ async function refreshSnapshots() {
   );
 }
 
-async function refreshAnnualScheduleHistory() {
+async function refreshAnnualScheduleHistory(changedAt = null) {
   const fetchedAt = new Date().toISOString().slice(0, 10);
   const allRows = [];
   for (let offset = 0; ; offset += 1000) {
@@ -1577,7 +1582,9 @@ async function refreshAnnualScheduleHistory() {
       url: `https://data.cityofnewyork.us/resource/${ANNUAL_ID}.json`,
       landing_page: `https://data.cityofnewyork.us/d/${ANNUAL_ID}`,
       fetched_at: fetchedAt,
-      refresh_cadence: "Rebuild with the staffing exam artifact; uses the same registered annual-schedule dataset as the current snapshot.",
+      verified_at: fetchedAt,
+      publisher_changed_at: changedAt,
+      refresh_cadence: "DCAS is asked every night whether the table changed, and the file is read again when it did.",
       stale_after_days: 95,
     },
     summary: {

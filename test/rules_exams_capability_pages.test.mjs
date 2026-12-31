@@ -375,7 +375,7 @@ test("the DCAS open-exam check date is always shown, and a stale one is named st
 });
 
 test("the exam records are dated by the oldest file their pages are built from, not by the schedule alone", async () => {
-  const read = { "dcas-open-competitive": "2026-12-02", "dcas-active-civil-service-list": "2026-12-02", "dcas-noe-differentiators": "2026-12-01", "dcas-annual-exam-outcomes": "2026-07-28" };
+  const read = { "dcas-open-competitive": "2026-12-02", "dcas-active-civil-service-list": "2026-12-02", "dcas-noe-differentiators": "2026-12-02", "dcas-annual-exam-outcomes": "2026-07-28" };
   const check = async (dates = {}, listAggregates = "2026-12-02") => (await examsPage("", examModel([exam("7030")], {
     sources: Object.entries({ ...read, ...dates }).map(([id, on]) => ({ id, name: id, fetched_at: on, stale_after_days: id === "dcas-annual-exam-outcomes" ? 365 : 45 })),
     list_aggregates: { source: { id: "dcas-active-civil-service-list", name: "list counts", fetched_at: listAggregates, stale_after_days: 3 } },
@@ -386,9 +386,10 @@ test("the exam records are dated by the oldest file their pages are built from, 
   const mixed = await check({}, "2026-11-28");
   assert.deepEqual(oldest(mixed), ["list counts", "2026-11-28"]);
   assert.equal(mixed.checked_on, "2026-12-02");
-  // A weekly file counts after nine days, whatever longer limit it declares.
-  assert.deepEqual(oldest(await check({ "dcas-noe-differentiators": "2026-11-23" })), ["dcas-open-competitive", "2026-12-02"]);
-  assert.deepEqual(oldest(await check({ "dcas-noe-differentiators": "2026-11-22" })), ["dcas-noe-differentiators", "2026-11-22"]);
+  // Three files were last read in August and November, inside limits of 45 and 95 days. No limit hides them now.
+  for (const id of ["dcas-noe-differentiators", "dcas-noe-fee-salary-densify", "dcas-annual-schedule-history"]) {
+    assert.deepEqual(oldest(await check({ [id]: "2026-12-01" })), [id, "2026-12-01"]);
+  }
   assert.deepEqual(oldest(await check({ "dcas-active-civil-service-list": null })), ["dcas-active-civil-service-list", null]);
 });
 

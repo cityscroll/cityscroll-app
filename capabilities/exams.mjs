@@ -247,11 +247,11 @@ function interestFacet(model, rows) {
     .sort((a, b) => a.label.localeCompare(b.label));
 }
 
-/** The files the nightly read asks for again. A later limit would hide one that had stopped. */
-const READ_NIGHTLY = new Set([OPEN_COMPETITIVE_SOURCE_ID, "dcas-annual-schedule", "dcas-active-civil-service-list", "city-record-exam-check", "oasys-active-exams"]);
-/** The files asked for once a week: past notices and the earlier editions of the schedule. */
-const READ_WEEKLY = new Set(["dcas-annual-schedule-history", "dcas-noe-fee-salary-densify", "dcas-noe-differentiators"]);
-const WEEKLY_LIMIT_DAYS = 9;
+/** The files the nightly read asks about. A longer limit would hide one that had stopped. */
+const ASKED_NIGHTLY = new Set([
+  OPEN_COMPETITIVE_SOURCE_ID, "dcas-annual-schedule", "dcas-active-civil-service-list", "city-record-exam-check", "oasys-active-exams",
+  "dcas-annual-schedule-history", "dcas-noe-fee-salary-densify", "dcas-noe-differentiators",
+]);
 /** A yearly report with no limit of its own: a year and a tenth. */
 const YEARLY_LIMIT_DAYS = 400;
 
@@ -265,8 +265,8 @@ const readOn = (source) => day(source?.verified_at) || day(source?.fetched_at) |
 function oldestFile(model, asOf) {
   const files = [...(Array.isArray(model.sources) ? model.sources : []), ...(model.list_aggregates?.source ? [model.list_aggregates.source] : [])]
     .filter((source) => source?.id)
-    .map((source) => ({ id: source.id, name: source.name || source.id, read_on: readOn(source), limit: READ_WEEKLY.has(source.id) ? WEEKLY_LIMIT_DAYS : source.stale_after_days || YEARLY_LIMIT_DAYS }))
-    .filter(({ id, read_on: on, limit }) => READ_NIGHTLY.has(id) || !on || dayNumber(asOf) - dayNumber(on) > limit);
+    .map((source) => ({ id: source.id, name: source.name || source.id, read_on: readOn(source), limit: source.stale_after_days || YEARLY_LIMIT_DAYS }))
+    .filter(({ id, read_on: on, limit }) => ASKED_NIGHTLY.has(id) || !on || dayNumber(asOf) - dayNumber(on) > limit);
   return files.find(({ read_on: on }) => !on) || files.sort((a, b) => a.read_on.localeCompare(b.read_on))[0] || null;
 }
 
