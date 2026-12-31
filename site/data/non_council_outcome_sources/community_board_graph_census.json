@@ -32,8 +32,8 @@
     "status_counts": {
       "already modeled": 108,
       "already present in source but discarded": 38,
-      "requires another official source": 192,
-      "not reliably available": 311
+      "requires another official source": 188,
+      "not reliably available": 315
     },
     "grounded_slots_already_modeled": 108,
     "source_present_but_discarded_slots": 38,
@@ -100,8 +100,8 @@
       "counts": {
         "already modeled": 31,
         "already present in source but discarded": 0,
-        "requires another official source": 4,
-        "not reliably available": 24
+        "requires another official source": 0,
+        "not reliably available": 28
       }
     },
     "minutes": {
@@ -1631,14 +1631,14 @@
       "district": 2,
       "observed_on": "2026-08-13",
       "source_structure": {
-        "official_home": "https://www.nyc.gov/site/brooklyncb2/index.page",
+        "official_home": "https://cbbrooklyn.cityofnewyork.us/cb2/",
         "upcoming_meetings": {
-          "url": null,
-          "adapter": null,
-          "format": null,
-          "publisher_kind": null,
-          "fetch_mode": null,
-          "inventory_status": "absent_in_pass",
+          "url": "https://cbbrooklyn.cityofnewyork.us/cb2/calendar/",
+          "adapter": "google_calendar_v1",
+          "format": "board page with a public Google Calendar",
+          "publisher_kind": "board_owned_official",
+          "fetch_mode": "machine-fetchable",
+          "inventory_status": "verified",
           "collection_state": "not-yet-checked",
           "collection_state_reason": "no_explicit_source_observed",
           "current_record_count": 0
@@ -1693,10 +1693,10 @@
           "note": "The current source inventory does not retain governing documents."
         },
         "upcoming_meetings": {
-          "status": "requires another official source",
-          "basis": "indexed_meeting_records_source_missing",
+          "status": "not reliably available",
+          "basis": "indexed_meeting_records_no_current_record",
           "evidence_count": 0,
-          "note": "The current source inventory has no explicit source for this dimension."
+          "note": "An explicit source was inventoried, but the current committed collection does not establish the fact."
         },
         "minutes": {
           "status": "requires another official source",
@@ -2091,14 +2091,14 @@
       "district": 6,
       "observed_on": "2026-08-13",
       "source_structure": {
-        "official_home": "https://www.nyc.gov/site/brooklyncb6/index.page",
+        "official_home": "https://brooklyncb6.cityofnewyork.us/",
         "upcoming_meetings": {
-          "url": null,
-          "adapter": null,
-          "format": null,
-          "publisher_kind": null,
-          "fetch_mode": null,
-          "inventory_status": "absent_in_pass",
+          "url": "https://brooklyncb6.cityofnewyork.us/events/category/cb6-meetings/?ical=1",
+          "adapter": "google_calendar_v1",
+          "format": "board-owned iCalendar feed of the board's own meetings",
+          "publisher_kind": "board_owned_official",
+          "fetch_mode": "machine-fetchable",
+          "inventory_status": "verified",
           "collection_state": "not-yet-checked",
           "collection_state_reason": "no_explicit_source_observed",
           "current_record_count": 0
@@ -2153,10 +2153,10 @@
           "note": "The current source inventory does not retain governing documents."
         },
         "upcoming_meetings": {
-          "status": "requires another official source",
-          "basis": "indexed_meeting_records_source_missing",
+          "status": "not reliably available",
+          "basis": "indexed_meeting_records_no_current_record",
           "evidence_count": 0,
-          "note": "The current source inventory has no explicit source for this dimension."
+          "note": "An explicit source was inventoried, but the current committed collection does not establish the fact."
         },
         "minutes": {
           "status": "requires another official source",
@@ -2899,12 +2899,12 @@
       "source_structure": {
         "official_home": "https://www.nyc.gov/site/brooklyncb13/index.page",
         "upcoming_meetings": {
-          "url": null,
-          "adapter": null,
-          "format": null,
-          "publisher_kind": null,
-          "fetch_mode": null,
-          "inventory_status": "absent_in_pass",
+          "url": "https://www.nyc.gov/site/brooklyncb13/index.page",
+          "adapter": "html_pdf_v1",
+          "format": "NYC HTML",
+          "publisher_kind": "nyc_official",
+          "fetch_mode": "machine-fetchable",
+          "inventory_status": "verified",
           "collection_state": "not-yet-checked",
           "collection_state_reason": "no_explicit_source_observed",
           "current_record_count": 0
@@ -2959,10 +2959,10 @@
           "note": "The current source inventory does not retain governing documents."
         },
         "upcoming_meetings": {
-          "status": "requires another official source",
-          "basis": "indexed_meeting_records_source_missing",
+          "status": "not reliably available",
+          "basis": "indexed_meeting_records_no_current_record",
           "evidence_count": 0,
-          "note": "The current source inventory has no explicit source for this dimension."
+          "note": "An explicit source was inventoried, but the current committed collection does not establish the fact."
         },
         "minutes": {
           "status": "already modeled",
@@ -3244,12 +3244,12 @@
       "source_structure": {
         "official_home": "https://www.nyc.gov/site/brooklyncb16/index.page",
         "upcoming_meetings": {
-          "url": null,
-          "adapter": null,
-          "format": null,
-          "publisher_kind": null,
-          "fetch_mode": null,
-          "inventory_status": "absent_in_pass",
+          "url": "https://www.nyc.gov/site/brooklyncb16/announcements/announcements.page",
+          "adapter": "html_pdf_v1",
+          "format": "NYC HTML",
+          "publisher_kind": "nyc_official",
+          "fetch_mode": "machine-fetchable",
+          "inventory_status": "verified",
           "collection_state": "not-yet-checked",
           "collection_state_reason": "no_explicit_source_observed",
           "current_record_count": 0
@@ -3304,10 +3304,10 @@
           "note": "The current source inventory does not retain governing documents."
         },
         "upcoming_meetings": {
-          "status": "requires another official source",
-          "basis": "indexed_meeting_records_source_missing",
+          "status": "not reliably available",
+          "basis": "indexed_meeting_records_no_current_record",
           "evidence_count": 0,
-          "note": "The current source inventory has no explicit source for this dimension."
+          "note": "An explicit source was inventoried, but the current committed collection does not establish the fact."
         },
         "minutes": {
           "status": "requires another official source",

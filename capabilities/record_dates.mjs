@@ -3,6 +3,7 @@
 // When a copy is older than its limit, the answer opens by saying so and links to
 // the City's own page.
 
+import { communityBoardsReadOn } from "../site/community_board_reads.mjs";
 import { readingDay } from "./reading_day.mjs";
 
 const DAY_MS = 86_400_000;
@@ -464,8 +465,11 @@ const DATED_ANSWERS = Object.freeze({
     const board = result.applied_filters?.community_board
       && (result.results || []).filter((row) => row.source_system === "community_board")
         .map((row) => row.source_receipt?.observed_at).filter(instant).sort().at(-1);
+    // Each board's calendar is read on its own, so the one read longest ago dates them all.
+    const reads = result.coverage?.sources?.community_board?.reads;
+    const readAt = board || (reads && communityBoardsReadOn(reads, options.nowMs));
     return fromSources(result.coverage?.sources, MEETING_SOURCES, options)
-      .map((date) => (board && date.kind === "community_board_meetings" ? recordDate(date.kind, board, options) : date));
+      .map((date) => (date.kind === "community_board_meetings" && (board || reads) ? recordDate(date.kind, readAt, options) : date));
   },
   browse_rules: (result, options) => [recordDate("rules", result.freshness?.observed_at || result.freshness?.as_of, options)],
   // Exam pages are built from about ten files. The oldest of them dates the row, not the schedule alone.
