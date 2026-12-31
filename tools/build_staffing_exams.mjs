@@ -1180,10 +1180,44 @@ function stableJson(value) {
   return JSON.stringify(value, null, 2) + "\n";
 }
 
-async function fetchJson(url) {
-  const response = await fetch(url, { headers: { "user-agent": "cityscroll-build/1.0" } });
-  if (!response.ok) throw new Error(`${response.status} ${response.statusText}: ${url}`);
-  return response.json();
+/**
+ * Open data reads answer a passing 503 now and then; one of them on December 31, 2026 left the night
+ * without its exam lists. A server error or 429 is asked again, one request at a time, after a growing
+ * wait or the wait the publisher names in Retry-After. A wait longer than RETRY_AFTER_LIMIT_MS, or a
+ * publisher still failing after FETCH_ATTEMPTS, stops the read with the status and the url.
+ */
+export const FETCH_ATTEMPTS = 4;
+const RETRYABLE_STATUSES = new Set([429, 500, 502, 503, 504]);
+const FETCH_BACKOFF_MS = 2000;
+const RETRY_AFTER_LIMIT_MS = 60_000;
+
+function retryAfterMs(response, nowMs) {
+  const value = response.headers?.get?.("retry-after");
+  if (value == null || String(value).trim() === "") return null;
+  const text = String(value).trim();
+  if (/^\d+$/.test(text)) return Number(text) * 1000;
+  const at = Date.parse(text);
+  return Number.isNaN(at) ? null : Math.max(0, at - nowMs);
+}
+
+export async function fetchJson(url, {
+  fetchImpl = fetch,
+  sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+  now = () => Date.now(),
+} = {}) {
+  for (let attempt = 1; ; attempt += 1) {
+    const response = await fetchImpl(url, { headers: { "user-agent": "cityscroll-build/1.0" } });
+    if (response.ok) return response.json();
+    const failure = `${response.status} ${response.statusText}: ${url}`;
+    if (!RETRYABLE_STATUSES.has(response.status)) throw new Error(failure);
+    if (attempt >= FETCH_ATTEMPTS) throw new Error(`${failure} (after ${FETCH_ATTEMPTS} attempts)`);
+    const asked = retryAfterMs(response, now());
+    if (asked !== null && asked > RETRY_AFTER_LIMIT_MS) {
+      throw new Error(`${failure} (Retry-After asks ${Math.ceil(asked / 1000)}s, longer than this read waits)`);
+    }
+    await response.body?.cancel?.().catch(() => {});
+    await sleep(asked ?? FETCH_BACKOFF_MS * (2 ** (attempt - 1)));
+  }
 }
 
 function sodaUrl(id, params) {
