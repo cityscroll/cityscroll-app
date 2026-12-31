@@ -244,20 +244,47 @@ test("the committed pin records the verified meetings releases", () => {
     "shared-meeting-read-model",
     "community-board-budget-register",
   ]);
-  assert.equal(pin.datasets.reduce((sum, dataset) => sum + dataset.files.length, 0), 90);
-  const file = (datasetId, path) => pin.datasets.find((dataset) => dataset.dataset_id === datasetId).files.find((entry) => entry.path === path);
-  assert.deepEqual(file("community-board-meeting-index", "site/data/community_board_meeting_index.json"), {
+  const rows = (datasetId) => pin.datasets.find((dataset) => dataset.dataset_id === datasetId).files;
+  const paths = (datasetId, directory = "") => rows(datasetId).map((entry) => entry.path)
+    .filter((path) => path.startsWith(directory)).map((path) => path.slice(directory.length)).sort();
+  for (const entry of pin.datasets.flatMap((dataset) => dataset.files)) {
+    assert.match(entry.sha256, /^[0-9a-f]{64}$/, entry.path);
+    assert.ok(Number.isInteger(entry.bytes) && entry.bytes > 0, entry.path);
+  }
+  const every = pin.datasets.flatMap((dataset) => dataset.files.map((entry) => entry.path));
+  assert.equal(new Set(every).size, every.length);
+
+  // No job moves the row of the board meeting index, so its value is fixed.
+  assert.equal(rows("community-board-meeting-index").length, 5);
+  assert.deepEqual(rows("community-board-meeting-index").find((entry) => entry.path === "site/data/community_board_meeting_index.json"), {
     path: "site/data/community_board_meeting_index.json",
     sha256: "44063c334ee61d16e0479cc053757afa3921ef1e7428096e3e7bde4460a2825f",
     bytes: 3625132,
   });
-  // The nightly delivery publishes this release again and moves its row, so
-  // the row's own value is not fixed here.
-  const shared = file("shared-meeting-read-model", "site/data/shared_meeting_read_model.json");
-  assert.match(shared.sha256, /^[0-9a-f]{64}$/);
-  assert.ok(Number.isInteger(shared.bytes) && shared.bytes > 0);
-  assert.equal(file("community-board-budget-register", "site/data/community_board_budget_register.json").sha256, "6a2b12135e7d9f73e9c67f04a8ef9d75a67a5993142b0e5d6159a535b26c5474");
-  assert.equal(file("meeting-geography-backfill", "site/data/meeting-geography-backfill/manifest.json").sha256, "39079a5e74dd175d43fcab5be07dfbbd3c03db4de1bb79c7ea92b72e261609bc");
+
+  // The evening delivery moves the other three rows when it publishes or takes
+  // a newer release. What is fixed for them is the set of files, not a value.
+  const shared = paths("shared-meeting-read-model", "site/data/shared_meeting_read_model");
+  const shards = shared.filter((path) => path.startsWith("/"));
+  assert.deepEqual(shared, [".json", ...shards].sort());
+  assert.ok(shards.length > 0);
+  assert.deepEqual(shards, shards.map((_, index) => `/shard-${String(index).padStart(3, "0")}.json`));
+
+  // One index, and one file of its own for each of the 59 community boards.
+  const boards = [["bronx", 12], ["brooklyn", 18], ["manhattan", 12], ["queens", 14], ["staten-island", 3]]
+    .flatMap(([borough, count]) => Array.from({ length: count }, (_, index) => `/${borough}-cb-${String(index + 1).padStart(2, "0")}.json`));
+  assert.deepEqual(paths("community-board-budget-register", "site/data/community_board_budget_register"), [".json", ...boards].sort());
+  assert.equal(new Set(rows("community-board-budget-register").map((entry) => entry.sha256)).size, 60);
+
+  // Each refresh of the meeting places adds a generation of three files beside
+  // the four that name the active one.
+  const places = paths("meeting-geography-backfill", "site/data/meeting-geography-backfill/");
+  assert.equal(places.length, rows("meeting-geography-backfill").length);
+  assert.deepEqual(places.filter((path) => !path.includes("/")), ["ACTIVE", "frozen-baseline-ids.json", "manifest.json", "per-id-outcomes.json"]);
+  const generations = [...new Set(places.filter((path) => path.includes("/")).map((path) => path.split("/")[0]))];
+  assert.ok(generations.length > 0);
+  assert.deepEqual(places.filter((path) => path.includes("/")), generations
+    .flatMap((name) => ["manifest.json", "per-id-outcomes.json", "projection.json"].map((file) => `${name}/${file}`)).sort());
   const registry = JSON.parse(readFileSync(join(REPO, "ops/first-class-refresh/r2-data-plane-datasets.json"), "utf8"));
   assert.deepEqual(Object.keys(registry.release_groups), ["procurement"]);
   for (const id of pin.datasets.map((dataset) => dataset.dataset_id)) {
