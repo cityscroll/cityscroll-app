@@ -18,6 +18,7 @@ import {
   normalizeAddress,
   plainText,
   unique,
+  withoutMailingAddressPlaces,
 } from "./location_extract.mjs";
 import { resolveNeighborhood } from "./neighborhood_search.mjs";
 import { classifyLocationEvidence } from "./location_evidence_tier.mjs";
@@ -27,6 +28,8 @@ export const LOCATION_CONFIDENCE = Object.freeze({
   publisher_district: 0.95,
   matter_body_borough: 0.9,
   matter_title_place: 0.88,
+  // A place named in the notice text but not in its title. Never a mailing address.
+  matter_body_place: 0.8,
   matter_address: 0.85,
   community_board: 0.85,
   venue_line: 0.7,
@@ -390,6 +393,13 @@ export function deriveLocationCandidates(row = {}, opts = {}) {
   const bodyOnly = noticeBodyProse(row);
   const agency = plainText(row.agency_name || "");
   const vendor = plainText(row.vendor_name || "");
+  // Where the matter is: the text below the title with every mailing-address place blanked.
+  // A vendor's, a permittee's or an agency's own postal address is not where the matter is.
+  const matterBody = withoutMailingAddressPlaces(bodyOnly, {
+    vendorName: vendor,
+    vendorAddress: row.vendor_address,
+  });
+  const matterText = [title, matterBody].filter(Boolean).join(" ");
   const hits = [];
 
   // The publisher's BOARD MEETINGS rows are multi-body directories with many
@@ -409,8 +419,8 @@ export function deriveLocationCandidates(row = {}, opts = {}) {
     }));
   }
 
-  // Borough-of / located-in phrases in title + body.
-  for (const phrase of boroughOfPhrases(body)) {
+  // Borough-of / located-in phrases in title + body ("located in Brooklyn, NY 11201" is mail).
+  for (const phrase of boroughOfPhrases(matterText)) {
     hits.push(hit({
       method: "matter_body_borough",
       confidence: LOCATION_CONFIDENCE.matter_body_borough,
@@ -510,8 +520,9 @@ export function deriveLocationCandidates(row = {}, opts = {}) {
     }));
   }
 
-  // Gazetteer place names: title first (matter), then body only for non-venue
-  // campus streets (parks / neighborhoods — not 120 Broadway agency HQ).
+  // Gazetteer place names. The title method reads only the title. A place named below the
+  // title is its own method, read from text with mailing addresses blanked, and only for
+  // parks / neighborhoods outside a venue clause (not 120 Broadway agency HQ).
   const VENUE_ONLY_LABELS = new Set([
     "Broadway civic corridor",
     "255 Greenwich Street",
@@ -521,11 +532,7 @@ export function deriveLocationCandidates(row = {}, opts = {}) {
   ]);
   for (const entry of PLACE_GAZETTEER) {
     const inTitle = entry.pattern.test(title);
-    const bodyIndex = body.search(entry.pattern);
-    const bodyContext = bodyIndex < 0 ? "" : body.slice(Math.max(0, bodyIndex - 180), bodyIndex + 180);
-    const inVenueClause = /\b(?:hearing|meeting|held|location|scheduled)\b/i.test(bodyContext);
-    const inBody = bodyIndex >= 0 && !inVenueClause;
-    if (inTitle || (inBody && !VENUE_ONLY_LABELS.has(entry.label))) {
+    if (inTitle) {
       hits.push(hit({
         method: "matter_title_place",
         confidence: LOCATION_CONFIDENCE.matter_title_place,
@@ -533,6 +540,19 @@ export function deriveLocationCandidates(row = {}, opts = {}) {
         boroughs: entry.boroughs,
         evidence: entry.label,
       }));
+    } else if (!VENUE_ONLY_LABELS.has(entry.label)) {
+      const bodyIndex = matterBody.search(entry.pattern);
+      const bodyContext = bodyIndex < 0 ? "" : bodyOnly.slice(Math.max(0, bodyIndex - 180), bodyIndex + 180);
+      const inVenueClause = /\b(?:hearing|meeting|held|location|scheduled)\b/i.test(bodyContext);
+      if (bodyIndex >= 0 && !inVenueClause) {
+        hits.push(hit({
+          method: "matter_body_place",
+          confidence: LOCATION_CONFIDENCE.matter_body_place,
+          role: "matter",
+          boroughs: entry.boroughs,
+          evidence: entry.label,
+        }));
+      }
     }
     if (vendor && entry.pattern.test(vendor)) {
       hits.push(hit({

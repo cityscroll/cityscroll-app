@@ -68,6 +68,96 @@ export function boroughsIn(text) {
   return unique([...named, ...abbrev]);
 }
 
+// A place name written as part of a mailing address says where mail goes: a vendor's, a
+// permittee's, or an agency's own office. It is never evidence of where the matter is.
+const PLACE_WORDS = "(?:[A-Z][A-Za-z.'’-]*\\s+){0,3}[A-Z][A-Za-z.'’-]*";
+const STATE = "(?:N\\.?\\s?Y\\.?|New\\s+York|NEW\\s+YORK)";
+// "<place>, NY 11435" · "<place>, New York, 11373" · "<place>, New York, NY 10038"
+const PLACE_STATE_ZIP_RE = new RegExp(
+  `(${PLACE_WORDS})(?=(?:\\s*,\\s*New\\s+York)?\\s*,?\\s*${STATE}(?![A-Za-z])\\.?\\s*,?\\s*\\d{5}(?:-\\d{4})?(?!\\d))`,
+  "g",
+);
+const MAILING_STREET_START_RE = /(?<![\w-]|\)\s)\d{1,5}(?:-\d{1,5})?\s+(?=[^,;:()]{1,45}?\b(?:Street|St|Avenue|Ave|Road|Rd|Boulevard|Blvd|Place|Pl|Plaza|Lane|Ln|Drive|Dr|Parkway|Pkwy|Broadway)\b)/g;
+const PLACE_END = "(?=\\s*(?:[,;.)]|$))";
+// "<name> Inc., <place>," — a place directly after a company name.
+const AFTER_COMPANY_RE = new RegExp(
+  `\\b(?:Inc|Incorporated|LLC|L\\.L\\.C|Corp|Corporation|Company|Co|Ltd|LLP|L\\.P|P\\.C)\\b\\.?\\s*[,(]\\s*(${PLACE_WORDS})${PLACE_END}`,
+  "g",
+);
+// "Permittee: <name>, <place>" — a place directly after a labelled party.
+const AFTER_LABELLED_PARTY_RE = new RegExp(
+  `\\b(?:Permittee|Vendor|Contractor|Concessionaire|Licensee|Awardee|Franchisee)(?:\\s+Name)?\\s*:\\s*[^,;:.]{2,80},\\s*(${PLACE_WORDS})${PLACE_END}`,
+  "g",
+);
+const escapeRegExp = (value) => String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/**
+ * The text with every place name that is part of a mailing address replaced by spaces, so
+ * offsets and length are unchanged. Three forms are a mailing address: a place followed by a
+ * state and ZIP code; a place directly after the vendor's or permittee's name; and the
+ * vendor's own address (the `vendor_address` column) repeated in the text. A caller looking
+ * for where a matter is reads this text; a caller reading the vendor's address as the
+ * vendor's keeps the original.
+ */
+export function withoutMailingAddressPlaces(text, { vendorName = "", vendorAddress = "" } = {}) {
+  const raw = String(text || "");
+  if (!raw) return raw;
+  const blanks = [];
+  const blank = (start, length) => {
+    if (start >= 0 && length > 0) blanks.push([start, start + length]);
+  };
+  for (const match of raw.matchAll(PLACE_STATE_ZIP_RE)) {
+    blank(match.index, match[1].length);
+    // The street line of the same address ("100 Hillside Avenue, 2nd Floor, ") goes with it.
+    const from = Math.max(0, match.index - 90);
+    const before = raw.slice(from, match.index);
+    const street = [...before.matchAll(MAILING_STREET_START_RE)].find((entry) => !/[;:()]/.test(before.slice(entry.index)));
+    if (street) blank(from + street.index, before.length - street.index);
+  }
+  for (const pattern of [AFTER_COMPANY_RE, AFTER_LABELLED_PARTY_RE]) {
+    for (const match of raw.matchAll(pattern)) {
+      blank(match.index + match[0].length - match[1].length, match[1].length);
+    }
+  }
+  const name = plainText(vendorName).replace(/[\s,.]+$/, "");
+  if (name.length >= 3) {
+    const nameRe = new RegExp(`${escapeRegExp(name).replace(/(?:\\?[\s,.])+/g, "[\\s,.]*")}[\\s,.]*[,(]\\s*`, "gi");
+    const placeRe = new RegExp(`(${PLACE_WORDS})${PLACE_END}`, "y");
+    for (const match of raw.matchAll(nameRe)) {
+      placeRe.lastIndex = match.index + match[0].length;
+      const place = placeRe.exec(raw);
+      if (place) blank(place.index, place[1].length);
+    }
+  }
+  // The vendor's address repeated in the text: from its house number, blank the neighborhood
+  // or city words the column carries after the street, for the length of an address.
+  const address = plainText(vendorAddress);
+  const houseNumber = address.match(/^\s*(\d{1,5}(?:-\d{1,5})?)\b/)?.[1];
+  const street = address.match(/\b(?:Street|St|Avenue|Ave|Road|Rd|Boulevard|Blvd|Place|Pl|Lane|Ln|Drive|Dr|Parkway|Pkwy|Broadway)\b\.?/i);
+  const comma = address.indexOf(",");
+  const cityFrom = street ? street.index + street[0].length : comma;
+  if (houseNumber && cityFrom >= 0) {
+    const words = unique(address.slice(cityFrom)
+      .split(/[\s,]+/)
+      .map((word) => word.replace(/[^A-Za-z]/g, ""))
+      .filter((word) => word.length >= 4 && !/^(?:york|floor|suite|room|unit)$/i.test(word)));
+    if (words.length) {
+      const start = new RegExp(`(?<![\\d-])${escapeRegExp(houseNumber)}(?![\\d-])`, "g");
+      const word = new RegExp(`\\b(?:${words.map(escapeRegExp).join("|")})\\b`, "gi");
+      for (const match of raw.matchAll(start)) {
+        const from = match.index + match[0].length;
+        for (const inner of raw.slice(from, from + 100).matchAll(word)) blank(from + inner.index, inner[0].length);
+      }
+    }
+  }
+  if (!blanks.length) return raw;
+  const out = raw.split("");
+  for (const [start, end] of blanks) {
+    for (let index = start; index < end && index < out.length; index += 1) out[index] = " ";
+  }
+  return out.join("");
+}
+
 export function canonicalBorough(value) {
   return BOROUGHS.find(([, pattern]) => pattern.test(value))?.[0] || plainText(value);
 }
