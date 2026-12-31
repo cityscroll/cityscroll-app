@@ -1057,11 +1057,11 @@
       "receipts": [
         {
           "schema": "cityscroll.parcel_ownership_ledger_replay.v1",
-          "sha256": "cb09c075096170a8fcf0199884925217573b660c1bbbbce15d6dd85f0307b76f"
+          "sha256": "ac9270332e309e61f2105b91fb8a3fe89bdb5c6021fde570507a155e96a96606"
         },
         {
           "schema": "cityscroll.parcel_ownership_ledger_pin.v1",
-          "sha256": "224c3bc1642257b8902234dd225783e1b6cbbfb82de5323805f7675e02bcebce"
+          "sha256": "0211313ad9554b92eb54f8bca079cc19b2f819ea19c3375edb08e28fd558e360"
         }
       ],
       "cases": {
@@ -1140,11 +1140,11 @@
       "receipts": [
         {
           "schema": "cityscroll.parcel_ownership_ledger_replay.v1",
-          "sha256": "cb09c075096170a8fcf0199884925217573b660c1bbbbce15d6dd85f0307b76f"
+          "sha256": "ac9270332e309e61f2105b91fb8a3fe89bdb5c6021fde570507a155e96a96606"
         },
         {
           "schema": "cityscroll.parcel_ownership_ledger_pin.v1",
-          "sha256": "224c3bc1642257b8902234dd225783e1b6cbbfb82de5323805f7675e02bcebce"
+          "sha256": "0211313ad9554b92eb54f8bca079cc19b2f819ea19c3375edb08e28fd558e360"
         }
       ],
       "cases": {
@@ -1159,30 +1159,30 @@
       "title_template": "{count} City lease contracts name a vendor whose name is also a lot owner's name",
       "figures": {
         "count": {
-          "value": 288,
+          "value": 586,
           "unit": "contracts"
         },
         "out_of": {
-          "value": 999,
+          "value": 1942,
           "unit": "contracts"
         },
         "vendors": {
-          "value": 167,
+          "value": 257,
           "unit": "vendors"
         }
       },
-      "count": 288,
-      "out_of": 999,
+      "count": 586,
+      "out_of": 1942,
       "out_of_label": "lease contracts registered in Checkbook NYC",
       "parts": [
         {
           "label": "Vendor name is a lot owner's name",
-          "value": 288,
+          "value": 586,
           "tone": "accent"
         },
         {
           "label": "No lot owner of that name",
-          "value": 711,
+          "value": 1356,
           "tone": "neutral"
         }
       ],
@@ -1193,7 +1193,7 @@
       "mismatch_kind": "Same name on both sides",
       "status_counts": {
         "accepted": 0,
-        "candidate": 288,
+        "candidate": 586,
         "contradicted": 0,
         "shared_name": 0
       },
@@ -1225,11 +1225,11 @@
       "receipts": [
         {
           "schema": "cityscroll.parcel_ownership_ledger_replay.v1",
-          "sha256": "cb09c075096170a8fcf0199884925217573b660c1bbbbce15d6dd85f0307b76f"
+          "sha256": "ac9270332e309e61f2105b91fb8a3fe89bdb5c6021fde570507a155e96a96606"
         },
         {
           "schema": "cityscroll.parcel_ownership_ledger_pin.v1",
-          "sha256": "224c3bc1642257b8902234dd225783e1b6cbbfb82de5323805f7675e02bcebce"
+          "sha256": "0211313ad9554b92eb54f8bca079cc19b2f819ea19c3375edb08e28fd558e360"
         },
         {
           "schema": "cityscroll.checkbook_pages_pin.v1",
@@ -1308,11 +1308,11 @@
       "receipts": [
         {
           "schema": "cityscroll.lease_economics_receipt.v1",
-          "sha256": "76408d4933c15ddbbbbd2a329862e74ade669e52c57277e4135f2b67bf1b356b"
+          "sha256": "2a92d3f5690e1dbe86360562c953ff96dcf6372871bcd55449f068c525e5b497"
         },
         {
           "schema": "cityscroll.parcel_ownership_ledger_pin.v1",
-          "sha256": "224c3bc1642257b8902234dd225783e1b6cbbfb82de5323805f7675e02bcebce"
+          "sha256": "0211313ad9554b92eb54f8bca079cc19b2f819ea19c3375edb08e28fd558e360"
         }
       ],
       "cases": {
@@ -2181,7 +2181,7 @@
       "receipts": [
         {
           "schema": "cityscroll.lobbying_and_lease_dates_replay.v1",
-          "sha256": "1d4835349d62390cda7cf64f0675878455b7fc06b91509cf1fcd892d1d1c963d"
+          "sha256": "51aaa8e5c69b90f40873eff994178633603a192b0bc42d6cfcc5bcf03b5c4e02"
         }
       ],
       "cases": {
@@ -2196,7 +2196,7 @@
       "title_template": "{count} lots under a vacate order have a City lease or child care contract, tied to the lot by name, that was paid while the order was in force",
       "figures": {
         "count": {
-          "value": 34,
+          "value": 36,
           "unit": "lots"
         },
         "out_of": {
@@ -2232,7 +2232,7 @@
           "unit": "lots"
         },
         "paid_under_a_partial_order_only": {
-          "value": 33,
+          "value": 35,
           "unit": "lots"
         },
         "paid_through_a_contract_of_that_lot_alone": {
@@ -2240,7 +2240,7 @@
           "unit": "lots"
         },
         "paid_only_through_a_contract_of_several_lots": {
-          "value": 24,
+          "value": 26,
           "unit": "lots"
         },
         "whole_building_and_that_lot_alone": {
@@ -2248,7 +2248,7 @@
           "unit": "lots"
         },
         "tied_by_a_lease": {
-          "value": 12,
+          "value": 14,
           "unit": "lots"
         },
         "tied_by_a_child_care_site": {
@@ -2260,22 +2260,22 @@
           "unit": "lots"
         },
         "contracts_paid": {
-          "value": 78,
+          "value": 80,
           "unit": "contracts"
         }
       },
-      "count": 34,
+      "count": 36,
       "out_of": 50,
       "out_of_label": "lots with a City lease or a City-funded child care site that were under a vacate order during the payment year",
       "parts": [
         {
           "label": "A contract tied to the lot was paid while an order was in force",
-          "value": 34,
+          "value": 36,
           "tone": "accent"
         },
         {
           "label": "A contract is tied to the lot, and no payment was issued while an order was in force",
-          "value": 3,
+          "value": 1,
           "tone": "neutral"
         },
         {
@@ -2291,7 +2291,7 @@
       "mismatch_kind": "Same place, two stories",
       "status_counts": {
         "accepted": 19,
-        "candidate": 15,
+        "candidate": 17,
         "contradicted": 0,
         "shared_name": 0
       },
@@ -2357,7 +2357,7 @@
       "receipts": [
         {
           "schema": "cityscroll.vacate_orders_and_payments_replay.v1",
-          "sha256": "574b44f955a358a20dcfb8686af55aff4819b2e7eb8eb58e5cd5e94178ab7c14"
+          "sha256": "3e2ee03f238024047ded168465bbdb8c31f2e3e07ec53e02d464ce102de7f662"
         }
       ],
       "cases": {

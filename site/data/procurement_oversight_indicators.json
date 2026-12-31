@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.procurement_oversight_indicators.v4",
   "version": 4,
-  "generated_at": "2026-12-29",
+  "generated_at": "2026-12-31",
   "indicator_ids": [
     "purchase_order_threshold_bunching",
     "sub_vendor_reporting",
@@ -4116,23 +4116,23 @@
             "evidentiary_status": "candidate"
           },
           "lease_contracts": {
-            "contracts": 999,
-            "vendors": 637,
-            "total_usd": "15671242818.67",
+            "contracts": 1942,
+            "vendors": 981,
+            "total_usd": "27662495435.08",
             "vendor_name_is_a_parcel_owner_name": {
-              "vendors": 167,
-              "contracts": 288,
-              "lots": 606,
-              "usd": "3028297218.51",
+              "vendors": 257,
+              "contracts": 586,
+              "lots": 782,
+              "usd": "7150504399.14",
               "evidentiary_status": "candidate"
             },
             "vendor_name_is_on_a_recorded_deed_or_lease": {
-              "contracts": 167,
-              "vendors": 92,
-              "lots": 693,
-              "contracts_matching_a_lot_marked_leased": 167,
-              "vendors_not_naming_the_city_or_state": 89,
-              "contracts_of_those_vendors": 137,
+              "contracts": 355,
+              "vendors": 153,
+              "lots": 755,
+              "contracts_matching_a_lot_marked_leased": 355,
+              "vendors_not_naming_the_city_or_state": 149,
+              "contracts_of_those_vendors": 300,
               "evidentiary_status": "candidate"
             }
           },
@@ -4162,15 +4162,15 @@
           "publisher": "NYC DCAS City Owned and Leased Property, NYC DCP MapPLUTO, NYC DOF ACRIS and Checkbook NYC contracts",
           "summary_schema": "cityscroll.procurement_oversight.parcel_ownership_and_city_leases.v1",
           "receipt_schema": "cityscroll.parcel_ownership_ledger_replay.v1",
-          "receipt_sha256": "cb09c075096170a8fcf0199884925217573b660c1bbbbce15d6dd85f0307b76f",
+          "receipt_sha256": "ac9270332e309e61f2105b91fb8a3fe89bdb5c6021fde570507a155e96a96606",
           "receipts": [
             {
               "schema": "cityscroll.parcel_ownership_ledger_replay.v1",
-              "sha256": "cb09c075096170a8fcf0199884925217573b660c1bbbbce15d6dd85f0307b76f"
+              "sha256": "ac9270332e309e61f2105b91fb8a3fe89bdb5c6021fde570507a155e96a96606"
             }
           ]
         },
-        "headline": "The City property file marks 861 rows leased (666 lots) and 3,136 rows with no current use. The latest deed names an owner for 549 leased lots and no record names one for 18. 24 groups of owners share a deed mailing address. 167 of 999 lease contracts carry a vendor name found on a deed or lease for a leased lot. Every match is a candidate."
+        "headline": "The City property file marks 861 rows leased (666 lots) and 3,136 rows with no current use. The latest deed names an owner for 549 leased lots and no record names one for 18. 24 groups of owners share a deed mailing address. 355 of 1,942 lease contracts carry a vendor name found on a deed or lease for a leased lot. Every match is a candidate."
       },
       "detail": {
         "id": "parcel_ownership_and_city_leases",
@@ -4227,23 +4227,23 @@
             "evidentiary_status": "candidate"
           },
           "lease_contracts": {
-            "contracts": 999,
-            "vendors": 637,
-            "total_usd": "15671242818.67",
+            "contracts": 1942,
+            "vendors": 981,
+            "total_usd": "27662495435.08",
             "vendor_name_is_a_parcel_owner_name": {
-              "vendors": 167,
-              "contracts": 288,
-              "lots": 606,
-              "usd": "3028297218.51",
+              "vendors": 257,
+              "contracts": 586,
+              "lots": 782,
+              "usd": "7150504399.14",
               "evidentiary_status": "candidate"
             },
             "vendor_name_is_on_a_recorded_deed_or_lease": {
-              "contracts": 167,
-              "vendors": 92,
-              "lots": 693,
-              "contracts_matching_a_lot_marked_leased": 167,
-              "vendors_not_naming_the_city_or_state": 89,
-              "contracts_of_those_vendors": 137,
+              "contracts": 355,
+              "vendors": 153,
+              "lots": 755,
+              "contracts_matching_a_lot_marked_leased": 355,
+              "vendors_not_naming_the_city_or_state": 149,
+              "contracts_of_those_vendors": 300,
               "evidentiary_status": "candidate"
             }
           },
@@ -4330,12 +4330,12 @@
             "rows": 296576,
             "prime_vendor_rows": 224811,
             "contracts_read": 224807,
-            "lease_contracts_read": 999,
-            "lease_total_usd": "15671242818.67",
+            "lease_contracts_read": 1942,
+            "lease_total_usd": "27662495435.08",
             "vendors_matching_pluto_ownername": 763,
-            "lease_vendors_matching_pluto_ownername": 167,
-            "matched_lease_usd": "3028297218.51",
-            "matched_lease_dollar_share": "0.193239"
+            "lease_vendors_matching_pluto_ownername": 257,
+            "matched_lease_usd": "7150504399.14",
+            "matched_lease_dollar_share": "0.258491"
           },
           "facilities": {
             "sites_total": 2,
@@ -4403,13 +4403,13 @@
           },
           "lease_contract_matches_by_record": {
             "latest_deed_grantee": {
-              "contracts": 147,
-              "lots": 252,
+              "contracts": 291,
+              "lots": 307,
               "evidentiary_status": "candidate"
             },
             "recorded_lessor": {
-              "contracts": 86,
-              "lots": 557,
+              "contracts": 186,
+              "lots": 576,
               "evidentiary_status": "candidate"
             }
           },
@@ -4575,131 +4575,131 @@
             ],
             "lease_vendors_named_on_a_deed_or_lease": [
               {
-                "vendor": "NEW YORK CITY ECONOMIC DEVELOPMENT CORPORATION",
-                "contracts": 16,
-                "lots_as_latest_deed_grantee": 1,
-                "lots_as_recorded_lessor": 2
-              },
-              {
                 "vendor": "STATE OF NEW YORK",
-                "contracts": 12,
+                "contracts": 24,
                 "lots_as_latest_deed_grantee": 3,
                 "lots_as_recorded_lessor": 1
               },
               {
-                "vendor": "19-20 Bush Terminal Owner LP",
-                "contracts": 8,
-                "lots_as_latest_deed_grantee": 2,
-                "lots_as_recorded_lessor": 1
-              },
-              {
-                "vendor": "32-42 BROADWAY OWNER LLC",
-                "contracts": 6,
-                "lots_as_latest_deed_grantee": 2,
-                "lots_as_recorded_lessor": 1
-              },
-              {
-                "vendor": "108 & 219 LLC",
-                "contracts": 3,
-                "lots_as_latest_deed_grantee": 2,
-                "lots_as_recorded_lessor": 0
-              },
-              {
-                "vendor": "250 LIVINGSTON OWNER LLC",
-                "contracts": 3,
-                "lots_as_latest_deed_grantee": 1,
-                "lots_as_recorded_lessor": 1
-              },
-              {
-                "vendor": "ARC NYC123WILLIAM LLC",
-                "contracts": 3,
-                "lots_as_latest_deed_grantee": 1,
-                "lots_as_recorded_lessor": 0
-              },
-              {
                 "vendor": "BEDFORD STUYVESANT RESTORATION CORP",
-                "contracts": 3,
+                "contracts": 21,
                 "lots_as_latest_deed_grantee": 0,
                 "lots_as_recorded_lessor": 3
               },
               {
-                "vendor": "BVK 55 West 125th Street LLC",
-                "contracts": 3,
+                "vendor": "NEW YORK CITY ECONOMIC DEVELOPMENT CORPORATION",
+                "contracts": 19,
+                "lots_as_latest_deed_grantee": 1,
+                "lots_as_recorded_lessor": 2
+              },
+              {
+                "vendor": "32-42 BROADWAY OWNER LLC",
+                "contracts": 14,
+                "lots_as_latest_deed_grantee": 2,
+                "lots_as_recorded_lessor": 1
+              },
+              {
+                "vendor": "19-20 Bush Terminal Owner LP",
+                "contracts": 13,
+                "lots_as_latest_deed_grantee": 2,
+                "lots_as_recorded_lessor": 1
+              },
+              {
+                "vendor": "NEW YORK CITY HOUSING AUTHORITY",
+                "contracts": 11,
+                "lots_as_latest_deed_grantee": 170,
+                "lots_as_recorded_lessor": 523
+              },
+              {
+                "vendor": "NEW YORK UNIVERSITY",
+                "contracts": 10,
+                "lots_as_latest_deed_grantee": 0,
+                "lots_as_recorded_lessor": 1
+              },
+              {
+                "vendor": "108 & 219 LLC",
+                "contracts": 6,
+                "lots_as_latest_deed_grantee": 2,
+                "lots_as_recorded_lessor": 0
+              },
+              {
+                "vendor": "16 COURT ST BROOKLYN OWNER LLC",
+                "contracts": 5,
                 "lots_as_latest_deed_grantee": 1,
                 "lots_as_recorded_lessor": 0
               },
               {
-                "vendor": "LSS LEASING CORP.",
-                "contracts": 3,
-                "lots_as_latest_deed_grantee": 0,
-                "lots_as_recorded_lessor": 1
+                "vendor": "BVK 55 West 125th Street LLC",
+                "contracts": 5,
+                "lots_as_latest_deed_grantee": 1,
+                "lots_as_recorded_lessor": 0
               }
             ],
             "lease_vendors_named_on_a_deed_or_lease_other_than_city_or_state": [
               {
-                "vendor": "19-20 Bush Terminal Owner LP",
-                "contracts": 8,
-                "lots_as_latest_deed_grantee": 2,
-                "lots_as_recorded_lessor": 1
-              },
-              {
-                "vendor": "32-42 BROADWAY OWNER LLC",
-                "contracts": 6,
-                "lots_as_latest_deed_grantee": 2,
-                "lots_as_recorded_lessor": 1
-              },
-              {
-                "vendor": "108 & 219 LLC",
-                "contracts": 3,
-                "lots_as_latest_deed_grantee": 2,
-                "lots_as_recorded_lessor": 0
-              },
-              {
-                "vendor": "250 LIVINGSTON OWNER LLC",
-                "contracts": 3,
-                "lots_as_latest_deed_grantee": 1,
-                "lots_as_recorded_lessor": 1
-              },
-              {
-                "vendor": "ARC NYC123WILLIAM LLC",
-                "contracts": 3,
-                "lots_as_latest_deed_grantee": 1,
-                "lots_as_recorded_lessor": 0
-              },
-              {
                 "vendor": "BEDFORD STUYVESANT RESTORATION CORP",
-                "contracts": 3,
+                "contracts": 21,
                 "lots_as_latest_deed_grantee": 0,
                 "lots_as_recorded_lessor": 3
               },
               {
-                "vendor": "BVK 55 West 125th Street LLC",
-                "contracts": 3,
+                "vendor": "32-42 BROADWAY OWNER LLC",
+                "contracts": 14,
+                "lots_as_latest_deed_grantee": 2,
+                "lots_as_recorded_lessor": 1
+              },
+              {
+                "vendor": "19-20 Bush Terminal Owner LP",
+                "contracts": 13,
+                "lots_as_latest_deed_grantee": 2,
+                "lots_as_recorded_lessor": 1
+              },
+              {
+                "vendor": "NEW YORK UNIVERSITY",
+                "contracts": 10,
+                "lots_as_latest_deed_grantee": 0,
+                "lots_as_recorded_lessor": 1
+              },
+              {
+                "vendor": "108 & 219 LLC",
+                "contracts": 6,
+                "lots_as_latest_deed_grantee": 2,
+                "lots_as_recorded_lessor": 0
+              },
+              {
+                "vendor": "16 COURT ST BROOKLYN OWNER LLC",
+                "contracts": 5,
                 "lots_as_latest_deed_grantee": 1,
                 "lots_as_recorded_lessor": 0
               },
               {
-                "vendor": "LSS LEASING CORP.",
-                "contracts": 3,
-                "lots_as_latest_deed_grantee": 0,
-                "lots_as_recorded_lessor": 1
-              },
-              {
-                "vendor": "RIVERBAY CORPORATION",
-                "contracts": 3,
-                "lots_as_latest_deed_grantee": 0,
-                "lots_as_recorded_lessor": 1
+                "vendor": "BVK 55 West 125th Street LLC",
+                "contracts": 5,
+                "lots_as_latest_deed_grantee": 1,
+                "lots_as_recorded_lessor": 0
               },
               {
                 "vendor": "SOR SAN REALTY CORP.",
-                "contracts": 3,
+                "contracts": 5,
+                "lots_as_latest_deed_grantee": 1,
+                "lots_as_recorded_lessor": 1
+              },
+              {
+                "vendor": "200 WEST TREMONT LLC",
+                "contracts": 4,
+                "lots_as_latest_deed_grantee": 1,
+                "lots_as_recorded_lessor": 1
+              },
+              {
+                "vendor": "Little 40 Worth Associates, LLC",
+                "contracts": 4,
                 "lots_as_latest_deed_grantee": 1,
                 "lots_as_recorded_lessor": 1
               }
             ]
           },
           "reference": {
-            "values_compared": 7992,
+            "values_compared": 15483,
             "difference_count": 0
           }
         },
@@ -4707,15 +4707,15 @@
           "publisher": "NYC DCAS City Owned and Leased Property, NYC DCP MapPLUTO, NYC DOF ACRIS and Checkbook NYC contracts",
           "summary_schema": "cityscroll.procurement_oversight.parcel_ownership_and_city_leases.v1",
           "receipt_schema": "cityscroll.parcel_ownership_ledger_replay.v1",
-          "receipt_sha256": "cb09c075096170a8fcf0199884925217573b660c1bbbbce15d6dd85f0307b76f",
+          "receipt_sha256": "ac9270332e309e61f2105b91fb8a3fe89bdb5c6021fde570507a155e96a96606",
           "receipts": [
             {
               "schema": "cityscroll.parcel_ownership_ledger_replay.v1",
-              "sha256": "cb09c075096170a8fcf0199884925217573b660c1bbbbce15d6dd85f0307b76f"
+              "sha256": "ac9270332e309e61f2105b91fb8a3fe89bdb5c6021fde570507a155e96a96606"
             }
           ]
         },
-        "headline": "The City property file marks 861 rows leased (666 lots) and 3,136 rows with no current use. The latest deed names an owner for 549 leased lots and no record names one for 18. 24 groups of owners share a deed mailing address. 167 of 999 lease contracts carry a vendor name found on a deed or lease for a leased lot. Every match is a candidate."
+        "headline": "The City property file marks 861 rows leased (666 lots) and 3,136 rows with no current use. The latest deed names an owner for 549 leased lots and no record names one for 18. 24 groups of owners share a deed mailing address. 355 of 1,942 lease contracts carry a vendor name found on a deed or lease for a leased lot. Every match is a candidate."
       },
       "source_reads": {"read_on":"2026-12-25","sources":[{"source":"Checkbook NYC contracts","read_on":"2026-12-25"},{"source":"City owned and leased property","read_on":"2026-12-26"},{"source":"Recorded deeds and leases","read_on":"2026-12-26"},{"source":"Tax lots","read_on":null,"edition":"MapPLUTO 25v4"}]}
     },

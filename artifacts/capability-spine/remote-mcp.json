@@ -430,7 +430,7 @@
     },
     {
       "adapter_id": "mcp.get_procurement_oversight@1",
-      "adapter_semantic_sha256": "a7be1d92a3ea67b2e98dda5ff9a8233a1fed09f91bdd35488a9b12419811cfe7",
+      "adapter_semantic_sha256": "d5d7fef14150f0c385d1f56241214f3815fd032a7db01649d9dc523aefbfe244",
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -448,7 +448,7 @@
       },
       "calls": 1,
       "capability_reference": "procurement.oversight.get@1",
-      "direct_semantic_sha256": "a7be1d92a3ea67b2e98dda5ff9a8233a1fed09f91bdd35488a9b12419811cfe7",
+      "direct_semantic_sha256": "d5d7fef14150f0c385d1f56241214f3815fd032a7db01649d9dc523aefbfe244",
       "name": "get_procurement_oversight",
       "operation_class": "read",
       "parity": "pass",

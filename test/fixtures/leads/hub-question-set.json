@@ -465,15 +465,15 @@
      },
      {
       "slug": "landlord-also-owner",
-      "count": 288,
-      "out_of": 999,
+      "count": 586,
+      "out_of": 1942,
       "labels": {
        "accepted": 0,
-       "candidate": 288,
+       "candidate": 586,
        "contradicted": 0,
        "shared_name": 0
       },
-      "does_not_show_line": "That the vendor and the owner are one entity: the 167 vendor names match by spelling alone."
+      "does_not_show_line": "That the vendor and the owner are one entity: the 257 vendor names match by spelling alone."
      }
     ],
     "case_check": {
@@ -1350,15 +1350,15 @@
     "leads": [
      {
       "slug": "landlord-also-owner",
-      "count": 288,
-      "out_of": 999,
+      "count": 586,
+      "out_of": 1942,
       "labels": {
        "accepted": 0,
-       "candidate": 288,
+       "candidate": 586,
        "contradicted": 0,
        "shared_name": 0
       },
-      "does_not_show_line": "That the vendor and the owner are one entity: the 167 vendor names match by spelling alone."
+      "does_not_show_line": "That the vendor and the owner are one entity: the 257 vendor names match by spelling alone."
      }
     ]
    }
