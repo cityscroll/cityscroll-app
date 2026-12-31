@@ -7,6 +7,12 @@ control, the record chips, links to a question id under a record filter, the
 page without scripts, print, and every figure against the published lead file.
 
 Prints one line per check and the measured numbers as one JSON line.
+
+It then runs the same checks on a fixture page: the published questions with a
+made-up third record laid over three of them (test/fixtures/question-third-record).
+There each three-record row must show its third finding while closed, one must
+start within 900 px, and the two groups must follow the record chips. The
+published page itself must carry no group.
 """
 
 from __future__ import annotations
@@ -17,7 +23,9 @@ import json
 import os
 from pathlib import Path
 import statistics
+import subprocess
 import sys
+import tempfile
 import threading
 
 from cityscroll_browser import sync_playwright
@@ -38,14 +46,20 @@ MAX_OPEN_ROW_HEIGHT = 900
 MAX_OPEN_ROW_MEDIAN = 640
 MIN_CONTROL = 44
 EXPECTED_QUESTIONS = 18
+MAX_THREE_RECORD_ROW_TOP = 900
+FIXTURE_THREE_RECORD_ROWS = 3
+FIXTURE_TOOL = "tools/replay_question_third_record.mjs"
 
 ROWS = "[data-question-row]"
+THREE_RECORD_ROWS = "[data-question-group='3'] > [data-question-row]"
 CONTROLS = ".question-chip, #question-open-all, #main summary"
 
 RESULTS: list[dict] = []
+PASS_LABEL = ""
 
 
 def check(name: str, passed: bool, got, limit) -> None:
+    name = PASS_LABEL + name
     RESULTS.append({"check": name, "pass": bool(passed), "got": got, "limit": limit})
     print(("PASS" if passed else "FAIL"), name, "| got", got, "| limit", limit)
 
@@ -55,8 +69,24 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         return
 
 
-def local_base() -> tuple[str, http.server.ThreadingHTTPServer]:
-    handler = functools.partial(QuietHandler, directory=str(ROOT / "site"))
+class OverlayHandler(QuietHandler):
+    """Serves a file from the overlay directory when it is there, and the site otherwise."""
+
+    overlay = ""
+
+    def translate_path(self, path: str) -> str:
+        site_path = super().translate_path(path)
+        relative = os.path.relpath(site_path, str(ROOT / "site"))
+        candidate = os.path.join(self.overlay, relative)
+        if os.path.isdir(candidate):
+            candidate = os.path.join(candidate, "index.html")
+            return candidate if os.path.isfile(candidate) else site_path
+        return candidate if os.path.isfile(candidate) else site_path
+
+
+def local_base(overlay: str = "") -> tuple[str, http.server.ThreadingHTTPServer]:
+    handler_class = type("FixtureHandler", (OverlayHandler,), {"overlay": overlay}) if overlay else QuietHandler
+    handler = functools.partial(handler_class, directory=str(ROOT / "site"))
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     return f"http://127.0.0.1:{server.server_address[1]}/", server
@@ -90,6 +120,10 @@ def page_figures(page) -> list[dict]:
                 out.push({ id, lead, figure: figure.getAttribute('data-read-figure'), named: true, value: Number(figure.getAttribute('data-read-value')), text: text(figure) });
               }
             }
+            const third = row.querySelector('[data-third-lead]');
+            for (const figure of third ? third.querySelectorAll('[data-read-figure]') : []) {
+              out.push({ id, lead: third.getAttribute('data-third-lead'), figure: figure.getAttribute('data-read-figure'), named: true, value: Number(figure.getAttribute('data-read-value')), text: text(figure) });
+            }
             const headline = row.querySelector('[data-headline-lead]');
             if (headline) {
               out.push({ id, lead: headline.getAttribute('data-headline-lead'), figure: 'headline', count: Number(headline.getAttribute('data-headline-count')), out_of: Number(headline.getAttribute('data-headline-out-of')), text: text(headline) });
@@ -122,10 +156,24 @@ def figure_differences(figures: list[dict], leads: dict) -> list[dict]:
     return wrong
 
 
-def run(browser, base: str) -> dict:
+def run(browser, base: str, three_record_rows: int = 0) -> dict:
     page = open_page(browser, base)
     page.wait_for_selector("#question-open-all")
     evaluate = page.evaluate
+
+    groups = evaluate(
+        "[document.querySelectorAll('[data-question-group]').length, document.querySelectorAll('[data-question-group-head]').length,"
+        f" document.querySelectorAll(\"{THREE_RECORD_ROWS}\").length, document.querySelectorAll('.question-row-third').length,"
+        " /records read together/.test(document.getElementById('main').innerText)]"
+    )
+    if three_record_rows:
+        expected = [2, 2, three_record_rows, three_record_rows, True]
+        check("two groups, three records above two, with one extra line on each three-record row", groups == expected, groups, expected)
+        headings = evaluate("[...document.querySelectorAll('[data-question-group-head]')].map((node) => node.innerText.replace(/\\s+/g, ' ').trim())")
+        wanted = [f"Three records read together {three_record_rows}", f"Two records read together {EXPECTED_QUESTIONS - three_record_rows}"]
+        check("group headings and their counts", headings == wanted, headings, wanted)
+    else:
+        check("no group heading and no third record while no question names one", groups == [0, 0, 0, 0, False], groups, [0, 0, 0, 0, False])
 
     rows = evaluate(f"document.querySelectorAll('{ROWS}').length")
     check("questions listed", rows == EXPECTED_QUESTIONS, rows, EXPECTED_QUESTIONS)
@@ -159,6 +207,19 @@ def run(browser, base: str) -> dict:
     closed = evaluate(
         f"[...document.querySelectorAll('{ROWS}')].map((row) => [Math.round(row.getBoundingClientRect().height), row.querySelector('.question-row-head').innerText.trim().split(/\\s+/).length])"
     )
+    # A three-record row carries one more line, so the ceilings are held on the two-record rows.
+    is_three = evaluate(f"[...document.querySelectorAll('{ROWS}')].map((row) => Boolean(row.querySelector('.question-row-third')))")
+    three = evaluate(
+        f"""[...document.querySelectorAll("{THREE_RECORD_ROWS}")].map((row) => {{
+          const line = row.querySelector('.question-row-head .question-row-third');
+          const box = line ? line.getBoundingClientRect() : null;
+          return [Math.round(row.getBoundingClientRect().top + scrollY), Boolean(box && box.height > 0 && /^\\+ .+: .+/.test(line.innerText.trim())), Math.round(row.getBoundingClientRect().height)];
+        }})"""
+    )
+    if three_record_rows:
+        check("every three-record row shows its third finding while closed", len(three) == three_record_rows and all(item[1] for item in three), sum(item[1] for item in three), three_record_rows)
+        check("a three-record row starts within", min(item[0] for item in three) <= MAX_THREE_RECORD_ROW_TOP, min(item[0] for item in three), MAX_THREE_RECORD_ROW_TOP)
+    closed = [item for item, third in zip(closed, is_three) if not third]
     closed_heights = [item[0] for item in closed]
     check("closed row height, tallest", max(closed_heights) <= MAX_CLOSED_ROW_HEIGHT, max(closed_heights), MAX_CLOSED_ROW_HEIGHT)
     check("closed row height, median", median(closed_heights) <= MAX_CLOSED_ROW_MEDIAN, median(closed_heights), MAX_CLOSED_ROW_MEDIAN)
@@ -200,8 +261,16 @@ def run(browser, base: str) -> dict:
         status = page.inner_text("#question-status")
         pressed = page.locator(".question-chip[aria-pressed='true']").count()
         records = evaluate("new URLSearchParams(location.search).get('records')")
-        if not (shown == reads and status == f"{shown} {'question reads' if shown == 1 else 'questions read'} {kind}" and pressed == 1 and records == kind):
-            mismatched.append([kind, shown, status, pressed, records])
+        # A group left empty by the choice is hidden with its heading; a group with rows keeps it.
+        empty_groups = evaluate(
+            """[...document.querySelectorAll('[data-question-group]')].filter((list) => {
+              const any = [...list.children].some((row) => !row.hidden);
+              const head = document.querySelector('[data-question-group-head="' + list.getAttribute('data-question-group') + '"]');
+              return list.hidden === any || head.hidden === any;
+            }).length"""
+        )
+        if not (shown == reads and status == f"{shown} {'question reads' if shown == 1 else 'questions read'} {kind}" and pressed == 1 and records == kind and empty_groups == 0):
+            mismatched.append([kind, shown, status, pressed, records, empty_groups])
     check("status line matches the rows shown for every chip, one chip at a time, kept in the address", not mismatched, mismatched, [])
     page.locator(".question-chip[aria-pressed='true']").click()
     cleared = [page.locator(f"{ROWS}:visible").count(), page.inner_text("#question-status"), evaluate("location.search")]
@@ -258,8 +327,10 @@ def run(browser, base: str) -> dict:
     kept = [filtered.locator(f"{ROWS}:visible").count(), filtered.locator(".question-chip[aria-pressed='true']").get_attribute("data-kind")]
     lobbying = next((chip[2] for chip in chips if chip[0] == "Lobbying"), None)
     check("?records=Lobbying in the address shows the Lobbying questions", kept == [lobbying, "Lobbying"], kept, [lobbying, "Lobbying"])
-    if SHOTS:
-        filtered.screenshot(path=f"{SHOTS}/question-index-phone-filter.png")
+    shots = bool(SHOTS)
+    prefix = f"{SHOTS}/question-index{'-three-record' if three_record_rows else ''}"
+    if shots:
+        filtered.screenshot(path=f"{prefix}-phone-filter.png")
     filtered.context.close()
 
     narrow = open_page(browser, base, "", 320, 568)
@@ -285,15 +356,15 @@ def run(browser, base: str) -> dict:
     check("print media opens every row and hides the controls", all_open and controls_shown == 0, [all_open, controls_shown], [True, 0])
     printed.context.close()
 
-    if SHOTS:
+    if shots:
         shot = open_page(browser, base)
         shot.wait_for_selector("#question-open-all")
-        shot.screenshot(path=f"{SHOTS}/question-index-phone-first-screen.png")
-        shot.screenshot(path=f"{SHOTS}/question-index-phone-full.png", full_page=True)
+        shot.screenshot(path=f"{prefix}-phone-first-screen.png")
+        shot.screenshot(path=f"{prefix}-phone-full.png", full_page=True)
         shot.context.close()
         desktop = open_page(browser, base, "", 1100, 900)
         desktop.wait_for_selector("#question-open-all")
-        desktop.screenshot(path=f"{SHOTS}/question-index-desktop.png")
+        desktop.screenshot(path=f"{prefix}-desktop.png")
         desktop.context.close()
 
     return {
@@ -302,6 +373,7 @@ def run(browser, base: str) -> dict:
         "page_height_px": height,
         "first_question_top_px": first_top,
         "closed_row_height_px": {"tallest": max(closed_heights), "median": median(closed_heights)},
+        "three_record_rows": [{"top_px": item[0], "closed_height_px": item[2]} for item in three],
         "closed_row_words_most": closed_words,
         "opened_row_height_px": {"tallest": max(opened), "median": median(opened)},
         "controls_measured": len(controls),
@@ -312,20 +384,28 @@ def run(browser, base: str) -> dict:
 
 
 def main() -> int:
+    global PASS_LABEL
     base = BASE
     server = None
     if not base:
         base, server = local_base()
     if not base.endswith("/"):
         base += "/"
+    fixture_server = None
     try:
-        with sync_playwright() as playwright:
+        with sync_playwright() as playwright, tempfile.TemporaryDirectory() as overlay:
             browser = playwright.chromium.launch(headless=True)
             measured = run(browser, base)
+            # The same checks with three made-up third records laid over the published questions.
+            subprocess.run(["node", str(ROOT / FIXTURE_TOOL), "--render-fixture", overlay], check=True, stdout=subprocess.DEVNULL)
+            fixture_base, fixture_server = local_base(overlay)
+            PASS_LABEL = "with three three-record rows: "
+            measured = {"published": measured, "with_three_record_fixture": run(browser, fixture_base, FIXTURE_THREE_RECORD_ROWS)}
             browser.close()
     finally:
-        if server is not None:
-            server.shutdown()
+        for running in (server, fixture_server):
+            if running is not None:
+                running.shutdown()
     failed = [item for item in RESULTS if not item["pass"]]
     print("MEASURED", json.dumps(measured, sort_keys=True))
     print(f"passed {len(RESULTS) - len(failed)} of {len(RESULTS)}")
