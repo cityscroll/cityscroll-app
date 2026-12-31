@@ -7,7 +7,7 @@
 // repository; each input file is recorded by content hash. A larger frozen file of notices
 // (JSON lines, one notice per line) can be added with --notices.
 //
-//   node test/pinned-replay/location_mailing_address_replay.mjs --base <revision> [--notices FILE] [--receipt FILE]
+//   node test/support/location_mailing_address_replay.mjs --base <revision> [--notices FILE] [--list-limit N] [--receipt FILE]
 //
 // Exit status is 0 only when no notice lost a borough that its own title names.
 
@@ -19,7 +19,7 @@ import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-const COMMAND = "node test/pinned-replay/location_mailing_address_replay.mjs --base <revision>";
+const COMMAND = "node test/support/location_mailing_address_replay.mjs --base <revision>";
 const MODULES = ["site/location_derivation.mjs", "site/location_extract.mjs", "tools/lib/district_activity.mjs"];
 const CORPUS_ROOTS = ["test/contract/fixtures", "test/fixtures", "ontology/fixtures"];
 const HAND_LABELLED = new Set([
@@ -234,7 +234,7 @@ async function main() {
     const list = (entries) => entries.slice(0, limit);
     receipt = {
       schema: "cityscroll.location_mailing_address_replay.v1",
-      command: `node test/pinned-replay/location_mailing_address_replay.mjs --base ${baseRevision}${external ? " --notices <frozen notices file>" : ""}`,
+      command: `node test/support/location_mailing_address_replay.mjs --base ${baseRevision}${external ? " --notices <frozen notices file>" : ""}${args["list-limit"] ? ` --list-limit ${limit}` : ""}`,
       question: "Which notices change place when a mailing address stops counting as the place of the matter, and does any notice whose title names its place change?",
       base: { revision: baseRevision, modules: baseBlobs },
       candidate: { modules: Object.fromEntries(MODULES.map((module) => [module, sha256(readFileSync(join(ROOT, module)))])) },
