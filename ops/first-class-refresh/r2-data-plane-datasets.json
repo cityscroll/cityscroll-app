@@ -686,6 +686,7 @@
         "tools/build_district_activity.mjs",
         "tools/build_meeting_geography_backfill.mjs",
         "tools/build_worker_route_read_models.mjs",
+        "tools/hold_back_failed_steps.mjs",
         "tools/lib/linked_release_generation.mjs",
         "tools/lib/shared_meeting_publish_slim.mjs",
         "tools/refresh_retained_pin_generations.mjs",
@@ -1860,6 +1861,7 @@
         "tools/build_person_hub.mjs",
         "tools/build_person_votes_lookup.mjs",
         "tools/build_rules_meetings_domain_observations.mjs",
+        "tools/hold_back_failed_steps.mjs",
         "tools/lib/linked_release_generation.mjs",
         "worker/src/lib/data_plane_production_head.mjs"
       ],
@@ -1984,6 +1986,7 @@
         "tools/build_staffing_exams.mjs",
         "tools/capture_now_surface.py",
         "tools/depot.mjs",
+        "tools/hold_back_failed_steps.mjs",
         "tools/lib/linked_release_generation.mjs",
         "tools/refresh_retained_pin_generations.mjs",
         "tools/worker_startup_budget.mjs",

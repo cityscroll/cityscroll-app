@@ -1,0 +1,132 @@
+// One failed rebuild step used to stop a whole night. On December 31, 2026 exam lists that were a day too
+// old skipped 31 of 48 steps, and rules, appointments, Council matters, parcels and land projects waited.
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import test from "node:test";
+
+import { NON_BLOCKING_SKIP_REASONS, readRegistry, rebuildProcessExitCode, runRebuildSequence, runRebuildSequenceAsync, writeRebuildReceipt } from "../ops/first-class-refresh/rebuild-committed-read-models.mjs";
+import { movedDatasets, NIGHT_DATASETS, planHoldBack, putBackDatasets, stepDatasets, takeDatasetsAgain } from "../tools/hold_back_failed_steps.mjs";
+
+const ROOT = fileURLToPath(new URL("..", import.meta.url));
+const EXAMS = "site/data/exam_sources/list.json";
+const RULES = "site/data/rules_domain_observations.json";
+const BSA = "site/data/bsa_calendar.json";
+const PAGES = { exams: "site/data/exam_pages.json", rules: "site/data/rules_pages.json", bsa: "site/data/bsa_pages.json", both: "site/data/front_page.json" };
+
+/** Four steps over three datasets. Each copies the day of what it reads; `front` reads a file of two datasets. */
+function night(run) {
+  const root = mkdtempSync(path.join(tmpdir(), "failed-step-"));
+  const write = (file, text) => { mkdirSync(path.dirname(path.join(root, file)), { recursive: true }); writeFileSync(path.join(root, file), text); };
+  const read = (file) => readFileSync(path.join(root, file), "utf8");
+  const git = (...args) => {
+    const ran = spawnSync("git", ["-C", root, "-c", "user.name=t", "-c", "user.email=t@example.com", ...args], { encoding: "utf8" });
+    assert.equal(ran.status, 0, ran.stderr);
+    return ran.stdout.trim();
+  };
+  const builder = (id, inputs, output) => write(`tools/${id}.mjs`, `import { readFileSync, writeFileSync } from "node:fs";
+if ((process.env.FAIL || "").split(",").includes(${JSON.stringify(id)}) && ${JSON.stringify(inputs)}.some((file) => readFileSync(file, "utf8").includes("tonight"))) { writeFileSync(${JSON.stringify(output)}, "half written"); process.exit(1); }
+writeFileSync(${JSON.stringify(output)}, ${JSON.stringify(inputs)}.map((file) => readFileSync(file, "utf8")).join("+"));`);
+  const registry = {
+    schema: "cityscroll.committed_read_model_rebuild.v1", gate_family: "none", not_rebuilt: [], verification: [],
+    published_paths: [{ path: "site", reason: "fixture" }],
+    rebuild_sequence: [["exams", [EXAMS]], ["rules", [RULES]], ["bsa", [BSA]], ["both", [RULES, BSA], ["rules", "bsa"]]].map(([id, inputs, after]) => {
+      builder(id, inputs, PAGES[id]);
+      return { id, command: [`tools/${id}.mjs`], ...(after ? { after } : {}) };
+    }),
+  };
+  try {
+    for (const file of [EXAMS, RULES, BSA]) write(file, "last night");
+    for (const [id, file] of Object.entries(PAGES)) write(file, id === "both" ? "last night+last night" : "last night");
+    git("init", "-q"); git("add", "-A"); git("commit", "-qm", "last night");
+    for (const file of [EXAMS, RULES, BSA]) write(file, "tonight");
+    git("add", "-A");
+    const reads = stepDatasets(registry, root);
+    /** What the nightly script does: put back, take the tree from the index again, and run the steps again. */
+    const settle = (fail, passes = 4) => {
+      let state = { keep: [], hold: [], new: true };
+      const seen = [];
+      for (let pass = 1; pass <= passes; pass += 1) {
+        const { results } = runRebuildSequence(registry, root, { ...process.env, FAIL: fail }, { keepSteps: new Set(state.keep) });
+        const receipt = writeRebuildReceipt(root, results, { receiptPath: ".git/receipt.json" });
+        const next = planHoldBack(receipt, { ...state, reads, moved: movedDatasets(root) });
+        assert.ok(state.keep.every((id) => next.keep.includes(id)) && state.hold.every((id) => next.hold.includes(id)), "nothing leaves either list");
+        seen.push(next);
+        if (!next.new) return { ...next, seen, receipt };
+        putBackDatasets({ worktree: root, ids: next.hold.filter((id) => !state.hold.includes(id)), putBackRelease: () => ({ status: "not_published" }) });
+        git("checkout", "--", ".");
+        state = next;
+      }
+      return { ...state, seen, refused: true };
+    };
+    const cwd = process.cwd();
+    process.chdir(root);
+    try { return run({ settle, read, git, registry, root, write }); } finally { process.chdir(cwd); }
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+}
+
+test("a failed step holds back its own dataset with its old date, and the others are delivered", () => night(({ settle, read, git }) => {
+  const settled = settle("exams");
+  assert.deepEqual([settled.keep, settled.hold], [["exams"], ["staffing-exams"]]);
+  assert.deepEqual(settled.seen[0].failed, [{ step: "exams", reason: "exit 1", datasets: ["staffing-exams"] }]);
+  assert.equal(settled.seen.length, 2, "the second pass had no new failure");
+  assert.deepEqual([read(EXAMS), read(PAGES.exams)], ["last night", "last night"], "the half-written page is gone too");
+  assert.deepEqual([read(PAGES.rules), read(PAGES.bsa), read(PAGES.both)], ["tonight", "tonight", "tonight+tonight"]);
+  assert.deepEqual(git("diff", "--cached", "--name-only").split("\n"), [BSA, RULES], "the exam file is not in the commit");
+  assert.equal(rebuildProcessExitCode(settled.receipt), 0);
+  assert.equal(settled.receipt.steps[0].skip_reason, "kept_prior_output");
+}));
+
+test("a step that reads a shared file holds all of it back, and every page built from it stays one generation", () => night(({ settle, read }) => {
+  const settled = settle("both");
+  assert.deepEqual([settled.keep, settled.hold], [["both"], ["rules-domain", "bsa-calendar"]]);
+  // Rules and appeals go back everywhere, also on the pages whose own steps worked. Exams go ahead.
+  assert.deepEqual([read(PAGES.both), read(PAGES.rules), read(PAGES.bsa), read(PAGES.exams)], ["last night+last night", "last night", "last night", "tonight"]);
+}));
+
+test("a second failure adds to what the first held back, and the passes are bounded", () => night(({ settle, git, root, read }) => {
+  const tree = git("write-tree");
+  const settled = settle("exams,rules");
+  assert.deepEqual([settled.keep, settled.hold], [["exams", "rules"], ["staffing-exams", "rules-domain"]]);
+  assert.equal(settle("bsa", 1).refused, true);
+  // A night refused whole can be checked again with everything it acquired, but for a release that went back.
+  assert.deepEqual(takeDatasetsAgain({ worktree: root, ids: ["staffing-exams", "bsa-calendar", "rules-domain"], tree }), ["rules-domain"]);
+  assert.deepEqual([read(EXAMS), read(BSA), read(RULES)], ["tonight", "tonight", "last night"]);
+}));
+
+test("a store that keeps the night's release leaves every file where it was", () => night(({ root, read }) => {
+  assert.throws(() => putBackDatasets({ worktree: root, ids: ["staffing-exams", "rules-domain"], putBackRelease: () => ({ status: "kept", reason: "store_rollback_failed" }) }), /could not be put back: store_rollback_failed/);
+  assert.deepEqual([read(EXAMS), read(RULES)], ["tonight", "tonight"]);
+}));
+
+test("a step whose input was not acquired is held back like a failed one, and one that waited for it is not", async () => {
+  const receipt = { steps: [{ id: "exams", status: "skipped", blocked_by: "staffing-exams" }, { id: "search", status: "skipped", blocked_by: "exams" }] };
+  const plan = planHoldBack(receipt, { reads: new Map([["exams", new Set(["staffing-exams"])], ["search", new Set(["rules-domain"])]]), moved: ["rules-domain"] });
+  assert.deepEqual([plan.keep, plan.hold], [["exams"], []], "a dataset the night did not move has nothing to put back");
+  // The kept step runs in neither runner, although its input is still missing.
+  const registry = readRegistry(ROOT);
+  const one = { ...registry, not_rebuilt: [], rebuild_sequence: registry.rebuild_sequence.filter(({ id }) => id === "publication-guard") };
+  const options = { keepSteps: new Set(["publication-guard"]), inputBlockers: new Map([["publication-guard", "rules-domain"]]) };
+  for (const { results } of [runRebuildSequence(one, ROOT, process.env, options), await runRebuildSequenceAsync(one, ROOT, process.env, { ...options, concurrency: 2 })]) {
+    assert.deepEqual(results.map(({ status, skip_reason: reason }) => [status, reason]), [["skipped", "kept_prior_output"]]);
+  }
+  assert.ok(NON_BLOCKING_SKIP_REASONS.has("kept_prior_output"));
+});
+
+test("the exam step of the real registry holds back exams alone", () => {
+  const reads = stepDatasets(readRegistry(ROOT), ROOT);
+  assert.deepEqual([...reads.get("staffing-exams")], ["staffing-exams"]);
+  assert.deepEqual([...reads.get("rules-semantic")], ["rules-domain"]);
+  assert.deepEqual([...reads.get("legislative-matters")], ["council-matters"]);
+  // The step that writes every derived file reads nearly all of them. So does what is built from its files.
+  for (const id of ["staffing-exams", "rules-domain", "land-projects", "council-matters", "upcoming-council-meetings", "meetings-domain"]) {
+    assert.ok(reads.get("derived-json-build-boundary").has(id), id);
+  }
+  const ids = NIGHT_DATASETS.map(({ id }) => id);
+  assert.equal(new Set(ids).size, ids.length);
+});

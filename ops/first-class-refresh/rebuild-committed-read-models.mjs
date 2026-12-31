@@ -598,7 +598,18 @@ export const NON_BLOCKING_SKIP_REASONS = new Set([
   "visual_captures_skipped",
   "retained_release_pin",
   "retained_release_expired",
+  "kept_prior_output",
 ]);
+
+/**
+ * A step that failed in an earlier pass of the same night keeps the output it had before it. The datasets it
+ * reads were put back, so that output still describes them, and the steps after it can use it.
+ */
+function keepPriorOutput(step, keepSteps) {
+  if (!keepSteps?.has(step.id)) return null;
+  console.log(`keeping the previous output of ${step.id}: it failed earlier this night`);
+  return { id: step.id, tool: step.command[0], status: "skipped", skip_reason: "kept_prior_output" };
+}
 
 // A hosted publication restores every pinned release after the rebuild. Re-running
 // the staffing builder against wall-clock today fails its source window, and a
@@ -734,10 +745,10 @@ export function derivedReleaseOutputs(root = ROOT) {
   return outputs;
 }
 
-export function runRebuildSequence(registry, root, env, { inputBlockers = new Map(), isolatePublication, checkpoint, releasePins, afterStep } = {}) {
+export function runRebuildSequence(registry, root, env, { inputBlockers = new Map(), keepSteps, isolatePublication, checkpoint, releasePins, afterStep } = {}) {
   if (isolatePublication) {
     return withPublicationCheckpoint(root, publishedPaths(registry), finish =>
-      runRebuildSequence(registry, root, env, { inputBlockers, checkpoint: finish, releasePins, afterStep }), releasePins, hostedAdvanceableOutputs(registry, root, env));
+      runRebuildSequence(registry, root, env, { inputBlockers, keepSteps, checkpoint: finish, releasePins, afterStep }), releasePins, hostedAdvanceableOutputs(registry, root, env));
   }
   assertExecutables(registry, root);
   const before = dirtyPaths(root);
@@ -747,6 +758,12 @@ export function runRebuildSequence(registry, root, env, { inputBlockers = new Ma
   const results = [];
   const blocked = new Map();
   for (const step of registry.rebuild_sequence) {
+    const kept = keepPriorOutput(step, keepSteps);
+    if (kept) {
+      results.push(kept);
+      afterStep?.(step);
+      continue;
+    }
     const blockingDependency = inputBlockers.get(step.id) || (step.after || []).find((dependency) => blocked.has(dependency));
     if (blockingDependency) {
       console.error(`skipping ${step.id}: blocked by ${blockingDependency}, which did not succeed`);
@@ -822,7 +839,7 @@ export async function runRebuildSequenceAsync(
   registry,
   root,
   env,
-  { concurrency = 1, skipCaptures = false, inputBlockers = new Map(), releasePins, afterStep } = {},
+  { concurrency = 1, skipCaptures = false, inputBlockers = new Map(), keepSteps, releasePins, afterStep } = {},
 ) {
   assertExecutables(registry, root);
   const effectiveEnv = withDerivedCacheEnv(env);
@@ -844,6 +861,14 @@ export async function runRebuildSequenceAsync(
     for (const id of [...pending]) {
       const step = stepById.get(id);
       const deps = step.after || [];
+      const kept = keepPriorOutput(step, keepSteps);
+      if (kept) {
+        resultsById.set(id, kept);
+        pending.delete(id);
+        progressed = true;
+        afterStep?.(step);
+        continue;
+      }
       const blockingDependency = inputBlockers.get(id) || deps.find((dependency) => blocked.has(dependency));
       if (blockingDependency) {
         console.error(`skipping ${step.id}: blocked by ${blockingDependency}, which did not succeed`);
@@ -989,7 +1014,7 @@ async function runSequence(registry, root, env, options = {}) {
     process.exitCode = 1;
   }
   const problems = results.filter(
-    (row) => row.status !== "succeeded" && row.skip_reason !== "visual_captures_skipped",
+    (row) => row.status !== "succeeded" && !["visual_captures_skipped", "kept_prior_output"].includes(row.skip_reason),
   );
   if (problems.length) {
     const summary = problems.map((row) => `${row.id} (${row.status}${row.blocked_by ? `: blocked by ${row.blocked_by}` : ""})`).join(", ");
@@ -1307,6 +1332,11 @@ async function main(argv) {
   const env = { ...process.env, CROL_BUILD_DAY: process.env.CROL_BUILD_DAY || new Date().toISOString().slice(0, 10) };
   const concurrency = parseConcurrency(argv, env);
   const skipCaptures = argv.includes("--skip-captures") || env.CITYSCROLL_SKIP_VISUAL_CAPTURES === "1";
+  const keepAt = argv.indexOf("--keep-steps");
+  const keepSteps = new Set(keepAt < 0 ? [] : String(argv[keepAt + 1] || "").split(",").filter(Boolean));
+  for (const id of keepSteps) {
+    if (!registry.rebuild_sequence.some((step) => step.id === id)) throw new Error(`--keep-steps names an unknown step: ${id}`);
+  }
   const refreshReceiptPaths = [];
   for (let index = 0; index < argv.length; index += 1) {
     if (argv[index] === "--warehouse-refresh-receipt" || argv[index] === "--refresh-receipt") {
@@ -1372,6 +1402,7 @@ async function main(argv) {
     concurrency,
     skipCaptures,
     inputBlockers,
+    keepSteps,
     isolatePublication,
     releasePins,
     afterStep: isolatePublication ? noteRestoredInputs : undefined,
@@ -1390,6 +1421,10 @@ async function main(argv) {
     receipt = await withWarehouseRebuildInputs(ROOT, sourceContracts, refreshReceipt, registry.rebuild_sequence, rebuild);
   } else if (!argv.includes("--verify-only")) {
     receipt = await rebuild(new Map());
+  } else if (argv.includes("--steps-from")) {
+    // The steps ran in earlier commands, over the tree checked here. Their outcome belongs in the receipt.
+    receipt = JSON.parse(readFileSync(resolve(ROOT, argv[argv.indexOf("--steps-from") + 1]), "utf8"));
+    if (receipt.schema !== REBUILD_RECEIPT_SCHEMA) throw new Error("--steps-from needs a rebuild receipt");
   }
   let deferredPinnedOutputs = [];
   let advanced = [];
