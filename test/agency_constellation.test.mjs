@@ -28,7 +28,12 @@ import {
   finalizeDerivedFeatureRollup,
 } from "../site/derived_feature_rollup.mjs";
 import { AGENCY_CONSTELLATION_SECTIONS } from "../site/agency_constellation_section_registry.mjs";
-import { agencyIdentityCorrection, reconcileAgencyIdentity, resolveAgencyIdentity } from "../site/agency_identity.mjs";
+import {
+  agencyIdentityCorrection,
+  agencyRouteAliasTarget,
+  reconcileAgencyIdentity,
+  resolveAgencyIdentity,
+} from "../site/agency_identity.mjs";
 import { AGENCY_ROUTE_CLASSIFICATIONS } from "../tools/lib/agency_route_classifications.mjs";
 import { agencyPublisherCollisions, publisherAgencyRows } from "../tools/lib/agency_publisher_crosswalk.mjs";
 import {
@@ -976,6 +981,42 @@ test("every reviewed redirect in the lookup survives sources that name none of t
     Object.fromEntries(kept),
     Object.fromEntries(Object.entries(lookup.aliases).filter(([id]) => reviewed.has(id))),
   );
+});
+
+// The old agency addresses are written in three places: the reviewed table, the
+// site's own map, and the generated report. This list names every place they
+// disagree and why. It can only shrink: a new difference fails, and so does a
+// listed one that is gone. The sources below are made up, so an evening's data
+// cannot change the answer.
+const KNOWN_REDIRECT_DIFFERENCES = Object.freeze({
+  "board-meetings": "The table calls it a redirect to itself. It is a generic label with a page of its own, not a redirect.",
+  "city-university-of-new-york": "The report takes it from the publisher's own name list. Nobody has reviewed it, and the site does not redirect it.",
+  "mta-construction-development": "Reviewed, and the site redirects it. The report has never listed it, and listing it needs a new release of the agency lookup.",
+  "mta-nyct": "Reviewed, and the site redirects it. The report has never listed it, and listing it needs a new release of the agency lookup.",
+  "new-york-city-emergency-management": "The site redirects it. The table has no reviewed row for it.",
+  "new-york-city-public-schools": "The site redirects it. The table has no reviewed row for it.",
+});
+
+test("the reviewed table, the site's map and the report agree on every old address but the listed ones", () => {
+  const source = readFileSync(join(ROOT, "site/agency_identity.mjs"), "utf8");
+  const [, rows] = source.match(/const ROUTE_ALIAS_TARGETS = new Map\((\[[\s\S]*?\n\])\);/);
+  const siteMap = Object.fromEntries(JSON.parse(rows.replace(/,(\s*\])/g, "$1")));
+  for (const [id, target] of Object.entries(siteMap)) assert.equal(agencyRouteAliasTarget(id), target);
+  const table = Object.fromEntries(AGENCY_ROUTE_CLASSIFICATIONS
+    .filter((row) => row.classification === "alias_to_canonical").map((row) => [row.source_id, row.canonical_id]));
+  const unreviewed = {
+    "agency:id:city-university-of-new-york": {
+      root: { canonical_name: "City University of New York" },
+      domains: { money: { status: "matched", count: 1, objects: [{ subject_ref: "contract:EXAMPLE", domain: "money", object_kind: "contract", label: "Example" }] } },
+    },
+  };
+  const report = Object.fromEntries(buildAgencyRouteIdentityReport({
+    intelligence: { by_ref: unreviewed },
+    published_redirects: publishedRedirects(new Set(Object.values(table))),
+  }, publisherRows).aliases.map((row) => [row.source_id, row.canonical_id]));
+  const ids = [...new Set([table, siteMap, report].flatMap(Object.keys))];
+  const differing = ids.filter((id) => new Set([table[id], siteMap[id], report[id]]).size > 1);
+  assert.deepEqual(differing.sort(), Object.keys(KNOWN_REDIRECT_DIFFERENCES).sort());
 });
 
 test("lookup materialization includes Parks multi-category demo when built", () => {
