@@ -72,14 +72,12 @@ test("the committed /leads/questions/ page is the exact render of the committed 
   assert.deepEqual(detectNodePageCruft(built.replaceAll("is not published yet.", "")), []);
 });
 
-test("eighteen suggested questions render with 15 ready, 3 one join away, valid record kinds, and three steps each", () => {
+test("eighteen suggested questions render, every one ready, each saying what was read already and leaving a reader one to three steps", () => {
   const view = buildLeadQuestionsView(questionsDoc, leadsDoc, investigateDoc);
   assert.equal(view.questions.length, 18);
-  const ready = view.questions.slice(0, 15);
-  const oneJoin = view.questions.slice(15);
-  assert.ok(ready.every((item) => item.state === "ready" && item.leads.length >= 1));
-  assert.equal(oneJoin.length, 3);
-  assert.ok(oneJoin.every((item) => item.state === "one join away" && item.not_yet_read_together.length > 20));
+  assert.ok(view.questions.every((item) => item.state === "ready" && item.leads.length >= 1));
+  assert.doesNotMatch(built, /One join away|data-question-gap/);
+  assert.match(built, /All 18 are ready to open now\./);
 
   const ids = [...built.matchAll(/data-suggested-question="([^"]+)"/g)].map((match) => match[1]);
   assert.deepEqual(ids, questionsDoc.questions.map((entry) => entry.id));
@@ -87,13 +85,66 @@ test("eighteen suggested questions render with 15 ready, 3 one join away, valid 
   for (const entry of view.questions) {
     const card = suggestedCardOf(entry.id);
     assert.ok(textOf(card).includes(entry.question), entry.id);
-    assert.equal(entry.steps.length, 3, `${entry.id}: expected 3 steps`);
+    assert.ok(entry.steps.length >= 1 && entry.steps.length <= 3, `${entry.id}: expected one to three steps`);
     for (const step of entry.steps) assert.ok(textOf(card).includes(step), `${entry.id}: missing step`);
-    if (entry.state === "one join away") {
-      assert.match(card, /data-question-gap/);
-      assert.ok(textOf(card).includes(entry.not_yet_read_together), `${entry.id}: missing gap note`);
-    }
+    assert.ok(entry.read_already.length >= 1, `${entry.id}: says nothing was read already`);
+    assert.match(card, /Already read together[\s\S]*Left for a reader/, entry.id);
   }
+});
+
+test("every number in an Already read together sentence is a figure of the lead it cites", () => {
+  let figuresShown = 0;
+  for (const entry of questionsDoc.questions) {
+    const card = suggestedCardOf(entry.id);
+    const items = [...card.matchAll(/<li data-read-lead="([^"]+)">([\s\S]*?)<\/li>/g)];
+    assert.deepEqual(items.map((item) => item[1]), entry.read_already.map((item) => item.lead), entry.id);
+    items.forEach(([, slug, html], index) => {
+      assert.ok(entry.leads.includes(slug), `${entry.id}: reads a lead the card does not list`);
+      const figures = leadsDoc.leads[slug].figures;
+      const named = [...entry.read_already[index].text.matchAll(/\{([a-z0-9_]+)\}/g)].map((match) => match[1]);
+      const shown = [...html.matchAll(/<b data-read-figure="([^"]+)" data-read-value="([^"]+)">([^<]*)<\/b>/g)];
+      assert.deepEqual(shown.map((match) => match[1]), named, `${entry.id}.${slug}`);
+      for (const [, name, value, text] of shown) {
+        assert.equal(Number(value), figures[name].value, `${entry.id}.${slug}.${name}`);
+        assert.equal(text, figures[name].value.toLocaleString("en-US"), `${entry.id}.${slug}.${name}`);
+        figuresShown += 1;
+      }
+      // Outside the figures the sentence holds no digit.
+      assert.doesNotMatch(html.replace(/<b data-read-figure[\s\S]*?<\/b>/g, "").replace(/&#?[a-z0-9]+;/g, ""), /[0-9]/, `${entry.id}.${slug}`);
+    });
+  }
+  assert.ok(figuresShown >= 40, `${figuresShown} figures shown`);
+});
+
+test("a typed number, an unknown figure or a lead the card does not list fails the build of a read-already sentence", () => {
+  const withRead = (read) => ({
+    ...questionsDoc,
+    questions: [{ ...questionsDoc.questions[0], read_already: [read] }, ...questionsDoc.questions.slice(1)],
+  });
+  const slug = questionsDoc.questions[0].leads[0];
+  assert.throws(() => buildLeadQuestionsView(withRead({ lead: slug, text: "Found 12 of {out_of}." }), leadsDoc, investigateDoc), /a number must be a \{figure\} of lead/);
+  assert.throws(() => buildLeadQuestionsView(withRead({ lead: slug, text: "Found {no_such_figure}." }), leadsDoc, investigateDoc), /has no figure named no_such_figure/);
+  assert.throws(() => buildLeadQuestionsView(withRead({ lead: "one-bidder", text: "Found {count}." }), leadsDoc, investigateDoc), /cites a lead the question does not list/);
+  assert.throws(() => buildLeadQuestionsView({
+    ...questionsDoc,
+    questions: [{ ...questionsDoc.questions[0], steps: ["One.", "Two.", "Three.", "Four."] }, ...questionsDoc.questions.slice(1)],
+  }, leadsDoc, investigateDoc), /must include one to 3 steps left for a reader/);
+});
+
+test("a question that is one join away still renders its gap note, and cannot claim anything was read already", () => {
+  const first = questionsDoc.questions[0];
+  const { read_already: read, ...bare } = first;
+  const oneJoin = { ...bare, leads: [], state: "one join away", not_yet_read_together: "The two files are held and have not been read together yet." };
+  const doc = { ...questionsDoc, questions: [oneJoin, ...questionsDoc.questions.slice(1)] };
+  const view = buildLeadQuestionsView(doc, leadsDoc, investigateDoc);
+  assert.equal(view.questions[0].state, "one join away");
+  const html = renderLeadQuestionsPage({ questionsDoc: doc, leadsDoc, investigateDoc });
+  assert.match(html, /data-question-gap><b>Not yet read together:<\/b> The two files are held/);
+  assert.match(html, /17 are ready to open now/);
+  assert.throws(() => buildLeadQuestionsView({ ...doc, questions: [{ ...oneJoin, leads: first.leads, read_already: read }, ...doc.questions.slice(1)] }, leadsDoc, investigateDoc),
+    /one join away cannot list what was already read together/);
+  assert.throws(() => buildLeadQuestionsView({ ...doc, questions: [{ ...oneJoin, not_yet_read_together: "" }, ...doc.questions.slice(1)] }, leadsDoc, investigateDoc),
+    /must explain what is not yet read together/);
 });
 
 test("every lead figure on /leads/questions/ equals site/data/leads.json and an unknown lead slug fails the build", () => {

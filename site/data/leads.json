@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.leads.v1",
-  "generated_at": "2026-12-29",
+  "generated_at": "2026-12-31",
   "record_kinds": [
     "Notices",
     "Contracts",
@@ -25,12 +25,6 @@
       "b": "Land",
       "label": "Former managers on deeds",
       "would_show": "Former City managers named on deeds for lots the City leases."
-    },
-    {
-      "a": "Buildings",
-      "b": "Payments",
-      "label": "Paid while ordered vacated",
-      "would_show": "Payments to City-funded sites while a vacate order was in force."
     },
     {
       "a": "People",
@@ -2063,6 +2057,483 @@
         {
           "schema": "cityscroll.lobbying_and_leases_replay.v1",
           "sha256": "9d44454025f6f76c364436ccd094c8c68723f8044a4a397a0ca6dc94f8290d44"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "narratives": []
+    },
+    "lobbied-before-the-lease": {
+      "slug": "lobbied-before-the-lease",
+      "title_template": "{count} owners of City-leased lots, whose name is also a lobbying client's, have a report naming an agency of the lot in the two years before a lease was registered under that name",
+      "figures": {
+        "count": {
+          "value": 3,
+          "unit": "pairs"
+        },
+        "out_of": {
+          "value": 11,
+          "unit": "pairs"
+        },
+        "with_a_registered_lease": {
+          "value": 6,
+          "unit": "pairs"
+        },
+        "leases_registered": {
+          "value": 9,
+          "unit": "leases"
+        },
+        "leases_naming_the_lot": {
+          "value": 4,
+          "unit": "leases"
+        },
+        "with_a_report_in_the_year_before": {
+          "value": 2,
+          "unit": "pairs"
+        },
+        "with_a_report_naming_a_lease_in_the_two_years_before": {
+          "value": 2,
+          "unit": "pairs"
+        },
+        "with_a_report_before_a_lease_that_names_the_lot": {
+          "value": 1,
+          "unit": "pairs"
+        },
+        "reports_read": {
+          "value": 101,
+          "unit": "reports"
+        }
+      },
+      "count": 3,
+      "out_of": 11,
+      "out_of_label": "owners of City-leased lots whose name is a lobbying client's, where the client's reports name an agency of the lot",
+      "parts": [
+        {
+          "label": "A report names an agency of the lot in the two years before a lease was registered under the owner's name",
+          "value": 3,
+          "tone": "accent"
+        },
+        {
+          "label": "A lease was registered after the lobbying reports begin, and no report falls in the two years before it",
+          "value": 0,
+          "tone": "caution"
+        },
+        {
+          "label": "Every lease under the owner's name was registered before the lobbying reports begin",
+          "value": 3,
+          "tone": "neutral"
+        },
+        {
+          "label": "No lease is registered under the owner's name",
+          "value": 5,
+          "tone": "neutral"
+        }
+      ],
+      "record_kinds": [
+        "Lobbying",
+        "Land"
+      ],
+      "mismatch_kind": "Same name on both sides",
+      "status_counts": {
+        "accepted": 3,
+        "candidate": 0,
+        "contradicted": 0,
+        "shared_name": 0
+      },
+      "what_was_read": [
+        {
+          "source": "Lobbying reports",
+          "publisher": "Office of the City Clerk",
+          "url": "https://data.cityofnewyork.us/d/fmf3-knd8",
+          "read_on": "2026-12-26"
+        },
+        {
+          "source": "Checkbook NYC, registered contracts",
+          "publisher": "Office of the New York City Comptroller",
+          "url": "https://www.checkbooknyc.com/",
+          "read_on": "2026-12-26"
+        }
+      ],
+      "ordinary_explanations": [
+        "A landlord that lobbies on unrelated matters in the same months. A report names every agency it was addressed to and every agency its registration states. An owner that asked one of them about a permit, a budget line or a tax is counted here exactly as one that asked about a lease is.",
+        "A lease registered long after it was agreed. Registration is the Comptroller's step and comes after the agency's decision, and a lease can start years before it is registered. A report filed in the months before a registration may come after the lease was settled.",
+        "A renewal, an extension, a holdover or a set-aside of later rent, registered as a new contract. Its date is the date of that paper and not of the City's first lease with the owner.",
+        "An owner with several buildings. A lease under the owner's name may be for another building. Each lease says whether its stated purpose names the lot.",
+        "One name shared by unrelated companies. The lobbying reports, the deed register and the contracts share no identifier, so the owner, the client and the contract's vendor are joined by name."
+      ],
+      "does_not_show": [
+        "That the lobbying concerned the lease. A report and a registration are set side by side by their dates and by nothing else.",
+        "That the lobbying changed any decision, or that a decision was still open when a report was filed.",
+        "That anything improper happened. Lobbying the City is lawful and is reported to the City Clerk so that it can be read.",
+        "That a contract is the lease of this lot, unless its stated purpose names the lot.",
+        "That an owner with no lease under its name has none. The City's lease may be registered under a managing agent, a prior owner or an assignee.",
+        "That a client filed no report before an older lease. The lobbying export begins with its first report year, so a lease registered before then has no earlier report to be seen.",
+        "Anything about the name matches whose reports name no agency of the lot. They are not read here."
+      ],
+      "would_settle_it": [
+        "The lease, or the City Record notice of the lease, which names the landlord, the premises and the day the agency approved it.",
+        "The report's full subject text, and the client's registration with the City Clerk.",
+        "The agency's own record of when the lease was negotiated."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.lobbying_and_lease_dates_replay.v1",
+          "sha256": "1d4835349d62390cda7cf64f0675878455b7fc06b91509cf1fcd892d1d1c963d"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "narratives": []
+    },
+    "paid-while-ordered-vacated": {
+      "slug": "paid-while-ordered-vacated",
+      "title_template": "{count} lots under a vacate order have a City lease or child care contract, tied to the lot by name, that was paid while the order was in force",
+      "figures": {
+        "count": {
+          "value": 34,
+          "unit": "lots"
+        },
+        "out_of": {
+          "value": 50,
+          "unit": "lots"
+        },
+        "lots_read": {
+          "value": 3023,
+          "unit": "lots"
+        },
+        "under_a_housing_order": {
+          "value": 29,
+          "unit": "lots"
+        },
+        "under_a_buildings_disposition": {
+          "value": 25,
+          "unit": "lots"
+        },
+        "under_both": {
+          "value": 4,
+          "unit": "lots"
+        },
+        "dispositions_set_apart": {
+          "value": 21,
+          "unit": "dispositions"
+        },
+        "lots_set_apart": {
+          "value": 11,
+          "unit": "lots"
+        },
+        "paid_under_a_whole_building_order": {
+          "value": 1,
+          "unit": "lots"
+        },
+        "paid_under_a_partial_order_only": {
+          "value": 33,
+          "unit": "lots"
+        },
+        "paid_through_a_contract_of_that_lot_alone": {
+          "value": 10,
+          "unit": "lots"
+        },
+        "paid_only_through_a_contract_of_several_lots": {
+          "value": 24,
+          "unit": "lots"
+        },
+        "whole_building_and_that_lot_alone": {
+          "value": 0,
+          "unit": "lots"
+        },
+        "tied_by_a_lease": {
+          "value": 12,
+          "unit": "lots"
+        },
+        "tied_by_a_child_care_site": {
+          "value": 21,
+          "unit": "lots"
+        },
+        "tied_by_both": {
+          "value": 1,
+          "unit": "lots"
+        },
+        "contracts_paid": {
+          "value": 78,
+          "unit": "contracts"
+        }
+      },
+      "count": 34,
+      "out_of": 50,
+      "out_of_label": "lots with a City lease or a City-funded child care site that were under a vacate order during the payment year",
+      "parts": [
+        {
+          "label": "A contract tied to the lot was paid while an order was in force",
+          "value": 34,
+          "tone": "accent"
+        },
+        {
+          "label": "A contract is tied to the lot, and no payment was issued while an order was in force",
+          "value": 3,
+          "tone": "neutral"
+        },
+        {
+          "label": "No contract is tied to the lot",
+          "value": 13,
+          "tone": "neutral"
+        }
+      ],
+      "record_kinds": [
+        "Buildings",
+        "Payments"
+      ],
+      "mismatch_kind": "Same place, two stories",
+      "status_counts": {
+        "accepted": 19,
+        "candidate": 15,
+        "contradicted": 0,
+        "shared_name": 0
+      },
+      "what_was_read": [
+        {
+          "source": "Order to Repair/Vacate Orders",
+          "publisher": "NYC Department of Housing Preservation and Development",
+          "url": "https://data.cityofnewyork.us/d/tb8q-a3ar",
+          "read_on": "2026-12-26"
+        },
+        {
+          "source": "DOB Complaints Received",
+          "publisher": "NYC Department of Buildings",
+          "url": "https://data.cityofnewyork.us/d/eabe-havv",
+          "read_on": "2026-12-26"
+        },
+        {
+          "source": "Child care programs and inspections",
+          "publisher": "NYC Department of Health and Mental Hygiene",
+          "url": "https://data.cityofnewyork.us/d/dsg6-ifza",
+          "read_on": "2026-12-26"
+        },
+        {
+          "source": "Checkbook NYC, registered contracts",
+          "publisher": "Office of the New York City Comptroller",
+          "url": "https://www.checkbooknyc.com/",
+          "read_on": "2026-12-26"
+        },
+        {
+          "source": "Checkbook NYC, spending",
+          "publisher": "Office of the New York City Comptroller",
+          "url": "https://www.checkbooknyc.com/",
+          "read_on": "2026-12-26"
+        }
+      ],
+      "ordinary_explanations": [
+        "A partial order that closes one apartment after a fire in a large building or development, while the space the City uses or pays for on the same lot is elsewhere. Most of the housing orders here close one unit after a fire.",
+        "One lease contract tied to many lots because one owner holds them all. A contract with a public housing authority is tied to every lot the authority owns, whichever building its payments are for.",
+        "A child care contract that is the operator's and pays for several sites. The contract names a vendor and no site, so all of its payments stand beside every lot where the operator has a site.",
+        "Rent that a lease requires whether or not part of the building is closed.",
+        "A payment issued in the year for an earlier period. The date read is the day the payment was issued, not the days it pays for.",
+        "A Buildings disposition that outlived its order. What is read is a complaint's outcome and not the order itself, and its lifting may be unrecorded.",
+        "A lot with several buildings. The order may be on one and the City's space or the child care site in another.",
+        "A lot with several streets, or a building number printed with the wrong lot. Buildings dispositions printed on a street the lot is not known by are set apart and counted, and no payment is set against them. Some of them may be on the lot, at a corner or inside a development."
+      ],
+      "does_not_show": [
+        "That any payment was for the closed space.",
+        "That the City occupied or used the closed space.",
+        "That an order was in force on the premises the City pays for. Orders are read by lot and building, and not by floor or unit.",
+        "That a Buildings order was in force on any day. The order is not published; a disposition with no later full rescission in the same file is read as still in force.",
+        "That a disposition on the lot's street is in the City's building or the program's building.",
+        "That a disposition set apart is not on the lot. A corner building or a development can have an address on a street the lot is not known by.",
+        "That a payment was improper.",
+        "Anything outside the one fiscal year of payments read.",
+        "That a lot without a tied contract receives no City money. Contracts are tied to lots only by a lease vendor's name or a child care operator's name.",
+        "That a tie is right beyond its label. A lease tie is one name on a contract and on a deed or a recorded lease. A child care tie is one name on a program or its register entry and on a contract."
+      ],
+      "would_settle_it": [
+        "The order itself, which states the floors, units or buildings it closes and the day it was lifted.",
+        "The lease or the program's permit, which states the premises the City pays for.",
+        "The invoices behind the payments, which state the site and the days paid for."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.vacate_orders_and_payments_replay.v1",
+          "sha256": "574b44f955a358a20dcfb8686af55aff4819b2e7eb8eb58e5cd5e94178ab7c14"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "narratives": []
+    },
+    "donors-with-agency-contracts": {
+      "slug": "donors-with-agency-contracts",
+      "title_template": "{count} campaign donors are listed principals of an organization with a contract from an agency that a committee of the Council member they gave to covers",
+      "figures": {
+        "count": {
+          "value": 196,
+          "unit": "donors"
+        },
+        "out_of": {
+          "value": 954,
+          "unit": "donors"
+        },
+        "pairs": {
+          "value": 407,
+          "unit": "pairs"
+        },
+        "organizations": {
+          "value": 147,
+          "unit": "organizations"
+        },
+        "members": {
+          "value": 46,
+          "unit": "Council members"
+        },
+        "agencies": {
+          "value": 30,
+          "unit": "agencies"
+        },
+        "contributions": {
+          "value": 352,
+          "unit": "contributions"
+        },
+        "pairs_to_a_committee_chair": {
+          "value": 68,
+          "unit": "pairs"
+        },
+        "pairs_with_a_contract_registered_during_the_membership": {
+          "value": 243,
+          "unit": "pairs"
+        },
+        "pairs_while_listed": {
+          "value": 349,
+          "unit": "pairs"
+        },
+        "contribution_rows_read": {
+          "value": 717488,
+          "unit": "contribution rows"
+        },
+        "listed_principal_donors": {
+          "value": 1373,
+          "unit": "donors"
+        },
+        "committees_naming_an_agency": {
+          "value": 28,
+          "unit": "committees"
+        },
+        "committees_with_a_page": {
+          "value": 40,
+          "unit": "committees"
+        },
+        "limit_compared": {
+          "value": 250,
+          "unit": "donor and candidate totals"
+        },
+        "over_the_limit": {
+          "value": 6,
+          "unit": "donor and candidate totals"
+        },
+        "brought_under_by_a_refund": {
+          "value": 32,
+          "unit": "donor and candidate totals"
+        }
+      },
+      "count": 196,
+      "out_of": 954,
+      "out_of_label": "donors who are listed principals of an organization that holds a registered City contract",
+      "parts": [
+        {
+          "label": "Gave to a Council member while the member sat on a committee whose statement names an agency the organization has a contract with",
+          "value": 196,
+          "tone": "accent"
+        },
+        {
+          "label": "No such contribution",
+          "value": 758,
+          "tone": "neutral"
+        }
+      ],
+      "record_kinds": [
+        "People",
+        "Contracts"
+      ],
+      "mismatch_kind": "Same name on both sides",
+      "status_counts": {
+        "accepted": 79,
+        "candidate": 117,
+        "contradicted": 0,
+        "shared_name": 0
+      },
+      "what_was_read": [
+        {
+          "source": "Campaign contributions",
+          "publisher": "NYC Campaign Finance Board",
+          "url": "https://www.nyccfb.info/follow-the-money/data-library/",
+          "read_on": "2026-12-25"
+        },
+        {
+          "source": "Doing Business Database",
+          "publisher": "NYC Mayor's Office of Contract Services",
+          "url": "https://data.cityofnewyork.us/d/2sps-j9st",
+          "read_on": "2026-12-26"
+        },
+        {
+          "source": "Checkbook NYC, registered contracts",
+          "publisher": "Office of the New York City Comptroller",
+          "url": "https://www.checkbooknyc.com/",
+          "read_on": "2026-12-26"
+        },
+        {
+          "source": "City Council Committee Membership",
+          "publisher": "New York City Council",
+          "url": "https://data.cityofnewyork.us/d/aabe-yfm9",
+          "read_on": "2026-12-31"
+        },
+        {
+          "source": "City Council committee pages",
+          "publisher": "New York City Council",
+          "url": "https://council.nyc.gov/committees/",
+          "read_on": "2026-12-31"
+        },
+        {
+          "source": "Contribution limits",
+          "publisher": "NYC Campaign Finance Board",
+          "url": "https://www.nyccfb.info/candidate-services/limits-thresholds/2025/",
+          "read_on": "2026-12-31"
+        }
+      ],
+      "ordinary_explanations": [
+        "An executive who gives to many candidates. The head of a large nonprofit or contractor may give to many campaigns without regard to any committee. What else a donor gave is not counted.",
+        "A member who sits on many committees. Several committees together name many agencies, so a vendor of any size is likely to fall under one of them.",
+        "A contract in which a Council member has no part. Contracts are awarded by agencies, many of them by competitive bid or by formula, and registered by the Comptroller.",
+        "A contract registered years before or years after the contribution. The count of pairs with a contract registered during the membership is given apart.",
+        "An employer name shared by unrelated organizations. The files share no identifier, so the employer, the listed organization and the vendor are joined by name.",
+        "Two people with one name. This is why a name alone makes no pair and the stated employer must agree. A parent and child in one firm still read alike.",
+        "A broad committee statement. A statement names an agency whole even where only some of its matters are covered, and some committees cover every agency without naming most of them.",
+        "A total over the lower limit that is lawful. The lower limit applies only to a person listed on the day of the contribution, by the Campaign Finance Board's own match, and a campaign can refund the excess in a filing not read here."
+      ],
+      "does_not_show": [
+        "That a contribution was made because of a contract, or a contract was awarded because of a contribution. The records are set side by side by name and date and by nothing else.",
+        "That the member took any action about the organization, the agency or the contract.",
+        "That the contributor and the listed principal are one person beyond what the label says: the name and the employer agree, and nothing more.",
+        "That any contribution broke a limit. The Campaign Finance Board makes that finding after its own review.",
+        "What a committee covered in an earlier session. The statements are those published on the day the pages were read.",
+        "Anything about the Mayor, the Comptroller, the Public Advocate or a Borough President as officials. Only a Council member's committees are compared.",
+        "Anything about contributions outside the two election files read.",
+        "Anything about donors who are not listed principals: other employees, family members, lobbyists, or principals who state another employer or none.",
+        "Anything about subcontractors. Only the prime vendor of a registered contract is compared."
+      ],
+      "would_settle_it": [
+        "The Campaign Finance Board's own doing-business match for the contribution, and its audit of the campaign.",
+        "The contract's record in PASSPort or the City Record, which states how it was awarded and when.",
+        "The committee's hearing and vote record for any matter that names the agency or the organization."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.donors_and_committee_agencies_replay.v1",
+          "sha256": "852e14a6c4b401c07a5d993fb6646251b4a244c969be9b6d3dd1059bd592b640"
         }
       ],
       "cases": {

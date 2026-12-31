@@ -1,5 +1,6 @@
 // Suggested questions page (/leads/questions/): eighteen starting questions
-// tied to live counts in site/data/leads.json, plus the earlier checked
+// tied to live counts in site/data/leads.json, each with what has already
+// been read together and the steps left for a reader, plus the earlier checked
 // questions and checked-and-set-aside null results folded in from /investigate/.
 //
 // Every lead count and denominator shown on this page is read from
@@ -21,10 +22,12 @@ export const INVESTIGATE_SCHEMA = "cityscroll.investigate_questions.v1";
 export const INVESTIGATE_PATH = "/investigate/";
 
 const TITLE = "Suggested questions";
-const DESCRIPTION = "Eighteen questions you can check against New York City public records, paired with live lead counts, record crossings, first steps, and questions already checked and set aside.";
+const DESCRIPTION = "Eighteen questions you can check against New York City public records, paired with live lead counts, record crossings, what has already been read together, what is left for a reader, and questions already checked and set aside.";
 const CONTACT_URL = "https://cityscroll.org/about.html#contact";
 const PROSE = Object.freeze(["read", "found", "usual_explanation", "does_not_show"]);
 const VALID_STATES = Object.freeze(["ready", "one join away"]);
+const MAX_STEPS = 3;
+const FIGURE_MARK = "\u0000";
 const FORMAT_NUMBER = new Intl.NumberFormat("en-US", { maximumSignificantDigits: 21 });
 const FORMAT_DAY = new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "short", day: "numeric", year: "numeric" });
 
@@ -66,6 +69,10 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--font-
 .question-lead-figure{display:block;margin-top:3px;color:var(--ink-soft);font-size:.9rem}
 .question-lead-figure b{color:var(--ink);font-weight:600}
 .question-steps-label{margin-top:14px!important;font:600 .88rem/1.4 var(--ui);color:var(--ink-soft)}
+.question-read{margin:6px 0 0;padding-left:20px;color:var(--ink);font-size:.94rem}
+.question-read li{margin-top:5px}
+.question-read li:first-child{margin-top:0}
+.question-read b{font-weight:600}
 .question-steps{margin:6px 0 0;padding-left:20px;color:var(--ink-soft);font-size:.94rem}
 .question-steps li{margin-top:5px}
 .question-steps li:first-child{margin-top:0}
@@ -201,6 +208,44 @@ function projectLeadRef(id, slug, leadsDoc) {
   };
 }
 
+/**
+ * One thing CityScroll has already read together for a question. The sentence
+ * carries no typed number: every figure is a {placeholder} naming a figure of
+ * the lead it cites, so the card cannot drift from site/data/leads.json.
+ */
+function projectReadAlready(id, index, item, leadSlugs, leadsDoc) {
+  const where = `${id}: read_already[${index}]`;
+  const slug = String(item?.lead || "");
+  if (!leadSlugs.includes(slug)) throw new Error(`${where} cites a lead the question does not list: "${slug}"`);
+  const template = String(item?.text || "").trim();
+  if (!template) throw new Error(`${where} has no text`);
+  const figures = leadsDoc.leads[slug].figures || {};
+  let bare = "";
+  let text = "";
+  const used = [];
+  let cursor = 0;
+  while (cursor < template.length) {
+    const open = template.indexOf("{", cursor);
+    const close = open === -1 ? -1 : template.indexOf("}", open + 1);
+    if (open === -1 || close === -1) {
+      bare += template.slice(cursor);
+      text += template.slice(cursor);
+      break;
+    }
+    const name = template.slice(open + 1, close);
+    if (!Object.hasOwn(figures, name)) throw new Error(`${where}: lead ${slug} has no figure named ${name}`);
+    bare += template.slice(cursor, open);
+    text += template.slice(cursor, open) + FIGURE_MARK + used.length + FIGURE_MARK;
+    used.push({ name, value: figures[name].value, shown: formatFigure(figures[name]) });
+    cursor = close + 1;
+  }
+  for (let position = 0; position < bare.length; position += 1) {
+    const code = bare.charCodeAt(position);
+    if (code >= 48 && code <= 57) throw new Error(`${where}: a number must be a {figure} of lead ${slug}, not typed`);
+  }
+  return { lead: slug, template, text, figures: used };
+}
+
 function projectSuggestedQuestion(entry, knownKinds, leadsDoc) {
   const id = String(entry?.id || "").trim();
   if (!id) throw new Error("Invalid question id");
@@ -218,18 +263,24 @@ function projectSuggestedQuestion(entry, knownKinds, leadsDoc) {
     throw new Error(`${id}: 'one join away' question must explain what is not yet read together`);
   }
   const steps = Array.isArray(entry?.steps) ? entry.steps.map((step) => String(step || "").trim()).filter(Boolean) : [];
-  if (steps.length !== 3) throw new Error(`${id}: must include exactly three steps`);
+  if (steps.length < 1 || steps.length > MAX_STEPS) throw new Error(`${id}: must include one to ${MAX_STEPS} steps left for a reader`);
   const leadSlugs = Array.isArray(entry?.leads) ? entry.leads : [];
   if (state === "ready" && leadSlugs.length === 0) {
     throw new Error(`${id}: ready question must reference at least one lead slug`);
   }
   const leads = leadSlugs.map((slug) => projectLeadRef(id, slug, leadsDoc));
+  const readAlready = (Array.isArray(entry?.read_already) ? entry.read_already : [])
+    .map((item, index) => projectReadAlready(id, index, item, leadSlugs, leadsDoc));
+  if (state === "one join away" && readAlready.length) {
+    throw new Error(`${id}: a question that is one join away cannot list what was already read together`);
+  }
   return {
     id,
     question,
     record_kinds: recordKinds,
     state,
     not_yet_read_together: notYet,
+    read_already: readAlready,
     steps,
     leads,
   };
@@ -269,6 +320,20 @@ export function questionsForLead(questionsDoc, slug) {
   return matches;
 }
 
+function renderReadAlready(item) {
+  const pieces = item.text.split(FIGURE_MARK);
+  let html = "";
+  for (let index = 0; index < pieces.length; index += 1) {
+    if (index % 2 === 0) {
+      html += esc(pieces[index]);
+    } else {
+      const figure = item.figures[Number(pieces[index])];
+      html += `<b data-read-figure="${esc(figure.name)}" data-read-value="${esc(figure.value)}">${esc(figure.shown)}</b>`;
+    }
+  }
+  return `<li data-read-lead="${esc(item.lead)}">${html}</li>`;
+}
+
 function renderQuestionCard(entry) {
   const isReady = entry.state === "ready";
   const stateLabel = isReady ? "Ready" : "One join away";
@@ -282,6 +347,12 @@ ${entry.leads.map((lead) => `<li data-lead-ref="${esc(lead.slug)}"><a class="que
   const gapHtml = entry.not_yet_read_together
     ? `<p class="question-gap" data-question-gap><b>Not yet read together:</b> ${esc(entry.not_yet_read_together)}</p>`
     : "";
+  const readHtml = entry.read_already.length
+    ? `<p class="question-steps-label">Already read together</p>
+<ul class="question-read" data-question-read>
+${entry.read_already.map(renderReadAlready).join("\n")}
+</ul>`
+    : "";
   return `<li><article class="question-card${isReady ? "" : " question-card-one-join"}" id="${esc(entry.id)}" data-suggested-question="${esc(entry.id)}" data-question-state="${esc(entry.state)}">
 <div class="question-meta">
 <span class="question-state ${stateClass}">${stateLabel}</span>
@@ -290,7 +361,8 @@ ${entry.leads.map((lead) => `<li data-lead-ref="${esc(lead.slug)}"><a class="que
 <h3>${esc(entry.question)}</h3>
 ${gapHtml}
 ${leadsHtml}
-<p class="question-steps-label">First three steps</p>
+${readHtml}
+<p class="question-steps-label">${entry.read_already.length ? "Left for a reader" : "First steps"}</p>
 <ol class="question-steps">
 ${entry.steps.map((step) => `<li>${esc(step)}</li>`).join("\n")}
 </ol>
@@ -358,7 +430,7 @@ ${renderCivicDocumentMast({ current: "leads" })}
 </nav>
 <header class="questions-header">
 <h1>${TITLE}</h1>
-<p class="questions-lede">Questions you can take further across New York City public records. Each question names the two record kinds it reads together, pulls current counts from the published lead file, and gives the first three steps a reader would take. ${readyCount} are ready to open now and ${oneJoinCount} are one join away.</p>
+<p class="questions-lede">Questions you can take further across New York City public records. Each question names the two record kinds it reads together, pulls current counts from the published lead file, says what has already been read together, and leaves the reader the steps that matching cannot do. ${oneJoinCount ? `${readyCount} are ready to open now and ${oneJoinCount} are one join away.` : `All ${readyCount} are ready to open now.`}</p>
 </header>
 <section class="questions-note" aria-labelledby="how-to-read">
 <h2 id="how-to-read">How to read this page</h2>
@@ -367,7 +439,7 @@ ${renderCivicDocumentMast({ current: "leads" })}
 </section>
 <section class="questions-section" aria-labelledby="suggested-questions-heading" data-suggested-questions>
 <h2 id="suggested-questions-heading">Eighteen questions to take further</h2>
-<p class="questions-section-lede">Each ready question links to the leads that answer it today. Questions marked one join away name the records not yet read together.</p>
+<p class="questions-section-lede">Each ready question links to the leads that answer it today.${oneJoinCount ? " Questions marked one join away name the records not yet read together." : ""} The steps left for a reader need a document, a visit or a source that is not held here.</p>
 <ul class="questions-grid">
 ${view.questions.map(renderQuestionCard).join("\n")}
 </ul>
