@@ -118,7 +118,7 @@ async function publishWithManifest(store, opts) {
       lockDir: opts.lockDir ? path.resolve(opts.lockDir) : undefined,
       repoRoot: ROOT,
       waitMs: opts.lockWaitMs,
-      purpose: "dataset-publish",
+      purpose: `publishing ${opts.datasetId}`,
     }, run);
   if (opts.includeManifestFiles) {
     const stored = await store.getJson(releaseKeyFor(opts.datasetId, receipt.release_id));

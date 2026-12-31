@@ -12,6 +12,7 @@ import assert from "node:assert/strict";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { askPublisher } from "./lib/ask_publisher.mjs";
 import {
   OASY_API_ACTIVE_EXAMS,
   materializeOasysMapArtifact,
@@ -29,15 +30,12 @@ function stableJson(value) {
 }
 
 async function fetchActiveExams() {
-  const response = await fetch(OASY_API_ACTIVE_EXAMS, {
+  const response = await askPublisher(OASY_API_ACTIVE_EXAMS, {
     headers: {
       Accept: "application/json",
       "User-Agent": USER_AGENT,
     },
   });
-  if (!response.ok) {
-    throw new Error(`OASys GetActiveExams HTTP ${response.status}`);
-  }
   return {
     payload: await response.json(),
     http_status: response.status,
