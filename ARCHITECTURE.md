@@ -525,7 +525,11 @@ featured card, renders a `New this week` strip below the hero, and individual le
 Every lead page also offers `Follow this lead` (wired into the existing Following subscription path at `/following/?lens=lead&lead_slug=<slug>`
 and `POST /subscribe` via `worker/src/following.mjs` and `worker/src/subscribe.mjs`, with daily one-per-lead alert delivery in
 [`capabilities/lead_feed.mjs`](capabilities/lead_feed.mjs)) alongside Atom feeds at `/leads/feed.xml` (all leads) and
-`/leads/<slug>/feed.xml` (one lead), emitting one entry per day with new cases.
+`/leads/<slug>/feed.xml` (one lead), emitting one entry per day with new cases. When published on the data plane, `/leads/`
+also renders read-only `Checked & Clean` null-result screens (`data/leads/checked-and-clean.json`) and
+`Official Data & Arithmetic Audits` (`data/leads/official-claim-audits.json`) via
+[`site/leads_audit_sections.mjs`](site/leads_audit_sections.mjs) with native-unit denominators, primary-source links,
+and explicit `does_not_establish` limits.
 The filters are links, `?mismatch=` for a kind of mismatch and `?cross=`
 for two kinds of record, with the eight-lead cut lifted by `?show=all`, so each view is an address that works without a
 script; the script on the page redraws the same view in place and updates the address. A value the list does not
