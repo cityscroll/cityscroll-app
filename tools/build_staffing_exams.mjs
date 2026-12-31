@@ -1181,8 +1181,9 @@ function stableJson(value) {
   return JSON.stringify(value, null, 2) + "\n";
 }
 
-async function fetchJson(url) {
-  const response = await askPublisher(url, { headers: { "user-agent": "cityscroll-build/1.0" } });
+/** A passing 503 is asked again, so that one does not cost a night its exam lists. The rules are the asker's. */
+export async function fetchJson(url, { ask = askPublisher } = {}) {
+  const response = await ask(url, { headers: { "user-agent": "cityscroll-build/1.0" } });
   return response.json();
 }
 

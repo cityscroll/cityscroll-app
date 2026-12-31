@@ -20,8 +20,9 @@ async function forbiddenPage(response) {
 
 /**
  * Ask a publisher, one request at a time. A server error or a dropped connection is asked again
- * after each of `waits`. A 429 is a rate limit, not a refusal: it is asked again once, only when it
- * says how long to wait and that fits what is left of `patienceMs`. A site that limits us, or
+ * after each of `waits`, or after the time it names, and never sooner. A 429 is a rate limit, not a
+ * refusal: it is asked again once, only when it says how long to wait. A named wait that does not fit
+ * what is left of `patienceMs` ends the reading. A site that limits us, or
  * answers with a challenge or a sign-in, is not asked again by this run. The caller keeps its
  * earlier file and date, and the next scheduled reading tries again.
  */
@@ -66,8 +67,12 @@ export function publisherAsker({
         throw stop(`403, ${page}`);
       }
       if (response && response.status < 500) throw new Error(`${response.status} ${response.statusText}: ${url}`);
-      if (turn >= waits.length) throw failure || new Error(`${response.status} ${response.statusText}: ${url}`);
-      await pause(waits[turn]);
+      const failed = failure || new Error(`${response.status} ${response.statusText}: ${url} (after ${turn + 1} attempts)`);
+      if (turn >= waits.length) throw failed;
+      const named = response ? requestedWait(response, now) : null;
+      if (named > patience) throw new Error(`${response.status} ${response.statusText}: ${url} (Retry-After asks ${Math.ceil(named / 1000)}s, longer than this run waits)`);
+      patience -= named ?? 0;
+      await pause(named ?? waits[turn]);
       turn += 1;
     }
   };
