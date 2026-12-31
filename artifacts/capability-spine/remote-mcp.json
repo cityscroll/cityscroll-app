@@ -459,7 +459,7 @@
     },
     {
       "adapter_id": "mcp.list_leads@1",
-      "adapter_semantic_sha256": "2f2aa2ad120d31a172bb2b7188e7f0efba70f02333d2a761c724ed11c371a38f",
+      "adapter_semantic_sha256": "37248abfdf6cb2a484b4bc4fd106e2b56c919a530dba789006cc7ade6060af8d",
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -480,7 +480,7 @@
       },
       "calls": 1,
       "capability_reference": "leads.list@1",
-      "direct_semantic_sha256": "2f2aa2ad120d31a172bb2b7188e7f0efba70f02333d2a761c724ed11c371a38f",
+      "direct_semantic_sha256": "37248abfdf6cb2a484b4bc4fd106e2b56c919a530dba789006cc7ade6060af8d",
       "name": "list_leads",
       "operation_class": "read",
       "parity": "pass",
@@ -491,7 +491,7 @@
     },
     {
       "adapter_id": "mcp.get_lead@1",
-      "adapter_semantic_sha256": "df0fef2ccb890f8fd627e385459c02ab7b97053ddf17fdbc6b264fe21c64c8b7",
+      "adapter_semantic_sha256": "3ab7bfd041ac4fdb8ca6bf9b30b9a15a0bfd022ed30bbcf89ac9f811bb9ebcb0",
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -512,7 +512,7 @@
       },
       "calls": 1,
       "capability_reference": "leads.get@1",
-      "direct_semantic_sha256": "df0fef2ccb890f8fd627e385459c02ab7b97053ddf17fdbc6b264fe21c64c8b7",
+      "direct_semantic_sha256": "3ab7bfd041ac4fdb8ca6bf9b30b9a15a0bfd022ed30bbcf89ac9f811bb9ebcb0",
       "name": "get_lead",
       "operation_class": "read",
       "parity": "pass",

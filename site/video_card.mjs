@@ -2,7 +2,7 @@
 //
 // Shows only five elements:
 //   1. CityScroll name
-//   2. Title sentence (wrapped to at most 3 lines, >= 44px)
+//   2. Title sentence (wrapped to at most 3 lines, >= 40px)
 //   3. Out-of line (>= 38px)
 //   4. Read on <date> (>= 36px)
 //   5. Full dated address (>= 36px)
@@ -51,13 +51,14 @@ export function wrapCardLines(text, maxChars, maxLines) {
 
 function chooseTitleLayout(title) {
   const text = cleanText(title);
-  // Step through sizes from largest to smallest (all >= 44px, well above 36px)
+  // Step through sizes from largest to smallest (all >= 40px, above the 36px floor)
   // so every published lead title fits in <= 3 lines inside 1680px width.
   const tiers = [
     { size: 74, lineHeight: 90, maxChars: 34 },
     { size: 64, lineHeight: 78, maxChars: 40 },
     { size: 54, lineHeight: 68, maxChars: 48 },
     { size: 46, lineHeight: 58, maxChars: 56 },
+    { size: 40, lineHeight: 52, maxChars: 64 },
   ];
   for (const tier of tiers) {
     const lines = wrapCardLines(text, tier.maxChars, 3);

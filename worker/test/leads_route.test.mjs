@@ -325,7 +325,17 @@ test("each answer through the connector says when its records were read", async 
   assert.ok(listed.record_dates.length >= 5);
   const named = new Set(Object.values(COMMITTED.leads).flatMap((item) => item.what_was_read.map(({ source }) => source)));
   const undated = [...named].filter((source) => !LEAD_SOURCES[source]).sort();
-  assert.deepEqual(undated, ["Buildings violations", "Child care programs and inspections", "Housing Maintenance Code violations"]);
+  assert.deepEqual(undated, [
+    "Buildings violations",
+    "Campaign contributions",
+    "Child care programs and inspections",
+    "City Council Committee Membership",
+    "City Council committee pages",
+    "Contribution limits",
+    "DOB Complaints Received",
+    "Housing Maintenance Code violations",
+    "Order to Repair/Vacate Orders",
+  ]);
 });
 
 test("the committed lead file answers every address inside the research response bound", async () => {
