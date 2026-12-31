@@ -9,6 +9,7 @@ import {
   LEAD_QUESTIONS_ALL_URL,
   LEAD_QUESTIONS_PATH,
   LEAD_QUESTIONS_URL,
+  MAX_SHORT_WORDS,
   buildInvestigateView,
   buildLeadQuestionsView,
   formatFigure,
@@ -27,6 +28,8 @@ import {
   RECEIPT_PATH,
   RECEIPT_SCHEMA,
   compareFigures,
+  compareIndexFigures,
+  indexRows,
   pageItems,
   replayQuestionPages,
 } from "../tools/replay_lead_question_pages.mjs";
@@ -46,12 +49,12 @@ const foldedEntries = [...investigateDoc.questions, ...investigateDoc.set_aside]
 const textOf = (html) => html.replace(/<(script|style)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ")
   .replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ");
 const sectionOf = (id) => {
-  const match = built.match(new RegExp(`<article[^>]*data-question="${id}"[\\s\\S]*?</article>`));
+  const match = builtAll.match(new RegExp(`<article[^>]*data-question="${id}"[\\s\\S]*?</article>`));
   assert.ok(match, `no folded entry on the page for ${id}`);
   return textOf(match[0]);
 };
 const suggestedCardOf = (id) => {
-  const match = built.match(new RegExp(`<article[^>]*data-suggested-question="${id}"[\\s\\S]*?</article>`));
+  const match = builtAll.match(new RegExp(`<article[^>]*data-suggested-question="${id}"[\\s\\S]*?</article>`));
   assert.ok(match, `no suggested question card on the page for ${id}`);
   return match[0];
 };
@@ -89,10 +92,12 @@ test("eighteen suggested questions render, every one ready, each saying what was
   assert.equal(view.questions.length, 18);
   assert.ok(view.questions.every((item) => item.state === "ready" && item.leads.length >= 1));
   assert.doesNotMatch(built, /One join away|data-question-gap/);
-  assert.match(built, /All 18 are ready to open now\./);
+  assert.doesNotMatch(builtAll, /One join away|data-question-gap/);
+  assert.match(builtAll, /All 18 are ready to open now\./);
 
-  const ids = [...built.matchAll(/data-suggested-question="([^"]+)"/g)].map((match) => match[1]);
+  const ids = [...builtAll.matchAll(/data-suggested-question="([^"]+)"/g)].map((match) => match[1]);
   assert.deepEqual(ids, questionsDoc.questions.map((entry) => entry.id));
+  assert.deepEqual([...built.matchAll(/data-question-row="([^"]+)"/g)].map((match) => match[1]), ids);
 
   for (const entry of view.questions) {
     const card = suggestedCardOf(entry.id);
@@ -152,7 +157,11 @@ test("a question that is one join away still renders its gap note, and cannot cl
   assert.equal(view.questions[0].state, "one join away");
   const html = renderLeadQuestionsPage({ questionsDoc: doc, leadsDoc, investigateDoc });
   assert.match(html, /data-question-gap><b>Not yet read together:<\/b> The two files are held/);
-  assert.match(html, /17 are ready to open now/);
+  assert.match(html, /<span aria-hidden="true">·<\/span> One join away<\/span><\/summary>/);
+  assert.match(html, /<h4>First steps<\/h4>/);
+  const long = renderLeadQuestionsPage({ questionsDoc: doc, leadsDoc, investigateDoc, allOnOnePage: true });
+  assert.match(long, /data-question-gap><b>Not yet read together:<\/b> The two files are held/);
+  assert.match(long, /17 are ready to open now/);
   assert.throws(() => buildLeadQuestionsView({ ...doc, questions: [{ ...oneJoin, leads: first.leads, read_already: read }, ...doc.questions.slice(1)] }, leadsDoc, investigateDoc),
     /one join away cannot list what was already read together/);
   assert.throws(() => buildLeadQuestionsView({ ...doc, questions: [{ ...oneJoin, not_yet_read_together: "" }, ...doc.questions.slice(1)] }, leadsDoc, investigateDoc),
@@ -330,11 +339,11 @@ test("/leads/questions/all/ is the same renderer's page: every question open, an
   assert.match(builtAll, /<a href="\/leads\/questions\/">Suggested questions<\/a>[\s\S]*?<span aria-current="page">All on one page<\/span>/);
   assert.deepEqual(detectNodePageCruft(builtAll.replaceAll("is not published yet.", "")), []);
 
-  // Same items, same order, same bytes as the question page.
+  // Every question and every earlier entry, and the earlier entries byte for byte as the question page folds them.
   const items = pageItems(built);
   const allItems = pageItems(builtAll);
-  assert.equal(items.size, 18 + 8 + 15);
-  assert.deepEqual([...allItems.keys()], [...items.keys()]);
+  assert.equal(allItems.size, 18 + 8 + 15);
+  assert.equal(items.size, 8 + 15);
   for (const [key, html] of items) assert.equal(allItems.get(key), html, key);
 
   // Every question keeps its id as an anchor, once, and none is folded shut.
@@ -347,7 +356,7 @@ test("/leads/questions/all/ is the same renderer's page: every question open, an
 
 test("the question page links the long text once as 'All on one page'; the site menu and the long text do not", () => {
   assert.equal((built.match(/<a href="\/leads\/questions\/all\/"[^>]*>All on one page<\/a>/g) || []).length, 1);
-  assert.equal((built.match(/\/leads\/questions\/all\//g) || []).length, 1);
+  assert.equal((built.match(/href="\/leads\/questions\/all\/"/g) || []).length, 1);
   // On the long text the address appears only as its own canonical and share address.
   assert.doesNotMatch(builtAll, /href="\/leads\/questions\/all\/"/);
   assert.doesNotMatch(renderBrowseLanding({ cards: [] }), /\/leads\/questions\/all/);
@@ -355,8 +364,8 @@ test("the question page links the long text once as 'All on one page'; the site 
 });
 
 test("every lead figure on both question pages equals site/data/leads.json", () => {
-  for (const [address, html] of [[LEAD_QUESTIONS_PATH, built], [LEAD_QUESTIONS_ALL_PATH, builtAll]]) {
-    const { compared, differences } = compareFigures(html, leadsDoc);
+  for (const [address, html, compare] of [[LEAD_QUESTIONS_PATH, built, compareIndexFigures], [LEAD_QUESTIONS_ALL_PATH, builtAll, compareFigures]]) {
+    const { compared, differences } = compare(html, leadsDoc);
     assert.deepEqual(differences, [], address);
     assert.ok(compared >= 100, `${address}: ${compared} figures compared`);
   }
@@ -403,7 +412,7 @@ test("a lead page's Go deeper link lands on its question on the question page", 
 });
 
 test("the replay of both question pages passes on the committed data and its receipt names its frozen inputs", () => {
-  const result = replayQuestionPages({ questionsText, leadsText, investigateText, basePage: built });
+  const result = replayQuestionPages({ questionsText, leadsText, investigateText, basePage: builtAll });
   assert.deepEqual(result.failures, []);
   assert.equal(result.verdict, "pass");
   assert.equal(result.items_compared, 41);
@@ -419,11 +428,102 @@ test("the replay of both question pages passes on the committed data and its rec
   }
   assert.equal(receipt.items_compared, 41);
   assert.ok(receipt.not_established.length >= 1 && Number.isFinite(receipt.run_time_ms));
-  for (const page of Object.values(receipt.pages)) {
-    assert.deepEqual(page.items_against_base_page.differences, []);
-    assert.deepEqual(page.figures_against_lead_file.differences, []);
-  }
+  assert.deepEqual(receipt.pages[LEAD_QUESTIONS_ALL_PATH].items_against_base_page.differences, []);
+  assert.deepEqual(receipt.pages[LEAD_QUESTIONS_PATH].rows_against_base_page.differences, []);
+  assert.ok(receipt.pages[LEAD_QUESTIONS_PATH].rows_against_base_page.lead_lines_compared >= 35);
+  for (const page of Object.values(receipt.pages)) assert.deepEqual(page.figures_against_lead_file.differences, []);
   // A page that loses a question fails the replay.
   const short = JSON.stringify({ ...questionsDoc, questions: questionsDoc.questions.slice(1) });
-  assert.equal(replayQuestionPages({ questionsText: short, leadsText, investigateText, basePage: built }).verdict, "fail");
+  assert.equal(replayQuestionPages({ questionsText: short, leadsText, investigateText, basePage: builtAll }).verdict, "fail");
+});
+
+test("the question page is an index: one row per question that opens in place, the first one open", () => {
+  const rows = indexRows(built);
+  assert.deepEqual([...rows.keys()], questionsDoc.questions.map((entry) => entry.id));
+  const view = buildLeadQuestionsView(questionsDoc, leadsDoc, investigateDoc);
+  view.questions.forEach((entry, position) => {
+    const row = rows.get(entry.id);
+    assert.equal(row.split(` id="${entry.id}"`).length - 1, 1, entry.id);
+    assert.equal(/<details open>/.test(row), position === 0, `${entry.id}: only the first row is open`);
+    const summary = /<summary>([\s\S]*?)<\/summary>/.exec(row)[1];
+    assert.ok(textOf(summary).includes(entry.question), entry.id);
+    assert.doesNotMatch(summary, /<a\b/, `${entry.id}: a closed row holds no link`);
+    for (const kind of entry.record_kinds) assert.ok(row.includes(`data-kinds="${[...new Set(entry.record_kinds)].join("|")}"`) && textOf(summary).includes(kind), entry.id);
+    // One line per answering lead: the sentence is the link, the figures sit beside it.
+    const lines = [...row.matchAll(/<li data-lead-ref="([^"]+)">([\s\S]*?)<\/li>/g)];
+    assert.deepEqual(lines.map((line) => line[1]), entry.leads.map((lead) => lead.slug), entry.id);
+    for (const [, slug, html] of lines) {
+      assert.equal((html.match(/<a\b/g) || []).length, 1, `${entry.id}.${slug}`);
+      assert.ok(html.includes(`<a href="/leads/${slug}"`), `${entry.id}.${slug}`);
+      assert.match(html, /out of <span data-lead-out-of=[\s\S]* · read <time datetime="\d{4}-\d{2}-\d{2}">/, `${entry.id}.${slug}`);
+    }
+    assert.match(row, /<h4>Left for a reader<\/h4>/, entry.id);
+    for (const step of entry.steps) assert.ok(textOf(row).includes(step), `${entry.id}: missing step`);
+    assert.doesNotMatch(textOf(row), /[{}]/, `${entry.id}: a placeholder is shown`);
+  });
+  // The caution sentence, the correction link and 'All on one page' come before the list.
+  const list = built.indexOf('id="questions"');
+  for (const marker of ["a place to start asking, not a finding", 'href="https://cityscroll.org/about.html#contact"', "data-lead-questions-all-link"]) {
+    const at = built.indexOf(marker);
+    assert.ok(at !== -1 && at < list, marker);
+  }
+  // Chips and 'Open all' are added by the script, so none is in the document itself.
+  assert.doesNotMatch(built.replace(/<script>[\s\S]*?<\/script>/g, ""), /<button\b/);
+  assert.match(built, /<div class="question-pick" id="question-pick" data-record-kinds="[^"]+" hidden>/);
+  assert.doesNotMatch(built, /position:\s*(?:sticky|fixed)/);
+  // The earlier checks are folded shut and keep their ids.
+  for (const id of ["to-check", "set-aside", ...foldedEntries.map((entry) => entry.id)]) assert.equal(built.split(` id="${id}"`).length - 1, 1, id);
+});
+
+test("the index shows each read-already entry's short sentence and the long text keeps the long one", () => {
+  const rows = indexRows(built);
+  const plain = (html) => textOf(html.replace(/<\/?(?:span|b)\b[^>]*>/g, ""));
+  for (const entry of questionsDoc.questions) {
+    for (const item of entry.read_already) {
+      const figures = leadsDoc.leads[item.lead].figures;
+      const filled = (template) => template.replace(/\{([a-z0-9_]+)\}/g, (_, name) => formatFigure(figures[name]));
+      assert.ok(filled(item.short).split(/\s+/).length <= MAX_SHORT_WORDS, `${entry.id}.${item.lead}`);
+      assert.ok(plain(rows.get(entry.id)).includes(filled(item.short)), `${entry.id}.${item.lead}: short sentence on the index`);
+      assert.ok(!plain(rows.get(entry.id)).includes(filled(item.text)), `${entry.id}.${item.lead}: long text on the index`);
+      assert.ok(plain(suggestedCardOf(entry.id)).includes(filled(item.text)), `${entry.id}.${item.lead}: long text on one page`);
+    }
+  }
+  const [first] = questionsDoc.questions;
+  const withShort = (short) => ({ ...questionsDoc, questions: [{ ...first, read_already: [{ ...first.read_already[0], short }, ...first.read_already.slice(1)] }, ...questionsDoc.questions.slice(1)] });
+  const build = (short) => () => buildLeadQuestionsView(withShort(short), leadsDoc, investigateDoc);
+  assert.throws(build("{count} " + "word ".repeat(MAX_SHORT_WORDS).trim()), /at most 20 allowed/);
+  assert.doesNotThrow(build("{count} " + "word ".repeat(MAX_SHORT_WORDS - 1).trim()));
+  assert.throws(build("{count} notices left {no_such_figure} days"), /no figure named no_such_figure/);
+  assert.throws(build("{count} notices left {minimum_days days"), /placeholder is not filled/);
+  assert.throws(build("{count} notices left } days"), /placeholder is not filled/);
+  assert.throws(build("127 notices"), /not typed/);
+  assert.throws(build(""), /no short sentence/);
+});
+
+test("a row's headline is the first answering lead's count, what it is out of and the lead file's unit, unless the question turns it off", () => {
+  const view = buildLeadQuestionsView(questionsDoc, leadsDoc, investigateDoc);
+  const rows = indexRows(built);
+  const off = questionsDoc.questions.filter((entry) => entry.headline === false).map((entry) => entry.id);
+  assert.deepEqual(off, ["comment-after-work-started", "bidding-together-then-subcontracting"]);
+  for (const entry of view.questions) {
+    const lead = leadsDoc.leads[entry.leads[0].slug];
+    const shown = /<b data-headline-lead="([^"]+)" data-headline-count="(\d+)" data-headline-out-of="(\d+)">([^<]*)<\/b>/.exec(rows.get(entry.id));
+    if (off.includes(entry.id) || lead.count === lead.out_of) {
+      assert.equal(shown, null, `${entry.id}: no headline`);
+      assert.equal(entry.headline, null, entry.id);
+      continue;
+    }
+    assert.ok(shown, `${entry.id}: headline`);
+    assert.deepEqual([shown[1], Number(shown[2]), Number(shown[3])], [lead.slug, lead.count, lead.out_of], entry.id);
+    assert.equal(shown[4], `${lead.count.toLocaleString("en-US")} of ${lead.out_of.toLocaleString("en-US")} ${lead.figures.out_of.unit}`, entry.id);
+  }
+  assert.ok(rows.get("comment-time-and-early-signing").includes(">127 of 2,402 notices</b>") || leadsDoc.leads["comment-under-7-days"].count !== 127);
+  // A count equal to what it is out of is never a headline, even when the question does not turn it off.
+  const full = structuredClone(leadsDoc);
+  const fullLead = full.leads[questionsDoc.questions[0].leads[0]];
+  fullLead.count = fullLead.out_of;
+  fullLead.figures.count.value = fullLead.out_of;
+  assert.equal(buildLeadQuestionsView(questionsDoc, full, investigateDoc).questions[0].headline, null);
+  const wrong = { ...questionsDoc, questions: [{ ...questionsDoc.questions[0], headline: true }, ...questionsDoc.questions.slice(1)] };
+  assert.throws(() => buildLeadQuestionsView(wrong, leadsDoc, investigateDoc), /headline may only be set to false/);
 });
