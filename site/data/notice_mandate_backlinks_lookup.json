@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.notice_mandate_backlinks.v1",
   "method": "notice_mandate_backlinks_v1",
-  "generated_at": "2026-12-31T16:55:54.742Z",
+  "generated_at": "2026-12-31T18:54:49.963Z",
   "counts": {
     "notices": 10,
     "edges": 10,
