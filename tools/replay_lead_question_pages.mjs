@@ -5,16 +5,20 @@
  * One command (`node tools/replay_lead_question_pages.mjs`) freezes the real
  * inputs by content hash and compares, offline:
  *
- *   before  The question page as it was published at the base revision
- *           (site/leads/questions/index.html read from that revision).
- *   after   /leads/questions/ and /leads/questions/all/ rendered now by the
- *           one renderer from the three data files.
+ *   before  The full text of every question as it was published at the base
+ *           revision (site/leads/questions/all/index.html read from that
+ *           revision).
+ *   after   /leads/questions/ (the index that opens in place) and
+ *           /leads/questions/all/ rendered now by the one renderer from the
+ *           three data files.
  *
- * Each question card and each earlier checked entry is one compared item: its
- * HTML must be byte-identical on all three pages. Every lead figure printed on
- * both rendered pages must equal site/data/leads.json. Lines that differ
- * outside the items are listed with examples; they are the address-specific
- * lines (title, canonical address, breadcrumb, the link between the pages).
+ * On /leads/questions/all/ each question card and each earlier checked entry
+ * is one compared item: its HTML must be byte-identical to the base page. On
+ * /leads/questions/ every question must keep its id and its place, every lead
+ * line must carry the count, the out-of figure and the read date the base page
+ * printed for that lead, and every earlier checked entry must be
+ * byte-identical. Every lead figure printed on both rendered pages must equal
+ * site/data/leads.json.
  *
  * --write stores the receipt; --check reruns and fails on a difference. The
  * run time is recorded but never compared.
@@ -39,7 +43,7 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "
 export const RECEIPT_PATH = "test/fixtures/lead-question-pages-replay/replay-receipt.json";
 export const RECEIPT_SCHEMA = "cityscroll.pinned_replay_receipt.v1";
 export const COMMAND = "node tools/replay_lead_question_pages.mjs --check";
-export const BASE_PAGE_PATH = "site/leads/questions/index.html";
+export const BASE_PAGE_PATH = "site/leads/questions/all/index.html";
 export const INPUT_PATHS = Object.freeze([
   "site/data/lead_questions.json",
   "site/data/leads.json",
@@ -49,7 +53,8 @@ const EXAMPLE_LIMIT = 8;
 
 export const NOT_ESTABLISHED = Object.freeze([
   "What a deployed address answers: the replay renders offline under Node.js and makes no request, so the 200 answer of the published address is read back separately after deployment.",
-  "Accessibility and layout in a browser: the replay compares HTML text, not a rendered page; the browser accessibility check covers that.",
+  "Layout and behaviour in a browser: the replay compares HTML text, not a rendered page. Heights, control sizes, the record chips, links to a question id, print and the page without scripts are measured by the browser check test/functional/35_question_index.py.",
+  "That the short sentences say the same thing as the long ones: the replay checks their figures and length, not their wording.",
   "Figures in the earlier checked entries: those come from site/data/investigate_questions.json, not the lead file, and are compared only as item HTML between the pages.",
   "Later data: the receipt is pinned to the input hashes it names; a refreshed lead file needs a new run.",
 ]);
@@ -177,6 +182,90 @@ function lineDifferences(reference, candidate) {
   return { count: changed.length, line_count: [before.length, after.length], examples: changed.slice(0, EXAMPLE_LIMIT) };
 }
 
+/** Every row of the index, keyed by question id, in page order. */
+export function indexRows(html) {
+  const pairs = stretches(html, '<li class="question-row"', "</details></li>").map((row) => [attribute(row.slice(0, row.indexOf(">") + 1), "data-question-row"), row]);
+  const rows = new Map(pairs);
+  if (rows.size !== pairs.length) throw new Error("A question appears twice on the index");
+  return rows;
+}
+
+const leadLines = (html) => stretches(html, "<li data-lead-ref=", "</li>");
+const readDay = (line) => between(line, '<time datetime="', '"')?.value ?? null;
+
+/** Every figure one index row prints, against the lead file. */
+function indexLineChecks(key, line, leadsDoc) {
+  const slug = attribute(line, "data-lead-ref");
+  const figures = leadsDoc.leads[slug]?.figures || {};
+  const named = stretches(line, "<span data-read-figure=", "</span>").map((figure) => {
+    const name = attribute(figure, "data-read-figure");
+    return checkFigure(key, slug, name, shownFigure(figure, "data-read-value"), figures[name]?.value, false);
+  });
+  return [...leadRowChecks(key, line, leadsDoc), ...named];
+}
+
+function indexRowChecks(key, row, leadsDoc) {
+  const checks = leadLines(row).flatMap((line) => indexLineChecks(key, line, leadsDoc));
+  const headline = between(row, "<b data-headline-lead=", "</b>");
+  if (headline) {
+    const tag = `<b data-headline-lead=${headline.value}`;
+    const slug = attribute(tag.replace("<b", "<b "), "data-headline-lead");
+    const published = leadsDoc.leads[slug];
+    const unit = published?.figures?.out_of?.unit || published?.figures?.count?.unit;
+    const expected = published ? `${published.count.toLocaleString("en-US")} of ${published.out_of.toLocaleString("en-US")} ${unit}` : null;
+    const text = tag.slice(tag.indexOf(">") + 1);
+    const same = published && published.count !== published.out_of && text === expected
+      && Number(attribute(tag, "data-headline-count")) === published.count && Number(attribute(tag, "data-headline-out-of")) === published.out_of;
+    checks.push(same ? null : { item: key, lead: slug, figure: "headline", shown: text, published: expected });
+  }
+  return checks;
+}
+
+/** Compare every lead figure printed on the index with the lead file. */
+export function compareIndexFigures(html, leadsDoc) {
+  const checks = [...indexRows(html)].flatMap(([id, row]) => indexRowChecks(`question:${id}`, row, leadsDoc));
+  return { compared: checks.length, differences: checks.filter(Boolean) };
+}
+
+/** What a card or a row says about each of its leads: the lead, its count, what it is out of and the read date. */
+const leadFact = (line) => [attribute(line, "data-lead-ref"), shownFigure(line, "data-lead-count")?.text, shownFigure(line, "data-lead-out-of")?.text, readDay(line)].join(" | ");
+const leadFacts = (html) => leadLines(html).map(leadFact);
+
+/**
+ * The index against the base page: the same questions in the same order, and
+ * for each lead of each question the count, the out-of figure and the read
+ * date the base page printed; the earlier checked entries byte for byte.
+ */
+function compareIndexToBase(baseItems, html) {
+  const rows = indexRows(html);
+  const folded = pageItems(html);
+  const differences = [];
+  let leadLinesCompared = 0;
+  const baseQuestions = [...baseItems.keys()].filter((key) => key.startsWith("question:"));
+  for (const key of baseQuestions) {
+    const row = rows.get(key.slice("question:".length));
+    if (!row) {
+      differences.push({ item: key, missing: true });
+      continue;
+    }
+    const before = leadFacts(baseItems.get(key));
+    const after = leadFacts(row);
+    leadLinesCompared += before.length;
+    if (before.join("\n") !== after.join("\n")) differences.push({ item: key, before, after });
+  }
+  for (const [key, entry] of baseItems) {
+    if (!key.startsWith("question:") && folded.get(key) !== entry) differences.push({ item: key, in_candidate: folded.has(key) });
+  }
+  const order = (keys) => keys.join("\n");
+  return {
+    compared: baseItems.size,
+    lead_lines_compared: leadLinesCompared,
+    differences,
+    same_order: order(baseQuestions) === order([...rows.keys()].map((id) => `question:${id}`))
+      && order([...baseItems.keys()].filter((key) => !key.startsWith("question:"))) === order([...folded.keys()]),
+  };
+}
+
 const anchorsMissing = (html, ids) => ids.filter((id) => !html.includes(` id="${id}"`));
 const closedDetails = (html) => stretches(html, "<details", ">").filter((tag) => !tag.includes(" open")).length;
 
@@ -189,29 +278,46 @@ export function replayQuestionPages({ questionsText, leadsText, investigateText,
   const all = renderLeadQuestionsPage({ questionsDoc, leadsDoc, investigateDoc, allOnOnePage: true });
   const baseItems = pageItems(basePage);
   const ids = questionsDoc.questions.map((entry) => entry.id);
-  const pages = {};
-  for (const [address, html, canonical] of [[LEAD_QUESTIONS_PATH, index, LEAD_QUESTIONS_URL], [LEAD_QUESTIONS_ALL_PATH, all, LEAD_QUESTIONS_ALL_URL]]) {
-    pages[address] = {
-      sha256: sha256(html),
-      bytes: Buffer.byteLength(html),
-      canonical_to_itself: html.includes(`<link rel="canonical" href="${canonical}">`),
-      question_anchors_missing: anchorsMissing(html, ids),
-      closed_questions: closedDetails(html),
-      items_against_base_page: compareItems(baseItems, pageItems(html)),
-      figures_against_lead_file: compareFigures(html, leadsDoc),
-      lines_differing_from_base_page: lineDifferences(basePage, html),
-    };
-  }
+  const rows = indexRows(index);
+  const pages = {
+    [LEAD_QUESTIONS_PATH]: {
+      sha256: sha256(index),
+      bytes: Buffer.byteLength(index),
+      canonical_to_itself: index.includes(`<link rel="canonical" href="${LEAD_QUESTIONS_URL}">`),
+      question_anchors_missing: anchorsMissing(index, ids),
+      rows: rows.size,
+      rows_open_as_loaded: [...rows.values()].filter((row) => row.includes("<details open>")).length,
+      first_row_open: [...rows.values()][0]?.includes("<details open>") ?? false,
+      headlines_shown: [...rows.values()].filter((row) => row.includes("<b data-headline-lead=")).length,
+      rows_against_base_page: compareIndexToBase(baseItems, index),
+      figures_against_lead_file: compareIndexFigures(index, leadsDoc),
+    },
+    [LEAD_QUESTIONS_ALL_PATH]: {
+      sha256: sha256(all),
+      bytes: Buffer.byteLength(all),
+      canonical_to_itself: all.includes(`<link rel="canonical" href="${LEAD_QUESTIONS_ALL_URL}">`),
+      question_anchors_missing: anchorsMissing(all, ids),
+      closed_questions: closedDetails(all),
+      items_against_base_page: compareItems(baseItems, pageItems(all)),
+      figures_against_lead_file: compareFigures(all, leadsDoc),
+      lines_differing_from_base_page: lineDifferences(basePage, all),
+    },
+  };
   const linkToAll = stretches(index, `<a href="${LEAD_QUESTIONS_ALL_PATH}"`, "</a>").filter((link) => link.endsWith(">All on one page</a>")).length;
   const failures = [];
   for (const [address, page] of Object.entries(pages)) {
     if (!page.canonical_to_itself) failures.push(`${address}: not canonical to itself`);
     if (page.question_anchors_missing.length) failures.push(`${address}: question anchors missing`);
-    if (page.closed_questions) failures.push(`${address}: a question is closed`);
-    if (page.items_against_base_page.differences.length || !page.items_against_base_page.same_order) failures.push(`${address}: items differ from the base page`);
     if (page.figures_against_lead_file.differences.length) failures.push(`${address}: a figure differs from the lead file`);
     if (page.figures_against_lead_file.compared === 0) failures.push(`${address}: no figure was compared`);
   }
+  const indexPage = pages[LEAD_QUESTIONS_PATH];
+  const allPage = pages[LEAD_QUESTIONS_ALL_PATH];
+  if (indexPage.rows !== ids.length) failures.push(`${LEAD_QUESTIONS_PATH}: ${indexPage.rows} rows for ${ids.length} questions`);
+  if (!indexPage.first_row_open || indexPage.rows_open_as_loaded !== 1) failures.push(`${LEAD_QUESTIONS_PATH}: exactly the first row must be open as loaded`);
+  if (indexPage.rows_against_base_page.differences.length || !indexPage.rows_against_base_page.same_order) failures.push(`${LEAD_QUESTIONS_PATH}: rows differ from the base page`);
+  if (allPage.closed_questions) failures.push(`${LEAD_QUESTIONS_ALL_PATH}: a question is closed`);
+  if (allPage.items_against_base_page.differences.length || !allPage.items_against_base_page.same_order) failures.push(`${LEAD_QUESTIONS_ALL_PATH}: items differ from the base page`);
   if (linkToAll !== 1) failures.push(`${LEAD_QUESTIONS_PATH}: expected one 'All on one page' link, found ${linkToAll}`);
   return {
     items_compared: baseItems.size,
@@ -235,7 +341,7 @@ export function buildReceipt({ baseRevision, root = ROOT, read = readAt } = {}) 
   const result = replayQuestionPages({ questionsText: texts[0], leadsText: texts[1], investigateText: texts[2], basePage });
   return {
     schema: RECEIPT_SCHEMA,
-    subject: "The full text of every question at /leads/questions/all/, built by the renderer of /leads/questions/ from the same data files",
+    subject: "The question page as a short index that opens in place, with the full text of every question kept unchanged at /leads/questions/all/",
     base_revision: baseRevision,
     command: COMMAND,
     sides: {
@@ -269,7 +375,7 @@ function main(argv) {
     console.error(`${RECEIPT_PATH} does not match this run; rerun with --write and review the difference`);
     process.exitCode = 1;
   }
-  console.log(`${receipt.verdict}: ${receipt.items_compared} items compared on each of two pages against the base page in ${receipt.run_time_ms} ms`);
+  console.log(`${receipt.verdict}: ${receipt.items_compared} items compared on each of two pages against the base page, ${receipt.pages[LEAD_QUESTIONS_PATH].rows_against_base_page.lead_lines_compared} lead lines on the index, in ${receipt.run_time_ms} ms`);
   for (const failure of receipt.failures) console.error(failure);
   if (receipt.verdict !== "pass") process.exitCode = 1;
 }

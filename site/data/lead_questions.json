@@ -16,10 +16,12 @@
       "read_already": [
         {
           "lead": "comment-under-7-days",
+          "short": "{count} contract notices left less than {minimum_days} days to comment",
           "text": "Publication day against the printed comment deadline, for every comment notice on a proposed award: {count} of {out_of} left less than {minimum_days} days."
         },
         {
           "lead": "short-deadlines",
+          "short": "{count} City Record notices gave a week or less before their due date",
           "text": "Publication day against the due date, for every City Record notice that states one: {count} of {out_of} gave a week or less."
         }
       ],
@@ -42,13 +44,16 @@
         "comment-under-7-days"
       ],
       "state": "ready",
+      "headline": false,
       "read_already": [
         {
           "lead": "registered-before-solicitation",
+          "short": "{count} contracts were registered before their solicitation was printed",
           "text": "Registration date against the day the solicitation was printed, for every contract matched to a solicitation notice: {count} of {out_of} were registered first."
         },
         {
           "lead": "retroactive-registration",
+          "short": "{count} contracts were registered after their stated end date",
           "text": "Registration date against the stated end date, for every prime contract outside master-agreement pools: {count} of {out_of} were registered after the end date."
         }
       ],
@@ -73,10 +78,12 @@
       "read_already": [
         {
           "lead": "notice-and-checkbook-amounts",
+          "short": "{count} awards carry one amount in the City Record and another in Checkbook NYC",
           "text": "Amount in the award notice against the amount in Checkbook NYC, for every notice matched one to one with a registered contract: {count} of {out_of} differ. {multi_lot} contract numbers shared by several notices are set apart."
         },
         {
           "lead": "two-award-methods",
+          "short": "{count} contract numbers are competitive in the City Record and non-competitive in Checkbook NYC",
           "text": "Selection method in the notice against the award method in Checkbook NYC: {count} of {out_of} contract numbers are competitive in one and non-competitive in the other."
         }
       ],
@@ -101,14 +108,17 @@
       "read_already": [
         {
           "lead": "paid-over-the-limit",
+          "short": "{count} contracts were paid more in one fiscal year than the contract allows",
           "text": "Payments in one fiscal year against the contract's current amount: {count} contracts were paid more in the year than the contract allows."
         },
         {
           "lead": "paid-long-after-end",
+          "short": "{count} contracts drew repeated payments more than {threshold_days} days after their end date",
           "text": "Payment issue dates against the contract end date: {count} of {out_of} contracts drew repeated payments more than {threshold_days} days after the end date."
         },
         {
           "lead": "reversed-and-repaid",
+          "short": "{count} contract and payee pairs show a payment cancelled and issued again for the same amount",
           "text": "Negative payment lines against later payments to the same payee: {count} of {out_of} contract and payee pairs show a payment cancelled and issued again for the same amount."
         }
       ],
@@ -133,14 +143,17 @@
       "read_already": [
         {
           "lead": "awards-without-competition",
+          "short": "{count} agencies show a rising or sustained share of contracts awarded without competition",
           "text": "Each agency's share of contracts awarded without competition, year by year: {count} of {out_of} agencies show a rising or sustained share."
         },
         {
           "lead": "repeat-renewals",
+          "short": "{count} chains of renewals run to three or more terms",
           "text": "Renewals linked into chains: {count} of {out_of} chains run to three or more terms."
         },
         {
           "lead": "20000-dollar-orders",
+          "short": "{count} micropurchase orders were for exactly ${limit}",
           "text": "Micropurchase orders close to the limit: {count} of {out_of} are for exactly the limit."
         }
       ],
@@ -164,21 +177,26 @@
         "missing-subcontractors"
       ],
       "state": "ready",
+      "headline": false,
       "read_already": [
         {
           "lead": "one-bidder",
+          "short": "{count} solicitations drew a single bidder",
           "text": "Bid tabulations of DOT, DEP and DCAS: {out_of} solicitations have a whole list of bidders, and {count} drew a single bidder."
         },
         {
           "lead": "loser-then-subcontractor",
+          "short": "{count} losing bidders were later named as a subcontractor under the winner",
           "text": "Losing bidders against the subcontractors the winner reported in Checkbook NYC: {bids_checked} losing bids checked, {count} matches found, each with its match label."
         },
         {
           "lead": "missing-subcontractors",
+          "short": "{count} contracts declared as having subcontractors report none",
           "text": "Subcontractor disclosures: {count} of {out_of} prime contracts declared as having subcontractors report none."
         },
         {
           "lead": "vendor-connections",
+          "short": "{count} pairs of City vendors share a principal, a phone number, an address or another published fact",
           "text": "Vendors that share a principal, a phone number, an address or another published fact: {count} pairs among {vendors} vendors."
         }
       ],
@@ -204,14 +222,17 @@
       "read_already": [
         {
           "lead": "leased-lots-no-owner",
+          "short": "{count} lots the City leases have no owner named in any file",
           "text": "The City leased-property file beside MapPLUTO and ACRIS deeds: {count} of {out_of} leased lots have no owner named in any file."
         },
         {
           "lead": "sold-before-the-lease",
+          "short": "{count} deeds were recorded in the year before a lease, or another City action, on the same lot",
           "text": "Deed recording dates against recorded leases and other City actions on the same lot: {count} of {out_of} deeds were recorded in the year before."
         },
         {
           "lead": "landlord-also-owner",
+          "short": "{count} City lease contracts name a vendor whose name is also a lot owner's name",
           "text": "Lot owners' names against the vendors of Checkbook NYC lease contracts: {count} of {out_of} lease contracts name a vendor whose name is also a lot owner's."
         }
       ],
@@ -234,6 +255,7 @@
       "read_already": [
         {
           "lead": "leased-and-vacant",
+          "short": "{count} lots the City leases are vacant land, or hold no building, in the parcel file",
           "text": "The lot's leased status in the City property file against its land-use and building-area fields in MapPLUTO: {count} leased lots are vacant land or hold no building."
         }
       ],
@@ -256,6 +278,7 @@
       "read_already": [
         {
           "lead": "nonprofit-owns-leased-lot",
+          "short": "{count} matches tie a nonprofit vendor, its officer or a related organization to the owner of a City-leased lot",
           "text": "Officers and related organizations on the federal tax returns of {organizations} nonprofit vendors against the owners of {lots_checked} leased lots: {out_of} name matches examined, {count} kept as accepted or candidate."
         }
       ],
@@ -280,14 +303,17 @@
       "read_already": [
         {
           "lead": "child-care-unsafe-building",
+          "short": "{count} City-funded child care sites are on a lot with an active unsafe-building violation",
           "text": "Child care sites' lots against Department of Buildings violations: {count} of {out_of} City-funded sites are on a lot with an active unsafe-building violation."
         },
         {
           "lead": "child-care-expired-permit",
+          "short": "{count} City-funded child care sites show an expired permit in the inspection register",
           "text": "The same sites against the health inspection register: {count} show an expired permit, and {absent} are absent from the active list."
         },
         {
           "lead": "leased-with-hazard-violations",
+          "short": "{count} lots the City leases have an open hazardous housing violation",
           "text": "Leased lots against open hazardous housing violations: {count} of {out_of} lots."
         }
       ],
@@ -310,6 +336,7 @@
       "read_already": [
         {
           "lead": "nonprofit-government-grants",
+          "short": "{count} nonprofit vendors draw more than four fifths of their revenue from government grants",
           "text": "Government grants as a share of revenue on each federal tax return: {count} of {out_of} nonprofit vendors draw more than four fifths of their revenue from them."
         }
       ],
@@ -333,6 +360,7 @@
       "read_already": [
         {
           "lead": "lobbying-and-awards",
+          "short": "{count} pairs of a lobbying client and an agency it lobbied show an award to a same-named vendor",
           "text": "Lobbying clients and the agencies their reports name against awards by those agencies: {count} of {out_of} client and agency pairs show an award to a vendor of the same name, among {awards_read} awards read, each with its match label."
         }
       ],
@@ -355,6 +383,7 @@
       "read_already": [
         {
           "lead": "former-managers-as-principals",
+          "short": "{count} name matches tie a former senior City employee to a principal of a City vendor",
           "text": "{officials} senior City payroll records against the principals of City vendors: {out_of} name matches and shared names, {count} with an agency and a later date that agree."
         }
       ],
@@ -378,10 +407,12 @@
       "read_already": [
         {
           "lead": "exclusion-lists",
+          "short": "{count} City vendor names also appear on an exclusion or debarment list",
           "text": "{out_of} City vendor names against {list_records} exclusion and debarment records: {count} names appear on a list. Each is a name match, because the lists share no identifier with the City's."
         },
         {
           "lead": "audit-follow-up",
+          "short": "{count} audit recommendations are open or not implemented",
           "text": "The Comptroller's audit recommendation tracker: {count} of {out_of} recommendations are open or not implemented."
         }
       ],
@@ -406,6 +437,7 @@
       "read_already": [
         {
           "lead": "concentrated-markets",
+          "short": "{count} agency markets are highly concentrated in a few vendors",
           "text": "Each vendor's share of contract dollars in every market of one agency and one industry, with public bodies and utilities set apart: {count} of {out_of} markets are highly concentrated."
         }
       ],
@@ -429,10 +461,12 @@
       "read_already": [
         {
           "lead": "landlords-who-lobby",
+          "short": "{count} City-leased lots have an owner whose name is a lobbying client's, with reports naming an agency on the lot",
           "text": "Owners of record of City-leased lots against lobbying clients and the agencies their reports name: {count} of {out_of} lots have an owner whose name is a client's, where a report names the lease agency or an agency on the lot. Of {judged_sample_drawn} name matches judged by hand, {judged_sample_false_matches} were false."
         },
         {
           "lead": "lobbied-before-the-lease",
+          "short": "{count} name-matched owners have a report naming an agency of the lot in the two years before a registered lease",
           "text": "Report periods against the days leases were registered under the same name: {count} of {out_of} owners have a report naming an agency of the lot in the two years before a registration, {with_a_report_naming_a_lease_in_the_two_years_before} of them with a report that uses a word for a lease. {with_a_registered_lease} owners have a registered lease at all, and {leases_naming_the_lot} of their {leases_registered} leases name the lot."
         }
       ],
@@ -456,6 +490,7 @@
       "read_already": [
         {
           "lead": "paid-while-ordered-vacated",
+          "short": "{count} lots under a vacate order have a City lease or child care contract paid during the order",
           "text": "Vacate orders from Housing and Buildings against payment dates on leases and child care contracts tied to the same lot: {count} of {out_of} lots under an order have a tied contract that was paid while the order was in force. {paid_under_a_partial_order_only} of them were under an order for part of a building, and {paid_only_through_a_contract_of_several_lots} were paid only through a contract that also covers other lots or sites. {whole_building_and_that_lot_alone} pair a whole-building order with a contract of that lot alone."
         }
       ],
@@ -479,10 +514,12 @@
       "read_already": [
         {
           "lead": "donors-with-agency-contracts",
+          "short": "{count} campaign donors are principals of an organization with a contract from an agency their Council member's committee covers",
           "text": "Campaign contributions against the listed principals of City vendors, their contracts, and the committees of the Council member who received the money: {count} of {out_of} donors who are listed principals of a vendor gave to a member sitting on a committee that covers an agency the vendor has a contract with. They gave to {members} members, and each match keeps its label."
         },
         {
           "lead": "donors-with-agency-contracts",
+          "short": "{count} campaign donors are principals of an organization with a contract from an agency their Council member's committee covers",
           "text": "Each such donor's total to the candidate against the lower limit for people doing business with the City: {over_the_limit} of {limit_compared} totals are above it after refunds, and refunds brought {brought_under_by_a_refund} more down to it."
         }
       ],

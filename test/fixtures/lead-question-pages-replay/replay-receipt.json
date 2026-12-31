@@ -1,23 +1,23 @@
 {
   "schema": "cityscroll.pinned_replay_receipt.v1",
-  "subject": "The full text of every question at /leads/questions/all/, built by the renderer of /leads/questions/ from the same data files",
-  "base_revision": "ba1654a1c1d37b6fd7733e6e7d336ac296276048",
+  "subject": "The question page as a short index that opens in place, with the full text of every question kept unchanged at /leads/questions/all/",
+  "base_revision": "df4d097c65415fbbc99d24f08328c33d87aff967",
   "command": "node tools/replay_lead_question_pages.mjs --check",
   "sides": {
-    "before": "site/leads/questions/index.html as published at base_revision, frozen by the sha256 and size under inputs.base_page",
+    "before": "site/leads/questions/all/index.html as published at base_revision, frozen by the sha256 and size under inputs.base_page",
     "after": "/leads/questions/ and /leads/questions/all/ rendered from the data files frozen under inputs.data"
   },
   "inputs": {
     "base_page": {
-      "path": "site/leads/questions/index.html",
-      "sha256": "a3d7c5e15c19eec83f174b6484c276cdd0d29121050da9722885b6370e0f5aa5",
-      "bytes": 80846
+      "path": "site/leads/questions/all/index.html",
+      "sha256": "6e00c4ccd570203cba4bd7ab5be90a52f86f659dc9eb9dd0133c54e8acb1506b",
+      "bytes": 81026
     },
     "data": [
       {
         "path": "site/data/lead_questions.json",
-        "sha256": "2ebc2f8b7f57fff87c84e196ba7e55cdbd128a29a20896279a3590cf696c9702",
-        "bytes": 22542
+        "sha256": "617e18891f1624fb5530da0fcc7fe3ab18cdd3d89ffce5f67975b214adcc2ab3",
+        "bytes": 26303
       },
       {
         "path": "site/data/leads.json",
@@ -37,33 +37,23 @@
   "link_to_all_on_question_page": 1,
   "pages": {
     "/leads/questions/": {
-      "sha256": "0b1651dfea59bd5f7c5e66774a434aa47678b25a5a4717115e087700cebbd76d",
-      "bytes": 80930,
+      "sha256": "b14c62c499218f965858a2d9e6a768d5856456c7d3e5c8aed22c4daf62d687ad",
+      "bytes": 85660,
       "canonical_to_itself": true,
       "question_anchors_missing": [],
-      "closed_questions": 0,
-      "items_against_base_page": {
+      "rows": 18,
+      "rows_open_as_loaded": 1,
+      "first_row_open": true,
+      "headlines_shown": 16,
+      "rows_against_base_page": {
         "compared": 41,
+        "lead_lines_compared": 37,
         "differences": [],
         "same_order": true
       },
       "figures_against_lead_file": {
-        "compared": 161,
+        "compared": 127,
         "differences": []
-      },
-      "lines_differing_from_base_page": {
-        "count": 1,
-        "line_count": [
-          753,
-          753
-        ],
-        "examples": [
-          {
-            "line": 100,
-            "before": "<p>See something wrong? <a href=\"https://cityscroll.org/about.html#contact\">Tell us how to fix it</a></p>",
-            "after": "<p>See something wrong? <a href=\"https://cityscroll.org/about.html#contact\">Tell us how to fix it</a> · <a href=\"/leads/questions/all/\" data-lead-questions-all-link>All on one page</a></p>"
-          }
-        ]
       }
     },
     "/leads/questions/all/": {
@@ -82,43 +72,12 @@
         "differences": []
       },
       "lines_differing_from_base_page": {
-        "count": 6,
+        "count": 0,
         "line_count": [
           753,
           753
         ],
-        "examples": [
-          {
-            "line": 5,
-            "before": "<title>Suggested questions · Leads · CityScroll</title>",
-            "after": "<title>Suggested questions, all on one page · Leads · CityScroll</title>"
-          },
-          {
-            "line": 7,
-            "before": "<link rel=\"canonical\" href=\"https://cityscroll.org/leads/questions/\">",
-            "after": "<link rel=\"canonical\" href=\"https://cityscroll.org/leads/questions/all/\">"
-          },
-          {
-            "line": 75,
-            "before": "<meta property=\"og:title\" content=\"Suggested questions · Leads · CityScroll\">",
-            "after": "<meta property=\"og:title\" content=\"Suggested questions, all on one page · Leads · CityScroll\">"
-          },
-          {
-            "line": 77,
-            "before": "<meta property=\"og:url\" content=\"https://cityscroll.org/leads/questions/\">",
-            "after": "<meta property=\"og:url\" content=\"https://cityscroll.org/leads/questions/all/\">"
-          },
-          {
-            "line": 89,
-            "before": "<main id=\"main\" tabindex=\"-1\" data-lead-questions-page=\"1\">",
-            "after": "<main id=\"main\" tabindex=\"-1\" data-lead-questions-page=\"1\" data-lead-questions-all=\"1\">"
-          },
-          {
-            "line": 91,
-            "before": "<a href=\"/leads/\">Leads</a><span class=\"questions-crumb-sep\" aria-hidden=\"true\">›</span><span aria-current=\"page\">Suggested questions</span>",
-            "after": "<a href=\"/leads/\">Leads</a><span class=\"questions-crumb-sep\" aria-hidden=\"true\">›</span><a href=\"/leads/questions/\">Suggested questions</a><span class=\"questions-crumb-sep\" aria-hidden=\"true\">›</span><span aria-current=\"page\">All on one pag"
-          }
-        ]
+        "examples": []
       }
     }
   },
@@ -126,9 +85,10 @@
   "verdict": "pass",
   "not_established": [
     "What a deployed address answers: the replay renders offline under Node.js and makes no request, so the 200 answer of the published address is read back separately after deployment.",
-    "Accessibility and layout in a browser: the replay compares HTML text, not a rendered page; the browser accessibility check covers that.",
+    "Layout and behaviour in a browser: the replay compares HTML text, not a rendered page. Heights, control sizes, the record chips, links to a question id, print and the page without scripts are measured by the browser check test/functional/35_question_index.py.",
+    "That the short sentences say the same thing as the long ones: the replay checks their figures and length, not their wording.",
     "Figures in the earlier checked entries: those come from site/data/investigate_questions.json, not the lead file, and are compared only as item HTML between the pages.",
     "Later data: the receipt is pinned to the input hashes it names; a refreshed lead file needs a new run."
   ],
-  "run_time_ms": 96
+  "run_time_ms": 47
 }
