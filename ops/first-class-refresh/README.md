@@ -778,6 +778,8 @@ runs the steps without the checks (`--rebuild-only`), and
 `tools/hold_back_failed_steps.mjs --plan` names the steps that failed and the
 datasets each one reads. Those datasets go back to their committed copies, the
 failed step keeps its previous output (`--keep-steps`), and the steps run again.
+The earlier steps it is built from are kept with it, or their new stamps would
+not match.
 A step skipped because the night could not acquire its input counts as failed
 too. The receipt marks that skip `blocked_by_input`, because a dataset can share
 its name with a step: the exam lists and the exam step are both `staffing-exams`.
