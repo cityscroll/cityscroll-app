@@ -29,6 +29,8 @@ import { readRegistry, stepsToKeep } from "../../ops/first-class-refresh/rebuild
 import { sha256Hex } from "../../tools/lib/linked_release_generation.mjs";
 
 export const FAILED_STEP_REPLAY_RECEIPT = "test/fixtures/held-input-release/failed-step-replay-receipt.json";
+/** Set while the replay runs. The one test that reads the receipt waits, because the receipt is not written yet. */
+export const REPLAYING = "CITYSCROLL_FAILED_STEP_REPLAY";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const REBUILD = "ops/first-class-refresh/rebuild-committed-read-models.mjs";
 const REBUILD_RECEIPT = ".artifacts/first-class-rebuild-receipt.json";
@@ -63,7 +65,7 @@ function run(label, args) {
   const log = openSync(path.join(ROOT, LOGS, `${label}.log`), "w");
   try {
     return spawnSync(process.execPath, args, {
-      cwd: ROOT, stdio: ["ignore", log, log], env: { ...process.env, CITYSCROLL_VERIFY_TEST_CONCURRENCY: "2" },
+      cwd: ROOT, stdio: ["ignore", log, log], env: { ...process.env, CITYSCROLL_VERIFY_TEST_CONCURRENCY: "2", [REPLAYING]: "1" },
     }).status;
   } finally {
     closeSync(log);
