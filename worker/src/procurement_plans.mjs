@@ -3,7 +3,7 @@
 // provenance, shard pointers). Row pages are opt-in and capped. This module
 // never calls a publisher.
 
-import { readDataPlaneJson } from "./lib/data_plane_json.mjs";
+import { readServedJson } from "./lib/data_plane_json.mjs";
 
 export const PROCUREMENT_PLANS_SCHEMA = "cityscroll.procurement_plans.v1";
 export const PROCUREMENT_PLANS_INDEX_PATH = "/data/procurement_plan_index.json";
@@ -329,17 +329,8 @@ export function buildProcurementPlansPage(index, rows, { filters, limit, offset,
   return payload;
 }
 
-// The published files: the data store first (it holds the row shards), then the
-// public site (it holds the index). The Worker has no static-asset binding.
-async function publishedReader(env, path) {
-  const url = `https://cityscroll.org${path}`;
-  try {
-    return (await readDataPlaneJson(env, url)).payload;
-  } catch {
-    const response = await fetch(url, { headers: { Accept: "application/json" } });
-    return response.ok ? response.json() : null;
-  }
-}
+// The row shards are in the data store and the index is in the site build.
+const publishedReader = (env, path) => readServedJson(env, path).catch(() => null);
 
 export async function handleProcurementPlans(request, env, deps = {}) {
   if (request.method === "OPTIONS") {

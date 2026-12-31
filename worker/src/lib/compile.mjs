@@ -3,7 +3,7 @@
 // No model call — the filter was already compiled at subscribe time; this is deterministic replay.
 
 import { dateWindowEnd, hearingMatchesLocation } from "./hearings.mjs";
-import { readDataPlaneJson } from "./data_plane_json.mjs";
+import { readDataPlaneJson, readServedJson } from "./data_plane_json.mjs";
 // vendorStem lives in normalize.mjs (er-03); re-export for zero call-site churn.
 import { vendorStem } from "./normalize.mjs";
 import {
@@ -228,11 +228,8 @@ const DISTRICT_WEEKLY_DIGESTS = "https://cityscroll.org/data/district_weekly_dig
 const DISTRICT_ACTIVITY = "https://cityscroll.org/data/district_activity.json";
 const AGENCY_OBLIGATIONS = "https://cityscroll.org/data/agency_obligations_lookup.json";
 const CODE_PROVISION_WATCH_EVENTS = "https://cityscroll.org/data/code_provision_watch_events.json";
-// These two datasets left Git for the data store. A compiled query that still
-// has no in-process reader must not fetch their public addresses. District
-// geography and community-board queries carry routeReadModel and never reach
-// this set; mandate watches do, because they only have transformRows.
-const DATA_PLANE_JSON_URLS = new Set([AGENCY_OBLIGATIONS, DISTRICT_ACTIVITY]);
+// Files CityScroll publishes itself. Every one is read as its public address serves it.
+const SERVED_DATA = "https://cityscroll.org/data/";
 // additional_description_1 is fetched so a digest item can show WHY a keyword matched when
 // the term isn't in the title (see matchEvidence() in lib/digest.mjs) -- not otherwise shown.
 // type_of_notice_description + address/method feed digest action rails (handoffs).
@@ -516,8 +513,8 @@ export async function rowsForCompiledQuery(q, env, fetchImpl = fetch) {
     const { record } = await loadStaffingExams(env);
     const certification = q.needsExamCertification ? await loadExamCertificationConstellation(env) : null;
     rows = typeof q.transformRows === "function" ? q.transformRows(record, certification) : (record.exams || []);
-  } else if (DATA_PLANE_JSON_URLS.has(q.url)) {
-    const { payload } = await readDataPlaneJson(env, q.url);
+  } else if (String(q.url).startsWith(SERVED_DATA)) {
+    const payload = await readServedJson(env, q.url, { fetchImpl });
     rows = typeof q.transformRows === "function" ? q.transformRows(payload) : payload;
   } else {
     const r = await fetchImpl(`${q.url}?${new URLSearchParams(q.params || {}).toString()}`);

@@ -97,11 +97,9 @@ function compiledQueryLeak(source, bindings, moved) {
   }
   const leaks = [];
   const covered = new Set();
-  const setMatch = source.match(/new Set\(\[([^\]]+)\]\)/);
-  if (setMatch && source.includes("DATA_PLANE_JSON_URLS.has(q.url)") && source.includes("readDataPlaneJson(env, q.url)")) {
-    for (const name of setMatch[1].split(",").map((part) => part.trim()).filter(Boolean)) {
-      if (bindings.has(name)) covered.add(name);
-    }
+  // One branch reads every address under the site's data folder with the shared reader.
+  if (source.includes("String(q.url).startsWith(SERVED_DATA)") && source.includes("readServedJson(env, q.url")) {
+    for (const name of bindings.keys()) covered.add(name);
   }
   if (/q\.url\s*===\s*STAFFING_EXAMS/.test(source) && !/fetch(?:Impl)?\s*\(\s*STAFFING_EXAMS/.test(source)) {
     covered.add("STAFFING_EXAMS");
