@@ -42,7 +42,7 @@ test("the page shows the dates the connector tools and release heads return, and
       if (reading.files) {
         for (const kind of reading.kinds) {
           const row = served.find((candidate) => candidate.kind === kind);
-          assert.ok(row?.last_read_at || !existsSync(committedPath(reading.files[kind].path)), `${kind} says when its file was read`);
+          assert.ok(row?.last_read_at || row?.inputs || !existsSync(committedPath(reading.files[kind].path)), `${kind} says when its file was read`);
         }
         continue;
       }
@@ -171,8 +171,10 @@ test("a row built from several sources is as old as the oldest, and each source 
   assert.equal((await rowAt(served, {})).state, "behind", "the daily source was not asked");
   // A source with no day of its own leaves the row unchecked, even when the rest are fresh.
   const undated = await rowAt({ ...served, awards: undefined });
-  assert.deepEqual([undated.last_read_at, undated.state], ["2026-12-25", "unknown"]);
-  assert.match(renderRecordDatesPage(recordDateRows([undated])), /Contract awards \(no date yet\)/);
+  assert.deepEqual([undated.last_read_at, undated.state], [null, "unknown"]);
+  const shown = renderRecordDatesPage(recordDateRows([undated])).split("<tr ").find((part) => part.includes('data-record-kind="council_funding"'));
+  assert.match(shown, /Not known<br>Built from Lobbying reports \(December 30, 2026\), .*Contract awards \(no date yet\)\..*Could not check/s);
+  assert.doesNotMatch(shown, /<time/);
   // The site build holds an older copy: each source takes its older day, and the page is named as the one behind.
   const page = { agencies: { parks: { as_of: { ...served, awards: "2026-12-10" } } } };
   const twice = await rowAt(served, undefined, async (path) => (path === "/data/agency_lobbying_funding_by_agency.json" ? page : null));
@@ -399,6 +401,16 @@ test("the sale estimate is dated by the estimate the site serves, not by the not
   assert.deepEqual([row.last_read_at.slice(0, 10), row.state], ["2026-08-03", "behind"]);
 });
 
+// On December 31, 2026 the tax lots row said December 31 beside "Could not check". That was the time its file was put together.
+test("the tax lots row shows no date until every source behind it has one", () => {
+  const row = (sourceChecks) => renderRecordDatesPage(recordDateRows(recordDatesForAnswer("search_federated",
+    { coverage: { by_lens: { parcels: { lens: "parcels", matched_count: 1, state: "matched", as_of: "2026-12-31T18:46:44.250Z" } } } },
+    { nowMs: Date.parse("2026-12-31T21:33:00Z"), sourceChecks }))).split("<tr ").find((part) => part.includes('data-record-kind="parcels"'));
+  assert.match(row({}), /Not known.*Could not check/s);
+  assert.doesNotMatch(row({}), /<time/);
+  assert.match(row({ "city-garden-lots": { checked_at: "2026-12-31T01:00:00Z" } }), /<time datetime="2026-12-31T01:00:00Z">December 30, 2026<\/time>.*Current/s);
+});
+
 test("a file kept with the site gives the date written in it, and one that is missing stays unchecked", async () => {
   const request = new Request("https://api.cityscroll.org/record-dates?of=site-files");
   const readFile = async (path) => {
@@ -410,7 +422,7 @@ test("a file kept with the site gives the date written in it, and one that is mi
   const states = Object.fromEntries((await response.json()).record_dates.map((row) => [row.kind, [row.last_read_at, row.state]]));
   assert.equal(response.headers.get("cache-control"), "no-store");
   assert.deepEqual(states.board_minutes_check, ["2026-09-06", "behind"]);
-  assert.deepEqual(states.construction_notice_projects, ["2026-12-30", "unknown"], "two of its three sources have no day yet");
+  assert.deepEqual(states.construction_notice_projects, [null, "unknown"], "two of its three sources have no day yet");
   assert.deepEqual(states.rule_timing_estimate, [null, "unknown"]);
 });
 

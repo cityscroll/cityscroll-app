@@ -194,11 +194,12 @@ test("a search that finds nothing says how old the copies it looked in are", () 
   const exams = { coverage: { by_lens: { exams: lens("exams", 2, "2026-12-23", "matched") } } };
   const files = (day) => Object.fromEntries(["exam-schedule-history", "exam-notice-details", "exam-notice-fees"].map((id) => [id, { checked_at: day }]));
   assert.deepEqual(dates("search_federated", exams, { examsReadOn: "2026-12-28", sourceChecks: files("2026-12-29") }), [["exams", "2026-12-28", "current"]]);
-  // Each file behind the exam pages counts, and one with no day of its own leaves the date unchecked.
+  // Each file behind the exam pages counts, and one with no day of its own leaves the answer undated.
   assert.deepEqual(dates("search_federated", exams, { examsReadOn: "2026-12-28", sourceChecks: { ...files("2026-12-28"), "exam-notice-details": { checked_at: "2026-08-03" } } }), [["exams", "2026-08-03", "behind"]]);
-  assert.deepEqual(dates("search_federated", exams, { examsReadOn: "2026-12-28" }), [["exams", "2026-12-28", "unknown"]]);
+  assert.deepEqual(dates("search_federated", exams, { examsReadOn: "2026-12-28" }), [["exams", null, "unknown"]]);
   const lots = { coverage: { by_lens: { parcels: lens("parcels", 1, "2026-12-28T07:00:00Z", "matched") } } };
   assert.deepEqual(dates("search_federated", lots, { sourceChecks: { "city-garden-lots": { checked_at: "2026-12-29T01:00:00Z", publisher_changed_at: "2025-09-17T19:32:38Z" } } }), [["parcels", "2026-12-28T07:00:00Z", "current"]]);
+  assert.deepEqual(dates("search_federated", lots), [["parcels", null, "unknown"]]);
   // A code the City has not changed since December 14 is dated by the day it was last asked.
   const code = { coverage: { by_lens: { legal_code: lens("legal_code", 1, "2026-12-20T00:39:28Z", "matched") } } };
   assert.deepEqual(dates("search_federated", code), [["legal_code", "2026-12-20T00:39:28Z", "behind"]]);

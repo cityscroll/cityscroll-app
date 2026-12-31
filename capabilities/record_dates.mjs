@@ -366,7 +366,8 @@ export function inputsDate(id, inputs, { nowMs = Date.now() } = {}) {
     if (input.last_read_at && !(oldest && Date.parse(oldest) <= Date.parse(input.last_read_at))) oldest = input.last_read_at;
     if (input.state === "behind" || state === "current") state = input.state;
   }
-  return { ...recordDate(id, oldest, { nowMs }), state, inputs: held };
+  // A day beside "could not check" reads as the day we read it. Until every source has one, the row has none.
+  return { ...recordDate(id, state === "unknown" ? null : oldest, { nowMs }), state, inputs: held };
 }
 
 /** The checks behind the rows a search can date, by the name the check file gives each source. */
