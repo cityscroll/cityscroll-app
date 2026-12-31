@@ -33,6 +33,7 @@ import { AGENCY_ROUTE_CLASSIFICATIONS } from "../tools/lib/agency_route_classifi
 import { agencyPublisherCollisions, publisherAgencyRows } from "../tools/lib/agency_publisher_crosswalk.mjs";
 import {
   buildAgencyRouteIdentityReport,
+  publishedRedirects,
   candidateAgencyIds,
   previouslyPublishedAgencyIds,
 } from "../tools/build_agency_constellation_documents.mjs";
@@ -952,8 +953,10 @@ test("agency contracts render document notice links and vendor links for passpor
 // needed most when nothing uses the old address any longer.
 test("a published redirect is kept when no source uses the old id, for as long as its page exists", () => {
   const certified = (agency_id, agency_name) => ({ certification: { by_agency: [{ agency_id, agency_name, edge_count: 2 }] } });
-  const build = (sources, published) => buildAgencyRouteIdentityReport(sources, publisherRows, "unknown", published);
-  const published = { pageIds: new Set(["housing-authority"]), redirectIds: new Set(["n-y-c-housing-authority"]) };
+  const build = (sources, published) =>
+    buildAgencyRouteIdentityReport({ ...sources, published_redirects: publishedRedirects(published) }, publisherRows);
+  const reportOf = (...ids) => ({ aliases: ids.map((source_id) => ({ source_id })) });
+  const published = { pageIds: new Set(["housing-authority"]), report: reportOf("n-y-c-housing-authority") };
   const named = build(certified("n-y-c-housing-authority", "N.Y.C. Housing Authority"), published);
   const unnamed = build(certified("housing-authority", "Housing Authority"), published);
   assert.deepEqual(unnamed.aliases, [{
@@ -967,9 +970,9 @@ test("a published redirect is kept when no source uses the old id, for as long a
 
   const source = certified("housing-authority", "Housing Authority");
   assert.deepEqual(build(source, { ...published, pageIds: new Set() }).aliases, [], "its page is gone");
-  assert.deepEqual(build(source, { ...published, redirectIds: new Set() }).aliases, [], "it was never published");
+  assert.deepEqual(build(source, { ...published, report: reportOf() }).aliases, [], "it was never published");
   assert.deepEqual(
-    build(source, { ...published, redirectIds: new Set(["n-y-c-housing-authority", "never-reviewed"]) }).aliases,
+    build(source, { ...published, report: reportOf("n-y-c-housing-authority", "never-reviewed") }).aliases,
     unnamed.aliases, "nobody reviewed it",
   );
 });

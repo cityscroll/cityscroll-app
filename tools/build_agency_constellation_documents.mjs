@@ -103,6 +103,17 @@ export function previouslyPublishedAgencyIds(lookupPath = join(SITE, "data/agenc
 function readJson(path) {
   return JSON.parse(readFileSync(path, "utf8"));
 }
+
+/**
+ * The reviewed redirects this site already publishes. A redirect is a published
+ * address: it is needed most once every source has moved to the canonical id,
+ * so it stays for as long as its target page exists.
+ */
+export function publishedRedirects({ report = null, pageIds = new Set() } = {}) {
+  const published = new Set((report?.aliases || []).map((row) => row.source_id));
+  return AGENCY_ROUTE_CLASSIFICATIONS.filter((row) => row.classification === "alias_to_canonical"
+    && published.has(row.source_id) && pageIds.has(row.canonical_id));
+}
 import { readProcurementBrowsePopulation } from "./lib/procurement_browse_population_io.mjs";
 
 // Mandate predictions are timed against the obligations lookup's own vintage.
@@ -602,6 +613,10 @@ function activeAgencySources(sources) {
     current.sources = [...new Set([...current.sources, "exam_certification"])];
     rows.set(row.agency_id, current);
   }
+  // No source names these today, and the report does not say that one does.
+  for (const row of sources.published_redirects || []) {
+    if (!rows.has(row.source_id)) rows.set(row.source_id, { source_id: row.source_id, names: [row.source_name], sources: [] });
+  }
   return [...rows.values()].sort((left, right) => left.source_id.localeCompare(right.source_id));
 }
 
@@ -701,9 +716,13 @@ export function buildAgencyConstellationMaterialization(sources = loadSources())
     limit: 8,
   });
   vendorRollups.lobbying_vendor_stems = readLobbyingVendorStems();
+  const previouslyPublished = previouslyPublishedAgencyIds();
+  sources.published_redirects = publishedRedirects({
+    report: existsSync(IDENTITY_REPORT) ? readJson(IDENTITY_REPORT) : null,
+    pageIds: previouslyPublished,
+  });
   const identityReport = buildAgencyRouteIdentityReport(sources, publisherRows, generatedAt);
   const reconciledSources = reconcileAgencyConstellationSources(sources, publisherRows);
-  const previouslyPublished = previouslyPublishedAgencyIds();
   const byId = {};
   const documents = [];
 
