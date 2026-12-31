@@ -690,7 +690,7 @@
     },
     {
       "adapter_id": "mcp.browse_exams@1",
-      "adapter_semantic_sha256": "61addefa547e2c89e32198a096300dc6ec0d784d62dfb5ec66566c0d722ee5e0",
+      "adapter_semantic_sha256": "ee866ba58b7fd339de2622d580424b1a71807352c0cae203affc92a5b9c32096",
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -707,7 +707,7 @@
       },
       "calls": 1,
       "capability_reference": "exams.browse@1",
-      "direct_semantic_sha256": "61addefa547e2c89e32198a096300dc6ec0d784d62dfb5ec66566c0d722ee5e0",
+      "direct_semantic_sha256": "ee866ba58b7fd339de2622d580424b1a71807352c0cae203affc92a5b9c32096",
       "name": "browse_exams",
       "operation_class": "read",
       "parity": "pass",

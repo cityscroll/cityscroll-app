@@ -374,6 +374,25 @@ test("the DCAS open-exam check date is always shown, and a stale one is named st
   assert.match(noDate.html, /data-source-check="unknown"/);
 });
 
+test("the exam records are dated by the oldest file their pages are built from, not by the schedule alone", async () => {
+  const read = { "dcas-open-competitive": "2026-12-02", "dcas-active-civil-service-list": "2026-12-02", "dcas-noe-differentiators": "2026-12-02", "dcas-annual-exam-outcomes": "2026-07-28" };
+  const check = async (dates = {}, listAggregates = "2026-12-02") => (await examsPage("", examModel([exam("7030")], {
+    sources: Object.entries({ ...read, ...dates }).map(([id, on]) => ({ id, name: id, fetched_at: on, stale_after_days: id === "dcas-annual-exam-outcomes" ? 365 : 45 })),
+    list_aggregates: { source: { id: "dcas-active-civil-service-list", name: "list counts", fetched_at: listAggregates, stale_after_days: 3 } },
+  }))).result.source_check;
+  const oldest = ({ oldest_file: file, oldest_file_read_on: on }) => [file, on];
+  assert.deepEqual(oldest(await check()), ["dcas-open-competitive", "2026-12-02"], "a yearly report inside its year does not date the row");
+  // The night of December 27, 2026: one file was four days older than the rest and the row hid it.
+  const mixed = await check({}, "2026-11-28");
+  assert.deepEqual(oldest(mixed), ["list counts", "2026-11-28"]);
+  assert.equal(mixed.checked_on, "2026-12-02");
+  // Three files were last read in August and November, inside limits of 45 and 95 days. No limit hides them now.
+  for (const id of ["dcas-noe-differentiators", "dcas-noe-fee-salary-densify", "dcas-annual-schedule-history"]) {
+    assert.deepEqual(oldest(await check({ [id]: "2026-12-01" })), [id, "2026-12-01"]);
+  }
+  assert.deepEqual(oldest(await check({ "dcas-active-civil-service-list": null })), ["dcas-active-civil-service-list", null]);
+});
+
 test("Exams paging is bounded to 25 and the status bar counts what each status would return", async () => {
   const first = await examsPage("");
   assert.equal(first.result.results.length, 25);

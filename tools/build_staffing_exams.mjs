@@ -37,6 +37,7 @@ import {
   examFormatFromNoeText,
   testMethodLabel,
 } from "../worker/src/lib/noe_differentiators.mjs";
+import { refreshNoticeDetails } from "./build_noe_differentiators.mjs";
 import { refreshOasysExamMap } from "./build_oasys_exam_map.mjs";
 import {
   applyNoeDifferentiatorRecord,
@@ -1381,6 +1382,64 @@ export async function refreshOpenCompetitiveSnapshot({ fetchedAt } = {}) {
   return { refreshed: true, receipt };
 }
 
+/**
+ * The fees and salaries typed in from DCAS notices are current while no notice has changed since they were
+ * read. DCAS gives each file's last change, so one question per notice settles it, at least a second apart.
+ * A changed notice leaves the date alone: its amounts have to be read again. A notice DCAS has taken down
+ * can no longer change.
+ */
+export async function checkFeeNotices(feeFile, { today, ask = fetch, pauseMs = 1200 }) {
+  const read = Date.parse(`${feeFile.source.verified_at}T00:00:00Z`) + 86_400_000;
+  const changed = [];
+  const taken_down = [];
+  const urls = [...new Set(feeFile.records.map((record) => record.notice_url))];
+  for (const [index, url] of urls.entries()) {
+    if (index) await new Promise((done) => setTimeout(done, pauseMs));
+    const response = await ask(url, { method: "HEAD", headers: { "User-Agent": "CityScrollExamNotices/1.0 (+https://cityscroll.org)" } });
+    if (response.status === 404 || response.status === 410) { taken_down.push(url); continue; }
+    assert(response.ok, `exam notice HTTP ${response.status}: ${url}`);
+    const at = Date.parse(response.headers.get("last-modified"));
+    assert(Number.isFinite(at), `exam notice gives no last change: ${url}`);
+    if (at >= read) changed.push(url);
+  }
+  if (changed.length) return { changed, taken_down, feeFile };
+  return { changed, taken_down, feeFile: { ...feeFile, source: { ...feeFile.source, verified_at: today, notices_asked: urls.length, notices_taken_down: taken_down } } };
+}
+
+/** A file read before the City last changed its table, or never asked about since, is read whole. */
+export function readAgain(source, changedAt) {
+  assert(Number.isFinite(Date.parse(changedAt)), `${source.id}: the City gave no last change`);
+  return !source.verified_at || changedAt.slice(0, 10) >= source.fetched_at;
+}
+
+/**
+ * Three files behind the exam pages were read once by hand and never again. DCAS is asked about each of them
+ * every night. `verified_at` is the day it was last asked and `fetched_at` the day its contents were read. The
+ * notices of open exams give no last change, and there are only a few, so those are read whole each time.
+ * One that cannot be asked keeps its file and its old date, which puts the Exams row on Data health out of date.
+ */
+async function askLaterSources(today, annualChangedAt) {
+  const steps = [
+    [ANNUAL_HISTORY_FILE, async (file) => {
+      if (readAgain(file.source, annualChangedAt)) await refreshAnnualScheduleHistory(annualChangedAt);
+      else await writeFile(path.join(SOURCE_DIR, ANNUAL_HISTORY_FILE), stableJson({ ...file, source: { ...file.source, verified_at: today, publisher_changed_at: annualChangedAt } }));
+    }],
+    ["noe_differentiators.json", refreshNoticeDetails],
+    ["noe_fee_salary_densify.json", async (file) => {
+      const { changed, feeFile } = await checkFeeNotices(file, { today });
+      if (changed.length) throw new Error(`changed since its amounts were read: ${changed.join(", ")}`);
+      await writeFile(path.join(SOURCE_DIR, "noe_fee_salary_densify.json"), stableJson(feeFile));
+    }],
+  ];
+  for (const [file, refresh] of steps) {
+    try {
+      await refresh(await readJson(file));
+    } catch (error) {
+      console.warn(`${file} was not read again: ${error.message || error}`);
+    }
+  }
+}
+
 async function refreshSnapshots() {
   const fetchedAt = new Date().toISOString().slice(0, 10);
   await refreshOpenCompetitiveSnapshot({ fetchedAt });
@@ -1395,6 +1454,7 @@ async function refreshSnapshots() {
     console.warn(`OASys exam map not refreshed: ${error.message || error}`);
   }
   const annualMeta = await fetchJson(`https://data.cityofnewyork.us/api/views/${ANNUAL_ID}`);
+  await askLaterSources(fetchedAt, Number.isFinite(annualMeta.rowsUpdatedAt) ? new Date(annualMeta.rowsUpdatedAt * 1000).toISOString() : null);
   const latestAnnual = (await fetchJson(sodaUrl(ANNUAL_ID, {
     "$select": "max(data_current_as_of) as latest",
   })))[0]?.latest;
@@ -1500,7 +1560,7 @@ async function refreshSnapshots() {
   );
 }
 
-async function refreshAnnualScheduleHistory() {
+async function refreshAnnualScheduleHistory(changedAt = null) {
   const fetchedAt = new Date().toISOString().slice(0, 10);
   const allRows = [];
   for (let offset = 0; ; offset += 1000) {
@@ -1522,7 +1582,9 @@ async function refreshAnnualScheduleHistory() {
       url: `https://data.cityofnewyork.us/resource/${ANNUAL_ID}.json`,
       landing_page: `https://data.cityofnewyork.us/d/${ANNUAL_ID}`,
       fetched_at: fetchedAt,
-      refresh_cadence: "Rebuild with the staffing exam artifact; uses the same registered annual-schedule dataset as the current snapshot.",
+      verified_at: fetchedAt,
+      publisher_changed_at: changedAt,
+      refresh_cadence: "DCAS is asked every night whether the table changed, and the file is read again when it did.",
       stale_after_days: 95,
     },
     summary: {
@@ -1661,7 +1723,9 @@ async function main() {
       stale_after_days: oasysMap.source.stale_after_days ?? 3,
     }, today);
   }
-  const artifact = buildArtifact({
+  // What an exam kept from the build before decides the order of its fields. A second pass over the first
+  // settles that, so a build is the same file its own check makes.
+  const built = (prior) => buildArtifact({
     annual,
     current,
     activeList,
@@ -1675,9 +1739,10 @@ async function main() {
     noeDifferentiators,
     oasysMap,
     interestTaxonomy,
-    priorArtifact,
+    priorArtifact: prior,
     today,
   });
+  const artifact = built(built(priorArtifact));
   const rendered = stableJson(artifact);
   // Serve-publish drift gate: fail closed when the committed (or just-built) artifact
   // ages past the refresh cadence, even if individual source snapshots were marked fresh

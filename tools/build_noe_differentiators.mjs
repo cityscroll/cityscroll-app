@@ -326,6 +326,11 @@ async function main() {
     return;
   }
 
+  await writeArtifact(await readNotices({ fromFixtures, useOasysFixture, preferFixtures: args.has("--prefer-fixtures") }));
+}
+
+/** Read every active exam's notice, one at a time and at least a second apart. */
+async function readNotices({ fromFixtures = false, useOasysFixture = false, preferFixtures = false } = {}) {
   const payload = await loadOasysPayload(useOasysFixture);
   const fetched_at = new Date().toISOString().slice(0, 10);
 
@@ -336,7 +341,7 @@ async function main() {
     }
     // Prefer fixture text when present (deterministic CI), else live.
     const fixture = await loadTextFixture(examId);
-    if (fixture && args.has("--prefer-fixtures")) return fixture;
+    if (fixture && preferFixtures) return fixture;
     const elapsed = Date.now() - lastFetch;
     if (elapsed < MIN_DELAY_MS) await sleep(MIN_DELAY_MS - elapsed);
     const { html } = await fetchNoeHtml(examId);
@@ -345,11 +350,36 @@ async function main() {
     return html;
   };
 
-  const artifact = await buildDifferentiatorRecords(payload, loadBody, {
+  return buildDifferentiatorRecords(payload, loadBody, {
     fetched_at,
     mode: fromFixtures ? "text_fixtures" : "live_noe_html",
   });
+}
 
+/**
+ * What was read before, with today's notices over it. OASys drops an exam from its active list when filing
+ * closes, and its page still needs what the notice said.
+ */
+export function withEarlierNotices(artifact, prior) {
+  const today = new Map(artifact.records.map((record) => [record.exam_number, record]));
+  const earlier = (prior?.records || []).filter(({ exam_number: number }) => !today.has(number));
+  const records = [...earlier, ...today.values()];
+  const corpus = classifyCorpusBoilerplate(records);
+  return {
+    ...artifact,
+    corpus: { field_stats: corpus.field_stats, boilerplate_fields: corpus.boilerplate_fields, distinctive_fields: corpus.distinctive_fields },
+    summary: { ...artifact.summary, records: records.length, kept_from_earlier: earlier.length },
+    records: records.map((record) => ({ ...record, card_leads: corpus.per_record_leads[record.exam_number] || [] })),
+  };
+}
+
+/** The nightly read. Nothing is written unless every active exam's notice answered. */
+export async function refreshNoticeDetails() {
+  const prior = JSON.parse(await readFile(OUTPUT, "utf8"));
+  await writeArtifact(withEarlierNotices(await readNotices(), prior));
+}
+
+async function writeArtifact(artifact) {
   assertExemplars(artifact);
 
   await mkdir(SOURCE_DIR, { recursive: true });

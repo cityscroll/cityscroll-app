@@ -2890,7 +2890,7 @@ rate-limited and cached, and none touches a paid service. Base URL: <code>https:
     {
       "reference": "exams.browse@1",
       "id": "exams.browse",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "title": "Exams Browse",
       "description": "Browse civil-service exams from the committed staffing-exams read model: one status per exam, one pay line built from the published fee and salary, the application window, and the date DCAS's open-exam schedule was last checked, flagged when stale. Exam dates are never supplied when DCAS did not publish them.",
       "owner": "staffing",
@@ -2959,7 +2959,7 @@ rate-limited and cached, and none touches a paid service. Base URL: <code>https:
             "projection": "bounded exam browse summary"
           }
         ],
-        "recordStates": "status_label is the one status of an exam; fee and salary each carry a state of published or not_published and are never zero-filled; source_check carries the date DCAS's open-exam schedule was last checked and whether that date is past its refresh window"
+        "recordStates": "status_label is the one status of an exam; fee and salary each carry a state of published or not_published and are never zero-filled; source_check carries the date DCAS's open-exam schedule was last checked and whether that date is past its refresh window, and names the oldest of the files these pages are built from with the date it was read"
       },
       "bounds": {
         "input": {
