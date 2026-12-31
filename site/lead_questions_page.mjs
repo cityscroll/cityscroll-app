@@ -3,6 +3,11 @@
 // been read together and the steps left for a reader, plus the earlier checked
 // questions and checked-and-set-aside null results folded in from /investigate/.
 //
+// The same renderer also builds /leads/questions/all/: the full text of every
+// question on one page, each open and anchored by its id, for print, for
+// find-in-page and for readers without scripts. That address is canonical to
+// itself and is linked from the question page only.
+//
 // Every lead count and denominator shown on this page is read from
 // site/data/leads.json by lead slug through projectLeadDetail. Naming an
 // unknown lead slug throws loudly so the build fails instead of drifting.
@@ -15,6 +20,9 @@ import { crossingHref, LEADS_PAGE_DATA_PATH, LEADS_PAGE_PATH } from "./leads_pag
 
 export const LEAD_QUESTIONS_PATH = "/leads/questions/";
 export const LEAD_QUESTIONS_URL = "https://cityscroll.org/leads/questions/";
+export const LEAD_QUESTIONS_ALL_PATH = "/leads/questions/all/";
+export const LEAD_QUESTIONS_ALL_URL = "https://cityscroll.org/leads/questions/all/";
+export const LEAD_QUESTIONS_ALL_LABEL = "All on one page";
 export const LEAD_QUESTIONS_DATA_PATH = "/data/lead_questions.json";
 export const INVESTIGATE_QUESTIONS_DATA_PATH = "/data/investigate_questions.json";
 export const LEAD_QUESTIONS_SCHEMA = "cityscroll.lead_questions.v1";
@@ -401,7 +409,14 @@ const renderFoldedEntries = (entries, options) => `<ul class="investigate-list">
 ${entries.map((entry) => renderFoldedEntry(entry, options)).join("\n")}
 </ul>`;
 
-export function renderLeadQuestionsPage({ questionsDoc, leadsDoc, investigateDoc, inputSha256 = "" }) {
+/**
+ * Render the question page. `allOnOnePage` builds the second address,
+ * /leads/questions/all/, from the same view: the content is the same, every
+ * question is open, and the page names itself as canonical.
+ */
+export function renderLeadQuestionsPage({ questionsDoc, leadsDoc, investigateDoc, inputSha256 = "", allOnOnePage = false }) {
+  const pageTitle = allOnOnePage ? `${TITLE}, all on one page` : TITLE;
+  const pageUrl = allOnOnePage ? LEAD_QUESTIONS_ALL_URL : LEAD_QUESTIONS_URL;
   const view = buildLeadQuestionsView(questionsDoc, leadsDoc, investigateDoc);
   const readyCount = view.questions.filter((item) => item.state === "ready").length;
   const oneJoinCount = view.questions.filter((item) => item.state === "one join away").length;
@@ -409,24 +424,26 @@ export function renderLeadQuestionsPage({ questionsDoc, leadsDoc, investigateDoc
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${TITLE} · Leads · CityScroll</title>
+<title>${pageTitle} · Leads · CityScroll</title>
 <meta name="description" content="${esc(DESCRIPTION)}">
-<link rel="canonical" href="${LEAD_QUESTIONS_URL}">
+<link rel="canonical" href="${pageUrl}">
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 ${renderCivicDocumentAssets("/")}
 <style>${STYLE}</style>${inputSha256 ? `\n<meta name="input-sha256" content="${esc(inputSha256)}">` : ""}
 <meta property="og:type" content="website"><meta property="og:site_name" content="CityScroll">
-<meta property="og:title" content="${TITLE} · Leads · CityScroll">
+<meta property="og:title" content="${pageTitle} · Leads · CityScroll">
 <meta property="og:description" content="${esc(DESCRIPTION)}">
-<meta property="og:url" content="${LEAD_QUESTIONS_URL}">
+<meta property="og:url" content="${pageUrl}">
 <meta property="og:image" content="https://cityscroll.org/assets/brand/cityscroll-social-card.png">
 </head>
 <body><a class="skip" href="#main">Skip to content</a>
 ${renderCivicDocumentMast({ current: "leads" })}
 <div class="questions-doc">
-<main id="main" tabindex="-1" data-lead-questions-page="1">
+<main id="main" tabindex="-1" data-lead-questions-page="1"${allOnOnePage ? ' data-lead-questions-all="1"' : ""}>
 <nav class="questions-crumb" aria-label="Breadcrumb">
-<a href="${LEADS_PAGE_PATH}">Leads</a><span class="questions-crumb-sep" aria-hidden="true">›</span><span aria-current="page">Suggested questions</span>
+<a href="${LEADS_PAGE_PATH}">Leads</a><span class="questions-crumb-sep" aria-hidden="true">›</span>${allOnOnePage
+    ? `<a href="${LEAD_QUESTIONS_PATH}">Suggested questions</a><span class="questions-crumb-sep" aria-hidden="true">›</span><span aria-current="page">${LEAD_QUESTIONS_ALL_LABEL}</span>`
+    : '<span aria-current="page">Suggested questions</span>'}
 </nav>
 <header class="questions-header">
 <h1>${TITLE}</h1>
@@ -435,7 +452,7 @@ ${renderCivicDocumentMast({ current: "leads" })}
 <section class="questions-note" aria-labelledby="how-to-read">
 <h2 id="how-to-read">How to read this page</h2>
 <p>These are counts from public records. A count is a place to start asking, not a finding about any agency or vendor. Each figure comes from the published lead file on the day it was read, and official records may have changed since.</p>
-<p>See something wrong? <a href="${CONTACT_URL}">Tell us how to fix it</a></p>
+<p>See something wrong? <a href="${CONTACT_URL}">Tell us how to fix it</a>${allOnOnePage ? "" : ` · <a href="${LEAD_QUESTIONS_ALL_PATH}" data-lead-questions-all-link>${LEAD_QUESTIONS_ALL_LABEL}</a>`}</p>
 </section>
 <section class="questions-section" aria-labelledby="suggested-questions-heading" data-suggested-questions>
 <h2 id="suggested-questions-heading">Eighteen questions to take further</h2>
@@ -466,11 +483,11 @@ async function sha256Hex(text) {
   return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
-/** Serve /leads/questions/ dynamically from the published data files. */
+/** Serve /leads/questions/ and /leads/questions/all/ dynamically from the published data files. */
 export async function handleLeadQuestionsPage(request, route, { read }) {
   const url = new URL(request.url);
   if (!route.slash) {
-    url.pathname = LEAD_QUESTIONS_PATH;
+    url.pathname = route.all ? LEAD_QUESTIONS_ALL_PATH : LEAD_QUESTIONS_PATH;
     return Response.redirect(url.toString(), 301);
   }
   let html = null;
@@ -491,6 +508,7 @@ export async function handleLeadQuestionsPage(request, route, { read }) {
         leadsDoc: JSON.parse(leadsText),
         investigateDoc: JSON.parse(investigateText),
         inputSha256: await sha256Hex(`${questionsText}\n${leadsText}\n${investigateText}`),
+        allOnOnePage: Boolean(route.all),
       });
     }
   } catch {
