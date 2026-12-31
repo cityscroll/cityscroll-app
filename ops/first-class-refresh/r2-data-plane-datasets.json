@@ -521,6 +521,7 @@
         "worker/src/lib/data_plane_production_head.mjs"
       ],
       "served_reader_files": [
+        "capabilities/record_date_readings.mjs",
         "site/pages_edge.mjs",
         "tools/live_url_smoke.mjs",
         "tools/serve_local_mcp.mjs",
@@ -1507,6 +1508,7 @@
         "tools/serve_following_land_preview.mjs"
       ],
       "served_reader_files": [
+        "capabilities/record_date_readings.mjs",
         "site/land_capability_page.mjs",
         "site/land_catalog_generation.mjs",
         "site/land_place_membership.mjs",
@@ -1993,6 +1995,7 @@
         "worker/src/lib/data_plane_production_head.mjs"
       ],
       "served_reader_files": [
+        "capabilities/record_date_readings.mjs",
         "site/agency_constellation_model.mjs",
         "site/exam_process_spine.mjs",
         "site/exam_search_producer.mjs",

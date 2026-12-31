@@ -45,7 +45,7 @@ export async function readRecordDates(fetchImpl = fetch) {
 /** Rows in reading order: out of date first, then unchecked, then current. */
 export function recordDateRows(dates) {
   const rows = dates.filter((date) => RECORD_KINDS[date.kind])
-    .map(({ kind, last_read_at: readAt, state, register }) => ({ ...RECORD_KINDS[kind], kind, last_read_at: readAt, state, ...(register ? { register } : {}) }));
+    .map(({ kind, last_read_at: readAt, state, register, newer_copy: newerCopy }) => ({ ...RECORD_KINDS[kind], kind, last_read_at: readAt, state, ...(register ? { register } : {}), ...(newerCopy ? { newer_copy: newerCopy } : {}) }));
   return STATES.flatMap(({ id }) => rows.filter((row) => row.state === id));
 }
 
@@ -60,12 +60,22 @@ export function registerNotes({ publisher_changed_at: changed, copy_read_at: rea
   ];
 }
 
+/** A resident can get two copies of some files. The row is dated by the older one and says which that is. */
+export function newerCopyNote({ behind, read_at: at }) {
+  return behind === "download"
+    ? `The page shows a newer copy, read ${plainDate(at)}. The file you download is the one behind.`
+    : `The file you download is newer, read ${plainDate(at)}. The page is the one behind.`;
+}
+
 function renderRow(row) {
   const state = STATES.find(({ id }) => id === row.state);
   const day = row.last_read_at
     ? `<time datetime="${esc(row.last_read_at)}">${esc(plainDate(row.last_read_at))}</time>`
     : "Not known";
-  const readOn = row.register ? [`Checked ${day}`, ...registerNotes(row.register).map(esc)].join("<br>") : day;
+  const readOn = [
+    ...(row.register ? [`Checked ${day}`, ...registerNotes(row.register).map(esc)] : [day]),
+    ...(row.newer_copy ? [esc(newerCopyNote(row.newer_copy))] : []),
+  ].join("<br>");
   return `<tr data-record-kind="${esc(row.kind)}" data-state="${esc(row.state)}"><th scope="row">${esc(row.label)}</th>`
     + `<td data-label="We last read it">${readOn}</td>`
     + `<td data-label="The City updates it">${esc(row.city_updates)}</td>`
