@@ -15240,7 +15240,7 @@
         "value": 2,
         "unit": "ms"
       },
-      "rationale": "Blanks mailing-address place names in one notice's text with a fixed set of patterns. One call per notice; the slowest call over 1078 notices was under 0.2 ms.",
+      "rationale": "Blanks mailing-address place names in one notice's text with a fixed set of patterns. One call per notice; the slowest call in each pass is in the evidence below.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "fixture": "test/contract/fixtures, test/fixtures and ontology/fixtures: 1093 City Record notice rows, longest text 8658 characters",
