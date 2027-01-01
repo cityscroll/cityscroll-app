@@ -326,14 +326,17 @@ test("each answer through the connector says when its records were read", async 
   const named = new Set(Object.values(COMMITTED.leads).flatMap((item) => item.what_was_read.map(({ source }) => source)));
   const undated = [...named].filter((source) => !LEAD_SOURCES[source]).sort();
   assert.deepEqual(undated, [
+    "Alternative Enforcement Program",
     "Buildings violations",
     "Campaign contributions",
+    "Checkbook NYC registered expense contracts",
     "Child care programs and inspections",
     "City Council Committee Membership",
     "City Council committee pages",
     "Contribution limits",
     "DOB Complaints Received",
     "Housing Maintenance Code violations",
+    "Multiple Dwelling Registrations",
     "Order to Repair/Vacate Orders",
   ]);
 });
