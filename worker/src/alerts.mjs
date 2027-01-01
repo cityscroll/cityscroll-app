@@ -3812,17 +3812,17 @@ export function subDigestHtml(label, kind, rows, unsubUrl, since, base = "https:
 // The "no news" email — a weekly check-in or a daily heartbeat. Same house style as the digest so
 // silence never reads as a malfunction: the subscriber hears from us on a predictable cadence.
 // Explicit still-subscribed sentence so quiet is never confused with an outage.
-export function quietHtml(label, action, since, unsubUrl, lang = "en", healthNote = "", manageUrl = null, judgeFloor = null, openEarlier = []) {
+export function quietHtml(label, action, since, unsubUrl, lang = "en", healthNote = "", manageUrl = null, judgeFloor = null, openEarlier = [], today = null) {
   const esc = (s) => String(s == null ? "" : s).replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c]));
   const stillKey = action === "weekly-empty" ? "quiet_still_subscribed_week" : "quiet_still_subscribed";
   const statement = emailT(lang, stillKey, {
     label: `<b>${esc(label)}</b>`,
-    date: esc(emailDate(since, lang) || emailT(lang, "quiet_last_check_in")),
+    date: esc(emailDate(since, lang, today) || emailT(lang, "quiet_last_check_in")),
   });
   const coverage = judgeCoverage(judgeFloor).trim();
   const openItems = (Array.isArray(openEarlier) ? openEarlier : [])
     .map((item) => {
-      const when = emailDate(item?.deadline, lang);
+      const when = emailDate(item?.deadline, lang, today);
       if (!item?.title || !when) return "";
       return `<li style="margin:0 0 6px">${esc(item.title)} — ${esc(when)}</li>`;
     })

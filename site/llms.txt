@@ -50,6 +50,10 @@ Connector tools on https://api.cityscroll.org/mcp:
 - [17,197 contracts were registered after their stated end date](https://cityscroll.org/leads/retroactive-registration): 17,197 out of 211,121 prime contracts outside master-agreement pools.
 - [25 agencies show a rising or sustained share of contracts awarded without competition](https://cityscroll.org/leads/awards-without-competition): 25 out of 103 agencies with registered contracts in the years compared.
 - [78 agency markets are highly concentrated in a few vendors](https://cityscroll.org/leads/concentrated-markets): 78 out of 247 markets of one agency and one industry with enough contracts to measure.
+- [6 linked contract lots have an open Class C housing violation](https://cityscroll.org/leads/contracted-housing-hazard-violations): 6 out of 13 tax lots the site reading linked.
+- [2 linked contract lots have an Alternative Enforcement status of AEP Active](https://cityscroll.org/leads/contracted-site-in-aep): 2 out of 13 tax lots the site reading linked.
+- [4 lots grouped under one holding name are outside the Checked and Clean count](https://cityscroll.org/leads/holding-entity-violation-concentration): 4 out of 13 tax lots the site reading linked.
+- [968 compared prime contracts at least doubled from 100,000 dollars or rose by at least 5,000,000 dollars](https://cityscroll.org/leads/pending-contract-value-jump): 968 out of 210,648 prime contracts whose original and latest registered amounts were compared, outside master-agreement pools and nominal registrations.
 
 ## Additional contracting counts
 

@@ -23,6 +23,7 @@ import {
   LEAD_CASE_GROUP_SCHEMA,
   LEAD_LABEL_MEANINGS,
   LEAD_MATCH_STATUSES,
+  DAILY_LEAD_CASE_SLUGS,
   LEADS_LIMITS,
   executeLeadCases,
   leadCasesProvider,
@@ -309,8 +310,8 @@ function casesSectionHtml(lead, casesState) {
     return `<section class="lead-section lead-card" id="cases" aria-labelledby="lead-cases-heading" data-lead-cases="out-of-range">
 <h2 id="lead-cases-heading">The cases</h2>
 <div class="lead-cases-bar">
-<p class="lead-cases-count" data-lead-cases-count="${esc(lead.count)}"><b>${esc(number(lead.count))}</b> cases in ${esc(number(pages))} ${pages === 1 ? "page" : "pages"}.</p>
-<a class="lead-csv-link" href="/leads/${esc(lead.slug)}/cases.csv" data-lead-csv>Download all ${esc(number(lead.count))} as CSV</a>
+<p class="lead-cases-count" data-lead-cases-count="${esc(casesState.count ?? lead.count)}"><b>${esc(number(casesState.count ?? lead.count))}</b> cases in ${esc(number(pages))} ${pages === 1 ? "page" : "pages"}.</p>
+<a class="lead-csv-link" href="/leads/${esc(lead.slug)}/cases.csv" data-lead-csv>Download all ${esc(number(casesState.count ?? lead.count))} as CSV</a>
 </div>
 <p class="lead-cases-note">That page is past the end of the list. <a href="${esc(casePageHref(lead.slug, 1))}">Go to the first page</a>.</p>
 </section>`;
@@ -325,9 +326,13 @@ function casesSectionHtml(lead, casesState) {
     const end = rows.length ? start + rows.length - 1 : 0;
     const readNote = isCivilDay(result.read_on) ? ` · Read ${day(result.read_on)}` : "";
     const orderNote = result.order ? `, ${esc(result.order)}` : "";
+    const listedCount = Number.isSafeInteger(result.case_count) ? result.case_count : lead.count;
+    const movedNote = listedCount !== lead.count
+      ? ` The lead figure is ${esc(number(lead.count))}. This list has ${esc(number(listedCount))} rows in the latest case files.`
+      : "";
     const countLine = rows.length
-      ? `Showing ${esc(number(start))}–${esc(number(end))} of <b data-lead-cases-count="${esc(lead.count)}">${esc(number(lead.count))}</b> cases${orderNote}${readNote}.`
-      : `<b data-lead-cases-count="${esc(lead.count)}">${esc(number(lead.count))}</b> cases${orderNote}${readNote}.`;
+      ? `Showing ${esc(number(start))}–${esc(number(end))} of <b data-lead-cases-count="${esc(listedCount)}">${esc(number(listedCount))}</b> cases${orderNote}${readNote}.${movedNote}`
+      : `<b data-lead-cases-count="${esc(listedCount)}">${esc(number(listedCount))}</b> cases${orderNote}${readNote}.${movedNote}`;
 
     const tableRows = rows.map((item) => {
       const dateCell = isCivilDay(item.date) ? day(item.date) : esc(item.date || "—");
@@ -355,7 +360,7 @@ ${result.next_page ? `<a href="${esc(casePageHref(lead.slug, result.next_page))}
 <h2 id="lead-cases-heading">The cases</h2>
 <div class="lead-cases-bar">
 <p class="lead-cases-count">${countLine}</p>
-<a class="lead-csv-link" href="/leads/${esc(lead.slug)}/cases.csv" data-lead-csv>Download all ${esc(number(lead.count))} as CSV</a>
+<a class="lead-csv-link" href="/leads/${esc(lead.slug)}/cases.csv" data-lead-csv>Download all ${esc(number(listedCount))} as CSV</a>
 </div>
 <div class="lead-cases-scroll" data-lead-cases-scroll tabindex="0">
 <table class="lead-cases-table" data-lead-cases-table>
@@ -386,9 +391,13 @@ ${pager}
       newTabLabel: "(opens in new tab)",
     })}`
     : "";
-  return `<section class="lead-section lead-card" id="cases" aria-labelledby="lead-cases-heading" data-lead-cases="unavailable">
+  const daily = DAILY_LEAD_CASE_SLUGS.includes(lead.slug);
+  const absent = daily
+    ? "The daily list for this lead is not in the published case files yet."
+    : "The records behind this count are not published as a list yet.";
+  return `<section class="lead-section lead-card" id="cases" aria-labelledby="lead-cases-heading" data-lead-cases="unavailable"${daily ? ' data-lead-cases-daily="1"' : ""}>
 <h2 id="lead-cases-heading">The cases</h2>
-<p class="lead-cases-note">The records behind this count are not published as a list yet. Ask through the <a href="/use-with-ai/">connector</a> (<code>get_case</code> with lead <code>${esc(lead.slug)}</code>)${sourceFallback}.</p>
+<p class="lead-cases-note">${absent} Ask through the <a href="/use-with-ai/">connector</a> (<code>get_case</code> with lead <code>${esc(lead.slug)}</code>)${sourceFallback}.</p>
 </section>`;
 }
 
@@ -637,12 +646,12 @@ async function readLeadCasesPage(document, slug, page, readDataPlane, warn) {
     const result = await executeLeadCases(provider, { lead: slug, page });
     if (!result.available) return { status: "unavailable", result };
     const leadCount = document.leads[slug].count;
-    if (result.case_count !== leadCount) {
+    if (result.case_count !== leadCount && !DAILY_LEAD_CASE_SLUGS.includes(slug)) {
       warn(`Lead ${slug}: case file count (${result.case_count}) disagrees with lead count (${leadCount}); withholding list while refreshing.`);
       return { status: "refreshing" };
     }
     if (result.availability === "not_found") {
-      return { status: "out_of_range", pages: result.pages || 1 };
+      return { status: "out_of_range", pages: result.pages || 1, count: result.case_count };
     }
     if (result.availability !== "complete") return { status: "unavailable", result };
     return { status: "available", result };
@@ -678,7 +687,7 @@ async function handleLeadCasesCsv(request, document, slug, { readDataPlane, warn
     return unavailableResponse("The records behind this count are not published as a list yet.", 404);
   }
   const leadCount = document.leads[slug].count;
-  if (first.case_count !== leadCount) {
+  if (first.case_count !== leadCount && !DAILY_LEAD_CASE_SLUGS.includes(slug)) {
     warn(`Lead ${slug}: case file count (${first.case_count}) disagrees with lead count (${leadCount}); withholding CSV while refreshing.`);
     return unavailableResponse("The list is being refreshed.", 503);
   }
@@ -690,7 +699,7 @@ async function handleLeadCasesCsv(request, document, slug, { readDataPlane, warn
     } catch {
       return unavailableResponse("The case list could not be read. Please try again.", 503);
     }
-    if (next.availability !== "complete" || !next.available || next.case_count !== leadCount) {
+    if (next.availability !== "complete" || !next.available || (next.case_count !== leadCount && !DAILY_LEAD_CASE_SLUGS.includes(slug))) {
       return unavailableResponse("The list is being refreshed.", 503);
     }
     allCases.push(...(next.cases || []));

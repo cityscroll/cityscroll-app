@@ -89,6 +89,10 @@ export const ROUTE_INVENTORY = Object.freeze([
   { path: "/leads/retroactive-registration", id: "lead-retroactive-registration", kind: "html", marker: CONTENT_MARKER },
   { path: "/leads/awards-without-competition", id: "lead-awards-without-competition", kind: "html", marker: CONTENT_MARKER },
   { path: "/leads/concentrated-markets", id: "lead-concentrated-markets", kind: "html", marker: CONTENT_MARKER },
+  { path: "/leads/contracted-housing-hazard-violations", id: "lead-contracted-housing-hazard-violations", kind: "html", marker: CONTENT_MARKER },
+  { path: "/leads/contracted-site-in-aep", id: "lead-contracted-site-in-aep", kind: "html", marker: CONTENT_MARKER },
+  { path: "/leads/holding-entity-violation-concentration", id: "lead-holding-entity-violation-concentration", kind: "html", marker: CONTENT_MARKER },
+  { path: "/leads/pending-contract-value-jump", id: "lead-pending-contract-value-jump", kind: "html", marker: CONTENT_MARKER },
   { path: "/oversight/registered-value-growth/", id: "oversight-registered-value-growth", kind: "html", marker: CONTENT_MARKER },
   { path: "/oversight/days-to-first-payment/", id: "oversight-days-to-first-payment", kind: "html", marker: CONTENT_MARKER },
   { path: "/oversight/solicitations-without-a-resolution/", id: "oversight-solicitations-without-a-resolution", kind: "html", marker: CONTENT_MARKER },
@@ -124,8 +128,8 @@ export const DEFAULT_CANDIDATE_ORIGIN = "https://cityscroll.pages.dev";
 
 // One full attempt probes the inventory on both origins. Deploy pipelines run a
 // 720s timeout with a 20s interval, so at most floor(720000 / 20000) + 1 = 37
-// attempts can run (t = 0s through t = 720s). 37 * 182 = 6734 external requests;
-// tools/test_network.json budgets 6734 for that retry window.
+// attempts can run (t = 0s through t = 720s). 37 * 200 = 7400 external requests;
+// tools/test_network.json budgets 7400 for that retry window.
 export const REQUESTS_PER_ATTEMPT = ROUTE_INVENTORY.length * 2;
 
 export function joinOrigin(origin, path) {

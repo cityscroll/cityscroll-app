@@ -200,7 +200,7 @@ test("rollup and quiet emails keep readable footers and worded dates", () => {
   assert.match(rollup, /color:#5b6470;font-size:13\.5px/);
 
   for (const action of ["weekly-empty", "heartbeat"]) {
-    const quiet = quietHtml("elevator watch", action, SINCE, "#u", "en", "", "#m");
+    const quiet = quietHtml("elevator watch", action, SINCE, "#u", "en", "", "#m", null, [], TODAY);
     assert.doesNotMatch(visible(quiet), ISO_DATE);
     assert.doesNotMatch(quiet, /#999/);
     assert.match(quiet, /color:#5b6470;font-size:13\.5px/);

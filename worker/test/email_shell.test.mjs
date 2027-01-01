@@ -40,6 +40,7 @@ const messages = {
     "elevator watch", "weekly-empty", "2026-12-18",
     "https://api.cityscroll.org/unsubscribe?token=remove", "en", "",
     "https://cityscroll.org/following/",
+    null, [], TODAY,
   ),
   rollup: rollupDigestHtml({
     sections: [{ label: "elevator watch", kind: "rfp", new: 1, freshRows: [notice], keywords: ["elevator"] }],

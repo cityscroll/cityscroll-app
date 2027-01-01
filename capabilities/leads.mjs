@@ -214,6 +214,20 @@ export function validateLeadsDocument(document) {
   return document;
 }
 
+/**
+ * Leads whose case rows are refreshed with the daily case files.
+ * A disagreement between the lead figure and the latest case-file count
+ * does not hide the list. The page says both numbers.
+ */
+export const DAILY_LEAD_CASE_SLUGS = Object.freeze([
+  "contracted-housing-hazard-violations",
+  "contracted-site-in-aep",
+  "holding-entity-violation-concentration",
+  "pending-contract-value-jump",
+  "leased-with-hazard-violations",
+  "paid-while-ordered-vacated",
+]);
+
 /** A published slug is permanent. Existing oversight leads keep the same slug. */
 export function leadPageUrl(slug) {
   requireValid(isSlug(slug), "slug");

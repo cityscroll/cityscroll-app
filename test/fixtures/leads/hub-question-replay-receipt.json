@@ -8,7 +8,7 @@
     },
     "leads_file": {
       "path": "site/data/leads.json",
-      "sha256": "713e46f75c2208d50c1279e36f2997708afb692fc7b007fc0093246f555dd1ff"
+      "sha256": "6866e42215511f92b8c7bc992fb14187dead26421042edb79d571c1efd9fe613"
     },
     "case_index": {
       "path": "test/fixtures/leads/replay-cases/data/leads/index.json",
