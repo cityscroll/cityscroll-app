@@ -120,7 +120,7 @@ test("the grid has 36 squares, each count is the leads its link shows, and the s
   const result = await compareLeadsCrossingsGrid(text);
   assert.deepEqual(result.differences, []);
   assert.deepEqual([result.squares, result.filled + result.planned + result.empty, result.leads], [36, 36, leads.length]);
-  assert.ok(result.filled > 0 && result.planned > 0 && result.empty > 0);
+  assert.ok(result.filled > 0 && result.planned === 0 && result.empty > 0);
 });
 
 test("the grid comparison fails when one lead is served under another pair of kinds", async () => {
@@ -140,10 +140,16 @@ test("the grid is a table a keyboard reads row by row, and a list under 700 pixe
   const square = grid.rows[1].cells[3];
   assert.deepEqual([square.link.name, square.link.href], [`Land and Contracts, ${square.count} ${square.count === 1 ? "lead" : "leads"}`, "/leads/?cross=land,contracts&show=all#leads"]);
   assert.equal(grid.rows[0].cells[0].link.name, `Notices only, ${grid.rows[0].cells[0].count} leads`);
-  // A planned square is a button that says so, described by the sentence of what it would show.
-  const plan = grid.rows.flatMap((row) => row.cells).find((cell) => cell.planned);
-  const planned = file.crossings_planned.find((crossing) => crossing.would_show === plan.plan.sentence);
-  assert.equal(plan.plan.name, `${planned.a} and ${planned.b}: Not read together yet`);
+  // All planned crossings are now published on the live grid; a planned square still renders cleanly when present.
+  assert.equal(file.crossings_planned.length, 0);
+  assert.equal(grid.rows.flatMap((row) => row.cells).filter((cell) => cell.planned).length, 0);
+  const withPlan = structuredClone(file);
+  withPlan.crossings_planned = [{ a: "Notices", b: "Lobbying", label: "Notices and lobbying", would_show: "Planned test crossing." }];
+  const planHtml = await (await get("/leads/", site(JSON.stringify(withPlan)))).text();
+  const planGrid = readGrid(planHtml);
+  const plan = planGrid.rows.flatMap((row) => row.cells).find((cell) => cell.planned);
+  assert.equal(plan.plan.sentence, "Planned test crossing.");
+  assert.equal(plan.plan.name, "Notices and Lobbying: Not read together yet");
   assert.match(html, /\.leads-grid td:hover>\.leads-plan-tip,\.leads-plan:focus\+\.leads-plan-tip\{display:block\}/);
   // An empty square holds nothing a keyboard can stop at.
   assert.ok(grid.rows.flatMap((row, at) => row.cells.slice(at)).some((cell) => !cell.count && !cell.planned && cell.inner === ""));

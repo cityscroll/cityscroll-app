@@ -338,6 +338,8 @@ test("each answer through the connector says when its records were read", async 
     "Housing Maintenance Code violations",
     "Multiple Dwelling Registrations",
     "Order to Repair/Vacate Orders",
+    "Recent Contract Awards",
+    "Zoning Application Portal (ZAP) projects",
   ]);
 });
 

@@ -5,6 +5,7 @@ export const LEADS_VERSION = 1;
 export const LEADS_SCHEMA = `cityscroll.leads.v${LEADS_VERSION}`;
 export const LEADS_URL = "data/leads.json";
 export const LEADS_MAX_RESPONSE_BYTES = RESEARCH_STRUCTURED_MAX_BYTES;
+export const LEADS_OVERVIEW_MAX_BYTES = 96 * 1024;
 
 export const LEAD_RECORD_KINDS = Object.freeze([
   "Notices", "Contracts", "Payments", "Land", "Buildings", "Nonprofit filings", "Lobbying", "People",
@@ -252,8 +253,8 @@ function projectSummary(lead) {
   };
 }
 
-function boundedCopy(result) {
-  if (researchResponseBytes(result) > LEADS_MAX_RESPONSE_BYTES) {
+function boundedCopy(result, maxBytes = LEADS_MAX_RESPONSE_BYTES) {
+  if (researchResponseBytes(result) > maxBytes) {
     throw new RangeError("leads response exceeds the research response budget");
   }
   return structuredClone(result);
@@ -265,7 +266,7 @@ export function projectLeadsOverview(document) {
   return boundedCopy({
     ...directory,
     leads: Object.fromEntries(Object.entries(leads).map(([slug, lead]) => [slug, projectSummary(lead)])),
-  });
+  }, LEADS_OVERVIEW_MAX_BYTES);
 }
 
 /** One lead with the denominator breakdown and evidence, or null for an absent slug. */

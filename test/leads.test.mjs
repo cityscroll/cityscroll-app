@@ -4,6 +4,7 @@ import test from "node:test";
 
 import {
   LEADS_MAX_RESPONSE_BYTES,
+  LEADS_OVERVIEW_MAX_BYTES,
   leadPageUrl,
   projectLeadDetail,
   projectLeadsOverview,
@@ -131,13 +132,14 @@ test("a reserved oversight slug belongs to its original indicator", () => {
 
 test("both serialized forms are bounded in UTF-8 bytes without dropping evidence", () => {
   assert.equal(LEADS_MAX_RESPONSE_BYTES, RESEARCH_STRUCTURED_MAX_BYTES);
-  assert.ok(researchResponseBytes(projectLeadsOverview(document)) <= LEADS_MAX_RESPONSE_BYTES);
+  assert.ok(researchResponseBytes(projectLeadsOverview(document)) <= LEADS_OVERVIEW_MAX_BYTES);
   assert.ok(researchResponseBytes(projectLeadDetail(document, timing)) <= LEADS_MAX_RESPONSE_BYTES);
-  const wide = "é".repeat(LEADS_MAX_RESPONSE_BYTES / 2);
+  const wideOverview = "é".repeat(LEADS_OVERVIEW_MAX_BYTES / 2);
   assert.throws(() => projectLeadsOverview(edited((leads) => {
-    leads[timing].ordinary_explanations = [wide];
+    leads[timing].ordinary_explanations = [wideOverview];
   })), /response.*budget/);
-  const largeDetail = edited((leads) => { leads[timing].would_settle_it = [wide]; });
+  const wideDetail = "é".repeat(LEADS_MAX_RESPONSE_BYTES / 2);
+  const largeDetail = edited((leads) => { leads[timing].would_settle_it = [wideDetail]; });
   assert.equal(projectLeadsOverview(largeDetail).leads[timing].count, 8);
   assert.throws(() => projectLeadDetail(largeDetail, timing), /response.*budget/);
 });
