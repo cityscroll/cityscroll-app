@@ -3,6 +3,7 @@
 // reader waits.
 
 import { vendorStemMatchKey } from "../../site/vendor_stem.mjs";
+import { foldLatinDiacritics } from "../../capabilities/name_recall.mjs";
 import {
   VENDOR_CONTRACT_RECORD_CAPABILITY_REFERENCE,
   VENDOR_CONTRACT_RECORD_LIMITS,
@@ -32,7 +33,7 @@ const CACHE_CONTROL = "public, max-age=60, s-maxage=300, stale-while-revalidate=
 const PREFIX = "data/vendor-contract-record/";
 
 export async function fetchVendorContractRecord(env, name) {
-  const slug = String(name ?? "").toLowerCase().replaceAll("&", " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const slug = foldLatinDiacritics(String(name ?? "")).toLowerCase().replaceAll("&", " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   if (!slug || isWithheldVendorName(name)) return null;
   const response = await readPublished(env, `/${PREFIX}${slug}.json`);
   if (!response) return null;
@@ -63,7 +64,7 @@ export async function fetchContractVendorNames(env) {
     rows: body.vendors,
     vendor: (row) => ({
       name: row[0],
-      slug: String(row[0]).toLowerCase().replaceAll("&", " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+      slug: foldLatinDiacritics(String(row[0])).toLowerCase().replaceAll("&", " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
       contracts: row[1],
       first_fiscal_year: row[2],
       last_fiscal_year: row[3],
@@ -82,7 +83,13 @@ async function indexCoverage(env) {
 }
 
 async function byCompanyName(env, name) {
-  const [slug] = await fetchContractVendorsByStem(env, vendorStemMatchKey(name));
+  let [slug] = await fetchContractVendorsByStem(env, vendorStemMatchKey(name));
+  if (!slug) {
+    const folded = foldLatinDiacritics(String(name ?? ""));
+    if (folded !== String(name ?? "")) {
+      [slug] = await fetchContractVendorsByStem(env, vendorStemMatchKey(folded));
+    }
+  }
   const record = slug ? await fetchVendorContractRecord(env, slug) : null;
   return record && { record, matched_by: "company_name" };
 }
@@ -100,11 +107,12 @@ export async function findVendorContractRecord(env, vendorName) {
   return await byCompanyName(env, vendorName) || byExactName(env, vendorName);
 }
 
-const words = (value) => String(value ?? "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean);
+const words = (value) => foldLatinDiacritics(String(value ?? "")).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean);
 
 export function contractNameMatches(name, wanted) {
   const held = ` ${words(name).join(" ")}`;
-  return wanted.length > 0 && wanted.every((word) => held.includes(` ${word}`));
+  const normalizedWanted = wanted.flatMap((w) => words(w));
+  return normalizedWanted.length > 0 && normalizedWanted.every((word) => held.includes(` ${word}`));
 }
 
 /** The contract record a vendor page carries, or null when none is held or the release cannot be read. */

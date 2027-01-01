@@ -3,6 +3,7 @@
 // publisher APIs and source-record tables are not request-time dependencies.
 
 import { vendorStem, vendorStemMatchKey } from "../../site/vendor_stem.mjs";
+import { compileRegisteredContractQuery, matchesRegisteredContractQuery } from "./lib/registered_contract_query.mjs";
 import { readVendorEvidence } from "./lib/vendor_document_evidence.mjs";
 import { isDataPlaneEnabled } from "./lib/data_plane_origin.mjs";
 import { vendorDossierPayments } from "./vendor_payments.mjs";
@@ -237,14 +238,11 @@ function registeredPageRefinement(env) {
   const refinement = env?.REGISTERED_PAGE_REFINEMENT || {};
   const method = clean(refinement.awardMethod);
   const industry = clean(refinement.industry);
-  const terms = clean(refinement.query).toLowerCase().split(" ").filter(Boolean);
+  const compiledTerms = compileRegisteredContractQuery(refinement.query);
   const keep = (row) => {
     if (method && clean(row.award_method) !== method) return false;
     if (industry && clean(row.industry) !== industry) return false;
-    if (terms.length) {
-      const text = `${row.contract_purpose || ""} ${row.prime_vendor || ""} ${row.agency || ""} ${row.pin || ""} ${row.prime_contract_id || ""}`.toLowerCase();
-      if (!terms.every((term) => text.includes(term))) return false;
-    }
+    if (!matchesRegisteredContractQuery(row, compiledTerms)) return false;
     return true;
   };
   const compare = refinement.order === "recent"
