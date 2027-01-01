@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-31T15:00:29.522Z",
+  "generated_at": "2027-01-01T15:27:48.239Z",
   "sources": [
     "zap-api-dispositions",
     "zap-api-milestones"
@@ -9,7 +9,7 @@
   "materialization": {
     "method": "zap_published_hearing_sweep_v2",
     "mode": "live",
-    "today": "2026-12-31",
+    "today": "2027-01-01",
     "projects_listed": 234,
     "projects_fetched": 234,
     "projects_failed": 0,
