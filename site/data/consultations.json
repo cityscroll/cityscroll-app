@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.consultation_materialization.v1",
-  "observed_at": "2026-12-31T14:54:45.681Z",
+  "observed_at": "2027-01-01T15:22:34.944Z",
   "source_policy": "fixed-organizer-seeds-only",
   "consultations": [
     {
@@ -280,7 +280,7 @@
           "id": "cb14-budget-page",
           "role": "organizer_invitation",
           "url": "https://cb14brooklyn.com/city-budget/community-budget-recommendations/",
-          "source_hash": "da08444e60a152cc6a91f31ace82ecb53fbd5418a549abbd7ed1c16350c525a2",
+          "source_hash": "f5f6a9a3737cb0a3b520062fa8cffb92cbf26d713e3835a963bfb47522ab01c2",
           "field_locator": "organizer budget recommendations page",
           "max_bytes": null,
           "observation": "cb14-community-budget-fy2028:cb14-budget-page"
@@ -304,7 +304,7 @@
           "open_now": false
         }
       ],
-      "observed_at": "2026-12-31T14:54:45.681Z",
+      "observed_at": "2027-01-01T15:22:34.944Z",
       "lifecycle": {
         "invitation": "listed",
         "current": "deadline_passed",
@@ -335,7 +335,7 @@
           "id": "bloomingdale-survey-en",
           "role": "formstack_survey",
           "url": "https://nycedc.formstack.com/forms/bloomingdale_library_and_housing_survey",
-          "source_hash": "d8d4eb28990b3959a2ae668b39107c6986e9667cb101e06770bc282ea7dc7c32",
+          "source_hash": "9bdf0a2b11c1c39b200c99195a634132970800ebe9f45ec71c1f5fcb70a1024e",
           "field_locator": "Formstack embedded formResponse JSON",
           "max_bytes": null,
           "observation": "bloomingdale-library-and-housing:bloomingdale-survey-en"
@@ -344,7 +344,7 @@
           "id": "bloomingdale-survey-es",
           "role": "formstack_survey",
           "url": "https://nycedc.formstack.com/forms/bloomingdale_library_and_housing_survey_sp",
-          "source_hash": "9bd4a6a77639bfe595105cdff37e38bce980adcc46ae79b2aca928341d1de401",
+          "source_hash": "d553a6d4470433ba12e24fda33b05eb311db081e8b2548d52d953e248e22e143",
           "field_locator": "Formstack embedded formResponse JSON",
           "max_bytes": null,
           "observation": "bloomingdale-library-and-housing:bloomingdale-survey-es"
@@ -374,7 +374,7 @@
           "open_now": false
         }
       ],
-      "observed_at": "2026-12-31T14:54:45.681Z",
+      "observed_at": "2027-01-01T15:22:34.944Z",
       "lifecycle": {
         "invitation": "listed",
         "current": "form_closed",

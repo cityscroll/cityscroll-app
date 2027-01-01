@@ -1,18 +1,18 @@
 {
   "schema": "cityscroll.first_class_refresh_run_history.v1",
-  "generated_at": "2026-12-31T15:20:45.791Z",
+  "generated_at": "2027-01-01T15:49:47.848Z",
   "run": {
-    "run_id": "github-actions:52985187241:1",
-    "github_run_id": 52985187241,
-    "run_url": "https://github.com/cityscroll/cityscroll-app/actions/runs/52985187241",
+    "run_id": "github-actions:53157655721:1",
+    "github_run_id": 53157655721,
+    "run_url": "https://github.com/cityscroll/cityscroll-app/actions/runs/53157655721",
     "trigger": "schedule",
-    "started_at": "2026-12-31T14:52:23Z",
-    "finished_at": "2026-12-31T15:20:45.791Z",
-    "code_revision": "a713158ead39bfafc1d82973ad99ecf58fb991b8"
+    "started_at": "2027-01-01T15:19:55Z",
+    "finished_at": "2027-01-01T15:49:47.848Z",
+    "code_revision": "aa19115dd8dad227727546761104d430952991c5"
   },
   "total": 63,
   "due_count": 54,
-  "published_count": 9,
+  "published_count": 8,
   "datasets": [
     {
       "id": "agency-constellation",
@@ -143,9 +143,9 @@
     {
       "id": "community-board-budget-register",
       "public_artifact_path": "site/data/community_board_budget_register.json",
-      "due": true,
-      "acquisition_status": "skipped",
-      "builder_status": "not_applicable",
+      "due": false,
+      "acquisition_status": "not_due",
+      "builder_status": "not_due",
       "rebuild_status": "succeeded",
       "published": false
     },
@@ -368,9 +368,9 @@
     {
       "id": "official-cfb-influence",
       "public_artifact_path": "site/data/official_cfb_influence_lookup.json",
-      "due": true,
-      "acquisition_status": "skipped",
-      "builder_status": "not_applicable",
+      "due": false,
+      "acquisition_status": "not_due",
+      "builder_status": "not_due",
       "rebuild_status": "succeeded",
       "published": false
     },
@@ -444,23 +444,23 @@
       "acquisition_status": "skipped",
       "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
-      "published": true
+      "published": false
     },
     {
       "id": "procurement-codes-naics-2022",
       "public_artifact_path": "site/data/procurement_codes/naics-2022.json",
-      "due": false,
-      "acquisition_status": "not_due",
-      "builder_status": "not_due",
+      "due": true,
+      "acquisition_status": "skipped",
+      "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
       "published": false
     },
     {
       "id": "procurement-codes-nyc-commodity-directory",
       "public_artifact_path": "site/data/procurement_codes/nyc-commodity-status.json",
-      "due": false,
-      "acquisition_status": "not_due",
-      "builder_status": "not_due",
+      "due": true,
+      "acquisition_status": "skipped",
+      "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
       "published": false
     },
@@ -583,6 +583,15 @@
     }
   ],
   "prior_runs": [
+    {
+      "run_id": "github-actions:52985187241:1",
+      "trigger": "schedule",
+      "started_at": "2026-12-31T14:52:23Z",
+      "finished_at": "2026-12-31T15:20:45.791Z",
+      "due_count": 54,
+      "published_count": 9,
+      "receipt_sha256": "sha256:e54639c7500a572053e3d283f630ec12ce5e4c12936744eda4c9023205f56fc1"
+    },
     {
       "run_id": "github-actions:52795142468:1",
       "trigger": "workflow_dispatch",
@@ -1113,15 +1122,6 @@
       "due_count": 38,
       "published_count": 32,
       "receipt_sha256": "sha256:28c2baffe76052065135815f47f5315d33d93da5a9bfd858a8d0dee3d6f11c79"
-    },
-    {
-      "run_id": "github-actions:40505223654:1",
-      "trigger": "schedule",
-      "started_at": "2026-10-27T12:39:31Z",
-      "finished_at": "2026-10-27T14:03:02.194Z",
-      "due_count": 39,
-      "published_count": 33,
-      "receipt_sha256": "sha256:d8c68bbdeb1194206ad1e128e6ce1c8b6009139b865f739822d5ae12b9763a87"
     }
   ]
 }
