@@ -3279,6 +3279,384 @@
       },
       "oversight_indicator": "market_concentration",
       "narratives": []
+    },
+    "contracted-housing-hazard-violations": {
+      "slug": "contracted-housing-hazard-violations",
+      "figures": {
+        "count": {
+          "value": 6,
+          "unit": "lots"
+        },
+        "out_of": {
+          "value": 13,
+          "unit": "lots"
+        },
+        "complaint_window_days": {
+          "value": 60,
+          "unit": "days"
+        },
+        "condo_lot_floor": {
+          "value": 7501,
+          "unit": "lot numbers"
+        }
+      },
+      "count": 6,
+      "out_of": 13,
+      "out_of_label": "tax lots the site reading linked",
+      "parts": [
+        {
+          "label": "No open Class C violation",
+          "value": 7,
+          "tone": "neutral"
+        },
+        {
+          "label": "An open Class C violation",
+          "value": 6,
+          "tone": "accent"
+        }
+      ],
+      "record_kinds": [
+        "Contracts",
+        "Buildings"
+      ],
+      "mismatch_kind": "Same place, two stories",
+      "what_was_read": [
+        {
+          "source": "Housing Maintenance Code violations",
+          "publisher": "NYC Department of Housing Preservation and Development",
+          "url": "https://data.cityofnewyork.us/d/wvxf-dwi5",
+          "read_on": "2026-12-31"
+        },
+        {
+          "source": "Alternative Enforcement Program",
+          "publisher": "NYC Department of Housing Preservation and Development",
+          "url": "https://data.cityofnewyork.us/d/hcir-3275",
+          "read_on": "2026-12-31"
+        },
+        {
+          "source": "Multiple Dwelling Registrations",
+          "publisher": "NYC Department of Housing Preservation and Development",
+          "url": "https://data.cityofnewyork.us/d/tesw-yqqr",
+          "read_on": "2026-12-31"
+        }
+      ],
+      "ordinary_explanations": [
+        "Checked and Clean keeps a lot when open Class C violations, Active Alternative Enforcement, unrescinded vacate orders and unsafe Buildings violations are all absent. The denominator is every linked lot.",
+        "The vendor may match the registered owner or agent, an interim holding company may be named, a private company or the City may be the owner, or none of those labels matched.",
+        "A lot can hold several buildings. The open Class C row may name a home the contract does not use."
+      ],
+      "does_not_show": [
+        "That an open Housing Maintenance Code violation on a linked tax lot is the legal fault of the procurement vendor, the managing agent or the holding entity.",
+        "That a lot with zero open Class C violations, zero Active Alternative Enforcement, zero unrescinded vacate orders and zero active unsafe Buildings violations has zero complaints or zero Class A or Class B violations.",
+        "That an Alternative Enforcement Program status other than the published labels AEP Active and AEP Discharged changes the active count. Discharged rows stay visible and are not counted as active.",
+        "That a vacate order with a published rescind date is still in force.",
+        "That a complaint received in the trailing {complaint_window_days} days was sustained or is the same event as an open violation.",
+        "That violations with an issued date on or after an award or vote date were caused by that award or vote. The delta only splits open violations by novissueddate against the milestone date.",
+        "That a per-residential-unit rate on a condominium mega-lot (lot {condo_lot_floor} and above), or on a lot whose residential unit count is zero or missing, describes the rooms a City-funded program occupies. Those rates are suppressed.",
+        "That grouping corporate owners by a canonical stem merges their legal identity. Every raw spelling printed by the registration is kept verbatim.",
+        "That these lots are every site a City contract serves. The count is the lots the site reading linked."
+      ],
+      "would_settle_it": [
+        "The violation's address and apartment, and the premises the contract names.",
+        "The registration contact rows and the owner line in the property file.",
+        "The contract's premises clause beside the violation's apartment."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.site_compliance_ledger_replay.v1",
+          "sha256": "e91c904dec7359d4010d81395900a90f61684e3bc516ef6e85e868a0cad1fc50"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "narratives": [],
+      "title_template": "{count} linked contract lots have an open Class C housing violation"
+    },
+    "contracted-site-in-aep": {
+      "slug": "contracted-site-in-aep",
+      "figures": {
+        "count": {
+          "value": 2,
+          "unit": "lots"
+        },
+        "out_of": {
+          "value": 13,
+          "unit": "lots"
+        },
+        "complaint_window_days": {
+          "value": 60,
+          "unit": "days"
+        },
+        "condo_lot_floor": {
+          "value": 7501,
+          "unit": "lot numbers"
+        }
+      },
+      "count": 2,
+      "out_of": 13,
+      "out_of_label": "tax lots the site reading linked",
+      "parts": [
+        {
+          "label": "No AEP Active row",
+          "value": 11,
+          "tone": "neutral"
+        },
+        {
+          "label": "An AEP Active row",
+          "value": 2,
+          "tone": "accent"
+        }
+      ],
+      "record_kinds": [
+        "Contracts",
+        "Buildings"
+      ],
+      "mismatch_kind": "Same place, two stories",
+      "what_was_read": [
+        {
+          "source": "Housing Maintenance Code violations",
+          "publisher": "NYC Department of Housing Preservation and Development",
+          "url": "https://data.cityofnewyork.us/d/wvxf-dwi5",
+          "read_on": "2026-12-31"
+        },
+        {
+          "source": "Alternative Enforcement Program",
+          "publisher": "NYC Department of Housing Preservation and Development",
+          "url": "https://data.cityofnewyork.us/d/hcir-3275",
+          "read_on": "2026-12-31"
+        },
+        {
+          "source": "Multiple Dwelling Registrations",
+          "publisher": "NYC Department of Housing Preservation and Development",
+          "url": "https://data.cityofnewyork.us/d/tesw-yqqr",
+          "read_on": "2026-12-31"
+        }
+      ],
+      "ordinary_explanations": [
+        "Checked and Clean keeps a lot when open Class C violations, Active Alternative Enforcement, unrescinded vacate orders and unsafe Buildings violations are all absent. The denominator is every linked lot.",
+        "A discharged Alternative Enforcement row stays on the register and is not counted as active."
+      ],
+      "does_not_show": [
+        "That an open Housing Maintenance Code violation on a linked tax lot is the legal fault of the procurement vendor, the managing agent or the holding entity.",
+        "That a lot with zero open Class C violations, zero Active Alternative Enforcement, zero unrescinded vacate orders and zero active unsafe Buildings violations has zero complaints or zero Class A or Class B violations.",
+        "That an Alternative Enforcement Program status other than the published labels AEP Active and AEP Discharged changes the active count. Discharged rows stay visible and are not counted as active.",
+        "That a vacate order with a published rescind date is still in force.",
+        "That a complaint received in the trailing {complaint_window_days} days was sustained or is the same event as an open violation.",
+        "That violations with an issued date on or after an award or vote date were caused by that award or vote. The delta only splits open violations by novissueddate against the milestone date.",
+        "That a per-residential-unit rate on a condominium mega-lot (lot {condo_lot_floor} and above), or on a lot whose residential unit count is zero or missing, describes the rooms a City-funded program occupies. Those rates are suppressed.",
+        "That grouping corporate owners by a canonical stem merges their legal identity. Every raw spelling printed by the registration is kept verbatim.",
+        "That these lots are every site a City contract serves. The count is the lots the site reading linked."
+      ],
+      "would_settle_it": [
+        "The violation's address and apartment, and the premises the contract names.",
+        "The registration contact rows and the owner line in the property file.",
+        "The Alternative Enforcement record and any discharge date it prints."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.site_compliance_ledger_replay.v1",
+          "sha256": "e91c904dec7359d4010d81395900a90f61684e3bc516ef6e85e868a0cad1fc50"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "narratives": [],
+      "title_template": "{count} linked contract lots have an Alternative Enforcement status of AEP Active"
+    },
+    "holding-entity-violation-concentration": {
+      "slug": "holding-entity-violation-concentration",
+      "figures": {
+        "count": {
+          "value": 4,
+          "unit": "lots"
+        },
+        "out_of": {
+          "value": 13,
+          "unit": "lots"
+        },
+        "complaint_window_days": {
+          "value": 60,
+          "unit": "days"
+        },
+        "condo_lot_floor": {
+          "value": 7501,
+          "unit": "lot numbers"
+        }
+      },
+      "count": 4,
+      "out_of": 13,
+      "out_of_label": "tax lots the site reading linked",
+      "parts": [
+        {
+          "label": "In a holding-name group and outside Checked and Clean",
+          "value": 4,
+          "tone": "accent"
+        },
+        {
+          "label": "In a holding-name group and Checked and Clean",
+          "value": 1,
+          "tone": "neutral"
+        },
+        {
+          "label": "Not grouped under a holding name shared by two lots",
+          "value": 8,
+          "tone": "neutral"
+        }
+      ],
+      "record_kinds": [
+        "Contracts",
+        "Buildings"
+      ],
+      "mismatch_kind": "Same place, two stories",
+      "what_was_read": [
+        {
+          "source": "Housing Maintenance Code violations",
+          "publisher": "NYC Department of Housing Preservation and Development",
+          "url": "https://data.cityofnewyork.us/d/wvxf-dwi5",
+          "read_on": "2026-12-31"
+        },
+        {
+          "source": "Alternative Enforcement Program",
+          "publisher": "NYC Department of Housing Preservation and Development",
+          "url": "https://data.cityofnewyork.us/d/hcir-3275",
+          "read_on": "2026-12-31"
+        },
+        {
+          "source": "Multiple Dwelling Registrations",
+          "publisher": "NYC Department of Housing Preservation and Development",
+          "url": "https://data.cityofnewyork.us/d/tesw-yqqr",
+          "read_on": "2026-12-31"
+        }
+      ],
+      "ordinary_explanations": [
+        "Checked and Clean keeps a lot when open Class C violations, Active Alternative Enforcement, unrescinded vacate orders and unsafe Buildings violations are all absent. The denominator is every linked lot.",
+        "Lots are grouped when the same owner stem is printed on at least two linked lots. Different spellings stay as printed."
+      ],
+      "does_not_show": [
+        "That an open Housing Maintenance Code violation on a linked tax lot is the legal fault of the procurement vendor, the managing agent or the holding entity.",
+        "That a lot with zero open Class C violations, zero Active Alternative Enforcement, zero unrescinded vacate orders and zero active unsafe Buildings violations has zero complaints or zero Class A or Class B violations.",
+        "That an Alternative Enforcement Program status other than the published labels AEP Active and AEP Discharged changes the active count. Discharged rows stay visible and are not counted as active.",
+        "That a vacate order with a published rescind date is still in force.",
+        "That a complaint received in the trailing {complaint_window_days} days was sustained or is the same event as an open violation.",
+        "That violations with an issued date on or after an award or vote date were caused by that award or vote. The delta only splits open violations by novissueddate against the milestone date.",
+        "That a per-residential-unit rate on a condominium mega-lot (lot {condo_lot_floor} and above), or on a lot whose residential unit count is zero or missing, describes the rooms a City-funded program occupies. Those rates are suppressed.",
+        "That grouping corporate owners by a canonical stem merges their legal identity. Every raw spelling printed by the registration is kept verbatim.",
+        "That these lots are every site a City contract serves. The count is the lots the site reading linked."
+      ],
+      "would_settle_it": [
+        "The violation's address and apartment, and the premises the contract names.",
+        "The registration contact rows and the owner line in the property file.",
+        "The registration's corporate-owner lines for each lot in the group."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.site_compliance_ledger_replay.v1",
+          "sha256": "e91c904dec7359d4010d81395900a90f61684e3bc516ef6e85e868a0cad1fc50"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "narratives": [],
+      "title_template": "{count} lots grouped under one holding name are outside the Checked and Clean count"
+    },
+    "pending-contract-value-jump": {
+      "slug": "pending-contract-value-jump",
+      "title_template": "{count} compared prime contracts at least doubled from {minimum_usd} dollars or rose by at least {large_delta_usd} dollars",
+      "figures": {
+        "count": {
+          "value": 968,
+          "unit": "contracts"
+        },
+        "out_of": {
+          "value": 210648,
+          "unit": "contracts"
+        },
+        "minimum_usd": {
+          "value": 100000,
+          "unit": "dollars"
+        },
+        "large_delta_usd": {
+          "value": 5000000,
+          "unit": "dollars"
+        },
+        "contracts_with_increases": {
+          "value": 10460,
+          "unit": "contracts"
+        },
+        "increases_below_the_large_line": {
+          "value": 9492,
+          "unit": "contracts"
+        },
+        "no_increase": {
+          "value": 200188,
+          "unit": "contracts"
+        }
+      },
+      "count": 968,
+      "out_of": 210648,
+      "out_of_label": "prime contracts whose original and latest registered amounts were compared, outside master-agreement pools and nominal registrations",
+      "parts": [
+        {
+          "label": "No increase from the original registered amount",
+          "value": 200188,
+          "tone": "neutral"
+        },
+        {
+          "label": "An increase below the large line",
+          "value": 9492,
+          "tone": "caution"
+        },
+        {
+          "label": "At least doubled from {minimum_usd} dollars, or rose by at least {large_delta_usd} dollars",
+          "value": 968,
+          "tone": "accent"
+        }
+      ],
+      "record_kinds": [
+        "Contracts",
+        "Payments"
+      ],
+      "mismatch_kind": "Amounts differ",
+      "what_was_read": [
+        {
+          "source": "Checkbook NYC registered expense contracts",
+          "publisher": "NYC Office of the Comptroller",
+          "url": "https://www.checkbooknyc.com/",
+          "read_on": "2026-12-26"
+        }
+      ],
+      "ordinary_explanations": [
+        "Post-award contract value increases reflect authorized scope additions, multi-year renewal option exercises, unit-quantity adjustments, and inflation escalators as well as change-order cost overruns.",
+        "A higher amount that is only on a pending row, and is not yet the latest registered amount, is not in this count."
+      ],
+      "does_not_show": [
+        "The receipt does not show how soon after registration a contract was amended, how many amendments it had, or whether an increase was improper.",
+        "That a pending row which has not been registered carries the higher amount."
+      ],
+      "would_settle_it": [
+        "The registered contract's original amount, its latest registered amount, and each amendment the Comptroller's file records."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.checkbook_forensics_population_receipt.v1",
+          "sha256": "f06f3b80401d3cfaec6ee25e9d525ca0561b13acf4a798790b1c3ff1dc628e96"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "narratives": []
     }
   }
 }
