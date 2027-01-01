@@ -9,6 +9,7 @@
 import { corsHeaders, isAllowedRequestOrigin } from "./lib/cors.mjs";
 import { readServedJson } from "./lib/data_plane_json.mjs";
 import { openOrganizationIndex, searchOrganizations, searchByFacets, entriesFor, ordinalForStem, parseEntityRef } from "../../site/organization_search.mjs";
+import { searchOrganizationsWithDiacriticFallback } from "./lib/organization_search_recall.mjs";
 import { assembleOrganizationRecord } from "../../site/organization_record.mjs";
 import { MANIFEST_PATH } from "../../site/organization_index_contract.mjs";
 import { openSbsDirectory, getByAccount, shardPathsForAccounts } from "../../site/sbs_certified_business_lookup.mjs";
@@ -89,7 +90,7 @@ export async function handleOrganizationSearch(request, env = {}, { readFile = s
     body = await searchByFacets(opened, facetsDoc, facets, { limit });
   } else {
     const dosCommitted = /^\s*dos\s*:/i.test(url.searchParams.get("q") || "") ? await committedStateLookup(readFile) : null;
-    body = await searchOrganizations(opened, url.searchParams.get("q") ?? "", { limit, dosCommitted });
+    body = await searchOrganizationsWithDiacriticFallback(opened, url.searchParams.get("q") ?? "", { limit, dosCommitted });
   }
   const status = STATUS_HTTP[body.status] ?? 500;
   return json(body, status, { ...cors, "Cache-Control": status === 200 ? CACHE_CONTROL : "no-store" });
