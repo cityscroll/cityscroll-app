@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.zap_board_disposition_observations.v1",
-  "observed_at": "2027-01-01T00:00:00.000Z",
+  "observed_at": "2027-01-02T00:00:00.000Z",
   "source": {
     "publisher": "NYC Department of City Planning, Zoning Application Portal",
     "api": "https://zap-api-production.herokuapp.com/projects"
