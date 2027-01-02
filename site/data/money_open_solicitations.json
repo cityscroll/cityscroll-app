@@ -2,8 +2,8 @@
   "schema": "cityscroll.money_open_solicitations.v1",
   "schema_version": 1,
   "delivery_tier": "inline-at-build",
-  "generated_at": "2027-01-01T15:27:53.591Z",
-  "open_as_of": "2027-01-01",
+  "generated_at": "2027-01-02T14:08:35.394Z",
+  "open_as_of": "2027-01-02",
   "source": {
     "name": "City Record Online",
     "dataset": "dg92-zbpx",
@@ -11,7 +11,7 @@
   },
   "query": {
     "$select": "request_id,start_date,agency_name,type_of_notice_description,category_description,short_title,pin,contract_amount,vendor_name,due_date,selection_method_description",
-    "$where": "type_of_notice_description='Solicitation' AND due_date > '2027-01-01'",
+    "$where": "type_of_notice_description='Solicitation' AND due_date > '2027-01-02'",
     "$order": "due_date ASC, request_id ASC",
     "$limit": "501",
     "note": "Every open solicitation (same predicate as money_default_open, without its 40-row strip limit). Contact fields stay on the notice detail read."
@@ -67,7 +67,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -137,7 +137,7 @@
           "state": "available",
           "reason": "resolved",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [
@@ -227,7 +227,7 @@
           "state": "available",
           "reason": "resolved",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [
@@ -315,7 +315,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -381,7 +381,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -449,7 +449,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -527,7 +527,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -611,7 +611,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -689,7 +689,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -773,7 +773,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -861,7 +861,7 @@
           "state": "available",
           "reason": "resolved",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [
@@ -949,7 +949,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -1020,7 +1020,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -1092,7 +1092,7 @@
           "state": "missing",
           "reason": "only_meeting_address",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -1160,7 +1160,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -1228,7 +1228,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -1308,7 +1308,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -1374,7 +1374,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -1452,7 +1452,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -1530,7 +1530,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -1608,7 +1608,7 @@
           "state": "missing",
           "reason": "address_not_resolved",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -1695,7 +1695,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -1763,7 +1763,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -1833,7 +1833,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -1913,7 +1913,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -1985,7 +1985,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -2065,7 +2065,7 @@
           "state": "available",
           "reason": "resolved",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [
@@ -2165,7 +2165,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -2243,7 +2243,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -2309,7 +2309,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -2389,7 +2389,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -2477,7 +2477,7 @@
           "state": "missing",
           "reason": "address_not_resolved",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -2551,7 +2551,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -2635,7 +2635,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -2701,7 +2701,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -2779,7 +2779,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -2857,7 +2857,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -2923,7 +2923,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -2991,7 +2991,7 @@
           "state": "missing",
           "reason": "address_role_unclear",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -3061,7 +3061,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -3131,7 +3131,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -3209,7 +3209,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -3287,7 +3287,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -3357,7 +3357,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -3427,7 +3427,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -3505,7 +3505,7 @@
           "state": "available",
           "reason": "resolved",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [
@@ -3605,7 +3605,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -3689,7 +3689,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -3755,7 +3755,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -3835,7 +3835,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -3913,7 +3913,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -3985,7 +3985,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -4057,7 +4057,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -4129,7 +4129,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -4209,7 +4209,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -4275,7 +4275,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -4353,7 +4353,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -4419,7 +4419,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -4497,7 +4497,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -4567,7 +4567,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -4633,7 +4633,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -4717,7 +4717,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -4789,7 +4789,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -4860,7 +4860,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -4932,7 +4932,7 @@
           "state": "missing",
           "reason": "only_meeting_address",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -4998,7 +4998,7 @@
           "state": "available",
           "reason": "resolved",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [
@@ -5086,7 +5086,7 @@
           "state": "available",
           "reason": "resolved",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [
@@ -5186,7 +5186,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -5254,7 +5254,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -5320,7 +5320,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -5398,7 +5398,7 @@
           "state": "missing",
           "reason": "address_not_resolved",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -5479,7 +5479,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -5559,7 +5559,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -5625,7 +5625,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -5703,7 +5703,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -5791,7 +5791,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -5857,7 +5857,7 @@
           "state": "missing",
           "reason": "address_role_unclear",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -5937,7 +5937,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -6003,7 +6003,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -6069,7 +6069,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -6135,7 +6135,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -6201,7 +6201,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -6267,7 +6267,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -6333,7 +6333,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -6399,7 +6399,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -6481,7 +6481,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -6557,7 +6557,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -6623,7 +6623,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -6691,7 +6691,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -6761,7 +6761,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -6827,7 +6827,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -6897,7 +6897,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -6965,7 +6965,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -7031,7 +7031,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -7109,7 +7109,7 @@
           "state": "available",
           "reason": "resolved",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [
@@ -7204,7 +7204,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -7276,7 +7276,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -7348,7 +7348,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -7420,7 +7420,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -7491,7 +7491,7 @@
           "state": "missing",
           "reason": "address_role_unclear",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -7561,7 +7561,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -7627,7 +7627,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -7695,7 +7695,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -7763,7 +7763,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -7829,7 +7829,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -7907,7 +7907,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -7985,7 +7985,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -8063,7 +8063,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -8141,7 +8141,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -8207,7 +8207,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -8279,7 +8279,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -8345,7 +8345,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -8417,7 +8417,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -8501,7 +8501,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -8579,7 +8579,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -8645,7 +8645,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -8717,7 +8717,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -8789,7 +8789,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -8861,7 +8861,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -8933,7 +8933,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -9005,7 +9005,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -9077,7 +9077,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -9149,7 +9149,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -9221,7 +9221,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -9287,7 +9287,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -9353,7 +9353,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -9419,7 +9419,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -9485,7 +9485,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -9551,7 +9551,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -9617,7 +9617,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -9685,7 +9685,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -9751,7 +9751,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -9817,7 +9817,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -9883,7 +9883,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -9955,7 +9955,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -10027,7 +10027,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -10099,7 +10099,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -10171,7 +10171,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -10237,7 +10237,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -10303,7 +10303,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -10368,7 +10368,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -10434,7 +10434,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -10512,7 +10512,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -10590,7 +10590,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -10668,7 +10668,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -10746,7 +10746,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -10824,7 +10824,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -10902,7 +10902,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -10980,7 +10980,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -11058,7 +11058,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -11136,7 +11136,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -11214,7 +11214,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -11292,7 +11292,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -11370,7 +11370,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -11448,7 +11448,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -11514,7 +11514,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -11592,7 +11592,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -11670,7 +11670,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -11748,7 +11748,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -11826,7 +11826,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -11904,7 +11904,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -11970,7 +11970,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -12036,7 +12036,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -12102,7 +12102,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -12174,7 +12174,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -12246,7 +12246,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -12318,7 +12318,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -12390,7 +12390,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -12462,7 +12462,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -12534,7 +12534,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -12606,7 +12606,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -12678,7 +12678,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -12750,7 +12750,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -12822,7 +12822,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -12894,7 +12894,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -12966,7 +12966,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -13038,7 +13038,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -13104,7 +13104,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -13182,7 +13182,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -13260,7 +13260,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -13338,7 +13338,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -13416,7 +13416,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -13482,7 +13482,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -13552,7 +13552,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -13622,7 +13622,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -13688,7 +13688,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -13756,7 +13756,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -13822,7 +13822,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -13888,7 +13888,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -13954,7 +13954,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -14020,7 +14020,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -14086,7 +14086,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -14152,7 +14152,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -14218,7 +14218,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -14284,7 +14284,7 @@
           "state": "missing",
           "reason": "address_role_unclear",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -14354,7 +14354,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -14431,7 +14431,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -14503,7 +14503,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -14575,7 +14575,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -14641,7 +14641,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -14707,7 +14707,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "work_sites": [],
@@ -14785,8 +14785,8 @@
     "rule": "A street address in the notice text is a work site only when the notice presents it as the place of the work: it is in the notice title, it follows a LOCATION label that is not part of a pre-bid meeting block, or its sentence says the work, project or facility is located at it. Addresses where bids are delivered or opened, where documents are collected, where a pre-bid meeting or site tour is held, where an agency office sits, or whose role the sentence does not say are never work sites. A work-site address is geocoded in the City Planning Property Address Directory snapshot, placed on its tax-lot point, and joined to the community district whose boundary contains the point. No vendor field, agency name or bare borough is used. Nothing is guessed. Each placed address is labelled from the typed role that sentence supports: \"Work site\", \"Delivery site\", or \"Property in this solicitation\". When a LOCATION line names a facility the notice title already names, the quote is the street address as written.",
     "source": "city_record_notice_text",
     "source_url": "https://data.cityofnewyork.us/d/dg92-zbpx",
-    "as_of": "2027-01-01",
-    "observed_at": "2027-01-01T15:27:53.591Z",
+    "as_of": "2027-01-02",
+    "observed_at": "2027-01-02T14:08:35.394Z",
     "open_notices": 201,
     "available": 8,
     "missing": 193,
@@ -14838,8 +14838,8 @@
     "rule": "Bidder service geography is derived in precedence order: exact_site from resolved work_sites; packet_pdf_site from the bid packet's verbatim work-site sentence (procurement document digest), kept only for boroughs that sentence itself names and rejected when it names an agency HQ or bid-drop address or reads as submission, pickup, meeting or contact boilerplate; named_borough from the notice title and boilerplate-stripped description after removing agency HQ and bid-drop addresses; agency_or_code from single-borough agencies, DDC borough prefixes and Parks borough prefixes; facility_gazetteer from a curated NYC facility map; citywide_scope from explicit citywide, five boroughs, all boroughs, various locations, When & Where phrasing without a borough list, and citywide prequalified-list codes (PQL); otherwise unspecified. Nothing is guessed from a bare agency name, a vendor field, or an address where bids are delivered or opened.",
     "source": "city_record_notice_title_description_agency_code",
     "source_url": "https://data.cityofnewyork.us/d/dg92-zbpx",
-    "as_of": "2027-01-01",
-    "observed_at": "2027-01-01T15:27:53.591Z",
+    "as_of": "2027-01-02",
+    "observed_at": "2027-01-02T14:08:35.394Z",
     "open_notices": 201,
     "available": 98,
     "missing": 103,
@@ -14866,10 +14866,10 @@
       "served_path": "data/procurement_documents.json",
       "state": "measured",
       "unavailable_reason": null,
-      "digests_generated_at": "2026-12-27T21:27:47.176Z",
-      "release_id": "20261227T212747Z-5aeef513ced5",
-      "manifest_sha256": "18057d1f3d23eff9547666b35b24a9721da156b7195098bca18051b24149f49b",
-      "notices_with_digest": 34,
+      "digests_generated_at": "2027-01-01T13:14:03.232Z",
+      "release_id": "20270101T131403Z-dc7d3f015180",
+      "manifest_sha256": "73774e676535991209728be0e0e0493c266e004896cada0adbfdf91960864b5f",
+      "notices_with_digest": 39,
       "notices_with_packet_site": 0,
       "contributed": 0,
       "net_gain": 0,
@@ -14904,8 +14904,8 @@
       "printout_2",
       "printout_3"
     ],
-    "as_of": "2027-01-01",
-    "observed_at": "2027-01-01T15:27:53.591Z",
+    "as_of": "2027-01-02",
+    "observed_at": "2027-01-02T14:08:35.394Z",
     "reader_states": [
       "goal_published",
       "goal_published_requirement_not_applicable",

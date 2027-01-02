@@ -441,9 +441,9 @@
       "path": "site/data/land_upcoming_hearings.json",
       "count": 18,
       "vintage": {
-        "generated_at": "2027-01-01T15:27:48.239Z"
+        "generated_at": "2027-01-02T14:08:31.265Z"
       },
-      "sha256": "7cce13408c1c00494dfed8b0725cade52d32639e9aa65c13f7e76c4e26dd535a"
+      "sha256": "2a6d29cdb573286beb341d8d4bc6603015ab43db12e34e26ee2f420a6d8a1abe"
     },
     "join_keys": [
       "project_id"
@@ -453,6 +453,6 @@
     "derivation": "node tools/build_land_authority_summary.mjs",
     "payload_path": "site/data/land_authority_summary.json",
     "payload_bytes": 86913,
-    "payload_sha256": "bee55bb50a4b20b9980e7be82a5c241c9001d8bdd0c9d671f845b9129f4319e7"
+    "payload_sha256": "9e429eabe8761e8af0f402edff3b7c7e0ff5b1551d35d29132a21d68873ad33e"
   }
 }
