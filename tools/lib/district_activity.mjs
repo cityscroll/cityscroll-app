@@ -336,6 +336,7 @@ export const PUBLIC_GEOGRAPHY_PLACEMENT_METHODS = Object.freeze([
   "matter_address",
   "matter_body_borough",
   "matter_body_place",
+  "matter_site_line",
   "matter_title_place",
   "neighborhood_place",
   "parcel_membership",

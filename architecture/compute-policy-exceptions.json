@@ -5457,7 +5457,7 @@
       },
       "evidence_digest": "42370dba10f62b11f7d1cf0a63a040702d36ed7460edf4249f9a816649c49071",
       "expires_at": "2027-06-30",
-      "code_digest": "f7afab33586ef6036a1ac0e1bf4d666e8270320f8631a88f47e6807d9d5f72c2"
+      "code_digest": "95b807e26e5937f1b0329ae1629e072ad0cda41b7a2320842d4bc6b42f6d4d37"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -12997,7 +12997,7 @@
       },
       "evidence_digest": "419ed9b721167cf9daccc56944ea1f911c34998ab3683e40f9bbc01864aca929",
       "expires_at": "2027-12-31",
-      "code_digest": "03f1746b16419f1ea0730bbb631bb87c72f44d31156403de5a6969919b1e2c96"
+      "code_digest": "180e582b59be8f9c01fcce4f9e42249aa22b2bcac7aff2a636678e2275b6bbac"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -15338,39 +15338,39 @@
         "value": 2,
         "unit": "ms"
       },
-      "rationale": "Blanks mailing-address place names in one notice's text with a fixed set of patterns. One call per notice; the slowest call over 1078 notices was under 0.2 ms.",
+      "rationale": "Blanks mailing-address place names in one notice's text with a fixed set of patterns. One call per notice; the slowest call in each pass is in the evidence below.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "test/contract/fixtures and test/fixtures: 1078 City Record notice rows, longest text 8658 characters",
+        "fixture": "test/contract/fixtures, test/fixtures and ontology/fixtures: 1093 City Record notice rows, longest text 8658 characters",
         "sampling": "One warm-up pass, then five timed passes over every notice row in the repository's location corpora and notice fixtures, timed with performance.now(). Each sample is the slowest single call in one pass.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "99277e4dbf0546e89c2d572a113f282893e2686d0def5485276019703de822cf",
+          "input_digest": "f44375edf629e9ca33e89e82583348e415e1f44b2c8880965556ba795863c4c1",
           "revisions": {
-            "candidate": "mailing-address-is-not-the-place"
+            "candidate": "labelled-school-and-site-lines"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 180560,
+            "value": 192784,
             "unit": "KiB process high-water RSS"
           },
           "samples": [
-            0.1812089999998534,
-            0.1422499999998763,
-            0.14820800000006784,
-            0.14458400000012261,
-            0.13854200000014316
+            0.47700000000008913,
+            0.40300000000002,
+            0.36875000000009095,
+            0.636792000000014,
+            0.6095420000001468
           ],
-          "median": 0.14458400000012261
+          "median": 0.47700000000008913
         }
       },
-      "evidence_digest": "97bcab9e75ad03dcc2986701f85981e7ae2dad31cbc7f688da3d470530bbbef6",
+      "evidence_digest": "890204eb653dc350be82913551067c53b7fccd9d9eeb981dd966300e81b90b5d",
       "expires_at": "2027-12-31",
-      "code_digest": "92255c45715594fab83bdb3d1012347279aa3031d41b334d4b871930c4a52d88"
+      "code_digest": "efe094c0c148d4abd9a79eb012daf6d1ca2f2c20b54df7860b678c160c3cb13d"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -15385,39 +15385,39 @@
         "value": 5,
         "unit": "ms"
       },
-      "rationale": "The place derivation for one notice reads its text with fixed patterns and a fixed gazetteer, now once more with mailing addresses blanked. The slowest whole derivation over 1078 notices in four lenses was under 1 ms.",
+      "rationale": "The place derivation for one notice reads its text with fixed patterns and a fixed gazetteer, once with mailing addresses blanked and once for lines labelled as the school or site of the work. Each sample is one notice derived in four lenses.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "test/contract/fixtures and test/fixtures: 1078 City Record notice rows, longest text 8658 characters",
+        "fixture": "test/contract/fixtures, test/fixtures and ontology/fixtures: 1093 City Record notice rows, longest text 8658 characters",
         "sampling": "One warm-up pass, then five timed passes over every notice row in the repository's location corpora and notice fixtures, timed with performance.now(). Each sample is the slowest single call in one pass.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "99277e4dbf0546e89c2d572a113f282893e2686d0def5485276019703de822cf",
+          "input_digest": "f44375edf629e9ca33e89e82583348e415e1f44b2c8880965556ba795863c4c1",
           "revisions": {
-            "candidate": "mailing-address-is-not-the-place"
+            "candidate": "labelled-school-and-site-lines"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 180560,
+            "value": 192784,
             "unit": "KiB process high-water RSS"
           },
           "samples": [
-            0.6170410000001993,
-            0.8484579999999369,
-            0.6801249999998618,
-            0.6715419999998176,
-            0.6089160000001357
+            4.383040999999821,
+            5.879333999999972,
+            5.800040999999965,
+            4.546125000000302,
+            3.5247920000001614
           ],
-          "median": 0.6715419999998176
+          "median": 4.546125000000302
         }
       },
-      "evidence_digest": "aeec21542db3714bae7d699034fbf0ff382945d0f0890b38794ec7835edd25e8",
+      "evidence_digest": "81a4dae5f1e78b618e7e9ada8664b0b4cab92025e4268d09563959142105a3a2",
       "expires_at": "2027-12-31",
-      "code_digest": "6412be79639d4178ed9f6457b90de51ab3b2f57f7ae5517ce8b456485085d6fe"
+      "code_digest": "2891190430c0fc532f752c51e2dab6f6fccaeb40cb81ce803f00166dfead84e9"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -15432,39 +15432,39 @@
         "value": 5,
         "unit": "ms"
       },
-      "rationale": "Module scope only imports the mailing-address helper; no work runs at import. Its use is the per-notice place derivation measured here.",
+      "rationale": "Module scope only imports the text helpers; no work runs at import. Its use is the per-notice place derivation measured here, one notice in four lenses per sample.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "test/contract/fixtures and test/fixtures: 1078 City Record notice rows, longest text 8658 characters",
+        "fixture": "test/contract/fixtures, test/fixtures and ontology/fixtures: 1093 City Record notice rows, longest text 8658 characters",
         "sampling": "One warm-up pass, then five timed passes over every notice row in the repository's location corpora and notice fixtures, timed with performance.now(). Each sample is the slowest single call in one pass.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "99277e4dbf0546e89c2d572a113f282893e2686d0def5485276019703de822cf",
+          "input_digest": "f44375edf629e9ca33e89e82583348e415e1f44b2c8880965556ba795863c4c1",
           "revisions": {
-            "candidate": "mailing-address-is-not-the-place"
+            "candidate": "labelled-school-and-site-lines"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 180560,
+            "value": 192784,
             "unit": "KiB process high-water RSS"
           },
           "samples": [
-            0.6170410000001993,
-            0.8484579999999369,
-            0.6801249999998618,
-            0.6715419999998176,
-            0.6089160000001357
+            4.383040999999821,
+            5.879333999999972,
+            5.800040999999965,
+            4.546125000000302,
+            3.5247920000001614
           ],
-          "median": 0.6715419999998176
+          "median": 4.546125000000302
         }
       },
-      "evidence_digest": "aeec21542db3714bae7d699034fbf0ff382945d0f0890b38794ec7835edd25e8",
+      "evidence_digest": "81a4dae5f1e78b618e7e9ada8664b0b4cab92025e4268d09563959142105a3a2",
       "expires_at": "2027-12-31",
-      "code_digest": "242609325672e1e5852ab9fab0b99601b5021c498893704656e49bb5842558f2"
+      "code_digest": "00f708c40c4fa1398d17328afbe4f2622d46d304e001fd87d4a4c7446e8c36e4"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -15479,39 +15479,39 @@
         "value": 5,
         "unit": "ms"
       },
-      "rationale": "The map placement of one money notice calls the mailing-address helper once when no stronger place was found. The slowest call over 1078 notices was under 1 ms. Runs in the offline build.",
+      "rationale": "The map placement of one money notice runs the place derivation once and the mailing-address helper once when no stronger place was found. Runs in the offline build.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "test/contract/fixtures and test/fixtures: 1078 City Record notice rows, longest text 8658 characters",
+        "fixture": "test/contract/fixtures, test/fixtures and ontology/fixtures: 1093 City Record notice rows, longest text 8658 characters",
         "sampling": "One warm-up pass, then five timed passes over every notice row in the repository's location corpora and notice fixtures, timed with performance.now(). Each sample is the slowest single call in one pass.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "99277e4dbf0546e89c2d572a113f282893e2686d0def5485276019703de822cf",
+          "input_digest": "f44375edf629e9ca33e89e82583348e415e1f44b2c8880965556ba795863c4c1",
           "revisions": {
-            "candidate": "mailing-address-is-not-the-place"
+            "candidate": "labelled-school-and-site-lines"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 180560,
+            "value": 192784,
             "unit": "KiB process high-water RSS"
           },
           "samples": [
-            0.5572080000000597,
-            0.5603329999999005,
-            0.6188340000001062,
-            0.6642910000000484,
-            0.5317909999998847
+            1.6907500000002074,
+            1.4822080000003552,
+            1.393500000000131,
+            1.4651249999997162,
+            1.5046669999992446
           ],
-          "median": 0.5603329999999005
+          "median": 1.4822080000003552
         }
       },
-      "evidence_digest": "ecb429e3540b5c3b3a65ac520d10895f203c602a5346178a8cae0e7f9747a0fc",
+      "evidence_digest": "197353d62a5dc969d2f4d1d1e968176c05e665351bd42bd71ddc27d35677d9e9",
       "expires_at": "2027-12-31",
-      "code_digest": "6040f73a8ca4aa310e23bd3f92aa06465afa2eed9dac8d2ccddb757e5ad03538"
+      "code_digest": "3c2cd2d4d988d7135e0ad8a59ff8e9bb986169a949f357a87750187cdd3ff18d"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -15526,39 +15526,86 @@
         "value": 5,
         "unit": "ms"
       },
-      "rationale": "Module scope only imports the mailing-address helper; no work runs at import. Its use is the per-notice map placement measured here.",
+      "rationale": "Module scope only imports the text helpers; no work runs at import. Its use is the per-notice map placement measured here.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "test/contract/fixtures and test/fixtures: 1078 City Record notice rows, longest text 8658 characters",
+        "fixture": "test/contract/fixtures, test/fixtures and ontology/fixtures: 1093 City Record notice rows, longest text 8658 characters",
         "sampling": "One warm-up pass, then five timed passes over every notice row in the repository's location corpora and notice fixtures, timed with performance.now(). Each sample is the slowest single call in one pass.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "99277e4dbf0546e89c2d572a113f282893e2686d0def5485276019703de822cf",
+          "input_digest": "f44375edf629e9ca33e89e82583348e415e1f44b2c8880965556ba795863c4c1",
           "revisions": {
-            "candidate": "mailing-address-is-not-the-place"
+            "candidate": "labelled-school-and-site-lines"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 180560,
+            "value": 192784,
             "unit": "KiB process high-water RSS"
           },
           "samples": [
-            0.5572080000000597,
-            0.5603329999999005,
-            0.6188340000001062,
-            0.6642910000000484,
-            0.5317909999998847
+            1.6907500000002074,
+            1.4822080000003552,
+            1.393500000000131,
+            1.4651249999997162,
+            1.5046669999992446
           ],
-          "median": 0.5603329999999005
+          "median": 1.4822080000003552
         }
       },
-      "evidence_digest": "ecb429e3540b5c3b3a65ac520d10895f203c602a5346178a8cae0e7f9747a0fc",
+      "evidence_digest": "197353d62a5dc969d2f4d1d1e968176c05e665351bd42bd71ddc27d35677d9e9",
       "expires_at": "2027-12-31",
-      "code_digest": "acdba3453304569427455fca96732f673addce1afcdbb485941d6f78c439cea6"
+      "code_digest": "7272e905a016d633edf0c15340a53c48ed8ebdf1038ab5be663f26b93515d766"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "cityscroll-engineering",
+      "path": "site/location_derivation.mjs",
+      "symbol": "postalCityBorough",
+      "input_scale": {
+        "max_characters": 20000,
+        "unit": "characters of text in one notice"
+      },
+      "budget": {
+        "value": 2,
+        "unit": "ms"
+      },
+      "rationale": "Looks one postal city up in the fixed gazetteer, once for each address on a line labelled as the school or site of the work. Measured through its only caller, the labelled-line reader for one notice.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "test/contract/fixtures, test/fixtures and ontology/fixtures: 1093 City Record notice rows, longest text 8658 characters",
+        "sampling": "One warm-up pass, then five timed passes over every notice row in the repository's location corpora and notice fixtures, timed with performance.now(). Each sample is the slowest single call in one pass.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "f44375edf629e9ca33e89e82583348e415e1f44b2c8880965556ba795863c4c1",
+          "revisions": {
+            "candidate": "labelled-school-and-site-lines"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 192784,
+            "unit": "KiB process high-water RSS"
+          },
+          "samples": [
+            0.11833300000034797,
+            0.6787080000003698,
+            0.18924999999944703,
+            0.15833300000031159,
+            0.19254199999977573
+          ],
+          "median": 0.18924999999944703
+        }
+      },
+      "evidence_digest": "11597f224dc2d096a8476873439f198180f06672d3b08b0d64d476d84464049e",
+      "expires_at": "2027-12-31",
+      "code_digest": "b0300de404d3e383ec2a5b3ed236bbb7feae18c1b4e96850fe872f1c245fc185"
     }
   ]
 }

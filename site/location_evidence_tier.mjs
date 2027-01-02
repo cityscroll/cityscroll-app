@@ -55,6 +55,7 @@ export const STRONG_LOCATION_METHODS = Object.freeze(new Set([
   "cd_intersects_council",
   "matter_address",
   "matter_body_borough",
+  "matter_site_line",
   "matter_title_place",
   "structured_bag",
   "community_board",

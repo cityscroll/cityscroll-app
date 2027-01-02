@@ -15,8 +15,10 @@ import {
   ADDRESS_RE,
   boroughsIn,
   communityBoardSignals,
+  labelledSiteLines,
   normalizeAddress,
   plainText,
+  streetIdentity,
   unique,
   withoutMailingAddressPlaces,
 } from "./location_extract.mjs";
@@ -31,6 +33,8 @@ export const LOCATION_CONFIDENCE = Object.freeze({
   // A place named in the notice text but not in its title. Never a mailing address.
   matter_body_place: 0.8,
   matter_address: 0.85,
+  // A line labelled as the school or site of the work ("School: PS 130 (Bronx)").
+  matter_site_line: 0.85,
   community_board: 0.85,
   venue_line: 0.7,
   venue_column: 0.65,
@@ -164,6 +168,44 @@ const AGENCY_HQ = Object.freeze([
     label: "EEPC",
   },
 ]);
+
+/**
+ * Agency offices that notices print as where to bid, testify or attend. Never the place of the
+ * work, whatever label they follow. The notice's own request address is checked beside these.
+ */
+const AGENCY_OFFICE_STREETS = new Set([
+  "59-17|junction boulevard", // Environmental Protection
+  "1|centre street",
+  "120|broadway",
+  "250|broadway",
+  "253|broadway",
+  "255|greenwich street",
+  "22|reade street",
+  "125|worth street",
+]);
+
+/** The one borough a postal city or neighborhood name lies in, from the gazetteer above. */
+function postalCityBorough(name) {
+  const text = plainText(name);
+  if (!text || /\d/.test(text)) return null;
+  const entry = PLACE_GAZETTEER.find((place) => place.pattern.test(text));
+  return entry?.boroughs.length === 1 ? entry.boroughs[0] : null;
+}
+
+/**
+ * Schools and sites named on labelled lines of the notice text ("School:", "Site:",
+ * "Premises:", "Project Location:", "Development:"). The address bids are requested from is
+ * the agency's own office, so a site line that gives only that address is not a place.
+ */
+export function labelledSitePlaces(row = {}) {
+  const requestStreet = streetIdentity(row.address_to_request);
+  const isExcludedAddress = (label) => {
+    const street = streetIdentity(label);
+    return !!street && (street === requestStreet || AGENCY_OFFICE_STREETS.has(street));
+  };
+  return BODY_FIELDS.flatMap((field) =>
+    (row[field] ? labelledSiteLines(row[field], { postalCityBorough, isExcludedAddress }) : []));
+}
 
 function evidence(value) {
   return plainText(value).replace(/\s+/g, " ").trim().slice(0, 280);
@@ -517,6 +559,19 @@ export function deriveLocationCandidates(row = {}, opts = {}) {
       addresses: [span.address],
       boroughs: boroughsIn(title),
       evidence: span.evidence,
+    }));
+  }
+
+  // Lines labelled as the school or site of the work. The label makes the line's own address
+  // the place, though it is written like mail ("Location: 750 Prospect Avenue, Bronx, NY 10455").
+  for (const site of labelledSitePlaces(row)) {
+    hits.push(hit({
+      method: "matter_site_line",
+      confidence: LOCATION_CONFIDENCE.matter_site_line,
+      role: "matter",
+      boroughs: site.boroughs,
+      addresses: site.addresses,
+      evidence: site.evidence,
     }));
   }
 
