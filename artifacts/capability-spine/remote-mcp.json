@@ -459,7 +459,7 @@
     },
     {
       "adapter_id": "mcp.list_leads@1",
-      "adapter_semantic_sha256": "61560278a3b5e7cc73b576ecbfa3423e9a544d5364d2bead7191c42f7f243e19",
+      "adapter_semantic_sha256": "0b277442f9a0a145ed81e8eccf06ae8e3e75ce0807b7edcdb9fb51fdf181bc4e",
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -480,7 +480,7 @@
       },
       "calls": 1,
       "capability_reference": "leads.list@1",
-      "direct_semantic_sha256": "61560278a3b5e7cc73b576ecbfa3423e9a544d5364d2bead7191c42f7f243e19",
+      "direct_semantic_sha256": "0b277442f9a0a145ed81e8eccf06ae8e3e75ce0807b7edcdb9fb51fdf181bc4e",
       "name": "list_leads",
       "operation_class": "read",
       "parity": "pass",

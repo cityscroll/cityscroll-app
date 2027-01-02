@@ -54,6 +54,9 @@ Connector tools on https://api.cityscroll.org/mcp:
 - [2 linked contract lots have an Alternative Enforcement status of AEP Active](https://cityscroll.org/leads/contracted-site-in-aep): 2 out of 13 tax lots the site reading linked.
 - [4 lots grouped under one holding name are outside the Checked and Clean count](https://cityscroll.org/leads/holding-entity-violation-concentration): 4 out of 13 tax lots the site reading linked.
 - [968 compared prime contracts at least doubled from 100,000 dollars or rose by at least 5,000,000 dollars](https://cityscroll.org/leads/pending-contract-value-jump): 968 out of 210,648 prime contracts whose original and latest registered amounts were compared, outside master-agreement pools and nominal registrations.
+- [68 private land-use applicants also appear as contract award vendors in Recent Contract Awards](https://cityscroll.org/leads/land-use-applicants-with-city-business): 68 out of 13,305 private land-use applicants named in Zoning Application Portal projects.
+- [94 City contract vendors named as a donor employer have same-day clusters of three or more individual contributions to the same candidate](https://cityscroll.org/leads/campaign-donations-by-employer): 94 out of 1,619 City contract award vendors named as an individual donor employer in Campaign Finance Board filings.
+- [0 direct post-exit matches tie a former City manager to a deed for a City-leased lot, while 5,451 of 9,055 parties are entities](https://cityscroll.org/leads/former-managers-on-deeds): 0 out of 9,055 party rows on 2,940 deeds across 591 City-leased lots.
 
 ## Additional contracting counts
 

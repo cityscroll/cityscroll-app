@@ -19,26 +19,7 @@
     "Bunched at a limit",
     "Same place, two stories"
   ],
-  "crossings_planned": [
-    {
-      "a": "People",
-      "b": "Land",
-      "label": "Former managers on deeds",
-      "would_show": "Former City managers named on deeds for lots the City leases."
-    },
-    {
-      "a": "People",
-      "b": "Contracts",
-      "label": "Campaign donations by employer",
-      "would_show": "Campaign donations bunched by employer and date, for City vendors named as a donor's employer."
-    },
-    {
-      "a": "Land",
-      "b": "Contracts",
-      "label": "Land-use applicants with City business",
-      "would_show": "Applicants for a land-use action who also hold City contracts."
-    }
-  ],
+  "crossings_planned": [],
   "leads": {
     "comment-under-7-days": {
       "slug": "comment-under-7-days",
@@ -3649,6 +3630,384 @@
         {
           "schema": "cityscroll.checkbook_forensics_population_receipt.v1",
           "sha256": "f06f3b80401d3cfaec6ee25e9d525ca0561b13acf4a798790b1c3ff1dc628e96"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "narratives": []
+    },
+    "land-use-applicants-with-city-business": {
+      "slug": "land-use-applicants-with-city-business",
+      "title_template": "{count} private land-use applicants also appear as contract award vendors in Recent Contract Awards",
+      "figures": {
+        "count": {
+          "value": 68,
+          "unit": "applicants"
+        },
+        "out_of": {
+          "value": 13305,
+          "unit": "applicants"
+        },
+        "zap_projects_total": {
+          "value": 33014,
+          "unit": "land-use projects"
+        },
+        "zap_private_projects": {
+          "value": 19156,
+          "unit": "land-use projects"
+        },
+        "public_agency_applicants_excluded": {
+          "value": 13858,
+          "unit": "land-use projects"
+        },
+        "ocp_awards_total": {
+          "value": 54323,
+          "unit": "contract awards"
+        },
+        "ocp_distinct_vendors": {
+          "value": 13970,
+          "unit": "vendors"
+        },
+        "accepted_zap_projects": {
+          "value": 101,
+          "unit": "land-use projects"
+        },
+        "accepted_zap_ulurp_projects": {
+          "value": 58,
+          "unit": "ULURP projects"
+        },
+        "accepted_ocp_awards": {
+          "value": 807,
+          "unit": "contract awards"
+        },
+        "candidate_zap_projects": {
+          "value": 4,
+          "unit": "land-use projects"
+        },
+        "candidate_ocp_awards": {
+          "value": 227,
+          "unit": "contract awards"
+        }
+      },
+      "count": 68,
+      "out_of": 13305,
+      "out_of_label": "private land-use applicants named in Zoning Application Portal projects",
+      "parts": [
+        {
+          "label": "Matched to a contract award vendor by normalized legal name",
+          "value": 65,
+          "tone": "accent"
+        },
+        {
+          "label": "Matched on a short single-word stem only, held as candidate",
+          "value": 3,
+          "tone": "caution"
+        },
+        {
+          "label": "No name match in Recent Contract Awards",
+          "value": 13237,
+          "tone": "neutral"
+        }
+      ],
+      "record_kinds": [
+        "Land",
+        "Contracts"
+      ],
+      "mismatch_kind": "Same name on both sides",
+      "status_counts": {
+        "accepted": 65,
+        "candidate": 3,
+        "contradicted": 0,
+        "shared_name": 0
+      },
+      "what_was_read": [
+        {
+          "source": "Zoning Application Portal (ZAP) projects",
+          "publisher": "NYC Department of City Planning",
+          "url": "https://data.cityofnewyork.us/City-Government/DCP-Application-Database-ZAP-/hgx4-8ukb",
+          "read_on": "2026-12-04"
+        },
+        {
+          "source": "Recent Contract Awards",
+          "publisher": "NYC Mayor’s Office of Contract Services",
+          "url": "https://data.cityofnewyork.us/City-Government/Recent-Contract-Awards/qyyg-4tf5",
+          "read_on": "2026-12-31"
+        }
+      ],
+      "ordinary_explanations": [
+        "Nonprofit human-services providers, hospitals, and supportive-housing developers routinely appear as both City contractors and private land-use applicants when developing shelters, clinics, or affordable housing on their own or City-assisted sites.",
+        "Large institutional employers, utilities, insurers, and construction or architecture firms frequently file routine zoning certifications, renewals, or signage actions unrelated to their City procurement contracts.",
+        "An exact name match between a land-use primary applicant and a contract award vendor does not by itself establish whether the land-use action and contract share a project site, agency sponsor, or timeline."
+      ],
+      "does_not_show": [
+        "That matching a private land-use applicant to a contract award vendor establishes improper influence, quid pro quo, conflict of interest, or irregular land-use approval.",
+        "Complete lifetime contract registrations or cumulative cash disbursements, because Recent Contract Awards reflects published City Record award notices in the pinned snapshot.",
+        "That candidate single-word stem matches are the same organization without corroboration by tax identifier, parcel, or corporate filing.",
+        "Any composite risk score or finding of wrongdoing by an applicant, vendor, or City agency."
+      ],
+      "would_settle_it": [
+        "The land-use application file in the Zoning Application Portal, including its sponsor, public hearing record, and Borough-Block-Lot parcels.",
+        "The contract record in PASSPort or Checkbook NYC, including the awarding agency, scope, procurement method, and registration date.",
+        "Corporate registry or tax filings confirming whether a candidate single-word stem match refers to the same legal entity."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.land_use_applicant_business_receipt.v1",
+          "sha256": "8993181c24151f2f13c18b377985869d0e9b05b91d652821507eb35bbada3fb0"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "narratives": []
+    },
+    "campaign-donations-by-employer": {
+      "slug": "campaign-donations-by-employer",
+      "title_template": "{count} City contract vendors named as a donor employer have same-day clusters of three or more individual contributions to the same candidate",
+      "figures": {
+        "count": {
+          "value": 94,
+          "unit": "vendors"
+        },
+        "out_of": {
+          "value": 1619,
+          "unit": "vendors"
+        },
+        "cfb_rows_total": {
+          "value": 717488,
+          "unit": "contribution rows"
+        },
+        "cfb_positive_individual_rows": {
+          "value": 697896,
+          "unit": "contribution rows"
+        },
+        "employer_matched_contribution_rows": {
+          "value": 25021,
+          "unit": "contribution rows"
+        },
+        "same_day_clusters_total": {
+          "value": 303,
+          "unit": "same-day clusters"
+        },
+        "same_day_accepted_clusters": {
+          "value": 258,
+          "unit": "same-day clusters"
+        },
+        "same_day_candidate_clusters": {
+          "value": 45,
+          "unit": "same-day clusters"
+        },
+        "same_day_accepted_distinct_candidates": {
+          "value": 70,
+          "unit": "candidates"
+        },
+        "window_7d_accepted_clusters": {
+          "value": 340,
+          "unit": "seven-day clusters"
+        },
+        "non_employer_rows_excluded": {
+          "value": 323153,
+          "unit": "contribution rows"
+        },
+        "public_employer_rows_excluded": {
+          "value": 49026,
+          "unit": "contribution rows"
+        }
+      },
+      "count": 94,
+      "out_of": 1619,
+      "out_of_label": "City contract award vendors named as an individual donor employer in Campaign Finance Board filings",
+      "parts": [
+        {
+          "label": "Matched by multi-token normalized legal name with a same-day cluster",
+          "value": 86,
+          "tone": "accent"
+        },
+        {
+          "label": "Matched on a single-word employer stem only, held as candidate",
+          "value": 8,
+          "tone": "caution"
+        },
+        {
+          "label": "Named as a donor employer with no same-day cluster",
+          "value": 1525,
+          "tone": "neutral"
+        }
+      ],
+      "record_kinds": [
+        "People",
+        "Contracts"
+      ],
+      "mismatch_kind": "Same name on both sides",
+      "status_counts": {
+        "accepted": 86,
+        "candidate": 8,
+        "contradicted": 0,
+        "shared_name": 0
+      },
+      "what_was_read": [
+        {
+          "source": "Campaign contributions",
+          "publisher": "NYC Campaign Finance Board",
+          "url": "https://www.nyccfb.info/follow-the-money/data-library/",
+          "read_on": "2026-12-25"
+        },
+        {
+          "source": "Recent Contract Awards",
+          "publisher": "NYC Mayor’s Office of Contract Services",
+          "url": "https://data.cityofnewyork.us/City-Government/Recent-Contract-Awards/qyyg-4tf5",
+          "read_on": "2026-12-31"
+        }
+      ],
+      "ordinary_explanations": [
+        "Large institutional employers such as universities, public-interest legal organizations, hospitals, and national retailers employ thousands of City residents who independently donate around filing deadlines, debates, or rallies.",
+        "Campaigns routinely hold industry or neighborhood fundraising events where colleagues from the same firm attend together and contribute lawfully under Campaign Finance Board limits.",
+        "An exact name match between a self-reported employer string and a contract award vendor does not establish whether individual donors are executives, union members, or non-managerial staff, or whether any contribution relates to a City contract."
+      ],
+      "does_not_show": [
+        "That same-day or seven-day clusters of individual contributions naming a City vendor as employer establish illegal conduit reimbursement, straw donations, coerced giving, or quid pro quo.",
+        "That single-word employer stems refer to the same firm without corroboration, because unrelated firms, franchises, or parent brands share short names.",
+        "Complete lifetime contract registrations or cumulative cash disbursements, because Recent Contract Awards reflects published City Record award notices in the pinned snapshot.",
+        "Any composite risk score or finding of a campaign finance violation, which only the Campaign Finance Board determines after audit."
+      ],
+      "would_settle_it": [
+        "Campaign Finance Board audit files and intermediary or bundler disclosures for the campaign and filing period.",
+        "Corporate registry or Doing Business Database records showing whether the donors are officers, owners, or non-managerial employees.",
+        "The contract record in PASSPort or Checkbook NYC, including the awarding agency, procurement method, and registration date."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.employer_bunched_donations_receipt.v1",
+          "sha256": "47547920b58f71ed787db24c587545fcfbb8a96f1f06c5cca413d220e033f09d"
+        }
+      ],
+      "cases": {
+        "available": false,
+        "count": null,
+        "file": null
+      },
+      "narratives": []
+    },
+    "former-managers-on-deeds": {
+      "slug": "former-managers-on-deeds",
+      "title_template": "{count} direct post-exit matches tie a former City manager to a deed for a City-leased lot, while {leased_deed_entity_party_rows} of {out_of} parties are entities",
+      "figures": {
+        "count": {
+          "value": 0,
+          "unit": "deed party rows"
+        },
+        "shared_name": {
+          "value": 8,
+          "unit": "deed party rows"
+        },
+        "out_of": {
+          "value": 9055,
+          "unit": "deed party rows"
+        },
+        "leased_deed_entity_party_rows": {
+          "value": 5451,
+          "unit": "deed party rows"
+        },
+        "colp_leased_bbls": {
+          "value": 591,
+          "unit": "tax lots"
+        },
+        "acris_leased_deed_docs": {
+          "value": 2940,
+          "unit": "deeds"
+        },
+        "leased_deed_corporate_opacity_bps": {
+          "value": 6020,
+          "unit": "basis points"
+        },
+        "leased_non_deed_rptt_control_rows": {
+          "value": 6,
+          "unit": "transfer-tax rows"
+        }
+      },
+      "count": 0,
+      "out_of": 9055,
+      "out_of_label": "party rows on {acris_leased_deed_docs} deeds across {colp_leased_bbls} City-leased lots",
+      "parts": [
+        {
+          "label": "Accepted direct post-exit deed match",
+          "value": 0,
+          "tone": "accent"
+        },
+        {
+          "label": "Candidate direct post-exit deed match",
+          "value": 0,
+          "tone": "caution"
+        },
+        {
+          "label": "Common or multi-carrier name set aside in homonym quarantine",
+          "value": 8,
+          "tone": "caution"
+        },
+        {
+          "label": "Corporate, LLC, LP, trust, or public entity party",
+          "value": 5451,
+          "tone": "neutral"
+        },
+        {
+          "label": "Natural-person deed party with no managerial payroll match",
+          "value": 3596,
+          "tone": "neutral"
+        }
+      ],
+      "record_kinds": [
+        "People",
+        "Land"
+      ],
+      "mismatch_kind": "Same name on both sides",
+      "status_counts": {
+        "accepted": 0,
+        "candidate": 0,
+        "contradicted": 0,
+        "shared_name": 8
+      },
+      "what_was_read": [
+        {
+          "source": "Citywide Payroll Data",
+          "publisher": "NYC Office of Payroll Administration",
+          "url": "https://data.cityofnewyork.us/d/k397-673e",
+          "read_on": "2026-12-31"
+        },
+        {
+          "source": "City Owned and Leased Property",
+          "publisher": "NYC Department of City Planning",
+          "url": "https://data.cityofnewyork.us/d/fn4k-qyk2",
+          "read_on": "2026-12-31"
+        },
+        {
+          "source": "ACRIS recorded documents",
+          "publisher": "NYC Department of Finance",
+          "url": "https://data.cityofnewyork.us/d/bnx9-e6tj",
+          "read_on": "2026-12-31"
+        }
+      ],
+      "ordinary_explanations": [
+        "City-leased commercial lots are held largely by LLCs, LPs, corporations, trusts, or public bodies ({leased_deed_corporate_opacity_bps} basis points) whose beneficial owners are not listed on ACRIS deeds.",
+        "All {shared_name} name overlaps on leased-lot deeds involve common or multi-carrier names, including historical and referee deeds, and are quarantined.",
+        "Non-deed transfer-tax filings ({leased_non_deed_rptt_control_rows} rows) on a mixed-use condo lot reflect personal apartment sales rather than commercial lot deeds."
+      ],
+      "does_not_show": [
+        "That no former City manager owns a leased lot through an LLC or partnership, because ACRIS deeds do not disclose beneficial owners.",
+        "That any quarantined homonym refers to a City employee, or coverage of exits before the published payroll series began."
+      ],
+      "would_settle_it": [
+        "Beneficial-ownership or LLC member disclosure filings for the entity landlords named on City-leased-lot deeds.",
+        "Lease files and Real Property Transfer Tax schedules held by the City."
+      ],
+      "receipts": [
+        {
+          "schema": "cityscroll.former_managers_on_deeds_receipt.v1",
+          "sha256": "24188297ff1dbf5479161f73dcdd71b2affd94b6d2bc9f691810d55adf6fdd0e"
         }
       ],
       "cases": {
